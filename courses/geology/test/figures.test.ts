@@ -14,6 +14,7 @@ import { JURA_KM } from '../src/figures/ice';
 import { atollAt, PLATE_VEL, sunk } from '../src/figures/hotspot';
 import { iceSpread, turnAt } from '../src/figures/drift';
 import { rockAt } from '../src/figures/families';
+import { explainBurial, outcome } from '../src/figures/fossils';
 import { fan, arrivals, shadow, REAL_EARTH } from '../src/figures/rays';
 import { setPaleomap } from '../src/figures/paleomap';
 import { race as raceAt, raceStep, raceSteps } from '../src/figures/rivers';
@@ -291,9 +292,33 @@ describe('figures', () => {
     await expect(mix.done).resolves.toBeUndefined();
   });
 
+  it('L1: burial speed and oxygen each change what is left, whatever the water', () => {
+    const combos = [[false, true], [true, true], [false, false], [true, false]] as const;
+    for (const water of ['plain', 'silica', 'pyrite', 'lime'] as const) {
+      const results = combos.map(([fast, oxygen]) => JSON.stringify((['log', 'shell', 'worm'] as const).map((b) => outcome(b, fast, oxygen, water))));
+      expect(new Set(results).size, water).toBe(4);
+      expect(new Set(combos.map(([fast, oxygen]) => explainBurial(fast, oxygen, water))).size, water).toBe(4);
+    }
+    // Only fast burial with no oxygen keeps every detail of the log.
+    expect(combos.filter(([fast, oxygen]) => { const o = outcome('log', fast, oxygen, 'silica'); return o.kind === 'petrified' && o.detail === 'full'; })).toEqual([[true, false]]);
+    // Pyrite needs water with no oxygen.
+    expect(outcome('worm', true, false, 'pyrite').kind).toBe('pyrite');
+    expect(outcome('log', true, true, 'pyrite').kind).not.toBe('pyrite');
+  });
+
   it('L1: silica-rich water under ash turns a log to quartz, wall by wall', async () => {
+    const wrong = FIGURES.fossilize(context(), 'petrified');
+    guess(wrong.node, 'River sand');
+    for (const b of ['Buried fast', 'No oxygen', 'Silica']) click(wrong.node, b);
+    await expect(wrong.done).resolves.toBeUndefined();
+    const why = [...wrong.node.querySelectorAll('.fig-verdict-why')].map((x) => x.textContent);
+    expect(why[0]).toMatch(/^River sand is mostly crystal grains/);
+    expect(why[1]).toMatch(/^Volcanic ash is glass/);
     const fossil = FIGURES.fossilize(context(), 'petrified');
     guess(fossil.node, 'Volcanic ash');
+    click(fossil.node, 'Buried fast');
+    click(fossil.node, 'Silica');
+    expect(fossil.node.textContent).toContain('fungi kept rotting the outer wood');
     for (const b of ['Buried fast', 'No oxygen', 'Silica']) click(fossil.node, b);
     await expect(fossil.done).resolves.toBeUndefined();
     const cells = FIGURES.cells(context(), 'replaced');
