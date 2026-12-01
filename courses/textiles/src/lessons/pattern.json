@@ -49,6 +49,15 @@
           "text": "The Laoguanshan looms solved the problem with a large number of **pattern shafts**, each a bar with loops of string that could lift its own set of warp threads, mounted alongside the ordinary shafts that made the ground weave. The reconstructions suggest that a mechanism on the loom chose the right pattern shaft for each pick, so that one weaver could work it, though how that mechanism worked is still argued over.[^laoguanshan] Once the shafts had been threaded, the design was stored in the loom itself: the weaver did not need to remember it, and the same pattern could be woven again and again until the loom was rethreaded for a new one."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Five Stars armguard from Niya, a Han brocade woven with the words \"five stars rise in the east, auspicious for China\".",
+          "options": {
+            "photo": "five-stars-armguard",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The cloth these looms made was a **warp-faced compound weave**, called *jin* in Chinese. It had warps of several colours, often five, and on each pick the loom brought the colour needed for the pattern to the surface and hid the others underneath. That is why Han brocades are so densely coloured, and why they took so much warp: each square centimetre held several layers of thread. The Han court used such silks as gifts to rulers on its borders, which is one way pieces reached the Taklamakan and beyond, along the routes in lesson 7."
         },
@@ -64,6 +73,15 @@
         {
           "type": "text",
           "text": "A pattern shaft loom can only hold as many shafts as fit on its frame. The **drawloom** removes that limit. Each warp thread, or each small group of threads that behave alike, hangs from its own cord, and the cords are gathered at the top of the loom, where a second worker sits. For every pick, this worker pulls a prepared bundle of cords, called a **lash**, which lifts exactly the threads the pattern needs. The lashes are tied in order before weaving starts, one per pick, so the pattern is stored as a sequence of bundles of string. The second worker was usually a boy, the **drawboy**, who pulled while the weaver threw the shuttle and beat the weft."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The drawloom in Song Yingxing's Tiangong Kaiwu of 1637, with the drawboy sitting on a tower above the warp.",
+          "options": {
+            "photo": "tiangong-drawloom",
+            "aspect": 1.15
+          }
         },
         {
           "type": "text",

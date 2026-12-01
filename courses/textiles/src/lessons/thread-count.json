@@ -61,6 +61,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Part of a bath towel seen close up: the fluffy terry pile, with flatter decorative stripes between.",
+          "options": {
+            "photo": "terry-loops",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
           "id": "pile",
           "caption": "Cross-sections of three cloths. Weft threads are seen end on; warp threads and pile run across the page."
         },

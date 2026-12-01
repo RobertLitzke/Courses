@@ -12,6 +12,15 @@
           "text": "In December 1771 Richard Arkwright advertised in the *Derby Mercury* for workers for his new cotton mill at Cromford, in a narrow Derbyshire valley with a fast stream. He wanted clockmakers, a smith and wood turners to build and mend the machines, and offered work to weavers and employment for women and children. The mill ran day and night in two shifts of about twelve hours, changing at six in the morning and six in the evening. According to later accounts, the gate was locked at the start of each shift, and a worker who arrived late lost the day's pay."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Buildings at Cromford Mill, Derbyshire, where Arkwright opened his first water-powered mill in 1771.",
+          "options": {
+            "photo": "cromford-mill",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Cromford was not the first factory, but it became the model for hundreds of cotton mills in the next thirty years. In this lesson we look at what a mill was, who worked in it and on what terms, what the power loom did to the handloom weavers of lesson 14, and how people resisted. Like lesson 14, it follows a fix to a bottleneck, and the fix had costs that fell on particular people."
         }
@@ -53,6 +62,15 @@
         {
           "type": "text",
           "text": "Once spinning was mechanised, weaving was the bottleneck again, and for about thirty years that was good news for weavers. Yarn was cheap and plentiful, demand for cloth grew, and the number of handloom weavers in cotton rose to something like a quarter of a million by the 1820s. Many were former spinners, farm workers and their children, working at home on looms they owned or rented."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Rows of power looms in the weaving shed of Queen Street Mill, Burnley, a preserved steam-powered mill.",
+          "options": {
+            "photo": "weaving-shed",
+            "aspect": 1.5
+          }
         },
         {
           "type": "text",

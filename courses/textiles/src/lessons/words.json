@@ -64,6 +64,15 @@
           "text": "**Damascus** gave its name to **damask**, a figured cloth, usually of silk or linen, whose pattern is made by the contrast between two faces of the same weave: shiny warp floats in one area and weft floats in the next. A damask is reversible, with the pattern showing light on dark on one side and dark on light on the other, and it needs a pattern loom of the kind lesson 8 described."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Italian silk damask of the later 15th century, in which the pattern shows by the way the light falls on satin floats running two ways.",
+          "options": {
+            "photo": "damask-cloth",
+            "aspect": 1.18
+          }
+        },
+        {
           "type": "text",
           "text": "**Mosul** was a trading city on the Tigris. The Venetian Marco Polo wrote in the 1290s that the cloths of gold and silk called *mosulin* were made there, which is where the word muslin came from. By the 17th century English traders used muslin for the very fine cotton cloth of Bengal, which had nothing to do with Mosul, and that is how the word is used today.[^muslin]"
         },

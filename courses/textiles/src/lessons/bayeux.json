@@ -12,6 +12,15 @@
         {
           "type": "text",
           "text": "The Bayeux Tapestry is a strip of linen about 70 metres long and 50 centimetres high that tells the story of the Norman conquest of England, from 1064 to the Battle of Hastings in 1066. It has been kept in the Norman town of Bayeux for most of the last 900 years.[^bayeux-survival] It is also, strictly, not a tapestry."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A scene from the Bayeux Tapestry, wool stitched on plain linen: Harold swears an oath to William on holy relics.",
+          "options": {
+            "photo": "bayeux-scene",
+            "aspect": 2.38
+          }
         }
       ]
     },
@@ -56,6 +65,15 @@
         {
           "type": "text",
           "text": "English embroidery was a luxury export for centuries after the conquest. From the 12th to the 14th century, London workshops produced **opus anglicanum**, English work, in silk and gold thread for church vestments. Popes and kings across Europe bought it, and an inventory of the papal treasure in 1295 lists more pieces of English work than of any other kind. Silver-gilt thread (silver coated with a thin layer of gold) was laid on the surface and couched, tied down with small stitches. As with the Bayeux wool, this kept almost all of the costly metal on the front rather than hidden on the back."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A detail of the Syon Cope, English work of the early 14th century in silk and silver-gilt thread, at the V&A.",
+          "options": {
+            "photo": "syon-cope",
+            "aspect": 0.75
+          }
         }
       ]
     },

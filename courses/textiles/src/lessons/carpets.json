@@ -12,6 +12,15 @@
         {
           "type": "text",
           "text": "The Ardabil carpet in the Victoria and Albert Museum in London is more than 10 metres long and 5 metres wide, and it holds about 30 million knots, each tied by hand. It was finished in Iran under the Safavid dynasty in 1539 or 1540. In this lesson we look at how a knotted carpet is made, why the number of knots decides what a carpet can show, and who did the knotting."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Ardabil carpet in the Victoria and Albert Museum, about 10.4 by 5.3 metres.",
+          "options": {
+            "photo": "ardabil-carpet",
+            "aspect": 1.92
+          }
         }
       ]
     },
@@ -54,6 +63,15 @@
         {
           "type": "text",
           "text": "The oldest surviving knotted carpet was found in 1949 in one of the frozen burial mounds at Pazyryk in the Altai mountains, the same tombs that preserved the felts of branch lesson K1. The **Pazyryk carpet**, about 2 metres square and made in about the 4th century BC, has a border of horsemen and a band of deer around a central field of squares. It is knotted with symmetric knots at about 36 to the square centimetre, already a well-made, even piece of work, so knotting must be older still."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Pazyryk carpet, knotted about 2,400 years ago, in the Hermitage.",
+          "options": {
+            "photo": "pazyryk-carpet",
+            "aspect": 1
+          }
         }
       ]
     },

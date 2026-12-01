@@ -68,6 +68,15 @@
         {
           "type": "text",
           "text": "Within half a century the trade reversed. British machine-spun yarn became cheaper than Indian hand-spun, then British cloth undercut Indian cloth, first in Europe and Africa and then in India itself, where British goods paid low duties under Company rule. Indian cotton exports fell sharply in the early 19th century, and many spinners and weavers lost their livelihood. How far this deindustrialised India is itself a debate, which lesson 21 takes up."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A hand seen through muslin woven in the late 18th century at Sonargaon, near Dhaka.",
+          "options": {
+            "photo": "dhaka-muslin",
+            "aspect": 0.91
+          }
         }
       ]
     },

@@ -24,6 +24,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "An artisan drawing hot wax onto cloth with a canting in Cirebon, Java.",
+          "options": {
+            "photo": "canting",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
           "id": "waxprint",
           "caption": "The steps of a wax print. Out of register means a colour printed slightly off the outline it belongs to. Batik uses hand-drawn wax; the Dutch factories printed resin onto both sides of the cloth with rollers."
         }

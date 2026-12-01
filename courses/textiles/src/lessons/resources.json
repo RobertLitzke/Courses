@@ -13,19 +13,75 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "The same view in August 2014: the eastern half of the southern basin has dried out completely.",
+          "options": {
+            "photo": "aral-2014",
+            "aspect": 1
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Aral Sea from space in 2000, its southern basin still holding water on both sides.",
+          "options": {
+            "photo": "aral-2000",
+            "aspect": 1
+          }
+        },
+        {
+          "type": "diagram",
           "id": "series",
           "caption": "Area of the Aral Sea, 1960 to 2015. Rounded estimates from satellite and survey data.",
           "options": {
             "from": 1960,
             "to": 2015,
-            "ticks": [1960, 1980, 2000, 2015],
+            "ticks": [
+              1960,
+              1980,
+              2000,
+              2015
+            ],
             "panels": [
               {
                 "title": "Area of the Aral Sea",
                 "unit": "thousand square kilometres",
                 "max": 70,
                 "lines": [
-                  {"name": "area", "color": "bysea", "points": [[1960, 68], [1970, 60], [1980, 51], [1990, 36.5], [2000, 24], [2010, 13.5], [2015, 8.3]]}
+                  {
+                    "name": "area",
+                    "color": "bysea",
+                    "points": [
+                      [
+                        1960,
+                        68
+                      ],
+                      [
+                        1970,
+                        60
+                      ],
+                      [
+                        1980,
+                        51
+                      ],
+                      [
+                        1990,
+                        36.5
+                      ],
+                      [
+                        2000,
+                        24
+                      ],
+                      [
+                        2010,
+                        13.5
+                      ],
+                      [
+                        2015,
+                        8.3
+                      ]
+                    ]
+                  }
                 ]
               }
             ]

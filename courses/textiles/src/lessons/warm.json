@@ -47,6 +47,15 @@
           "text": "**Down** is the fluffy undercoat of ducks and geese, which lies beneath their outer feathers. Each down cluster is a small central point with hundreds of fine filaments radiating from it, and the filaments of neighbouring clusters push apart and hold a great deal of air for their weight. Down is graded by its **fill power**: the volume in cubic inches that one ounce of it fills when allowed to expand. Ordinary down measures about 550; the best goose down 800 or more, so a jacket filled with it is lighter for the same warmth. Down also compresses into a small space and springs back many times over."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A single down cluster, with fine filaments radiating from its centre.",
+          "options": {
+            "photo": "down-cluster",
+            "aspect": 1.33
+          }
+        },
+        {
           "type": "text",
           "text": "**Fleece**, in the sense of a fleece jacket, is a knitted polyester cloth whose surface is brushed to raise the fibres into a soft pile that holds air. It was developed in 1979 by Malden Mills, a textile company in Massachusetts, working with the outdoor clothing company Patagonia, and since the 1990s much of it has been made from recycled plastic bottles. Fleece is less warm for its weight than down but cheaper, dries quickly and stays warm when damp."
         }

@@ -60,6 +60,15 @@
           "text": "In the 1950s chemists found a way to make cotton behave more like wool. The cloth is soaked in a resin, usually a compound of formaldehyde and urea, and heated. The resin forms **cross-links**: strong chemical bonds that join neighbouring cellulose chains at intervals along their length. When the fibre is bent and released, these links pull the chains back to the positions they held when the finish was cured, so the chains cannot settle into a new arrangement."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Ruth Benerito, research chemist in the USDA's Agricultural Research Service, in a USDA photograph.",
+          "options": {
+            "photo": "benerito",
+            "aspect": 0.79
+          }
+        },
+        {
           "type": "text",
           "text": "Much of this work was done at the US Department of Agriculture's research laboratory in New Orleans, where the chemist **Ruth Benerito** led research on cross-linking cotton. She was often credited with inventing wash-and-wear cotton, though she said that many people had worked on it. Shirts sold as non-iron, easy-care or durable-press use the same idea today. The finish has costs: the cross-links make the fibres stiffer and weaker, so treated cotton tears more easily, and early finishes released formaldehyde, which irritates skin and is now limited by law in many countries."
         }

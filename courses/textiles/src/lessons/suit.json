@@ -12,6 +12,15 @@
         {
           "type": "text",
           "text": "A gentleman at the court of Versailles in the 1770s wore a coat of silk in pink, pale green or gold, embroidered down the front and around the cuffs with silk and metal thread, over a waistcoat that was embroidered too, with lace at the throat and wrists, silk stockings and a powdered wig. By about 1815 a gentleman in London wore a dark blue or black wool coat, plain trousers and a white linen shirt and neckcloth, a long band of linen tied at the throat. Men's formal dress has stayed close to that sober outfit ever since. In this lesson we look at how and why the change happened."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "An English man's suit of about 1760 to 1770: coat, waistcoat and breeches in ribbed silk with silk embroidery.",
+          "options": {
+            "photo": "court-suit",
+            "aspect": 1
+          }
         }
       ]
     },

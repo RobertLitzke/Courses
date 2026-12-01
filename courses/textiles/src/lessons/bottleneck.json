@@ -25,6 +25,15 @@
           "text": "In 1733 John Kay, from near Bury in Lancashire, patented the **flying shuttle**. On a hand loom the weaver passed the shuttle from one hand to the other through the shed, so a cloth could be no wider than the weaver's reach, and broad cloth needed two weavers. Kay put the shuttle on wheels in a wooden race with a box at each end. The weaver jerked a cord with one hand, a picker in the box knocked the shuttle across, and the other hand stayed on the beater. One weaver could now weave wide cloth, and weave faster."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Flying shuttles at Bradford Industrial Museum, each carrying its own supply of weft.",
+          "options": {
+            "photo": "flying-shuttle",
+            "aspect": 2.22
+          }
+        },
+        {
           "type": "interactive_diagram",
           "id": "workshop",
           "caption": "A cotton district with 140 workers at three stages. The district makes as much cloth as its slowest stage allows. The speed-up for each machine is a rough figure for its early decades.",
@@ -43,6 +52,15 @@
         {
           "type": "text",
           "text": "The obvious fix was a machine that spun many threads at once. In 1761 the Society of Arts in London offered a prize for one that could spin six threads at the same time, worked by one person. The hard part was not the twist, which a spindle supplies easily, but **drafting**, the step lesson 3 described: drawing the fibres out thin and even before the twist locks them. A spinner's fingers did that by feel. Every successful spinning machine was a mechanical way to draft."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A spinning jenny, the hand-driven machine that spun many threads at once.",
+          "options": {
+            "photo": "spinning-jenny",
+            "aspect": 0.99
+          }
         },
         {
           "type": "text",

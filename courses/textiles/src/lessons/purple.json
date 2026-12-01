@@ -25,6 +25,15 @@
           "text": "**Tyrian purple** came from sea snails of the Murex family, collected along the coasts of the eastern Mediterranean. Tyre and Sidon, Phoenician cities in what is now Lebanon, were famous for it, and the word Phoenician may itself come from a Greek word for the colour. Each snail has a small gland that holds a colourless liquid. Exposed to air and light, the liquid turns yellow, then green, then purple. Dyers crushed the snails or cut out the glands, left them to steep for days in salted vats, and heated the mixture slowly. The heaps of broken shells they left behind still survive near ancient dye works, and the vats were notorious for their stench."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A shell of the banded dye-murex, Hexaplex trunculus, seen from five sides. It is one of the sea snails that gave Tyrian purple.",
+          "options": {
+            "photo": "murex-shells",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Chemically the dye is a close relative of indigo, from lesson 5: indigo with two bromine atoms added, which the snails take from seawater. It is applied the same way, in a vat that turns it soluble, and it turns purple on the cloth in the air. Like indigo it is very fast, and unlike most ancient reds and purples it did not fade in sunlight; it was said to grow brighter."
         },
@@ -54,7 +63,11 @@
             "guess": {
               "item": 1,
               "ask": "A bucket holds about 300 snails. How many snails does it take to make one gram of pure purple dye?",
-              "options": [100, 900, 9000]
+              "options": [
+                100,
+                900,
+                9000
+              ]
             }
           }
         },
@@ -70,6 +83,15 @@
         {
           "type": "text",
           "text": "Rome used purple to mark rank by degrees. A senator wore a tunic with a broad purple stripe, a knight (a member of the wealthy class below the senators) a narrow one. Magistrates and freeborn boys wore a toga with a purple border. A general celebrating a triumph, the victory parade the Senate granted after a great win, wore a toga that was purple all over, for that day only. Under the emperors, all-purple robes became an imperial privilege, and several emperors restricted the finest grades of dye to their own household, although writers complained that rich private citizens kept wearing it anyway."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The emperor Justinian in a purple cloak, in the 6th century mosaic at San Vitale, Ravenna.",
+          "options": {
+            "photo": "justinian-mosaic",
+            "aspect": 0.75
+          }
         },
         {
           "type": "text",

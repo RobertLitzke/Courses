@@ -43,6 +43,15 @@
           "text": "Many inventors tried to make a sewing machine. The design that worked was the **lockstitch**: a needle with its eye near the point carries the upper thread through the cloth, and a shuttle or hook below passes a second thread through the loop, locking the two together. Elias Howe, a Boston machinist, patented a lockstitch machine in 1846. In 1851 Isaac Singer patented a machine with a needle that moved straight up and down, a presser foot that held the cloth flat, and a treadle that left both hands free. Howe sued Singer and other makers for infringing his patent, and in 1856 the main makers settled by forming a patent pool: each could use the others' patents, and Howe received a fee, a royalty, on every machine sold."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The patent model of Isaac Singer's sewing machine, from 1851.",
+          "options": {
+            "photo": "singer-machine",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Singer's company sold machines to clothing workshops and also to households, which could rarely afford one outright. From 1856 it offered **hire purchase**, a small payment down and instalments every month, an early example of a consumer product sold that way. By the 1880s Singer was selling machines across the world from factories in the United States and Scotland. The hours bars below compare a shirt sewn by hand with one sewn on a machine."
         },
@@ -67,10 +76,26 @@
           "options": {
             "item": "The same shirt, sewn by machine",
             "stages": [
-              {"stage": "Spinning, by mill", "hours": 0.5, "who": "waged"},
-              {"stage": "Weaving, by mill", "hours": 0.5, "who": "waged"},
-              {"stage": "Cutting out", "hours": 0.75, "who": "household"},
-              {"stage": "Sewing by machine", "hours": 1.25, "who": "household"}
+              {
+                "stage": "Spinning, by mill",
+                "hours": 0.5,
+                "who": "waged"
+              },
+              {
+                "stage": "Weaving, by mill",
+                "hours": 0.5,
+                "who": "waged"
+              },
+              {
+                "stage": "Cutting out",
+                "hours": 0.75,
+                "who": "household"
+              },
+              {
+                "stage": "Sewing by machine",
+                "hours": 1.25,
+                "who": "household"
+              }
             ]
           }
         },
@@ -103,6 +128,15 @@
         {
           "type": "text",
           "text": "Ready-made clothing was made in cities, where it could draw on large numbers of workers paid by the piece. In New York, the largest centre in the United States, much of the work around 1900 was done by Jewish and Italian immigrants in small workshops and crowded tenement rooms on the Lower East Side, run by contractors who took cut pieces from manufacturers and paid workers as little as they could. Reformers called these workshops **sweatshops**. In 1909 thousands of young women who made shirtwaists, the fitted blouses then in fashion, went on strike for higher pay and shorter hours in what became known as the Uprising of the 20,000."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Asch Building after the Triangle fire of 25 March 1911.",
+          "options": {
+            "photo": "triangle-fire",
+            "aspect": 0.78
+          }
         },
         {
           "type": "text",

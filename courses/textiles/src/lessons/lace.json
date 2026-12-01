@@ -12,6 +12,15 @@
         {
           "type": "text",
           "text": "Portraits from the late 16th and 17th centuries show rich men and women in white ruffs and falling collars edged or made entirely of lace. Those collars were among the most expensive things the sitters owned, and in wills and inventories of the time a good lace collar could be valued as highly as jewellery. In this lesson we look at what lace is, the two ways it was made by hand, why it took so long, and how machines made it cheap in the 19th century."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Dutch portrait of 1635, Geertruyt van der Dussen, with a wide collar edged in lace.",
+          "options": {
+            "photo": "lace-portrait",
+            "aspect": 0.77
+          }
         }
       ]
     },
@@ -38,6 +47,15 @@
         {
           "type": "text",
           "text": "However complex a bobbin lace looks, every stitch in it is built by repeating just two kinds of move on four bobbins, numbered one to four from the left. In a **cross**, bobbin two, the left middle one, passes over bobbin three, the right middle one. In a **twist**, the right bobbin of each pair passes over the left."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Bobbin lace in progress on a pillow, with the pins and pairs of bobbins.",
+          "options": {
+            "photo": "bobbin-lace",
+            "aspect": 1.5
+          }
         },
         {
           "type": "interactive_diagram",

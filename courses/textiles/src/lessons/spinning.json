@@ -12,6 +12,15 @@
           "text": "The Viking Ship Museum in Roskilde, Denmark, builds full-size copies of the ships found sunk in the fjord nearby, and sails them. Its reconstructions raised a question nobody had needed to ask: how much work went into a sail. A large Viking ship carried a square sail of woven wool of around 100 square metres or more. The textile archaeologist Eva Andersson Strand worked it out from timed experiments in which spinners and weavers used copies of Viking Age tools. Her estimate was that spinning and weaving the cloth for a sail of about 120 square metres would take four women working ten-hour days a full year."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Sea Stallion from Glendalough, the Viking Ship Museum's full-size copy of a warship from about 1042, lowering its square sail off Ramsgate in 2008.",
+          "options": {
+            "photo": "sea-stallion",
+            "aspect": 0.99
+          }
+        },
+        {
           "type": "text",
           "text": "Most of those hours went into spinning. In this lesson we look at how hand spinning works, do the arithmetic that explains why it took so long, and see who did it. The numbers matter for the rest of the course. Until the 18th century, cloth was the most labour-intensive thing most households made, and the slowest step in making it was turning fibre into yarn."
         }

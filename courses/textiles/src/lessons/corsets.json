@@ -24,6 +24,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "A corset of the 1880s, showing the boning channels and the front busk.",
+          "options": {
+            "photo": "corset-1880s",
+            "aspect": 1
+          }
+        },
+        {
+          "type": "diagram",
           "id": "corset",
           "caption": "The parts of a 19th century corset, front and back."
         },
@@ -69,6 +78,15 @@
         {
           "type": "text",
           "text": "From the 1850s dress reformers in Britain and the United States campaigned for looser clothing. Amelia Bloomer promoted loose trousers under a short skirt, mocked as \"bloomers\", and later the Rational Dress Society argued that clothes should not deform the body or weigh more than needed. Women who took up cycling in the 1890s adopted shorter skirts and looser underwear. In the 1910s fashion turned to straighter, looser dresses, and the shortages of the First World War, when steel was needed for armaments, helped the soft brassiere, a light bra without bones, replace the corset for most women."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "An American cage crinoline of the 1860s: hoops linked by tapes.",
+          "options": {
+            "photo": "cage-crinoline",
+            "aspect": 1
+          }
         }
       ]
     },

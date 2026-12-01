@@ -25,6 +25,15 @@
           "text": "Inca subjects did not pay taxes in goods or coin. They paid in labour, called *mit'a*: each household owed the state a share of its time, working the state's fields, building roads and terraces, serving in the army, or making things. Cloth was one of the main things made. The state handed out raw fibre, cotton from the warm coastal valleys and the wool of llamas and alpacas from the highland herds, and each household spun and wove a fixed amount of plain cloth from it and handed the cloth back. This everyday cloth was called *awasqa*."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "An Inca tunic of the 16th century, woven in tapestry, with a black and white checkerboard below a red yoke.",
+          "options": {
+            "photo": "inca-tunic",
+            "aspect": 1
+          }
+        },
+        {
           "type": "text",
           "text": "The finest cloth, *cumbi* (also written *qompi*), was made by specialists. Some were men, the *cumbicamayoc*, who worked full time for the state. Others were women chosen as girls to live in enclosed houses, the *acllawasi*, where they wove and brewed maize beer for the state and the temples; the building at Caxas was probably one of these. Cumbi was a tapestry weave, with the weft packed so tightly that it hid the warp completely, in bright patterns of dyed alpaca and sometimes vicuña wool. Some surviving cumbi tunics have more weft threads per centimetre than most European tapestry of the same period."
         },
@@ -58,6 +67,15 @@
         {
           "type": "text",
           "text": "Running a system like this needs records: how many households in each district, how much each owed, what was in each storehouse. The Inca had no writing, but they kept accounts on the **khipu**, a set of cotton or wool cords hanging from a main cord, with knots tied along them. Specialists called *khipukamayuq* made and read them."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Inca khipus, records of cords and knots, at the Larco Museum in Lima.",
+          "options": {
+            "photo": "khipu",
+            "aspect": 0.99
+          }
         },
         {
           "type": "diagram",

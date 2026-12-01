@@ -67,6 +67,15 @@
         {
           "type": "text",
           "text": "Clothes rationing in Britain ended in March 1949, and the Utility scheme in 1952. In 1947 Christian Dior's \"New Look\" in Paris, with long, full skirts using many metres of cloth, was greeted in Britain as a deliberate rejection of austerity, and some politicians criticised it as wasteful while cloth was still rationed. The war had shown that a government could control the cloth supply in detail when it judged cloth a strategic resource, as other states had done before with wool exports, Indian calico and Gandhi's khadi, the subjects of lessons 10, 12 and 21."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Dior's New Look of 1947: a fitted jacket over a long, full skirt.",
+          "options": {
+            "photo": "new-look",
+            "aspect": 0.75
+          }
         }
       ]
     },

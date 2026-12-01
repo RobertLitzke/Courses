@@ -12,6 +12,15 @@
         {
           "type": "text",
           "text": "The pattern of curved teardrops called paisley appears on ties, bandanas and wallpaper around the world, and it is named after a town near Glasgow. The design did not come from Scotland. It came from shawls woven in Kashmir, in the north-west of the Indian subcontinent, which became the most coveted fashion accessory in Europe around 1800. In this lesson we look at what made a Kashmir shawl so valuable, how European weavers copied it, and what the copies did to Kashmir."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Paisley shawl woven in Scotland between about 1850 and 1875.",
+          "options": {
+            "photo": "paisley-shawl",
+            "aspect": 1
+          }
         }
       ]
     },
@@ -59,6 +68,15 @@
           "text": "Officers of the East India Company brought Kashmir shawls home as gifts in the later 18th century. They arrived just as fashionable women in Britain and France began wearing light, high-waisted dresses of white muslin, the Indian cotton of lesson 12, which left the shoulders cold. A large warm shawl was the obvious answer, and a Kashmir one was the most prestigious. The Empress Joséphine of France owned hundreds. The finest Kashmir shawls sold in Paris and London for a hundred pounds or more, more than a skilled worker earned in a year."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Kashmir shawl of the early 19th century, pashmina woven in twill tapestry.",
+          "options": {
+            "photo": "kashmir-shawl",
+            "aspect": 0.75
+          }
+        },
+        {
           "type": "text",
           "text": "European weavers set out to copy them. Weavers in **Norwich** made shawls from the 1780s, using silk and wool. **Edinburgh** followed, and then **Paisley**, a weaving town near Glasgow, which from the early 19th century made shawls on drawlooms, the pattern looms of lesson 8, and, from the 1840s, on the Jacquard looms of lesson 18. European goat hair was not available in quantity, so they used fine wool, silk and cotton. Each patterned weft ran the full width of the cloth. Where its colour was needed it came to the front; elsewhere it lay loose along the back, in long floats. A loom could therefore weave a whole row with a few shuttles instead of hundreds of spools, and the loose floats on the back were cut away afterwards. A Paisley shawl could be woven in a few weeks and sold for a small fraction of the price of a Kashmir one. Paisley made so many that the motif itself came to be called paisley in English."
         },
@@ -69,10 +87,26 @@
           "options": {
             "item": "A Paisley Jacquard shawl, about 1850",
             "stages": [
-              {"stage": "Spinning, by mill", "hours": 5, "who": "waged"},
-              {"stage": "Punching cards and setting up", "hours": 40, "who": "waged"},
-              {"stage": "Weaving on a Jacquard loom", "hours": 80, "who": "waged"},
-              {"stage": "Cutting floats and finishing", "hours": 15, "who": "waged"}
+              {
+                "stage": "Spinning, by mill",
+                "hours": 5,
+                "who": "waged"
+              },
+              {
+                "stage": "Punching cards and setting up",
+                "hours": 40,
+                "who": "waged"
+              },
+              {
+                "stage": "Weaving on a Jacquard loom",
+                "hours": 80,
+                "who": "waged"
+              },
+              {
+                "stage": "Cutting floats and finishing",
+                "hours": 15,
+                "who": "waged"
+              }
             ]
           }
         }

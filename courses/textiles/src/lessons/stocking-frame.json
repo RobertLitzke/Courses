@@ -12,6 +12,15 @@
         {
           "type": "text",
           "text": "In the 1580s, stockings in England were knitted by hand, one loop at a time on a set of needles, often by poor families in their spare hours. A good pair of worsted stockings for a gentleman took days of work. According to a story told in the 17th century, a clergyman named **William Lee** of Calverton, near Nottingham, watched a woman knitting and set out to build a machine that would make a whole row of loops at once."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A stocking frame at Godalming Museum, Surrey, a later descendant of William Lee's machine. This one makes four stockings at a time.",
+          "options": {
+            "photo": "stocking-frame",
+            "aspect": 0.75
+          }
         }
       ]
     },
@@ -67,6 +76,15 @@
         {
           "type": "text",
           "text": "In March 1811, framework knitters in villages around Nottingham began breaking into workshops at night and smashing frames. They sent letters signed by \"General Ned Ludd\"[^ned-ludd], an imaginary leader, and they became known as **Luddites**. They did not attack every frame. They chose the frames of hosiers who paid below the agreed rates or made cut-ups, and left others alone. In 1812 the frame breaking spread to the wool districts of Yorkshire and the cotton districts of Lancashire, where croppers, the skilled men who sheared the nap of woollen cloth, attacked shearing frames, and weavers attacked power looms."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "\"The Leader of the Luddites\", a print of 1812.",
+          "options": {
+            "photo": "luddite-print",
+            "aspect": 0.76
+          }
         },
         {
           "type": "text",

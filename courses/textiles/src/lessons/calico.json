@@ -25,6 +25,15 @@
           "text": "For about two thousand years before 1800, the Indian subcontinent made more cotton cloth, and finer cotton cloth, than anywhere else. Lesson 3 described Bengal's hand spinners, who spun yarn fine enough for muslins that Europe could not match. Lesson 5 described how Indian dyers used mordants and resists to put several fast colours on cotton. Gujarat, the Coromandel coast in the southeast and Bengal in the east each had their own kinds of cloth, made by millions of spinners, weavers, bleachers, printers and dyers, most working in villages and paid for each piece."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A painted and dyed cotton palampore, a large hanging, made on the Coromandel Coast for export in the 18th century.",
+          "options": {
+            "photo": "palampore",
+            "aspect": 0.75
+          }
+        },
+        {
           "type": "text",
           "text": "Indian cloth was sold all round the Indian Ocean: in East Africa, Arabia, Persia and Southeast Asia. In the spice islands of what is now Indonesia, it was the main thing traders could buy spices with. When Dutch and English merchants arrived there around 1600 with silver, they found that the people who grew pepper, cloves and nutmeg wanted Indian cottons more than silver. The Dutch and English companies therefore set up trading posts on the Indian coast to buy cloth, and used it to pay for spices. One estimate, by the economic historian Paul Bairoch, puts India's share of the world's manufacturing output in 1750 at about a quarter; the figure is rough, and some historians think it too high, but no one disputes that India was then one of the world's great industrial regions."
         },
@@ -39,11 +48,31 @@
           "options": {
             "item": "10 m of fine chintz, India, about 1680",
             "stages": [
-              {"stage": "Cleaning fibre", "hours": 150, "who": "household"},
-              {"stage": "Spinning", "hours": 1350, "who": "household"},
-              {"stage": "Weaving", "hours": 250, "who": "waged"},
-              {"stage": "Bleaching", "hours": 60, "who": "waged"},
-              {"stage": "Printing, dyeing", "hours": 300, "who": "waged"}
+              {
+                "stage": "Cleaning fibre",
+                "hours": 150,
+                "who": "household"
+              },
+              {
+                "stage": "Spinning",
+                "hours": 1350,
+                "who": "household"
+              },
+              {
+                "stage": "Weaving",
+                "hours": 250,
+                "who": "waged"
+              },
+              {
+                "stage": "Bleaching",
+                "hours": 60,
+                "who": "waged"
+              },
+              {
+                "stage": "Printing, dyeing",
+                "hours": 300,
+                "who": "waged"
+              }
             ]
           }
         },

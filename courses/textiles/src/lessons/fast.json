@@ -104,6 +104,15 @@
           "text": "On 23 April 2013, large cracks appeared in the walls of Rana Plaza, an eight-storey building in Savar, on the edge of Dhaka. It held shops and a bank on its lower floors and five garment factories above. The shops and the bank closed. The next morning, factory managers ordered their workers back inside, and some were told they would lose their pay if they refused. Shortly before 9 am on **24 April**, when the power failed and the factories' generators started, the building collapsed. In all, 1,134 people were killed and about 2,500 were injured, most of them garment workers. The upper floors had been added without permission, and the building had not been designed for heavy machinery."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The scene at Savar on 30 April 2013, six days after Rana Plaza collapsed, as heavy machinery worked on the site.",
+          "options": {
+            "photo": "rana-plaza",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Labels from many European and American brands were found in the rubble. Within weeks, more than 200 brands and retailers, most of them European, signed the **Accord on Fire and Building Safety in Bangladesh** with global unions, a legally binding agreement to pay for independent inspections and repairs in the factories that supplied them. A group of North American firms set up a separate, non-binding Alliance. Inspectors found safety hazards in almost every factory they visited, and thousands of repairs were made. Bangladesh's government also raised the minimum wage for garment workers, though it remains among the lowest in the world."
         }

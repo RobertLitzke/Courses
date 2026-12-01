@@ -12,6 +12,15 @@
           "text": "In 1872 the Japanese government opened a large silk-reeling mill at Tomioka, a town in the hills northwest of Tokyo. It was built of brick, with French machinery and a French manager, Paul Brunat, and it was meant to teach Japanese workers how to reel silk by machine to the standard that buyers in Lyon and London wanted. The government planned to train several hundred young women, who would then take the methods back to mills in their home districts."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Tomioka silk mill, opened in 1872 and now a World Heritage Site.",
+          "options": {
+            "photo": "tomioka-mill",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Recruiting them was hard. Few families wanted to send their daughters to work for foreigners, and rumours spread that the French drank blood, perhaps from seeing them drink red wine. Officials responded by asking families of former samurai, the old warrior class, to send their daughters first, beginning with the daughter of the mill's own Japanese director, so that mill work would look respectable.[^tomioka] One of the early recruits, Wada Ei, later wrote a memoir of her time there. In this lesson we follow how Japan used textiles to pay for industrialisation, and how a family that made looms came to make cars."
         }
@@ -74,6 +83,15 @@
         {
           "type": "text",
           "text": "Sakichi Toyoda was born in 1867 in a farming village near Nagoya, the son of a carpenter, and his mother wove cloth at home on a hand loom. He spent most of his life improving looms. He patented a faster wooden hand loom in 1891 and built a wooden power loom in 1896, cheap enough for small Japanese weaving sheds that could not afford imported iron looms. Its most useful feature was a device that stopped the loom when a weft thread broke, so that a broken thread did not spoil a long length of cloth and the weaver did not have to watch each loom constantly."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Toyoda Type G automatic loom of 1924.",
+          "options": {
+            "photo": "type-g-loom",
+            "aspect": 1.5
+          }
         },
         {
           "type": "text",

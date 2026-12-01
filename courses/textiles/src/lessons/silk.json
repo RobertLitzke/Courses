@@ -30,6 +30,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Silkworm cocoons at a silk mill in Suzhou, China. Each was spun from a single continuous filament several hundred metres long. These ones are empty.",
+          "options": {
+            "photo": "silk-cocoons",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
           "id": "sericulture",
           "caption": "The silk farmer's year. The worms eat mulberry leaves for about four weeks before they spin."
         },

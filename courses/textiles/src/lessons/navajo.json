@@ -12,6 +12,15 @@
         {
           "type": "text",
           "text": "In the first half of the 19th century, a fine striped blanket woven by a Navajo woman could be traded on the Great Plains for several horses. The **Diné**, as the Navajo call themselves, lived in the high desert of what is now Arizona and New Mexico, and their blankets were prized by Ute, Cheyenne and Lakota chiefs as well as by Spanish and Mexican settlers. In this lesson we look at the sheep and the loom behind those blankets, and at how war, the railroad and the United States government changed what Navajo weavers made."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Navajo chief's blanket of the first phase, in stripes of white, brown-black and indigo blue.",
+          "options": {
+            "photo": "chiefs-blanket",
+            "aspect": 1.5
+          }
         }
       ]
     },
@@ -21,6 +30,15 @@
         {
           "type": "text",
           "text": "Sheep came to stay in the American Southwest with Spanish colonists at the end of the 16th century. Their breed was the **churro**, a hardy Iberian sheep. By the 18th century the Navajo had built up large flocks by trade and by raiding, and sheep became the centre of their economy, owned and managed largely by women."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Navajo-Churro ram.",
+          "options": {
+            "photo": "churro-sheep",
+            "aspect": 0.97
+          }
         },
         {
           "type": "text",
@@ -34,6 +52,15 @@
         {
           "type": "text",
           "text": "Navajo weavers use an **upright loom**: two posts with crossbars, the warp stretched vertically between them, and the weaver sitting in front on the ground. The Navajo probably learned weaving from their Pueblo neighbours, the farming peoples of the Rio Grande and Hopi villages, in the 17th and early 18th centuries, but developed their own style. Navajo weaving is a **tapestry weave**, as described in branch lesson K3: the weft is packed down with a wooden comb so that it covers the warp entirely, and each colour is woven back and forth only within its own area of the design. The result is thick and dense, and sheds light rain."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Navajo weaver at an upright loom.",
+          "options": {
+            "photo": "navajo-loom",
+            "aspect": 0.75
+          }
         },
         {
           "type": "text",
@@ -50,11 +77,31 @@
           "options": {
             "item": "A rug from the weaver's own wool, about 1880",
             "stages": [
-              {"stage": "Shearing and cleaning", "hours": 15, "who": "household"},
-              {"stage": "Combing and spinning", "hours": 150, "who": "household"},
-              {"stage": "Dyeing", "hours": 20, "who": "household"},
-              {"stage": "Setting up the warp", "hours": 20, "who": "household"},
-              {"stage": "Weaving", "hours": 200, "who": "household"}
+              {
+                "stage": "Shearing and cleaning",
+                "hours": 15,
+                "who": "household"
+              },
+              {
+                "stage": "Combing and spinning",
+                "hours": 150,
+                "who": "household"
+              },
+              {
+                "stage": "Dyeing",
+                "hours": 20,
+                "who": "household"
+              },
+              {
+                "stage": "Setting up the warp",
+                "hours": 20,
+                "who": "household"
+              },
+              {
+                "stage": "Weaving",
+                "hours": 200,
+                "who": "household"
+              }
             ]
           }
         }

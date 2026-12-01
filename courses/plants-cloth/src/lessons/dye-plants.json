@@ -29,6 +29,15 @@
           "text": "Madder, *Rubia tinctorum*, is a scrambling plant related to coffee and to the goosegrass of hedgerows, with small yellow flowers and long, fleshy roots that are red inside. The red comes from a family of compounds called **anthraquinones**, alizarin and several relatives, which the plant makes in its roots and keeps in the vacuoles of the root's cells, the big sap-filled sacs of Botany's *Boxes full of water*."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Dried madder roots, chopped for dyeing.",
+          "options": {
+            "photo": "madder-root",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Most of it is not stored as alizarin. It is stored as **ruberythric acid**: alizarin with a two-sugar unit attached. A molecule like this, a compound with a sugar joined on, is called a **glycoside**, and plants store a great many of their strongest chemicals this way. The sugar makes the molecule dissolve easily in the watery sap of the vacuole, and it blocks the part of the molecule that reacts, so it does little harm to the plant's own cells while it is stored. The plant also makes enzymes, **glycosidases**, that cut the sugar off again. While the root is whole, they are kept apart from the glycoside in other compartments of the same cells. When cells are crushed, chewed or rot, they meet, and the active compound is released."
         },

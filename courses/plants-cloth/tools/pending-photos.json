@@ -1,21 +1,6 @@
 [
  {
   "lesson": "dye-plants",
-  "part": "A colour stored with a sugar",
-  "after": "Madder, *Rubia tinctorum*",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Madder roots, red inside, as dug.",
-   "options": {
-    "photo": "madder-root",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:Rubia tinctorum (roots, dried or fresh)"
- },
- {
-  "lesson": "dye-plants",
   "part": "From leaf to cake",
   "after": "Indigo makers in Bengal",
   "block": {

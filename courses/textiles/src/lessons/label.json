@@ -12,6 +12,15 @@
           "text": "Turn an ordinary shirt inside out and look at the small label sewn into a side seam. It might say *60% cotton, 40% polyester*, *Made in Bangladesh*, and show a few symbols: a tub with 40 in it (wash at up to 40 °C), a crossed-out triangle (no bleach), an iron with one dot (a cool iron). Most countries require a label like this, listing the fibres by weight, the country where the garment was made, and how to wash it."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A label in a wool sweater, giving the fibre and the care symbols.",
+          "options": {
+            "photo": "care-label",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The label leaves out almost everything this course has been about. It does not say how the yarn was spun or the cloth made, how it was dyed, where the cotton was grown, who picked it, or how many countries the garment crossed before it reached the shop. *Made in Bangladesh* usually means only that it was sewn there. In this lesson we read three garments with what the earlier lessons taught: first a shirt of your own, then two pieces from other times and places."
         }

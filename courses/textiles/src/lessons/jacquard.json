@@ -12,6 +12,15 @@
           "text": "In 1839 a Lyon silk firm, Didier, Petit et Cie, wove a portrait of Joseph-Marie Jacquard, who had died five years earlier. It shows him at his workbench with a pair of compasses, a model of his loom and a stack of punched cards, in shades of grey so fine that the picture looks like an engraving. It was woven in black and white silk on one of Jacquard's own looms, and the pattern was held on about 24,000 punched cards, one for each pick of weft.[^portrait]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The portrait of Joseph-Marie Jacquard, woven in silk in 1839 from about 24,000 punched cards.",
+          "options": {
+            "photo": "jacquard-portrait",
+            "aspect": 1
+          }
+        },
+        {
           "type": "text",
           "text": "The English mathematician Charles Babbage owned a copy and hung it in his house in London. According to a story told about it, he liked to ask his guests how they thought it had been made, and several took it for an engraving. Babbage had good reason to value it. He was designing a calculating machine that would take its instructions from punched cards, and he had taken the idea from Jacquard's loom. In this lesson we look at how the loom read its cards, what it did to the people who wove on it, and what the cards did and did not have in common with a computer."
         }
@@ -36,6 +45,15 @@
         {
           "type": "text",
           "text": "Jacquard, the son of a Lyon master weaver, combined these earlier ideas into a device that worked. He showed a first version at the industrial exhibition in Paris in 1801 and completed the improved attachment in 1804 and 1805. It sat on top of an ordinary loom, and it is known as a Jacquard **head** or attachment, not a separate kind of loom. It replaced both the extra shafts of the pattern shaft loom and the drawboy of the drawloom."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Jacquard loom in the National Museum of Scotland, with its chain of punched cards.",
+          "options": {
+            "photo": "jacquard-loom",
+            "aspect": 0.75
+          }
         },
         {
           "type": "text",
