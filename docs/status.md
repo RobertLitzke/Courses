@@ -22,6 +22,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 35 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
+| [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 5 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
@@ -44,6 +45,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit, 35 to fact-check |
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
+| Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 5 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 
 ## Clouds <a id="clouds"></a>
@@ -653,6 +655,18 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | F6 | Why did the state set the length of a hem? (`utility`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (2 photos parked in pending-photos.json) | British clothes rationing from June 1941 and the coupon system; the Utility scheme and the CC41 mark; the austerity orders that limited pleats, pockets, buttons and trouser turn-ups; London designers' utility collections; Make Do and Mend; what rationing showed about cloth as a strategic resource. |
 | F7 | Why do styles change at all? (`styles`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Sumptuary laws; Veblen's conspicuous consumption, leisure and waste; Simmel's trickle-down theory of imitation and distinction; trickle-across and trickle-up (bubble-up) from youth and street styles; Laver's timeline; why fast turnover depends on cheap cloth. |
 
+## Light in the sky <a id="sky-light"></a>
+
+`courses/sky-light`, version 0.1 (beta, 2026-12-01). Bridge between Clouds and Astronomy (catalog/map.json). Outline, reviews and read-throughs in project files bridges/sky-light/. Seven photos parked for Rob's PC; the course icon is a split of the Clouds and Astronomy icons, a stand-in.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Why is the sky blue? (`blue`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Scattering by air molecules, why blue scatters most, why the sky is not violet, and why clouds and haze are white. |
+| 2 | Red sunsets and the green flash (`sunset`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | The long path through the air at sunset, clouds lit after the Sun has gone, refraction near the horizon and mirages, the green flash, and why an eclipsed Moon turns red. |
+| 3 | Why is a rainbow always opposite the Sun? (`rainbow`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Light turned back inside raindrops, why the bow is a 42° circle round the point opposite the Sun, the second bow and the dark band between, and why there are no rainbows at noon in summer. |
+| 4 | Halos, sundogs and arcs (`halos`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (3 photos parked in pending-photos.json) | How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon. |
+| 5 | Why stars twinkle and planets don’t (`twinkle`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (no photos chosen yet) | How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground. |
+
 ## Building an oscillator <a id="oscillator"></a>
 
 `courses/oscillator`, version 0.1 (beta, 2026-12-01). Bridge between Circuitry and Synthesizers (catalog/map.json). Outline, reviews and read-throughs in project files bridges/oscillator/. Three photos parked for Rob's PC (a 555, a Stylophone, a Moog modular).
@@ -664,11 +678,16 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-01) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
 | 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
+## Encyclopedia
+
+Waiting for the Gemini copy edit (`tools/encyclopedia-review-queue.json`):
+
+- `encyclopedia/sky-light.json`: New encyclopedia for the Light in the sky bridge: five entries and the course page (queued 2026-12-01)
+
 ## Not started
 
 | Course | What | Promise |
 | --- | --- | --- |
-| Light in the sky | bridge: Clouds + Astronomy | Blue sky, red sunsets, twinkling stars, halos and the green flash. |
 | From rock to soil | bridge: Geology + Dirt | Weathering, wind-blown loess and the till the glaciers left. |
 | Plants into cloth | bridge: Botany + Fabric & Form | Flax, cotton and the dye plants: what in a plant becomes a thread or a colour. |
 | Testing a theory | bridge: Philosophy + Astronomy | Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific. |

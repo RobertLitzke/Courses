@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "In Astronomy's *Why are there no green stars?* we saw that the Sun is white: its glow spreads across every colour of the [[spectrum]], and the eye adds them up to white. Yet the light that comes to us from every part of the sky where the Sun is not is blue. Something in the air takes white sunlight and sends a blue share of it sideways, toward us. In this lesson we find out what does it, why it favours blue, and why, if it favours short waves, the sky is blue rather than violet."
+          "text": "In Astronomy's *Why are there no green stars?* we saw that the Sun is white: its glow spreads across every colour of the [[spectrum]], and the eye adds them up to white. Yet the light that comes to us from every part of the sky where the Sun is not is blue. Something in the air takes white sunlight and sends a blue share of it off in all directions, some of it toward us. In this lesson we find out what does it, why it favours blue, and why, if it favours short waves, the sky is blue rather than violet."
         },
         {
           "type": "text",
@@ -55,11 +55,11 @@
         },
         {
           "type": "text",
-          "text": "Rayleigh's rule needs only particles much smaller than the wavelength, and in 1899 he showed that the molecules of the air itself are enough: nitrogen and oxygen molecules, each about a third of a nanometre across, scatter just the amount of light the sky shows. No dust is needed. A perfectly clean atmosphere would be blue, and slightly bluer than ours.[^einstein]"
+          "text": "Rayleigh's rule needs only particles much smaller than the wavelength, and in 1899 he showed that the molecules of the air itself are enough: nitrogen and oxygen molecules, each about a third of a nanometre across, scatter just the amount of light the sky shows. No dust is needed: Tyndall's particles were one way to make a blue sky, but not the way the real sky does it. A perfectly clean atmosphere would be blue, and slightly bluer than ours.[^einstein]"
         },
         {
           "type": "text",
-          "text": "The far end of the path matters too. Look at a range of hills 50 kilometres away and there are 50 kilometres of air between you and them, each kilometre adding a little scattered blue to the light reaching your eye. That is why distant ridges turn blue-grey, and why painters make far hills paler and bluer to push them back."
+          "text": "The far end of the path matters too. Look at a range of hills 10 or 20 kilometres away and there are that many kilometres of air between you and them, each one adding a little scattered blue to the light reaching your eye. That is why the nearer ridges of a range look blue, and why painters make far hills bluer to push them back. Ridges much further off, at 50 or 100 kilometres, go on to pale grey, for a reason that comes at the end of the lesson."
         }
       ]
     },
@@ -68,7 +68,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Rayleigh's rule raises a puzzle at once. If shorter waves scatter more, violet should scatter more than blue: at 400 nm it is about 1.6 times as strong as at 450 nm. A prism held up to the sky shows that the scattered light really does run on into the violet. So the sky's light is richest in the shortest waves we can see, and still it looks blue."
+          "text": "Rayleigh's rule raises a puzzle at once. If shorter waves scatter more, violet should scatter more than blue: at 400 nm it is about 1.6 times as strong as at 450 nm. Measured with a spectrometer, the sky's light really does run on into the violet. So the sky's light is richest in the shortest waves we can see, and still it looks blue."
         },
         {
           "type": "text",
@@ -89,19 +89,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Tyndall's fog turned white as its particles grew, and every cloud in the sky does the same thing on a larger scale. A cloud droplet ten micrometres across is about twenty wavelengths of light wide. Particles that big no longer follow Rayleigh's rule. Light reflects and bends through them, and they scatter every colour about equally, so a sunlit cloud is white, and a thick one is grey underneath for the reason Clouds gave: little light gets through to its base."
+          "text": "Tyndall's fog turned white as its particles grew, and every cloud in the sky does the same thing on a larger scale. A cloud droplet ten micrometres across (a micrometre is a thousandth of a millimetre) is about twenty wavelengths of light wide. Particles that big no longer follow Rayleigh's rule. Light reflects and bends through them, and they scatter every colour about equally, so a sunlit cloud is white, and a thick one is grey underneath for the reason Clouds gave: little light gets through to its base."
         },
         {
           "type": "text",
-          "text": "Between molecules and droplets lie the particles of haze, smoke and volcanic sulphate, from about a tenth of a micrometre to a micrometre across, close to the wavelength of light itself. For these the scattering still favours blue, but much more weakly than Rayleigh's rule, so hazy air is whitish blue and makes the Sun yellow or red. For a narrow band of sizes near a micrometre the rule can even turn round, and the light that gets through is bluish: after the Krakatoa eruption of 1883 and the Alberta forest fires of 1950, people saw a blue Sun and a blue Moon. That case comes from a calculation by Gustav Mie in 1908, which covers particles of any size; Rayleigh's rule is its limit for the smallest."
+          "text": "Between molecules and droplets lie the particles of haze, smoke and volcanic sulphate, from about a tenth of a micrometre to a micrometre across, close to the wavelength of light itself. For these the scattering still favours blue, but much more weakly than Rayleigh's rule, so hazy air is whitish blue and makes the Sun yellow or red. For a narrow band of sizes near a micrometre the rule can even turn round: those particles scatter red a little more than blue, so the light that gets through them is bluish. In the first weeks after the Krakatoa eruption of 1883, before its haze had spread and mixed, people in the tropics saw a blue and green Sun, and after the Alberta forest fires of 1950, people in Scotland saw a blue Moon. That case comes from a calculation by Gustav Mie in 1908, which covers particles of any size; Rayleigh's rule is its limit for the smallest."
         },
         {
           "type": "text",
-          "text": "The pale horizon is a matter of distance. Looking near the horizon you see through tens of kilometres of air instead of a few. Along that long path, so much light has been scattered toward you that more scattering adds little; the blue share stops growing, the other colours catch up, and the mixture heads back toward the Sun's own white. Haze near the ground whitens it further."
+          "text": "The pale horizon is a matter of distance. Looking near the horizon you see through tens of kilometres of air instead of a few. Along that long path, so much light has been scattered toward you that more scattering adds little; the blue share stops growing, the other colours catch up, and the mixture heads back toward the Sun's own white. Haze near the ground whitens it further, and the same saturation turns the most distant ridges from blue to pale grey."
         },
         {
           "type": "text",
-          "text": "Where there is no air, there is no scattered light at all. Photographs from the Moon's surface show a black sky over a brightly lit landscape, with the Sun a white disc and no blue anywhere.[^mars]"
+          "text": "Where there is no air, there is no scattered light at all. Photographs from the Moon's surface show a black sky over a brightly lit landscape, with the Sun a white disc and no blue anywhere. On Mars, whose air is thin and full of fine dust, the sky is different again.[^mars]"
         }
       ]
     },
@@ -183,9 +183,9 @@
   ],
   "summary": [
     "**Air molecules scatter blue light most.** Particles much smaller than a wavelength scatter as one over the wavelength to the fourth power, so blue is scattered about six times as strongly as red.",
-    "**The sky is blue because of our eyes.** Violet is scattered even more than blue, but the eye sees it about a hundred times more dimly, and adds the sky's mixture up to blue.",
+    "**The eye sees the sky's violet-rich light as blue.** Violet is scattered even more than blue, but the eye sees it about a hundred times more dimly, and adds the sky's mixture up to blue.",
     "**Particles near a wavelength in size scatter more evenly.** Haze and smoke still favour blue only weakly, and cloud droplets scatter every colour alike, so clouds are white.",
-    "**A long path through air turns the sky white.** Near the horizon scattering saturates and the other colours catch up, which is also why distant hills look pale blue-grey."
+    "**A very long path through air turns the sky white.** Near the horizon scattering saturates and the other colours catch up, so the horizon sky and the most distant hills look pale."
   ],
   "footnotes": {
     "fourth": {

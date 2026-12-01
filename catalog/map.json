@@ -38,13 +38,15 @@
       ]
     },
     {
-      "id": "sky-light", "title": "Light in the sky", "between": ["clouds", "astronomy"], "promise": "Blue sky, red sunsets, twinkling stars, halos and the green flash.", "at": 0.27,
+      "id": "sky-light", "title": "Light in the sky", "between": ["clouds", "astronomy"], "promise": "Blue sky, red sunsets and the green flash, rainbows, halos and twinkling stars.", "at": 0.27,
       "in": {"clouds": {"after": "ice-realm", "needs": ["middle-sky", "ice-realm"]}, "astronomy": {"after": "colour", "needs": ["spectra", "colour"]}},
+      "folder": "sky-light",
       "lessons": [
-        {"id": "blue", "title": "Why is the sky blue?", "teaches": "Scattering by air molecules, why blue scatters most, and why the sky is not violet"},
-        {"id": "sunset", "title": "Red sunsets and the green flash", "teaches": "The long path through the air at sunset, refraction near the horizon, and the green flash"},
-        {"id": "halos", "title": "Halos, sundogs and arcs", "teaches": "Light bent through six-sided ice crystals at 22°, and what each shape says about the crystals"},
-        {"id": "twinkle", "title": "Why stars twinkle and planets don't", "teaches": "Turbulent air bending starlight, why a planet's disc steadies it, and what that costs telescopes"}
+        {"id": "blue", "title": "Why is the sky blue?", "teaches": "Scattering by air molecules, why blue scatters most, why the sky is not violet, and why clouds and haze are white"},
+        {"id": "sunset", "title": "Red sunsets and the green flash", "teaches": "The long path through the air at sunset, clouds lit after the Sun has gone, refraction near the horizon and mirages, the green flash, and why an eclipsed Moon turns red"},
+        {"id": "rainbow", "title": "Why is a rainbow always opposite the Sun?", "teaches": "Light turned back inside raindrops, why the bow is a 42° circle round the point opposite the Sun, the second bow and the dark band between, and why there are no rainbows at noon in summer"},
+        {"id": "halos", "title": "Halos, sundogs and arcs", "teaches": "How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon"},
+        {"id": "twinkle", "title": "Why stars twinkle and planets don’t", "teaches": "How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground"}
       ]
     },
     {

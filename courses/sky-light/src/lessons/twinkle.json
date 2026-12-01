@@ -49,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "The bending also shifts the star's apparent position by a fraction of an arcsecond, back and forth. The eye cannot see that, but a telescope can, and we come to it at the end of the lesson."
+          "text": "The bending also shifts the star's apparent position by a fraction of an arcsecond, back and forth. The eye cannot see that, but a telescope can, and it is part of what blurs a telescope's image, at the end of the lesson."
         },
         {
           "type": "interactive_diagram",
@@ -66,7 +66,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Every star except the Sun is so far away that it looks like a point. Even Betelgeuse, one of the largest stars in the sky, is about a twentieth of an arcsecond across. A planet is a small disc. Jupiter is 30 to 50 arcseconds across, Venus up to a minute of arc as it comes close to us, and Saturn about 18. The eye cannot see these discs as discs, but the air can."
+          "text": "Every star except the Sun is so far away that it looks like a point. Even Betelgeuse, one of the largest stars in the sky, is about a twentieth of an arcsecond across (an arcsecond is 1/3,600 of a degree). A planet is a small disc. Jupiter is 30 to 50 arcseconds across, Venus up to a minute of arc as it comes close to us, and Saturn about 18. The eye cannot see these discs as discs, but the air can."
         },
         {
           "type": "text",
@@ -74,7 +74,7 @@
         },
         {
           "type": "text",
-          "text": "The test is the size of the disc against the size of the patches as seen from the layer, about 1 or 2 arcseconds. A disc much bigger than that holds steady. Mercury, only 5 to 13 arcseconds across and always low in twilight, and Mars when it is far from us and only 4 or 5 arcseconds across, can twinkle; so can any planet very close to the horizon in turbulent air. A steady point is usually a planet, but not always."
+          "text": "The test is the size of the disc against the size of the patches as seen from the layer, about 1 or 2 arcseconds (5 to 10 centimetres seen from about 8 kilometres up). A disc much bigger than that holds steady. Mercury, only 5 to 13 arcseconds across and always low in twilight, and Mars when it is far from us and only 4 or 5 arcseconds across, can twinkle; so can any planet very close to the horizon in turbulent air. A steady point of light is usually a planet, but not always."
         }
       ]
     },
@@ -87,7 +87,7 @@
         },
         {
           "type": "text",
-          "text": "Low stars also twinkle in colour. Lesson 2 showed that the air near the horizon lifts blue light slightly more than red, so a low star's blue and red light arrive from directions a few arcseconds apart. A few arcseconds is enough to send the colours through the turbulent layer by paths tens of centimetres apart, and each colour casts its own pattern of patches. They flicker out of step: for a moment the red light is focused on your eye and the blue spread away from it, then the other way round. Sirius, the brightest star in the night sky, never rises more than about 26° above Seattle's southern horizon, which is why it flashes red, green and blue on winter nights there."
+          "text": "Low stars also twinkle in colour. Lesson 2 showed that the air near the horizon lifts blue light slightly more than red, so a low star's blue and red light arrive from directions a few arcseconds apart: about 5 arcseconds for a star 10° up, and about 30 on the horizon. A few arcseconds is enough to send the colours through the turbulent layer by paths tens of centimetres apart, and each colour casts its own pattern of patches. They flicker out of step: for a moment the red light is focused on your eye and the blue spread away from it, then the other way round. Sirius, the brightest star in the night sky, never climbs higher than about 26° above Seattle's southern horizon, which is why it flashes red, green and blue on winter and early spring evenings there."
         }
       ]
     },
@@ -100,7 +100,7 @@
         },
         {
           "type": "text",
-          "text": "**Isaac Newton** saw the problem in 1704, in his *Opticks*. Telescopes, he wrote, cannot be made to show stars sharply, because 'the Air through which we look upon the Stars, is in a perpetual Tremor'. 'The only Remedy is a most serene and quiet Air, such as may perhaps be found on the tops of the highest Mountains above the grosser Clouds.' Modern observatories followed his advice: the great telescopes stand on Mauna Kea in Hawaii, 4,200 metres up, and on the mountains of Chile's Atacama desert, above much of the turbulent air. The Hubble Space Telescope, launched in 1990, went above all of it; today large ground telescopes also measure the air's distortion hundreds of times a second and bend a thin mirror to undo it, which is the subject of Astronomy's lessons on telescopes."
+          "text": "**Isaac Newton** saw the problem in 1704, in his *Opticks*. Telescopes, he wrote, cannot be made to show stars sharply, because 'the Air through which we look upon the Stars, is in a perpetual Tremor'. 'The only Remedy is a most serene and quiet Air, such as may perhaps be found on the tops of the highest Mountains above the grosser Clouds.' Modern observatories followed his advice: the great telescopes stand on Mauna Kea in Hawaii, 4,200 metres up, and on the mountains of Chile's Atacama desert, above much of the turbulent air. The Hubble Space Telescope, launched in 1990, went above all of it; today large ground telescopes also measure the air's distortion hundreds of times a second and bend a thin mirror to undo it, a technique called **adaptive optics**, which is the subject of Astronomy's lessons on telescopes."
         },
         {
           "type": "text",
@@ -171,7 +171,7 @@
               {
                 "ask": "Why are big telescopes built on high mountains such as Mauna Kea?",
                 "choices": [
-                  "Above much of the turbulent air, the starlight is bent less and the image is sharper",
+                  "Above much of the turbulent air, the starlight crosses fewer turbulent pockets and the image is sharper",
                   "Mountain tops are closer to the stars, so they look brighter",
                   "Thin air magnifies the stars"
                 ],

@@ -37,7 +37,7 @@
         },
         {
           "type": "text",
-          "text": "With the Sun on the horizon, the sundogs sit exactly on the 22° halo. As the Sun climbs, its light crosses the upright faces at a slant, which makes the prism bend it more, so the sundogs move out: about 23° from the Sun when it is 20° up, 28° at 40°, and 45° at 60°. Above about 61° the light can no longer get out of the far face (the reason is in the next section), and there are no sundogs at all."
+          "text": "With the Sun on the horizon, the sundogs sit exactly on the 22° halo. As the Sun climbs, its light crosses the upright faces at a slant, which makes the prism bend it more[^bravais], so the sundogs move out: about 23° from the Sun when it is 20° up, 28° at 40°, and 45° at 60°. Above about 61° the light can no longer get out of the second side face (the reason is in the next section), and there are no sundogs at all."
         },
         {
           "type": "interactive_diagram",
@@ -49,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "So a pair of sundogs with no halo means a cloud of flat plates with few tumbling crystals among them; a halo with no sundogs, tumbling crystals and no plates. Sundogs are the commonest halo of all, and like the 22° halo, they belong to cirrus and cirrostratus, though in very cold weather they can form in ice crystals near the ground."
+          "text": "So a pair of sundogs with no halo means a cloud of flat plates with few tumbling crystals among them; a halo with no sundogs, tumbling crystals and no plates. Sundogs are the commonest halo of all, and like the 22° halo, they belong to cirrus and cirrostratus, though in very cold weather they can form in ice crystals near the ground.[^diamond]"
         }
       ]
     },
@@ -80,7 +80,7 @@
         },
         {
           "type": "text",
-          "text": "The two arcs can never be seen together, and both are missing for a Sun between 32° and 58°. The reason is a rule from the inside of a prism. Light leaving ice for air is bent away from the face it crosses, and if it meets that face too steeply, more than about 50° from straight on, it cannot get out at all: it reflects back inside the crystal. This is **total internal reflection**, the same effect that keeps light inside an optical fibre. For the circumzenithal arc, the higher the Sun, the more steeply the light meets the side face on its way out, until above 32° it is trapped. For the circumhorizontal arc it is the other way round: the lower the Sun, the more steeply the light meets the bottom face, and below 58° it is trapped. Sundogs vanish above 61° for the same reason."
+          "text": "The two arcs can never be seen together, and both are missing for a Sun between 32° and 58°. The reason is a rule from the inside of a prism. Light leaving ice for air bends away from the perpendicular to the face it crosses, and if it meets the face more than about 50° from the perpendicular, an angle called the **critical angle**, it cannot get out at all: it reflects back inside the crystal. This is **total internal reflection**[^critical], the same effect that keeps light inside an optical fibre. For the circumzenithal arc, the higher the Sun, the more steeply the light meets the side face on its way out, until above 32° it is trapped. For the circumhorizontal arc it is the other way round: the lower the Sun, the more steeply the light meets the bottom face, and below 58° it is trapped. Sundogs vanish above 61° for the same reason."
         }
       ]
     },
@@ -102,11 +102,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On 20 March 1629 people in Rome watched the Sun for several hours surrounded by halos. The Jesuit astronomer **Christoph Scheiner**, who had studied sunspots, drew it, and copies of the drawing passed among scholars across Europe. It shows the Sun inside a ring, with a mock sun on each side of it, and a great white circle running level through the Sun and around the sky, with more bright spots on it far from the Sun."
+          "text": "On 20 March 1629 people in Rome watched the Sun for several hours surrounded by halos. The Jesuit astronomer **Christoph Scheiner**, who had studied sunspots,[^scheiner] drew it, and copies of the drawing passed among scholars across Europe. It shows the Sun inside a ring, with a mock sun on each side of it, and a great white circle running level through the Sun and around the sky, with more bright spots on it far from the Sun."
         },
         {
           "type": "text",
-          "text": "With what you know, much of it can be read. The ring is the 22° halo, from tumbling crystals. The mock suns on it are sundogs, from flat plates. The great white circle through them is the parhelic circle, light reflected from the plates' side faces. The other spots and arcs in the drawing are rarer halos, made by reflections inside the crystals, which modern observers still argue over. News of the display reached René Descartes in the Netherlands that year, and he wrote that he had set aside other work to try to explain it; the result was his *Meteors* of 1637, the same book that explained the rainbow."
+          "text": "With what you know, much of it can be read. The ring is the 22° halo, from tumbling crystals. The mock suns beside it are sundogs, from flat plates. The great white circle through them is the parhelic circle, light reflected from the plates' side faces. The other spots and arcs in the drawing are rarer halos, made by reflections inside the crystals, which modern observers still argue over. News of the display reached René Descartes in the Netherlands that year, and he wrote that he had set aside other work to try to explain it; the result was his *Meteors* of 1637, the same book that explained the rainbow."
         }
       ]
     },
@@ -129,7 +129,7 @@
         },
         {
           "type": "text",
-          "text": "So a ring's size tells you what the cloud is made of. A ring you can just cover with a thumb or two, coloured blue inside and red outside, is a corona and means water droplets, usually on the middle floor. A ring a spread hand away, red inside, is the 22° halo and means ice, high up."
+          "text": "So a ring's size tells you what the cloud is made of. A ring whose radius is a thumb-width or two at arm's length, coloured blue inside and red outside, is a corona and means water droplets, usually altocumulus on Clouds' middle floor. A ring a spread hand away, red inside, is the 22° halo and means ice, high up."
         }
       ]
     },
@@ -215,5 +215,26 @@
     "**Total internal reflection sets each arc's Sun height.** The circumzenithal arc needs the Sun below 32° and the circumhorizontal arc needs it above 58°, so they never appear together.",
     "**A ring's size tells ice from water.** A 22° halo, red inside, means ice crystals; a corona a few degrees across, red outside, means small water droplets."
   ],
-  "footnotes": {}
+  "footnotes": {
+    "bravais": {
+      "kind": "technical",
+      "title": "A prism crossed at a slant",
+      "text": "In 1847 the French physicist Auguste Bravais showed that a ray crossing a prism at a slant to its edges is bent as if the prism were made of a material with a higher refractive index, and the steeper the slant, the higher. With the Sun 40° up, ice's index of 1.31 acts like about 1.49, which is why the sundogs move out as the Sun climbs."
+    },
+    "diamond": {
+      "kind": "digression",
+      "title": "Diamond dust",
+      "text": "In very cold, still air, at about −20 °C and below, ice crystals can grow in clear air close to the ground and drift down glittering in the sunlight, a fall called diamond dust. Halos and pillars in diamond dust can seem to stand only a few metres away, in front of trees and buildings."
+    },
+    "scheiner": {
+      "kind": "digression",
+      "title": "Scheiner and Galileo",
+      "text": "Scheiner had observed sunspots in 1611 and at first argued they were small moons circling the Sun, which led to a long and bitter quarrel with Galileo over who had seen them first and what they were. Scheiner later accepted that the spots were on the Sun itself, and his careful record of their motion was one of the best of its time."
+    },
+    "critical": {
+      "kind": "technical",
+      "title": "The critical angle",
+      "text": "Light leaving a material of refractive index n for air can do so only if it meets the face less than a critical angle from straight on, where the sine of that angle is 1 ÷ n. For ice, with n about 1.31, that is about 50°; for water about 49°, for glass about 42°."
+    }
+  }
 }

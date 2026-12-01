@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A shower has passed over Harrow and is moving off east; behind it the western sky has cleared and the late afternoon Sun is shining. With your back to the Sun, a [[rainbow]] stands against the dark rain. Three things about it are always true. It is opposite the Sun. It is always the same size, an arc that a spread hand at arm's length cannot span. And in summer it never appears in the middle of the day, however often showers and sunshine mix."
+          "text": "A shower has passed over Harrow and is moving off east; behind it the western sky has cleared and the late afternoon Sun is shining. With your back to the Sun, a [[rainbow]] stands against the dark rain. Three things about it are always true. It is opposite the Sun. It is always the same size, an arc that a spread hand at arm's length cannot span. And in summer, at Harrow's latitude, it never appears in the middle of the day, however often showers and sunshine mix."
         },
         {
           "type": "text",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the first decade of the 1300s, two scholars who never heard of each other worked out what happens inside a raindrop. **Theodoric of Freiberg**, a Dominican friar in Germany, and **Kamal al-Din al-Farisi** in Tabriz, Persia, each used a glass sphere filled with water as a giant drop, and followed the light through it. Sunlight enters the front of the drop and is bent; it crosses to the back, where part of it reflects; it crosses back to the front and is bent again as it leaves. The light comes out heading back roughly toward the Sun's side of the sky."
+          "text": "In the first decade of the 1300s, two scholars who never heard of each other worked out what happens inside a raindrop. **Theodoric of Freiberg**, a Dominican friar in Germany, and **Kamal al-Din al-Farisi** in Tabriz, Persia,[^farisi] each used a glass sphere filled with water as a giant drop, and followed the light through it. Sunlight enters the front of the drop and is bent; it crosses to the back, where part of it reflects; it crosses back to the front and is bent again as it leaves. The light comes out heading back roughly the way it came, toward someone standing with the Sun behind them."
         },
         {
           "type": "text",
-          "text": "What neither could explain was why the bow is at one angle. In 1637 **René Descartes** answered that in his *Meteors*. He traced rays through a drop one by one, entering at different heights across its face, and worked out how far each was turned. A ray striking the centre comes straight back. Rays entering further out are turned less and less, until at about 86% of the way to the edge the turn reaches its least; rays entering further out still are turned more again. Near that least turn, a wide band of entry heights all come out at almost the same angle, so the light leaving the drop piles up there. That angle puts the outgoing light **42°** from the direction exactly opposite the Sun."
+          "text": "What neither could explain was why the bow is at one angle. In 1637 **René Descartes** answered that in his *Meteors*. He traced rays through a drop one by one, entering at different heights across its face, and worked out how far each was turned. A ray striking the centre comes straight back. Rays entering further out are turned less and less, until at about 86% of the way to the edge the turn reaches its least; rays entering further out still are turned more again. Near that least turn, a wide band of entry heights all come out at almost the same angle, so the light leaving the drop piles up there. A ray's angle from the point exactly opposite the Sun is 180° less its turn, so the least turn gives the angle furthest out: **42°**."
         },
         {
           "type": "interactive_diagram",
@@ -76,7 +76,7 @@
         },
         {
           "type": "text",
-          "text": "At Seattle the Sun at noon stands about 42.4° above the horizon plus or minus the Sun's seasonal swing north and south of the equator. From the March equinox to the September equinox the midday Sun is above 42°, so there is no rainbow at midday all spring and summer. In June the Sun stays above 42° from about half past nine in the morning to about half past four in the afternoon, clock time, so a summer rainbow is a morning or an evening sight. In winter, with the Sun never higher than about 19°, a rainbow can stand at any hour."
+          "text": "Harrow and Seattle both sit near 47.6° north. There the Sun at noon stands 42.4° above the horizon, plus its declination, the seasonal shift of the Sun north or south of the equator, which runs from +23.4° in June to −23.4° in December. From the March equinox to the September equinox the midday Sun is above 42°, so there is no rainbow at midday all spring and summer. In June the Sun stays above 42° from about half past nine in the morning to about a quarter to five in the afternoon, clock time, so a summer rainbow is a morning or an evening sight. In winter, with the Sun never higher than about 19°, a rainbow can stand at any hour."
         }
       ]
     },
@@ -85,11 +85,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Above a bright rainbow there is often a fainter second one. It comes from light that reflects twice inside the drop before leaving. Two reflections turn the light further, and its piling-up angle is about 51° from the antisolar point: 50.4° for red and 53.6° for violet. The order of the colours is reversed, red on the inside, and the bow is wider and dimmer, because only a small share of the light reflects at each bounce inside the drop; the rest leaks out."
+          "text": "Above a bright rainbow there is often a fainter second one. It comes from light that reflects twice inside the drop before leaving. Two reflections turn the light further, and its piling-up angle is about 51° from the antisolar point: 50.4° for red and 53.6° for violet. The order of the colours is reversed, red on the inside, and the bow is wider and dimmer, because only a small share of the light reflects at each bounce inside the drop; the rest leaks out. Its top stands 50° to 54° above the antisolar point, so less the Sun's height: it can still show with the Sun up to about 53°, after the main bow has gone below the horizon."
         },
         {
           "type": "text",
-          "text": "Between the two bows the sky is darker than anywhere around them. Once-reflected light can come out no further than 42° from the antisolar point, and twice-reflected light no closer than 51°, so the drops in between send almost no light toward you. Inside the main bow the sky is brighter, lit by all the once-reflected rays that come out less than 42° away. **Alexander of Aphrodisias** described the dark band around 200 AD, and it carries his name: **Alexander's dark band**."
+          "text": "Between the two bows the sky is darker than anywhere around them. Once-reflected light can come out no further than about 42° from the antisolar point, and twice-reflected light no closer than about 50°, so the drops in between send almost no light toward you. Inside the main bow the sky is brighter, lit by all the once-reflected rays that come out less than 42° away. **Alexander of Aphrodisias** described the dark band around 200 AD[^alexander], and it carries his name: **Alexander's dark band**."
         }
       ]
     },
@@ -102,7 +102,7 @@
         },
         {
           "type": "text",
-          "text": "The spacing of those bands depends on the size of the drops: the smaller the drop, the wider apart they are, and the more they smear the colours together. Bows in large drops from a heavy shower are narrow and brightly coloured; bows in drizzle are broader and paler. In fog or cloud, whose droplets are about a hundredth of a millimetre across, the colours overlap completely and the bow is a broad white arc, a **fog bow**.[^glory]"
+          "text": "The spacing of those bands depends on the size of the drops: the smaller the drop, the wider apart they are, and the more they smear the colours together. Bows in large drops from a heavy shower are narrow and brightly coloured; bows in drizzle are broader and paler. In fog or cloud, whose droplets are about a hundredth of a millimetre across, the colours overlap completely and the bow is a broad white arc, a **fog bow**. The same small droplets can make a different ring altogether, the glory.[^glory]"
         }
       ]
     },
@@ -119,7 +119,7 @@
               {
                 "ask": "Why does a rainbow form at one angle, 42° from the point opposite the Sun?",
                 "choices": [
-                  "Rays leaving a drop after one reflection come out no further than 42° from it, and many pile up near that limit",
+                  "Rays leaving a drop after one reflection come out no further than 42° from the point opposite the Sun, and many pile up near that limit",
                   "Raindrops all fall at an angle of 42° in the wind",
                   "Sunlight can only enter a raindrop through a window 42° wide"
                 ],
@@ -144,7 +144,7 @@
                   "Yes, but only the second bow, high in the sky"
                 ],
                 "answer": 0,
-                "why": "The top of the main bow stands at 42° minus the Sun's height, and the second bow's top at about 51° to 54° minus it. With the Sun 60° up both are below the horizon."
+                "why": "The top of the main bow stands at 42° minus the Sun's height, and the second bow's top at 50° to 54° minus it. With the Sun 60° up both are below the horizon."
               },
               {
                 "ask": "Which way round are the colours in the main rainbow?",
@@ -198,6 +198,16 @@
       "kind": "digression",
       "title": "The glory",
       "text": "Look down from an aircraft at a cloud of small droplets with the Sun behind you, and the plane's shadow may be ringed by small coloured rings a few degrees across, a glory. It is not a rainbow: it comes from light that returns almost straight back toward the Sun, by wave effects at the edge of each droplet that ray tracing cannot describe. Mountaineers who see their own shadow on a cloud below them, ringed by a glory, call the sight a Brocken spectre."
+    },
+    "farisi": {
+      "kind": "digression",
+      "title": "Two spheres of water",
+      "text": "Kamal al-Din worked from the *Book of Optics* of Ibn al-Haytham, written in Cairo about 300 years earlier, and used a glass sphere of water inside a darkened room, looking at the light it sent out. Theodoric wrote up his work in *On the Rainbow*, around 1310. Neither could explain why the bow sat at one angle, which waited for Descartes."
+    },
+    "alexander": {
+      "kind": "digression",
+      "title": "Alexander of Aphrodisias",
+      "text": "Alexander was a Greek philosopher who taught in Athens and wrote commentaries on Aristotle. In his commentary on Aristotle's *Meteorology* he noted that the sky between the two bows is darker than elsewhere, the first record of the band."
     }
   }
 }

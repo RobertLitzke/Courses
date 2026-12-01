@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "lesson": "blue",
+    "added": "2026-12-01",
+    "what": "New lesson 1 of the bridge; student read-through done and applied",
+    "notes": [
+      "Keep the order of the why-not-violet reasons: the eye first. Keep 'about 6 times' (450 against 700 nm) and '1.6 times' (400 against 450 nm)."
+    ]
+  },
+  {
+    "lesson": "sunset",
+    "added": "2026-12-01",
+    "what": "New lesson 2; student read-through done and applied",
+    "notes": [
+      "The image offsets (green 14 arcseconds above red, blue 17 above green) and the 0.57° horizon refraction are computed; keep them."
+    ]
+  },
+  {
+    "lesson": "rainbow",
+    "added": "2026-12-01",
+    "what": "New lesson 3; student read-through done and applied",
+    "notes": [
+      "Angles: red 42.4°, violet 40.6°, second bow 50.4° to 53.6°. Seattle dates are for solar noon at 47.6° N."
+    ]
+  },
+  {
+    "lesson": "halos",
+    "added": "2026-12-01",
+    "what": "New lesson 4; student read-through done and applied",
+    "notes": [
+      "Sun-height limits: circumzenithal arc below 32°, circumhorizontal above 58°, sundogs gone above 61°; keep them."
+    ]
+  },
+  {
+    "lesson": "twinkle",
+    "added": "2026-12-01",
+    "what": "New lesson 5; student read-through done and applied",
+    "notes": [
+      "The Newton quotations are from Opticks (1704) and keep their spelling and capitals."
+    ]
+  }
+]
