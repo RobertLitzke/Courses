@@ -1,0 +1,27 @@
+{
+  "title": "The rot under the forest",
+  "subtitle": "A bridge between Dirt and Fungi",
+  "department": "Bridges",
+  "order": 101,
+  "summary": "Fungi turn fallen wood, leaves and compost into soil, and what they leave behind decides how a bed holds water and feeds its plants. These four lessons follow white rot, brown rot and soft rot into the garden, the fungi through a compost heap and a path of wood chips, and the carbon down into humus.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "forest-floor.save",
+  "theme": {
+    "bg": "#23302a",
+    "panel": "#33433a",
+    "text": "#ece6d6",
+    "accent": "#e2b56e",
+    "spine": "#c9824a",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First version: four lessons joining Dirt and Fungi, on what the rots leave in soil, the fungi in a compost heap, wood chip mulch and nitrogen, and where humus comes from. Photos come later.",
+    "history": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "field": "subject",
+  "minWidth": 1200,
+  "_comment": "Rocks, road cuts and landscapes for the bridge between Geology and Dirt. Parked photo blocks are in pending-photos.json, each with a search hint.",
+  "categories": {
+    "marble-headstone": ["Weathered gravestones", "Greyfriars Kirkyard"],
+    "tor": ["Hound Tor", "Haytor Rocks", "Tors"],
+    "grus": ["Grus (geology)", "Saprolite"],
+    "china-clay-pit": ["China clay pits in Cornwall", "Cornish Alps"],
+    "palouse-hills": ["Views from Steptoe Butte", "Palouse"],
+    "loess-bluff": ["Loess"],
+    "vashon-till": ["Glacial till"],
+    "outwash-gravel": ["Glacial outwash"]
+  }
+}

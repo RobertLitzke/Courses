@@ -23,7 +23,15 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 5 | 0 |
+| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
+| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
+| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
+| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
+| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
+| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
+| [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
 
@@ -46,7 +54,15 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 5 awaiting photos |
+| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
+| Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
+| Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
+| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
+| From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
+| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| The rot under the forest | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
+| Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 
 ## Clouds <a id="clouds"></a>
 
@@ -667,6 +683,72 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 4 | Halos, sundogs and arcs (`halos`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (3 photos parked in pending-photos.json) | How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon. |
 | 5 | Why stars twinkle and planets don’t (`twinkle`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (no photos chosen yet) | How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground. |
 
+## Plants into cloth <a id="plants-cloth"></a>
+
+`courses/plants-cloth`, version 0.1 (beta, 2026-12-01). A bridge between Botany and Fabric & Form, written 1 Dec 2026 from the outline in bridges/plants-cloth/ (project files). Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Fibres from a stem (`flax`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches. |
+| 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
+| 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
+| 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
+
+## Clocks in living things <a id="clocks"></a>
+
+`courses/clocks`, version 0.1 (beta, 2026-12-01). A bridge between Botany and Geology (catalog/map.json, bridge clocks). Outline and reviews in project files bridges/clocks/. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
+| 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading the year and season of a tree’s death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
+| 3 | Trees the ice ran over (`overridden`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
+| 4 | When a living clock is wrong (`wrong-clock`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
+
+## Shores that move <a id="shores"></a>
+
+`courses/shores`, version 0.1 (beta, 2026-12-01). Shores that move, a bridge between Geology and Ecology (Rob chose it 2026-12-01). Outline, outline review and fact notes in project files bridges/shores/. All four lessons written 1 Dec 2026; three photos parked in tools/pending-photos.json. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Why the bands sit where they do (`bands`) |  | awaiting Gemini review (queued 2026-12-01) |  | The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level. |
+| 2 | A shore lifted overnight (`lifted`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not. |
+| 3 | A marsh that sank (`sunk`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
+| 4 | A shore that will move again (`next`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
+
+## The sky at 2000 mm <a id="big-zoom"></a>
+
+`courses/big-zoom`, version 0.1 (beta, 2026-12-01). The sky at 2000 mm, the bridge between Out of Auto (photography) and Astronomy. Outline, review and fact check in project files bridges/big-zoom/. All four lessons written 1 Dec 2026; seven photos parked in tools/pending-photos.json. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Photographing the Moon (`moon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (3 photos parked in pending-photos.json) | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
+| 2 | The Moon on the horizon (`horizon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
+| 3 | Star trails and the turning Earth (`trails`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
+| 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
+
+## From rock to soil <a id="rock-soil"></a>
+
+`courses/rock-soil`, version 0.1 (beta, 2026-12-01). From rock to soil, the bridge between Geology and Dirt. Outline, reviews, read-through and fact check in /mnt/project-files/bridges/rock-soil/. All four lessons drafted 2026-12-01; eight photos parked in tools/pending-photos.json. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | How rock rots (`rot`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (3 photos parked in pending-photos.json) | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
+| 2 | Clay made from feldspar (`clay`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
+| 3 | Soil that blew in (`loess`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
+| 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
+
+## Old weather in the rocks <a id="old-weather"></a>
+
+`courses/old-weather`, version 0.1 (beta, 2026-12-01). Bridge between Clouds and Geology (old-weather in catalog/map.json). Outline v2 and its reviews in project files bridges/old-weather/. Four lessons written 1 Dec 2026 with a student read-through and a fact check; seven photos parked in tools/pending-photos.json. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Winds written in sand (`fossil-dunes`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading an ancient wind's direction from the slopes of fossil dunes. |
+| 2 | Rain shadows in stone (`shadow-stone`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
+| 3 | Ice-age winds (`ice-winds`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Dust and loess from the ice ages, and what they say about ice-age winds. |
+| 4 | Climate in a lake's mud (`lake-mud`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Layers of mud laid down year by year, and the wet and dry centuries they record. |
+
 ## Building an oscillator <a id="oscillator"></a>
 
 `courses/oscillator`, version 0.1 (beta, 2026-12-01). Bridge between Circuitry and Synthesizers (catalog/map.json). Outline, reviews and read-throughs in project files bridges/oscillator/. Three photos parked for Rob's PC (a 555, a Stylophone, a Moog modular).
@@ -678,6 +760,28 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-01) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
 | 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
+## The rot under the forest <a id="forest-floor"></a>
+
+`courses/forest-floor`, version 0.1 (beta, 2026-12-01). Bridge between Dirt and Fungi, written 1 Dec 2026. Outline, reviews and the read-through in /mnt/project-files/bridges/forest-floor/. Five photos parked for Rob's PC.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | What the rots leave behind (`two-rots`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
+| 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
+| 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
+| 4 | Where humus comes from (`humus`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
+
+## Testing a theory <a id="testing"></a>
+
+`courses/testing`, version 0.1 (beta, 2026-12-01). A bridge between Philosophy and Astronomy; student read-through notes in bridges/testing/read-through/.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | A planet found and a planet that wasn't (`vulcan`) |  | awaiting Gemini review (queued 2026-12-01) |  | Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else. |
+| 2 | A prediction that could have failed (`eclipse`) |  | awaiting Gemini review (queued 2026-12-01) |  | Popper's risky prediction, what the 1919 plates had to show and how the result was scored, and why an explained Mercury counted as much as a predicted eclipse. |
+| 3 | Saving a theory (`saving`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one. |
+| 4 | Unseen mass, again (`dark`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Dark matter and modified gravity scored as rival research programmes, the predictions each made before the data, and the tests that could settle it. |
+
 ## Encyclopedia
 
 Waiting for the Gemini copy edit (`tools/encyclopedia-review-queue.json`):
@@ -688,14 +792,6 @@ Waiting for the Gemini copy edit (`tools/encyclopedia-review-queue.json`):
 
 | Course | What | Promise |
 | --- | --- | --- |
-| From rock to soil | bridge: Geology + Dirt | Weathering, wind-blown loess and the till the glaciers left. |
-| Plants into cloth | bridge: Botany + Fabric & Form | Flax, cotton and the dye plants: what in a plant becomes a thread or a colour. |
-| Testing a theory | bridge: Philosophy + Astronomy | Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific. |
-| The sky at 2000 mm | bridge: Photography: Out of Auto + Astronomy | The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why. |
-| Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
-| Clocks in living things | bridge: Botany + Geology | Tree rings, lichens and buried trees that date earthquakes and glaciers to the year. |
-| Shores that move | bridge: Geology + Ecology | Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops. |
-| The rot under the forest | bridge: Dirt + Fungi | White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil. |
 | How a sensor counts light | bridge: Circuitry + Photography: Out of Auto | Photodiodes, gain and where noise comes from. |
 | Photographing the sky | bridge: Clouds + Photography: Out of Auto | Exposing for clouds, polarisers, the light near sunset, time lapses. |
 | Rocks from the sky | bridge: Geology + Astronomy | Meteorites, craters and where the Moon came from. |

@@ -1,0 +1,26 @@
+/* Design tokens: a night out with a long zoom. The page is the dark sky over
+   a field, lessons are on pale paper, and the accents are the warm amber of
+   the camera's frame (Out of Auto) and the cool grey of the Moon. */
+
+:root {
+  --bg: #1a1f27; /* keep in sync with theme_color in vite.config.ts and index.html */
+  --bg-2: #2e3440;
+  --panel: #f4f1ea;
+  --panel-2: #e2ddd2;
+  --ink: #1f232b;
+  --ink-soft: #5d6270;
+  --text: #ebe7de;
+  --muted: #a7adba;
+  --sun: #f0b04a;
+  --sun-deep: #d98a3a;
+  --rose: #c75b6a;
+  --teal: #4f9fb8;
+  --title: #f4dca0;
+  --hero-text: #ebe7de; /* the title over the home page's banner (banner.ts), and its hard shadow */
+  --hero-shadow: #0b0e13;
+  --paper: #fbf8f1;
+  --good: #3f8f5a;
+  --bad: #c0392b;
+  --display: Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

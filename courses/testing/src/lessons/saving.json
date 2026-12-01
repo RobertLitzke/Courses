@@ -1,0 +1,240 @@
+{
+  "id": "saving",
+  "n": 3,
+  "title": "Saving a theory",
+  "teaches": "Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one",
+  "parts": [
+    {
+      "title": "A planet behind a cloud",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In July 1965, at a colloquium in London where Karl Popper and Thomas Kuhn were the main attractions, the Hungarian-born philosopher Imre Lakatos told a story about an imaginary physicist. Lakatos had fled Hungary in 1956 and was by then teaching at the London School of Economics, in Popper's department. The story appeared in print in 1970, and it goes like this."
+        },
+        {
+          "type": "text",
+          "text": "A physicist who still holds Newton's theory, in a world where Einstein never came along, uses Newton's laws to calculate the path of a newly discovered small planet, and finds that the planet strays from it. He does not conclude that Newton is refuted. He proposes an unknown second planet pulling the first off course, calculates its mass and orbit, and asks an astronomer to look. The planet is too faint for the largest telescope, so a bigger one is built, which takes three years. It finds nothing. The physicist does not give up. He proposes that a cloud of cosmic dust hides the planet, and a satellite is sent up to look for the cloud. It finds nothing. He proposes that a magnetic field in that part of space upset the satellite's instruments. Another satellite goes up, and finds no field."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "choice",
+          "caption": "Lakatos's imaginary physicist, after the second satellite has found nothing.",
+          "task": "Give your verdict",
+          "goal": "answer",
+          "options": {
+            "ask": "At which step should the physicist have given up Newton, or at least his planet?",
+            "choices": [
+              "When the planet first strayed from its path",
+              "When the bigger telescope found no planet",
+              "When the satellite found no dust",
+              "Not yet: there could still be something hiding it"
+            ],
+            "replies": [
+              "That is the strict reading of falsification, and it would also have thrown out Newton when Uranus strayed in the 1840s, a few years before Neptune was found.",
+              "A reasonable place to stop, and the one most people pick. Lakatos's point is that nothing in logic forces it: the planet could be fainter than thought, or hidden.",
+              "Many readers stop here, because the dust was invented only to explain the failure of the telescope. Lakatos agrees that this is a bad sign, but not that it is a proof.",
+              "That is what the physicist says at every step, and Lakatos's point is that he can always say it. In his story the episode ends with the whole thing buried in old journals and never mentioned again, and nobody ever refutes it."
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lakatos meant the story as an argument against Popper's rule taken literally. At no step was the physicist refuted, because at every step he could blame something else in the bundle, as Duhem said he always could. And the story is not far from Vulcan's real history in lesson 1: a planet, then a smaller planet, then a swarm too faint to see, then dust whose amount was chosen to fit. The question is how to tell a rescue that is good science, like Neptune, from one that is a way of never being wrong."
+        }
+      ]
+    },
+    {
+      "title": "Progressive and degenerating",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Popper had already given part of an answer. An added assumption that rescues a theory is **ad hoc**, in the bad sense, if its only support is the failure it was invented to explain. It is acceptable if it can be tested on its own, separately from that failure. Neptune passed: it said where to point a telescope and how bright the planet would be, and either could have turned out wrong. Seeliger's dust from lesson 1 failed: its amounts were set by the misfits it explained, and it said nothing new that could be checked."
+        },
+        {
+          "type": "text",
+          "text": "Lakatos turned this into a way of judging a whole line of work over time, which he called a **research programme**. Every programme has a **hard core**, the claims its followers will not give up, such as Newton's laws of motion and gravity. Round it is a **protective belt** of auxiliary assumptions, such as the list of planets and their masses, which is where a failed prediction gets absorbed. And a programme has a **positive heuristic**, a plan for what to work on next. The Newtonian programme's plan included treating the planets first as points, then as spheres, then adding the pulls of each on the others, each step expected to bring new small anomalies to be explained."
+        },
+        {
+          "type": "text",
+          "text": "A programme is **progressive** while its changes to the belt predict new facts, some of which are then found. It is **degenerating** while it only patches, adjusting the belt after each failure to fit what has already been seen. The Newtonian programme with Neptune was progressive: the change predicted a planet nobody had seen, and it was there. The same programme with Vulcan degenerated over sixty years, from a planet to a swarm to fitted dust, each change following a failed search rather than predicting a found object."
+        },
+        {
+          "type": "text",
+          "text": "Lakatos conceded one point. A degenerating programme can recover, and a progressive one can stall, so there is no moment at which it becomes irrational to stay with a failing programme. He called this the end of \"instant rationality\". His friend and sparring partner Paul Feyerabend replied that a method which never says when to quit gives no advice at all.[^feyerabend] Duhem's *bon sens*, the good sense of lesson 1, has not been replaced; it has been given a scorecard. What the scorecard adds is a clear sign to watch: whether each rescue predicts something new, or only explains what is already known."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "A rescue is ad hoc when its only evidence is the failure it was invented to explain.",
+            "A research programme is progressive while its changes predict new facts that are found, and degenerating while it only patches after each failure."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pluto, found by mistake",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Even a found object does not settle things. After Neptune, Uranus still seemed to stray very slightly, and in 1915 Percival Lowell, a wealthy Bostonian who had built his own observatory at Flagstaff, Arizona, published the position of a ninth planet, Planet X, which he calculated should be about 6.6 times the Earth's mass. He searched for it until his death in 1916. In 1929 his observatory hired Clyde Tombaugh, a 22-year-old Kansas farm boy who had sent in drawings of Jupiter and Mars made with a home-built telescope, to search again. Tombaugh photographed each patch of sky twice, a few nights apart, and flicked between the two plates in a viewer called a blink comparator, so that anything that had moved would jump. On 18 February 1930 a faint dot jumped. It was about six degrees from Lowell's position."
+        },
+        {
+          "type": "text",
+          "text": "It looked like Neptune again: a planet predicted from its pull and found near the spot. But the new planet, Pluto, was far too faint for something of several Earth masses, and its estimated mass fell for fifty years. In 1978 James Christy found its moon, Charon, and the moon's orbit gave Pluto's mass: about a five-hundredth of the Earth's, far too light to pull Uranus measurably. Then, in 1993, Myles Standish of the Jet Propulsion Laboratory showed that the straying itself was not there. Voyager 2 had flown past Neptune in 1989 and measured its mass, which was slightly less than astronomers had been using. With the corrected mass, Uranus fits Newton's law with no Planet X at all."
+        },
+        {
+          "type": "diagram",
+          "id": "scale",
+          "caption": "The planet Lowell predicted, against the Earth and the planet Tombaugh found. Each step of the scale is ten times the last.",
+          "options": {
+            "title": "Mass, in Earths",
+            "log": true,
+            "items": [
+              {
+                "label": "Lowell's Planet X (1915)",
+                "value": 6.6,
+                "says": "6.6",
+                "color": "unseen",
+                "bold": true
+              },
+              {
+                "label": "The Earth",
+                "value": 1,
+                "says": "1",
+                "color": "earth"
+              },
+              {
+                "label": "Pluto, weighed by Charon (1978)",
+                "value": 0.0022,
+                "says": "0.002",
+                "color": "seen"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Tombaugh found a real planet, by a careful search, in roughly the right place, for a reason that was wrong. Lowell's prediction was vague enough, and the sky near the ecliptic, the band where the planets move, crowded enough with faint objects, that a hit within a few degrees meant little; the astronomer E. W. Brown argued as much in 1930, the year of the discovery. One success, on its own, does not tell you whether the reasoning that led to it was sound."
+        }
+      ]
+    },
+    {
+      "title": "How much to believe",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Since the 1970s many philosophers have answered the question with probability. In this view, often called **Bayesian** after the 18th-century minister Thomas Bayes, whose rule it uses, belief comes in degrees, and evidence moves it. Two things decide how far: how likely the hypothesis seemed beforehand, and how much more likely the evidence is if the hypothesis is true than if it is false. Evidence that would be just as likely either way moves nothing."
+        },
+        {
+          "type": "text",
+          "text": "This explains the difference between Neptune and Vulcan without hindsight. In 1845 a planet beyond Uranus was not a strange thing to propose. Uranus itself had only been found in 1781, and there was plenty of dark sky beyond it for another to hide in. Before 1860 Vulcan also seemed plausible. But a Vulcan big enough to do its job would be bright, so each eclipse that showed nothing was much more likely if Vulcan did not exist than if it did, and belief should have drained away. The way to stop it draining was to let Vulcan shrink, and a Vulcan small enough to hide was too small to explain Mercury."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "searches",
+          "caption": "Belief in Vulcan through seven total eclipses at which it was looked for and not found. How faint an object each search could have caught is a rough figure, fainter as the searches turned to photography.",
+          "task": "Run the searches for both kinds of Vulcan",
+          "goal": "both",
+          "aspect_ratio": 1.9
+        },
+        {
+          "type": "text",
+          "text": "The same rule explains Pluto. A hit counts for a lot only if it would have been unlikely without the theory. Lowell's region of sky was large, so a hit somewhere in it was fairly likely whether or not his reasoning was right, and it should have moved belief in Planet X only a little."
+        },
+        {
+          "type": "text",
+          "text": "The Bayesian view has its own trouble, which Clark Glymour pointed out in 1980. Mercury's 43 seconds of arc a century were known for certain long before 1915. If you already know a fact, its probability is one whether or not the theory is true, so on the simple version of the rule it cannot raise your belief in the theory at all. Yet lesson 2 showed that physicists counted Mercury among the best evidence for Einstein. This is called the **problem of old evidence**, and Bayesians have proposed several repairs, none of them agreed.[^old]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on saving a theory",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "Which rescue of a theory would Popper count as ad hoc, in the bad sense?",
+                "choices": [
+                  "An added assumption whose only evidence is the failed prediction it was invented to explain",
+                  "An added assumption that predicts where an unseen planet should be and how bright it is",
+                  "Any added assumption at all, since a failed prediction always refutes the theory",
+                  "An added assumption proposed by someone other than the theory's author"
+                ],
+                "answer": 0,
+                "why": "An addition is acceptable if it can be tested on its own, as Neptune could, and ad hoc if it only absorbs the failure."
+              },
+              {
+                "ask": "In Imre Lakatos's terms, what makes a research programme degenerating?",
+                "choices": [
+                  "Its changes only patch each failure after the fact, without predicting new facts that are then found",
+                  "It has a failed prediction, which refutes its hard core",
+                  "It is old, and its founders have died",
+                  "It makes predictions that are too precise to be tested"
+                ],
+                "answer": 0,
+                "why": "The Newtonian programme was progressive with Neptune, which predicted a planet that was found, and degenerated with Vulcan, from a planet to a swarm to fitted dust."
+              },
+              {
+                "ask": "Clyde Tombaugh found Pluto in 1930 about six degrees from where Percival Lowell had predicted a ninth planet. Why was this not a confirmation of Lowell's reasoning?",
+                "choices": [
+                  "Pluto was far too light to cause the straying Lowell explained, and the straying vanished once Neptune's mass was measured correctly",
+                  "Pluto was found by photography, which astronomers did not trust in 1930",
+                  "Lowell's prediction was made after the planet had already been seen",
+                  "Pluto was found in the opposite part of the sky from where Lowell had said to look"
+                ],
+                "answer": 0,
+                "why": "Charon gave Pluto's mass in 1978, about a five-hundredth of the Earth's, and Voyager 2's 1989 mass for Neptune removed the straying."
+              },
+              {
+                "ask": "On the Bayesian view, why should each empty eclipse search have lowered belief in a Vulcan big enough to explain Mercury?",
+                "choices": [
+                  "Such a Vulcan would be bright, so finding nothing was much more likely if it did not exist than if it did",
+                  "Each search cost money, so continuing became harder to justify",
+                  "Belief in any hypothesis should fall steadily as time passes without proof",
+                  "Eclipse searches were known to be unreliable, so they told astronomers nothing either way"
+                ],
+                "answer": 0,
+                "why": "Evidence moves belief when it is much more likely under one hypothesis than the other. A big Vulcan should usually have been seen."
+              },
+              {
+                "ask": "What is the problem of old evidence for the Bayesian view?",
+                "choices": [
+                  "A fact already known for certain has probability one whether or not a theory is true, so on the simple rule it cannot raise belief in the theory",
+                  "Old observations are less accurate than new ones, so they should count for less",
+                  "Evidence older than a theory cannot be used to test it, by definition",
+                  "Bayes's rule was published in the 18th century, before modern science"
+                ],
+                "answer": 0,
+                "why": "Mercury's 43 seconds were known long before 1915, yet physicists counted them strongly for Einstein. The simple rule cannot say why."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**A rescue must be testable on its own.** An added assumption is ad hoc when its only support is the failure it was invented to explain, as with Seeliger's fitted dust.",
+    "**Progressive programmes predict new facts.** Lakatos judged a line of research by whether its changes forecast things later found, as Neptune was, or only patched each failure.",
+    "**A hit on a vague prediction proves little.** Pluto turned up near Lowell's spot by luck, being far too light to cause the straying he had explained.",
+    "**Evidence counts when it favours one answer.** On the Bayesian view, each empty search told against a Vulcan big enough to matter, because such a planet should have been seen."
+  ],
+  "footnotes": {
+    "feyerabend": {
+      "kind": "digression",
+      "title": "Lakatos and Feyerabend",
+      "text": "Lakatos and Paul Feyerabend planned a joint book, *For and Against Method*, with Lakatos defending rules for science and Feyerabend attacking them. Lakatos died suddenly in 1974, at 51, and Feyerabend published his half alone in 1975 as *Against Method*, dedicated to Lakatos, \"friend and fellow anarchist\"."
+    },
+    "old": {
+      "kind": "technical",
+      "title": "Repairs for old evidence",
+      "text": "One repair asks how likely the fact would have seemed if you had not known it; another counts the discovery that the theory implies the fact as the new evidence. Both are argued over."
+    }
+  }
+}

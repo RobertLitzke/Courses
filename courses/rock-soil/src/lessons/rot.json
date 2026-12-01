@@ -1,0 +1,219 @@
+{
+  "id": "rot",
+  "n": 1,
+  "title": "How rock rots",
+  "teaches": "Weathering by water, ice, roots and acid, and why granite crumbles to sand",
+  "parts": [
+    {
+      "title": "Headstones in Edinburgh",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the late 1870s the Scottish geologist Archibald Geikie spent spare hours walking the churchyards of Edinburgh, reading dates. A graveyard is an unusual laboratory: each stone carries the year it was cut, and the stones of one churchyard have stood in the same rain and the same air ever since. Geikie wanted to know how fast stone decays, and the headstones gave him dated samples by the hundred."
+        },
+        {
+          "type": "text",
+          "text": "The results, which he read to the Royal Society of Edinburgh in 1880, sorted the stones by what they were made of. White marble fared worst. A year or two of rain took the polish off a new tablet, and within about 40 years the slabs began to bulge and crack; an inscription of 1799 was already partly illegible, and Geikie judged that a marble slab in Edinburgh's air was destroyed in less than a century. Sandstones varied enormously: one with an iron-rich cement lost its date in 16 years, while the best showed little change. Polished granite, which had only lately come into use for headstones, showed no visible decay after 15 or 20 years. Every stone had stood in the same weather, yet one kind of rock was rotting and another was not.[^geikie]"
+        },
+        {
+          "type": "text",
+          "text": "The difference lies in what each rock is made of and how that material meets water. In this lesson we follow both kinds of attack on rock, the mechanical and the chemical, and then turn to granite, which outlasts marble on a headstone but crumbles to coarse sand once it is buried in soil for long enough. The sand, silt and clay in a garden bed, which Dirt's *Inside a handful of soil* sorted by size, all began this way."
+        }
+      ]
+    },
+    {
+      "title": "Breaking and dissolving",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Geologists call the breakdown of rock where it lies **weathering**, and they split it into two kinds. **Physical weathering** breaks rock into smaller pieces without changing what it is made of: a cracked boulder is still granite. **Chemical weathering** changes the minerals themselves, dissolving some and turning others into new minerals that are stable at the surface. The two work together, because every crack a physical process opens gives water a new surface to attack, and each mineral that chemical weathering softens makes the rock easier to break. Dirt's first lesson showed how cutting a cube into smaller cubes multiplies its surface; weathering makes use of the same arithmetic."
+        },
+        {
+          "type": "text",
+          "text": "Ice is the familiar physical agent. The usual explanation is that water expands by about 9 percent as it freezes and forces cracks apart. That works only when water fills a crack completely and freezes from the top down, sealing itself in, which is uncommon in real rock. Laboratory experiments since the 1980s point to a slower process. In moist rock held a few degrees below freezing, thin films of water stay liquid against the mineral grains and are drawn toward any growing lens of ice, which thickens and pries the crack open, a little more each cold spell.[^ice-lens] Long, steady cold breaks rock faster than many quick freezes and thaws."
+        },
+        {
+          "type": "text",
+          "text": "Roots work their way into cracks and widen them as they grow, and salt crystallising from evaporating water does the same in deserts and on sea cliffs. Rock that formed deep underground also expands slightly once the rock above it has been eroded away, and it splits into sheets parallel to the surface, which is how granite domes such as Half Dome in Yosemite peel like onions."
+        },
+        {
+          "type": "text",
+          "text": "Physical weathering on its own makes gravel and sand of the same minerals the rock started with. Clay, and the dissolved nutrients a plant drinks, require chemistry."
+        }
+      ]
+    },
+    {
+      "title": "Three chemical attacks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rainwater is a weak acid. An acid releases hydrogen **ions** into water (ions are atoms or small groups of atoms carrying an electric charge), and acidity is measured on the **pH** scale, where 7 is neutral and lower numbers are more acid. As it falls it dissolves a little carbon dioxide from the air, forming **carbonic acid**, the same acid that makes soda water taste sharp. Rain is only slightly acidic this way, with a pH of about 5.6. Once the water soaks into soil it becomes far stronger, because soil air commonly holds 10 to 100 times as much carbon dioxide as the open air, breathed out by roots and by the microbes that decompose dead leaves.[^soil-air] Rock buried in living soil is therefore attacked much harder than rock standing in the open, a difference that matters for the headstones."
+        },
+        {
+          "type": "text",
+          "text": "That acid water attacks minerals in three main ways. The first is **dissolution**: some minerals simply dissolve and are carried away. Calcite, the mineral of limestone and marble, reacts with acidic water and goes into solution as calcium and bicarbonate. The second is **hydrolysis**, from the Greek for \"loosening by water\": water and acid take minerals apart, carrying off some of their atoms and leaving the rest to rearrange into new minerals. Feldspar, the commonest mineral in the Earth's crust, weathers this way, losing its potassium, sodium or calcium to the water and leaving clay behind. The third is **oxidation**: iron in minerals such as biotite mica and olivine combines with oxygen to form rust-coloured iron oxides, which is why weathered rock and many soils are orange, yellow or red."
+        },
+        {
+          "type": "diagram",
+          "id": "attacks",
+          "caption": "The three chemical attacks, each on the mineral it works on most. Purple dots are ions carried off in the water.",
+          "aspect_ratio": 2.2
+        },
+        {
+          "type": "text",
+          "text": "Edinburgh's marble met the first attack in a strong form. Geikie put the crumbling of the stone mainly down to carbonic acid soaking into it, and its grimy crust to a second acid. In the 1870s the city burned coal in every grate and was nicknamed Auld Reekie for its smoke. Coal contains sulphur, and the smoke turned the rain into dilute **sulphuric acid**, much stronger than carbonic acid, which reacts with calcite to form gypsum, a softer mineral that swells and flakes away. Later studies of city buildings found that sulphuric acid did most of the damage wherever coal was burned. Granite contains no calcite. Its minerals are attacked only by hydrolysis and oxidation, which on a dry, upright stone are measured in thousands of years, not decades."
+        }
+      ]
+    },
+    {
+      "title": "Why granite crumbles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Granite is a mixture of three main minerals: glassy grey **quartz**, pink or white **feldspar**, and black flakes of **biotite** mica. Geology's *Fossils in the schist* described Samuel Goldich's finding that minerals weather in roughly the reverse of the order in which they crystallise from a melt. In granite the three sit side by side, and each meets the acid water at its own pace. Biotite goes first: as its iron rusts and water enters between its sheets, each flake swells and pushes against its neighbours. Feldspar follows, softening at the edges and along its cleavage planes as it turns slowly to clay. Quartz barely changes."
+        },
+        {
+          "type": "text",
+          "text": "The crystals of a granite are held together only by the way they grew interlocked. Once the biotite has swelled and the feldspar has softened, the interlocking fails, and the rock comes apart grain by grain into a coarse, gritty sand of quartz and half-rotted feldspar called **grus**. Grus is what landscapers sell as decomposed granite for paths. In road cuts through granite country one can sometimes push a spade into what still looks like solid rock, with every crystal in its original place, because the granite has rotted in place without being moved. Rock rotted in place this way is called **saprolite**.[^saprolite]"
+        },
+        {
+          "type": "text",
+          "text": "Granite is cut by **joints**, the sets of cracks met in Geology's *A desert turned to stone*, often spaced a metre or a few metres apart. Water enters the rock along them, so rotting advances inward from every joint. A corner of a block is attacked from three sides at once and an edge from two, so corners and edges rot fastest and the unrotted cores become rounded. The result, deep underground, is a layer of grus with rounded **corestones** of fresh granite floating in it. If erosion later strips away the loose grus, the corestones are left standing on the surface as piles of rounded boulders called **tors**, like those on Dartmoor in England. The two-stage idea, rotting underground first and stripping afterwards, was set out by the geographer David Linton in 1955."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "corestones",
+          "caption": "A block of jointed granite underground, rotting from its joints inward, and then stripped by erosion.",
+          "task": "Play the rotting through, then strip away the grus",
+          "goal": "tor",
+          "aspect_ratio": 1.6
+        },
+        {
+          "type": "text",
+          "text": "This difference in time scale reconciles the granite headstones with the rotting granite underground. A headstone stands upright, dries between showers and sits in ordinary air, so its feldspar has had a century of weak attack. Buried granite sits in damp soil, in contact with water charged with carbon dioxide, for tens or hundreds of thousands of years. In the warm, wet hills of the Piedmont in the southeastern United States, granite and gneiss have rotted to saprolite 10 to 20 metres deep, in places much deeper, over millions of years of weathering without interruption."
+        }
+      ]
+    },
+    {
+      "title": "What a soil inherits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1941 the Swiss-born soil scientist Hans Jenny, working at Berkeley, published *Factors of Soil Formation*, in which he argued that every soil is set by five factors: the **climate** it formed in, the **organisms** living in it, the **relief** or slope of the ground, the **parent material** it formed from, and the **time** it has had. Dirt teaches how organisms and gardeners change a soil from season to season. This course follows the two slowest factors, parent material and time, which set a soil's sand, silt and clay long before anyone digs it."
+        },
+        {
+          "type": "text",
+          "text": "Time decides what a soil's sand is made of. In an old soil, such as one formed on the Piedmont's saprolite or in the tropics, almost everything except quartz has weathered away, so the sand is nearly all quartz and the soil has few fresh minerals left to release. The soils of the Pacific Northwest are much younger. Around Puget Sound the ground was scraped bare by ice about 16,000 years ago, and in eastern Washington the silt was laid down by wind over the last few hundred thousand years. Their sand and silt are still full of feldspar, fragments of rock and grains of volcanic glass, minerals that keep weathering and releasing potassium, calcium and magnesium for plants."
+        },
+        {
+          "type": "text",
+          "text": "The parent material also decides the texture a gardener inherits. Granite rots to grus, a coarse sand with some clay, because its quartz crystals are sand-sized to begin with. Basalt, which contains no quartz, rots to clay and iron oxides with almost no sand. Marble and limestone dissolve and leave behind only the small fraction of clay and sand they contained, so soils on limestone are often thin. The next three lessons follow parent materials of other kinds: the clay that feldspar becomes, silt carried in by the wind, and the mixed debris left by an ice sheet."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Six questions on how rock weathers",
+          "task": "Test your understanding",
+          "options": {
+            "items": [
+              {
+                "ask": "In 19th-century Edinburgh churchyards, marble headstones lost their lettering within a century, while polished granite showed no decay. Which explanation is best?",
+                "choices": [
+                  "Calcite in marble dissolves in acid rain, while granite's minerals react far more slowly",
+                  "Marble is softer, so wind-blown grit wore its surface away faster",
+                  "Granite's polish sealed it, while marble was always left rough"
+                ],
+                "answer": 0,
+                "why": "Rain carrying carbonic acid, and sulphuric acid from coal smoke, dissolves the calcite of marble readily. Granite has no calcite; its feldspar and biotite weather by hydrolysis and oxidation, which take thousands of years on an upright, drained stone."
+              },
+              {
+                "ask": "Why does rock buried in soil weather faster than the same rock exposed to the open air?",
+                "choices": [
+                  "Roots and microbes raise the carbon dioxide in soil air, making the soil water more acidic",
+                  "Soil insulates the rock, so it freezes and thaws more often",
+                  "The weight of the soil above squeezes water into the minerals"
+                ],
+                "answer": 0,
+                "why": "Soil air can hold 10 to 100 times the carbon dioxide of the open air, breathed out by roots and decomposers, so water in the soil carries much more carbonic acid than rain."
+              },
+              {
+                "ask": "Granite weathers into a gritty sand called grus. Which change does most to loosen the rock?",
+                "choices": [
+                  "Biotite swells and feldspar softens, so the interlocked crystals come apart",
+                  "Quartz dissolves from between the other crystals",
+                  "Quartz grains expand in summer heat and crack the feldspar around them"
+                ],
+                "answer": 0,
+                "why": "Biotite expands as it rusts and takes in water, and feldspar turns slowly to clay. Quartz barely changes, so it survives as the sand grains of the grus."
+              },
+              {
+                "ask": "Underground, weathering of jointed granite leaves rounded boulders of fresh rock inside loose grus. Why are the boulders rounded?",
+                "choices": [
+                  "Corners and edges are attacked from several joints at once, so they rot first",
+                  "Groundwater rolls the boulders against each other",
+                  "The granite crystallised as rounded blobs in the magma"
+                ],
+                "answer": 0,
+                "why": "Water enters along the joints. A corner of a block meets water from three faces and an edge from two, so they rot fastest and the fresh core that remains is rounded."
+              },
+              {
+                "ask": "Water expands by about 9 percent as it freezes. Why do geologists now think that expansion is not the main way frost splits rock?",
+                "choices": [
+                  "Ice lenses that draw in unfrozen water during long cold spells do more of the splitting",
+                  "Ice is too soft to exert any force on rock",
+                  "Rock contracts in the cold by more than the ice expands"
+                ],
+                "answer": 0,
+                "why": "Expansion works only in a crack that is full of water and sealed. In moist rock a few degrees below freezing, films of liquid water feed growing lenses of ice that pry cracks open, which experiments show is the stronger effect."
+              },
+              {
+                "ask": "Why does the sand in a garden near Puget Sound contain much more feldspar than the sand in an old soil on the Piedmont of the southeastern United States?",
+                "choices": [
+                  "The Puget soil is about 16,000 years old, too young for its feldspar to have weathered away",
+                  "Puget Sound rocks hold a kind of feldspar that does not weather",
+                  "Feldspar forms in soil from quartz in cold climates"
+                ],
+                "answer": 0,
+                "why": "Time is one of Jenny's five soil-forming factors. Over millions of years the Piedmont's feldspar has turned to clay, leaving quartz sand, while the ice-scoured Northwest has had only thousands."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Water and acid rot rock chemically.** Acid water dissolves calcite, breaks feldspar down into clay and rusts the iron in dark minerals, while ice and roots only split rock into pieces.",
+    "**Soil air makes weathering much stronger.** Roots and microbes raise soil carbon dioxide 10 to 100 times above the open air, so buried rock rots far faster than exposed stone.",
+    "**Granite rots from its joints into grus.** Swelling biotite and softening feldspar loosen the crystals, and rounded corestones of fresh rock remain until erosion uncovers them as tors.",
+    "**Parent material and time set a soil's minerals.** Old soils keep little but quartz sand, while young glacial and wind-blown soils still hold feldspar that releases nutrients."
+  ],
+  "journal": [],
+  "footnotes": {
+    "geikie": {
+      "kind": "digression",
+      "title": "Geikie's churchyards",
+      "text": "Geikie published the study as \"Rock-weathering, as illustrated in Edinburgh churchyards\" in the Proceedings of the Royal Society of Edinburgh. He estimated that exposed marble lost about a third of an inch (8 mm) of its surface each century, among the first measurements of how fast stone weathers, and blamed frost for the bulging and cracking of slabs already loosened by acid. Two years later he became director of the Geological Survey of Great Britain."
+    },
+    "ice-lens": {
+      "kind": "technical",
+      "title": "Ice lenses",
+      "text": "Joseph Walder and Bernard Hallet modelled the process in 1985, and in 2006 Julian Murton and colleagues split blocks of chalk in the laboratory by freezing them slowly, with water available, through many simulated seasons. The models find that rock cracks fastest a few degrees below freezing, in a band of temperatures where films of water stay liquid and can still flow to the growing ice."
+    },
+    "soil-air": {
+      "kind": "technical",
+      "title": "Carbon dioxide in soil air",
+      "text": "Open air holds about 0.04 percent carbon dioxide. Soil air commonly holds 0.4 to 4 percent, more in warm, moist soil full of roots and in wet soils where gas escapes slowly. The extra carbonic acid it makes is one reason weathering is fastest in warm, wet, well-vegetated places."
+    },
+    "saprolite": {
+      "kind": "technical",
+      "title": "Saprolite",
+      "text": "From the Greek for \"rotten rock\". Saprolite keeps the rock's original structure, veins and joints included, although it has lost much of its weight in solution and can be dug with a spade. Engineers sometimes treat it as soil and sometimes as rock, and road builders in granite country often meet it."
+    }
+  }
+}

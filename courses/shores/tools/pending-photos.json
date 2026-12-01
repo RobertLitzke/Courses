@@ -1,0 +1,47 @@
+[
+ {
+  "lesson": "lifted",
+  "part": "Two kelps",
+  "after": "By 2020, four years on, the shores lifted by less than a metre had mostly recove",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Bleached coralline algae and dead seaweed on reef lifted out of the sea at Kaikōura in November 2016.",
+   "options": {
+    "photo": "kaikoura-uplift",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons, Category:2016 Kaikōura earthquake (and its subcategories on coastal uplift): a reef lifted out of the sea with bleached coralline algae or dead bull kelp, e.g. near Waipapa Bay, Okiwi Bay or the Kaikōura Peninsula. Flickr CC also has many (search 'Kaikoura uplift reef'). Check the licence is PD, CC0, CC BY or CC BY-SA."
+ },
+ {
+  "lesson": "sunk",
+  "part": "The meadow at Portage",
+  "after": "The spruce died within a year or two, as the salt reached their roots, and their",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "The tidal flats and dead spruce at Portage, at the head of Turnagain Arm, where the ground dropped about 2 metres in 1964.",
+   "options": {
+    "photo": "portage-flats",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons: 'Portage ghost forest' or Category:Portage, Alaska (dead Sitka spruce standing on the tidal flats of Turnagain Arm, killed by the 1964 subsidence). USGS 1964 earthquake photo library (public domain) also has Portage after the earthquake."
+ },
+ {
+  "lesson": "next",
+  "part": "What the last one did",
+  "after": "Atwater's riverbanks hold a whole stack of such soils, each a marsh dropped and ",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Salt marsh and tideflat on Willapa Bay at low tide. A drop of a metre would put most of this marsh below its lower edge.",
+   "options": {
+    "photo": "willapa-marsh",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons: Category:Willapa National Wildlife Refuge or Category:Willapa Bay: salt marsh and tideflat at low tide. US Fish and Wildlife Service photos on Commons or Flickr are public domain."
+ }
+]

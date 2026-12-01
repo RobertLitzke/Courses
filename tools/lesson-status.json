@@ -312,12 +312,25 @@
       "note": "Philosophy: What was Plato's Gig? Outline v3 (27 Nov 2026) in project files philosophy/outline.md. All 25 trunk lessons and 17 branch lessons written 27 Nov 2026, with student read-throughs and a full fact check (PhilPapers 2020 shares verified). Photos for lessons 1 to 4 are parked in tools/pending-photos.json; lessons 5 on have none picked yet.",
       "lessons": {}
     },
+    "old-weather": {
+      "student": "done",
+      "facts": "done 2026-12-01 (in-thread check with sources; /mnt/project-files/bridges/old-weather/fact-review.md)",
+      "expectsPhotos": true,
+      "note": "Bridge between Clouds and Geology (old-weather in catalog/map.json). Outline v2 and its reviews in project files bridges/old-weather/. Four lessons written 1 Dec 2026 with a student read-through and a fact check; seven photos parked in tools/pending-photos.json.",
+      "lessons": {}
+    },
     "textiles": {
       "student": "done",
       "facts": "done 2026-11-27 (reviewers for lessons 1 to 20 and branch W, thread check for the rest; /mnt/project-files/textiles/fact-review.md)",
       "expectsPhotos": true,
       "note": "Fabric & Form. Rob's outline v2 (27 Nov 2026) in project files textiles/outline-v2-rob.md. All 27 trunk lessons and branches M, K, W and F written 27 Nov 2026 with student read-throughs and a full fact check. Two Aral Sea photos are parked in tools/pending-photos.json; other lessons have none picked yet.",
       "lessons": {}
+    },
+    "clocks": {
+      "student": "done",
+      "facts": "done 2026-12-01 (project files bridges/clocks/fact-check-notes.md)",
+      "expectsPhotos": true,
+      "note": "A bridge between Botany and Geology (catalog/map.json, bridge clocks). Outline and reviews in project files bridges/clocks/."
     },
     "oscillator": {
       "student": "done",
@@ -331,6 +344,46 @@
       "expectsPhotos": true,
       "note": "Bridge between Clouds and Astronomy (catalog/map.json). Outline, reviews and read-throughs in project files bridges/sky-light/. Seven photos parked for Rob's PC; the course icon is a split of the Clouds and Astronomy icons, a stand-in.",
       "lessons": {}
+    },
+    "big-zoom": {
+      "student": "done",
+      "facts": "done 2026-12-01 (in-thread check, /mnt/project-files/bridges/big-zoom/fact-review.md)",
+      "expectsPhotos": true,
+      "note": "The sky at 2000 mm, the bridge between Out of Auto (photography) and Astronomy. Outline, review and fact check in project files bridges/big-zoom/. All four lessons written 1 Dec 2026; seven photos parked in tools/pending-photos.json.",
+      "lessons": {}
+    },
+    "shores": {
+      "student": "done",
+      "facts": "done 2026-12-01 (thread check; /mnt/project-files/bridges/shores/fact-review.md)",
+      "note": "Shores that move, a bridge between Geology and Ecology (Rob chose it 2026-12-01). Outline, outline review and fact notes in project files bridges/shores/. All four lessons written 1 Dec 2026; three photos parked in tools/pending-photos.json.",
+      "lessons": {
+        "bands": {
+          "noPhotos": true
+        }
+      }
+    },
+    "plants-cloth": {
+      "student": "done",
+      "facts": "done 2026-12-01 (bridges/plants-cloth/fact-check-notes.md in the project files)",
+      "note": "A bridge between Botany and Fabric & Form, written 1 Dec 2026 from the outline in bridges/plants-cloth/ (project files)."
+    },
+    "rock-soil": {
+      "student": "done",
+      "facts": "done 2026-12-01 (thread check; /mnt/project-files/bridges/rock-soil/fact-review.md)",
+      "expectsPhotos": true,
+      "note": "From rock to soil, the bridge between Geology and Dirt. Outline, reviews, read-through and fact check in /mnt/project-files/bridges/rock-soil/. All four lessons drafted 2026-12-01; eight photos parked in tools/pending-photos.json.",
+      "lessons": {}
+    },
+    "forest-floor": {
+      "student": "done",
+      "facts": "done 2026-12-01 (/mnt/project-files/bridges/forest-floor/fact-review.md)",
+      "expectsPhotos": true,
+      "note": "Bridge between Dirt and Fungi, written 1 Dec 2026. Outline, reviews and the read-through in /mnt/project-files/bridges/forest-floor/. Five photos parked for Rob's PC."
+    },
+    "testing": {
+      "student": "done",
+      "facts": "done 2026-12-01 (project files: bridges/testing/fact-check-notes.md)",
+      "note": "A bridge between Philosophy and Astronomy; student read-through notes in bridges/testing/read-through/."
     }
   },
   "notStarted": []

@@ -1,0 +1,215 @@
+{
+  "id": "moon",
+  "n": 1,
+  "title": "Photographing the Moon",
+  "teaches": "Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat",
+  "parts": [
+    {
+      "title": "A flat white plate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**The challenge.** The full Moon is up over the trees, round and brilliant, and you zoom all the way to 2000 mm. The first frame is a white disc with nothing on it. You turn the exposure down until the disc turns grey, and what you get is a flat plate with darker smudges on it, like a coin worn smooth. A week earlier, when the Moon was half lit, a friend with the same camera got a picture full of craters, each with a black shadow beside it, strung along the edge between the lit half and the dark half. The camera and the lens were the same. The difference was where the Sun was."
+        },
+        {
+          "type": "text",
+          "text": "In this lesson we will set the exposure for the Moon, find where on it the craters stand out, and use the same shadows to measure the height of a mountain on the Moon, as Galileo did late in 1609."
+        }
+      ]
+    },
+    {
+      "title": "A rock in full sunlight",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The night around the Moon is dark, and the camera's meter sees mostly black. Left to itself it brightens the picture until the black is a dull grey, and the Moon, a small part of the frame, comes out as a white blob with no detail. The meter is wrong because the Moon is not a night subject. Its face is grey rock lit by the same unfiltered sunlight that falls on a beach at noon, and it needs a daylight exposure."
+        },
+        {
+          "type": "text",
+          "text": "Astronomers' rule of thumb for the full Moon is f/11 with a shutter speed of 1 over the ISO, so f/11 at 1/100 s at ISO 100. It is sometimes called the Looney 11 rule, after the sunny 16 rule it is borrowed from.[^looney] The P950's widest aperture at 2000 mm is f/6.5, which lets in about one and a half stops more light than f/11 (a stop is a doubling of the light), so the full Moon wants about 1/300 s at ISO 100. These are starting values. Check the histogram, the graph of brightness the camera can show over the picture, and keep the brightest part of the Moon just short of its right-hand edge, where the brightest tones sit."
+        },
+        {
+          "type": "text",
+          "text": "A half Moon needs about two stops more exposure than a full one, since each patch of its lit half is four or five times dimmer than at full (the reason comes below), so about 1/80 s at f/6.5 and ISO 100, and a thin crescent, low in a twilight sky, needs about three stops more again. The part of the Moon near the edge between light and dark is always the dimmest, because there the sunlight arrives at a low angle and is spread over more ground. Set these in manual (M) mode, since exposure compensation on the P950 only goes to two stops either way."
+        },
+        {
+          "type": "text",
+          "text": "At these speeds the turning of the sky does not matter. The Earth's turning carries the Moon across the sky with the stars, at about 15 arcseconds a second (an arcsecond is a sixtieth of an arcminute, which is a sixtieth of a degree; the Moon's own motion round the Earth is about thirty times slower). At 2000 mm one pixel covers about 0.77 arcseconds, so the Moon drifts across about 20 pixels each second, and in 1/300 s it moves less than a tenth of a pixel. The camera's own shake matters a great deal: at 2000 mm the frame is only about one degree wide, and a light touch on the shutter button moves it by more than the Moon's width. Use a tripod, turn the stabiliser off (on a tripod it can add a wobble of its own), and fire the shutter with the 2 s self-timer so the tripod settles before the exposure.[^kit]"
+        },
+        {
+          "type": "text",
+          "text": "Focus is the last thing to get right. The Moon mode on the P950's mode dial frames the Moon and focuses at infinity, which is a good start. For the sharpest picture use manual focus at full zoom and magnify the view on the screen until the craters on the edge are crisp. Each pixel covers 0.77 arcseconds, but the picture is not that sharp. Light passing through a lens opening as small as the P950's, about 55 mm across at the long end, spreads a point into a blur about 2.5 arcseconds wide, and the moving air above you, even on a good night, smears it over 2 to 4 arcseconds. So the finest detail in a Moon picture is about 3 to 5 pixels across, which on the Moon is a crater about 4 to 7 km wide."
+        }
+      ]
+    },
+    {
+      "title": "Where the shadows are long",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The line on the Moon between the lit half and the dark half is called the **terminator**. Standing on the Moon at the terminator, you would see the Sun on the horizon, rising or setting. Everything there throws a long shadow, as a fence post does at sunrise, and the walls of each crater, a few kilometres high, throw shadows tens of kilometres across its floor. A little way into the lit side the Sun is higher, the shadows are shorter, and the same craters are harder to pick out."
+        },
+        {
+          "type": "text",
+          "text": "In *Two shadows* the length of a stick's shadow gave the Sun's angle at Alexandria. On the Moon it works the other way: the Sun's angle above a crater sets the length of its wall's shadow. As the Moon goes round the Earth, about once a month, the Sun rises slowly over each place on its face, and the terminator sweeps across the disc from right to left as the Moon waxes from new to full (seen from the northern hemisphere)."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "light",
+          "caption": "The Moon as it looks from Earth through the month, and a crater on it in profile, lit from the right",
+          "task": "Make a guess, then find an evening when the crater's wall throws a shadow part way across its floor",
+          "goal": "low-sun"
+        },
+        {
+          "type": "text",
+          "text": "At full Moon the Sun is behind you, straight over your shoulder. Seen from the Moon, the Sun stands high over the middle of the face, and every shadow falls behind the thing that casts it, out of our sight. What is left is the difference in colour between the dark lava plains (the *maria*, or seas) and the paler highlands, which is why a full Moon looks like a flat map rather than a ball. It is also by far the brightest Moon, giving about ten times the light of a half Moon in total. Twice the lit area accounts for a factor of two. Most of the rest comes from shadows: at half Moon much of the lit ground lies in the shadow of its own hills, boulders and even dust grains, and at full Moon almost none does. The last factor, about 1.4, comes in the day or so around full.[^surge]"
+        },
+        {
+          "type": "text",
+          "text": "So for craters, photograph the Moon any night but full, and look along the terminator. On a waxing Moon the Sun is rising there, and the terminator moves across about 12 degrees of the Moon's face each day (a thirtieth of the way round), so a crater is at its best for an evening or two. Coming back on later evenings gives a new row of craters each time."
+        }
+      ]
+    },
+    {
+      "title": "Galileo measures a mountain",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the autumn of 1609 Galileo, a professor of mathematics at Padua, built a telescope that magnified about twenty times, from lenses he ground himself. Over several weeks from late November he drew the Moon at different phases. Aristotle's followers held that the heavens were perfect, and that the Moon was a smooth, flawless sphere. What Galileo saw at the terminator was not smooth at all. The edge between light and dark was ragged, and out in the dark part, cut off from the lit side, were small points of light. Over a few hours they grew and joined the lit part."
+        },
+        {
+          "type": "text",
+          "text": "He recognised the sight from the Earth. At dawn the Sun lights the tops of mountains while the valleys below are still dark, and the lit tops spread downwards as the Sun climbs. The points of light were peaks catching the sunrise. In *Sidereus Nuncius* (*The Starry Messenger*), published in March 1610, he went further and worked out how tall they were.[^harriot]"
+        },
+        {
+          "type": "text",
+          "text": "The geometry is a right-angled triangle. The last ray of sunlight that grazes the Moon at the terminator just touches the surface there, at a right angle to the line from the Moon's centre (it is a tangent). A peak some way into the dark side catches that ray only if its top reaches up to it. The triangle's right angle is at the terminator. One short side is the Moon's radius, from the centre to the terminator; the other runs along the grazing ray, from the terminator to the peak's top; the long side runs from the Moon's centre to the peak's top, and is the radius plus the peak's height. Pythagoras's rule gives that long side, and so the height. For distances of a few hundred kilometres the height comes out very close to the distance squared divided by the Moon's diameter."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "peak",
+          "caption": "A slice through the Moon at the terminator, seen from the side: the grazing sunlight, and a mountain in the dark beyond it",
+          "task": "Raise the mountain until its sunlit top sits a twentieth of the Moon's width beyond the terminator",
+          "goal": "galileo"
+        },
+        {
+          "type": "text",
+          "text": "Galileo judged that some lit points sat a twentieth of the Moon's width beyond the terminator. Taking the Moon to be 2,000 Italian miles across, a twentieth is 100 miles, and the sum gives just under five miles; he wrote that the mountains must be more than four miles high, taller than any mountain then measured on the Earth. With today's value for the Moon's size, a twentieth of its width gives about 9 km. The highest lunar mountains rise about 5 km above the plains around them, so his twentieth was an overestimate, and a fair one for a guess by eye through a small, blurred telescope. The method was sound, and it settled the question he cared about: the Moon is a world with mountains, made of the same sort of stuff as the Earth."
+        },
+        {
+          "type": "text",
+          "text": "You can watch the same thing at 2000 mm. A day or two after first quarter, look just beyond the terminator in the southern highlands, where the land is roughest, and you will often find isolated points of light that are mountain tops in the sunrise. Two frames an hour apart show them grow."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Six questions on photographing the Moon",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does the camera's meter overexpose the Moon when it is left on automatic?",
+                "choices": [
+                  "It averages the dark sky with the small sunlit disc",
+                  "The Moon's light is too faint for the meter to read",
+                  "The long lens dims the light reaching the meter",
+                  "Moonlight is a colour the meter does not measure"
+                ],
+                "answer": 0,
+                "why": "The frame is mostly black sky, so the meter brightens it toward grey. The Moon is a small patch of sunlit rock that needs a daylight exposure, about 1/300 s at f/6.5 and ISO 100 for a full Moon."
+              },
+              {
+                "ask": "Where on a half Moon do craters show the most relief in a photograph?",
+                "choices": [
+                  "Along the line between the lit and dark halves",
+                  "At the middle of the lit half",
+                  "Around the bright outer edge of the disc",
+                  "Evenly everywhere on the lit half"
+                ],
+                "answer": 0,
+                "why": "At the terminator the Sun is on the Moon's horizon, so crater walls throw long shadows. Farther into the lit half the Sun is higher and the shadows shrink."
+              },
+              {
+                "ask": "Why does a full Moon photograph as a flat map rather than a ball?",
+                "choices": [
+                  "The Sun is behind the camera, so shadows fall out of sight",
+                  "The full Moon is farther away than the half Moon",
+                  "Moonlight at full Moon is too bright to show any detail",
+                  "The Earth's shadow falls on the Moon's craters"
+                ],
+                "answer": 0,
+                "why": "At full Moon the Sun lights the face straight on from behind us. Every shadow falls behind what casts it, and only the light and dark rock of the plains and highlands is left."
+              },
+              {
+                "ask": "On a tripod at 2000 mm, why fire the shutter with the 2 s self-timer?",
+                "choices": [
+                  "Pressing the button shakes the frame by more than the Moon's width",
+                  "The sensor needs two seconds to cool before a night exposure",
+                  "The Moon drifts out of focus during the first two seconds",
+                  "The self-timer switches on the camera's Moon mode"
+                ],
+                "answer": 0,
+                "why": "The frame at 2000 mm is about one degree wide, so a tiny movement of the camera is a large movement in the picture. The timer lets the tripod stop shaking before the exposure starts."
+              },
+              {
+                "ask": "Galileo saw points of light in the dark part of the Moon, beyond the terminator. What were they?",
+                "choices": [
+                  "Mountain tops already catching the sunrise",
+                  "Volcanoes erupting on the Moon's night side",
+                  "Stars shining through gaps in the Moon",
+                  "Sunlight reflected onto the Moon from the Earth"
+                ],
+                "answer": 0,
+                "why": "The Sun lights a high peak before the plain below it, as it does on Earth at dawn. How far the lit point sits from the terminator gives the peak's height."
+              },
+              {
+                "ask": "A lit peak sits beyond the terminator. If it were twice as far out, how much taller would the mountain have to be?",
+                "choices": [
+                  "About four times as tall",
+                  "About twice as tall",
+                  "About the same height",
+                  "About half as tall"
+                ],
+                "answer": 0,
+                "why": "The grazing ray is a tangent to the Moon, and the height needed to reach it grows with the square of the distance from the terminator: twice as far needs about four times the height."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**The Moon needs a daylight exposure.** Its face is rock in full sunlight, so start near f/11 at 1 over the ISO for a full Moon, which is about 1/300 s at f/6.5 and ISO 100.",
+    "**Craters show best along the terminator.** Where the Sun is low on the Moon's horizon crater walls throw long shadows, while at full Moon the shadows fall out of sight.",
+    "**A lit peak in the dark gives its height.** The grazing sunlight is a tangent to the Moon, so the height is about the distance from the terminator squared, divided by the Moon's diameter.",
+    "**At 2000 mm the camera's shake matters most.** Use a tripod, turn the stabiliser off and fire with the self-timer; the sky's turning barely moves the Moon in 1/300 s."
+  ],
+  "footnotes": {
+    "looney": {
+      "kind": "technical",
+      "title": "Looney 11 and sunny 16",
+      "text": "The sunny 16 rule says that a landscape in bright sun is correctly exposed at f/16 with a shutter of 1 over the ISO. The Moon's rock is dark, reflecting only about an eighth of the light that falls on it, darker than a typical sunlit landscape, so the rule opens the lens a stop: f/11. The name puns on lunar. Both rules are starting points for a check on the histogram."
+    },
+    "kit": {
+      "kind": "technical",
+      "title": "What to bring",
+      "text": "A tripod that holds the P950 still in a breeze, which matters more at 2000 mm than any rule about shutter speeds. Shoot RAW as well as JPEG if you want to bring out faint detail later, set the white balance to daylight so each frame matches, and leave the digital zoom off: it only crops the picture, and a crop on the computer afterwards gives the same result while keeping the choice open. Nikon's SnapBridge phone app can fire the shutter without touching the camera."
+    },
+    "surge": {
+      "kind": "digression",
+      "title": "The opposition surge",
+      "text": "The Moon's surface is a loose powder of rock grains, each throwing its own small shadow. When the Sun is straight behind the observer, every grain hides its own shadow and the surface brightens sharply, by about 40% in the last few degrees before full. A dry, dusty field on Earth does the same when your shadow falls on it: the ground around your head's shadow glows."
+    },
+    "harriot": {
+      "kind": "digression",
+      "title": "Thomas Harriot was first",
+      "text": "On 26 July 1609, four months before Galileo, the English mathematician Thomas Harriot drew the Moon through a six-power telescope. His sketch shows the terminator and a few dark patches, but he drew no shadows and made nothing of the ragged edge. Galileo had studied drawing in Florence and knew how light and shade show a solid shape. Harriot's drawing was not published, and Galileo's book went round Europe within months."
+    }
+  }
+}

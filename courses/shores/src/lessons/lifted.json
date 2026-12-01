@@ -1,0 +1,194 @@
+{
+  "id": "lifted",
+  "n": 2,
+  "title": "A shore lifted overnight",
+  "teaches": "What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not",
+  "parts": [
+    {
+      "title": "Two kelps",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On 3 March 1985 an earthquake of magnitude 8 on the subduction zone off central Chile lifted the coast around San Antonio and Valparaíso. At Las Cruces, where the Chilean ecologist Juan Carlos Castilla ran a coastal research station, the rocks rose by 40 to 60 centimetres. Castilla knew the shore well: the university had kept a stretch of it closed to people since 1982 and had been mapping its life for years. The bottom of the wave-beaten rock there was held by a belt of *Lessonia*, a tough brown kelp that grows in clumps as tall as a person, at the level of the lowest tides."
+        },
+        {
+          "type": "text",
+          "text": "Within a year the top of the kelp belt had died. Plants that now spent too long in the air at low tide bleached and rotted, and barnacles settled on the rock where they had been. Below, the belt grew down the rock onto ground that had been just under the lowest tides before the earthquake and was now at the right height for kelp. Castilla and a colleague followed the same belt at four shores along 150 kilometres of coast, with two shores outside the lifted area as a comparison. At every lifted shore the belt slid down the rock; at the two comparison shores it stayed where it was."
+        },
+        {
+          "type": "text",
+          "text": "On 14 November 2016 an earthquake of magnitude 7.8 tore through the northeast of New Zealand's South Island and lifted about 120 kilometres of the Kaikōura coast by between 1 and 6 metres. On the Kaikōura Peninsula itself the rocks rose by less than a metre. At Waipapa Bay, to the north, they rose by about 6 metres. Both shores had been held by bull kelp, *Durvillaea*, a heavy, rubbery kelp whose blades trail several metres in the surf at the bottom of exposed shores. David Schiel and his colleagues at the University of Canterbury had surveyed these reefs before the earthquake and went back every year after it."
+        },
+        {
+          "type": "text",
+          "text": "By 2020, four years on, the shores lifted by less than a metre had mostly recovered their seaweeds. At Waipapa Bay, where bull kelp had covered about half the rock at the bottom of the shore, there was none, and none had come back. The same kind of disturbance, a sudden lift, had been healed in a few years on one shore and not at all on the other."
+        }
+      ]
+    },
+    {
+      "title": "What dies first",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lifted shore puts every animal and plant on it higher above the tide than it was. Nothing is crushed or swept away; each one is simply left at a height where it now spends longer in the air at every low tide. Whether it survives depends on how far above its own band it has been lifted, because the top of each band is set by how long its owners can stand drying out, as Ecology's *Stripes on the rocks* showed."
+        },
+        {
+          "type": "text",
+          "text": "So the shore dies from the bottom up. Kelps, sea urchins, sea stars, anemones and the pink crusts of **coralline algae**, which live at the bottom of the shore and can stand only an hour or two in air, die within days, and on a shore lifted by several metres everything above them follows within weeks. The white band on the lifted rock at Cape Cleare, in Geology's *Barnacles above the tide*, is the bleached shells and crusts of all of them. Mussels last longer, holding seawater inside their closed shells. Barnacles, built for the long dry spells near the top of the shore, last longest, and on a shore lifted only a little they may not die at all."
+        },
+        {
+          "type": "text",
+          "text": "At Kaikōura the earthquake left tens of thousands of pāua, the large New Zealand abalone, stranded on dry rock, where they died. Then the weather made things worse. Rock lifted into the upper shore heats in the sun at low tide, often above 35 °C there, and the summer of 2017 to 2018 brought the hottest sea and air temperatures on record in New Zealand. Bull kelp that had survived at the edge of the lifted zone died in that heatwave as well.[^heat]"
+        },
+        {
+          "type": "key_ideas",
+          "title": "In short order",
+          "points": [
+            "The lowest bands die first, within days, because they can stand the least time in air.",
+            "Barnacles and other animals of the upper shore die last, or not at all after a small lift.",
+            "The bare rock left behind spans every height of the new shore, from the splash zone to the lowest tides."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Coming back",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After the dying, the lifted rock is bare at every height of the new shore. What used to be under the lowest tides is now the bottom of the shore; what used to be the middle is now near the top. For each band to form again at its proper height, young of the right kinds have to reach that rock."
+        },
+        {
+          "type": "text",
+          "text": "Barnacles and mussels send their young a long way. Their larvae drift in the plankton for weeks before settling, carried by currents for tens or hundreds of kilometres, so every stretch of the coast is showered with them each spring and summer, whether or not any adults survived there. On a lifted shore the barnacle line is usually the first band to form again, within a year or two. That is what Castilla saw at Las Cruces, where barnacles took the rock the kelp had lost."
+        },
+        {
+          "type": "text",
+          "text": "Kelps are different. Their spores or eggs sink fast and settle within metres of the parent plant, and most young bull kelp settle within a few metres of an adult.[^rafts] A kelp belt therefore comes back almost entirely by spreading from plants that survived close by. The belt is about a metre deep. On a shore lifted by less than that, the lower part of the belt is still at a height where kelp can live, and it seeds the rock below it within a few years. Las Cruces and the Kaikōura Peninsula were shores like that. On a shore lifted by several metres, the whole belt is lifted far above its range and dies, and the nearest surviving kelp may be kilometres away, on a stretch of coast that rose less, far beyond the few metres its young can reach in a year. That was Waipapa Bay."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "lift",
+          "caption": "A rocky shore lifted by an earthquake, then the years after. Bleached bands died when they were lifted too high. Barnacles and mussels come back from larvae that drift in from elsewhere; kelp comes back only by spreading from plants that survived on the same rock. A model.",
+          "task": "Guess, then watch six years after a small lift and after a large one",
+          "goal": "both",
+          "aspect_ratio": 1.45
+        },
+        {
+          "type": "text",
+          "text": "The figure turns this into a rule of thumb. How quickly a lifted shore heals depends on how far the young of each kind can travel. Kinds whose young drift for weeks are back in a year or two however big the lift was. Kinds whose young settle close to their parents come back quickly after a small lift and very slowly after a large one, because a large lift leaves no parents close by."
+        }
+      ]
+    },
+    {
+      "title": "A drop is not the reverse",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shore that sinks in an earthquake might be expected to suffer the same losses in reverse, with the top of the shore dying instead of the bottom. On rock it does not work that way. After a drop, each band finds itself lower on the shore and covered by the tide for longer. Barnacles and mussels do not die of being wet; they feed only when the water covers them. What changes is who can reach them. Sea stars and predatory snails, which hunt only under water, now reach the old barnacle band, and over months they eat it down. Meanwhile larvae settle higher on the rock, in what used to be the black lichen of the splash zone, and the bands re-form at their proper heights within a season or two."
+        },
+        {
+          "type": "text",
+          "text": "So a drop of a metre on a rocky shore kills few things outright, and the shore rearranges itself quickly. A lift of a metre kills everything in the bottom metre of the shore within days. The difference comes from Connell's rule in Ecology's *The sea star experiment*: the top of each band is a hard physical limit, and crossing it kills, while the bottom is set by other species, which take time to arrive. Lesson 3 shows that on a muddy shore, where the ruler is a marsh, the difference runs the other way."
+        }
+      ]
+    },
+    {
+      "title": "An experiment nobody planned",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lifted coast is a removal experiment on a scale no ecologist could arrange. Paine removed sea stars from a few metres of shore with a crowbar; an earthquake removes whole bands from tens or hundreds of kilometres of it, in one day, at a known date. Like Paine, ecologists need a control to read it, and the coast supplies one: shores just beyond the lifted area, with the same sea and weather, that did not move. Castilla's two comparison shores outside the lifted area in Chile served that purpose. At Kaikōura the ecologists also compared shores lifted by different amounts, from under a metre on the Peninsula to 6 metres at Waipapa Bay, which showed how the damage grew with the lift."
+        },
+        {
+          "type": "text",
+          "text": "Such experiments have happened close to home. About 1,100 years ago an earthquake on the Seattle fault lifted the shore at Restoration Point, on Bainbridge Island, by about 7 metres in a moment, a lift as large as Waipapa Bay's. Geology's Seattle branch, in *Drowned forests in Lake Washington*, tells how that shore was found. The raised shore platform there records the lift, though nothing records what happened to its barnacles and kelp. The same rule would have applied to them: the barnacles back within a year or two, and the kelp only as fast as it could spread from shores that rose less."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on lifted shores",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "After a 50 cm lift in Chile, the kelp belt grew back down the rock within a few years. After a 6 m lift in New Zealand, bull kelp was still absent four years later. Which explanation is best?",
+                "choices": [
+                  "Kelp young settle within metres of their parents, and a small lift leaves parents alive just above bare rock, while a large one kills every parent nearby",
+                  "Bull kelp needs the cold water of deep shores, and a large lift leaves the bottom of the shore in warmer, shallower water for years",
+                  "A large lift brings the rock up into the reach of sea urchins, which graze down any young kelp before it can grow"
+                ],
+                "answer": 0,
+                "why": "A kelp belt comes back by spreading from survivors. A small lift leaves the lower part of the belt at a height where it can live; a large lift leaves none within reach."
+              },
+              {
+                "ask": "An earthquake lifts a rocky shore by 2 metres. Which animals and plants die first?",
+                "choices": [
+                  "Those at the bottom of the shore, such as kelp, sea urchins and sea stars, which can stand the least time in air",
+                  "Those at the top of the shore, such as barnacles, because they end up farthest from the water and dry out first",
+                  "Those in the middle of the shore, such as mussels, because they are crushed when the rock is shaken and lifted"
+                ],
+                "answer": 0,
+                "why": "Everything is lifted by the same amount, but the kinds from the bottom of the shore have the least tolerance for drying, so they die within days."
+              },
+              {
+                "ask": "Why is the barnacle line usually the first band to form again on a lifted shore?",
+                "choices": [
+                  "Barnacle larvae drift with the currents for weeks, so they arrive from far along the coast even where no adults survived",
+                  "Barnacles that survived near the top of the shore shed young that fall straight down the rock to the new tide line",
+                  "Barnacles are the only shore animals that can settle on bare rock; the others need a film of algae to grow first"
+                ],
+                "answer": 0,
+                "why": "Adult barnacles cannot move. Their drifting larvae reach every stretch of the coast each year, so the line re-forms wherever the rock is at the right height."
+              },
+              {
+                "ask": "An earthquake drops a rocky shore by 1 metre. What happens to its barnacle band?",
+                "choices": [
+                  "It is now covered longer by the tide, sea stars and snails eat it over months, and new barnacles settle higher on the rock",
+                  "It dies within weeks, because barnacles under water for most of the day cannot close their plates to keep out silt",
+                  "It stays where it is and slowly thickens, because barnacles feed only under water and now have more time to feed"
+                ],
+                "answer": 0,
+                "why": "Being under water longer does not kill a barnacle, but it lets predators that hunt only under water reach it. Larvae fill the new band above."
+              },
+              {
+                "ask": "Why are shores just outside a lifted area valuable to ecologists studying an earthquake?",
+                "choices": [
+                  "They are a control: same sea and weather, no lift, so differences between them and the lifted shores come from the lift",
+                  "They show what the lifted shores looked like before the earthquake, since nobody had surveyed the lifted shores beforehand",
+                  "They supply the larvae that refill the lifted shores, so counting them predicts how fast each lifted shore will heal"
+                ],
+                "answer": 0,
+                "why": "As in Paine's experiment, a matching patch left alone separates the effect of the lift from an ordinary bad year."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**A lifted shore dies from the bottom up.** Kelp, urchins and sea stars stand the least time in air, so they die within days, while barnacles last longest.",
+    "**Young that drift far return first.** Barnacle and mussel larvae drift for weeks, so their bands re-form within a year or two whatever the size of the lift.",
+    "**Kelp returns only from nearby survivors.** Its young settle within metres, so a small lift heals in a few years and a lift of metres can leave a shore bare for many.",
+    "**A drop on rock kills little.** Animals covered longer are eaten over months while larvae settle higher, because the top of a band is a hard limit and the bottom is not."
+  ],
+  "journal": [],
+  "footnotes": {
+    "heat": {
+      "kind": "digression",
+      "title": "Two blows",
+      "text": "Mads Thomsen, David Schiel and colleagues estimated that the lift itself removed about three quarters of the bull kelp canopy on the reefs around Kaikōura, and that the marine heatwave of the summer of 2017 to 2018 removed much of what was left."
+    },
+    "rafts": {
+      "kind": "technical",
+      "title": "Kelp that floats",
+      "text": "Some bull kelp is buoyant, and whole plants torn off by storms drift for weeks and wash up hundreds of kilometres away, sometimes still fertile. That is how bull kelp reached many southern islands over thousands of years. A drifting plant is a rare event on any one shore, though, and recovery after the earthquake has depended on plants nearby."
+    }
+  }
+}

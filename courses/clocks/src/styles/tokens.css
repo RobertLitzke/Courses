@@ -1,0 +1,27 @@
+/* Design tokens: a sanded slice of an old trunk. The page is weathered bark,
+   lessons are on pale sapwood, and the accents are the colours of map lichen,
+   resin and the dark late wood of a ring. */
+
+:root {
+  --bg: #3b3128; /* keep in sync with theme_color in vite.config.ts and index.html */
+  --bg-2: #4d4136;
+  --panel: #f2ead9;
+  --panel-2: #e3d6bb;
+  --ink: #2a2520;
+  --ink-soft: #6a6055;
+  --text: #f2ead9;
+  --muted: #bcae99;
+  --sun: #d9c45a;
+  --sun-deep: #c9893a;
+  --rose: #b85a3c;
+  --teal: #4f8f8a;
+  --title: #ead98a;
+  --paper: #fbf7ee;
+  --good: #3f8f5a;
+  --bad: #c0392b;
+  --display: 'Fraunces', Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }

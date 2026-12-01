@@ -1,0 +1,27 @@
+{
+  "title": "Old weather in the rocks",
+  "subtitle": "A bridge between Clouds and Geology",
+  "department": "Earth Sciences",
+  "order": 90,
+  "summary": "Weather leaves no fossils of its own, but sand, soil, dust and lake mud keep a record of it. In 1960 Neil Opdyke and Keith Runcorn measured the cross-beds of fossil dunes in Wyoming and Utah and found winds from the north-east, the trade winds of a continent that then sat near the equator. Fossil soils and the oxygen in old rainwater show when the Cascades began to cast the rain shadow that keeps eastern Washington dry; the silt under the Palouse wheat records the dusty winds of the ice ages; and the striped mud of a crater lake in Ghana shows that West Africa's droughts once lasted for centuries. Four lessons for readers who have done the rain-shadow lesson in Clouds and the dune lesson in Geology.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "old-weather.save",
+  "theme": {
+    "bg": "#3a2c20",
+    "panel": "#4d3c2d",
+    "text": "#f0e6d6",
+    "accent": "#d9a45b",
+    "spine": "#8fb3c9",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First draft: four lessons on reading ancient wind and rain from fossil dunes, buried soils, wind-blown dust and lake mud.",
+    "history": []
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "le-verrier",
+    "kind": "photo",
+    "about": "Urbain Le Verrier",
+    "file": "photos/le-verrier.webp",
+    "width": 1024,
+    "height": 1402,
+    "author": "Agence de presse Meurisse. Agence photographique (commanditaire)",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reproduction_-_portrait_Le_Verrier_pour_%22Science_et_Vie%22_-_btv1b90431599.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "eddington",
+    "kind": "photo",
+    "about": "Arthur Eddington",
+    "file": "photos/eddington.webp",
+    "width": 538,
+    "height": 688,
+    "author": "George Grantham Bain Collection, Library of Congress Prints and Photographs Division Washington, D.C.",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arthur_Stanley_Eddington.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "eclipse-1919",
+    "kind": "photo",
+    "about": "1919 eclipse negative, Dyson, Eddington and Davidson",
+    "file": "photos/eclipse-1919.webp",
+    "width": 700,
+    "height": 899,
+    "author": "F. W. Dyson, A. S. Eddington, and C. Davidson",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1919_eclipse_negative.jpg",
+    "source": "Wikimedia Commons"
+  }
+]
