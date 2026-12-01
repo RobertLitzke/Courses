@@ -324,6 +324,13 @@
       "facts": "done 2026-12-01 (in-thread read of all four lessons and the circuit model, /mnt/project-files/bridges/oscillator/fact-review.md)",
       "note": "Bridge between Circuitry and Synthesizers (catalog/map.json). Outline, reviews and read-throughs in project files bridges/oscillator/. Three photos parked for Rob's PC (a 555, a Stylophone, a Moog modular).",
       "lessons": {}
+    },
+    "big-zoom": {
+      "student": "done",
+      "facts": "done 2026-12-01 (in-thread check, /mnt/project-files/bridges/big-zoom/fact-review.md)",
+      "expectsPhotos": true,
+      "note": "The sky at 2000 mm, the bridge between Out of Auto (photography) and Astronomy. Outline, review and fact check in project files bridges/big-zoom/. All four lessons written 1 Dec 2026; seven photos parked in tools/pending-photos.json.",
+      "lessons": {}
     }
   },
   "notStarted": []

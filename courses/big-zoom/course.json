@@ -1,0 +1,27 @@
+{
+  "title": "The sky at 2000 mm",
+  "subtitle": "A bridge between Photography and Astronomy",
+  "department": "Physical Sciences",
+  "order": 50,
+  "summary": "The P950's long end is about one degree wide, which is enough to put a cratered Moon, a rising Moon or Jupiter and its four moons in the frame. Four lessons take the camera out at night and re-take pictures that changed astronomy: Galileo's mountains on the Moon and his moons of Jupiter, the Moon illusion that has been argued over since Ptolemy, and star trails that record the Earth turning. Each lesson assumes the shutter and lens lessons of Out of Auto and the first and third lessons of Astronomy.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "big-zoom.save",
+  "theme": {
+    "bg": "#1a1f27",
+    "panel": "#2e3440",
+    "text": "#ebe7de",
+    "accent": "#f0b04a",
+    "spine": "#c8ccd6",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First draft of all four lessons.",
+    "history": []
+  }
+}

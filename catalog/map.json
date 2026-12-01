@@ -78,13 +78,13 @@
       ]
     },
     {
-      "id": "big-zoom", "title": "The sky at 2000 mm", "between": ["photography", "astronomy"], "promise": "The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why.", "at": 0.82,
+      "id": "big-zoom", "title": "The sky at 2000 mm", "between": ["photography", "astronomy"], "promise": "The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why.", "at": 0.82, "folder": "big-zoom",
       "in": {"photography": {"after": "lens", "needs": ["shutter", "lens"]}, "astronomy": {"after": "falling", "needs": ["shadows", "falling"]}},
       "lessons": [
-        {"id": "moon", "title": "Photographing the Moon", "teaches": "Exposing for a sunlit Moon, the terminator where craters show best, and why a full Moon looks flat"},
-        {"id": "jupiter", "title": "Four moons in the viewfinder", "teaches": "Finding Jupiter and its moons as Galileo did, and seeing them move from night to night"},
-        {"id": "trails", "title": "Star trails and the turning Earth", "teaches": "Long exposures of the night sky, why stars streak, and the pole star that stays still"},
-        {"id": "horizon", "title": "The Moon on the horizon", "teaches": "Why the rising Moon looks huge to the eye but not to the camera"}
+        {"id": "moon", "title": "Photographing the Moon", "teaches": "Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat"},
+        {"id": "horizon", "title": "The Moon on the horizon", "teaches": "Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure"},
+        {"id": "trails", "title": "Star trails and the turning Earth", "teaches": "How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still"},
+        {"id": "jupiter", "title": "Four moons in the viewfinder", "teaches": "Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them"}
       ]
     },
     {

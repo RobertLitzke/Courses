@@ -1,0 +1,210 @@
+{
+  "id": "jupiter",
+  "n": 4,
+  "title": "Four moons in the viewfinder",
+  "teaches": "Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them",
+  "parts": [
+    {
+      "title": "Three little stars",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**The challenge.** Jupiter is the bright, steady point low in the east after dark, and at 2000 mm you expect a planet. The first frame, on automatic, is a white blob with a glow round it, like the full Moon in the first lesson. With the exposure turned down it becomes a small pale disc about 50 pixels across, with two faint brownish bands across it and black sky all round. The picture you want shows the disc and, in a line through it, four tiny points: the moons Galileo found in January 1610. They were in the sky in both frames, but neither exposure recorded them."
+        },
+        {
+          "type": "text",
+          "text": "In this lesson we will follow Galileo's first week with Jupiter, find and expose for the planet and its moons, watch the moons change places from night to night, and use their orbits to weigh Jupiter."
+        }
+      ]
+    },
+    {
+      "title": "Galileo's first week",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On the evening of 7 January 1610, in Padua, Galileo turned his new twenty-power telescope on Jupiter and noticed three small stars near it, two to the east and one to the west, in a straight line along the planet's path. He took them for background stars and noted them only because they were so neatly lined up. The next evening, \"guided by I know not what fate\", he looked again, and all three were to the west of Jupiter, closer together."
+        },
+        {
+          "type": "text",
+          "text": "That made no sense for background stars. According to the tables, Jupiter was then moving slowly westward against the stars. Stars that stood still would have been left to its east, but these were now all to its west, as if Jupiter had moved east past them. Galileo began to watch every clear night. On 10 January there were only two, both to the east, and he guessed the third was hidden behind the planet. On 13 January there were four. Within a week he had concluded that these were not stars at all but four bodies going round Jupiter, as the Moon goes round the Earth, carried along with the planet as it moved."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "nights",
+          "caption": "Jupiter and its four large moons on the evenings after 7 January 1610, as the P950 would have shown them, with Galileo's notes for the nights he recorded",
+          "task": "Step through the nights and find one when a moon is out of sight",
+          "goal": "hidden"
+        },
+        {
+          "type": "text",
+          "text": "His three stars on 7 January were in fact four: Io and Europa were so close together in line that they looked like one. On that night they sat almost exactly in line, within a few arcseconds, which neither Galileo's telescope nor the P950 can separate."
+        },
+        {
+          "type": "text",
+          "text": "The discovery mattered beyond astronomy. One objection to Copernicus was that if the Earth moved round the Sun, it would leave its Moon behind. Here was a planet everyone agreed was moving, carrying four moons with it. It also showed that not everything in the sky goes round the Earth. Galileo rushed *Sidereus Nuncius* into print by March, naming the moons the Medicean Stars after the Grand Duke of Tuscany, Cosimo II de' Medici, and was soon given a post at his court in Florence.[^marius]"
+        }
+      ]
+    },
+    {
+      "title": "Finding it and exposing for it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Jupiter is usually the brightest point in the night sky after the Moon and Venus, and it does not twinkle as much as a star does. It is well placed for several months around the time it is opposite the Sun, which an almanac or a planetarium app gives. In those months it rises in the east around dusk and climbs high in the south around midnight."
+        },
+        {
+          "type": "text",
+          "text": "At 2000 mm the frame is about one degree wide, and the sky carries Jupiter across it in about four minutes, so finding it at full zoom is like looking for a coin through a drinking straw. Frame it at a short focal length, centre it, and zoom in a step at a time, recentring as you go. The P950's snap-back zoom button, on the side of the lens barrel, widens the view while you hold it down, so you can find the planet again, and returns to the long end when you let go. Focus manually at full zoom, magnifying the screen until the disc's edge is sharpest; autofocus hunts on a small bright point. Leave the digital zoom off."
+        },
+        {
+          "type": "text",
+          "text": "Jupiter is five times as far from the Sun as the Earth is, so sunlight there is about 27 times weaker than on the Moon. Its clouds reflect about four times as much of it as the Moon's grey rock, so the disc is about seven times dimmer than the full Moon's face, around 1/200 s at f/6.5 and ISO 400. That shows the bands, a little blurred: Jupiter is only 30 to 50 arcseconds across, 40 to 65 pixels at 2000 mm, and the blur of the lens and the air spreads every detail over 3 to 5 pixels."
+        },
+        {
+          "type": "text",
+          "text": "The moons are each about a thousandth as bright as Jupiter in total, but their light falls on a few pixels instead of thousands, so on those few pixels they are only about four to eight times dimmer than the disc, and need two or three stops more exposure: start near 1/30 s at ISO 400, or 1/15 s at ISO 800. The disc burns out to white at those settings. Keep the shutter faster than about 1/10 s, since at 2000 mm a point drifts two pixels in a tenth of a second (*Star trails*). The best picture is two frames, one for the disc and one for the moons, taken within a minute of each other so that nothing has moved, and laid over each other on the computer."
+        }
+      ]
+    },
+    {
+      "title": "Night to night",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The four moons go round Jupiter at very different speeds. Io, the closest, goes round in 1.8 days; Europa in 3.6; Ganymede, the largest moon in the Solar System, in 7.2; and Callisto, the farthest, in 16.7. Their orbits lie close to the plane of Jupiter's equator, which we see nearly edge on, so from here each moon seems to swing back and forth along a line through the planet, passing in front of the disc on one side of its orbit and behind it on the other."
+        },
+        {
+          "type": "text",
+          "text": "The pattern is different every night, and Io changes visibly within an hour or two. A series of frames, one each clear evening at the same zoom, is a good way to see it: lined up one above the other, as Galileo drew them, the dots trace out waves, each as wide as its moon's orbit and as long as its period, and each moon can be identified by how far out it swings and how fast it comes back.[^romer]"
+        }
+      ]
+    },
+    {
+      "title": "Weighing Jupiter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The moons' orbits tell us how hard Jupiter pulls, and so how heavy it is. The reasoning takes two steps, both from *The falling Moon*."
+        },
+        {
+          "type": "text",
+          "text": "First, the moons obey Kepler's third rule ([[Kepler's laws]]): for bodies going round the same centre, the time to go round grows as the distance to the power one and a half. Callisto is 4.5 times as far from Jupiter as Io, and 4.5 to the power one and a half is 9.4; Callisto's 16.7-day orbit is 9.4 times Io's 1.8 days. So the inverse-square pull that holds the Moon to the Earth holds Jupiter's moons to Jupiter as well."
+        },
+        {
+          "type": "text",
+          "text": "Second, a heavier central body pulls harder at the same distance and swings its moons round faster: four times the mass, twice the speed and half the time. Io is about 1.1 times as far from Jupiter as our Moon is from the Earth. Moved out to the Moon's distance, by Kepler's rule it would take about 1.5 days to go round. The Moon takes 27.3 days, about 18 times as long. Since the speed grows as the square root of the pull, going round 18 times faster at the same distance needs a pull 18 × 18, about 320, times as strong. The pull at a given distance grows in step with the central body's mass, so Jupiter has about 320 times the Earth's mass. The modern value is 318. On a graph whose scales step by ten times, Kepler's rule makes a straight line through the moons; a heavier planet moves the whole line down to shorter periods, a lighter one up, which is how the figure below weighs Jupiter."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "weigh",
+          "caption": "Each moon's distance from Jupiter and the time it takes to go round, on scales that step by ten times, with the line Kepler's rule predicts for a planet of the mass you choose",
+          "task": "Find the mass whose line passes through all four moons",
+          "goal": "weighed"
+        },
+        {
+          "type": "text",
+          "text": "You can make the measurement yourself. Jupiter's own disc, 143,000 km wide, is the ruler: over a few weeks of frames, the farthest each moon gets from the planet's centre, counted in Jupiter's widths, gives the size of its orbit, from about 3 widths for Io to about 13 for Callisto, and the time from one farthest swing to the east of the planet to the next gives its period. Those four pairs of numbers, distance and period, are the four points in the figure, and the line through them gives Jupiter's mass."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Six questions on Jupiter and its moons",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Galileo decide the little stars near Jupiter were not background stars?",
+                "choices": [
+                  "They moved with Jupiter and changed sides from night to night",
+                  "They were much brighter than any star nearby",
+                  "They had visible discs in his telescope",
+                  "They appeared only when Jupiter was high in the sky"
+                ],
+                "answer": 0,
+                "why": "Background stars keep their places while a planet moves past them. These stayed near Jupiter as it moved and switched from east to west and back, so they had to be going round it."
+              },
+              {
+                "ask": "At 2000 mm, why does one exposure rarely show both Jupiter's bands and its moons?",
+                "choices": [
+                  "The moons need two or three stops more light, which burns out the disc",
+                  "The moons move too fast to be caught at the disc's shutter speed",
+                  "The bands only show in exposures longer than a second",
+                  "The moons are hidden by the glare of the bands"
+                ],
+                "answer": 0,
+                "why": "The disc is bright enough for about 1/200 s at ISO 400. Each moon's light falls on only a few pixels, but those pixels are still four to eight times dimmer than the disc's, so the moons need around 1/30 s, which turns the disc white. Two frames solve it."
+              },
+              {
+                "ask": "Why do Jupiter's moons appear to move back and forth along a line?",
+                "choices": [
+                  "Their orbits are seen nearly edge on from Earth",
+                  "They really move in straight lines through Jupiter",
+                  "Jupiter's gravity pulls them into a line each night",
+                  "The camera's sensor flattens their circular paths"
+                ],
+                "answer": 0,
+                "why": "The moons go round in circles close to the plane of Jupiter's equator, which we see almost edge on, so each circle looks like a line along which the moon swings."
+              },
+              {
+                "ask": "Why should the shutter stay faster than about 1/10 s for Jupiter's moons at 2000 mm?",
+                "choices": [
+                  "The turning sky drifts a point about two pixels in a tenth of a second",
+                  "The moons move round Jupiter too quickly for longer exposures",
+                  "Longer exposures make the moons too bright to see",
+                  "The camera's stabiliser stops working after a tenth of a second"
+                ],
+                "answer": 0,
+                "why": "At 2000 mm each pixel covers about 0.77 arcseconds, and the sky turns 15 arcseconds a second, so a point smears about two pixels in 1/10 s."
+              },
+              {
+                "ask": "Callisto is about 4.5 times as far from Jupiter as Io. About how much longer does it take to go round?",
+                "choices": [
+                  "About 9.4 times as long",
+                  "About 4.5 times as long",
+                  "About 20 times as long",
+                  "About 2.1 times as long"
+                ],
+                "answer": 0,
+                "why": "Kepler's third rule: the period grows as the distance to the power one and a half, and 4.5 to the power 1.5 is about 9.4. Io takes 1.8 days and Callisto 16.7."
+              },
+              {
+                "ask": "Io is about as far from Jupiter as the Moon is from the Earth but goes round much faster. What does that tell us?",
+                "choices": [
+                  "Jupiter pulls far harder, so it is far more massive than the Earth",
+                  "Io is much lighter than the Moon",
+                  "Jupiter spins faster than the Earth does",
+                  "Io is held by Jupiter's magnetism as well as its gravity"
+                ],
+                "answer": 0,
+                "why": "At the same distance, a stronger pull swings a moon round faster, and the pull grows with the central body's mass. Io's speed puts Jupiter at about 318 Earth masses; the moon's own mass hardly matters."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Jupiter's moons go round Jupiter.** Galileo saw them change sides from night to night in January 1610, the first bodies found to orbit something other than the Earth or the Sun.",
+    "**The disc and the moons need different exposures.** At 2000 mm the bands show near 1/200 s at ISO 400, while the moons need two or three stops more and a shutter faster than 1/10 s.",
+    "**The moons swing back and forth in a line.** We see their orbits nearly edge on, with periods from 1.8 to 16.7 days, so the pattern changes every night.",
+    "**A moon's orbit weighs its planet.** If Io were at our Moon's distance it would go round about 18 times faster than our Moon does, so Jupiter pulls about 320 times harder: it has about 318 Earth masses."
+  ],
+  "footnotes": {
+    "marius": {
+      "kind": "digression",
+      "title": "Who saw them first, and their names",
+      "text": "The German astronomer Simon Marius wrote in 1614 that he had first seen the moons on 29 December 1609. That date was in the old Julian calendar, still used in Protestant Germany; in Galileo's calendar it was 8 January 1610, a day after Galileo. Galileo accused him of plagiarism. Historians now think Marius probably did find them on his own, but published four years later. The names used today, Io, Europa, Ganymede and Callisto, lovers of Zeus, were proposed by Marius at Kepler's suggestion. Galileo's numbering, I to IV, was used more widely until the twentieth century."
+    },
+    "romer": {
+      "kind": "digression",
+      "title": "Io measures the speed of light",
+      "text": "Io passes into Jupiter's shadow on nearly every 1.8-day orbit, and the moment it vanishes can be timed. In 1676 the Danish astronomer Ole Rømer, working in Paris, found that the eclipses came several minutes later than predicted when the Earth was on the far side of its orbit from Jupiter, and earlier when it was near. He put it down to the time light takes to cross the extra distance, the first evidence that light does not arrive instantly."
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "id": "horizon",
+  "n": 2,
+  "title": "The Moon on the horizon",
+  "teaches": "Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure",
+  "parts": [
+    {
+      "title": "The Moon that shrank in the picture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**The challenge.** A full Moon comes up behind the hills, orange and enormous, far bigger than it ever looks high in the sky. You set up at 2000 mm and take a frame as its lower edge clears the ridge, and three hours later, when it is high and white, you take another. On the computer the rising Moon measures 2,400 pixels across and the high one 2,420. The huge Moon was, if anything, the smaller one."
+        },
+        {
+          "type": "text",
+          "text": "The camera is right. In this lesson we will see why the rising Moon really is a little smaller, look at the old and unfinished argument about why it looks larger, and then find what the air does to a Moon near the horizon, and a change in the Moon's size over the month that the camera records and the eye misses."
+        }
+      ]
+    },
+    {
+      "title": "The camera as a ruler",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At 2000 mm each pixel of the P950's sensor covers about 0.77 arcseconds of sky, so the Moon, about 31 arcminutes across, spans about 2,400 pixels: a ruler with 2,400 marks. Measure the width, not the height, since the air near the horizon squashes the Moon from top to bottom, as we will see below."
+        },
+        {
+          "type": "text",
+          "text": "The rising Moon is smaller because it is farther away. When the Moon is overhead you stand on the side of the Earth facing it, one Earth radius (6,400 km) closer to it than the Earth's centre is. When it is on the horizon you are off to one side, and you are about as far from it as the Earth's centre is. So the rising Moon is farther away by about one Earth radius, 1.7% of its distance, and 1.7% narrower than it would be overhead: about 40 pixels at 2000 mm. From Seattle the Moon never stands straight overhead; three hours after rising it is perhaps 30 degrees up, and the difference is under 1%, as in the challenge."
+        },
+        {
+          "type": "text",
+          "text": "The eye's impression goes the opposite way and is far larger. People asked to judge the rising Moon commonly say it looks one and a half to two times as wide as the high Moon. The drawing below tries a small version of the effect on you."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "illusion",
+          "caption": "A Moon rising over a ridge, and a Moon high in an empty sky whose size you set",
+          "task": "Make the two Moons look the same size by eye, then measure",
+          "goal": "measured"
+        }
+      ]
+    },
+    {
+      "title": "Eighteen centuries of explanations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **Moon illusion** is one of the oldest problems in the study of perception. Around AD 150 Ptolemy, in Alexandria, put it down to the moist air near the horizon magnifying the Moon, the way water makes a pebble in a stream look larger. That explanation fails on the camera's evidence: the air does bend the Moon's light, but it squashes the Moon rather than enlarging it.[^ptolemy]"
+        },
+        {
+          "type": "text",
+          "text": "About 870 years later, in Cairo, Ibn al-Haytham argued in his *Book of Optics* that the illusion is made in the mind. We do not see the sky as a half sphere, he wrote, but as a flattened vault, close overhead and far off at the horizon, where we see a long stretch of ground and buildings receding toward it. An object whose image on the eye is the same size, but which seems farther away, is judged to be larger. This is the **apparent distance** explanation, and in some form it is still the most widely held."
+        },
+        {
+          "type": "text",
+          "text": "In 1962 the psychologists Lloyd Kaufman and Irvin Rock tested it with an apparatus built round a sheet of half-silvered glass, through which an observer saw the real sky with a lit disc reflected into it, so that an artificial Moon seemed to hang either over the horizon or high up, and asked people to adjust a second Moon to match. With the land in view, the horizon Moon was judged about a third to a half larger than the high one. With the land hidden from view, so that the horizon Moon hung in an empty sky, the effect almost disappeared.[^tube] The ground in view is needed for the illusion. Why the brain uses it in this way is still argued over: some researchers hold that the horizon Moon looks larger and nearer at the same time, which the simple apparent distance account does not explain. The question remains open."
+        }
+      ]
+    },
+    {
+      "title": "What the air does to a low Moon",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The camera does record two real effects of the air on a Moon near the horizon. The first is **refraction**: light bends as it passes from thin air high up into the denser air near the ground, so everything near the horizon is seen a little higher than it really is. The lift is largest right at the horizon, about 35 arcminutes, more than the Moon's whole width, and falls off quickly with height. The Moon's lower edge is lifted more than its upper edge, so the Moon is squashed from top to bottom."
+        },
+        {
+          "type": "text",
+          "text": "The second is the length of the path through the air. Light from a Moon just above the horizon crosses tens of times as much air as light from overhead. The air scatters blue light more than red, as it does to make the sky blue, so the low Moon is dimmer and orange. The heat shimmer from *The lens* is worse too, since there is so much more air to look through."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "squash",
+          "caption": "The Moon at different heights above a flat horizon, with the squash, dimming and colour that the air gives it",
+          "task": "Lower the Moon to within a degree of the horizon",
+          "goal": "low"
+        },
+        {
+          "type": "text",
+          "text": "For the photograph this means more exposure than the high Moon needs: a Moon 5 degrees up wants about two and a half stops more than a high full Moon's 1/300 s, around 1/60 s at f/6.5 and ISO 100, and one within a degree or two of the horizon five stops or more. Haze changes the figure from night to night, so check the histogram. The Moon also rises fast against the land in a long-lens frame, its own width in about two minutes, so take frames often. Look up the moonrise time and direction for your spot; a ridge or a line of trees hides the true horizon, and the Moon clears it a few minutes late.[^plan]"
+        }
+      ]
+    },
+    {
+      "title": "A change the eye misses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Moon does change size in a way the camera can measure. *The falling Moon* showed that orbits are ellipses, and the Moon's is slightly oval, so its distance from the Earth varies through the month. Its nearest point is called **perigee** and its farthest **apogee**. On a typical month it ranges from about 363,000 km to 405,000 km, which makes the Moon about 12% wider at perigee than at apogee. The Sun's pull stretches and shrinks the oval through the year, and at the extremes the range is about 356,500 km to 406,700 km, 14% in width."
+        },
+        {
+          "type": "text",
+          "text": "The cycle from one perigee to the next takes about 27.6 days, a little longer than the 27.3 days the Moon takes to go round the Earth once, because the oval itself slowly turns.[^months] A full Moon near perigee is what newspapers call a **supermoon**.[^nolle]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "orbit",
+          "caption": "The Moon's oval orbit, drawn far more oval than it is, and the Moon's width at 2000 mm through the month",
+          "task": "Find the day the Moon is widest in the frame",
+          "goal": "perigee"
+        },
+        {
+          "type": "text",
+          "text": "A 12% change is far larger than the 1.7% from rising, and the camera measures it plainly: at 2000 mm the Moon goes from about 2,280 pixels wide at apogee to about 2,550 at perigee. Yet almost nobody notices it by eye. The two sizes are two weeks apart, with nothing in the sky to compare them against, while the rising Moon of the illusion has the whole landscape beside it. Two frames at the same zoom, one taken at perigee and one at apogee, put side by side, show the change clearly."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the Moon near the horizon",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "Measured in pixels at the same zoom, how does the rising Moon compare with the same Moon high in the sky?",
+                "choices": [
+                  "Slightly smaller, because it is farther away",
+                  "About one and a half times larger",
+                  "Slightly larger, because the air magnifies it",
+                  "Exactly the same width to the pixel"
+                ],
+                "answer": 0,
+                "why": "On the horizon the Moon is about one Earth radius farther away than overhead, so it is up to 1.7% narrower. The huge size is in how we see it, not in the light."
+              },
+              {
+                "ask": "In Kaufman and Rock's experiments, what made the horizon Moon look larger?",
+                "choices": [
+                  "Seeing the ground stretching away toward it",
+                  "The redder colour of the light near the horizon",
+                  "Moist air between the eye and the Moon",
+                  "Looking straight ahead instead of upward"
+                ],
+                "answer": 0,
+                "why": "With the land in view the horizon Moon was judged a third to a half larger than the high Moon; with the land hidden the effect almost disappeared."
+              },
+              {
+                "ask": "Why does the Moon look squashed from top to bottom when it is just above the horizon?",
+                "choices": [
+                  "Refraction lifts its lower edge more than its upper edge",
+                  "The Earth's shadow covers its lower part",
+                  "Heat shimmer stretches it from side to side",
+                  "The camera's sensor is wider than it is tall"
+                ],
+                "answer": 0,
+                "why": "The air bends light most near the horizon, so the lower edge is raised more than the upper and the Moon looks shorter than it is wide, by about a fifth right at the horizon."
+              },
+              {
+                "ask": "Why does a Moon just above the horizon need several stops more exposure than a high Moon?",
+                "choices": [
+                  "Its light crosses far more air, which scatters it",
+                  "It is about 1.7% farther from the camera",
+                  "Its face is lit by the setting Sun",
+                  "The illusion makes the camera's meter misjudge it"
+                ],
+                "answer": 0,
+                "why": "Near the horizon the light crosses tens of times as much air, which scatters it away, blue most of all, so the low Moon is dimmer and orange."
+              },
+              {
+                "ask": "Why is the Moon about 12% wider at some times of the month than at others?",
+                "choices": [
+                  "Its orbit is an ellipse, so its distance changes",
+                  "The air magnifies it more at some times of year",
+                  "The Earth's turning brings us closer to it each day",
+                  "More of its face is lit at full Moon"
+                ],
+                "answer": 0,
+                "why": "The Moon goes round the Earth on an oval, from about 363,000 km at perigee to 405,000 km at apogee in a typical month, and its width in the sky changes with its distance."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**The Moon illusion happens in the viewer.** A camera measures the rising Moon about 1.7% narrower than overhead, since it is one Earth radius farther away; the larger look comes from seeing the land beneath it.",
+    "**The air squashes and dims a low Moon.** Refraction lifts the lower edge more than the upper, and the long path through air reddens it, so it needs two to five stops more exposure.",
+    "**The Moon's distance changes through the month.** Its oval orbit makes it about 12% wider at perigee than at apogee, a change a camera measures easily and the eye misses."
+  ],
+  "footnotes": {
+    "ptolemy": {
+      "kind": "digression",
+      "title": "Ptolemy changed his mind",
+      "text": "The magnifying air is in Ptolemy's *Almagest*. In his later *Optics* he wrote about the illusion differently, linking it to how we judge objects seen straight ahead against those seen by looking up, which some historians read as an early version of the explanation in the mind."
+    },
+    "tube": {
+      "kind": "technical",
+      "title": "Trying it yourself",
+      "text": "Roll a sheet of paper into a tube narrow enough to show the rising Moon and a little sky around it, with no ground. For most people the Moon shrinks as soon as the land disappears. An old trick, bending over and looking at the Moon upside down between your legs, also weakens the illusion for many people."
+    },
+    "plan": {
+      "kind": "technical",
+      "title": "Where and when it rises",
+      "text": "A full Moon rises near sunset, roughly opposite the Sun: in the southeast in summer and the northeast in winter at Seattle's latitude, the reverse of the Sun's pattern. Almanacs and planning apps give the time and the compass direction for a flat horizon; hills to the east delay it."
+    },
+    "months": {
+      "kind": "technical",
+      "title": "Three months",
+      "text": "The Moon goes round the Earth once against the stars in 27.3 days (the sidereal month). From perigee to perigee takes 27.6 days (the anomalistic month), because the long axis of the oval turns slowly forward. From full Moon to full Moon takes 29.5 days (the synodic month), because the Earth has moved along its own orbit and the Moon has to go a little farther to be opposite the Sun again."
+    },
+    "nolle": {
+      "kind": "digression",
+      "title": "Where the word came from",
+      "text": "The astrologer Richard Nolle coined \"supermoon\" in 1979, for a new or full Moon in the nearest tenth of its range of distances. Astronomers call it a perigee full Moon (or perigee syzygy), and point out that it raises the tides by a few centimetres more than usual and changes little else."
+    }
+  }
+}

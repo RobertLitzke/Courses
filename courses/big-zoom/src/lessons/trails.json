@@ -1,0 +1,222 @@
+{
+  "id": "trails",
+  "n": 3,
+  "title": "Star trails and the turning Earth",
+  "teaches": "How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still",
+  "parts": [
+    {
+      "title": "Circles in the sky",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**The challenge.** The picture you want is a classic: the northern sky as a set of circles, hundreds of bright arcs all turning round one point, with a dark ridge below. You set the P950 on a tripod at 24 mm, point it north, and leave the shutter open as long as the camera allows. What comes back is a grey-black frame speckled with coloured noise, a few short white dashes, and an orange glow from the town along the bottom. The circles need two hours of exposure, and a small sensor cannot take two hours in one go."
+        },
+        {
+          "type": "text",
+          "text": "In this lesson we will work out how far a star moves on the sensor during one exposure, which tells us both how to keep stars as points and how to build trails out of many short frames, and we will find the one star that hardly moves at all."
+        }
+      ]
+    },
+    {
+      "title": "Is it the sky or the ground that turns?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every clear night the stars rise in the east, cross the sky and set in the west, keeping their patterns, as if fixed on a great sphere that turns once a day round an axis through the pole star. The point it turns round is the **celestial pole**, and the circle on the sky halfway between the north and south celestial poles is the **celestial equator**. For most of history that is what people took to be happening. In the fourth century BC Heraclides of Pontus, a pupil of Plato, proposed the alternative: the sphere of stars stands still and the Earth spins on its axis once a day. A generation later Aristarchus, whom we met in *Two shadows* measuring the distance to the Sun, put the Earth in orbit round the Sun as well."
+        },
+        {
+          "type": "text",
+          "text": "Ptolemy, in the second century AD, rejected the spinning Earth on physical grounds: if the ground were moving eastward at that speed, he argued, clouds and birds would be left behind in the west. Copernicus revived it in 1543, and Galileo answered Ptolemy's objection: the air and everything in it are carried along with the Earth, as everything inside a smoothly sailing ship moves with the ship."
+        },
+        {
+          "type": "text",
+          "text": "A star trail photograph cannot settle the question. A camera fixed to a turning Earth under a still sky records exactly the same arcs as a still camera under a turning sky. What the photograph does measure is the rate. The stars come back to the same place every 23 hours 56 minutes, four minutes short of a day because the Earth also moves along its orbit,[^sidereal] so the sky turns about 15 degrees an hour, a quarter of a degree a minute, or 15 arcseconds a second.[^foucault]"
+        }
+      ]
+    },
+    {
+      "title": "How far a star moves on the sensor",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "*Shutter speed* showed that smear is how far a subject's image moves across the sensor while the shutter is open. A star is the simplest subject there is: a point that moves at a steady 15 arcseconds a second (a little less near the pole). What changes is how much sky one pixel covers, which depends on the focal length. At 24 mm (the equivalent focal lengths of *The lens*) each of the P950's pixels covers about 64 arcseconds, so a star takes about four seconds to cross one pixel. At 2000 mm a pixel covers 0.77 arcseconds, and a star crosses about 20 pixels every second."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "drift",
+          "caption": "A star's image on a patch of the P950's sensor, at a focal length and shutter speed you choose",
+          "task": "At 24 mm, find the longest shutter speed that keeps the star within about two pixels",
+          "goal": "wide-limit"
+        },
+        {
+          "type": "text",
+          "text": "Night photographers have long used a rule of thumb, the **500 rule**: the longest exposure before stars trail, in seconds, is 500 divided by the focal length. It dates from film, when a trail had to be large to show in a print. On a 16-megapixel sensor, whose pixels are far smaller than the detail a print from film could show, it is too generous: at 24 mm it allows 21 seconds, which leaves a trail about five pixels long. A star still looks like a point if it moves no more than about two pixels, which at 24 mm takes about 8 seconds. At 2000 mm a star smears two pixels in a tenth of a second, which matters for Jupiter's moons in the next lesson.[^dec]"
+        }
+      ]
+    },
+    {
+      "title": "Trails from many short frames",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Trails are the same drift, made long on purpose. Two hours at 24 mm moves a star near the celestial equator some 1,700 pixels, more than a third of the frame's width. A single two-hour exposure would ruin the picture, though. The sensor builds up a faint signal of its own as it warms, and on a small sensor that heat noise grows quickly over minutes. Sky glow from towns builds up too, until the sky is as bright as the stars. The P950 could not take one anyway: its longest exposure is 60 seconds."
+        },
+        {
+          "type": "text",
+          "text": "The answer is to take many short frames and combine them. The P950's **Multiple exp. Lighten** scene, with its **Star trails** option, does this in the camera. It takes 25-second frames about 5 seconds apart and builds a composite that keeps, for each pixel, the brightest reading any frame has had at that pixel. Each star's short trail in one frame joins the next one's, and the sky stays as dark as in a single 25-second frame. It stops after 300 frames, about two and a half hours, and saves the composite so far after every 30 frames, so you can end the run early and still have a picture.[^gaps]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "trails",
+          "caption": "The sky from Seattle at 24 mm, in four directions, for an exposure as long as you choose",
+          "task": "Point north and draw trails of at least 30 degrees",
+          "goal": "pole-arcs"
+        },
+        {
+          "type": "text",
+          "text": "Pointing changes the picture as much as time does. North, the stars circle the pole. East and west, they rise and set on long slanting lines. South, they arc low across the frame from left to right, curving round the south celestial pole, which is below the ground in front of you. Overhead, the arcs are long and only gently curved, all bending round the pole star, which lies outside the frame to the north."
+        },
+        {
+          "type": "text",
+          "text": "In practice: set 24 mm and focus manually at infinity, checking on a bright star or a distant light magnified on the screen, since autofocus cannot find a star. Use a sturdy tripod and turn the stabiliser off. Go where the sky is dark, away from town glow and with the town behind you. Two and a half hours on a cold night drains a battery fast, so start with a full one and keep a spare warm in a pocket. On a clear night the lens cools below the air, and moisture from the air condenses on it as dew, fogging the picture; a lens hood slows the cooling. Aircraft and satellites cross the frame as dotted or straight lines; you can remove them from the frames later, or keep them as part of the night."
+        }
+      ]
+    },
+    {
+      "title": "The star that barely moves",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the centre of the northern circles is **Polaris**, the pole star. It is not especially bright, but it lies less than a degree from the point in the sky that the Earth's axis points to, so it draws only a tiny circle of its own while every other star wheels round it. To find it, find the two stars that make the end of the Big Dipper's bowl farthest from the handle, and follow the line through them, out of the bowl's open top, for about five times the gap between them."
+        },
+        {
+          "type": "text",
+          "text": "Its height above your northern horizon is your latitude. The reasoning rests on the same two ideas as Eratosthenes's in *Two shadows*: light from a very distant source arrives in parallel rays, and angles on the ground match angles at the Earth's centre. Polaris is so far away that its light reaches every part of the Earth in parallel rays, all running parallel to the Earth's axis. Your horizon is the flat ground under your feet, at right angles to the line from the Earth's centre up through you. At the North Pole the horizon is at right angles to the axis, and Polaris is overhead. At the equator the horizon runs parallel to the axis, and Polaris sits on the horizon. In between, the tilt follows your latitude, the angle between you and the equator measured at the Earth's centre: your horizon is tilted to the axis by the same angle, so Polaris stands that many degrees up."
+        },
+        {
+          "type": "diagram",
+          "id": "pole",
+          "caption": "Light from the pole star arrives parallel to the Earth's axis, so it meets your northern horizon at the same angle as your latitude"
+        },
+        {
+          "type": "text",
+          "text": "From Seattle, at 47.6 degrees north, Polaris stands 47.6 degrees up, about halfway between the horizon and the point overhead. Navigators used the same fact for centuries to find their latitude at sea. Polaris will not always be the pole star: the Earth's axis slowly swings round a circle in the sky over about 26,000 years.[^thuban]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Six questions on star trails",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "How many degrees of arc does a star trail cover in a two-hour exposure?",
+                "choices": [
+                  "About 30 degrees",
+                  "About 15 degrees",
+                  "About 60 degrees",
+                  "About 120 degrees"
+                ],
+                "answer": 0,
+                "why": "The sky turns once in about 24 hours, 15 degrees an hour, so two hours draws an arc of 30 degrees round the pole."
+              },
+              {
+                "ask": "Why does a star smear far sooner at 2000 mm than at 24 mm?",
+                "choices": [
+                  "Each pixel covers far less sky, so the same motion crosses more pixels",
+                  "Stars move faster across a narrow field of view",
+                  "The long end of the lens lets in less light",
+                  "The stabiliser works only at the wide end"
+                ],
+                "answer": 0,
+                "why": "The sky turns at the same rate whatever the lens. At 2000 mm one pixel covers 0.77 arcseconds against 64 at 24 mm, so the star crosses about 80 times as many pixels in the same time."
+              },
+              {
+                "ask": "Why build star trails from many 25-second frames rather than one long exposure?",
+                "choices": [
+                  "A long exposure fills a small sensor with heat noise and sky glow",
+                  "Stars only leave trails in short exposures",
+                  "Short frames make the trails curve the right way",
+                  "A long exposure makes the stars look larger"
+                ],
+                "answer": 0,
+                "why": "Each short frame keeps the sky dark and the noise low. Keeping the brightest value at each pixel joins the stars' short trails into long arcs."
+              },
+              {
+                "ask": "What does a star trail photograph show about the Earth's rotation?",
+                "choices": [
+                  "How fast the sky turns, but not whether the Earth or the sky is moving",
+                  "That the Earth turns, because the stars could not move so fast",
+                  "That the sky turns, because the camera stays still",
+                  "Nothing at all, because the trails are made by the lens"
+                ],
+                "answer": 0,
+                "why": "A turning camera under a still sky and a still camera under a turning sky draw the same arcs. Showing that the ground turns needs another experiment, such as Foucault's pendulum."
+              },
+              {
+                "ask": "From a place at 35 degrees north, how high above the northern horizon is the pole star?",
+                "choices": [
+                  "About 35 degrees",
+                  "About 55 degrees",
+                  "About 90 degrees",
+                  "About 17 degrees"
+                ],
+                "answer": 0,
+                "why": "The pole star's light runs parallel to the Earth's axis, and the angle between your horizon and the axis is your latitude."
+              },
+              {
+                "ask": "Pointing the camera due east for an hour, what shape do the star trails take?",
+                "choices": [
+                  "Long slanting lines rising from the horizon",
+                  "Small circles round a point in the frame",
+                  "Short dots that do not move",
+                  "Lines running straight down toward the ground"
+                ],
+                "answer": 0,
+                "why": "Stars rise in the east on paths tilted to the horizon, at an angle set by your latitude. Only near the pole do the arcs close into circles."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Stars streak because the Earth turns.** The sky goes round once in 23 hours 56 minutes, 15 degrees an hour, and each star draws an arc round the celestial pole.",
+    "**Drift in pixels sets the longest sharp exposure.** On the P950 a star crosses a pixel in about four seconds at 24 mm and 20 pixels a second at 2000 mm.",
+    "**Long trails are built from short frames.** Keeping the brightest value of many 25-second frames joins the stars' short trails while the sky stays dark and the noise low.",
+    "**The pole star's height is your latitude.** Its light runs parallel to the Earth's axis, so its height above your northern horizon equals your latitude."
+  ],
+  "footnotes": {
+    "sidereal": {
+      "kind": "technical",
+      "title": "A day by the stars",
+      "text": "The Earth turns once against the stars in 23 hours 56 minutes, the sidereal day. In that time it also moves about a degree along its orbit, so it has to turn a little farther, about four minutes more, to bring the Sun back to the same place. Each star rises four minutes earlier every night, which is why the winter and summer skies show different stars."
+    },
+    "foucault": {
+      "kind": "digression",
+      "title": "Foucault's pendulum",
+      "text": "In 1851 Léon Foucault hung a 28 kg ball from a 67 m wire under the dome of the Panthéon in Paris. A pendulum keeps swinging in the same plane while the ground turns beneath it, so over the hours its swing slowly turned against the floor, by about 11 degrees an hour at Paris's latitude. It was the first direct demonstration that the Earth spins, with nothing in the sky needed."
+    },
+    "dec": {
+      "kind": "technical",
+      "title": "Slower near the pole",
+      "text": "A star's distance from the celestial equator is its declination, the sky's version of latitude. A star at the equator moves fastest across the sky; one near the pole moves more slowly, since it goes round a smaller circle in the same time. Its speed is 15 arcseconds a second times the cosine of its declination, so a star 60 degrees from the equator moves half as fast."
+    },
+    "gaps": {
+      "kind": "technical",
+      "title": "The gaps",
+      "text": "The camera needs about 5 seconds between frames to read out and combine each one. At 24 mm a star moves about one pixel in that time, which leaves trails very faintly dotted when magnified. Taking your own frames on an intervalometer and combining them later on a computer gives you control over the gap, the length of the run and which frames to keep."
+    },
+    "thuban": {
+      "kind": "digression",
+      "title": "The pole star of the pyramids",
+      "text": "The Earth's axis wobbles like a slowing top, tracing a circle about 47 degrees across in the northern sky every 26,000 years. Around 2700 BC, when the Great Pyramid was being built, the pole lay near the faint star Thuban in Draco. Polaris will be closest to the pole around the year 2100, and in about 12,000 years the bright star Vega will be near it."
+    }
+  }
+}

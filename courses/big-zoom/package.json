@@ -1,0 +1,22 @@
+{
+  "name": "big-zoom",
+  "version": "0.1.0",
+  "description": "The sky at 2000 mm: a bridge between Photography and Astronomy. The Moon, star trails and Jupiter's moons with a long zoom, and the history behind each picture.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "happy-dom": "^20.14.6",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^3.0.0"
+  }
+}
