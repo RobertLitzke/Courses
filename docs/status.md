@@ -23,6 +23,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
+| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -48,6 +49,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
+| Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -670,6 +672,17 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
 | 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
 
+## Clocks in living things <a id="clocks"></a>
+
+`courses/clocks`, version 0.1 (beta, 2026-12-01). A bridge between Botany and Geology (catalog/map.json, bridge clocks). Outline and reviews in project files bridges/clocks/. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
+| 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading the year and season of a tree’s death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
+| 3 | Trees the ice ran over (`overridden`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
+| 4 | When a living clock is wrong (`wrong-clock`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
+
 ## Shores that move <a id="shores"></a>
 
 `courses/shores`, version 0.1 (beta, 2026-12-01). Shores that move, a bridge between Geology and Ecology (Rob chose it 2026-12-01). Outline, outline review and fact notes in project files bridges/shores/. All four lessons written 1 Dec 2026; three photos parked in tools/pending-photos.json. Its catalog description waits for Gemini (queued 2026-12-01).
@@ -711,7 +724,6 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Testing a theory | bridge: Philosophy + Astronomy | Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific. |
 | The sky at 2000 mm | bridge: Photography: Out of Auto + Astronomy | The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why. |
 | Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
-| Clocks in living things | bridge: Botany + Geology | Tree rings, lichens and buried trees that date earthquakes and glaciers to the year. |
 | The rot under the forest | bridge: Dirt + Fungi | White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil. |
 | How a sensor counts light | bridge: Circuitry + Photography: Out of Auto | Photodiodes, gain and where noise comes from. |
 | Photographing the sky | bridge: Clouds + Photography: Out of Auto | Exposing for clouds, polarisers, the light near sunset, time lapses. |

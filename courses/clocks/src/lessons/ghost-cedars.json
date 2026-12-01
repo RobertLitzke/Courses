@@ -1,0 +1,150 @@
+{
+  "id": "ghost-cedars",
+  "n": 2,
+  "title": "The cedars that died in one winter",
+  "teaches": "Reading the year and season of a tree’s death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake",
+  "parts": [
+    {
+      "title": "Forty years too wide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Along the Copalis River, a few kilometres inland from the Pacific coast of Washington, a stand of grey, branchless trunks rises out of a tidal marsh. They are western red cedars, and they have been dead for about three centuries. Red cedar does not grow where salt water reaches its roots, so these trees grew on ground that once stood above the tides. Something dropped that ground into the reach of the sea and killed every tree on it. In the late 1980s Brian Atwater of the US Geological Survey traced the same buried forest soil and the same dead trees along the estuaries of southwest Washington, and argued that a great earthquake on the Cascadia subduction zone had suddenly lowered the coast. (Geology's Cascadia branch tells his side of the story in *The orphan tsunami*.)"
+        },
+        {
+          "type": "text",
+          "text": "If the land dropped in one earthquake, every tree should have died at the same time. Radiocarbon dates on the drowned trees and on marsh plants buried with them could not show that. They put the deaths somewhere between about 1680 and 1720, and that forty-year spread was as narrow as radiocarbon could make it.[^plateau] A tree's rings can do far better, but only if the ring that matters is still there."
+        }
+      ]
+    },
+    {
+      "title": "The outermost ring",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Botany's *Rings that tell time* dated a beam by cross-dating: sliding its pattern of wide and thin rings along a master series until they match, which gives every ring a calendar year. For a beam, the outermost ring is only a lower limit on when the tree was cut, because a carpenter may have trimmed away the outer wood. A dead tree left standing has the same problem. Its bark falls away within a few years, and then wind, rain, sun and fungi wear away the outer rings, a few millimetres a decade. Cross-date a weathered cedar trunk and its last surviving ring gives a year the tree was certainly still alive, not the year it died."
+        },
+        {
+          "type": "text",
+          "text": "The ring that dates a death is the one just under the bark, called the **bark edge** or waney edge, because nothing grew after it. Where the bark is still in place, the wood under it is complete. On the drowned Copalis trees the trunks were worn bare, but their roots were not: the roots lay buried in the tidal mud, where water and lack of air kept them from rotting, and many still had their bark."
+        }
+      ]
+    },
+    {
+      "title": "Reading the season",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The last ring gives more than a year. On the Washington coast the cambium of a red cedar wakes in spring, makes pale early wood through late spring and early summer, switches to dense late wood in late summer, and stops in early autumn. A tree that dies part way through the season leaves an unfinished ring under its bark. If the last ring has early wood and no late wood, the tree stopped growing in early summer. If it has early wood and some late wood, it stopped in late summer. If the last ring is complete, with its full band of late wood, the tree died while the cambium was resting: some time between early autumn and the next spring."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "last-ring",
+          "caption": "The outer rings of a red cedar root, under the bark, for a tree that dies on the date you set. A model of a cambium that works from April to September.",
+          "task": "See the last ring for a tree that dies in the growing season and one that dies in the dormant season",
+          "goal": "seasons",
+          "aspect_ratio": 1.9
+        },
+        {
+          "type": "text",
+          "text": "A complete last ring cannot tell October from March, so the dormant season is as close as the wood can get. And the ring dates when the tree stopped growing, which is not always when it died. A tree flooded by salt water may linger, leafless, for a season or two before it dies; if it does, its last ring is older than its death. Trees killed at once and trees that died slowly both end on a ring that marks the end of their growth, which is the event that matters here."
+        }
+      ]
+    },
+    {
+      "title": "The winter of 1699",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the 1990s David Yamaguchi, a tree-ring scientist who had worked with Atwater, dug out roots from about a dozen drowned cedars between the Copalis River and the Columbia, some 100 kilometres down the coast. To give their rings calendar years, he cross-dated them against a master series built from old living red cedars on higher ground nearby, trees that had grown through the same centuries of weather. Half of the roots were too rotten or too irregular to read. The other six gave one answer. Each had a complete ring for 1699, with its late wood, and nothing after it. All six stopped growing after the summer of 1699 and before the growing season of 1700 began."
+        },
+        {
+          "type": "text",
+          "text": "Trees that survived told the same story. Gordon Jacoby, whose work on the San Andreas is in lesson 1, cored trees at the edges of the drowned marshes in Washington and northern Oregon that were partly flooded but lived on into the 1990s. Some of them changed abruptly between the 1699 and 1700 growing seasons, in the width of their rings or in the kind of wood they made.[^reelfoot] Survivors and dead trees spread along about 100 kilometres of coast all marked the same dormant season."
+        },
+        {
+          "type": "text",
+          "text": "Six trees dying in one winter could be chance. Dead and damaged trees along a hundred kilometres of coast, in different estuaries, all changing in the same few months, point to a single event that lowered the whole coast at once, a great earthquake rather than a run of storms or local floods. The rings gave the winter of 1699 to 1700. As at San Juan Capistrano, written records gave the day. Officials along the coast of Japan recorded a tsunami with no felt earthquake around midnight of 27 to 28 January 1700. Working back from its arrival times, at the known speed of a tsunami across the deep Pacific, puts the earthquake at about nine in the evening of 26 January, Pacific time.[^seattle]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on dating a death",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does the outermost ring of a weathered dead trunk give only a year the tree was still alive, not the year it died?",
+                "choices": [
+                  "Weather and decay wear away the outer rings once the bark falls off, so later rings may be gone",
+                  "A dying tree always grows several extra rings that do not cross-date",
+                  "The outermost ring of a trunk never forms properly in its last year"
+                ],
+                "answer": 0,
+                "why": "Without its bark a trunk loses wood from the outside. Only a ring under intact bark is the last one the tree made."
+              },
+              {
+                "ask": "Why did Yamaguchi sample the roots of the drowned cedars rather than their trunks?",
+                "choices": [
+                  "Buried in tidal mud, the roots kept their bark and outer rings",
+                  "Roots grow wider rings, which are easier to cross-date",
+                  "Only the roots were long enough to hold three centuries of rings"
+                ],
+                "answer": 0,
+                "why": "The standing trunks had weathered bare. The mud kept the roots from rotting, so the ring just under the bark survived."
+              },
+              {
+                "ask": "The last ring under a tree's bark has pale early wood but no dark late wood. When did the tree stop growing?",
+                "choices": [
+                  "In early summer, part way through the growing season",
+                  "In midwinter, while the cambium was resting",
+                  "In autumn, after the growing season had ended"
+                ],
+                "answer": 0,
+                "why": "Early wood forms first and late wood follows in late summer. A ring with only early wood was cut short early in the season."
+              },
+              {
+                "ask": "Six drowned cedars each have a complete 1699 ring and no 1700 ring. What does that show?",
+                "choices": [
+                  "They stopped growing between the end of the 1699 season and the start of the 1700 one",
+                  "They died on 26 January 1700, the day of the earthquake",
+                  "They stopped growing during the summer of 1700"
+                ],
+                "answer": 0,
+                "why": "A complete last ring puts the end of growth in the dormant season. The day comes from the tsunami records in Japan, not from the wood."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**The ring under the bark dates a death.** Bare trunks lose their outer rings to weather, so only wood that kept its bark, such as roots buried in mud, shows when growth stopped.",
+    "**The last ring's wood gives the season.** Early wood alone means growth stopped in early summer, and a complete ring means it stopped while the cambium rested between autumn and spring.",
+    "**Many trees ending together date one event.** Dead cedars and survivors along 100 km of the Pacific Northwest coast all changed in the winter of 1699 to 1700, when one earthquake lowered the coast."
+  ],
+  "footnotes": {
+    "plateau": {
+      "kind": "technical",
+      "title": "Why radiocarbon blurs the last few centuries",
+      "text": "Radiocarbon dating reads how much carbon-14 is left in dead plant matter, then converts that to a calendar date with a calibration curve built from dated tree rings. The amount of carbon-14 in the air wobbled between about 1650 and 1950, so one radiocarbon measurement from those centuries matches several calendar dates. A date from 1700 can come back as anywhere in a span of decades."
+    },
+    "reelfoot": {
+      "kind": "digression",
+      "title": "When an earthquake helps a tree",
+      "text": "Not every survivor suffers. After the New Madrid earthquakes of the winter of 1811 to 1812, in the Mississippi valley, the ground around Reelfoot Lake in Tennessee shifted and the lake rose around its baldcypress trees, which grow well in standing water. Cores from 21 of those trees show a great surge of growth in the decade after the earthquakes."
+    },
+    "seattle": {
+      "kind": "digression",
+      "title": "The same reading under Lake Washington",
+      "text": "Geology's Seattle branch has another case. Jacoby counted rings in Douglas firs that slid into Lake Washington on blocks of hillside and in a tree buried by tsunami sand on the Seattle shore. They had all died in the same season, after one summer's growth and before the next, the mark of one earthquake on the Seattle fault about 1,100 years ago."
+    }
+  },
+  "journal": []
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Clocks in living things",
+  "subtitle": "Tree rings and lichens that date earthquakes and glaciers",
+  "department": "Earth Sciences",
+  "order": 30,
+  "summary": "On the morning of 8 December 1812 an earthquake brought down the stone church at San Juan Capistrano, and for most of two centuries nobody could say which fault had moved. A row of pines growing on the San Andreas knew: their rings went thin in 1813. This short bridge between Botany and Geology reads earthquakes and glaciers out of wood and lichen. Drowned cedars on the Washington coast date the Cascadia earthquake to one winter; larch trunks melting out of the Aletsch Glacier date its advances to the year; and every one of these clocks can be wrong in ways worth knowing.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "clocks.save",
+  "theme": {
+    "bg": "#3b3128",
+    "panel": "#4d4136",
+    "text": "#f2ead9",
+    "accent": "#d9c45a",
+    "spine": "#b85a3c",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First draft of the bridge: four lessons on reading earthquakes and glaciers from tree rings and lichens.",
+    "history": []
+  }
+}
