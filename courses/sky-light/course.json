@@ -1,0 +1,27 @@
+{
+  "title": "Light in the sky",
+  "subtitle": "A bridge between Clouds and Astronomy",
+  "department": "Earth Sciences",
+  "order": 17,
+  "summary": "Why is the sky blue and not violet, and why does the setting Sun turn red and flatten? Five lessons take what Clouds taught about ice crystals and the floors of the sky, and what Astronomy taught about colour and the spectrum, and use them on the light you see by looking up: the blue of the sky, red sunsets and the green flash, halos, sundogs and arcs, rainbows, and stars that twinkle while planets shine steadily. Figures let you switch scattering on and off, set the Sun's height and watch arcs appear and vanish, trace rays through a raindrop, and look at a star and a planet through moving air.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "sky-light.save",
+  "theme": {
+    "bg": "#14406e",
+    "panel": "#2a5582",
+    "text": "#f3ecdf",
+    "accent": "#f29a5c",
+    "spine": "#ffd27a",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First draft of the bridge between Clouds and Astronomy: blue sky, sunsets and the green flash, halos, rainbows and twinkling stars.",
+    "history": []
+  }
+}

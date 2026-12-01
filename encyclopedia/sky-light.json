@@ -1,0 +1,198 @@
+{
+  "course": {
+    "line": "The colours and shapes of light you see by looking up, and what makes each: air molecules, ice crystals, raindrops and turbulent air.",
+    "text": [
+      "Everything in the sky you can see without a telescope reaches you through the air, and the air changes it. Molecules scatter blue light sideways, raindrops and ice crystals bend and turn light into bows and halos at fixed angles, and moving pockets of air make the stars flicker. These are the ideas and the angles worth carrying outdoors."
+    ],
+    "people": [],
+    "ideas": [
+      "rayleigh-scattering",
+      "green-flash",
+      "rainbow",
+      "sundog",
+      "scintillation"
+    ],
+    "things": [],
+    "tables": [
+      {
+        "title": "Angles in the sky",
+        "columns": [
+          "What",
+          "Where",
+          "Made by"
+        ],
+        "rows": [
+          [
+            "Corona",
+            "A few degrees round the Sun or Moon, red outside",
+            "Small water droplets"
+          ],
+          [
+            "22° halo",
+            "A spread hand from the Sun, red inside",
+            "Tumbling ice crystals, 60° prisms"
+          ],
+          [
+            "Sundogs",
+            "Level with the Sun, 22° out on the horizon, further as it climbs; none above 61°",
+            "Flat ice plates"
+          ],
+          [
+            "Circumzenithal arc",
+            "High round the zenith; only with the Sun below 32°",
+            "Flat plates, 90° prisms"
+          ],
+          [
+            "Circumhorizontal arc",
+            "Low and level, 46° below the Sun; only with the Sun above 58°",
+            "Flat plates, 90° prisms"
+          ],
+          [
+            "Main rainbow",
+            "42° from the point opposite the Sun, red outside",
+            "Raindrops, one reflection"
+          ],
+          [
+            "Second rainbow",
+            "About 51° from the point opposite the Sun, red inside",
+            "Raindrops, two reflections"
+          ]
+        ]
+      }
+    ]
+  },
+  "entries": {
+    "rayleigh-scattering": {
+      "kind": "idea",
+      "title": "Rayleigh scattering",
+      "also": [
+        "scattering",
+        "scattered light"
+      ],
+      "line": "Light sent off in all directions by particles much smaller than its wavelength, far more strongly for short waves than long.",
+      "text": [
+        "A molecule of air is about a thousandth of the length of a light wave. When the wave passes, it shakes the molecule's electrons, and they send out light of their own in every direction. Lord Rayleigh worked out in 1871 that the strength of this goes as one over the wavelength to the fourth power, so blue light is scattered about six times as strongly as red.",
+        "That is why the daytime sky is blue, why distant hills turn blue-grey, and, seen from the other end, why the setting Sun is red: the blue has been scattered out of its beam on the long way through the air."
+      ],
+      "matters": "It explains the colour of the sky on any planet with clean air, and why the sky is black where there is no air.",
+      "see": [
+        "green-flash"
+      ],
+      "learn": [
+        {
+          "course": "sky-light",
+          "lesson": "blue",
+          "for": "Why the sky is blue and not violet"
+        }
+      ],
+      "wikipedia": "Rayleigh_scattering"
+    },
+    "green-flash": {
+      "kind": "thing",
+      "title": "Green flash",
+      "also": [
+        "green rim",
+        "green ray"
+      ],
+      "line": "A green rim or spot on the top of the Sun in the last second or two before it sets, or the first after it rises.",
+      "text": [
+        "Near the horizon the air bends violet and blue light slightly more than red, so the setting Sun is a stack of coloured images, the green a few arcseconds above the red. The top edge of the green image sets a second or two after the red one, and because the long path has scattered away nearly all the blue, the last light is green.",
+        "A clear, distant horizon helps, and a mirage layer over warm or cold sea can magnify it into a flash lasting several seconds. Jules Verne built a novel around it, *Le Rayon vert*, in 1882."
+      ],
+      "matters": "It is real and photographable, not an afterimage; never look for it through binoculars before the Sun has set.",
+      "see": [
+        "rayleigh-scattering"
+      ],
+      "learn": [
+        {
+          "course": "sky-light",
+          "lesson": "sunset",
+          "for": "Watch the coloured images set"
+        }
+      ],
+      "wikipedia": "Green_flash"
+    },
+    "rainbow": {
+      "kind": "thing",
+      "title": "Rainbow",
+      "also": [
+        "rainbows",
+        "double rainbow",
+        "Alexander's dark band",
+        "supernumerary bows"
+      ],
+      "line": "A circle of coloured light 42° round the point opposite the Sun, made by sunlight reflected inside raindrops.",
+      "text": [
+        "Sunlight entering a raindrop is bent, reflects off the back, and is bent again as it leaves. Descartes showed in 1637 that it cannot come out more than 42° from the point opposite the Sun, and that much of it comes out close to that limit, so the light piles up into a bright circle. Newton added the colours: water bends violet more than red, so red sits outside at 42.4° and violet inside at 40.6°.",
+        "Light reflected twice makes a fainter second bow at about 51° with its colours reversed, and the sky between the two, Alexander's dark band, is darker than the sky around it."
+      ],
+      "matters": "The top of the bow stands at 42° less the Sun's height, so with the Sun higher than 42° there is no rainbow from the ground.",
+      "see": [
+        "sundog"
+      ],
+      "learn": [
+        {
+          "course": "sky-light",
+          "lesson": "rainbow",
+          "for": "Trace rays through a raindrop"
+        }
+      ],
+      "wikipedia": "Rainbow"
+    },
+    "sundog": {
+      "kind": "thing",
+      "title": "Sundog",
+      "also": [
+        "sundogs",
+        "sun dogs",
+        "parhelion",
+        "parhelia",
+        "mock sun",
+        "circumzenithal arc",
+        "circumhorizontal arc"
+      ],
+      "line": "A bright patch of light level with the Sun on either side, made by flat ice plates falling face down.",
+      "text": [
+        "Thin hexagonal ice plates fall like leaves, faces level. Their upright side faces form 60° prisms that bend sunlight only sideways, so instead of a ring the light piles up in two patches beside the Sun, reddish on the inside. With the Sun on the horizon they sit 22° out, on the halo; as it climbs they move further out, and above about 61° they vanish.",
+        "The same plates make the circumzenithal arc high in the sky when the Sun is below 32°, and the circumhorizontal arc low in the sky when it is above 58°."
+      ],
+      "matters": "Sundogs with no halo mean a cloud of flat plates; they are the commonest halo of all.",
+      "see": [
+        "halo",
+        "rainbow"
+      ],
+      "learn": [
+        {
+          "course": "sky-light",
+          "lesson": "halos",
+          "for": "Set the Sun's height and watch the arcs come and go"
+        }
+      ],
+      "wikipedia": "Sun_dog"
+    },
+    "scintillation": {
+      "kind": "idea",
+      "title": "Scintillation",
+      "also": [
+        "twinkling",
+        "twinkle",
+        "seeing"
+      ],
+      "line": "The flicker of a star's brightness, made by turbulent air focusing starlight into moving patches on the ground.",
+      "text": [
+        "Pockets of warm and cool air several kilometres up bend starlight slightly, focusing it into a pattern of brighter and dimmer patches, each 5 to 10 centimetres across, that the wind sweeps over the ground. The pupil of your eye is smaller than a patch, so a star brightens and fades as they pass.",
+        "A planet is a disc, not a point. Each part of the disc casts its own pattern, the eye adds them, and their flickers cancel, so planets usually shine steadily."
+      ],
+      "matters": "On a night of hard twinkling the upper air is turbulent, and telescopes will show blurred images.",
+      "see": [],
+      "learn": [
+        {
+          "course": "sky-light",
+          "lesson": "twinkle",
+          "for": "Watch a star and a planet through moving air"
+        }
+      ],
+      "wikipedia": "Twinkling"
+    }
+  }
+}

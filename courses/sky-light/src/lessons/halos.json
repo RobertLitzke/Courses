@@ -1,0 +1,219 @@
+{
+  "id": "halos",
+  "n": 4,
+  "title": "Halos, sundogs and arcs",
+  "teaches": "How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon",
+  "parts": [
+    {
+      "title": "Two bright patches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a cold morning with a thin veil of high cloud, the low Sun sometimes has a bright patch of light on each side of it, level with it and a spread hand away: reddish on the side toward the Sun, white trailing outward. These are **[[sundogs|@sundog]]**. Sometimes they sit on a faint 22° halo; often there is no halo at all, only the two patches. And sometimes, higher up, there is a short, vividly coloured arc near the top of the sky, brighter than any rainbow."
+        },
+        {
+          "type": "text",
+          "text": "Clouds' *Tomorrow's weather written high up* explained the [[22° halo]]: ice crystals are six-sided prisms, and light through two side faces that meet at 60° is bent by at least 22°, so it piles up in a ring 22° from the Sun, as rainbow light piles up at 42°. That needs crystals turned every which way. In this lesson we look at what happens when they aren't, and how the shape and tilt of the crystals decide which halos appear and at what Sun height each one can and cannot appear."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Looking safely",
+          "points": [
+            "Hide the Sun behind your hand, a post or the edge of a building before looking for halos near it. Never look at it through binoculars or a camera's viewfinder."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Crystals that fall flat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ice crystals in high cloud grow as two main shapes: thin hexagonal **plates**, like tiny tiles, and long hexagonal **columns**, like pencils. Very small crystals tumble at random as they fall, which gives the 22° halo. Once a plate grows to a few tens of micrometres across, the air resisting its fall holds it face down, and it drops like a leaf, its flat faces level and its six narrow side faces upright, rocking a little as it goes."
+        },
+        {
+          "type": "text",
+          "text": "A cloud of flat plates is a cloud of prisms all lined up the same way, and that changes where the light goes. The 60° prisms of a plate are its upright side faces. They can bend light only sideways, around the horizon, never up or down. So instead of a ring, the light piles up in two patches on either side of the Sun, at the Sun's own height: the sundogs. Red is bent least, so the red side faces the Sun, as with the red inner edge of the 22° halo."
+        },
+        {
+          "type": "text",
+          "text": "With the Sun on the horizon, the sundogs sit exactly on the 22° halo. As the Sun climbs, its light crosses the upright faces at a slant, which makes the prism bend it more, so the sundogs move out: about 23° from the Sun when it is 20° up, 28° at 40°, and 45° at 60°. Above about 61° the light can no longer get out of the far face (the reason is in the next section), and there are no sundogs at all."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "crystal-sky",
+          "caption": "The whole sky as if you were lying on your back: the horizon round the edge, the zenith in the middle and the Sun at the bottom. Choose which crystals are in the cloud and how high the Sun is.",
+          "task": "Find a Sun height where neither coloured arc can appear",
+          "goal": "no-arcs",
+          "aspect_ratio": 1
+        },
+        {
+          "type": "text",
+          "text": "So a pair of sundogs with no halo means a cloud of flat plates with few tumbling crystals among them; a halo with no sundogs, tumbling crystals and no plates. Sundogs are the commonest halo of all, and like the 22° halo, they belong to cirrus and cirrostratus, though in very cold weather they can form in ice crystals near the ground."
+        }
+      ]
+    },
+    {
+      "title": "The 90° prism",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A hexagonal crystal has another kind of prism in it. A flat end face and a side face meet at a right angle, 90°, and light that enters through one and leaves through the other is bent by at least 46°. With tumbling crystals that makes a second, larger ring, the **46° halo**. It is much fainter and rarer than the 22° halo, because fewer rays find their way through faces at that angle."
+        },
+        {
+          "type": "text",
+          "text": "In flat plates the 90° prism lies in two fixed ways. Light can enter through the level top face and leave through an upright side face, or enter through a side face and leave through the level bottom. Each gives an arc of strong, clean colour, purer than a rainbow's, because every plate turns the light by the same amount."
+        },
+        {
+          "type": "text",
+          "text": "Top in, side out makes the **circumzenithal arc**: a short coloured arc high in the sky, centred on the zenith, curving the opposite way to a rainbow, with red on the side toward the Sun. People sometimes call it an upside-down rainbow, but it is made by ice, not rain, and it lies on the Sun's side of the sky. It appears only when the Sun is lower than about 32°, and is brightest with the Sun about 22° up."
+        },
+        {
+          "type": "text",
+          "text": "Side in, bottom out makes the **circumhorizontal arc**: a long band of colour low in the sky, running level with the horizon about 46° below the Sun. It is sometimes called a fire rainbow, which it isn't either. It appears only when the Sun is higher than about 58°, and is bright only above about 68°. At Seattle the Sun never gets higher than about 66°, so the circumhorizontal arc there is rare, faint and brief, around midday from May to early August. Further south it is a common summer sight."
+        },
+        {
+          "type": "diagram",
+          "id": "plate",
+          "caption": "One flat ice plate, seen from the side, and the paths light takes through it: side to side (60°, sundogs), top to side (90°, circumzenithal arc) and side to bottom (90°, circumhorizontal arc).",
+          "aspect_ratio": 1.6
+        },
+        {
+          "type": "text",
+          "text": "The two arcs can never be seen together, and both are missing for a Sun between 32° and 58°. The reason is a rule from the inside of a prism. Light leaving ice for air is bent away from the face it crosses, and if it meets that face too steeply, more than about 50° from straight on, it cannot get out at all: it reflects back inside the crystal. This is **total internal reflection**, the same effect that keeps light inside an optical fibre. For the circumzenithal arc, the higher the Sun, the more steeply the light meets the side face on its way out, until above 32° it is trapped. For the circumhorizontal arc it is the other way round: the lower the Sun, the more steeply the light meets the bottom face, and below 58° it is trapped. Sundogs vanish above 61° for the same reason."
+        }
+      ]
+    },
+    {
+      "title": "Mirrors in the sky",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ice faces also reflect, like small mirrors, and reflection does not split colours. The upright side faces of flat plates reflect sunlight round the sky at the Sun's own height, making a faint white line running level all the way round the sky through the Sun and the sundogs: the **parhelic circle**. It is rarely complete, but a white streak running out from a sundog away from the Sun is common."
+        },
+        {
+          "type": "text",
+          "text": "The level faces of plates reflect too. If every plate lay perfectly flat they would make a single bright spot, a reflection of the Sun as in a lake. Because the plates rock as they fall, each tilted a few degrees one way or the other, the reflections spread up and down into a vertical column of light above (and below) a low Sun: a **sun pillar**. Pillars are commonest at sunrise and sunset, and take the Sun's colour, so they are often orange or red. On frosty nights, ice crystals in the air near the ground make pillars over street lights in the same way."
+        }
+      ]
+    },
+    {
+      "title": "Rome, 1629",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On 20 March 1629 people in Rome watched the Sun for several hours surrounded by halos. The Jesuit astronomer **Christoph Scheiner**, who had studied sunspots, drew it, and copies of the drawing passed among scholars across Europe. It shows the Sun inside a ring, with a mock sun on each side of it, and a great white circle running level through the Sun and around the sky, with more bright spots on it far from the Sun."
+        },
+        {
+          "type": "text",
+          "text": "With what you know, much of it can be read. The ring is the 22° halo, from tumbling crystals. The mock suns on it are sundogs, from flat plates. The great white circle through them is the parhelic circle, light reflected from the plates' side faces. The other spots and arcs in the drawing are rarer halos, made by reflections inside the crystals, which modern observers still argue over. News of the display reached René Descartes in the Netherlands that year, and he wrote that he had set aside other work to try to explain it; the result was his *Meteors* of 1637, the same book that explained the rainbow."
+        }
+      ]
+    },
+    {
+      "title": "A ring round the Moon",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Moonlight makes halos too, and the 22° halo round the Moon is the ring of the old forecast, *ring around the Moon, rain soon*. But a ring round the Moon can be something different. When thin altocumulus or another cloud of small water droplets crosses the Moon, the Moon is often surrounded by a much smaller disc of light, a few degrees across, edged with pale colour: a **corona**."
+        },
+        {
+          "type": "text",
+          "text": "A corona is made by light passing around the droplets, not through them. Light is a wave, and a wave passing the edge of an obstacle spreads a little into the space behind it; the waves from all around a droplet's edge add and cancel to make bright and dark rings. Red light spreads more than blue, so a corona's rings are bluish inside and red outside, the reverse of a halo. The smaller the droplets, the wider the rings: a large, bright corona means a thin cloud of tiny, even droplets, usually fresh cloud."
+        },
+        {
+          "type": "diagram",
+          "id": "rings",
+          "caption": "Two kinds of ring round the Moon, at arm's length: a corona from water droplets, hugging the Moon, and the 22° halo from ice crystals, a spread hand away.",
+          "aspect_ratio": 1.4
+        },
+        {
+          "type": "text",
+          "text": "So a ring's size tells you what the cloud is made of. A ring you can just cover with a thumb or two, coloured blue inside and red outside, is a corona and means water droplets, usually on the middle floor. A ring a spread hand away, red inside, is the 22° halo and means ice, high up."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Six questions on halos",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "A low Sun has bright sundogs on both sides but no 22° halo. What does that say about the ice crystals?",
+                "choices": [
+                  "Most are flat plates falling face down, with few tumbling crystals among them",
+                  "They are all tumbling at random",
+                  "They are water droplets, not ice"
+                ],
+                "answer": 0,
+                "why": "The upright side faces of flat plates bend light only sideways, so it piles up level with the Sun. A full 22° ring needs crystals turned every way."
+              },
+              {
+                "ask": "Why do sundogs move further from the Sun as it climbs higher?",
+                "choices": [
+                  "The light crosses the upright faces of the plates at a slant, which makes the prism bend it more",
+                  "The crystals fall faster when the Sun is high",
+                  "The Sun's light is weaker when it is high, so the patches drift outward"
+                ],
+                "answer": 0,
+                "why": "A prism bends a slanting ray more than one that crosses it square on. Sundogs sit 22° out with the Sun on the horizon and about 28° out with it 40° up."
+              },
+              {
+                "ask": "Someone reports a circumzenithal arc at noon in June at Seattle, with the Sun about 65° up. Is that possible?",
+                "choices": [
+                  "No: the arc needs the Sun below about 32°; above that the light is trapped inside the ice",
+                  "Yes: it is brightest with a high Sun",
+                  "Yes, but only if the cloud is cirrostratus"
+                ],
+                "answer": 0,
+                "why": "Light entering a plate's top face meets the side face too steeply to leave once the Sun is above 32°, and reflects back inside. A circumhorizontal arc, low in the sky, is just possible then."
+              },
+              {
+                "ask": "Why are a circumzenithal arc's colours purer than a rainbow's?",
+                "choices": [
+                  "Every flat plate turns the light by the same amount, so each colour lands in one narrow band",
+                  "Ice is clearer than water",
+                  "The arc is closer to the observer than a rainbow"
+                ],
+                "answer": 0,
+                "why": "The plates are all lined up the same way, so each colour comes out at one angle. In a rainbow the colours of neighbouring drops and their wave fringes overlap."
+              },
+              {
+                "ask": "What makes a sun pillar?",
+                "choices": [
+                  "Sunlight reflecting off the level faces of falling plates, spread into a column because the plates rock a little",
+                  "Sunlight bent through the side faces of tumbling columns",
+                  "Light scattered by air molecules above the setting Sun"
+                ],
+                "answer": 0,
+                "why": "Reflection does not separate colours, so a pillar takes the Sun's own colour. The plates' small tilts spread the reflection up and down."
+              },
+              {
+                "ask": "A small coloured ring hugs the Moon, bluish inside and red outside, a couple of thumb-widths across. What is it?",
+                "choices": [
+                  "A corona, from light spreading around small water droplets",
+                  "A 22° halo, from ice crystals",
+                  "A rainbow made by moonlight"
+                ],
+                "answer": 0,
+                "why": "A corona is a few degrees across and red outside; the 22° halo is a spread hand across and red inside. The corona means a cloud of water droplets."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Crystal orientation decides which halos appear.** Tumbling crystals make rings round the Sun, while flat plates falling face down send light only to fixed places such as sundogs.",
+    "**Sundogs come from flat plates.** Their upright faces bend light sideways, so the patches sit level with the Sun, 22° out on the horizon and further out as it climbs, vanishing above 61°.",
+    "**Total internal reflection sets each arc's Sun height.** The circumzenithal arc needs the Sun below 32° and the circumhorizontal arc needs it above 58°, so they never appear together.",
+    "**A ring's size tells ice from water.** A 22° halo, red inside, means ice crystals; a corona a few degrees across, red outside, means small water droplets."
+  ],
+  "footnotes": {}
+}

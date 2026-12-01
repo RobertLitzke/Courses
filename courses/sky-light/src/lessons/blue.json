@@ -1,0 +1,217 @@
+{
+  "id": "blue",
+  "n": 1,
+  "title": "Why is the sky blue?",
+  "teaches": "Scattering by air molecules, why blue scatters most, why the sky is not violet, and why clouds and haze are white",
+  "parts": [
+    {
+      "title": "A colour the Sun doesn't send",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a clear day, look straight up and then down to the horizon. Overhead the sky is a deep blue; toward the horizon it pales almost to white. A cumulus cloud drifting across it is pure white, and distant hills look blue-grey, bluer the further away they are."
+        },
+        {
+          "type": "text",
+          "text": "In Astronomy's *Why are there no green stars?* we saw that the Sun is white: its glow spreads across every colour of the [[spectrum]], and the eye adds them up to white. Yet the light that comes to us from every part of the sky where the Sun is not is blue. Something in the air takes white sunlight and sends a blue share of it sideways, toward us. In this lesson we find out what does it, why it favours blue, and why, if it favours short waves, the sky is blue rather than violet."
+        },
+        {
+          "type": "text",
+          "text": "Two facts carry over from earlier lessons. From Astronomy: each colour is a wavelength, from about 700 nanometres for red down to about 400 for violet. From Clouds' *Sorting the sky in 30 seconds*: low clouds are made of liquid droplets, about a hundredth of a millimetre across, and ice clouds of crystals ten times bigger."
+        }
+      ]
+    },
+    {
+      "title": "Tyndall's tube",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1869 the Irish physicist **John Tyndall**, working at the Royal Institution in London, shone a beam of white light down a long glass tube filled with a vapour that slowly formed a fog of extremely fine particles. At first nothing showed. As the particles began to form, the tube lit up from the side with a delicate sky blue, while the beam that came out of the far end had turned yellowish. When the particles grew larger the blue faded and the side light turned white."
+        },
+        {
+          "type": "text",
+          "text": "Tyndall had made a piece of sky in a tube. The finest particles were scattering light sideways, and scattering the short, blue waves more than the long, red ones; what they took out of the beam was the blue, so the beam left over was yellower. Tyndall concluded that the sky is blue because the air is full of particles of this kind, fine dust and droplets far too small to see."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "particles",
+          "caption": "A beam of sunlight through particles of one size. Top: the light they send sideways. Bottom: what is left of the beam after a long path through them.",
+          "task": "Guess, then grow the particles to cloud droplets",
+          "goal": "droplet",
+          "aspect_ratio": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Rayleigh's rule",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The explanation came from **John William Strutt**, who became **Lord Rayleigh**, in 1871. Light is a wave of electric and magnetic fields. When it passes a particle much smaller than its wavelength, the wave's electric field shakes the electrons in the particle back and forth, and a shaking charge sends out light of its own in all directions: the particle *scatters* the light. Rayleigh worked out how strongly, and found that it depends on the wavelength very steeply. Halve the wavelength and the scattering goes up sixteen times: it goes as one over the wavelength multiplied by itself four times.[^fourth]"
+        },
+        {
+          "type": "text",
+          "text": "So blue light at 450 nm is scattered about 6 times as strongly as red light at 700 nm, because (700 ÷ 450)⁴ is about 5.9. Sunlight crossing the air sheds some of its blue in every direction at every step, and wherever we look away from the Sun, that sideways-scattered light is what we see. This is **[[Rayleigh scattering]]**. The scattered light is also polarised, most strongly 90° from the Sun.[^polarised]"
+        },
+        {
+          "type": "text",
+          "text": "Rayleigh's rule needs only particles much smaller than the wavelength, and in 1899 he showed that the molecules of the air itself are enough: nitrogen and oxygen molecules, each about a third of a nanometre across, scatter just the amount of light the sky shows. No dust is needed. A perfectly clean atmosphere would be blue, and slightly bluer than ours.[^einstein]"
+        },
+        {
+          "type": "text",
+          "text": "The far end of the path matters too. Look at a range of hills 50 kilometres away and there are 50 kilometres of air between you and them, each kilometre adding a little scattered blue to the light reaching your eye. That is why distant ridges turn blue-grey, and why painters make far hills paler and bluer to push them back."
+        }
+      ]
+    },
+    {
+      "title": "Why not violet?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rayleigh's rule raises a puzzle at once. If shorter waves scatter more, violet should scatter more than blue: at 400 nm it is about 1.6 times as strong as at 450 nm. A prism held up to the sky shows that the scattered light really does run on into the violet. So the sky's light is richest in the shortest waves we can see, and still it looks blue."
+        },
+        {
+          "type": "text",
+          "text": "The main reason is the eye. Our sense of brightness falls off steeply at the violet end of the spectrum: light at 400 nm looks about a hundred times dimmer than the same amount of light at 450 nm. Sunlight also carries a little less violet than blue, about a fifth less at 400 nm. And the sky's light is a broad mixture, not one wavelength. It holds every colour, weighted toward the short end, and the eye adds that mixture up to a pale blue centred around 470 to 480 nm. There is no gap in the sky's spectrum where violet should be. The violet is there; we barely see it.[^ozone]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "sky-mix",
+          "caption": "Top: sunlight's spectrum, and the share of each colour the air scatters. Bottom: the same light weighted by how bright each colour looks to the eye, and the colour the eye makes of the whole mixture.",
+          "task": "Turn the violet all the way up",
+          "goal": "violet",
+          "aspect_ratio": 1.5
+        }
+      ]
+    },
+    {
+      "title": "Bigger particles, whiter light",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tyndall's fog turned white as its particles grew, and every cloud in the sky does the same thing on a larger scale. A cloud droplet ten micrometres across is about twenty wavelengths of light wide. Particles that big no longer follow Rayleigh's rule. Light reflects and bends through them, and they scatter every colour about equally, so a sunlit cloud is white, and a thick one is grey underneath for the reason Clouds gave: little light gets through to its base."
+        },
+        {
+          "type": "text",
+          "text": "Between molecules and droplets lie the particles of haze, smoke and volcanic sulphate, from about a tenth of a micrometre to a micrometre across, close to the wavelength of light itself. For these the scattering still favours blue, but much more weakly than Rayleigh's rule, so hazy air is whitish blue and makes the Sun yellow or red. For a narrow band of sizes near a micrometre the rule can even turn round, and the light that gets through is bluish: after the Krakatoa eruption of 1883 and the Alberta forest fires of 1950, people saw a blue Sun and a blue Moon. That case comes from a calculation by Gustav Mie in 1908, which covers particles of any size; Rayleigh's rule is its limit for the smallest."
+        },
+        {
+          "type": "text",
+          "text": "The pale horizon is a matter of distance. Looking near the horizon you see through tens of kilometres of air instead of a few. Along that long path, so much light has been scattered toward you that more scattering adds little; the blue share stops growing, the other colours catch up, and the mixture heads back toward the Sun's own white. Haze near the ground whitens it further."
+        },
+        {
+          "type": "text",
+          "text": "Where there is no air, there is no scattered light at all. Photographs from the Moon's surface show a black sky over a brightly lit landscape, with the Sun a white disc and no blue anywhere.[^mars]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Six questions on the blue sky",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "Which explanation of the blue sky is best?",
+                "choices": [
+                  "Air molecules scatter short waves far more than long ones, sending a blue share of white sunlight toward us from every direction",
+                  "Air is a blue gas that absorbs red light, so only blue light reaches the ground",
+                  "The sky reflects the blue of the oceans, which cover most of the Earth"
+                ],
+                "answer": 0,
+                "why": "Molecules much smaller than a wavelength scatter as one over the wavelength to the fourth power, so blue is scattered about six times as strongly as red. Air absorbs almost none of the visible light passing through it."
+              },
+              {
+                "ask": "Air scatters violet light even more strongly than blue. Why does the sky look blue rather than violet?",
+                "choices": [
+                  "The eye is far less sensitive to violet, and it adds the sky's broad mixture of colours up to blue",
+                  "The upper atmosphere absorbs all the violet before it reaches us",
+                  "Violet light is scattered so much that it never gets out of the upper air"
+                ],
+                "answer": 0,
+                "why": "Violet is in the sky's light, but at 400 nm the eye sees it about a hundred times more dimly than blue at 450 nm, and sunlight has a little less of it. The mixture as a whole looks blue."
+              },
+              {
+                "ask": "How many times more strongly does air scatter blue light at 450 nm than red light at 700 nm?",
+                "choices": [
+                  "About 6 times",
+                  "About 1.6 times",
+                  "About 40 times"
+                ],
+                "answer": 0,
+                "why": "Scattering goes as one over the wavelength to the fourth power: (700 ÷ 450)⁴ is about 5.9."
+              },
+              {
+                "ask": "Why is a sunlit cumulus cloud white rather than blue?",
+                "choices": [
+                  "Its droplets are many wavelengths across and scatter every colour about equally",
+                  "Its droplets absorb the blue light and scatter only the white",
+                  "Water vapour in the cloud reflects only white light"
+                ],
+                "answer": 0,
+                "why": "Rayleigh's rule holds only for particles much smaller than a wavelength. Droplets about ten micrometres across scatter all colours about equally, so the scattered sunlight stays white."
+              },
+              {
+                "ask": "Why is the sky paler near the horizon than overhead?",
+                "choices": [
+                  "Along the long path near the horizon so much light is scattered that the blue share stops growing and the mix turns back toward white",
+                  "The horizon is further from the Sun, so its light is weaker and greyer",
+                  "Air near the horizon is colder and scatters less light"
+                ],
+                "answer": 0,
+                "why": "Overhead you look through a few kilometres of air; near the horizon, tens of kilometres. Over that long path scattering saturates, the other colours catch up, and haze near the ground adds white."
+              },
+              {
+                "ask": "What colour is the daytime sky seen from the surface of the Moon?",
+                "choices": [
+                  "Black",
+                  "Deep blue",
+                  "Pale grey"
+                ],
+                "answer": 0,
+                "why": "Scattered skylight needs air. The Moon has none, so the sky there is black even with the Sun up."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Air molecules scatter blue light most.** Particles much smaller than a wavelength scatter as one over the wavelength to the fourth power, so blue is scattered about six times as strongly as red.",
+    "**The sky is blue because of our eyes.** Violet is scattered even more than blue, but the eye sees it about a hundred times more dimly, and adds the sky's mixture up to blue.",
+    "**Particles near a wavelength in size scatter more evenly.** Haze and smoke still favour blue only weakly, and cloud droplets scatter every colour alike, so clouds are white.",
+    "**A long path through air turns the sky white.** Near the horizon scattering saturates and the other colours catch up, which is also why distant hills look pale blue-grey."
+  ],
+  "footnotes": {
+    "fourth": {
+      "kind": "technical",
+      "title": "Why the fourth power",
+      "text": "A shaking charge radiates more strongly the faster it shakes: the power it sends out goes as the square of its acceleration. Light of half the wavelength shakes the electrons twice as often, so with the same swing their acceleration is four times as large, and the radiated power four times four, sixteen times as large."
+    },
+    "einstein": {
+      "kind": "digression",
+      "title": "Counting molecules by the sky",
+      "text": "Rayleigh's explanation left a puzzle: in a perfectly even gas, the light scattered by neighbouring molecules would cancel out. Marian Smoluchowski in 1908 and Albert Einstein in 1910 showed that what scatters is the random unevenness in the number of molecules from place to place. The amount of scattering depends on how many molecules there are, so the brightness of the blue sky gives a way to count them, and it gives a value of Avogadro's number close to the modern one."
+    },
+    "ozone": {
+      "kind": "technical",
+      "title": "Ozone and the twilight blue",
+      "text": "A common explanation says ozone high in the atmosphere absorbs the violet. It doesn't, to any extent that matters by day. Ozone does absorb weakly in the orange and red (the Chappuis bands), and at twilight, when sunlight crosses a very long path through the ozone layer, that is what keeps the sky overhead blue after sunset instead of grey."
+    },
+    "mars": {
+      "kind": "digression",
+      "title": "The sky on Mars",
+      "text": "Mars's thin air is full of fine reddish dust, so its daytime sky is a pale butterscotch. Around the setting Sun the sky turns blue, because the dust grains, about a micrometre across, scatter blue light strongly forward, close to the direction the sunlight is already going."
+    },
+    "polarised": {
+      "kind": "digression",
+      "title": "Polarised skylight",
+      "text": "Light scattered sideways by molecules is polarised: its electric field shakes mostly in one direction. The effect is strongest in a band of sky 90° from the Sun. Through polarising sunglasses, turn your head and that band darkens and brightens. Some insects, and possibly Viking navigators with a crystal of calcite, have used it to find the Sun's direction under cloud."
+    }
+  }
+}
