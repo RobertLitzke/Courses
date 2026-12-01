@@ -1,0 +1,252 @@
+{
+  "id": "vulcan",
+  "n": 1,
+  "title": "A planet found and a planet that wasn't",
+  "teaches": "Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else",
+  "parts": [
+    {
+      "title": "A doctor's black spot",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On the afternoon of 26 March 1859, Edmond Lescarbault, the doctor in the village of Orgères-en-Beauce, south-west of Paris, was at the small telescope he had set up in a stone outbuilding, looking at the Sun between patients. He saw a small, perfectly round black spot appear at the Sun's edge and creep across its face. Sunspots are ragged and move slowly with the Sun's turning; this one was round and crossed in about an hour and a quarter. It looked like a planet passing in front of the Sun."
+        },
+        {
+          "type": "text",
+          "text": "Lescarbault timed it as well as he could. He had a watch with no second hand, so he counted seconds with a pendulum he had made from an ivory ball hung on a silk thread. Then, being a cautious man, he published nothing. In December he read that [[Le Verrier]], the most famous astronomer in France since he had found [[Neptune]] thirteen years before, believed there was an unknown planet inside the orbit of Mercury. On 22 December Lescarbault wrote to him."
+        },
+        {
+          "type": "text",
+          "text": "Le Verrier went out to Orgères on 31 December, unannounced, and questioned the doctor like a suspect. He examined the telescope, the pendulum and the notes, some of them pencilled on a board in the workshop. He left convinced. In January 1860 he announced the new planet to the Academy of Sciences, worked out from Lescarbault's timings that it circled the Sun every 20 days or so, at about a seventh of the Earth's distance, and arranged the Légion d'honneur for the doctor. Nobody else had seen the spot: Emmanuel Liais, a French astronomer who happened to be watching the Sun from Brazil that afternoon, said he had seen nothing cross it. The planet was named **Vulcan**, after the Roman god of the forge, for a world so close to the Sun."
+        },
+        {
+          "type": "text",
+          "text": "You know from Astronomy's *A planet found with a pen* that Vulcan does not exist. Le Verrier did not. He had proposed it in 1859 for the reason he had proposed Neptune in 1845: a planet's orbit was not quite where [[Newton]]'s law of gravity said it should be, and an unseen mass could explain the difference. Before going on, put the hindsight aside and judge the case as it stood at the start of 1860."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Urbain Le Verrier, who found Neptune by calculation in 1846 and proposed Vulcan in 1859.",
+          "options": {
+            "photo": "le-verrier",
+            "aspect": 0.8,
+            "position": "center 30%"
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "choice",
+          "caption": "Le Verrier's case for Vulcan, as it stood in January 1860.",
+          "task": "Give your verdict",
+          "goal": "answer",
+          "options": {
+            "ask": "January 1860. Mercury's orbit turns 38 seconds of arc a century faster than Newton's law allows (Le Verrier's figure; it was later refined to 43), the method that found Neptune says an inner planet, and a careful observer has seen one cross the Sun. Where would you put your money?",
+            "choices": [
+              "On Vulcan: the method has worked before",
+              "Against Vulcan: doubt one sighting, keep looking",
+              "On a fault in Newton's law"
+            ],
+            "replies": [
+              "Most astronomers agreed with you. The method had just found a planet, Newton's law had never failed, and a doctor had seen the thing. Those were good reasons, and they led to a planet that is not there.",
+              "The cautious answer, and in the end the right call about Vulcan. A single sighting by one observer, with home-made timing, is thin, and nobody else saw it cross. But this answer gives no reason to doubt the method, which is the hard part.",
+              "In 1860 almost nobody said this, and nobody could say what the fault would be. It turned out to be right, 55 years later, but for reasons no one in 1860 could have given, so in 1860 it was a hunch with nothing to test."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "What a prediction rests on",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A law of nature never makes a prediction on its own. To say where Uranus will be in 1840, you need Newton's law, and also the masses and positions of everything that pulls on Uranus, the arithmetic that adds their pulls together over decades, and the observations that fix where Uranus started. When the prediction fails, something in that list is wrong. Logic does not say which."
+        },
+        {
+          "type": "text",
+          "text": "The French physicist Pierre Duhem made this point in 1906, in *The Aim and Structure of Physical Theory*. A physicist, he wrote, can never test a single hypothesis in isolation, only a whole group of hypotheses at once, and when the experiment disagrees, it tells him that at least one of the group is unacceptable, without saying which. Philosophers now call the problem by his name, and sometimes by the American philosopher W. V. Quine's as well, since Quine pushed the same point further in 1951.[^quine] If you met Duhem in Philosophy's *How does science know it's wrong?*, this is the same idea with the history filled in."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "blame",
+          "caption": "Bouvard's 1821 tables of Uranus, and the parts they rested on. By the 1840s Uranus was nearly two minutes of arc away from them.",
+          "task": "Blame each part in turn",
+          "goal": "all-blamed",
+          "options": {
+            "title": "Where Uranus should be, from Bouvard's tables of 1821",
+            "predicted": "Predicted: Uranus here in the 1840s",
+            "seen": "Seen: nearly two minutes of arc away",
+            "parts": [
+              {
+                "name": "The old observations",
+                "who": "Alexis Bouvard blamed these first. To make his tables fit at all in 1821 he set aside the sightings from before Uranus's discovery, when it had been logged as a star, suspecting they were poor. Then Uranus drifted from the newer observations too, so bad old data could not be the whole story."
+              },
+              {
+                "name": "The arithmetic",
+                "who": "Le Verrier began here, in 1845. He worked out the pulls of Jupiter and Saturn on Uranus again from scratch, found real mistakes in Bouvard's tables, and corrected them. The drift remained. The arithmetic was not the cause."
+              },
+              {
+                "name": "The list of what pulls on Uranus",
+                "who": "The answer that won. Bouvard himself suspected a planet beyond Uranus; others suggested a large unseen moon of Uranus or a comet that had struck it. Le Verrier and Adams worked out where a planet would have to be, and in September 1846 Galle found Neptune within a degree of the spot."
+              },
+              {
+                "name": "Newton's law of gravity",
+                "who": "George Airy, the Astronomer Royal, wondered in the 1830s whether the law might not hold exactly so far from the Sun, and others suggested a thin resisting medium in space that slowed the planets. Nobody could make these give a definite prediction, and after 1846 nobody needed them."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "For Uranus, each part of the bundle was suspected by somebody, and each suspicion was followed up. The old observations and the arithmetic were checked and cleared. Adding a planet to the list of what pulls on Uranus did more than remove the error. It said where to point a telescope, and how bright the thing would be. That is the feature that made the rescue more than a story told after the fact, and the third lesson, *Saving a theory*, comes back to it."
+        }
+      ]
+    },
+    {
+      "title": "Sixty years of Mercury",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mercury's bundle was the same, and so was the list of suspects. Le Verrier had found in 1859 that the point where Mercury comes closest to the Sun, its **perihelion**, creeps round a little faster than the pulls of the other planets could explain. The American astronomer Simon Newcomb, with better observations, put the excess at 43 seconds of arc a century in 1882, and that number has stood ever since."
+        },
+        {
+          "type": "text",
+          "text": "The fixes came one after another, from serious people, and each was tried properly. A single Vulcan was searched for at nearly every total eclipse from 1860 to 1908, when the darkened Sun lets the sky round it be seen. In 1878 two experienced American observers, James Craig Watson and Lewis Swift, each reported a bright object near the eclipsed Sun from the Rockies; their positions did not agree with each other or with anything seen again. Charles Perrine of the Lick Observatory photographed the region round the Sun at three eclipses between 1901 and 1908, with cameras that would catch anything brighter than about magnitude 8, a little too faint for the eye.[^magnitude] The plates showed no planet."
+        },
+        {
+          "type": "text",
+          "text": "In 1894 the American astronomer Asaph Hall, who had found the two moons of Mars, tried the other end of the bundle. Gravity might fall off not exactly as the square of the distance but as the distance to the power 2.00000016. Newcomb adopted the idea in his tables of 1895. Then, from 1903, Ernest William Brown's exact theory of the Moon's motion showed what else it would do. In 1906 the German astronomer Hugo von Seeliger proposed the answer most astronomers accepted until 1915: clouds of fine dust round the Sun, the same matter that scatters sunlight into the **zodiacal light**, a faint cone of glow seen in the west after dusk on clear, moonless nights, with masses and tilts set to produce Mercury's excess and some smaller misfits in other orbits."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "fix-mercury",
+          "caption": "Four explanations of the extra turning of Mercury's orbit, and what each predicts for Venus, the Earth and the Moon. The figures for Vulcan treat it as one rock like Mercury, its pull averaged round its orbit; Seeliger's dust has the values he chose.",
+          "task": "Try all four fixes",
+          "goal": "all-four",
+          "aspect_ratio": 1.6
+        },
+        {
+          "type": "text",
+          "text": "Each fix that was tested broke something else. A Vulcan heavy enough to do the job would have been one of the brightest objects in the sky near the Sun, and the closer in it hides, the heavier it must be. Splitting it into a swarm of small bodies makes each piece fainter but the swarm brighter, since breaking a rock up exposes more surface to reflect sunlight: a thousand pieces have ten times the surface of the one rock they came from. Hall's exponent repaired Mercury and spoiled the Moon. Only Seeliger's dust could not be caught out, because its masses were chosen to match the misfits, and it said nothing about anything else that could be checked."
+        },
+        {
+          "type": "text",
+          "text": "Then in November 1915 Einstein's new theory of gravity gave Mercury its 43 seconds with nothing adjusted, as Astronomy's *The Sun bends starlight* tells. The fault was in the law after all, the one part of the bundle nobody had been able to fix."
+        }
+      ]
+    },
+    {
+      "title": "What 1859 could have seen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Neptune was the most impressive success any law of nature had ever had. A planet found from its pull alone, before anyone had seen it, seemed to settle that Newton's gravity held to the edge of the solar system. Thirteen years later the same law was on its way to failing. Hume's chicken in Philosophy's *Why do you expect the sun to rise tomorrow?* drew the same lesson: no run of successes, however striking, proves that the next case will go the same way."
+        },
+        {
+          "type": "text",
+          "text": "So what, without hindsight, separated the two cases? Some differences were visible at the time. Uranus's error was about two minutes of arc and growing, far bigger than the uncertainty in the observations; Mercury's was a small leftover from a large and difficult calculation, and could still have been a mistake in it. Neptune could hide easily, far out and faint; a Vulcan big enough to matter would be close to the Sun and bright, and had to keep shrinking to explain why nobody saw it. Neither difference amounts to a rule."
+        },
+        {
+          "type": "text",
+          "text": "Duhem did not think there was a rule. When experiment and theory disagree, he wrote, logic leaves the physicist free to change any part of the bundle, and what decides is *bon sens*, good sense, which knows reasons that reason does not know. Good sense did not save Le Verrier, who died in 1877 still sure Vulcan was there. The next three lessons are about three attempts to replace good sense with something firmer."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "A failed prediction tells you something in the bundle is wrong (the law, the masses, the observations, the arithmetic), not which part.",
+            "The Neptune rescue predicted a place and a brightness, and was checked. Vulcan predicted a planet that had to keep shrinking to stay unseen."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Neptune, Vulcan and Duhem",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "Why, according to Pierre Duhem, can a failed prediction never refute a single hypothesis on its own?",
+                "choices": [
+                  "Every prediction rests on the hypothesis together with other assumptions, so the failure shows only that something among them is wrong",
+                  "Observations always contain some error, so no failed prediction can be trusted until it has been repeated",
+                  "A hypothesis that has passed many tests cannot be overturned by a single failure, however clear",
+                  "Scientists can always reinterpret an observation so that it agrees with the hypothesis they prefer"
+                ],
+                "answer": 0,
+                "why": "A law predicts nothing alone: the masses, instruments and calculations come with it, and logic cannot say which failed."
+              },
+              {
+                "ask": "Asaph Hall proposed in 1894 that gravity falls off as the distance to the power 2.00000016. Why was the idea given up?",
+                "choices": [
+                  "It made the Moon's nearest point to the Earth turn much faster than observed",
+                  "It could not give Mercury the 43 seconds of arc a century it needed",
+                  "It required a planet inside Mercury's orbit that eclipse searches never found",
+                  "It contradicted the discovery of Neptune, which had confirmed the exact square law"
+                ],
+                "answer": 0,
+                "why": "A changed law changes every orbit. The Moon goes round so many times a century that the effect would have been obvious, and E. W. Brown's lunar theory showed it was not there."
+              },
+              {
+                "ask": "Why did the hunt for Vulcan make the planet harder and harder to believe in, rather than simply leaving the question open?",
+                "choices": [
+                  "To turn Mercury's orbit, it had to be heavy enough that it would have been bright, so each failed eclipse search counted against it",
+                  "Astronomers lost interest after Le Verrier died, so the searches were done carelessly and could not be trusted",
+                  "Each search was made by a different team with different instruments, so their results could not be combined",
+                  "Photography showed that the Sun's glare makes it impossible to see anything close to it, even at an eclipse"
+                ],
+                "answer": 0,
+                "why": "A Vulcan that did its job could not also hide. To stay unseen it had to shrink, and a smaller Vulcan could not do the job."
+              },
+              {
+                "ask": "Hugo von Seeliger's clouds of dust round the Sun matched Mercury's orbit and several smaller misfits. Why was the match weak evidence for them?",
+                "choices": [
+                  "Their masses and tilts were chosen to produce the misfits, and they predicted nothing else that could be checked",
+                  "The dust would have blocked the Sun's light, which nobody had observed",
+                  "Dust cannot have any gravitational pull, since it is spread out too thinly",
+                  "They explained Mercury only by changing Newton's law, which nobody would accept"
+                ],
+                "answer": 0,
+                "why": "A model built to fit the numbers will fit them; agreement counts only when it could have failed."
+              },
+              {
+                "ask": "What does the history of Neptune and Mercury show about the problem of induction?",
+                "choices": [
+                  "A law can pass its most impressive test and still fail at the next case",
+                  "A law confirmed by one striking success cannot fail later",
+                  "Predictions made by calculation are less reliable than those made by observation",
+                  "Laws of nature hold only in the region of space where they were first tested"
+                ],
+                "answer": 0,
+                "why": "Neptune was the greatest success Newton's gravity ever had, and Mercury still showed it to be slightly wrong."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**A failed prediction blames a whole bundle.** Every prediction rests on a law plus assumptions about masses, observations and arithmetic, and logic alone cannot say which of them failed.",
+    "**A rescue has consequences that can be checked.** A Vulcan heavy enough to turn Mercury's orbit would have been bright, and Hall's altered law would have sped up the Moon's perigee.",
+    "**A model tuned to fit is no evidence.** Seeliger's dust matched Mercury because its masses were chosen to, so the agreement could not have come out otherwise.",
+    "**No success proves a law.** Newton's gravity passed its greatest test with Neptune and still failed at Mercury, as Hume's problem of induction warns."
+  ],
+  "footnotes": {
+    "quine": {
+      "kind": "digression",
+      "title": "Duhem and Quine",
+      "text": "Duhem limited his point to physics, where every experiment uses instruments that themselves rest on theory. In \"Two Dogmas of Empiricism\" (1951) Quine extended it to all knowledge, including logic and mathematics: any statement can be kept, whatever is observed, if we make big enough changes elsewhere. Most philosophers accept Duhem's version and argue over Quine's."
+    },
+    "magnitude": {
+      "kind": "technical",
+      "title": "Magnitudes",
+      "text": "Astronomers measure brightness in magnitudes, where bigger numbers are fainter. The faintest stars the eye can see on a dark night are about magnitude 6, and each step of 5 magnitudes is a factor of 100 in brightness. Mercury, at its best, is about magnitude 0, as bright as the brightest stars."
+    }
+  }
+}

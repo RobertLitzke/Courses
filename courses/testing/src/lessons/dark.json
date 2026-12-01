@@ -1,0 +1,247 @@
+{
+  "id": "dark",
+  "n": 4,
+  "title": "Unseen mass, again",
+  "teaches": "Dark matter and modified gravity scored as rival research programmes, the predictions each made before the data, and the tests that could settle it",
+  "parts": [
+    {
+      "title": "Two bets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1983 the Israeli physicist Mordehai Milgrom proposed that gravity behaves differently when it is very weak, weaker than about a hundred-billionth of the pull at the Earth's surface.[^threshold] His rule, **MOND** (Modified Newtonian Dynamics), was meant to explain why the outer parts of galaxies orbit too fast, without any unseen matter. In the same papers he made a prediction about a kind of galaxy hardly anyone had studied: faint, spread-out galaxies, with their stars thinly scattered. In those, he said, gravity is weak everywhere, so the mismatch between what is seen and how fast things orbit should show all the way into the middle, not only at the edges."
+        },
+        {
+          "type": "text",
+          "text": "In the 1990s the American astronomer Stacy McGaugh, who had started out expecting dark matter to explain everything, measured such galaxies with Erwin de Blok and found that Milgrom had been right. In 1999 McGaugh made a bet of his own. The afterglow of the Big Bang, the microwave light that fills the sky, is mottled with ripples, and their strengths at different sizes form a row of peaks. Working from ordinary matter alone, with no dark matter, he predicted that the second peak would be much lower than the first, and the third lower still. In 2000 the balloon experiment Boomerang found the second peak low, close to his number. Over the next decade the third peak came out high, as dark matter predicted, hinted at by the WMAP satellite in 2003 and settled beyond doubt by the Planck satellite in 2013."
+        },
+        {
+          "type": "text",
+          "text": "Each side has made a risky prediction and won: MOND with faint galaxies, and McGaugh, working from MOND's assumption of no dark matter, with the second peak, while dark matter won the third. Read strictly, Popper's scorecard cannot pick a winner."
+        },
+        {
+          "type": "diagram",
+          "id": "peaks",
+          "caption": "The afterglow's ripples, as predicted with dark matter and, in 1999, without it. Both gave a low second peak; the measured third peak is high."
+        }
+      ]
+    },
+    {
+      "title": "Neptune or Mercury?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The puzzle both are answering is old. In 1933 the Swiss astronomer Fritz Zwicky found that galaxies in the Coma cluster move far too fast to be held together by the mass of their stars. In the 1970s Vera Rubin and Kent Ford, and the Dutch radio astronomer Albert Bosma, found that the outer stars and gas of spiral galaxies orbit as fast as the inner ones, where Newton's law, with the mass we can see, says they should slow down. Astronomy's lesson 23, *Unseen mass or a wrong law?*, tells the story and the evidence in full."
+        },
+        {
+          "type": "text",
+          "text": "It is Le Verrier's fork again. Either the law of gravity is right and there is mass we cannot see, the Neptune answer, which is **dark matter**. Or the law needs changing where gravity is weak, the Mercury answer, which is MOND. Each is a research programme in Lakatos's sense, with a hard core it will not give up and a belt of assumptions it adjusts."
+        },
+        {
+          "type": "text",
+          "text": "Each programme has a strong success and a stubborn trouble. Dark matter's best success is the afterglow: with the amount of dark matter needed to make galaxies grow from the early ripples, it predicts the heights of all the peaks, the third included, and it fits the Bullet Cluster, two colliding clusters in which most of the mass, mapped by the way it bends light, has moved on ahead of the gas. Its trouble is in small galaxies. Its simulations made more small satellite galaxies round the Milky Way than are seen, with mass bunched more tightly at their centres than is measured, and the repair has been to add the effects of exploding stars blowing gas around, which is real physics, though with settings that can be tuned."
+        },
+        {
+          "type": "text",
+          "text": "MOND's best success is ordinary galaxies. From the visible mass alone it predicts each galaxy's rotation, and a tight rule linking a galaxy's ordinary mass to its outer speed, which dark matter has to reproduce with extra assumptions. Its trouble is clusters of galaxies, where even MOND needs about twice as much mass as can be seen, and the full pattern of the afterglow's peaks, which no version of MOND matched until 2021, when Constantinos Skordis and Tom Złośnik built a version of MOND that fits the peaks by adding a new field that behaves like dark matter in the early universe."
+        },
+        {
+          "type": "diagram",
+          "id": "ledger",
+          "caption": "Four programmes over time: Newton with Neptune, Newton with Vulcan, dark matter and MOND. The two modern programmes each have predictions borne out, a failure, and a patch."
+        },
+        {
+          "type": "text",
+          "text": "On Lakatos's ledger, both are partly progressive and partly patched. That is a common state for live science, and the reason Lakatos refused to name a moment when staying with a programme becomes irrational. Most astronomers judge that dark matter is ahead, because its successes span more kinds of evidence, from galaxies to the whole sky. MOND's supporters reply that its successes came first and from fewer assumptions."
+        }
+      ]
+    },
+    {
+      "title": "A shrinking Vulcan?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If dark matter is a particle, physicists have hoped to catch one. Since the 1990s detectors deep underground, shielded from cosmic rays by rock, have waited for a dark matter particle to knock into an atomic nucleus. The largest, LZ,[^lz] holds seven tonnes of liquid xenon nearly a mile down a former gold mine in South Dakota. None has seen anything. Each empty result rules out particles that interact more strongly than a certain amount, so the particle that remains possible is pushed into a smaller and smaller corner, interacting more and more weakly."
+        },
+        {
+          "type": "text",
+          "text": "That looks like Vulcan, shrinking to stay unseen. Lesson 3's rule says to look at how much each empty search should have moved belief. A Vulcan that did its job had to be bright, so every empty search counted against it. Dark matter does its job by its mass alone. Nothing in the evidence for it requires it to hit atoms often enough to be caught. So an empty search counts against the particular kinds of particle that would have been caught, and only a little against dark matter itself. The analogy breaks there."
+        },
+        {
+          "type": "text",
+          "text": "It breaks in one more place. Vulcan had a single place to look, and dark matter's evidence comes from several unrelated measurements (galaxy rotation, the bending of light by clusters, the afterglow's peaks) that each give about the same amount of it. In that respect dark matter is more like Neptune, whose position and mass came out of one calculation and were both confirmed."
+        }
+      ]
+    },
+    {
+      "title": "A test next door",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One test does not need a particle, a galaxy or the early universe. Some pairs of stars near the Sun orbit each other thousands of AU apart, an AU (astronomical unit) being the Earth's distance from the Sun. At that distance their pull on each other is weaker than Milgrom's threshold, the hundred-billionth of the Earth's pull below which MOND departs from Newton, so MOND says they should orbit noticeably faster than Newton says, while dark matter, which is spread far too thinly to matter at that scale, says they should follow Newton. The European Space Agency's Gaia satellite has measured the positions and motions of thousands of such pairs."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "wide-binaries",
+          "caption": "Two stars with a total mass of one and a half Suns, and how much faster MOND says they orbit than Newton does, at each distance apart.",
+          "task": "Make a prediction, then find where the two laws part",
+          "goal": "parted",
+          "aspect_ratio": 1.82
+        },
+        {
+          "type": "text",
+          "text": "Since 2023 the results have disagreed. Kyu-Hyun Chae of Sejong University in Seoul found the speed-up MOND predicts; Indranil Banik and colleagues at St Andrews found that the pairs follow Newton's law and concluded that MOND was ruled out; each side has since criticised the other's choice of stars. Behind the disagreement is Duhem's bundle, in a live case. The test rests on far more than either law, including how MOND treats the pull of the whole galaxy on a pair, its **external field effect**.[^efe]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "blame",
+          "caption": "What the wide-binary test rests on, besides the law of gravity being tested.",
+          "task": "Blame each part in turn",
+          "goal": "all-blamed",
+          "options": {
+            "title": "MOND's prediction for pairs of stars thousands of AU apart",
+            "predicted": "Predicted: orbits about 20% faster than Newton's",
+            "seen": "Seen: disputed, from Newton's to MOND's",
+            "parts": [
+              {
+                "name": "MOND's law itself",
+                "who": "If the pairs follow Newton, the simplest reading is that MOND is wrong at these accelerations. Banik's team drew that conclusion in 2024."
+              },
+              {
+                "name": "The pull of the Milky Way",
+                "who": "In MOND, unlike Newton, the pull of the whole galaxy on a pair of stars changes how strongly they pull on each other. This external field effect is why the predicted speed-up is about 20% rather than much more. A different treatment of it changes the prediction."
+              },
+              {
+                "name": "Hidden third stars",
+                "who": "Many apparent pairs have a faint third star close to one of the two, which adds speed that looks like a MOND effect. How many such systems are thrown out, and how, is the main point of dispute between the teams."
+              },
+              {
+                "name": "Gaia's distances and speeds",
+                "who": "Gaia measures motion across the sky well, and motion towards or away from us less well, so the analyses work from part of the motion and model the rest. Errors in that modelling can mimic or hide the effect."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Planet Nine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The oldest form of the question is open again. In 2016 Konstantin Batygin and Mike Brown of Caltech pointed out that the orbits of a few small icy bodies far beyond Neptune are lined up, pointing roughly the same way, which chance would rarely produce. They proposed a planet of about ten Earth masses, hundreds of times farther from the Sun than the Earth, herding them. In 2019 they revised it to about five Earth masses, orbiting about 500 times the Earth's distance from the Sun instead of about 700. Critics, among them the team of the Outer Solar System Origins Survey, argue that the lining up comes from where the surveys happened to look, since faint bodies are found most easily in certain parts of the sky at certain times of year."
+        },
+        {
+          "type": "text",
+          "text": "The tools of the last three lessons all apply. The proposal is testable independently of what it explains: the planet could be seen, and its pull predicts where more such bodies should be found and how their orbits should point. The 2019 revision changed the hypothesis to fit the data better, which is fine so long as it goes on predicting things that are then found. The Vera C. Rubin Observatory in Chile, which began a ten-year survey of the southern sky after its first images in 2025, will find many more distant bodies, and either they line up as Planet Nine predicts, or the alignment fades as the sample grows."
+        }
+      ]
+    },
+    {
+      "title": "What astronomy taught philosophy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The philosophy of science has drawn on astronomy more than on any other science. Duhem's point that a failed prediction blames a bundle is the story of Uranus. Popper's model of a risky test was the eclipse of 1919. His critics' best counter-examples, a rescue that found Neptune and the same kind of rescue that invented Vulcan, came from the same sky, and Lakatos built his account of research programmes partly to explain them. The probability view draws its standard examples from the same cases."
+        },
+        {
+          "type": "text",
+          "text": "None of them gives a rule that would have told Le Verrier, in 1860, to give up Vulcan. What they give is a set of questions he could have asked. Does the rescue predict something new that could be checked? Has it been checked, and how risky was the check? Is it being changed after each failure, or does it go on predicting new things? How likely was the failure if the rescue is wrong? Asked of dark matter, MOND and Planet Nine today, those questions do not yet give the answer, but they say which evidence would settle each case."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on dark matter, MOND and open cases",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "Stacy McGaugh predicted in 1999, from ordinary matter alone, how strong the ripples in the Big Bang's afterglow would be. How did his prediction fare?",
+                "choices": [
+                  "The low second peak he predicted was found, but the third peak came out high, as dark matter predicted",
+                  "Every peak came out as he predicted, which settled the question in favour of modified gravity",
+                  "None of the peaks matched his prediction, which ended interest in modified gravity",
+                  "The peaks could not be measured precisely enough to test his prediction"
+                ],
+                "answer": 0,
+                "why": "Boomerang confirmed the low second peak in 2000; by 2013 Planck had settled that the third peak is high."
+              },
+              {
+                "ask": "In Lakatos's terms, why do dark matter and MOND both count as partly progressive?",
+                "choices": [
+                  "Each has made predictions in advance that were then borne out, and each has also needed changes after failures",
+                  "Neither has ever made a prediction that failed",
+                  "Both accept the same hard core, so any success for one counts for the other",
+                  "Both have been confirmed by the discovery of a new particle"
+                ],
+                "answer": 0,
+                "why": "MOND foresaw faint galaxies and the second peak; dark matter foresaw the third peak. MOND needs some unseen mass in clusters, and dark matter needs feedback in small galaxies."
+              },
+              {
+                "ask": "Decades of underground searches have found no dark matter particle. Why does this count less against dark matter than empty eclipse searches counted against Vulcan?",
+                "choices": [
+                  "A Vulcan doing its job had to be bright enough to see, but dark matter does its job by mass alone and need not hit atoms",
+                  "Underground detectors are less sensitive than the telescopes used to look for Vulcan",
+                  "Dark matter has already been seen directly in the Bullet Cluster",
+                  "Vulcan was searched for over a longer period, so its searches count for more"
+                ],
+                "answer": 0,
+                "why": "An empty search counts against a hypothesis only if the hypothesis said the search should succeed."
+              },
+              {
+                "ask": "Why are pairs of stars thousands of AU apart a useful test of MOND?",
+                "choices": [
+                  "Their pull on each other falls below Milgrom's threshold, so MOND and Newton predict different orbital speeds",
+                  "They contain large amounts of dark matter, which can be weighed directly",
+                  "They orbit fast enough to measure their speed with ordinary telescopes in a single night",
+                  "They are the only stars Gaia can measure accurately"
+                ],
+                "answer": 0,
+                "why": "At a few thousand AU the pull is weak enough for MOND to predict faster orbits, while dark matter is too thinly spread to matter."
+              },
+              {
+                "ask": "Batygin and Brown revised Planet Nine in 2019 from about ten Earth masses to about five. On Lakatos's account, what decides whether that change is a sign of trouble?",
+                "choices": [
+                  "Whether the revised hypothesis goes on predicting things, such as where new distant bodies are found, that are then confirmed",
+                  "Whether the revision was made within a few years of the first proposal",
+                  "Whether the planet's new mass is larger or smaller than the Earth's",
+                  "Nothing: any revision of a hypothesis is enough to show it is ad hoc"
+                ],
+                "answer": 0,
+                "why": "A change is healthy in a progressive programme, which keeps predicting new facts, and a warning sign in a degenerating one."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Risky predictions can favour both rivals.** MOND foresaw how faint galaxies rotate and dark matter foresaw the afterglow's high third peak, so neither has been refuted outright.",
+    "**An empty search counts only if success was promised.** A Vulcan doing its job had to be visible, but dark matter acts by mass alone, so failed particle searches weigh little against it.",
+    "**Live tests rest on whole bundles.** The wide-binary test of MOND turns on the galaxy's pull, hidden third stars and Gaia's errors as well as on the law itself.",
+    "**No rule says when to abandon a rescue.** Asking whether it predicts new facts that are then checked, and how risky the checks were, shows what evidence would settle a case."
+  ],
+  "footnotes": {
+    "threshold": {
+      "kind": "technical",
+      "title": "Milgrom's threshold",
+      "text": "MOND's change sets in below an acceleration of about 1.2 × 10⁻¹⁰ metres per second squared. In the Solar System gravity is far stronger than this, so planets follow Newton and Einstein; in the outskirts of a galaxy, and between stars thousands of AU apart, it falls below."
+    },
+    "efe": {
+      "kind": "technical",
+      "title": "The external field effect",
+      "text": "In Newton's gravity a pair of stars falling together through the galaxy's pull behaves as if the galaxy were not there. MOND breaks that rule: the galaxy's pull, about 1.8 times Milgrom's threshold at the Sun, adds to the pair's own and makes the pair less MOND-like. The figure includes it the simplest way, and its exact treatment is argued over."
+    },
+    "lz": {
+      "kind": "digression",
+      "title": "LZ",
+      "text": "LUX-ZEPLIN, LZ for short, sits 1,478 metres down at the Sanford Underground Research Facility in Lead, South Dakota, in what was the Homestake gold mine. The same mine held Raymond Davis's tank of cleaning fluid that caught neutrinos from the Sun, in Astronomy's *What makes the Sun shine?*"
+    }
+  }
+}

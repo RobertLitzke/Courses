@@ -1,0 +1,32 @@
+/* Design tokens: the floor of a wet conifer forest. The page is the dark
+   green-grey of moss over old logs, lessons are on cream paper, and the
+   accents are the colours of rot: the tan of brown-rot cubes, the cinnamon
+   of a cut log, and the pale of white-rotted wood. */
+
+:root {
+  --bg: #23302a; /* keep in sync with theme_color in vite.config.ts and index.html, and theme.bg in course.json */
+  --bg-2: #33433a;
+  --panel: #f2ede0;
+  --panel-2: #ddd5c2;
+  --ink: #26221f;
+  --ink-soft: #625a50;
+  --text: #ece6d6;
+  --muted: #a9b3a2;
+  --sun: #e2b56e;
+  --sun-deep: #c9824a;
+  --rose: #c46a52;
+  --teal: #6fae94;
+  --violet: #9a86c0;
+  --leaf: #8fa66a;
+  --ice: #9fbccf;
+  --ember: #b0603a;
+  --title: #f0dcb0;
+  --paper: #fbf8f0;
+  --good: #3f8f5a;
+  --bad: #c0392b;
+  --display: 'Fraunces', Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }

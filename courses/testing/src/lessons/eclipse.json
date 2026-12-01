@@ -1,0 +1,232 @@
+{
+  "id": "eclipse",
+  "n": 2,
+  "title": "A prediction that could have failed",
+  "teaches": "Popper's risky prediction, what the 1919 plates had to show and how the result was scored, and why an explained Mercury counted as much as a predicted eclipse",
+  "parts": [
+    {
+      "title": "Three answers on a glass plate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On 29 May 1919 the Moon covered the Sun for a little over five minutes, along a track from Brazil across the Atlantic to Africa. Two British teams were waiting with telescopes, one at Sobral in north-east Brazil and one, led by [[Arthur Eddington|@arthur-eddington]], on the island of Príncipe in the Gulf of Guinea. Each would photograph the stars round the darkened Sun and compare their positions with photographs of the same stars taken at night, months away from the Sun."
+        },
+        {
+          "type": "text",
+          "text": "There were three possible answers, worked out in advance. If light is not affected by gravity at all, the stars would not move. If light behaves like a stream of tiny Newtonian bullets falling towards the Sun as they pass, a star just grazing its edge would be pushed out by 0.87 seconds of arc. Einstein's general relativity of 1915 said twice that, 1.75 seconds, because near the Sun space is curved as well as time, as Astronomy's *The Sun bends starlight* explains. The measurers knew all three numbers before they developed a single plate."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "choice",
+          "caption": "The test as it was set up before the eclipse.",
+          "task": "Make a prediction",
+          "goal": "answer",
+          "options": {
+            "ask": "Suppose the 1919 plates had shown the stars near the Sun's edge pushed out by about 0.9 seconds of arc, with a small error. What would that result have refuted?",
+            "choices": [
+              "Einstein's general relativity, which said 1.75",
+              "Newton's gravity, applied to light as a stream of particles",
+              "Nothing yet: a new theory needs several tests before one can count against it"
+            ],
+            "answer": 0,
+            "why": [
+              "Right. Einstein had committed to 1.75 in print, and a clean result near 0.9 would have been the very answer his theory ruled out.",
+              "Newton's law, applied to light as particles, gives 0.87. A result near 0.9 would have fitted it, not refuted it.",
+              "That is how a theory's defenders might argue afterwards, but it is not what the test was set up to do. The point of fixing the number in advance was that one clear result could count against it."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The risk",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The risk was real, and it had nearly been taken already. Einstein's first attempt, in 1911, had predicted 0.87, the Newtonian number. One of the first people to go and look was Charles Perrine, the Lick astronomer who had photographed the Sun's surroundings for Vulcan in lesson 1 and was now director of the observatory at Córdoba in Argentina. He took cameras to Brazil for the eclipse of October 1912, and it rained. In August 1914 he tried again in the Crimea, and cloud covered the Sun; Erwin Freundlich's German expedition nearby was interned when the war broke out. Had either seen clear sky and measured well, it could have found 1.75, twice the 0.87 Einstein then predicted, and refuted the theory he held at the time. By 1919 Einstein had corrected his theory, and the new number, 1.75, was the one at stake."
+        },
+        {
+          "type": "text",
+          "text": "That year a 17-year-old in Vienna, Karl Popper, heard about the eclipse and drew a lesson that became the centre of his philosophy. Philosophy's *How does science know it's wrong?* tells the story; here is the argument. Hume had shown that no number of successful predictions proves a general law. But the logic does not run the same way in reverse: a thousand white swans do not prove that all swans are white, and one black swan proves they are not. So, Popper said, science does not prove theories. It proposes bold conjectures and tries hard to refute them. A theory is scientific if it is **falsifiable**: some possible observation would show it false. A theory that survives a serious attempt is not proved, only **corroborated**, and we may use it until it fails."
+        },
+        {
+          "type": "text",
+          "text": "For Popper the eclipse was the model of a serious attempt. Einstein's theory made a precise prediction, in advance, that the best theory then accepted said would come out otherwise. A test is **risky** in this sense when the theory could plainly fail it, because without the theory you would expect a different result."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A negative from the 1919 eclipse expedition's report. The stars measured are marked between short lines; the shifts being looked for were far too small to see by eye.",
+          "options": {
+            "photo": "eclipse-1919",
+            "aspect": 0.78
+          }
+        }
+      ]
+    },
+    {
+      "title": "A hundredth of a millimetre",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The stars that could be photographed were not at the Sun's edge but two to six times its radius from its centre, and the bending falls off with distance, so their shifts were well under a second of arc. On the glass, that was a movement of about a hundredth of a millimetre, measured with a microscope on a screw."
+        },
+        {
+          "type": "text",
+          "text": "Worse, the bending was not the only thing that moved the stars. The eclipse plate and the night plate were never placed in the measuring machine in exactly the same way, the telescope's scale changed with temperature between a May afternoon and a night months later, and a slight turn of one plate against the other swings every star round. Each of these moves the stars in its own pattern. The measurers had to solve for all of them at once, from the few stars on each plate: seven on the Sobral 4-inch plates, five on the two usable plates from Príncipe."
+        },
+        {
+          "type": "diagram",
+          "id": "plate",
+          "caption": "Four things that move a star's image between the night plate and the eclipse plate. Only the last is gravity; the measurement had to separate it from the other three."
+        },
+        {
+          "type": "text",
+          "text": "The Sun's effect has a pattern of its own, pushing each star directly away from the Sun and more strongly the closer it is. That pattern is what made it possible to separate. With only five or seven stars and errors of a few thousandths of a millimetre, though, the separation was never going to be clean."
+        }
+      ]
+    },
+    {
+      "title": "Scoring the plates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three sets of plates came home. Clouds covered Príncipe until the last moments, and Eddington's team got two usable plates. Sobral had clear skies and two telescopes: a 4-inch lens lent at the last minute, and the main astrographic telescope, whose images came out blurred, apparently because the Sun's heat had distorted the mirror that fed it. As measured in 1919, the astrographic plates gave a value near the Newtonian one; the 4-inch plates gave more than Einstein's. Frank Dyson, the Astronomer Royal, who led the analysis of the Sobral plates, gave the astrographic set little weight, citing the poor images and the suspicion of a systematic error, one that would shift every star the same wrong way and so would not show up as scatter. The report gave no error at all for that set."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "score-plates",
+          "caption": "The three sets of plates against the three answers. Leave sets out or put them back, and compare the 1919 measurements with the 1979 remeasurement of the Sobral plates.",
+          "task": "Score the plates with and without the astrographic set",
+          "goal": "both-ways",
+          "aspect_ratio": 1.74
+        },
+        {
+          "type": "text",
+          "text": "Two things come out of the figure. Leaving out the astrographic plates hardly changes the combined result, because they were the least precise; the verdict rests mostly on the seven plates from the 4-inch lens. And Eddington's own two plates, on their own, could not tell Einstein from the Newtonian bullet."
+        },
+        {
+          "type": "text",
+          "text": "In 1980 the philosophers John Earman and Clark Glymour argued that the analysis had been tilted towards Einstein, and the charge reached a wide audience through Harry Collins and Trevor Pinch's book *The Golem* in 1993. Later historians, notably Daniel Kennefick, answered it. Dyson, not Eddington, made the call on the Sobral plates, he was cautious about Einstein, and he gave his reasons in print at the time. When the Sobral plates were remeasured in 1979 with a modern machine, even the rejected astrographic set came out near Einstein's value.[^errors] The 1919 verdict was right, on less evidence than the newspaper headlines of November 1919 implied, and later tests with radio telescopes confirmed the bending to within a fraction of a per cent."
+        }
+      ]
+    },
+    {
+      "title": "A confirmation that wasn't",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Einstein named a third test, and staked the theory on it. Clocks run slower lower down in gravity, so light leaving the Sun should arrive slightly redder than the same light made on Earth. \"If the displacement of spectral lines towards the red by the gravitational potential does not exist,\" he wrote in 1920, \"then the general theory of relativity will be untenable.\""
+        },
+        {
+          "type": "text",
+          "text": "At first the Sun would not cooperate. Its surface boils, and the rising and sinking gas shifts the colours of its light by amounts as large as the effect being looked for. Through the 1920s the measurements were muddled, and nobody abandoned the theory over them."
+        },
+        {
+          "type": "text",
+          "text": "Then, in 1925, Walter Adams at Mount Wilson measured the light of Sirius B, a white dwarf small and dense enough that the redshift should be large, and got close to the value Eddington had calculated for it. It was hailed as a third confirmation, but the measurement was wrong. Light from the much brighter Sirius A had contaminated the spectrum, and in 1971 Jesse Greenstein and colleagues found a redshift about four times larger, matching a better estimate of the star's size. The prediction had been tested and \"confirmed\" by a measurement that was in error, which shows how much a single agreement can be worth. The redshift was settled on Earth by Pound and Rebka's tower in 1959, as in *The Sun bends starlight*, and in sunlight by James Brault in 1962."
+        }
+      ]
+    },
+    {
+      "title": "Predicted or explained?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Popper's picture says a prediction made in advance counts for more than an observation the theory explains after the fact. On that view the eclipse should have mattered more than Mercury, whose 43 seconds of arc had been known since 1882. In 1989 the historian Stephen Brush looked at what physicists actually said in the years after 1919, and found the opposite. Many counted Mercury at least as strongly, and some more, because the light-bending measurements were rough and Mercury's number was exact."
+        },
+        {
+          "type": "text",
+          "text": "Why should an old, known fact count? The philosophers Elie Zahar, in 1973, and later John Worrall gave an answer. What matters is not when a fact was known but whether the theory was built to fit it. Einstein did not use Mercury to construct general relativity. In 1913 he and his friend Michele Besso had worked out what an earlier version of his theory gave for Mercury, and got 18 seconds of arc a century, not 43. He did not adjust that theory to hit the number. He rebuilt it for other reasons, and the 43 came out of the new version, with nothing in it chosen to produce it. A fact a theory was not designed to fit is, in their sense, **novel**, whatever its date."
+        },
+        {
+          "type": "text",
+          "text": "Seeliger's dust from lesson 1 also fitted Mercury, but its masses were set to fit, so on this view its agreement counted for nothing as evidence. Einstein's agreement could have failed, and that is what made it count."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the 1919 eclipse and risky predictions",
+          "task": "Select the best answer for each question",
+          "options": {
+            "items": [
+              {
+                "ask": "What made the 1919 eclipse a risky test of general relativity, in Karl Popper's sense?",
+                "choices": [
+                  "The theory gave a precise number in advance, and the accepted alternative said the result should come out differently",
+                  "The expeditions were expensive and might have been lost at sea, so the test might never have been carried out",
+                  "Einstein had not yet finished his theory, so the measurement could have changed what it predicted",
+                  "Nobody knew what result to expect, so any outcome would have been a surprise"
+                ],
+                "answer": 0,
+                "why": "A test is risky when the theory could plainly fail it. The three answers, 0, 0.87 and 1.75 seconds of arc, were fixed before the plates were developed."
+              },
+              {
+                "ask": "According to Popper, what does a theory gain by surviving a serious attempt to refute it?",
+                "choices": [
+                  "It is corroborated, and may be used until it fails, but it is not proved",
+                  "It is proved true, since the test could have refuted it and did not",
+                  "Nothing, because only refutations tell us anything about the world",
+                  "It becomes part of the paradigm, and is no longer tested by working scientists"
+                ],
+                "answer": 0,
+                "why": "Popper accepted Hume's argument: no run of successes proves a law. Survival only earns a theory its place for now."
+              },
+              {
+                "ask": "Why was measuring the bending of starlight in 1919 so hard, beyond the problem of clouds?",
+                "choices": [
+                  "The shifts were about a hundredth of a millimetre on the plate, and had to be separated from shifts caused by scale, position and rotation",
+                  "The stars near the Sun were too faint to be photographed, so their positions had to be estimated",
+                  "The bending was so large that the stars moved off the edge of the plates during the exposure",
+                  "No photographs of the same stars at night existed, so there was nothing to compare with"
+                ],
+                "answer": 0,
+                "why": "Every star was moved a little by how the plates sat and how the telescope's scale changed; the bending had to be untangled from those with only five to seven stars."
+              },
+              {
+                "ask": "In 1925 Walter Adams measured the redshift of light from the white dwarf Sirius B and found the value predicted for it. What does the later history of that measurement show?",
+                "choices": [
+                  "A single agreement can be an accident: the measurement was contaminated, and the true redshift was about four times larger",
+                  "General relativity's prediction of redshift was wrong, and had to be corrected after 1971",
+                  "White dwarfs do not show any gravitational redshift, so the test was meaningless",
+                  "The measurement was correct, and later results only made it more precise"
+                ],
+                "answer": 0,
+                "why": "Light from bright Sirius A spoiled the spectrum. A confirmation is only as good as the measurement behind it."
+              },
+              {
+                "ask": "Mercury's extra turning had been known since the nineteenth century, yet many physicists counted it as strong evidence for general relativity. Which explanation fits what Zahar and Worrall argued?",
+                "choices": [
+                  "Einstein did not build his theory to fit Mercury, so the agreement could have failed and counts as evidence",
+                  "Old facts always count for more than new predictions, because they have been checked for longer",
+                  "Mercury's orbit was measured more precisely in 1915 than ever before, which made it a new observation",
+                  "Physicists did not know about Mercury's orbit until Einstein pointed it out"
+                ],
+                "answer": 0,
+                "why": "A fact the theory was not designed to fit is novel in their sense. Einstein's 1913 theory gave 18 seconds, and he did not tune it to get 43."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**A risky prediction could plainly fail.** General relativity fixed 1.75 seconds of arc in advance, against 0.87 for Newtonian light and none at all.",
+    "**Surviving a test corroborates but never proves.** Popper accepted Hume's argument, so a theory that passes a serious attempt to refute it is only kept until it fails.",
+    "**One agreement can be an accident.** Adams's 1925 Sirius B redshift matched the prediction but was contaminated, and the true value turned out about four times larger.",
+    "**A fact counts if the theory wasn't built to fit it.** Mercury's orbit was known for decades, yet it supported Einstein because nothing in his theory was tuned to produce it."
+  ],
+  "footnotes": {
+    "errors": {
+      "kind": "technical",
+      "title": "The error bars",
+      "text": "The 1920 report gave probable errors, the range within which half of repeated measurements would be expected to fall, which is about two-thirds of a standard error; the figure shows standard errors. The report gave no error for the astrographic set, and the figure uses the spread of its results from plate to plate, as Earman and Glymour did. The Príncipe plates are lost and could not be remeasured."
+    }
+  }
+}

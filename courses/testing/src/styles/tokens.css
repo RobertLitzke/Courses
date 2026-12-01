@@ -1,0 +1,30 @@
+/* Design tokens: a bridge between Philosophy's terracotta and Astronomy's
+   night. The page is a dark ink-blue, lessons on pale paper, and the accents
+   are Philosophy's warm orange and gold over Astronomy's starlight blue. */
+
+:root {
+  --bg: #1b1d2e; /* keep in sync with theme_color in vite.config.ts and index.html, and theme.bg in course.json */
+  --bg-2: #2c2e42;
+  --panel: #f3eee4;
+  --panel-2: #e0d8c8;
+  --ink: #23212b;
+  --ink-soft: #5f5d6b;
+  --text: #eee7da;
+  --muted: #b3b0c2;
+  --sun: #e08a5a;
+  --sun-deep: #c4683c;
+  --rose: #c75b6a;
+  --teal: #4f9fb8;
+  --violet: #8f7fd0;
+  --leaf: #7fa86a;
+  --ice: #9fc3e8;
+  --ember: #b0603a;
+  --title: #f0c27a;
+  --hero-text: #f1e8d6;
+  --hero-shadow: #0b0c16;
+  --paper: #fbf8f1;
+  --good: #3f8f5a;
+  --bad: #c0392b;
+  --display: 'Fraunces', Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

@@ -68,13 +68,13 @@
       ]
     },
     {
-      "id": "testing", "title": "Testing a theory", "between": ["philosophy", "astronomy"], "promise": "Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific.", "at": 0.15,
+      "id": "testing", "title": "Testing a theory", "folder": "testing", "between": ["philosophy", "astronomy"], "promise": "Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific.", "at": 0.15,
       "in": {"philosophy": {"after": "hume", "needs": ["hume"]}, "astronomy": {"after": "bending", "needs": ["neptune", "bending"]}},
       "lessons": [
-        {"id": "vulcan", "title": "A planet found and a planet that wasn't", "teaches": "Le Verrier's Neptune and his Vulcan, and why the same method succeeded once and failed once"},
-        {"id": "eclipse", "title": "A prediction that could have failed", "teaches": "Eddington's 1919 eclipse as the risky test Popper had in mind, and how good the measurements really were"},
-        {"id": "saving", "title": "Saving a theory", "teaches": "When adding an unseen planet is good science and when it is a dodge: Popper, Lakatos and Neptune again"},
-        {"id": "dark", "title": "Unseen mass, again", "teaches": "Dark matter as today's Neptune or Vulcan, and what would settle it"}
+        {"id": "vulcan", "title": "A planet found and a planet that wasn't", "teaches": "Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else"},
+        {"id": "eclipse", "title": "A prediction that could have failed", "teaches": "Popper's risky prediction, what the 1919 plates had to show and how the result was scored, and why an explained Mercury counted as much as a predicted eclipse"},
+        {"id": "saving", "title": "Saving a theory", "teaches": "Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one"},
+        {"id": "dark", "title": "Unseen mass, again", "teaches": "Dark matter and modified gravity scored as rival research programmes, the predictions each made before the data, and the tests that could settle it"}
       ]
     },
     {
@@ -88,12 +88,13 @@
       ]
     },
     {
-      "id": "old-weather", "title": "Old weather in the rocks", "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone.", "at": 0.4,
+      "id": "old-weather", "title": "Old weather in the rocks", "folder": "old-weather",
+      "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone.", "at": 0.4,
       "in": {"clouds": {"after": "local-sky", "needs": ["local-sky"]}, "geology": {"after": "dunes", "needs": ["dunes"]}},
       "lessons": [
         {"id": "fossil-dunes", "title": "Winds written in sand", "teaches": "Reading an ancient wind's direction from the slopes of fossil dunes"},
         {"id": "shadow-stone", "title": "Rain shadows in stone", "teaches": "How the rise of a mountain range shows in the rocks and fossils downwind of it"},
-        {"id": "ice-winds", "title": "Ice-age winds", "teaches": "Dust and loess from the ice ages, and what they say about winds stronger than today's"},
+        {"id": "ice-winds", "title": "Ice-age winds", "teaches": "Dust and loess from the ice ages, and what they say about ice-age winds"},
         {"id": "lake-mud", "title": "Climate in a lake's mud", "teaches": "Layers of mud laid down year by year, and the wet and dry centuries they record"}
       ]
     },
@@ -118,13 +119,13 @@
       ]
     },
     {
-      "id": "forest-floor", "title": "The rot under the forest", "between": ["soil", "fungi"], "promise": "White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil.",
+      "id": "forest-floor", "title": "The rot under the forest", "between": ["soil", "fungi"], "folder": "forest-floor", "promise": "White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil.",
       "in": {"soil": {"after": "organic-matter", "needs": ["food-web", "organic-matter"]}, "fungi": {"after": "rot", "needs": ["tips", "rot"]}},
       "lessons": [
-        {"id": "two-rots", "title": "White rot and brown rot in the garden", "teaches": "What each rot leaves behind, and why brown-rot residue lasts in soil for centuries"},
-        {"id": "heap", "title": "Fungi in the compost heap", "teaches": "Which fungi work at each stage of a heap, and why turning and heat change who does the work"},
-        {"id": "mulch", "title": "Wood chips and the nitrogen they borrow", "teaches": "Why fresh wood mulch can starve plants beside it, and how fungi pay the nitrogen back"},
-        {"id": "humus", "title": "From log to humus", "teaches": "What is left when the fungi have finished, and how it holds water and nutrients in soil"}
+        {"id": "two-rots", "title": "What the rots leave behind", "teaches": "Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long"},
+        {"id": "heap", "title": "The fungus that cooks for the mushroom", "teaches": "Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work"},
+        {"id": "mulch", "title": "Do wood chips steal nitrogen?", "teaches": "Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back"},
+        {"id": "humus", "title": "Where humus comes from", "teaches": "What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients"}
       ]
     },
     {
