@@ -1,107 +1,32 @@
 [
-  {
-    "lesson": "fault-trees",
-    "part": "Two earthquakes in one December",
-    "after": "On the morning of 8 December 1812, a Sunday, about forty people were at Mass in the great ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The ruins of the Great Stone Church at Mission San Juan Capistrano, which fell in the earthquake of 8 December 1812.",
-      "options": {
-        "photo": "capistrano-church",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons, Category:Great Stone Church (Mission San Juan Capistrano); a clear photo of the ruined church, CC BY or CC BY-SA or public domain"
+ {
+  "lesson": "fault-trees",
+  "part": "The trees at Wrightwood",
+  "after": "In the 1980s Gordon Jacoby and Paul Sheppard, tree-ring scientists at Columbia University'",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "The San Andreas Fault runs along the foot of the San Gabriel Mountains near Wrightwood, California, as a line of valleys and notches.",
+   "options": {
+    "photo": "san-andreas-wrightwood",
+    "aspect": 1.5
+   }
   },
-  {
-    "lesson": "fault-trees",
-    "part": "The trees at Wrightwood",
-    "after": "In the 1980s Gordon Jacoby and Paul Sheppard, tree-ring scientists at Columbia University'",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The San Andreas Fault runs along the foot of the San Gabriel Mountains near Wrightwood, California, as a line of valleys and notches.",
-      "options": {
-        "photo": "san-andreas-wrightwood",
-        "aspect": 1.5
-      }
-    },
-    "search": "USGS or Wikimedia Commons: San Andreas Fault near Wrightwood or Lone Pine Canyon, aerial or ground view (USGS photos are public domain); if a free photo of the Lone Pine Canyon tree exists, prefer it with a caption change"
+  "search": "USGS or Wikimedia Commons: San Andreas Fault near Wrightwood or Lone Pine Canyon, aerial or ground view (USGS photos are public domain); if a free photo of the Lone Pine Canyon tree exists, prefer it with a caption change"
+ },
+ {
+  "lesson": "ghost-cedars",
+  "part": "Forty years too wide",
+  "after": "Along the Copalis River, a few kilometres inland from the Pacific coast of Washington, a s",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "The ghost forest on the Copalis River, Washington: western red cedars killed when the coast dropped in the earthquake of January 1700.",
+   "options": {
+    "photo": "copalis-ghost-forest",
+    "aspect": 1.5
+   }
   },
-  {
-    "lesson": "ghost-cedars",
-    "part": "Forty years too wide",
-    "after": "Along the Copalis River, a few kilometres inland from the Pacific coast of Washington, a s",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The ghost forest on the Copalis River, Washington: western red cedars killed when the coast dropped in the earthquake of January 1700.",
-      "options": {
-        "photo": "copalis-ghost-forest",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons, 'Copalis ghost forest' (USGS photos by Brian Atwater are public domain; also Category:Ghost forests)"
-  },
-  {
-    "lesson": "overridden",
-    "part": "Wood coming out of the ice",
-    "after": "The Great Aletsch Glacier, in the Bernese Alps of Switzerland, is the largest glacier in t",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The Great Aletsch Glacier from above, with the dark stripes of its moraines running down the ice.",
-      "options": {
-        "photo": "aletsch-glacier",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons, Category:Aletsch Glacier; a view down the tongue from Eggishorn or Bettmerhorn, CC BY-SA or public domain"
-  },
-  {
-    "lesson": "overridden",
-    "part": "The trees that came after",
-    "after": "In 1957 and 1958 Robert Sigafoos and E. L. Hendricks of the US Geological Survey did this ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The Nisqually Glacier on the south side of Mount Rainier, far up its valley from the moraines it left in the 1800s.",
-      "options": {
-        "photo": "nisqually-glacier",
-        "aspect": 1.5
-      }
-    },
-    "search": "NPS (public domain) or Wikimedia Commons: Nisqually Glacier from Glacier Bridge or Paradise; NPS Mount Rainier Flickr is often public domain"
-  },
-  {
-    "lesson": "wrong-clock",
-    "part": "Years the rings don't show",
-    "after": "Dating a moraine from a tree goes through four numbers, and each of the first three makes ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Taking a core with an increment borer: a hollow drill turned into the trunk, which brings out a pencil-thin rod of wood with the rings across it.",
-      "options": {
-        "photo": "increment-borer",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons, Category:Increment borers or 'tree core sample'; USFS or USGS photos are public domain"
-  },
-  {
-    "lesson": "wrong-clock",
-    "part": "Above the trees",
-    "after": "High moraines above the tree line, and moraines in the Arctic, have no trees on them. They",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Map lichen, Rhizocarpon geographicum, on a boulder: yellow-green patches edged in black, each growing outward from where it settled.",
-      "options": {
-        "photo": "map-lichen",
-        "aspect": 1.33
-      }
-    },
-    "search": "Wikimedia Commons, Category:Rhizocarpon geographicum; a close view of thalli on rock, CC BY or CC BY-SA (the Fungi course may already have one picked; reuse its source)"
-  }
+  "search": "Wikimedia Commons, 'Copalis ghost forest' (USGS photos by Brian Atwater are public domain; also Category:Ghost forests)"
+ }
 ]

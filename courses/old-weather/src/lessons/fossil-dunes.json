@@ -12,6 +12,15 @@
           "text": "Stand on a ridge in Wyoming or Utah on most days of the year and the wind comes at you from the west. Storms off the Pacific ride in on it, and the jet stream overhead runs the same way. Geologists in the 1950s knew that wind well, so the sandstones of the region surprised them. The Tensleep and Weber sandstones of Wyoming and Utah, the Coconino of the Grand Canyon and, later, the Navajo of Zion are all ergs (sand seas, deserts of dunes) turned to stone, and their cross-beds dip southward. The dunes that built them were driven by winds from the northern quarter: from the north-east in the oldest, from the north and north-west in the Navajo."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Cross-beds in the Coconino Sandstone of the Grand Canyon, laid by dunes driven by winds from the north.",
+          "options": {
+            "photo": "coconino-crossbeds",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "In 1960 Neil Opdyke, a young American geologist, and Keith Runcorn, the British physicist whose group he had joined to study the magnetism of rocks, published a paper on exactly this: *Wind direction in the western United States in the Late Paleozoic*. They had measured cross-beds at outcrops across Wyoming and neighbouring states, and then asked a second instrument the same question. In this lesson we will follow their method: how to read a wind from a single outcrop, why one reading is not enough, and how the answer became evidence that the continent itself had moved."
         },

@@ -1,77 +1,32 @@
 [
-  {
-    "lesson": "two-rots",
-    "part": "Which rot the wood gets",
-    "after": "Most wood-rotting club fungi are white rot fungi. In 1980 Robert Gilbertson of t",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Brown rot in a fallen conifer: the wood has darkened and cracked into cubes.",
-      "options": {
-        "photo": "brown-cubical-rot",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons, Category:Brown rot (cubical brown rot in conifer wood, close up; CC BY/BY-SA or PD only)"
+ {
+  "lesson": "heap",
+  "part": "In the garden",
+  "after": "Spent mushroom compost has been through all of this. It is mostly well-rotted st",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Shaggy inkcaps (Coprinus comatus) coming up on a cooling compost heap.",
+   "options": {
+    "photo": "inkcaps-compost",
+    "aspect": 1.5
+   }
   },
-  {
-    "lesson": "two-rots",
-    "part": "Which rot the wood gets",
-    "after": "Most wood-rotting club fungi are white rot fungi. In 1980 Robert Gilbertson of t",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "White rot: wood bleached pale and stringy, with the dark lines where fungi met.",
-      "options": {
-        "photo": "white-rot-wood",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons, Category:White rot (pale, fibrous rotted broadleaf wood; CC BY/BY-SA or PD only)"
+  "search": "Wikimedia Commons, Category:Coprinus comatus (growing on compost, manure or wood chips; CC BY/BY-SA or PD only)"
+ },
+ {
+  "lesson": "mulch",
+  "part": "Threads across the gap",
+  "after": "That is how surface chips borrow. Most of the threads stay in the chips, and tho",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "White fungal threads binding wood chip mulch to the soil beneath.",
+   "options": {
+    "photo": "mycelium-chips",
+    "aspect": 1.5
+   }
   },
-  {
-    "lesson": "heap",
-    "part": "In the garden",
-    "after": "Spent mushroom compost has been through all of this. It is mostly well-rotted st",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Shaggy inkcaps (Coprinus comatus) coming up on a cooling compost heap.",
-      "options": {
-        "photo": "inkcaps-compost",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons, Category:Coprinus comatus (growing on compost, manure or wood chips; CC BY/BY-SA or PD only)"
-  },
-  {
-    "lesson": "mulch",
-    "part": "Threads across the gap",
-    "after": "That is how surface chips borrow. Most of the threads stay in the chips, and tho",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "White fungal threads binding wood chip mulch to the soil beneath.",
-      "options": {
-        "photo": "mycelium-chips",
-        "aspect": 1.5
-      }
-    },
-    "search": "Wikimedia Commons or Flickr CC: mycelium under wood chip mulch (white hyphae on chips; CC BY/BY-SA or PD only)"
-  },
-  {
-    "lesson": "humus",
-    "part": "Carbon from below",
-    "after": "Their estimate was that 50 to 70 per cent of the carbon stored in the forest flo",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Ectomycorrhizal root tips: fine roots sheathed in fungus.",
-      "options": {
-        "photo": "ectomycorrhiza",
-        "aspect": 1.33
-      }
-    },
-    "search": "Wikimedia Commons, Category:Ectomycorrhiza (root tips with fungal mantle; CC BY/BY-SA or PD only)"
-  }
+  "search": "Wikimedia Commons or Flickr CC: mycelium under wood chip mulch (white hyphae on chips; CC BY/BY-SA or PD only)"
+ }
 ]

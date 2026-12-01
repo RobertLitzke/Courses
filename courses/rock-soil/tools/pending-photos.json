@@ -1,122 +1,32 @@
 [
-  {
-    "lesson": "rot",
-    "part": "Headstones in Edinburgh",
-    "after": "The results, which he read to the Royal Society of Edinburgh in 1880",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A marble headstone of the 19th century, its lettering softened and its surface gone sugary, beside a sharper granite one.",
-      "options": {
-        "photo": "marble-headstone",
-        "aspect": 1.5
-      }
-    },
-    "search": "Commons: 'Category:Weathered gravestones' or 'weathered marble gravestone'; ideally Greyfriars Kirkyard or another Edinburgh churchyard. Public domain, CC0, CC BY or CC BY-SA only."
+ {
+  "lesson": "rot",
+  "part": "Why granite crumbles",
+  "after": "The crystals of a granite are held together",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Granite weathered in place to grus: the crystals are still in their places, but the rock crumbles in the hand.",
+   "options": {
+    "photo": "grus",
+    "aspect": 1.4
+   }
   },
-  {
-    "lesson": "rot",
-    "part": "Why granite crumbles",
-    "after": "Granite is cut by **joints**",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A granite tor on Dartmoor: corestones left standing after the rotted granite around them was carried away.",
-      "options": {
-        "photo": "tor",
-        "aspect": 1.6
-      }
-    },
-    "search": "Commons: 'Category:Hound Tor' or 'Category:Haytor Rocks' (Dartmoor), or 'Category:Tors'. A view showing rounded, jointed blocks."
+  "search": "Commons: 'Category:Grus (geology)' or 'Category:Saprolite'; USGS photo library 'saprolite'."
+ },
+ {
+  "lesson": "till",
+  "part": "Two deposits from one ice sheet",
+  "after": "Material dropped by the ice is **till**",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Vashon till exposed in a cut near Puget Sound: stones of every size set in grey, packed sand and silt.",
+   "options": {
+    "photo": "vashon-till",
+    "aspect": 1.4
+   }
   },
-  {
-    "lesson": "rot",
-    "part": "Why granite crumbles",
-    "after": "The crystals of a granite are held together",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Granite weathered in place to grus: the crystals are still in their places, but the rock crumbles in the hand.",
-      "options": {
-        "photo": "grus",
-        "aspect": 1.4
-      }
-    },
-    "search": "Commons: 'Category:Grus (geology)' or 'Category:Saprolite'; USGS photo library 'saprolite'."
-  },
-  {
-    "lesson": "clay",
-    "part": "White clay from grey granite",
-    "after": "In Saxony, Johann Friedrich Böttger",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A china clay pit near St Austell, Cornwall, cut into granite that has rotted to white kaolin.",
-      "options": {
-        "photo": "china-clay-pit",
-        "aspect": 1.6
-      }
-    },
-    "search": "Commons: 'Category:China clay pits in Cornwall' (Wheal Martyn, Littlejohns, Blackpool pit) or 'Category:Cornish Alps'."
-  },
-  {
-    "lesson": "loess",
-    "part": "Hills of silt",
-    "after": "South of Spokane, along the border",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The Palouse from Steptoe Butte: rolling hills of wind-blown silt planted in wheat.",
-      "options": {
-        "photo": "palouse-hills",
-        "aspect": 1.7
-      }
-    },
-    "search": "Commons: 'Category:Palouse' or 'Category:Views from Steptoe Butte'. Many good CC BY-SA and public domain photos."
-  },
-  {
-    "lesson": "loess",
-    "part": "Loess as soil",
-    "after": "Dry loess is surprisingly strong",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A near-vertical bluff of loess, standing like rock while dry.",
-      "options": {
-        "photo": "loess-bluff",
-        "aspect": 1.4
-      }
-    },
-    "search": "Commons: 'Category:Loess' (Vicksburg or Natchez loess bluffs, or Chinese Loess Plateau cliffs and yaodong); USGS photo library 'loess bluff'."
-  },
-  {
-    "lesson": "till",
-    "part": "Two deposits from one ice sheet",
-    "after": "Material dropped by the ice is **till**",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Vashon till exposed in a cut near Puget Sound: stones of every size set in grey, packed sand and silt.",
-      "options": {
-        "photo": "vashon-till",
-        "aspect": 1.4
-      }
-    },
-    "search": "Commons: 'Category:Glacial till' (ideally Vashon till, Puget Sound); USGS photo library 'Vashon till' or 'till Puget Lowland'. Any clear unsorted till face will do."
-  },
-  {
-    "lesson": "till",
-    "part": "Alderwood, Everett and their neighbours",
-    "after": "**Everett** is one of the commonest series",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Recessional outwash in a gravel pit: rounded stones and sand in beds, sorted by meltwater.",
-      "options": {
-        "photo": "outwash-gravel",
-        "aspect": 1.5
-      }
-    },
-    "search": "Commons: 'Category:Glacial outwash' or 'Category:Outwash plains'; a Puget Sound gravel pit (Steilacoom, Maury Island) is ideal."
-  }
+  "search": "Commons: 'Category:Glacial till' (ideally Vashon till, Puget Sound); USGS photo library 'Vashon till' or 'till Puget Lowland'. Any clear unsorted till face will do."
+ }
 ]

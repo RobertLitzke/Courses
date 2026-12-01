@@ -12,6 +12,15 @@
           "text": "On the morning of 8 December 1812, a Tuesday and the feast of the Immaculate Conception, people were at Mass in the great stone church of the mission at San Juan Capistrano, on the coast of Spanish California between what are now Los Angeles and San Diego. The ground began to shake, the poorly mortared walls gave way, and the roof came down on the congregation. Forty people died, all of them Native people of the mission. Thirteen days later a second strong earthquake wrecked the church at Mission Santa Barbara, about 200 kilometres up the coast, and destroyed Mission La Purísima Concepción so completely that it was rebuilt on a new site."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The ruins of the Great Stone Church at Mission San Juan Capistrano, which fell in the earthquake of 8 December 1812.",
+          "options": {
+            "photo": "capistrano-church",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The friars' letters record the damage and the days, and nothing else. There were no seismographs, and no one in California in 1812 knew what a fault was. For most of the next two centuries, nobody could say which fault had broken on 8 December. The obvious candidate was the San Andreas Fault, which Geology's *Why faults snap* followed through the San Francisco earthquake of 1906. Its southern stretch runs along the foot of the San Gabriel Mountains, about 100 kilometres inland from San Juan Capistrano, and it broke there in January 1857 in the Fort Tejon earthquake, the last great earthquake on that part of the fault."
         },

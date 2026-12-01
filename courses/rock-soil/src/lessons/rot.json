@@ -16,6 +16,15 @@
           "text": "The results, which he read to the Royal Society of Edinburgh in 1880, sorted the stones by what they were made of. White marble fared worst. A year or two of rain took the polish off a new tablet, and within about 40 years the slabs began to bulge and crack; an inscription of 1799 was already partly illegible, and Geikie judged that a marble slab in Edinburgh's air was destroyed in less than a century. Sandstones varied enormously: one with an iron-rich cement lost its date in 16 years, while the best showed little change. Polished granite, which had only lately come into use for headstones, showed no visible decay after 15 or 20 years. Every stone had stood in the same weather, yet one kind of rock was rotting and another was not.[^geikie]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A marble gravestone in Newark, Ohio, its surface roughened by rain and its lettering softened.",
+          "options": {
+            "photo": "marble-headstone",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The difference lies in what each rock is made of and how that material meets water. In this lesson we follow both kinds of attack on rock, the mechanical and the chemical, and then turn to granite, which outlasts marble on a headstone but crumbles to coarse sand once it is buried in soil for long enough. The sand, silt and clay in a garden bed, which Dirt's *Inside a handful of soil* sorted by size, all began this way."
         }
@@ -79,6 +88,15 @@
         {
           "type": "text",
           "text": "Granite is cut by **joints**, the sets of cracks met in Geology's *A desert turned to stone*, often spaced a metre or a few metres apart. Water enters the rock along them, so rotting advances inward from every joint. A corner of a block is attacked from three sides at once and an edge from two, so corners and edges rot fastest and the unrotted cores become rounded. The result, deep underground, is a layer of grus with rounded **corestones** of fresh granite floating in it. If erosion later strips away the loose grus, the corestones are left standing on the surface as piles of rounded boulders called **tors**, like those on Dartmoor in England. The two-stage idea, rotting underground first and stripping afterwards, was set out by the geographer David Linton in 1955."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Haytor, a granite tor on Dartmoor: rock left standing after the rotted granite around it was carried away.",
+          "options": {
+            "photo": "tor",
+            "aspect": 1.6
+          }
         },
         {
           "type": "interactive_diagram",

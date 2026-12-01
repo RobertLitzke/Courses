@@ -526,5 +526,41 @@
     "license": "CC-BY-SA-4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bremerton_ferries.jpg",
     "source": "Wikimedia Commons"
+  },
+  {
+    "id": "snoqualmie-pass",
+    "kind": "photo",
+    "about": "Interstate 90 at Snoqualmie Pass, with Denny Mountain, May 2018",
+    "file": "photos/snoqualmie-pass.webp",
+    "width": 1024,
+    "height": 606,
+    "author": "Ron Clausen",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interstate_90_at_Snoqualmie_Pass.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "clallam-steamer",
+    "kind": "photo",
+    "about": "The steamship Clallam, 1903 or 1904",
+    "file": "photos/clallam-steamer.webp",
+    "width": 768,
+    "height": 526,
+    "author": "Unknown",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steamship_CLALLAM,_between_1903_and_1904_(TRANSPORT_277).jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "feeder-bluff",
+    "kind": "photo",
+    "about": "Eroding bluffs at Double Bluff Beach, Whidbey Island",
+    "file": "photos/feeder-bluff.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Jtmorgan",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Double_bluff_whidbey_island.jpg",
+    "source": "Wikimedia Commons"
   }
 ]

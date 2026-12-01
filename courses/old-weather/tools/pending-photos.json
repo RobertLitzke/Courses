@@ -1,65 +1,5 @@
 [
  {
-  "lesson": "fossil-dunes",
-  "part": "Wind from the wrong side",
-  "after": "Stand on a ridge in Wyoming or Utah on most days of the year and the wind comes ",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Cross-beds in the Coconino Sandstone of the Grand Canyon, laid by dunes driven by winds from the north.",
-   "options": {
-    "photo": "coconino-crossbeds",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons: Category:Coconino Sandstone, 'Coconino Sandstone cross-bedding' (NPS and USGS photos are public domain); Flickr CC BY 'Coconino cross-beds Grand Canyon'."
- },
- {
-  "lesson": "shadow-stone",
-  "part": "Palms in the sagebrush",
-  "after": "The John Day Fossil Beds lie in the hills of north-central Oregon, about 200 kil",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The Painted Hills in the John Day Fossil Beds: bands of fossil soils formed on volcanic ash about 33 million years ago.",
-   "options": {
-    "photo": "painted-hills",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons: Category:Painted Hills (Oregon), NPS photos public domain; prefer a view showing the red and tan soil bands up close."
- },
- {
-  "lesson": "shadow-stone",
-  "part": "Palms in the sagebrush",
-  "after": "The John Day Fossil Beds lie in the hills of north-central Oregon, about 200 kil",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Fossil nuts and seeds from the Clarno Nut Beds, about 44 million years old.",
-   "options": {
-    "photo": "clarno-nuts",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons: 'Clarno Nut Beds', 'Clarno fossil nut'; NPS John Day Fossil Beds photos (public domain). Skip if no free photo of the fossils themselves."
- },
- {
-  "lesson": "ice-winds",
-  "part": "Hills of dust",
-  "after": "Drive east from the Columbia Basin toward Pullman and the land turns into the Pa",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Wheat on the loess hills of the Palouse in eastern Washington.",
-   "options": {
-    "photo": "palouse-hills",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons: Category:Palouse, 'Palouse hills Steptoe Butte' (many CC BY-SA); USDA/NRCS public domain."
- },
- {
   "lesson": "ice-winds",
   "part": "Pulses of dust",
   "after": "Loess does not pile up as one even blanket. A deep road cut in the Palouse shows",
@@ -73,35 +13,5 @@
    }
   },
   "search": "Wikimedia Commons: Category:Loess, 'Palouse loess road cut', 'loess paleosol sequence' (CC BY-SA); USGS public domain. Not SERC (non-commercial licence)."
- },
- {
-  "lesson": "lake-mud",
-  "part": "A layer a year",
-  "after": "From 1878 the Swedish geologist Gerard De Geer studied the clays left on the flo",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Varves in glacial lake clay: each pale and dark pair is one year.",
-   "options": {
-    "photo": "varves",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons: Category:Varves, 'Varved clay' (several CC BY-SA and public domain USGS images)."
- },
- {
-  "lesson": "lake-mud",
-  "part": "Trees under the water",
-  "after": "From the late 1960s into the 1980s the Sahel, the belt of dry grassland south of",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Lake Bosumtwi in Ghana, filling a meteorite crater about 10.5 km across.",
-   "options": {
-    "photo": "bosumtwi",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons: Category:Lake Bosumtwi (CC BY-SA photos of the lake from the crater rim); NASA Earth Observatory or Landsat image (public domain)."
  }
 ]

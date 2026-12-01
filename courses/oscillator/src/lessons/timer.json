@@ -36,6 +36,15 @@
           "text": "The transistor blinker can be made to sing; with nanofarad capacitors instead of microfarads it oscillates at a few hundred hertz. But it is awkward as an instrument. It needs two transistors, two capacitors and four resistors, its output rises slowly on one side as a capacitor recharges, it cannot drive a speaker without help, and nothing on it can be turned by a voltage."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "An NE555 in its eight-pin package (left), the chip every circuit in this course is built around, beside the smaller surface-mount version.",
+          "options": {
+            "photo": "ne555",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "In 1970 and 1971 Hans Camenzind, an engineer working under contract to the American chip maker Signetics, designed a single chip to do the blinker's job and more.[^camenzind] Signetics announced it in 1971 and shipped it in 1972 as the NE555. It became one of the most widely made chips in history, used in timers, alarms, toys and, from the start, in homemade noise makers."
         }
@@ -139,6 +148,15 @@
         {
           "type": "text",
           "text": "If a resistor sets the note, a row of resistors is a keyboard. The **Stylophone**, sold in Britain from 1967, worked this way: a metal keyboard printed on a circuit board, each key wired through its own resistor, and a stylus on a wire that the player touched to a key to complete the oscillator's timing circuit.[^stylophone] It used discrete transistors, since the 555 did not exist yet, but a 555 version is easy to build: a separate R2 for each key, each a trimmer tuned to its note."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Stylophone: the stylus touches one metal key at a time, and each key brings its own resistor into the oscillator.",
+          "options": {
+            "photo": "stylophone",
+            "aspect": 1.5
+          }
         },
         {
           "type": "text",

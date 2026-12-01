@@ -12,6 +12,15 @@
           "text": "The Great Aletsch Glacier, in the Bernese Alps of Switzerland, is the largest glacier in the Alps. In the 1850s its tongue reached further down its valley than at any time since; since then it has melted back by more than three kilometres. On the ground the ice has given up, among the bare rock and rubble, lie tree trunks. Some are logs mixed into the moraines. Others are stumps still standing on their roots, where they grew, with bark on them. Many are European larch, one of the two conifers that make up the highest forests in the Valais. They grew on ground that was under hundreds of metres of ice for most of the last few centuries."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Great Aletsch Glacier from above, with the dark stripes of its moraines running down the ice.",
+          "options": {
+            "photo": "aletsch-glacier",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "So at some time before those centuries the glacier was shorter than it was in the 1850s, short enough for a forest to grow where its tongue later lay, and then it advanced and buried the forest. From the 1980s the Swiss geographer Hanspeter Holzhauser collected the wood that the melting glacier uncovered, and set out to date each of those advances to the year."
         }
@@ -70,6 +79,15 @@
         {
           "type": "text",
           "text": "In 1957 and 1958 Robert Sigafoos and E. L. Hendricks of the US Geological Survey did this on the moraines below the Nisqually Glacier, on the south side of Mount Rainier. They cored 179 trees and counted 74 stumps, and to measure the delay they looked at trees growing where the glacier's front had stood at known dates. The delay there was only a few years, and they used five. The oldest trees on the outermost moraines, about a mile below where the glacier then ended, were less than 120 years old. The Nisqually Glacier, they concluded, began to shrink back from that moraine in about 1840. How sure that date is, and what else can check it, is lesson 4."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Nisqually Glacier on the south side of Mount Rainier, seen in January 2015 from the Nisqually Vista Trail. National Park Service photograph.",
+          "options": {
+            "photo": "nisqually-glacier",
+            "aspect": 0.75
+          }
         }
       ]
     },

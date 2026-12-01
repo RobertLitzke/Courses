@@ -1,51 +1,47 @@
 [
  {
   "lesson": "moon",
-  "part": "A flat white plate",
-  "after": "**The challenge.** The full Moon is up over the trees",
-  "block": { "type": "diagram", "id": "photo", "caption": "A full Moon: the Sun is behind the camera and the face is a flat map of light and dark rock.", "options": { "photo": "full-moon", "aspect": 1 } },
-  "search": "Wikimedia Commons, Category:Full moon photographs (a sharp amateur or NASA full Moon, public domain or CC BY / BY-SA; ideally from a long lens rather than a big telescope)"
- },
- {
-  "lesson": "moon",
-  "part": "A flat white plate",
-  "after": "**The challenge.** The full Moon is up over the trees",
-  "block": { "type": "diagram", "id": "photo", "caption": "The Moon at first quarter: along the terminator the crater walls throw long shadows.", "options": { "photo": "quarter-moon", "aspect": 1 } },
-  "search": "Wikimedia Commons, Category:First quarter Moon (craters sharp along the terminator; public domain or CC BY / BY-SA)"
- },
- {
-  "lesson": "moon",
   "part": "Galileo measures a mountain",
   "after": "He recognised the sight from the Earth.",
-  "block": { "type": "diagram", "id": "photo", "caption": "Galileo's ink-wash drawings of the Moon from late 1609, with the ragged terminator and lit points in the dark part.", "options": { "photo": "galileo-moon", "aspect": 1.4 } },
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Galileo's ink-wash drawings of the Moon from late 1609, with the ragged terminator and lit points in the dark part.",
+   "options": {
+    "photo": "galileo-moon",
+    "aspect": 1.4
+   }
+  },
   "search": "Wikimedia Commons, 'Galileo's sketches of the moon' or Category:Sidereus Nuncius (the watercolour/ink-wash drawings in the Biblioteca Nazionale Centrale di Firenze; public domain)"
  },
  {
   "lesson": "horizon",
   "part": "What the air does to a low Moon",
   "after": "The second is the length of the path through the air.",
-  "block": { "type": "diagram", "id": "photo", "caption": "A full Moon just above the horizon: orange from the long path through air, and visibly squashed from top to bottom.", "options": { "photo": "rising-moon", "aspect": 1.5 } },
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "A full Moon just above the horizon: orange from the long path through air, and visibly squashed from top to bottom.",
+   "options": {
+    "photo": "rising-moon",
+    "aspect": 1.5
+   }
+  },
   "search": "Wikimedia Commons, Category:Moonrises or 'Moon rising flattened refraction' (CC BY / BY-SA; a long-lens shot where the flattening shows)"
- },
- {
-  "lesson": "trails",
-  "part": "Circles in the sky",
-  "after": "**The challenge.** The picture you want is a classic",
-  "block": { "type": "diagram", "id": "photo", "caption": "Star trails round the pole star: every star draws an arc of the same angle, here over about two hours.", "options": { "photo": "pole-trails", "aspect": 1.5 } },
-  "search": "Wikimedia Commons, Category:Star trails (circumpolar trails round Polaris with a dark foreground; CC BY / BY-SA or public domain; NOAA or NPS photos also fine)"
  },
  {
   "lesson": "jupiter",
   "part": "Galileo's first week",
   "after": "That made no sense for background stars.",
-  "block": { "type": "diagram", "id": "photo", "caption": "Galileo's own record of Jupiter's moons, night by night, from his notes of January 1610.", "options": { "photo": "galileo-jupiter", "aspect": 0.75 } },
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Galileo's own record of Jupiter's moons, night by night, from his notes of January 1610.",
+   "options": {
+    "photo": "galileo-jupiter",
+    "aspect": 0.75
+   }
+  },
   "search": "Wikimedia Commons, 'Medicean Stars' or 'Galileo manuscript Jupiter moons 1610' (the draft letter to Leonardo Donato with the nightly sketches, University of Michigan Library; public domain)"
- },
- {
-  "lesson": "jupiter",
-  "part": "Finding it and exposing for it",
-  "after": "The moons are each about a thousandth as bright as Jupiter",
-  "block": { "type": "diagram", "id": "photo", "caption": "Jupiter overexposed so that its four large moons show, in a line through the planet.", "options": { "photo": "jupiter-moons", "aspect": 2 } },
-  "search": "Wikimedia Commons, Category:Galilean moons in amateur photography (a long-lens or small-telescope frame with all four moons; CC BY / BY-SA)"
  }
 ]

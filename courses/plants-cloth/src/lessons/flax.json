@@ -12,6 +12,15 @@
           "text": "Through the 19th century, every summer, the river Lys at Kortrijk in Flanders filled with wooden crates of flax. Farmers along its banks pulled the plants up by the roots, tied them in bundles, packed them upright in crates weighted with stones and sank them in the slow brown water for a week or two. Then the bundles were hauled out, stood in rows to dry, and the next crates went in. The water turned yellow, and the smell of rotting stems hung over the valley. Kortrijk flax was sold all over Europe as some of the best there was, and the Lys became known as the **Golden River**."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A field of flax in flower in Brittany. Fibre flax is sown thickly so that it grows tall and unbranched.",
+          "options": {
+            "photo": "flax-field",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The flax trade had its own explanation for the quality: something in the Lys water itself made it better for retting than any other river. Kortrijk's flax museum, Texture, now calls that a legend, and points out that the cause may have run the other way, since retting is what turned the water yellow.[^lys] In this lesson we look at what actually happens to a flax stem in a retting pond. Fabric & Form's lesson on fibres described the steps: retting, breaking, scutching and hackling. Here we look inside the stem to see which cells become the linen thread, what the plant grew them for, and why rotting the stem for exactly the right number of days frees them."
         }
@@ -93,6 +102,15 @@
         {
           "type": "text",
           "text": "Most European flax is now **dew-retted** instead: the pulled plants are left lying in rows on the field for three to six weeks, and [[fungi|microbe]] growing on them in the dew and rain do the same work as the pond bacteria, more slowly. It uses no water and makes no smell, but depends on the weather.[^dew] On the Lys, retting moved out of the river during the 20th century into tanks of heated water, where at around 30 °C flax retted in a few days."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Pulled flax lying in rows on a field near Fécamp, Normandy.",
+          "options": {
+            "photo": "dew-retting",
+            "aspect": 1.5
+          }
         }
       ]
     },

@@ -70,6 +70,15 @@
           "text": "Look the other way, east at sunset, and the shadow is visible. Just above the eastern horizon lies a band of dark blue-grey, the **Earth's shadow** cast on its own air, and above it a band of pink, called the **Belt of Venus**: air still in sunlight, lit by the reddened beam and scattering it back toward you. Above the belt, the sky overhead stays a deep blue for a while after sunset.[^chappuis]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Earth's shadow, dark blue-grey above the horizon, with the pink Belt of Venus above it, over San Francisco and the Golden Gate Bridge.",
+          "options": {
+            "photo": "belt-of-venus",
+            "aspect": 1.8
+          }
+        },
+        {
           "type": "text",
           "text": "Clouds' *Tomorrow's weather written high up* used this colouring as a forecast. Weather in the middle latitudes travels from west to east, and a red sunrise means the low Sun in a still-clear eastern sky is lighting from below a deck of high cloud already arriving from the west."
         }
@@ -118,6 +127,15 @@
         {
           "type": "text",
           "text": "With ordinary air the flash is a thin green rim lasting about a second, easy to miss. It is real, not an afterimage of the bright Sun: it has been photographed many times. The bright, long flashes need a mirage layer near the horizon, which magnifies the top of the Sun and can stretch the green into a separate strip or flash lasting several seconds. In exceptionally clean air, as on high mountains, enough blue gets through for the flash to be blue. Jules Verne made it the subject of a novel, *Le Rayon vert* (1882), whose heroine refuses to marry until she has seen it."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A green flash seen from Cerro Paranal in Chile: the green rim is at the very top of the Sun.",
+          "options": {
+            "photo": "green-flash",
+            "aspect": 1.5
+          }
         },
         {
           "type": "key_ideas",

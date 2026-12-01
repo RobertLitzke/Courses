@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "ne555",
+    "kind": "photo",
+    "about": "NE555 timers in DIP and SOIC packages",
+    "file": "photos/ne555.webp",
+    "width": 1024,
+    "height": 817,
+    "author": "Swift.Hg",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NE555_DIP_%26_SOIC.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "stylophone",
+    "kind": "photo",
+    "about": "An original 1960s Stylophone being played",
+    "file": "photos/stylophone.webp",
+    "width": 1024,
+    "height": 642,
+    "author": "Alex Ashbourne",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Originalstylophone.JPG",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "moog-modular",
+    "kind": "photo",
+    "about": "A 1973 Moog modular synthesizer from Hungarian Radio's electroacoustic studio",
+    "file": "photos/moog-modular.webp",
+    "width": 1024,
+    "height": 578,
+    "author": "Attila Szász",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1973_Moog_modular_synthesizer.jpg",
+    "source": "Wikimedia Commons"
+  }
+]

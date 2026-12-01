@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "apollo-sky",
+    "kind": "photo",
+    "about": "Eugene Cernan driving the Lunar Roving Vehicle, Apollo 17, 12 December 1972",
+    "file": "photos/apollo-sky.webp",
+    "width": 1024,
+    "height": 1024,
+    "author": "NASA / Harrison H. Schmitt",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NASA_Apollo_17_Lunar_Roving_Vehicle.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "sundogs",
+    "kind": "photo",
+    "about": "Sundogs at Fargo, North Dakota, 18 February 2009",
+    "file": "photos/sundogs.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Gopherboy6956",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fargo_Sundogs_2_18_09.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "circumzenithal-arc",
+    "kind": "photo",
+    "about": "A circumzenithal arc over Nottingham, 25 June 2014",
+    "file": "photos/circumzenithal-arc.webp",
+    "width": 1024,
+    "height": 681,
+    "author": "TeaBeer",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circumzenithal_Arc_UK.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "double-rainbow",
+    "kind": "photo",
+    "about": "A double rainbow with Alexander's dark band",
+    "file": "photos/double-rainbow.webp",
+    "width": 1024,
+    "height": 1217,
+    "author": "Hmmmcurious",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Double_rainbow_(Alexander%27s_Band).jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "belt-of-venus",
+    "kind": "photo",
+    "about": "The Earth's shadow and the Belt of Venus over the Golden Gate Bridge",
+    "file": "photos/belt-of-venus.webp",
+    "width": 1024,
+    "height": 619,
+    "author": "Brocken Inaglory",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge,_the_Belt_of_Venus_and_the_Earth%27s_shadow.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "green-flash",
+    "kind": "photo",
+    "about": "A green flash seen from Cerro Paranal, Chile",
+    "file": "photos/green-flash.webp",
+    "width": 1024,
+    "height": 682,
+    "author": "ESO/S. Guisard ([../../../../../../%7Esguisard www.eso.org/~sguisard])",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_flash_at_Paranal_(eso0812a).jpg",
+    "source": "Wikimedia Commons"
+  }
+]

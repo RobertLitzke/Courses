@@ -18,6 +18,15 @@
         {
           "type": "text",
           "text": "The spruce died within a year or two, as the salt reached their roots, and their grey trunks still stand along the Seward Highway. The rest of this lesson follows the meadow, which changed far more and far faster."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Dead spruce at Portage in winter, at the head of Turnagain Arm, where the ground dropped about 2 metres in 1964.",
+          "options": {
+            "photo": "portage-flats",
+            "aspect": 1.5
+          }
         }
       ]
     },

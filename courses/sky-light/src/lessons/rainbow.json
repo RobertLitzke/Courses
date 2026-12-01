@@ -90,6 +90,15 @@
         {
           "type": "text",
           "text": "Between the two bows the sky is darker than anywhere around them. Once-reflected light can come out no further than about 42° from the antisolar point, and twice-reflected light no closer than about 50°, so the drops in between send almost no light toward you. Inside the main bow the sky is brighter, lit by all the once-reflected rays that come out less than 42° away. **Alexander of Aphrodisias** described the dark band around 200 AD[^alexander], and it carries his name: **Alexander's dark band**."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A double rainbow: the main bow with violet inside and the brighter sky inside it, the dark band, and the second bow with its colours reversed.",
+          "options": {
+            "photo": "double-rainbow",
+            "aspect": 0.84
+          }
         }
       ]
     },

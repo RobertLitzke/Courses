@@ -102,6 +102,15 @@
         {
           "type": "text",
           "text": "Where there is no air, there is no scattered light at all. Photographs from the Moon's surface show a black sky over a brightly lit landscape, with the Sun a white disc and no blue anywhere. On Mars, whose air is thin and full of fine dust, the sky is different again.[^mars]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The sky over the Moon: black, because there is no air to scatter sunlight.",
+          "options": {
+            "photo": "apollo-sky",
+            "aspect": 1
+          }
         }
       ]
     },

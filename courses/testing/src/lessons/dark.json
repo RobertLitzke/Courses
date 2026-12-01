@@ -42,6 +42,15 @@
           "text": "Each programme has a strong success and a stubborn trouble. Dark matter's best success is the afterglow: with the amount of dark matter needed to make galaxies grow from the early ripples, it predicts the heights of all the peaks, the third included, and it fits the Bullet Cluster, two colliding clusters in which most of the mass, mapped by the way it bends light, has moved on ahead of the gas. Its trouble is in small galaxies. Its simulations made more small satellite galaxies round the Milky Way than are seen, with mass bunched more tightly at their centres than is measured, and the repair has been to add the effects of exploding stars blowing gas around, which is real physics, though with settings that can be tuned."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Bullet Cluster: hot gas seen in X-rays (pink) left in the middle, and the mass mapped by bent light (blue) gone on ahead with the galaxies.",
+          "options": {
+            "photo": "bullet-cluster",
+            "aspect": 1.38
+          }
+        },
+        {
           "type": "text",
           "text": "MOND's best success is ordinary galaxies. From the visible mass alone it predicts each galaxy's rotation, and a tight rule linking a galaxy's ordinary mass to its outer speed, which dark matter has to reproduce with extra assumptions. Its trouble is clusters of galaxies, where even MOND needs about twice as much mass as can be seen, and the full pattern of the afterglow's peaks, which no version of MOND matched until 2021, when Constantinos Skordis and Tom Złośnik built a version of MOND that fits the peaks by adding a new field that behaves like dark matter in the early universe."
         },

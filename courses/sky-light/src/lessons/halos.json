@@ -36,6 +36,15 @@
           "text": "A cloud of flat plates is a cloud of prisms all lined up the same way, and that changes where the light goes. The 60° prisms of a plate are its upright side faces. They can bend light only sideways, around the horizon, never up or down. So instead of a ring, the light piles up in two patches on either side of the Sun, at the Sun's own height: the sundogs. Red is bent least, so the red side faces the Sun, as with the red inner edge of the 22° halo."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Sundogs on either side of a low Sun, reddish toward the Sun and white outward.",
+          "options": {
+            "photo": "sundogs",
+            "aspect": 1.6
+          }
+        },
+        {
           "type": "text",
           "text": "With the Sun on the horizon, the sundogs sit exactly on the 22° halo. As the Sun climbs, its light crosses the upright faces at a slant, which makes the prism bend it more[^bravais], so the sundogs move out: about 23° from the Sun when it is 20° up, 28° at 40°, and 45° at 60°. Above about 61° the light can no longer get out of the second side face (the reason is in the next section), and there are no sundogs at all."
         },
@@ -67,6 +76,15 @@
         {
           "type": "text",
           "text": "Top in, side out makes the **circumzenithal arc**: a short coloured arc high in the sky, centred on the zenith, curving the opposite way to a rainbow, with red on the side toward the Sun. People sometimes call it an upside-down rainbow, but it is made by ice, not rain, and it lies on the Sun's side of the sky. It appears only when the Sun is lower than about 32°, and is brightest with the Sun about 22° up."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A circumzenithal arc: a short arc of clean colour high in the sky, curving round the zenith with red on the side toward the Sun.",
+          "options": {
+            "photo": "circumzenithal-arc",
+            "aspect": 1.5
+          }
         },
         {
           "type": "text",

@@ -17,21 +17,21 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
 | [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 24 | 0 |
-| [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 13 | 0 |
-| [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 6 | 0 |
+| [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 12 | 0 |
+| [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 35 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
+| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 6 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
-| [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 5 | 0 |
-| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
-| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
-| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
-| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
-| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
-| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
-| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
-| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
-| [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
+| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
+| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
+| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
+| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
 
@@ -48,21 +48,21 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
 | Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check, 24 awaiting photos |
-| Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 13 awaiting photos |
-| Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 6 awaiting photos |
+| Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 12 awaiting photos |
+| Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit, 35 to fact-check |
-| Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
+| Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
-| Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 5 awaiting photos |
-| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
-| Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
-| Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
-| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
-| From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
-| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
-| Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
-| The rot under the forest | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
-| Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
+| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
+| Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
+| From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
+| Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| The rot under the forest | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 
 ## Clouds <a id="clouds"></a>
 
@@ -472,20 +472,20 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Which sea does a raindrop reach? (`watershed`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Watersheds and divides, where rain goes once it lands, and snow as a reservoir. |
+| 1 | Which sea does a raindrop reach? (`watershed`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Watersheds and divides, where rain goes once it lands, and snow as a reservoir. |
 | 2 | The same storm, twice the flood (`floods`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Discharge, the river gauge and its hydrograph, rain on snow, and what a "100-year flood" means. |
 | 3 | Where August's river comes from (`baseflow`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Groundwater in the spaces between grains, Darcy's law, baseflow, and gaining and losing streams. |
 | 4 | Why the river runs brown in November (`sediment`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What a river carries, the speed a grain needs to move (Hjulström), and the Elwha's century of trapped sediment. |
 | 5 | The river that changed its mind (`meanders`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why bends grow and cut off, braided and meandering rivers, log jams and avulsion. |
 | 6 | Why the bottom of the lake stays cold (`lake`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Density and temperature, a lake's layers, Lake Washington's one winter mixing, and seiches. |
-| 7 | What a wave knows about the wind (`waves`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Waves carry energy, not water; fetch and duration, chop and swell, wave speed in deep and shallow water, and waves against a current. |
+| 7 | What a wave knows about the wind (`waves`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Waves carry energy, not water; fetch and duration, chop and swell, wave speed in deep and shallow water, and waves against a current. |
 | 8 | Two tides a day (`tides`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why the Moon raises two bulges, the Sun's share, and spring and neap tides. |
 | 9 | Why one low tide is lower (`inequality`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | The Moon's tilt, the tide as a sum of regular waves, Kelvin's tide-predicting machine, and why summer's lowest tides come in daylight. |
 | 10 | Why Olympia's tide is nearly twice Port Townsend's (`olympia`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | The tide as a long wave, its speed in shallow water, a basin that resonates, king tides and rising sea level. |
 | 11 | Why Deception Pass runs at eight knots (`narrows`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Currents driven by a difference in level, and why slack water comes after high water. |
 | 12 | Why the Sound stays cold in July (`estuary`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Salt and density, the two-layer exchange over the sills, renewal at neap tides, upwelling, and the salt wedge at a river mouth. |
 | 13 | Why Hood Canal runs out of breath (`hoodcanal`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | A fjord's slow flushing, and how new ocean water lifts the old water to the surface. |
-| 14 | Where the beach comes from (`beach`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Feeder bluffs, longshore drift and spits, what a bulkhead does, and the Elwha's sand returning. |
+| 14 | Where the beach comes from (`beach`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Feeder bluffs, longshore drift and spits, what a bulkhead does, and the Elwha's sand returning. |
 | 101 | The hill that drained a reservoir (`cedar`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Where Seattle's water comes from, and the Masonry Dam's leak through glacial gravel in 1918. |
 | 102 | The summer Lake Washington fell (`lowering`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | The 1916 lowering, the vanished Black River, and the locks that keep the salt out. |
 | 103 | Straightening the Duwamish (`duwamish`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check | How a meandering estuary became a waterway, and the rivers that were moved away from it. |
@@ -509,10 +509,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 6 | The moth that hears the bat (`moths`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Moth ears with two cells, turning away and diving, tiger moths that click back and jam, and the bats that answer with whispers. |
 | 7 | The winter fat budget (`winter`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Torpor, how two grams of fat last a little brown bat the winter, why each waking costs so much, and how white-nose syndrome starves bats. |
 | 8 | Long lives, slow births (`lives`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why bats live several times longer than mammals their size, one pup a year and slow recovery, and what bats and viruses really show. |
-| 9 | Blood, nectar and fruit (`diets`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Why vampire bats feed hungry roost-mates, how bats live on blood, nectar, fruit, fish and meat, and what nectar and fruit bats do for plants. |
+| 9 | Blood, nectar and fruit (`diets`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Why vampire bats feed hungry roost-mates, how bats live on blood, nectar, fruit, fish and meat, and what nectar and fruit bats do for plants. |
 | 10 | The way home (`home`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How Egyptian fruit bats find home from places they have never been, big brown bats' compass set by the sunset, and migrating tree bats and wind turbines. |
-| L1 | Hearing the unhearable (`heterodyne`) | Listening in | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | How a heterodyne detector mixes a bat's call down into hearing, how to tune one, and how to build one on a breadboard. |
-| L2 | Reading a sonogram (`sonograms`) | Listening in | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Frequency division and time expansion, the parts of a sonogram, and telling Washington's bats apart by the shape and pitch of their calls. |
+| L1 | Hearing the unhearable (`heterodyne`) | Listening in | awaiting Gemini review (queued 2026-11-28) | Fact check | How a heterodyne detector mixes a bat's call down into hearing, how to tune one, and how to build one on a breadboard. |
+| L2 | Reading a sonogram (`sonograms`) | Listening in | awaiting Gemini review (queued 2026-11-28) | Fact check | Frequency division and time expansion, the parts of a sonogram, and telling Washington's bats apart by the shape and pitch of their calls. |
 | N1 | Dusk at Green Lake (`green-lake`) | Northwest bats | awaiting Gemini review (queued 2026-11-28) | Fact check | Who comes out when over a Seattle lake, high flyers and water skimmers, what they eat, and the season. |
 | N2 | Washington's fifteen (`washington`) | Northwest bats | awaiting Gemini review (queued 2026-11-28) | Fact check | Washington's fifteen species, where they live and roost, the dry-side bats, and what a bat house needs. |
 | P1 | Bats and people (`people`) | Bats and people | awaiting Gemini review (queued 2026-11-28) | Fact check | The 1943 bat bomb, Austin's bridge colony, guano and gunpowder, what bats are worth to farms, and what to do about a bat in the house. |
@@ -599,7 +599,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | E1 | What happens if you stop forcing it? (`dao`) | Elsewhere | awaiting Gemini review (queued 2026-11-28) |  | Laozi and Zhuangzi on acting without strain, beside the Stoics. |
 | E2 | Who wrote the first rules for a fair debate? (`nyaya`) | Elsewhere | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | The Nyāya rules of argument and the Cārvāka sceptics of ancient India. |
 | E3 | How do you keep your footing on slippery earth? (`nahua`) | Elsewhere | awaiting Gemini review (queued 2026-11-28) |  | The Nahua (Aztec) sages on a world always in motion, and how we know what they said. |
-| E4 | Are you a person through other people? (`ubuntu`) | Elsewhere | awaiting Gemini review (queued 2026-11-28) | Photos (1 photo parked in pending-photos.json) | Ubuntu ethics and its use in South Africa's Truth and Reconciliation Commission. |
+| E4 | Are you a person through other people? (`ubuntu`) | Elsewhere | awaiting Gemini review (queued 2026-11-28) |  | Ubuntu ethics and its use in South Africa's Truth and Reconciliation Commission. |
 | P1 | Is it better to be feared than loved? (`machiavelli`) | Power | awaiting Gemini review (queued 2026-11-28) |  | The Prince, read in its setting. |
 | P2 | Does the general will ever get it wrong? (`rousseau`) | Power | awaiting Gemini review (queued 2026-11-28) |  | Rousseau's social contract and the general will. |
 | P3 | Is philosophy supposed to change things? (`marx`) | Power | awaiting Gemini review (queued 2026-11-28) |  | Alienation, and Marx's diagnosis set apart from his failed predictions. |
@@ -677,10 +677,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why is the sky blue? (`blue`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Scattering by air molecules, why blue scatters most, why the sky is not violet, and why clouds and haze are white. |
-| 2 | Red sunsets and the green flash (`sunset`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | The long path through the air at sunset, clouds lit after the Sun has gone, refraction near the horizon and mirages, the green flash, and why an eclipsed Moon turns red. |
-| 3 | Why is a rainbow always opposite the Sun? (`rainbow`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Light turned back inside raindrops, why the bow is a 42° circle round the point opposite the Sun, the second bow and the dark band between, and why there are no rainbows at noon in summer. |
-| 4 | Halos, sundogs and arcs (`halos`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (3 photos parked in pending-photos.json) | How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon. |
+| 1 | Why is the sky blue? (`blue`) |  | awaiting Gemini review (queued 2026-12-01) |  | Scattering by air molecules, why blue scatters most, why the sky is not violet, and why clouds and haze are white. |
+| 2 | Red sunsets and the green flash (`sunset`) |  | awaiting Gemini review (queued 2026-12-01) |  | The long path through the air at sunset, clouds lit after the Sun has gone, refraction near the horizon and mirages, the green flash, and why an eclipsed Moon turns red. |
+| 3 | Why is a rainbow always opposite the Sun? (`rainbow`) |  | awaiting Gemini review (queued 2026-12-01) |  | Light turned back inside raindrops, why the bow is a 42° circle round the point opposite the Sun, the second bow and the dark band between, and why there are no rainbows at noon in summer. |
+| 4 | Halos, sundogs and arcs (`halos`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon. |
 | 5 | Why stars twinkle and planets don’t (`twinkle`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (no photos chosen yet) | How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground. |
 
 ## Plants into cloth <a id="plants-cloth"></a>
@@ -689,8 +689,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Fibres from a stem (`flax`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches. |
-| 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
+| 1 | Fibres from a stem (`flax`) |  | awaiting Gemini review (queued 2026-12-01) |  | The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches. |
+| 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) |  | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
 | 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
 | 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
 
@@ -700,10 +700,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
+| 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
 | 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading the year and season of a tree’s death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
-| 3 | Trees the ice ran over (`overridden`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
-| 4 | When a living clock is wrong (`wrong-clock`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
+| 3 | Trees the ice ran over (`overridden`) |  | awaiting Gemini review (queued 2026-12-01) |  | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
+| 4 | When a living clock is wrong (`wrong-clock`) |  | awaiting Gemini review (queued 2026-12-01) |  | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
 
 ## Shores that move <a id="shores"></a>
 
@@ -713,7 +713,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why the bands sit where they do (`bands`) |  | awaiting Gemini review (queued 2026-12-01) |  | The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level. |
 | 2 | A shore lifted overnight (`lifted`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not. |
-| 3 | A marsh that sank (`sunk`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
+| 3 | A marsh that sank (`sunk`) |  | awaiting Gemini review (queued 2026-12-01) |  | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
 | 4 | A shore that will move again (`next`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
 
 ## The sky at 2000 mm <a id="big-zoom"></a>
@@ -722,10 +722,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Photographing the Moon (`moon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (3 photos parked in pending-photos.json) | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
+| 1 | Photographing the Moon (`moon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
 | 2 | The Moon on the horizon (`horizon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
-| 3 | Star trails and the turning Earth (`trails`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
-| 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
+| 3 | Star trails and the turning Earth (`trails`) |  | awaiting Gemini review (queued 2026-12-01) |  | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
+| 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
 
 ## From rock to soil <a id="rock-soil"></a>
 
@@ -733,10 +733,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | How rock rots (`rot`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (3 photos parked in pending-photos.json) | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
-| 2 | Clay made from feldspar (`clay`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
-| 3 | Soil that blew in (`loess`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
-| 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
+| 1 | How rock rots (`rot`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
+| 2 | Clay made from feldspar (`clay`) |  | awaiting Gemini review (queued 2026-12-01) |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
+| 3 | Soil that blew in (`loess`) |  | awaiting Gemini review (queued 2026-12-01) |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
+| 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
 
 ## Old weather in the rocks <a id="old-weather"></a>
 
@@ -744,10 +744,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Winds written in sand (`fossil-dunes`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading an ancient wind's direction from the slopes of fossil dunes. |
-| 2 | Rain shadows in stone (`shadow-stone`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
-| 3 | Ice-age winds (`ice-winds`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Dust and loess from the ice ages, and what they say about ice-age winds. |
-| 4 | Climate in a lake's mud (`lake-mud`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Layers of mud laid down year by year, and the wet and dry centuries they record. |
+| 1 | Winds written in sand (`fossil-dunes`) |  | awaiting Gemini review (queued 2026-12-01) |  | Reading an ancient wind's direction from the slopes of fossil dunes. |
+| 2 | Rain shadows in stone (`shadow-stone`) |  | awaiting Gemini review (queued 2026-12-01) |  | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
+| 3 | Ice-age winds (`ice-winds`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Dust and loess from the ice ages, and what they say about ice-age winds. |
+| 4 | Climate in a lake's mud (`lake-mud`) |  | awaiting Gemini review (queued 2026-12-01) |  | Layers of mud laid down year by year, and the wet and dry centuries they record. |
 
 ## Building an oscillator <a id="oscillator"></a>
 
@@ -755,10 +755,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | A capacitor that fills and empties (`timer`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
+| 1 | A capacitor that fills and empties (`timer`) |  | awaiting Gemini review (queued 2026-12-01) |  | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
 | 2 | Square, saw and their harmonics (`shapes`) |  | awaiting Gemini review (queued 2026-12-01) |  | Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries. |
 | 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-01) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
-| 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
+| 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) |  | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
 ## The rot under the forest <a id="forest-floor"></a>
 
@@ -766,10 +766,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | What the rots leave behind (`two-rots`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
+| 1 | What the rots leave behind (`two-rots`) |  | awaiting Gemini review (queued 2026-12-01) |  | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
 | 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
 | 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
-| 4 | Where humus comes from (`humus`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
+| 4 | Where humus comes from (`humus`) |  | awaiting Gemini review (queued 2026-12-01) |  | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
 
 ## Testing a theory <a id="testing"></a>
 
@@ -779,8 +779,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | --- | --- | --- | --- | --- | --- |
 | 1 | A planet found and a planet that wasn't (`vulcan`) |  | awaiting Gemini review (queued 2026-12-01) |  | Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else. |
 | 2 | A prediction that could have failed (`eclipse`) |  | awaiting Gemini review (queued 2026-12-01) |  | Popper's risky prediction, what the 1919 plates had to show and how the result was scored, and why an explained Mercury counted as much as a predicted eclipse. |
-| 3 | Saving a theory (`saving`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one. |
-| 4 | Unseen mass, again (`dark`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Dark matter and modified gravity scored as rival research programmes, the predictions each made before the data, and the tests that could settle it. |
+| 3 | Saving a theory (`saving`) |  | awaiting Gemini review (queued 2026-12-01) |  | Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one. |
+| 4 | Unseen mass, again (`dark`) |  | awaiting Gemini review (queued 2026-12-01) |  | Dark matter and modified gravity scored as rival research programmes, the predictions each made before the data, and the tests that could settle it. |
 
 ## Encyclopedia
 

@@ -14,24 +14,13 @@
       "title": "The Clallam",
       "blocks": [
         {"type": "text", "text": "On 8 January 1904 the steamer *Clallam* left Seattle for Victoria, on the southern tip of Vancouver Island. She was a wooden passenger steamer, built the year before at Tacoma, and she called on the way at Port Townsend, near Point Wilson, where Puget Sound's northern entrance, Admiralty Inlet, opens into the Strait of Juan de Fuca. The Strait runs about 150 km west from there to the open Pacific, between the Olympic Peninsula and Vancouver Island. Past Point Wilson the *Clallam* turned out into it, into a winter gale."},
+        {"type": "diagram", "id": "photo", "caption": "The *Clallam*, a wooden passenger steamer built at Tacoma in 1903, in service before her loss in January 1904.", "options": {"photo": "clallam-steamer", "aspect": 1.5}},
         {"type": "text", "text": "Out in the Strait she began to take on water faster than her pumps could clear it, and the water rose until it put out the fires under her boilers. Without steam she could not keep her bow to the seas, and lay rolling broadside to them. Her officers put the women and children into the lifeboats. All three boats were swamped or overturned close to the ship, and everyone in them died. The *Clallam* stayed afloat into the night, taken in tow by a tug, and sank before she reached shelter. More than fifty people died.[^clallam]"},
-        {"type": "diagram", "id": "map", "caption": "The *Clallam*'s route ran north up Puget Sound to Point Wilson, then northwest across the Strait to Victoria. The dashed green lines show how much open water a wind has along the main basin of the Sound and along the Strait; the blue arcs are swell rolling in from the Pacific.", "options": {"relief": "maps/salish", "water": 0, "title": "The Sound and the Strait", "lines": [
-          {"points": [[-124.62, 48.46], [-124.1, 48.29], [-123.5, 48.22], [-122.85, 48.18]], "color": "wind", "width": 3, "dashed": true},
-          {"points": [[-122.42, 47.34], [-122.39, 47.48], [-122.43, 47.6], [-122.46, 47.74], [-122.52, 47.88]], "color": "wind", "width": 3, "dashed": true},
-          {"points": [[-125.15, 48.75], [-125.02, 48.45], [-125.12, 48.12]], "color": "salt", "width": 2},
-          {"points": [[-125.05, 48.72], [-124.92, 48.45], [-125.02, 48.15]], "color": "salt", "width": 2},
-          {"points": [[-124.95, 48.69], [-124.82, 48.45], [-124.92, 48.18]], "color": "salt", "width": 2}
-        ], "labels": [
-          {"lon": -124.72, "lat": 48.38, "text": "Cape Flattery", "side": "below"},
-          {"lon": -122.755, "lat": 48.144, "text": "Point Wilson", "side": "right"},
-          {"lon": -123.37, "lat": 48.43, "text": "Victoria", "side": "above"},
-          {"lon": -122.335, "lat": 47.61, "text": "Seattle", "side": "left"},
-          {"lon": -123.75, "lat": 48.31, "text": "Strait of Juan de Fuca", "area": true, "color": "salt"},
-          {"lon": -122.8, "lat": 47.42, "text": "Puget Sound", "area": true, "color": "salt"},
-          {"lon": -123.65, "lat": 47.8, "text": "Olympic Peninsula", "area": true},
-          {"lon": -124.5, "lat": 49.25, "text": "Vancouver Island", "area": true}
-        ], "key": [{"color": "wind", "text": "Fetch for a wind along the water"}, {"color": "salt", "text": "Pacific swell"}]}},
-        {"type": "text", "text": "A ferry passenger sees a milder version of the same contrast. A breezy day on the Seattle to Bainbridge run brings short, choppy waves with white tops, while the Port Townsend to Coupeville crossing, at the inner end of the Strait, is cancelled now and then for rough water. The wind can be the same on both. This lesson asks what a wind needs, besides strength, to raise big waves, and why the Strait has it and the Sound does not."}
+        {"type": "diagram", "id": "map", "caption": "The *Clallam*'s route ran north up Puget Sound to Point Wilson, then northwest across the Strait to Victoria. The dashed green lines show how much open water a wind has along the main basin of the Sound and along the Strait; the blue arcs are swell rolling in from the Pacific.", "options": {"relief": "maps/salish", "water": 0, "title": "The Sound and the Strait", "lines": [{"points": [[-124.62, 48.46], [-124.1, 48.29], [-123.5, 48.22], [-122.85, 48.18]], "color": "wind", "width": 3, "dashed": true}, {"points": [[-122.42, 47.34], [-122.39, 47.48], [-122.43, 47.6], [-122.46, 47.74], [-122.52, 47.88]], "color": "wind", "width": 3, "dashed": true}, {"points": [[-125.15, 48.75], [-125.02, 48.45], [-125.12, 48.12]], "color": "salt", "width": 2}, {"points": [[-125.05, 48.72], [-124.92, 48.45], [-125.02, 48.15]], "color": "salt", "width": 2}, {"points": [[-124.95, 48.69], [-124.82, 48.45], [-124.92, 48.18]], "color": "salt", "width": 2}], "labels": [{"lon": -124.72, "lat": 48.38, "text": "Cape Flattery", "side": "below"}, {"lon": -122.755, "lat": 48.144, "text": "Point Wilson", "side": "right"}, {"lon": -123.37, "lat": 48.43, "text": "Victoria", "side": "above"}, {"lon": -122.335, "lat": 47.61, "text": "Seattle", "side": "left"}, {"lon": -123.75, "lat": 48.31, "text": "Strait of Juan de Fuca", "area": true, "color": "salt"}, {"lon": -122.8, "lat": 47.42, "text": "Puget Sound", "area": true, "color": "salt"}, {"lon": -123.65, "lat": 47.8, "text": "Olympic Peninsula", "area": true}, {"lon": -124.5, "lat": 49.25, "text": "Vancouver Island", "area": true}], "key": [{"color": "wind", "text": "Fetch for a wind along the water"}, {"color": "salt", "text": "Pacific swell"}]}},
+        {
+          "type": "text",
+          "text": "A ferry passenger sees a milder version of the same contrast. A breezy day on the Seattle to Bainbridge run brings short, choppy waves with white tops, while the Port Townsend to Coupeville crossing, at the inner end of the Strait, is cancelled now and then for rough water. The wind can be the same on both. This lesson asks what a wind needs, besides strength, to raise big waves, and why the Strait has it and the Sound does not."
+        }
       ]
     },
     {

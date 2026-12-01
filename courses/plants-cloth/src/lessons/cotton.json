@@ -29,6 +29,15 @@
           "text": "A cotton boll is the ovary of the flower, swollen into a capsule of three to five compartments with seeds packed inside. On the day the flower opens, while the seeds are still tiny ovules, about one in four of the cells on the outer skin of each young seed starts to bulge out. These are the **lint** fibres, the cotton of commerce. A few days later more cells start, but these stay short and stiff: the **fuzz**, or linters, which stick to the seed after ginning and are used for paper and as a source of pure cellulose. A single seed can carry 10,000 to 20,000 lint fibres."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "An open cotton boll: each white lock is the fibre of one compartment's seeds.",
+          "options": {
+            "photo": "cotton-boll",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Compare this with the flax fibre of lesson 1. Both are single cells many centimetres long with thick walls of almost pure cellulose. But a flax fibre grows inside a stem, in a bundle, by pushing its tips between its neighbours, and its job is to stiffen the stem. A cotton fibre grows alone, out into the open space of the boll, lengthening all along its body rather than only at the tip, with nothing in the way. What it is for is less certain. Wild cottons have shorter, coarser hairs, which may help their seeds float or be caught by wind, or keep them moist, or put off seed-eating animals; people have bred them for thousands of years into the long fibres of today's crops."
         }

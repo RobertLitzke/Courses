@@ -12,6 +12,15 @@
           "text": "From the late 1960s into the 1980s the Sahel, the belt of dry grassland south of the Sahara, suffered one of the worst droughts of the twentieth century. Rain gauges in West Africa go back about a century, so nobody could say whether a drought that long was rare or ordinary. The answer came from Lake Bosumtwi in Ghana, a lake about 8 kilometres across that fills a crater blasted by a meteorite impact about a million years ago, at 6.5 degrees north, in the forest country well south of the Sahel. Its rain comes from the same West African monsoon."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Lake Bosumtwi in Ghana from space in December 2015, filling a meteorite crater about 10.5 km across.",
+          "options": {
+            "photo": "bosumtwi",
+            "aspect": 1.2
+          }
+        },
+        {
           "type": "text",
           "text": "No river flows out of Bosumtwi today. It loses water only by evaporation, so its level rises in wet decades and falls in dry ones. Around its shores, standing in the water well below today's surface, are the trunks of drowned trees. A tree cannot grow under water. Each one took root on dry ground, on the lake floor, when the lake stood far lower than it does now, and was drowned when the water came back. In this lesson we will read the rest of that story from the mud on the bottom of the lake."
         }
@@ -23,6 +32,15 @@
         {
           "type": "text",
           "text": "From 1878 the Swedish geologist Gerard De Geer studied the clays left on the floors of old lakes as the ice sheet melted back across Sweden at the end of the last ice age. They were striped: thin pairs of a pale, gritty layer and a dark, fine one, over and over. De Geer compared them with tree rings and argued that each pair was one year. In summer, meltwater from the ice poured silt into the lake and it settled quickly as a pale layer; in winter, under a cover of ice and with no melt coming in, only the finest clay settled, slowly, as a dark one. He published the idea in 1882 and later named each pair a **varve**, from the Swedish for a cycle or a turn."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Varved clay from a glacial-age lake at Baumkirchen, Austria, beside a centimetre scale.",
+          "options": {
+            "photo": "varves",
+            "aspect": 1.02
+          }
         },
         {
           "type": "diagram",

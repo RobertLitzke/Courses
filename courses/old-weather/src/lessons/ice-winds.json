@@ -12,6 +12,15 @@
           "text": "Drive east from the Columbia Basin toward Pullman and the land turns into the Palouse: rolling hills of wheat, steep on their north-east sides, with no rock showing anywhere. Cut into one of those hills for a new road and the bank is a pale, fawn-coloured silt, soft enough to crumble in the hand and yet able to stand in a vertical wall. In places it is 75 metres deep, lying on the dark basalt of the Columbia River lava flows. No river could have left it on the tops of hills."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Fields on the loess hills of the Palouse in eastern Washington, seen from Steptoe Butte.",
+          "options": {
+            "photo": "palouse-hills",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The silt is **loess** (from a German word for loose), and it was dropped by the wind. Loess covers about a tenth of the land surface of the Earth, from the Mississippi valley to Ukraine to the Loess Plateau of China, and most of it is a product of the ice ages. In this lesson we will read three things from it: which way the ice-age winds blew, how dusty the air was, and how often the dust came."
         }

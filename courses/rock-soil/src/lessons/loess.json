@@ -12,6 +12,15 @@
           "text": "South of Spokane, along the border between Washington and Idaho, the land rises into the **Palouse**: thousands of smooth, rounded hills, packed close together and planted almost entirely in wheat, peas and lentils. In early summer, seen from Steptoe Butte, the hills look like a sea of green swells. Dig into one and the soil goes down and down, a pale yellow-brown silt with no stones in it, in places more than 50 metres deep and, at its thickest, about 75 metres."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Palouse from Steptoe Butte in May: rolling hills of wind-blown silt, farmed across their tops and sides.",
+          "options": {
+            "photo": "palouse-hills",
+            "aspect": 1.7
+          }
+        },
+        {
           "type": "text",
           "text": "Under the silt lies basalt, the dark lava of the Columbia River flows, which poured out across eastern Washington and Oregon between about 17 and 6 million years ago. In lesson 1 we saw that basalt has no quartz and weathers to clay and iron oxides, with almost no sand or silt. A soil grown from the basalt underneath would be a thin red-brown clay. The silt of the Palouse is mostly quartz, with feldspar, mica and grains of volcanic glass, and basalt contains no quartz or mica at all. It must have come from somewhere else."
         },
@@ -90,6 +99,15 @@
         {
           "type": "text",
           "text": "Dry loess is surprisingly strong. Its angular grains are lightly bound by clay and lime, so it stands in near-vertical cliffs, as in the bluffs along the Mississippi at Vicksburg and Natchez, and people in China's Loess Plateau have carved homes into it for millennia. Wet loess loses most of that strength and can slump or collapse suddenly."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A near-vertical bluff of loess at Vicksburg, Mississippi, standing like rock while dry.",
+          "options": {
+            "photo": "loess-bluff",
+            "aspect": 1.4
+          }
         },
         {
           "type": "text",

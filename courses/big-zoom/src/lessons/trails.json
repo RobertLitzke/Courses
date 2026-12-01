@@ -12,6 +12,15 @@
           "text": "**The challenge.** The picture you want is a classic: the northern sky as a set of circles, hundreds of bright arcs all turning round one point, with a dark ridge below. You set the P950 on a tripod at 24 mm, point it north, and leave the shutter open as long as the camera allows. What comes back is a grey-black frame speckled with coloured noise, a few short white dashes, and an orange glow from the town along the bottom. The circles need two hours of exposure, and a small sensor cannot take two hours in one go."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Star trails round the pole star above the Teide volcano, Tenerife: every star draws an arc of the same angle, here over 3 hours 46 minutes. The International Space Station also crossed the frame.",
+          "options": {
+            "photo": "pole-trails",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "In this lesson we will work out how far a star moves on the sensor during one exposure, which tells us both how to keep stars as points and how to build trails out of many short frames, and we will find the one star that hardly moves at all."
         }

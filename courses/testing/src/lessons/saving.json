@@ -85,6 +85,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "The two plates of January 1930 on which Tombaugh found Pluto. Flicked between, the dot marked by the arrow jumps; the stars stay put.",
+          "options": {
+            "photo": "pluto-discovery",
+            "aspect": 2
+          }
+        },
+        {
+          "type": "diagram",
           "id": "scale",
           "caption": "The planet Lowell predicted, against the Earth and the planet Tombaugh found. Each step of the scale is ten times the last.",
           "options": {

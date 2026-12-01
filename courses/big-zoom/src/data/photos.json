@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "full-moon",
+    "kind": "photo",
+    "about": "The full Moon of 22 October 2010, photographed from Madison, Alabama",
+    "file": "photos/full-moon.webp",
+    "width": 1024,
+    "height": 973,
+    "author": "Gregory H. Revera",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "quarter-moon",
+    "kind": "photo",
+    "about": "The Moon at first quarter, Karaganda, 12 February 2019",
+    "file": "photos/quarter-moon.webp",
+    "width": 1024,
+    "height": 1024,
+    "author": "Astrobond",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_quarter_moon.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "pole-trails",
+    "kind": "photo",
+    "about": "Star trails round Polaris above Teide, Tenerife, with the track of the International Space Station",
+    "file": "photos/pole-trails.webp",
+    "width": 1024,
+    "height": 633,
+    "author": "Benedikt Markus",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circumpolar_star_trails_and_ISS_transit_over_the_Teide_volcano,_Tenerife,_Spain.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "jupiter-moons",
+    "kind": "photo",
+    "about": "Jupiter with Callisto, Ganymede, Io and Europa, taken with a Nikon P900",
+    "file": "photos/jupiter-moons.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Rehman Abubakr",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_taken_with_Nikon_P900_-_2019-06-16_(2).jpg",
+    "source": "Wikimedia Commons"
+  }
+]

@@ -25,6 +25,15 @@
           "text": "Dating a moraine from a tree adds four numbers to the ring count: the years the tree took to grow to the height of the core, the rings the core missed near the centre, any rings the tree never grew, and the wait before the first seedling took root. The moraine's date is the year of the tree's first ring, after the first three corrections, minus the wait. Leave out any of them and the date comes out too late. A core is taken with a hollow drill, called an increment borer, screwed into the trunk at a convenient height, often near the base or at chest height. A sapling took several years to grow that tall, and those years are not in the core. The borer can also pass beside the pith, the soft centre left by the first year's shoot, rather than through it; then the innermost rings are missing too, and their number is estimated from how sharply the innermost ring curves. And if the rings are counted rather than cross-dated, any ring the tree failed to grow in a bad year goes uncounted."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Students using an increment borer, a hollow drill turned into the trunk, which brings out a pencil-thin rod of wood with the rings across it.",
+          "options": {
+            "photo": "increment-borer",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Missing rings are common in exactly the trees these lessons use. Lesson 1's damaged trees on the San Andreas made rings so thin that some were missing in places, and trees near the tree line can grow no ring at all on part of the trunk in a cold summer. Cross-dating finds them, because a missing ring shows up as a shift where the pattern stops matching the master series; counting cannot. A false ring, a band of dense wood in mid-season after a drought, can be counted as an extra year; cross-dating catches that too. Botany's *Rings that tell time* mentioned both in a footnote. On a moraine they decide whether a date is right."
         },
@@ -48,6 +57,15 @@
         {
           "type": "text",
           "text": "High moraines above the tree line, and moraines in the Arctic, have no trees on them. They have lichens, partnerships of a fungus and an alga that grow as crusts on bare rock. Fungi's *Dating a moraine by its lichens* explains the method in full: crust lichens such as the yellow-green map lichen, *Rhizocarpon geographicum*, settle on fresh rock a few years after the ice leaves and grow outward very slowly, often less than half a millimetre a year. Measure the largest lichen on a moraine and read its age off a growth curve, which is made by measuring the largest lichens on surfaces of known age nearby, such as dated gravestones, buildings or moraines that appear in old photographs."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Map lichen, Rhizocarpon geographicum, on rock: yellow-green patches edged in black, each growing outward from where it settled.",
+          "options": {
+            "photo": "map-lichen",
+            "aspect": 1.33
+          }
         },
         {
           "type": "text",

@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "marble-headstone",
+    "kind": "photo",
+    "about": "A weathered marble gravestone, Cedar Hill Cemetery, Newark, Ohio",
+    "file": "photos/marble-headstone.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "James St. John",
+    "license": "CC-BY-2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Weathered_marble_gravestone_(Cedar_Hill_Cemetery,_Newark,_Ohio,_USA)_8.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "tor",
+    "kind": "photo",
+    "about": "Haytor, Dartmoor",
+    "file": "photos/tor.webp",
+    "width": 1024,
+    "height": 628,
+    "author": "Kevin Walsh (kevinzim) from Oxford, England",
+    "license": "CC-BY-2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hay_Tor_Front.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "china-clay-pit",
+    "kind": "photo",
+    "about": "The china clay pit at Wheal Martyn, Cornwall",
+    "file": "photos/china-clay-pit.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "AtticTapestry",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_clay_pit,_Wheal_Martyn_1.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "palouse-hills",
+    "kind": "photo",
+    "about": "The Palouse from Steptoe Butte, May 2023",
+    "file": "photos/palouse-hills.webp",
+    "width": 1024,
+    "height": 682,
+    "author": "Caleb Riston",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PalouseFromSteptoeButteMay2023-2.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "loess-bluff",
+    "kind": "photo",
+    "about": "A bluff of loess at Vicksburg, Mississippi",
+    "file": "photos/loess-bluff.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Wilson44691",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LoessVicksburg.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "outwash-gravel",
+    "kind": "photo",
+    "about": "Cross-bedded glacial outwash in the St. Louisville gravel pits, Ohio",
+    "file": "photos/outwash-gravel.webp",
+    "width": 1024,
+    "height": 681,
+    "author": "James St. John",
+    "license": "CC-BY-2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tabular_cross-bedded_glacial_outwash_(Upper_Pleistocene,_15-18_ka;_St._Louisville_gravel_pits,_Licking_County,_Ohio,_USA)_2_(45388391064).jpg",
+    "source": "Wikimedia Commons"
+  }
+]

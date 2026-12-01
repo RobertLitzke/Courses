@@ -1,17 +1,1 @@
-[
- {
-  "lesson": "ubuntu",
-  "part": "The truth for amnesty",
-  "after": "Its chair, Archbishop Desmond Tutu, defended this with an African idea: **ubuntu",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Desmond Tutu in Washington in 1999, the year after the commission delivered its first report.",
-   "options": {
-    "photo": "tutu-1999",
-    "aspect": 0.72
-   }
-  },
-  "search": "Picked and in photo-picks.json (File:Desmond Tutu (47327456801) (cropped and adjusted).jpg); Commons rate-limited the cloud download. Run npm run photos -- philosophy, then npm run restore-photos -- philosophy."
- }
-]
+[]

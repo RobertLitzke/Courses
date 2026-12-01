@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "flax-field",
+    "kind": "photo",
+    "about": "A field of flax in flower in Finistere, Brittany",
+    "file": "photos/flax-field.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Roquex",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CampoDeLino1.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "dew-retting",
+    "kind": "photo",
+    "about": "Pulled flax lying in rows near Fecamp, Normandy, July 2009",
+    "file": "photos/dew-retting.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Rilegator",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flax_field_Fecamp_01.JPG",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "cotton-boll",
+    "kind": "photo",
+    "about": "An open cotton boll, Floyd County, Georgia",
+    "file": "photos/cotton-boll.webp",
+    "width": 1024,
+    "height": 722,
+    "author": "Bubba73",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cotton_boll,_Floyd_County,_GA,_US.jpg",
+    "source": "Wikimedia Commons"
+  }
+]

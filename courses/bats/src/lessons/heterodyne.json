@@ -16,8 +16,17 @@
       "title": "Loud, and silent",
       "blocks": [
         {"type": "text", "text": "Stand on the path around a lake at dusk in July and the air over the water is full of bats, turning and dropping a metre above the surface. They are shouting. A hunting bat's call, measured ten centimetres in front of its mouth, can pass 120 decibels, as loud as a smoke alarm right beside your ear. Yet the lake is quiet. A small bat's calls are at 40,000 to 90,000 vibrations a second, written 40 to 90 **kilohertz** (kHz), and human hearing stops at about 20 kHz in a child and lower with every decade after.[^hearing]"},
+        {"type": "diagram", "id": "photo", "caption": "Daubenton's bat, Myotis daubentonii, in flight in Germany. It hunts low over water, calling far above the range of human hearing.", "options": {"photo": "myotis-in-flight-over-water", "aspect": 1.5}},
         {"type": "text", "text": "Lesson 1 told how G. W. Pierce's apparatus at Harvard turned the calls of Donald Griffin's bats into clicks in 1938. Today a pocket box does the same job for less than a pair of binoculars, and most of the bat detectors carried on bat walks work the same way: the **heterodyne** detector. It does not record anything and does not slow anything down. It takes a call at 45 kHz and, as the bat flies, turns it into a tone at 3 kHz, using only a few components and a dial."},
-        {"type": "diagram", "id": "photo", "caption": "A hand-held heterodyne bat detector. The dial on top sets the frequency it listens to.", "options": {"photo": "heterodyne-bat-detector", "aspect": 1.33}},
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A hand-held heterodyne bat detector. The dial on top sets the frequency it listens to.",
+          "options": {
+            "photo": "heterodyne-bat-detector",
+            "aspect": 1.33
+          }
+        },
         {
           "type": "text",
           "text": "Playing a recording slowly lowers its pitch, but a live sound cannot be slowed down without falling ever further behind the bat. A live detector needs some other way to turn one frequency into another."

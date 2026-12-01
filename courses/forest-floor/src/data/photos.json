@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "brown-cubical-rot",
+    "kind": "photo",
+    "about": "Cubical rot in oak, Bialowieza forest, Poland",
+    "file": "photos/brown-cubical-rot.webp",
+    "width": 1024,
+    "height": 766,
+    "author": "Beentree",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cubical_rot_checked_quercus_bialowieza_1_beentree.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "white-rot-wood",
+    "kind": "photo",
+    "about": "White rot and zone lines in spalted beech",
+    "file": "photos/white-rot-wood.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Bernhard Hofmann",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_Rot_and_Zone_Lines.JPG",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "ectomycorrhiza",
+    "kind": "photo",
+    "about": "Ectomycorrhizal mycelium on white spruce roots",
+    "file": "photos/ectomycorrhiza.webp",
+    "width": 1024,
+    "height": 696,
+    "author": "André-Ph. D. Picard",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mycorhizes-01.jpg",
+    "source": "Wikimedia Commons"
+  }
+]

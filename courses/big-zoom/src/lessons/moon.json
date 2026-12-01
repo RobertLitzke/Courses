@@ -12,6 +12,24 @@
           "text": "**The challenge.** The full Moon is up over the trees, round and brilliant, and you zoom all the way to 2000 mm. The first frame is a white disc with nothing on it. You turn the exposure down until the disc turns grey, and what you get is a flat plate with darker smudges on it, like a coin worn smooth. A week earlier, when the Moon was half lit, a friend with the same camera got a picture full of craters, each with a black shadow beside it, strung along the edge between the lit half and the dark half. The camera and the lens were the same. The difference was where the Sun was."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Moon at first quarter: along the terminator the crater walls throw long shadows.",
+          "options": {
+            "photo": "quarter-moon",
+            "aspect": 1
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A full Moon: the Sun is behind the camera and the face is a flat map of light and dark rock.",
+          "options": {
+            "photo": "full-moon",
+            "aspect": 1
+          }
+        },
+        {
           "type": "text",
           "text": "In this lesson we will set the exposure for the Moon, find where on it the craters stand out, and use the same shadows to measure the height of a mountain on the Moon, as Galileo did late in 1609."
         }

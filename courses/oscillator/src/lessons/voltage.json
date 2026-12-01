@@ -19,6 +19,15 @@
         {
           "type": "text",
           "text": "In October 1964 [[Robert Moog]] gave a paper at the Audio Engineering Society's convention in New York, printed the next year as \"Voltage-Controlled Electronic Music Modules\".[^moog] He described oscillators, filters and amplifiers in separate boxes, joined by patch cords, in which every setting that mattered could be set by a voltage as well as a knob. Plug one module's output into another's control input and the first turns the second's knob. In this lesson we will build the 555 version of that idea and see why Moog's oscillators answer to voltage in a different way from the 555."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Moog modular synthesizer of 1973, from Hungarian Radio's electroacoustic studio. Each panel is a module; patch cords, not plugged in here, carry voltages from one module's output to another's control input.",
+          "options": {
+            "photo": "moog-modular",
+            "aspect": 1.5
+          }
         }
       ]
     },

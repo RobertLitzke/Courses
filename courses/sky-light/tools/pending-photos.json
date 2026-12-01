@@ -1,50 +1,5 @@
 [
  {
-  "lesson": "blue",
-  "part": "Bigger particles, whiter light",
-  "after": "Where there is no air, there is no scattered light at all. Photographs from the Moon's sur",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The sky over the Moon: black, because there is no air to scatter sunlight.",
-   "options": {
-    "photo": "apollo-sky",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Apollo 17 surface photographs (NASA, public domain): an astronaut or the lunar rover on the bright surface under a black sky"
- },
- {
-  "lesson": "halos",
-  "part": "Crystals that fall flat",
-  "after": "A cloud of flat plates is a cloud of prisms all lined up the same way, and that changes wh",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Sundogs on either side of a low Sun, reddish toward the Sun and white outward.",
-   "options": {
-    "photo": "sundogs",
-    "aspect": 1.6
-   }
-  },
-  "search": "Wikimedia Commons, Category:Sun dogs: a low Sun with a sundog on each side, ideally with the 22° halo faint or absent (CC BY or CC BY-SA)"
- },
- {
-  "lesson": "halos",
-  "part": "The 90° prism",
-  "after": "Top in, side out makes the **circumzenithal arc**: a short coloured arc high in the sky, c",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A circumzenithal arc: a short arc of clean colour high in the sky, curving round the zenith with red on the side toward the Sun.",
-   "options": {
-    "photo": "circumzenithal-arc",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:Circumzenithal arcs: a bright, clean-coloured arc high in the sky (CC BY or CC BY-SA)"
- },
- {
   "lesson": "halos",
   "part": "Rome, 1629",
   "after": "On 20 March 1629 people in Rome watched the Sun for several hours surrounded by halos. The",
@@ -58,50 +13,5 @@
    }
   },
   "search": "Wikimedia Commons, the drawing of the Rome halo display of 20 March 1629 (Scheiner's parhelia, often reproduced from Descartes or Hevelius; public domain)"
- },
- {
-  "lesson": "rainbow",
-  "part": "The second bow",
-  "after": "Between the two bows the sky is darker than anywhere around them. Once-reflected light can",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A double rainbow: the main bow with violet inside and the brighter sky inside it, the dark band, and the second bow with its colours reversed.",
-   "options": {
-    "photo": "double-rainbow",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:Double rainbows, with Alexander's dark band clearly darker than the sky inside the main bow (CC BY or CC BY-SA)"
- },
- {
-  "lesson": "sunset",
-  "part": "Clouds after sunset",
-  "after": "Look the other way, east at sunset, and the shadow is visible. Just above the eastern hori",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The Earth's shadow, dark blue-grey above the eastern horizon after sunset, with the pink Belt of Venus above it.",
-   "options": {
-    "photo": "belt-of-venus",
-    "aspect": 1.8
-   }
-  },
-  "search": "Wikimedia Commons, Category:Belt of Venus: a clear eastern sky at dusk with the dark band of the Earth's shadow and the pink band above it (CC BY or CC BY-SA)"
- },
- {
-  "lesson": "sunset",
-  "part": "The green flash",
-  "after": "With ordinary air the flash is a thin green rim lasting about a second, easy to miss. It i",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A green flash: the last rim of the setting Sun over the sea.",
-   "options": {
-    "photo": "green-flash",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:Green flash: a sharp photograph of the green rim on the setting Sun over the sea, e.g. ESO's Paranal pictures (CC BY 4.0)"
  }
 ]

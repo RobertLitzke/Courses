@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "coconino-crossbeds",
+    "kind": "photo",
+    "about": "Cross-bedded Coconino Sandstone on the South Kaibab Trail, Grand Canyon",
+    "file": "photos/coconino-crossbeds.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Geology and Ecology of National Parks",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cliff_face_in_cross-bedded_Coconino_Sandstone,_Grand_Canyon.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "painted-hills",
+    "kind": "photo",
+    "about": "The Painted Hills, Oregon",
+    "file": "photos/painted-hills.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "Mattsjc",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Painted_Hills_of_Oregon_05.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "clarno-nuts",
+    "kind": "photo",
+    "about": "Fossil fruits, seeds, nuts and wood from the Clarno Nut Beds",
+    "file": "photos/clarno-nuts.webp",
+    "width": 1024,
+    "height": 1024,
+    "author": "NPS Photo",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Composite_of_mixed_fruits,_seeds,_nuts_%26_wood_(16e11399-1c3f-4d3c-98df-37256525c240).jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "palouse-hills",
+    "kind": "photo",
+    "about": "Fields on the Palouse hills, from Steptoe Butte",
+    "file": "photos/palouse-hills.webp",
+    "width": 1024,
+    "height": 674,
+    "author": "Gleb Tarro",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palouse_-_American_Tuscany.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "varves",
+    "kind": "photo",
+    "about": "Varved clay from Baumkirchen, Tyrol, beside a scale",
+    "file": "photos/varves.webp",
+    "width": 1024,
+    "height": 1008,
+    "author": "Hermann Hammer (User:Haneburger)",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varved_Clay_of_Baumkirchen.JPG",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "bosumtwi",
+    "kind": "photo",
+    "about": "Lake Bosumtwi from Landsat, December 2015",
+    "file": "photos/bosumtwi.webp",
+    "width": 1024,
+    "height": 854,
+    "author": "NASA Earth Observatory images by Michala Garrison, using Landsat data from the U.S. Geological Survey. Story by Adam Voiland.",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Explosive_Beginning_for_Lake_Bosumtwi_(154739_-_151229_lrg).jpg",
+    "source": "Wikimedia Commons"
+  }
+]

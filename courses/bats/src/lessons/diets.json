@@ -52,20 +52,88 @@
       "blocks": [
         {"type": "text", "text": "Vampires are three species out of about 1,480. Roughly seven bat species in ten eat insects and other small animals with jointed legs, as all fifteen of Washington's species do. The rest have found other food, and their faces show it. Nectar bats have long snouts and long tongues tipped with a brush of fine projections that sweep up nectar. Fruit bats have short, broad faces and strong jaws for crushing pulp. Insect-eaters have rows of small pointed teeth for cracking beetles and moths, and often large ears for hearing faint echoes."},
         {"type": "text", "text": "A few eat larger animals. The greater bulldog bat of tropical America, *Noctilio leporinus*, hunts fish: it listens for the ripple where a fish's fin breaks the surface, then trails its long legs through the water and gaffs the fish with hooked claws. The fish-eating myotis, *Myotis vivesi*, lives on desert islands in the Gulf of California and flies out over the sea at night to snatch small fish and crustaceans from the waves. The fringe-lipped bat of Panama finds túngara frogs by listening to their mating calls, which Merlin Tuttle and Michael Ryan showed in 1981 by playing recorded calls from speakers that the bats flew down to.[^frogs] The spectral bat, with wings about a metre across, the largest bat in the Americas, eats birds, rodents and other bats."},
-        {"type": "interactive_diagram", "id": "groups", "caption": "Eight bats to sort by what they eat, from a description of the face, teeth or feet. The clue is a description, not a photograph.", "task": "Sort all eight", "goal": "sorted", "options": {
-          "ask": "What does it eat?",
-          "groups": [{"name": "Insects", "color": "moth"}, {"name": "Nectar or fruit", "color": "plant"}, {"name": "Blood", "color": "blood"}, {"name": "Fish or meat", "color": "water"}],
-          "items": [
-            {"name": "Little brown bat", "clue": "Small, with big ears and a plain snout; rows of tiny pointed teeth.", "group": "Insects", "why": "Sharp little teeth for cracking insects and big ears for faint echoes: the usual insect-eater's kit."},
-            {"name": "Lesser long-nosed bat", "clue": "A long, slender snout and a tongue that reaches far out, ending in a brush; small, weak teeth.", "group": "Nectar or fruit", "why": "A long snout and a brush-tipped tongue reach into deep flowers for nectar; it hardly needs teeth."},
-            {"name": "Common vampire bat", "clue": "Two razor-edged upper front teeth, very few cheek teeth, and small pits around the nose.", "group": "Blood", "why": "Blade-like incisors cut the skin, the heat-sensing pits find warm blood, and there is nothing to chew."},
-            {"name": "Greater bulldog bat", "clue": "Huge feet on long legs, each toe with a long, curved, hooked claw; drooping lips.", "group": "Fish or meat", "why": "Long legs and hooked claws gaff fish from the water's surface."},
-            {"name": "Jamaican fruit bat", "clue": "A short, broad face, a deep jaw, and wide flat-topped cheek teeth.", "group": "Nectar or fruit", "why": "Wide grinding teeth and strong jaws crush fruit pulp."},
-            {"name": "Hoary bat", "clue": "Narrow pointed wings for fast flight in the open, short rounded ears, many small sharp teeth.", "group": "Insects", "why": "A fast open-air hunter of moths, with an insect-eater's teeth."},
-            {"name": "Spectral bat", "clue": "Wings a metre across, a large nose leaf, and long strong canines and slicing cheek teeth.", "group": "Fish or meat", "why": "The biggest bat in the Americas, with a meat-eater's canines and slicing teeth, eats birds and rodents."},
-            {"name": "Egyptian fruit bat", "clue": "Large eyes, a face like a small dog's, no nose leaf, and broad grinding cheek teeth.", "group": "Nectar or fruit", "why": "Big eyes for finding its way by sight, and grinding teeth for figs and other fruit."}
-          ]
-        }}
+        {"type": "diagram", "id": "photo", "caption": "The foot of a greater bulldog bat, Noctilio leporinus: long toes with the hooked claws it trails through the water to gaff fish.", "options": {
+          "photo": "greater-bulldog-bat-fishing",
+          "aspect": 1.5
+        }},
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Eight bats to sort by what they eat, from a description of the face, teeth or feet. The clue is a description, not a photograph.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "What does it eat?",
+            "groups": [
+              {
+                "name": "Insects",
+                "color": "moth"
+              },
+              {
+                "name": "Nectar or fruit",
+                "color": "plant"
+              },
+              {
+                "name": "Blood",
+                "color": "blood"
+              },
+              {
+                "name": "Fish or meat",
+                "color": "water"
+              }
+            ],
+            "items": [
+              {
+                "name": "Little brown bat",
+                "clue": "Small, with big ears and a plain snout; rows of tiny pointed teeth.",
+                "group": "Insects",
+                "why": "Sharp little teeth for cracking insects and big ears for faint echoes: the usual insect-eater's kit."
+              },
+              {
+                "name": "Lesser long-nosed bat",
+                "clue": "A long, slender snout and a tongue that reaches far out, ending in a brush; small, weak teeth.",
+                "group": "Nectar or fruit",
+                "why": "A long snout and a brush-tipped tongue reach into deep flowers for nectar; it hardly needs teeth."
+              },
+              {
+                "name": "Common vampire bat",
+                "clue": "Two razor-edged upper front teeth, very few cheek teeth, and small pits around the nose.",
+                "group": "Blood",
+                "why": "Blade-like incisors cut the skin, the heat-sensing pits find warm blood, and there is nothing to chew."
+              },
+              {
+                "name": "Greater bulldog bat",
+                "clue": "Huge feet on long legs, each toe with a long, curved, hooked claw; drooping lips.",
+                "group": "Fish or meat",
+                "why": "Long legs and hooked claws gaff fish from the water's surface."
+              },
+              {
+                "name": "Jamaican fruit bat",
+                "clue": "A short, broad face, a deep jaw, and wide flat-topped cheek teeth.",
+                "group": "Nectar or fruit",
+                "why": "Wide grinding teeth and strong jaws crush fruit pulp."
+              },
+              {
+                "name": "Hoary bat",
+                "clue": "Narrow pointed wings for fast flight in the open, short rounded ears, many small sharp teeth.",
+                "group": "Insects",
+                "why": "A fast open-air hunter of moths, with an insect-eater's teeth."
+              },
+              {
+                "name": "Spectral bat",
+                "clue": "Wings a metre across, a large nose leaf, and long strong canines and slicing cheek teeth.",
+                "group": "Fish or meat",
+                "why": "The biggest bat in the Americas, with a meat-eater's canines and slicing teeth, eats birds and rodents."
+              },
+              {
+                "name": "Egyptian fruit bat",
+                "clue": "Large eyes, a face like a small dog's, no nose leaf, and broad grinding cheek teeth.",
+                "group": "Nectar or fruit",
+                "why": "Big eyes for finding its way by sight, and grinding teeth for figs and other fruit."
+              }
+            ]
+          }
+        }
       ]
     },
     {

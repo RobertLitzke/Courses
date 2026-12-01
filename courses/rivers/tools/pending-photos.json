@@ -1,21 +1,6 @@
 [
  {
   "lesson": "watershed",
-  "part": "A drop on the pass",
-  "after": "Drive east from Seattle on Interstate 90 and the road climbs for an hour beside ",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Snoqualmie Pass in winter, where Interstate 90 crosses the Cascade crest about 920 metres up.",
-   "options": {
-    "photo": "snoqualmie-pass",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:Snoqualmie Pass (a winter view of the pass and I-90 summit; CC BY/BY-SA or PD only)"
- },
- {
-  "lesson": "watershed",
   "part": "Powell's districts",
   "after": "His answer was to settle and govern the West by drainage basins, so that the peo",
   "block": {
@@ -73,21 +58,6 @@
    }
   },
   "search": "Wikimedia Commons or USGS: a Puget Sound coastal bluff showing seepage or a landslide scar (Discovery Park, Carkeek Park, Magnolia, Whidbey Island; USGS has Puget Sound landslide and Ledgewood 2013 photos, public domain). Must show the bluff face clearly."
- },
- {
-  "lesson": "waves",
-  "part": "The Clallam",
-  "after": "On 8 January 1904 the steamer *Clallam* left Seattle for Victoria. She was a woo",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The *Clallam*, a wooden passenger steamer built at Tacoma in 1903, in service before her loss in January 1904.",
-   "options": {
-    "photo": "clallam-steamer",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons: Category:Clallam (ship, 1903), photos of the steamer Clallam (public domain, pre-1929); also UW Digital Collections images mirrored on Commons. Allowed sources only; no NC/ND."
  },
  {
   "lesson": "olympia",
@@ -163,21 +133,6 @@
    }
   },
   "search": "Wikimedia Commons or Flickr CC BY/BY-SA: \"ORCA buoy Hood Canal\" (UW Applied Physics Laboratory / NANOOS); if none is freely licensed, drop this photo"
- },
- {
-  "lesson": "beach",
-  "part": "Sand from the cliffs",
-  "after": "Waves work at the foot of a bluff. At high tide in a storm they pluck sand and g",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A feeder bluff on Puget Sound: layers of glacial sand and gravel, with a slide at its foot spilling onto the beach.",
-   "options": {
-    "photo": "feeder-bluff",
-    "aspect": 1.5
-   }
-  },
-  "search": "USGS or Wikimedia Commons: Puget Sound coastal bluff landslide, e.g. the 2013 Ledgewood landslide on Whidbey Island (USGS, public domain), or Category:Discovery Park (Seattle) bluffs; CC BY/BY-SA/PD"
  },
  {
   "lesson": "beach",

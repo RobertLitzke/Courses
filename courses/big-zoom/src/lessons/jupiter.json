@@ -63,6 +63,15 @@
         {
           "type": "text",
           "text": "The moons are each about a thousandth as bright as Jupiter in total, but their light falls on a few pixels instead of thousands, so on those few pixels they are only about four to eight times dimmer than the disc, and need two or three stops more exposure: start near 1/30 s at ISO 400, or 1/15 s at ISO 800. The disc burns out to white at those settings. Keep the shutter faster than about 1/10 s, since at 2000 mm a point drifts two pixels in a tenth of a second (*Star trails*). The best picture is two frames, one for the disc and one for the moons, taken within a minute of each other so that nothing has moved, and laid over each other on the computer."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Jupiter overexposed so that its four large moons show, taken with a Nikon P900. From left to right the moons are Callisto, Ganymede, Io and Europa.",
+          "options": {
+            "photo": "jupiter-moons",
+            "aspect": 2
+          }
         }
       ]
     },

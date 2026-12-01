@@ -34,5 +34,29 @@
     "license": "PD",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:1919_eclipse_negative.jpg",
     "source": "Wikimedia Commons"
+  },
+  {
+    "id": "pluto-discovery",
+    "kind": "photo",
+    "about": "The plates of 23 and 29 January 1930 on which Pluto was found",
+    "file": "photos/pluto-discovery.webp",
+    "width": 1024,
+    "height": 634,
+    "author": "Clyde Tombaugh",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pluto_discovery_plates.png",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "bullet-cluster",
+    "kind": "photo",
+    "about": "The Bullet Cluster in visible light, X-rays and mapped mass",
+    "file": "photos/bullet-cluster.webp",
+    "width": 1024,
+    "height": 740,
+    "author": "NASA/CXC/M. Weiss",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1e0657_scale.jpg",
+    "source": "Wikimedia Commons"
   }
 ]

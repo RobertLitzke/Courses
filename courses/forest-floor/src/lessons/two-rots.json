@@ -49,6 +49,24 @@
           "text": "Most wood-rotting club fungi are white rot fungi. In 1980 Robert Gilbertson of the University of Arizona counted the wood-rotting species of North America and found that only about 6 per cent cause brown rot. Those few, though, are mainly found on conifers, and on conifers they do much of the rotting. A fallen Douglas-fir, a pile of pine offcuts or an old pine fence board usually ends as brown cubes; a fallen alder, oak or birch usually ends as pale, wet fibre.[^why]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "White rot in beech, seen close up: pale patches where the wood has been bleached, with the dark lines where fungi met.",
+          "options": {
+            "photo": "white-rot-wood",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Brown rot in an oak in the Białowieża forest, Poland: the wood has darkened and cracked into cubes.",
+          "options": {
+            "photo": "brown-cubical-rot",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Wood that is soaked all the time brought a third kind to light. In the early 1950s John Savory, at the Forest Products Research Laboratory at Princes Risborough in England, studied the wooden slats inside industrial water-cooling towers, which were soaked every hour of every day and had been treated against rot. The surface of the slats turned soft and grey, and came away when scraped, yet no club fungus was in them. Savory found sac fungi instead, relatives of the moulds, which bore chains of tiny, pointed cavities inside the cell walls. In 1954 he named the damage **soft rot**. Soft rot fungi grow in wood too wet, or too heavily treated with preservative, for the club fungi. They work slowly, from the surface inward, and they are often what softens the outer skin of a pressure-treated post or bed board below the ground, since many soft rot fungi tolerate the copper in the preservative."
         },

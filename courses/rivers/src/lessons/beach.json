@@ -48,6 +48,15 @@
           "text": "Waves work at the foot of a bluff. At high tide in a storm they pluck sand and gravel from its base, and the slope above is left steeper and steeper until, in a wet winter, a slab of it slides down onto the beach. Then the waves go to work on the pile. The beach sorts what they bring down: silt and clay stay in the water as a brown cloud and drift off to settle in deep water, as lesson 4's fine grains do, while sand and gravel stay on the beach. A bluff that supplies a beach this way is called a **feeder bluff**. Along much of the Sound's shore, feeder bluffs give the beaches more of their sand and gravel than rivers do.[^rivers]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "An eroding bluff at Double Bluff, Whidbey Island, with loose sediment spilling down towards the beach.",
+          "options": {
+            "photo": "feeder-bluff",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "key_ideas",
           "title": "An estimate",
           "points": [

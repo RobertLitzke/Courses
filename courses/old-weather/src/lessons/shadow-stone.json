@@ -13,6 +13,24 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Fossil fruits, seeds, nuts and wood from the Clarno Nut Beds, about 44 million years old.",
+          "options": {
+            "photo": "clarno-nuts",
+            "aspect": 1
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Painted Hills in the John Day Fossil Beds: bands of fossil soils formed on volcanic ash about 33 million years ago.",
+          "options": {
+            "photo": "painted-hills",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
           "id": "timeline",
           "caption": "The John Day rocks from oldest to youngest, and the plants and animals in them.",
           "options": {

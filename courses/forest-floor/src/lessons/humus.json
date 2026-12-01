@@ -46,6 +46,15 @@
         {
           "type": "text",
           "text": "Their estimate was that 50 to 70 per cent of the carbon stored in the forest floor came from roots and the fungi on them, not from the needles and leaves falling on top. Fungi's *Do trees share through fungi?* described the trade: a tree pays its root fungi in sugar. The fungi build that sugar into threads, and as the threads die their remains collect in the humus. Much of the forest floor is old fungus."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Ectomycorrhizal fungus, in white, spreading from the brown roots of a white spruce.",
+          "options": {
+            "photo": "ectomycorrhiza",
+            "aspect": 1.33
+          }
         }
       ]
     },
