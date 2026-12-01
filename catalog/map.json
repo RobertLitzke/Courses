@@ -48,7 +48,7 @@
       ]
     },
     {
-      "id": "rock-soil", "title": "From rock to soil", "between": ["geology", "soil"], "promise": "Weathering, wind-blown loess and the till the glaciers left.",
+      "id": "rock-soil", "title": "From rock to soil", "between": ["geology", "soil"], "folder": "rock-soil", "promise": "Weathering, wind-blown loess and the till the glaciers left.",
       "in": {"geology": {"after": "families", "needs": ["dunes", "families"]}, "soil": {"after": "made-of"}},
       "lessons": [
         {"id": "rot", "title": "How rock rots", "teaches": "Weathering by water, ice, roots and acid, and why granite crumbles to sand"},
@@ -58,13 +58,13 @@
       ]
     },
     {
-      "id": "plants-cloth", "title": "Plants into cloth", "between": ["botany", "textiles"], "promise": "Flax, cotton and the dye plants: what in a plant becomes a thread or a colour.",
+      "id": "plants-cloth", "title": "Plants into cloth", "between": ["botany", "textiles"], "promise": "Flax, cotton and the dye plants: what in a plant becomes a thread or a colour.", "folder": "plants-cloth",
       "in": {"botany": {"after": "phloem", "needs": ["cells", "phloem"]}, "textiles": {"after": "fibres", "needs": ["string", "fibres"]}},
       "lessons": [
-        {"id": "flax", "title": "Fibres from a stem", "teaches": "The long fibre cells in a flax stem, retting and scutching, and why linen is strong"},
-        {"id": "cotton", "title": "A seed's hairs", "teaches": "How a cotton fibre grows as one cell from the seed coat, and what sets its length and twist"},
-        {"id": "cellulose", "title": "One molecule, from linen to rayon", "teaches": "Cellulose chains in plant cell walls, and how rayon remakes them from wood"},
-        {"id": "dye-plants", "title": "Colours a plant makes", "teaches": "Madder roots and indigo leaves: why a plant makes these molecules, and how dyers get them out"}
+        {"id": "flax", "title": "Fibres from a stem", "teaches": "The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches"},
+        {"id": "cotton", "title": "A seed's hairs", "teaches": "How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist"},
+        {"id": "cellulose", "title": "One molecule, from linen to rayon", "teaches": "How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet"},
+        {"id": "dye-plants", "title": "Colours a plant makes", "teaches": "Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free"}
       ]
     },
     {
@@ -98,21 +98,21 @@
       ]
     },
     {
-      "id": "clocks", "title": "Clocks in living things", "between": ["botany", "geology"], "promise": "Tree rings, lichens and buried trees that date earthquakes and glaciers to the year.", "at": 0.42,
+      "id": "clocks", "title": "Clocks in living things", "folder": "clocks", "between": ["botany", "geology"], "promise": "Tree rings, buried trees and lichens that date earthquakes and glaciers, the best of them to the year.", "at": 0.42,
       "in": {"botany": {"after": "rings", "needs": ["rings"]}, "geology": {"after": "faults", "needs": ["erratics", "faults"]}},
       "lessons": [
-        {"id": "ring-match", "title": "Matching rings across a forest", "teaches": "How a master ring chronology is built, and how one dead tree is dated to the year it died"},
-        {"id": "ghost-cedars", "title": "The cedars that died in one winter", "teaches": "Dating the 1700 Cascadia earthquake from the outer rings of drowned red cedars"},
-        {"id": "lichen-clock", "title": "A lichen as a stopwatch", "teaches": "Measuring the largest lichens on a moraine to date when the ice left it, and how the growth curve is set"},
-        {"id": "wrong-clock", "title": "When a living clock is wrong", "teaches": "Missing and false rings, lichens that die back, and how a date is checked against other clocks"}
+        {"id": "fault-trees", "title": "The trees on the San Andreas", "teaches": "How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812"},
+        {"id": "ghost-cedars", "title": "The cedars that died in one winter", "teaches": "Reading the year and season of a tree's death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake"},
+        {"id": "overridden", "title": "Trees the ice ran over", "teaches": "Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left"},
+        {"id": "wrong-clock", "title": "When a living clock is wrong", "teaches": "Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks"}
       ]
     },
     {
-      "id": "shores", "title": "Shores that move", "between": ["geology", "ecology"], "promise": "Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops.", "at": 0.85,
+      "id": "shores", "title": "Shores that move", "between": ["geology", "ecology"], "promise": "Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops.", "at": 0.85, "folder": "shores",
       "in": {"geology": {"after": "barnacles", "needs": ["barnacles"]}, "ecology": {"after": "seastar", "needs": ["seastar", "stripes"]}},
       "lessons": [
         {"id": "bands", "title": "Why the bands sit where they do", "teaches": "The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level"},
-        {"id": "lifted", "title": "A shore lifted overnight", "teaches": "What happened to the life of the Alaska coast raised by the 1964 earthquake, and how long it took to come back"},
+        {"id": "lifted", "title": "A shore lifted overnight", "teaches": "What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not"},
         {"id": "sunk", "title": "A marsh that sank", "teaches": "Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up"},
         {"id": "next", "title": "A shore that will move again", "teaches": "What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one"}
       ]

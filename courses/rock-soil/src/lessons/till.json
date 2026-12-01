@@ -1,0 +1,215 @@
+{
+  "id": "till",
+  "n": 4,
+  "title": "What the glaciers left",
+  "teaches": "Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast",
+  "parts": [
+    {
+      "title": "The spade that stops",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the 1910s the Puget Mill Company, which had logged off the forest north of Seattle, laid out a settlement of small chicken farms on the cutover land and called it Alderwood Manor. The settlers who bought its small plots found a familiar problem in the Puget Lowland. A spade goes down through 50 to 100 centimetres of brown, gravelly loam and then stops, jarring the hands, on grey, stony ground that it can barely chip. In winter, water stands on top of that grey layer for weeks, and the roots of anything planted too deep rot. The soil scientists who later mapped the area named that soil after the settlement, now part of Lynnwood: **Alderwood**."
+        },
+        {
+          "type": "text",
+          "text": "A few kilometres away, a garden on what looks like the same flat ground can have the opposite trouble. The spade goes down easily through loose, rounded gravel, the winter rain disappears as fast as it falls, and by August the lawn is brown and the vegetables wilt a day after watering."
+        },
+        {
+          "type": "text",
+          "text": "Both gardens sit on material left by the same ice sheet a little over 16,000 years ago. In this lesson we look at the two main deposits that ice sheet left, how they became the commonest garden soils around Puget Sound, and what a gardener can do on each."
+        }
+      ]
+    },
+    {
+      "title": "Two deposits from one ice sheet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Geology's *Why Seattle's hills run north–south* follows the **Puget lobe** of the Cordilleran ice sheet as it flowed south from British Columbia, reached Seattle about 17,400 years ago, stood about a kilometre thick over the city, and stopped just south of Olympia. An ice sheet that size leaves two very different kinds of deposit, depending on whether the material was dropped by the ice or carried by its meltwater."
+        },
+        {
+          "type": "text",
+          "text": "Material dropped by the ice is **till**. Rock torn up and ground along the glacier's bed is carried in the base of the ice and smeared onto the ground beneath it, with no sorting at all: clay, silt, sand, pebbles and boulders all mixed together, as in Geology's *Boulders where they don't belong*. Material carried by meltwater is **outwash**. Rivers pouring from the ice sort their load as any river does, in the way Geology's *A desert turned to stone* described, so outwash comes in beds of sand and beds of gravel, each fairly uniform in size, with the silt and clay carried away downstream."
+        },
+        {
+          "type": "text",
+          "text": "Around Puget Sound the three deposits lie in a regular order. As the ice advanced, its meltwater spread sand ahead of it, the **advance outwash**, which around Seattle is called the Esperance Sand. The ice then overrode that sand and plastered till on top of it. As the ice melted back about 16,000 years ago, meltwater spread **recessional outwash** across the lowlands and down the valleys, on top of the till."
+        },
+        {
+          "type": "diagram",
+          "id": "section",
+          "caption": "The order of glacial deposits in the Puget Lowland, simplified, with the two commonest soils formed in them. Thicknesses vary from place to place.",
+          "aspect_ratio": 1.8
+        },
+        {
+          "type": "text",
+          "text": "The ice was retreating so recently that there has been little time for weathering. In lesson 2 we saw that clay minerals form slowly as feldspar weathers; in 16,000 years little new clay has formed, so a Puget Sound soil has largely the texture of the deposit it formed in. Over till that means a gravelly, sandy loam. Over outwash it means gravel and sand."
+        }
+      ]
+    },
+    {
+      "title": "Hardpan is not clay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gardeners call the grey layer under an Alderwood soil **hardpan** and often assume it is clay. It is mostly sand and silt, with some gravel and a few percent of clay, the same unsorted mixture as any till. What makes it hard is the weight of the ice that stood on it. A kilometre of ice presses on the ground beneath it with a force of about 9 megapascals, around 90 times the pressure of the atmosphere, and the till under the Puget lobe was squeezed until its grains packed tightly together, leaving very little pore space. When the ice melted, the till stayed packed. Engineers call it **overconsolidated**: it is denser than any later load on it could have made it, and to a spade it is about as hard as concrete.[^hardpan]"
+        },
+        {
+          "type": "text",
+          "text": "With its pores squeezed so small, the till passes water extremely slowly. Water seeps through a typical garden topsoil at several centimetres an hour; through the dense till under an Alderwood soil it moves at a millimetre or two an hour or less. In winter, when it rains more in a week than the till can pass, the water collects in the loose soil above it, held up as a **perched water table** sitting on top of the till while the ground below it stays unsaturated. Dirt's *Water and air in the pores* showed what that means for roots: pores full of water hold no air, and roots without air die."
+        },
+        {
+          "type": "text",
+          "text": "Two common remedies make this worse. Breaking up the till under one planting hole makes a sump that fills with water from the soil around it. And mixing sand into till or clay does not loosen it: the sand grains sit in a matrix of finer material and the mixture packs like mortar, as Dirt's first lesson warned for clay."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "perched",
+          "caption": "A garden bed through a year near Seattle, over till near the surface, deeper till, or outwash gravel. Blue is water held up in the soil; the root zone is the top of the soil a vegetable's roots use. A model, with Seattle's average monthly rain.",
+          "task": "Find the bed that drowns in winter, then raise it",
+          "goal": "remedy",
+          "aspect_ratio": 1.5
+        }
+      ]
+    },
+    {
+      "title": "Alderwood, Everett and their neighbours",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Soil scientists group soils that formed the same way in the same material into a **soil series** and name each after a place where it was first described. **Alderwood** is among the most widespread series in the Puget Lowland: a gravelly sandy loam, 50 to 100 centimetres deep, over dense glacial deposits, usually till and in places stony clays laid down where the ice met the sea. It is described as moderately well drained, with a perched water table in its lower part in the wettest months. Many soils in the region, especially in the Cascade foothills, also have volcanic ash mixed into their upper layers, from the eruption of Mount Mazama, which made Crater Lake about 7,700 years ago, and from Mount St Helens. Where enough of the glass survives, it weathers to **allophane**, a poorly ordered mineral that holds water well and binds phosphorus tightly.[^allophane]"
+        },
+        {
+          "type": "text",
+          "text": "**Everett** is one of the commonest series on recessional outwash: a very gravelly sandy loam over beds of gravel and sand, classed as somewhat excessively drained. It holds little water within reach of roots, dries out quickly in summer, and loses nutrients and fertiliser to the winter rain, because the sand and gravel have little surface to hold them, as Dirt's first lesson explained. Geology's *Holes in the prairie* follows the open prairies of central Whidbey Island, which grew on outwash gravel of the same kind."
+        },
+        {
+          "type": "text",
+          "text": "Not every garden in the lowland sits on till or outwash. River valleys such as the Puyallup, Snohomish and Skagit are floored with **alluvium**, silt and sand laid down by floods since the ice left, which makes deep, fertile soils such as the Puyallup series, the reason those valleys became farmland. Around Enumclaw and Buckley the ground is the Osceola Mudflow from Mount Rainier, about 5,600 years old, as in Geology's *Mud under Auburn*, which weathers to sticky, poorly drained soils. Under parts of Seattle lie clays and silts laid down in lakes dammed by the advancing ice, and in the north Sound there are stony clays dropped from floating ice into the sea. In parts of Seattle the ground is fill brought in by people, as Geology's *The ground people built* describes."
+        }
+      ]
+    },
+    {
+      "title": "What a gardener can do",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The first step is to find out which deposit lies under the garden. The US Department of Agriculture's Web Soil Survey maps the soil series of almost every address in the country and describes each one's layers, drainage and depth to the dense layer. The map is drawn at a scale of acres, though, and a single yard can differ from it, especially where houses were built on graded or filled ground."
+        },
+        {
+          "type": "text",
+          "text": "A test hole settles the question. Dig a hole about 30 centimetres across and 60 centimetres deep, note what the spade meets and at what depth, and look at the sides: brown loam over grey, dense, stony till; loose rounded gravel all the way down; or fine, even silt and sand. Then fill the hole with water, let it drain overnight to wet the soil around it, fill it again and measure how far the level falls in an hour. If it falls less than about 1 centimetre an hour, water will stand in that bed in winter. A few centimetres an hour is good drainage. If it falls more than about 10 centimetres an hour, as it often does on outwash, the bed will dry out fast and lose nutrients."
+        },
+        {
+          "type": "text",
+          "text": "Over shallow till, the fix is to put the roots above the perched water rather than to dig the till out: raised beds 30 to 45 centimetres high, as in Dirt's *Raised beds*, or wide mounds of good soil, and trees planted high on the ground rather than in a deep hole. On a slope, water perched on till also runs sideways along the top of it, which is why houses on till slopes get wet basements and why Seattle's bluffs slide after wet winters, as Geology's *Why the hills slide* describes. Over outwash, the fix is organic matter: compost worked into the top and kept under mulch to hold water and nutrients, with watering by drip or soaker hose and smaller, more frequent feeding."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Seven questions on glacial soils, and on naming what a soil grew from",
+          "task": "Test your understanding",
+          "options": {
+            "items": [
+              {
+                "ask": "What is the grey hardpan under many Puget Sound gardens mostly made of?",
+                "choices": [
+                  "Sand and silt with some gravel, packed dense by the weight of the ice",
+                  "Pure clay that settled in a glacial lake",
+                  "Weathered granite that has rotted in place"
+                ],
+                "answer": 0,
+                "why": "Hardpan is lodgement till, an unsorted mixture with only a few percent of clay. About a kilometre of ice pressed it until its grains packed together, which is why it is hard and passes water so slowly."
+              },
+              {
+                "ask": "Why does glacial outwash drain so much faster than till from the same ice sheet?",
+                "choices": [
+                  "Meltwater sorted it into beds of sand and gravel and carried the fine grains away",
+                  "Outwash is younger, so it has not yet been compacted by later ice",
+                  "Outwash lies on slopes, so the water runs off it sideways"
+                ],
+                "answer": 0,
+                "why": "Running water sorts sediment by size, so outwash is made of sand and gravel with large pores between them. Till was dropped unsorted and pressed dense by the ice."
+              },
+              {
+                "ask": "In a bed over shallow till near Seattle, water stands at about 30 cm below the surface all winter, while the till itself stays unsaturated. What is this called?",
+                "choices": [
+                  "A perched water table",
+                  "The regional water table",
+                  "A spring line"
+                ],
+                "answer": 0,
+                "why": "Rain arrives faster than the dense till can pass it, so water collects in the loose soil on top of the till, held up above drier ground below."
+              },
+              {
+                "ask": "A gardener on shallow till wants a vegetable bed that does not drown in winter. Which plan works best?",
+                "choices": [
+                  "Build a raised bed 30 to 45 cm high above the till",
+                  "Dig through the hardpan under each plant and fill the hole with compost",
+                  "Mix several bags of builder's sand into the soil above the till"
+                ],
+                "answer": 0,
+                "why": "Raising the bed puts the roots above the perched water. A hole through the till fills with water from the soil around it, and sand mixed into a fine soil packs like mortar."
+              },
+              {
+                "ask": "A soil is a coarse, gritty sand of quartz and half-rotted feldspar, resting on rotten rock with its crystals still in place. Which parent material is it most likely?",
+                "choices": [
+                  "Weathered granite (grus)",
+                  "Wind-blown loess",
+                  "Glacial outwash"
+                ],
+                "answer": 0,
+                "why": "Grus forms in place as granite's biotite and feldspar weather, and the rotten rock below, saprolite, keeps the granite's structure. Loess is silt, and outwash is rounded sand and gravel in beds."
+              },
+              {
+                "ask": "A soil is a deep, stone-free silt loam several metres thick, draped over hills and valleys alike, with a buried dark band partway down. Which parent material is it most likely?",
+                "choices": [
+                  "Wind-blown loess",
+                  "Glacial till",
+                  "River alluvium"
+                ],
+                "answer": 0,
+                "why": "Only wind spreads silt evenly over hills and valleys. The dark band is a buried soil from a pause in the dust. Till is stony, and alluvium lies only on valley floors."
+              },
+              {
+                "ask": "A soil is loose and very gravelly, with rounded stones in beds of sand, and water poured into a test hole vanishes within minutes. Which parent material is it most likely?",
+                "choices": [
+                  "Glacial outwash",
+                  "Glacial till",
+                  "Weathered basalt"
+                ],
+                "answer": 0,
+                "why": "Rounded stones sorted into beds point to running water, here the meltwater of the ice sheet. Till is unsorted and dense, and weathered basalt gives clay."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Ice drops till; meltwater sorts outwash.** Till is an unsorted mix packed dense under the ice, while outwash is clean sand and gravel in beds.",
+    "**Hardpan is packed till, not clay.** A kilometre of ice squeezed its sand and silt so tight that water passes through only a millimetre or two an hour.",
+    "**Rain perches above shallow till in winter.** Water collects in the soil on top of the dense layer and drowns roots, so beds are raised above it.",
+    "**Outwash soils drain and dry too fast.** Gravel and sand hold little water or fertiliser, so they need compost, mulch and frequent, small waterings."
+  ],
+  "journal": [],
+  "footnotes": {
+    "hardpan": {
+      "kind": "technical",
+      "title": "What soil scientists call it",
+      "text": "To a soil scientist a hardpan is a layer cemented by a mineral such as silica, iron or lime. Vashon till is only weakly cemented in places; mostly it is just very dense, so soil surveys call it dense glacial till and label the layer Cd, a dense, root-restricting layer that is not cemented."
+    },
+    "allophane": {
+      "kind": "technical",
+      "title": "Allophane and phosphorus",
+      "text": "Allophane forms as volcanic glass weathers in a wet climate. Its particles are hollow spheres a few nanometres across with huge surface areas and many aluminium sites on them, which bind phosphate. Soils rich in it hold a lot of water and feel light and fluffy, and they often need more phosphorus fertiliser than their total phosphorus would suggest."
+    }
+  }
+}

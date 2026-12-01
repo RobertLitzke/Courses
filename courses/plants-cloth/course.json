@@ -1,0 +1,26 @@
+{
+  "title": "Plants into cloth",
+  "subtitle": "What in a plant becomes a thread or a colour",
+  "department": "Life Sciences",
+  "order": 17,
+  "summary": "A linen thread is a bundle of dead cells from the bark of a flax stem, glued together until a pond full of bacteria rots the glue. A cotton fibre is one cell that grew from a seed for three weeks, pumped up by its own water pressure. Madder makes its red, and indigo plants the raw material for their blue, as defences, kept harmless with a sugar attached until a cell is broken. This short bridge between Botany and Fabric & Form takes four textile questions and answers each from inside the plant: where the fibre is and why retting frees it, what sets the length of a cotton fibre, why cellulose from a cotton boll makes stronger thread than the same molecule remade from wood, and what a dyer's steeping vat does to a leaf.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "plants-cloth.save",
+  "theme": {
+    "bg": "#203848",
+    "panel": "#34495a",
+    "text": "#f1ebdc",
+    "accent": "#e07a5f",
+    "spine": "#8fb3e0",
+    "good": "#3f8f5a",
+    "bad": "#b4372f",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First draft of the bridge between Botany and Fabric & Form: four lessons on flax, cotton, cellulose and the dye plants."
+  }
+}
