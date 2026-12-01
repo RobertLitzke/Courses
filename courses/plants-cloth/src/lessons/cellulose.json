@@ -1,0 +1,216 @@
+{
+  "id": "cellulose",
+  "n": 3,
+  "title": "One molecule, from linen to rayon",
+  "teaches": "How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet",
+  "parts": [
+    {
+      "title": "Payen's residue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1838 the French chemist Anselme Payen, who ran a chemical works near Paris and taught industrial chemistry, set out to find what plants are built of. He took cotton, wood, the pith of stems, the young tips of roots and the coats of seeds, and treated each with acids, alkalis, alcohol and ether in turn, dissolving away everything he could. From every one of them the same white, fibrous substance was left behind. It had the same composition of carbon, hydrogen and oxygen whichever plant it came from, and that composition was the same as that of starch. In 1839 a committee of the Académie des Sciences, reporting on his work, gave it a name: **cellulose**.[^payen]"
+        },
+        {
+          "type": "text",
+          "text": "Payen's result raises two questions this lesson answers. A cotton fibre is more than 90 percent cellulose and wood only about 45 percent, yet the same molecule is in both: why does one give a soft, strong thread and the other a stiff plank? And Fabric & Form's lesson on stockings describes rayon, cellulose dissolved out of wood pulp and pushed through fine holes to make a new fibre. It is the same molecule again, so why is a viscose blouse so much weaker than a cotton shirt, and why does it lose about half its strength when wet? The answers are different. For wood, it is what else is in the wall, and how short its cells are. For rayon, it is how the chains are arranged."
+        }
+      ]
+    },
+    {
+      "title": "Glucose turned over",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cellulose is a chain of **glucose**, the sugar that photosynthesis makes, joined end to end, thousands of units long. Starch is a chain of glucose too, which is why Payen found the same composition. The difference is in the joint. In starch every glucose unit is joined to the next the same way up, and the chain curls into a loose spiral. In cellulose each unit is joined to the next turned over, upside down relative to its neighbours, and the chain comes out straight and flat, like a ribbon."
+        },
+        {
+          "type": "diagram",
+          "id": "scales",
+          "caption": "From a glucose unit to a cotton fibre, each step about ten to a thousand times larger than the last. Not to scale."
+        },
+        {
+          "type": "text",
+          "text": "Straight, flat chains can lie side by side, close together. Each glucose unit carries hydroxyl groups, an oxygen with a hydrogen attached, and these form **hydrogen bonds** with the next chain: a weak attraction between the slightly positive hydrogen of one chain and a slightly negative oxygen of its neighbour. Fabric & Form's lesson on wrinkles uses the same bonds to explain why linen creases. Packed tightly in a regular pattern, the chains form a crystal: a **microfibril**, about 3 millionths of a millimetre wide and as long as the chains run. A microfibril is stronger along its length, weight for weight, than steel. Water and most enzymes cannot get between its chains, which is why cellulose does not dissolve in water and why animals cannot digest it without the help of microbes, while starch, with its looser spiral, dissolves in hot water and is food.[^digest]"
+        },
+        {
+          "type": "text",
+          "text": "Not all of a fibre is crystal. Along each microfibril, and between neighbouring ones, are stretches where the chains are tangled and loosely packed, the **disordered** regions. In cotton about two thirds of the cellulose is crystalline. Water, dyes and chemicals get into a fibre through the disordered regions, and that is where it gives when pulled."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "Cellulose is glucose joined with every unit turned over, so the chain is straight; starch is the same glucose joined the same way up, so it coils.",
+            "Straight chains pack into crystalline strands, microfibrils, with looser disordered stretches where water, dye and chemicals get in."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The plant as a spinner",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A plant makes cellulose at the surface of the cell, not inside it. Embedded in the cell membrane are rings of enzymes, each about 25 millionths of a millimetre across, that electron microscopes first showed in the late 1970s and 1980s as tiny six-petalled rosettes. Each **cellulose synthase complex** (a synthase is an enzyme that builds something) takes sugar from inside the cell, adds glucose after glucose to about 18 chains at once, and pushes the growing chains out through the membrane into the wall, where they crystallise together into a microfibril as they emerge. The chains are made already lined up, which is why a plant's microfibrils are so well ordered."
+        },
+        {
+          "type": "text",
+          "text": "Because the complex is fixed to the chains it is making, which are fixed into the wall, the act of adding glucose pushes the complex itself forward through the membrane, like a spider walking backwards as it lays its thread. In 2006 Alexander Paredez, David Ehrhardt and Chris Somerville at the Carnegie Institution in California tagged the complexes with a glowing protein and filmed them in living cells. They moved through the membrane at a few hundred nanometres a minute, along straight tracks that matched the protein fibres, the microtubules, lying just under the membrane. The cell lays down those tracks, so it sets the direction of its strands: nearly along the cell in a flax fibre, at a steeper angle in cotton, and in a spiral that changes hand at cotton's reversals."
+        }
+      ]
+    },
+    {
+      "title": "Why wood is not cotton",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Wood is made of cells with cellulose walls too, but two things make it useless for spinning. Its cellulose is only about 40 to 50 percent of the wall. The rest is **hemicellulose**, shorter branched sugar chains that coat the microfibrils, and about a quarter [[lignin|wood]], the hard glue of Botany's woody stems, which fills the spaces between them and sets the wall rigid. And its cells are short: the fibres of a spruce are 3 or 4 mm long, those of a birch about 1 mm, against a cotton fibre's 30 mm. Short, stiff cells glued in lignin make a strong beam and a poor thread."
+        },
+        {
+          "type": "text",
+          "text": "Papermaking already knew how to separate them. Wood chips cooked in hot chemicals lose most of their lignin and hemicellulose and fall apart into a pulp of single fibres. For paper the fibres stay as they are. For rayon the pulp is purified further, to more than 90 percent cellulose, as **dissolving pulp**, so it can be dissolved and spun again as long filaments."
+        }
+      ]
+    },
+    {
+      "title": "Remade, and weaker",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fabric & Form's lesson on stockings gives the viscose process: dissolving pulp soaked in caustic soda, turned into a thick, honey-coloured liquid with carbon disulphide, pumped through a spinneret into acid, where the cellulose sets again as filaments. Chemically the filaments are pure cellulose. But three things about them differ from the cellulose the plant made."
+        },
+        {
+          "type": "text",
+          "text": "The chains are shorter. The cooking, bleaching and dissolving break them, so that a cotton chain of about 10,000 glucose units becomes a viscose chain of a few hundred.[^dp] Shorter chains have fewer neighbours to hold on to, so they can slip past each other more easily. They are less ordered: the chains set from solution in seconds, not one complex at a time, and only about a third of viscose is crystalline. And the crystals they do form are a different arrangement, called **cellulose II**, in which neighbouring chains point in opposite directions, instead of all pointing the same way as in the **cellulose I** that plants make. Once cellulose has been dissolved, or swollen far enough, it sets as cellulose II and never goes back. Lyocell and mercerised cotton, below, are cellulose II as well."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "chains",
+          "caption": "A strand of cellulose chains, pulled until it fails, dry or wet. A sketch of the mechanism; the breaking strengths are typical measured values for each fibre.",
+          "goal": "wet",
+          "task": "Break viscose dry and wet, and cotton wet."
+        },
+        {
+          "type": "text",
+          "text": "Water is what shows the difference most. It gets into the disordered regions of any cellulose fibre, pushing chains apart and breaking the hydrogen bonds between them there. In cotton those regions are only about a third of the fibre, and the long, well-ordered crystals carry the load, so a wet cotton fibre is about as strong as a dry one, often a little stronger. In viscose most of the fibre is disordered, so it swells and loses about half its strength. That is why care labels say to wash rayon gently and not to wring it."
+        },
+        {
+          "type": "text",
+          "text": "**Lyocell**, sold as Tencel, is a later rayon made by dissolving pulp directly in an organic solvent and spinning it into water, with no chemical change on the way.[^lyocell] Its chains are a little longer and much more of the fibre is crystalline, and wet it keeps about four fifths of its strength."
+        }
+      ]
+    },
+    {
+      "title": "Mercer's caustic soda",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1844 John Mercer, a calico printer from near Blackburn in Lancashire, filtered some caustic soda through a cotton cloth and noticed that the cloth had shrunk, thickened and become stronger, and took up dye much more deeply. He patented treating cotton this way in 1850, but it shrank cloth too much to be worth much. In 1889 and 1890 Horace Lowe found that if the cotton is held stretched while it is soaked, it does not shrink and it comes out with a silky shine. That is **mercerised cotton**, still used for sewing thread and shiny knitwear."
+        },
+        {
+          "type": "text",
+          "text": "Strong alkali gets in between the chains and swells the fibre. The flattened, twisted ribbon of lesson 2 swells back to a nearly round tube, its convolutions untwist, and its smooth round surface reflects light evenly instead of scattering it. When the alkali is washed out, the chains settle back into the cellulose II arrangement, the same as in viscose, with more space between them for dye to get in. The fibre stays cotton, with long chains and most of its crystals intact, so it keeps its strength."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on cellulose and rayon.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Starch and cellulose are both chains of glucose. Why does cellulose make strong fibres while starch does not?",
+                "choices": [
+                  "Its units are joined turned over, so its chains are straight and pack into crystals",
+                  "Its glucose units are bigger, so each chain is thicker and stiffer",
+                  "It is joined by lignin, which starch does not contain",
+                  "Its chains are kept dry inside the cell, so they never swell"
+                ],
+                "answer": 0,
+                "why": "Each glucose in cellulose is turned over relative to the next, so the chain comes out straight and flat and lines up with its neighbours into crystalline microfibrils."
+              },
+              {
+                "ask": "How does a plant cell set the direction of the cellulose strands in its wall?",
+                "choices": [
+                  "Its synthase complexes move along tracks of microtubules under the membrane",
+                  "The strands grow in whatever direction the cell is being stretched",
+                  "Water flowing into the vacuole lines the strands up as it enters",
+                  "The strands are made inside the cell and placed in the wall by hand"
+                ],
+                "answer": 0,
+                "why": "Each complex is pushed through the membrane by the chains it makes, and it follows straight tracks of microtubules that the cell lays down, so the cell steers its strands."
+              },
+              {
+                "ask": "Why is wood not spun into thread directly, when nearly half of it is cellulose?",
+                "choices": [
+                  "Its cells are short, and set rigid in lignin and hemicellulose",
+                  "Its cellulose is a different molecule from cotton's cellulose",
+                  "Its cells are alive and would rot in a yarn",
+                  "Its cellulose dissolves in water, unlike cotton's"
+                ],
+                "answer": 0,
+                "why": "Wood fibres are 1 to 4 mm long and glued in lignin. Pulping removes the lignin; dissolving the cellulose and remaking it as rayon gets round the short cells."
+              },
+              {
+                "ask": "A viscose blouse loses about half its strength when wet; a cotton shirt does not. Which explanation is best?",
+                "choices": [
+                  "Viscose is mostly disordered cellulose, which water swells and loosens",
+                  "Viscose is a protein, which water softens, and cotton is not",
+                  "Viscose contains leftover carbon disulphide, which dissolves in water",
+                  "Viscose chains are longer and tangle more when wet"
+                ],
+                "answer": 0,
+                "why": "Water gets into the disordered regions between crystals. Only about a third of viscose is crystalline, against about two thirds of cotton, and its chains are shorter, so wet viscose gives way."
+              },
+              {
+                "ask": "What does mercerising do to a cotton fibre?",
+                "choices": [
+                  "Alkali swells it round, untwists it, and leaves its chains as cellulose II",
+                  "Acid dissolves its outer wall to expose a shiny core",
+                  "Heat melts its surface into a smooth glaze",
+                  "A resin coats it and cross-links its chains"
+                ],
+                "answer": 0,
+                "why": "Strong caustic soda swells the flattened, twisted fibre back to a round tube. Held stretched, it dries smooth and shiny, with its chains rearranged into cellulose II, which takes dye better."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Cellulose is glucose joined turned over.** The flipped joint makes a straight chain that packs with its neighbours into crystalline microfibrils, while starch's same glucose coils and dissolves.",
+    "**Plant cells spin cellulose at their surface.** Enzyme complexes in the membrane make about 18 chains at once and travel along microtubule tracks, so the cell sets its strands' direction.",
+    "**Wood is cellulose in lignin, in short cells.** Pulping frees the cellulose, but its cells are a few millimetres long, so wood becomes cloth only by being dissolved and remade.",
+    "**Remade cellulose is shorter and less ordered.** Viscose rayon's chains are a few hundred units long and mostly disordered, so water swells it and halves its strength."
+  ],
+  "footnotes": {
+    "payen": {
+      "kind": "digression",
+      "title": "Payen's other discovery",
+      "text": "Five years earlier, in 1833, Payen and Jean-François Persoz had extracted from malted barley a substance that turned starch into sugar, which they called diastase. It was the first enzyme to be isolated, and the ending -ase is still used for enzymes, as in the cellulose synthase of this lesson."
+    },
+    "digest": {
+      "kind": "digression",
+      "title": "Who can digest cellulose",
+      "text": "Cows, sheep, termites and many other plant eaters digest cellulose only with the help of bacteria, fungi or other microbes living in their guts, which make the enzymes, cellulases, that cut the chains. The same enzymes, made by fungi and bacteria in soil and water, are what eventually rot cotton and linen, and what an over-long retting turns on the fibre."
+    },
+    "dp": {
+      "kind": "technical",
+      "title": "Chain lengths",
+      "text": "Chain length is counted as the number of glucose units, the degree of polymerisation. Cotton as the plant makes it is around 10,000 units; after scouring, bleaching and wear, the chains in an old cotton shirt are a few thousand. Viscose is about 250 to 450, lyocell about 500 to 600. Paper made from rags lasted for centuries partly because its chains were long."
+    },
+    "lyocell": {
+      "kind": "digression",
+      "title": "Lyocell",
+      "text": "Courtaulds developed lyocell in Britain in the 1980s and began selling it as Tencel in the early 1990s. The solvent, N-methylmorpholine N-oxide, is recovered and reused, more than 99 percent of it in modern plants, which avoids the carbon disulphide that poisoned viscose workers."
+    }
+  }
+}

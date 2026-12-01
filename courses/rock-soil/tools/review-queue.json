@@ -1,0 +1,43 @@
+[
+  {
+    "lesson": "rot",
+    "added": "2026-12-01",
+    "what": "new lesson, first draft (student read-through and fact check done)",
+    "notes": [
+      "Keep Geikie's findings as written: marble destroyed in under a century, polished granite unchanged after 15 to 20 years; he did not compare granite headstones of the same age.",
+      "Keep 'commonly 10 to 100 times' for soil carbon dioxide; it matches the footnote."
+    ]
+  },
+  {
+    "lesson": "clay",
+    "added": "2026-12-01",
+    "what": "new lesson, first draft (student read-through and fact check done)",
+    "notes": [
+      "The origin of the Cornish kaolin is presented as debated on purpose; keep both views.",
+      "Keep the CEC ranges and units exactly."
+    ]
+  },
+  {
+    "lesson": "loess",
+    "added": "2026-12-01",
+    "what": "new lesson, first draft (student read-through and fact check done)",
+    "notes": [
+      "Basalt does contain feldspar; the text says only that it has no quartz or mica. Keep it so.",
+      "Palouse erosion is mostly by water, not wind; keep that."
+    ]
+  },
+  {
+    "lesson": "till",
+    "added": "2026-12-01",
+    "what": "new lesson, first draft (student read-through and fact check done)",
+    "notes": [
+      "Hardpan here is dense till, not clay and mostly not cemented; keep the footnote's distinction.",
+      "Do not attach volcanic ash to the Alderwood series; the 2018 series description dropped it."
+    ]
+  },
+  {
+    "description": true,
+    "added": "2026-12-01",
+    "what": "the new bridge's catalog description (summary and subtitle in course.json), written against its four lessons"
+  }
+]
