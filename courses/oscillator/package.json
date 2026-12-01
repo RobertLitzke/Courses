@@ -1,0 +1,24 @@
+{
+  "name": "oscillator",
+  "version": "0.1.0",
+  "description": "Building an oscillator: a bridge between Circuitry and Synthesizers. A 555 timer, a capacitor and a speaker make a synth's oscillator and filter, simulated and played in the page.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@types/node": "^20.19.43",
+    "happy-dom": "^20.14.6",
+    "sharp": "^0.34.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^3.0.0"
+  }
+}

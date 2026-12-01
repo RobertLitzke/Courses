@@ -1,0 +1,40 @@
+/* Design tokens: a breadboard at night. The page is the dark slate between
+   Circuitry's circuit-board green and Synthesizers' black; lessons are on
+   white paper like a datasheet; the accents are the capacitor's amber and the
+   output's cyan from the figures. */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('../../../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+:root {
+  --bg: #141d24; /* keep in sync with theme_color in vite.config.ts and index.html, and theme.bg in course.json */
+  --bg-2: #1e2a33;
+  --panel: #f2f1ec;
+  --panel-2: #dedcd3;
+  --ink: #1f2629;
+  --ink-soft: #5d676c;
+  --text: #e6ecef;
+  --muted: #a5b1b8;
+  --sun: #f0a040;
+  --sun-deep: #d98c12;
+  --rose: #e06a7a;
+  --teal: #4fb3c9;
+  --violet: #a385d8;
+  --leaf: #7fbf6a;
+  --ice: #9cc8e0;
+  --ember: #c8643a;
+  --title: #ffd9a0;
+  --paper: #fbfaf6;
+  --good: #2f8a4f;
+  --bad: #c7362f;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }

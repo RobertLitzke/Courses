@@ -1,0 +1,222 @@
+{
+  "id": "voltage",
+  "n": 4,
+  "title": "Pitch from a voltage",
+  "teaches": "Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth",
+  "parts": [
+    {
+      "title": "A knob nobody turns",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**The sound.** A siren rises and falls, or jumps between two notes, and nobody is turning a knob. Below are two 555s. The first is the oscillator of the earlier lessons. The second runs about once a second, far too slow to hear as a note, and its output is wired into pin 5 of the first, the pin that lesson 1 left with only a small capacitor on it."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "siren",
+          "caption": "A slow 555 driving pin 5 of an audio 555. The top trace is the voltage on pin 5 in violet; below it, the note the audio 555 plays at each moment."
+        },
+        {
+          "type": "text",
+          "text": "In October 1964 [[Robert Moog]] gave a paper at the Audio Engineering Society's convention in New York, printed the next year as \"Voltage-Controlled Electronic Music Modules\".[^moog] He described oscillators, filters and amplifiers in separate boxes, joined by patch cords, in which every setting that mattered could be set by a voltage as well as a knob. Plug one module's output into another's control input and the first turns the second's knob. In this lesson we will build the 555 version of that idea and see why Moog's oscillators answer to voltage in a different way from the 555."
+        }
+      ]
+    },
+    {
+      "title": "Pin 5",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Look again at the inside of the chip from lesson 1. Pin 5 is wired to the top of the lower two resistors of the divider, the 6 V point. That point is the upper level the capacitor fills to, and because the bottom two resistors are equal, the lower level is always half of it. Left alone, pin 5 sits at two thirds of the supply. Drive it to another voltage and both levels move: pin 5 at 4 V means the capacitor fills to 4 V and drains to 2 V. A voltage that sets something in a circuit this way is a **control voltage**."
+        },
+        {
+          "type": "text",
+          "text": "The 555 in this lesson has R1 = 10 kΩ and R2 = 1 kΩ, so most of each cycle is filling. That matters, as the figure shows."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "cv",
+          "caption": "A 555 with R1 = 10 kΩ, R2 = 1 kΩ and C = 470 nF, and a control voltage on pin 5 in violet. Left, the scope with the two levels; right, the pitch at every pin 5 voltage, with a dot at the present one.",
+          "task": "Make your guess, then find the voltage that puts the note exactly one octave above where it started",
+          "goal": "octave"
+        },
+        {
+          "type": "text",
+          "text": "Lowering pin 5 shortens the climb in two ways. The capacitor has less far to go, and it goes faster, because it is filling towards 9 V from levels well below it, on the steep early part of the RC curve. So halving the pin 5 voltage more than doubles the speed of the filling leg. The draining leg does not change at all: it still halves its gap and still takes 0.69 × R2 × C. With R2 small, that leg is a small part of the cycle, and the pitch can rise well over an octave."
+        },
+        {
+          "type": "text",
+          "text": "The 555's control works the other way round from a synth's: raising the voltage on pin 5 lowers the note, and as pin 5 nears the supply the capacitor fills more and more slowly until the oscillator stalls. Since only the filling leg changes, the pulse width moves with the pitch, too. And there is a ceiling: with pin 5 near 0 V the filling leg shrinks to nothing, leaving the draining leg, so the note can never rise above about 1 / (0.69 × R2 × C). A real 555 stops working properly well before that, as pin 5 nears 0 V."
+        }
+      ]
+    },
+    {
+      "title": "Volts and octaves",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The ear hears pitch by ratio. An octave is a doubling of frequency whether it is 110 Hz to 220 Hz or 1760 Hz to 3520 Hz, as lesson 1 found on the tuning pot. A musician wants a control voltage to work the same way: each extra volt should raise the note by the same musical step. Moog's modules, and most synths since, use **one volt per octave**: 1 V more on an oscillator's pitch input raises it one octave, and a semitone is 1/12 V, about 83 mV.[^buchla]"
+        },
+        {
+          "type": "diagram",
+          "id": "octaves",
+          "caption": "Pitch against control voltage, on a scale where every octave is the same height. A synth's oscillator follows the straight violet line. The 555's pin 5 follows the cyan curve, which falls and bends."
+        },
+        {
+          "type": "text",
+          "text": "The 555's curve runs the wrong way and bends, steepest at each end, so a keyboard driving pin 5 would need a different voltage step for every key. Moog's oscillators use an **exponential converter** instead: a transistor whose collector current multiplies by a fixed factor for each fixed step in its base voltage. At room temperature its current doubles for about every 18 mV, so the 1 V per octave input is scaled down about 56 times before it reaches the transistor.[^expo] The current then fills the timing capacitor directly. That is the constant-current ramp from the end of lesson 2: in a synth's oscillator, a current set exponentially by the control voltage fills a capacitor in a straight line, and twice the current fills it twice as fast, one octave up."
+        }
+      ]
+    },
+    {
+      "title": "A slow 555 on pin 5",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Back to the siren. The slow 555 has a 10 µF capacitor and a pot for R2, giving anything from about one cycle every two seconds to about thirteen a second. Its signal reaches pin 5 through a resistor, which pulls against pin 5's own divider. Seen from outside, that divider looks like a 3.3 kΩ resistor to 6 V, so a small resistor pulls pin 5 a long way and a large one only a little: the resistor sets the **depth**."
+        },
+        {
+          "type": "text",
+          "text": "The slow 555 offers the two waves of lesson 2. Its output, nearly a square since its R1 is small, moves pin 5 between two voltages, and the note jumps between two pitches: the two-tone siren. Its capacitor, through a buffer so that it isn't drained, moves pin 5 up and down smoothly, and the note slides: a wail. The shape of the slow wave becomes the shape of the pitch's movement."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "siren",
+          "caption": "The two 555s, with the slow one's wave, its rate and the depth on controls.",
+          "task": "Drive pin 5 from the slow 555's output, then from its capacitor",
+          "goal": "both"
+        },
+        {
+          "type": "text",
+          "text": "Slow and deep makes a siren. Quick and shallow, five to seven times a second and less than a semitone either way, makes a **vibrato**, the wobble of a singer's held note. A slow oscillator used to move a setting like this is a [[low-frequency oscillator|@lfo]], or LFO, the subject of Synthesizers' *Why singers wobble*.[^punk]"
+        }
+      ]
+    },
+    {
+      "title": "Everything a voltage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pitch was only the start. Lesson 3 ended with a filter whose cutoff is set by a current, and so by a voltage; an amplifier's gain can be set the same way, which gives the voltage-controlled amplifier that shapes a note's loudness. Once pitch, cutoff and loudness are all voltages, any module that makes a voltage can steer any of them: a keyboard (for pitch, or for key tracking of the cutoff as in lesson 3), a slow oscillator, an envelope, another oscillator. A modular synth is a rack of such modules and a bundle of patch cords. On a synth like the MicroFreak the cords are gone and the same connections are made in a modulation matrix, but each one still sends a control signal to a setting."
+        }
+      ]
+    },
+    {
+      "title": "A siren by ear",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The target below is one of the two 555s' sounds. Listen to whether the note jumps or slides, how many times a second it moves, and how far, then set the source, rate and depth to match."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "siren",
+          "caption": "Match the target: the slow 555's wave, its rate, and the resistor into pin 5.",
+          "task": "Match the target by ear",
+          "goal": "match",
+          "options": {
+            "target": {
+              "from": "out",
+              "r2": 68000,
+              "rm": 2200,
+              "name": "Two-tone siren"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on control voltage",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "On a 9 V 555 oscillator, you drive pin 5 to 4 V. Between which levels does the timing capacitor now go up and down?",
+                "choices": [
+                  "2 V and 4 V",
+                  "3 V and 6 V",
+                  "4 V and 8 V"
+                ],
+                "answer": 0,
+                "why": "Pin 5 sets the upper level directly, and the lower level is always half of it."
+              },
+              {
+                "ask": "You lower the voltage on a 555's pin 5. What happens to the note?",
+                "choices": [
+                  "It rises, because the filling leg gets shorter and faster",
+                  "It falls, because the capacitor has less voltage to fill from",
+                  "Nothing, because pin 5 only sets the output's level"
+                ],
+                "answer": 0,
+                "why": "Lower levels mean a shorter climb, and the climb is faster because the levels sit further below the supply."
+              },
+              {
+                "ask": "What does one volt per octave mean on a synthesizer?",
+                "choices": [
+                  "Each extra volt on the pitch input doubles the frequency",
+                  "Each extra volt adds the same number of hertz",
+                  "Each extra volt raises the note one semitone"
+                ],
+                "answer": 0,
+                "why": "An octave is a doubling, so equal voltage steps give equal musical steps; a semitone is 1/12 V."
+              },
+              {
+                "ask": "A slow 555's output, a square wave, drives pin 5 of an audio 555. What do you hear?",
+                "choices": [
+                  "The note jumping back and forth between two pitches",
+                  "The note sliding smoothly up and down",
+                  "Two notes at once"
+                ],
+                "answer": 0,
+                "why": "A square has two voltages, so pin 5 and the pitch each have two values; a ramp or triangle would make the note slide."
+              },
+              {
+                "ask": "How does a typical analogue synth oscillator turn a control voltage into pitch?",
+                "choices": [
+                  "An exponential converter turns the voltage into a current that fills the timing capacitor",
+                  "The voltage sets the levels the timing capacitor fills to, as on a 555",
+                  "The voltage switches in a different timing capacitor for each note"
+                ],
+                "answer": 0,
+                "why": "Each 18 mV or so on the converter's transistor doubles its current, so the capacitor fills twice as fast: one octave."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Pin 5 moves both of the 555's levels.** A lower voltage there gives the capacitor a shorter, quicker climb and a higher note, and a higher voltage a lower note.",
+    "**Most synths use one volt per octave.** An exponential converter doubles its current for each fixed step of voltage, so equal steps in volts give equal musical steps.",
+    "**A slow oscillator can turn the knob for you.** A square on the pitch input jumps between two notes, a ramp or triangle slides, and the depth sets how far.",
+    "**A modular synth patches voltages to settings.** Pitch, cutoff and loudness each follow a control voltage, so any module that makes a voltage can steer any other."
+  ],
+  "footnotes": {
+    "moog": {
+      "kind": "digression",
+      "title": "Moog's paper",
+      "text": "Moog was 30, running a small company in Trumansburg, New York, that sold theremin kits. The paper grew out of work that year with the composer Herbert Deutsch. Within a few years his modules were in studios and on records such as Wendy Carlos's Switched-On Bach (1968)."
+    },
+    "buchla": {
+      "kind": "digression",
+      "title": "Other standards",
+      "text": "Not every maker chose one volt per octave. Don Buchla's instruments used 1.2 V per octave, a tenth of a volt per semitone, and Korg and Yamaha synths of the 1970s used hertz per volt, a linear scale, so their keyboards and oscillators cannot be mixed with Moog's without a converter."
+    },
+    "expo": {
+      "kind": "technical",
+      "title": "The exponential converter",
+      "text": "A transistor's collector current grows by a factor of e for every 26 mV or so on its base at room temperature, which is a doubling for every 18 mV. The figure depends on temperature, so a warming room would put a synth out of tune. Moog's answer, still used, was a matched pair of transistors on one chip or glued together, one cancelling the other's drift, often with a temperature-sensing resistor to correct the scale."
+    },
+    "punk": {
+      "kind": "digression",
+      "title": "The Atari Punk Console",
+      "text": "Forrest Mims's Engineer's Mini-Notebook on the 555, sold by Radio Shack in the 1980s, had a two-chip noise maker he called a stepped tone generator: one 555 oscillating, and a second firing a pulse of set length each time the first ticked. Hobbyists later named it the Atari Punk Console for its game-like sound; it has nothing to do with Atari."
+    }
+  }
+}
