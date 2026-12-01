@@ -88,12 +88,13 @@
       ]
     },
     {
-      "id": "old-weather", "title": "Old weather in the rocks", "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone.", "at": 0.4,
+      "id": "old-weather", "title": "Old weather in the rocks", "folder": "old-weather",
+      "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone.", "at": 0.4,
       "in": {"clouds": {"after": "local-sky", "needs": ["local-sky"]}, "geology": {"after": "dunes", "needs": ["dunes"]}},
       "lessons": [
         {"id": "fossil-dunes", "title": "Winds written in sand", "teaches": "Reading an ancient wind's direction from the slopes of fossil dunes"},
         {"id": "shadow-stone", "title": "Rain shadows in stone", "teaches": "How the rise of a mountain range shows in the rocks and fossils downwind of it"},
-        {"id": "ice-winds", "title": "Ice-age winds", "teaches": "Dust and loess from the ice ages, and what they say about winds stronger than today's"},
+        {"id": "ice-winds", "title": "Ice-age winds", "teaches": "Dust and loess from the ice ages, and what they say about ice-age winds"},
         {"id": "lake-mud", "title": "Climate in a lake's mud", "teaches": "Layers of mud laid down year by year, and the wet and dry centuries they record"}
       ]
     },

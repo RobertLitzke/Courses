@@ -23,6 +23,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
+| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
@@ -46,6 +47,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
+| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 
 ## Clouds <a id="clouds"></a>
@@ -666,6 +668,17 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | A marsh that sank (`sunk`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
 | 4 | A shore that will move again (`next`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
 
+## Old weather in the rocks <a id="old-weather"></a>
+
+`courses/old-weather`, version 0.1 (beta, 2026-12-01). Bridge between Clouds and Geology (old-weather in catalog/map.json). Outline v2 and its reviews in project files bridges/old-weather/. Four lessons written 1 Dec 2026 with a student read-through and a fact check; seven photos parked in tools/pending-photos.json. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Winds written in sand (`fossil-dunes`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading an ancient wind's direction from the slopes of fossil dunes. |
+| 2 | Rain shadows in stone (`shadow-stone`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
+| 3 | Ice-age winds (`ice-winds`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Dust and loess from the ice ages, and what they say about ice-age winds. |
+| 4 | Climate in a lake's mud (`lake-mud`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Layers of mud laid down year by year, and the wet and dry centuries they record. |
+
 ## Building an oscillator <a id="oscillator"></a>
 
 `courses/oscillator`, version 0.1 (beta, 2026-12-01). Bridge between Circuitry and Synthesizers (catalog/map.json). Outline, reviews and read-throughs in project files bridges/oscillator/. Three photos parked for Rob's PC (a 555, a Stylophone, a Moog modular).
@@ -686,7 +699,6 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | bridge: Botany + Fabric & Form | Flax, cotton and the dye plants: what in a plant becomes a thread or a colour. |
 | Testing a theory | bridge: Philosophy + Astronomy | Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific. |
 | The sky at 2000 mm | bridge: Photography: Out of Auto + Astronomy | The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why. |
-| Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
 | Clocks in living things | bridge: Botany + Geology | Tree rings, lichens and buried trees that date earthquakes and glaciers to the year. |
 | The rot under the forest | bridge: Dirt + Fungi | White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil. |
 | How a sensor counts light | bridge: Circuitry + Photography: Out of Auto | Photodiodes, gain and where noise comes from. |
