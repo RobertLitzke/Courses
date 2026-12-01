@@ -319,6 +319,13 @@
       "note": "Fabric & Form. Rob's outline v2 (27 Nov 2026) in project files textiles/outline-v2-rob.md. All 27 trunk lessons and branches M, K, W and F written 27 Nov 2026 with student read-throughs and a full fact check. Two Aral Sea photos are parked in tools/pending-photos.json; other lessons have none picked yet.",
       "lessons": {}
     }
+,
+    "shores": {
+      "student": "done",
+      "facts": "done 2026-12-01 (thread check; /mnt/project-files/bridges/shores/fact-review.md)",
+      "note": "Shores that move, a bridge between Geology and Ecology (Rob chose it 2026-12-01). Outline, outline review and fact notes in project files bridges/shores/. All four lessons written 1 Dec 2026; three photos parked in tools/pending-photos.json.",
+      "lessons": { "bands": { "noPhotos": true } }
+    }
   },
   "notStarted": []
 }

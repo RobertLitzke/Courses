@@ -107,11 +107,11 @@
       ]
     },
     {
-      "id": "shores", "title": "Shores that move", "between": ["geology", "ecology"], "promise": "Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops.", "at": 0.85,
+      "id": "shores", "title": "Shores that move", "between": ["geology", "ecology"], "promise": "Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops.", "at": 0.85, "folder": "shores",
       "in": {"geology": {"after": "barnacles", "needs": ["barnacles"]}, "ecology": {"after": "seastar", "needs": ["seastar", "stripes"]}},
       "lessons": [
         {"id": "bands", "title": "Why the bands sit where they do", "teaches": "The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level"},
-        {"id": "lifted", "title": "A shore lifted overnight", "teaches": "What happened to the life of the Alaska coast raised by the 1964 earthquake, and how long it took to come back"},
+        {"id": "lifted", "title": "A shore lifted overnight", "teaches": "What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not"},
         {"id": "sunk", "title": "A marsh that sank", "teaches": "Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up"},
         {"id": "next", "title": "A shore that will move again", "teaches": "What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one"}
       ]
