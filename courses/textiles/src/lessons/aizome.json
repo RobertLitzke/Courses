@@ -38,6 +38,15 @@
         {
           "type": "text",
           "text": "Each dip in an indigo vat adds only a thin layer of colour, because the cloth takes up only so much soluble indigo before it is lifted out to turn blue in the air. A pale blue takes one or two dips. The darkest shades, which Japanese dyers called *kachi-iro*, \"the colour of victory\", a blue so deep it looks black, took twenty or more dips, with the cloth aired and rinsed between each. Deeper shades took more dyeing and cost more. Labourers and firefighters wore thick jackets of deep indigo cotton."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Matsubara Nobuo lowers cloth into an indigo vat.",
+          "options": {
+            "photo": "aizome-dyeing",
+            "aspect": 1.5
+          }
         }
       ]
     },

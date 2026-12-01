@@ -477,6 +477,15 @@
         {
           "type": "text",
           "text": "The two dams came down between September 2011 and August 2014, the largest dam removal anywhere up to that time. The reservoirs had trapped on the order of twenty million cubic metres of sediment, and over the next few years the river carried much of it to the sea. The river's mouth built out by hundreds of metres, with new beaches and tidal flats where there had been a narrowing shore of cobbles. Some of that sand and gravel is drifting east along the beaches toward Port Angeles. The Hook is far down the line and is still held by its rock, so how much of the river's sand will reach it, and how soon, is something the people measuring the shore are still waiting to see.[^plume]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The mouth of the Elwha River before the dams came out, in 2011 (left), and in 2014 (right), with new land built from the sediment they had held back.",
+          "options": {
+            "photo": "elwha-delta-2014",
+            "aspect": 1.5
+          }
         }
       ]
     },

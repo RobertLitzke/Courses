@@ -562,5 +562,65 @@
     "license": "CC-BY-SA-4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Double_bluff_whidbey_island.jpg",
     "source": "Wikimedia Commons"
+  },
+  {
+    "id": "powell-drainage-map",
+    "kind": "map",
+    "about": "Powell's map of the drainage districts of the arid region, from the USGS Eleventh Annual Report",
+    "file": "photos/powell-drainage-map.webp",
+    "width": 1024,
+    "height": 1310,
+    "author": "Torpyl",
+    "license": "CC-BY-SA-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Water_Sheds_of_Arid_Region_of_United_States_by_John_Wesley_Powell.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "motor-lifeboat",
+    "kind": "photo",
+    "about": "A 47-foot motor lifeboat in surf training at Bodega Bay, September 2009",
+    "file": "photos/motor-lifeboat.webp",
+    "width": 1024,
+    "height": 731,
+    "author": "USCG",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:USCG_motor_lifeboat_crosses_the_bar,_at_Bodego_Bay_(090912-G-_-002).jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "elwha-delta-2014",
+    "kind": "photo",
+    "about": "The mouth of the Elwha River in 2011 and 2014, National Park Service",
+    "file": "photos/elwha-delta-2014.webp",
+    "width": 1024,
+    "height": 769,
+    "author": "Unknown authorUnknown author",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mouth-of-River-Change.png",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "noaa-tide-station",
+    "kind": "photo",
+    "about": "NOAA staff installing a radar water level sensor on the Dog River Bridge, Alabama",
+    "file": "photos/noaa-tide-station.webp",
+    "width": 912,
+    "height": 684,
+    "author": "NOAA's National Ocean Service",
+    "license": "CC-BY-2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Water_Level_Sensor_-_NOAA.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "sound-slicks",
+    "kind": "photo",
+    "about": "Internal waves off northern Trinidad, seen from the International Space Station, January 2013",
+    "file": "photos/sound-slicks.webp",
+    "width": 1024,
+    "height": 682,
+    "author": "NASA",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISS-34_Internal_waves_off_Northern_Trinidad.jpg",
+    "source": "Wikimedia Commons"
   }
 ]

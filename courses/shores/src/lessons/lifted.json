@@ -22,6 +22,15 @@
         {
           "type": "text",
           "text": "By 2020, four years on, the shores lifted by less than a metre had mostly recovered their seaweeds. At Waipapa Bay, where bull kelp had covered about half the rock at the bottom of the shore, there was none, and none had come back. The same kind of disturbance, a sudden lift, had been healed in a few years on one shore and not at all on the other."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Measuring how far the coast near Kaikōura rose in November 2016. The bull kelp on the raised rock is dying.",
+          "options": {
+            "photo": "kaikoura-uplift",
+            "aspect": 0.75
+          }
         }
       ]
     },

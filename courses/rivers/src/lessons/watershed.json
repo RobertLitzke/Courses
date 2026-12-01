@@ -197,6 +197,15 @@
         {
           "type": "text",
           "text": "His answer was to settle and govern the West by drainage basins, so that the people who share a river decide together how its water is used, since water taken upstream is water missing downstream. In 1890, as director of the US Geological Survey, he drew that plan on a map titled *Arid Region of the United States, Showing Drainage Districts*, which divides the West into districts along its divides. Congress never adopted it, and soon cut the money for the survey that was to plan the districts. The idea lasted better than the map. Washington today divides itself into 62 Water Resource Inventory Areas, each one a river's watershed or a group of small neighbouring ones, and plans its water and its salmon recovery by them.[^wria]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Powell's 1890 map, Arid Region of the United States, showing Drainage Districts. Each coloured district is a watershed.",
+          "options": {
+            "photo": "powell-drainage-map",
+            "aspect": 0.78
+          }
         }
       ]
     },

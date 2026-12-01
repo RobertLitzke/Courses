@@ -35,6 +35,15 @@
         {
           "type": "text",
           "text": "Atwater's riverbanks hold a whole stack of such soils, each a marsh dropped and buried and rebuilt. Combined with records offshore, they show about twenty great earthquakes on Cascadia in the past 10,000 years. The average gap is about 500 years, but the gaps have ranged from a couple of centuries to about a thousand, so the average says little about when the next will come."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Low marsh beside the water at Willapa National Wildlife Refuge, on Willapa Bay.",
+          "options": {
+            "photo": "willapa-marsh",
+            "aspect": 1.5
+          }
         }
       ]
     },

@@ -318,6 +318,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Internal waves off northern Trinidad, seen from the International Space Station in January 2013: fine parallel lines on the sea surface.",
+          "options": {
+            "photo": "sound-slicks",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
           "id": "estuary-slicks",
           "caption": "Internal waves on the boundary between the two layers, and the slicks they make on the surface. Not to scale: the internal waves are many metres tall and hundreds of metres long."
         }

@@ -66,6 +66,15 @@
           "text": "Knitted cloth has no warp and weft. It is a single yarn formed into rows of loops, each loop pulled through a loop of the row before. The rows across are called **courses** and the columns of loops are called **wales**. The plain knit of a T-shirt is called **jersey**, after the Channel Island where knitted fishermen's sweaters were made.[^jersey]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A patterned sock from the 12th or 13th century, in the Metropolitan Museum of Art.",
+          "options": {
+            "photo": "egyptian-sock",
+            "aspect": 1
+          }
+        },
+        {
           "type": "interactive_diagram",
           "id": "knit",
           "caption": "The same pull on a woven cloth and a knitted one.",

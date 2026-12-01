@@ -1,20 +1,5 @@
 [
  {
-  "lesson": "moon",
-  "part": "Galileo measures a mountain",
-  "after": "He recognised the sight from the Earth.",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Galileo's ink-wash drawings of the Moon from late 1609, with the ragged terminator and lit points in the dark part.",
-   "options": {
-    "photo": "galileo-moon",
-    "aspect": 1.4
-   }
-  },
-  "search": "Wikimedia Commons, 'Galileo's sketches of the moon' or Category:Sidereus Nuncius (the watercolour/ink-wash drawings in the Biblioteca Nazionale Centrale di Firenze; public domain)"
- },
- {
   "lesson": "horizon",
   "part": "What the air does to a low Moon",
   "after": "The second is the length of the path through the air.",
@@ -36,12 +21,12 @@
   "block": {
    "type": "diagram",
    "id": "photo",
-   "caption": "Galileo's own record of Jupiter's moons, night by night, from his notes of January 1610.",
+   "caption": "Galileo's printed diagrams of Jupiter and its moons, night by night, from Sidereus Nuncius (March 1610).",
    "options": {
     "photo": "galileo-jupiter",
     "aspect": 0.75
    }
   },
-  "search": "Wikimedia Commons, 'Medicean Stars' or 'Galileo manuscript Jupiter moons 1610' (the draft letter to Leonardo Donato with the nightly sketches, University of Michigan Library; public domain)"
+  "search": "A page of the 1610 Sidereus Nuncius (Venice) showing Jupiter and its moons, checked by eye. Do not use the University of Michigan letter draft: its Commons page says it is a 1930s forgery. Wellcome's scans L0072632 to L0072634 are tagged Jupiter but show the Moon (checked Dec 2026)."
  }
 ]

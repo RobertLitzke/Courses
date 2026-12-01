@@ -1,20 +1,5 @@
 [
  {
-  "lesson": "watershed",
-  "part": "Powell's districts",
-  "after": "His answer was to settle and govern the West by drainage basins, so that the peo",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Powell's 1890 map, Arid Region of the United States, showing Drainage Districts. Each coloured district is a watershed.",
-   "options": {
-    "photo": "powell-drainage-map",
-    "aspect": 1
-   }
-  },
-  "search": "Wikimedia Commons: search \"Arid Region of the United States, showing Drainage Districts\" (USGS Eleventh Annual Report, 1890-91, public domain); also Library of Congress scans on Commons"
- },
- {
   "lesson": "floods",
   "part": "January 2009",
   "after": "By 8 January the Snoqualmie had risen to one of the largest floods ever measured",
@@ -90,21 +75,6 @@
   "search": "NOAA (public domain): a photo of the Seattle tide station 9447130 (Elliott Bay, Pier 69 area) from NOAA Tides and Currents station pages or the NOAA Photo Library; or Wikimedia Commons if a photo of the station hut or sensor exists. Skip this one rather than use an unidentified pier."
  },
  {
-  "lesson": "estuary",
-  "part": "Stirred at the sills",
-  "after": "You can see them on a calm day without seeing them. Look out over the Sound from",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Slicks in parallel bands on a calm day, marking internal waves in the water below.",
-   "options": {
-    "photo": "sound-slicks",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons or Flickr CC BY/BY-SA: \"slicks\" or \"internal waves\" on Puget Sound or Admiralty Inlet; if none, a NASA/Commons image of internal-wave slicks elsewhere (say where in the caption). Never NC/ND."
- },
- {
   "lesson": "hoodcanal",
   "part": "A trench with a doorstep",
   "after": "Hood Canal is not a canal.[^name] It is a **fjord**: a long, steep-sided trough ",
@@ -133,21 +103,6 @@
    }
   },
   "search": "Wikimedia Commons or Flickr CC BY/BY-SA: \"ORCA buoy Hood Canal\" (UW Applied Physics Laboratory / NANOOS); if none is freely licensed, drop this photo"
- },
- {
-  "lesson": "beach",
-  "part": "The Elwha's sand comes back",
-  "after": "The two dams came down between September 2011 and August 2014, the largest dam r",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The Elwha River's mouth after the dams came out, with the new delta built from the sediment they had held back.",
-   "options": {
-    "photo": "elwha-delta-2014",
-    "aspect": 1.5
-   }
-  },
-  "search": "USGS Elwha River dam removal photos (aerial of the river mouth and delta, about 2012 to 2016; USGS, public domain), or Wikimedia Commons Category:Elwha River delta"
  },
  {
   "lesson": "cedar",
@@ -196,21 +151,6 @@
  },
  {
   "lesson": "bar",
-  "part": "Across the bar",
-  "after": "Small boats rely on the Coast Guard, which closes the bar to small boats, or to ",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A Coast Guard 47-foot motor lifeboat training in the surf near Cape Disappointment.",
-   "options": {
-    "photo": "motor-lifeboat",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:47-foot Motor Lifeboat or Category:National Motor Lifeboat School (US Coast Guard photos, public domain)."
- },
- {
-  "lesson": "bar",
   "part": "Swell against the ebb tide",
   "after": "Lesson 7 (waves) showed that a wave carries energy, not water, and that its ener",
   "block": {
@@ -223,20 +163,5 @@
    }
   },
   "search": "Wikimedia Commons, Category:Columbia Bar (US Coast Guard or NOAA photos, public domain), a photo of breakers on the bar or a vessel crossing in heavy seas."
- },
- {
-  "lesson": "tables",
-  "part": "Zero is not the bottom",
-  "after": "The real tables are on NOAA's Tides and Currents site, tidesandcurrents.noaa.gov.",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A NOAA tide station: the instruments that measure the water level the predictions are built from.",
-   "options": {
-    "photo": "noaa-tide-station",
-    "aspect": 1.5
-   }
-  },
-  "search": "NOAA Photo Library or Commons: a NOAA NWLON tide station (Category:Tide gauges in the United States); the Seattle station 9447130 if one exists, otherwise any US tide station. Public domain (NOAA)."
  }
 ]

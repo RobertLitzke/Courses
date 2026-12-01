@@ -15,51 +15,6 @@
   "search": "Commons, Category:Tarkhan dress (UCL Petrie Museum UC28614B); a full view of the dress"
  },
  {
-  "lesson": "spinning",
-  "part": "The wheel",
-  "after": "The **spinning wheel** turns the spindle with a belt from a large hand-turned wheel, so th",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A woman spinning wool on a great wheel, turning the wheel by hand while she draws out the yarn.",
-   "options": {
-    "photo": "spinning-wheel",
-    "aspect": 1.5
-   }
-  },
-  "search": "Commons, Category:Great wheels or Category:Spinning wheels; a photograph or 19th century painting of a woman at a great wheel (walking wheel); kind painting if a painting"
- },
- {
-  "lesson": "structure",
-  "part": "Knitting: one thread in loops",
-  "after": "Knitted cloth has no warp and weft. It is a single yarn formed into rows of loops, each lo",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A knitted cotton sock from Egypt, in blue and white, from about the 11th to 14th century.",
-   "options": {
-    "photo": "egyptian-sock",
-    "aspect": 1
-   }
-  },
-  "search": "File:Islamic sock.jpg (Commons); check it is the knitted blue and white Egyptian sock, else Category:Knitted socks in museums"
- },
- {
-  "lesson": "dye",
-  "part": "The indigo vat",
-  "after": "Indigo works the other way round. It does not dissolve in water at all, so it cannot simpl",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Cloth lifted from an indigo vat is yellow-green and turns blue as the dye meets the air.",
-   "options": {
-    "photo": "indigo-vat",
-    "aspect": 1.5
-   }
-  },
-  "search": "Commons, Category:Indigo dyeing; a photo of cloth or yarn coming out of a vat showing green turning to blue"
- },
- {
   "lesson": "king-cotton",
   "part": "The cotton famine",
   "after": "The **Lancashire cotton famine** began in earnest in 1862. Mills went on short time and th",
@@ -88,36 +43,6 @@
    }
   },
   "search": "Commons, Category:Mauveine; a museum photo of a mauve dress or skein (Science Museum or a costume collection)"
- },
- {
-  "lesson": "khadi",
-  "part": "Why spin?",
-  "after": "Khadi was a small part of India's cloth supply, a few percent at most. Over the 1920s and ",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Gandhi spinning on a small wheel, the charkha.",
-   "options": {
-    "photo": "gandhi-charkha",
-    "aspect": 1
-   }
-  },
-  "search": "Commons, Category:Mahatma Gandhi with charkha; a photograph, public domain in India"
- },
- {
-  "lesson": "resources",
-  "part": "Where clothes go",
-  "after": "In rich countries, most discarded clothing is thrown away and burned or buried. Of what is",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Second-hand clothes for sale at Kantamanto market in Accra.",
-   "options": {
-    "photo": "kantamanto",
-    "aspect": 1.5
-   }
-  },
-  "search": "Commons, Category:Kantamanto Market or Category:Second-hand clothes markets in Ghana; else a mitumba market in Kenya or Tanzania"
  },
  {
   "lesson": "stretch",
@@ -165,21 +90,6 @@
   "search": "Commons, Category:Pazyryk culture or Category:Hermitage Museum felt swan; photo of the stuffed felt swan"
  },
  {
-  "lesson": "aizome",
-  "part": "Many dips",
-  "after": "Each dip in an indigo vat adds only a thin layer of colour, because the cloth takes up onl",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Cloth dyed in a Japanese indigo vat.",
-   "options": {
-    "photo": "aizome-dyeing",
-    "aspect": 1.5
-   }
-  },
-  "search": "Commons, Category:Aizome; a photo of indigo dyeing in Japan or of indigo-dyed cloth"
- },
- {
   "lesson": "cut",
   "part": "Cut to fit",
   "after": "From about the 1330s, men in France, Burgundy and England began wearing short, tight jacke",
@@ -223,21 +133,6 @@
    }
   },
   "search": "Commons, Category:African wax prints; a photo of stacked wax-print cloth in a market"
- },
- {
-  "lesson": "suit",
-  "part": "Brummell",
-  "after": "The name most attached to the change is **George Bryan \"Beau\" Brummell** (1778 to 1840), a",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Beau Brummell in 1805, in a dark coat and white cravat, from a portrait by Robert Dighton.",
-   "options": {
-    "photo": "brummell",
-    "aspect": 1
-   }
-  },
-  "search": "Commons, Category:Beau Brummell; the 1805 Robert Dighton portrait, kind painting or illustration"
  },
  {
   "lesson": "utility",

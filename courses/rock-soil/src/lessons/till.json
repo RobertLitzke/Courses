@@ -33,6 +33,15 @@
           "text": "Material dropped by the ice is **till**. Rock torn up and ground along the glacier's bed is carried in the base of the ice and smeared onto the ground beneath it, with no sorting at all: clay, silt, sand, pebbles and boulders all mixed together, as in Geology's *Boulders where they don't belong*. Material carried by meltwater is **outwash**. Rivers pouring from the ice sort their load as any river does, in the way Geology's *A desert turned to stone* described, so outwash comes in beds of sand and beds of gravel, each fairly uniform in size, with the silt and clay carried away downstream."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Glacial till exposed at Rosario Beach, near Deception Pass: scattered stones held in packed finer sediment.",
+          "options": {
+            "photo": "vashon-till",
+            "aspect": 1.4
+          }
+        },
+        {
           "type": "text",
           "text": "Around Puget Sound the three deposits lie in a regular order. As the ice advanced, its meltwater spread sand ahead of it, the **advance outwash**, which around Seattle is called the Esperance Sand. The ice then overrode that sand and plastered till on top of it. As the ice melted back about 16,000 years ago, meltwater spread **recessional outwash** across the lowlands and down the valleys, on top of the till."
         },

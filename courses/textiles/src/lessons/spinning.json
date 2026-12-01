@@ -71,6 +71,15 @@
           "text": "The **spinning wheel** turns the spindle with a belt from a large hand-turned wheel, so the spindle runs continuously and fast. Where it was invented is disputed: China, India and the Islamic world all have claims. The first clear picture of one is in a manuscript painted in Baghdad in 1237, and wheels appear in Europe by about 1280. The early European wheel, later called the great wheel, still made yarn in two separate steps: the spinner drafted and twisted a length while turning the wheel, then changed the angle of the yarn and wound it on. In the late 15th century a device called the **flyer**, a U-shaped arm that turns around the bobbin and guides the yarn onto it as it twists, let the wheel twist and wind at the same time, and in the 16th century a **treadle**, a pedal that turns the wheel by foot, freed both of the spinner's hands for drafting."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A great wheel in the Herkimer House, New York. The spinner turned the wheel by hand while drawing out the yarn.",
+          "options": {
+            "photo": "spinning-wheel",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The wheel was faster than the spindle, perhaps two or three times faster for ordinary yarn, but it did not replace it quickly. Wheels cost money and stood in one place. Early wheel-spun yarn was also thought weaker, and some European **guilds** (associations of craft workers that set the rules for a trade in a town) at first allowed it only for weft, the crosswise thread that is under less strain. Spindles stayed in use across Europe for centuries after the wheel arrived, and in parts of the Andes and South Asia they are still in use."
         }

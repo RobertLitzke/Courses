@@ -17,17 +17,17 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
 | [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 24 | 0 |
-| [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 12 | 0 |
+| [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 8 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 35 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 6 | 0 |
-| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 17 | 7 |
+| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 10 | 8 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
-| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
+| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
-| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
-| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
-| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -48,17 +48,17 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
 | Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check, 24 awaiting photos |
-| Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 12 awaiting photos |
+| Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 8 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit, 35 to fact-check |
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 6 awaiting photos |
-| Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 17 awaiting photos |
+| Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
-| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
+| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
-| Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
-| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
-| From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The rot under the forest | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -472,7 +472,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Which sea does a raindrop reach? (`watershed`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Watersheds and divides, where rain goes once it lands, and snow as a reservoir. |
+| 1 | Which sea does a raindrop reach? (`watershed`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Watersheds and divides, where rain goes once it lands, and snow as a reservoir. |
 | 2 | The same storm, twice the flood (`floods`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Discharge, the river gauge and its hydrograph, rain on snow, and what a "100-year flood" means. |
 | 3 | Where August's river comes from (`baseflow`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Groundwater in the spaces between grains, Darcy's law, baseflow, and gaining and losing streams. |
 | 4 | Why the river runs brown in November (`sediment`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What a river carries, the speed a grain needs to move (Hjulström), and the Elwha's century of trapped sediment. |
@@ -483,16 +483,16 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 9 | Why one low tide is lower (`inequality`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | The Moon's tilt, the tide as a sum of regular waves, Kelvin's tide-predicting machine, and why summer's lowest tides come in daylight. |
 | 10 | Why Olympia's tide is nearly twice Port Townsend's (`olympia`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | The tide as a long wave, its speed in shallow water, a basin that resonates, king tides and rising sea level. |
 | 11 | Why Deception Pass runs at eight knots (`narrows`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Currents driven by a difference in level, and why slack water comes after high water. |
-| 12 | Why the Sound stays cold in July (`estuary`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Salt and density, the two-layer exchange over the sills, renewal at neap tides, upwelling, and the salt wedge at a river mouth. |
+| 12 | Why the Sound stays cold in July (`estuary`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Salt and density, the two-layer exchange over the sills, renewal at neap tides, upwelling, and the salt wedge at a river mouth. |
 | 13 | Why Hood Canal runs out of breath (`hoodcanal`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | A fjord's slow flushing, and how new ocean water lifts the old water to the surface. |
-| 14 | Where the beach comes from (`beach`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Feeder bluffs, longshore drift and spits, what a bulkhead does, and the Elwha's sand returning. |
+| 14 | Where the beach comes from (`beach`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Feeder bluffs, longshore drift and spits, what a bulkhead does, and the Elwha's sand returning. |
 | 101 | The hill that drained a reservoir (`cedar`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Where Seattle's water comes from, and the Masonry Dam's leak through glacial gravel in 1918. |
 | 102 | The summer Lake Washington fell (`lowering`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | The 1916 lowering, the vanished Black River, and the locks that keep the salt out. |
 | 103 | Straightening the Duwamish (`duwamish`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check | How a meandering estuary became a waterway, and the rivers that were moved away from it. |
 | C1 | The falls that went under (`celilo`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check | The Columbia turned into a stair of reservoirs, and Celilo Falls drowned in 1957. |
 | C2 | The town behind the embankment (`vanport`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Vanport, 1948: levees, a snowmelt flood and a regulated river. |
-| C3 | The bar at the mouth (`bar`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Where the Columbia meets the Pacific swell, and why the bar is one of the most dangerous in the world. |
-| F1 | Reading a tide table and a current table (`tables`) | In the field | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Planning a beach walk at a minus tide and a crossing at slack water. |
+| C3 | The bar at the mouth (`bar`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Where the Columbia meets the Pacific swell, and why the bar is one of the most dangerous in the world. |
+| F1 | Reading a tide table and a current table (`tables`) | In the field | awaiting Gemini review (queued 2026-11-28) | Fact check | Planning a beach walk at a minus tide and a crossing at slack water. |
 | F2 | Measuring a creek (`gauge`) | In the field | awaiting Gemini review (queued 2026-11-28) | Fact check | An orange, a stopwatch and a USGS gauge page: discharge measured by hand. |
 
 ## Bats <a id="bats"></a>
@@ -622,9 +622,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why did Neanderthals make string? (`string`) |  | done |  | The four layers of any cloth (fibre, yarn, structure, finish), why twist holds fibres together, S and Z twist, and plying. |
 | 2 | Why does wool itch and silk shine? (`fibres`) |  | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Flax, wool, cotton and silk; plant against animal fibre; staple length, crimp and scales; preparing fibre; how each was domesticated. |
-| 3 | How long did it take to spin a sail? (`spinning`) |  | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
-| 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
-| 5 | Why does colour wash out? (`dye`) |  | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
+| 3 | How long did it take to spin a sail? (`spinning`) |  | awaiting Gemini review (queued 2026-11-27) |  | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
+| 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | awaiting Gemini review (queued 2026-11-27) |  | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
+| 5 | Why does colour wash out? (`dye`) |  | awaiting Gemini review (queued 2026-11-27) |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
 | 6 | Why was purple reserved for emperors? (`purple`) |  | awaiting Gemini review (queued 2026-11-27) |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
 | 7 | How long did China keep silk to itself? (`silk`) |  | done |  | Sericulture; silk as Han and Tang currency and tribute; why the secret and the single road are myths; Sogdian merchants; land and sea routes. |
 | 8 | How did Han weavers store a pattern? (`pattern`) |  | awaiting Gemini review (queued 2026-11-27) |  | Pattern shafts as physical stored instructions; the Laoguanshan pattern looms; figured silk; drawlooms and the drawboy. |
@@ -640,12 +640,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 18 | How did a loom learn to read? (`jacquard`) |  | awaiting Gemini review (queued 2026-11-27) |  | The drawloom's limits; Jacquard's punched-card attachment (shown 1801, completed 1804 to 1805) and its predecessors; how a Jacquard head works; the Lyon silk weavers' revolts of 1831 and 1834; what Babbage, Lovelace and Hollerith took from the cards, and why the loom stored control but did not compute. |
 | 19 | Why didn't cotton save the Confederacy? (`king-cotton`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | King Cotton diplomacy; the glut of 1860 and full Liverpool warehouses; the informal Southern embargo and the Union blockade; the Lancashire cotton famine and relief; historians disagree on Lancashire opinion; the shift to Indian, Egyptian and Brazilian cotton. |
 | 20 | How did a failed malaria cure end natural dyes? (`mauve`) |  | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Perkin's mauveine (1856) and coal-tar chemistry; the German dye industry; synthetic alizarin and the end of madder growing; the Bengal Indigo Revolt and BASF's synthetic indigo (1897); from dyes to Ehrlich's Salvarsan and Domagk's Prontosil. |
-| 21 | Why did Gandhi spin every day? (`khadi`) |  | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Bombay's Indian-owned mills and the survival of handloom weaving; historians disagree on how far India was deindustrialised; tariffs and the cotton excise; swadeshi (1905); the foreign-cloth bonfires of 1921; khadi as politics in a country with its own mill industry. |
+| 21 | Why did Gandhi spin every day? (`khadi`) |  | awaiting Gemini review (queued 2026-11-27) |  | Bombay's Indian-owned mills and the survival of handloom weaving; historians disagree on how far India was deindustrialised; tariffs and the cotton excise; swadeshi (1905); the foreign-cloth bonfires of 1921; khadi as politics in a country with its own mill industry. |
 | 22 | How did a loom company become Toyota? (`toyoda`) |  | awaiting Gemini review (queued 2026-11-27) |  | Raw silk as Meiji Japan's export engine; the Tomioka silk mill (1872) and the young women who worked in Japan's mills; Osaka's cotton spinning; Japan overtaking Britain in cotton cloth exports in the 1930s; Sakichi Toyoda's automatic loom (1924), the 1929 sale of its patent rights to Platt Brothers, and how that money helped start Toyota. |
 | 23 | Why did 40,000 people queue for stockings? (`synthetics`) |  | awaiting Gemini review (queued 2026-11-27) |  | Rayon (viscose) as regenerated cellulose; what a polymer is; Carothers and nylon at DuPont (1935, on sale 15 May 1940); nylon at war; polyester, acrylic and spandex; why synthetics are now about two thirds of the world's fibre and why that is not simply a loss. |
 | 24 | When did clothes start coming in sizes? (`sizes`) |  | awaiting Gemini review (queued 2026-11-27) |  | Sewing by hand; the sewing machine (Howe 1846, Singer 1851) and hire purchase; ready-made clothing; men's sizes from tailors' systems and uniforms; women's sizes and the 1939 to 1940 USDA survey; garment districts, sweatshops and the Triangle Shirtwaist fire of 1911. |
 | 25 | Why is a T-shirt cheaper than a sandwich? (`fast`) |  | done |  | The travels of one T-shirt from Texas to China to Tanzania; trade quotas under the Multi Fibre Arrangement (1974 to 2004) and their end in 2005; Bangladesh's garment industry; fast fashion and short production cycles; Rana Plaza (2013); why sewing wages are a tiny part of a garment's price. |
-| 26 | Who decides where cotton is grown, and where clothes go to die? (`resources`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Soviet irrigation and the Aral Sea; forced labour in Uzbek and Xinjiang cotton and import bans; Bt cotton in India; US subsidies, Brazil's WTO case and the Cotton-4; colonial cotton schemes in Sudan and Mozambique; second-hand clothing exports; microfibres; telling solid environmental figures from myths. |
+| 26 | Who decides where cotton is grown, and where clothes go to die? (`resources`) |  | done |  | Soviet irrigation and the Aral Sea; forced labour in Uzbek and Xinjiang cotton and import bans; Bt cotton in India; US subsidies, Brazil's WTO case and the Cotton-4; colonial cotton schemes in Sudan and Mozambique; second-hand clothing exports; microfibres; telling solid environmental figures from myths. |
 | 27 | What does the label in your shirt not say? (`label`) |  | awaiting Gemini review (queued 2026-11-27) |  | The whole course applied to three garments: a shirt from your own wardrobe, a 1930s rayon dress and a West African wax-print shirt, read layer by layer (fibre, yarn, structure, finish) and step by step along the supply chain; the burn test for fibres. |
 | M1 | Why does wool shrink in a hot wash? (`shrink`) | Your wardrobe | awaiting Gemini review (queued 2026-11-27) |  | Felting shrinkage against relaxation shrinkage; how superwash wool is made; why some wool itches and some does not; fibre diameter, merino and cashmere. |
 | M2 | Why does linen wrinkle and polyester spring back? (`wrinkle`) | Your wardrobe | awaiting Gemini review (queued 2026-11-27) |  | Crease recovery; hydrogen bonds in cellulose and how an iron resets them; durable-press cross-linking; the glass transition of polyester and heat-set pleats; why steam takes creases out of wool. |
@@ -659,14 +659,14 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | K3 | Why is the Bayeux Tapestry not a tapestry? (`bayeux`) | Other structures | done |  | Tapestry weaving against embroidery; how the Bayeux hanging was stitched, in what, by whom and for whom; stem stitch and laid and couched work; English embroidery as a luxury export; great woven tapestries of the later Middle Ages. |
 | K4 | Who built the first knitting machine? (`stocking-frame`) | Other structures | done |  | Hand knitting of stockings in Tudor England; William Lee's stocking frame (1589 by tradition) and the bearded needle; how framework knitting spread to the East Midlands; Strutt's rib attachment; frame rents, cut-ups and the Luddites of 1811 to 1812. |
 | W1 | How is kente woven? (`kente`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | The West African narrow-strip loom and why cloth was woven in strips; Asante and Ewe kente, unravelled silk, pattern names and royal patterns; kente after independence; Yoruba adire indigo resist dyeing with starch paste and tying. |
-| W2 | Why is Japanese indigo so deep? (`aizome`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Aizome: Japanese indigo from the knotweed plant, sukumo composting in Tokushima and the fermentation vat; deep shades from many dips; cotton and indigo in Edo Japan under sumptuary rules; the kimono cut from one bolt; boro patching and sashiko stitching. |
+| W2 | Why is Japanese indigo so deep? (`aizome`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Aizome: Japanese indigo from the knotweed plant, sukumo composting in Tokushima and the fermentation vat; deep shades from many dips; cotton and indigo in Edo Japan under sumptuary rules; the kimono cut from one bolt; boro patching and sashiko stitching. |
 | W3 | How did Navajo weavers make the churro blanket? (`navajo`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Diné (Navajo) weaving on the upright loom; churro sheep and their wool; chief's blankets and unravelled bayeta; the Long Walk; trading posts, Germantown yarn and the turn from blankets to rugs; livestock reduction and the revival of the churro. |
 | W4 | How is a Persian carpet knotted? (`carpets`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Knotted pile: how a knot is tied around warp threads and cut; symmetric and asymmetric knots; knot density as resolution and the hours it costs; the Pazyryk carpet; Safavid court workshops and the Ardabil carpet; nomadic, village and city rugs; child labour and labelling. |
 | W5 | How did a Kashmir shawl give Paisley its name? (`paisley`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Pashm from Himalayan goats; Kashmir twill tapestry (kani) shawls and the hours in them; the buta motif; the shawl craze in Europe around 1800; imitations at Norwich, Edinburgh, Lyon and Paisley on drawlooms and Jacquard looms; the collapse of the Kashmir trade; pashmina and shahtoosh today. |
 | F1 | When did clothes start to fit the body? (`cut`) | Fashion and form | awaiting photos/images (1 photo parked in pending-photos.json) |  | Draped and loom-shaped clothing (peplos, toga, sari, Andean tunics); the T-tunic with gores; the 14th century turn to fitted, cut and buttoned clothing; the pourpoint of Charles de Blois; tailors and Alcega's pattern book of 1580; how much cloth fit costs; the bias cut. |
 | F2 | How did workwear twill become denim? (`denim`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Jean and denim and the towns they are named after; warp-faced 3/1 twill with an indigo warp and white weft; ring dyeing and why denim fades; Jacob Davis, Levi Strauss and the 1873 rivet patent; from miners' overalls to a global uniform; stonewashing and sandblasting. |
 | F3 | How did Dutch wax prints become West African fashion? (`wax-print`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Javanese batik and wax resist; Dutch attempts to machine-print batik for Java and why they failed there; the crackle; how the cloth reached the Gold Coast; West African women traders who chose and named the designs; wax print today, Chinese copies and questions of authenticity. |
-| F4 | Why did men give up silk for wool? (`suit`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | The silk and embroidery of 18th century men's court dress; Beau Brummell and the dark wool coat; why fulled wool suits tailoring; the French Revolution and plain dress; the Great Male Renunciation; the lounge suit and ready-made suits; quiet fit as a new kind of status. |
+| F4 | Why did men give up silk for wool? (`suit`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | The silk and embroidery of 18th century men's court dress; Beau Brummell and the dark wool coat; why fulled wool suits tailoring; the French Revolution and plain dress; the Great Male Renunciation; the lounge suit and ready-made suits; quiet fit as a new kind of status. |
 | F5 | What do skeletons say about corsets? (`corsets`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | Stays and corsets as engineered garments: panels, boning, busk, eyelets and lacing; how much corsets reduced the waist; the crinoline cage and its fire risk; what skeletons show about rib shape and health; the rib-removal myth; dress reform. |
 | F6 | Why did the state set the length of a hem? (`utility`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | British clothes rationing from June 1941 and the coupon system; the Utility scheme and the CC41 mark; the austerity orders that limited pleats, pockets, buttons and trouser turn-ups; London designers' utility collections; Make Do and Mend; what rationing showed about cloth as a strategic resource. |
 | F7 | Why do styles change at all? (`styles`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | Sumptuary laws; Veblen's conspicuous consumption, leisure and waste; Simmel's trickle-down theory of imitation and distinction; trickle-across and trickle-up (bubble-up) from youth and street styles; Laver's timeline; why fast turnover depends on cheap cloth. |
@@ -692,7 +692,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Fibres from a stem (`flax`) |  | awaiting Gemini review (queued 2026-12-01) |  | The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches. |
 | 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) |  | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
 | 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
-| 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
+| 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) |  | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
 
 ## Clocks in living things <a id="clocks"></a>
 
@@ -712,9 +712,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why the bands sit where they do (`bands`) |  | awaiting Gemini review (queued 2026-12-01) |  | The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level. |
-| 2 | A shore lifted overnight (`lifted`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not. |
+| 2 | A shore lifted overnight (`lifted`) |  | awaiting Gemini review (queued 2026-12-01) |  | What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not. |
 | 3 | A marsh that sank (`sunk`) |  | awaiting Gemini review (queued 2026-12-01) |  | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
-| 4 | A shore that will move again (`next`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
+| 4 | A shore that will move again (`next`) |  | awaiting Gemini review (queued 2026-12-01) |  | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
 
 ## The sky at 2000 mm <a id="big-zoom"></a>
 
@@ -722,7 +722,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Photographing the Moon (`moon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
+| 1 | Photographing the Moon (`moon`) |  | awaiting Gemini review (queued 2026-12-01) |  | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
 | 2 | The Moon on the horizon (`horizon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
 | 3 | Star trails and the turning Earth (`trails`) |  | awaiting Gemini review (queued 2026-12-01) |  | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
 | 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
@@ -736,7 +736,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | How rock rots (`rot`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
 | 2 | Clay made from feldspar (`clay`) |  | awaiting Gemini review (queued 2026-12-01) |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
 | 3 | Soil that blew in (`loess`) |  | awaiting Gemini review (queued 2026-12-01) |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
-| 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
+| 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) |  | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
 
 ## Old weather in the rocks <a id="old-weather"></a>
 

@@ -32,6 +32,15 @@
           "text": "The name most attached to the change is **George Bryan \"Beau\" Brummell** (1778 to 1840), an Englishman of modest birth who became a close friend of the Prince of Wales, the future George IV, and the leader of fashion in London society around 1800. Brummell wore a dark blue wool coat cut close to the body, a plain waistcoat, pale close-fitting trousers or breeches, polished boots and a crisp white linen cravat, tied with great care. He wore no embroidery or jewels. What mattered was fit, cleanliness and the quality of the cloth."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Beau Brummell in a dark coat and white cravat, an engraving made from a miniature portrait.",
+          "options": {
+            "photo": "brummell",
+            "aspect": 1
+          }
+        },
+        {
           "type": "text",
           "text": "Brummell's style came partly from English country dress. English gentlemen spent much of their time riding and hunting, and wore practical wool coats cut away at the front for the saddle. Brummell took that riding coat into the drawing room and made it the mark of elegance."
         }

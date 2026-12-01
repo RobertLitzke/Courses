@@ -13,20 +13,5 @@
    }
   },
   "search": "Commons: 'Category:Grus (geology)' or 'Category:Saprolite'; USGS photo library 'saprolite'."
- },
- {
-  "lesson": "till",
-  "part": "Two deposits from one ice sheet",
-  "after": "Material dropped by the ice is **till**",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Vashon till exposed in a cut near Puget Sound: stones of every size set in grey, packed sand and silt.",
-   "options": {
-    "photo": "vashon-till",
-    "aspect": 1.4
-   }
-  },
-  "search": "Commons: 'Category:Glacial till' (ideally Vashon till, Puget Sound); USGS photo library 'Vashon till' or 'till Puget Lowland'. Any clear unsorted till face will do."
  }
 ]

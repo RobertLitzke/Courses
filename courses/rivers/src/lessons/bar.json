@@ -57,11 +57,19 @@
       "blocks": [
         {"type": "text", "text": "Every large ship that crosses the bar has a **bar pilot** aboard, a mariner licensed to take ships across this one piece of water, who knows its channel, its currents and how it behaves in every sea. Pilots have worked the bar since the 1840s. They meet ships offshore and climb aboard from a pilot boat by rope ladder, or in rough weather are lowered to the deck from a helicopter, then take the ship in to Astoria, where river pilots take over."},
         {"type": "text", "text": "Small boats rely on the Coast Guard, which closes the bar to small boats, or to all but the largest, when waves are breaking across it, and sends lifeboats out to those caught on it. The Coast Guard's school for motor lifeboat crews is at Cape Disappointment, on the north side of the mouth, because the bar offers surf to train in through most of the year."},
-        {"type": "key_ideas", "title": "Outdoors: watch the bar on an ebb tide", "points": [
-          "Pick a winter day with a big swell forecast, and find the time of high tide at the river mouth in a tide table. High slack comes around then, before the ebb begins.",
-          "Watch from Cape Disappointment State Park in Washington, or from the viewing platform by the South Jetty in Fort Stevens State Park in Oregon.",
-          "Look at the breakers over the bar near high slack, then again two or three hours into the ebb tide, and watch the lines of white water thicken and spread across the channel as the current builds."
-        ]}
+        {"type": "diagram", "id": "photo", "caption": "A Coast Guard 47-foot motor lifeboat training in the surf at Bodega Bay, California.", "options": {
+          "photo": "motor-lifeboat",
+          "aspect": 1.5
+        }},
+        {
+          "type": "key_ideas",
+          "title": "Outdoors: watch the bar on an ebb tide",
+          "points": [
+            "Pick a winter day with a big swell forecast, and find the time of high tide at the river mouth in a tide table. High slack comes around then, before the ebb begins.",
+            "Watch from Cape Disappointment State Park in Washington, or from the viewing platform by the South Jetty in Fort Stevens State Park in Oregon.",
+            "Look at the breakers over the bar near high slack, then again two or three hours into the ebb tide, and watch the lines of white water thicken and spread across the channel as the current builds."
+          ]
+        }
       ]
     },
     {

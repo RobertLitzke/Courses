@@ -62,6 +62,15 @@
           "text": "Indigo works the other way round. It does not dissolve in water at all, so it cannot simply soak in. The blue compound, indigotin, comes from the leaves of several plants: *Indigofera* in India, Africa and the Americas, woad in Europe, and Japanese indigo in East Asia. The leaves are steeped and fermented, and the blue settles out as a paste or is dried into cakes."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Cloth raised from an indigo vat. The dye turns blue as it meets the air.",
+          "options": {
+            "photo": "indigo-vat",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "To dye with it, the dyer makes a **vat**: indigo in water that is strongly alkaline (with lime, wood ash or stale urine)[^urine] and stripped of oxygen, either by fermenting bran or plant matter in it or, today, by adding a chemical. In those conditions indigotin is **reduced**: it gains two hydrogen atoms and becomes a form that dissolves, pale yellow-green, sometimes called indigo white. Cloth dipped in the vat soaks it up. When the cloth is lifted out, the dye is **oxidised**: oxygen in the air removes those hydrogen atoms, the molecule returns to blue indigotin, and because that form cannot dissolve, it stays trapped among the fibres. In the open air this takes a minute or so; the figure speeds it up. The figure can also try plain water with indigo stirred in, to show what happens without reduction. The vat is alkaline, which protein fibres dislike (lesson 2), but a vat kept warm rather than hot, and not too strong, dyes wool and silk without much harm."
         },

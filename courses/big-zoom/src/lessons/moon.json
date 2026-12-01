@@ -100,6 +100,15 @@
           "text": "He recognised the sight from the Earth. At dawn the Sun lights the tops of mountains while the valleys below are still dark, and the lit tops spread downwards as the Sun climbs. The points of light were peaks catching the sunrise. In *Sidereus Nuncius* (*The Starry Messenger*), published in March 1610, he went further and worked out how tall they were.[^harriot]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Galileo's drawings of the Moon, as printed in Sidereus Nuncius in March 1610, with the ragged terminator.",
+          "options": {
+            "photo": "galileo-moon",
+            "aspect": 0.75
+          }
+        },
+        {
           "type": "text",
           "text": "The geometry is a right-angled triangle. The last ray of sunlight that grazes the Moon at the terminator just touches the surface there, at a right angle to the line from the Moon's centre (it is a tangent). A peak some way into the dark side catches that ray only if its top reaches up to it. The triangle's right angle is at the terminator. One short side is the Moon's radius, from the centre to the terminator; the other runs along the grazing ray, from the terminator to the peak's top; the long side runs from the Moon's centre to the peak's top, and is the radius plus the peak's height. Pythagoras's rule gives that long side, and so the height. For distances of a few hundred kilometres the height comes out very close to the distance squared divided by the Moon's diameter."
         },
