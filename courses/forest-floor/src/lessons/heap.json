@@ -1,0 +1,206 @@
+{
+  "id": "heap",
+  "n": 2,
+  "title": "The fungus that cooks for the mushroom",
+  "teaches": "Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work",
+  "summary": [
+    "**No fungus grows much above 60 °C.** About 60 °C is the ceiling for every organism with a nucleus, so the hottest core of a heap is run by bacteria and actinomycetes alone.",
+    "**A hot heap has a fungal skin.** Heat-loving fungi work the layers between 40 and 60 °C, and ordinary fungi move back in from the edge as the heap cools and cures.",
+    "**Button mushrooms need compost another fungus has prepared.** Growers hold their compost near 45 to 50 °C so that *Mycothermus* grows through it, which nearly doubles the crop.",
+    "**Dust from turning compost can carry harmful spores.** *Aspergillus fumigatus* thrives in warm heaps; people with weak immunity or lung disease should leave the turning to others."
+  ],
+  "parts": [
+    {
+      "title": "A bag of mushroom compost",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Garden centres sell bags of **mushroom compost**, dark, light and sweet smelling, at a good price. It is a by-product. Every button mushroom on a supermarket shelf, *Agaricus bisporus*, grew on a bed of specially made compost, and when the crop is done the spent compost is sold to gardeners. Making that compost is one of the most carefully controlled kinds of composting there is, and it shows something about a garden heap that a thermometer alone does not."
+        },
+        {
+          "type": "text",
+          "text": "A button mushroom will not grow on the straw and horse manure the compost starts as. Sown on fresh manure, its spawn is overrun by faster moulds and poisoned by ammonia. Growers first compost the mix in long, turned piles for one to three weeks, where it runs at up to 70 to 80 °C, the stage they call **Phase I**. Then they move it indoors for **Phase II**. They heat the whole room to about 60 °C for some hours to pasteurise it, and then, instead of letting it cool, they hold it at 45 to 50 °C for several more days. Only after that is the mushroom spawn mixed in."
+        },
+        {
+          "type": "diagram",
+          "id": "grower",
+          "caption": "How a mushroom farm makes its compost, from straw and manure to a crop."
+        },
+        {
+          "type": "text",
+          "text": "The last warm step costs a grower days of heating, and for a long time its reason was given only in general terms: it drives off the ammonia. In the early 1990s Gerben Straatsma and his colleagues at the Mushroom Experimental Station at Horst and the University of Nijmegen, in the Netherlands, looked at which fungi were growing in the compost during those days. They found one above all, a heat-loving fungus then called *Scytalidium thermophilum*, now *Mycothermus thermophilus*. Its grey threads grow through the compost at 45 to 50 °C."
+        },
+        {
+          "type": "text",
+          "text": "They then tested whether it mattered. They pasteurised batches of compost at 70 °C, hot enough to kill it and its relatives, and inoculated some of them with *Mycothermus* again. The inoculated compost gave almost twice the crop of mushrooms of the compost left without it. In other tests, *Mycothermus* made the mushroom's own threads grow faster. The heat-loving fungus prepares the bed: it eats the last of the easy sugars that the moulds would grab, and leaves a compost that suits the mushroom, which can digest the remains of the microbes that went before it.[^humic]"
+        }
+      ]
+    },
+    {
+      "title": "A ceiling at 60 degrees",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dirt's *Advanced composting* followed a hot heap through its stages: a warm start, a thermophilic peak of 50 to 65 °C, a cooling and a cure. Bacteria run the peak, among them the **actinomycetes**, bacteria that grow as fine branching threads and give compost its earthy smell. Fungi do not, and the reason is a limit that applies to every fungus, plant and animal."
+        },
+        {
+          "type": "text",
+          "text": "In 1972 Thomas Brock and Michael Tansey went looking for the hottest water anything with a nucleus could live in, in the hot springs of Yellowstone. They found bacteria thriving far above 70 °C, but no alga, fungus or protozoan growing much above 60 °C, however long they searched. The likeliest reason is that cells with a nucleus, the eukaryotes, depend on many internal membranes and folded proteins that come apart sooner in heat than a bacterium's.[^ceiling] The fungi that grow best in heat, such as *Thermomyces lanuginosus*, the commonest thermophilic fungus in compost, grow fastest at about 50 °C and stop near 60 °C."
+        },
+        {
+          "type": "text",
+          "text": "A heap is not one temperature. Its core may sit at 65 °C, but heat leaks out through the sides, so the skin is near the air's temperature and in between the temperature falls steadily. Each layer has its own workers. Before reading on, decide where in a hot heap the fungi are."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "heap",
+          "goal": "turn",
+          "caption": "A cross-section of a balanced heap a metre across, with its temperature from core to skin and who can work in each layer. Move through the days and turn the heap. A model."
+        },
+        {
+          "type": "text",
+          "text": "In the first days, ordinary fungi and bacteria share the heap and feed on sugars. As the core passes 60 °C the fungi there die back or survive as spores, and only bacteria and actinomycetes work in the middle, while the fungi carry on in a shell a hand's depth in. Heat-loving fungi live in the band between about 40 and 60 °C, breaking down hemicellulose and cellulose.[^who] As the easy food runs out and the core cools, the band moves inward, and ordinary fungi grow back in from the edge to work on the cellulose and lignin that the bacteria left. A cool heap of leaves or a sack of leaf mould never gets hot enough to drive fungi out, and fungi do much of the work from start to finish."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "Above about 60 °C only bacteria grow, actinomycetes among them; the core of a hot heap is theirs.",
+            "Fungi work in the cooler shell during the hot stage, and move inward as the heap cools and cures."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What turning does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Turning a heap brings air into the core and moves the cool outer layers into the middle. For the fungi it does two more things. It tears their threads into short pieces, as digging does in a garden bed, and it carries the fungal shell into the hot core, where the next burst of heating kills or stuns much of it. After each turning the fungi rebuild from the edge and from spores."
+        },
+        {
+          "type": "text",
+          "text": "Some gardening books go further and sort compost into \"fungal\" and \"bacterial\" kinds, made by turning less or more. The idea is reasonable, but it has little evidence behind it. Measuring how much of a heap's life is fungi and how much bacteria is hard, and the methods disagree with each other by large factors. What composting studies do agree on is broader: bacteria run the hot stage, fungi are strong at the start and in the cure, and cool, airy, nitrogen-poor piles of woody or leafy material favour fungi. Turning changes the heap's air and temperature, and the fungi follow those."
+        }
+      ]
+    },
+    {
+      "title": "A warning about spores",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One fungus thrives in exactly the conditions of a warm heap. *Aspergillus fumigatus* is a grey-green mould that grows at up to about 50 °C and survives much higher, and its spores are so small that they reach deep into the lungs. A heap or a pile of wood chips can carry very large numbers of them, and turning it, especially when it is dry, sends them up in a cloud.[^aspergillus]"
+        },
+        {
+          "type": "text",
+          "text": "Most people breathe these spores every day and clear them without noticing. For people with weakened immune systems, after a transplant or during chemotherapy, they can cause a dangerous infection, and in people with asthma, cystic fibrosis or damaged lungs they can cause lasting illness. Such people should leave the turning of heaps and the moving of old mulch to others. For everyone, it helps to dampen a heap before turning it, to work with the wind at your back, and to wear a dust mask when the material is dry."
+        }
+      ]
+    },
+    {
+      "title": "In the garden",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Spent mushroom compost has been through all of this. It is mostly well-rotted straw and manure, with the gypsum the grower added and the **casing**, a layer of peat and ground limestone the grower spreads over the compost to make the mushrooms fruit. That makes it alkaline and fairly salty. It is a good soil conditioner dug into or spread over beds, but it is a poor medium for seeds and for acid-loving plants such as blueberries and rhododendrons. Left in a heap through a winter's rain, it loses much of its salt."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Try it",
+          "points": [
+            "Push a long thermometer into a hot heap at the core and again 15 cm in from the side, on the same day. Then look in the outer layer for white or grey threads and grey dusting, and compare it with the middle.",
+            "After a heap has cooled, look for mushrooms on it. Inkcaps (*Coprinus* and its relatives) often come up on cooling heaps and manure; they show that fungi have taken over the cure.",
+            "Before buying mushroom compost for a bed, check the plants that will grow in it. Spread it round vegetables and roses; keep it away from blueberries and seed trays."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on fungi in the heap",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "The core of a compost heap is at 65 °C. Which organisms are breaking down the material there?",
+                "choices": [
+                  "Bacteria and actinomycetes, since no fungus grows much above 60 °C",
+                  "Heat-loving fungi, which grow best at that temperature",
+                  "Nothing at all, since the heat has sterilised it"
+                ],
+                "answer": 0,
+                "why": "About 60 °C is the ceiling for organisms with a nucleus. Bacteria grow far hotter, so the hottest core is theirs."
+              },
+              {
+                "ask": "During the hot stage of a heap, where do most of the fungi live?",
+                "choices": [
+                  "In the cooler shell between the hot core and the surface",
+                  "In the hottest part of the core",
+                  "Only on the outside surface, in the open air"
+                ],
+                "answer": 0,
+                "why": "Heat leaks out through the sides, so the layers between the core and the skin sit between about 40 and 60 °C, where heat-loving fungi grow."
+              },
+              {
+                "ask": "Besides driving off ammonia, what did Straatsma's group find that the days at 45 to 50 °C do for mushroom compost?",
+                "choices": [
+                  "They let a heat-loving fungus, Mycothermus, grow through it, which nearly doubles the crop",
+                  "They kill the last of the bacteria, so the button mushroom has no rivals at all",
+                  "They dry the compost out, so that moulds cannot grow on it before the spawn"
+                ],
+                "answer": 0,
+                "why": "Compost pasteurised at 70 °C and then given Mycothermus again gave almost twice the crop of compost without it."
+              },
+              {
+                "ask": "A gardener reads that turning a heap less often makes a 'fungal' compost. What is the fairest view?",
+                "choices": [
+                  "Plausible, since cool woody piles favour fungi, but not well tested",
+                  "Proven by many controlled trials of turned and unturned heaps",
+                  "Wrong, since fungi cannot live in a heap at any temperature"
+                ],
+                "answer": 0,
+                "why": "Studies agree that cool, airy, woody piles favour fungi, but measuring fungi against bacteria is hard, and no controlled evidence shows that turning frequency alone makes a fungal compost."
+              },
+              {
+                "ask": "Who should avoid turning a dry compost heap?",
+                "choices": [
+                  "People with weakened immunity or long-term lung disease",
+                  "Only people allergic to mushrooms",
+                  "No one: compost spores are all harmless"
+                ],
+                "answer": 0,
+                "why": "Turning a heap releases clouds of Aspergillus fumigatus spores, which can cause serious infection or lasting illness in these people."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "footnotes": {
+    "humic": {
+      "kind": "digression",
+      "title": "A mushroom made for old leaves",
+      "text": "When the genome of the button mushroom was read in 2012, it showed a fungus equipped for leaf litter that is already well rotted: many enzymes for the proteins, dead microbes and altered lignin of the humus-rich layer of a grassland or forest floor, and few for fresh wood. Wild *Agaricus* grows in exactly such places, and a grower's compost imitates them."
+    },
+    "ceiling": {
+      "kind": "technical",
+      "title": "Why 60 °C?",
+      "text": "No single reason is agreed. A cell with a nucleus needs many internal membranes, around its nucleus, mitochondria and other compartments, and keeping all of them sealed and working gets harder as heat loosens them. Bacteria, and the similar single cells called archaea, have one membrane, and those that live in hot springs build it from more heat-stable fats. Some archaea grow above 100 °C."
+    },
+    "who": {
+      "kind": "technical",
+      "title": "Who is in the shell",
+      "text": "Surveys of compost list *Thermomyces lanuginosus*, *Mycothermus thermophilus*, *Rhizomucor pusillus* and *Aspergillus fumigatus* among the commonest fungi of the warm layers. Strictly, *Aspergillus fumigatus* is called thermotolerant rather than thermophilic: it grows across a wide range, from room temperature to about 50 °C, while a true thermophile cannot grow below about 20 °C."
+    },
+    "aspergillus": {
+      "kind": "digression",
+      "title": "Resistant spores",
+      "text": "Doctors treat *Aspergillus* infections with azole drugs, which are close relatives of the azole fungicides sprayed on crops and flower bulbs. In the Netherlands, strains of *Aspergillus fumigatus* that resist both have been traced to heaps of plant waste, such as flower bulb waste, where fungicide residues and warmth meet. Sjoerd Schoustra and colleagues showed in 2019 that such heaps can breed them."
+    }
+  }
+}

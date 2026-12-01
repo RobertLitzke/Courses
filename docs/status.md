@@ -23,6 +23,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
 
@@ -45,6 +46,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| The rot under the forest | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 
 ## Clouds <a id="clouds"></a>
 
@@ -664,6 +666,17 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-01) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
 | 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
+## The rot under the forest <a id="forest-floor"></a>
+
+`courses/forest-floor`, version 0.1 (beta, 2026-12-01). Bridge between Dirt and Fungi, written 1 Dec 2026. Outline, reviews and the read-through in /mnt/project-files/bridges/forest-floor/. Five photos parked for Rob's PC.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | What the rots leave behind (`two-rots`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
+| 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
+| 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
+| 4 | Where humus comes from (`humus`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
+
 ## Not started
 
 | Course | What | Promise |
@@ -676,7 +689,6 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
 | Clocks in living things | bridge: Botany + Geology | Tree rings, lichens and buried trees that date earthquakes and glaciers to the year. |
 | Shores that move | bridge: Geology + Ecology | Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops. |
-| The rot under the forest | bridge: Dirt + Fungi | White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil. |
 | How a sensor counts light | bridge: Circuitry + Photography: Out of Auto | Photodiodes, gain and where noise comes from. |
 | Photographing the sky | bridge: Clouds + Photography: Out of Auto | Exposing for clouds, polarisers, the light near sunset, time lapses. |
 | Rocks from the sky | bridge: Geology + Astronomy | Meteorites, craters and where the Moon came from. |
