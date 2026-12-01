@@ -1,0 +1,226 @@
+{
+  "id": "cotton",
+  "n": 2,
+  "title": "A seed's hairs",
+  "teaches": "How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist",
+  "parts": [
+    {
+      "title": "Rings in a hair",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the 1910s the botanist William Lawrence Balls, working on cotton for the Egyptian government, cut ripe cotton fibres across, swelled them in chemicals that loosen cellulose, and looked at them under a microscope. Each fibre's thick wall was made of thin layers, one inside the next, like the growth rings of a tree trunk, twenty or more of them. A tree lays down one ring a year. A cotton fibre is a single cell that thickens its wall for only five or six weeks, so the rings could not be years."
+        },
+        {
+          "type": "text",
+          "text": "Balls counted the rings against the days the fibres had been growing, and in 1919 reported that they were daily: a fibre adds one layer of wall each day and night.[^rings] In the 1930s American botanists grew cotton under constant light and temperature, and its fibres had walls of normal thickness but no rings. In 1991 Candace Haigler and her colleagues grew fibres on young seeds in dishes and found a ring for each time the temperature dropped to a cool point. The fibre lays down its wall a little differently in the cool of the night, and its wall is a diary of the days it was built in."
+        },
+        {
+          "type": "text",
+          "text": "Fabric & Form's lesson on fibres called cotton a seed hair: a single cell that grows out of the coat of a seed, dries into a flat twisted ribbon, and is 2 to 4 cm long. In this lesson we look at how one cell about 15 microns wide grows that long, two thousand times its width, in about three weeks, what the plant spends to build it, and what decides whether it ends up long or short, and twisted or flat."
+        }
+      ]
+    },
+    {
+      "title": "A hair on a seed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cotton boll is the ovary of the flower, swollen into a capsule of three to five compartments with seeds packed inside. On the day the flower opens, while the seeds are still tiny ovules, about one in four of the cells on the outer skin of each young seed starts to bulge out. These are the **lint** fibres, the cotton of commerce. A few days later more cells start, but these stay short and stiff: the **fuzz**, or linters, which stick to the seed after ginning and are used for paper and as a source of pure cellulose. A single seed can carry 10,000 to 20,000 lint fibres."
+        },
+        {
+          "type": "text",
+          "text": "Compare this with the flax fibre of lesson 1. Both are single cells many centimetres long with thick walls of almost pure cellulose. But a flax fibre grows inside a stem, in a bundle, by pushing its tips between its neighbours, and its job is to stiffen the stem. A cotton fibre grows alone, out into the open space of the boll, lengthening all along its body rather than only at the tip, with nothing in the way. What it is for is less certain. Wild cottons have shorter, coarser hairs, which may help their seeds float or be caught by wind, or keep them moist, or put off seed-eating animals; people have bred them for thousands of years into the long fibres of today's crops."
+        }
+      ]
+    },
+    {
+      "title": "Growing by pressure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Botany's *Boxes full of water* ended with growth: a young cell loosens its wall in one direction, and turgor, the pressure of water pushing out from inside, stretches it that way. A cotton fibre is the most extreme example. Its wall at this stage is thin and stretchy, the **primary wall**, and the cell loosens it all along its length. Inside, a vacuole fills nearly the whole cell. The fibre pumps sugars and potassium salts into it, and water follows by osmosis from the seed, keeping the pressure up while the cell lengthens by as much as 2 mm a day."
+        },
+        {
+          "type": "text",
+          "text": "A cell joined to its neighbours shares some of its contents with them. Plant cells are connected through their walls by tiny channels called **plasmodesmata**, through which sugars and salts can pass from cell to cell. In 2001 the plant physiologist Yong-Ling Ruan and colleagues in Australia found that cotton fibres close these channels where they join the seed for a few days in the middle of their growth, from about the 10th day after flowering to about the 16th. With the channels shut, what the fibre has pumped into its vacuole cannot leak back into the seed, and the pressure inside rises above that of the seed's own cells. That is when the fibre lengthens fastest. When the channels open again, the pressure falls and lengthening slows to a stop."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "grow",
+          "caption": "A cotton fibre over the days after the flower opens. A model with typical lengths and times, after the findings of Ruan and colleagues; the pressure is shown relative to the seed's own cells.",
+          "goal": "compare",
+          "task": "Guess first, then grow a fibre with its channels shut and one with them open."
+        },
+        {
+          "type": "text",
+          "text": "In 2004 Ruan's group compared cotton varieties. In those with long fibres, the channels stayed shut for longer; in a short-fibred line they barely closed at all. That is good evidence that how long a fibre keeps its pressure up decides how long it grows, though it is probably not the whole story, and the genes that time the closing are still being worked out."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "A cotton fibre lengthens along its whole body, pushed by turgor in a vacuole filled with sugars and potassium salts.",
+            "It shuts its channels to the seed for several days, so its pressure stays high; fibres that stay shut longer grow longer."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A sink full of sugar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every gram of cotton is sugar made in the plant's leaves. In the language of Botany's *The ring around the trunk*, a developing boll is a strong **sink**: the phloem carries sucrose from the leaves into it, and the seed coat unloads the sugar to the fibres. They use it in two ways, first as part of the dissolved load in the vacuole that keeps the pressure up, and later as the raw material for the cellulose wall."
+        },
+        {
+          "type": "text",
+          "text": "A cotton plant sets far more flowers than it can fill, and the bolls compete for sugar. Drought, very hot nights, cloudy weeks or too many bolls at once all leave less sugar for each, and the fibres stop lengthening sooner or build thinner walls. Growers manage this: they water so that the plant is not stressed while the fibres lengthen, and many crops shed some of their young bolls by themselves when there is not enough to go round."
+        }
+      ]
+    },
+    {
+      "title": "The wall, and the twist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "From about the 16th to the 20th day the fibre stops lengthening and starts building a thick **secondary wall** on the inside of the first, almost pure [[cellulose|cellulose]], layer by layer, for another month. These are the daily rings Balls saw. By the time the boll splits open, around 45 to 60 days after flowering, the wall fills most of the cell, and the fibre is more than 90 percent cellulose."
+        },
+        {
+          "type": "text",
+          "text": "As in flax, the cellulose is laid down as strands, the microfibrils of lesson 1, wound round the cell at an angle. In cotton the angle is steeper, 20 to 30 degrees, which is one reason cotton stretches more than linen before it breaks. And the spiral does not keep the same direction. Every so often along the fibre it reverses, turning from a left-handed spiral to a right-handed one, like a coiled telephone cord whose coil changes hand."
+        },
+        {
+          "type": "text",
+          "text": "While the fibre is alive it is a round tube full of water. When the boll opens, the fibre dries and dies within hours. The tube collapses, and its cross-section becomes a flattened bean shape. As the wall shrinks, the wound strands pull it round, and since the spiral changes hand at each reversal, the fibre twists one way between two reversals and the other way in the next stretch. That gives the flat, twisted ribbon of Fabric & Form's microscope drawing. The twists, called **convolutions**, help fibres grip one another when they are spun, the friction that holds a yarn together."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "collapse",
+          "caption": "A length of cotton fibre drying as the boll opens, side view and cross-section. Simplified: real reversals are irregularly spaced.",
+          "goal": "dried",
+          "task": "Dry a mature fibre and an immature one."
+        },
+        {
+          "type": "text",
+          "text": "A fibre whose wall is still thin when the boll opens, because the boll opened early, or frost or drought stopped it, is **immature**. It collapses into a thin, almost flat ribbon with few twists. Immature fibres are weak, tangle into small knots called **neps** in spinning, and take up much less dye, because there is less cellulose in them to hold it. In a dyed cloth they show as pale flecks. Cotton buyers check maturity and fineness together with an air-flow test that gives a number called **micronaire**: air passes more easily through a plug of thick, mature fibres than through the same weight of thin ones.[^micronaire]"
+        }
+      ]
+    },
+    {
+      "title": "Long and short cottons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Of the four species of cotton that people domesticated, two now grow almost all of it. Upland cotton, *Gossypium hirsutum*, from Mexico and Central America, is about nine tenths of the world's crop, with fibres about 2.5 to 3 cm long. *Gossypium barbadense*, from South America, is grown as Sea Island, Pima and Egyptian cotton. Its fibres are 3.5 to 4 cm, about a third longer, finer and stronger, and they spin the finest, smoothest cotton yarn. It yields less and needs a longer, hotter season, so it costs more."
+        },
+        {
+          "type": "text",
+          "text": "Both are hybrids. Each carries two full sets of chromosomes, one from an Old World cotton and one from an American wild cotton that has only short fuzz, joined in a cross that happened naturally one to two million years ago, long before anyone farmed. The Old World parent brought the genes for spinnable lint. Breeders since have mostly lengthened the time a fibre keeps growing, rather than how fast it grows."
+        }
+      ]
+    },
+    {
+      "title": "Cotton's own retting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Raw cotton straight from the gin does not soak up water. Push a tuft of it into a glass of water and it floats, dry inside. The outside of each fibre is the old primary wall, and it is coated in a thin layer of wax and pectin, as the skin of a leaf is, which kept the living cell from drying out. Before cotton can be dyed or used for towels or bandages, it is **scoured**: boiled in an alkali such as caustic soda, which dissolves the wax and pectin and leaves the cellulose. It is the cotton equivalent of retting, in that both remove the parts of the plant round the cellulose, though scouring does it with chemistry rather than bacteria. Absorbent cotton wool is scoured cotton.[^scour]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on how a cotton fibre grows.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What pushes a young cotton fibre to lengthen?",
+                "choices": [
+                  "Turgor: water drawn by osmosis into a vacuole full of sugars and salts",
+                  "The thick cellulose wall, which grows longer by adding strands at the tip",
+                  "The fibres around it in the boll, which squeeze it outward",
+                  "Tension from the boll opening, which pulls the fibre straight"
+                ],
+                "answer": 0,
+                "why": "The fibre loads sugars and potassium salts into its vacuole, water follows by osmosis, and the pressure stretches its thin, loosened primary wall."
+              },
+              {
+                "ask": "What does a cotton fibre gain by shutting the channels (plasmodesmata) that join it to the seed for several days?",
+                "choices": [
+                  "To keep its dissolved sugars and salts in, so its pressure stays high",
+                  "To stop bacteria from the boll entering the seed through the fibre",
+                  "To keep sugar out of the fibre so that it does not start its wall",
+                  "To let the fibre dry out before the boll opens"
+                ],
+                "answer": 0,
+                "why": "With the channels shut, what the fibre has pumped in cannot leak back into the seed, so its turgor rises above the seed's and it lengthens fastest."
+              },
+              {
+                "ask": "What makes a dry cotton fibre twist one way, then the other, along its length?",
+                "choices": [
+                  "Its cellulose spiral reverses direction, and the wall pulls round as it dries",
+                  "Spinning twists each fibre one way and then back the other way",
+                  "Ginning tears the fibre off the seed with a twisting pull",
+                  "The fibre grew round the seed in a spiral inside the boll"
+                ],
+                "answer": 0,
+                "why": "The strands in the wall are wound in a spiral that changes hand at intervals. When the tube collapses and shrinks, each stretch twists the way its spiral runs."
+              },
+              {
+                "ask": "A dyed cotton cloth has small pale flecks. What is the most likely cause?",
+                "choices": [
+                  "Immature fibres with thin walls, which hold less dye",
+                  "Fibres from the wrong species mixed into the yarn",
+                  "Wax left on the fibres from over-scouring",
+                  "Fibres that dried too slowly when the boll opened"
+                ],
+                "answer": 0,
+                "why": "A fibre whose secondary wall was cut short has little cellulose to hold dye, and it tangles into neps that show as pale specks."
+              },
+              {
+                "ask": "Why does a tuft of raw, unwashed cotton float dry on water?",
+                "choices": [
+                  "Each fibre is coated in wax from its old outer wall",
+                  "Cellulose repels water until it is heated",
+                  "The fibres are hollow and full of air",
+                  "Oil from the seed coats the fibres in the gin"
+                ],
+                "answer": 0,
+                "why": "The outer, primary wall carries wax and pectin. Scouring in hot alkali removes them, and then the cellulose soaks water up."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**A cotton fibre is one cell from the seed coat.** It grows out of the seed's skin from the day the flower opens and reaches 2.5 to 4 cm in about three weeks.",
+    "**Turgor pushes a cotton fibre longer.** The fibre fills its vacuole with sugars and salts, and shutting its channels to the seed for several days keeps the pressure high.",
+    "**The boll is a sink for sugar.** All the fibre's cellulose comes from leaf sugar, so drought, heat or too many bolls give shorter or thinner-walled fibres.",
+    "**A reversing spiral twists dry cotton.** The wall's cellulose spiral changes hand along the fibre, so the drying tube collapses into a ribbon with twists that help it spin."
+  ],
+  "footnotes": {
+    "rings": {
+      "kind": "digression",
+      "title": "Rings and the weather",
+      "text": "Under ordinary conditions the rings show only when the fibre is swollen, which spreads the layers apart. They are layers of slightly different density, not of different substance. Cotton grown where nights stay warm shows them faintly or not at all."
+    },
+    "micronaire": {
+      "kind": "technical",
+      "title": "Micronaire",
+      "text": "The test blows air through a plug of a set weight of fibre and measures how hard it is to push through. A reading of about 3.5 to 4.9 is the usual premium range. Below it the cotton is too immature or too fine; above it, coarse. Since it mixes fineness and maturity, mills often use other tests as well."
+    },
+    "scour": {
+      "kind": "digression",
+      "title": "Bleaching",
+      "text": "After scouring, cotton is still a creamy colour from small amounts of natural pigment. Bleaching, now usually with hydrogen peroxide, makes it white. Before chemical bleach, cloth was laid out on grass in the sun for weeks, a practice called crofting or grassing."
+    }
+  }
+}

@@ -22,6 +22,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 35 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
+| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -46,6 +47,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit, 35 to fact-check |
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
+| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -657,6 +659,17 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | F6 | Why did the state set the length of a hem? (`utility`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (2 photos parked in pending-photos.json) | British clothes rationing from June 1941 and the coupon system; the Utility scheme and the CC41 mark; the austerity orders that limited pleats, pockets, buttons and trouser turn-ups; London designers' utility collections; Make Do and Mend; what rationing showed about cloth as a strategic resource. |
 | F7 | Why do styles change at all? (`styles`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Sumptuary laws; Veblen's conspicuous consumption, leisure and waste; Simmel's trickle-down theory of imitation and distinction; trickle-across and trickle-up (bubble-up) from youth and street styles; Laver's timeline; why fast turnover depends on cheap cloth. |
 
+## Plants into cloth <a id="plants-cloth"></a>
+
+`courses/plants-cloth`, version 0.1 (beta, 2026-12-01). A bridge between Botany and Fabric & Form, written 1 Dec 2026 from the outline in bridges/plants-cloth/ (project files). Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Fibres from a stem (`flax`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches. |
+| 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
+| 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
+| 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
+
 ## Shores that move <a id="shores"></a>
 
 `courses/shores`, version 0.1 (beta, 2026-12-01). Shores that move, a bridge between Geology and Ecology (Rob chose it 2026-12-01). Outline, outline review and fact notes in project files bridges/shores/. All four lessons written 1 Dec 2026; three photos parked in tools/pending-photos.json. Its catalog description waits for Gemini (queued 2026-12-01).
@@ -695,7 +708,6 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Course | What | Promise |
 | --- | --- | --- |
 | Light in the sky | bridge: Clouds + Astronomy | Blue sky, red sunsets, twinkling stars, halos and the green flash. |
-| Plants into cloth | bridge: Botany + Fabric & Form | Flax, cotton and the dye plants: what in a plant becomes a thread or a colour. |
 | Testing a theory | bridge: Philosophy + Astronomy | Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific. |
 | The sky at 2000 mm | bridge: Photography: Out of Auto + Astronomy | The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why. |
 | Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
