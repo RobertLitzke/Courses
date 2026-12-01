@@ -1,0 +1,194 @@
+{
+  "id": "bands",
+  "n": 1,
+  "title": "Why the bands sit where they do",
+  "teaches": "The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level",
+  "parts": [
+    {
+      "title": "A ruler made of animals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the summers of 1964 and 1965 George Plafker's teams measured how far the coast of southern Alaska had risen or sunk at hundreds of places, mostly from the dead barnacles left above the new tide line, and they gave their numbers to within about 15 centimetres. Geology's *Barnacles above the tide* tells how they did it and what the map showed."
+        },
+        {
+          "type": "text",
+          "text": "Ecology's *Stripes on the rocks* raises a difficulty with that number. The bands of a shore do not sit at the same height everywhere. On a point battered by surf, spray keeps the rock wet high above the tide, and every band sits higher than in a sheltered cove nearby, often by a metre or more on the open Pacific coast. A north-facing rock dries more slowly than a south-facing one, and a crack holds water. If the top of the barnacles can move by a metre from one rock to the next, it is hard to see how it can measure anything to 15 centimetres."
+        },
+        {
+          "type": "text",
+          "text": "The figure puts the puzzle to you before it gives the answer. It shows two rocks on the same stretch of coast, one in a sheltered cove and one on an exposed point, with the barnacles a metre higher on the point. Make your guess, then lift the coast."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "ruler",
+          "caption": "Two rocks on one coast, a sheltered cove and an exposed point, with their bands before and after an earthquake lifts the coast. The dead band is bleached white; the new barnacle line forms below it. Heights are measured from the old line to the new one on each rock.",
+          "task": "Guess, then lift the coast at least a metre",
+          "goal": "measured",
+          "aspect_ratio": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Old line against new line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The answer is that both rocks give the same uplift, within the small wobble of the barnacles themselves. Whatever sets the top of the barnacles on a particular rock, whether spray, shade, slope or a crack that holds water, sets it at the same height above the tide before the earthquake and after, as long as the rock and the waves stay the same. On the exposed point the old line was a metre higher than in the cove, and the new line forms a metre higher than the cove's new line too. Subtract one from the other on the same rock and the metre cancels."
+        },
+        {
+          "type": "text",
+          "text": "So the measurement that matters is between two marks on one rock: the top of the dead band, which records where the tide reached before the earthquake, and the top of the living band that forms below it afterwards. Young barnacles settle in the first spring and summer after an earthquake, so by the second summer a new line is usually clear. Plafker's teams also measured the old line's height above the water at a recorded time, and used the tide tables to turn that into a height above the zero of the tables. That gave a second reading, and a reading where no new line had yet formed."
+        },
+        {
+          "type": "text",
+          "text": "On a coast with two unequal high tides a day, like Alaska's and Washington's, the top of the acorn barnacles lies close to **mean higher high water**, the average height of the higher of the two daily high tides.[^mhhw] The heights in this course's figures are measured from the zero of the tide tables, **mean lower low water**, the average of the lower of the two daily low tides; on Washington's outer coast mean higher high water is about 2.6 metres above it. The line is not perfectly fixed. A year with heavy settlement of larvae, or a cool, cloudy summer, lets barnacles live a little higher; a hot spell kills the highest ones. That year to year wander is a large part of the 15 centimetres, and it is why the teams measured many rocks along each stretch of coast and took the middle of their readings."
+        },
+        {
+          "type": "text",
+          "text": "The lower edges make a much poorer ruler. Ecology's *The sea star experiment* showed that the bottom of a band is set by other species, by sea stars that eat mussels and by bigger barnacles that crowd out smaller ones. Those edges move whenever the predators do. When sea star wasting disease killed most ochre sea stars along the Pacific coast in 2013 and 2014, mussel beds on many shores spread downward into rock the sea stars had kept clear, with no change at all in sea level. A geologist reading the bottom edge of a mussel bed would have recorded uplift that never happened. Drying is the same every year, so geologists read sea level from the top edges."
+        }
+      ]
+    },
+    {
+      "title": "Rulers on other shores",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most coasts are not rock, and each kind of shore carries its own marks."
+        },
+        {
+          "type": "text",
+          "text": "On a rocky shore, besides the barnacles, there is the top of the rockweed, a little below the barnacles, and the top of the big kelps near the level of the lowest tides. The kelps are the least exact of the three, because grazing sea urchins and the surf move their upper edge as well as drying does."
+        },
+        {
+          "type": "text",
+          "text": "On a muddy shore, in the shelter of a bay or an estuary, the ruler is the **salt marsh**: low, dense meadows of grasses, sedges and pickleweed that grow only between about the level of an average high tide and the highest tides of the year. The marsh's edges follow the same rule as the barnacles' with the stress at the other end. Its lower edge is set by flooding, because roots in waterlogged, salty mud run out of oxygen, so each marsh plant lives no lower than it can stand. Its upper edge is set by competition: the plants of the low marsh could grow higher up, but the taller plants of the high marsh crowd them out.[^bertness] Above the marsh, where only the highest tides of the year reach, the forest begins, and Sitka spruce and western red cedar die if salt water floods their roots."
+        },
+        {
+          "type": "text",
+          "text": "The finest ruler on a marsh is invisible. Its mud is full of the shells of **foraminifera**, single-celled animals a fraction of a millimetre across,[^forams] and the glassy cases of **diatoms**, single-celled algae. Different kinds live at different heights, depending on how often the tide covers them. Count the kinds in a thin slice of mud under a microscope, compare them with the kinds living on a modern marsh, and you can tell the height at which that mud was laid down, often to within 10 to 30 centimetres. Buried marsh soils on the coast of Washington and Oregon are read this way, slice by slice, to find how far the coast dropped in each earthquake of the past few thousand years."
+        },
+        {
+          "type": "diagram",
+          "id": "rulers",
+          "caption": "The rulers on a Pacific Northwest shore against the tide. Each bar shows the heights where one mark is found; a narrow bar is a precise ruler. Heights are approximate, above mean lower low water on an outer-coast shore."
+        },
+        {
+          "type": "text",
+          "text": "In the tropics the ruler is a coral. A **microatoll** is a coral head that grows upward until its top reaches the level of the lowest tides, where air kills it, and then can only spread sideways. Its flat top records the lowest water year by year, and in Sumatra the rings of microatolls have recorded decades of slow sinking between earthquakes, and the sudden jumps when the earthquakes came."
+        }
+      ]
+    },
+    {
+      "title": "Fast and slow",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sea level changes slowly as well as suddenly. The oceans rose by about 2 millimetres a year on average over the last century and are rising by 3 to 4 millimetres a year now, and the land itself rises or sinks slowly between earthquakes, as Geology's lesson showed for a locked subduction zone. The bands follow every change, because larvae settle and seeds sprout each year at whatever height suits them."
+        },
+        {
+          "type": "key_ideas",
+          "title": "An estimate",
+          "points": [
+            "At 3 millimetres a year, sea level takes about 670 years to rise 2 metres (2,000 mm divided by 3 mm a year). The 1964 earthquake moved parts of Alaska's coast by 2 metres in about four minutes.",
+            "Neah Bay, at the northwest tip of Washington, has a tide gauge running since 1934. There the sea has fallen against the land by about 1.7 mm a year, about 15 centimetres in ninety years. That is about the precision of one barnacle measurement."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The difference between fast and slow is the whole subject of the next three lessons. When the change is slow, each band moves up or down the rock a little each year, and nothing on the shore dies of it. When the land jumps by a metre or more in a few minutes, every animal and plant on the shore finds itself at the wrong height at once."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on shore rulers",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "On an exposed point, barnacles grow a metre higher than in a sheltered cove on the same coast. An earthquake lifts both by the same amount. A geologist measures from the top of the dead barnacles to the top of the new barnacle line on each rock. What does the measurement show?",
+                "choices": [
+                  "The same uplift on both rocks, because the spray raises the old line and the new line by the same amount",
+                  "A metre more uplift on the point, because the spray adds its metre to the reading there",
+                  "A metre less uplift on the point, because the spray keeps the old band alive longer after the lift"
+                ],
+                "answer": 0,
+                "why": "Spray, shade and slope set the top of the barnacles at the same height above the tide before and after, so subtracting the new line from the old one on the same rock cancels them."
+              },
+              {
+                "ask": "Why do geologists read sea level from the top edges of shore bands rather than the bottom edges?",
+                "choices": [
+                  "The top edges are set by drying, which is the same each year; the bottom edges move whenever predators and competitors do",
+                  "The bottom edges are hidden by seaweed and surf at most low tides, so they can only be measured to within about a metre",
+                  "The top edges are set by the biggest winter storm waves, which reach the same height on every coast each year"
+                ],
+                "answer": 0,
+                "why": "Drying depends only on the tide and the rock, so it puts the top edge at a steady height. A sea star die-off can move a mussel bed's lower edge with no change in sea level."
+              },
+              {
+                "ask": "What sets the lower edge of a salt marsh plant's zone?",
+                "choices": [
+                  "Flooding: waterlogged, salty mud starves its roots of oxygen below a certain height",
+                  "Competition: the plants of the high marsh spread down and crowd it out",
+                  "Grazing: geese and voles eat the young plants wherever the mud is softest"
+                ],
+                "answer": 0,
+                "why": "The marsh follows the barnacles' rule with the stress at the other end: flooding sets the low edge, competition the high one."
+              },
+              {
+                "ask": "Foraminifera in a slice of buried marsh mud tell a geologist how high that mud was laid down. Why?",
+                "choices": [
+                  "Each kind lives in a narrow range of heights, set by how often the tide covers it, so the mix of kinds shows the height",
+                  "Their shells grow thicker the longer they spend under water, so thickness measures the depth",
+                  "They live only below the lowest tide, so finding any shows the mud was once deep under water"
+                ],
+                "answer": 0,
+                "why": "Different kinds live at different heights on a modern marsh. Matching the mix in old mud to a modern one gives its height, often to 10 to 30 centimetres."
+              },
+              {
+                "ask": "Sea level rises 3 millimetres a year. About how long would it take to raise the barnacle line as far as the 2 metres that parts of Alaska moved in 1964?",
+                "choices": [
+                  "About 670 years",
+                  "About 67 years",
+                  "About 6,700 years"
+                ],
+                "answer": 0,
+                "why": "2,000 millimetres divided by 3 millimetres a year is about 670 years. The earthquake did it in minutes."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Old line against new line measures uplift.** Spray, shade and slope raise a band by the same amount before and after an earthquake, so the difference between them on one rock cancels them.",
+    "**Top edges make the ruler, not bottom edges.** Drying sets a band's top at a steady height each year, while predators and competitors move its bottom edge without any change in sea level.",
+    "**Marsh plants and microfossils measure height on mud.** Each kind lives in a narrow range of flooding, so plants, foraminifera and diatoms record the height of a marsh to within about 10 to 30 centimetres.",
+    "**Slow changes move the bands without killing them.** A rise of a few millimetres a year lets each band shift a little every season, while an earthquake moves the whole shore at once."
+  ],
+  "journal": [],
+  "footnotes": {
+    "mhhw": {
+      "kind": "technical",
+      "title": "Mean higher high water",
+      "text": "Where the two high tides of a day are unequal, tide tables average the higher one of each day over 19 years to give mean higher high water. Heights on charts of the Pacific Northwest are given above mean lower low water, the average of the lower low tide, which is the zero of the tide tables."
+    },
+    "bertness": {
+      "kind": "digression",
+      "title": "Moving marsh plants",
+      "text": "In the 1980s Mark Bertness and Aaron Ellison tested the marsh's edges on New England shores the way Connell tested his barnacles: they dug up plants and moved them. Low-marsh grasses moved up the marsh grew well once their high-marsh neighbours were cut away, and high-marsh plants moved down died in the flooded mud."
+    },
+    "forams": {
+      "kind": "technical",
+      "title": "Foraminifera",
+      "text": "Foraminifera are single-celled animals that build shells of calcium carbonate or of sand grains glued together. Marsh kinds mostly build the glued-sand shells, which survive in acid marsh mud. A few teaspoons of mud can hold hundreds."
+    }
+  }
+}

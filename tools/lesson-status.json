@@ -319,10 +319,38 @@
       "note": "Fabric & Form. Rob's outline v2 (27 Nov 2026) in project files textiles/outline-v2-rob.md. All 27 trunk lessons and branches M, K, W and F written 27 Nov 2026 with student read-throughs and a full fact check. Two Aral Sea photos are parked in tools/pending-photos.json; other lessons have none picked yet.",
       "lessons": {}
     },
+    "clocks": {
+      "student": "done",
+      "facts": "done 2026-12-01 (project files bridges/clocks/fact-check-notes.md)",
+      "expectsPhotos": true,
+      "note": "A bridge between Botany and Geology (catalog/map.json, bridge clocks). Outline and reviews in project files bridges/clocks/."
+    },
     "oscillator": {
       "student": "done",
       "facts": "done 2026-12-01 (in-thread read of all four lessons and the circuit model, /mnt/project-files/bridges/oscillator/fact-review.md)",
       "note": "Bridge between Circuitry and Synthesizers (catalog/map.json). Outline, reviews and read-throughs in project files bridges/oscillator/. Three photos parked for Rob's PC (a 555, a Stylophone, a Moog modular).",
+      "lessons": {}
+    },
+    "shores": {
+      "student": "done",
+      "facts": "done 2026-12-01 (thread check; /mnt/project-files/bridges/shores/fact-review.md)",
+      "note": "Shores that move, a bridge between Geology and Ecology (Rob chose it 2026-12-01). Outline, outline review and fact notes in project files bridges/shores/. All four lessons written 1 Dec 2026; three photos parked in tools/pending-photos.json.",
+      "lessons": {
+        "bands": {
+          "noPhotos": true
+        }
+      }
+    },
+    "plants-cloth": {
+      "student": "done",
+      "facts": "done 2026-12-01 (bridges/plants-cloth/fact-check-notes.md in the project files)",
+      "note": "A bridge between Botany and Fabric & Form, written 1 Dec 2026 from the outline in bridges/plants-cloth/ (project files)."
+    },
+    "rock-soil": {
+      "student": "done",
+      "facts": "done 2026-12-01 (thread check; /mnt/project-files/bridges/rock-soil/fact-review.md)",
+      "expectsPhotos": true,
+      "note": "From rock to soil, the bridge between Geology and Dirt. Outline, reviews, read-through and fact check in /mnt/project-files/bridges/rock-soil/. All four lessons drafted 2026-12-01; eight photos parked in tools/pending-photos.json.",
       "lessons": {}
     },
     "forest-floor": {

@@ -1,0 +1,210 @@
+{
+  "id": "dye-plants",
+  "n": 4,
+  "title": "Colours a plant makes",
+  "teaches": "Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free",
+  "parts": [
+    {
+      "title": "Belchier's pork",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1736 John Belchier, a surgeon at Guy's Hospital in London, was eating pork at the house of a calico printer and noticed that the bones on his plate were red, right through, while the meat was its usual colour. His host explained that the pigs were fed on the bran left over from his dye works, where cloth was boiled with madder, the red dye of Fabric & Form's lesson on dye. Belchier reported it to the Royal Society as an account of bones \"changed to a red colour by aliment only\", by food alone."
+        },
+        {
+          "type": "text",
+          "text": "It mattered to anatomists more than to dyers. Within a few years the French naturalist Henri-Louis Duhamel du Monceau was feeding madder to young animals on and off, and finding red and white bands in their bones: only bone laid down while they were eating madder turned red. For about a century, feeding madder was the standard way to watch bones grow, and John Hunter used it in the 1770s to show that bones grow by adding new bone at the ends and outside and removing it from inside.[^hunter]"
+        },
+        {
+          "type": "text",
+          "text": "The reason is chemistry Fabric & Form's dye lesson already used. Madder's main colouring molecule, **alizarin**, holds a metal atom between two of its oxygen atoms, gripping it tightly. On cloth, the metal is the aluminium of an alum **mordant**, a metal salt soaked into the fibre first to bind the dye to it, and alizarin locked to it makes a fast red. In bone, which is mostly calcium phosphate, it grips calcium, but only where fresh mineral is being laid down and the alizarin in the blood can reach it; bone already built is sealed away. Alizarin red is still used in laboratories to stain bone. In this lesson we ask the botanical questions: why a plant fills its roots with a red molecule like this, how it keeps it from harming its own cells, and what the dyer's soaking and fermenting do to set it free. The same answers, with a twist, explain indigo."
+        }
+      ]
+    },
+    {
+      "title": "A colour stored with a sugar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Madder, *Rubia tinctorum*, is a scrambling plant related to coffee and to the goosegrass of hedgerows, with small yellow flowers and long, fleshy roots that are red inside. The red comes from a family of compounds called **anthraquinones**, alizarin and several relatives, which the plant makes in its roots and keeps in the vacuoles of the root's cells, the big sap-filled sacs of Botany's *Boxes full of water*."
+        },
+        {
+          "type": "text",
+          "text": "Most of it is not stored as alizarin. It is stored as **ruberythric acid**: alizarin with a two-sugar unit attached. A molecule like this, a compound with a sugar joined on, is called a **glycoside**, and plants store a great many of their strongest chemicals this way. The sugar makes the molecule dissolve easily in the watery sap of the vacuole, and it blocks the part of the molecule that reacts, so it does little harm to the plant's own cells while it is stored. The plant also makes enzymes, **glycosidases**, that cut the sugar off again. While the root is whole, they are kept apart from the glycoside in other compartments of the same cells. When cells are crushed, chewed or rot, they meet, and the active compound is released."
+        },
+        {
+          "type": "text",
+          "text": "What the anthraquinones do for madder has been tested less than their use to dyers. They are poisonous or off-putting to many insects, fungi and bacteria, and roots are a constant target for all three, so defence of the root is the likely answer.[^defence] Many plants store defence compounds in the same way, as harmless glycosides that become active only when a cell is broken, which is just when an attacker is at work."
+        },
+        {
+          "type": "text",
+          "text": "The madder grower and the dyer worked with this chemistry without knowing it. Madder roots were dug after two or three years, when they were thick and richest in colour. They were dried and ground, and the ground root was often kept for a year or more before use, which dyers said improved it: slowly, in the damp powder, the plant's own enzymes and moulds cut the sugars off. Dyers in Turkey and India soaked or fermented madder before dyeing for the same reason. Zeeland in the Netherlands and, from the 18th century, Provence in southern France were the great madder regions of Europe."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "Madder stores its red alizarin in the root's vacuoles with a sugar attached, as the glycoside ruberythric acid.",
+            "Enzymes that cut the sugar off are kept apart until cells are broken, by an attacker or by the dyer's grinding and soaking."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A blue the plant never makes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Indigo plants take the same idea one step further. Crush a fresh leaf of *Indigofera* or of Japanese indigo, *Persicaria tinctoria*, and it is green; there is no blue anywhere in a living indigo plant. What the leaf holds, in its vacuoles, is **indican**: a molecule called indoxyl with a glucose attached (a glycoside whose sugar is glucose is called a glucoside), colourless and stable. The enzyme that cuts off the glucose is in the same cells, but in a different compartment. In Japanese indigo, where it has been studied most closely, it sits in the chloroplasts, the green bodies where photosynthesis happens."
+        },
+        {
+          "type": "text",
+          "text": "When the leaf is crushed or soaked until its cells die, the compartments break open and the enzyme reaches the indican. It cuts off the glucose and frees **indoxyl**, which is unstable. In air, two indoxyl molecules join, losing hydrogen to oxygen as they do, and the pair is [[indigotin|indigo]], the blue of indigo dye, which does not dissolve in water. Botanists sometimes call a two-part store like this a chemical bomb: two harmless parts kept apart in the cell, which react only when an animal's jaws or a fungus mix them. For indigo, the reactive part is probably the indoxyl itself, and the blue is a by-product that the plant never meant to make."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "bomb",
+          "caption": "One leaf cell of an indigo plant: indican stored in the vacuole, the enzyme in the chloroplasts. Simplified; in a real leaf this takes hours.",
+          "goal": "blue",
+          "task": "Guess first, then make indigo, and try it with scalded leaves."
+        },
+        {
+          "type": "text",
+          "text": "Woad, *Isatis tinctoria*, the indigo plant of medieval Europe, is a member of the cabbage family, and its chemistry is a little different. It stores most of its indoxyl with a different sugar compound attached, called isatan B, which breaks down more readily, and only a little as indican. Like cabbage and mustard it also carries a second chemical bomb of its own, the glucosinolates, which release the sharp-tasting mustard oils when a leaf is chewed. Woad leaves hold much less indigo than tropical *Indigofera*, which is why Indian indigo, once the sea route round Africa opened, undercut European woad growers from the 17th century on."
+        }
+      ]
+    },
+    {
+      "title": "From leaf to cake",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Indigo makers in Bengal, Guatemala or South Carolina used each step of the plant's chemistry in turn. Freshly cut plants were packed into a brick tank of water and left to steep for 10 to 15 hours. In the warm water the leaf cells died, the enzyme met the indican, and indoxyl leaked out into the water, turning it a clear yellow-green. The water had to be warm, not hot: boiling kills the enzyme, a protein, and scalded leaves give no blue at all. The liquid was run off into a second tank and beaten for hours to churn air into it, by workers with paddles, many of them standing in the liquid: enslaved people in South Carolina and the Caribbean, hired labourers in Bengal. The yellow-green turned blue as the indoxyl joined into indigotin, which formed fine blue particles in the water. Lime water helped them clump and settle, and the blue sludge at the bottom was drained, boiled, pressed and dried into cakes.[^labour]"
+        },
+        {
+          "type": "text",
+          "text": "Those cakes were the indigo that dyers bought. To dye with it, they had to undo what the air had done, in the vat of Fabric & Form's lesson on dye: in a vat kept alkaline and free of oxygen, the blue indigotin takes hydrogen back (chemists say it is **reduced**) and becomes a soluble yellow form, the cloth soaks it up, and in the air it turns back to blue inside the fibre. So making indigo and dyeing with it are two separate processes. The first frees the indoxyl from the plant and lets the air make blue; the second dissolves the blue again so it can get into the cloth."
+        },
+        {
+          "type": "text",
+          "text": "Some dyers skip the cake. Japanese and other dyers soak cloth, especially silk, straight in a cold soup of fresh leaves blended in water, before the indoxyl has had time to turn blue in the liquid. It soaks into the fibre while still dissolved and turns blue there, giving clear pale blues. Heat or time spoils it, because the indoxyl joins up in the liquid first."
+        }
+      ]
+    },
+    {
+      "title": "Other colours, other jobs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many of the dyes people took from plants are compounds the plant probably makes for its own protection, and they come from whichever part needs protecting. The figure lists the classic European ones."
+        },
+        {
+          "type": "diagram",
+          "id": "plants",
+          "caption": "Five dye plants, the part used, the colour, the family of compounds, and the job they are thought to do in the plant."
+        },
+        {
+          "type": "text",
+          "text": "Weld, the yellow of medieval Europe, colours with **flavonoids**, compounds found in most plants. In leaves and flowers they absorb ultraviolet light, screening the cells beneath, and they colour many flowers for pollinators. **Tannins**, from oak bark and from oak galls, the swellings oaks grow round the larvae of tiny wasps, bind to proteins and make plant tissue bitter and hard to digest. They are not much colour on their own, but with iron they give browns and black, and they help bind other dyes to cotton. Logwood, the heartwood of a Central American tree, holds compounds that help protect the dead heart of the trunk from decay, and gave the black of 19th-century mourning clothes."
+        },
+        {
+          "type": "text",
+          "text": "Once chemists knew the molecules, they could make them without the plants. Carl Graebe and Carl Liebermann showed in 1868 how to make alizarin from a compound in coal tar, and the BASF company put synthetic indigo on sale in 1897, as Fabric & Form's lesson on mauve tells. The madder fields of Provence and the indigo plantations of Bengal collapsed within a few decades. The molecules in a pair of jeans today are the same indigotin a crushed *Indigofera* leaf makes, built in a factory instead of by two compartments of a leaf cell and the air."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on dye plants.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did the bones of pigs fed madder turn red?",
+                "choices": [
+                  "Alizarin grips calcium where new bone is being laid down, as it grips alum on cloth",
+                  "Madder's red was carried in the blood and soaked into the marrow",
+                  "The pigs' bones grew faster, and new bone is naturally red",
+                  "Madder contains iron, which rusts red in bone"
+                ],
+                "answer": 0,
+                "why": "Alizarin holds a metal atom tightly between two of its oxygens: aluminium on mordanted cloth, calcium in growing bone. Only bone formed while the animal ate madder turned red."
+              },
+              {
+                "ask": "Why does madder store alizarin with a sugar attached?",
+                "choices": [
+                  "The sugar makes it dissolve in the sap and keeps it from harming the plant's own cells",
+                  "The sugar is food for the root, saved for the next spring",
+                  "The sugar turns the red colour on, so the root looks red to animals",
+                  "The sugar binds it to the cell wall so it is never lost"
+                ],
+                "answer": 0,
+                "why": "A glycoside is soluble and largely inactive. The plant keeps an enzyme that cuts the sugar off, so the active compound is released only when cells are broken."
+              },
+              {
+                "ask": "A fresh indigo leaf is crushed. What makes it start to turn blue?",
+                "choices": [
+                  "An enzyme frees indoxyl from indican, and in air two indoxyls join into blue indigotin",
+                  "Blue indigotin already in the vacuole is released by crushing",
+                  "The chlorophyll breaks down and leaves a blue pigment behind",
+                  "Bacteria on the leaf make indigo from its sugar"
+                ],
+                "answer": 0,
+                "why": "The living leaf holds colourless indican apart from the enzyme. Crushing mixes them; the indoxyl freed then joins up in the air into insoluble blue indigotin."
+              },
+              {
+                "ask": "Indigo leaves are dipped in boiling water before steeping. What happens?",
+                "choices": [
+                  "Little or no indigo forms, because the heat has killed the enzyme",
+                  "Indigo forms faster, because heat speeds every reaction",
+                  "The leaves give red instead of blue",
+                  "The same amount forms, since indican is in the leaf either way"
+                ],
+                "answer": 0,
+                "why": "Indican is stable, but the enzyme that frees indoxyl from it is a protein that heat destroys. Without it, the indican stays as it is and no blue forms."
+              },
+              {
+                "ask": "What is the difference between making indigo cakes and dyeing in an indigo vat?",
+                "choices": [
+                  "Making cakes frees indoxyl and lets air make blue; the vat reduces the blue to a soluble form to dye",
+                  "Making cakes adds a mordant; the vat removes it",
+                  "They are the same process done in different places",
+                  "Making cakes reduces the indigo; the vat turns it from yellow to blue in the tank"
+                ],
+                "answer": 0,
+                "why": "Steeping and beating turn the plant's indican into solid blue indigotin. To dye, the vat reduces that blue to a soluble form that soaks into the fibre and turns blue again in the air."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Plants store strong chemicals with a sugar attached.** As a glycoside a compound dissolves in the vacuole's sap and does little harm, until an enzyme cuts the sugar off.",
+    "**Enzyme and store are kept apart until cells break.** Crushing, chewing, rot or a dyer's soaking mixes them, releasing the active compound just when the plant is attacked.",
+    "**Indigo leaves hold no blue.** They store colourless indican; the dyer's steeping frees indoxyl, and air joins pairs of it into blue indigotin.",
+    "**Many plant dyes are probably defences.** Madder's anthraquinones, tannins and the heartwood dyes deter attackers, and weld's flavonoids screen ultraviolet light."
+  ],
+  "footnotes": {
+    "hunter": {
+      "kind": "digression",
+      "title": "Hunter's madder",
+      "text": "Hunter's experiments with madder-fed pigs showed that a growing bone is constantly remodelled: new bone added on the outside and at the growing ends, old bone dissolved from the inside, so that the bone keeps its shape as it enlarges."
+    },
+    "defence": {
+      "kind": "technical",
+      "title": "How sure is \"defence\"?",
+      "text": "Anthraquinones from madder and related plants kill or deter many insects and fungi in laboratory tests, and some are strong laxatives in mammals, which is why rhubarb root and senna, which carry related compounds, were used as medicines. Showing that they protect the living madder root in the field is harder, and has rarely been done."
+    },
+    "labour": {
+      "kind": "digression",
+      "title": "Indigo and forced labour",
+      "text": "In Bengal, British planters pressed peasants into growing indigo on poor terms and at a loss, and the peasants' refusal to sow it grew into the Indigo Revolt of 1859 to 1860. In South Carolina, indigo was a slave crop from the 1740s until the American Revolution ended the British bounty that had paid for it."
+    }
+  }
+}

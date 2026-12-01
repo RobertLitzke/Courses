@@ -1,0 +1,195 @@
+{
+  "id": "loess",
+  "n": 3,
+  "title": "Soil that blew in",
+  "teaches": "Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse",
+  "parts": [
+    {
+      "title": "Hills of silt",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "South of Spokane, along the border between Washington and Idaho, the land rises into the **Palouse**: thousands of smooth, rounded hills, packed close together and planted almost entirely in wheat, peas and lentils. In early summer, seen from Steptoe Butte, the hills look like a sea of green swells. Dig into one and the soil goes down and down, a pale yellow-brown silt with no stones in it, in places more than 50 metres deep and, at its thickest, about 75 metres."
+        },
+        {
+          "type": "text",
+          "text": "Under the silt lies basalt, the dark lava of the Columbia River flows, which poured out across eastern Washington and Oregon between about 17 and 6 million years ago. In lesson 1 we saw that basalt has no quartz and weathers to clay and iron oxides, with almost no sand or silt. A soil grown from the basalt underneath would be a thin red-brown clay. The silt of the Palouse is mostly quartz, with feldspar, mica and grains of volcanic glass, and basalt contains no quartz or mica at all. It must have come from somewhere else."
+        },
+        {
+          "type": "text",
+          "text": "Deposits like this are called **loess**, and they cover about a tenth of the world's land, including some of its best farmland: the American Midwest, the plains of Ukraine and southern Russia, much of northern Europe and the Loess Plateau of China. In this lesson we see how geologists worked out where loess comes from, using the sorting by wind that Geology's *A desert turned to stone* described, and trace the Palouse's silt back to its source."
+        }
+      ]
+    },
+    {
+      "title": "Snails on a hillside",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The name comes from the Rhine valley, where farmers called the soft yellow soil *Lösch*, \"loose\". The mineralogist Karl Cäsar von Leonhard brought the word into geology as *Löss* in 1823 and 1824. In the 1830s [[Charles Lyell|@charles-lyell]] visited the Rhine and described the loess there as fine mud laid down in water, perhaps by the river in great floods or in a lake that once filled the valley. Silt settles out of still water, and the explanation seemed natural."
+        },
+        {
+          "type": "text",
+          "text": "The German geographer Ferdinand von Richthofen came to a different answer in China, where he travelled between 1868 and 1872 and met loess hundreds of metres thick. In 1877 he argued that it had been carried by the wind. It held no layers of the kind water leaves, he noted, and it draped hills and valleys alike at every height, where water would have filled the low ground first. It was riddled with fine vertical tubes left by the roots of grasses. And its fossils were the shells of land snails and the bones of land animals, with no fish or freshwater shells. A dust settling slowly on grassland, year after year, would leave exactly this: grass growing up through each new dusting, and the snails that lived in the grass buried where they died."
+        },
+        {
+          "type": "text",
+          "text": "Richthofen's explanation took decades to win general agreement, and some geologists were still arguing for water into the 20th century. Today the wind origin of loess is settled. The source of the dust varies: the Chinese loess blew mostly from the deserts of Central Asia, while the loess of North America and Europe was mostly ground by glaciers. Loess is therefore not always glacial."
+        }
+      ]
+    },
+    {
+      "title": "Why the wind leaves silt",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Silt is the size class between sand and clay, from 0.05 mm down to 0.002 mm, as in Dirt's *Inside a handful of soil*. Wind sorts it out from the other sizes in the way Geology's *A desert turned to stone* described. Sand is too heavy to stay up in the air, so wind bounces it along the ground in short hops and piles it into dunes close to where it was picked up. Clay-sized particles clump together and stick to the surface, and the finest that get airborne can travel across oceans. Silt rises into the air in a gusty wind, stays aloft for hours or days, and falls out over distances of a few kilometres to a few hundred kilometres."
+        },
+        {
+          "type": "text",
+          "text": "How far a grain travels depends on how fast it falls through the air. A grain of coarse silt, 0.04 mm across, falls at roughly 10 to 15 centimetres a second, while one of fine silt, 0.01 mm across, falls at about 1 centimetre a second, more than ten times more slowly.[^stokes] Carried by the same wind, the fine grain travels many times as far before it reaches the ground. Downwind from a source, a loess sheet therefore becomes both thinner and finer-grained, and the coarse silt is left nearest the source."
+        },
+        {
+          "type": "text",
+          "text": "Glaciers make silt in enormous quantities. As ice drags rocks over its bed, it grinds them into **rock flour**, much of it silt-sized, and meltwater rivers spread that flour across broad plains of sand, gravel and silt in front of the ice, called **outwash** plains. In winter, when the rivers shrink and the plains dry out, the wind lifts the silt. That is why much of the loess in North America and Europe lies along and downwind of the great meltwater rivers of the ice ages, such as the Mississippi and the Rhine, thickest in the bluffs closest to them."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "plume",
+          "caption": "Silt blowing downwind from a source of bare sediment and settling as loess, sorted by size: coarse silt nearest, fine silt farthest. A model, not drawn to the Palouse's exact distances.",
+          "task": "Guess, then change the wind and the floods",
+          "goal": "downwind",
+          "aspect_ratio": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Where the Palouse came from",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Palouse's source lies to its southwest, in the Columbia Basin around the Tri-Cities and Moses Lake. During the last ice age, as Geology's branch on the ice age floods describes, [[Glacial Lake Missoula|@glacial-lake-missoula]] in Montana drained again and again in enormous floods that tore across eastern Washington. The water ponded behind the narrow gap where the Columbia leaves the basin, at Wallula Gap, and in that temporary lake the silt it carried settled out in thick beds, the slackwater deposits whose layers Richard Waitt counted. Rivers draining the Cordilleran ice sheet, the ice that covered British Columbia and reached into northern Washington, added outwash. When the floods ended and the beds dried out, the prevailing southwesterly winds lifted the silt and carried it northeast onto the plateau."
+        },
+        {
+          "type": "text",
+          "text": "Close to the source, there is little loess today. The floods themselves swept across that ground, stripping off the loess down to bare basalt in the **channelled scablands**, the tracts of bare, gouged rock they left across the basin, and sand blown out of the flood deposits still lies there in dune fields and sheets of sand. The loess begins further out and thickens toward the east, so the thickest loess lies a hundred kilometres or more downwind of the source, in the eastern Palouse, where the grains are also finer. Earlier floods and earlier glaciations had played the same part before the last one."
+        },
+        {
+          "type": "text",
+          "text": "Within a single loess sheet there are no layers of the kind water leaves, because the dust arrived a little at a time and grass and roots mixed each year's fall into the last. Between sheets there are breaks. A road cut in the Palouse shows several loess units stacked on top of each other, each capped by a darker band: a buried soil, formed during a long pause when little dust arrived and the surface weathered and grew a topsoil. The oldest units are magnetised in the reversed direction, which dates them to more than 780,000 years ago, and near the top a thin band of pale ash from the eruption of Mount Mazama, which made Crater Lake about 7,700 years ago, marks a recent moment in the dust's arrival."
+        }
+      ]
+    },
+    {
+      "title": "Loess as soil",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Loess makes some of the world's most productive farmland, for several reasons. Its texture, a **silt loam** (mostly silt, with some sand and clay), holds a large amount of water that plants can reach, and its depth lets roots go down two metres or more. A deep Palouse soil can store 200 to 300 mm of water, enough that the rain and snowmelt of winter carry an unirrigated wheat crop through the dry summer. Its minerals are fresh, ground from rock only thousands of years ago and full of feldspar and mica that still release potassium, calcium and magnesium, as lesson 1 described. And the native grassland, the Palouse prairie, built a deep, dark topsoil rich in organic matter over thousands of years."
+        },
+        {
+          "type": "text",
+          "text": "Dry loess is surprisingly strong. Its angular grains are lightly bound by clay and lime, so it stands in near-vertical cliffs, as in the bluffs along the Mississippi at Vicksburg and Natchez, and people in China's Loess Plateau have carved homes into it for millennia. Wet loess loses most of that strength and can slump or collapse suddenly."
+        },
+        {
+          "type": "text",
+          "text": "Loess also erodes easily, because silt grains are too small to resist running water but too large to bind together as clay does. The Palouse once had some of the highest rates of soil erosion measured in the United States, mostly from water rather than wind. Winter rain falling on soil that has thawed at the surface but is still frozen underneath cannot soak in, and it runs off the steep slopes, cutting small channels called rills.[^erosion] On many hilltops the dark topsoil is gone, and the pale subsoil shows through as light patches in the fields. Leaving crop residue on the surface and sowing without ploughing has cut those losses sharply since the 1970s. A gardener on silty soil, on the Palouse or anywhere else, meets the same problem on a small scale: bare silt crusts in heavy rain, as in Dirt's *Reading your soil*, and stays protected under mulch."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Six questions on loess",
+          "task": "Test your understanding",
+          "options": {
+            "items": [
+              {
+                "ask": "The Palouse hills are made of deep, stone-free silt resting on basalt. Why can't the silt have weathered from the basalt underneath?",
+                "choices": [
+                  "Basalt has no quartz and weathers to clay and iron oxides, not silt rich in quartz and feldspar",
+                  "Basalt is too hard to weather at all in a dry climate",
+                  "The basalt is younger than the silt above it"
+                ],
+                "answer": 0,
+                "why": "The silt is mostly quartz and feldspar with mica and volcanic glass. Basalt contains no quartz, and its weathering gives clay and iron oxides with almost no silt or sand."
+              },
+              {
+                "ask": "Which observation did Ferdinand von Richthofen use as evidence that the loess of China was laid down by wind rather than water?",
+                "choices": [
+                  "Its fossils were land snails and land animals, with no freshwater shells",
+                  "Its grains were rounded and frosted like desert sand",
+                  "It was finely layered, one thin bed for each dust storm"
+                ],
+                "answer": 0,
+                "why": "Water deposits hold aquatic fossils and fill low ground first. Loess holds land snails, draped hills and valleys alike, and was full of fine root tubes, as dust settling on grassland would be."
+              },
+              {
+                "ask": "Why is there little loess in the Columbia Basin, close to the source of the Palouse's silt?",
+                "choices": [
+                  "The ice age floods scoured that ground, and blown sand covers much of it",
+                  "The wind there was too weak to drop any silt",
+                  "The silt there weathered to clay and washed away"
+                ],
+                "answer": 0,
+                "why": "The floods that left the silt also stripped the loess from the ground they crossed, down to bare basalt in the scablands, and sand blown out of the flood deposits settled in dunes and sheets nearby."
+              },
+              {
+                "ask": "Why does a dust storm off a dried flood plain leave sand dunes near its source and loess farther away?",
+                "choices": [
+                  "Wind can only bounce sand along the ground, but lifts silt high enough to travel far",
+                  "Sand settles as soon as the wind drops, while silt waits for rain to bring it down",
+                  "Sand forms only where the wind is weakest"
+                ],
+                "answer": 0,
+                "why": "Sand is too heavy to stay suspended, so it hops along the surface and piles into dunes near where it was picked up. Silt rises into the air and falls out over kilometres to hundreds of kilometres."
+              },
+              {
+                "ask": "A road cut in the Palouse shows several sheets of loess, each topped by a dark band. What do the dark bands record?",
+                "choices": [
+                  "Buried soils, formed during long pauses when little dust arrived",
+                  "Layers of ash from eruptions between dust storms",
+                  "Layers of finer silt from years of lighter wind"
+                ],
+                "answer": 0,
+                "why": "While dust was arriving slowly, the surface weathered and grew a topsoil. The next sheet of loess buried that soil, preserving it as a darker band."
+              },
+              {
+                "ask": "How does the deep loess of the Palouse grow wheat without irrigation through a dry summer?",
+                "choices": [
+                  "Its silt stores 200 to 300 mm of winter rain and snowmelt within reach of deep roots",
+                  "Its basalt bedrock releases groundwater upward through the summer",
+                  "Its clay swells shut in summer and stops all evaporation"
+                ],
+                "answer": 0,
+                "why": "Silt loam holds a lot of available water, and the profile is deep enough for roots to go down two metres or more, so the winter's water carries the crop through the summer."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Loess is silt carried by the wind.** Land snails, root tubes and the way it drapes hill and valley alike show it settled as dust on grassland.",
+    "**Grains fall out downwind by size.** Sand stays in dunes near the source, coarse silt settles nearer and fine silt farther, so loess thins and fines downwind.",
+    "**Glaciers supplied the loess of North America and Europe.** Rock flour dried on outwash plains and flood deposits blew out each winter, while China's loess came from deserts.",
+    "**Deep loess stores water but erodes easily.** Its silt holds a winter's rain for summer crops, yet runoff on bare, part-frozen slopes strips the topsoil quickly."
+  ],
+  "journal": [],
+  "footnotes": {
+    "stokes": {
+      "kind": "technical",
+      "title": "How fast dust falls",
+      "text": "A small grain falls at a steady speed set by its weight against the drag of the air, which for silt grows with the square of its diameter: halve the size and it falls four times more slowly. George Stokes worked out the rule in 1851. Turbulence keeps lifting fine grains back up, which is why they travel much farther than their falling speed alone would suggest."
+    },
+    "erosion": {
+      "kind": "digression",
+      "title": "Measuring the loss",
+      "text": "The losses were serious enough that Pullman, in the middle of the Palouse, got one of the ten soil erosion experiment stations Congress authorised in 1929; it opened in 1930 and still runs as the Palouse Conservation Field Station. Surveys over the following decades found many hilltops where the original dark topsoil had been lost completely within a century of the first ploughing."
+    }
+  }
+}

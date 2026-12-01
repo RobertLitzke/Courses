@@ -1,0 +1,161 @@
+{
+  "id": "overridden",
+  "n": 3,
+  "title": "Trees the ice ran over",
+  "teaches": "Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left",
+  "parts": [
+    {
+      "title": "Wood coming out of the ice",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Great Aletsch Glacier, in the Bernese Alps of Switzerland, is the largest glacier in the Alps. In the 1850s its tongue reached further down its valley than at any time since; since then it has melted back by more than three kilometres. On the ground the ice has given up, among the bare rock and rubble, lie tree trunks. Some are logs mixed into the moraines. Others are stumps still standing on their roots, where they grew, with bark on them. Many are European larch, one of the two conifers that make up the highest forests in the Valais. They grew on ground that was under hundreds of metres of ice for most of the last few centuries."
+        },
+        {
+          "type": "text",
+          "text": "So at some time before those centuries the glacier was shorter than it was in the 1850s, short enough for a forest to grow where its tongue later lay, and then it advanced and buried the forest. From the 1980s the Swiss geographer Hanspeter Holzhauser collected the wood that the melting glacier uncovered, and set out to date each of those advances to the year."
+        }
+      ]
+    },
+    {
+      "title": "A kill date",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Geology's *Boulders where they don't belong* showed why a glacier advances: a colder climate or more snow lowers the equilibrium line, and the tongue creeps forward until melting at its lower end again balances the snow gained above. An advancing tongue moves a few metres to a few tens of metres a year. Ahead of it, it shoves up a ridge of rubble, and the trees at the forest edge are pushed over, crushed, or buried by the ice and its debris. Each tree it kills stops growing in the year the ice reaches it."
+        },
+        {
+          "type": "text",
+          "text": "Cross-dating such a tree against a master series from living trees and dated old timber gives the calendar year of its last ring, its **kill date**. How much a kill date says about the glacier depends on what kind of wood it came from. The best is a stump still rooted in growth position with its bark on: it died where it stood, so the ice reached that spot after its last ring grew and before the next one began.[^outwash] A log carried in a moraine died before the ice picked it up, perhaps long before, from a rockfall or old age, so the ice reached the place it now lies in its kill year or later; its kill date gives the earliest the ice can have got there. A log whose outer rings were ground away by the ice lived on past its last surviving ring, so that ring gives only a year the tree was still alive."
+        },
+        {
+          "type": "diagram",
+          "id": "bounds",
+          "caption": "Three pieces of wood from the same glacier's forefield, and what each one's last ring says. An arrow means the true date lies that way from the last ring."
+        }
+      ]
+    },
+    {
+      "title": "Ten advances of the Great Aletsch",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Holzhauser cross-dated the wood from the Aletsch forefield, and from the Gorner Glacier above Zermatt, and dated older wood that would not cross-date with radiocarbon. Together with documents, paintings and the ruins of old irrigation channels, the wood gave the glacier's length over the last 3,500 years. It grew ten times in that span. At other times, in the Bronze Age, in Roman times and in the early Middle Ages, it was about as short as it is now, or shorter."
+        },
+        {
+          "type": "text",
+          "text": "The most recent advances are dated most closely. From about 1300 the glacier grew and reached a maximum shortly after 1369. It shrank back, and from the 12th century to about 1580 farmers drew water from it for the fields of Oberried, above the valley, through a channel called the Oberriederi. Then the glacier advanced again from about 1580. One larch trunk from the forefield was killed by the ice in 1600, part way through that advance, which also put the Oberriederi out of use. The ice peaked around 1678, and after smaller swings reached its greatest length in 1856. These cold centuries, with glaciers far down their valleys across the Alps, are called the **Little Ice Age**."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "forefield",
+          "caption": "A glacier valley in long section from 1250 to today, with the tongue's length shaped on the Great Aletsch. Trees grow wherever the ground has been free of ice for a while; when the ice reaches a tree, it dies, and its kill date is the year it was overrun. Schematic.",
+          "task": "Play the centuries through to today",
+          "goal": "played",
+          "aspect_ratio": 1.6
+        },
+        {
+          "type": "text",
+          "text": "In the model, as at Aletsch, the trees killed in each advance stay hidden under the ice for centuries and come out only as it melts back, the oldest kill dates furthest down the valley. A rooted stump with a kill date of 1600 lies up the valley from the moraines of 1678 and 1856: the ice that killed it kept advancing past it for decades.[^alaska]"
+        }
+      ]
+    },
+    {
+      "title": "The trees that came after",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kill dates show when the ice was advancing. The other half of a glacier's history, when it let go of the ground, is written by the trees that grew afterwards. When a glacier shrinks back from a moraine, it leaves bare rubble. Seeds blow in, and after a delay seedlings take root and grow into trees. The oldest tree on a moraine is likely one of the first that took root there. Its age gives a year by which the ice had certainly gone, and adding the delay before the first seedlings took root estimates when the ice actually left."
+        },
+        {
+          "type": "text",
+          "text": "In 1957 and 1958 Robert Sigafoos and E. L. Hendricks of the US Geological Survey did this on the moraines below the Nisqually Glacier, on the south side of Mount Rainier. They cored 179 trees and counted 74 stumps, and to measure the delay they looked at trees growing where the glacier's front had stood at known dates. The delay there was only a few years, and they used five. The oldest trees on the outermost moraines, about a mile below where the glacier then ended, were less than 120 years old. The Nisqually Glacier, they concluded, began to shrink back from that moraine in about 1840. How sure that date is, and what else can check it, is lesson 4."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on trees and glaciers",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "Why do tree trunks come out of the ground in front of a melting Alpine glacier?",
+                "choices": [
+                  "The glacier was once shorter, forest grew there, and a later advance killed and buried it",
+                  "Trees grow on the surface of the ice and sink through it as it melts",
+                  "Rivers carried the logs up the valley from forests below"
+                ],
+                "answer": 0,
+                "why": "Forest can only grow on ground free of ice, so the wood shows the glacier was once shorter than in the 1850s before it advanced over the trees."
+              },
+              {
+                "ask": "Which piece of wood gives the closest date for when a glacier's front reached a spot?",
+                "choices": [
+                  "A stump still rooted where it grew, with bark on, cross-dated to its last ring",
+                  "A log mixed into a moraine, cross-dated to its last surviving ring",
+                  "A log whose outer rings were ground away by the ice"
+                ],
+                "answer": 0,
+                "why": "A rooted stump died where it stood, and with its bark on, its last ring is the year the ice killed it."
+              },
+              {
+                "ask": "A log in a moraine has a last ring of 1612. What does that say about when the ice reached the place it lies?",
+                "choices": [
+                  "In 1612 or later: the ice can only have picked the log up after it died",
+                  "Exactly in 1612, because logs die when the ice reaches them",
+                  "Not after 1612: the ice must have arrived first and killed it later"
+                ],
+                "answer": 0,
+                "why": "The tree may have died of something else and lain for years before the ice picked it up, so its kill date is the earliest the ice can have got there."
+              },
+              {
+                "ask": "How does the oldest tree on a moraine help date a glacier's retreat?",
+                "choices": [
+                  "The ice must have left before it took root, so its age plus the delay before seedlings arrive estimates when the ice left",
+                  "It took root the year the ice reached its greatest length",
+                  "Its rings record the year the moraine was pushed up"
+                ],
+                "answer": 0,
+                "why": "No tree grows under ice. The oldest tree's first ring is a year by which the ice had gone, and the delay before seedlings take root fills the gap."
+              },
+              {
+                "ask": "What did the fossil trees of the Great Aletsch Glacier show about its history over 3,500 years?",
+                "choices": [
+                  "It advanced ten times, and at times was about as short as today or shorter",
+                  "It grew steadily until 1856 and has shrunk only since then",
+                  "It has always been at least as long as it was in 1856"
+                ],
+                "answer": 0,
+                "why": "Forests could grow far up the valley in warm spells, and the kill dates and radiocarbon dates of their wood mark each advance."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Trees killed by advancing ice date the advance.** A stump still rooted where it grew, cross-dated to the ring under its bark, gives the year the glacier front reached it.",
+    "**Each kind of wood bounds the date differently.** A log carried in a moraine gives the earliest the ice can have arrived, and a log with worn outer rings only a year it still lived.",
+    "**The oldest tree on a moraine dates the retreat.** The ice had left before it took root, and its age plus the delay before seedlings arrive estimates when.",
+    "**Alpine glaciers advanced again and again.** Fossil trees show the Great Aletsch Glacier grew ten times in 3,500 years, and was at times as short as today."
+  ],
+  "footnotes": {
+    "outwash": {
+      "kind": "technical",
+      "title": "Killed before the ice arrived",
+      "text": "A glacier can kill trees before it touches them. Meltwater spreads sand and gravel, called outwash, over the valley floor in front of an advancing tongue and buries tree roots, and ice can dam a side valley into a lake that drowns its forest. Trees killed that way die years before the ice front reaches them, so their kill dates are earlier than the advance itself."
+    },
+    "alaska": {
+      "kind": "digression",
+      "title": "The same in Alaska",
+      "text": "Gregory Wiles, David Barclay and Parker Calkin cross-dated more than a hundred logs in front of glaciers in Prince William Sound, Alaska. At Ultramarine Glacier the ice killed four trees from 1692 to 1697, ten from 1701 to 1703 and twelve from 1711 to 1715, as its front crept through the forest. At Tebenkof Glacier nine of the eleven latest logs died between 1633 and 1653."
+    }
+  },
+  "journal": []
+}

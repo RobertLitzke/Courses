@@ -1,0 +1,248 @@
+{
+  "id": "flax",
+  "n": 1,
+  "title": "Fibres from a stem",
+  "teaches": "The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches",
+  "parts": [
+    {
+      "title": "The golden river",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Through the 19th century, every summer, the river Lys at Kortrijk in Flanders filled with wooden crates of flax. Farmers along its banks pulled the plants up by the roots, tied them in bundles, packed them upright in crates weighted with stones and sank them in the slow brown water for a week or two. Then the bundles were hauled out, stood in rows to dry, and the next crates went in. The water turned yellow, and the smell of rotting stems hung over the valley. Kortrijk flax was sold all over Europe as some of the best there was, and the Lys became known as the **Golden River**."
+        },
+        {
+          "type": "text",
+          "text": "The flax trade had its own explanation for the quality: something in the Lys water itself made it better for retting than any other river. Kortrijk's flax museum, Texture, now calls that a legend, and points out that the cause may have run the other way, since retting is what turned the water yellow.[^lys] In this lesson we look at what actually happens to a flax stem in a retting pond. Fabric & Form's lesson on fibres described the steps: retting, breaking, scutching and hackling. Here we look inside the stem to see which cells become the linen thread, what the plant grew them for, and why rotting the stem for exactly the right number of days frees them."
+        }
+      ]
+    },
+    {
+      "title": "Where the fibre is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A flax plant grows about a metre tall on a stem only 2 or 3 mm thick, and it has to stand up to wind and rain for a whole summer. In Botany's *Boxes full of water* a soft stem is held up by turgor, the pressure of water in its cells. Flax adds something stiffer. Cut across its stem and, under a microscope, you see a set of rings."
+        },
+        {
+          "type": "diagram",
+          "id": "stem",
+          "caption": "A flax stem cut across, about 2.5 mm wide, with one fibre bundle enlarged. Drawn from published micrographs, simplified."
+        },
+        {
+          "type": "text",
+          "text": "On the outside is the skin of the stem, one cell thick, and under it a few layers of soft green cells, the cortex. Next comes a ring of 20 to 40 tight clusters of cells with very thick walls: the [[fibre bundles|fibre]]. Just inside them is the [[phloem|sugar]], the sieve tubes of Botany's *The ring around the trunk* that carry sugar down from the leaves. Inside that is a thin layer of dividing cells (the cambium), then a thick cylinder of [[wood|wood]], the xylem, and in the middle a hollow where the pith has torn apart as the stem grew."
+        },
+        {
+          "type": "text",
+          "text": "The fibre bundles grow from the same young tissue as the phloem and sit on its outer edge, so botanists call them **phloem fibres**, or **bast**, an old word for the fibrous inner bark of a plant.[^bast] They are the stem's reinforcement. Placed in a ring near the outside, as far from the centre as they can be, they resist bending in the same way the steel in a hollow tube does. The woody core, which flax processors call the **shive**, is what has to be broken and beaten off. Linen comes from the ring of bast, and almost everything else in the stem is waste."
+        },
+        {
+          "type": "text",
+          "text": "The cord from Abri du Maras in Fabric & Form's first lesson was made of the same kind of tissue: the inner bark of a tree is its phloem, and the fibre cells in it can be stripped off in long ribbons. Lime trees, willows and nettles have given people cord and cloth in many parts of the world."
+        }
+      ]
+    },
+    {
+      "title": "One cell, centimetres long",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each fibre in a bundle is a single cell. It is about 20 microns across, a fifth of the width of the cells in Botany's lettuce leaf, and usually 2 to 4 cm long, so it is more than a thousand times longer than it is wide. Its two ends taper to fine points. When it is mature it is dead: the living contents are gone, and what is left is the wall, so thick that the space in the middle, the **lumen**, is a thin line."
+        },
+        {
+          "type": "text",
+          "text": "A cell that long cannot grow simply by stretching in place, because its neighbours would have to stretch with it. A young flax fibre lengthens at its two tips, which push their way between the walls of the cells around them, prising them apart, and it keeps doing so for several days while the stem grows.[^intrusive] The cells around it keep their own size. This is called **intrusive growth**, and it is why the cells of a bundle overlap one another like the bricks in a wall, each one's pointed ends slid between the middles of others."
+        },
+        {
+          "type": "text",
+          "text": "Fabric & Form gave flax fibres as 25 cm to more than a metre long. Those are not single cells but whole bundles of 10 to 40 overlapping cells, glued along their sides. The bundles themselves are joined to their neighbours up and down the stem, so a strand pulled from a retted stem can run almost its whole length. Hackling, the combing step, splits these strands into finer ones. Fine linen is made of strands split into fewer cells across, not of longer cells."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "A flax fibre is a single dead cell, about 20 microns wide and 2 to 4 cm long, almost all wall.",
+            "The long strands of the textile trade are bundles of overlapping fibre cells, glued along their sides."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What retting rots",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plant cells are not glued to each other by their walls alone. Between neighbouring cells is a thin layer called the **middle lamella**, made mostly of [[pectin|pectin]], the substance that sets jam. Pectin is a long chain molecule built from sugars, which holds a lot of water and sticks the walls of young, soft cells together. Thick-walled fibre cells have little pectin in their own walls, and are made mostly of cellulose. The soft tissues around them, the cortex, the skin and the softer cells of the phloem, are rich in pectin and have thin walls."
+        },
+        {
+          "type": "text",
+          "text": "Retting uses that difference. In a pond or a slow river, [[bacteria|microbe]] that live in water and mud, many of them of the genus *Clostridium*, which thrive without oxygen, grow on the soaked stems and make enzymes that break pectin apart. They eat the soft tissue first, and as it dissolves, the fibre bundles come loose from the skin outside them and the woody core inside. That is all the retter needs. The glue inside the bundles is tougher, and they mostly stay whole."
+        },
+        {
+          "type": "text",
+          "text": "The difficulty is knowing when to stop. Pull the flax out too soon, and pieces of shive and skin cling to the fibre and have to be torn away in scutching, taking fibre with them. Leave it too long, and the bacteria move on to the bundles, separating them into short single cells, and then start on the cellulose of the fibre walls. Over-retted flax is weak and much of it ends up as tow, the short waste fibre. How fast all this happens depends mostly on temperature: bacteria grow faster in warm water. Retters judged it by hand, by bending a few stems each day to see whether the core snapped cleanly away from the fibre."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "ret",
+          "caption": "A fibre bundle in its stem, soaking in a retting pond. A simplified model: the times are typical of warm-water and cold-water retting, but not measured values.",
+          "goal": "retted",
+          "task": "Guess, then find a day when the fibre comes away clean and still strong."
+        },
+        {
+          "type": "text",
+          "text": "Most European flax is now **dew-retted** instead: the pulled plants are left lying in rows on the field for three to six weeks, and [[fungi|microbe]] growing on them in the dew and rain do the same work as the pond bacteria, more slowly. It uses no water and makes no smell, but depends on the weather.[^dew] On the Lys, retting moved out of the river during the 20th century into tanks of heated water, where at around 30 °C flax retted in a few days."
+        }
+      ]
+    },
+    {
+      "title": "Why linen hardly stretches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Linen is strong, and it barely stretches: a flax fibre breaks after being stretched by about 2 or 3 percent of its length, while a cotton fibre stretches about 7 percent before it breaks, and coir, the fibre of a coconut husk, 15 to 30 percent. The difference lies in how the cell wall is built. A cell wall is not a smooth skin. It is made of [[cellulose|cellulose]] chains bundled into strands a few millionths of a millimetre thick, called **microfibrils**, which are very strong along their length, set in a softer filling of other substances. Lesson 3 looks at how the cell makes them. Here what matters is that the cell lays them down wound round itself in a spiral, and the angle of that spiral differs from plant to plant."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "angle",
+          "caption": "A fibre cell's wall with its cellulose strands wound at an angle to the cell's length, pulled from both ends. The stretch is a simple geometric model; the marks are measured ranges.",
+          "goal": "ends",
+          "task": "Pull a fibre with a steep winding and one with a shallow winding."
+        },
+        {
+          "type": "text",
+          "text": "In flax the strands run nearly straight along the cell, at 5 to 10 degrees from its axis. When the fibre is pulled, the strands take the load directly, so it is stiff and strong and stretches very little before they break. When the strands are wound at a wide angle, like the coils of a spring, the cell can stretch a long way by letting the coils straighten out before the strands themselves are pulled. Coir's strands are at 30 to 45 degrees, and a coir doormat flexes and recovers for years. The innermost layer of a flax fibre's wall, called the gelatinous layer after its jelly-like look under the microscope, is almost pure cellulose with its strands running almost exactly along the cell. Plants lay down walls like this in tissue that has to resist being pulled, such as the upper side of a leaning branch."
+        },
+        {
+          "type": "text",
+          "text": "The winding angle sets how far a fibre can stretch, not by itself how strong it is. Jute's strands lie at a low angle too, but jute makes coarse, weak sacking, because its cells are only 2 or 3 mm long and stiffened with lignin, Botany's tough glue in wood, which makes them brittle and turns them brown in sunlight. Hemp's cells are like flax's. Ramie, a nettle relative grown in China for thousands of years, has the longest fibre cells of any plant used for cloth, often 10 to 25 cm.[^ramie]"
+        },
+        {
+          "type": "key_ideas",
+          "title": "Hold on to",
+          "points": [
+            "A cell wall is cellulose strands (microfibrils) wound round the cell at an angle.",
+            "Strands near the cell's axis, as in flax, give a stiff fibre that hardly stretches; a wide winding, as in coir, lets it stretch."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pulled, not cut",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every step of old flax work follows from where the fibre sits. Flax is pulled up by the roots rather than cut, because the bundles run down into the root and a cut stem loses length. It is retted so that bacteria free the bast ring from the tissues on either side of it. It is dried and broken with a wooden brake, which snaps the brittle woody core into short pieces while the flexible bundles bend. Scutching knocks those pieces off. Hackling splits the bundles into fine strands and combs out the short ones, the tow. The plant had grown its fibres as a reinforcing ring round a stem; the flax worker's job was to take away everything else."
+        },
+        {
+          "type": "text",
+          "text": "Flax grown for fibre is also grown differently from flax grown for its seed, linseed. Sown thickly, the plants crowd each other, grow tall and thin, branch little and flower late, which puts more of the stem into long, straight bast. Sown thinly, the same species branches and spends its sugar on seeds. Fibre flax is harvested when the lower stem turns yellow, a few weeks after flowering, before the fibres grow coarse."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on flax and its fibre.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "In which tissue of a flax stem do linen fibres grow?",
+                "choices": [
+                  "In bundles on the outer edge of the phloem",
+                  "In the woody core at the middle of the stem, the shive",
+                  "In the soft green cortex between the skin and the phloem",
+                  "In the sieve tubes themselves, which carry sugar down"
+                ],
+                "answer": 0,
+                "why": "Flax fibres are phloem fibres, or bast: bundles of thick-walled cells in a ring just outside the sieve tubes. The woody core is the waste that scutching removes."
+              },
+              {
+                "ask": "What do the bacteria in a retting pond mainly eat?",
+                "choices": [
+                  "The pectin-rich soft tissue that holds the fibre bundles in the stem",
+                  "The cellulose of the fibre walls, which softens them for spinning",
+                  "The lignin of the woody core, so that it dissolves away completely",
+                  "The sugar in the phloem, which would otherwise stain the linen"
+                ],
+                "answer": 0,
+                "why": "Pectin glues the soft tissues together and to the bundles. Rotting it frees the bundles from the skin and the woody core; the cellulose fibre is attacked only if retting goes on too long."
+              },
+              {
+                "ask": "Flax is left in a warm retting pond for weeks longer than it needs. What comes out?",
+                "choices": [
+                  "Weak, short fibre, because the bacteria start on the bundles",
+                  "Very clean, strong fibre, since more of the stem is gone",
+                  "The same fibre, because bacteria cannot digest cellulose",
+                  "Fibre still stuck to the woody core, which needs more time"
+                ],
+                "answer": 0,
+                "why": "Once the soft tissue is gone, the bacteria separate the bundles into single short cells and attack the fibre walls, so over-retted flax is weak and much of it becomes tow."
+              },
+              {
+                "ask": "Why does a linen thread stretch so much less than a coir rope?",
+                "choices": [
+                  "Flax wall strands run nearly along the cell; coir's are wound steeply",
+                  "Flax cells are full of water under pressure; coir cells are empty",
+                  "Flax is made of cellulose; coir is made of a stretchy protein",
+                  "Flax fibres are short single cells; coir fibres are long bundles"
+                ],
+                "answer": 0,
+                "why": "A wall with strands near the cell's axis takes a pull directly. A steep spiral, as in coir, can straighten out like a spring before the strands themselves bear the load."
+              },
+              {
+                "ask": "A linen strand 60 cm long is pulled from a retted flax stem. What is it?",
+                "choices": [
+                  "A bundle of many overlapping fibre cells, each a few centimetres long",
+                  "One fibre cell that grew the whole height of the stem",
+                  "A sieve tube from the phloem, emptied of its sap",
+                  "A strip of the stem's skin that was not rotted away"
+                ],
+                "answer": 0,
+                "why": "Single flax fibre cells are about 2 to 4 cm long. They overlap like bricks and are glued along their sides, so a strand can run much of the stem's length."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Linen comes from phloem fibres.** Flax grows bundles of thick-walled fibre cells in a ring outside its phloem, which stiffen a tall, thin stem against bending.",
+    "**A flax fibre cell is centimetres long.** Each is a single dead cell 2 to 4 cm long that grew by pushing its tips between its neighbours, and the long strands of the trade are bundles of them.",
+    "**Retting rots the tissue round the fibre.** Bacteria or fungi digest the pectin-rich soft tissue and free the bundles, but left too long they weaken the fibre itself.",
+    "**Strands along the cell make a fibre stiff.** Flax's cellulose strands lie at 5 to 10 degrees to the cell's length, so linen hardly stretches, while coir's steep spiral lets it give."
+  ],
+  "footnotes": {
+    "lys": {
+      "kind": "digression",
+      "title": "The golden river",
+      "text": "The Texture museum in Kortrijk, which is devoted to flax and the Lys, describes the special-water story as a legend. What retters did value was clean, slowly moving water, which carries away the acids and waste the bacteria make; in a still, foul pond they can stain the fibre. Retting in the river itself ended during the 20th century, as heated tanks took over."
+    },
+    "bast": {
+      "kind": "technical",
+      "title": "Bast",
+      "text": "Bast is an Old English word for the inner bark of the lime (linden) tree, which was soaked and stripped to make rope and mats. Botanists now use it for any fibre from the phloem region of a stem: flax, hemp, jute, ramie and nettle are all bast fibres. Cotton, a seed hair, and sisal, from a leaf, are not."
+    },
+    "intrusive": {
+      "kind": "technical",
+      "title": "Many nuclei",
+      "text": "A young flax fibre is unusual in another way: it divides its nucleus several times without dividing the cell, so one fibre cell carries several nuclei along its length while it grows. Its wall then thickens for weeks after it stops lengthening."
+    },
+    "dew": {
+      "kind": "digression",
+      "title": "Weather and dew retting",
+      "text": "Dew retting needs the right mix of damp and dry. In a dry summer the fungi barely grow; in a wet one they over-ret the flax before it can be lifted. Growers in northern France, Belgium and the Netherlands, which now produce most of the world's fibre flax, turn the rows with a machine partway through so both sides ret evenly."
+    },
+    "ramie": {
+      "kind": "technical",
+      "title": "Ramie",
+      "text": "Ramie, *Boehmeria nivea*, is not retted. Its bark is stripped and the gum boiled off in alkali, a process called degumming. Its very long cells give a lustrous, strong cloth that creases even more readily than linen."
+    }
+  }
+}

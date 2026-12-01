@@ -1,0 +1,151 @@
+{
+  "id": "wrong-clock",
+  "n": 4,
+  "title": "When a living clock is wrong",
+  "teaches": "Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks",
+  "parts": [
+    {
+      "title": "Two dates for one glacier",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the 1950s two studies dated the last great advance of the Nisqually Glacier on Mount Rainier from the trees below it, and got answers about ninety years apart. In a paper of 1956 A. E. Harrison put the glacier's greatest recent length at about 1750. He counted rings on trees growing on its moraines, though not always all the way to the centre, and added 35 years for the time bare rubble waited before trees took root, a delay he estimated from the trees on a moraine left in 1883. In a study published in 1961, Robert Sigafoos and E. L. Hendricks, whose work is in lesson 3, cored many more trees, measured the delay at places where the glacier's front had stood at known dates, found it to be only a few years, and used five. On their reading the oldest trees on the outer moraines were less than 120 years old, and the glacier began to shrink back from them in about 1840. One date is for the glacier at its greatest length and the other for when it began to shrink, but a glacier holds its greatest length only a few years or decades, so the gap between them is mostly disagreement.[^kautz]"
+        },
+        {
+          "type": "text",
+          "text": "Both studies worked in the same valley, on the same set of moraines. Their dates differ mostly because they made different assumptions to get from a count of rings to the year the ice left, and every step of that path can add or lose years. Each step can be checked."
+        }
+      ]
+    },
+    {
+      "title": "Years the rings don't show",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dating a moraine from a tree adds four numbers to the ring count: the years the tree took to grow to the height of the core, the rings the core missed near the centre, any rings the tree never grew, and the wait before the first seedling took root. The moraine's date is the year of the tree's first ring, after the first three corrections, minus the wait. Leave out any of them and the date comes out too late. A core is taken with a hollow drill, called an increment borer, screwed into the trunk at a convenient height, often near the base or at chest height. A sapling took several years to grow that tall, and those years are not in the core. The borer can also pass beside the pith, the soft centre left by the first year's shoot, rather than through it; then the innermost rings are missing too, and their number is estimated from how sharply the innermost ring curves. And if the rings are counted rather than cross-dated, any ring the tree failed to grow in a bad year goes uncounted."
+        },
+        {
+          "type": "text",
+          "text": "Missing rings are common in exactly the trees these lessons use. Lesson 1's damaged trees on the San Andreas made rings so thin that some were missing in places, and trees near the tree line can grow no ring at all on part of the trunk in a cold summer. Cross-dating finds them, because a missing ring shows up as a shift where the pattern stops matching the master series; counting cannot. A false ring, a band of dense wood in mid-season after a drought, can be counted as an extra year; cross-dating catches that too. Botany's *Rings that tell time* mentioned both in a footnote. On a moraine they decide whether a date is right."
+        },
+        {
+          "type": "text",
+          "text": "The fourth number is the wait before the first seedling takes root, the **ecesis interval**. It depends on how far the nearest seed trees are, how quickly the rubble settles, what grows there first and the local climate. Sigafoos and Hendricks found a few years on the Nisqually; Harrison's count on a moraine of 1883 suggested 35. In Prince William Sound in Alaska, tree-ring workers use 15, from studies that found 6 to 20. The interval has to be measured near the moraine being dated, on ground the ice is known to have left in a given year, and the date moves with it year for year."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "four-clocks",
+          "caption": "A moraine that a survey shows the ice left in 1840, dated from its oldest tree in 1958 and from its largest lichen. Each correction changes the tree's date; the lichen's date depends on where its growth curve came from. A model with typical numbers.",
+          "task": "Bring the tree's date within five years of the survey",
+          "goal": "close",
+          "aspect_ratio": 1.7
+        }
+      ]
+    },
+    {
+      "title": "Above the trees",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "High moraines above the tree line, and moraines in the Arctic, have no trees on them. They have lichens, partnerships of a fungus and an alga that grow as crusts on bare rock. Fungi's *Dating a moraine by its lichens* explains the method in full: crust lichens such as the yellow-green map lichen, *Rhizocarpon geographicum*, settle on fresh rock a few years after the ice leaves and grow outward very slowly, often less than half a millimetre a year. Measure the largest lichen on a moraine and read its age off a growth curve, which is made by measuring the largest lichens on surfaces of known age nearby, such as dated gravestones, buildings or moraines that appear in old photographs."
+        },
+        {
+          "type": "text",
+          "text": "A lichen date is a rougher clock than a tree. The curve fits only the climate and rock it was measured on: a curve from gravestones in a valley town, where lichens grow faster, makes a high moraine look too young. Long-lying snow can kill lichens, so the largest one alive may not be the first that settled. Two neighbouring lichens can grow into one that looks like a single old one. With care, lichen dates are good to perhaps a tenth or a fifth of the age; a moraine 200 years old is dated to within a few decades, not to the year."
+        }
+      ]
+    },
+    {
+      "title": "One clock against another",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every method in these lessons is checked the same way: against a clock that fails differently. Written records gave the days of the 1812 and 1700 earthquakes that the rings could only place in a winter. At Aletsch, paintings, documents and the old irrigation channel gave the glacier's position in years the wood said nothing about. On Mount Rainier, a soldier's journal of 1857 and photographs from 1884 onward fix where the Nisqually's front stood. Radiocarbon dates the same wood independently, roughly but with no counting involved, and is the only clock for wood too old to cross-date."
+        },
+        {
+          "type": "text",
+          "text": "Within tree rings themselves, the check is numbers. One tree's rings can mislead; a dozen trees that cross-date with the master series and with each other, from different sites, and that agree on a year, are hard to argue with. That is why the dates of lesson 1 rest on nine trees spread along 12 kilometres of fault, and lesson 2's on cedars and survivors spread along 100 kilometres of coast. A date that several kinds of clock and many trees agree on is about as certain as a date before written history gets."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on trusting a living clock",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "A core taken 50 cm above the ground has 90 rings. Why is the tree older than 90 years?",
+                "choices": [
+                  "The years it took to grow 50 cm tall are below the core, and the drill may have missed the pith",
+                  "Trees always grow one extra ring in their first year that no core shows",
+                  "Cores lose their outer rings when they are pulled out of the trunk"
+                ],
+                "answer": 0,
+                "why": "The core holds only the rings at its own height and only as far in as it reached. Both missing parts are years of the tree's life."
+              },
+              {
+                "ask": "Why does cross-dating catch a missing ring when counting does not?",
+                "choices": [
+                  "The pattern of wide and thin rings stops matching the master series at the gap",
+                  "A missing ring leaves a visible gap in the wood that is easy to count",
+                  "Cross-dating counts the rings twice and takes the larger number"
+                ],
+                "answer": 0,
+                "why": "After a missing ring, every later ring is matched against the wrong year of the master, so the match fails until the gap is found."
+              },
+              {
+                "ask": "Two studies date the same moraine from the same trees but assume a 5-year and a 35-year wait before the first seedlings. What happens to their dates?",
+                "choices": [
+                  "They differ by 30 years, the longer wait giving the earlier date",
+                  "They agree, because the wait cancels out in the ring count",
+                  "The longer wait gives the later date"
+                ],
+                "answer": 0,
+                "why": "The date is the oldest tree's first ring minus the wait, so it moves year for year with the wait assumed."
+              },
+              {
+                "ask": "A lichen growth curve made on gravestones in a valley town is used on a high, windswept moraine. What is the likely error?",
+                "choices": [
+                  "The moraine looks too young, because lichens grow faster in the valley than on the moraine",
+                  "The moraine looks too old, because valley lichens grow more slowly",
+                  "No error, because lichens grow at the same rate everywhere"
+                ],
+                "answer": 0,
+                "why": "A faster curve reads a given lichen size as fewer years. Curves fit only the climate and rock they were measured on."
+              },
+              {
+                "ask": "Which makes a tree-ring date for an event most trustworthy?",
+                "choices": [
+                  "Many trees at several sites cross-dating and agreeing, with a record of another kind that fits",
+                  "One very old tree whose rings are unusually clear",
+                  "A ring count repeated several times by the same person"
+                ],
+                "answer": 0,
+                "why": "Single trees can miss rings or respond to local causes. Agreement across trees, sites and methods with different weaknesses is the check."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Ring counts alone make surfaces look too young.** Missing rings, a core that misses the pith and the years spent growing to coring height all hide years of a tree's life.",
+    "**The wait before seedlings must be measured locally.** It ranges from a few years to decades between sites, and a moraine's date moves year for year with the value assumed.",
+    "**Lichens date surfaces where no trees grow.** The largest lichen read against a local growth curve gives an age good to a tenth or a fifth, not to the year.",
+    "**Independent clocks check each other.** Records, photographs, radiocarbon and many trees agreeing catch the errors that any one method makes on its own."
+  ],
+  "footnotes": {
+    "kautz": {
+      "kind": "digression",
+      "title": "A soldier on the glacier",
+      "text": "In July 1857 Lieutenant August Kautz of the US Army, stationed at Fort Steilacoom, crossed the Nisqually Glacier on one of the first attempts to climb Mount Rainier. He wrote in his journal that the glacier's front reached a narrow rock channel, near where the Glacier Bridge on the park road crosses the river today. In 1884 Allen Mason took the first photographs of it. Since 1918 the front has been measured almost every year."
+    }
+  },
+  "journal": []
+}

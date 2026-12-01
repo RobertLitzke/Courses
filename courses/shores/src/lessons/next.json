@@ -1,0 +1,167 @@
+{
+  "id": "next",
+  "n": 4,
+  "title": "A shore that will move again",
+  "teaches": "What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one",
+  "parts": [
+    {
+      "title": "A gauge where the sea falls",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tide gauge at Neah Bay, on the Makah Reservation at the northwest tip of Washington, has recorded the height of the sea since 1934. Averaged over those ninety years, the sea there has fallen against the land by about 1.7 millimetres a year, about 15 centimetres in all. Seattle's gauge, running since 1899, shows the sea rising against the land by about 2.1 millimetres a year, close to the world's average over that time. The ocean at Neah Bay rose like everywhere else. The land there rose faster, by roughly 3 to 4 millimetres a year."
+        },
+        {
+          "type": "text",
+          "text": "Geology's *Barnacles above the tide* has everything needed to explain it. The Cascadia subduction zone, where the Juan de Fuca plate sinks beneath North America, is locked. While it is locked, the edge of the continent nearest the trench is dragged down and the crust behind it is squeezed into a slow bulge. Neah Bay sits on that bulge. So does the rest of Washington's outer coast, which is rising more slowly, by about 1 to 3 millimetres a year along most of its length."
+        },
+        {
+          "type": "text",
+          "text": "The bulge will not last. When the fault slips, the band nearest the trench, mostly under the sea off Washington, jumps up, and the bulge collapses. The coast that has been rising slowly for three centuries will drop in a few minutes, at Neah Bay perhaps by a metre or more. The best guide to what that will do to the life of the coast is what the last earthquake did."
+        }
+      ]
+    },
+    {
+      "title": "What the last one did",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Geology's *The orphan tsunami* tells how geologists found and dated the last great Cascadia earthquake, at about nine in the evening on 26 January 1700. In the banks of the tidal rivers of southwest Washington, Brian Atwater and others found the meadows and forests of that time buried under grey tidal mud, and on the Copalis River and around Willapa Bay the trunks of the cedars and spruce it killed still stand."
+        },
+        {
+          "type": "text",
+          "text": "Read with the rulers of lesson 1, those buried soils say what happened to the shore. The foraminifera and diatoms in the mud just above each buried soil come from the low, often flooded part of a tideflat; those in the soil itself come from a marsh or a meadow near the highest tides. In southwest Washington the jump between them points to a drop of about half a metre to a metre and a half in 1700, with some estimates up to 2 metres.[^estimates] The first mud over the old soils came within weeks, as it did at Portage. Above it, the diatoms show the flats building back up and turning to marsh again, over decades."
+        },
+        {
+          "type": "text",
+          "text": "Atwater's riverbanks hold a whole stack of such soils, each a marsh dropped and buried and rebuilt. Combined with records offshore, they show about twenty great earthquakes on Cascadia in the past 10,000 years. The average gap is about 500 years, but the gaps have ranged from a couple of centuries to about a thousand, so the average says little about when the next will come."
+        }
+      ]
+    },
+    {
+      "title": "Willapa next time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Willapa Bay is a large, shallow estuary behind the Long Beach Peninsula, about half of it tideflat at low tide. It holds broad meadows of eelgrass, oyster beds that make it one of the largest sources of farmed oysters in the United States, salt marshes along its edges and its rivers, and forests of spruce and cedar coming down to the shore. Each spring, flocks of migrating shorebirds, western sandpipers and dunlin above all, stop there to feed on the flats."
+        },
+        {
+          "type": "text",
+          "text": "A drop like that of 1700 would move every one of those bands at once. The salt marshes would go first, as Portage's meadow did: within a season much of the marsh would be bare tideflat, and the trees at its upper edge would die and stand as a new ghost forest. Pastures diked off from the bay would flood wherever the dikes broke or were overtopped. The eelgrass meadows would shift. The upper edge of eelgrass is set by drying at low tide, and its lower edge by light, because the plant needs enough sunlight through the murky water. A drop puts the deepest eelgrass in water too dark to live and opens flats near the top that were too dry, so the meadows would die back at their lower edge and spread at their upper edge, over years. Oysters, which live on the flats and in the channels, would mostly survive being deeper, as the barnacles of lesson 2 survive a drop on rock, though tsunami waves and moving sand would bury or scatter many beds."
+        },
+        {
+          "type": "text",
+          "text": "For a while the bay would hold more tideflat and less marsh than it does now, which suits the shorebirds that feed on open mud and worms, and costs the animals that live in marsh, such as voles and the birds that nest there. How long that lasts depends on the race the next section describes."
+        },
+        {
+          "type": "text",
+          "text": "On the rocky shores of the Olympic coast, from Cape Flattery to Kalaloch, a drop would play out as lesson 2 described: the bands of barnacles and mussels left lower on the rock would be eaten down by sea stars over months, and new bands would settle higher within a season or two. Any rock that the earthquake lifts instead would lose its kelp and lower bands, and those would return only as fast as their young can travel. Robert Paine's study shores at Mukkaw Bay and Tatoosh Island, near Neah Bay, lie on the stretch of coast that is rising now and expected to drop."
+        }
+      ]
+    },
+    {
+      "title": "The race",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Between earthquakes, a dropped marsh is in a race. Mud builds its surface up, and the land rises slowly as the fault locks again; meanwhile the sea rises. If the surface gains on high tide, the marsh comes back. If the sea rises faster than mud and land rise together, the surface falls further below high tide every year and the flat never becomes marsh again."
+        },
+        {
+          "type": "text",
+          "text": "Ecologists have built that race into models of marshes, starting with those of James Morris and colleagues in 2002 and drawn together by Matthew Kirwan and Patrick Megonigal in 2013. The models share a feature that the Portage lesson showed: the deeper a marsh surface lies below high tide, the faster mud builds it up. So a marsh can keep pace with rising seas up to a limit, by sitting a little lower and catching more mud. Past that limit, which depends mostly on the silt in the water, it drowns. The figure runs a marsh on a Washington bay through two earthquake cycles with all three drivers."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "cycle",
+          "caption": "A marsh surface on a Washington bay over a thousand years, with an earthquake at the start and another 500 years later. Between them, mud and the slowly rising land lift the surface while the sea rises. The band where marsh plants live is shaded green. A model.",
+          "task": "Find a sea-level rise that the marsh cannot keep up with",
+          "goal": "drown",
+          "aspect_ratio": 1.45
+        },
+        {
+          "type": "text",
+          "text": "In the centuries after 1700 the race was easy. The sea rose by perhaps a millimetre a year or less until the 1900s, and the land of southwest Washington rose by a millimetre or two, so the mud only had to fill the hole the earthquake left. The marshes of Willapa came back. The sea is now rising by about 3 to 4 millimetres a year worldwide, and most projections have it rising faster still through this century. A marsh dropped by a metre in the next earthquake would have to rebuild against a sea rising several times faster than it did after 1700. In a bay that carries little silt, much of it might stay tideflat for a very long time."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the next Cascadia earthquake",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "The tide gauge at Neah Bay shows the sea falling by about 1.7 mm a year, while the world's oceans rise. Which explanation is best?",
+                "choices": [
+                  "The locked Cascadia fault is squeezing the crust behind the trench into a slow bulge, and Neah Bay is rising on it faster than the sea",
+                  "The Strait of Juan de Fuca drains water out of the Pacific faster than the rivers refill it, lowering the sea at its mouth",
+                  "Ice-age glaciers pressed Neah Bay down, and the land is still springing back up now that their weight has gone"
+                ],
+                "answer": 0,
+                "why": "Between earthquakes the crust behind a locked subduction zone bulges up. In the earthquake the bulge drops, by a metre or more at Neah Bay."
+              },
+              {
+                "ask": "How do foraminifera and diatoms in the mud above a buried marsh soil show how far the coast dropped?",
+                "choices": [
+                  "The kinds in the soil lived near the highest tides and those in the mud above lived low on a tideflat, so the change between them gives the drop",
+                  "The kinds in the mud above the soil were swept in by the tsunami from deeper water, so their depth of origin gives the height of the wave",
+                  "The number of shells in each layer rises with the time it spent under water, so counting them gives how long the marsh was drowned"
+                ],
+                "answer": 0,
+                "why": "Each kind lives in a narrow range of heights. Comparing the kinds below and above the buried surface gives the height before and after, often to 10 to 30 cm."
+              },
+              {
+                "ask": "After an earthquake drops a bay by a metre, what happens to its eelgrass meadows?",
+                "choices": [
+                  "They die back at their lower edge, where the water is now too dark, and spread at their upper edge onto flats that were too dry",
+                  "They move down into deeper water, because eelgrass grows best where it is never exposed to the air",
+                  "They die everywhere, because the tsunami's sand smothers eelgrass, which cannot grow up through a buried layer"
+                ],
+                "answer": 0,
+                "why": "Eelgrass is limited by light at its lower edge and by drying at its upper edge, so a drop moves the whole meadow up the shore over years."
+              },
+              {
+                "ask": "In a model of a dropped marsh, the sea rises faster each year. Why can the marsh still keep up, until the sea rises past a limit?",
+                "choices": [
+                  "A surface lying lower below high tide catches more mud each year, so a marsh sitting a little lower builds up faster",
+                  "A marsh flooded more often grows its plants taller, and the stems and roots alone raise the surface each year",
+                  "A faster-rising sea also raises the land beneath the marsh, because the extra weight of water presses on the crust"
+                ],
+                "answer": 0,
+                "why": "More flooding brings more mud, up to the limit set by the silt in the water. Past that limit the marsh falls further behind every year and drowns."
+              },
+              {
+                "ask": "Cascadia's great earthquakes have come on average about 500 years apart. What does that tell you about when the next one will come?",
+                "choices": [
+                  "Little: the gaps have ranged from a couple of centuries to about a thousand years, so it could come in any year",
+                  "That it is not due until about 2200, five centuries after the last one in 1700",
+                  "That it is overdue, because more than 300 years have passed and the gaps are rarely longer than that"
+                ],
+                "answer": 0,
+                "why": "An average of widely varying gaps is not a timetable. The fault is locked now, and the next earthquake could come in any year."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Washington's outer coast is rising until the next earthquake.** The locked Cascadia fault bulges the coast up a few millimetres a year, and the bulge will drop by a metre or more at places like Neah Bay when it slips.",
+    "**Microfossils measured the drop of 1700.** Foraminifera and diatoms above and below buried marsh soils show southwest Washington dropped by roughly half a metre to a metre and a half.",
+    "**A drop moves every band of an estuary at once.** Marshes turn to tideflat and the forest edge dies, while eelgrass shifts up the shore and rock bands re-form within a season or two.",
+    "**A dropped marsh races the rising sea.** Mud and rising land build it back, and if the sea rises faster than both can keep up, the flat stays flat."
+  ],
+  "journal": [],
+  "footnotes": {
+    "estimates": {
+      "kind": "technical",
+      "title": "How far, exactly",
+      "text": "Estimates of the 1700 drop in southwest Washington range from about half a metre to two metres, depending on the marsh, the microfossils used and the method of turning them into heights. Studies since the 2000s, using many kinds of foraminifera and diatoms at once, mostly give values near a metre."
+    }
+  }
+}
