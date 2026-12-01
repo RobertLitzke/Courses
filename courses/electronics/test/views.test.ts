@@ -23,8 +23,10 @@ describe('views', () => {
     const root = document.createElement('main');
     homeView(root, nav());
     expect(root.querySelectorAll('.track')).toHaveLength(TRACKS.length);
-    expect(root.querySelectorAll('.lesson-card')).toHaveLength(LESSONS.length);
-    expect(root.querySelectorAll('.lesson-card a.btn')).toHaveLength(LESSONS.filter(isWritten).length);
+    expect(root.querySelectorAll('.lesson-board > .lesson-card')).toHaveLength(LESSONS.length);
+    expect(root.querySelectorAll('.lesson-board > .lesson-card a.btn')).toHaveLength(LESSONS.filter(isWritten).length);
+    // The bridges to other courses fork among the lessons (catalog/map.json).
+    expect(root.querySelectorAll('.lesson-board > .tree-bridge')).toHaveLength(2);
   });
 
   it('an unknown lesson goes home; every written one opens, with its footnotes', () => {

@@ -165,6 +165,10 @@ export interface Bridge {
   folder?: string;
   /** Where its card sits along the line, from the first course (0) to the second (1). */
   at?: number;
+  /** Where it forks in each course's lesson tree: after which trunk lesson, and the lessons there it leans on (Didactics bridges). */
+  in?: Record<string, { after: string; needs?: string[] }>;
+  /** Its lessons in order, planned until it has a folder. */
+  lessons?: { id: string; title: string; teaches?: string }[];
 }
 
 

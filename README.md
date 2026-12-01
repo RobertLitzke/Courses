@@ -175,7 +175,20 @@ between them. Each is listed under `bridges` in `catalog/map.json` with a
 title, a one-sentence promise and the two course folders it joins. Until it
 has a `folder` it shows as in preparation; once written as a course in
 `courses/<folder>/` (steps above, minus the map place), set its `folder` and
-it opens like any other course, with its own save and review cards.
+it opens like any other course, with its own save and review cards. Give
+the written course the planned lesson ids from `lessons`, so the trees link
+straight to them.
+
+A bridge also shows inside both its courses' lesson trees (Didactics
+`bridges`). `in` says where: for each course, `after`, the trunk lesson it
+forks after, and `needs`, the lessons there it leans on (default `after`).
+Under its dashed pill the tree says how ready the reader is in each course,
+with links to the lessons still to do in the other one; nothing is locked.
+`lessons` are its lessons in order, shown as Coming until it has a folder.
+Every course's vite.config.ts passes the map as `encyclopedia.bridges`, and
+the catalog test checks every `after` and `needs` names a real lesson. The
+four courses with home pages of their own (Clouds, Circuitry, Photography,
+Dirt) add the forks with `bridgeForks`.
 
 ## Encyclopedia
 

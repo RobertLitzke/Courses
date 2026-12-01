@@ -15,7 +15,7 @@ export default defineConfig(
     // 5400 was PatchMatch's own.
     port: 5400,
     inSite: true,
-    encyclopedia: { dir: '../../encyclopedia', courses: '..' },
+    encyclopedia: { dir: '../../encyclopedia', courses: '..', bridges: '../../catalog/map.json' },
     oneFile: 'synthesizers.html',
     precache: ['photos/*.webp'],
     // The words in the code, for the course file: everything but the riffs,

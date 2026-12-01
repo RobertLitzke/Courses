@@ -21,8 +21,10 @@ describe('views', () => {
   it('home lists every lesson, with only written ones to start', () => {
     const root = document.createElement('main');
     homeView(root, nav());
-    expect(root.querySelectorAll('.lesson-card')).toHaveLength(LESSONS.length);
-    expect(root.querySelectorAll('.lesson-card a.btn')).toHaveLength(LESSONS.filter(isWritten).length);
+    expect(root.querySelectorAll('.lesson-board > .lesson-card')).toHaveLength(LESSONS.length);
+    expect(root.querySelectorAll('.lesson-board > .lesson-card a.btn')).toHaveLength(LESSONS.filter(isWritten).length);
+    // The bridges to other courses fork among the lessons (catalog/map.json).
+    expect(root.querySelectorAll('.lesson-board > .tree-bridge')).toHaveLength(1);
   });
 
   it('an unknown lesson goes home; every written one opens, with its footnotes', () => {

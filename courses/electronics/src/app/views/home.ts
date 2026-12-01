@@ -2,6 +2,9 @@
 // core path, then the pedal and solar branches that grow from it; written
 // lessons open, the rest shown as coming), and the way to the reference page.
 
+import { bridgeForks } from 'didactics/bridges';
+import { passed } from 'didactics/progress';
+import site from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
 import { keepPlace } from 'didactics/place';
 import type { View } from 'didactics/router';
@@ -32,13 +35,15 @@ export const homeView: View = (root, nav) => {
     );
   };
 
+  // Bridges to other courses fork after the core lesson where they become approachable (Didactics bridges).
+  const forks = bridgeForks({ site, course: 'electronics', trunk: lessonsIn('core'), passed: (id) => passed(save, id), remember: 'electronics.tree.bridges' });
   const tracks = TRACKS.map((t) =>
     el(
       'section.track',
       { className: `track track-${t.id}` },
       el('h2', {}, t.title),
       el('p.track-blurb', {}, t.blurb),
-      el('ol.lesson-board', {}, lessonsIn(t.id).map(card)),
+      el('ol.lesson-board', {}, lessonsIn(t.id).flatMap((l) => [card(l), ...(t.id === 'core' ? forks(l.id) : [])])),
     ),
   );
 

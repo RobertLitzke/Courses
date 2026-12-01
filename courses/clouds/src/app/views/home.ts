@@ -2,6 +2,9 @@
 // branches that fork off it, and the cloud-seeding lesson hung off the end.
 
 import { BRANCHES, TREE_LESSONS, lessonName } from '../../core/lessons';
+import { bridgeForks } from 'didactics/bridges';
+import { passed } from 'didactics/progress';
+import site from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
 import { keepPlace } from 'didactics/place';
 import type { View } from 'didactics/router';
@@ -24,6 +27,8 @@ export const homeView: View = (root, nav) => {
   const started = (s: Item) => !('coming' in s) && lessonStatus(save, s) === 'started';
   const names = (ls: readonly Item[]) => ls.map(lessonName).join(' and ');
 
+  // Bridges to other courses fork after the trunk lesson where they become approachable (Didactics bridges).
+  const forks = bridgeForks({ site, course: 'clouds', trunk: TREE_LESSONS.filter((l) => !l.branch), passed: (id) => passed(save, id), remember: 'clouds.tree.bridges' });
   const card = ({ lesson: s, state, missing, wanting }: TreeNode<Item>) => {
     const rec = save.lessons[s.id];
     const standing = 'coming' in s ? 'new' : lessonStatus(save, s);
@@ -71,7 +76,7 @@ export const homeView: View = (root, nav) => {
       releaseSlip(course.release as CourseRelease),
       nextUp ? el('a.btn.btn-big', { href: `#/lesson/${nextUp.id}` }, started(nextUp) ? `Continue ${lessonName(nextUp).toLowerCase()}: ${nextUp.title}` : nextUp.n === 1 && !save.lessons[nextUp.id] ? 'Start the first lesson' : `${lessonName(nextUp)}: ${nextUp.title}`) : null,
       el('h2', {}, 'Lessons'),
-      treeView({ lessons: TREE_LESSONS, branches: BRANCHES, save, card, remember: 'clouds.tree' }),
+      treeView({ lessons: TREE_LESSONS, branches: BRANCHES, save, card, remember: 'clouds.tree', forks: (l) => forks(l.id) }),
       // Open from the start: the natural skies can be made as soon as their
       // clouds are met; the seeding orders wait on the cloud-seeding lesson.
       el(

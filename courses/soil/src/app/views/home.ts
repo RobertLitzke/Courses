@@ -2,6 +2,9 @@
 // written lessons open, the rest shown as coming; each can be marked done or not done), and the way to the
 // reference page.
 
+import { bridgeForks } from 'didactics/bridges';
+import { passed } from 'didactics/progress';
+import site from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
 import { keepPlace } from 'didactics/place';
 import type { View } from 'didactics/router';
@@ -19,6 +22,8 @@ export const homeView: View = (root, nav) => {
   // A lesson left part way opens where the reader was (Didactics' resume.ts).
   const leftPartWay = (l: (typeof LESSONS)[number]) => lessonStatus(save, l) === 'started';
 
+  // Bridges to other courses fork after the lesson where they become approachable (Didactics bridges).
+  const forks = bridgeForks({ site, course: 'soil', trunk: LESSONS, passed: (id) => passed(save, id), remember: 'soil.tree.bridges' });
   const board = el(
     'ol.lesson-board',
     {},
@@ -33,7 +38,7 @@ export const homeView: View = (root, nav) => {
         el('div', {}, el('h3', {}, l.title), el('p', {}, l.teaches), rec?.done ? el('p.score', {}, doneLine(rec)) : standing === 'started' ? el('p.score', {}, progressLine(save, l)) : null),
         open ? el('div.lesson-actions', {}, lessonGo(`#/lesson/${l.id}`, standing), markToggle(save, l.id, store.update, () => nav.replace('/home'))) : el('span.tag', {}, 'Coming'),
       );
-    }),
+    }).flatMap((card, i) => [card, ...forks(LESSONS[i].id)]),
   );
 
   root.append(

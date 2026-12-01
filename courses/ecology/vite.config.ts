@@ -15,8 +15,9 @@ export default defineConfig(
     // One of several courses on the site, in its folder: the site's build
     // (tools/build-site.mjs at the repo's root) writes the one service worker.
     inSite: true,
-    // The site's encyclopedia, shared by every course (didactics/encyclopedia).
-    encyclopedia: { dir: '../../encyclopedia', courses: '..' },
+    // The site's encyclopedia, shared by every course (didactics/encyclopedia),
+    // and the bridges from the catalog's map, drawn in each course's tree.
+    encyclopedia: { dir: '../../encyclopedia', courses: '..', bridges: '../../catalog/map.json' },
     oneFile: 'ecology.html',
     precache: ['photos/*.webp'],
     manifest: {

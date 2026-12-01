@@ -5,6 +5,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { bridgeProblems, type BridgeSite } from 'didactics/bridges';
+import { readEncyclopedia } from 'didactics/vite';
 import { infoProblems, mapProblems, readCatalog, readMap, type CatalogEntry, type CatalogMap } from '../registry';
 import { begun, homePage, places, underWay } from '../src/home';
 import { mapPage as catalogPage, regionBox, standing } from '../src/page';
@@ -111,6 +113,13 @@ describe('the map', () => {
     const real = readMap(resolve(__dirname, '../map.json'), all);
     const page = catalogPage(all, () => null, real);
     expect(page.querySelectorAll('.map-region').length).toBe(real.shelves!.length);
+  });
+
+  it('places each bridge in its courses\' trees at lessons they have, with lessons of its own', () => {
+    const site = readEncyclopedia(resolve(__dirname, '../../encyclopedia'), courses, resolve(__dirname, '../map.json')) as BridgeSite;
+    expect(bridgeProblems(site)).toEqual([]);
+    // Every bridge in a course's tree has a place in both its courses.
+    for (const b of site.bridges ?? []) if (b.in) expect(Object.keys(b.in).sort(), b.id).toEqual([...b.between].sort());
   });
 
   it('refuses a bridge to a course not on the map, a place off the map, or a folder with no course', () => {

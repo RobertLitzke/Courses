@@ -1,5 +1,5 @@
 {
-  "$comment": "The catalog's map. `courses`: where each course sits, x across 0-1000 and y down 0-1000, at least 190 apart (catalog/src/map-size.ts). Each shelf is drawn as a region round its courses, so keep a shelf's courses together and its region clear of the others'. `bridges`: short courses that join two courses, drawn on the line between them. A bridge with no `folder` is in preparation; give it the folder of its course (courses/<folder>) once written. `at` (0-1, default 0.5) moves its card along the line from the first course to the second. `candidates`: courses not yet written, with the icon already made for each (catalog/icons/candidates/, from catalog/icons/icons.json); the page does not draw them yet. Move one to `courses` when its course exists. `shelves`: the front page's rows, top to bottom, each a title, a few words and its courses left to right; every course but a bridge's own sits on one.",
+  "$comment": "The catalog's map. `courses`: where each course sits, x across 0-1000 and y down 0-1000, at least 190 apart (catalog/src/map-size.ts). Each shelf is drawn as a region round its courses, so keep a shelf's courses together and its region clear of the others'. `bridges`: short courses that join two courses, drawn on the line between them. A bridge with no `folder` is in preparation; give it the folder of its course (courses/<folder>) once written. `at` (0-1, default 0.5) moves its card along the line from the first course to the second. `in` places it in each course's lesson tree (Didactics bridges): `after`, the trunk lesson it forks after, and `needs`, the lessons there it leans on (default: `after`); the tree hints how many of them, on both sides, the reader has done. `lessons` are its lessons in order, shown as Coming until it has a folder. `candidates`: courses not yet written, with the icon already made for each (catalog/icons/candidates/, from catalog/icons/icons.json); the page does not draw them yet. Move one to `courses` when its course exists. `shelves`: the front page's rows, top to bottom, each a title, a few words and its courses left to right; every course but a bridge's own sits on one.",
   "courses": {
     "photography": [130, 110],
     "electronics": [130, 380],
@@ -26,13 +26,109 @@
     { "title": "Ideas", "note": "Arguing about how to live and what to believe", "courses": ["philosophy"] }
   ],
   "bridges": [
-    { "id": "sky-light", "title": "Light in the sky", "between": ["clouds", "astronomy"], "promise": "Blue sky, red sunsets, twinkling stars, halos and the green flash." },
-    { "id": "sky-photos", "title": "Photographing the sky", "between": ["clouds", "photography"], "promise": "Exposing for clouds, polarisers, the light near sunset, time lapses." },
-    { "id": "old-weather", "title": "Old weather in the rocks", "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone." },
-    { "id": "sky-rocks", "title": "Rocks from the sky", "between": ["geology", "astronomy"], "promise": "Meteorites, craters and where the Moon came from." },
-    { "id": "rock-soil", "title": "From rock to soil", "between": ["geology", "soil"], "promise": "Weathering, wind-blown loess and the till the glaciers left." },
-    { "id": "sensor", "title": "How a sensor counts light", "between": ["electronics", "photography"], "promise": "Photodiodes, gain and where noise comes from." },
-    { "id": "oscillator", "title": "Building an oscillator", "between": ["electronics", "synthesizers"], "promise": "A 555 timer, a capacitor and a speaker: the synth's first two modules on a breadboard." }
+    {
+      "id": "oscillator", "title": "Building an oscillator", "between": ["electronics", "synthesizers"], "promise": "A 555 timer, a capacitor and a speaker: the synth's first two modules on a breadboard.",
+      "in": {"electronics": {"after": "switches", "needs": ["capacitors", "switches"]}, "synthesizers": {"after": "vowels", "needs": ["timbre", "vowels"]}},
+      "lessons": [
+        {"id": "timer", "title": "A capacitor that fills and empties", "teaches": "A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch"},
+        {"id": "shapes", "title": "Square, saw and their harmonics", "teaches": "Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries"},
+        {"id": "filter", "title": "A filter made of two parts", "teaches": "A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob"},
+        {"id": "voltage", "title": "Pitch from a voltage", "teaches": "Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth"}
+      ]
+    },
+    {
+      "id": "sensor", "title": "How a sensor counts light", "between": ["electronics", "photography"], "promise": "Photodiodes, gain and where noise comes from.",
+      "in": {"electronics": {"after": "amplifiers", "needs": ["diodes", "amplifiers"]}, "photography": {"after": "iso", "needs": ["light", "iso"]}},
+      "lessons": [
+        {"id": "photodiode", "title": "A diode that makes current from light", "teaches": "How light knocks electrons loose in a diode, and measuring the current from an LED used backwards"},
+        {"id": "wells", "title": "Buckets of electrons", "teaches": "A pixel as a well that fills during the exposure, and what ISO gain does to the count"},
+        {"id": "noise", "title": "Where the noise comes from", "teaches": "Shot noise from counting, read noise from the amplifier and heat, and why a small pixel is noisier"},
+        {"id": "mosaic", "title": "Colour from a grey sensor", "teaches": "The colour filter grid over the pixels, and how the camera guesses the missing colours"}
+      ]
+    },
+    {
+      "id": "sky-light", "title": "Light in the sky", "between": ["clouds", "astronomy"], "promise": "Blue sky, red sunsets, twinkling stars, halos and the green flash.", "at": 0.27,
+      "in": {"clouds": {"after": "ice-realm", "needs": ["middle-sky", "ice-realm"]}, "astronomy": {"after": "colour", "needs": ["spectra", "colour"]}},
+      "lessons": [
+        {"id": "blue", "title": "Why is the sky blue?", "teaches": "Scattering by air molecules, why blue scatters most, and why the sky is not violet"},
+        {"id": "sunset", "title": "Red sunsets and the green flash", "teaches": "The long path through the air at sunset, refraction near the horizon, and the green flash"},
+        {"id": "halos", "title": "Halos, sundogs and arcs", "teaches": "Light bent through six-sided ice crystals at 22°, and what each shape says about the crystals"},
+        {"id": "twinkle", "title": "Why stars twinkle and planets don't", "teaches": "Turbulent air bending starlight, why a planet's disc steadies it, and what that costs telescopes"}
+      ]
+    },
+    {
+      "id": "rock-soil", "title": "From rock to soil", "between": ["geology", "soil"], "promise": "Weathering, wind-blown loess and the till the glaciers left.",
+      "in": {"geology": {"after": "families", "needs": ["dunes", "families"]}, "soil": {"after": "made-of"}},
+      "lessons": [
+        {"id": "rot", "title": "How rock rots", "teaches": "Weathering by water, ice, roots and acid, and why granite crumbles to sand"},
+        {"id": "clay", "title": "Clay made from feldspar", "teaches": "How feldspar turns into the clay minerals that hold a soil's water and nutrients"},
+        {"id": "loess", "title": "Soil that blew in", "teaches": "Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse"},
+        {"id": "till", "title": "What the glaciers left", "teaches": "Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast"}
+      ]
+    },
+    {
+      "id": "plants-cloth", "title": "Plants into cloth", "between": ["botany", "textiles"], "promise": "Flax, cotton and the dye plants: what in a plant becomes a thread or a colour.",
+      "in": {"botany": {"after": "phloem", "needs": ["cells", "phloem"]}, "textiles": {"after": "fibres", "needs": ["string", "fibres"]}},
+      "lessons": [
+        {"id": "flax", "title": "Fibres from a stem", "teaches": "The long fibre cells in a flax stem, retting and scutching, and why linen is strong"},
+        {"id": "cotton", "title": "A seed's hairs", "teaches": "How a cotton fibre grows as one cell from the seed coat, and what sets its length and twist"},
+        {"id": "cellulose", "title": "One molecule, from linen to rayon", "teaches": "Cellulose chains in plant cell walls, and how rayon remakes them from wood"},
+        {"id": "dye-plants", "title": "Colours a plant makes", "teaches": "Madder roots and indigo leaves: why a plant makes these molecules, and how dyers get them out"}
+      ]
+    },
+    {
+      "id": "testing", "title": "Testing a theory", "between": ["philosophy", "astronomy"], "promise": "Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific.", "at": 0.15,
+      "in": {"philosophy": {"after": "hume", "needs": ["hume"]}, "astronomy": {"after": "bending", "needs": ["neptune", "bending"]}},
+      "lessons": [
+        {"id": "vulcan", "title": "A planet found and a planet that wasn't", "teaches": "Le Verrier's Neptune and his Vulcan, and why the same method succeeded once and failed once"},
+        {"id": "eclipse", "title": "A prediction that could have failed", "teaches": "Eddington's 1919 eclipse as the risky test Popper had in mind, and how good the measurements really were"},
+        {"id": "saving", "title": "Saving a theory", "teaches": "When adding an unseen planet is good science and when it is a dodge: Popper, Lakatos and Neptune again"},
+        {"id": "dark", "title": "Unseen mass, again", "teaches": "Dark matter as today's Neptune or Vulcan, and what would settle it"}
+      ]
+    },
+    {
+      "id": "big-zoom", "title": "The sky at 2000 mm", "between": ["photography", "astronomy"], "promise": "The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why.", "at": 0.82,
+      "in": {"photography": {"after": "lens", "needs": ["shutter", "lens"]}, "astronomy": {"after": "falling", "needs": ["shadows", "falling"]}},
+      "lessons": [
+        {"id": "moon", "title": "Photographing the Moon", "teaches": "Exposing for a sunlit Moon, the terminator where craters show best, and why a full Moon looks flat"},
+        {"id": "jupiter", "title": "Four moons in the viewfinder", "teaches": "Finding Jupiter and its moons as Galileo did, and seeing them move from night to night"},
+        {"id": "trails", "title": "Star trails and the turning Earth", "teaches": "Long exposures of the night sky, why stars streak, and the pole star that stays still"},
+        {"id": "horizon", "title": "The Moon on the horizon", "teaches": "Why the rising Moon looks huge to the eye but not to the camera"}
+      ]
+    },
+    {
+      "id": "cloud-flood", "title": "From cloud to flood", "between": ["clouds", "rivers"], "promise": "An atmospheric river from the subtropics to a river gauge: where the rain comes from, and why some storms flood and others don't.", "at": 0.57,
+      "in": {"clouds": {"after": "front", "needs": ["front"]}, "rivers": {"after": "floods", "needs": ["watershed", "floods"]}},
+      "lessons": [
+        {"id": "sky-river", "title": "A river in the sky", "teaches": "What an atmospheric river is, how much water it carries, and how forecasters see one coming"},
+        {"id": "snow-level", "title": "Snow level and rain on snow", "teaches": "Why a warm storm on fresh snow makes the biggest floods, and where the snow level sits"},
+        {"id": "crest", "title": "Forecasting a crest", "teaches": "From forecast rain to a river's rise: reading a hydrograph forecast for a Northwest river"},
+        {"id": "one-storm", "title": "One storm, hour by hour", "teaches": "A winter flood traced from the satellite picture to the gauge downstream"}
+      ]
+    },
+    {
+      "id": "sky-photos", "title": "Photographing the sky", "between": ["clouds", "photography"], "promise": "Exposing for clouds, polarisers, the light near sunset, time lapses.",
+      "in": {"clouds": {"after": "middle-sky", "needs": ["low-sky", "middle-sky"]}, "photography": {"after": "colour", "needs": ["light", "colour"]}},
+      "lessons": [
+        {"id": "bright-sky", "title": "Exposing for a bright sky", "teaches": "Why clouds blow out, reading the histogram, and exposing for the highlights"},
+        {"id": "polariser", "title": "A polariser and a blue sky", "teaches": "Why skylight is polarised, where a polariser darkens the sky most, and where it doesn't"},
+        {"id": "sunset-light", "title": "The light near sunset", "teaches": "The golden hour and the blue hour, and photographing clouds lit from below"},
+        {"id": "time-lapse", "title": "A sky in time lapse", "teaches": "Interval shooting to watch clouds build, and what a time lapse shows that the eye misses"}
+      ]
+    },
+    {
+      "id": "old-weather", "title": "Old weather in the rocks", "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone.", "at": 0.4,
+      "in": {"clouds": {"after": "local-sky", "needs": ["local-sky"]}, "geology": {"after": "dunes", "needs": ["dunes"]}},
+      "lessons": [
+        {"id": "fossil-dunes", "title": "Winds written in sand", "teaches": "Reading an ancient wind's direction from the slopes of fossil dunes"},
+        {"id": "shadow-stone", "title": "Rain shadows in stone", "teaches": "How the rise of a mountain range shows in the rocks and fossils downwind of it"},
+        {"id": "ice-winds", "title": "Ice-age winds", "teaches": "Dust and loess from the ice ages, and what they say about winds stronger than today's"},
+        {"id": "lake-mud", "title": "Climate in a lake's mud", "teaches": "Layers of mud laid down year by year, and the wet and dry centuries they record"}
+      ]
+    },
+    {
+      "id": "sky-rocks", "title": "Rocks from the sky", "between": ["geology", "astronomy"], "promise": "Meteorites, craters and where the Moon came from.", "at": 0.62
+    }
   ],
   "candidates": {
     "salish-sea": { "title": "People of the Salish Sea", "icon": "icons/candidates/salish-sea.svg" },
