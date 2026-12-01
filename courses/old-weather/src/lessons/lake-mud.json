@@ -1,0 +1,191 @@
+{
+  "id": "lake-mud",
+  "n": 4,
+  "title": "Climate in a lake's mud",
+  "teaches": "Layers of mud laid down year by year, and the wet and dry centuries they record",
+  "parts": [
+    {
+      "title": "Trees under the water",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "From the late 1960s into the 1980s the Sahel, the belt of dry grassland south of the Sahara, suffered one of the worst droughts of the twentieth century. Rain gauges in West Africa go back about a century, so nobody could say whether a drought that long was rare or ordinary. The answer came from Lake Bosumtwi in Ghana, a lake about 8 kilometres across that fills a crater blasted by a meteorite impact about a million years ago, at 6.5 degrees north, in the forest country well south of the Sahel. Its rain comes from the same West African monsoon."
+        },
+        {
+          "type": "text",
+          "text": "No river flows out of Bosumtwi today. It loses water only by evaporation, so its level rises in wet decades and falls in dry ones. Around its shores, standing in the water well below today's surface, are the trunks of drowned trees. A tree cannot grow under water. Each one took root on dry ground, on the lake floor, when the lake stood far lower than it does now, and was drowned when the water came back. In this lesson we will read the rest of that story from the mud on the bottom of the lake."
+        }
+      ]
+    },
+    {
+      "title": "A layer a year",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "From 1878 the Swedish geologist Gerard De Geer studied the clays left on the floors of old lakes as the ice sheet melted back across Sweden at the end of the last ice age. They were striped: thin pairs of a pale, gritty layer and a dark, fine one, over and over. De Geer compared them with tree rings and argued that each pair was one year. In summer, meltwater from the ice poured silt into the lake and it settled quickly as a pale layer; in winter, under a cover of ice and with no melt coming in, only the finest clay settled, slowly, as a dark one. He published the idea in 1882 and later named each pair a **varve**, from the Swedish for a cycle or a turn."
+        },
+        {
+          "type": "diagram",
+          "id": "varve",
+          "caption": "Varves in glacial lake clay: each pale summer layer and dark winter layer together make one year."
+        },
+        {
+          "type": "text",
+          "text": "Counting varves from lake to lake, De Geer and his students followed the retreat of the ice year by year across Sweden. The Swedish varve chronology built on their work covers about 13,000 years. In a glacial lake, a thick summer layer marks a warm summer with much melt, so these varves record temperature, not rain."
+        },
+        {
+          "type": "text",
+          "text": "Most lakes have no varves at all. Worms, snails and other animals burrow through the mud on a lake floor and mix the layers within a few years. Stripes survive only where nothing lives on the bottom: in cold lakes muddied by glacial melt and quickly buried, or in deep lakes whose bottom water has no oxygen. Bosumtwi is the second kind. It is about 80 metres deep and sheltered by its crater walls from the wind that would stir it, so its deep water never mixes with the surface. Dead algae sinking into that still water use up its oxygen as they decay, nothing can live on the bottom, and the mud lies in fine layers."
+        }
+      ]
+    },
+    {
+      "title": "Counting and checking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A varve count is only as good as the counter and the core. A dry year may leave a layer too thin to see, and a flood in midwinter can add a pale layer that looks like a summer. Over thousands of years small errors add up, so counts are checked against independent dates."
+        },
+        {
+          "type": "text",
+          "text": "Radiocarbon dates on leaves and twigs in the mud, from the steady decay of carbon-14 in anything that once lived, catch large miscounts. Closer to the present there are sharper markers. Nuclear weapons tests in the atmosphere peaked in 1963 and spread radioactive cesium-137 across the planet, and that spike appears in lake mud worldwide; a count that does not put the spike at 1963 has gone wrong. Layers of volcanic ash from dated eruptions do the same job further back, and a second core from another part of the lake shows whether a layer was missed. At Lake Suigetsu in Japan, careful counting of several overlapping cores has produced a record of layers going back tens of thousands of years, now used to calibrate radiocarbon dating itself.[^suigetsu]"
+        },
+        {
+          "type": "text",
+          "text": "Counting can still mislead. In Lake Korttajärvi in Finland, the varves record climate well until farming began around the lake about 300 years ago; after that the soil washing in from ploughed fields swamped the climate signal. A thick or thin layer can mean several things, and the lake's history has to be known before it is read."
+        }
+      ]
+    },
+    {
+      "title": "The lake's level, read from its mud",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At Bosumtwi, the thickness of a layer is not much use as a rain gauge, because no large river brings in silt. What changes with the rain is the lake itself. When the rain fails, the lake shrinks, and what it leaves in the mud changes in step: the mix of elements in each layer shifts as the shore moves closer to the middle of the lake, and the oxygen in the carbonate and shells that settle out changes too."
+        },
+        {
+          "type": "text",
+          "text": "That oxygen works the other way round from *Rain shadows in stone*. There, heavy water left the air first as it rained, and the vapour that crossed the mountain grew lighter. In a lake with no outlet, light water leaves first as it evaporates, because molecules with ordinary oxygen escape into the air a little more readily. A lake that is drying out keeps its heavy water, and grows richer in oxygen-18 the more it shrinks. So high values of δ18O in the mud of a closed lake mark the dry times.[^amount]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "lake-level",
+          "caption": "A crater lake with no outlet through a drought. The strip at the bottom is its mud, darker where the water was richer in heavy oxygen.",
+          "task": "Set a drought long enough for trees to grow on the lake floor, then play on until the water drowns them",
+          "goal": "drowned",
+          "aspect_ratio": 1.6
+        },
+        {
+          "type": "text",
+          "text": "In 2009 Timothy Shanahan, Jonathan Overpeck and colleagues published the record from Bosumtwi's mud. Dating confirmed that its layers are annual, and the team read the lake's level, and from it the rain, through about 3,000 years. Droughts lasting 30 to 60 years turned out to be common. Some lasted three or four times as long, and in the worst the lake fell so far, for so long, that forests grew on its exposed floor: the trees that now stand drowned around its shore. The droughts were not random. They lined up with long swings in the temperature of the North Atlantic: a cool North Atlantic holds the monsoon's rain belt further south, and the land to its north goes short. The drought of the late twentieth century, devastating as it was over a couple of decades, was neither unusual nor long by the standard of the last 3,000 years."
+        }
+      ]
+    },
+    {
+      "title": "Weather in the rocks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each lesson in this bridge read one part of the weather from one kind of deposit. Dune sandstone gave the direction of the wind that moved the sand, and a rose of many readings gave a latitude. Fossil soils gave the rainfall from the depth of their carbonate, and water kept in clays, teeth and glass showed when a mountain range began to rob the rain from the land behind it. Loess gave the direction of ice-age winds and how dusty the air was. Lake mud gives the rain decade by decade, and in places year by year."
+        },
+        {
+          "type": "text",
+          "text": "None of these is a weather station, and each is biased toward part of the year: dunes record the season of strong winds, soil carbonate grows mostly as the soil dries out, and a glacial varve measures the summer melt. The method that runs through all four is to find what a deposit can and cannot record, measure it in many places, and check it against a second, independent record: a compass against a magnetometer, soils against ocean mud, a varve count against the cesium of 1963."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on lake mud, and one on the whole bridge",
+          "task": "Test your understanding",
+          "options": {
+            "items": [
+              {
+                "ask": "Why are clear annual layers (varves) found in only a few lakes?",
+                "choices": [
+                  "Burrowing animals mix the mud unless nothing can live on the bottom",
+                  "Most lakes freeze solid in winter and lay down no winter layer",
+                  "Varves form only in lakes left by meteorite impacts"
+                ],
+                "answer": 0,
+                "why": "Worms and other bottom-dwellers churn mud within years. Layers survive in lakes with no oxygen at the bottom, or in cold glacial lakes where sediment piles up quickly."
+              },
+              {
+                "ask": "In a glacial lake like those De Geer studied, what does an unusually thick pale layer most likely record?",
+                "choices": [
+                  "A warm summer with a lot of melt from the ice",
+                  "A summer of heavy rain over the lake",
+                  "A winter in which the lake did not freeze"
+                ],
+                "answer": 0,
+                "why": "The pale summer layer is silt carried in by meltwater. More melt in a warmer summer brings more silt and a thicker layer."
+              },
+              {
+                "ask": "How does the cesium-137 spike from nuclear weapons tests help check a varve count?",
+                "choices": [
+                  "It peaked in 1963 worldwide, so the count must put that layer at 1963",
+                  "It makes each yearly layer glow faintly, so the layers can be counted under a lamp",
+                  "It decays at a known rate, so it dates layers thousands of years old"
+                ],
+                "answer": 0,
+                "why": "Fallout peaked in 1963 and spread across the planet. A count that puts the spike in the wrong layer has missed or added years."
+              },
+              {
+                "ask": "In a lake with no outlet, the mud from one century has much more oxygen-18 than the mud above and below it. What does that suggest?",
+                "choices": [
+                  "A dry century, when evaporation shrank the lake and left heavy water behind",
+                  "A wet century, when heavy rain filled the lake",
+                  "A cold century, when the lake froze over each winter"
+                ],
+                "answer": 0,
+                "why": "Light water evaporates a little more readily. A closed lake that is shrinking keeps its heavy water, so its carbonate and shells grow richer in oxygen-18."
+              },
+              {
+                "ask": "Trees stand rooted in Lake Bosumtwi far below its present surface. What do they show?",
+                "choices": [
+                  "The lake once fell far enough, for long enough, for forest to grow on its floor",
+                  "The trees grew underwater in a time of clearer water",
+                  "The crater floor has risen since the trees were planted"
+                ],
+                "answer": 0,
+                "why": "Trees need dry ground and decades to grow. Their roots far below the present shore mark a long drought when the lake stood much lower."
+              },
+              {
+                "ask": "Which pairing of deposit and the weather it records is right?",
+                "choices": [
+                  "Loess grain size: how hard the wind blew",
+                  "Cross-bed dip direction: how much rain fell",
+                  "Depth of soil carbonate: which way the wind blew"
+                ],
+                "answer": 0,
+                "why": "Coarser loess at a given distance means a stronger wind. Cross-beds give the wind's direction, and soil carbonate depth gives the rainfall."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**A varve is one year of lake mud.** A pale and a dark layer form in different seasons, and they survive only where nothing burrows on the bottom.",
+    "**Varve counts need independent checks.** Radiocarbon, the 1963 cesium spike, dated ash layers and second cores catch the years a count misses or adds.",
+    "**An evaporating lake keeps its heavy water.** In a lake with no outlet, oxygen-18 in the mud rises as the lake shrinks, so it marks dry times.",
+    "**West Africa's droughts once lasted centuries.** Lake Bosumtwi's mud shows droughts of 30 to 60 years were common over 3,000 years, and some lasted far longer."
+  ],
+  "footnotes": {
+    "suigetsu": {
+      "kind": "digression",
+      "title": "A lake that calibrates radiocarbon",
+      "text": "Radiocarbon dates need correcting, because the amount of carbon-14 in the air has changed over time. Lake Suigetsu's mud holds leaves that can be radiocarbon dated, layered in years that can be counted, so it gives the correction directly for tens of thousands of years. The record published in 2012 is part of the standard calibration used worldwide."
+    },
+    "amount": {
+      "kind": "technical",
+      "title": "A complication in the tropics",
+      "text": "In the tropics the heaviest rains are themselves light in oxygen-18, because big storms rain out much of their vapour. So a wet season can lower the δ18O of a lake twice over, through lighter rain and less evaporation. The two effects point the same way, which is part of why closed tropical lakes make good rain gauges."
+    }
+  }
+}

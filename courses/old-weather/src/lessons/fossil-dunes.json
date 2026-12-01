@@ -1,0 +1,216 @@
+{
+  "id": "fossil-dunes",
+  "n": 1,
+  "title": "Winds written in sand",
+  "teaches": "Reading an ancient wind's direction from the slopes of fossil dunes",
+  "parts": [
+    {
+      "title": "Wind from the wrong side",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Stand on a ridge in Wyoming or Utah on most days of the year and the wind comes at you from the west. Storms off the Pacific ride in on it, and the jet stream overhead runs the same way. Geologists in the 1950s knew that wind well, so the sandstones of the region surprised them. The Tensleep and Weber sandstones of Wyoming and Utah, the Coconino of the Grand Canyon and, later, the Navajo of Zion are all ergs (sand seas, deserts of dunes) turned to stone, and their cross-beds dip southward. The dunes that built them were driven by winds from the northern quarter: from the north-east in the oldest, from the north and north-west in the Navajo."
+        },
+        {
+          "type": "text",
+          "text": "In 1960 Neil Opdyke, a young American geologist, and Keith Runcorn, the British physicist whose group he had joined to study the magnetism of rocks, published a paper on exactly this: *Wind direction in the western United States in the Late Paleozoic*. They had measured cross-beds at outcrops across Wyoming and neighbouring states, and then asked a second instrument the same question. In this lesson we will follow their method: how to read a wind from a single outcrop, why one reading is not enough, and how the answer became evidence that the continent itself had moved."
+        },
+        {
+          "type": "text",
+          "text": "As Geology's *A desert turned to stone* showed, a dune's slip face lies on its downwind side, so each surviving cross-bed dips the way the wind was going. That is the whole principle. The difficulty is in the measuring."
+        }
+      ]
+    },
+    {
+      "title": "One bed is not enough",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A geologist at an outcrop finds a set of cross-beds and measures its **dip direction**: the compass bearing straight down the steepest slope of the layers. On a flat rock face this takes some care, because a cliff cuts the beds at an angle and the slope you see is rarely the true one. Geologists find a spot where two faces meet, or a ledge where the top of a bed is exposed, and lay a compass-clinometer on the bed itself.[^tilt]"
+        },
+        {
+          "type": "text",
+          "text": "Real dunes are not ruled lines. A crescent-shaped dune has horns that curve forward on either side, and a wavy crest bends this way and that along its length. Each part of the slip face points a little differently, so the cross-beds left by one dune can dip over a fan of directions 100 degrees or more wide. A single measurement could be off by 60 degrees."
+        },
+        {
+          "type": "text",
+          "text": "The answer is to take many readings and plot them as a **rose diagram**: a circle divided into slices by compass direction, with a petal in each slice as long as the number of readings that fall in it. A dune field driven by one steady wind gives a rose with one fat lobe. The average direction is found by adding the readings as arrows, so that 350° and 10° average to north rather than to south."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "rose",
+          "caption": "Cross-beds measured across a dune field, gathered into a rose diagram. The black arrow is the average dip direction.",
+          "task": "Measure at least 30 cross-beds and compare the average with the wind",
+          "goal": "measured",
+          "aspect_ratio": 1.74
+        },
+        {
+          "type": "text",
+          "text": "Opdyke and Runcorn took this step seriously. They measured cross-beds at outcrops spread over hundreds of kilometres, so that no single dune's quirks could dominate, and found the same answer everywhere: the beds dipped toward the south and south-west, and the wind had blown from the north and north-east."
+        }
+      ]
+    },
+    {
+      "title": "What a steady wind means",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A wind direction on its own says little; a single storm can blow from anywhere. But an erg is not built by one storm. Hundreds of metres of cross-bedded sand, most of it dipping one way, need a prevailing wind strong enough to move sand that blew from one quarter, season after season, for millions of years. On today's Earth such prevailing winds come in belts that circle the planet, set by latitude."
+        },
+        {
+          "type": "text",
+          "text": "Near the equator the Sun heats the ground hardest, and warm, moist air rises there in towering clouds and rains out. Aloft, that air spreads toward the poles, cools, and sinks again at about 30 degrees north and south. Sinking air warms by compression and dries out, which is why the great deserts of the world, the Sahara, Arabia, the Kalahari and central Australia, sit under it. At the surface the air flows back toward the equator, and the Earth's rotation turns it toward the west. In the Northern Hemisphere it arrives as the **trade winds**, blowing steadily from the north-east. Poleward of 30 degrees the surface winds turn the other way and blow from the west: the **westerlies**, the winds that carry storms into Washington. The [[Coriolis effect]] that does the turning is the subject of Clouds' *Why does wind blow in a circle around a storm?*"
+        },
+        {
+          "type": "diagram",
+          "id": "wind-belts",
+          "caption": "The surface wind belts of the Northern Hemisphere, from the equator to 60° N."
+        },
+        {
+          "type": "text",
+          "text": "So a fossil erg driven by north-east winds fits one place on the globe: the trade-wind belt, between the equator and about 30 degrees north. Wyoming sits at 43 degrees north, in the westerlies. If the atmosphere worked then as it does now, the dunes were telling Opdyke and Runcorn that Wyoming had been much closer to the equator when the sand blew."
+        }
+      ]
+    },
+    {
+      "title": "A second witness",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "That was a bold claim in 1960. [[Alfred Wegener]] had argued fifty years earlier that the continents drift, and most American geologists still rejected the idea; the evidence that finally settled it, the magnetic stripes of the ocean floor, came later in the decade. Opdyke and Runcorn had a way to test the dunes' answer that did not depend on the wind at all."
+        },
+        {
+          "type": "text",
+          "text": "The Earth's magnetic field does not lie flat. A compass needle free to tilt, a **dip needle**, points level at the magnetic equator, straight down at the magnetic poles, and at an angle in between that grows with latitude. When a rock forms, tiny grains of the iron oxide magnetite in it line up with the field and are locked in place, so the rock keeps a record of how steeply the field dipped where it formed. Measured in a laboratory, that dip gives the latitude at the time: a dip of 30 degrees means about 16 degrees from the equator, a dip of 60 degrees about 41.[^dipole]"
+        },
+        {
+          "type": "diagram",
+          "id": "dip-needle",
+          "caption": "The dip of a free compass needle at four latitudes. Rocks lock in this angle as they form."
+        },
+        {
+          "type": "text",
+          "text": "Runcorn's group had been measuring exactly this in rocks of the same age. The red sandstones and siltstones of the late Paleozoic in the western United States, which formed between about 320 and 260 million years ago, held a nearly flat magnetism: they had formed within a few degrees of the equator. Two independent instruments, a compass laid on fossil dunes and a magnetometer in a laboratory, agreed that the region had sat in the tropics, in the belt of the north-east trades. Opdyke and Runcorn presented it as support for [[continental drift]], and as a check that the planet's wind belts had worked the same way 300 million years ago."
+        }
+      ]
+    },
+    {
+      "title": "A film of drifting winds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One snapshot is a coincidence; a sequence is a test. If North America drifted north through time, its dunes should record the wind belts passing under it. In the 1980s Fred Peterson of the U.S. Geological Survey and the paleoclimatologist Judith Totman Parrish gathered cross-bed measurements from the ergs of the western United States, from the Pennsylvanian Period to the Late Jurassic, and set them beside the latitudes that rock magnetism gives."
+        },
+        {
+          "type": "text",
+          "text": "The winds swung as predicted. From the Pennsylvanian into the Early Jurassic, the dunes were driven by winds from the north-east, north and north-west. The Navajo Sandstone of Zion, laid down about 190 million years ago at roughly 15 to 25 degrees north, records winds from the north and north-west. Then, in the late Middle Jurassic, the cross-beds turn: by the Late Jurassic the dunes of the Colorado Plateau were driven by winds from the west and south-west. North America had drifted out of the trade-wind belt and into the westerlies.[^rotation]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "drift-winds",
+          "caption": "The Colorado Plateau riding north under the wind belts, with the winds its dune sandstones record at four times.",
+          "task": "Predict the Late Jurassic wind, then play the film",
+          "goal": "westerlies",
+          "aspect_ratio": 1.67
+        },
+        {
+          "type": "text",
+          "text": "The fit is not perfect, and the uncertainties are real. Latitudes from rock magnetism for this time are good to within 5 or 10 degrees, and dunes record only the winds strong enough to move sand, not the average weather. Parrish and Peterson found that about three-quarters of the measured winds matched what a model of the ancient atmosphere predicted. Many of the misfits record a **monsoon**: the vast supercontinent of Pangaea heated up each summer and drew winds in from another quarter for part of the year.[^monsoon] The broad pattern holds. The sand kept a record of where on the globe the continent sat, and the record agrees with the magnetism of the rocks."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on reading old winds from dunes",
+          "task": "Test your understanding",
+          "options": {
+            "items": [
+              {
+                "ask": "A geologist measures the dip directions of 40 cross-bed sets in an old dune sandstone. The rose diagram has one large lobe pointing south-west. Which way did the wind blow?",
+                "choices": [
+                  "From the north-east, toward the south-west",
+                  "From the south-west, toward the north-east",
+                  "From the south-east, along the dune crests"
+                ],
+                "answer": 0,
+                "why": "Slip faces lie on the downwind side of a dune, so cross-beds dip the way the wind was going. Beds dipping south-west were laid by a wind blowing from the north-east."
+              },
+              {
+                "ask": "Why does a geologist measure dozens of cross-beds rather than one?",
+                "choices": [
+                  "Curved dune crests send their slip faces out over a wide fan, so single readings scatter",
+                  "Each cross-bed records a different season, and they must be averaged over a year",
+                  "Cross-beds tilt further each century, so only the oldest ones are reliable"
+                ],
+                "answer": 0,
+                "why": "Crescent and wavy dunes have slip faces pointing many ways along their length. One reading can be 60 degrees off; the average of many points downwind."
+              },
+              {
+                "ask": "Why is a thick erg with cross-beds all dipping the same way a clue to latitude?",
+                "choices": [
+                  "Building it took a wind steady for millions of years, and steady winds come in belts set by latitude",
+                  "Sand only forms dunes within ten degrees of the equator",
+                  "The angle of the cross-beds grows steadily with distance from the equator"
+                ],
+                "answer": 0,
+                "why": "Single storms blow from anywhere, but an erg needs one dominant wind over a very long time. On Earth those winds are the trades and the westerlies, each in its own band of latitude."
+              },
+              {
+                "ask": "Rocks from the late Paleozoic of Wyoming hold a nearly flat magnetism. What does that mean?",
+                "choices": [
+                  "They formed near the equator, where the magnetic field lies nearly level",
+                  "They formed near a pole, where the field is weakest",
+                  "They have been tilted flat by folding since they formed"
+                ],
+                "answer": 0,
+                "why": "Magnetite grains lock in the dip of the field as a rock forms. The field is level at the magnetic equator and steepens toward the poles, so a flat record means the tropics."
+              },
+              {
+                "ask": "Late Jurassic dune sandstones on the Colorado Plateau record winds from the west, unlike the northerly winds of older ergs there. Which explanation fits best?",
+                "choices": [
+                  "North America had drifted north out of the trade winds into the westerlies",
+                  "The Earth began to spin the other way in the Jurassic",
+                  "A new mountain range to the east began to block the trade winds"
+                ],
+                "answer": 0,
+                "why": "Rock magnetism shows the continent moving north through this time. Poleward of about 30 degrees the steady surface winds are the westerlies, and the dunes turned to face them."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Cross-beds dip the way the wind went.** A rose diagram of many dip directions gives an old wind's heading, because single beds from curved dunes scatter widely.",
+    "**Steady winds come in belts of latitude.** Trade winds blow from the north-east between the equator and about 30° N, and westerlies blow beyond it, so a fossil erg's wind hints at its latitude.",
+    "**Rocks record their latitude in their magnetism.** Magnetite locks in how steeply the field dipped as a rock formed, level at the equator and steeper toward the poles.",
+    "**Dune winds turned as North America drifted.** Ergs of the American West record winds from the north for over 100 million years, then westerlies once the continent moved north of 30°."
+  ],
+  "footnotes": {
+    "tilt": {
+      "kind": "technical",
+      "title": "Beds that have been tilted",
+      "text": "If the whole sandstone has since been tilted by mountain building, the cross-beds have been tilted with it. A geologist first measures the tilt of the flat surfaces between the sets and rotates every reading back by that amount. A second correction follows for a continent that has turned since: the rock's magnetism records the direction of the old north as well as its dip, and each wind reading is turned to face it."
+    },
+    "dipole": {
+      "kind": "technical",
+      "title": "From dip to latitude",
+      "text": "Treating the Earth's field as that of a bar magnet at its centre, the dip I and the latitude satisfy tan I = 2 tan(latitude). A dip of 30 degrees gives a latitude of about 16 degrees; a dip of 60 degrees, about 41 degrees. Averaged over a few thousand years the magnetic pole sits close to the geographic pole, so the rule gives true latitude."
+    },
+    "rotation": {
+      "kind": "technical",
+      "title": "Today's compass and the old one",
+      "text": "North America turned as well as drifted, so north on today's map is not north on a Jurassic one. Papers on old winds give each direction twice, on the present compass and on the ancient one, turned by the rocks' magnetic record of where north lay. The winds in this lesson are on today's compass, as a geologist with a compass at the outcrop would read them."
+    },
+    "monsoon": {
+      "kind": "digression",
+      "title": "A monsoon in the Navajo dunes",
+      "text": "In 2001 David Loope and colleagues read yearly cycles in a stack of Navajo cross-beds and found masses of sand that had slumped down the slip face when soaked by heavy rain. In one stretch of 36 years there were 24 slumps, 20 of them in the summer part of the yearly cycle, which they read as monsoon downpours, and 4 in winter storms."
+    }
+  }
+}
