@@ -1,0 +1,263 @@
+{
+  "id": "timer",
+  "n": 1,
+  "title": "A capacitor that fills and empties",
+  "teaches": "A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch",
+  "parts": [
+    {
+      "title": "Ticks into a note",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**The sound.** The two-transistor blinker in Circuitry's *A small current steering a big one* flashes its LEDs about twice a second, each half of its cycle set by one resistor filling one capacitor. Wire a speaker where an LED was and it clicks twice a second. Use a smaller capacitor and the clicks come faster. Somewhere around twenty clicks a second they stop sounding like separate clicks and fuse into a low growl, and by a hundred a second the growl is a note. A pitch is a rhythm too fast to count."
+        },
+        {
+          "type": "text",
+          "text": "The circuit below does the same thing with one chip, the **555 timer**, two resistors and one capacitor. Start with the biggest capacitor in the drawer, 10 µF, and work down. The scope shows the capacitor's voltage in [[amber|cap]] and the chip's output in [[cyan|out]]; Listen plays the simulated circuit through a speaker, so what you see is what you hear."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "astable",
+          "caption": "A 555 timer with R1 = 1 kΩ, a pot for R2 and a choice of timing capacitor. The capacitor fills from 3 V to 6 V and drains back, and the output flips at each level.",
+          "task": "Use smaller capacitors until the ticks become a note of 100 Hz or more",
+          "goal": "note"
+        },
+        {
+          "type": "text",
+          "text": "By the end of this lesson we will know which parts set the note, why the battery does not, and how to tune the circuit to a chosen pitch."
+        }
+      ]
+    },
+    {
+      "title": "Why a chip",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The transistor blinker can be made to sing; with nanofarad capacitors instead of microfarads it oscillates at a few hundred hertz. But it is awkward as an instrument. It needs two transistors, two capacitors and four resistors, its output rises slowly on one side as a capacitor recharges, it cannot drive a speaker without help, and nothing on it can be turned by a voltage."
+        },
+        {
+          "type": "text",
+          "text": "In 1970 and 1971 Hans Camenzind, an engineer working under contract to the American chip maker Signetics, designed a single chip to do the blinker's job and more.[^camenzind] Signetics announced it in 1971 and shipped it in 1972 as the NE555. It became one of the most widely made chips in history, used in timers, alarms, toys and, from the start, in homemade noise makers."
+        }
+      ]
+    },
+    {
+      "title": "Inside the chip",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 555 has about twenty-five transistors inside, but they make up five simple parts, and the still below shows them by what they do. Three equal 5 kΩ resistors run from the supply to ground. They are a voltage divider, as in Circuitry's *Every source has a resistor inside*: equal resistors in a row share the voltage equally, so on a 9 V battery the point between the top two sits at 6 V and the point between the bottom two at 3 V."
+        },
+        {
+          "type": "diagram",
+          "id": "inside",
+          "caption": "Inside the 555: a divider makes 6 V and 3 V, two comparators watch the capacitor against them, a flip-flop remembers which way to go, and a transistor drains the capacitor through pin 7."
+        },
+        {
+          "type": "text",
+          "text": "Two **comparators** watch the capacitor, which is wired to pins 6 and 2. A comparator compares two voltages and says which is higher, with its output fully high or fully low. One says when the capacitor has risen above 6 V; the other says when it has fallen below 3 V.[^pins] Their outputs go to a **flip-flop**, a circuit that remembers the last order it was given: \"drain\" from the first comparator, \"fill\" from the second. Between orders it holds its state, so the capacitor keeps filling all the way from 3 V to 6 V instead of stopping halfway."
+        },
+        {
+          "type": "text",
+          "text": "The flip-flop drives two things. One is the output, pin 3, which is high while the capacitor fills and low while it drains. The other is a **discharge transistor** on pin 7, used as a switch exactly as in *A small current steering a big one*: off while filling, and fully on while draining, shorting pin 7 to ground."
+        }
+      ]
+    },
+    {
+      "title": "The circuit",
+      "blocks": [
+        {
+          "type": "diagram",
+          "id": "circuit",
+          "caption": "The 555 as an oscillator, the astable circuit: R1 and R2 fill C, R2 alone drains it into pin 7, and pin 3 drives the speaker through 100 Ω and a coupling capacitor."
+        },
+        {
+          "type": "text",
+          "text": "While the discharge switch is off, current flows from the battery through R1 and R2 into the capacitor, which fills. When it reaches 6 V the flip-flop switches over, and pin 7 is pulled to ground. Now the capacitor drains through R2 alone into pin 7, while R1 just passes a little current from the battery straight to ground. At 3 V the flip-flop switches back, pin 7 lets go, and the cycle repeats for as long as the battery lasts. A circuit that switches back and forth by itself like this is called **astable**: it has no state it can rest in."
+        },
+        {
+          "type": "text",
+          "text": "The speaker hangs off pin 3 through a 100 Ω resistor, which limits the current, and a 470 µF capacitor. That is a coupling capacitor, as in *Things that take time*: pin 3 swings between about 0 V and 7.3 V, and the capacitor passes the swing while keeping the steady part out of the speaker.[^output] With the 100 Ω resistor and the 8 Ω speaker it forms a high-pass filter with a corner of about 3 Hz, far below any note. The small capacitor on pin 5 keeps that pin steady; lesson 4 puts it to work."
+        }
+      ]
+    },
+    {
+      "title": "Halving the gap",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each half of the cycle is a piece of the RC curve from *Things that take time*. While filling, the capacitor heads for 9 V and starts at 3 V, so the gap still to close is 6 V. It stops at 6 V, where the gap is 3 V. The gap has halved. While draining it heads for 0 V from 6 V and stops at 3 V: again the gap halves."
+        },
+        {
+          "type": "text",
+          "text": "An RC curve takes the same time to halve any gap, whatever its size, and that time is 0.69 × R × C.[^ln2] So filling takes 0.69 × (R1 + R2) × C and draining takes 0.69 × R2 × C. Add them and turn the period into a frequency:"
+        },
+        {
+          "type": "text",
+          "text": "**f = 1 / (0.69 × (R1 + 2 × R2) × C) ≈ 1.44 / ((R1 + 2 × R2) × C)**"
+        },
+        {
+          "type": "text",
+          "text": "It is also the 0.69 that textbooks give for each half of the transistor blinker in *A small current steering a big one*. There, too, a capacitor's gap halves before the circuit switches."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "battery",
+          "caption": "The same 555, tuned to 440 Hz, on a 9 V or a 4.5 V battery. The grey dashes are the two levels the comparators watch.",
+          "task": "Make your guess, then try it on 4.5 V",
+          "goal": "same"
+        },
+        {
+          "type": "text",
+          "text": "The levels are thirds of the battery, so they move with it. On a weaker battery the capacitor fills more slowly, and has proportionally less far to go; the two effects cancel exactly. A real 555 drifts by a few tenths of a per cent for each volt the battery loses, a few cents, so its note holds while the battery runs down. The same ratio argument is why the transistor blinker barely drifts with its battery either."
+        }
+      ]
+    },
+    {
+      "title": "Tuning to A",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The formula has R and C multiplied together on the bottom, so the frequency goes as 1 / (R × C). Doubling the capacitor halves the frequency, one octave down, and so does doubling the sum R1 + 2 × R2. Musical steps are ratios: every octave on the pot takes the same factor of two in resistance, whether that is 5 kΩ to 10 kΩ or 40 kΩ to 80 kΩ. The R2 slider below turns like a log pot for that reason, with each octave of pitch taking the same length of travel."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "astable",
+          "caption": "The same 555. The readout gives the frequency and the nearest note, with the error in cents: 100 cents to a semitone, 1200 to an octave.",
+          "task": "Tune it to A 440, the A above middle C, within 10 cents",
+          "goal": "tune"
+        },
+        {
+          "type": "text",
+          "text": "Several capacitors will reach 440 Hz with R2 somewhere on the pot. With a real breadboard the numbers come out a few per cent off, because capacitors are sold with a tolerance of 5 to 20 per cent.[^tolerance] That is why a 555 instrument is tuned by ear or with a tuner, using a small trimmer pot in series with R2."
+        }
+      ]
+    },
+    {
+      "title": "A keyboard of resistors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If a resistor sets the note, a row of resistors is a keyboard. The **Stylophone**, sold in Britain from 1967, worked this way: a metal keyboard printed on a circuit board, each key wired through its own resistor, and a stylus on a wire that the player touched to a key to complete the oscillator's timing circuit.[^stylophone] It used discrete transistors, since the 555 did not exist yet, but a 555 version is easy to build: a separate R2 for each key, each a trimmer tuned to its note."
+        },
+        {
+          "type": "text",
+          "text": "The sound below is the same circuit playing one note. Play it, then play yours, and set the capacitor and R2 until the two can't be told apart. The readout keeps the frequency back until the notes match."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "astable",
+          "caption": "Match the target note by ear. The readout says how close you are only when you are within about half a semitone.",
+          "task": "Match the target note within 10 cents",
+          "goal": "match",
+          "options": {
+            "target": 220
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the 555 timer",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "In a 555 astable circuit on a 9 V battery, between which two voltages does the timing capacitor go up and down?",
+                "choices": [
+                  "3 V and 6 V",
+                  "0 V and 9 V",
+                  "0 V and 4.5 V"
+                ],
+                "answer": 0,
+                "why": "A divider of three equal resistors inside the chip sets the levels at a third and two thirds of the supply."
+              },
+              {
+                "ask": "A 555 oscillator is playing 440 Hz. You replace its timing capacitor with one twice as big and leave the resistors alone. What note does it play?",
+                "choices": [
+                  "220 Hz, an octave lower",
+                  "880 Hz, an octave higher",
+                  "About 311 Hz, half an octave lower"
+                ],
+                "answer": 0,
+                "why": "The frequency goes as 1 / (R × C), so doubling C halves the frequency, which is one octave down."
+              },
+              {
+                "ask": "Why does a 555 oscillator keep the same pitch as its battery runs down?",
+                "choices": [
+                  "Its two levels are fixed fractions of the supply, so the capacitor fills more slowly but has proportionally less far to go",
+                  "A regulator inside the chip holds the supply at 5 V",
+                  "The timing capacitor stores enough charge to hide the change"
+                ],
+                "answer": 0,
+                "why": "Each leg of the cycle halves the gap between the capacitor and its target, which takes 0.69 R C whatever the voltages."
+              },
+              {
+                "ask": "In the 555 astable circuit, why does the capacitor take longer to fill than to drain?",
+                "choices": [
+                  "It fills through R1 and R2 in series but drains through R2 alone",
+                  "Filling heads for 9 V while draining heads for 0 V",
+                  "The discharge transistor drains it faster than any resistor can fill it"
+                ],
+                "answer": 0,
+                "why": "Filling takes 0.69 (R1 + R2) C and draining 0.69 R2 C, so with any R1 at all the filling leg is longer."
+              },
+              {
+                "ask": "What does the flip-flop inside a 555 do?",
+                "choices": [
+                  "Remembers whether the capacitor should be filling or draining between the comparators' orders",
+                  "Compares the capacitor's voltage with 6 V",
+                  "Drains the capacitor to ground through pin 7"
+                ],
+                "answer": 0,
+                "why": "The comparators only give orders at the two levels; the flip-flop holds the state in between so the capacitor travels the whole way."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**A 555 turns a filling capacitor into a note.** It fills the capacitor through R1 and R2 up to two thirds of the supply, drains it through R2 to one third, and flips its output at each level.",
+    "**Each leg halves a gap in 0.69 R C.** Filling takes 0.69 × (R1 + R2) × C and draining 0.69 × R2 × C, so a 555 astable runs at about 1.44 / ((R1 + 2 × R2) × C).",
+    "**The battery voltage does not set the pitch.** The chip's levels are fixed fractions of the supply, so a weaker battery fills the capacitor more slowly but over a proportionally shorter climb.",
+    "**Doubling R or C drops an octave.** Pitch goes as 1 / (R × C), so equal musical steps are equal ratios of resistance, which is why tuning pots are logarithmic."
+  ],
+  "footnotes": {
+    "camenzind": {
+      "kind": "digression",
+      "title": "Camenzind's timer",
+      "text": "Camenzind was born in Switzerland in 1934 and worked at Signetics before going independent with his own design firm, Interdesign. He tried the circuit out first as a breadboard of separate transistors before it was laid out as a chip. His first version needed nine pins; fitting it into a cheap eight-pin package took a redesign. Billions have been made since, by many companies."
+    },
+    "pins": {
+      "kind": "technical",
+      "title": "Threshold and trigger",
+      "text": "Pin 6 is called threshold (the comparator that ends the filling) and pin 2 trigger (the one that starts it again). In the astable circuit both are wired to the capacitor. Pin 4, reset, stops the chip when pulled low, so it is tied to the supply here."
+    },
+    "output": {
+      "kind": "technical",
+      "title": "Why 7.3 V and not 9 V",
+      "text": "The original 555 is built from bipolar transistors, and its output stage loses about 1.7 V at the top, so on 9 V pin 3 reaches about 7.3 V. CMOS versions such as the 7555 swing almost the whole supply, but drive a speaker poorly. The figures in this course use the bipolar chip."
+    },
+    "ln2": {
+      "kind": "technical",
+      "title": "Where 0.69 comes from",
+      "text": "The gap between an RC circuit's voltage and its target shrinks as e to the power of −t / (R C). It has halved when e^(−t / RC) = 1/2, so t = R C × ln 2, and ln 2 = 0.693. The 1.44 in the formula is 1 / 0.693."
+    },
+    "tolerance": {
+      "kind": "technical",
+      "title": "Capacitor tolerance",
+      "text": "Film capacitors are commonly sold within 5 or 10 per cent of their marked value, ceramic ones within 10 or 20 per cent, and their value also moves with temperature. Five per cent is nearly a semitone, so a real build is tuned with a trimmer."
+    },
+    "stylophone": {
+      "kind": "digression",
+      "title": "The Stylophone",
+      "text": "Brian Jarvis invented the Stylophone at the London firm Dubreq in 1967. It sold millions as a toy, and David Bowie played one on Space Oddity in 1969. Its one oscillator plays a single note at a time, set by whichever resistor the stylus touches."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Shores that move",
+  "subtitle": "A bridge between Geology and Ecology",
+  "department": "Earth Sciences",
+  "order": 30,
+  "summary": "In 1964 Alaska's coast rose and sank by metres in four minutes, and George Plafker measured it with dead barnacles. This short bridge between Geology and Ecology asks what happened next to the life on those shores: why the bands of barnacles and kelp make a ruler for sea level, what a lifted reef in Chile or New Zealand loses and how it heals, how a drowned meadow at Portage turned to tideflat and back to marsh in seventeen years, and what Washington's outer coast should expect when Cascadia breaks again.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "shores.save",
+  "theme": {
+    "bg": "#17403a",
+    "panel": "#2c5049",
+    "text": "#e6eee6",
+    "accent": "#f0a868",
+    "spine": "#d8d2c0",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First draft of the four lessons.",
+    "history": []
+  }
+}
