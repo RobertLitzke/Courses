@@ -102,7 +102,9 @@ describe('the map', () => {
 
   it('places every course, and its bridges join courses that are on it', () => {
     const map = readMap(resolve(__dirname, '../map.json'), all);
-    for (const c of all) expect(map.courses[c.folder], c.folder).toBeDefined();
+    // A written bridge is a course of its own but has no place: it is drawn on the line between its two courses.
+    const bridgeFolders = new Set(map.bridges.flatMap((b) => (b.folder ? [b.folder] : [])));
+    for (const c of all) if (!bridgeFolders.has(c.folder)) expect(map.courses[c.folder], c.folder).toBeDefined();
     expect(map.bridges.length).toBeGreaterThan(0);
   });
 

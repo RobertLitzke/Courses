@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-11-29. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-01. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -22,6 +22,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 35 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 7 | 0 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 50 | 0 |
+| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
 
@@ -43,6 +44,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit, 35 to fact-check |
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 7 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 50 awaiting photos |
+| Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 
 ## Clouds <a id="clouds"></a>
 
@@ -651,17 +653,33 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | F6 | Why did the state set the length of a hem? (`utility`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (2 photos parked in pending-photos.json) | British clothes rationing from June 1941 and the coupon system; the Utility scheme and the CC41 mark; the austerity orders that limited pleats, pockets, buttons and trouser turn-ups; London designers' utility collections; Make Do and Mend; what rationing showed about cloth as a strategic resource. |
 | F7 | Why do styles change at all? (`styles`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Sumptuary laws; Veblen's conspicuous consumption, leisure and waste; Simmel's trickle-down theory of imitation and distinction; trickle-across and trickle-up (bubble-up) from youth and street styles; Laver's timeline; why fast turnover depends on cheap cloth. |
 
+## Clocks in living things <a id="clocks"></a>
+
+`courses/clocks`, version 0.1 (beta, 2026-12-01). A bridge between Botany and Geology (catalog/map.json, bridge clocks). Outline and reviews in project files bridges/clocks/. Its catalog description waits for Gemini (queued 2026-12-01).
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
+| 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading the year and season of a tree’s death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
+| 3 | Trees the ice ran over (`overridden`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
+| 4 | When a living clock is wrong (`wrong-clock`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (2 photos parked in pending-photos.json) | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
+
 ## Not started
 
 | Course | What | Promise |
 | --- | --- | --- |
-| Light in the sky | bridge: Clouds + Astronomy | Blue sky, red sunsets, twinkling stars, halos and the green flash. |
-| Photographing the sky | bridge: Clouds + Photography: Out of Auto | Exposing for clouds, polarisers, the light near sunset, time lapses. |
-| Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
-| Rocks from the sky | bridge: Geology + Astronomy | Meteorites, craters and where the Moon came from. |
-| From rock to soil | bridge: Geology + Dirt | Weathering, wind-blown loess and the till the glaciers left. |
-| How a sensor counts light | bridge: Circuitry + Photography: Out of Auto | Photodiodes, gain and where noise comes from. |
 | Building an oscillator | bridge: Circuitry + Synthesizers | A 555 timer, a capacitor and a speaker: the synth's first two modules on a breadboard. |
+| Light in the sky | bridge: Clouds + Astronomy | Blue sky, red sunsets, twinkling stars, halos and the green flash. |
+| From rock to soil | bridge: Geology + Dirt | Weathering, wind-blown loess and the till the glaciers left. |
+| Plants into cloth | bridge: Botany + Fabric & Form | Flax, cotton and the dye plants: what in a plant becomes a thread or a colour. |
+| Testing a theory | bridge: Philosophy + Astronomy | Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific. |
+| The sky at 2000 mm | bridge: Photography: Out of Auto + Astronomy | The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why. |
+| Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
+| Shores that move | bridge: Geology + Ecology | Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops. |
+| The rot under the forest | bridge: Dirt + Fungi | White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil. |
+| How a sensor counts light | bridge: Circuitry + Photography: Out of Auto | Photodiodes, gain and where noise comes from. |
+| Photographing the sky | bridge: Clouds + Photography: Out of Auto | Exposing for clouds, polarisers, the light near sunset, time lapses. |
+| Rocks from the sky | bridge: Geology + Astronomy | Meteorites, craters and where the Moon came from. |
 | People of the Salish Sea | candidate course (icon only) |  |
 | Music Theory | candidate course (icon only) |  |
 | PNW Forests | candidate course (icon only) |  |

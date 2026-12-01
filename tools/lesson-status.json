@@ -318,6 +318,12 @@
       "expectsPhotos": true,
       "note": "Fabric & Form. Rob's outline v2 (27 Nov 2026) in project files textiles/outline-v2-rob.md. All 27 trunk lessons and branches M, K, W and F written 27 Nov 2026 with student read-throughs and a full fact check. Two Aral Sea photos are parked in tools/pending-photos.json; other lessons have none picked yet.",
       "lessons": {}
+    },
+    "clocks": {
+      "student": "done",
+      "facts": "done 2026-12-01 (project files bridges/clocks/fact-check-notes.md)",
+      "expectsPhotos": true,
+      "note": "A bridge between Botany and Geology (catalog/map.json, bridge clocks). Outline and reviews in project files bridges/clocks/."
     }
   },
   "notStarted": []

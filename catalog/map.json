@@ -97,13 +97,13 @@
       ]
     },
     {
-      "id": "clocks", "title": "Clocks in living things", "between": ["botany", "geology"], "promise": "Tree rings, lichens and buried trees that date earthquakes and glaciers to the year.", "at": 0.42,
+      "id": "clocks", "title": "Clocks in living things", "folder": "clocks", "between": ["botany", "geology"], "promise": "Tree rings, buried trees and lichens that date earthquakes and glaciers, the best of them to the year.", "at": 0.42,
       "in": {"botany": {"after": "rings", "needs": ["rings"]}, "geology": {"after": "faults", "needs": ["erratics", "faults"]}},
       "lessons": [
-        {"id": "ring-match", "title": "Matching rings across a forest", "teaches": "How a master ring chronology is built, and how one dead tree is dated to the year it died"},
-        {"id": "ghost-cedars", "title": "The cedars that died in one winter", "teaches": "Dating the 1700 Cascadia earthquake from the outer rings of drowned red cedars"},
-        {"id": "lichen-clock", "title": "A lichen as a stopwatch", "teaches": "Measuring the largest lichens on a moraine to date when the ice left it, and how the growth curve is set"},
-        {"id": "wrong-clock", "title": "When a living clock is wrong", "teaches": "Missing and false rings, lichens that die back, and how a date is checked against other clocks"}
+        {"id": "fault-trees", "title": "The trees on the San Andreas", "teaches": "How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812"},
+        {"id": "ghost-cedars", "title": "The cedars that died in one winter", "teaches": "Reading the year and season of a tree's death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake"},
+        {"id": "overridden", "title": "Trees the ice ran over", "teaches": "Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left"},
+        {"id": "wrong-clock", "title": "When a living clock is wrong", "teaches": "Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks"}
       ]
     },
     {
