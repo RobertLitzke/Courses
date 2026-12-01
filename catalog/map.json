@@ -37,16 +37,6 @@
       ]
     },
     {
-      "id": "sensor", "title": "How a sensor counts light", "between": ["electronics", "photography"], "promise": "Photodiodes, gain and where noise comes from.",
-      "in": {"electronics": {"after": "amplifiers", "needs": ["diodes", "amplifiers"]}, "photography": {"after": "iso", "needs": ["light", "iso"]}},
-      "lessons": [
-        {"id": "photodiode", "title": "A diode that makes current from light", "teaches": "How light knocks electrons loose in a diode, and measuring the current from an LED used backwards"},
-        {"id": "wells", "title": "Buckets of electrons", "teaches": "A pixel as a well that fills during the exposure, and what ISO gain does to the count"},
-        {"id": "noise", "title": "Where the noise comes from", "teaches": "Shot noise from counting, read noise from the amplifier and heat, and why a small pixel is noisier"},
-        {"id": "mosaic", "title": "Colour from a grey sensor", "teaches": "The colour filter grid over the pixels, and how the camera guesses the missing colours"}
-      ]
-    },
-    {
       "id": "sky-light", "title": "Light in the sky", "between": ["clouds", "astronomy"], "promise": "Blue sky, red sunsets, twinkling stars, halos and the green flash.", "at": 0.27,
       "in": {"clouds": {"after": "ice-realm", "needs": ["middle-sky", "ice-realm"]}, "astronomy": {"after": "colour", "needs": ["spectra", "colour"]}},
       "lessons": [
@@ -97,26 +87,6 @@
       ]
     },
     {
-      "id": "cloud-flood", "title": "From cloud to flood", "between": ["clouds", "rivers"], "promise": "An atmospheric river from the subtropics to a river gauge: where the rain comes from, and why some storms flood and others don't.", "at": 0.57,
-      "in": {"clouds": {"after": "front", "needs": ["front"]}, "rivers": {"after": "floods", "needs": ["watershed", "floods"]}},
-      "lessons": [
-        {"id": "sky-river", "title": "A river in the sky", "teaches": "What an atmospheric river is, how much water it carries, and how forecasters see one coming"},
-        {"id": "snow-level", "title": "Snow level and rain on snow", "teaches": "Why a warm storm on fresh snow makes the biggest floods, and where the snow level sits"},
-        {"id": "crest", "title": "Forecasting a crest", "teaches": "From forecast rain to a river's rise: reading a hydrograph forecast for a Northwest river"},
-        {"id": "one-storm", "title": "One storm, hour by hour", "teaches": "A winter flood traced from the satellite picture to the gauge downstream"}
-      ]
-    },
-    {
-      "id": "sky-photos", "title": "Photographing the sky", "between": ["clouds", "photography"], "promise": "Exposing for clouds, polarisers, the light near sunset, time lapses.",
-      "in": {"clouds": {"after": "middle-sky", "needs": ["low-sky", "middle-sky"]}, "photography": {"after": "colour", "needs": ["light", "colour"]}},
-      "lessons": [
-        {"id": "bright-sky", "title": "Exposing for a bright sky", "teaches": "Why clouds blow out, reading the histogram, and exposing for the highlights"},
-        {"id": "polariser", "title": "A polariser and a blue sky", "teaches": "Why skylight is polarised, where a polariser darkens the sky most, and where it doesn't"},
-        {"id": "sunset-light", "title": "The light near sunset", "teaches": "The golden hour and the blue hour, and photographing clouds lit from below"},
-        {"id": "time-lapse", "title": "A sky in time lapse", "teaches": "Interval shooting to watch clouds build, and what a time lapse shows that the eye misses"}
-      ]
-    },
-    {
       "id": "old-weather", "title": "Old weather in the rocks", "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone.", "at": 0.4,
       "in": {"clouds": {"after": "local-sky", "needs": ["local-sky"]}, "geology": {"after": "dunes", "needs": ["dunes"]}},
       "lessons": [
@@ -125,6 +95,42 @@
         {"id": "ice-winds", "title": "Ice-age winds", "teaches": "Dust and loess from the ice ages, and what they say about winds stronger than today's"},
         {"id": "lake-mud", "title": "Climate in a lake's mud", "teaches": "Layers of mud laid down year by year, and the wet and dry centuries they record"}
       ]
+    },
+    {
+      "id": "clocks", "title": "Clocks in living things", "between": ["botany", "geology"], "promise": "Tree rings, lichens and buried trees that date earthquakes and glaciers to the year.", "at": 0.42,
+      "in": {"botany": {"after": "rings", "needs": ["rings"]}, "geology": {"after": "faults", "needs": ["erratics", "faults"]}},
+      "lessons": [
+        {"id": "ring-match", "title": "Matching rings across a forest", "teaches": "How a master ring chronology is built, and how one dead tree is dated to the year it died"},
+        {"id": "ghost-cedars", "title": "The cedars that died in one winter", "teaches": "Dating the 1700 Cascadia earthquake from the outer rings of drowned red cedars"},
+        {"id": "lichen-clock", "title": "A lichen as a stopwatch", "teaches": "Measuring the largest lichens on a moraine to date when the ice left it, and how the growth curve is set"},
+        {"id": "wrong-clock", "title": "When a living clock is wrong", "teaches": "Missing and false rings, lichens that die back, and how a date is checked against other clocks"}
+      ]
+    },
+    {
+      "id": "shores", "title": "Shores that move", "between": ["geology", "ecology"], "promise": "Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops.", "at": 0.85,
+      "in": {"geology": {"after": "barnacles", "needs": ["barnacles"]}, "ecology": {"after": "seastar", "needs": ["seastar", "stripes"]}},
+      "lessons": [
+        {"id": "bands", "title": "Why the bands sit where they do", "teaches": "The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level"},
+        {"id": "lifted", "title": "A shore lifted overnight", "teaches": "What happened to the life of the Alaska coast raised by the 1964 earthquake, and how long it took to come back"},
+        {"id": "sunk", "title": "A marsh that sank", "teaches": "Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up"},
+        {"id": "next", "title": "A shore that will move again", "teaches": "What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one"}
+      ]
+    },
+    {
+      "id": "forest-floor", "title": "The rot under the forest", "between": ["soil", "fungi"], "promise": "White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil.",
+      "in": {"soil": {"after": "organic-matter", "needs": ["food-web", "organic-matter"]}, "fungi": {"after": "rot", "needs": ["tips", "rot"]}},
+      "lessons": [
+        {"id": "two-rots", "title": "White rot and brown rot in the garden", "teaches": "What each rot leaves behind, and why brown-rot residue lasts in soil for centuries"},
+        {"id": "heap", "title": "Fungi in the compost heap", "teaches": "Which fungi work at each stage of a heap, and why turning and heat change who does the work"},
+        {"id": "mulch", "title": "Wood chips and the nitrogen they borrow", "teaches": "Why fresh wood mulch can starve plants beside it, and how fungi pay the nitrogen back"},
+        {"id": "humus", "title": "From log to humus", "teaches": "What is left when the fungi have finished, and how it holds water and nutrients in soil"}
+      ]
+    },
+    {
+      "id": "sensor", "title": "How a sensor counts light", "between": ["electronics", "photography"], "promise": "Photodiodes, gain and where noise comes from."
+    },
+    {
+      "id": "sky-photos", "title": "Photographing the sky", "between": ["clouds", "photography"], "promise": "Exposing for clouds, polarisers, the light near sunset, time lapses."
     },
     {
       "id": "sky-rocks", "title": "Rocks from the sky", "between": ["geology", "astronomy"], "promise": "Meteorites, craters and where the Moon came from.", "at": 0.62
