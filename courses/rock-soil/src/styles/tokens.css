@@ -1,0 +1,31 @@
+/* Design tokens: a road cut on a grey day. The page is the olive grey of
+   glacial till, lessons are on pale paper, and the accents are the yellow of
+   loess and the rust of weathered granite. */
+
+:root {
+  --bg: #3c3d33; /* keep in sync with theme_color in vite.config.ts and index.html, and theme.bg in course.json */
+  --bg-2: #4d4e43;
+  --panel: #f3eee2;
+  --panel-2: #e0d8c6;
+  --ink: #26221f;
+  --ink-soft: #645c55;
+  --text: #efe9da;
+  --muted: #b8b3a2;
+  --sun: #e3c27a;
+  --sun-deep: #c1693c;
+  --rose: #c75b6a;
+  --teal: #5fae9a;
+  --violet: #9a7fc8;
+  --leaf: #8fa66a;
+  --ice: #9cc7dd;
+  --ember: #c1693c;
+  --title: #f0d79e;
+  --paper: #fbf8f1;
+  --good: #4f8f3a;
+  --bad: #b8432f;
+  --display: Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }

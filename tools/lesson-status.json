@@ -324,13 +324,23 @@
       "facts": "done 2026-12-01 (in-thread read of all four lessons and the circuit model, /mnt/project-files/bridges/oscillator/fact-review.md)",
       "note": "Bridge between Circuitry and Synthesizers (catalog/map.json). Outline, reviews and read-throughs in project files bridges/oscillator/. Three photos parked for Rob's PC (a 555, a Stylophone, a Moog modular).",
       "lessons": {}
-    }
-,
+    },
     "shores": {
       "student": "done",
       "facts": "done 2026-12-01 (thread check; /mnt/project-files/bridges/shores/fact-review.md)",
       "note": "Shores that move, a bridge between Geology and Ecology (Rob chose it 2026-12-01). Outline, outline review and fact notes in project files bridges/shores/. All four lessons written 1 Dec 2026; three photos parked in tools/pending-photos.json.",
-      "lessons": { "bands": { "noPhotos": true } }
+      "lessons": {
+        "bands": {
+          "noPhotos": true
+        }
+      }
+    },
+    "rock-soil": {
+      "student": "done",
+      "facts": "done 2026-12-01 (thread check; /mnt/project-files/bridges/rock-soil/fact-review.md)",
+      "expectsPhotos": true,
+      "note": "From rock to soil, the bridge between Geology and Dirt. Outline, reviews, read-through and fact check in /mnt/project-files/bridges/rock-soil/. All four lessons drafted 2026-12-01; eight photos parked in tools/pending-photos.json.",
+      "lessons": {}
     }
   },
   "notStarted": []

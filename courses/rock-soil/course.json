@@ -1,0 +1,27 @@
+{
+  "title": "From rock to soil",
+  "subtitle": "Where a garden's grains come from",
+  "department": "Bridges",
+  "order": 90,
+  "summary": "Every grain in a garden bed was once part of a rock. Four short lessons follow it out: granite rotting along its cracks, feldspar turning to the clay that holds a soil's nutrients, silt blown onto the Palouse, and the hardpan and gravel the ice sheet left under Puget Sound gardens.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "rock-soil.save",
+  "theme": {
+    "bg": "#3c3d33",
+    "panel": "#4d4e43",
+    "text": "#efe9da",
+    "accent": "#e3c27a",
+    "spine": "#c1693c",
+    "good": "#4f8f3a",
+    "bad": "#b8432f",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "First draft of the bridge between Geology and Dirt: four lessons on weathering, clay, loess and glacial till. Photos come later.",
+    "history": []
+  }
+}

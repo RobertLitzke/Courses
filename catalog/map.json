@@ -48,7 +48,7 @@
       ]
     },
     {
-      "id": "rock-soil", "title": "From rock to soil", "between": ["geology", "soil"], "promise": "Weathering, wind-blown loess and the till the glaciers left.",
+      "id": "rock-soil", "title": "From rock to soil", "between": ["geology", "soil"], "folder": "rock-soil", "promise": "Weathering, wind-blown loess and the till the glaciers left.",
       "in": {"geology": {"after": "families", "needs": ["dunes", "families"]}, "soil": {"after": "made-of"}},
       "lessons": [
         {"id": "rot", "title": "How rock rots", "teaches": "Weathering by water, ice, roots and acid, and why granite crumbles to sand"},
