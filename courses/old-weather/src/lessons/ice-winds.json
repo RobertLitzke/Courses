@@ -1,0 +1,181 @@
+{
+  "id": "ice-winds",
+  "n": 3,
+  "title": "Ice-age winds",
+  "teaches": "Dust and loess from the ice ages, and what they say about ice-age winds",
+  "parts": [
+    {
+      "title": "Hills of dust",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Drive east from the Columbia Basin toward Pullman and the land turns into the Palouse: rolling hills of wheat, steep on their north-east sides, with no rock showing anywhere. Cut into one of those hills for a new road and the bank is a pale, fawn-coloured silt, soft enough to crumble in the hand and yet able to stand in a vertical wall. In places it is 75 metres deep, lying on the dark basalt of the Columbia River lava flows. No river could have left it on the tops of hills."
+        },
+        {
+          "type": "text",
+          "text": "The silt is **loess** (from a German word for loose), and it was dropped by the wind. Loess covers about a tenth of the land surface of the Earth, from the Mississippi valley to Ukraine to the Loess Plateau of China, and most of it is a product of the ice ages. In this lesson we will read three things from it: which way the ice-age winds blew, how dusty the air was, and how often the dust came."
+        }
+      ]
+    },
+    {
+      "title": "Sorted by distance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Geology's *A desert turned to stone* showed that wind sorts grains by size, carrying sand along the ground in hops and lifting fine dust far away. Loess sits in between. It is mostly **silt**, grains from about 10 to 60 micrometres across, finer than sand and coarser than clay. Turbulent gusts lift silt high off the ground, but it settles out again within hours to days, and how fast it falls depends sharply on its size. In still air a 10-micrometre grain of quartz falls about 1 centimetre a second, a 30-micrometre grain about 7, and a 60-micrometre grain nearly 30."
+        },
+        {
+          "type": "text",
+          "text": "So a wind blowing across a source of silt drops the coarsest grains first, close by, and carries the finest furthest. Downwind from its source, a sheet of loess gets thinner and finer. Map those two changes and you have the wind's direction, just as cross-beds gave it in *Winds written in sand*. The two measurements also say different things. **Thickness** depends on how much silt there was to blow, as well as on the wind. **Grain size** at a given distance depends mostly on how hard the wind blew: a stronger wind carries coarse grains further before they settle."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "dust-fall",
+          "caption": "Silt blown off a flood plain and laid down downwind: how thick the loess is, and how coarse, with distance from the source.",
+          "task": "Find a wind that leaves grains of 25 µm or more 100 km downwind, and compare what the silt supply changes",
+          "goal": "far",
+          "aspect_ratio": 1.67
+        },
+        {
+          "type": "text",
+          "text": "The Palouse loess thins and fines toward the north-east, into Idaho. Its source lay to the south-west, in the low country of the Pasco Basin and around Eureka Flat, and the winds that carried it blew from the south-west, as the prevailing winds there still do.[^dunes]"
+        }
+      ]
+    },
+    {
+      "title": "A flood plain for a source",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Silt has to be made before it can blow. The finest rock flour is ground by glaciers, and during the last glacial period the ice sheet that covered much of Canada reached into northern Washington, Idaho and Montana. In Idaho a tongue of ice dammed the Clark Fork River and backed up Glacial Lake Missoula, which broke through its ice dam again and again and sent floods racing across eastern Washington: the [[Missoula floods]] of Geology's floods branch. Each flood slowed and spread in the low basins to the south-west of the Palouse and left behind sheets of fine silt."
+        },
+        {
+          "type": "text",
+          "text": "That bare, dry flood silt, with little vegetation to hold it, was what the winds lifted. The flood-laid silt feeds the youngest layer of loess, laid down in the last glacial period, between about 77,000 and 16,000 years ago. The Palouse loess as a whole is much older than that, though: its lowest layers are around 2 million years old. Earlier floods, and the dry sediments of the Columbia Basin, supplied the older dust."
+        }
+      ]
+    },
+    {
+      "title": "Pulses of dust",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Loess does not pile up as one even blanket. A deep road cut in the Palouse shows layers of fawn loess separated by bands that look different: browner, harder, with old root channels and white nodules and streaks of calcium carbonate. These are buried soils, the paleosols of *Rain shadows in stone*. The carbonate in them says they formed in a semi-arid climate, as the soils of eastern Washington do now: warmer and wetter than the glacial times around them, though still dry country."
+        },
+        {
+          "type": "diagram",
+          "id": "road-cut",
+          "caption": "A schematic Palouse road cut: loess from cold, dusty times, with soils that formed in warmer ones. The real sequence holds dozens of pairs."
+        },
+        {
+          "type": "text",
+          "text": "A buried soil is not a gap in the dust. Dust kept falling, but slowly enough that plants, roots and rain could turn each new film of it into soil as it arrived. When the dust fall sped up again, the soil was buried under fresh loess faster than it could weather. So each pair of loess and soil marks a swing from a dusty time to a less dusty one and back. A near-white layer of volcanic ash high in many Palouse sections, from the eruption that made Crater Lake in Oregon about 7,700 years ago, gives one firm date; others come from luminescence dating of the silt grains themselves.[^dates]"
+        },
+        {
+          "type": "text",
+          "text": "The clearest record of these pulses is in China. The Loess Plateau, where the Yellow River makes its great bend, is covered by loess up to about 300 metres thick, laid down over the last 2.6 million years, on top of an older wind-blown red clay that goes back 7 or 8 million years. From the 1950s on, the Chinese geologist Liu Tungsheng and his colleagues mapped it and showed that it was wind-blown dust from the deserts to the north-west. In the 1980s Friedrich Heller and Liu, and George Kukla and his colleagues, measured how strongly each layer could be magnetised. Weathering in a soil grows tiny new grains of magnetic iron minerals, so the soils stand out as strongly magnetic and the raw loess as weakly. The sequence of loess and soils matched, swing for swing, the record of the [[ice ages]] read from shells in deep-sea mud: loess in the glacial times, soils in the warm interglacials."
+        }
+      ]
+    },
+    {
+      "title": "Why the ice ages were dusty",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ice cores give the same answer from the other side of the world. Ice from Greenland laid down at the peak of the last glacial period, about 20,000 years ago, holds tens of times more dust than ice from the last few thousand years. Part of that is because less snow fell to dilute it, but even counted as dust laid down each year, the glacial air was many times dustier. In 1997 Pierre Biscaye and colleagues matched the strontium and neodymium in that dust, chemical fingerprints of the rocks it came from, to the deserts of Asia and the edges of the Chinese loess."
+        },
+        {
+          "type": "text",
+          "text": "Several things made the glacial world dustier. Glaciers ground rock into silt, and rivers and floods spread it across bare plains. Less rain fell in many regions, plants were sparser, and dry ground was exposed to the wind. With so much water locked in ice, the seas stood about 120 metres lower and exposed wide continental shelves. And as Clouds' *Why does wind blow in a circle around a storm?* explains, the strength of the winds aloft depends on the temperature contrast between the poles and the tropics, which was sharper with ice sheets spread across the north."
+        },
+        {
+          "type": "text",
+          "text": "How much stronger the winds themselves were is still argued. Models of the glacial atmosphere put most of the extra dust down to bigger and drier sources, with stronger winds playing a smaller part. The loess gives some direct evidence: in China, the loess laid down in the coldest times is coarser than that of milder ones at the same place, which points to stronger winds, though the desert edge also crept closer in those times and part of the coarsening comes from that. The safe summary is that the ice-age air was much dustier, and probably windier."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on dust and the ice ages",
+          "task": "Test your understanding",
+          "options": {
+            "items": [
+              {
+                "ask": "Two cores through the same loess layer, laid by the same winds from the same source: one is 20 m thick with coarse silt, the other 3 m thick with fine silt. Which was closer to the source of the dust?",
+                "choices": [
+                  "The thick, coarse one",
+                  "The thin, fine one",
+                  "Neither can be told from thickness and grain size"
+                ],
+                "answer": 0,
+                "why": "Coarse grains settle out first, near the source, and less dust reaches further downwind. Loess gets thinner and finer away from its source, which gives the wind's direction."
+              },
+              {
+                "ask": "Why is a buried soil inside a loess sequence read as a time of slower dust fall rather than a gap with no dust?",
+                "choices": [
+                  "Dust kept falling, but slowly enough that plants and rain turned each film of it into soil",
+                  "Soil forms only when no dust at all is falling",
+                  "Soils are blown in from elsewhere during warm times"
+                ],
+                "answer": 0,
+                "why": "Loess keeps arriving in warm times too, only slowly. Roots, rain and weathering keep up with it and make soil, until a dusty time buries the soil under fresh loess."
+              },
+              {
+                "ask": "More silt is spread on the flood plain upwind of a loess sheet, but the wind stays the same. What changes in the loess downwind?",
+                "choices": [
+                  "It gets thicker, but the grain sizes at each distance stay about the same",
+                  "It gets coarser, but no thicker",
+                  "Nothing, because the wind sets both thickness and grain size"
+                ],
+                "answer": 0,
+                "why": "Thickness depends on how much silt there is to blow; grain size at a given distance depends mostly on how fast the wind carries it before it settles."
+              },
+              {
+                "ask": "Which is NOT a reason the air of the last glacial period was dustier than today's?",
+                "choices": [
+                  "Volcanoes erupted far more often during the ice ages",
+                  "Glaciers ground rock into silt that floods and rivers spread on bare ground",
+                  "Drier climates and lower seas left more ground bare to the wind"
+                ],
+                "answer": 0,
+                "why": "Ice-age dust came from glacial rock flour, dry bare ground, sparse plants and exposed shelves, with probably stronger winds. Volcanic ash is a small part of it."
+              },
+              {
+                "ask": "In China's Loess Plateau, loess and buried soils alternate down hundreds of metres. What did they turn out to match?",
+                "choices": [
+                  "The swings between glacial and interglacial times in the deep-sea record",
+                  "The yearly cycle of the Asian monsoon",
+                  "The reversals of the Earth's magnetic field"
+                ],
+                "answer": 0,
+                "why": "Measured layer by layer, the loess falls in the cold glacial times and the soils in the warm interglacials, swing for swing with the ice-age record from deep-sea shells."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Loess is dust laid down by the wind.** Silt settles out within days, so loess thins and fines away from its source, and mapping both gives the wind's direction.",
+    "**Grain size tracks the wind and thickness the supply.** A stronger wind carries coarse silt further, while more silt to blow thickens the loess everywhere.",
+    "**Buried soils in loess mark less dusty times.** Dust kept falling slowly enough to weather into soil, so loess and soils alternate with glacial and interglacial times.",
+    "**Ice-age air was much dustier than today's.** Glacial rock flour, bare dry ground and low seas fed the dust, and the winds were probably stronger too."
+  ],
+  "footnotes": {
+    "dunes": {
+      "kind": "digression",
+      "title": "Hills shaped like dunes",
+      "text": "The Palouse hills look like dunes, steep on the north-east and long on the south-west, and some geologists once read them as giant dunes of loess. The modern view is that they are stacks of airfall silt shaped later by erosion and by the wind and snow. The asymmetry still lines up with the south-westerly winds."
+    },
+    "dates": {
+      "kind": "technical",
+      "title": "Dating loess",
+      "text": "Luminescence dating measures how long since a grain of quartz or feldspar last saw daylight. Buried grains slowly store energy from natural radiation in their crystals; heating or lighting them in a laboratory releases it as a faint glow, which grows with time underground. It works on loess because each grain was bleached by sunlight as it blew."
+    }
+  }
+}

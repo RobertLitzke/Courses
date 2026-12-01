@@ -28,6 +28,7 @@
     "textiles": { "sheet": "textiles-icon", "box": [95, 161, 577, 607], "to": "courses/textiles" },
     "bats": { "sheet": "more-course-icons-2", "box": [111, 317, 483, 483], "to": "courses/bats" },
     "rivers": { "sheet": "more-course-icons-2", "box": [676, 317, 483, 483], "to": "courses/rivers" },
+    "forest-floor": { "file": "sources/forest-floor.png", "to": "courses/forest-floor", "note": "Bridge, 2026-12-01: the Dirt and Fungi icons split corner to corner, as the catalog draws a bridge (catalog/src/split.ts)" },
     "salish-sea": { "sheet": "more-course-icons", "box": [990, 289, 548, 548] },
     "music-theory": { "sheet": "course-icons-2", "box": [1211, 1688, 470, 469] },
     "fungi": { "sheet": "more-course-icons", "box": [219, 1014, 548, 548], "to": "courses/fungi" },
