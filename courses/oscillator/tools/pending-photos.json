@@ -1,0 +1,47 @@
+[
+  {
+    "lesson": "timer",
+    "part": "Why a chip",
+    "after": "It became one of the most widely made chips in history",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "An NE555 in its eight-pin package, the chip every circuit in this course is built around.",
+      "options": {
+        "photo": "ne555",
+        "aspect": 1.5
+      }
+    },
+    "search": "Not picked yet. Wikimedia Commons, Category:555 timer IC (or NE555): a clear photo of a single 8-pin DIP NE555, ideally on a breadboard; CC BY, CC BY-SA, CC0 or public domain."
+  },
+  {
+    "lesson": "timer",
+    "part": "A keyboard of resistors",
+    "after": "The **Stylophone**, sold in Britain from 1967",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "A Stylophone: the stylus touches one metal key at a time, and each key brings its own resistor into the oscillator.",
+      "options": {
+        "photo": "stylophone",
+        "aspect": 1.5
+      }
+    },
+    "search": "Not picked yet. Wikimedia Commons, Category:Stylophone: an original Dubreq Stylophone showing the metal keyboard and the stylus; CC BY, CC BY-SA, CC0 or public domain."
+  },
+  {
+    "lesson": "voltage",
+    "part": "A knob nobody turns",
+    "after": "In October 1964 [[Robert Moog]] gave a paper",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "A Moog modular synthesizer of the late 1960s: each panel is a module, and the patch cords carry voltages from one module's output to another's control input.",
+      "options": {
+        "photo": "moog-modular",
+        "aspect": 1.5
+      }
+    },
+    "search": "Not picked yet. Wikimedia Commons, Category:Moog modular synthesizers: a Moog modular (55, 35 or a 1960s system) with patch cords plugged in; CC BY, CC BY-SA, CC0 or public domain."
+  }
+]

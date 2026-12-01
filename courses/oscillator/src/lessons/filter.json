@@ -1,0 +1,204 @@
+{
+  "id": "filter",
+  "n": 3,
+  "title": "A filter made of two parts",
+  "teaches": "A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob",
+  "parts": [
+    {
+      "title": "A softer square",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**The sound.** The 555's square is bright and hollow. Put one resistor and one capacitor after pin 3, and the same note comes out round and soft, much like the capacitor's own voltage in the last lesson. That is no coincidence. In both places a voltage that flips between high and low is filling and draining a capacitor through a resistor."
+        },
+        {
+          "type": "diagram",
+          "id": "rc-circuit",
+          "caption": "The low-pass filter on the 555's output: R in series, C to ground, and the amplifier taking the voltage across C."
+        },
+        {
+          "type": "text",
+          "text": "This is the low-pass filter from Circuitry's *Things that take time*, with a pot as R and a 10 nF capacitor. Its corner frequency is f = 1 / (2π × R × C), so the pot sweeps the corner from about 160 Hz with R at 100 kΩ to about 16 kHz at 1 kΩ. The filter's output, like the capacitor in the last lesson, goes to the speaker through an amplifier."
+        }
+      ]
+    },
+    {
+      "title": "How much gets through",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On the scope, each sharp edge of the square becomes an RC curve: the output chases the input up and down and never quite arrives. On the spectrum the filter's effect is plainer. Below the corner, harmonics pass almost whole; above it, one RC stage halves the voltage of a harmonic for every doubling of its frequency. Engineers call that a slope of 6 decibels per octave.[^db] The [[green|filt]] dashed line over the bars shows how much of each harmonic the filter keeps."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "rc",
+          "caption": "A 220 Hz square from a 555 through an RC low-pass with C = 10 nF. The ghost bars are the harmonics going in, the green bars the harmonics coming out.",
+          "task": "Leave the cutoff knob alone and move the note across two octaves or more",
+          "goal": "track"
+        },
+        {
+          "type": "text",
+          "text": "With the corner fixed, a low note keeps most of its harmonics and a high note loses most of them. A synth's filter does the same, which is why a bass line through a closed filter can sound rich while a melody through the same filter sounds dull. The usual fix is to make the cutoff follow the note: the higher the key, the higher the cutoff. Synths call this **key tracking**, and on a synth it is done with a voltage, the subject of the next lesson."
+        }
+      ]
+    },
+    {
+      "title": "Steeper edges",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One RC stage is a gentle filter. At three times the corner it still passes about a third of the voltage, so a single stage dulls a sound without ever really closing it. The synth filters of *The buzz in your throat* are much steeper. [[Robert Moog]]'s ladder filter cuts 24 decibels per octave, four times the slope of one RC stage, because it is in effect four such stages in a row."
+        },
+        {
+          "type": "text",
+          "text": "Two RC stages in a row cut 12 decibels per octave and four cut 24, provided each stage is kept from loading the one before it. A buffer between stages, such as the emitter follower of Circuitry's *Turning it up*, does that. Moog's ladder does without buffers and lets its stages interact, which bends its slope a little and is part of its sound.[^buffers] In the figure each stage's corner is set a little higher as stages are added, so that the whole chain's corner, where it passes 71 per cent, stays where the knob says.[^chain]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "rc",
+          "caption": "The same square and filter, now with one, two or four buffered RC stages in a row.",
+          "task": "Put four stages in a row and listen to how the top of the sound changes",
+          "goal": "steep"
+        },
+        {
+          "type": "text",
+          "text": "With one stage the high harmonics fade; with four they are gone, and what is left is close to a sine: the note's own pitch, some of the third harmonic and little else. The steeper filter also makes the knob more decisive: a small turn now moves a harmonic from mostly there to mostly gone."
+        }
+      ]
+    },
+    {
+      "title": "Why it never whistles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The filters of *The buzz in your throat* could also ring: turn up resonance and a peak rises at the cutoff, until the filter whistles by itself. No arrangement of resistors and capacitors alone can do that. A resistor turns energy into heat and a capacitor stores it, but there is nothing for the capacitor to swap its energy back and forth with, so the circuit can only lose energy, never build it up at one frequency."
+        },
+        {
+          "type": "text",
+          "text": "Ringing needs one of two things. One is an inductor beside the capacitor: the two hand energy back and forth, as in the wah pedal, whose inductor is the coil from *Things that take time*. The other is feedback. Moog's ladder sends part of its output back to its input, upside down. Each of its four stages delays a sine at the cutoff by an eighth of a cycle, so after four stages it is half a cycle late, and the upside-down copy arrives back in step with the input. At that one frequency the feedback adds to the signal instead of cancelling it, and the peak grows with the amount fed back. One or two RC stages cannot delay a sine by half a cycle, so they cannot be made to resonate this way."
+        }
+      ]
+    },
+    {
+      "title": "The knob on a synth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On the breadboard the cutoff knob is the resistor in the signal path. On a synth it is not. The cutoff knob sets a voltage, the voltage sets a current through the filter's transistors, and in a ladder filter that current decides how easily the signal passes each stage, as a smaller R would: more current, a higher corner. Because the cutoff is a voltage, anything that makes a voltage can turn it: the keyboard for key tracking, an envelope, a slow oscillator. Lesson 4 does the same to the oscillator's pitch."
+        }
+      ]
+    },
+    {
+      "title": "A flute by ear",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The target below is the 220 Hz square through this filter. Listen to whether its top fades gently or is gone altogether, then to how dark it is, and set the number of stages and the corner to match."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "rc",
+          "caption": "Match the target: pick the number of stages, then set the corner with the pot.",
+          "task": "Match the target by ear",
+          "goal": "match",
+          "options": {
+            "target": {
+              "r": 39800,
+              "stages": 4,
+              "note": 220,
+              "name": "A muffled flute"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the RC filter",
+          "task": "Choose the best answer to each",
+          "options": {
+            "items": [
+              {
+                "ask": "A single RC low-pass filter has its corner at 1 kHz. Roughly how much of a 4 kHz harmonic's voltage gets through?",
+                "choices": [
+                  "About a quarter",
+                  "About half",
+                  "About a sixteenth"
+                ],
+                "answer": 0,
+                "why": "Well above the corner, one RC stage halves the voltage for each doubling of frequency; 4 kHz is two doublings above, so about a quarter."
+              },
+              {
+                "ask": "A synth's filter is set to one cutoff, and you play a low note and then a high note. Which sounds duller?",
+                "choices": [
+                  "The high note, because more of its harmonics lie above the cutoff",
+                  "The low note, because its fundamental is closer to the cutoff",
+                  "Neither; a filter treats every note the same"
+                ],
+                "answer": 0,
+                "why": "A high note's harmonics are spread higher, so more of them are cut; key tracking raises the cutoff with the note to even this out."
+              },
+              {
+                "ask": "Why does Moog's ladder filter cut more steeply than one resistor and capacitor?",
+                "choices": [
+                  "It acts like four RC stages in a row, 24 dB per octave",
+                  "It uses a larger capacitor",
+                  "It uses resonance to cancel the high harmonics"
+                ],
+                "answer": 0,
+                "why": "Each RC stage adds 6 dB per octave of slope, and the ladder has four."
+              },
+              {
+                "ask": "Why can't a plain RC low-pass filter be made to whistle at its cutoff?",
+                "choices": [
+                  "Resistors and capacitors alone can only lose energy; ringing needs an inductor or feedback",
+                  "Its corner frequency is too low to hear",
+                  "Its capacitor charges too slowly to follow the signal"
+                ],
+                "answer": 0,
+                "why": "A peak at one frequency needs energy swapped back and forth or fed back in step; an RC network has neither."
+              },
+              {
+                "ask": "On an analogue synth, what does turning the cutoff knob change inside a transistor ladder filter?",
+                "choices": [
+                  "A voltage that sets a current through the filter's transistors, which sets the corner as R does in an RC filter",
+                  "A resistor in the audio path",
+                  "The size of the filter's capacitors"
+                ],
+                "answer": 0,
+                "why": "Because the cutoff is a voltage, a keyboard, envelope or slow oscillator can move it as well as the knob."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**One resistor and capacitor make a gentle low-pass.** Above the corner, 1 / (2π × R × C), one stage halves a harmonic's voltage for each doubling of frequency, 6 dB per octave.",
+    "**A fixed cutoff dulls high notes most.** More of a high note's harmonics lie above the cutoff, so synths often make the cutoff follow the key played.",
+    "**Stages in a row give a steeper edge.** Four buffered RC stages cut 24 dB per octave, the slope of Moog's ladder filter.",
+    "**Resonance needs an inductor or feedback.** Resistors and capacitors alone only lose energy, so an RC filter cannot ring at its cutoff."
+  ],
+  "footnotes": {
+    "db": {
+      "kind": "technical",
+      "title": "Decibels",
+      "text": "A decibel compares two levels by ratio. For voltages, 20 times the base-10 logarithm of the ratio: halving a voltage is −6 dB, a tenth is −20 dB. Ratios suit the ear, which hears equal ratios of loudness as equal steps, much as it hears equal ratios of frequency as equal musical steps."
+    },
+    "buffers": {
+      "kind": "technical",
+      "title": "Why stages need buffers",
+      "text": "A second RC stage connected straight to the first draws current from the first stage's capacitor, so the first no longer behaves as it did alone; the two together cut less steeply than the formula says. Moog's ladder stages are not buffered either, and the way they load each other is part of its sound."
+    },
+    "chain": {
+      "kind": "technical",
+      "title": "The corner of a chain",
+      "text": "Each stage passes 71 per cent of a sine at its own corner, so four identical stages pass 0.71⁴, a quarter, at that frequency: 12 dB down, not 3. To put the chain's 71 per cent point on the knob, each stage's corner goes up by a factor of about 2.3 for four stages and 1.6 for two."
+    }
+  }
+}

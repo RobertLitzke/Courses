@@ -100,9 +100,10 @@ describe('the map page\'s listing', () => {
 describe('the map', () => {
   const all = readCatalog(courses);
 
-  it('places every course, and its bridges join courses that are on it', () => {
+  it('places every course but a bridge\'s own, and its bridges join courses that are on it', () => {
     const map = readMap(resolve(__dirname, '../map.json'), all);
-    for (const c of all) expect(map.courses[c.folder], c.folder).toBeDefined();
+    const bridgeFolders = new Set(map.bridges.flatMap((b) => (b.folder ? [b.folder] : [])));
+    for (const c of all) if (!bridgeFolders.has(c.folder)) expect(map.courses[c.folder], c.folder).toBeDefined();
     expect(map.bridges.length).toBeGreaterThan(0);
   });
 
