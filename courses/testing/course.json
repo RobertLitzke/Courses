@@ -1,0 +1,27 @@
+{
+  "title": "Testing a theory",
+  "subtitle": "A bridge between Philosophy and Astronomy",
+  "department": "Bridges",
+  "order": 105,
+  "summary": "In 1846 Le Verrier kept Newton's law, added an unseen planet to explain why Uranus strayed, and Neptune turned up where he said. In 1859 he did the same for Mercury, and the planet Vulcan was hunted at eclipses for half a century without being found. Four lessons ask what separated the two at the time: Duhem on why a failed prediction never says what failed, Popper and the 1919 eclipse, Lakatos and Pluto, which was found by luck, and dark matter, the same question still open.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "testing.save",
+  "theme": {
+    "bg": "#1b1d2e",
+    "panel": "#2c2e42",
+    "text": "#eee7da",
+    "accent": "#e08a5a",
+    "spine": "#f0c27a",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-01",
+    "note": "The first draft: four lessons on Neptune, Vulcan, the 1919 eclipse, Pluto and dark matter, and what they taught philosophers about testing a theory.",
+    "history": []
+  }
+}

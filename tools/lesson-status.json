@@ -352,6 +352,11 @@
       "expectsPhotos": true,
       "note": "From rock to soil, the bridge between Geology and Dirt. Outline, reviews, read-through and fact check in /mnt/project-files/bridges/rock-soil/. All four lessons drafted 2026-12-01; eight photos parked in tools/pending-photos.json.",
       "lessons": {}
+    },
+    "testing": {
+      "student": "done",
+      "facts": "done 2026-12-01 (project files: bridges/testing/fact-check-notes.md)",
+      "note": "A bridge between Philosophy and Astronomy; student read-through notes in bridges/testing/read-through/."
     }
   },
   "notStarted": []

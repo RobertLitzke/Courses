@@ -27,6 +27,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 3 | 0 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
 
@@ -53,6 +54,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 3 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 4 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 
 ## Clouds <a id="clouds"></a>
 
@@ -716,12 +718,22 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-01) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
 | 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
+## Testing a theory <a id="testing"></a>
+
+`courses/testing`, version 0.1 (beta, 2026-12-01). A bridge between Philosophy and Astronomy; student read-through notes in bridges/testing/read-through/.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | A planet found and a planet that wasn't (`vulcan`) |  | awaiting Gemini review (queued 2026-12-01) |  | Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else. |
+| 2 | A prediction that could have failed (`eclipse`) |  | awaiting Gemini review (queued 2026-12-01) |  | Popper's risky prediction, what the 1919 plates had to show and how the result was scored, and why an explained Mercury counted as much as a predicted eclipse. |
+| 3 | Saving a theory (`saving`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one. |
+| 4 | Unseen mass, again (`dark`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Dark matter and modified gravity scored as rival research programmes, the predictions each made before the data, and the tests that could settle it. |
+
 ## Not started
 
 | Course | What | Promise |
 | --- | --- | --- |
 | Light in the sky | bridge: Clouds + Astronomy | Blue sky, red sunsets, twinkling stars, halos and the green flash. |
-| Testing a theory | bridge: Philosophy + Astronomy | Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific. |
 | The sky at 2000 mm | bridge: Photography: Out of Auto + Astronomy | The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why. |
 | Old weather in the rocks | bridge: Clouds + Geology | Fossil dunes, ice-age winds and rain shadows written in stone. |
 | The rot under the forest | bridge: Dirt + Fungi | White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil. |
