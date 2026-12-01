@@ -1,0 +1,77 @@
+[
+ {
+  "lesson": "flax",
+  "part": "The golden river",
+  "after": "Through the 19th century, every summer",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Fibre flax in flower. The plants are sown thickly so that they grow tall and unbranched.",
+   "options": {
+    "photo": "flax-field",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons, Category:Linum usitatissimum (fields): a field of fibre flax in blue flower, France or Belgium; CC BY or CC BY-SA"
+ },
+ {
+  "lesson": "flax",
+  "part": "What retting rots",
+  "after": "Most European flax is now",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Pulled flax lying in rows on the field to dew-ret.",
+   "options": {
+    "photo": "dew-retting",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons, search 'flax retting field' or Category:Flax retting (rows of pulled flax on a field, Normandy)"
+ },
+ {
+  "lesson": "cotton",
+  "part": "A hair on a seed",
+  "after": "A cotton boll is the ovary",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "An open cotton boll: each white lock is the fibre of one compartment's seeds.",
+   "options": {
+    "photo": "cotton-boll",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons, Category:Gossypium hirsutum (open boll on the plant); USDA ARS images are public domain"
+ },
+ {
+  "lesson": "dye-plants",
+  "part": "A colour stored with a sugar",
+  "after": "Madder, *Rubia tinctorum*",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Madder roots, red inside, as dug.",
+   "options": {
+    "photo": "madder-root",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons, Category:Rubia tinctorum (roots, dried or fresh)"
+ },
+ {
+  "lesson": "dye-plants",
+  "part": "From leaf to cake",
+  "after": "Indigo makers in Bengal",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Making indigo: steeping and beating vats, from a 19th-century illustration.",
+   "options": {
+    "photo": "indigo-works",
+    "aspect": 1.5
+   }
+  },
+  "search": "Wikimedia Commons, Category:Indigo production (public-domain engraving of steeping and beating vats, Bengal or the Caribbean)"
+ }
+]

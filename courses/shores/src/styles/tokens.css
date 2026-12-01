@@ -1,0 +1,31 @@
+/* Design tokens: a rocky shore at low tide. The page is deep kelp-green
+   water, lessons are on pale field-notebook paper, and the accents are the
+   shore's own: barnacle white, sea star orange, rockweed olive. */
+
+:root {
+  --bg: #17403a; /* keep in sync with theme_color in vite.config.ts, index.html and theme.bg in course.json */
+  --bg-2: #2c5049;
+  --panel: #eef0e8;
+  --panel-2: #dce3d8;
+  --ink: #1f2a28;
+  --ink-soft: #5b6762;
+  --text: #e6eee6;
+  --muted: #a8b8b0;
+  --sun: #e3b04b;
+  --sun-deep: #d9824a;
+  --rose: #c75b6a;
+  --teal: #4f9fb8;
+  --violet: #8f7fd0;
+  --leaf: #6fa86a;
+  --ice: #8fb8d8;
+  --ember: #b0603a;
+  --title: #f2dcb0;
+  --paper: #fbf8f1;
+  --good: #3f8f5a;
+  --bad: #c0392b;
+  --display: 'Fraunces', Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }

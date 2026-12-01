@@ -18,6 +18,7 @@
     "catalog": { "sheet": "course-icons", "box": [1212, 1687, 466, 466], "to": "catalog" },
     "botany": { "sheet": "course-icons", "box": [113, 1687, 466, 466], "to": "courses/botany" },
     "ecology": { "sheet": "course-icons-2", "box": [660, 1688, 469, 469], "to": "courses/ecology" },
+    "shores": { "file": "sources/shores-split.png", "to": "courses/shores", "note": "Shores that move (a bridge): Geology and Ecology cut corner to corner, as catalog/src/split.ts draws a bridge" },
     "synthesizers": { "sheet": "course-icons-2", "box": [1211, 1688, 470, 469], "to": "courses/synthesizers" },
     "finance": { "file": "sources/finance.png", "to": "courses/finance" },
     "systems": { "file": "sources/systems.png", "to": "courses/systems" },

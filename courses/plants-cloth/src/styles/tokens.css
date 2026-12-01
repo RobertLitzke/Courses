@@ -1,0 +1,36 @@
+/* Design tokens: a slate blue ground like a flax flower at dusk, lessons on
+   linen-coloured paper, and madder red and flax blue as accents. */
+
+:root {
+  --bg: #203848; /* keep in sync with theme_color in vite.config.ts and index.html, and theme.bg in course.json */
+  --bg-2: #34495a;
+  --panel: #f3ede0;
+  --panel-2: #ddd4c2;
+  --ink: #26211d;
+  --ink-soft: #625a52;
+  --text: #f1ebdc;
+  --muted: #b5c3cc;
+  --sun: #e07a5f;
+  --sun-deep: #c25a44;
+  --rose: #c0697b;
+  --teal: #4d8fa3;
+  --violet: #8a74b8;
+  --leaf: #8a9a5b;
+  --ice: #9bb7c9;
+  --ember: #d98a3c;
+  --title: #f2d6b0;
+  --hero-text: #f8ecd8;
+  --hero-shadow: #0f1c24;
+  --paper: #fbf8f2;
+  --good: #3f8f5a;
+  --bad: #b4372f;
+  --display: 'Fraunces', Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }
+
+@media (max-width: 640px) {
+  .wordmark span { white-space: normal; max-width: 15em; }
+}
