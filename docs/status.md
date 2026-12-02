@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-01. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-02. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -182,7 +182,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Photography: Out of Auto <a id="photography"></a>
 
-`courses/photography`, version 0.2 (beta, 2026-11-28). Student read-through done 3 Nov (d041fec). Three of the four stages are still drawn stand-ins until Rob's picture sets arrive.
+`courses/photography`, version 0.2 (beta, 2026-11-28). Student read-through done 3 Nov (d041fec). Quick review and fact pass on all 12 lessons 2 Dec 2026 (one fix in birds, one in shutter; ISO 1974 footnote in tour still to verify); a full fact check is still to do. Three of the four stages are still drawn stand-ins until Rob's picture sets arrive.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
