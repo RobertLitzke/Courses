@@ -21,7 +21,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 6 | 0 |
-| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 39 | 0 | 10 | 8 |
+| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -52,7 +52,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 6 awaiting photos |
-| Fabric & Form | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 10 awaiting photos |
+| Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -182,7 +182,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Photography: Out of Auto <a id="photography"></a>
 
-`courses/photography`, version 0.2 (beta, 2026-11-28). Student read-through done 3 Nov (d041fec). Three of the four stages are still drawn stand-ins until Rob's picture sets arrive.
+`courses/photography`, version 0.2 (beta, 2026-11-28). Student read-through done 3 Nov (d041fec). Quick review and fact pass on all 12 lessons 2 Dec 2026 (one fix in birds, one in shutter; ISO 1974 footnote in tour still to verify); a full fact check is still to do. Three of the four stages are still drawn stand-ins until Rob's picture sets arrive.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -497,7 +497,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Bats <a id="bats"></a>
 
-`courses/bats`, version 0.3 (beta, 2026-11-28). Bats: seeing with sound. Outline v2 (7 Nov 2026), revised after a biologist, teacher, explainer and student review: project files bats/outline.md and bats/review-2026-11-07/. All 15 lessons (trunk 1-10, branches L, N, P) written 7 Nov 2026 with live figures; student read-through and revisions done the same day; queued for Gemini. Photos are queued in tools/pending-photos.json with search hints (none verified); calls are synthesised from published parameters.
+`courses/bats`, version 0.3 (beta, 2026-11-28). Bats: seeing with sound. Outline v2 (7 Nov 2026), revised after a biologist, teacher, explainer and student review: project files bats/outline.md and bats/review-2026-11-07/. All 15 lessons (trunk 1-10, branches L, N, P) written 7 Nov 2026 with live figures; student read-through and revisions done the same day; queued for Gemini. Photos are queued in tools/pending-photos.json with search hints (none verified); calls are synthesised from published parameters. Review pass 2 Dec 2026 (three reviewers, from knowledge, not sourced): one fact fix and prose polish; open doubts for a sourced fact check in project files bats/review-2026-12-02.md.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -644,7 +644,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 22 | How did a loom company become Toyota? (`toyoda`) |  | awaiting Gemini review (queued 2026-11-27) |  | Raw silk as Meiji Japan's export engine; the Tomioka silk mill (1872) and the young women who worked in Japan's mills; Osaka's cotton spinning; Japan overtaking Britain in cotton cloth exports in the 1930s; Sakichi Toyoda's automatic loom (1924), the 1929 sale of its patent rights to Platt Brothers, and how that money helped start Toyota. |
 | 23 | Why did 40,000 people queue for stockings? (`synthetics`) |  | awaiting Gemini review (queued 2026-11-27) |  | Rayon (viscose) as regenerated cellulose; what a polymer is; Carothers and nylon at DuPont (1935, on sale 15 May 1940); nylon at war; polyester, acrylic and spandex; why synthetics are now about two thirds of the world's fibre and why that is not simply a loss. |
 | 24 | When did clothes start coming in sizes? (`sizes`) |  | awaiting Gemini review (queued 2026-11-27) |  | Sewing by hand; the sewing machine (Howe 1846, Singer 1851) and hire purchase; ready-made clothing; men's sizes from tailors' systems and uniforms; women's sizes and the 1939 to 1940 USDA survey; garment districts, sweatshops and the Triangle Shirtwaist fire of 1911. |
-| 25 | Why is a T-shirt cheaper than a sandwich? (`fast`) |  | done |  | The travels of one T-shirt from Texas to China to Tanzania; trade quotas under the Multi Fibre Arrangement (1974 to 2004) and their end in 2005; Bangladesh's garment industry; fast fashion and short production cycles; Rana Plaza (2013); why sewing wages are a tiny part of a garment's price. |
+| 25 | Why is a T-shirt cheaper than a sandwich? (`fast`) |  | awaiting Gemini review (queued 2026-12-02) |  | The travels of one T-shirt from Texas to China to Tanzania; trade quotas under the Multi Fibre Arrangement (1974 to 2004) and their end in 2005; Bangladesh's garment industry; fast fashion and short production cycles; Rana Plaza (2013); why sewing wages are a tiny part of a garment's price. |
 | 26 | Who decides where cotton is grown, and where clothes go to die? (`resources`) |  | done |  | Soviet irrigation and the Aral Sea; forced labour in Uzbek and Xinjiang cotton and import bans; Bt cotton in India; US subsidies, Brazil's WTO case and the Cotton-4; colonial cotton schemes in Sudan and Mozambique; second-hand clothing exports; microfibres; telling solid environmental figures from myths. |
 | 27 | What does the label in your shirt not say? (`label`) |  | awaiting Gemini review (queued 2026-11-27) |  | The whole course applied to three garments: a shirt from your own wardrobe, a 1930s rayon dress and a West African wax-print shirt, read layer by layer (fibre, yarn, structure, finish) and step by step along the supply chain; the burn test for fibres. |
 | M1 | Why does wool shrink in a hot wash? (`shrink`) | Your wardrobe | awaiting Gemini review (queued 2026-11-27) |  | Felting shrinkage against relaxation shrinkage; how superwash wool is made; why some wool itches and some does not; fibre diameter, merino and cashmere. |
@@ -663,7 +663,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | W3 | How did Navajo weavers make the churro blanket? (`navajo`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Diné (Navajo) weaving on the upright loom; churro sheep and their wool; chief's blankets and unravelled bayeta; the Long Walk; trading posts, Germantown yarn and the turn from blankets to rugs; livestock reduction and the revival of the churro. |
 | W4 | How is a Persian carpet knotted? (`carpets`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Knotted pile: how a knot is tied around warp threads and cut; symmetric and asymmetric knots; knot density as resolution and the hours it costs; the Pazyryk carpet; Safavid court workshops and the Ardabil carpet; nomadic, village and city rugs; child labour and labelling. |
 | W5 | How did a Kashmir shawl give Paisley its name? (`paisley`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Pashm from Himalayan goats; Kashmir twill tapestry (kani) shawls and the hours in them; the buta motif; the shawl craze in Europe around 1800; imitations at Norwich, Edinburgh, Lyon and Paisley on drawlooms and Jacquard looms; the collapse of the Kashmir trade; pashmina and shahtoosh today. |
-| F1 | When did clothes start to fit the body? (`cut`) | Fashion and form | awaiting photos/images (1 photo parked in pending-photos.json) |  | Draped and loom-shaped clothing (peplos, toga, sari, Andean tunics); the T-tunic with gores; the 14th century turn to fitted, cut and buttoned clothing; the pourpoint of Charles de Blois; tailors and Alcega's pattern book of 1580; how much cloth fit costs; the bias cut. |
+| F1 | When did clothes start to fit the body? (`cut`) | Fashion and form | awaiting Gemini review (queued 2026-12-02) | Photos (1 photo parked in pending-photos.json) | Draped and loom-shaped clothing (peplos, toga, sari, Andean tunics); the T-tunic with gores; the 14th century turn to fitted, cut and buttoned clothing; the pourpoint of Charles de Blois; tailors and Alcega's pattern book of 1580; how much cloth fit costs; the bias cut. |
 | F2 | How did workwear twill become denim? (`denim`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Jean and denim and the towns they are named after; warp-faced 3/1 twill with an indigo warp and white weft; ring dyeing and why denim fades; Jacob Davis, Levi Strauss and the 1873 rivet patent; from miners' overalls to a global uniform; stonewashing and sandblasting. |
 | F3 | How did Dutch wax prints become West African fashion? (`wax-print`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Javanese batik and wax resist; Dutch attempts to machine-print batik for Java and why they failed there; the crackle; how the cloth reached the Gold Coast; West African women traders who chose and named the designs; wax print today, Chinese copies and questions of authenticity. |
 | F4 | Why did men give up silk for wool? (`suit`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | The silk and embroidery of 18th century men's court dress; Beau Brummell and the dark wool coat; why fulled wool suits tailoring; the French Revolution and plain dress; the Great Male Renunciation; the lounge suit and ready-made suits; quiet fit as a new kind of status. |

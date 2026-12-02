@@ -8,7 +8,7 @@
   "summary": [
     "**Bats come out in shifts.** High-flying big brown and silver-haired bats appear 15 to 25 minutes after sunset, and water-skimming Myotis about half an hour after.",
     "**Smooth water helps bats hunt.** It reflects their calls away like a mirror, so an insect above it gives the only echo.",
-    "**Lake bats feed mostly on midges and caddisflies.** These insects rise from the water at dusk, mosquitoes are a small share, and a nursing little brown bat eats close to her own weight a night.",
+    "**Lake bats feed mostly on midges and caddisflies.** These insects rise from the water at dusk, mosquitoes are only a small share, and a nursing little brown bat eats close to her own weight a night.",
     "**The bat season peaks in late summer.** Bats fly from April to October, most in late July and August when June's pups start to fly, and a few wake on mild winter nights."
   ],
   "parts": [
@@ -26,9 +26,9 @@
     {
       "title": "Two layers",
       "blocks": [
-        {"type": "text", "text": "The high, early bats are mostly **big brown bats** and **silver-haired bats**, weighing 8 to 20 grams against 5 to 9 for the bats that come later. They hunt in the open, along the edges of the trees and above them, and the big brown in particular is a fast flyer with wings built for open air (lesson 2). Both call near 25 to 28 kHz. A low call fades slowly in air (lesson 3), so it reaches insects 20 metres or more away, which is what a fast bat hunting in open sky needs. Big browns favour beetles and moths, big insects that give a strong echo at long range."},
+        {"type": "text", "text": "The high, early bats are mostly **big brown bats** and **silver-haired bats**, weighing 8 to 20 grams against 5 to 9 grams for the bats that come later. They hunt in the open, along the edges of the trees and above them, and the big brown in particular is a fast flyer with wings built for open air (lesson 2). Both call near 25 to 28 kHz. A low call fades slowly in air (lesson 3), so it reaches insects 20 metres or more away, which is what a fast bat hunting in open sky needs. Big browns favour beetles and moths, big insects that give a strong echo at long range."},
         {"type": "diagram", "id": "photo", "caption": "A big brown bat in flight, one of the first bats out over Seattle's lakes.", "options": {"photo": "big-brown-bat-flight", "aspect": 1.5}},
-        {"type": "interactive_diagram", "id": "gl-dusk", "caption": "Dusk over a Seattle lake, from 10 minutes before sunset to 70 after, in four months of the year. Pick a month and play the evening through. The hoary bat, a big, high-flying visitor described under The season below, comes only late in summer. A sketch from surveys and bat walks around Seattle lakes, not a count.", "task": "Find the hoary bat", "goal": "hoary", "aspect_ratio": 1.72},
+        {"type": "interactive_diagram", "id": "gl-dusk", "caption": "Dusk over a Seattle lake, from 10 minutes before sunset to 70 minutes after, in four months of the year. Pick a month and play the evening through. The hoary bat, a big, high-flying visitor described under The season below, comes only late in summer. A sketch from surveys and bat walks around Seattle lakes, not a count.", "task": "Find the hoary bat", "goal": "hoary", "aspect_ratio": 1.72},
         {"type": "text", "text": "The water skimmers are **Myotis**, small bats of about 5 to 9 grams. Over Seattle's lakes most are **Yuma myotis**, whose calls end near 50 kHz, and **little brown myotis**, near 40 kHz. Their short, broad wings, wide for their length, turn tightly at low speed, and their short, steep calls time echoes precisely at close range, the right tools for insects a few centimetres above the surface. The surface itself helps. Smooth water reflects a call the way a mirror reflects light: sound that strikes it at a slant bounces on at the same slant, ahead and away from the bat, so very little comes back from the water, and an insect flying over it gives the only echo there is.[^mirror]"},
         {
           "type": "text",
@@ -41,7 +41,7 @@
       "blocks": [
         {"type": "text", "text": "Ask people what the bats over the lake are eating and most will say mosquitoes. The bats' droppings, examined under a microscope or by reading the DNA of the insects in them, say otherwise."},
         {"type": "interactive_diagram", "id": "gl-diet", "caption": "What turns up in the droppings of three bats of Seattle's lakes, the Yuma, the little brown and the big brown, rounded from diet studies in British Columbia and Washington. Real shares change from night to night and lake to lake.", "task": "Guess what most of their diet is, then compare the big brown", "goal": "diet", "aspect_ratio": 2.15},
-        {"type": "text", "text": "For the Yuma and the little brown the answer is mostly **midges**, the small flies of the family Chironomidae. They look like mosquitoes but do not bite: the adults barely feed at all. Their larvae, red \"bloodworms\" in the mud on the lake bottom, can number thousands to a square metre, and on summer evenings the adults rise through the water and leave it together, the males dancing in swarms over the shore. With them come **caddisflies**, moth-like insects whose larvae build cases of sand or plant bits underwater. Mosquitoes are eaten, but they are rarely common enough over open water to be more than a minor item in the droppings."},
+        {"type": "text", "text": "For the Yuma and the little brown the answer is mostly **midges**, the small flies of the family Chironomidae. They look like mosquitoes but do not bite, and the adults barely feed at all. Their larvae, red \"bloodworms\" in the mud on the lake bottom, can number thousands to a square metre, and on summer evenings the adults rise through the water and leave it together, the males dancing in swarms over the shore. With them come **caddisflies**, moth-like insects whose larvae build cases of sand or plant bits underwater. Mosquitoes are eaten, but they are rarely common enough over open water to be more than a minor item in the droppings."},
         {"type": "diagram", "id": "photo", "caption": "A non-biting midge, family Chironomidae: the feathery antennae mark a male.", "options": {"photo": "chironomid-midge", "aspect": 1.33}},
         {
           "type": "text",
@@ -58,7 +58,7 @@
           "A midge from the lake weighs about 1 to 2 mg, so 6 g is 3,000 to 6,000 midges, eaten over a few hours of hunting: one every two or three seconds.",
           "A nursery colony of 200 mothers then takes over a kilogram of insects, roughly a million midges, in one night."
         ]},
-        {"type": "interactive_diagram", "id": "gl-colony", "caption": "How many insects a colony of little brown bats eats in a night. Pick the insect, then set the number of bats and the share of her own weight each eats in a night. Rough masses: a midge about 2 mg, a mosquito 2.5, a caddisfly 10, a moth 40.", "task": "Find a colony that eats a million insects in a night", "goal": "million", "aspect_ratio": 2}
+        {"type": "interactive_diagram", "id": "gl-colony", "caption": "How many insects a colony of little brown bats eats in a night. Pick the insect, then set the number of bats and the share of her own weight each eats in a night. Rough masses: a midge about 2 mg, a mosquito 2.5 mg, a caddisfly 10 mg, a moth 40 mg.", "task": "Find a colony that eats a million insects in a night", "goal": "million", "aspect_ratio": 2}
       ]
     },
     {

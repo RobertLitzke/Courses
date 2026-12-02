@@ -80,7 +80,7 @@
     "photography": {
       "student": "done",
       "facts": "pending",
-      "note": "Student read-through done 3 Nov (d041fec). Three of the four stages are still drawn stand-ins until Rob's picture sets arrive.",
+      "note": "Student read-through done 3 Nov (d041fec). Quick review and fact pass on all 12 lessons 2 Dec 2026 (one fix in birds, one in shutter; ISO 1974 footnote in tour still to verify); a full fact check is still to do. Three of the four stages are still drawn stand-ins until Rob's picture sets arrive.",
       "lessons": {
         "lens": {
           "images": "the moonrise stage is a drawn stand-in"
@@ -303,7 +303,7 @@
       "student": "done",
       "facts": "pending",
       "expectsPhotos": true,
-      "note": "Bats: seeing with sound. Outline v2 (7 Nov 2026), revised after a biologist, teacher, explainer and student review: project files bats/outline.md and bats/review-2026-11-07/. All 15 lessons (trunk 1-10, branches L, N, P) written 7 Nov 2026 with live figures; student read-through and revisions done the same day; queued for Gemini. Photos are queued in tools/pending-photos.json with search hints (none verified); calls are synthesised from published parameters."
+      "note": "Bats: seeing with sound. Outline v2 (7 Nov 2026), revised after a biologist, teacher, explainer and student review: project files bats/outline.md and bats/review-2026-11-07/. All 15 lessons (trunk 1-10, branches L, N, P) written 7 Nov 2026 with live figures; student read-through and revisions done the same day; queued for Gemini. Photos are queued in tools/pending-photos.json with search hints (none verified); calls are synthesised from published parameters. Review pass 2 Dec 2026 (three reviewers, from knowledge, not sourced): one fact fix and prose polish; open doubts for a sourced fact check in project files bats/review-2026-12-02.md."
     },
     "philosophy": {
       "student": "done",
