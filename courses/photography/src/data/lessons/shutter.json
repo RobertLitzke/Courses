@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**The challenge.** A bald eagle comes low over the river, fifty metres out, wings fully spread. You zoom to 600 mm, follow it and press the shutter. The picture on the screen is the left-hand one: the shape is an eagle, but the wingtips are a brown haze and the white head has a ghost beside it. What you wanted is the right-hand one, every primary feather separate. The light was good and the focus was right, and the slip took less than a hundredth of a second."
+          "text": "**The challenge.** A bald eagle comes low over the river, fifty metres out, wings fully spread. You zoom to 600 mm, follow it and press the shutter. The picture on the screen is the left-hand one: the shape is an eagle, but the wingtips are a brown haze and the white head has a ghost beside it. What you wanted is the right-hand one, every primary feather separate. The light was good and the focus was right, and the eagle moved too far in the 1/125 s the shutter was open."
         },
         {
           "type": "diagram",
@@ -68,7 +68,7 @@
         },
         {
           "type": "text",
-          "text": "The old rule of thumb says the slowest safe hand-held shutter is one over the focal length: 1/2000 s at 2000 mm, 1/50 s at 50 mm (equivalent millimetres). The P950's stabiliser moves a lens group to cancel the wander, and in practice it buys three or four stops, so 1/125 s to 1/250 s at the long end is about the limit on a steady day.[^vr]"
+          "text": "The old rule of thumb says the slowest safe hand-held shutter speed is one over the focal length: 1/2000 s at 2000 mm, 1/50 s at 50 mm (equivalent millimetres). The P950's stabiliser moves a lens group to cancel the wander, and in practice it buys three or four stops, so 1/125 s to 1/250 s at the long end is about the limit on a steady day.[^vr]"
         },
         {
           "type": "interactive_diagram",
@@ -166,7 +166,7 @@
                 "why": "The smear is how far the goose's image travels across the frame. A nearer goose crosses more degrees of view each second, and zooming in makes the frame fewer degrees wide, so both make the smear bigger."
               },
               {
-                "question": "At 2000 mm with the stabiliser off, what does the rule of thumb call the slowest safe hand-held shutter?",
+                "question": "At 2000 mm with the stabiliser off, what does the rule of thumb give as the slowest safe hand-held shutter speed?",
                 "options": [
                   "About 1/2000 s",
                   "About 1/250 s",
@@ -226,7 +226,7 @@
     "muybridge-gap": {
       "kind": "digression",
       "title": "Fast and slow",
-      "text": "Photography spent its first decades unable to freeze the eagle and only able to smooth the creek. Early plates needed seconds or minutes of light, so moving water always turned to mist and walking people vanished from busy streets, leaving only the cab-stands still enough to register. Not until faster gelatine dry plates arrived in the late 1870s and 1880s could an ordinary hand camera stop a bird or a horse in stride."
+      "text": "Photography spent its first decades unable to freeze the eagle and only able to smooth the creek. Early plates needed seconds or minutes of light, so moving water always turned to mist and walking people vanished from busy streets, leaving only people who stood still, such as the man having his boots blacked in Daguerre's 1838 view of a Paris boulevard. Not until faster gelatine dry plates arrived in the late 1870s and 1880s could an ordinary hand camera stop a bird or a horse in stride."
     },
     "vr": {
       "kind": "technical",

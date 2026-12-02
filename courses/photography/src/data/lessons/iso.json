@@ -48,7 +48,7 @@
         },
         {
           "type": "text",
-          "text": "That randomness is **shot noise**, and it is most of the grain you will ever see. The important thing about it is how it changes with the count. A pixel that expects 10,000 photons is out by about 100, only one per cent, and nobody can see a one per cent wobble. A pixel that expects 25 is out by 5, twenty per cent, and the picture looks like sand."
+          "text": "That randomness is **shot noise**, and it is most of the grain you will ever see. What matters is how it changes with the count. A pixel that expects 10,000 photons is out by about 100, only one per cent, and nobody can see a one per cent wobble. A pixel that expects 25 is out by 5, twenty per cent, and the picture looks like sand."
         },
         {
           "type": "interactive_diagram",
@@ -250,7 +250,7 @@
     "night-heron": {
       "kind": "digression",
       "title": "The heron that works nights",
-      "text": "Black-crowned night herons rest in trees through the day and fish at dusk and through the night, standing still at the water's edge. Their large red eyes have a high proportion of rods, the cells that work in dim light, which suits a bird that hunts when cameras are struggling."
+      "text": "Black-crowned night herons rest in trees through the day and fish at dusk and through the night, standing still at the water's edge. Their large red eyes have a high proportion of rods, the cells that work in dim light, which suits a bird that hunts in light too dim for most cameras."
     },
     "read-noise": {
       "kind": "technical",
