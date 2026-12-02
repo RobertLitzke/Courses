@@ -19,7 +19,7 @@
         },
         {
           "type": "text",
-          "text": "Amazon's site was built from services. According to the paper, a single page request typically called more than 150 of them. On one peak day of the holiday season, the shopping cart service handled tens of millions of requests, resulting in more than 3 million checkouts. Each service promised its callers a strict latency bound at the 99.9th percentile, such as 300 ms for 99.9% of requests at a peak load of 500 requests a second, because a simple average hides the slowest experiences (which affect customers with the largest carts and histories, just as we saw with fan-out in Lesson 9)."
+          "text": "Amazon's site was built from services. According to the paper, a single page request typically called more than 150 of them. On one peak day of the holiday season, the shopping cart service handled tens of millions of requests, resulting in more than 3 million checkouts. Each service promised its callers a strict latency bound at the 99.9th percentile, such as 300 ms for 99.9% of requests at a peak load of 500 requests a second, because a simple average hides the slowest experiences (which affect customers with the largest carts and histories, just as we saw with fan-out in lesson 9)."
         },
         {
           "type": "text",
@@ -27,7 +27,7 @@
         },
         {
           "type": "text",
-          "text": "Before designing the architecture, we can state the requirements just as we did for TinyURL in Lesson 3:"
+          "text": "Before designing the architecture, we can state the requirements just as we did for TinyURL in lesson 3:"
         },
         {
           "type": "key_ideas",
@@ -42,7 +42,7 @@
         },
         {
           "type": "text",
-          "text": "The second requirement rules out the architectures from the previous lessons. A single primary, such as the primary replica in Lesson 4 or the GFS master, cannot accept writes while it is down and waiting for failover to complete. Consensus protocols, as covered in Lesson 11, reject writes on the minority side of a network partition. Consequently, Dynamo operates without a leader. Any replica of a key may accept a write, which introduces an explicit trade-off: replicas can diverge, and the system must later reconcile conflicting versions."
+          "text": "The second requirement rules out the architectures from the previous lessons. A single primary, such as the primary replica in lesson 4 or the GFS master, cannot accept writes while it is down and waiting for failover to complete. Consensus protocols, as covered in lesson 11, reject writes on the minority side of a network partition. Consequently, Dynamo operates without a leader. Any replica of a key may accept a write, which introduces an explicit trade-off: replicas can diverge, and the system must later reconcile conflicting versions."
         }
       ]
     },
@@ -51,7 +51,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Dynamo assigns keys to servers using consistent hashing, which we met with memcached in Lesson 5. Servers and keys are hashed onto the same circular keyspace, and a key is assigned to the first server clockwise from its position. However, assigning a single point on the ring to each server leaves two problems. First, the key ranges (arcs) are uneven, because placing random points on a circle produces some gaps several times larger than the average. Second, when a server fails, all of its keys shift to the single next server clockwise, doubling that neighbour's load."
+          "text": "Dynamo assigns keys to servers using consistent hashing, which we met with memcached in lesson 5. Servers and keys are hashed onto the same circular keyspace, and a key is assigned to the first server clockwise from its position. However, assigning a single point on the ring to each server leaves two problems. First, the key ranges (arcs) are uneven, because placing random points on a circle produces some gaps several times larger than the average. Second, when a server fails, all of its keys shift to the single next server clockwise, doubling that neighbour's load."
         },
         {
           "type": "text",
@@ -94,11 +94,11 @@
         },
         {
           "type": "text",
-          "text": "The paper documents the quorum configurations Amazon services used in production. **N = 3, R = 2, W = 2** was the standard configuration: read and write quorums overlap, and each operation completes as soon as the fastest two of the three replicas respond, preventing a single slow or failed server from increasing request latency. This mitigates tail latency on a small scale, following the math from Lesson 9: if any single replica has a 1% chance of experiencing a latency spike at a given moment, waiting for all three replicas delays roughly 3% of requests, whereas waiting for two out of three delays only 0.03% of requests. A read-heavy service could configure **R = 1, W = 3** to minimize read latency, while a service prioritizing write availability above all else could set **W = 1**, accepting the risk of stale reads."
+          "text": "The paper documents the quorum configurations Amazon services used in production. **N = 3, R = 2, W = 2** was the standard configuration: read and write quorums overlap, and each operation completes as soon as the fastest two of the three replicas respond, preventing a single slow or failed server from increasing request latency. This mitigates tail latency on a small scale, following the math from lesson 9: if any single replica has a 1% chance of experiencing a latency spike at a given moment, waiting for all three replicas delays roughly 3% of requests, whereas waiting for two out of three delays only 0.03% of requests. A read-heavy service could configure **R = 1, W = 3** to minimize read latency, while a service prioritizing write availability above all else could set **W = 1**, accepting the risk of stale reads."
         },
         {
           "type": "text",
-          "text": "Even when R + W > N, quorum overlap provides weaker consistency guarantees than a single leader.[^overlap] Two clients can write to the same key concurrently through two different coordinators. Each coordinator can successfully write to W replicas, leaving the overlapping replica with two conflicting versions that neither coordinator saw. Rather than overwriting one version, Dynamo retains both and defers reconciliation to the conflict-resolution mechanisms we will cover in Lesson 13."
+          "text": "Even when R + W > N, quorum overlap provides weaker consistency guarantees than a single leader.[^overlap] Two clients can write to the same key concurrently through two different coordinators. Each coordinator can successfully write to W replicas, leaving the overlapping replica with two conflicting versions that neither coordinator saw. Rather than overwriting one version, Dynamo retains both and defers reconciliation to the conflict-resolution mechanisms we will cover in lesson 13."
         }
       ]
     },
@@ -154,7 +154,7 @@
         },
         {
           "type": "text",
-          "text": "When Amazon Web Services launched **DynamoDB** as a managed cloud service in January 2012, it retained the Dynamo name and the key-value API, but replaced the leaderless architecture. As detailed in a 2022 USENIX ATC paper on DynamoDB, each storage partition is replicated across three availability zones using a single leader elected via Multi-Paxos (the consensus optimization from Lesson 11 that maintains a stable leader across a sequence of writes). All writes and strongly consistent reads route through the partition leader; if the leader fails, the partition pauses writes for a few seconds until the remaining replicas elect a new leader. At the 2012 launch, Werner Vogels noted that relatively few teams inside Amazon had adopted the original 2007 Dynamo system because each team had to operate and tune its own cluster, and application developers disliked writing conflict-resolution code. Teams preferred a fully managed service where a partition leader serializes writes automatically, eliminating divergent versions. Nevertheless, the 2007 leaderless design heavily influenced the wider industry: co-author Avinash Lakshman built Apache Cassandra at Facebook using Dynamo's ring and quorum model,[^cassandra] while Riak and LinkedIn's Voldemort implemented the paper's architecture directly."
+          "text": "When Amazon Web Services launched **DynamoDB** as a managed cloud service in January 2012, it retained the Dynamo name and the key-value API, but replaced the leaderless architecture. As detailed in a 2022 USENIX ATC paper on DynamoDB, each storage partition is replicated across three availability zones using a single leader elected via Multi-Paxos (the consensus optimization from lesson 11 that maintains a stable leader across a sequence of writes). All writes and strongly consistent reads route through the partition leader; if the leader fails, the partition pauses writes for a few seconds until the remaining replicas elect a new leader. At the 2012 launch, Werner Vogels noted that relatively few teams inside Amazon had adopted the original 2007 Dynamo system because each team had to operate and tune its own cluster, and application developers disliked writing conflict-resolution code. Teams preferred a fully managed service where a partition leader serializes writes automatically, eliminating divergent versions. Nevertheless, the 2007 leaderless design heavily influenced the wider industry: co-author Avinash Lakshman built Apache Cassandra at Facebook using Dynamo's ring and quorum model,[^cassandra] while Riak and LinkedIn's Voldemort implemented the paper's architecture directly."
         },
         {
           "type": "key_ideas",
@@ -236,7 +236,7 @@
                   "As long as the fastest replica, since one reply is enough to answer once the write quorum W is 2"
                 ],
                 "answer": 0,
-                "why": "The coordinator responds to the client as soon as R = 2 replicas reply, cutting off the tail latency of the slowest third replica, just as we saw in Lesson 9."
+                "why": "The coordinator responds to the client as soon as R = 2 replicas reply, cutting off the tail latency of the slowest third replica, just as we saw in lesson 9."
               },
               {
                 "ask": "Amazon's DynamoDB uses a leader for each partition, unlike the 2007 Dynamo. What does that choice buy?",
@@ -258,7 +258,7 @@
     "overlap": {
       "kind": "technical",
       "title": "Overlap is not linearizability",
-      "text": "Even a strict quorum with R + W > N does not guarantee linearizability (making the system behave as if there were only a single copy of the data). If two reads execute while a write is still propagating across replicas, the first read might hit a replica that has the new value while the second read hits replicas that still hold the old value. Guaranteeing linearizability in a quorum system requires an additional phase where the reader writes the latest value back to a quorum of replicas before returning it to the client. We will define consistency models formally in Lesson 13."
+      "text": "Even a strict quorum with R + W > N does not guarantee linearizability (making the system behave as if there were only a single copy of the data). If two reads execute while a write is still propagating across replicas, the first read might hit a replica that has the new value while the second read hits replicas that still hold the old value. Guaranteeing linearizability in a quorum system requires an additional phase where the reader writes the latest value back to a quorum of replicas before returning it to the client. We will define consistency models formally in lesson 13."
     },
     "strategy": {
       "kind": "technical",

@@ -49,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "Following the disk I/O and network traffic shows what determines the job's cost. The user chooses two numbers, M and R. The input is split into M pieces of 16 to 64 MB, one per [[map task|request]], so there are M map tasks. A map task buffers its pairs in memory and writes them to its own machine's local disk, divided into R files by a hash of the key (hash(key) mod R), one file for each of the R [[reduce tasks|write]]. When a reduce task starts, it fetches its file from every map task's machine, making M fetches over the network, sorts everything it received by key so equal keys sit together, and calls reduce once per key. Its output goes to one file in GFS. A typical job in the paper had M = 200,000 and R = 5,000 on 2,000 machines. The authors advise choosing M so that each map piece is about one 64 MB GFS chunk, allowing a worker to read it from local disk (as covered in the next section), and choosing R to be a small multiple of the number of machines, though not so large that creating one output file per reduce task overwhelms GFS. The master keeps a few bytes of metadata for each pair of a map task and a reduce task, so M × R = 10⁹ pairs fits in its memory."
+          "text": "Following the disk I/O and network traffic shows what determines the job's cost. The user chooses two numbers, M and R. The input is split into M pieces of 16 to 64 MB, one per [[map task|request]], so there are M map tasks. A map task buffers its pairs in memory and writes them to its own machine's local disk, divided into R files by a hash of the key (hash(key) mod R), one file for each of the R [[reduce tasks|write]]. When a reduce task starts, it fetches its file from every map task's machine, making M fetches over the network, sorts everything it received by key so equal keys sit together, and calls reduce once per key. Its output goes to one file in GFS. A typical job in the paper had M = 200,000 and R = 5,000 on 2,000 machines. The authors advise choosing M so that each map piece is about one 64 MB GFS chunk, allowing a worker to read it from local disk (as covered in the next section), and choosing R to be a small multiple of the number of machines, though not so large that creating one output file per reduce task overwhelms GFS. The master keeps about one byte of state for each pair of a map task and a reduce task, so M × R = 10⁹ pairs fits in its memory."
         },
         {
           "type": "text",
@@ -108,7 +108,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Dead machines were straightforward to handle compared to machines that remained alive but ran slowly, which the paper calls **stragglers**. One worker had a failing disk whose correctable read errors reduced its read throughput from 30 MB a second to 1 MB a second. Other workers were slowed down by competing jobs that the cluster scheduler had placed on the same machine. One batch of machines had a bug in their BIOS configuration that disabled the processor caches, slowing execution by more than a factor of a hundred.[^caches] Because a straggler still responds to pings, the master does not mark it as failed, yet a job cannot finish until its last task completes."
+          "text": "Dead machines were straightforward to handle compared to machines that remained alive but ran slowly, which the paper calls **stragglers**. One worker had a failing disk whose correctable read errors reduced its read throughput from 30 MB a second to 1 MB a second. Other workers were slowed down by competing jobs that the cluster scheduler had placed on the same machine. One batch of machines had a bug in their initialisation code that disabled the processor caches, slowing execution by more than a factor of a hundred.[^caches] Because a straggler still responds to pings, the master does not mark it as failed, yet a job cannot finish until its last task completes."
         },
         {
           "type": "text",
@@ -159,7 +159,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Moving fault tolerance and distribution into the library simplified application code. One phase of the Google indexing pipeline shrank from about 3,800 lines of C++ to about 700 lines, and indexing changes that previously took months to implement took days. By September 2007, Google was running more than ten thousand MapReduce jobs a day."
+          "text": "Moving fault tolerance and distribution into the library simplified application code. One phase of the Google indexing pipeline shrank from about 3,800 lines of C++ to about 700 lines, and indexing changes that previously took months to implement took days. By September 2007, Google was running more than two million MapReduce jobs a month."
         },
         {
           "type": "text",

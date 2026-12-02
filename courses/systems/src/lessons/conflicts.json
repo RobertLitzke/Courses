@@ -339,7 +339,7 @@
     "wave": {
       "kind": "digression",
       "title": "Google Wave",
-      "text": "Google Wave, announced in May 2009, allowed multiple users to edit rich-text conversation threads concurrently using Jupiter-style operational transformation. Google cancelled standalone development of Wave in August 2010, and its core engineering approach was integrated into the collaborative editing engine launched for Google Docs later that year."
+      "text": "Google Wave, announced in May 2009, allowed multiple users to edit rich-text conversation threads concurrently using Jupiter-style operational transformation. Google cancelled standalone development of Wave in August 2010. The new Google Docs editor, released in April 2010, used the same client-server operational transformation."
     }
   }
 }

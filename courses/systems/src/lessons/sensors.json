@@ -178,7 +178,7 @@
         },
         {
           "type": "text",
-          "text": "Amazon's Snowball storage appliances and Snowmobile container lorry package the physical wide pipe as a commercial service for datacentre migrations where network uploads would take months. Dropbox's client sync protocol pioneered chunked, content-addressed uploads at consumer scale; in 2016, Dropbox also migrated its underlying block storage off Amazon S3 into its own custom object store, Magic Pocket, which uses erasure coding across datacentres to reduce storage costs. Similarly, Facebook's f4 storage system, published in 2014, implemented hot-and-cold storage tiering for user photos. Newly uploaded photos reside in a Haystack store with three full replicas to serve high read traffic, while older photos with lower request rates migrate to an erasure-coded warm store, reducing the effective storage overhead from 3.6 times the raw photo size to 2.1 times.[^f4]"
+          "text": "Amazon's Snowball storage appliances and its Snowmobile container lorry (retired in 2024) packaged the physical wide pipe as a commercial service for datacentre migrations where network uploads would take months. Dropbox's client sync protocol pioneered chunked, content-addressed uploads at consumer scale; in 2016, Dropbox also migrated its underlying block storage off Amazon S3 into its own custom object store, Magic Pocket, which uses erasure coding across datacentres to reduce storage costs. Similarly, Facebook's f4 storage system, published in 2014, implemented hot-and-cold storage tiering for user photos. Newly uploaded photos reside in a Haystack store with three full replicas to serve high read traffic, while older photos with lower request rates migrate to an erasure-coded warm store, reducing the effective storage overhead from 3.6 times the raw photo size to 2.1 times.[^f4]"
         },
         {
           "type": "text",
@@ -288,7 +288,7 @@
   "summary": [
     "**Filtering at the source shrinks every later stage.** A fleet records far more than its links can carry, so an onboard ring buffer and event triggers keep only the triggered segments.",
     "**Urgent and bulk data travel separately.** Telemetry and fault logs go over cellular within minutes, while bulk recordings move through depot networks or shipped drives over hours or days.",
-    "**Vehicles must not depend on the live link.** It must reach a safe state on its own when the link drops, and remote links use two cellular carriers within a 250 ms budget.",
+    "**A vehicle must not depend on the live link.** It must reach a safe state on its own when the link drops, and remote links use two cellular carriers within a 250 ms budget.",
     "**Upload in content-addressed chunks.** Naming each chunk by its hash means a dropped link wastes at most one chunk, and chunks the store already holds are never sent again.",
     "**A catalogue built at ingest makes recordings searchable.** Indexing segments by time, map cell and scene tag turns petabyte scans into index lookups, with the raw bytes read only when fetched."
   ],

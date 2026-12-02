@@ -75,7 +75,7 @@
         },
         {
           "type": "text",
-          "text": "This write performance comes at the expense of reads. To read a row, a Bigtable server must check the memtable and every SSTable that might contain a version of that key, scanning from newest to oldest and merging the results. Checking a single SSTable is fast if its block index is cached in memory: the server runs a binary search on the index to identify a single 64 KB block and issues one disk read to fetch it. Even so, checking many files adds up. The 2006 paper's single-server benchmark shows the asymmetry: one tablet server handled 8,831 random 1 KB writes per second, but only 1,212 random 1 KB reads per second, because the reads waited on disk seeks across GFS while the writes went straight to the commit log and memory."
+          "text": "This write performance comes at the expense of reads. To read a row, a Bigtable server must check the memtable and every SSTable that might contain a version of that key, scanning from newest to oldest and merging the results. Checking a single SSTable is fast if its block index is cached in memory: the server runs a binary search on the index to identify a single 64 KB block and issues one disk read to fetch it. Even so, checking many files adds up. The 2006 paper's single-server benchmark shows the asymmetry: one tablet server handled 8,850 random 1 KB writes per second, but only 1,212 random 1 KB reads per second, because the reads waited on disk seeks across GFS while the writes went straight to the commit log and memory."
         }
       ]
     },
@@ -103,7 +103,7 @@
         },
         {
           "type": "text",
-          "text": "Engineers outside Google soon adopted the same architecture. Dean and Ghemawat implemented the single-machine storage engine as an open-source library called LevelDB in 2011; Facebook forked LevelDB in 2012 to create RocksDB, adding leveled compaction and concurrency optimisations; Apache HBase replicated Bigtable's distributed design on top of the Hadoop Distributed File System; and Apache Cassandra (lesson 12) uses an LSM engine on each node. Whenever documentation describes a database as \"LSM-based\", it uses this architecture."
+          "text": "Engineers outside Google soon adopted the same architecture. Dean and Ghemawat implemented the single-machine storage engine as an open-source library called LevelDB in 2011; Facebook forked LevelDB in 2012 to create RocksDB, adding multithreaded compaction and other optimisations for flash storage; Apache HBase replicated Bigtable's distributed design on top of the Hadoop Distributed File System; and Apache Cassandra (lesson 12) uses an LSM engine on each node. Whenever documentation describes a database as \"LSM-based\", it uses this architecture."
         }
       ]
     },

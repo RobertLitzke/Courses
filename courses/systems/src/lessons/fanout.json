@@ -232,7 +232,7 @@
     "epoch": {
       "kind": "technical",
       "title": "Twitter's epoch",
-      "text": "Counting from the standard Unix epoch of 1 January 1970 would have wasted the first 40 years of the 41-bit timestamp field, so Snowflake counts from a custom epoch (`twepoch`) of 1288834974657 in Unix milliseconds, corresponding to 01:42:54 UTC on 4 November 2010. A 41-bit unsigned integer holds 2^41 - 1 milliseconds, or about 69.7 years, which overflows in September 2080."
+      "text": "Counting from the standard Unix epoch of 1 January 1970 would have wasted the first 40 years of the 41-bit timestamp field, so Snowflake counts from a custom epoch (`twepoch`) of 1288834974657 in Unix milliseconds, corresponding to 01:42:54 UTC on 4 November 2010. A 41-bit unsigned integer holds 2^41 - 1 milliseconds, or about 69.7 years, which overflows in July 2080."
     },
     "idstr": {
       "kind": "technical",

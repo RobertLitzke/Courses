@@ -331,7 +331,7 @@
     "compaction": {
       "kind": "technical",
       "title": "Compaction",
-      "text": "Broker background threads clean a compacted topic by scanning closed segments and discarding older records Whenever a newer record with the same key exists. Publishing a tombstone record (a key with a null payload) removes the key entirely after a grace period. A consumer reading from offset 0 receives the latest value for every active key, which is enough to reconstruct a database table or in-memory cache from scratch."
+      "text": "Broker background threads clean a compacted topic by scanning closed segments and discarding older records whenever a newer record with the same key exists. Publishing a tombstone record (a key with a null payload) removes the key entirely after a grace period. A consumer reading from offset 0 receives the latest value for every active key, which is enough to reconstruct a database table or in-memory cache from scratch."
     }
   }
 }

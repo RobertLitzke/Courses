@@ -121,7 +121,7 @@
         },
         {
           "type": "text",
-          "text": "Scaling a saturated database requires different architectural patterns, which we will cover in the next two lessons: adding read replicas to serve read queries (Lesson 4), placing a cache in front of the database (Lesson 5), or partitioning the data across multiple independent databases (Lesson 4). Each of these designs begins with identifying the database as the system's bottleneck."
+          "text": "Scaling a saturated database requires different architectural patterns, which we will cover in lessons 4 and 5: adding read replicas to serve read queries (Lesson 4), placing a cache in front of the database (Lesson 5), or partitioning the data across multiple independent databases (Lesson 4). Each of these designs begins with identifying the database as the system's bottleneck."
         }
       ]
     },
@@ -242,7 +242,7 @@
     "little": {
       "kind": "digression",
       "title": "John Little's proof",
-      "text": "John Little, a professor at MIT, published the formal mathematical proof in 1961, though operations researchers had used the formula empirically for years beforehand. The theorem is notable because it requires almost no assumptions: it holds regardless of the arrival distribution, the processing time distribution, or the order in which requests are served, provided the system is in a steady state where it does not fall permanently behind its arrivals."
+      "text": "John Little, then at the Case Institute of Technology and later a professor at MIT, published the formal mathematical proof in 1961, though operations researchers had used the formula empirically for years beforehand. The theorem is notable because it requires almost no assumptions: it holds regardless of the arrival distribution, the processing time distribution, or the order in which requests are served, provided the system is in a steady state where it does not fall permanently behind its arrivals."
     },
     "apache": {
       "kind": "technical",

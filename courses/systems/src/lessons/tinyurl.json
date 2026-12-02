@@ -49,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "For storage, 100 million links a month over five years is 6 billion links. Each row holds the short code, the long URL (a couple of hundred bytes on average), an owner ID and two timestamps; including database index overhead, we estimate 500 bytes per row. Six billion rows at 500 bytes is 3 TB. That fits on a single server's flash drives with room to spare, and 40 writes a second is a light load for any relational database. These estimates rule out unnecessary complexity; we do not need to partition data across multiple machines on day one. Instead, we must design for the read throughput of 10,000 queries a second, which exceeds the 3,000 queries a second this course assumes a single database server can handle (a benchmark we will also use in lesson 4), and for high availability on the redirect path."
+          "text": "For storage, 100 million links a month over five years is 6 billion links. Each row holds the short code, the long URL (a couple of hundred bytes on average), an owner ID and two timestamps; including database index overhead, we estimate 500 bytes per row. Six billion rows at 500 bytes is 3 TB. That fits on a single server's flash drives with room to spare, and 40 writes a second is a light load for any relational database. These estimates rule out unnecessary complexity; we do not need to partition data across multiple machines on day one. Instead, we must design for the read throughput of 10,000 queries a second, which exceeds the 3,000 queries a second we assume in this course that a single database server can handle (a benchmark we will also use in lesson 4), and for high availability on the redirect path."
         }
       ]
     },
@@ -105,7 +105,7 @@
         },
         {
           "type": "text",
-          "text": "A common flawed approach is to hash the long URL (using MD5 or SHA-256) and take the first seven characters of the output. Because a truncated hash behaves like a random string of the same length, it still reaches a 50% chance of at least one collision after 2.2 million links and still requires a database uniqueness check and retry loop on insert. Worse, hashing the URL assigns the exact same code to every user who shortens the same address. While deduplicating identical URLs saves storage, it causes separate users to share one link record, colliding on custom expiry times and individual click counts. Whichever generation scheme we choose, we must uphold our initial requirement that an assigned code never changes its destination."
+          "text": "A common flawed approach is to hash the long URL (using MD5 or SHA-256), encode the hash in base 62 and take the first seven characters. Because a truncated hash behaves like a random string of the same length, it still reaches a 50% chance of at least one collision after 2.2 million links and still requires a database uniqueness check and retry loop on insert. Worse, hashing the URL assigns the exact same code to every user who shortens the same address. While deduplicating identical URLs saves storage, it causes separate users to share one link record, colliding on custom expiry times and individual click counts. Whichever generation scheme we choose, we must uphold our initial requirement that an assigned code never changes its destination."
         }
       ]
     },
@@ -140,7 +140,7 @@
             "Estimate scale, calculating average and peak request throughput, alongside total storage over several years.",
             "Specify the API, defining each endpoint and its exact request and response payloads.",
             "Design the data model by indexing the schema around the highest-throughput query.",
-            "The boxes, then the part that is hard."
+            "Draw the architecture, then solve the hardest part, which here is generating unique short codes."
           ]
         }
       ]

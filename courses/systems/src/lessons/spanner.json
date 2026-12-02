@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "Google was unaffected. Since 2011 it had **smeared** leap seconds. Its time servers ran their clocks slightly slow for a day leading up to the event, spreading the extra second across thousands of small adjustments so that no machine ever saw 23:59:60.[^smear] This technique works because Google's machines all synchronised their clocks with Google's time servers, so every machine was offset by the exact same amount."
+          "text": "Google was unaffected. Since 2011 it had **smeared** leap seconds. Its time servers ran their clocks slightly slow for the 20 hours leading up to the event, spreading the extra second across thousands of small adjustments so that no machine ever saw 23:59:60.[^smear] This technique works because Google's machines all synchronised their clocks with Google's time servers, so every machine was offset by the exact same amount."
         },
         {
           "type": "text",
@@ -128,7 +128,7 @@
         },
         {
           "type": "text",
-          "text": "Distributed databases that run without atomic clocks apply a similar model using a wider uncertainty bound. CockroachDB, founded in 2014 by former Google engineers, uses **hybrid logical clocks**, which combine a server's physical clock reading with a monotonic counter so that a node observing a higher timestamp from another server advances its own clock to match.[^hlc] CockroachDB assumes server clocks remain within a configured maximum offset, typically several hundred milliseconds by default. Rather than pausing every write to wait out this large interval, it shifts the cost to reads: if a read encounters a value whose timestamp falls within the reader's uncertainty window, the transaction restarts at a later timestamp. This design keeps writes fast while forcing some reads to retry. Without dedicated GPS and atomic hardware, the system cannot calculate a tight real-time bound like TrueTime's; operators must configure a conservative upper bound based on expected NTP drift, which explains the large default window. Because a clock drifting beyond this configured bound would violate consistency guarantees, any node that detects excessive clock offset automatically terminates itself."
+          "text": "Distributed databases that run without atomic clocks apply a similar model using a wider uncertainty bound. CockroachDB, started in 2014 by former Google engineers, uses **hybrid logical clocks**, which combine a server's physical clock reading with a monotonic counter so that a node observing a higher timestamp from another server advances its own clock to match.[^hlc] CockroachDB assumes server clocks remain within a configured maximum offset, typically several hundred milliseconds by default. Rather than pausing every write to wait out this large interval, it shifts the cost to reads: if a read encounters a value whose timestamp falls within the reader's uncertainty window, the transaction restarts at a later timestamp. This design keeps writes fast while forcing some reads to retry. Without dedicated GPS and atomic hardware, the system cannot calculate a tight real-time bound like TrueTime's; operators must configure a conservative upper bound based on expected NTP drift, which explains the large default window. Because a clock drifting beyond this configured bound would violate consistency guarantees, any node that detects excessive clock offset automatically terminates itself."
         },
         {
           "type": "text",

@@ -390,7 +390,7 @@
     "bands": {
       "kind": "technical",
       "title": "Priority bands",
-      "text": "The Borg paper defines four non-overlapping priority bands: monitoring, production, batch, and best-effort (also called gratis or free). A high-priority task could preempt tasks in lower bands, but never a task within its own band, preventing cascading preemption chains among production services. Teams held separate resource quotas for each band, while best-effort tasks required no quota."
+      "text": "The Borg paper defines four non-overlapping priority bands: monitoring, production, batch, and best-effort (also called testing or free). A high-priority task could preempt lower-priority tasks, but tasks in the production band could not preempt one another, preventing cascading preemption chains among production services. Teams held separate resource quotas for each band, while best-effort tasks required no quota."
     },
     "hash": {
       "kind": "technical",

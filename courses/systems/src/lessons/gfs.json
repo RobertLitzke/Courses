@@ -19,7 +19,7 @@
         },
         {
           "type": "text",
-          "text": "Google's work was dominated by a few enormous jobs. A crawler fetched billions of web pages and wrote them to files; programs read those files from start to finish to build the search index; logs of every search piled up to be read the same way. No single disk could hold the data, and no file system of the time would spread one file system's worth of files over a thousand machines. In October 2003 Sanjay Ghemawat, Howard Gobioff and Shun-Tak Leung published how they had built one, \"The Google File System\".[^authors] Its largest clusters then held hundreds of terabytes over more than a thousand machines."
+          "text": "Google's work was dominated by a few enormous jobs. A crawler fetched billions of web pages and wrote them to files; programs read those files from start to finish to build the search index; logs of every search piled up to be read the same way. No single disk could hold the data, and no file system of the time could spread its files over a thousand machines. In October 2003 Sanjay Ghemawat, Howard Gobioff and Shun-Tak Leung published how they had built one, \"The Google File System\".[^authors] Its largest clusters then held hundreds of terabytes over more than a thousand machines."
         },
         {
           "type": "text",

@@ -242,7 +242,7 @@
     "slabs": {
       "kind": "technical",
       "title": "Slabs",
-      "text": "To avoid the memory fragmentation caused by allocating and freeing values of arbitrary sizes, memcached divides its memory into 1 MB pages and slices each page into fixed-size chunks called slabs. Each slab class holds chunks slightly larger than the previous class, and memcached stores each item in the smallest chunk that fits it. Each slab class maintains its own least-recently-used eviction list."
+      "text": "To avoid the memory fragmentation caused by allocating and freeing values of arbitrary sizes, memcached divides its memory into 1 MB pages, also called slabs, and slices each page into fixed-size chunks. Pages are grouped into slab classes, and each class holds chunks slightly larger than the previous class, and memcached stores each item in the smallest chunk that fits it. Each slab class maintains its own least-recently-used eviction list."
     },
     "karlton": {
       "kind": "digression",

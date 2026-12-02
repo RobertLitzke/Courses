@@ -21,7 +21,7 @@
         },
         {
           "type": "text",
-          "text": "Stripe, the payments company, published its answer in 2017 in two blog posts by engineer Brandur Leach, one on designing an API around **idempotency keys**, and another showing how to build them on an ordinary Postgres database. The design does not solve the two generals problem, which has no solution. Instead, it changes the problem so that the shop no longer needs to know which of the three histories happened."
+          "text": "In 2017 Brandur Leach, an engineer at the payments company Stripe, described its answer in two blog posts, one on Stripe's blog about designing an API around **idempotency keys**, and another on his own blog showing how to build them on an ordinary Postgres database. The design does not solve the two generals problem, which has no solution. Instead, it changes the problem so that the shop no longer needs to know which of the three histories happened."
         }
       ]
     },

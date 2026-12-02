@@ -265,7 +265,7 @@
     "loops": {
       "kind": "digression",
       "title": "Wires in the road",
-      "text": "Before smartphones, real-time traffic data came primarily from inductive-loop detectors: insulated wire coils saw-cut into the pavement whose inductance drops when a vehicle's steel chassis passes overhead. A pair of loops spaced a few metres apart measures both vehicle speed and axle count. While accurate and inexpensive to operate, installing or repairing them requires closing a traffic lane, restricting their deployment to motorways and major arterials rather than secondary streets."
+      "text": "Before smartphones, real-time traffic data came primarily from inductive-loop detectors: insulated wire coils saw-cut into the pavement whose inductance drops when a vehicle's steel chassis passes overhead. A pair of loops spaced a few metres apart measures both vehicle speed and vehicle length. While accurate and inexpensive to operate, installing or repairing them requires closing a traffic lane, restricting their deployment to motorways and major arterials rather than secondary streets."
     },
     "viterbi": {
       "kind": "technical",

@@ -21,7 +21,7 @@
         },
         {
           "type": "text",
-          "text": "Nothing in S3 had failed on its own. One person made one mistake with a tool that allowed it, and the mistake affected every customer in the region. In this lesson, we will study the designs that limit how far a single mistake or failure can reach, and the designs that keep a system running while a dependency is down. In Lesson 18, we kept one slow dependency from dragging its callers down; here, we examine what happens when an entire subsystem fails."
+          "text": "Nothing in S3 had failed on its own. One person made one mistake with a tool that allowed it, and the mistake affected every customer in the region. In this lesson, we will study the designs that limit how far a single mistake or failure can reach, and the designs that keep a system running while a dependency is down. In lesson 18, we kept one slow dependency from dragging its callers down; here, we examine what happens when an entire subsystem fails."
         }
       ]
     },
@@ -121,7 +121,7 @@
         },
         {
           "type": "text",
-          "text": "**Limit what a tool can do in one step.** Amazon modified its capacity tool to remove servers slowly, and to reject any command that would reduce a subsystem below its minimum required capacity. If a tool allows an operator to remove an arbitrary number of servers in one command, someone eventually will. **Make the blast radius small enough to restart.** S3's index subsystem had grown so large that a cold restart took hours; Amazon accelerated an existing plan to partition the index into smaller cells. A cell provides a bounded unit that engineers can restart, test and recover quickly. **Practise recovery.** If no one has executed a full cold restart in years, no one knows how long it will take or where it will stall. **Roll changes out in stages**, one cell or availability zone at a time. Each stage pauses for a set duration and compares the error rate and latency (the signals from Lesson 24) against cells still running the previous version; if metrics degrade, the deployment system halts and rolls back automatically. In Lesson D7 of the design studio, we will design a staged rollout system in detail."
+          "text": "**Limit what a tool can do in one step.** Amazon modified its capacity tool to remove servers slowly, and to reject any command that would reduce a subsystem below its minimum required capacity. If a tool allows an operator to remove an arbitrary number of servers in one command, someone eventually will. **Make the blast radius small enough to restart.** S3's index subsystem had grown so large that a cold restart took hours; Amazon accelerated an existing plan to partition the index into smaller cells. A cell provides a bounded unit that engineers can restart, test and recover quickly. **Practise recovery.** If no one has executed a full cold restart in years, no one knows how long it will take or where it will stall. **Roll changes out in stages**, one cell or availability zone at a time. Each stage pauses for a set duration and compares the error rate and latency (the signals from lesson 24) against cells still running the previous version; if metrics degrade, the deployment system halts and rolls back automatically. In Lesson D7 of the design studio, we will design a staged rollout system in detail."
         },
         {
           "type": "text",
@@ -245,12 +245,12 @@
     "zones": {
       "kind": "technical",
       "title": "Availability zones",
-      "text": "An availability zone consists of one or more datacentres within a region, built with independent power, cooling and networking a few kilometres from other zones so that a fire or power outage in one does not affect the rest. Zones sit close enough together for network round-trip latencies of 1 to 2 ms, yet far enough apart to fail independently."
+      "text": "An availability zone consists of one or more datacentres within a region, built with independent power, cooling and networking many kilometres from other zones so that a fire or power outage in one does not affect the rest. Zones sit close enough together for network round-trip latencies of 1 to 2 ms, yet far enough apart to fail independently."
     },
     "power": {
       "kind": "digression",
       "title": "Turning a datacentre back on",
-      "text": "When a datacentre jumps from idle to full load, its power draw spikes all at once, which can trip electrical breakers. Its caches also start cold, so every request in the first wave misses the cache and hits the underlying databases (the thundering herd problem from Lesson 15). Facebook ramped traffic back up in stages to prevent both problems."
+      "text": "When a datacentre jumps from idle to full load, its power draw spikes all at once, which can trip electrical breakers. Its caches also start cold, so every request in the first wave misses the cache and hits the underlying databases (the thundering herd problem from lesson 15). Facebook ramped traffic back up in stages to prevent both problems."
     }
   }
 }

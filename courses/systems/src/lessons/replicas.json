@@ -124,7 +124,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At each stage of LiveJournal's growth, the engineers made the smallest architectural change that resolved their current bottleneck: separating the database server, adding web servers, adding read replicas, and finally sharding into user clusters. They did not over-engineer for future scale prematurely, even though each architecture had a hard throughput ceiling predictable from simple arithmetic. Building a system for 100 times your current traffic costs far more in engineering time and hardware than solving the problem in front of you, and that future traffic may never materialise. Capacity arithmetic instead gives you lead time: calculate what breaks when traffic grows by a factor of 10, identify the next bottleneck, and build the replacement before utilization reaches 100%."
+          "text": "At each stage of LiveJournal's growth, the engineers made the smallest architectural change that resolved their current bottleneck: separating the database server, adding web servers, adding read replicas, and finally sharding into user clusters. They did not over-engineer for future scale prematurely, even though each architecture had a hard throughput ceiling predictable from simple arithmetic. Building a system for 100 times your current traffic costs far more in engineering time and hardware than solving the problem in front of you, and that future traffic may never materialise. Capacity arithmetic instead gives you lead time: calculate what breaks when traffic grows by a factor of 10, identify the next bottleneck, and build the replacement before utilisation reaches 100%."
         },
         {
           "type": "text",

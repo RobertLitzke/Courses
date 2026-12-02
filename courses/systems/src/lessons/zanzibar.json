@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In July 2019, at the USENIX Annual Technical Conference in Renton, Washington, Ruoming Pang and fourteen colleagues from Google described Zanzibar, the service that decides who may see what across Google's products.[^burrows] Drive, Calendar, Cloud, Maps, Photos and YouTube all asked it whether a given user had a specific permission on a target object, many times for every page. The paper reported more than two trillion stored permissions, more than ten million checks a second, 95% of them answered in under 10 ms, and availability above 99.999% over three years."
+          "text": "In July 2019, at the USENIX Annual Technical Conference in Renton, Washington, Ruoming Pang and thirteen colleagues from Google described Zanzibar, the service that decides who may see what across Google's products.[^burrows] Drive, Calendar, Cloud, Maps, Photos and YouTube all asked it whether a given user had a specific permission on a target object, many times for every page. The paper reported more than two trillion stored permissions, more than ten million checks a second, 95% of them answered in under 10 ms, and availability above 99.999% over three years."
         },
         {
           "type": "text",

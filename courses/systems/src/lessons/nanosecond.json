@@ -109,7 +109,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The second set of numbers worth carrying is for turning counts into rates. A day has 86,400 seconds. This course rounds that to 100,000, or 10⁵, in every estimate, which makes the arithmetic a matter of moving the decimal point and understates rates by about a seventh. So a million of anything a day is about ten a second, and a billion a day is about ten thousand a second. A year has about 3 × 10⁷ seconds. With these, a sentence like \"ten million uploads a day\" becomes a rate a machine can be measured against."
+          "text": "The second set of numbers worth carrying is for turning counts into rates. A day has 86,400 seconds. In this course, we round that to 100,000, or 10⁵, in every estimate, which makes the arithmetic a matter of moving the decimal point and understates rates by about a seventh. So a million of anything a day is about ten a second, and a billion a day is about ten thousand a second. A year has about 3 × 10⁷ seconds. With these, a sentence like \"ten million uploads a day\" becomes a rate a machine can be measured against."
         },
         {
           "type": "interactive_diagram",
