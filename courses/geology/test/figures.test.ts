@@ -272,6 +272,18 @@ describe('figures', () => {
     setSlider(rebound.node, 1, 10);
     await expect(rebound.done).resolves.toBeUndefined();
   });
+  it('lesson 16: no landform pops up when the ice melts, and the ice is gone after', () => {
+    const rebound = FIGURES.rebound(context(), 'raised');
+    const crust = () => rebound.node.querySelectorAll('polygon[fill="#c9a98a"]').length;
+    const ice = () => rebound.node.querySelectorAll('polygon[fill="#e3f0f7"]').length;
+    const before = crust();
+    setSlider(rebound.node, 0, 2200);
+    expect(ice()).toBe(1);
+    expect(crust()).toBe(before);
+    setSlider(rebound.node, 1, 0.5);
+    expect(ice()).toBe(0);
+    expect(crust()).toBe(before);
+  });
   it('P branch: round craters at a slant, a dated plain, a floating crust, a Moon from a Mars-like impactor', async () => {
     const impact = FIGURES.impact(context(), 'shallow-round');
     guess(impact.node, 'Round');

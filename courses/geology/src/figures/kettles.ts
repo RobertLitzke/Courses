@@ -79,6 +79,14 @@ export const reboundFigure = figure(['raised'], (ctx, t) => {
   const SURF = 92;
   const KM = 28; // px per km of depth, exaggerated
   const shape = (x: number) => Math.exp(-(((x - 200) / 130) ** 2));
+  const HILL_C = 34;
+  const HILL_W = 30;
+  const hillHeight = (x: number) => (Math.abs(x - HILL_C) >= HILL_W ? 0 : 20 * (1 + Math.cos((Math.PI * (x - HILL_C)) / HILL_W)));
+  /** Where the sea met the hill's inland flank just after the melt, for a crust sunk by `sink` km. */
+  const beachX = (sink: number) => {
+    for (let x = HILL_C; x <= HILL_C + HILL_W; x += 0.5) if (sink * KM * shape(x) >= hillHeight(x)) return x;
+    return HILL_C + HILL_W;
+  };
   const paint = () => {
     const sink = ICE_OVER_MANTLE * (ice / 1000); // km, at equilibrium under the ice
     const melted = kyr > 0;
@@ -93,29 +101,32 @@ export const reboundFigure = figure(['raised'], (ctx, t) => {
       small(8, 214, 'mantle: hot rock that flows, very slowly', { fill: COL.paper, bold: true }),
       small(8, SURF + 20, 'crust', { bold: true, fill: '#5d4535' }),
     ];
+    // A coastal hill beyond the ice edge. It is always there and rides up and down with the
+    // crust, so after the melt it carries the beach the sea cut when the ice left.
+    const hill = (x: number) => ground(x) - hillHeight(x);
+    const hp: string[] = [];
+    for (let x = HILL_C - HILL_W; x <= HILL_C + HILL_W; x += 2) hp.push(`${x},${hill(x).toFixed(1)}`);
+    parts.splice(2, 0, svg('polygon', { points: `${HILL_C - HILL_W},${ground(HILL_C - HILL_W).toFixed(1)} ${hp.join(' ')} ${HILL_C + HILL_W},${ground(HILL_C + HILL_W).toFixed(1)}`, fill: '#c9a98a' }));
     if (!melted && ice > 0) {
       const top: string[] = [];
-      for (let x = 60; x <= 340; x += 5) {
-        const h = (ice / 1000) * 22 * Math.sqrt(Math.max(0, 1 - ((x - 200) / 140) ** 2));
+      for (let x = 80; x <= 320; x += 5) {
+        const h = (ice / 1000) * 22 * Math.sqrt(Math.max(0, 1 - ((x - 200) / 120) ** 2));
         top.push(`${x},${(ground(x) - h).toFixed(1)}`);
       }
       const base: string[] = [];
-      for (let x = 340; x >= 60; x -= 5) base.push(`${x},${ground(x).toFixed(1)}`);
+      for (let x = 320; x >= 80; x -= 5) base.push(`${x},${ground(x).toFixed(1)}`);
       parts.push(svg('polygon', { points: `${top.join(' ')} ${base.join(' ')}`, fill: '#e3f0f7', stroke: '#9cc0d6', 'stroke-width': 1 }));
       parts.push(label(200, ground(200) - (ice / 1000) * 11 + 4, `ice sheet, ${(ice / 1000).toFixed(1)} km thick`, { anchor: 'middle', bold: true, size: 'note', fill: '#4f7a94' }));
       for (const s of [-1, 1]) parts.push(arrow(200 + s * 40, 180, 200 + s * 120, 180, COL.paper, 1.6));
     }
     if (melted && sink > 0) {
-      // A hill by the old shore: the beach the sea cut when the ice had just gone, lifted since.
-      const raised = (sink - left) * 1000;
-      const hill = (x: number) => ground(x) - 46 * Math.max(0, 1 - Math.abs(x - 60) / 50);
-      const hp: string[] = [];
-      for (let x = 10; x <= 110; x += 4) hp.push(`${x},${hill(x).toFixed(1)}`);
-      parts.push(svg('polygon', { points: `10,${ground(10)} ${hp.join(' ')} 110,${ground(110)}`, fill: '#c9a98a' }));
-      const by = SURF - ((sink - left) * KM);
+      // The beach the sea cut on the hill's flank when the ice had just gone, lifted since.
+      const bx = beachX(sink);
+      const raised = (sink - left) * shape(bx) * 1000;
+      const by = hill(bx);
       parts.push(
-        line(64, by, 96, by, COL.water, 2.5),
-        small(100, by - 6, `beach cut when the ice left: now ${Math.round(raised)} m up`, { bold: true, fill: COL.water, halo: '#eef2f4' }),
+        line(bx - 6, by, bx + 10, by, COL.water, 2.5),
+        small(bx + 14, by - 6, `beach cut when the ice left: now ${Math.round(raised)} m up`, { bold: true, fill: COL.water, halo: '#eef2f4' }),
       );
       for (const s of [-1, 1]) parts.push(arrow(200 + s * 120, 186, 200 + s * 40, 186, COL.paper, 1.6));
       parts.push(arrow(200, ground(200) + 18, 200, ground(200) + 2, COL.heat, 2));
