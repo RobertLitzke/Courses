@@ -28,6 +28,6 @@
     "release": "node tools/release.mjs"
   },
   "dependencies": {
-    "didactics": "github:RobertLitzke/Didactics#ca344104e74de5945f5903b271e19d0eda88b9d4"
+    "didactics": "github:RobertLitzke/Didactics#521afbc836939abbef5b641bd7aa89d7368b6ffa"
   }
 }

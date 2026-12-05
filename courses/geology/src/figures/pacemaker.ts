@@ -7,7 +7,7 @@ import { label, line, redraw, small, type P } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
 import lr04 from '../data/lr04.json';
 import orbit from '../data/orbit.json';
-import { COL, figure, frame, player, slider } from './kit';
+import { COL, dial, figure, frame, player, slider } from './kit';
 
 const W = 400;
 
@@ -95,7 +95,7 @@ export const orbitFigure = figure(['cold'], (_ctx, t) => {
   };
   const ts = slider('Tilt of the axis', 22.1, 24.5, 0.05, tilt, (v) => `${v.toFixed(2)}°`, (v) => { tilt = v; paint(); }, 'heat');
   const es = slider('Stretch of the orbit', 0, 0.06, 0.001, e, (v) => (v < 0.005 ? 'a circle' : `eccentricity ${v.toFixed(3)}`), (v) => { e = v; paint(); }, 'old');
-  const ps = slider('Closest to the Sun in', 0, 11, 1, peri, (v) => MONTHS[v], (v) => { peri = v; paint(); }, 'water');
+  const ps = dial('Closest to the Sun in', { value: peri, max: 12, labels: ['Jan', 'Apr', 'Jul', 'Oct'], show: (v) => MONTHS[v], onInput: (v) => { peri = v; paint(); }, color: 'water' });
   f.controls.append(ts.node, es.node, ps.node);
   paint();
   return f.node;

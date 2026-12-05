@@ -47,7 +47,7 @@ export const COL = {
 export type ColorKey = keyof typeof COL;
 
 /** The slider coloured by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
-export const { slider, prose, tint } = courseKit(COL);
+export const { slider, dial, prose, tint } = courseKit(COL);
 
 /** A number with thousands separated: 40,000. */
 export const big = (n: number) => Math.round(n).toLocaleString('en-US');

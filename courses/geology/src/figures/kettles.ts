@@ -6,7 +6,7 @@ import { el, svg } from 'didactics/dom';
 import { arrow, label, line, note, redraw, small, still } from 'didactics/draw';
 import { hillshade, loadRelief, mapView, reliefFor, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { COL, dial, figure, frame, guessFirst, player, slider } from './kit';
 
 const W = 400;
 
@@ -40,7 +40,7 @@ export const sunFigure = figure(['lit'], (_ctx, t) => {
         : `Light from the ${dir}. The hills show, but not as clearly as they could.`;
     if (d > 55 && t.goal === 'lit') t.done();
   };
-  const sun = slider('Sun from', 0, 359, 1, az, (v) => `${['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(v / 45) % 8]} (${v}°)`, (v) => { az = v; paint(); }, 'young');
+  const sun = dial('Sun from', { value: az, labels: 'compass', show: (v) => `${['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(v / 45) % 8]} (${v}°)`, onInput: (v) => { az = v; paint(); }, color: 'young' });
   f.controls.append(sun.node);
   isOpen = guessFirst(t, f, {
     ask: 'This is a lidar-style map of farmland near Palmyra, New York, lit from the north-northwest. The ice sheet that covered it left the low hills you can barely see. Which way did the ice move? Guess first, then move the sun.',

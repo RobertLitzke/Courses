@@ -4,7 +4,7 @@
 
 import { svg } from 'didactics/dom';
 import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { COL, dial, figure, frame, guessFirst, sig, slider } from './kit';
 
 const W = 400;
 const TAU = Math.PI * 2;
@@ -174,7 +174,8 @@ export const uranusFigure = figure(['found'], (_ctx, t) => {
     if (fits && t.goal === 'found') t.done();
   };
   let doneNow = false;
-  const sa = slider('Unseen planet’s direction in 1846', 0, 359, 1, at, (v) => `${Math.round(v)}°`, (v) => { at = v; paint(); }, 'model');
+  // The dial turns the way the orbit view does: 0° on the right, angles growing anticlockwise.
+  const sa = dial('Unseen planet’s direction in 1846', { value: at, start: 90, clockwise: false, labels: ['0°', '90°', '180°', '270°'], show: (v) => `${Math.round(v)}°`, onInput: (v) => { at = v; paint(); }, color: 'model' });
   const sm = slider('Its mass', 0, 40, 0.5, mass, (v) => `${sig(v, 2)} Earths`, (v) => { mass = v; paint(); }, 'model');
   f.controls.append(sa.node, sm.node);
   paint();

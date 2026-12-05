@@ -6,7 +6,7 @@ import { svg } from 'didactics/dom';
 import { arrow, line, note, redraw, small, still } from 'didactics/draw';
 import { makeRng, type Rng } from 'didactics/rng';
 import { segmented } from 'didactics/ui';
-import { COL, figure, frame, guessFirst, player, slider, tint } from './kit';
+import { COL, dial, figure, frame, guessFirst, player, slider, tint } from './kit';
 import { button } from './plot';
 
 const W = 400;
@@ -139,7 +139,7 @@ export const roseFigure = figure(['measured'], (_ctx, t) => {
     paint();
   });
   const clear = () => { dips = []; paint(); };
-  const ws = slider('Wind from', 0, 359, 5, from, (v) => `${Math.round(v)}° (${compass(v)})`, (v) => { from = v; clear(); }, 'wind');
+  const ws = dial('Wind from', { value: from, step: 5, labels: 'compass', show: (v) => `${Math.round(v)}° (${compass(v)})`, onInput: (v) => { from = v; clear(); }, color: 'wind' });
   f.controls.append(
     segmented([{ value: 'curved', label: 'Curved crests' }, { value: 'straight', label: 'Straight crests' }] as const, 'curved', (v) => { curved = v === 'curved'; clear(); }),
     ws.node,
