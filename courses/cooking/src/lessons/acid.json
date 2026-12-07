@@ -9,16 +9,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A pot of yellow dal has simmered until the lentils have collapsed. It is well salted, finished with a spoonful of ghee and a sizzling tadka of cumin, garlic and chilli. The first spoonful is good, but by the fourth it feels heavy, as if the flavours have run together into one brown note. Many Indian cooks would squeeze half a lime over it, or stir in a spoonful of tamarind or a pinch of amchur, dried green mango. The same dal now tastes lighter and more distinct, although nothing has been taken away."
+          "text": "A pot of yellow dal has simmered until the lentils have collapsed. It is well salted, finished with a spoonful of ghee and a sizzling tadka of cumin, garlic and chilli. The first spoonful is good, but by the fourth it feels heavy, as if the flavours have run together into one brown note. An Indian cook might squeeze half a lime over it, or stir in a spoonful of tamarind or a pinch of amchur, dried green mango. The same dal now tastes lighter and more distinct, although nothing has been taken away."
         },
         {
           "type": "text",
-          "text": "In this lesson we look at what acid is, what it does to the way a dish tastes, and why its timing matters: at the end of cooking it brightens a dish, and at the start it keeps vegetables and pulses firm."
+          "text": "Acid pulls off two very different jobs in the kitchen. Used one way, it sharpens flavour and cuts through richness; used another, it locks the texture of vegetables and pulses in place. Which effect you get depends on when it hits the pot."
         }
       ]
     },
     {
-      "title": "What acid is",
+      "title": "Hydrogen ions and the pH scale",
       "blocks": [
         {
           "type": "text",
@@ -35,7 +35,7 @@
         },
         {
           "type": "text",
-          "text": "Most of what we eat is mildly acidic, between about pH 4 and 7. Only a few kitchen ingredients are alkaline: baking soda, egg white, and the lye (sodium hydroxide) and slaked lime (calcium hydroxide) used to treat ramen noodles, pretzels and the maize for tortillas.[^nixtamal]"
+          "text": "Most of what we eat is mildly acidic, between about pH 4 and 7. Only a few kitchen ingredients are alkaline: baking soda, egg white, the alkaline carbonates (*kansui*) that give ramen noodles their yellow tint and springy bite, the lye (sodium hydroxide) that browns pretzel crusts, and the slaked lime (calcium hydroxide) used to treat maize for tortillas.[^nixtamal]"
         }
       ]
     },
@@ -44,11 +44,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sourness is the same signal from every acid, but each acid arrives with its own aroma, so choosing one is a matter of flavour. **Citric acid** is the sharp, clean sourness of lemons and limes. **Acetic acid** is vinegar, made by bacteria from wine, cider or rice wine, and carries some of the source's aroma. **Lactic acid** is the softer sourness made by bacteria in yogurt, buttermilk, sauerkraut, kimchi and sourdough. **Malic acid** is the sourness of green apples, and **tartaric acid** that of grapes and of tamarind, the sticky brown pulp of a pod used across South India, Thailand and Mexico."
+          "text": "Every acid triggers the same sour channel, yet acids still differ in both aroma and the shape of their sourness. **Citric acid** gives lemons and limes a sharp, quick tang. **Acetic acid** is vinegar, made by bacteria from wine, cider or rice wine, carrying a pungent aroma from its source. **Lactic acid**, produced by bacteria in yogurt, buttermilk, sauerkraut, kimchi and sourdough, tastes rounder and softer. **Malic acid** brings the lingering tartness of green apples, and **tartaric acid** sharpens grapes and tamarind, the sticky brown pod pulp used across South India, Thailand and Mexico."
         },
         {
           "type": "text",
-          "text": "Each cuisine has its usual choices: lime in Thai and Mexican cooking, lemon around the Mediterranean, tamarind, amchur and yogurt in Indian cooking, rice vinegar in Japan and black vinegar in China. When a recipe calls for one you do not have, another will usually work, with a change of accent. Lemon juice, lime juice and most vinegars are about equally sour, so they swap spoon for spoon; tamarind paste and yogurt vary, so add them by taste."
+          "text": "Each cuisine has its regulars: lime in Thai and Mexican kitchens, lemon around the Mediterranean, tamarind, amchur and yogurt in India, rice vinegar in Japan and black vinegar in China. If a recipe calls for one you do not have, another usually works with a shift in accent. Lemon juice, lime juice and standard 5-percent vinegars (cider, wine and white distilled) are about equally sour and swap spoon for spoon; milder rice vinegars, sweet balsamic, tamarind paste and yogurt vary widely, so add them by taste."
         }
       ]
     },
@@ -57,11 +57,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sour and sweet suppress each other. Lemon juice on its own is unpleasant and sugar water is cloying, but mixed they make lemonade, in which neither taste dominates. The same balance runs through cooking: vinegar in a barbecue sauce, lime in a mango salsa, a splash of balsamic on roasted squash, and sweet-and-sour sauces everywhere."
+          "text": "Sour and sweet suppress each other. Lemon juice on its own is unpleasant and sugar water is cloying, but mixed they make lemonade, where neither taste dominates.[^miraculin] The same balance runs through cooking: vinegar in barbecue sauce, lime in mango salsa, a splash of balsamic on roasted squash, and sweet-and-sour sauces everywhere."
         },
         {
           "type": "text",
-          "text": "Acid also cuts richness. A sour taste makes the mouth water, and the saliva rinses away the coating that fat leaves on the tongue, so each mouthful starts fresh. Sourness also adds a contrast to the smooth, round tastes of fat and starch, which is why a heavy dish turns lighter with acid, as the dal did. In lesson 1's diagnosis, a dish that is flat wants salt and a dish that is heavy wants acid. The two are easy to confuse, so add salt first: once a dish is salted correctly, any heaviness that remains is a sign that it needs acid."
+          "text": "Acid also cuts richness. Sourness triggers a rush of saliva that clears fat from the palate, so each mouthful lands clean. It also puts a crisp edge against soft, round flavours like butter and starch, which is why lime made the dal taste lighter. As in lesson 1, a flat dish wants salt and a heavy dish wants acid. Because the two are easy to confuse, salt first: once seasoning is right, any lingering heaviness points to acid."
         },
         {
           "type": "text",
@@ -78,11 +78,11 @@
         },
         {
           "type": "text",
-          "text": "This explains several kitchen puzzles. Potatoes simmered in a tomato sauce stay firm for much longer than potatoes in plain water. Lentils and beans cooked with tomatoes, tamarind or wine from the start can take far longer to soften, and sometimes never do; this is why many dal recipes add tomatoes and tamarind only after the lentils have collapsed. Apple slices tossed with lemon juice keep their shape in a pie. Onions in vinegar stay crisp for a week or two in the fridge. A pinch of baking soda does the opposite: it makes the water alkaline and turns vegetables and beans soft quickly, sometimes to mush.[^soda]"
+          "text": "This explains several kitchen puzzles. Potatoes simmered in a tomato sauce stay firm far longer than potatoes in plain water. Lentils and beans cooked with tomatoes, tamarind or wine from the start take much longer to soften, and sometimes never fully do, which is why dal recipes hold back tomatoes and tamarind until the lentils have broken down. Apple slices tossed with lemon juice keep their shape in a pie. Onions in vinegar stay crisp for a week or two in the fridge. A pinch of baking soda pushes the other way: alkaline water breaks pectin down rapidly and turns vegetables and beans soft, sometimes to mush.[^soda]"
         },
         {
           "type": "text",
-          "text": "So the practical rule has two halves. Add acid at the end when you want it to brighten, and add it early only when you want something to stay firm. Sort each case below by the reason for its timing."
+          "text": "That splits acid timing cleanly: add it late to brighten, and early only when you want pieces to stay firm. Sort each case below by the reason for its timing."
         },
         {
           "type": "interactive_diagram",
@@ -116,7 +116,7 @@
               {
                 "name": "Tamarind into a lentil soup once the lentils are soft",
                 "group": 0,
-                "why": "Added earlier, the acid would slow the lentils' softening, so it waits until they have collapsed."
+                "why": "Added earlier, the acid would slow the lentils' softening, so it waits until they have cooked down."
               },
               {
                 "name": "Lemon juice on roasted broccoli",
@@ -131,7 +131,7 @@
               {
                 "name": "Lemon juice on apple slices before they bake",
                 "group": 1,
-                "why": "The acid keeps the slices from collapsing into sauce in the oven, and stops them browning while they wait."
+                "why": "The acid keeps the slices from slumping into sauce in the oven, and slows enzymatic browning while they wait."
               },
               {
                 "name": "A splash of vinegar on braised greens at the table",
@@ -152,7 +152,7 @@
         },
         {
           "type": "text",
-          "text": "Red onions turn from purple to bright pink within minutes in the jar. Their colour comes from the same anthocyanins as red cabbage, and the acid shifts it towards red, as on the ladder above."
+          "text": "Red onions shift from purple to bright pink within minutes in the jar, because their anthocyanins turn red in vinegar just like the cabbage juice on the pH ladder."
         }
       ]
     },
@@ -272,26 +272,31 @@
     }
   ],
   "summary": [
-    "**Each pH step is ten times more acid.** Lemon juice near pH 2 has about 100 times the hydrogen ions of tomato near pH 4, and most foods sit between 4 and 7.",
-    "**Acid balances sweetness and cuts richness.** Sourness and sweetness suppress each other, and a sour taste makes the mouth water and clears a coating of fat.",
-    "**Add acid late to brighten, early to firm.** Citrus aroma fades with heat, while acid in the pot slows the breakdown of pectin, so vegetables and pulses stay firm.",
-    "**A quick pickle is vinegar, water, sugar and salt.** Raw vegetables in it turn sour, stay crisp and are ready in about half an hour."
+    "Each step down the **pH scale** means ten times more hydrogen ions: lemon juice near pH 2 is roughly 100 times more acidic than tomato near pH 4, and most foods fall between 4 and 7.",
+    "Acid balances sweetness by mutual suppression and cuts richness by prompting saliva that clears fat from the tongue.",
+    "Add acid late to brighten (since citrus aroma fades rapidly with heat) and early only when you want vegetables or pulses to stay firm (since acid slows **pectin** breakdown).",
+    "A quick pickle combines vinegar, water, sugar and salt to sour raw vegetables while keeping them crisp, ready in about half an hour."
   ],
   "footnotes": {
     "otop1": {
       "kind": "technical",
       "title": "The sour channel",
-      "text": "The channel was identified in 2018 by Emily Liman's laboratory at the University of Southern California and named Otopetrin-1, OTOP1. Mice without it barely respond to sour tastes. Sour cells may also detect some acids that slip through their membranes, which could be why acetic acid tastes more sour than its pH alone suggests."
+      "text": "The channel turned out to be Otopetrin-1 (OTOP1), a protein first named in 2003 for its role in forming tiny calcium 'ear stones' (otoconia) needed for balance in the inner ear. In 2018 Emily Liman's laboratory at the University of Southern California discovered that OTOP1 is also the proton channel in sour taste cells, and in 2019 showed that mice lacking it barely respond to sour stimuli. Sour cells can also be acidified by weak organic acids that slip directly across their membranes, which helps explain why vinegar tastes sharper than its pH alone predicts."
     },
     "nixtamal": {
       "kind": "digression",
       "title": "Nixtamal",
-      "text": "In Mesoamerica, maize has been cooked in water with slaked lime for at least 3,000 years to make nixtamal, the dough for tortillas and tamales. The alkali loosens the hulls and makes the niacin in the maize available to the body. Where maize spread without the technique, as in the American South and southern Europe, diets based on maize brought pellagra, a niacin deficiency."
+      "text": "In Mesoamerica, maize has been cooked in water with slaked lime (or wood ash) for at least 3,000 years to make nixtamal, which is ground into masa for tortillas and tamales. The alkali loosens the hulls and frees bound niacin so the body can absorb it. Where maize spread without the technique, including parts of Europe (notably northern Italy, whose dialect gave us the word pellagra for 'rough skin') and the American South, maize-heavy diets brought deadly outbreaks of pellagra, a niacin deficiency."
     },
     "soda": {
       "kind": "technical",
       "title": "Baking soda in the pot",
       "text": "Cooks sometimes add a pinch of baking soda to green vegetables to keep them bright green, since alkali protects chlorophyll. The cost is texture: in alkaline water pectin breaks down quickly and the vegetables turn soft and slippery. Lesson 18 covers colour and texture in vegetables."
+    },
+    "miraculin": {
+      "kind": "digression",
+      "title": "The berry that flips sour to sweet",
+      "text": "The West African miracle fruit (Synsepalum dulcificum) contains a protein called miraculin that tastes neutral on its own. It latches onto human sweet taste receptors without switching them on, until acid arrives. Low pH changes the protein's shape so it activates those sweet receptors directly, making a bite of raw lemon taste like sweet lemonade for an hour or more."
     }
   }
 }

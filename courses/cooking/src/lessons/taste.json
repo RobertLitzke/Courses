@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Make a pot of tomato soup from a good recipe, then order the same soup in a decent restaurant. The restaurant's bowl usually tastes more of tomato, even though its tomatoes came from the same kind of tin. The difference is rarely a secret ingredient. Restaurant cooks add more of a few ordinary things, and they add them by tasting the pot as they go."
+          "text": "Make a pot of tomato soup from a good recipe, then order the same soup in a decent restaurant. The restaurant's bowl usually tastes more intensely of tomato, even when both pots started from the same tinned tomatoes. The gap is rarely a secret ingredient. Restaurant cooks add more of a few ordinary things, tasting the pot as they go."
         },
         {
           "type": "text",
-          "text": "Most of what they add falls into five groups: more **salt** than home cooks use; more **fat**, often butter stirred in at the end; a little **acid**, such as a squeeze of lemon or a splash of vinegar; a base of **browned aromatics**, onions and garlic cooked slowly until sweet and golden; and something with **texture**, such as toasted crumbs or a crisp garnish, scattered over at the table. In this lesson we look at what each of these does to the way food tastes, and at a short set of questions that tells you which one a dish is missing."
+          "text": "Those additions are **salt** (more than most home cooks use), **fat** (often butter stirred in at the end), **acid** (a squeeze of lemon or a splash of vinegar), a base of **browned aromatics** (onions and garlic cooked slowly until sweet and golden), and **texture** (toasted crumbs or a crisp garnish scattered over at the table). Each changes a dish in a distinct way, so once you know what to taste for, you can tell which one is missing."
         }
       ]
     },
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In everyday speech, \"taste\" covers everything we notice when we eat. Physiologists split it into three senses. **Taste** in the strict sense is what the taste buds on the tongue and palate detect, and there are five tastes that scientists now accept: salty, sour, sweet, bitter and umami, the savoury taste of tomatoes, parmesan, soy sauce and mushrooms.[^umami] Each taste bud holds several kinds of sensing cell, one kind for each taste, and every part of the tongue that has taste buds has all of them. Bitter has about 25 receptors of its own, because bitterness is how the body flags thousands of different plant poisons."
+          "text": "In everyday speech, \"taste\" covers everything we notice when we eat. Physiologists split it into three senses. **Taste** in the strict sense is what the taste buds on the tongue and palate detect: salty, sour, sweet, bitter and umami, the savoury taste of tomatoes, parmesan, soy sauce and mushrooms.[^umami] Each taste bud holds separate sensing cells for all five, and every part of the tongue that carries taste buds carries all of them. Bitter has about 25 receptors of its own, because bitterness is how the body flags thousands of different plant poisons."
         },
         {
           "type": "text",
@@ -30,7 +30,7 @@
         },
         {
           "type": "text",
-          "text": "**Touch** in the mouth covers texture, the cool of mint and the burn of chilli. Capsaicin, the hot compound in chillies, sets off TRPV1, a nerve receptor that normally fires at temperatures above about 43 °C (109 °F), so the mouth reports chilli as heat.[^trpv1] Richness, the coating that butter, cream and oil leave on the tongue, is felt as texture, and fat also carries aroma. Some researchers argue that fat is a sixth taste, but whatever the name, a dish with no fat tastes thin and a dish with too much tastes heavy."
+          "text": "**Touch** in the mouth covers texture, the cool of mint and the burn of chilli. Capsaicin, the hot compound in chillies, trips TRPV1, a nerve receptor that normally fires above about 43 °C (109 °F), so the mouth reports chilli as heat.[^trpv1] Richness, the coating that butter, cream and oil leave on the tongue, registers mostly as texture, while fat also dissolves and carries aroma.[^fat] A dish with no fat tastes thin; one with too much tastes heavy."
         },
         {
           "type": "diagram",
@@ -113,24 +113,24 @@
         },
         {
           "type": "text",
-          "text": "The map began with a real experiment. In 1901 the German scientist David Hänig dripped weak solutions of each taste onto the edges of volunteers' tongues and recorded how strong a solution each spot needed before the taste registered. He found small differences: the tip was slightly more sensitive to sweet, the back slightly more to bitter. In 1942 the Harvard psychologist Edwin Boring redrew Hänig's numbers as a graph without a scale, and later textbook writers read the graph as saying that each taste lived in one zone only. Measurements in the 1970s confirmed[^collings] that the differences are slight and that every zone tastes everything."
+          "text": "The map began with a real experiment. In 1901 the German scientist David Hänig dripped weak solutions of each taste onto the edges of volunteers' tongues and recorded how strong a solution each spot needed before the taste registered. He found small differences: the tip was slightly more sensitive to sweet, the back slightly more to bitter. In 1942 the Harvard psychologist Edwin Boring redrew Hänig's numbers as a graph without a scale, and later textbook writers misread the graph as saying each taste lived in one zone alone. Measurements in 1974 confirmed that the differences are slight and that every zone detects every taste.[^collings]"
         },
         {
           "type": "text",
-          "text": "The practical point is that a dish should be tasted with a whole mouthful, not a sip from the tip of a spoon, and swallowed or breathed out through the nose, so that the smell arrives as well."
+          "text": "Taste a dish with a full spoonful rather than a tiny sip from the tip, and swallow or breathe out through your nose so the aroma reaches you too."
         }
       ]
     },
     {
-      "title": "What each one does to a dish",
+      "title": "Salt, acid, body and contrast",
       "blocks": [
         {
           "type": "text",
-          "text": "Salt does more than make food salty. At the right amount it makes the main flavour stronger: a salted tomato soup tastes more of tomato. Part of the reason was shown in 1997 by Paul Breslin and Gary Beauchamp at the Monell Chemical Senses Center in Philadelphia. Salt suppresses bitterness, and when the bitter notes in a food drop, its sweet and aromatic notes stand out. Lesson 2 covers how much salt to use and when to add it."
+          "text": "Salt does more than make food salty. At the right level it makes the main flavour clearer: salted tomato soup tastes more of tomato. In 1997 Paul Breslin and Gary Beauchamp at the Monell Chemical Senses Center in Philadelphia demonstrated one reason why. Sodium ions selectively suppress bitterness, and once bitter notes step back, sweetness and other pleasant tastes that bitterness had been masking come forward. Lesson 2 covers how much salt to use and when to add it."
         },
         {
           "type": "text",
-          "text": "Acid brightens. A small amount of lemon, lime or vinegar makes a rich or sweet dish taste lighter and fresher, and makes the mouth water, which clears the coating of fat. A dish that tastes heavy, cloying or muddy usually wants acid, the subject of lesson 3."
+          "text": "Acid brightens. A little lemon, lime or vinegar makes a rich or sweet dish taste lighter and sharper, prompting saliva that rinses fat off the tongue. A dish that feels heavy, cloying or muddy usually wants acid, the subject of lesson 3."
         },
         {
           "type": "text",
@@ -142,11 +142,11 @@
         },
         {
           "type": "text",
-          "text": "Browned aromatics work further back, while the dish is cooking. Onions and garlic cooked slowly until golden add sweetness and the roasted notes of browning, which lesson 10 explains, and a dish made without that base tends to taste thin however it is seasoned afterwards. It is the one fix that cannot be added at the table, so it belongs in the plan for next time."
+          "text": "Browned aromatics do their work earlier, while the dish is cooking. Onions and garlic cooked slowly until golden add sweetness and the roasted notes of browning (covered in lesson 10), and a dish made without that base tends to taste hollow however you season it afterwards. It is the one fix you cannot add at the table, so it belongs in the plan for next time."
         },
         {
           "type": "key_ideas",
-          "title": "Tasting a dish to find what it lacks",
+          "title": "Diagnosing what a dish lacks",
           "points": [
             "**Flat** (the main flavour is there but dim): add salt.",
             "**Heavy** (rich, sweet or muddy, tiring after a few spoonfuls): add acid.",
@@ -161,7 +161,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A friend has made a tomato soup and says it \"just tastes of not much\". Below are the four fixes, and three things you notice when you taste it. Predict which fix it needs before turning on the clues."
+          "text": "A friend has made a tomato soup and says it \"doesn't taste of much\". Below are the four fixes, and three things you notice when you taste it. Predict which fix it needs before revealing the clues."
         },
         {
           "type": "interactive_diagram",
@@ -208,7 +208,7 @@
               }
             ],
             "guess": "Which fix does this soup need?",
-            "intro": "Four fixes for a soup that tastes of not much. Guess first, then show the three clues one at a time.",
+            "intro": "Four fixes for a soup that doesn't taste of much. Guess first, then show the three clues one at a time.",
             "end": "Only salt survives. The soup is flat rather than heavy, thin or dull. Your friend added one small pinch at the start and never tasted it again, which almost always leaves a soup under-salted."
           }
         }
@@ -219,11 +219,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Every one of these fixes is easier to add than to take away, so restaurant cooks add each in small steps and taste between them. Take a little of the dish into a small bowl, adjust that first, and taste it against the pot. If the test is better, make the same change to the pot in proportion: what helped one cup of soup takes about eight times as much in an eight-cup pot, and it is safer to add a little less than that and taste again. If the test is worse, nothing in the pot is spoiled. Taste each time with a clean spoon and a whole mouthful, and let it cool to eating temperature, since the strength of some tastes changes with temperature.[^warm]"
+          "text": "Every fix is easier to add than to take away, so restaurant cooks adjust in small steps and taste between them. Spoon a little of the dish into a small bowl, adjust that test portion first, and taste it against the pot. If the test is better, scale the change up to the pot: what helped one cup takes about eight times as much in an eight-cup pot, though it is safer to add slightly less and taste again. If the test is worse, nothing in the pot is spoiled. Use a clean spoon each time and let the sample cool to eating temperature, since temperature shifts how strongly some tastes register.[^warm]"
         },
         {
           "type": "text",
-          "text": "Fix one fault at a time, in a sensible order. Salt comes first, because under-salted food tastes flat whatever else is wrong, and acid and salt each change how much of the other a dish seems to need. Then acid, then body, then texture at the table."
+          "text": "Fix one fault at a time, in a clear order. Salt comes first, because under-salted food tastes flat whatever else is wrong, and salt and acid each shift how much of the other a dish seems to need. Then acid, then body, then texture at the table."
         }
       ]
     },
@@ -232,7 +232,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Heat a bowl of plain tomato soup, from a tin or a carton labelled low in salt, and pour two spoonfuls into each of four small cups. Let them cool to eating temperature. Leave the first as it is. Add a small pinch of salt to the second, two drops of lemon juice to the third, and salt, lemon and a few toasted breadcrumbs to the fourth, the crumbs added just before you taste it. Taste them in order, with water between."
+          "text": "Heat a bowl of plain tomato soup from a low-salt tin or carton, and pour two spoonfuls into each of four small cups. Let them cool to eating temperature. Leave the first as it is. Add a small pinch of salt to the second, two drops of lemon juice to the third, and salt, lemon and a few toasted breadcrumbs to the fourth, scattering the crumbs right before you taste. Taste them in order, with water between."
         },
         {
           "type": "text",
@@ -265,7 +265,7 @@
         },
         {
           "type": "text",
-          "text": "Meanwhile fry the breadcrumbs in the oil in a small pan over medium heat, stirring, for 4 to 5 minutes until golden and crisp, then salt them lightly. Taste the soup in a small bowl and adjust in steps: salt, starting with the rest of the teaspoon, until the tomato is bright, then lemon or vinegar a few drops at a time until it stops tasting heavy. Serve with the crumbs scattered on top just before eating, so that they stay crisp."
+          "text": "Meanwhile fry the breadcrumbs in the oil in a small pan over medium heat, stirring, for 4 to 5 minutes until golden and crisp, then salt them lightly. Taste the soup in a small bowl and adjust in steps: add salt, starting with the rest of the teaspoon, until the tomato comes forward, then add lemon or vinegar a few drops at a time until it stops tasting heavy. Scatter the crumbs on top right before serving so they stay crisp."
         }
       ]
     },
@@ -330,31 +330,36 @@
     }
   ],
   "summary": [
-    "**Flavour is taste, smell and touch together.** Taste buds detect salty, sour, sweet, bitter and umami, the nose supplies most of what we call flavour, and touch gives richness, chilli heat and texture.",
-    "**Every part of the tongue tastes everything.** The tongue map came from misreading small differences in sensitivity that Hänig measured in 1901.",
-    "**Diagnose a dish before you fix it.** Flat wants salt, heavy wants acid, thin wants umami or fat, and a dish that tastes right but bores you wants contrast in texture.",
-    "**Adjust in small steps and taste again.** Test a change on a spoonful first, and fix salt before acid, then body, then texture."
+    "Flavour is **taste, smell and touch** working together: taste buds detect salty, sour, sweet, bitter and umami, retronasal smell supplies most specific flavours, and touch registers richness, chilli heat and texture.",
+    "Every part of the tongue with taste buds detects all five tastes; the textbook tongue map came from misreading Hänig's small 1901 sensitivity differences.",
+    "Diagnose before adjusting: flat wants salt, heavy wants acid, thin wants umami or fat (plus browned aromatics next time), and a dish that starts well then bores you wants texture contrast.",
+    "Test adjustments on a small spoonful at eating temperature first, fixing salt before acid, then body, then texture."
   ],
   "footnotes": {
     "umami": {
       "kind": "digression",
       "title": "Ikeda's broth",
-      "text": "In 1908 the Tokyo chemist Kikunae Ikeda set out to find what gave dashi, a broth made from kombu seaweed, its savoury taste. He crystallised glutamate from the kombu, named its taste umami, and patented monosodium glutamate as a seasoning. Western scientists accepted umami as a fifth taste only after a glutamate receptor on the tongue was identified in 2000."
+      "text": "While studying physical chemistry in Leipzig around 1900, Tokyo chemist Kikunae Ikeda noticed an unnamed savoury quality in tomatoes, asparagus and cheese. Back in Japan in 1907, he recognised the same taste in his wife's kombu seaweed dashi. The next year he isolated about 30 grams of glutamic acid from 12 kilograms of kelp, named its taste umami and patented monosodium glutamate as a seasoning. Western scientists widely accepted umami as a fifth taste only after taste-bud glutamate receptors were identified in 2000 and 2002."
     },
     "trpv1": {
       "kind": "technical",
       "title": "TRPV1",
-      "text": "TRPV1 is an ion channel in the endings of pain and temperature nerves. It opens at about 43 °C, and capsaicin opens it at body temperature. David Julius shared the 2021 Nobel Prize in Physiology or Medicine for finding it, using capsaicin to fish the receptor out of nerve cells. Lesson 6 covers chilli."
+      "text": "TRPV1 is an ion channel on the endings of pain and temperature nerves. It opens at about 43 °C, and capsaicin triggers it at body temperature. David Julius shared the 2021 Nobel Prize in Physiology or Medicine for finding it, using capsaicin to fish the receptor out of nerve cells. In 2002 Julius's lab and co-laureate Ardem Patapoutian's lab independently pulled the same trick with menthol to find TRPM8, the cold receptor behind mint's chill. Lesson 6 covers chilli."
     },
     "collings": {
       "kind": "technical",
       "title": "Re-measuring the tongue",
-      "text": "In 1974 Virginia Collings repeated Hänig's measurements with more care at the University of Pittsburgh. She found that the thresholds around the tongue's edge differ a little, and that every area tested detected all four tastes then recognised. Umami was added to the list later."
+      "text": "In 1974 Virginia Collings repeated Hänig's measurements more carefully at the University of Pittsburgh. She found that thresholds differ slightly across the mouth and that every area tested detected all four tastes recognised at the time (umami came later). Against the classic tongue map, the spot most sensitive to bitterness turned out to be the soft palate, not the back of the tongue."
     },
     "warm": {
       "kind": "technical",
       "title": "Temperature and taste",
       "text": "Sweetness grows stronger as food warms from fridge temperature towards body temperature, partly because TRPM5, a channel in sweet-sensing cells, responds more strongly when warm (Karel Talavera and colleagues, 2005). Melted ice cream tastes sweeter than frozen, and a dish served cold, such as a chilled soup or a potato salad, needs tasting again once it is cold."
+    },
+    "fat": {
+      "kind": "digression",
+      "title": "Is fat a sixth taste?",
+      "text": "In 2015 nutrition scientist Richard Mattes at Purdue University proposed oleogustus ('fat taste') as a sixth basic taste after showing people could tell free fatty acids apart from the other five tastes. On its own, however, pure fatty-acid taste is unpleasant, closer to rancid oil than to cream. The richness cooks chase comes mainly from smooth mouthfeel and fat-soluble aromas."
     }
   }
 }
