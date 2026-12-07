@@ -1,0 +1,205 @@
+{
+  "id": "gore",
+  "n": 307,
+  "title": "How did a mountain of garnet become sandpaper?",
+  "teaches": "Henry Hudson Barton and the garnet mine on Gore Mountain; why its garnets grew so large, deep in an old mountain belt; the black hornblende rims and the parting that makes crushed garnet cut; and the anorthosite and labradorite of the High Peaks",
+  "parts": [
+    {
+      "title": "A jeweller's sandpaper",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Henry Hudson Barton came to Boston from England in 1846 and was apprenticed to a jeweller, where he learned to know garnets. He moved to Philadelphia and married the daughter of a sandpaper maker, and the two trades met in his workshop. Sandpaper was then made with crushed glass, flint or quartz sand, which wear blunt quickly. Barton crushed garnet, glued it onto paper by hand, and gave the sheets to woodworking shops around the city to try. They cut faster and lasted longer."
+        },
+        {
+          "type": "text",
+          "text": "To make garnet paper in quantity he needed a great deal of garnet, and he found it on **Gore Mountain**, in the southern Adirondacks near North Creek, where crystals the size of a fist, and some the size of a football, stood out of the rock. In 1878 he began mining there, and in 1887 he bought the mountain. For decades the garnet was hand-picked: workers broke the blasted rock and chipped out the red crystals with small picking hammers and chisels. The company he founded mined Gore Mountain until 1983, then moved a few kilometres to Ruby Mountain nearby, where it still mines. In 1969 garnet became the state gem of New York."
+        }
+      ]
+    },
+    {
+      "title": "Garnets the size of a head",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Gore Mountain garnets are among the largest garnet crystals known, commonly 10 to 30 cm across and, rarely, up to a metre. They are mostly **almandine**, an iron and aluminium garnet with some magnesium, deep red to nearly black, sitting in a speckled rock of black hornblende and pale feldspar."
+        },
+        {
+          "type": "diagram",
+          "id": "gore",
+          "caption": "A Gore Mountain garnet in its rim of hornblende, and what happens when it is crushed. Schematic."
+        },
+        {
+          "type": "text",
+          "text": "They grew deep in the crust, about 1,050 million years ago, during the long collision of continents called the **Grenville** mountain building, the same event that made the Adirondack gneiss whose cobbles the ice carried to Albany. As the continents pushed together, a body of gabbro, a dark igneous rock, was carried down perhaps 30 km and heated to more than 900 °C. At its edge, the rock recrystallised, and garnet grew. Why the crystals grew so large is still argued. Big crystals in any rock need few starting points, a long time, and something to carry atoms to the growing faces, usually hot water moving through the rock, and at Gore all three seem to have come together."
+        },
+        {
+          "type": "text",
+          "text": "Almost every garnet wears a black rim of **hornblende**, often a few centimetres thick. As the rock cooled and water reached it, the outer part of each garnet reacted with the feldspar around it and turned into hornblende, so the rim marks a later chapter, after the garnet had stopped growing."
+        }
+      ]
+    },
+    {
+      "title": "Why garnet cuts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Garnet is hard, about 7.5 on the scratch scale, harder than quartz. But Gore Mountain's garnet has another property that made Barton's paper good. The squeeze of the mountain building left it crossed by flat planes of weakness called **parting**, which look like cleavage but come from strain, not from the bonds of the crystal. When it is crushed it breaks along them into flat plates with sharp, chisel-like edges, and each smaller piece breaks the same way. A grain of beach sand is rounded and rolls; a plate of crushed garnet lies flat on the paper with a sharp edge up, and as it wears, it breaks again and shows a fresh edge."
+        },
+        {
+          "type": "text",
+          "text": "Garnet paper is still sold for fine woodwork. Much of the garnet mined now goes into blasting, where a jet of air throws garnet grit to strip paint and rust without the dust of crushed silica, and into **water jets**, which mix garnet into a hair-thin jet of water at very high pressure and cut steel, stone and glass."
+        }
+      ]
+    },
+    {
+      "title": "The mountains of feldspar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "North of Gore, the highest Adirondack peaks, Mount Marcy among them, are made largely of an unusual rock, **anorthosite**, which is almost all plagioclase feldspar, grey to blue-grey and coarse. It formed from a vast mass of feldspar crystals that collected from slowly cooling magma, before the Grenville squeeze. Its broad cleavage faces flash as the stone is turned, and some show the blue and green colour play of **labradorite**, the flash explained in the lesson on labradorite. Cobbles of it, carried south by the ice, lie in fields and streams across the Capital District."
+        }
+      ]
+    },
+    {
+      "title": "Visiting the garnet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The old open pit on Gore Mountain is open to visitors on guided tours from a mineral shop near North River, where you collect garnet from the pit and pay by the pound. In the hand, Gore garnet is dark red, glassy on a fresh break, scratches glass, and breaks into flat flakes; its rim of hornblende is black, softer, and splits along its own cleavage. In streams across the region, garnet survives as small red grains in the sand, because it is hard and does not weather easily. Wear **safety glasses** when breaking any of it: garnet flakes are sharp."
+        }
+      ]
+    },
+    {
+      "title": "The tray: the Adirondacks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds stones of the southern Adirondacks: garnet and its rock, the feldspar rocks of the High Peaks, and the gneiss and marble around them."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Try a red crystal against a glass bottle: garnet scratches it easily, black hornblende barely or not at all.",
+          "options": {
+            "tests": [
+              2
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Garnet, hornblende, anorthosite and their neighbours from the Adirondacks.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "gore",
+            "species": [
+              "garnet",
+              "garnet-rock",
+              "hornblende",
+              "plagioclase",
+              "anorthosite",
+              "labradorite",
+              "gabbro",
+              "gneiss",
+              "marble",
+              "magnetite",
+              "biotite",
+              "quartzite"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Gore Mountain.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Barton's garnet paper cut better than paper coated with sand?",
+                "choices": [
+                  "Garnet is harder, and it breaks into flat plates with sharp edges that renew themselves as they wear",
+                  "Garnet is magnetic, so the dust is pulled out of the cut",
+                  "Garnet grains are round, so they roll and polish",
+                  "Garnet is softer than sand and wears to a fine powder"
+                ],
+                "answer": 0,
+                "why": "Hardness and parting give sharp edges that break again into fresh ones; sand grains are rounded and wear blunt."
+              },
+              {
+                "ask": "What is the black rim around a Gore Mountain garnet?",
+                "choices": [
+                  "Hornblende, formed later as the garnet's edge reacted with the surrounding rock when water reached it",
+                  "A crust of iron rust from the surface",
+                  "A second, darker garnet that grew around the first",
+                  "A layer of garnet of a different colour"
+                ],
+                "answer": 0,
+                "why": "The rim records a later stage, as the rock cooled and water got in."
+              },
+              {
+                "ask": "What is parting?",
+                "choices": [
+                  "Flat planes of weakness left by strain, along which a mineral breaks as if it had cleavage",
+                  "Cleavage caused by weak bonds in the crystal",
+                  "The gap between two crystals",
+                  "The way a crystal grows from a cavity wall"
+                ],
+                "answer": 0,
+                "why": "Parting looks like cleavage but comes from the squeeze the crystal went through."
+              },
+              {
+                "ask": "A coarse grey cobble from a field near Albany is almost all one mineral with broad flashing cleavage faces, and one face shows a blue sheen. What is it, and where did it come from?",
+                "choices": [
+                  "Anorthosite from the High Peaks, carried south by the ice",
+                  "Granite from New England",
+                  "Basalt from a local lava flow",
+                  "Slate from the Vermont line"
+                ],
+                "answer": 0,
+                "why": "Anorthosite is nearly all plagioclase, some of it labradorite; the High Peaks are made of it, and the ice spread its cobbles south."
+              },
+              {
+                "ask": "From an earlier tray: a clear crystal with a point at both ends scratches glass and leaves a diamond tester silent. What is it?",
+                "choices": [
+                  "Quartz",
+                  "Diamond",
+                  "Calcite",
+                  "Cubic zirconia"
+                ],
+                "answer": 0,
+                "why": "Double-pointed quartz from the Mohawk valley; diamond beeps, calcite does not scratch glass, cubic zirconia is cut."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Gore Mountain's garnets, commonly 10 to 30 cm across, grew deep in the crust in rock heated to more than 900 °C during the Grenville mountain building about 1,050 million years ago.",
+    "Henry Hudson Barton began mining them in 1878 for garnet sandpaper, and garnet became New York's state gem in 1969.",
+    "Gore garnet cuts well because it is hard and breaks along parting into flat plates with sharp edges, and its black rims of hornblende formed later as water reached the cooling rock.",
+    "The High Peaks are anorthosite, almost all plagioclase, sometimes with the blue flash of labradorite; wear **safety glasses** when breaking garnet."
+  ],
+  "footnotes": {}
+}

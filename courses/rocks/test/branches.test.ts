@@ -31,3 +31,17 @@ describe('the agate hunt', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the varves', () => {
+  it('lays thick silt in the melt season and thin clay under the ice', async () => {
+    const { laid, melting } = await import('../src/figures/varves');
+    expect(melting(5)).toBe(true);
+    expect(melting(0)).toBe(false);
+    expect(laid(5)).toBeGreaterThan(laid(0));
+  });
+  it('is done after a year', async () => {
+    const h = FIGURES.varves(context(), 'year');
+    guess(h.node, 'Only fine clay, slowly, in a thin layer');
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

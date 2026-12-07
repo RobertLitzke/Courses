@@ -1,0 +1,206 @@
+{
+  "id": "helderbergs",
+  "n": 303,
+  "title": "What is the Helderberg escarpment made of?",
+  "teaches": "The Devonian limestones of the Helderberg escarpment at Thacher Park and their fossils; how slightly acid water dissolves limestone into caves, sinkholes and disappearing streams, from Hailes Cave to Howe Caverns; and how to read a fossil limestone in the hand",
+  "parts": [
+    {
+      "title": "The cows that found a cave",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the summer of 1842 a farmer in Schoharie County, west of Albany, named Lester Howe noticed that his cows kept gathering at one spot at the foot of a hill on hot afternoons. When he went to look, he found cold air flowing out of a hole among the rocks and bushes. He squeezed in with a lantern and found a passage leading into the hill, and beyond it a chain of chambers with an underground stream, hung with stone icicles. Within a year he was guiding paying visitors through it, and **Howe Caverns** has been shown to the public ever since."
+        },
+        {
+          "type": "text",
+          "text": "The cave's cold breath is simple physics: the air deep inside a cave stays at about the average temperature of the year, around 11 °C here, and in summer that cool, heavy air sinks and flows out of a low opening, while warm air is drawn in through cracks higher up. The cave itself is the work of water on one particular kind of rock, the same rock that forms the long cliff that faces Albany from the west, the **Helderberg escarpment**."
+        }
+      ]
+    },
+    {
+      "title": "A cliff of old sea floor",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "From the city, the Helderbergs look like a long wall along the western sky. At John Boyd Thacher State Park the wall is a cliff of grey limestone about 30 m high, standing on softer shales, with waterfalls dropping over its edge. The Mohawk used a notched tree trunk propped against the rock as a way up and down it on the trail to the Dutch traders at Albany; the trail along its foot is still called the Indian Ladder."
+        },
+        {
+          "type": "text",
+          "text": "The limestones were laid down in a warm, shallow sea at the very end of the Silurian and the start of the Devonian, about 420 to 405 million years ago, and they are crowded with its life: brachiopods, shells with two unequal halves; corals, solitary horn corals and colonies; the round stems of crinoids, broken into little discs like stacked coins; and stromatoporoids, layered sponge-like reef builders. Some beds are thin and ribbon-like, laid down in very shallow water; others are thick and almost made of shells. James Hall worked the cliffs for years, and the names of its layers became standard names for rocks of the same age across North America. In 1933 Winifred Goldring, of the lesson on Saratoga's stromatolites, wrote the park's first geology guide.[^layers]"
+        },
+        {
+          "type": "text",
+          "text": "Fossils in a state park stay where they are. Loose pieces of the same limestones lie in fields, stone walls and road cuts all along the Helderbergs and the Schoharie valley, and on private land with permission they can be collected; the last lesson of this branch has the rules."
+        }
+      ]
+    },
+    {
+      "title": "Water against limestone",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rain is very slightly acid, and soaking through soil it picks up more carbon dioxide from roots and rotting leaves, making a weak carbonic acid. That acid dissolves calcite, slowly, as the lesson on gravestones showed for marble. Where it sinks through the cracks of a limestone plateau, it widens them, year after year, into fissures, then passages, then caves. Where a crack near the surface widens and the ground above sags into it, a **sinkhole** opens. Streams that flow across the plateau vanish into the cracks and run underground, and the water comes out again lower down as springs, often at the foot of the limestone where it meets shale that water cannot pass. Land shaped like this is called **karst**."
+        },
+        {
+          "type": "diagram",
+          "id": "karst",
+          "caption": "How water hollows a limestone plateau, as on the Helderbergs. Schematic, not to scale."
+        },
+        {
+          "type": "text",
+          "text": "The Helderberg plateau is classic karst. Thacher Park alone has about 40 known caves, the longest of them Hailes Cave, with more than a kilometre of mapped passages, and some of its springs and waterfalls are fed by water that has travelled underground through the limestone from the plateau behind. In the caves, the process runs the other way too: where water saturated with calcite drips into the air of a cave and loses some of its carbon dioxide, it lays the calcite down again, as the springs at Saratoga do, building **stalactites** from the ceiling and **stalagmites** from the floor.[^speleothem]"
+        }
+      ]
+    },
+    {
+      "title": "Reading a fossil limestone",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A piece of Helderberg limestone is grey, sometimes bluish, and weathers to a paler grey crust. Wet it and look with the lens: most pieces show fossils or their fragments, and a broken surface glints with the flat cleavage faces of calcite crystals, often the large single crystals of crinoid stems. It is scratched by steel and fizzes at once in vinegar, though some beds are partly dolomite or full of silt and fizz less. Some layers hold dark, hard nodules of **chert** that do not fizz at all and scratch glass, and chert resists the weak acid that slowly dissolves the limestone around it, which is why it stands out as knobs on weathered surfaces."
+        }
+      ]
+    },
+    {
+      "title": "The tray: the Helderberg cliffs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds stones from the cliffs and fields of the Helderbergs and the Schoharie valley. Use the lens for fossils, the vinegar, and the steel for chert."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Wet the limestone, then try the vinegar on a scraping.",
+          "options": {
+            "tests": [
+              1,
+              10
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Limestones, chert and shale from the Helderbergs, and a cave's calcite.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "helderbergs",
+            "species": [
+              "fossil-limestone",
+              "limestone",
+              "dolostone",
+              "chert",
+              "shale",
+              "calcite",
+              "travertine",
+              "sandstone",
+              "stromatolite",
+              "flint"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the Helderbergs.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did cold air flow out of the hole Lester Howe's cows found?",
+                "choices": [
+                  "Air deep in a cave stays near the year's average temperature, so on a hot day the cool, heavy cave air flows out of low openings",
+                  "Ice was melting inside the hill",
+                  "An underground river was blowing it out",
+                  "The cave was connected to a mine shaft"
+                ],
+                "answer": 0,
+                "why": "Cave air keeps a steady temperature, about 11 °C here; in summer it is cooler and denser than the air outside."
+              },
+              {
+                "ask": "How does water make a cave in limestone?",
+                "choices": [
+                  "Rain made slightly acid by carbon dioxide from the soil dissolves calcite along cracks, widening them over thousands of years",
+                  "Floods scour the rock apart in a few years",
+                  "Underground rivers grind the passages out with sand, without any acid",
+                  "The rock shrinks as it dries, opening chambers"
+                ],
+                "answer": 0,
+                "why": "Carbonic acid dissolves calcite slowly; the cracks it follows become passages and chambers."
+              },
+              {
+                "ask": "A stream flowing across a limestone plateau suddenly disappears into the ground. Where does its water most likely reappear?",
+                "choices": [
+                  "As a spring lower down, often where the limestone meets shale below",
+                  "At the top of the plateau, pushed up by pressure",
+                  "At the top of the nearest hill",
+                  "In the same place the next day"
+                ],
+                "answer": 0,
+                "why": "The water runs through the limestone until it meets rock it cannot pass, and comes out at the surface there."
+              },
+              {
+                "ask": "A grey stone from a Helderberg field shows little discs like stacked coins and shell shapes, fizzes at once in vinegar, and has a dark, hard knob that scratches glass and does not fizz. What are the stone and the knob?",
+                "choices": [
+                  "Fossil limestone with a chert nodule",
+                  "Sandstone with a quartz pebble",
+                  "Dolostone with a calcite crystal",
+                  "Shale with a pyrite nodule"
+                ],
+                "answer": 0,
+                "why": "Crinoid discs and shells in a rock that fizzes make a fossil limestone; the hard, non-fizzing knob is chert."
+              },
+              {
+                "ask": "From an earlier tray: a pale, porous stone from beside a spring fizzes at once and holds moulds of moss and twigs. What is it?",
+                "choices": [
+                  "Tufa",
+                  "Pumice",
+                  "Chalk",
+                  "Fossil limestone"
+                ],
+                "answer": 0,
+                "why": "Tufa is calcite laid down by a spring over plants; pumice does not fizz, and chalk and fossil limestone are not full of plant moulds."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "The Helderberg escarpment is a cliff of fossil-rich limestone laid down in a shallow sea about 420 to 405 million years ago, standing on softer shale.",
+    "Rain made slightly acid by carbon dioxide from the soil dissolves limestone along its cracks, making the caves, sinkholes, disappearing streams and springs of karst.",
+    "Helderberg limestone is grey, mostly fizzes at once, glints with calcite and is full of brachiopods, corals and crinoid discs, with dark chert nodules in some beds.",
+    "Fossils in a state park stay where they are."
+  ],
+  "footnotes": {
+    "layers": {
+      "kind": "technical",
+      "title": "The layers of the cliff",
+      "text": "From the bottom, the Helderberg cliff at Thacher Park is mainly the Manlius limestone, thin-bedded and fine, laid down in tidal flats; then the Coeymans, a thicker, coarser limestone full of shell fragments; then the Kalkberg, with more silt and chert. Above, on the plateau, come the New Scotland, Becraft and other limestones. Each is named for a place nearby where it is well exposed, and geologists across North America use the names for rocks of the same age."
+    },
+    "speleothem": {
+      "kind": "digression",
+      "title": "How fast a stalactite grows",
+      "text": "Stalactites grow by roughly a millimetre a century to a few millimetres a year, depending on how much water drips and how much calcite it carries. Some cave formations have been dated by the uranium in their calcite, and their growth layers record past climate, as tree rings do."
+    }
+  }
+}

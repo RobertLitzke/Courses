@@ -1,0 +1,208 @@
+{
+  "id": "lake-albany",
+  "n": 304,
+  "title": "Why is Albany built on clay and sand?",
+  "teaches": "Glacial Lake Albany and its varved clays, counted year by year; the sand of the Mohawk's delta blown into the dunes of the Albany Pine Bush; the brickyards of the Hudson; and the erratics the ice left across the Capital District",
+  "parts": [
+    {
+      "title": "Counting the years in mud",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1878 a young Swedish geologist, Gerard De Geer, was mapping clays near Stockholm when he noticed that they were made of pairs of thin layers, one pale and silty, one dark and fine, repeated hundreds of times. He guessed that each pair was one year's mud laid down in a lake in front of the melting ice sheet. He called a pair a **varve**, from the Swedish for a turn or cycle. If he was right, the clays were a calendar."
+        },
+        {
+          "type": "text",
+          "text": "De Geer spent decades counting varves from one exposure to the next across Sweden, matching thick and thin years as a carpenter matches the grain of planks, and in 1912 he published a timescale for the retreat of the ice, year by year, over thousands of years. His student Ernst Antevs brought the method to North America in the 1920s and counted the varved clays of New England and the Hudson valley. Long before radiocarbon dating, it gave one of the first counts in years of how long the ice took to melt back.[^radiocarbon]"
+        }
+      ]
+    },
+    {
+      "title": "A lake where the city stands",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some of the clays Antevs counted lie under Albany. As the ice sheet melted back up the Hudson valley, from about 15,000 years ago, its meltwater was trapped between the ice to the north and glacial sediment blocking the valley to the south, and **Glacial Lake Albany** filled the valley, about 260 km long, from near Poughkeepsie to Glens Falls. It lasted a few thousand years before the land, rising as the weight of the ice came off it, and the Hudson cutting down its outlet, let it drain."
+        },
+        {
+          "type": "text",
+          "text": "Meltwater streams poured silt and clay into the lake, and in its deep, still water the varves built up, a few millimetres to a few centimetres a year, until the lake floor was covered in tens of metres of layered clay. Where the Mohawk River entered the lake, west of where Schenectady and Albany now stand, it built a broad delta of sand."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "varves",
+          "caption": "One varve a year on the floor of a glacial lake. Layer thicknesses are illustrative.",
+          "task": "Lay down a year",
+          "goal": "year"
+        },
+        {
+          "type": "text",
+          "text": "When the lake drained, both were left high and dry. The clay is still there under much of Albany, Troy and the Hudson valley lowland. For more than 200 years it fed brickyards along the river, and a great deal of the brick of the Hudson valley's towns, and of New York City, was made from it. Slopes cut into it, along streams and road cuts, are prone to landslides when wet, because the clay loses strength when it is soaked."
+        }
+      ]
+    },
+    {
+      "title": "Dunes in the pine barrens",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Mohawk's delta sand had a different fate. Before plants covered it, the wind picked it up and heaped it into dunes, now long since anchored by vegetation, across the plain between Albany and Schenectady. On them grows the **Albany Pine Bush**, one of the largest inland pine barrens left in the northeast: pitch pine and scrub oak on dry sand, kept open by fire. It is the home of the Karner blue butterfly, whose caterpillars eat only wild lupine.[^karner]"
+        },
+        {
+          "type": "text",
+          "text": "Pick up a handful of Pine Bush sand and look at it with the lens. It is mostly rounded grains of clear and frosted quartz, with some pink feldspar and a scatter of dark grains, garnet and magnetite among them, washed out of the rocks of the Adirondacks and the Mohawk valley. Rub a pinch of the lake clay, damp, between finger and thumb and it is smooth and sticky; silt from a pale summer layer feels faintly gritty (home test 9)."
+        }
+      ]
+    },
+    {
+      "title": "Stones on the clay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The ice that dammed the lake also left its stones. Across the Capital District, fields, stone walls and parks hold erratics and cobbles carried from the north: pink and grey gneiss, granite and the dark, flashing anorthosite of the Adirondacks, marble and quartzite, along with grey sandstone and limestone picked up closer by. Some lie in the lake clay itself, dropped from icebergs that floated over the lake and melted, and stand out as lone pebbles in an otherwise fine, layered clay."
+        }
+      ]
+    },
+    {
+      "title": "The tray: the Capital District",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds stones from a field near Albany: the shale and sandstone of the bedrock beneath the clay, the cobbles the ice brought from the Adirondacks, and the brick made from the lake's clay."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Rub the clay and the silt.",
+          "options": {
+            "tests": [
+              9
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "A field near Albany: cobbles from the Adirondacks, rocks from the valley, and brick.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "lake-albany",
+            "species": [
+              "gneiss",
+              "granite",
+              "anorthosite",
+              "marble",
+              "quartzite",
+              "sandstone",
+              "shale",
+              "limestone",
+              "garnet-rock",
+              "brick",
+              "concrete"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "heft",
+              "magnet",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Lake Albany.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What does one varve, a pale layer and a dark layer, record?",
+                "choices": [
+                  "One year: silt laid down in the summer melt, then fine clay under the winter ice",
+                  "One flood and the calm after it",
+                  "One century of slow settling",
+                  "A single flood"
+                ],
+                "answer": 0,
+                "why": "Meltwater brings silt only in the melt season; under the winter ice only fine clay settles."
+              },
+              {
+                "ask": "Why did Glacial Lake Albany form?",
+                "choices": [
+                  "Meltwater was trapped in the Hudson valley between the retreating ice to the north and glacial sediment blocking it to the south",
+                  "The sea flooded in and was trapped by a sand bar",
+                  "The sea flooded the valley",
+                  "A landslide blocked the Hudson at the Highlands"
+                ],
+                "answer": 0,
+                "why": "The ice blocked the north end and sediment the south, and the valley filled with meltwater."
+              },
+              {
+                "ask": "Where did the sand of the Albany Pine Bush dunes come from?",
+                "choices": [
+                  "The Mohawk River's delta in the lake, blown into dunes by the wind after the lake drained",
+                  "A beach of the Atlantic",
+                  "Weathered limestone of the Helderbergs",
+                  "Volcanic ash"
+                ],
+                "answer": 0,
+                "why": "The river built a sandy delta; once the lake had drained, the wind heaped the bare sand into dunes."
+              },
+              {
+                "ask": "A lone pebble of pink gneiss sits in the middle of a cliff of finely layered lake clay. How did it get there?",
+                "choices": [
+                  "It fell from a melting iceberg floating on the lake",
+                  "It rolled down a river into the deep lake",
+                  "It grew in the clay",
+                  "Waves carried it from the shore"
+                ],
+                "answer": 0,
+                "why": "Hardly anything else could put a pebble in still, deep water where only clay settled; icebergs carried stones out over the lake and dropped them as they melted."
+              },
+              {
+                "ask": "From an earlier tray: a dark grey cobble from a field near Albany flashes blue-grey from broad cleavage faces when turned in the light. What is it?",
+                "choices": [
+                  "Anorthosite",
+                  "Basalt",
+                  "Slate",
+                  "Shale"
+                ],
+                "answer": 0,
+                "why": "Anorthosite is almost all plagioclase feldspar, whose cleavage faces flash; the ice brought it from the Adirondacks."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A varve is one year's pair of layers in a glacial lake, pale silt from the summer melt and dark clay from under the winter ice, so varves can be counted like tree rings.",
+    "Glacial Lake Albany filled the Hudson valley for a few thousand years from about 15,000 years ago, and its varved clays lie under much of Albany and fed the Hudson's brickyards.",
+    "The Mohawk's delta sand, blown into dunes once the lake drained, carries the Albany Pine Bush.",
+    "The ice left erratics and cobbles from the Adirondacks across the Capital District, and icebergs dropped lone stones into the lake clay."
+  ],
+  "footnotes": {
+    "karner": {
+      "kind": "digression",
+      "title": "Nabokov's butterfly",
+      "text": "The novelist Vladimir Nabokov was also a serious lepidopterist. In 1944 he described the small blue butterfly of the pine barrens as a new subspecies, and it took its common name, the Karner blue, from Karner, a hamlet in the Pine Bush where specimens had been collected. It is now endangered, and the Pine Bush preserve burns parts of the barrens on purpose to keep lupine growing for it."
+    },
+    "radiocarbon": {
+      "kind": "technical",
+      "title": "Varves and radiocarbon",
+      "text": "Varve counts can drift if a year's layer is missed or doubled, or if one exposure is matched wrongly to the next. Since the 1950s, radiocarbon dates on plant remains in the clays have checked the counts, and in New England a long varve record, the North American Varve Chronology, has been tied to radiocarbon dates to give the retreat of the ice to within a century or two."
+    }
+  }
+}

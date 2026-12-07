@@ -1,0 +1,217 @@
+{
+  "id": "herkimer",
+  "n": 306,
+  "title": "Why are Herkimer diamonds so clear?",
+  "teaches": "The double-pointed quartz crystals of the Mohawk valley: how they grew loose and slowly in cavities of the Cambrian Little Falls dolostone long after the rock formed, what their specks of tar and moving bubbles record, how to tell them from diamond, glass and cubic zirconia, and how a fee dig works",
+  "parts": [
+    {
+      "title": "Diamonds in the canal cut",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Long before there were farms in the Mohawk valley, the Mohawk people picked small, perfectly clear crystals out of stream gravel and ploughed-up ground and traded them with neighbouring nations. In the late 1700s, when workmen began cutting through the grey rock of the valley for roads and canals, they broke into hollows lined with the same crystals, sometimes dozens in one pocket, and the crystals went into the pockets of the workmen. Collectors named them after the county where they were found, and for two centuries they have been sold as **Herkimer diamonds**."
+        },
+        {
+          "type": "text",
+          "text": "They are not diamonds. They are quartz, as a steel blade or a diamond tester shows in a moment. What makes them special is their shape and their clarity. Each is a six-sided prism with a six-sided point at both ends, often as clear as window glass, with faces so bright and flat that they look cut and polished. Most quartz is cloudy or white and grows with one end stuck to rock. The Mohawk valley's crystals grew in an unusual way."
+        }
+      ]
+    },
+    {
+      "title": "Grown loose, grown slowly",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The crystals sit in the **Little Falls dolostone**, a grey rock of dolomite laid down in a warm, shallow sea in the late Cambrian, about 500 million years ago. As the rock lay buried, water seeping through it dissolved some of it away, leaving cavities, from pea-sized to more than a metre across, called **vugs**. Much later, perhaps 200 million years later as most geologists read the evidence, warm, salty water carrying a little dissolved silica, and some oil, moved through the buried rock, and quartz crystallised inside the cavities."
+        },
+        {
+          "type": "diagram",
+          "id": "vug",
+          "caption": "A vug in the Little Falls dolostone, with quartz grown from the wall and quartz grown loose. Schematic."
+        },
+        {
+          "type": "text",
+          "text": "A quartz crystal adds new layers to whichever faces are free. One that starts on the wall of a cavity can grow only outward, so it has a point only at its free end, like the amethyst in the geode lesson. Many of the Herkimer crystals grew loose: resting on a few tiny contacts, or held in soft clay or tar in the bottom of the cavity, so every face had room and both ends grew points. A crystal with a point at each end is called **doubly terminated**."
+        },
+        {
+          "type": "text",
+          "text": "Their clarity comes from the speed. Quartz that grows quickly from a rich, changing solution traps millions of tiny droplets of the water it grew from, and those droplets scatter light and make the quartz milky white, as in the white quartz of a vein in a field stone. The Herkimer crystals grew slowly, from water that carried only a little silica, at a steady temperature, so they trapped very little, and light passes through them almost unhindered."
+        }
+      ]
+    },
+    {
+      "title": "Messages inside",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "What they did trap is a record of where they grew. The commonest is a speck or a cloud of black, shiny, tar-like **hydrocarbon**, the remains of oil that moved through the rock with the water; enough of it makes a crystal smoky. Some hold a drop of salty water or of petroleum, sealed in a pocket shaped like a small crystal, and a few hold a drop of liquid with a bubble of gas in it that slides from end to end when the crystal is tilted, like the bubble in a spirit level.[^enhydro] Geologists heat such crystals under the microscope until the bubble disappears, and the temperature at which it does gives the least the water's temperature can have been when the crystal grew."
+        },
+        {
+          "type": "text",
+          "text": "The bubble is also a guard against fakes. A bubble trapped in moulded or cut glass is round and fixed, and the glass has no flat crystal faces under its polish. A real Herkimer crystal usually has 18 faces, 6 on the prism and 6 on each point, with faint horizontal lines across the prism faces, and it scratches glass, as quartz does, at hardness 7."
+        }
+      ]
+    },
+    {
+      "title": "Not a diamond",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Clear crystals turn up in rock shops under many names, and the tests of the gem lessons sort them. Quartz scratches glass but is scratched by corundum; a **diamond tester** stays silent on it, since quartz carries heat away slowly; and looking in through its point, the far edges look single, not doubled as they are through calcite. A diamond is harder than anything else, beeps on the tester and grows as eight-sided octahedra, not as six-sided prisms. Cubic zirconia is heavy in the hand, flashes more fire than quartz, and is made in a factory and sold cut. Rock shops also sell double-pointed quartz from other countries as Herkimer diamonds; the name says what it looks like, not always where it came from."
+        }
+      ]
+    },
+    {
+      "title": "Digging for them",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Herkimer crystals are among the few gems that anyone can dig for in New York. Several fee-dig mines near Middleville and Herkimer, on the roads north of the Mohawk, let visitors pay by the day and break open the dolostone. The crystals lie loose in the mud and gravel of the pit floor, washed out of broken pockets, or sealed in pockets inside unbroken blocks. Many diggers simply sift the pit floor after a rain, when the clean faces glint in the sun; others split blocks with a sledgehammer and chisel, which needs **safety glasses**, since dolostone throws sharp chips. A lucky pocket can hold hundreds of crystals, from rice-grain size to a few centimetres, very rarely more."
+        },
+        {
+          "type": "text",
+          "text": "The dolostone is the same rock as the ledges along the river at Little Falls, but most of that is on private, public or railway land where digging is not allowed. The last lesson of this branch has the rules."
+        }
+      ]
+    },
+    {
+      "title": "The tray: clear crystals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray mixes stones from a Herkimer pit with clear stones from a jewellery case. Scratch, try the tester, and look through the stone for doubling."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Try a clear crystal against a glass bottle, then heft it against a pebble of the same size.",
+          "options": {
+            "tests": [
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Quartz, dolostone and its neighbours from a fee dig, and clear stones from a shop.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "herkimer",
+            "species": [
+              "quartz",
+              "dolostone",
+              "dolomite",
+              "calcite",
+              "pyrite",
+              "glass",
+              "cubic-zirconia",
+              "diamond",
+              "moissanite",
+              "fluorite",
+              "citrine",
+              "amethyst"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "heft",
+              "fizz",
+              "tester",
+              "double"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Herkimer diamonds.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why do many Herkimer crystals have a point at both ends?",
+                "choices": [
+                  "They grew loose in their cavities, resting on tiny contacts or in soft clay, so both ends were free to grow",
+                  "Dealers grind a point onto the broken end",
+                  "Two crystals grew together end to end",
+                  "Quartz in dolostone always grows that way, because of the magnesium"
+                ],
+                "answer": 0,
+                "why": "A crystal grows only on its free faces; one fixed to the wall has a point only at its free end."
+              },
+              {
+                "ask": "Why is most vein quartz milky white while Herkimer crystals are clear?",
+                "choices": [
+                  "Quartz that grows fast traps millions of tiny droplets that scatter light; the Herkimer crystals grew slowly and trapped few",
+                  "Milky quartz is a different mineral",
+                  "Milky quartz holds a little feldspar mixed in",
+                  "White quartz is full of air holes from weathering"
+                ],
+                "answer": 0,
+                "why": "Clarity comes from slow, steady growth that traps few droplets."
+              },
+              {
+                "ask": "A crystal holds a drop of liquid with a bubble that slides from end to end as you tilt it. What does that tell you?",
+                "choices": [
+                  "It trapped a drop of the warm water it grew from, which shrank as it cooled and left a gas bubble",
+                  "Air leaked in through a crack",
+                  "It is a fake made of glass",
+                  "It is a glass fake with a bubble blown into it"
+                ],
+                "answer": 0,
+                "why": "A moving bubble in a liquid drop is a sealed sample of the growth water; glass bubbles are round and fixed."
+              },
+              {
+                "ask": "A clear, double-pointed crystal scratches glass, leaves a diamond tester silent and has six-sided points. What is it?",
+                "choices": [
+                  "Quartz",
+                  "Diamond",
+                  "Cubic zirconia",
+                  "Moissanite"
+                ],
+                "answer": 0,
+                "why": "Diamond and moissanite make the tester beep, cubic zirconia is cut and heavy, and quartz grows as a six-sided prism."
+              },
+              {
+                "ask": "From an earlier tray: a grey slab splits into thin flat sheets and rings when tapped. What is it?",
+                "choices": [
+                  "Slate",
+                  "Shale",
+                  "Sandstone",
+                  "Limestone"
+                ],
+                "answer": 0,
+                "why": "Slate's cleavage gives thin sheets and a ring; shale crumbles and sounds dull."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Herkimer diamonds are quartz crystals that grew loose and slowly in cavities of the Cambrian Little Falls dolostone, long after the rock itself formed.",
+    "Growing loose gave them a point at both ends, and growing slowly kept them clear, since fast-grown quartz traps droplets that make it milky.",
+    "Their specks of black hydrocarbon and drops of liquid with moving bubbles record the warm, oily water they grew from.",
+    "Quartz scratches glass, leaves a diamond tester silent and has six-sided points, which sets it apart from diamond and cubic zirconia; wear **safety glasses** when splitting rock."
+  ],
+  "footnotes": {
+    "enhydro": {
+      "kind": "technical",
+      "title": "Why the bubble is there",
+      "text": "When the crystal grew, the drop filled its pocket completely. Liquid shrinks more than quartz as it cools, so by the time the rock cooled to the surface temperature, the drop no longer filled the space and a bubble of vapour or gas opened in it. Warming the crystal reverses this, and the temperature at which the bubble vanishes is the lowest temperature the water can have had when it was trapped. Crystals with a visible moving bubble are called enhydros and are prized by collectors."
+    }
+  }
+}

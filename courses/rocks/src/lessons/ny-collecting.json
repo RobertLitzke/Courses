@@ -1,0 +1,191 @@
+{
+  "id": "ny-collecting",
+  "n": 308,
+  "title": "Where may you collect rocks in New York?",
+  "teaches": "How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm",
+  "parts": [
+    {
+      "title": "A survey and a museum",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1836 the New York legislature paid for a survey of every rock, mineral, fossil, plant and animal in the state. Governor William Marcy appointed four geologists, each with a district. Ebenezer Emmons took the wild north, and in August 1837 he led the first recorded climb of the highest mountain in the state, looking for the source of the Hudson. He named the mountain for the governor, Mount Marcy, and the next year gave the whole range its name, the Adirondacks."
+        },
+        {
+          "type": "text",
+          "text": "The survey's geologists sent back crates of specimens, and in 1843 the legislature created a State Cabinet of Natural History in Albany to keep them. James Hall, whose name runs through this branch, worked from it for decades, and in 1870, when the cabinet was renamed the **New York State Museum**, he became its first director. Its halls in Albany still show the stromatolites, the Helderberg fossils, the Gore Mountain garnet and the Herkimer crystals of this branch, along with some of the survey's own specimens, still labelled with where they were found."
+        },
+        {
+          "type": "text",
+          "text": "The survey's collectors worked with the state's authority. A collector today needs the same thing in a humbler form: **permission from whoever owns or manages the land**, given in a law, a rule or a word, because a stone belongs to the land it lies on."
+        }
+      ]
+    },
+    {
+      "title": "Who manages the land",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Collecting in New York, by land manager",
+          "points": [
+            "**State parks and historic sites** (Thacher, Saratoga Spa and the rest): the park rules forbid removing or damaging anything in a park, so rocks and fossils stay where they lie.",
+            "**State land under the Department of Environmental Conservation** (the Forest Preserve of the Adirondacks and Catskills, state forests, wildlife management areas): the rules forbid removing any rock, soil, fossil or mineral without a written permit.",
+            "**National park sites**, such as Saratoga National Historical Park: no collecting.",
+            "**Road cuts and roadsides**: the strip beside a road belongs to the state, county or town, and stopping on the Thruway and other highways is not allowed except in an emergency, so a road cut is only for looking at, from a safe place to stand.",
+            "**Railway land**: private, and dangerous; keep off the tracks and the cuts beside them.",
+            "**Private land**, including farm fields, stone walls and streams: ask the owner. The bed of a small stream usually belongs to the land on either side of it, while the beds of the Hudson, the Mohawk and other navigable waters belong to the state.",
+            "**Fee-dig sites and mine tours** (the Herkimer pits, the Gore Mountain tour, fossil parks such as Penn Dixie near Buffalo): open to anyone who pays, under their own rules."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Rules change, and land maps are not always clear about who owns what, so check the manager's website or call before a trip. Rock and mineral clubs know their ground well, and many run field trips to quarries and farms where they have permission. Working quarries sometimes open to such trips, with hard hats and safety glasses required, and never to visitors who wander in alone."
+        }
+      ]
+    },
+    {
+      "title": "Collecting with care",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Even with permission, a few habits keep a site good for the next visitor. Take a few good pieces rather than a sack, and leave the rest. Fill any hole you dig, and leave fossils in a cliff or ledge where they are, for others to see, unless the owner says otherwise. Keep well back from the foot of a quarry face or a road cut, where loose rock falls without warning, and wear **safety glasses** whenever a hammer touches rock. Note where each stone came from as you pick it up, on a slip of paper in the bag; a stone without its place is only a stone."
+        }
+      ]
+    },
+    {
+      "title": "The tray: the whole region",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray mixes stones from the whole branch: Saratoga's stromatolites and spring rock, the Helderberg limestones, Lake Albany's clay country, the slates of the Vermont line, the Herkimer pits and the Adirondacks."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Sort a handful of stones from a field, a stream or a stone wall.",
+          "options": {
+            "tests": [
+              11
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Stones from Saratoga, Albany, the Mohawk valley and the Adirondacks.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "ny-collecting",
+            "species": [
+              "stromatolite",
+              "travertine",
+              "fossil-limestone",
+              "chert",
+              "dolostone",
+              "shale",
+              "slate",
+              "quartz",
+              "garnet",
+              "anorthosite",
+              "labradorite",
+              "gneiss",
+              "marble",
+              "brick",
+              "sandstone"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "fizz"
+            ],
+            "count": 6,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on collecting in New York.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What became of the specimens gathered by New York's survey of 1836?",
+                "choices": [
+                  "They went into a State Cabinet of Natural History in Albany, which became the New York State Museum",
+                  "They were divided among the four geologists as payment",
+                  "They went to Yale and Harvard, which had the only rock collections then",
+                  "They were sent to the Smithsonian in Washington"
+                ],
+                "answer": 0,
+                "why": "The cabinet was created in 1843 and renamed the State Museum in 1870."
+              },
+              {
+                "ask": "May you pick up a fossil from the cliff at Thacher Park to take home?",
+                "choices": [
+                  "No: state park rules forbid removing anything, so fossils stay where they lie",
+                  "Yes, if it has already fallen and is lying loose at the foot",
+                  "Yes, with a free permit from the park office",
+                  "Yes, if you take only one"
+                ],
+                "answer": 0,
+                "why": "State parks protect everything in them, rocks and fossils included."
+              },
+              {
+                "ask": "A stone wall on a farm near Schoharie is full of fossil limestone. What do you need before taking a piece?",
+                "choices": [
+                  "The farmer's permission",
+                  "A state permit",
+                  "A DEC permit, since fossils belong to the state",
+                  "Nothing, if the stone is already loose in the wall"
+                ],
+                "answer": 0,
+                "why": "Private land, walls included, needs the owner's word."
+              },
+              {
+                "ask": "Why is a road cut on a highway only for looking at?",
+                "choices": [
+                  "The roadside belongs to the state or county, stopping on highways is not allowed except in emergencies, and loose rock falls from cuts",
+                  "Road cuts hold no interesting rocks",
+                  "The rock in road cuts is too hard to break",
+                  "Road cuts are always fenced"
+                ],
+                "answer": 0,
+                "why": "Ownership, traffic and falling rock all say look from a safe place, and collect elsewhere."
+              },
+              {
+                "ask": "From an earlier tray: a dark red crystal from an Adirondack pit scratches glass and breaks into flat plates with sharp edges. What is it?",
+                "choices": [
+                  "Garnet",
+                  "Hematite",
+                  "Red slate",
+                  "Brick"
+                ],
+                "answer": 0,
+                "why": "Garnet is hard and breaks along parting into sharp plates; hematite leaves a red-brown streak, and slate and brick do not scratch glass."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A stone belongs to whoever owns or manages the land it lies on, so collecting needs their permission.",
+    "In New York, state parks and national park sites forbid collecting, and the Department of Environmental Conservation's lands forbid it without a written permit.",
+    "Road cuts are for looking at from a safe place, private land needs the owner's word, and fee-dig mines give it to anyone who pays.",
+    "Take a few pieces, note where each came from, keep back from rock faces, and wear **safety glasses** whenever a hammer touches rock."
+  ],
+  "footnotes": {}
+}

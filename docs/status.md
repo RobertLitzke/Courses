@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 41 | 47 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.2 beta | 31 | 0 | 0 | 31 | 31 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.2 beta | 39 | 0 | 0 | 39 | 39 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.3 beta | 2026-12-07 | no: 41 to copy-edit, 47 to fact-check |
-| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 31 to copy-edit, 31 to fact-check |
+| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 39 to copy-edit, 39 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -789,6 +789,14 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 206 | What is the Capitol in Olympia made of? (`stone-walk`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Washington's three building sandstones, Wilkeson, Tenino and Chuckanut, and Index granite; how Seattle rebuilt in stone and brick after the fire of 1889; and how to name the stones of a city street, from local sandstone to imported marble, limestone and terra cotta. |
 | 207 | Why is the beach at Ruston black and glassy? (`ruston`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The Asarco smelter at Ruston and its slag; what slag is and how a furnace makes it; the smelter's plume of arsenic and lead; and how to recognise slag and keep away from it. |
 | 208 | Where may you collect rocks in Washington? (`wa-collecting`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Why a stone belongs to the owner of the land it lies on, from the Willamette meteorite case; who manages the land in Washington and what each allows; tidelands and beaches; and how to collect without harm. |
+| 301 | What are the cabbage heads in Saratoga's limestone? (`sea-gardens`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The stromatolites of Lester Park and the Petrified Sea Gardens near Saratoga Springs; how James Hall named them and Winifred Goldring showed what built them; how microbial mats build layered domes; and how to recognise stromatolites and the limestone and dolostone around them. |
+| 302 | Why do Saratoga's springs fizz? (`springs`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Saratoga's carbonated springs and the companies that pumped them dry; how salty, gas-charged water rises along a fault and loses its gas; tufa and travertine, the rock the springs build; and how to recognise them. |
+| 303 | What is the Helderberg escarpment made of? (`helderbergs`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The Devonian limestones of the Helderberg escarpment at Thacher Park and their fossils; how slightly acid water dissolves limestone into caves, sinkholes and disappearing streams, from Hailes Cave to Howe Caverns; and how to read a fossil limestone in the hand. |
+| 304 | Why is Albany built on clay and sand? (`lake-albany`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Glacial Lake Albany and its varved clays, counted year by year; the sand of the Mohawk's delta blown into the dunes of the Albany Pine Bush; the brickyards of the Hudson; and the erratics the ice left across the Capital District. |
+| 305 | Why are Granville's roofs red, green and purple? (`slate-valley`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The coloured roofing slates of the Slate Valley on the New York and Vermont line: how oxygen on the old sea floor set each colour, why some slates fade on a roof and others do not, how the slates were made by Welsh and later immigrant quarrymen, and why the Taconic slates lie on younger rock. |
+| 306 | Why are Herkimer diamonds so clear? (`herkimer`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The double-pointed quartz crystals of the Mohawk valley: how they grew loose and slowly in cavities of the Cambrian Little Falls dolostone long after the rock formed, what their specks of tar and moving bubbles record, how to tell them from diamond, glass and cubic zirconia, and how a fee dig works. |
+| 307 | How did a mountain of garnet become sandpaper? (`gore`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Henry Hudson Barton and the garnet mine on Gore Mountain; why its garnets grew so large, deep in an old mountain belt; the black hornblende rims and the parting that makes crushed garnet cut; and the anorthosite and labradorite of the High Peaks. |
+| 308 | Where may you collect rocks in New York? (`ny-collecting`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm. |
 
 ## Clocks in living things <a id="clocks"></a>
 
