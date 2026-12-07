@@ -840,3 +840,4 @@ Waiting for the Gemini copy edit (`tools/encyclopedia-review-queue.json`):
 | The Bicycle | candidate course (icon only) |  |
 | Radio | candidate course (icon only) |  |
 | Cities | candidate course (icon only) |  |
+| Rocks and minerals (working title) | candidate course (icon only) |  |
