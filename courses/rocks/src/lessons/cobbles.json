@@ -1,0 +1,214 @@
+{
+  "id": "cobbles",
+  "n": 19,
+  "title": "How did a trail of boulders lead to diamonds?",
+  "teaches": "Why gravel holds stones from far away; glaciers and rivers as carriers and sorters; erratics, boulder trains and indicator minerals pointing back to their source; reading a cobble bed; and the things that are not rocks",
+  "parts": [
+    {
+      "title": "Garnets in the gravel",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1981 a Canadian geologist, Chuck Fipke, began searching for diamonds in the Barren Lands of northern Canada, a vast country of lakes, bare rock and low ridges of gravel left by the ice sheets of the last ice age. Diamonds come from narrow pipes of a rare volcanic rock called kimberlite, which brings them up from more than 150 km down. Nobody had found one in that part of Canada, and the pipes, worn down and hidden under lakes and gravel, were almost impossible to see."
+        },
+        {
+          "type": "text",
+          "text": "Fipke did not look for the pipes. He looked for their crumbs. Kimberlite carries other minerals up from the same depths, far more common than diamonds and tough enough to survive a long journey: purple-red **pyrope garnet**, bright green **chrome diopside**, and black **ilmenite**, together called **indicator minerals** because they point to a pipe. When the ice sheets ground across a kimberlite pipe they smeared its minerals out across the country downstream, in the direction the ice flowed. Fipke and his partner, the geologist and pilot Stewart Blusson, flew from ridge to ridge, shovelling gravel into bags and sending them to be sorted under the microscope, looking for the grains.[^kimberlite]"
+        },
+        {
+          "type": "text",
+          "text": "For ten years they followed the trail, hundreds of kilometres east and north-east, against the flow of the ice, the grains growing more plentiful as they went. In 1991 it ended at a small lake near Lac de Gras. A drill core from beneath it brought up kimberlite with 81 small diamonds in it. The announcement set off the largest rush to stake mining claims in Canadian history, and in 1998 the pipes around the lake became Canada's first diamond mine."
+        }
+      ]
+    },
+    {
+      "title": "Stones on the move",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fipke's method rests on a simple fact: **the stones in a gravel bed are often not from the bedrock beneath it**. Glaciers, rivers and waves all carry stones, and every bar of gravel, beach and ploughed field holds a sample of the rocks upstream of where it lies, or up-ice, meaning back towards where the ice came from."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "trail",
+          "caption": "Bags of glacial gravel on a grid, each showing how many indicator grains it holds. Ice flowed from top right to bottom left. The trail follows a rule of thumb, not a model of the ice.",
+          "task": "Find the pipe",
+          "goal": "find"
+        },
+        {
+          "type": "text",
+          "text": "Ice carries stones of every size together, from clay to boulders as big as houses, and drops them unsorted where it melts. A boulder left by the ice on rock of a different kind is called an **erratic**, and a line of erratics from one source, stretching away down-ice, is a **boulder train**. In Alberta a train of quartzite boulders runs for hundreds of kilometres along the foothills of the Rocky Mountains, all from one rockslide that fell on a glacier; its largest block, Big Rock near Okotoks, weighs about 16,500 tonnes. Where meltwater ponded against the ice, lakes formed, and their beds are now flat plains of fine clay laid down in thin yearly layers.[^erratic]"
+        },
+        {
+          "type": "text",
+          "text": "Rivers sort what they carry. A fast current moves cobbles, stones from the size of a fist to the size of a head, a slower one only sand, and still water lets clay settle, so each bar of a river holds stones of a similar size. On the way, soft and weak rocks such as shale, limestone and mica schist wear away within a few kilometres, while hard, tough rocks, quartzite, granite, basalt, chert and vein quartz, survive and grow rounder. A beach adds waves, which sort the stones by size along the shore. So a river bar far from the mountains holds mostly the toughest rocks of the whole area that drains into it, and the softer ones only near their source."
+        }
+      ]
+    },
+    {
+      "title": "Reading a gravel bar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A handful of cobbles is a sample of everything upstream. Sorting them by the three texture questions from the lesson on Stonehenge's stones (interlocking crystals, cemented grains, or aligned flakes and bands), then naming each as closely as honesty allows, gives a census of the rocks of a whole valley. Angular stones came from close by; well-rounded ones travelled far. A stone that matches nothing in the bedrock around the bar was brought by ice, or by an older river on a different course."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Sort a handful, on a beach or a gravel bar.",
+          "options": {
+            "tests": [
+              11
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some stones on a beach or riverbank are not rocks at all, and fit none of the three families. **Brick** is evenly orange or red, fine-grained, often with small holes and bits of grit, and is softer than steel. **Concrete** is pebbles and sand set in a grey cement that fizzes in vinegar. **Asphalt** is black, gritty and smells of tar when warm. **Glass**, worn frosted by the waves, has one even colour, often green, brown or clear, and a thin edge lets torchlight through. **Slag**, the glassy waste from smelting metal, is dark, bubbly, often heavy and sometimes magnetic, with a rainbow sheen. Slag from old smelters can hold lead and arsenic, so don't collect it, and wash your hands after touching it."
+        },
+        {
+          "type": "text",
+          "text": "Prospectors have a name for a plain stone that turns out to be nothing special: **leaverite**, as in \"leave 'er right there\". Most cobbles are leaverite, and naming one honestly, \"a grey fine-grained volcanic rock, perhaps andesite\", is all the identification it needs."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a gravel bar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray draws from the whole course so far, as a real gravel bar does, with some things that are not rocks mixed in. The key now covers all three families and the impostors. Start with the lens and the texture, and accept a pair or \"not sure\" where the stone does not allow more."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "A mixed gravel bar: rocks of all three families, and some impostors.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "cobbles",
+            "species": [
+              "granite",
+              "basalt",
+              "andesite",
+              "quartzite",
+              "sandstone",
+              "greywacke",
+              "chert",
+              "schist",
+              "gneiss",
+              "greenstone",
+              "limestone",
+              "brick",
+              "concrete",
+              "slag",
+              "glass"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "edge",
+              "float",
+              "fizz"
+            ],
+            "count": 6,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on stones that travel.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Garnets from a diamond pipe turn up in glacial gravel. Which way should a prospector search for the pipe?",
+                "choices": [
+                  "Up-ice, against the direction the ice flowed",
+                  "Down-ice, the way the ice went",
+                  "Straight down, under the gravel",
+                  "In any direction equally"
+                ],
+                "answer": 0,
+                "why": "Ice carries grains away from their source in its direction of flow, so the source lies up-ice, where the grains grow more plentiful."
+              },
+              {
+                "ask": "Why does a river bar far from the mountains hold mostly quartzite, granite and chert?",
+                "choices": [
+                  "Soft and weak rocks wear away on the journey, and the hard, tough ones survive",
+                  "Only those rocks are found in mountains",
+                  "Rivers dissolve every other kind",
+                  "They are the lightest stones"
+                ],
+                "answer": 0,
+                "why": "Shale, limestone and mica schist break down within a few kilometres; tough, hard rocks last and grow rounder."
+              },
+              {
+                "ask": "A huge boulder of granite sits alone on a plain of limestone. What is the likeliest explanation?",
+                "choices": [
+                  "It is an erratic, carried there by ice",
+                  "It grew there from the limestone",
+                  "It fell from the sky",
+                  "A river rolled it uphill"
+                ],
+                "answer": 0,
+                "why": "Ice carries boulders of any size and drops them on rock of a different kind."
+              },
+              {
+                "ask": "On a beach near an old smelter, you find a dark, bubbly, glassy lump with a rainbow sheen, heavy for its size. What is it most likely, and what should you do?",
+                "choices": [
+                  "Slag: leave it and wash your hands, since it can hold lead and arsenic",
+                  "Pumice: take it home to float",
+                  "Obsidian: knap it into a blade",
+                  "Basalt: test its powder in vinegar"
+                ],
+                "answer": 0,
+                "why": "Slag is waste from smelting, glassy, bubbly and often heavy; pumice is pale and light, and obsidian is not bubbly."
+              },
+              {
+                "ask": "From an earlier tray: a white, sugary rock scratches glass, is not marked by steel and never fizzes. What is it?",
+                "choices": [
+                  "Quartzite",
+                  "Marble",
+                  "Chalk",
+                  "Limestone"
+                ],
+                "answer": 0,
+                "why": "Quartzite is welded quartz, too hard for steel. Marble, chalk and limestone are calcite and fizz."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Gravel, beaches and fields hold stones carried from elsewhere, so a handful of cobbles is a sample of the rocks upstream or up-ice.",
+    "Ice carries stones of every size unsorted and leaves erratics and boulder trains, while rivers and waves sort by size and wear away soft rocks, leaving the hardest and toughest rounded.",
+    "Following indicator minerals back, up-ice or upstream, to where they are most plentiful finds their source, as indicator garnets led to Canada's diamond pipes.",
+    "Brick, concrete, glass, asphalt and slag fit no rock family; **don't collect slag**, which can hold lead and arsenic."
+  ],
+  "footnotes": {
+    "erratic": {
+      "kind": "digression",
+      "title": "The rocks that convinced Agassiz",
+      "text": "In the 1830s the Swiss naturalist Louis Agassiz argued that the great boulders scattered across the plains of northern Europe, far from any rock like them, had been carried by ice sheets, not by Noah's flood as many then believed. The idea of ice ages grew from the erratics, and the Geology course tells the story."
+    },
+    "kimberlite": {
+      "kind": "technical",
+      "title": "Why indicators beat diamonds",
+      "text": "In a typical kimberlite, diamonds make up well under a millionth of the rock, so a bag of gravel almost never holds one. Indicator minerals from the same depth are thousands of times more common, and their chemistry tells more: garnets low in calcium and rich in chromium grew in the same part of the mantle as diamond, so finding them shows that a pipe sampled rock deep enough for diamonds to form."
+    }
+  }
+}

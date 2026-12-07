@@ -40,6 +40,7 @@ import { grainSizeStill } from './grain-size';
 import { fossilLimestoneStill } from './fossil-limestone';
 import { squeezeFigure } from './squeeze';
 import { throughGrainsStill } from './through-grains';
+import { trailFigure } from './trail';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -78,4 +79,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   'fossil-limestone': fossilLimestoneStill,
   squeeze: squeezeFigure,
   'through-grains': throughGrainsStill,
+  trail: trailFigure,
 };

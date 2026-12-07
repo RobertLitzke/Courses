@@ -93,3 +93,20 @@ describe('the squeeze', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the indicator trail', () => {
+  it('peaks at the pipe and is empty up-ice of it', async () => {
+    const { grains, PIPE } = await import('../src/figures/trail');
+    expect(grains(PIPE.c, PIPE.r)).toBe(60);
+    expect(grains(PIPE.c + 1, PIPE.r)).toBe(0);
+    expect(grains(PIPE.c - 2, PIPE.r)).toBeGreaterThan(grains(PIPE.c - 5, PIPE.r));
+  });
+  it('is done when the pipe is sampled', async () => {
+    const { guess } = await import('./helpers');
+    const { PIPE } = await import('../src/figures/trail');
+    const h = FIGURES.trail(context(), 'find');
+    guess(h.node, 'Up-ice, the way the ice came from');
+    h.node.querySelector(`[data-site="${PIPE.c},${PIPE.r}"]`)?.dispatchEvent(new Event('click'));
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
