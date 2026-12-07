@@ -1,0 +1,277 @@
+{
+  "id": "salt",
+  "n": 2,
+  "title": "When should you salt?",
+  "teaches": "Osmosis and diffusion, why thick food takes so much longer, salting early or late, the 1 percent anchor and weighing your own pinch",
+  "parts": [
+    {
+      "title": "An hour ahead, or at the last moment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Recipes disagree about salt more than about almost anything else. One tells you to salt aubergine slices an hour before cooking, another to salt a pot of beans from the start, and a salad recipe tells you to add salt only at the table. A soup recipe says \"season to taste\", which is no help if you do not know how much that means."
+        },
+        {
+          "type": "text",
+          "text": "The advice is less arbitrary than it looks. Salt does two physical things to food: it pulls water out of it, and it slowly moves into it. How fast each happens depends mostly on how thick the food is. In this lesson we work out what happens in each case, why the timing follows from it, and how much salt to use."
+        }
+      ]
+    },
+    {
+      "title": "Salt pulls water out",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plant food is made of cells, each a small bag of watery sap inside a membrane and a wall. The membrane lets water through easily but holds back most dissolved substances, including salt. When salt sits on a cut surface it dissolves in the little moisture there and makes a strong brine. Water then moves out of the cells towards the brine, the way water always moves across such a membrane from the less concentrated side to the more concentrated one. This is **osmosis**."
+        },
+        {
+          "type": "text",
+          "text": "You can see it within a few minutes. Salted cucumber slices sit in a puddle of their own juice after ten minutes, and salted cabbage softens and shrinks. Cells that have lost water go limp, which is why a salad dressed and salted half an hour before serving arrives wilted. Aubergine slices salted ahead lose water and their spongy, air-filled flesh collapses, so they soak up less oil and brown more readily when fried.[^aubergine] Mushrooms salted at the start of cooking give up their water into the pan and steam in it, which lesson 10 comes back to."
+        }
+      ]
+    },
+    {
+      "title": "Salt moves in slowly",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Salt also travels into the food, but by **diffusion**: individual dissolved particles wander at random, and on average they spread from where there are many to where there are few. Diffusion is fast over short distances and very slow over long ones. The time it takes grows with the square of the distance, so salt needs four times as long to reach the middle of a slice twice as thick, and a hundred times as long for one ten times as thick."
+        },
+        {
+          "type": "text",
+          "text": "The figure models a slice salted on both faces, with salt spreading through it about as fast as it does through water. Real foods vary, so treat the hours as rough; the square law holds for all of them. Guess first, then find out how long a 2 cm (0.8 in) slice needs before its middle is half as salty as its faces."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "salt-bench",
+          "caption": "Salt spreading into a slice from both faces. The shading and the curve show how salty each depth is, as a share of the saltiness at the faces.",
+          "task": "Get the middle of a slice 2 cm or thicker to half as salty as its faces",
+          "goal": "through"
+        },
+        {
+          "type": "text",
+          "text": "Doubling the thickness from 1 cm to 2 cm multiplies the time by four, from about 2½ hours to about 10. A slab of tofu or a whole potato 5 cm thick would need more than two days, which is why thick food is salted in a cooking liquid or a long time ahead."
+        },
+        {
+          "type": "text",
+          "text": "Cooking speeds this up. Salt diffuses faster in hot water than in cold, and cooking breaks down the cell membranes that slow it inside raw food.[^hot] That is why pasta, potatoes and beans cooked in salted water take up salt as they cook, while raw slices need to be salted well ahead."
+        }
+      ]
+    },
+    {
+      "title": "Thick things early, thin things late",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The two effects give a rule for timing. **Thick things need salt early**, because salt needs hours to reach their middle: dried beans, whole potatoes, slabs of tofu or aubergine, a pot of stew, bread dough. **Thin things and surfaces take salt late**, because salt reaches them in seconds and anything left longer pulls their water out: salad leaves, sliced tomatoes, herbs, and the flaky salt scattered on a finished dish for crunch."
+        },
+        {
+          "type": "text",
+          "text": "The rule also explains a common failure. A pot of beans or a stew salted only at the end tastes salty in the sauce and bland in each bean or chunk of potato, because the salt has not had time to get inside them. Adding more at the end makes the sauce saltier still and leaves the middles bland. Salting from the start lets the solids and the liquid even out."
+        }
+      ]
+    },
+    {
+      "title": "How much: the 1 percent anchor",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most people find a soup, sauce or stew well seasoned when about 1 percent of its weight is salt, that is about 10 g of salt for each kilogram of food.[^sea] Below about 0.7 percent food tastes flat; above about 1.5 percent it tastes salty. That window is narrow, so a cook who weighs salt for a new recipe gets close at the first try and then adjusts by taste. Remember to count salt that is already there: stock cubes, soy sauce, tinned tomatoes, cheese and olives all carry some."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Reference amounts of salt",
+          "points": [
+            "**Soups, sauces, stews:** about 1% of the total weight, 10 g per kg.",
+            "**Water for pasta, potatoes and vegetables:** about 1%, 10 g per litre (4 cups).",
+            "**Bread dough:** 2% of the flour's weight.",
+            "**Salting slices ahead:** about 1% of their weight, scattered on both sides."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Cooks often say that pasta water should be \"as salty as the sea\". Sea water is about 3.5 percent salt, 35 g in each litre, which would make pasta taste unpleasantly salty. Most cooks who give a number use around 1 percent, about 10 g or 1⅔ teaspoons of table salt for each litre."
+        },
+        {
+          "type": "text",
+          "text": "Weighing works only if you weigh, since salts differ a great deal in how much fits in a spoon. Fine table salt packs densely; coarse and flaky salts are mostly air between crystals. A teaspoon of one brand of kosher salt holds less than half the salt of a teaspoon of table salt, which is why recipes that give salt in spoons go wrong when you change brands."
+        },
+        {
+          "type": "diagram",
+          "id": "scale",
+          "caption": "Grams of salt in one level teaspoon. Values are typical and vary by brand and grind; weigh your own.",
+          "options": {
+            "title": "Salt in a level teaspoon",
+            "unit": "g",
+            "items": [
+              {
+                "label": "Fine table salt",
+                "value": 6,
+                "color": "salt",
+                "bold": true
+              },
+              {
+                "label": "Morton coarse kosher salt",
+                "value": 4.8,
+                "color": "salt"
+              },
+              {
+                "label": "Diamond Crystal kosher salt",
+                "value": 2.8,
+                "color": "salt"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "For a pan of vegetables or a frying egg nobody weighs anything; cooks salt with a pinch. The useful step is to find out once what your own pinch holds. Weigh ten of your usual pinches together on a kitchen scale that reads in single grams, setting a small bowl on it and zeroing it first, and divide by ten. A three-finger pinch of fine salt is often somewhere between 0.5 and 1 g, but hands differ, and once you know yours, \"1 percent\" turns into a number of pinches you can count."
+        }
+      ]
+    },
+    {
+      "title": "When it is too salty",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Salt cannot be taken back out of food. A common piece of advice is to drop a raw potato into an over-salted soup to absorb the salt. The potato soaks up some of the liquid, but the liquid it takes is no saltier than the rest, so the soup that remains is just as salty. The only real fix is dilution: add more of everything except salt, such as water or unsalted stock, more tomatoes or more cooked beans, until the share of salt falls."
+        },
+        {
+          "type": "text",
+          "text": "Acid, fat and sweetness can mask a little over-salting, which is why a squeeze of lemon or a spoonful of yogurt helps a slightly salty curry. They do not lower the salt, and past about 1.5 percent they cannot hide it."
+        }
+      ]
+    },
+    {
+      "title": "Try it tonight (15 minutes)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Weigh ten of your usual pinches of the salt you cook with, and write down the grams per pinch. If you have a second salt, such as a flaky one, weigh ten pinches of that too; most people find the flaky pinch weighs far less."
+        },
+        {
+          "type": "text",
+          "text": "Then slice a cucumber thinly and divide it between two bowls. Toss one bowl with salt at about 1 percent of its weight (2 g, about a third of a teaspoon of table salt, for 200 g of cucumber) and leave the other bare. After ten minutes, look at the water in the salted bowl and taste one slice from each. The salted slices are seasoned through and slightly limp, because thin slices take salt in quickly and give water out just as quickly."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: sunomono, Japanese cucumber salad",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 to 4 as a side",
+          "points": [
+            "300 g cucumber (2 Japanese or Persian cucumbers, or 1 English cucumber), sliced as thinly as you can",
+            "3 g (½ tsp) fine salt, about 1% of the cucumber",
+            "3 tbsp (45 ml) rice vinegar",
+            "1 tbsp (12 g) sugar",
+            "1 tsp soy sauce",
+            "1 tsp toasted sesame seeds"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toss the cucumber with the salt and leave it for 10 minutes. Squeeze it firmly in your hands, a handful at a time, and throw away the liquid; the cucumber is now seasoned through and will not water down the dressing. Stir the vinegar, sugar and soy sauce until the sugar dissolves, toss with the cucumber, and scatter the sesame seeds over. It keeps for a day in the fridge."
+        },
+        {
+          "type": "text",
+          "text": "The same idea works for aubergine to be fried or grilled. Cut it into slices 1.5 cm (⅝ in) thick, scatter both sides with salt at about 1 percent of the weight, and leave them on a rack for 45 minutes to an hour. Pat off the beaded water before cooking. The water comes out within the hour by osmosis even though the salt itself has reached only a few millimetres in, so the slices brown faster and take up less oil, and their surfaces are seasoned."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on salting.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "In the model, the middle of a 1 cm slice reaches half the saltiness of its faces in about two and a half hours. About how long does it take for a 3 cm slice of the same food?",
+                "choices": [
+                  "About 22 hours, nine times as long",
+                  "About 7½ hours, three times as long",
+                  "About 5 hours, twice as long",
+                  "About 2½ hours, since the salt moves at a fixed speed"
+                ],
+                "answer": 0,
+                "why": "Diffusion time grows with the square of the thickness. Three times as thick takes three squared, nine times as long."
+              },
+              {
+                "ask": "Why does a green salad salted half an hour before serving arrive limp?",
+                "choices": [
+                  "Salt draws water out of the leaves' cells by osmosis",
+                  "Salt dissolves the waxy coating that keeps leaves stiff",
+                  "Salt breaks down the cellulose in the cell walls",
+                  "Salt makes the leaves absorb the dressing's oil"
+                ],
+                "answer": 0,
+                "why": "Water moves out of the cells towards the strong brine on their surface, and cells that have lost water go limp."
+              },
+              {
+                "ask": "A pot of beans was salted only at the end. The sauce tastes salty but each bean tastes bland. What went wrong?",
+                "choices": [
+                  "The salt had no time to diffuse into the beans",
+                  "The beans pushed their own salt out into the sauce",
+                  "Salt added to hot food evaporates before it seasons",
+                  "The beans needed acid rather than salt"
+                ],
+                "answer": 0,
+                "why": "Salt needs time to travel into thick solids. Added at the end, it stays in the liquid; salted from the start, the beans and the sauce even out."
+              },
+              {
+                "ask": "A recipe written for Diamond Crystal kosher salt says 2 teaspoons. You have fine table salt. About how much should you use?",
+                "choices": [
+                  "About 1 teaspoon",
+                  "About 2 teaspoons",
+                  "About 3 teaspoons",
+                  "About 4 teaspoons"
+                ],
+                "answer": 0,
+                "why": "A teaspoon of table salt holds about 6 g and one of Diamond Crystal about 2.8 g, so the same weight of salt fills about half the spoon."
+              },
+              {
+                "ask": "A soup is too salty. Which change actually lowers its saltiness?",
+                "choices": [
+                  "Adding more of the unsalted ingredients and liquid",
+                  "Simmering a raw potato in it and removing it",
+                  "Boiling it for longer with the lid off",
+                  "Stirring in a spoonful of sugar"
+                ],
+                "answer": 0,
+                "why": "Salt can only be diluted. A potato takes up liquid that is no saltier than the rest, boiling concentrates the salt, and sugar only masks it."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Salt pulls water out of cut food.** By osmosis, salt on a surface draws water from the cells beneath it, which wilts leaves and firms slices salted ahead.",
+    "**Salt soaks in slowly, by the square of thickness.** Twice as thick takes four times as long, so salt thick food early and thin food or surfaces late.",
+    "**Season at about 1 percent salt by weight.** Soups, sauces and cooking water taste right near 10 g of salt per kilogram, with flavour flat below 0.7 percent and salty above 1.5.",
+    "**Weigh salt, because spoons and pinches vary.** Kosher and table salt differ twofold by the spoon, and an over-salted dish can only be fixed by dilution."
+  ],
+  "footnotes": {
+    "aubergine": {
+      "kind": "technical",
+      "title": "Does aubergine need salting for bitterness?",
+      "text": "Old cookbooks salted aubergine to draw out bitter juice. Modern varieties are bred to be much less bitter, so the reason to salt now is texture: the flesh is a foam of cells with air between them, and once salt has drawn out some water the foam collapses and holds less oil."
+    },
+    "sea": {
+      "kind": "digression",
+      "title": "How salty is blood?",
+      "text": "Human blood is about 0.9 percent salt, close to the level at which food tastes well seasoned. Whether that is a coincidence is not settled, but saline drips in hospitals are made at the same 0.9 percent so that they do not draw water into or out of the body's cells."
+    },
+    "hot": {
+      "kind": "technical",
+      "title": "How much faster when hot",
+      "text": "Salt diffuses through water three to four times as fast at 100 °C (212 °F) as at room temperature, because the particles move faster. The larger effect in cooking is the loss of the cell membranes: in raw tissue salt has to cross them, and once heat has broken them the tissue behaves more like a wet sponge."
+    }
+  }
+}

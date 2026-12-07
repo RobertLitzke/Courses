@@ -32,7 +32,7 @@
     "sky-light": { "sheet": "sky-light-icon", "box": [0, 0, 600, 600], "to": "courses/sky-light" },
     "bats": { "sheet": "more-course-icons-2", "box": [111, 317, 483, 483], "to": "courses/bats" },
     "rivers": { "sheet": "more-course-icons-2", "box": [676, 317, 483, 483], "to": "courses/rivers" },
-    "cooking": { "file": "sources/cooking.png", "note": "Rob, 2026-12-07: the cooking theory course (outline only; add to: courses/<folder> when the course exists)" },
+    "cooking": { "file": "sources/cooking.png", "to": "courses/cooking", "note": "Rob, 2026-12-07: a painted pot on a green tile, for Kitchen Theory" },
     "rocks": { "file": "sources/rocks.png", "note": "Rob, 2026-12-07: the rocks and minerals course (outline only; add to: courses/<folder> when the course exists)" },
     "forest-floor": { "file": "sources/forest-floor.png", "to": "courses/forest-floor", "note": "Bridge, 2026-12-01: the Dirt and Fungi icons split corner to corner, as the catalog draws a bridge (catalog/src/split.ts)" },
     "salish-sea": { "sheet": "more-course-icons", "box": [990, 289, 548, 548] },

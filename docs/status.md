@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-02. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-07. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -24,6 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [Kitchen Theory](#cooking) | 0.1 beta | 3 | 25 | 0 | 3 | 3 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -55,6 +56,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| Kitchen Theory | 0.1 beta | 2026-12-07 | no: 25 lessons to write, 3 to copy-edit, 3 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -693,6 +695,41 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) |  | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
 | 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
 | 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) |  | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
+
+## Kitchen Theory <a id="cooking"></a>
+
+`courses/cooking`, version 0.1 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. Lessons 1 to 3 written 7 Dec 2026; figures are drawn stills and live figures, with no photos planned for now.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Why does restaurant food taste better than mine? (`taste`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | The five tastes, richness, chilli heat and aroma; the tongue map myth; what restaurant cooks add; tasting a dish to find what it lacks. |
+| 2 | When should you salt? (`salt`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Osmosis and diffusion, why thick food takes so much longer, salting early or late, the 1 percent anchor and weighing your own pinch. |
+| 3 | Why does a squeeze of lemon fix a heavy dish? (`acid`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | The pH scale, the kitchen's acids, sourness against sweetness and richness, acid at the end to brighten or early to keep things firm, quick pickles. |
+| 4 | Why do spices go into hot oil first, and which fat do you use? (`fat`) |  | planned, listed as coming |  | Fat as a solvent for aroma, blooming spices, and choosing a fat by heat and then by flavour. |
+| 5 | Why do kombu and shiitake taste stronger together? (`umami`) |  | planned, listed as coming |  | Glutamate and nucleotides, synergy against stacking, and MSG. |
+| 6 | How do you rescue a dish that is too hot? (`chilli`) |  | planned, listed as coming |  | Capsaicin and the heat receptors, mustard and wasabi, dairy and dilution, adding heat in stages. |
+| 7 | Why do some herbs go in at the start, and why is crushed garlic sharper? (`aroma`) |  | planned, listed as coming |  | Smell and flavour, woody and tender herbs, toasting spices, and the raw bite of garlic and onion. |
+| 8 | Why does a thick piece take so much longer? (`heat`) |  | planned, listed as coming |  | Conduction, convection and radiation, the square law for thickness, and carry-over cooking. |
+| 9 | Why does food stick, and how hot is hot? (`pans`) |  | planned, listed as coming |  | Pan materials, preheating, searing heat against gentle heat and the cue for each. |
+| 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | planned, listed as coming |  | Water as the thermostat, the Maillard reaction, crowding, deglazing and pH. |
+| 11 | Why does one tray roast and another steam? (`roasting`) |  | planned, listed as coming |  | Oven heat, tray colour and rack position, fans and air fryers, and cutting for one finish time. |
+| 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | planned, listed as coming |  | Boiling and simmering, evaporation by pot width and lid, rice water, and how a rice cooker knows. |
+| 13 | How do you build a soup, stew or curry? (`pot`) |  | planned, listed as coming |  | Layering a wet dish: aromatics, spices and pastes in fat, deglazing, simmering and reducing, the finish. |
+| 15 | How does a pressure cooker cook chickpeas in 40 minutes? (`pressure`) |  | planned, listed as coming |  | Boiling point and pressure, what pressure suits and what it does not, and altitude. |
+| 16 | Why does a stir-fry need a hot wok and small batches? (`wok`) |  | planned, listed as coming |  | Heat capacity and recovery, burner power, wok hei, mise en place, and frying in a wok. |
+| 17 | Why do custards curdle? (`eggs`) |  | planned, listed as coming |  | How heat sets protein, egg temperatures and time, water baths and tempering. |
+| 18 | Why does broccoli go grey and soft? (`vegetables`) |  | planned, listed as coming |  | Cell walls and pectin, chlorophyll and acid, blanching, and potatoes that hold their shape. |
+| 19 | Why is my sauce lumpy, or thin? (`starch`) |  | planned, listed as coming |  | Starch swelling, flour and cornflour, roux and slurries, and what thins a sauce. |
+| 20 | Why is my tofu soggy, and why does crisp go soft? (`crisp`) |  | planned, listed as coming |  | Crisp surfaces, water moving into a crisp crust, starch coats, and how to flavour and crisp tofu. |
+| 21 | Why does mayonnaise hold, and how do you bring a split sauce back? (`emulsions`) |  | planned, listed as coming |  | Oil, water and emulsifiers, droplet size, and rescuing aioli, vinaigrette and tahini. |
+| 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | planned, listed as coming |  | Casein and calcium, cheeses that hold or melt, smooth cheese sauces, and yogurt in a hot curry. |
+| 23 | Can you make bread without kneading? (`bread`) |  | planned, listed as coming |  | Yeast, gluten, and time doing the work of kneading. |
+| 24 | Can you make a set dessert in an hour? (`dessert`) |  | planned, listed as coming |  | What sets a dessert and how long each takes: agar, starch, chocolate and eggs. |
+| 25 | How do you get everything done at once? (`weeknight`) |  | planned, listed as coming |  | The critical path, mise en place, and flavour bases kept ready. |
+| 26 | How do you change a recipe and still have it work? (`adapt`) |  | planned, listed as coming |  | Scaling, substituting by job, and fixing a dish mid-cook. |
+| 27 | How do you cook once and eat well all week? (`meal-prep`) |  | planned, listed as coming |  | Components not meals, cooling and storing safely, and assembling fresh. |
+| 28 | Why does day-old rice make better fried rice? (`leftovers`) |  | planned, listed as coming |  | Staling and retrogradation, reheating and re-crisping, and leftovers into new dishes. |
+| 29 | Can you cook without a recipe? (`no-recipe`) |  | planned, listed as coming |  | A framework for any dish, ratios worth knowing, and tasting as you go. |
 
 ## Clocks in living things <a id="clocks"></a>
 

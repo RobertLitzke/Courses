@@ -1,0 +1,297 @@
+{
+  "id": "acid",
+  "n": 3,
+  "title": "Why does a squeeze of lemon fix a heavy dish?",
+  "teaches": "The pH scale, the kitchen's acids, sourness against sweetness and richness, acid at the end to brighten or early to keep things firm, quick pickles",
+  "parts": [
+    {
+      "title": "A dal that tires you",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A pot of yellow dal has simmered until the lentils have collapsed. It is well salted, finished with a spoonful of ghee and a sizzling tadka of cumin, garlic and chilli. The first spoonful is good, but by the fourth it feels heavy, as if the flavours have run together into one brown note. Many Indian cooks would squeeze half a lime over it, or stir in a spoonful of tamarind or a pinch of amchur, dried green mango. The same dal now tastes lighter and more distinct, although nothing has been taken away."
+        },
+        {
+          "type": "text",
+          "text": "In this lesson we look at what acid is, what it does to the way a dish tastes, and why its timing matters: at the end of cooking it brightens a dish, and at the start it keeps vegetables and pulses firm."
+        }
+      ]
+    },
+    {
+      "title": "What acid is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An acid is a substance that releases hydrogen ions, bare protons, when it dissolves in water. The **pH** scale measures how many there are. Pure water sits at pH 7, neutral. Below 7 a liquid is acidic, above 7 it is alkaline, the opposite of acid, like a solution of baking soda. The scale is logarithmic: each step down means ten times as many hydrogen ions, so lemon juice at about pH 2 holds roughly 100,000 times as many as pure water."
+        },
+        {
+          "type": "text",
+          "text": "Sour is the taste of those hydrogen ions. Sour-sensing cells in the taste buds carry a channel that lets protons in, and the flow of protons is the signal.[^otop1] The figure places common foods on the scale, with the colours that red cabbage juice turns at each pH. Its purple pigments, anthocyanins, change shape with acidity, the same pigments that turn red onions pink in a pickle."
+        },
+        {
+          "type": "diagram",
+          "id": "ph-ladder",
+          "caption": "Common foods on the pH scale, and the colour red cabbage juice turns at each pH. Values are typical; every food varies."
+        },
+        {
+          "type": "text",
+          "text": "Most of what we eat is mildly acidic, between about pH 4 and 7. Only a few kitchen ingredients are alkaline: baking soda, egg white, and the lye (sodium hydroxide) and slaked lime (calcium hydroxide) used to treat ramen noodles, pretzels and the maize for tortillas.[^nixtamal]"
+        }
+      ]
+    },
+    {
+      "title": "The kitchen's acids",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sourness is the same signal from every acid, but each acid arrives with its own aroma, so choosing one is a matter of flavour. **Citric acid** is the sharp, clean sourness of lemons and limes. **Acetic acid** is vinegar, made by bacteria from wine, cider or rice wine, and carries some of the source's aroma. **Lactic acid** is the softer sourness made by bacteria in yogurt, buttermilk, sauerkraut, kimchi and sourdough. **Malic acid** is the sourness of green apples, and **tartaric acid** that of grapes and of tamarind, the sticky brown pulp of a pod used across South India, Thailand and Mexico."
+        },
+        {
+          "type": "text",
+          "text": "Each cuisine has its usual choices: lime in Thai and Mexican cooking, lemon around the Mediterranean, tamarind, amchur and yogurt in Indian cooking, rice vinegar in Japan and black vinegar in China. When a recipe calls for one you do not have, another will usually work, with a change of accent. Lemon juice, lime juice and most vinegars are about equally sour, so they swap spoon for spoon; tamarind paste and yogurt vary, so add them by taste."
+        }
+      ]
+    },
+    {
+      "title": "Acid against sweetness and richness",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sour and sweet suppress each other. Lemon juice on its own is unpleasant and sugar water is cloying, but mixed they make lemonade, in which neither taste dominates. The same balance runs through cooking: vinegar in a barbecue sauce, lime in a mango salsa, a splash of balsamic on roasted squash, and sweet-and-sour sauces everywhere."
+        },
+        {
+          "type": "text",
+          "text": "Acid also cuts richness. A sour taste makes the mouth water, and the saliva rinses away the coating that fat leaves on the tongue, so each mouthful starts fresh. Sourness also adds a contrast to the smooth, round tastes of fat and starch, which is why a heavy dish turns lighter with acid, as the dal did. In lesson 1's diagnosis, a dish that is flat wants salt and a dish that is heavy wants acid. The two are easy to confuse, so add salt first: once a dish is salted correctly, any heaviness that remains is a sign that it needs acid."
+        },
+        {
+          "type": "text",
+          "text": "Acid added at the end tastes brightest. Heat drives off the aroma of lemon and lime juice within minutes, and a squeeze stirred in at the start of a long simmer leaves sourness with little fragrance. For that reason recipes add citrus juice off the heat, or serve wedges at the table."
+        }
+      ]
+    },
+    {
+      "title": "Acid early keeps things firm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The cells of vegetables, fruit and pulses are glued together by **pectin**, a family of long sugar chains in the cell walls. When vegetables are heated in neutral or alkaline water, the pectin chains break apart and the cells separate, which is what softening is. In acid, pectin breaks down far more slowly, so vegetables cooked in an acidic liquid hold their shape for longer."
+        },
+        {
+          "type": "text",
+          "text": "This explains several kitchen puzzles. Potatoes simmered in a tomato sauce stay firm for much longer than potatoes in plain water. Lentils and beans cooked with tomatoes, tamarind or wine from the start can take far longer to soften, and sometimes never do; this is why many dal recipes add tomatoes and tamarind only after the lentils have collapsed. Apple slices tossed with lemon juice keep their shape in a pie. Onions in vinegar stay crisp for a week or two in the fridge. A pinch of baking soda does the opposite: it makes the water alkaline and turns vegetables and beans soft quickly, sometimes to mush.[^soda]"
+        },
+        {
+          "type": "text",
+          "text": "So the practical rule has two halves. Add acid at the end when you want it to brighten, and add it early only when you want something to stay firm. Sort each case below by the reason for its timing."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "When the acid goes in, and why.",
+          "task": "Sort all seven",
+          "goal": "sorted",
+          "options": {
+            "ask": "When does the acid go in?",
+            "groups": [
+              {
+                "name": "At the end, to brighten",
+                "color": "sour"
+              },
+              {
+                "name": "Early, to keep it firm",
+                "color": "pectin"
+              }
+            ],
+            "items": [
+              {
+                "name": "Lime over a finished dal",
+                "group": 0,
+                "why": "The lentils should be soft by now, and lime's aroma survives only if it is added off the heat."
+              },
+              {
+                "name": "Vinegar poured over sliced red onions for a pickle",
+                "group": 1,
+                "why": "The acid keeps the onion's cell walls intact, so the slices stay crisp for days."
+              },
+              {
+                "name": "Tamarind into a lentil soup once the lentils are soft",
+                "group": 0,
+                "why": "Added earlier, the acid would slow the lentils' softening, so it waits until they have collapsed."
+              },
+              {
+                "name": "Lemon juice on roasted broccoli",
+                "group": 0,
+                "why": "It brightens the browned, nutty flavour. Cooked with the broccoli, acid would also dull its green to olive, which lesson 18 explains."
+              },
+              {
+                "name": "Potatoes simmered in tomato sauce to keep their shape",
+                "group": 1,
+                "why": "The tomato's acid slows the breakdown of pectin, so the cubes hold together through a long simmer."
+              },
+              {
+                "name": "Lemon juice on apple slices before they bake",
+                "group": 1,
+                "why": "The acid keeps the slices from collapsing into sauce in the oven, and stops them browning while they wait."
+              },
+              {
+                "name": "A splash of vinegar on braised greens at the table",
+                "group": 0,
+                "why": "It cuts the richness of the cooking fat and lifts the dish, with all its aroma intact."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Quick pickles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A quick pickle puts both effects to use. Raw vegetables sit in a mixture of vinegar and water with some sugar and salt, so they take on sourness and stay crisp. Unlike a fermented pickle, which bacteria sour over days or weeks, a quick pickle is ready in half an hour and keeps for a week or two in the fridge. A spoonful of pickled onions or cucumbers on a rich dish of beans, a cheese sandwich or a bowl of rice adds acid and crunch at once."
+        },
+        {
+          "type": "text",
+          "text": "Red onions turn from purple to bright pink within minutes in the jar. Their colour comes from the same anthocyanins as red cabbage, and the acid shifts it towards red, as on the ladder above."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: quick pickled red onions",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes one 500 ml (2 cup) jar",
+          "points": [
+            "1 large red onion (about 200 g), thinly sliced",
+            "120 ml (½ cup) cider or white wine vinegar",
+            "120 ml (½ cup) water",
+            "1 tbsp (12 g) sugar",
+            "1 tsp (6 g) fine salt",
+            "Optional: a few peppercorns, a bay leaf, a dried chilli"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Pack the onion into a clean jar. Heat the vinegar, water, sugar and salt in a small pan, stirring until they dissolve, and pour the hot liquid over the onions, adding the spices if you like. Press the onions under the liquid and leave for 30 minutes. Keep them in the fridge and use them within two weeks."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: Thai-style cucumber salad",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 as a side",
+          "points": [
+            "400 g (1 large English) cucumber, halved lengthways and sliced",
+            "1 small shallot (about 30 g), thinly sliced",
+            "1 red chilli, thinly sliced, or to taste",
+            "2 tbsp (30 ml) lime juice",
+            "1 tbsp (12 g) sugar",
+            "1 tbsp (15 ml) light soy sauce",
+            "A small handful of coriander leaves",
+            "2 tbsp (20 g) roasted peanuts, chopped"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Stir the lime juice, sugar and soy sauce together until the sugar dissolves and taste the dressing: sourness should come first, with enough sugar to take off the sharp edge and enough soy sauce to make it savoury. If it is harsh, add a pinch of sugar; if it tastes flat, a few drops more soy sauce; if it is sweet, more lime. Toss it with the cucumber, shallot and chilli just before serving, since the salt in the soy sauce will draw water from the cucumber if it waits, and scatter the coriander and peanuts on top. Thai cooks balance sour, sweet, salty and hot in almost every dish this way; the Cuisines branch comes back to it."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on acid.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Lemon juice is about pH 2 and tomato juice about pH 4. How do their hydrogen ion concentrations compare?",
+                "choices": [
+                  "Lemon juice has about 100 times as many",
+                  "Lemon juice has about twice as many",
+                  "Lemon juice has about 20 times as many",
+                  "They are about the same, both being acids"
+                ],
+                "answer": 0,
+                "why": "Each step on the pH scale is a factor of ten, so two steps is a factor of ten times ten."
+              },
+              {
+                "ask": "Chickpeas from one bag soften in an hour in plain water, but the same chickpeas cooked from the start in a tomato sauce are still hard after two hours. What is the most likely cause?",
+                "choices": [
+                  "The tomatoes' acid slowed the breakdown of pectin in the chickpeas",
+                  "The tomatoes' sugar sealed the outside of each chickpea",
+                  "The sauce was too thick to transfer heat into the chickpeas",
+                  "The tomatoes' salt drew water out of the chickpeas"
+                ],
+                "answer": 0,
+                "why": "Pectin glues the cells together and breaks down slowly in acid, so pulses cooked in an acidic liquid soften much more slowly."
+              },
+              {
+                "ask": "Why does a squeeze of lime make a rich, buttery dish taste lighter?",
+                "choices": [
+                  "Sourness makes saliva flow, which clears the coating of fat",
+                  "The acid reacts with the fat and turns it into water",
+                  "Lime juice dilutes the dish enough to halve the fat",
+                  "The acid stops the taste buds detecting fat at all"
+                ],
+                "answer": 0,
+                "why": "Acid adds a sharp contrast and makes the mouth water, so each mouthful starts fresh rather than on a coating of fat."
+              },
+              {
+                "ask": "Why do recipes add lemon juice at the end of cooking rather than at the start of a long simmer?",
+                "choices": [
+                  "Heat drives off the lemon's aroma, leaving sourness with little fragrance",
+                  "Lemon juice turns bitter if it is ever brought to the boil",
+                  "The acid would evaporate completely during the simmer",
+                  "Acid added early makes the sauce split and turn grainy"
+                ],
+                "answer": 0,
+                "why": "Citric acid does not boil away, but the aroma that makes lemon taste of lemon evaporates easily and fades with heat."
+              },
+              {
+                "ask": "Sliced red onions in a jar of vinegar turn from purple to bright pink. Why?",
+                "choices": [
+                  "Their anthocyanin pigments turn redder in acid",
+                  "The vinegar bleaches their outer layer",
+                  "The sugar in the pickle reacts with the onion",
+                  "The onion's sulphur compounds turn pink as they leach out"
+                ],
+                "answer": 0,
+                "why": "Anthocyanins change shape with pH: red in acid, purple near neutral and blue to green in alkali, as red cabbage juice shows."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Each pH step is ten times more acid.** Lemon juice near pH 2 has about 100 times the hydrogen ions of tomato near pH 4, and most foods sit between 4 and 7.",
+    "**Acid balances sweetness and cuts richness.** Sourness and sweetness suppress each other, and a sour taste makes the mouth water and clears a coating of fat.",
+    "**Add acid late to brighten, early to firm.** Citrus aroma fades with heat, while acid in the pot slows the breakdown of pectin, so vegetables and pulses stay firm.",
+    "**A quick pickle is vinegar, water, sugar and salt.** Raw vegetables in it turn sour, stay crisp and are ready in about half an hour."
+  ],
+  "footnotes": {
+    "otop1": {
+      "kind": "technical",
+      "title": "The sour channel",
+      "text": "The channel was identified in 2018 by Emily Liman's laboratory at the University of Southern California and named Otopetrin-1, OTOP1. Mice without it barely respond to sour tastes. Sour cells may also detect some acids that slip through their membranes, which could be why acetic acid tastes more sour than its pH alone suggests."
+    },
+    "nixtamal": {
+      "kind": "digression",
+      "title": "Nixtamal",
+      "text": "In Mesoamerica, maize has been cooked in water with slaked lime for at least 3,000 years to make nixtamal, the dough for tortillas and tamales. The alkali loosens the hulls and makes the niacin in the maize available to the body. Where maize spread without the technique, as in the American South and southern Europe, diets based on maize brought pellagra, a niacin deficiency."
+    },
+    "soda": {
+      "kind": "technical",
+      "title": "Baking soda in the pot",
+      "text": "Cooks sometimes add a pinch of baking soda to green vegetables to keep them bright green, since alkali protects chlorophyll. The cost is texture: in alkaline water pectin breaks down quickly and the vegetables turn soft and slippery. Lesson 18 covers colour and texture in vegetables."
+    }
+  }
+}

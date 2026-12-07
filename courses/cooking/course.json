@@ -1,0 +1,27 @@
+{
+  "title": "Kitchen Theory",
+  "subtitle": "Why recipes work",
+  "department": "Making things",
+  "order": 18,
+  "summary": "A spoonful of tomato soup tastes more of tomato, not more of salt, once it has a pinch of salt in it. The course starts there, with what each of salt, acid, fat, umami, chilli and aroma does on the tongue, then turns to heat: why a thick piece takes four times as long, why mushrooms go grey in a crowded pan, how a pressure cooker gets chickpeas soft in forty minutes. Later lessons take apart custards that curdle, sauces that split and tofu that stays soggy, and the last ones plan a weeknight, a week of cooking and a dinner from whatever is in the fridge. Every lesson has a recipe, in grams and cups, from Indian, Thai, Italian, Japanese, Mexican and other kitchens.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "cooking.save",
+  "theme": {
+    "bg": "#3d4521",
+    "panel": "#525b33",
+    "text": "#f3ead2",
+    "accent": "#e0aa3e",
+    "spine": "#47241b",
+    "good": "#3f8f5a",
+    "bad": "#b4372f",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-07",
+    "note": "First numbered version: the plan of the course, and its first three lessons on taste, salt and acid.",
+    "history": []
+  }
+}

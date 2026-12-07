@@ -8,7 +8,8 @@
     "finance": [130, 890],
     "philosophy": [350, 890],
     "systems": [330, 380],
-    "clouds": [470, 110],
+    "cooking": [330, 140],
+    "clouds": [670, 110],
     "astronomy": [870, 110],
     "geology": [670, 330],
     "rivers": [870, 330],
@@ -21,7 +22,7 @@
   "shelves": [
     { "title": "Sky and Earth", "note": "Weather, water, rock and the stars", "courses": ["clouds", "astronomy", "geology", "rivers"] },
     { "title": "Living things", "note": "Plants, fungi, bats and the ground under them", "courses": ["botany", "soil", "bats", "fungi", "ecology"] },
-    { "title": "Making things", "note": "Machines to understand and use well, and how cloth is made", "courses": ["photography", "electronics", "systems", "synthesizers", "textiles"] },
+    { "title": "Making things", "note": "Machines to understand and use well, how cloth is made, and why recipes work", "courses": ["photography", "cooking", "electronics", "systems", "synthesizers", "textiles"] },
     { "title": "Money", "note": "Making savings last", "courses": ["finance"] },
     { "title": "Ideas", "note": "Arguing about how to live and what to believe", "courses": ["philosophy"] }
   ],
@@ -149,7 +150,6 @@
     "bicycles": { "title": "The Bicycle", "icon": "icons/candidates/bicycles.svg" },
     "radio": { "title": "Radio", "icon": "icons/candidates/radio.svg" },
     "cities": { "title": "Cities", "icon": "icons/candidates/cities.svg" },
-    "cooking": { "title": "Cooking (working title)", "icon": "icons/candidates/cooking.svg" },
     "rocks": { "title": "Rocks and minerals (working title)", "icon": "icons/candidates/rocks.svg" }
   }
 }
