@@ -18,10 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.1",
+    "version": "0.2",
     "stage": "beta",
     "date": "2026-12-07",
-    "note": "First numbered version: the plan of the course, and its first lessons.",
-    "history": []
+    "note": "All 21 lessons of the main course are written, from diamond and graphite to the gravestones of Edinburgh, each with a specimen tray. The branches are still to come, and facts and photos are still being checked.",
+    "history": [
+      {
+        "version": "0.1",
+        "stage": "beta",
+        "date": "2026-12-07",
+        "note": "First numbered version: the plan of the course, and its first lessons."
+      }
+    ]
   }
 }
