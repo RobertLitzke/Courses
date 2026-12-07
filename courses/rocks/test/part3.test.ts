@@ -25,3 +25,20 @@ describe('the texture sorter', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the cooling melt', () => {
+  it('names the rock by cooling and melt', async () => {
+    const { rockFrom } = await import('../src/figures/cooling');
+    expect(rockFrom('pale', 4, false)).toEqual({ kind: 'coarse', name: 'granite' });
+    expect(rockFrom('dark', 1, false)).toEqual({ kind: 'fine', name: 'basalt' });
+    expect(rockFrom('pale', 0, false).kind).toBe('glass');
+    expect(rockFrom('middle', 4, true).kind).toBe('porphyry');
+  });
+  it('is done on a coarse rock and a porphyry', async () => {
+    const { setSlider } = await import('./helpers');
+    const h = FIGURES.cooling(context(), 'porphyry');
+    setSlider(h.node, 0, 4);
+    click(h.node, 'Erupts halfway');
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

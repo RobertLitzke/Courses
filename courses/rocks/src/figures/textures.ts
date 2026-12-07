@@ -39,7 +39,21 @@ export const SAMPLES: { name: string; texture: Texture; why: string; look: Look 
 const VW = 300;
 const VH = 200;
 
-function pickColour(rng: () => number, colours: string[], weights: number[]): string {
+/** Fill a w×h box at (x0, y0) with four-sided cells of about sx by sy that tile with no gaps, like interlocking crystals; `fill(row)` colours each. */
+export function cells(g: SVGElement, rng: () => number, x0: number, y0: number, w: number, h: number, sx: number, sy: number, fill: (row: number) => string): void {
+  const cols = Math.ceil(w / sx) + 2;
+  const rows = Math.ceil(h / sy) + 2;
+  const P = Array.from({ length: rows + 1 }, (_, r) => Array.from({ length: cols + 1 }, () => 0).map((_, c) =>
+    [x0 - sx + c * sx + (rng() - 0.5) * 0.7 * sx + (r % 2) * sx * 0.5, y0 - sy + r * sy + (rng() - 0.5) * 0.7 * sy]));
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const pts = [P[r][c], P[r][c + 1], P[r + 1][c + 1], P[r + 1][c]];
+      g.append(svg('polygon', { points: pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill: fill(r), stroke: 'rgba(0,0,0,0.25)', 'stroke-width': sx < 6 ? 0.3 : 0.6 }));
+    }
+  }
+}
+
+export function pickColour(rng: () => number, colours: string[], weights: number[]): string {
   let r = rng();
   for (let i = 0; i < colours.length; i++) { r -= weights[i]; if (r <= 0) return colours[i]; }
   return colours[colours.length - 1];
@@ -59,23 +73,11 @@ export function drawSample(i: number, x0: number, y0: number): SVGElement[] {
   const g = svg('g', { 'clip-path': `url(#${clip})` });
   const L = s.look;
   if (L.kind === 'cells') {
-    const sx = L.size * (L.stretch ?? 1);
-    const sy = L.size;
-    const cols = Math.ceil(VW / sx) + 2;
-    const rows = Math.ceil(VH / sy) + 2;
-    const jx = sx * 0.35;
-    const jy = sy * 0.35;
-    const P = Array.from({ length: rows + 1 }, (_, r) => Array.from({ length: cols + 1 }, (_, c) =>
-      [x0 - sx + c * sx + (rng() - 0.5) * 2 * jx + (r % 2) * sx * 0.5, y0 - sy + r * sy + (rng() - 0.5) * 2 * jy]));
-    for (let r = 0; r < rows; r++) {
-      const bandDark = L.bands ? Math.floor(r / 3) % 2 === 1 : false;
-      for (let c = 0; c < cols; c++) {
-        const pts = [P[r][c], P[r][c + 1], P[r + 1][c + 1], P[r + 1][c]];
-        let fill = pickColour(rng, L.colours, L.weights);
-        if (L.bands) fill = bandDark ? (rng() < 0.8 ? '#2b2a28' : '#5d5f55') : (rng() < 0.85 ? pickColour(rng, ['#e6e2d6', '#e3a58e', '#c9cdd0'], [0.45, 0.3, 0.25]) : '#2b2a28');
-        g.append(svg('polygon', { points: pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill, stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 0.6 }));
-      }
-    }
+    const bandRows = (r: number) => Math.floor(r / 3) % 2 === 1;
+    cells(g, rng, x0, y0, VW, VH, L.size * (L.stretch ?? 1), L.size, (r) => {
+      if (!L.bands) return pickColour(rng, L.colours, L.weights);
+      return bandRows(r) ? (rng() < 0.8 ? '#2b2a28' : '#5d5f55') : (rng() < 0.85 ? pickColour(rng, ['#e6e2d6', '#e3a58e', '#c9cdd0'], [0.45, 0.3, 0.25]) : '#2b2a28');
+    });
     if (L.flakes) {
       for (let k = 0; k < 70; k++) {
         const x = x0 + rng() * VW;
