@@ -1,0 +1,221 @@
+{
+  "id": "limestone",
+  "n": 16,
+  "title": "Why did one limestone refuse to fizz?",
+  "teaches": "The fizz test with vinegar, limestone in its forms (fossil limestone, chalk, coquina, travertine, stromatolites), dolomite and dolostone, caves, fluorite and its glow, and coal and salt in brief",
+  "parts": [
+    {
+      "title": "The stone that would not fizz",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1789 the French geologist Déodat de Dolomieu was travelling through the Alps of the Tyrol, collecting rocks. Among the pale grey crags he picked up a stone that looked exactly like limestone. Limestone had a sure test: drip acid on it and it fizzes, giving off bubbles of carbon dioxide. This stone barely reacted. Dolomieu described it in 1791 as a new kind of rock, and a year later the mineral it was made of was named **dolomite** in his honour. The pale mountains where he found it are now called the Dolomites.[^prison]"
+        },
+        {
+          "type": "text",
+          "text": "Dolomieu's stone shows both the power of the fizz test and its limit. Almost every limestone fizzes, so the test picks them out from the many grey rocks that look alike. But a rock can be made of the same kind of mineral and still hardly fizz, and the reason lies in how firmly the mineral holds on to its carbon.[^hold]"
+        }
+      ]
+    },
+    {
+      "title": "The fizz test",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Limestone is made of calcite, the mineral of the lesson on double images: calcium carbonate, in which calcium atoms alternate with carbonate groups, each a carbon atom with three oxygens. Acid pulls the carbonate groups apart, and its carbon and oxygen come off as carbon dioxide gas: the fizz. Geologists in the field use a drop of dilute hydrochloric acid, but ordinary white vinegar is acid enough, and safe to use at home. Vinegar is weaker, so scrape a little powder from the stone with a nail first: powder has far more surface for the acid to work on, and the bubbles show clearly."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "The fizz.",
+          "options": {
+            "tests": [
+              10
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Calcite powder bubbles at once. **Dolomite**, calcium magnesium carbonate, has layers of magnesium atoms that hold the carbonate groups more tightly than calcium does: a lump in vinegar does nothing that the eye can see, and even powder fizzes only slowly and weakly. Rock made of dolomite is called **dolostone**, and it is as common as limestone in many old seabeds; groundwater rich in magnesium turned the calcite of the limestone into dolomite long after it formed. Dolostone often has small holes lined with tiny crystals of dolomite or quartz, where the rock shrank in the change, since dolomite takes up less room than the calcite it replaced, and some of the clearest quartz crystals come from such holes. Quartz itself, and nearly every other common rock and mineral, never fizzes."
+        }
+      ]
+    },
+    {
+      "title": "Rock made by living things",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most limestone was made by living things. Corals, shellfish, sea urchins and many kinds of plankton build skeletons of calcium carbonate, as calcite or a close relative, aragonite, which turns to calcite in time, from the calcium and carbonate dissolved in sea water. When they die, their skeletons pile up on the sea floor as shell sand and lime mud, and harden into rock. In many limestones the remains are still plain to see, especially when the stone is wet."
+        },
+        {
+          "type": "diagram",
+          "id": "fossil-limestone",
+          "caption": "Fossil limestone, wetted: crinoid stems, brachiopod shells, coral and bryozoan in a grey lime mud."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Limestone in its forms",
+          "points": [
+            "**Fossil limestone**: shells of brachiopods (two-shelled sea animals unrelated to clams), coral, lacy bryozoan colonies and the disc-shaped pieces of crinoid stems (relatives of starfish), set in grey lime mud, the fine calcite ooze of the sea floor.",
+            "**Chalk**: soft, white and light, made almost entirely of the microscopic plates of floating algae; it writes on a board and crumbles in the fingers.",
+            "**Coquina**: whole and broken shells loosely cemented, so porous and loose that it is plainly a heap of shell pieces.",
+            "**Travertine**: pale, banded limestone with holes, laid down where springs rich in dissolved calcite come out at the surface.",
+            "**Stromatolite**: limestone or dolostone in stacked, domed layers, built by mats of microbes in warm shallow water; some are 3.5 billion years old, among the oldest traces of life."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Limestone dissolves, slowly, in rainwater, which picks up carbon dioxide from the air and soil and becomes a weak acid. Water seeping along cracks in limestone hollows out caves over hundreds of thousands of years, and where it drips into the air of a cave it loses its carbon dioxide and lays the calcite down again as stalactites and stalagmites. The same chemistry gives old limestone gravestones and buildings their softened, sugary look. Nodules of chert, the flint of the lesson on Stone Age tools, are common in limestone, and stand out because they do not dissolve or fizz."
+        },
+        {
+          "type": "text",
+          "text": "Three other rocks of seas and swamps belong here briefly. **Rock salt** and **gypsum** are laid down when a shallow sea or a lake dries out, in layers that can be hundreds of metres thick. **Coal** is plant matter from ancient swamps, buried and compressed: black, light in the hand, leaving a black streak, and the only common rock that burns."
+        }
+      ]
+    },
+    {
+      "title": "Fluorite, the stone that flows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Veins cutting through limestone often carry **fluorite**, calcium fluoride, in cubes of purple, green, yellow or blue. It is soft (4 on the Mohs scale, just harder than calcite and scratched by steel), splits along four cleavages into octahedra, and does not fizz. Smelters added it to their furnaces because it makes the slag, the molten waste rock, melt and run at a lower temperature, and its name comes from the Latin *fluere*, to flow."
+        },
+        {
+          "type": "text",
+          "text": "Fluorite gave its name to something else. In 1852 the physicist George Stokes studied how some fluorite, lit with ultraviolet light, glowed blue. He called the effect **fluorescence**, after the mineral. Not every fluorite fluoresces; the glow depends on traces of other elements in the crystal. With a small ultraviolet torch of the kind sold for checking banknotes, many rocks and minerals glow in a dark room, but never look into the torch or shine it at anyone's eyes, since ultraviolet light damages them."
+        }
+      ]
+    },
+    {
+      "title": "The tray: limestone and its relations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vinegar is now one of the tests. Use it together with hardness: limestone is scratched by steel and fizzes, dolostone fizzes only as powder, and chert, quartz and fluorite do not fizz at all."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Pale rocks of old seabeds and their minerals, with an earlier stone among them.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "limestone",
+            "species": [
+              "limestone",
+              "fossil-limestone",
+              "chalk",
+              "dolostone",
+              "travertine",
+              "stromatolite",
+              "fluorite",
+              "chert",
+              "coal"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "float",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on limestone.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A grey rock, scratched by steel, shows no bubbles when its powder is put in vinegar for a minute, then a few slow ones. What is it most likely to be?",
+                "choices": [
+                  "Dolostone",
+                  "Limestone",
+                  "Chert",
+                  "Granite"
+                ],
+                "answer": 0,
+                "why": "Limestone powder fizzes at once. Dolomite holds its carbonate more tightly and fizzes only slowly, even as powder; chert never fizzes and is not scratched by steel."
+              },
+              {
+                "ask": "Why scrape a powder before adding vinegar?",
+                "choices": [
+                  "Powder gives the weak acid far more surface to work on, so the bubbles show",
+                  "Vinegar does not touch a stone's surface at all",
+                  "The powder is a different mineral from the stone",
+                  "Scraping heats the stone"
+                ],
+                "answer": 0,
+                "why": "Vinegar is a weak acid. On powder, the reaction is fast enough to see."
+              },
+              {
+                "ask": "Where did most limestone come from?",
+                "choices": [
+                  "Skeletons and shells of sea creatures and plankton, piled up and hardened",
+                  "Lava that cooled under the sea",
+                  "Sand grains worn from granite",
+                  "Crystals growing in caves"
+                ],
+                "answer": 0,
+                "why": "Living things build calcite skeletons from sea water, and their remains become shell sand and lime mud."
+              },
+              {
+                "ask": "A purple mineral in cubes is scratched by steel but not by a fingernail, and its powder does not fizz. What is it?",
+                "choices": [
+                  "Fluorite",
+                  "Amethyst",
+                  "Calcite",
+                  "Quartz"
+                ],
+                "answer": 0,
+                "why": "Fluorite is 4 on the Mohs scale and does not fizz. Amethyst and quartz scratch glass, and calcite fizzes."
+              },
+              {
+                "ask": "From an earlier tray: a dark, hard, muddy sandstone full of angular grains of rock. What is it?",
+                "choices": [
+                  "Greywacke",
+                  "Quartz sandstone",
+                  "Arkose",
+                  "Chalk"
+                ],
+                "answer": 0,
+                "why": "Angular rock grains in mud mark sand dumped quickly near its source: greywacke."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Calcite fizzes in vinegar, best tested on scraped powder; dolomite fizzes only slowly even as powder, and quartz and most other stones never fizz.",
+    "Most limestone is built by living things, from the skeletons of sea creatures and plankton in fossil limestone, chalk and coquina to the microbial mats of stromatolites, while travertine forms at springs.",
+    "Rainwater slowly dissolves limestone, hollowing caves and softening old stonework.",
+    "Fluorite, scratched by steel and not fizzing, gave its name to fluorescence; **never look into an ultraviolet torch**."
+  ],
+  "footnotes": {
+    "prison": {
+      "kind": "digression",
+      "title": "Written in soot",
+      "text": "In 1799, sailing home from Napoleon's expedition to Egypt, Dolomieu was shipwrecked in southern Italy and thrown into a prison in Messina, where he spent almost two years in a cell. Denied pen and paper, he wrote a treatise on mineralogy in the margins of his Bible, it is said with a sharpened splinter of wood dipped in soot from his lamp. He was freed in 1801 and died later that year."
+    },
+    "hold": {
+      "kind": "technical",
+      "title": "Why dolomite holds on",
+      "text": "In calcite every carbonate group sits between calcium atoms. In dolomite, layers of calcium alternate with layers of smaller magnesium atoms, which hold the carbonate groups more tightly, so acid has to work harder to pull them out. Warmed acid, or a finer powder, speeds the reaction up."
+    }
+  }
+}
