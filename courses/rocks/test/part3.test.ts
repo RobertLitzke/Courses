@@ -110,3 +110,18 @@ describe('the indicator trail', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the headstones', () => {
+  it('blurs marble in smoke and keeps granite sharp', async () => {
+    const { legible } = await import('../src/figures/headstones');
+    expect(legible('marble', 60, true)).toBe(0);
+    expect(legible('marble', 150, false)).toBeGreaterThan(0.5);
+    expect(legible('granite', 300, true)).toBeGreaterThan(0.8);
+  });
+  it('is done after 150 smoky years', async () => {
+    const { guess } = await import('./helpers');
+    const h = FIGURES.headstones(context(), 'smoke');
+    guess(h.node, 'Marble');
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

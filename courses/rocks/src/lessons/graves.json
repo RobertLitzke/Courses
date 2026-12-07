@@ -1,0 +1,239 @@
+{
+  "id": "graves",
+  "n": 21,
+  "title": "Why do old marble gravestones blur?",
+  "teaches": "How building stones weather and why (marble dissolving, faster in smoky air; sandstone flaking; granite and slate lasting); a cemetery as a rock collection to name from the path; the final tray; and how to write a label",
+  "parts": [
+    {
+      "title": "Clocks in the churchyard",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1880 Archibald Geikie, then director of the Geological Survey of Scotland, went walking in the old churchyards of Edinburgh with a notebook. Geologists usually struggle to say how fast rock wears away, since the processes are slow and the starting point is unknown. Geikie saw that a churchyard solves both problems. Each headstone carries its own date, carved when the surface was fresh, and stones of different kinds stand side by side in the same air and the same rain."
+        },
+        {
+          "type": "text",
+          "text": "What he found was striking. Granite headstones a century old were as crisp as the day they were cut. Slate kept its lettering sharp. Many sandstones were flaking away in sheets, taking the inscriptions with them. And the white marble tablets, the most expensive and admired, were in the worst state of all: sugary, crumbling and blackened, and some of them unreadable within a few decades of being carved. Edinburgh was then known as Auld Reekie, Old Smoky, for the coal smoke that hung over it, and Geikie suspected the smoke.[^reekie]"
+        }
+      ]
+    },
+    {
+      "title": "How each stone wears",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rain is always slightly acid, because it dissolves carbon dioxide from the air, and the lesson on limestone showed how slowly it dissolves calcite. In clean air a marble headstone softens over centuries. Coal smoke adds sulphur, which turns rain into dilute sulphuric acid, and that attacks calcite far faster. The acid turns the calcite at the surface into gypsum, the soft mineral of the Naica crystals, which dissolves far more easily. Where rain falls on the stone the gypsum washes away; where it does not, the gypsum builds up as a crust that traps soot, turns black and blisters off."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "headstones",
+          "caption": "Four headstones carved in the same year. Set the years since carving and the air. The rates are rules of thumb, not measurements of any one stone.",
+          "task": "Watch 150 years of coal smoke",
+          "goal": "smoke"
+        },
+        {
+          "type": "text",
+          "text": "Each stone lasts according to what it is made of. Granite's quartz and feldspar, and slate's tough flakes of mica and other silicates, hardly react with acid rain, so both stay sharp for centuries. Sandstone depends on its cement: a quartz cement lasts almost as well as granite, but many sandstones have calcite or clay between the grains, and when water dissolves that cement or swells the clay, the surface comes away in sheets. Marble, pure calcite, is the most vulnerable of the four."
+        },
+        {
+          "type": "text",
+          "text": "Since the 1950s, laws against coal smoke have cleaned the air of most cities, and marble now wears more slowly than in Geikie's day. Studies of thousands of dated headstones have since measured how fast marble loses its surface in clean and dirty air, and they confirm what he saw.[^survey]"
+        }
+      ]
+    },
+    {
+      "title": "A rock collection by the path",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cemetery is the easiest rock collection to visit: dozens of kinds of stone, cut, polished and dated, all in one place. Everything in this course can be used there except the tests that mark or wet the stone. **Never scratch, scrape or put vinegar on a headstone**, since it damages the stone and someone's memorial; look, and use the lens from a respectful distance."
+        },
+        {
+          "type": "key_ideas",
+          "title": "What to look for among the headstones",
+          "points": [
+            "**Granite**: polished, speckled pink, grey or white, with glassy quartz; still crisp after a century or more.",
+            "**Black \"granite\"**: polished black stone that shows no quartz is usually gabbro or dolerite, from the lesson on granite.",
+            "**Blue-flashing stone**: larvikite, its feldspar flashing like labradorite.",
+            "**Marble**: white or grey, sugary where weathered, letters softened, often with a black crust under ledges.",
+            "**Slate**: dark, very smooth, often with crisp lettering in older parts of a graveyard.",
+            "**Sandstone**: buff, brown or red, gritty, sometimes flaking in sheets; look for ripple marks or fossils."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The dates make the walk an experiment. Find the oldest marble stone whose lettering you can still read easily, and compare it with granite stones of the same age nearby."
+        }
+      ]
+    },
+    {
+      "title": "Writing a label",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A collector's label turns a stone into a record. It should say what the stone is as honestly as the evidence allows, and how you know."
+        },
+        {
+          "type": "key_ideas",
+          "title": "A good label",
+          "points": [
+            "**Name**, as precise as the tests allow: \"andesite or dacite\" or \"fine grey volcanic rock\" is better than a confident wrong name.",
+            "**Where and when** it was found: the place, as exactly as you can give it, whether it was in bedrock or loose gravel, and the date.",
+            "**The tests and their results**: scratch, streak, heft, magnet, fizz, edge light, and what the lens showed.",
+            "**How sure** you are, and what would settle it."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A label written that way is useful to someone else decades later, which is the whole point of a collection. It is the same habit that let Geikie read a city's air from its headstones: look closely, note what you see and when, and say how sure you are."
+        }
+      ]
+    },
+    {
+      "title": "The final tray",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This last tray draws on the whole course: minerals, rocks of all three families, gems and impostors, some weathered. Choose your tests, and give a pair or \"not sure\" where the evidence runs out."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Stones from every lesson.",
+          "task": "Name six stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "graves",
+            "species": [
+              "granite",
+              "gabbro",
+              "marble",
+              "slate",
+              "sandstone",
+              "anorthosite",
+              "basalt",
+              "quartzite",
+              "schist",
+              "limestone",
+              "obsidian",
+              "pyrite",
+              "calcite",
+              "quartz",
+              "k-feldspar",
+              "garnet",
+              "chert",
+              "pumice",
+              "slag",
+              "cubic-zirconia"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "edge",
+              "float",
+              "fizz",
+              "tester",
+              "double"
+            ],
+            "count": 8,
+            "review": 3,
+            "right": 6
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on weathering and the whole course.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did marble headstones in smoky Edinburgh blur faster than granite ones?",
+                "choices": [
+                  "Smoke made the rain much more acid, and acid dissolves calcite but barely touches quartz and feldspar",
+                  "Marble is softer, so the wind wore it down",
+                  "Granite was polished and marble was not",
+                  "The marble stones had been cleaned more often"
+                ],
+                "answer": 0,
+                "why": "Sulphur from coal smoke made dilute sulphuric acid, turning marble's calcite to gypsum that washes away."
+              },
+              {
+                "ask": "Why does one sandstone headstone stay sharp while another flakes away?",
+                "choices": [
+                  "It depends on the cement: quartz cement lasts, calcite or clay cement fails",
+                  "The sharp one is upside down",
+                  "Sandstone always lasts as long as granite",
+                  "The flaking one was carved deeper"
+                ],
+                "answer": 0,
+                "why": "A sandstone is only as strong as what holds its grains."
+              },
+              {
+                "ask": "In a cemetery, a polished black headstone speckled with grey feldspar shows no quartz. What is it most likely to be?",
+                "choices": [
+                  "Gabbro or dolerite",
+                  "Granite",
+                  "Marble",
+                  "Obsidian"
+                ],
+                "answer": 0,
+                "why": "\"Black granite\" in the trade is usually gabbro or dolerite; true granite has quartz."
+              },
+              {
+                "ask": "Which is the best name for a label on a grey, fine-grained lava with white crystals?",
+                "choices": [
+                  "Andesite or dacite",
+                  "Andesite, certainly",
+                  "Basalt",
+                  "Granite"
+                ],
+                "answer": 0,
+                "why": "An honest pair is better than a confident wrong name; only chemistry would split them."
+              },
+              {
+                "ask": "From an earlier tray: a clear stone beeps on a diamond tester and its far facet edges look single. What is it?",
+                "choices": [
+                  "Diamond",
+                  "Moissanite",
+                  "Cubic zirconia",
+                  "Quartz"
+                ],
+                "answer": 0,
+                "why": "Moissanite beeps too, but doubles the edges; cubic zirconia and quartz leave the tester silent."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Acid rain dissolves calcite, so marble weathers fastest of the common building stones, especially in smoky air, while granite and slate stay sharp for centuries.",
+    "Sandstone lasts only as well as its cement, and flakes where calcite or clay holds its grains.",
+    "A cemetery is a dated rock collection to name from the path; **never scratch or put vinegar on a headstone**.",
+    "A good label gives an honest name, where and when the stone was found, the tests and results, and how sure you are."
+  ],
+  "footnotes": {
+    "survey": {
+      "kind": "technical",
+      "title": "Counting headstones",
+      "text": "In the 1980s and 1990s geographers measured the thickness lost from marble headstones of known date across the United States and Britain, using the raised lead letters on some stones or the original polished edge as a fixed mark. Marble lost under a millimetre per century in clean rural air and several times that in the most polluted industrial cities, and the loss followed sulphur in the air closely."
+    },
+    "reekie": {
+      "kind": "digression",
+      "title": "Geikie's other clock",
+      "text": "Geikie also noticed that the same marble wore unevenly on one stone: faces turned towards the rain wore smoothly, while the sheltered undersides of ledges grew black crusts of gypsum and soot that blistered and fell away. Conservators today see the same pattern on the marble of old city buildings."
+    }
+  }
+}

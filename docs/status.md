@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.2 beta | 29 | 0 | 0 | 23 | 29 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.1 beta | 20 | 1 | 0 | 20 | 20 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.1 beta | 21 | 0 | 0 | 21 | 21 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.2 beta | 2026-12-07 | no: 23 to copy-edit, 29 to fact-check |
-| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 1 lesson to write, 20 to copy-edit, 20 to fact-check |
+| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 21 to copy-edit, 21 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -760,7 +760,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 18 | Why did Michelangelo go to Carrara? (`marble`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Metamorphic rocks without foliation: marble, quartzite (which breaks through its grains), hornfels, greenstone and serpentinite; why sculptors want marble; and the trade names that mix them up. |
 | 19 | How did a trail of boulders lead to diamonds? (`cobbles`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Why gravel holds stones from far away; glaciers and rivers as carriers and sorters; erratics, boulder trains and indicator minerals pointing back to their source; reading a cobble bed; and the things that are not rocks. |
 | 20 | How did Verneuil fool the jewellers? (`fake`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Synthetic, imitation and treated stones; flame-grown ruby and how its curved growth lines give it away; diamond and its imitations told apart by heft, a heat tester and doubled edges; treatments from heated amethyst to dyed howlite; and what makes a stone valuable. |
-| 21 | Why do old marble gravestones blur? (`graves`) |  | planned, listed as coming |  | How building stones weather, and naming every stone in a cemetery. |
+| 21 | Why do old marble gravestones blur? (`graves`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How building stones weather and why (marble dissolving, faster in smoky air; sandstone flaking; granite and slate lasting); a cemetery as a rock collection to name from the path; the final tray; and how to write a label. |
 
 ## Clocks in living things <a id="clocks"></a>
 
