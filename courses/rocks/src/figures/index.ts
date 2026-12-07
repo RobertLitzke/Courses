@@ -26,6 +26,8 @@ import { kilnFigure } from './kiln';
 import { lensGraniteStill } from './lens-granite';
 import { layersFigure } from './layers';
 import { silicatesFigure } from './silicates';
+import { knapFigure } from './knap';
+import { agateStill } from './agate';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -49,4 +51,6 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   'lens-granite': lensGraniteStill,
   layers: layersFigure,
   silicates: silicatesFigure,
+  knap: knapFigure,
+  agate: agateStill,
 };

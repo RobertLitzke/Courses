@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.1 beta | 11 | 17 | 0 | 5 | 11 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.1 beta | 8 | 13 | 0 | 8 | 8 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.1 beta | 9 | 12 | 0 | 9 | 9 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.1 beta | 2026-12-07 | no: 17 lessons to write, 5 to copy-edit, 11 to fact-check |
-| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 13 lessons to write, 8 to copy-edit, 8 to fact-check |
+| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 12 lessons to write, 9 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -747,7 +747,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 6 | How did Meissen make porcelain? (`feldspar`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Feldspar, the commonest mineral in the crust, told from quartz by its flash; the two feldspars and the two micas; feldspar weathering to clay; and porcelain from kaolin, quartz and feldspar. |
 | 7 | Why does labradorite flash blue? (`labradorite`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Colour from structure rather than from atoms: labradorite's thin layers, moonstone's sheen and opal's stacked spheres; and anorthosite, the rock of plagioclase, on Earth and on the Moon. |
 | 8 | How can a rock be woven into cloth? (`fibre`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The silica tetrahedron and the structures it builds, why each breaks as it does, the dark minerals by shape, garnet and tourmaline, and asbestos with its dust warning. |
-| 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | planned, listed as coming |  | Flint, chert, agate, jasper, opal and petrified wood: quartz too fine to see. |
+| 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Quartz too fine to see: flint, chert, chalcedony, agate and jasper, their waxy lustre, shell fracture and glowing edges, why they knap well, where they form, and petrified wood. |
 | 10 | How does a hollow rock fill with crystals? (`geode`) |  | planned, listed as coming |  | Crystals growing into open space, Steno's constant angles, geodes, and amethyst heated into citrine. |
 | 11 | Why is copper named after an island? (`copper`) |  | planned, listed as coming |  | Old ocean floor on land, the green minerals, copper ore, and malachite and azurite. |
 | 12 | Where did Stonehenge's stones come from? (`texture`) |  | planned, listed as coming |  | Reading texture: crystals, cemented grains or layers, and tracing a stone to its source. |

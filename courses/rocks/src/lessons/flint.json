@@ -1,0 +1,254 @@
+{
+  "id": "flint",
+  "n": 9,
+  "title": "Why did Stone Age toolmakers want flint?",
+  "teaches": "Quartz too fine to see: flint, chert, chalcedony, agate and jasper, their waxy lustre, shell fracture and glowing edges, why they knap well, where they form, and petrified wood",
+  "parts": [
+    {
+      "title": "Mines in the chalk",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the heathland of Norfolk, in the east of England, the ground is pitted with more than four hundred shallow, grassy hollows. Later farmers called the place Grime's Graves, after the old god Grim, and took the hollows for graves or the work of giants. In 1870 a clergyman and amateur archaeologist, William Greenwell, dug out one of them. Under the hollow was a filled-in shaft, 12 m deep, cut down through solid chalk, and at the bottom galleries ran off sideways along a single layer of black stone. On the gallery floors lay the miners' picks, made from the antlers of red deer, some still marked by the miners' fingers in the chalk dust."
+        },
+        {
+          "type": "text",
+          "text": "The mines are about 4,600 years old, from the late Neolithic, the last part of the Stone Age, when farmers in Britain still cut their tools from stone. The black layer was flint. That raises a puzzle: flint was not rare. It lay in every ploughed field and on every beach in the region, as nodules washed out of the chalk. Yet people dug shafts as deep as a four-storey building with antler and bone to reach one particular band of it, which the later flint miners of the area called the floorstone. On the way down they cut through two higher bands of flint and left them in the walls.[^graves]"
+        },
+        {
+          "type": "text",
+          "text": "The reason lies in how flint breaks, and that depends on what it is made of."
+        }
+      ]
+    },
+    {
+      "title": "Quartz too fine to see",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Flint is quartz. It has the same silica, silicon and oxygen, and the same hardness: it scratches glass easily. But where a quartz crystal is one ordered pattern of atoms from end to end, flint is a mass of crystals far too small to see even with a lens, each a few millionths of a metre across, packed together in every direction. Quartz in this form is called **microcrystalline**, and it has several names depending on where it formed and what is mixed into it."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Quartz too fine to see",
+          "points": [
+            "**Chalcedony** is the general name: pale grey, white or bluish, translucent, with a waxy shine.",
+            "**Agate** is chalcedony laid down in bands, usually filling a hole in rock.",
+            "**Chert** is microcrystalline quartz in beds and lumps in sedimentary rock, usually grey, brown or black and nearly opaque.",
+            "**Flint** is the dark chert found as nodules in chalk.",
+            "**Jasper** is chalcedony so full of iron oxide or clay that it is opaque: red, yellow, brown or green."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "They share signs that set them apart from most other stones. The lustre is **waxy**, softer than the glassy shine of a quartz crystal, because light scatters slightly off the countless tiny grains. They break with **shell-shaped**, or conchoidal, fracture, the curved ripple-marked surfaces of broken glass. And, except in jasper and the darkest chert, a thin edge lets light through: held against a torch, an edge of flint or agate glows orange or grey, even when the stone looks black or dull. Because the stones are as hard as quartz, they also scratch glass and are not scratched by steel."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Edge light.",
+          "options": {
+            "tests": [
+              7
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Opal is a near relation but not the same thing. It is silica with water held in it, and its atoms have no regular pattern at all, so it is softer, lighter, and glassy or pearly rather than waxy; the colour flashes of precious opal came up in the lesson on labradorite."
+        }
+      ]
+    },
+    {
+      "title": "Breaking stone on purpose",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Making a stone tool is called **knapping**: striking a core of stone with a hammerstone or a piece of antler so that a flake comes off, with an edge where the flake meets the old surface. For that to work the knapper has to be able to predict where a crack will run."
+        },
+        {
+          "type": "text",
+          "text": "A mineral with cleavage, such as feldspar, sends a crack along its weak planes whatever the knapper intends. A coarse-grained rock such as granite sends it round its grains. Flint has neither problem. Its crystals are too small to steer a crack and point every way, so it behaves like glass: a blow near an edge starts a crack that spreads out as a cone from the point of impact and curves out to the side, peeling off a thin flake with a shell-shaped scar. Where the knapper strikes, and at what angle, decides the size and shape of the flake."
+        },
+        {
+          "type": "text",
+          "text": "Two settings matter most, and an experienced knapper judges both by eye. The edge of the core where the blow lands must be sharper than a right angle, so that the cone of the crack can come out through the side. And the blow must fall close enough to the edge for the crack to reach the side; too far in and the force is spent crushing the stone, too close and only crumbs break off. The further in a blow lands, the thicker and longer the flake, so knappers strike as far in as the edge allows, and a sharper edge allows more."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "knap",
+          "caption": "A flint core seen edge on, struck from above. Set the angle of the edge and how far in from it the blow lands. The model is a knapper's rule of thumb, not a calculation of the crack.",
+          "task": "Strike off a flake at least 40 mm long",
+          "goal": "flake"
+        },
+        {
+          "type": "text",
+          "text": "This explains the mines. Flint lying at the surface has been through many winters. Water in its tiny cracks freezes and widens them, so a nodule from a field looks sound but is full of hidden flaws that send a blow in the wrong direction. The floorstone, sealed deep in the chalk, had never frozen, and it was also the best band in the pit: black, even-grained and free of chalky lumps, where the bands above it were patchier. It came out in large, unflawed slabs from which long blades and big axes could be struck, and Grime's Graves axes were traded across the region."
+        },
+        {
+          "type": "text",
+          "text": "The best knapping stone of all is not quartz but volcanic glass, **obsidian**, which a later lesson on lava meets. It has no grains at all, so a fresh obsidian flake has an edge only a few nanometres thick, finer than a steel razor. Where obsidian occurs, people used it in preference to flint, and a few surgeons today use obsidian scalpels for very fine cuts. The same sharpness makes fresh flakes of both flint and obsidian a hazard: if you break them, wear safety glasses and keep the flakes off bare hands.[^spark]"
+        }
+      ]
+    },
+    {
+      "title": "Where the fine quartz forms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chert and flint grow inside sedimentary rock from silica that was once alive. Sponges build their skeletons from tiny glassy needles of silica, and some plankton build shells of it. On the sea floor these dissolve, and the silica creeps through the soft mud and turns solid again in particular places, often around a burrow or a fossil, building up lumps that harden into nodules. In chalk the nodules are flint, black inside with a white rind, and lie in rows along the layers of the chalk. In limestone they are chert, grey or brown. In some deep-sea sediments, made almost entirely of plankton shells, chert forms whole beds of its own, often red with iron and later folded into ribbon-like stripes."
+        },
+        {
+          "type": "text",
+          "text": "Agate forms differently. In lava, gas bubbles leave round holes as the rock cools. Water carrying dissolved silica seeps through, and over a long time lays chalcedony on the walls of a hole a layer at a time, each band a slightly different colour as the water changed. If the hole fills, it becomes a solid agate; if the silica runs out first, the centre is left hollow and lined with quartz crystals."
+        },
+        {
+          "type": "diagram",
+          "id": "agate",
+          "caption": "An agate cut in half: bands of chalcedony grown inward from the wall of an old gas hole, with quartz crystals in the last space."
+        },
+        {
+          "type": "text",
+          "text": "These stones outlast almost everything else in a river or on a shore. They are hard, they have no cleavage, and quartz hardly dissolves, so when softer rock around them has worn away they remain as rounded pebbles. Agate, jasper and chert are common in the gravel bars of rivers that drain volcanic country and on beaches below lava cliffs. Look for a pebble with a waxy shine, then hold it up to the sun or a torch: if an edge glows, it is chalcedony, agate or flint. A frosted beach agate, dull grey on the outside, often lights up orange."
+        },
+        {
+          "type": "text",
+          "text": "**Petrified wood** belongs to the same family. When a log is buried in volcanic ash or mud, groundwater carrying silica soaks into it and fills the cells, then slowly replaces the wood itself, so the rings and grain survive in chalcedony or opal. It is usually as hard as flint (a little softer where it is opal), far heavier than wood, and when wet shows its growth rings and the grain of the trunk.[^wood]"
+        }
+      ]
+    },
+    {
+      "title": "The tray: fine quartz",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "These stones are hard to tell apart from glass and from one another, and a scratch only shows that a stone is as hard as quartz. Use the torch on an edge, look at the lustre, and read each stone's note for where it was found. Obsidian is glass, softer than quartz, with a glassy rather than waxy shine."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Fine-grained quartz and its lookalikes.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "flint",
+            "species": [
+              "flint",
+              "chert",
+              "chalcedony",
+              "agate",
+              "jasper",
+              "petrified-wood",
+              "obsidian",
+              "quartz"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "edge"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on flint and its relations.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What is flint made of?",
+                "choices": [
+                  "Quartz in crystals far too small to see",
+                  "Volcanic glass",
+                  "Hardened chalk",
+                  "Silica with water in it and no crystals"
+                ],
+                "answer": 0,
+                "why": "Flint is microcrystalline quartz, as hard as quartz. Obsidian is glass, and opal is silica with water and no lattice."
+              },
+              {
+                "ask": "Why does flint make better tools than granite?",
+                "choices": [
+                  "Its crystals are too small to steer a crack, so it breaks predictably like glass",
+                  "It is much harder than any mineral in granite",
+                  "It has a cleavage that gives flat faces",
+                  "It is softer and easier to shape"
+                ],
+                "answer": 0,
+                "why": "Flint has no cleavage and no coarse grains, so a crack goes where the blow sends it."
+              },
+              {
+                "ask": "Why did Neolithic miners dig through chalk for flint when it lay on the fields?",
+                "choices": [
+                  "Buried flint had no frost cracks",
+                  "Surface flint was too soft to work",
+                  "Surface flint was the wrong colour for trade",
+                  "The fields were reserved for farming"
+                ],
+                "answer": 0,
+                "why": "Frost opens hidden cracks in flint at the surface. The floorstone, sealed in chalk, came out sound and in large pieces."
+              },
+              {
+                "ask": "A dull grey beach pebble glows orange at a thin edge with a torch behind it. What is it most likely?",
+                "choices": [
+                  "Agate or chalcedony",
+                  "Basalt",
+                  "Jasper",
+                  "Granite"
+                ],
+                "answer": 0,
+                "why": "Chalcedony and agate let light through a thin edge. Jasper is chalcedony made opaque by iron or clay, so it stays dark."
+              },
+              {
+                "ask": "From an earlier tray: a black mineral in a rock breaks with two cleavages meeting at about 56° and 124°. What is it?",
+                "choices": [
+                  "Hornblende",
+                  "Augite",
+                  "Obsidian",
+                  "Tourmaline"
+                ],
+                "answer": 0,
+                "why": "Hornblende's double chains give cleavages at 56° and 124°. Augite's meet near 90°, and obsidian and tourmaline have none."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Flint, chert, chalcedony, agate and jasper are all **quartz in crystals too small to see**, as hard as quartz, with a waxy lustre and shell-shaped fracture.",
+    "A thin edge of flint, chalcedony or agate glows against a torch, which separates them from most dark or dull stones; jasper is the opaque exception.",
+    "With no cleavage and no coarse grains, fine quartz and obsidian break where the blow sends them, which is why toolmakers chose them; **wear safety glasses** when breaking them, as fresh edges are razor sharp.",
+    "Flint and chert grow as nodules and beds from dissolved sponge and plankton silica in chalk, limestone and deep-sea mud, while agate fills gas holes in lava band by band and survives as hard beach and river pebbles."
+  ],
+  "footnotes": {
+    "graves": {
+      "kind": "digression",
+      "title": "The last flint miners",
+      "text": "Flint working in that corner of England did not stop with the Stone Age. At Brandon in Suffolk, a few kilometres from Grime's Graves, knappers split flint into gunflints, the small squared flakes that strike the spark in a flintlock gun, from the 1700s into the 20th century, supplying armies and later the African trade. Brandon's miners dug their own shafts and also called the best layer floorstone."
+    },
+    "spark": {
+      "kind": "technical",
+      "title": "Why flint strikes a spark",
+      "text": "Struck against steel, flint shaves off tiny curls of iron. The blow heats them, and they are so thin that they catch fire in the air and burn as orange sparks. The spark is burning steel, not flint; flint struck against flint gives only a faint flash."
+    },
+    "wood": {
+      "kind": "technical",
+      "title": "How wood turns to stone",
+      "text": "The first step, silica filling the empty cells and pores of the wood, is called permineralisation; replacement of the cell walls themselves follows more slowly. The silica is often laid down first as opal, which over millions of years turns to chalcedony and then quartz, so younger petrified wood is more often opal."
+    }
+  }
+}

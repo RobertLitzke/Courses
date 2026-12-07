@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { bodyOf } from '../src/figures/kiln';
 import { boosted, colourWord, flashBrightness } from '../src/figures/layers';
+import { strike } from '../src/figures/knap';
 import { context, setSlider } from './helpers';
 
 describe('the porcelain kiln', () => {
@@ -42,6 +43,23 @@ describe('the silicate builder', () => {
     const { click } = await import('./helpers');
     const h = FIGURES.silicates(context(), 'all');
     for (const s of ['Single chains', 'Double chains', 'Sheets', 'Frameworks']) click(h.node, s);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('the knapping block', () => {
+  it('takes a flake only off an acute edge, struck near it', () => {
+    expect(strike(75, 8)).toEqual({ result: 'flake', length: 40 });
+    expect(strike(95, 8).result).toBe('none');
+    expect(strike(75, 1).result).toBe('crush');
+    expect(strike(85, 15).result).toBe('none');
+  });
+  it('is done on a long flake', async () => {
+    const { click } = await import('./helpers');
+    const h = FIGURES.knap(context(), 'flake');
+    setSlider(h.node, 0, 75);
+    setSlider(h.node, 1, 8);
+    click(h.node, 'Strike');
     await expect(h.done).resolves.toBeUndefined();
   });
 });
