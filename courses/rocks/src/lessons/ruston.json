@@ -1,0 +1,206 @@
+{
+  "id": "ruston",
+  "n": 207,
+  "title": "Why is the beach at Ruston black and glassy?",
+  "teaches": "The Asarco smelter at Ruston and its slag; what slag is and how a furnace makes it; the smelter's plume of arsenic and lead; and how to recognise slag and keep away from it",
+  "parts": [
+    {
+      "title": "A peninsula made by a furnace",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On the shore of Commencement Bay, between Tacoma and Point Defiance, the town of Ruston grew up around a smelter. It began in 1888 as a lead smelter; in 1905 the American Smelting and Refining Company, **Asarco**, bought it and turned it over to copper, and for most of the twentieth century it was one of the largest employers in Pierce County. Its smokestack, finished in 1917, was 571 feet, about 174 m, tall, among the tallest in the world, and it stood over the bay until it was blown up on 17 January 1993, eight years after the smelter closed in 1985."
+        },
+        {
+          "type": "text",
+          "text": "Walk the beach below the old smelter and the stones are strange. Among the grey and speckled cobbles of an ordinary Puget Sound beach lie black, glassy lumps, heavy for their size, some full of bubbles, some with a rainbow sheen, some with ropy surfaces where they once flowed. They are **slag**, the waste of the smelter's furnaces, and the land under part of the waterfront is made of it: for decades the smelter poured its molten slag into the Sound, building a peninsula out into the water."
+        }
+      ]
+    },
+    {
+      "title": "What a smelter throws away",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Copper ore, as the lesson on Cyprus showed, is mostly sulphide minerals such as chalcopyrite, a compound of copper, iron and sulphur. At Ruston the ore came by ship and rail from mines across the Americas and around the Pacific, and, crushed and concentrated, it was melted in furnaces with silica sand. In the melt, the iron combined with the silica to make a runny **iron silicate** liquid, while the copper stayed with sulphur and some iron in a heavy liquid called **matte**. The two do not mix, and the lighter slag floats on top, as oil floats on water."
+        },
+        {
+          "type": "diagram",
+          "id": "furnace",
+          "caption": "A copper smelting furnace in section: the melt separates into heavy matte below and lighter slag above. Simplified."
+        },
+        {
+          "type": "text",
+          "text": "The slag was tapped off and poured away while the matte went on to be made into copper. Slag is not a rock, though it looks like one: it is a glass, or a mass of tiny crystals, of iron, silicon and oxygen, with whatever the furnace could not extract, including some copper, lead, zinc and arsenic. Cooled fast in water, it froze to glass and shattered; cooled slowly in heaps, it grew crystals and set hard. Slag from Ruston was also sold for fill, railway ballast and sandblasting grit, so it turns up well away from the smelter."
+        }
+      ]
+    },
+    {
+      "title": "The plume",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The waste that mattered most went up the stack. Much of the ore carried arsenic, which the smelter recovered and sold,[^arsenic] and lead, and the smoke carried both far downwind. The Washington Department of Ecology now maps a **Tacoma Smelter Plume** of contaminated soil covering more than 1,000 square miles, about 2,600 square kilometres, of Pierce and King counties, including Vashon and Maury islands. The smelter site became a Superfund cleanup site. In Ruston and North Tacoma the Environmental Protection Agency sampled the soil of more than 3,500 properties and replaced the yards of more than 2,400."
+        },
+        {
+          "type": "text",
+          "text": "The slag peninsula itself was capped with clean soil, and in 2019 it opened as the Dune Peninsula, part of Point Defiance Park. Its name and the trail across it honour Frank Herbert, the Tacoma-born author of *Dune*,[^dune] whose desert planet was shaped in part by what he saw of the smelter's pollution and of the dunes on the Oregon coast."
+        }
+      ]
+    },
+    {
+      "title": "Telling slag from rock",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Slag turns up on beaches near old smelters, along railway lines and in fill all over the Puget Sound region. It is usually black, dark green or bluish grey, often glassy with curved, shell-like breaks, and full of round bubbles. Scoria and some basalts are bubbly too, but they are not glassy. It is heavy for its size, heavier than basalt, because of its iron, and some pulls on a magnet. Many pieces have an iridescent, oily-looking tarnish, or a ropy surface where it flowed while molten. The natural look-alikes are obsidian, which is lighter and seldom has bubbles, and basalt or scoria, which are not glassy and are lighter."
+        },
+        {
+          "type": "text",
+          "text": "**Don't collect slag from near a smelter, and wash your hands after touching it.** Its lead and arsenic are usually a small share of it, but the dust and the soil around it can matter, above all for children who put their hands in their mouths."
+        }
+      ]
+    },
+    {
+      "title": "The tray: below the smelter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray is a beach below an old smelter: slag among the ordinary beach stones and the dark lavas it is confused with. Use heft, the lens for bubbles, and the magnet."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Heft narrows it down, and some slag pulls on the magnet.",
+          "options": {
+            "tests": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "A beach below an old smelter: slag and the stones it is mistaken for.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "ruston",
+            "species": [
+              "slag",
+              "obsidian",
+              "basalt",
+              "vesicular-basalt",
+              "scoria",
+              "glass",
+              "granodiorite",
+              "greenstone",
+              "magnetite",
+              "brick"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "heft",
+              "magnet",
+              "edge",
+              "float"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on slag and the smelter.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "In a copper furnace, why does the slag end up on top of the matte?",
+                "choices": [
+                  "The iron silicate slag is lighter than the copper-rich matte and floats on it",
+                  "The slag is poured in last",
+                  "The matte boils and sinks",
+                  "Air bubbles lift the slag"
+                ],
+                "answer": 0,
+                "why": "The two liquids do not mix, and the lighter one floats, as oil does on water."
+              },
+              {
+                "ask": "A black, glassy lump on a beach is full of round bubbles, has a rainbow sheen, feels heavy and pulls slightly on a magnet. What is it?",
+                "choices": [
+                  "Slag",
+                  "Obsidian",
+                  "Basalt",
+                  "Pumice"
+                ],
+                "answer": 0,
+                "why": "Bubbles, a rainbow tarnish, high heft and a pull on the magnet point to iron-rich slag. Obsidian is lighter and seldom bubbly, basalt is not glassy, and pumice is pale and light."
+              },
+              {
+                "ask": "What did the smelter's smoke spread over more than 1,000 square miles?",
+                "choices": [
+                  "Arsenic and lead in the soil",
+                  "Copper dust",
+                  "Slag",
+                  "Volcanic ash"
+                ],
+                "answer": 0,
+                "why": "The Tacoma Smelter Plume is the area of soil contaminated by arsenic and lead from the stack."
+              },
+              {
+                "ask": "What is the safest thing to do with slag found below an old smelter?",
+                "choices": [
+                  "Leave it where it is and wash your hands after touching it",
+                  "Take it home and crush it to look inside",
+                  "Give it to children as a curiosity",
+                  "Test it in vinegar"
+                ],
+                "answer": 0,
+                "why": "Slag can hold lead and arsenic, and its dust and the soil around it are the risk."
+              },
+              {
+                "ask": "From an earlier tray: a pale, light stone full of tiny holes floats in water. What is it?",
+                "choices": [
+                  "Pumice",
+                  "Slag",
+                  "Scoria",
+                  "Brick"
+                ],
+                "answer": 0,
+                "why": "Pumice is frothy volcanic glass light enough to float; slag and scoria are dark and sink, and brick is dense and sinks."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "The Ruston smelter poured its molten slag into Commencement Bay for decades, and the slag peninsula is now the Dune Peninsula, part of Point Defiance Park.",
+    "Slag is the lighter iron-silicate melt that floats on the copper-rich matte in a furnace, frozen to a dark glass or crystals.",
+    "Slag is dark, often glassy and bubbly, heavy, sometimes magnetic and often iridescent; **don't collect slag from near a smelter, and wash your hands after touching it**.",
+    "Arsenic and lead from the stack contaminated soil over more than 1,000 square miles of Pierce and King counties."
+  ],
+  "footnotes": {
+    "dune": {
+      "kind": "digression",
+      "title": "Frank Herbert's Tacoma",
+      "text": "Frank Herbert grew up in Tacoma and on the Kitsap Peninsula in the 1920s and 1930s, under the smelter's stack. He later wrote about planets ruined by careless industry, and in the late 1950s he researched the dunes near Florence, Oregon, and the efforts to hold them in place with grasses, which fed into the ecology of the desert planet in *Dune*."
+    },
+    "arsenic": {
+      "kind": "technical",
+      "title": "Why a copper smelter made arsenic",
+      "text": "Some copper ores carry arsenic minerals such as enargite. In the furnace the arsenic boils off as a vapour, and much of it can be caught as white arsenic trioxide in the flues. Ruston recovered and sold it, for pesticides among other uses; what was not caught went up the stack with the sulphur dioxide."
+    }
+  }
+}

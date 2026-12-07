@@ -7,6 +7,7 @@
 // beach).
 
 import { svg } from 'didactics/dom';
+import { makeRng } from 'didactics/rng';
 import { label, line, still } from 'didactics/draw';
 import { COL } from './kit';
 
@@ -128,5 +129,71 @@ export function flowStill(): { node: HTMLElement } {
   tag(150, 'colonnade', 'thick, regular columns');
   tag(193, 'pillows', 'lava that met water');
   tag(224, 'lake beds and ash', 'with a buried log');
+  return { node };
+}
+
+// duniteStill (204): a dunite cobble from the Nooksack River, broken open:
+// a thick rusty-orange weathering rind round fresh, glassy green olivine
+// with scattered black grains of chromite. Beside it, the same rock turned
+// to serpentinite: dark green, waxy, with slick surfaces.
+export function duniteStill(): { node: HTMLElement } {
+  const { node, svg: s } = still(W, 216);
+  const rng = makeRng(204);
+  s.append(label(16, 18, 'Olivine rock, outside and in', { bold: true }));
+  const blob = (cx: number, cy: number, rx: number, ry: number, j: number) => Array.from({ length: 28 }, (_, i) => {
+    const a = (i / 28) * Math.PI * 2;
+    const r = 1 + Math.sin(a * 3 + j) * 0.05 + Math.cos(a * 5 + j) * 0.03;
+    return `${(cx + Math.cos(a) * rx * r).toFixed(1)},${(cy + Math.sin(a) * ry * r).toFixed(1)}`;
+  }).join(' ');
+  // Dunite: rind and fresh interior.
+  s.append(svg('polygon', { points: blob(110, 104, 82, 62, 1), fill: '#c0642e', stroke: COL.ink }));
+  s.append(svg('polygon', { points: blob(110, 104, 66, 48, 2), fill: '#7e9a3c' }));
+  for (let i = 0; i < 90; i++) {
+    const a = rng() * Math.PI * 2;
+    const r = Math.sqrt(rng());
+    s.append(svg('circle', { cx: 110 + Math.cos(a) * r * 60, cy: 104 + Math.sin(a) * r * 42, r: 1.6 + rng() * 2.2, fill: ['#8faa48', '#6f8a30', '#a4b858'][i % 3], opacity: 0.9 }));
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = rng() * Math.PI * 2;
+    const r = Math.sqrt(rng());
+    s.append(svg('circle', { cx: 110 + Math.cos(a) * r * 58, cy: 104 + Math.sin(a) * r * 40, r: 1.3, fill: '#151515' }));
+  }
+  // Serpentinite: dark green with pale slick streaks.
+  s.append(svg('polygon', { points: blob(300, 104, 70, 52, 4), fill: '#2f4a32', stroke: COL.ink }));
+  for (let i = 0; i < 6; i++) s.append(svg('path', { d: `M${246 + i * 16},${78 + (i % 2) * 6} q14,22 4,48`, fill: 'none', stroke: '#8fb08a', 'stroke-width': 1.4, opacity: 0.8 }));
+  const cap = (x: number, a: string, b: string, c: string) => s.append(
+    label(x, 184, a, { bold: true, size: 'small', anchor: 'middle' }),
+    label(x, 197, b, { size: 'small', soft: true, anchor: 'middle' }),
+    label(x, 209, c, { size: 'small', soft: true, anchor: 'middle' }));
+  cap(110, 'Dunite, broken open', 'rusty rind, green olivine,', 'black specks of chromite');
+  cap(300, 'Serpentinite', 'the same rock after water:', 'dark green, waxy, slick');
+  return { node };
+}
+
+// furnaceStill (207): a copper smelting furnace in section. Ore concentrate
+// and silica sand go in at the top; the melt separates by density into heavy
+// copper-iron sulphide (matte) below and lighter iron-silicate slag above.
+// The slag is tapped off and poured away; the matte goes on to make copper.
+export function furnaceStill(): { node: HTMLElement } {
+  const { node, svg: s } = still(W, 230);
+  s.append(label(16, 18, 'Inside a copper smelter', { bold: true }));
+  const x0 = 130;
+  const w = 150;
+  s.append(svg('path', { d: `M${x0},50 L${x0},190 Q${x0 + w / 2},214 ${x0 + w},190 L${x0 + w},50`, fill: '#3a2e28', stroke: COL.ink, 'stroke-width': 3 }));
+  s.append(svg('path', { d: `M${x0 + 4},150 L${x0 + 4},188 Q${x0 + w / 2},208 ${x0 + w - 4},188 L${x0 + w - 4},150 Z`, fill: '#e0782a' }));
+  s.append(svg('rect', { x: x0 + 4, y: 104, width: w - 8, height: 46, fill: '#3e5560' }));
+  for (let i = 0; i < 14; i++) s.append(svg('circle', { cx: x0 + 14 + i * 11, cy: 116 + (i % 3) * 10, r: 2, fill: '#6a8a96' }));
+  // Charge going in.
+  s.append(svg('path', { d: `M${x0 + 65},44 l10,14 l10,-14`, fill: 'none', stroke: COL.soft, 'stroke-width': 2 }));
+  s.append(label(x0 + 75, 38, 'ore concentrate and silica sand', { size: 'small', anchor: 'middle', soft: true }));
+  // Taps.
+  s.append(svg('path', { d: `M${x0 + w},120 l40,0 q14,0 18,26 l4,30`, fill: 'none', stroke: '#3e5560', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+  s.append(svg('path', { d: `M${x0},176 l-40,0`, fill: 'none', stroke: '#e0782a', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+  const tag = (x: number, y: number, a: string, b: string, anchor: 'start' | 'end' = 'start') => s.append(
+    label(x, y, a, { bold: true, size: 'small', anchor }), label(x, y + 13, b, { size: 'small', soft: true, anchor }));
+  tag(x0 + w + 8, 100, 'slag', 'lighter, floats');
+  tag(x0 + w + 8, 200, 'poured away,', 'into the Sound');
+  tag(x0 - 6, 150, 'matte', 'heavy copper-iron sulphide', 'end');
+  tag(x0 - 46, 192, 'on to the', 'copper refinery', 'end');
   return { node };
 }

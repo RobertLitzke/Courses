@@ -15,3 +15,19 @@ describe('the strewn field', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the agate hunt', () => {
+  it('glows with the sun ahead and not behind', async () => {
+    const { glow } = await import('../src/figures/backlight');
+    expect(glow(0)).toBe(1);
+    expect(glow(180)).toBe(0);
+    expect(glow(90)).toBeLessThan(0.01);
+  });
+  it('is done after three agates', async () => {
+    const h = FIGURES.backlight(context(), 'find');
+    guess(h.node, 'Ahead of you, shining towards you');
+    // Each pick redraws the patch, so take the first agate left each time.
+    for (let i = 0; i < 3; i++) h.node.querySelector('[data-stone="agate"]')?.dispatchEvent(new Event('click'));
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

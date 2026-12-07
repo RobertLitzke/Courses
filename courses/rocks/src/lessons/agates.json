@@ -1,0 +1,200 @@
+{
+  "id": "agates",
+  "n": 205,
+  "title": "Where do the agates on Washington beaches come from?",
+  "teaches": "Thundereggs, Oregon's state rock; how agate fills holes in lava and ash; why agates turn up on Puget Sound and Pacific beaches; and how to hunt them with the low sun and tell them from beach glass",
+  "parts": [
+    {
+      "title": "Eggs of the thunder spirits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the dry hills of central Oregon, rockhounds dig round, knobbly brown stones out of beds of old volcanic ash. From outside they look like nothing much, rough balls the size of a fist or a baseball. Sawn in half, most show a star-shaped core of agate, the banded form of chalcedony, inside a shell of grey or brown rock, banded in blue, white, red or yellow, sometimes with a hollow of quartz crystals at the centre."
+        },
+        {
+          "type": "text",
+          "text": "A legend told in the region says that the Thunder Spirits who lived on Mount Hood and Mount Jefferson quarrelled and hurled thunderbirds' eggs at each other, and that these stones are the eggs. Rockhounds took up the name **thundereggs**, and in 1965 Oregon's legislature made the thunderegg the state rock, after a campaign by a local rock club."
+        },
+        {
+          "type": "text",
+          "text": "Thundereggs form in **rhyolite**, the palest and stickiest of the lavas, and in the ash it leaves. Within a layer of ash or lava, a ball-shaped body with a cavity at its centre formed as the rock cooled and changed; geologists still debate exactly how. Later, groundwater carrying silica dissolved from the glassy ash seeped in and filled the cavity, layer on layer, with **chalcedony**, the fine-grained quartz of the lesson on flint. Where the filling stopped short, quartz crystals grew into the space that was left, as in the geodes of the lesson on hollow rocks.[^geode]"
+        }
+      ]
+    },
+    {
+      "title": "Agates on the move",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Washington's beach agates grew the same way, in holes in volcanic rock. Old lavas and ash beds are full of gas bubbles and cracks, and over millions of years silica-rich water fills many of them with agate and chalcedony. When the lava weathers and breaks up, its agates fall out, because they are far harder and tougher than the rock around them. Ice and rivers then carried them, with the rest of the gravel, out of the volcanic rocks of British Columbia, the Cascades and the Olympic Peninsula. Being nearly pure quartz, they survive the journey better than most stones, as the lesson on cobbles explains, so they turn up on gravel beaches all around Puget Sound and along the Pacific coast, where Oregon's Agate Beach, near Newport, is named for them."
+        },
+        {
+          "type": "text",
+          "text": "A beach agate rarely looks like a polished slice in a shop. Sand and waves frost its surface, so that when dry it looks like a dull, waxy pebble. Its colours run from clear and white to honey-yellow and orange. Orange and red translucent chalcedony is called **carnelian**;[^carnelian] opaque red silica is **jasper**, which turns up on the same beaches. The clue to an agate is the light inside it: it is **translucent**, so light passes through it, while nearly every other beach stone is opaque."
+        }
+      ]
+    },
+    {
+      "title": "Hunting with the sun",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Agate hunters use that light. They go out when the sun is low, in the morning or evening, and walk towards it, so that it shines through the stones to their eyes. It is a rule of thumb, and it works. They go in winter, after storms have stripped the sand from the beach and laid bare fresh gravel, and at low tide, when the stones are still wet and their frosted surfaces clear a little."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "backlight",
+          "caption": "A patch of beach gravel and a low sun you can turn round you. The glow is a rule of thumb, not a model of the light.",
+          "task": "Pick up three agates",
+          "goal": "find"
+        },
+        {
+          "type": "text",
+          "text": "The commonest impostor is **beach glass**, which glows in the same light. Glass has one even colour all through, often green, brown or clear, sometimes with round bubbles, and no bands; agate is often banded or cloudy, and it is harder: an agate scratches a glass bottle, and beach glass does not scratch agate (home test 2). At home, the torch on a thin edge (home test 7) confirms a translucent stone, and the lesson on flint showed what else to look for. Collecting rules for Washington's beaches and parks are in the last lesson of this branch."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a gravel beach",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray is a gravel beach with silica stones and impostors among the ordinary pebbles. The edge light and the scratch test sort them: agate and chalcedony glow and scratch glass, jasper and chert stay dark, and glass glows but is softer."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Edge light confirms a translucent stone.",
+          "options": {
+            "tests": [
+              7,
+              2
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "A gravel beach: agates, jasper and their look-alikes.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "agates",
+            "species": [
+              "agate",
+              "chalcedony",
+              "jasper",
+              "chert",
+              "quartz",
+              "quartzite",
+              "opal",
+              "glass",
+              "basalt",
+              "vesicular-basalt",
+              "petrified-wood"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "heft",
+              "edge",
+              "float"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on agates and thundereggs.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "How did the agate core get inside a thunderegg?",
+                "choices": [
+                  "Groundwater carrying silica filled a cavity in rhyolite or ash, layer on layer",
+                  "It was a crystal in the lava before it erupted",
+                  "Lightning melted the centre of the stone",
+                  "A glacier pressed silica into a crack in the stone"
+                ],
+                "answer": 0,
+                "why": "Silica dissolved from the glassy ash was carried in by water and laid down as chalcedony in the cavity."
+              },
+              {
+                "ask": "Why do agates survive the long journey to a beach better than most stones?",
+                "choices": [
+                  "They are nearly pure quartz, hard and tough, while softer rocks wear away",
+                  "They float, so they ride on the water",
+                  "They are larger than other stones",
+                  "They are protected by their lava shells"
+                ],
+                "answer": 0,
+                "why": "Hard, tough quartz and its fine-grained forms last longest in moving gravel."
+              },
+              {
+                "ask": "You walk a gravel beach in the late afternoon. Which way should you walk to spot agates?",
+                "choices": [
+                  "Towards the low sun, so it shines through the stones at you",
+                  "Away from the sun, so it lights the stones in front of you",
+                  "Sideways, with the low sun off to one side",
+                  "It makes no difference"
+                ],
+                "answer": 0,
+                "why": "Light from ahead passes through translucent stones and makes them glow; light from behind shows only their surfaces."
+              },
+              {
+                "ask": "A pale green, translucent pebble glows in the sun. It has one even colour, a round bubble inside and no bands, and an agate scratches it. What is it?",
+                "choices": [
+                  "Beach glass",
+                  "Agate",
+                  "Carnelian",
+                  "Jasper"
+                ],
+                "answer": 0,
+                "why": "Even colour, a bubble and no bands, and being softer than agate, together point to glass. Carnelian is orange-red and jasper opaque."
+              },
+              {
+                "ask": "From an earlier tray: an opaque, brick-red stone breaks with curved, shell-like faces and scratches glass, but stays dark when a torch shines on a thin edge. What is it?",
+                "choices": [
+                  "Jasper",
+                  "Carnelian",
+                  "Brick",
+                  "Red sandstone"
+                ],
+                "answer": 0,
+                "why": "Jasper is opaque red silica. Carnelian is translucent, and brick and sandstone are grainy and break unevenly."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Agate forms when silica-rich groundwater fills holes in lava and volcanic ash layer on layer, as in the thundereggs of central Oregon.",
+    "Agates weather out of volcanic rocks and, being nearly pure quartz, survive the journey by ice and river to Puget Sound and Pacific beaches.",
+    "Agates are translucent, so hunt them with the low sun ahead, on wet gravel after winter storms.",
+    "Beach glass glows too, but it has an even colour, sometimes bubbles, no bands, and is softer than agate."
+  ],
+  "footnotes": {
+    "geode": {
+      "kind": "technical",
+      "title": "Thunderegg or geode",
+      "text": "A geode is any rock with a hollow lined with crystals, however it formed. A thunderegg is a particular structure that forms in rhyolite and its ash, with a shell of altered volcanic rock and a star-shaped core. A thunderegg with a hollow centre is also a geode, but most geodes, such as the limestone geodes of the American Midwest, are not thundereggs."
+    },
+    "carnelian": {
+      "kind": "digression",
+      "title": "Carnelian and orange agates",
+      "text": "The orange of carnelian comes from traces of iron oxide in the chalcedony. Many agates in gravel also have an orange or yellow skin where iron from the water around them stained their outer layers, so a stone that is white or clear inside can look orange on the beach."
+    }
+  }
+}

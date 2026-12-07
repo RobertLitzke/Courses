@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.2 beta | 41 | 0 | 0 | 35 | 41 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.2 beta | 23 | 0 | 0 | 23 | 23 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.2 beta | 31 | 0 | 0 | 31 | 31 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.2 beta | 2026-12-07 | no: 35 to copy-edit, 41 to fact-check |
-| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 23 to copy-edit, 23 to fact-check |
+| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 31 to copy-edit, 31 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -775,6 +775,14 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 21 | Why do old marble gravestones blur? (`graves`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How building stones weather and why (marble dissolving, faster in smoky air; sandstone flaking; granite and slate lasting); a cemetery as a rock collection to name from the path; the final tray; and how to write a label. |
 | 101 | How did a shower of stones convince the scientists? (`chladni`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Chladni's argument and the L'Aigle fall of 1803; stony, iron and stony-iron meteorites; fusion crust, thumbprints, metal flecks and chondrules; and the Widmanstätten pattern. |
 | 102 | Meteorite or meteorwrong? (`meteorwrong`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How a meteorite hunter checks a candidate: heft, the magnet, streak and a look inside; the usual impostors (slag, iron concretions, magnetite and basalt); moissanite, a mineral first found in a meteorite crater; and what to do with a stone that might be from space. |
+| 201 | Why are there Canadian stones on Seattle beaches? (`canadian-stones`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How the Puget lobe of the ice sheet carried stones from British Columbia into the Puget Lowland; Four Mile Rock, Wedgwood Rock and Big Rock; where the other stones on a Puget Sound beach come from; and how to sort a beach by source. |
+| 202 | What are the Cascade volcanoes made of? (`cascades`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The ash of Mount St. Helens in 1980; andesite and dacite as the Cascades' main rocks, with basalt from smaller vents; pumice and tuff; and how to tell a lahar deposit from glacial till. |
+| 203 | How did a forest end up under lava? (`vantage`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The petrified logs at Vantage and Washington's state gem; the Columbia River basalts and how to read a flow in a road cut; and how to recognise petrified wood in the hand. |
+| 204 | Why is a mountain near Bellingham made of olivine? (`twin-sisters`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The Twin Sisters dunite, a slab of the Earth's mantle on the surface; why olivine weathers orange; serpentinite as mantle rock that met water; and how to recognise both in the Nooksack's gravel. |
+| 205 | Where do the agates on Washington beaches come from? (`agates`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Thundereggs, Oregon's state rock; how agate fills holes in lava and ash; why agates turn up on Puget Sound and Pacific beaches; and how to hunt them with the low sun and tell them from beach glass. |
+| 206 | What is the Capitol in Olympia made of? (`stone-walk`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Washington's three building sandstones, Wilkeson, Tenino and Chuckanut, and Index granite; how Seattle rebuilt in stone and brick after the fire of 1889; and how to name the stones of a city street, from local sandstone to imported marble, limestone and terra cotta. |
+| 207 | Why is the beach at Ruston black and glassy? (`ruston`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The Asarco smelter at Ruston and its slag; what slag is and how a furnace makes it; the smelter's plume of arsenic and lead; and how to recognise slag and keep away from it. |
+| 208 | Where may you collect rocks in Washington? (`wa-collecting`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Why a stone belongs to the owner of the land it lies on, from the Willamette meteorite case; who manages the land in Washington and what each allows; tidelands and beaches; and how to collect without harm. |
 
 ## Clocks in living things <a id="clocks"></a>
 

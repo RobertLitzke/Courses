@@ -1,0 +1,208 @@
+{
+  "id": "wa-collecting",
+  "n": 208,
+  "title": "Where may you collect rocks in Washington?",
+  "teaches": "Why a stone belongs to the owner of the land it lies on, from the Willamette meteorite case; who manages the land in Washington and what each allows; tidelands and beaches; and how to collect without harm",
+  "parts": [
+    {
+      "title": "The stone that went to court",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1902 Ellis Hughes, a miner living near West Linn in Oregon, found a huge pitted lump of iron in the woods a short way from his land. He recognised it as a meteorite, the largest ever found in the United States, about 15 tonnes. It lay on land owned by the Oregon Iron and Steel Company, so Hughes and his son quietly built a wooden cart and a winch and, over about three months, winched it some three-quarters of a mile onto their own property, where he put it in a shed and charged visitors to see it."
+        },
+        {
+          "type": "text",
+          "text": "The company sued, and in 1905 the Oregon Supreme Court decided that the meteorite was part of the land where it had lain and belonged to the landowner, not to its finder. The company sold it, and the **Willamette meteorite** went to the American Museum of Natural History in New York, where it still stands. The Clackamas people, whose descendants belong to the Confederated Tribes of Grand Ronde, knew the stone long before Hughes, as **Tomanowos**,[^tomanowos] and since 2000 an agreement with the museum lets the tribe hold a private ceremony with it each year."
+        },
+        {
+          "type": "text",
+          "text": "The principle in the case is the one every collector meets: **a stone belongs to whoever owns or manages the land it lies on**, and taking it needs their permission, given in a law, a rule or a word.[^rcw] In Washington most of the good collecting ground is public land, and each kind of public land has its own rules."
+        }
+      ]
+    },
+    {
+      "title": "Who manages the land",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Collecting in Washington, by land manager",
+          "points": [
+            "**National parks** (Olympic, Mount Rainier, North Cascades): no collecting of any rock, mineral or fossil, on land or beach.",
+            "**State parks**: removing natural objects, rocks included, is forbidden by state law, so the agates of a state park beach stay there.",
+            "**National forests**: small amounts of common rocks and minerals for personal use are generally allowed, but some forests and districts set their own rules or ask for a permit, and the Mount St. Helens National Volcanic Monument forbids collecting. Check with the ranger district.",
+            "**Bureau of Land Management land**, mostly east of the Cascades: casual collecting by hand is allowed, and petrified wood up to 25 pounds a day plus one piece, and 250 pounds a year, not for sale.",
+            "**State trust land** of the Department of Natural Resources: managed to earn money for schools, and generally not open to collecting without permission; ask the region office.",
+            "**Tribal land**: only with the tribe's permission.",
+            "**Private land**, including fee-dig sites: only with the owner's permission."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Rules change and maps are not always clear about who owns what, so a quick call or a look at the manager's website before a trip saves trouble. Rock clubs know their local ground well, and many hold field trips to sites where they have permission or a lease."
+        }
+      ]
+    },
+    {
+      "title": "Beaches and tidelands",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Beaches are the most confusing. In most states the **tidelands**, between high and low tide, belongs to the public, but in the nineteenth and early twentieth centuries Washington sold much of its tidelands to private owners, and today a large share of the tidelands of Puget Sound, by most estimates more than half, is private. A public beach access may lead onto a strip of public beach between private tidelands on either side, and the boundaries are seldom marked. County parcel maps show who owns a tideland, and public beaches are listed by the state and by counties."
+        },
+        {
+          "type": "text",
+          "text": "On public beaches outside parks and marine preserves, picking up a few loose pebbles is often tolerated, though it is not a right, but digging into bluffs, prying at bedrock and taking large amounts are not, and posted local rules always win. Collect with care: don't dig into the foot of a bluff, which can collapse, watch the tide, and leave any stone with seaweed, barnacles or other life on it where it lies."
+        }
+      ]
+    },
+    {
+      "title": "The tray: the whole Northwest",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray mixes stones from the whole branch: beach cobbles from the north, Cascade lavas, Columbia basin silica, the Twin Sisters' olivine, and slag."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Ten cobbles from a beach where collecting is allowed, sorted on a towel.",
+          "options": {
+            "tests": [
+              11
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Stones from across the Pacific Northwest.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "wa-collecting",
+            "species": [
+              "granodiorite",
+              "greenstone",
+              "chert",
+              "andesite",
+              "dacite",
+              "basalt",
+              "pumice",
+              "tuff",
+              "petrified-wood",
+              "agate",
+              "jasper",
+              "olivine",
+              "serpentinite",
+              "slag",
+              "glass",
+              "sandstone"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "edge",
+              "float",
+              "fizz"
+            ],
+            "count": 6,
+            "review": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on where you may collect.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Ellis Hughes lose the Willamette meteorite?",
+                "choices": [
+                  "It had lain on the company's land, and the court held that it belonged to the landowner",
+                  "Meteorites always belong to the government",
+                  "He had found it in a national park",
+                  "It was too big to own"
+                ],
+                "answer": 0,
+                "why": "The Oregon Supreme Court ruled in 1905 that the meteorite was part of the land it lay on."
+              },
+              {
+                "ask": "You find a fine agate on a beach in Olympic National Park. What may you do with it?",
+                "choices": [
+                  "Look at it, photograph it and leave it",
+                  "Take it home if it is smaller than a fist",
+                  "Take it if no ranger is near",
+                  "Take one agate a day"
+                ],
+                "answer": 0,
+                "why": "National parks forbid collecting any rock, mineral or fossil."
+              },
+              {
+                "ask": "Where may a collector take some petrified wood without asking anyone, within set limits?",
+                "choices": [
+                  "On Bureau of Land Management land east of the Cascades",
+                  "In Ginkgo Petrified Forest State Park",
+                  "In Mount Rainier National Park",
+                  "On a farmer's field beside the road"
+                ],
+                "answer": 0,
+                "why": "BLM allows 25 pounds a day plus one piece, and 250 pounds a year, for personal use; parks forbid it, and a farmer's field needs the owner's permission."
+              },
+              {
+                "ask": "Why can't you assume that a Puget Sound beach below the high-tide line is public?",
+                "choices": [
+                  "Washington sold much of its tidelands, and a large share is private",
+                  "All tidelands belong to the tribes",
+                  "The tide line moves every year",
+                  "Beaches belong to the nearest city"
+                ],
+                "answer": 0,
+                "why": "Washington sold many of its tidelands to private owners, and by most estimates more than half of Puget Sound's are private."
+              },
+              {
+                "ask": "From an earlier tray: a rusty-orange stone from a river near Bellingham is glassy green where it is broken. What is it?",
+                "choices": [
+                  "Dunite, a rock of olivine",
+                  "Jasper",
+                  "Greenstone",
+                  "Serpentinite"
+                ],
+                "answer": 0,
+                "why": "Olivine weathers to an orange rind over fresh green olivine. Greenstone is dull, serpentinite waxy, and jasper usually red or brown all through."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A stone belongs to whoever owns the land it lies on, as the Willamette meteorite case decided, so collecting needs the owner's or manager's permission.",
+    "In Washington, national parks and state parks forbid collecting; national forests allow small amounts for personal use, and BLM land allows casual collecting with set limits on petrified wood.",
+    "A large share of Puget Sound's tidelands is private, so check who owns a beach, never dig into the foot of a bluff, and watch the tide."
+  ],
+  "footnotes": {
+    "tomanowos": {
+      "kind": "digression",
+      "title": "Tomanowos",
+      "text": "The Clackamas regarded the meteorite as a being that had come from the sky, and rainwater gathered in its hollows was used to wash and heal. In 1999 the Confederated Tribes of Grand Ronde asked the museum to return it; the agreement reached in 2000 left it in New York but gave the tribe access for an annual private ceremony, and says that the museum will return it if it ever stops displaying it."
+    },
+    "rcw": {
+      "kind": "technical",
+      "title": "Where the rules are written",
+      "text": "The ban on collecting in national parks is in the federal rules for the National Park Service (36 CFR 2.1); the Bureau of Land Management's petrified wood limits are in 43 CFR 3622. Washington's state park rule is in state law and the rules of the Parks and Recreation Commission. The rules are worth reading at the source, since summaries on collecting websites are often out of date."
+    }
+  }
+}

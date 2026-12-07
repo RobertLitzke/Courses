@@ -52,5 +52,5 @@ export const COL = {
 } as const;
 export type ColorKey = keyof typeof COL;
 
-/** The slider coloured by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
-export const { slider, prose, tint } = courseKit(COL);
+/** The slider and dial coloured by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
+export const { slider, dial, prose, tint } = courseKit(COL);
