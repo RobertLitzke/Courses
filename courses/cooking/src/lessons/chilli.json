@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "Inside the fruit, capsaicin is made in the pale ribs, the placenta, that hold the seeds. The seeds pick it up by touching the ribs, so scraping out both ribs and seeds removes most of a chilli's heat while keeping its fruity flavour. Drying concentrates capsaicin along with everything else, and it survives cooking almost untouched, so an hour of simmering does not make a curry milder."
+          "text": "Inside the fruit, capsaicin is made in the pale ribs, the placenta, that hold the seeds.[^birds] The seeds pick it up by touching the ribs, so scraping out both ribs and seeds removes most of a chilli's heat while keeping its fruity flavour. Drying concentrates capsaicin along with everything else, and capsaicin survives cooking almost untouched, so an hour of simmering does not make a curry milder."
         },
         {
           "type": "text",
@@ -60,11 +60,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mustard, wasabi and horseradish burn too, but differently. Their heat comes from allyl isothiocyanate, which the plant makes only when its cells are crushed and an enzyme meets its precursor, a defence that bursts out of damaged tissue. The compound triggers TRPA1, a neighbouring pain receptor, and it is volatile, so it rises up the nose, stings sharply and fades within moments. Capsaicin is not volatile; it stays on the tongue and lingers."
+          "text": "Mustard, wasabi and horseradish burn too, but differently. The sharp kick of brown and black mustard, wasabi and horseradish comes from allyl isothiocyanate, which the plant produces only when crushed cells let an enzyme meet its precursor, a defence that bursts out of damaged tissue. The compound triggers TRPA1, a neighbouring pain receptor, and because it is volatile it shoots up the nose, stings sharply and fades within moments. Capsaicin is not volatile; it stays on the tongue and lingers."
         },
         {
           "type": "text",
-          "text": "That difference governs how each is used. Mustard powder mixed with cold water reaches full strength after about 10 minutes, as the enzyme works, and loses its punch if cooked for long. Grated wasabi and horseradish are used fresh. Chilli can go in at any stage and stay hot."
+          "text": "That difference governs how each is used. Mustard powder mixed with cold water reaches full strength after about 10 minutes while the enzyme works (hot water or vinegar slows it down), and loses its punch if cooked for long. Grated wasabi and horseradish are used fresh. Chilli can go in at any stage and stay hot."
         },
         {
           "type": "text",
@@ -73,11 +73,11 @@
       ]
     },
     {
-      "title": "Why water fails and milk works",
+      "title": "Cooling the burn",
       "blocks": [
         {
           "type": "text",
-          "text": "Capsaicin barely dissolves in water. A sip of cold water cools the mouth for a moment, then sweeps the capsaicin around and leaves it where it was. Capsaicin dissolves readily in fat and in alcohol, and it is held by some proteins. Predict which drink calms the burn fastest, then turn on the evidence."
+          "text": "Capsaicin barely dissolves in water. A sip of cold water cools the mouth for a moment, then sweeps the capsaicin around and leaves it where it was. Capsaicin dissolves readily in fat and binds to certain proteins (it dissolves in strong spirits too, though beer is mostly water and ethanol makes TRPV1 more sensitive). Predict which drink calms the burn fastest, then reveal the evidence."
         },
         {
           "type": "interactive_diagram",
@@ -89,7 +89,7 @@
             "ideas": [
               { "name": "Water" },
               { "name": "Sparkling water" },
-              { "name": "Sugar water" },
+              { "name": "Sweet fruit drink" },
               { "name": "Milk" }
             ],
             "clues": [
@@ -105,8 +105,8 @@
               },
               {
                 "name": "Sweet helps a little",
-                "text": "Sugar water eased the burn more than water, but less than the best drink tested",
-                "rules": ["Sugar water"]
+                "text": "A sweet, still fruit drink eased the burn more than water, but less than the best drink tested",
+                "rules": ["Sweet fruit drink"]
               }
             ],
             "guess": "Which drink calms the burn fastest?",
@@ -125,7 +125,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The fix for a pot that is too hot is to lower the amount of capsaicin in each spoonful. Add more of everything except chilli: more coconut milk, more vegetables, more tofu, more stock, then rebalance the salt, sugar and acid. Splitting the pot works well: freeze half of the over-hot curry and finish the other half with a second tin of coconut milk and more vegetables and tofu, so that nothing is wasted."
+          "text": "The fix for a pot that is too hot is to lower the amount of capsaicin in each spoonful. Dilute the dish with everything except chilli (extra coconut milk, vegetables, tofu or stock), then rebalance the salt, sugar and acid. Splitting the pot works well: freeze half of the over-hot curry and finish the other half with a second tin of coconut milk and extra vegetables and tofu, so nothing goes to waste."
         },
         {
           "type": "text",
@@ -133,7 +133,7 @@
         },
         {
           "type": "text",
-          "text": "Prevention is easier. Add chilli in stages, starting with half, and taste after a few minutes of simmering; heat also builds over the first few mouthfuls of a meal, so taste twice before adding more. Fresh chillies are best added early when you want their heat spread evenly through the dish, and dried flakes, chilli oil or sliced fresh chilli at the table let each person choose."
+          "text": "Better still, add chilli in stages: start with half and taste after a few minutes of simmering. Because heat builds over the first few mouthfuls of a meal, taste twice before adding more. Fresh chillies go in early when you want their heat woven through the dish, while dried flakes, chilli oil or sliced fresh chilli at the table let each person choose."
         }
       ]
     },
@@ -172,11 +172,11 @@
         },
         {
           "type": "text",
-          "text": "Spoon the thick cream from the top of the coconut milk into a wide pan and simmer it over medium heat for 3 to 5 minutes, until oil starts to separate and pool. Fry the paste in it for 3 to 4 minutes, stirring, until it smells fragrant and loses its raw edge; this blooms the paste's aromas in the coconut fat, as lesson 4 described. Add the rest of the coconut milk, the water, the vegetables and the tofu, and simmer for 8 to 10 minutes until the vegetables are just tender."
+          "text": "Spoon the thick cream from the top of the coconut milk into a wide pan and simmer it over medium heat for 3 to 5 minutes, until oil starts to separate and pool (if your tin contains stabilisers and will not split, add a spoonful of neutral oil). Fry the paste in it for 3 to 4 minutes, stirring, until it smells fragrant and loses its raw edge; this blooms the paste's aromas in the coconut fat, as lesson 4 described. Add the rest of the coconut milk, the water, the vegetables and the tofu, and simmer for 8 to 10 minutes until the vegetables are just tender."
         },
         {
           "type": "text",
-          "text": "Season with soy sauce, sugar and lime juice, tasting between each, until it is hot, salty, sweet and sour at once with none of them standing out. Stir in the basil off the heat and serve with jasmine rice and the raita below."
+          "text": "Season with soy sauce, sugar and lime juice, tasting between each, until it is hot, salty, sweet and sour at once with none of them standing out. Stir in the basil off the heat and serve with jasmine rice, or with the cooling raita below if the pot ran hot."
         }
       ]
     },
@@ -273,7 +273,7 @@
   ],
   "summary": [
     "Chilli heat is capsaicin setting off the pain receptor that warns of scalding, so it is a burn rather than a taste, and it survives long cooking.",
-    "Add chilli in stages, tasting after a few minutes, because chillies of one name can differ tenfold in heat and the burn builds over a meal.",
+    "Add chilli in stages, tasting after a few minutes, because generic recipe calls like \"green chillies\" span a tenfold heat range, individual fruits vary, and the burn builds over a meal.",
     "Capsaicin cannot be taken out of a pot, so dilute it with more of everything except chilli; at the table, milk, yogurt and starchy sides calm the burn and water does not.",
     "Mustard, wasabi and horseradish burn briefly and up the nose because their compound is volatile, while Sichuan pepper numbs instead of burning."
   ],
@@ -286,7 +286,12 @@
     "milk": {
       "kind": "technical",
       "title": "The Penn State drinks trial",
-      "text": "Nolden and Hayes tested plain water, seltzer, sugar water, several sweetened and fizzy drinks, and skimmed and whole milk. Both milks lowered the burn most, the sweet drinks came next, and water and seltzer did least. The authors suggest that casein, milk's main protein, helps carry capsaicin away, alongside milk's fat and sugar."
+      "text": "Nolden, Lenart and Hayes tested plain water, seltzer, cola, non-alcoholic beer, a sweetened fruit drink (Kool-Aid), and skimmed and whole milk. Both milks lowered the burn most, the sweet non-fizzy drink came next, and water, seltzer, cola and non-alcoholic beer did least. The authors suggest that casein, milk's main protein, helps carry capsaicin away, alongside milk's fat and sugar."
+    },
+    "birds": {
+      "kind": "digression",
+      "title": "Why chillies are hot",
+      "text": "Wild chillies did not evolve capsaicin to season curries; they evolved it to keep mammals away. Mammals grind seeds with their molars and destroy them, whereas birds swallow berries whole and scatter intact seeds across wide distances. Birds carry a slightly different version of TRPV1 that ignores capsaicin, so they eat chillies freely while mammals back off, a selective defence demonstrated by Joshua Tewksbury and Gary Nabhan in 2001."
     }
   }
 }

@@ -5,7 +5,7 @@
   "teaches": "Fat as a solvent for aroma, blooming whole and ground spices, fat as richness, choosing a fat by heat and then by flavour, garlic stored in oil",
   "parts": [
     {
-      "title": "Two pots of the same dal",
+      "title": "Boiled spices versus a sizzling tadka",
       "blocks": [
         {
           "type": "text",
@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "The second pot smells of cumin from across the kitchen and tastes of it in every spoonful. The first tastes faintly of boiled seeds. The spices and the quantities are identical; the difference lies in where the flavour went and what heat it saw on the way."
+          "text": "The second pot smells of cumin from across the kitchen and tastes of it in every spoonful. The first tastes faintly of boiled seeds. The spices and quantities are identical; the difference comes down to where the flavour compounds dissolved and how hot the seeds got."
         }
       ]
     },
@@ -30,7 +30,7 @@
         },
         {
           "type": "text",
-          "text": "Heat adds a second change. Oil for a tadka sits at about 160 to 180 °C (320 to 355 °F), far above water's 100 °C (212 °F), hot enough to toast the outside of a seed. Toasting builds new roasted flavours by the same browning reactions that colour bread crust, which lesson 10 covers. A seed simmered in water never gets hot enough for that."
+          "text": "Oil for a tadka sits at about 160 to 180 °C (320 to 355 °F), well above water's 100 °C (212 °F) ceiling and hot enough to toast the outside of a seed. Toasting builds roasted aromas through the same browning reactions that colour bread crust, which lesson 10 covers. A seed simmered in water never gets hot enough for that."
         }
       ]
     },
@@ -39,11 +39,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Frying spices in fat is called **blooming**, and its timing depends on the spice's size. A whole cumin or mustard seed needs 30 seconds to a minute in hot fat: the seeds darken a shade, smell toasty and start to crackle as the water inside them turns to steam. Ground spice has vastly more surface for its weight, so it toasts in seconds and burns soon after, turning bitter and dark."
+          "text": "Frying spices in fat is called **blooming**, and its timing depends on the spice's size. Whole cumin or mustard seeds need roughly 15 to 45 seconds in hot fat: they darken a shade, smell toasty and start to crackle as the moisture inside turns to steam. Ground spice has vastly more surface for its weight, so it toasts in seconds and burns right after, turning dark and bitter."
         },
         {
           "type": "text",
-          "text": "That gives the order of most tadkas (also called tempering) and spice pastes. Whole spices go into the hot fat first. Fresh aromatics such as garlic, ginger, curry leaves or onion follow, and their moisture cools the pan a little. Ground spices go in last, often with the pan off the heat or straight after a splash of liquid, for a few seconds only. In a curry that cooks on, ground spices are usually stirred into the softened onions, where the onions' water keeps the temperature down."
+          "text": "That sets the order of most tadkas (also called tempering) and spice pastes. Whole spices hit the hot fat first. Fresh aromatics such as garlic, ginger, curry leaves or onion follow, and their moisture cools the pan slightly. Ground spices go in last, either off the heat or for a few seconds right before a splash of liquid cools the oil. In a curry that cooks on, ground spices are usually stirred into softened onions, whose water keeps the temperature from spiking."
         }
       ]
     },
@@ -56,7 +56,7 @@
         },
         {
           "type": "text",
-          "text": "Fat added at the end tastes richer than the same amount cooked in at the start. A spoon of butter swirled into a pan sauce off the heat, or good olive oil poured over a bowl of beans at the table, stays as droplets that the tongue can feel. Cooked for an hour, the same fat merges into the dish and its own flavour fades."
+          "text": "Fat added at the end tastes richer than the same amount cooked in from the start. A knob of butter whisked into a pan sauce off the heat emulsifies into fine suspended droplets that coat the tongue, and good olive oil drizzled over a bowl of beans sits right on the surface where it hits your palate and nose first. Simmered for an hour, the same fat disperses through the pot while its fresh aroma boils away."
         }
       ]
     },
@@ -73,7 +73,7 @@
         },
         {
           "type": "text",
-          "text": "Butter is a special case. It is about 80 percent fat, with water and milk solids making up the rest. The water boils off first, which is the quiet foaming of butter in a pan, and then the milk solids brown and go nutty. Taken further they burn, so plain butter suits gentle heat only. **Ghee** is butter cooked until the water has gone and the solids have browned, then strained of them; with no solids left to burn, it takes the heat of a tadka or a sear."
+          "text": "Butter is a special case. It is about 80 percent fat, with water and milk solids making up the rest. The water boils off first, causing the steady foaming of butter in a pan, and then the milk solids brown and turn nutty. Taken further they burn, so plain butter suits gentle to moderate heat. **Ghee** is butter cooked until the water has gone and the solids have browned, then strained of them; with no solids left to burn, it handles the heat of a tadka or a sear.[^clarified]"
         },
         {
           "type": "interactive_diagram",
@@ -148,7 +148,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Fresh garlic, herbs or chillies kept in oil make a tempting jar of flavour, and a real risk. Spores of the bacterium *Clostridium botulinum* live in soil and turn up on garlic and herbs. They are harmless in air, but oil shuts out oxygen, and at room temperature the spores can grow and make botulinum toxin, which causes a paralysing illness without any change in smell or taste.[^botulism] Make garlic or herb oil in small amounts, keep it in the fridge and use it within four days, or freeze it. Oils cooked hot with dried chilli flakes and no fresh garlic, like the chilli oil below, are much lower risk, but they still keep best in the fridge."
+          "text": "Fresh garlic, herbs or chillies kept in oil make a tempting jar of flavour, and a real hazard. Spores of the bacterium *Clostridium botulinum* live in soil and turn up on garlic and herbs. They cannot grow where oxygen is present, but oil seals air out, and fresh garlic supplies the moisture they need; at room temperature the spores can wake up and produce botulinum toxin, which causes a paralysing illness with no warning smell or taste.[^botulism] Make fresh garlic or herb oil in small batches, keep it in the fridge and use it within four days, or freeze it. Oils infused with dried chilli flakes and no fresh garlic, like the chilli oil below, are much lower risk because dried flakes lack the water bacteria need to grow, though they still keep best in the fridge."
         }
       ]
     },
@@ -200,7 +200,7 @@
         },
         {
           "type": "text",
-          "text": "Put the chilli flakes, Sichuan pepper, salt, sugar and sesame seeds in a heatproof bowl. Heat the oil with the whole spices over medium heat until the spices sizzle steadily and the oil reaches about 120 °C (250 °F), 5 to 8 minutes; without a thermometer, it is ready when a chilli flake dropped in sizzles at once but does not darken within ten seconds. Lift out the whole spices and pour the oil over the chilli in two or three stages, stirring between. Oil much hotter than this blackens the flakes and turns them bitter; cooler oil leaves them raw-tasting. Stir in the soy sauce once the bubbling stops. Keep it in a jar in the fridge, use it within a month, and spoon it over noodles, eggs, dumplings, rice and roasted vegetables."
+          "text": "Put the chilli flakes, Sichuan pepper, salt, sugar and sesame seeds in a heatproof bowl. Heat the oil with the whole spices over medium heat until the spices sizzle steadily and the oil reaches 150 to 160 °C (300 to 320 °F), 5 to 8 minutes; without a thermometer, it is ready when a chilli flake dropped in sizzles briskly at once without darkening within ten seconds. Lift out the whole spices and pour the oil over the chilli in two or three stages, stirring between. Oil much hotter than 180 °C (355 °F) blackens the flakes and turns them bitter; oil too cool leaves them raw-tasting. Once the oil has cooled slightly and stopped bubbling, stir in the soy sauce (it will settle to the bottom in the jar, so stir before spooning). Keep it in a jar in the fridge, use it within a month, and spoon it over noodles, eggs, dumplings, rice and roasted vegetables."
         }
       ]
     },
@@ -285,12 +285,17 @@
     "smoke": {
       "kind": "technical",
       "title": "Smoke point is not stability",
-      "text": "Smoke point measures when a fat starts to break down visibly, not how much it degrades over a long cook. In 2018 the Australian laboratory Modern Olives heated ten common oils for six hours and found that extra virgin olive oil, despite a modest smoke point, formed fewer harmful polar compounds than several oils with higher ones, because its antioxidants slow oxidation."
+      "text": "Smoke point measures when a fat starts to break down visibly, not how much it degrades over a long cook. In 2018 the Australian laboratory Modern Olives heated ten common oils at 180 °C for six hours and found that extra virgin olive oil, despite a modest smoke point, formed fewer harmful polar compounds than several oils with higher ones, because its high share of monounsaturated fat and its natural antioxidants resist oxidation."
     },
     "botulism": {
       "kind": "digression",
       "title": "The Vancouver garlic of 1985",
       "text": "In 1985, 36 people fell ill with botulism after eating at a restaurant in Vancouver, traced to a jar of chopped garlic in soybean oil kept unrefrigerated. A smaller outbreak in Kingston, New York, in 1989 had the same cause. Afterwards the US Food and Drug Administration required commercial garlic-in-oil to be acidified, since the bacterium cannot grow in food more acidic than about pH 4.6, the scale from lesson 3."
+    },
+    "clarified": {
+      "kind": "technical",
+      "title": "Clarified butter versus ghee",
+      "text": "French clarified butter and Indian ghee start the same way, by melting butter to separate fat from water and milk solids, but stop at different moments. Clarified butter is skimmed and strained as soon as the water evaporates, keeping a clean, mild dairy taste; ghee cooks longer so the milk solids toast and brown by Maillard reactions before straining, leaving behind its deeper nutty aroma."
     }
   }
 }

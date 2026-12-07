@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.1 beta | 11 | 17 | 0 | 8 | 11 | 0 | 0 |
+| [Kitchen Theory](#cooking) | 0.1 beta | 11 | 17 | 0 | 5 | 11 | 0 | 0 |
 | [Rocks & Minerals](#rocks) | 0.1 beta | 5 | 16 | 0 | 5 | 5 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.1 beta | 2026-12-07 | no: 17 lessons to write, 8 to copy-edit, 11 to fact-check |
+| Kitchen Theory | 0.1 beta | 2026-12-07 | no: 17 lessons to write, 5 to copy-edit, 11 to fact-check |
 | Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 16 lessons to write, 5 to copy-edit, 5 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -700,16 +700,16 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Kitchen Theory <a id="cooking"></a>
 
-`courses/cooking`, version 0.1 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. Lessons 1 to 3 written 7 Dec 2026; figures are drawn stills and live figures, with no photos planned for now.
+`courses/cooking`, version 0.1 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. Lessons 1 to 14 written 7 Dec 2026; 1 to 6 revised by Rob with Gemini; figures are drawn stills and live figures, with no photos planned for now.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why does restaurant food taste better than mine? (`taste`) |  | awaiting fact check |  | The five tastes, richness, chilli heat and aroma; the tongue map myth; what restaurant cooks add; tasting a dish to find what it lacks. |
 | 2 | When should you salt? (`salt`) |  | awaiting fact check |  | Osmosis and diffusion, why thick food takes so much longer, salting early or late, the 1 percent anchor and weighing your own pinch. |
 | 3 | Why does a squeeze of lemon fix a heavy dish? (`acid`) |  | awaiting fact check |  | The pH scale, the kitchen's acids, sourness against sweetness and richness, acid at the end to brighten or early to keep things firm, quick pickles. |
-| 4 | Why do spices go into hot oil first, and which fat do you use? (`fat`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Fat as a solvent for aroma, blooming whole and ground spices, fat as richness, choosing a fat by heat and then by flavour, garlic stored in oil. |
-| 5 | Why do kombu and shiitake taste stronger together? (`umami`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Glutamate and the nucleotides, synergy against simply adding more, everyday sources of umami, and MSG. |
-| 6 | How do you rescue a dish that is too hot? (`chilli`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Capsaicin and the heat receptor, mustard, wasabi and Sichuan pepper, why water does not cool chilli and milk does, rescuing a dish and adding heat in stages. |
+| 4 | Why do spices go into hot oil first, and which fat do you use? (`fat`) |  | awaiting fact check |  | Fat as a solvent for aroma, blooming whole and ground spices, fat as richness, choosing a fat by heat and then by flavour, garlic stored in oil. |
+| 5 | Why do kombu and shiitake taste stronger together? (`umami`) |  | awaiting fact check |  | Glutamate and the nucleotides, synergy against simply adding more, everyday sources of umami, and MSG. |
+| 6 | How do you rescue a dish that is too hot? (`chilli`) |  | awaiting fact check |  | Capsaicin and the heat receptor, mustard, wasabi and Sichuan pepper, why water does not cool chilli and milk does, rescuing a dish and adding heat in stages. |
 | 7 | Why do some herbs go in at the start, and why is crushed garlic sharper? (`aroma`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Volatile aroma and heat, woody and tender herbs, whole and ground spices, toasting, and the enzyme reaction that makes cut garlic and onion sharp. |
 | 8 | Why does a thick piece take so much longer? (`heat`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Conduction, convection and radiation, how fast water, steam, oil and air deliver heat, the square law for thickness and where it bends, and carry-over cooking. |
 | 9 | Why does food stick, and how hot is hot? (`pans`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Hobs and pan materials, conductivity against heat capacity, seasoning, why food sticks and when it releases, and two pan heats with their cues: skating water for searing, quietly foaming butter for gentle cooking. |
