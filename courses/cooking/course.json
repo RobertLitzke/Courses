@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.2",
+    "version": "0.3",
     "stage": "beta",
     "date": "2026-12-07",
-    "note": "All 29 trunk lessons are written: Part III on texture (eggs, vegetables, starch, crisp and tofu, emulsions, cheese, bread, set desserts) and Part IV on planning (weeknight timing, adapting recipes, meal prep, leftovers, cooking without a recipe), with two new live figures, split and rescue and the kitchen timeline.",
+    "note": "All three launch branches are written: tools, cuisines and lighter cooking, eighteen lessons beside the 29 in the trunk. None has been fact-checked yet.",
     "history": [
+      {
+        "version": "0.2",
+        "stage": "beta",
+        "date": "2026-12-07",
+        "note": "All 29 trunk lessons are written: Part III on texture (eggs, vegetables, starch, crisp and tofu, emulsions, cheese, bread, set desserts) and Part IV on planning (weeknight timing, adapting recipes, meal prep, leftovers, cooking without a recipe), with two new live figures, split and rescue and the kitchen timeline."
+      },
       {
         "version": "0.1",
         "stage": "beta",
