@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 41 | 47 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.2 beta | 47 | 0 | 0 | 47 | 47 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.2 beta | 54 | 0 | 0 | 54 | 54 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.3 beta | 2026-12-07 | no: 41 to copy-edit, 47 to fact-check |
-| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 47 to copy-edit, 47 to fact-check |
+| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 54 to copy-edit, 54 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -805,6 +805,13 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 502 | How do diamonds reach the surface? (`kimberlite`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The Eureka diamond and the Kimberley rush; diamonds forming more than 150 km down under the old cores of continents; kimberlite, the fast, gassy magma that carries them up in pipes; why speed matters; and diamonds as samples of the deep Earth, from the Cullinan to a speck of water-bearing ringwoodite. |
 | 503 | Can a gem be grown by an animal? (`organic-gems`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Pearls from natural to cultured, and the necklace that bought a Fifth Avenue mansion; why nacre shimmers; amber as fossil resin; jet and Victorian mourning; precious coral; and how each is told from its plastic and glass imitations without harming it. |
 | 504 | How are gems graded? (`grading`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How the 4Cs and the D-to-Z colour scale gave diamonds a common language; colour, clarity, cut and carat weight, and why price climbs faster than size; how coloured stones are judged differently; and how grading labs tell natural, laboratory-grown and treated stones apart. |
+| 601 | When is a rock an ore? (`cut-off`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Daniel Jackling's bet that low-grade copper could be mined at a profit, and the pit at Bingham Canyon; grade, cost and price, and the cut-off grade that divides ore from waste; why ore is an economic word, not a kind of rock; and what a mine leaves behind. |
+| 602 | What did a Renaissance mine look like? (`agricola`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Georgius Agricola, a town doctor in the silver boom town of Joachimsthal, and his De re metallica of 1556; how sixteenth-century miners found veins, drained and aired their shafts and smelted their ore; the coin that named the dollar; and the miners' lung disease that turned out to be radon. |
+| 603 | Why did the Bronze Age need tin? (`tin`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The Uluburun shipwreck and its ten tonnes of copper and one of tin; why bronze is copper with about a tenth tin; cassiterite, the heavy black ore of tin, and why it gathers in stream gravels below granite; tin streaming in Cornwall; and how the chemistry of ingots traces a Bronze Age trade across thousands of kilometres. |
+| 604 | Where does iron ore come from? (`banded-iron`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Lang Hancock's flight down a red gorge in 1952 and the ban on exporting iron ore; banded iron formations, laid down on the sea floor between about 2.8 and 1.8 billion years ago; how oxygen from early life rusted the iron out of the sea; the Great Oxidation; rich hematite ore and Minnesota's taconite; and tiger iron in the rock shop. |
+| 605 | Where will lithium come from? (`lithium`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Arfwedson's analysis of petalite in 1817 and the naming of lithium; pegmatites, the last watery melt of a granite, and the rare elements they gather; spodumene and lepidolite; lithium from hard rock, desert brines and clay; the rare earths, named from a Swedish quarry at Ytterby, and the magnets made from them; and why both are mined in so few places. |
+| 701 | How do you start a collection? (`collection`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | James Smithson, the chemist whose fortune founded the Smithsonian, and the fire that destroyed his minerals and notes; why a collection is the stones and their records together; numbering each stone and keeping a catalogue, with a copy kept elsewhere; choosing what to keep and how big; and trays, boxes and ways to arrange a collection. |
+| 702 | How do you clean a specimen? (`cleaning`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Byne's disease, the white bloom on shells and calcite in old oak cabinets, blamed on bacteria in 1899 and traced to acid fumes from the wood; cleaning with water, soap and soft brushes; which stones water, heat, vinegar or vibration will harm; using vinegar to free quartz from calcite; and storing specimens away from damp, sunlight and acid fumes, with pyrite decay as a warning. |
 
 ## Clocks in living things <a id="clocks"></a>
 

@@ -1,0 +1,196 @@
+{
+  "id": "agricola",
+  "n": 602,
+  "title": "What did a Renaissance mine look like?",
+  "teaches": "Georgius Agricola, a town doctor in the silver boom town of Joachimsthal, and his De re metallica of 1556; how sixteenth-century miners found veins, drained and aired their shafts and smelted their ore; the coin that named the dollar; and the miners' lung disease that turned out to be radon",
+  "parts": [
+    {
+      "title": "The doctor of a silver town",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1516 rich silver was found in a valley of the Ore Mountains, on what is now the border between the Czech Republic and Germany, and within a few years a town of thousands of miners had grown there: St. Joachimsthal, today Jáchymov. In 1520 the counts who owned the mines began striking large silver coins, Joachimsthalers, soon shortened to **thalers**. The coin was copied all over Europe, and its name travelled with it, into Dutch as daalder and into English as **dollar**."
+        },
+        {
+          "type": "text",
+          "text": "In 1527 the town took on a new doctor, a young scholar named Georg Bauer, who, as scholars then did, wrote in Latin under a Latin name: Georgius Agricola, both names meaning farmer. He treated the miners, and he spent his spare hours in the shafts and smelting huts, asking how everything was done. He went on to become a doctor and mayor in Chemnitz, and for more than twenty years he wrote a book about mining. *De re metallica*, On the Nature of Metals, came out in 1556, a year after his death."
+        }
+      ]
+    },
+    {
+      "title": "A book of everything",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The book has twelve parts and about 290 woodcuts, and it describes the whole business, from finding a vein to selling the metal, so exactly that it was used as a working manual in the mines of Europe and of Spanish America for two centuries. Its first English translation, in 1912, was made by Herbert Hoover, then a mining engineer and later President of the United States, and his wife Lou Henry Hoover, a geologist."
+        },
+        {
+          "type": "key_ideas",
+          "title": "What De re metallica shows",
+          "points": [
+            "**Prospecting**: veins found where streams carry pieces of ore, where hoar frost fails to settle on the ground above them, which he put down to warm vapours rising from the vein, or where trees grow poorly; Agricola describes the dowser, who walked the hills with a forked hazel rod that was meant to dip over a vein, and says a good miner has no need of it.",
+            "**Shafts and tunnels**: dug and timbered by hand, with long drainage tunnels driven from the valley so that water ran out by itself.",
+            "**Water**: where tunnels could not drain it, chains of buckets and rag-and-chain pumps driven by water wheels and horse whims lifted it.",
+            "**Air**: bellows, fans and canvas sails at the shaft head pushed fresh air down to the miners.",
+            "**Ore**: sorted by hand, crushed by water-driven stamps, washed on sloping tables to separate the heavy ore, and smelted in furnaces with charcoal."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Agricola also wrote on minerals themselves, and sorted them by what can be seen and tested, colour, lustre, hardness, taste and smell, instead of by their supposed magical powers, and he is often called the father of mineralogy. Several of his tests, by heft, by streak, by how a stone breaks, are in this course's kit."
+        }
+      ]
+    },
+    {
+      "title": "Goblins and Old Nick",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The miners of the Ore Mountains believed that their mines were haunted. Agricola reports their belief in small mine spirits who played tricks underground, and the miners blamed one spirit, the kobold, for an ore that looked like silver ore but yielded no silver when smelted and gave off poisonous, garlic-smelling fumes. They called it kobold ore. In the 1730s a Swedish chemist found that it held a new metal, which he named **cobalt**, after the goblin; the fumes were arsenic, which cobalt ores often carry. A copper-coloured ore that gave no copper was called Kupfernickel, Old Nick's copper, Old Nick being the devil, and the new metal found in it in 1751 was named **nickel**."
+        }
+      ]
+    },
+    {
+      "title": "The miners' disease",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Agricola wrote with pity about the miners' diseases, and above all about one that wasted their lungs. In the mines of the Carpathians, he wrote, there were women who had married seven husbands, all carried off by this disease. In the Ore Mountains the miners of Schneeberg and Joachimsthal died of a lung disease so often that it had its own name, the Schneeberg lung sickness."
+        },
+        {
+          "type": "text",
+          "text": "It was not explained for nearly four centuries. Late in the 1800s doctors found that it was lung cancer. In 1898 Marie and Pierre Curie extracted two new elements, polonium and radium, from the black pitchblende that Joachimsthal's miners had long thrown away, and in the twentieth century the cause was traced to **radon**, a radioactive gas that seeps from the uranium-bearing rock of the Ore Mountains and collects in mine air. Joachimsthal's pitchblende is uraninite, uranium oxide, and from the 1940s the town's mines were reopened for uranium, worked in part by political prisoners."
+        }
+      ]
+    },
+    {
+      "title": "The tray: an Ore Mountains vein",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds the minerals of a sixteenth-century silver and copper vein: the metal ores and the quartz, calcite and fluorite they grew with."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Streak each metallic stone on unglazed porcelain.",
+          "options": {
+            "tests": [
+              4
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Ores and vein minerals of a Renaissance silver and copper mine.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "agricola",
+            "species": [
+              "galena",
+              "pyrite",
+              "chalcopyrite",
+              "copper",
+              "gold",
+              "quartz",
+              "fluorite",
+              "calcite",
+              "hematite",
+              "magnetite"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Agricola's mines",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "How did a silver town in the Ore Mountains give English the word dollar?",
+                "choices": [
+                  "Its large silver coins, Joachimsthalers, were shortened to thalers, copied across Europe, and became daalder and dollar",
+                  "Agricola named the coin after himself",
+                  "The town's name meant 'dollar' in Czech",
+                  "The Hoovers coined the word in their translation"
+                ],
+                "answer": 0,
+                "why": "The thaler was copied widely, and its name travelled with it."
+              },
+              {
+                "ask": "Why was De re metallica used in mines for two centuries after 1556?",
+                "choices": [
+                  "It described every step of mining and smelting so exactly, with woodcuts, that it worked as a manual",
+                  "It was the only book printed in Latin",
+                  "It held maps of every silver vein in Europe",
+                  "It was required by law"
+                ],
+                "answer": 0,
+                "why": "Its detail made it practical, not only learned."
+              },
+              {
+                "ask": "Where does the name cobalt come from?",
+                "choices": [
+                  "From the kobold, a mine spirit blamed for an ore that looked like silver ore but yielded none",
+                  "From a Latin word for blue",
+                  "From the town of Coburg",
+                  "From the Swedish chemist who found it"
+                ],
+                "answer": 0,
+                "why": "Miners blamed the kobold; the ore held cobalt and arsenic."
+              },
+              {
+                "ask": "What turned out to cause the miners' lung disease of Schneeberg and Joachimsthal?",
+                "choices": [
+                  "Radon, a radioactive gas from the uranium in the rock, which caused lung cancer",
+                  "Coal dust",
+                  "Arsenic in the drinking water",
+                  "Cold, damp air"
+                ],
+                "answer": 0,
+                "why": "Radon seeps from the uranium in the rock, the same uranium as in the pitchblende the Curies used, and gathers in mine air."
+              },
+              {
+                "ask": "From an earlier tray: pale, altered granite holds tiny brassy specks with a greenish-black streak, and green stains on its weathered face. What does it suggest?",
+                "choices": [
+                  "Copper ore: chalcopyrite, with malachite stains",
+                  "Gold ore",
+                  "Iron ore",
+                  "Fool's gold in a worthless rock"
+                ],
+                "answer": 0,
+                "why": "Chalcopyrite and malachite mark copper; whether it pays depends on grade and price."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Agricola, town doctor in the silver boom town of Joachimsthal, described every step of mining and smelting in *De re metallica* of 1556, which served as a manual for two centuries.",
+    "Sixteenth-century mines were drained by tunnels and water-driven pumps, aired by bellows, and their ore crushed by stamps and washed on sloping tables.",
+    "Joachimsthal's silver coins, thalers, gave English the word dollar, and the miners' names for troublesome ores gave chemistry cobalt and nickel.",
+    "The miners' lung disease of the Ore Mountains was lung cancer caused by radon from the uranium in the rock."
+  ],
+  "footnotes": {}
+}

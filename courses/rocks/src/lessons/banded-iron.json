@@ -1,0 +1,199 @@
+{
+  "id": "banded-iron",
+  "n": 604,
+  "title": "Where does iron ore come from?",
+  "teaches": "Lang Hancock's flight down a red gorge in 1952 and the ban on exporting iron ore; banded iron formations, laid down on the sea floor between about 2.8 and 1.8 billion years ago; how oxygen from early life rusted the iron out of the sea; the Great Oxidation; rich hematite ore and Minnesota's taconite; and tiger iron in the rock shop",
+  "parts": [
+    {
+      "title": "A red gorge in a storm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In November 1952 Lang Hancock, a sheep farmer and prospector in the far north-west of Australia, was flying his small Auster plane south to Perth with his wife Hope when storm clouds pressed him down below the tops of the Hamersley Range. As he later told it, he followed a gorge between walls of rock that were rusty red for kilometres, and recognised them as iron. When he came back to sample them, the rock was rich iron ore, and there was a range of it."
+        },
+        {
+          "type": "text",
+          "text": "Some historians doubt that the discovery happened quite like that, and geologists had already noted iron in the region. Whatever the truth of the story, the ore could not be sold abroad. Since 1938 the Australian government had banned the export of iron ore, believing the country had too little to spare. Hancock and others pressed for years, the government lifted the ban in December 1960, and the first ore from a Hamersley mine sailed from the new port of Dampier in 1966. The Pilbara region round the range now ships hundreds of millions of tonnes of iron ore a year, and Australia mines more of it than any other country."
+        }
+      ]
+    },
+    {
+      "title": "Rock in stripes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The red walls Hancock saw are a rock called **banded iron formation**. It is made of thin layers, a few millimetres to a few centimetres thick, of dark iron oxide, hematite or magnetite, alternating with layers of chert, the fine-grained quartz of the lesson on flint, often stained red as jasper. The bands go on, layer after layer, through hundreds of metres of rock, and in the Hamersley Range some thin bands can be followed across much of the basin, for hundreds of kilometres. In the hand, the dark bands leave a red-brown streak where they are hematite and pull on a magnet where they are magnetite."
+        },
+        {
+          "type": "text",
+          "text": "Nearly all the world's iron ore comes from such rock, and nearly all of it is very old. Most banded iron formations were laid down on the sea floor between about 2.8 and 1.8 billion years ago, and almost none formed after that, apart from a short burst about 700 million years ago. Something about the oceans of that time let them lay down iron on a scale that has never been repeated."
+        }
+      ]
+    },
+    {
+      "title": "Rust from the sea",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Iron dissolves in water that has no oxygen in it. In water that has oxygen, it rusts, joining with the oxygen to make iron oxide that does not dissolve, and falls out as fine red particles. Today the oceans hold oxygen, so almost no iron stays dissolved in them. The early oceans had almost no oxygen, and iron from hot springs on the sea floor built up in the water."
+        },
+        {
+          "type": "text",
+          "text": "Then life began to make oxygen. Cyanobacteria, the microbes that built the stromatolites, split water with sunlight and gave off oxygen, and where that oxygen met the iron-rich water, the iron rusted and settled to the sea floor. For hundreds of millions of years the dissolved iron used up much of the oxygen as fast as it was made, and laid it down as banded iron. About 2.4 billion years ago oxygen began to build up in the air and the shallow seas, a change called the **Great Oxidation**, but the deep ocean stayed without oxygen and full of iron, and banded iron went on forming until about 1.8 billion years ago. Why the iron came down in bands, with chert between, is still debated; the bands may record changes in the supply of iron or oxygen over seasons or longer."
+        },
+        {
+          "type": "diagram",
+          "id": "oxygen",
+          "caption": "Oxygen in the air through Earth's history, and the time of the banded iron formations. Schematic: each step up the scale is a hundred times more oxygen."
+        },
+        {
+          "type": "text",
+          "text": "The iron ore that steelworks smelt today is largely that rust, laid down by the oxygen of early life."
+        }
+      ]
+    },
+    {
+      "title": "From iron formation to ore",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Banded iron formation as it was laid down holds about 30 percent iron, too little for most mines. The richest Pilbara ore formed later, where water seeping through the rock over millions of years dissolved the chert and left hematite behind, enriching it to more than 60 percent iron. Those rich pods are what the big mines dig."
+        },
+        {
+          "type": "text",
+          "text": "Around Lake Superior, the rich ore of Minnesota's Mesabi Range was nearly used up by the 1950s, leaving a hard, poor banded iron formation the miners called **taconite**. Edward Davis, an engineer at the University of Minnesota, spent decades on a way to use it, and his method is still used. The taconite is crushed to a powder, magnets pull out the grains of magnetite, and the concentrate is rolled into marble-sized pellets and fired for the steelworks. As the lesson on cut-off grade told, a better process turned waste rock into ore."
+        },
+        {
+          "type": "text",
+          "text": "Rock shops sell polished **tiger iron**, a banded iron formation from Western Australia with bands of silvery hematite, red jasper and golden tiger's eye. It is the same kind of rock as the ore, cut and polished."
+        }
+      ]
+    },
+    {
+      "title": "The tray: iron in stripes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds banded iron formation and the minerals and rocks it is made of or sits among."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Hold a magnet on a thread near each dark band.",
+          "options": {
+            "tests": [
+              6
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Banded iron formation, its minerals, and the rocks beside it.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "banded-iron",
+            "species": [
+              "banded-iron",
+              "hematite",
+              "magnetite",
+              "jasper",
+              "chert",
+              "limonite",
+              "stromatolite",
+              "slate",
+              "sandstone"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "streak",
+              "heft",
+              "magnet"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on iron ore",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What is a banded iron formation?",
+                "choices": [
+                  "Thin alternating layers of iron oxide and chert laid down on an ancient sea floor",
+                  "A granite with iron-rich veins",
+                  "Lava that cooled in layers",
+                  "A rusted layer of iron meteorites"
+                ],
+                "answer": 0,
+                "why": "Iron oxide and chert alternate through hundreds of metres of rock."
+              },
+              {
+                "ask": "Why could the early oceans hold so much dissolved iron?",
+                "choices": [
+                  "They had almost no oxygen, and iron stays dissolved in water without oxygen",
+                  "They were hotter than boiling",
+                  "They were full of acid from volcanoes",
+                  "They were fresh water"
+                ],
+                "answer": 0,
+                "why": "In water with oxygen, iron rusts and falls out, so today's oceans hold almost none."
+              },
+              {
+                "ask": "Where did the oxygen that rusted the iron out of the sea come from?",
+                "choices": [
+                  "Cyanobacteria, the microbes of the stromatolites, giving off oxygen as they used sunlight",
+                  "Lightning",
+                  "Volcanoes",
+                  "Meteorites"
+                ],
+                "answer": 0,
+                "why": "Early life made the oxygen; for a long time the dissolved iron took it up as fast as it was made."
+              },
+              {
+                "ask": "Why did Minnesota's taconite become ore in the 1950s?",
+                "choices": [
+                  "A new process crushed it and pulled out its magnetite with magnets, so poor rock could be mined at a profit",
+                  "A new deposit of rich ore was found inside it",
+                  "Its iron changed into hematite",
+                  "The steel mills began to use crushed rock directly"
+                ],
+                "answer": 0,
+                "why": "A better process lowered the cut-off grade, and waste rock became ore."
+              },
+              {
+                "ask": "From an earlier tray: a heavy dark pebble from a stream below a granite scratches glass, ignores a magnet and leaves a nearly white streak. Which metal would it give?",
+                "choices": [
+                  "Tin",
+                  "Iron",
+                  "Copper",
+                  "Lead"
+                ],
+                "answer": 0,
+                "why": "That is cassiterite, the ore of tin."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Nearly all iron ore comes from **banded iron formation**, thin layers of iron oxide and chert laid down on the sea floor mostly between 2.8 and 1.8 billion years ago.",
+    "The early oceans held dissolved iron because they had almost no oxygen; oxygen from cyanobacteria rusted the iron out, and oxygen began to build up in the air about 2.4 billion years ago, in the Great Oxidation.",
+    "The richest ores formed where water later dissolved the chert and left hematite, and poorer taconite became ore when a new process crushed it and pulled out its magnetite with magnets.",
+    "Banded iron shows dark bands that streak red or pull a magnet, between bands of red jasper or grey chert."
+  ],
+  "footnotes": {}
+}

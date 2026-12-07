@@ -46,6 +46,8 @@ import { headstonesFigure } from './headstones';
 import { meteoriteStill, meteorwrongStill, strewnFigure } from './meteorite';
 import { backlightFigure } from './backlight';
 import { varvesFigure } from './varves';
+import { cutoffFigure, oxygenStill } from './ores';
+import { labelStill } from './collecting';
 import { caratStill, cutFigure, kimberliteStill } from './gems';
 import { braggFigure, polarFigure, thinSectionStill, tilesFigure } from './crystals';
 import { goreStill, karstStill, slateColourStill, springsStill, stromatoliteStill, vugStill } from './albany';
@@ -115,4 +117,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   cut: cutFigure,
   kimberlite: kimberliteStill,
   carat: caratStill,
+  cutoff: cutoffFigure,
+  oxygen: oxygenStill,
+  labelcard: labelStill,
 };

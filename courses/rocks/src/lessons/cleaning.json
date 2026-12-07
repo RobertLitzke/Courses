@@ -1,0 +1,203 @@
+{
+  "id": "cleaning",
+  "n": 702,
+  "title": "How do you clean a specimen?",
+  "teaches": "Byne's disease, the white bloom on shells and calcite in old oak cabinets, blamed on bacteria in 1899 and traced to acid fumes from the wood; cleaning with water, soap and soft brushes; which stones water, heat, vinegar or vibration will harm; using vinegar to free quartz from calcite; and storing specimens away from damp, sunlight and acid fumes, with pyrite decay as a warning",
+  "parts": [
+    {
+      "title": "A disease of shells",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1899 Loftus St George Byne, an English shell collector, described a strange affliction to the Conchological Society of Great Britain. Shells in old collections were growing a white, powdery bloom, like mould, that ate into their surfaces and seemed to spread from shell to shell and drawer to drawer. Byne thought it was caused by bacteria, and collectors called it **Byne's disease**, a name that has stuck. The same white crust appeared on birds' eggs, on fossils, and on calcite and limestone in mineral cabinets."
+        },
+        {
+          "type": "text",
+          "text": "It was not a disease. In 1934 a chemist at the Natural History Museum in London traced it to fumes from the oak of the cabinets, and in 1985 two conservators, Norman Tennent and Thomas Baird, identified the white crust as calcium acetate and other calcium salts. Wood, oak above all, slowly gives off acetic acid, the acid in vinegar, and in a closed drawer the fumes build up. Shells, eggshells, calcite and limestone are all calcium carbonate, and the acid reacts with them, as vinegar does in the fizz test, leaving crystals of calcium salts on the surface. The damp air of a closed drawer speeds it up. The bloom seemed to spread from drawer to drawer because every drawer was made of the same wood and gave off the same fumes."
+        }
+      ]
+    },
+    {
+      "title": "Start gently",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most stones need only water and a little soap. Brush off loose dirt dry, then wash the stone in lukewarm water with a drop of washing-up liquid, scrubbing gently with a soft brush or an old toothbrush, and rinse it. A wooden toothpick or cocktail stick reaches dirt in cracks without scratching. Let the stone dry in the air, away from a radiator, before it goes back in its tray, so that no water is trapped in cracks."
+        },
+        {
+          "type": "text",
+          "text": "Before cleaning anything, think about what it is made of, because the right treatment for one stone ruins another. Water dissolves halite, so salt specimens are only brushed dry. Gypsum dissolves slowly and is soft enough for a fingernail, so it gets a quick rinse at most. Micas peel when scrubbed. A cold crystal put into hot water can crack from the sudden change, so the water should be lukewarm and the change gradual. Jewellers' ultrasonic cleaners, which shake dirt loose with sound, can crack fluorite, opal, emerald and any stone that already has cracks, and loosen grains in porous rocks."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Before you wash it",
+          "points": [
+            "**Halite** dissolves in water: brush it dry.",
+            "**Gypsum**, **mica** and other soft stones: a quick rinse, no scrubbing.",
+            "**Calcite**, **limestone**, **marble**, **malachite**, **pearl** and **coral**: no vinegar on any part you want to keep.",
+            "**Fluorite**, **opal**, **emerald** and cracked stones: no hot water and no ultrasonic cleaner.",
+            "Dusty **serpentinite** and other rocks that may hold asbestos: wet them before brushing, so no dust rises, and never sand or saw them, which makes fibres fine enough to harm the lungs.",
+            "**Galena** and other lead or arsenic minerals: wash your hands after handling them."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Vinegar as a tool",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The reaction that did the damage in those old cabinets is also one of the collector's few chemical tools. Quartz crystals often grow in cavities with calcite, which can coat or hide them. Soaked for some days in white vinegar, changed when it stops fizzing, the calcite slowly dissolves away and leaves the quartz untouched. Afterwards the specimen is soaked in several changes of plain water for a day or more, to wash the calcium salts out of its cracks, or they will crystallise there later as a white bloom of their own."
+        },
+        {
+          "type": "text",
+          "text": "The danger is everything else on the specimen that is a carbonate. Before soaking a stone, test a scraping from an out-of-sight corner of each mineral on it with a drop of vinegar, as in the fizz test, and do not soak anything with calcite crystals, malachite, azurite or a limestone base that you want to keep. Collectors use stronger acids and other chemicals for stains and crusts; this course leaves them out, and water, soap, brushes and vinegar handle most stones."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Test a scraping of each mineral on a specimen with vinegar before deciding how to clean it.",
+          "options": {
+            "tests": [
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Storing it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Byne's disease is rare in a home collection, but its lesson applies to storage. Keep calcite, shells, pearls and coral out of closed oak or plywood boxes, and use plastic or card trays and boxes, which give off little or no acid. Keep the collection dry and at an even temperature, away from damp cellars and sheds."
+        },
+        {
+          "type": "text",
+          "text": "Damp matters most for pyrite. Some pyrite, especially the fine-grained kind in fossils and in rocks such as coal and shale, reacts with damp air and slowly turns to a crumbling grey-white powder of iron sulfates, smelling of sulfur and giving off acid that eats its label and tray. Museums call it **pyrite decay**. Once started it cannot be undone, only slowed, so pyrite and pyritised fossils are best kept in the driest place in the house, perhaps in a sealed box with a sachet of silica gel."
+        },
+        {
+          "type": "text",
+          "text": "Light matters for colour. Amethyst and kunzite fade in sunlight over months or years, and some dyed stones fade faster, so a collection is best kept in drawers or out of direct sun, with only a few stones on a sunny windowsill."
+        }
+      ]
+    },
+    {
+      "title": "The tray: stones that need care",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds stones that each need different care when cleaned. Naming them comes first."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Stones that each need different care in cleaning.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "cleaning",
+            "species": [
+              "halite",
+              "gypsum",
+              "calcite",
+              "pyrite",
+              "malachite",
+              "quartz",
+              "fluorite",
+              "muscovite",
+              "serpentinite",
+              "coral"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on cleaning and storing specimens",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What caused Byne's disease, the white bloom on shells and calcite in old cabinets?",
+                "choices": [
+                  "Acetic acid fumes from the wood of the cabinets, reacting with calcium carbonate",
+                  "Bacteria spreading from shell to shell",
+                  "Salt from the sea left on the shells",
+                  "Light from the windows"
+                ],
+                "answer": 0,
+                "why": "Wood, oak above all, gives off acetic acid that attacks carbonates in a closed drawer."
+              },
+              {
+                "ask": "Why should a halite specimen be brushed dry, not washed?",
+                "choices": [
+                  "Halite dissolves in water",
+                  "Halite reacts with soap",
+                  "Halite is magnetic",
+                  "Halite cracks in cold air"
+                ],
+                "answer": 0,
+                "why": "Salt dissolves in water, so washing would eat it away."
+              },
+              {
+                "ask": "How can vinegar free quartz crystals from a coating of calcite?",
+                "choices": [
+                  "Vinegar slowly dissolves the calcite and leaves the quartz untouched",
+                  "Vinegar softens the quartz so the calcite falls off",
+                  "Vinegar dissolves both but the quartz grows back",
+                  "Vinegar makes the calcite magnetic"
+                ],
+                "answer": 0,
+                "why": "Calcite reacts with vinegar; quartz does not. Soak in water afterwards to wash out the salts."
+              },
+              {
+                "ask": "Where is pyrite best stored?",
+                "choices": [
+                  "In the driest place available, perhaps sealed with silica gel, since damp air makes some pyrite decay",
+                  "In a bowl of water to keep it fresh",
+                  "In a sunny window",
+                  "In an oak box"
+                ],
+                "answer": 0,
+                "why": "Pyrite decay is driven by damp air and cannot be reversed."
+              },
+              {
+                "ask": "From an earlier tray: a long, flat, grey-green crystal from a pegmatite scratches glass and shows flashing cleavage faces. What is it?",
+                "choices": [
+                  "Spodumene",
+                  "Lepidolite",
+                  "Muscovite",
+                  "Gypsum"
+                ],
+                "answer": 0,
+                "why": "Spodumene, the lithium ore of pegmatites, is hard and grows in flat laths."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Byne's disease**, the white bloom on shells and calcite in old cabinets, is caused by acetic acid fumes from wood, which attack calcium carbonate as vinegar does.",
+    "Clean most stones with lukewarm water, a little soap and a soft brush, but brush halite dry, rinse soft stones briefly, and keep vinegar, heat and ultrasonic cleaners away from stones they harm.",
+    "Vinegar can dissolve calcite from around quartz crystals, but test every mineral on a specimen first and soak it in several changes of plain water afterwards.",
+    "Store specimens dry and out of sun in plastic or card, keep pyrite driest of all, and wet any rock that may hold asbestos before brushing it."
+  ],
+  "footnotes": {}
+}

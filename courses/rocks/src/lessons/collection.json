@@ -1,0 +1,206 @@
+{
+  "id": "collection",
+  "n": 701,
+  "title": "How do you start a collection?",
+  "teaches": "James Smithson, the chemist whose fortune founded the Smithsonian, and the fire that destroyed his minerals and notes; why a collection is the stones and their records together; numbering each stone and keeping a catalogue, with a copy kept elsewhere; choosing what to keep and how big; and trays, boxes and ways to arrange a collection",
+  "parts": [
+    {
+      "title": "A collection that burned",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "James Smithson was an English chemist who spent his life analysing minerals. In 1803 he showed that the ore called calamine, used for making brass, was not one mineral but two, a zinc carbonate and a zinc silicate, which earlier chemists had mixed up. When he died in Genoa in 1829 he left his fortune, to the surprise of everyone, to the United States, a country he had never visited, to found an institution in Washington 'for the increase and diffusion of knowledge'. It became the Smithsonian Institution, and in 1832 a French mineralogist named the zinc carbonate **smithsonite** in his honour."
+        },
+        {
+          "type": "text",
+          "text": "Smithson's own mineral collection and his notes and papers were shipped to Washington with his money. In January 1865 a fire broke out in the Smithsonian's building, and they burned. A lifetime of specimens and the records of what they were, where they came from and what he had found in them were lost together. Of Smithson the mineralogist, little remains but his published papers and the name of a zinc mineral."
+        }
+      ]
+    },
+    {
+      "title": "Stones and records",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A collection is two things kept together, the stones and what is known about them. A stone without its record may still be pretty, but it can no longer say where it came from or what was learned from it, and museums often decline donated specimens that have lost their labels. The cemetery lesson set out what a good label holds: the name as honestly as the tests allow, where and when the stone was found, the tests and their results, and how sure you are. A collection needs one more thing, a way of keeping each record attached to its stone for decades."
+        },
+        {
+          "type": "diagram",
+          "id": "labelcard",
+          "caption": "A numbered stone and its label. The number ties the stone to its label and to its line in the catalogue."
+        },
+        {
+          "type": "text",
+          "text": "Most collectors keep stone and record together with a number. Paint a small dab of white paint on a face of the stone that does not matter, away from crystals and from the spots you scratch and streak, and when it is dry write the number on it in fine waterproof ink. Write the same number on the label, which goes in the stone's tray or box, and on a line in a **catalogue**, a notebook or spreadsheet with one line for every number. Numbers are given in order and never used twice, even when a stone is lost or given away, so that an old note or label always points to one stone."
+        },
+        {
+          "type": "text",
+          "text": "Smithson's fire carries a practical lesson. Keep a copy of the catalogue away from the collection: a second notebook, photographs of the pages, or a spreadsheet saved somewhere else. Then a lost label can be rewritten from the catalogue, and a lost catalogue rebuilt from the labels."
+        }
+      ]
+    },
+    {
+      "title": "What to keep",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A beginner's collection grows fast, and the first problem is usually too much of it. A specimen does not need to be big. A piece the size of a walnut or a small egg shows most of what a larger one would, fits a tray, and is easy to test. Mineral collectors sort specimens by size: a **thumbnail** fits in a box about 2.5 cm across, a **miniature** is up to about 5 cm, and a **cabinet** specimen is larger. Many serious collectors keep only thumbnails and miniatures."
+        },
+        {
+          "type": "text",
+          "text": "For a rock, keep a piece with both a fresh broken face, which shows the crystals or grains, and a weathered face, which shows how the rock looks on a beach or a hillside. For a mineral, keep a piece that shows its crystal shape or cleavage. Note whether it came from the bedrock where it formed or from loose gravel that may have carried it from far away, as the lesson on cobbles showed, since a loose stone's place tells less about where it formed. And collect only where it is allowed, from places whose rules you know."
+        },
+        {
+          "type": "text",
+          "text": "A collection is easier to keep up, and more interesting, with a theme: the stones of one beach or creek, the three rock families, the minerals in the course's trays, the stones of the buildings in a town, or a single mineral in all its forms. A theme also makes it easier to say no to a stone."
+        }
+      ]
+    },
+    {
+      "title": "Trays and boxes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Small stones live well in boxes with compartments, the clear plastic kind sold for beads or fishing tackle, or in egg cartons to start with, with each label folded into the compartment or the number written beside it. Larger ones go in shallow card trays, one stone and its label to a tray, set out in a shallow drawer or a flat box so that nothing rolls against anything else. Avoid packing crystals in cotton wool, which snags on points and leaves fibres. Wooden cabinets look handsome, but the next lesson explains why some woods are a poor home for some minerals."
+        },
+        {
+          "type": "text",
+          "text": "Arrange the collection in whatever order suits its theme. Museums arrange minerals by chemistry, the silicates together, then the oxides, the sulfides, the carbonates and so on, which keeps related minerals side by side. Rocks are usually arranged by family and then by kind. A collection of one place can simply follow the catalogue numbers, since the catalogue records the rest."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Sort a handful of cobbles, then number and label the ones you keep.",
+          "options": {
+            "tests": [
+              11
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The tray: a first box to sort",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds a mixed handful of the kind a new collection starts with, from across the course."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "A mixed handful for a new collection.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "collection",
+            "species": [
+              "granite",
+              "basalt",
+              "sandstone",
+              "limestone",
+              "slate",
+              "obsidian",
+              "quartz",
+              "k-feldspar",
+              "garnet",
+              "pyrite",
+              "calcite",
+              "magnetite",
+              "chert"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on starting a collection",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why do museums often turn down donated stones that have lost their labels?",
+                "choices": [
+                  "It can no longer say where it came from or what was learned from it",
+                  "Labels add to a stone's weight",
+                  "Museums display only labelled stones for safety",
+                  "An unlabelled stone weathers faster"
+                ],
+                "answer": 0,
+                "why": "A collection is the stones and their records together."
+              },
+              {
+                "ask": "Why do collectors paint a small number on each stone?",
+                "choices": [
+                  "The number ties the stone to its label and to its line in the catalogue, even if the label is separated from it",
+                  "It protects the stone from scratches",
+                  "It shows the stone's hardness",
+                  "It shows the order the stones should be displayed in"
+                ],
+                "answer": 0,
+                "why": "One number on the stone, the label and the catalogue keeps the record attached."
+              },
+              {
+                "ask": "What does Smithson's fire suggest about a catalogue?",
+                "choices": [
+                  "Keep a copy away from the collection, so the records survive if one is lost",
+                  "Keep the catalogue inside the specimen boxes",
+                  "Write the catalogue only in pencil",
+                  "A catalogue is not needed if every stone is labelled"
+                ],
+                "answer": 0,
+                "why": "A copy kept elsewhere lets either labels or catalogue be rebuilt from the other."
+              },
+              {
+                "ask": "Why note whether a stone came from bedrock or loose gravel?",
+                "choices": [
+                  "A loose stone may have been carried far from where it formed, so its place tells less about its origin",
+                  "Loose stones are always worth less",
+                  "Bedrock stones cannot be identified",
+                  "Gravel stones are always younger"
+                ],
+                "answer": 0,
+                "why": "Ice and water move stones; a pebble's beach is not its birthplace."
+              },
+              {
+                "ask": "From an earlier tray: a lilac mica from a pegmatite peels into thin flakes. What is it?",
+                "choices": [
+                  "Lepidolite",
+                  "Muscovite",
+                  "Spodumene",
+                  "Biotite"
+                ],
+                "answer": 0,
+                "why": "Lepidolite is the lilac lithium mica."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A collection is the stones and their records together, and a stone that loses its record can no longer say where it came from.",
+    "A number painted on each stone, written on its label and on its line in a catalogue keeps the record attached; numbers are never reused.",
+    "A copy of the catalogue kept away from the collection lets lost labels or a lost catalogue be rebuilt.",
+    "Small specimens that show fresh and weathered faces or a crystal's shape, a theme, and trays that keep stones apart make a collection easy to keep."
+  ],
+  "footnotes": {}
+}

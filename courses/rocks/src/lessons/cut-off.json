@@ -1,0 +1,192 @@
+{
+  "id": "cut-off",
+  "n": 601,
+  "title": "When is a rock an ore?",
+  "teaches": "Daniel Jackling's bet that low-grade copper could be mined at a profit, and the pit at Bingham Canyon; grade, cost and price, and the cut-off grade that divides ore from waste; why ore is an economic word, not a kind of rock; and what a mine leaves behind",
+  "parts": [
+    {
+      "title": "A mountain of poor rock",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the end of the nineteenth century, the mining men of Utah all knew about the copper at Bingham Canyon, in the Oquirrh Mountains south-west of Salt Lake City, and most of them thought it worthless. The rock held copper, but only about 2 percent, a few specks of brassy chalcopyrite scattered through a whole mountain of altered granite. Copper mines then followed veins of rich ore, 10 percent copper or more, through tunnels. Two percent did not pay."
+        },
+        {
+          "type": "text",
+          "text": "Daniel Jackling, a young metallurgical engineer, argued in 1899 that it would pay, if the rock were mined like a quarry instead of a mine: blasted and dug by steam shovels in an open pit, loaded straight into railway wagons, and crushed and concentrated in a mill so large that each tonne cost almost nothing to handle. Investors were sceptical, but in 1903 he and Enos Wall formed the Utah Copper Company, and from 1906 the shovels went to work. The bet paid. Bingham Canyon has produced more copper than any other mine in history, and its pit is now more than 1.2 km deep and 4 km across. The grade it mines today is around half a percent, a quarter of what was once thought worthless."
+        }
+      ]
+    },
+    {
+      "title": "Grade, cost and price",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **grade** of a rock is how much of the useful metal or mineral it holds. Copper ore at half a percent gives 5 kg of copper from each tonne of rock; gold ore at a few grams a tonne is worth mining, because gold is so valuable. Whether a rock is worth mining depends on three things: its grade, what the metal sells for, and what it costs to dig the rock, crush it, and separate the metal. The grade at which a tonne of rock just pays for itself is the **cut-off grade**. Rock at or above it is **ore**; rock below it, though it may hold the same minerals, is **waste**."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "cutoff",
+          "caption": "A section through a low-grade copper deposit, cut into blocks. Illustrative values: about $20 a tonne to mine and mill, 85 percent of the copper recovered.",
+          "task": "Double the price of copper",
+          "goal": "price"
+        },
+        {
+          "type": "text",
+          "text": "So ore is an economic word, not a kind of rock. The same block can be waste one year and ore the next, when the price rises or a new machine or chemical makes processing cheaper, and back to waste if the price falls. Jackling did not find new copper at Bingham; he lowered the cost per tonne until a mountain of poor rock became ore. Most of the world's copper now comes from such deposits, called **porphyry copper**, where a granite-like intrusion and the hot water around it spread a little copper through a huge volume of rock."
+        }
+      ]
+    },
+    {
+      "title": "What a mine leaves behind",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mining low-grade ore means moving enormous amounts of rock. For each tonne of copper metal, a mine like Bingham moves a few hundred tonnes of ore and waste, and the ore, once the copper minerals are floated off, leaves fine ground rock called **tailings**, stored behind dams. The waste rock and tailings often hold pyrite, which weathers to sulfuric acid, as the rusty stains on old mine dumps show, and that acid can carry metals into streams for centuries, a problem called **acid drainage**. In many countries a modern mine must plan and pay for cleaning up before it opens, but many old ones were simply abandoned."
+        },
+        {
+          "type": "text",
+          "text": "Pit walls of broken rock can also fail. In April 2013 a landslide of about 65 million cubic metres slid down one wall of the Bingham pit, one of the largest landslides in North American history apart from those set off by volcanic eruptions. Instruments on the slope had warned of its movement, the pit had been cleared the day before, and no one was hurt."
+        }
+      ]
+    },
+    {
+      "title": "Ore in the hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A piece of porphyry copper ore looks like a pale, altered granite with tiny brassy specks, and most people would walk past it. The specks are chalcopyrite, softer than pyrite and more golden, with a greenish-black streak, and a weathered surface may show green malachite or blue azurite stains, the signs prospectors look for. Without an assay, a chemical analysis of the rock, no one can tell by eye whether a rock holds 0.3 percent copper or 0.8 percent, the difference between waste and ore."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a copper mine's rocks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds rocks and minerals from the benches of a porphyry copper mine."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Streak a brassy speck on unglazed porcelain.",
+          "options": {
+            "tests": [
+              4
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Rocks and minerals from a porphyry copper mine.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "cut-off",
+            "species": [
+              "chalcopyrite",
+              "pyrite",
+              "malachite",
+              "azurite",
+              "copper",
+              "granodiorite",
+              "granite",
+              "quartz",
+              "magnetite",
+              "hematite"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on ore and cut-off grade",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did most mining men think the Bingham copper was worthless before Jackling?",
+                "choices": [
+                  "At about 2 percent copper, it could not pay when mined by tunnels like the rich veins of the time",
+                  "It held no copper at all",
+                  "The copper was too deep to reach",
+                  "The ore was radioactive"
+                ],
+                "answer": 0,
+                "why": "Low grade needed a far cheaper way of mining, which the open pit and huge mill provided."
+              },
+              {
+                "ask": "What is the cut-off grade?",
+                "choices": [
+                  "The grade at which a tonne of rock just pays for its mining and processing",
+                  "The highest grade in a deposit",
+                  "The grade the law allows a mine to sell",
+                  "The grade at which a mineral changes colour"
+                ],
+                "answer": 0,
+                "why": "Above it, rock is ore; below it, waste."
+              },
+              {
+                "ask": "The price of copper doubles. What happens at a copper mine?",
+                "choices": [
+                  "The cut-off grade falls, so leaner rock becomes ore and the mine has more ore to dig",
+                  "Nothing, since the rock is unchanged",
+                  "The ore in the ground gets richer",
+                  "The mine must close"
+                ],
+                "answer": 0,
+                "why": "Ore depends on price as well as rock."
+              },
+              {
+                "ask": "Why are old mine dumps often stained rusty orange and their streams acid?",
+                "choices": [
+                  "Pyrite in the waste weathers to sulfuric acid, which carries metals into the water",
+                  "The miners painted them",
+                  "Copper turns orange in air",
+                  "Rain is especially acid near mines"
+                ],
+                "answer": 0,
+                "why": "Pyrite weathering makes acid drainage, which can go on for centuries."
+              },
+              {
+                "ask": "From an earlier tray: a clear stone flashes far more coloured fire than diamonds beside it, beeps on a heat tester and shows doubled back edges. What is it?",
+                "choices": [
+                  "Moissanite",
+                  "Diamond",
+                  "Cubic zirconia",
+                  "Glass"
+                ],
+                "answer": 0,
+                "why": "Moissanite beeps like diamond but doubles light and has stronger fire."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Ore is rock that can be mined at a profit, so it depends on grade, price and cost, not on the rock alone.",
+    "The **cut-off grade** is the grade at which a tonne just pays for its mining and processing; when the price rises or costs fall, it drops and waste becomes ore.",
+    "Jackling's open pit at Bingham Canyon showed that rock with 2 percent copper, once thought worthless, could pay if mined cheaply on a huge scale; most copper now comes from such low-grade porphyry deposits.",
+    "Mining low-grade ore moves vast amounts of rock, and the pyrite in its waste can make acid drainage for centuries."
+  ],
+  "footnotes": {}
+}

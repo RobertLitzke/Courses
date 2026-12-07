@@ -162,6 +162,14 @@ export const SPECIES: readonly Species[] = [
   m('moonstone', 'moonstone', [6, 6.5], [2.56, 2.62], null, 'flat', 'A feldspar whose thin inner layers scatter light into a soft blue-white glow.',
     { base: '#e9e7e2', sheen: 'glass', translucent: true, flash: '#9fc3e8' }, { kind: 'gem' }),
 
+  // Ores and metals (branch on ores)
+  m('cassiterite', 'cassiterite', [6, 7], [6.8, 7.1], '#e6dccb', 'shell', 'Tin oxide, the ore of tin: dark brown to black, hard and very heavy, gathering in stream gravels below granite.',
+    { base: '#3a2a22', sheen: 'adamant', crystal: 'block' }),
+  m('spodumene', 'spodumene', [6.5, 7], [3.1, 3.2], null, 'flat', 'A lithium silicate of pegmatites, in long, flat, grey to pale green laths; pink crystals are the gem kunzite.',
+    { base: '#d6d0bf', sheen: 'glass', crystal: 'blade', striped: true }),
+  m('lepidolite', 'lepidolite', [2.5, 3.5], [2.8, 2.9], null, 'sheets', 'A lilac mica that holds lithium, found in pegmatites: it peels like any mica.',
+    { base: '#b79ac2', sheen: 'pearl', crystal: 'sheets' }),
+
   // Gems from living things (branch on organic gems)
   m('pearl', 'pearl', [2.5, 4.5], [2.6, 2.85], null, 'dull', 'Layers of aragonite and a little protein laid down by a mollusc around an irritant or a bead: soft, and it fizzes in acid.',
     { base: '#efe9de', sheen: 'pearl', flash: '#f3d9e4' }, { kind: 'gem', fizz: 'fizzes', lens: ['nacre', 'fine wavy edges of overlapping layers, like the contours on a map'] }),
@@ -233,6 +241,8 @@ export const SPECIES: readonly Species[] = [
     { base: '#f1eee6' }, { fizz: 'fizzes' }),
   r('dolostone', 'dolostone', [3.5, 4], [2.8, 2.9], 'one', 'dull', 'Rock of dolomite: like limestone, but vinegar fizzes only on its powder, and slowly.',
     { base: '#c4b6a2' }, { fizz: 'powder' }),
+  r('banded-iron', 'banded iron formation', [5.5, 7], [3.2, 3.8], 'layers', 'shell', 'Thin alternating bands of iron oxide and chert from ancient seas, two to three billion years old: the source of most iron ore.',
+    { base: '#5a3a32', sheen: 'metal', bands: { colors: ['#2e2a2c', '#a83a2a', '#3a3436', '#c25a3a'], width: 0.05, wavy: true } }, { magnet: 'weak' }),
   r('chert', 'chert', [6.5, 7], [2.6, 2.65], 'one', 'shell', 'Microcrystalline quartz in beds and nodules: hard, dull to waxy, breaking in sharp shells.',
     { base: '#5b5650', sheen: 'wax' }),
   r('flint', 'flint', [6.5, 7], [2.6, 2.65], 'one', 'shell', 'Dark chert from chalk: the toolmaker\'s stone.',

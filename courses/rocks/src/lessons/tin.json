@@ -1,0 +1,204 @@
+{
+  "id": "tin",
+  "n": 603,
+  "title": "Why did the Bronze Age need tin?",
+  "teaches": "The Uluburun shipwreck and its ten tonnes of copper and one of tin; why bronze is copper with about a tenth tin; cassiterite, the heavy black ore of tin, and why it gathers in stream gravels below granite; tin streaming in Cornwall; and how the chemistry of ingots traces a Bronze Age trade across thousands of kilometres",
+  "parts": [
+    {
+      "title": "A wreck off the Turkish coast",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1982 a young sponge diver, Mehmet Çakır, told his captain about strange metal 'biscuits with ears' lying on the sea floor off Uluburun, a cape on the southern coast of Turkey. They were copper ingots, and they lay on the wreck of a ship that sank about 1320 BC, in the Late Bronze Age. Over eleven summers, from 1984 to 1994, divers from the Institute of Nautical Archaeology raised its cargo from 44 to 61 m down."
+        },
+        {
+          "type": "text",
+          "text": "The ship carried glass ingots, ebony, ivory, amber beads, jewellery of gold and silver, and the seal of an Egyptian queen. But most of its weight was metal: about 10 tonnes of copper, in 354 flat ingots shaped like an ox hide and many smaller ones, and about 1 tonne of tin. Ten parts of copper to one of tin is the recipe for bronze, so the ship was carrying enough raw metal to cast some eleven tonnes of it, enough for thousands of swords, helmets and cauldrons."
+        }
+      ]
+    },
+    {
+      "title": "Why a tenth of tin",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pure copper is soft. A copper blade bends and blunts, and molten copper is awkward to cast, because it takes up gases that leave bubbles in the casting, and it does not run well into fine detail. Adding about a tenth of tin makes **bronze**, which is much harder, takes and holds an edge after hammering, melts at a lower temperature and runs into the fine detail of a mould. Before tin bronze spread, smiths had made a harder copper with arsenic, which some copper ores contain, but arsenic fumes from the furnace are poisonous, and the amount of arsenic in the metal was hard to control."
+        },
+        {
+          "type": "text",
+          "text": "Copper ores are found in many places, as the lesson on Cyprus told. Tin ores are not. Almost all the world's tin comes from one mineral, **cassiterite**, tin oxide, and cassiterite forms in a few kinds of place, mostly in veins in and around granites, where the last hot, watery fluids from the cooling granite carried tin up into cracks. Tin-bearing granites lie in a few scattered belts: in Cornwall and Devon, the Ore Mountains, Brittany and Iberia, central Asia, and South East Asia. The great Bronze Age cities of Mesopotamia, Egypt and Greece had none of their own, so their bronze depended on tin carried from far away, though old bronze was also melted down and cast again."
+        }
+      ]
+    },
+    {
+      "title": "Heavy black grains",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cassiterite is dark brown to black, glassy to almost metallic, hard enough to scratch glass, and very heavy, with a specific gravity near 7, nearly as heavy as iron itself. Those properties shape where it is found. When a tin-bearing granite weathers, its feldspar rots to clay and washes away, but the hard, heavy cassiterite survives, and running water carries it a short way downhill and drops it where the current slackens, with the gold and other heavy grains in the bottoms of stream gravels. Such a deposit of heavy grains sorted by water is a **placer**."
+        },
+        {
+          "type": "text",
+          "text": "In Cornwall and Devon, people dug and washed the gravels of the valley floors for tin, probably from the Bronze Age onwards, a craft called **tin streaming**. A streamer turned a stream through the gravel and shovelled it into the flow, which carried away the light sand and clay and left the black tin behind. Only much later, as the gravels ran out, did Cornish miners follow the tin back to its veins in the granite, sinking mines hundreds of metres deep by the 1800s and pumping them with steam engines. The Greek word for tin, *kassiteros*, gave the mineral its name, and Greek writers spoke of distant 'tin islands', the Cassiterides, somewhere in the west.[^herodotus]"
+        },
+        {
+          "type": "key_ideas",
+          "title": "Telling cassiterite from other heavy dark grains",
+          "points": [
+            "**Cassiterite** is very heavy, scratches glass, does not move a magnet and leaves a pale, almost white streak.",
+            "**Magnetite** is heavy too but pulls on a magnet and leaves a black streak.",
+            "**Hematite** leaves a red-brown streak.",
+            "**Black tourmaline** and **garnet** are much lighter in the hand, and tourmaline grows as long, striped prisms."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tracing the tin",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Where did the Uluburun tin come from? Tin, like other elements, comes in slightly different weights of atom, called **isotopes**, and the mix of tin isotopes and trace metals in an ore varies a little from one deposit to another. In 2022 a team of archaeologists and geochemists compared samples from 105 of the ship's tin ingots with tin ores from across Europe and Asia. About two thirds matched ores in the Taurus Mountains of southern Turkey, near the ancient tin mine at Kestel. About a third matched ores in central Asia, at Mušiston in what is now Uzbekistan, some 3,500 km away as the crow flies."
+        },
+        {
+          "type": "text",
+          "text": "Other studies have traced tin ingots from Bronze Age wrecks off the coast of Israel, of about the same age, to Cornwall and Devon, at the other end of Europe. Tin was among the first goods traded over such distances, by many hands along many routes, because it was found in so few places and every people that made bronze needed it."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a tin streamer's gravel",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds the heavy grains and pebbles left in a stream below a tin-bearing granite, with a few metals and ores from the Bronze Age trade."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Heft each dark pebble against quartz of the same size, then streak it.",
+          "options": {
+            "tests": [
+              5,
+              4
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Heavy grains from a stream below a tin-bearing granite, and the metals of bronze.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "tin",
+            "species": [
+              "cassiterite",
+              "magnetite",
+              "hematite",
+              "garnet",
+              "tourmaline",
+              "quartz",
+              "granite",
+              "copper",
+              "chalcopyrite",
+              "galena"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "streak",
+              "heft",
+              "magnet"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on tin and bronze",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did the Uluburun ship carry about ten times as much copper as tin?",
+                "choices": [
+                  "Bronze is copper with about a tenth tin, so the cargo was the raw metal for bronze in the right proportion",
+                  "Tin was ten times as valuable",
+                  "Copper was ballast",
+                  "Tin was used to make the copper ingots"
+                ],
+                "answer": 0,
+                "why": "Ten parts copper to one of tin is the usual recipe for bronze."
+              },
+              {
+                "ask": "What does adding tin to copper do?",
+                "choices": [
+                  "Makes it harder and easier to cast, with a lower melting point",
+                  "Makes it softer and easier to bend",
+                  "Stops it from conducting electricity",
+                  "Turns it white"
+                ],
+                "answer": 0,
+                "why": "Bronze is harder than copper, holds an edge and runs into a mould more easily."
+              },
+              {
+                "ask": "Why is cassiterite found in stream gravels below tin-bearing granites?",
+                "choices": [
+                  "It is hard and very heavy, so it survives weathering and settles with other heavy grains when the water slows",
+                  "It grows in the streams",
+                  "It floats down from the hills",
+                  "Streams dissolve tin and deposit it as crystals"
+                ],
+                "answer": 0,
+                "why": "A placer gathers grains that are heavy and tough enough to outlast the rest of the rock."
+              },
+              {
+                "ask": "A very heavy black pebble scratches glass, ignores a magnet and leaves a nearly white streak. What is it most likely to be?",
+                "choices": [
+                  "Cassiterite",
+                  "Magnetite",
+                  "Hematite",
+                  "Black tourmaline"
+                ],
+                "answer": 0,
+                "why": "Magnetite pulls on a magnet, hematite streaks red-brown, and tourmaline is much lighter."
+              },
+              {
+                "ask": "From an earlier tray: a heavy, dull grey mineral breaks into little cubes and leaves a grey streak. What is it?",
+                "choices": [
+                  "Galena, the lead ore",
+                  "Pyrite",
+                  "Magnetite",
+                  "Cassiterite"
+                ],
+                "answer": 0,
+                "why": "Galena's cubic cleavage, grey streak and weight give it away."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Bronze is copper with about a tenth tin, which makes it harder and easier to cast than copper, so every people that made bronze needed tin, which few lands have.",
+    "Almost all tin comes from **cassiterite**, which forms in veins around granites found in only a few regions of the world.",
+    "Cassiterite is hard and very heavy, so it gathers in stream gravels below its granite, where it was won by tin streaming; it leaves a pale streak and ignores a magnet.",
+    "The isotopes and trace metals in ancient tin ingots show that Bronze Age tin travelled thousands of kilometres; the Uluburun tin came from Anatolia and central Asia."
+  ],
+  "footnotes": {
+    "herodotus": {
+      "kind": "digression",
+      "title": "The tin islands",
+      "text": "Herodotus, writing about 430 BC, said he knew nothing for certain of the islands called the Cassiterides 'from which our tin comes'. Later writers placed them somewhere off the Atlantic coast of Spain or Britain, and nobody has settled which islands, if any, were meant."
+    }
+  }
+}

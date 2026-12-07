@@ -116,3 +116,17 @@ describe('the cut stone', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the cut-off grade', () => {
+  it('falls as the price rises, so more blocks become ore', async () => {
+    const { cutoff, oreBlocks } = await import('../src/figures/ores');
+    expect(cutoff(6)).toBeLessThan(cutoff(3));
+    expect(oreBlocks(6)).toBeGreaterThan(oreBlocks(3));
+  });
+  it('is done once the price reaches $6 after the guess', async () => {
+    const h = FIGURES.cutoff(context(), 'price');
+    guess(h.node, 'More of the same rock becomes ore');
+    setRange(h.node, 6);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
