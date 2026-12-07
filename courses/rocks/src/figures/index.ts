@@ -44,6 +44,7 @@ import { trailFigure } from './trail';
 import { growthLinesStill } from './growth-lines';
 import { headstonesFigure } from './headstones';
 import { meteoriteStill, meteorwrongStill, strewnFigure } from './meteorite';
+import { flowStill, sourcesStill, volcanoStill } from './pnw';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -89,4 +90,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   strewn: strewnFigure,
   meteorite: meteoriteStill,
   meteorwrong: meteorwrongStill,
+  sources: sourcesStill,
+  volcano: volcanoStill,
+  flow: flowStill,
 };

@@ -1,0 +1,202 @@
+{
+  "id": "vantage",
+  "n": 203,
+  "title": "How did a forest end up under lava?",
+  "teaches": "The petrified logs at Vantage and Washington's state gem; the Columbia River basalts and how to read a flow in a road cut; and how to recognise petrified wood in the hand",
+  "parts": [
+    {
+      "title": "Logs in a road cut",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Around 1927, crews building a highway down to the Columbia River at Vantage, in the dry sagebrush country of central Washington, kept turning up logs of stone. George Beck, a geologist at the state teachers' college in Ellensburg, came to look, and found that many of the hills held them: trunks of trees, some several metres long, with bark, knots and growth rings, all turned to stone, lying in old lake beds between the dark cliffs of basalt."
+        },
+        {
+          "type": "text",
+          "text": "Beck spent years digging and identifying the wood from thin slices under the microscope. He found more than 50 kinds of tree: swamp trees such as bald cypress, and also oak, maple, elm, sweetgum, Douglas fir and spruce, and a few logs of **ginkgo**, a tree that now grows wild almost nowhere.[^beck] The land around Vantage gets only about 20 cm of rain a year now; the trees needed a wet, warm climate. In 1931 the state made the site a park, the Ginkgo Petrified Forest State Park, and in the 1930s workers of the Civilian Conservation Corps excavated logs and built a museum above the river. In 1975 the legislature made **petrified wood** Washington's state gem."
+        },
+        {
+          "type": "text",
+          "text": "The logs are about 15.5 million years old. To see how they came to lie inside lava, it helps to know what the cliffs around them are."
+        }
+      ]
+    },
+    {
+      "title": "Floods of lava",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The cliffs along the Columbia are part of the **Columbia River basalts**, one of the largest outpourings of lava on Earth. Between about 17 and 6 million years ago, runny basalt poured out of long cracks in the ground in eastern Oregon, Washington and Idaho, not from cones. Most of it erupted in less than a million years near the start. Single flows covered tens of thousands of square kilometres and ran hundreds of kilometres, some all the way down the ancestral Columbia valley to the Pacific coast. Together they cover more than 200,000 square kilometres, in places more than 3 km thick,[^volume] and the coulees of central Washington, dry canyons cut by the floods at the end of the ice age, are carved through them."
+        },
+        {
+          "type": "text",
+          "text": "Between eruptions, often thousands of years apart, the surface of the last flow weathered, soils formed, lakes and swamps filled the low ground, and forests grew. The trees at Vantage grew in or around such a lake. When they fell or were washed in, the logs sank into the mud and volcanic ash on its floor, and water rich in dissolved silica from the ash soaked through them. Then the next flow arrived. Where the lava ran into the lake it cooled into rounded **pillows** and rubble of volcanic glass, sealing the sediment and the logs beneath it. Over long ages the silica filled the cells of the wood and replaced their walls, as the Geology course's lesson on petrified wood explains, so that the stone keeps the rings and even the cells."
+        },
+        {
+          "type": "diagram",
+          "id": "flow",
+          "caption": "One basalt flow in a road cut, as along the Columbia at Vantage; the logs lie in the lake beds at the bottom. Typical proportions, not one particular flow."
+        },
+        {
+          "type": "text",
+          "text": "A single flow, seen in a road cut, has a pattern worth learning. At the base, where the lava met water or wet ground, there may be pillows and yellow-brown altered glass. Above that, the **colonnade**: thick, regular columns, often a metre or more across, which formed as the lava cooled slowly from below and cracked as it shrank. Above it, the **entablature**: thinner, wavy, irregular columns, which formed where water flooded the top of the flow and cooled it fast. At the top, a layer full of gas bubbles, often reddened by weathering before the next flow covered it. The Geology course's lesson on basalt explains why lava cracks into columns."
+        }
+      ]
+    },
+    {
+      "title": "Wood or stone?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Petrified wood turns up in gravels and fields across central Washington, washed out of the lake beds between flows. In the hand it is heavy for wood and hard: most is chalcedony, which scratches window glass, though wood turned to opal is a little softer; it breaks with the curved fracture of the lesson on flint. Its colours are those of agate and jasper, brown, grey, cream, red and black. The clue that it was wood is the grain: on a broken or wet end the growth rings show as fine curved lines, and along the side the long fibres of the wood, sometimes with bark or a knot."
+        },
+        {
+          "type": "text",
+          "text": "Banded jasper and agate are often mistaken for it: they can look grainy, but their bands are smooth and wavy and show no rings or fibres under the lens. Old wood that is merely hard and dark is mistaken for it too, and fails the scratch test, since real wood cannot scratch glass. Collecting is forbidden inside the state park, and the rules on other land are in the last lesson of this branch."
+        }
+      ]
+    },
+    {
+      "title": "The tray: the Columbia's gravel",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray is gravel from central Washington: basalts of several kinds, petrified wood and the silica stones that look like it. Wet each stone and look for rings and fibres, and try to scratch glass with each stone that might be silica."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Wetting a stone brings out rings and fibres in petrified wood.",
+          "options": {
+            "tests": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Gravel from the Columbia basin: basalts, petrified wood and silica stones.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "vantage",
+            "species": [
+              "petrified-wood",
+              "basalt",
+              "vesicular-basalt",
+              "scoria",
+              "agate",
+              "jasper",
+              "chalcedony",
+              "opal",
+              "chert",
+              "tuff"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "heft",
+              "magnet",
+              "edge",
+              "float"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Vantage and its basalts.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why do the petrified logs at Vantage lie under a basalt flow?",
+                "choices": [
+                  "They sank into the mud and ash of a lake between eruptions, and the next flow covered and sealed them",
+                  "The lava knocked the trees over as it flowed through a forest and turned them to stone at once",
+                  "They grew on top of the flow and were later buried by sand",
+                  "Water carried them under the basalt from the coast"
+                ],
+                "answer": 0,
+                "why": "Lakes and forests filled the low ground between eruptions; the logs were buried in the lake beds and the lava sealed them, while silica from the ash slowly replaced the wood."
+              },
+              {
+                "ask": "Where did the Columbia River basalts come from?",
+                "choices": [
+                  "Long cracks in the ground that poured out floods of runny lava",
+                  "The Cascade volcanoes",
+                  "One huge cone near Vantage",
+                  "The sea floor, pushed up onto land"
+                ],
+                "answer": 0,
+                "why": "They erupted from long cracks in eastern Oregon, Washington and Idaho, and single flows spread hundreds of kilometres."
+              },
+              {
+                "ask": "In a road cut through a basalt flow, thick regular columns lie below thinner, wavy ones. What are the two layers?",
+                "choices": [
+                  "The colonnade below and the entablature above",
+                  "Two separate eruptions",
+                  "Pillows and the flow top",
+                  "Lake beds and ash"
+                ],
+                "answer": 0,
+                "why": "The slowly cooled colonnade cracks into thick, regular columns; the entablature, cooled fast by water from above, into thin, irregular ones."
+              },
+              {
+                "ask": "A brown, heavy stone from a field near the Columbia scratches glass and shows fine curved lines and long fibres when wet. What is it?",
+                "choices": [
+                  "Petrified wood",
+                  "Banded jasper",
+                  "Old driftwood",
+                  "Basalt"
+                ],
+                "answer": 0,
+                "why": "Rings and fibres show it was wood, and scratching glass shows it is silica. Jasper's bands have no fibres, and driftwood does not scratch glass."
+              },
+              {
+                "ask": "From an earlier tray: a stone glows orange when a torch shines through its thin edge, and its bands are smooth and wavy. What is it?",
+                "choices": [
+                  "Agate",
+                  "Jasper",
+                  "Chert",
+                  "Basalt"
+                ],
+                "answer": 0,
+                "why": "Agate is translucent chalcedony in bands, so light passes its edge; jasper and chert are usually opaque and stay dark."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "The Columbia River basalts poured from long cracks between about 17 and 6 million years ago, in flows that covered tens of thousands of square kilometres each.",
+    "Between eruptions, lakes and forests filled the low ground; at Vantage, logs buried in lake mud and ash were sealed by the next flow and replaced by silica.",
+    "A basalt flow in a road cut shows pillows where it met water, a colonnade of thick columns, an entablature of thin wavy ones, and a bubbly top.",
+    "Petrified wood is usually hard enough to scratch glass and shows growth rings and fibres; collecting is forbidden in the state park."
+  ],
+  "footnotes": {
+    "beck": {
+      "kind": "digression",
+      "title": "The ginkgo",
+      "text": "The ginkgo or maidenhair tree is the last living species of a group of trees that was widespread for more than 200 million years. Wild stands survive only in a few places in China, but it is planted in cities worldwide, and its fan-shaped leaves are easy to recognise. Beck's find of ginkgo wood among the logs gave the park its name."
+    },
+    "volume": {
+      "kind": "technical",
+      "title": "How much lava",
+      "text": "Estimates of the total volume of the Columbia River basalts are around 200,000 cubic kilometres, enough to cover the whole of Washington State about 1 km deep. Most of it, the Grande Ronde basalts, erupted in a few hundred thousand years around 16 million years ago. Floods of lava on this scale are called large igneous provinces, and several in Earth's past came at the same time as mass extinctions."
+    }
+  }
+}

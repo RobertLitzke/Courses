@@ -1,0 +1,209 @@
+{
+  "id": "canadian-stones",
+  "n": 201,
+  "title": "Why are there Canadian stones on Seattle beaches?",
+  "teaches": "How the Puget lobe of the ice sheet carried stones from British Columbia into the Puget Lowland; Four Mile Rock, Wedgwood Rock and Big Rock; where the other stones on a Puget Sound beach come from; and how to sort a beach by source",
+  "parts": [
+    {
+      "title": "A granite boulder in Elliott Bay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Off the foot of Magnolia Bluff in Seattle, about 50 m out from the beach, a rounded grey boulder stands in the shallows of Elliott Bay. It is about 6 m across, big enough to carry a navigation light, and it is marked on the charts as **Four Mile Rock**. In Lushootseed, the language of the Coast Salish people who lived on the bay, its names simply mean \"rock\"."
+        },
+        {
+          "type": "text",
+          "text": "Four Mile Rock is granite, and there is no granite under Seattle. The bedrock beneath the city, where it can be reached at all, is sandstone, siltstone and volcanic rock, buried under hundreds of metres of sand, gravel and clay. The nearest granite like it is in the mountains to the north, in the North Cascades and British Columbia, more than 100 km away. A boulder of several hundred tonnes was carried across that distance and set down on the edge of the Sound."
+        },
+        {
+          "type": "text",
+          "text": "It was carried by ice. About 20,000 years ago the Cordilleran ice sheet, which covered British Columbia, pushed south, and a tongue of it called the **Puget lobe** flowed down the lowland between the Olympic Mountains and the Cascades. Over Seattle it was about a kilometre thick, and it reached just south of Olympia about 16,900 years ago before melting back. As it moved it scraped up rock from the mountains of British Columbia and the islands and ranges it crossed, carried it south frozen into its base, and dropped it when it melted. The Geology course's lessons on erratics and on Seattle's hills tell how the ice moved and what it shaped; this lesson is about the stones it left."
+        }
+      ]
+    },
+    {
+      "title": "Erratics in the suburbs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A boulder left by the ice on ground of a different kind is an **erratic**, and the Puget Lowland is scattered with them. **Wedgwood Rock**, in a residential street in north-east Seattle, is about 6 m tall and weighs around 680 tonnes; climbing it has been forbidden by city ordinance since 1970.[^wedgwood] **Big Rock** in Coupeville, on Whidbey Island, is a house-sized boulder of greenstone, the dark green altered lava of the lesson on copper, standing among the houses of the town."
+        },
+        {
+          "type": "text",
+          "text": "Most of what the ice carried was not boulders but a mass of mixed debris. Beneath the ice it plastered the ground with **till**, an unsorted, concrete-hard mix of clay, sand and stones; ahead of it and as it melted, its rivers spread **outwash**, layers of sand and gravel sorted by the water. These deposits make up most of the hills of the Puget Lowland, and where the Sound's waves cut into them they stand as steep bluffs.[^till]"
+        }
+      ]
+    },
+    {
+      "title": "What a beach holds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The stones on a Puget Sound beach mostly come out of those bluffs. Waves undercut the till and outwash, the bluff slumps, and the waves wash away the sand and clay, leaving the stones on the beach; the Geology course's lesson on feeder bluffs follows the sediment along the shore. So a handful of beach cobbles is a sample of what the ice and its rivers brought, from British Columbia, the North Cascades, the San Juan Islands, the Cascade volcanoes and the Olympic Mountains."
+        },
+        {
+          "type": "diagram",
+          "id": "sources",
+          "caption": "The main sources of the stones on a Puget Sound beach, and what carried them. A schematic, not a map."
+        },
+        {
+          "type": "text",
+          "text": "The northern stones are the most recognisable. Speckled black and white granitic rocks, **granodiorite** and **tonalite** with dark hornblende and biotite among white feldspar and grey quartz, come mostly from the Coast Mountains of British Columbia and the North Cascades; they are what people mean by \"Canadian\" stones. **Gneiss** with its bands and **schist** with its glittering flakes come from the deep, old rocks of the same ranges. From the San Juan Islands and the western North Cascades come **greenstone**, dark green and tough, and **chert**, red, green or grey, glassy and very hard. The Cascade volcanoes contribute **andesite** and **dacite**, grey or purplish lavas speckled with small white feldspar crystals, brought down by rivers such as the Skagit and the Puyallup. The Olympic Mountains add dark **basalt** and **greywacke**, a grey, gritty sandstone full of dark rock fragments, most of it on the beaches along Hood Canal and the Strait of Juan de Fuca."
+        },
+        {
+          "type": "text",
+          "text": "A few stones on most beaches are rarer finds: black **argillite**, a hardened mudstone, white **quartzite** and vein quartz, grey-green **serpentinite**, and now and then a red jasper or a translucent agate. And every beach near a town has its impostors: rounded brick, frosted glass, concrete and, below old industrial shores, slag."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a Puget Sound beach",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray is a handful from a Puget Sound beach. Sort first by texture, as in the lesson on Stonehenge's stones: interlocking crystals (granitic rocks, gabbro), fine-grained lavas, cemented grains, flakes and bands, glassy silica. Then name each as closely as it allows, and think where it came from."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Ten cobbles from a beach, sorted on a towel.",
+          "options": {
+            "tests": [
+              11
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "A handful of cobbles from a Puget Sound beach.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "canadian-stones",
+            "species": [
+              "granodiorite",
+              "granite",
+              "diorite",
+              "gneiss",
+              "schist",
+              "greenstone",
+              "chert",
+              "andesite",
+              "dacite",
+              "basalt",
+              "greywacke",
+              "argillite",
+              "quartzite",
+              "serpentinite",
+              "jasper",
+              "brick",
+              "glass"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "edge",
+              "fizz"
+            ],
+            "count": 6,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Puget Sound beach stones.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why is a granite boulder on the Seattle shore called an erratic?",
+                "choices": [
+                  "It was carried by ice and left on ground of a different kind",
+                  "It was thrown out by a Cascade volcano",
+                  "It was pushed up from the bedrock by faulting",
+                  "It rolled down Magnolia Bluff when the bluff collapsed"
+                ],
+                "answer": 0,
+                "why": "No granite of its kind lies under Seattle; the Puget lobe of the ice sheet carried it from the north."
+              },
+              {
+                "ask": "Where do most of the stones on a Puget Sound beach come from directly?",
+                "choices": [
+                  "Bluffs of glacial till and outwash, worn back by the waves",
+                  "The bedrock under the beach, broken up by the waves",
+                  "Rivers carrying stones straight from the mountains to each beach",
+                  "Stones dropped by the ice directly onto today's beaches"
+                ],
+                "answer": 0,
+                "why": "Waves undercut the bluffs and wash away the fine sediment, leaving the stones the ice and its rivers once brought."
+              },
+              {
+                "ask": "A speckled black-and-white cobble has interlocking crystals of white feldspar, grey quartz and black hornblende. What is it, and where did it probably start?",
+                "choices": [
+                  "Granodiorite, from British Columbia or the North Cascades",
+                  "Andesite, from a Cascade volcano",
+                  "Gabbro, from the Olympic Mountains",
+                  "Gneiss, from the San Juan Islands"
+                ],
+                "answer": 0,
+                "why": "Coarse, interlocking crystals mean a rock that cooled deep, and the granitic rocks on these beaches came from the ranges to the north."
+              },
+              {
+                "ask": "A grey cobble is fine-grained, with small white feldspar crystals scattered through it. What is the honest name?",
+                "choices": [
+                  "Andesite or dacite",
+                  "Granite",
+                  "Chert",
+                  "Gneiss"
+                ],
+                "answer": 0,
+                "why": "A fine-grained lava with feldspar crystals is andesite or dacite, and in the hand the two can't always be told apart."
+              },
+              {
+                "ask": "From an earlier tray: a dark green, tough, fine-grained stone, softer than quartz, with no layers or flakes. What is it most likely?",
+                "choices": [
+                  "Greenstone",
+                  "Basalt",
+                  "Serpentinite",
+                  "Chert"
+                ],
+                "answer": 0,
+                "why": "Greenstone is altered lava, dark green and tough. Basalt is darker grey to black, serpentinite is waxy and often slippery, and chert is harder than steel."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "The Puget lobe of the ice sheet carried stones from British Columbia and the ranges it crossed into the Puget Lowland, and left boulders such as Four Mile Rock and Wedgwood Rock as erratics.",
+    "Most beach stones come out of bluffs of glacial till and outwash that the waves wear back, so a handful samples everything the ice and its rivers brought.",
+    "Speckled granitic rocks and gneiss mostly came from the north, greenstone and chert from the San Juans, andesite and dacite from the Cascade volcanoes, and basalt and greywacke from the Olympics.",
+    "Sort a handful by texture first, name each stone as closely as it allows, then ask which source area it came from."
+  ],
+  "footnotes": {
+    "wedgwood": {
+      "kind": "digression",
+      "title": "Seattle's best-known boulder",
+      "text": "Wedgwood Rock was a favourite of climbers until 1970, when neighbours complained about the crowds and the city made climbing it an offence. It stands on a corner lot in the Wedgwood neighbourhood. Geologists call it the Wedgwood erratic."
+    },
+    "till": {
+      "kind": "technical",
+      "title": "Till and outwash",
+      "text": "Till and outwash can usually be told apart in a road cut. Till is unsorted: clay, sand, pebbles and boulders mixed together, packed so hard under the weight of the ice that it stands in steep faces and is hard to dig. Outwash is sorted and layered by running water, with beds of sand and gravel, and crumbles easily. Water passes through outwash but hardly through till, which is why springs and slides often start where outwash lies on top of till."
+    }
+  }
+}

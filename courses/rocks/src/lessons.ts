@@ -57,7 +57,7 @@ const COMING: RocksLesson[] = [
   // Branch P: the Pacific Northwest (off lesson 19)
   pnw('canadian-stones', 201, 'Why are there Canadian stones on Seattle beaches?', 'The Vashon ice, Four Mile Rock and Big Rock, and what a Puget Sound beach holds'),
   pnw('cascades', 202, 'What are the Cascade volcanoes made of?', 'Andesite, dacite and basalt, tuff and lahar deposits'),
-  pnw('vantage', 203, 'How did a forest end up inside lava?', 'Washington\'s state gem, petrified wood, and the Columbia River basalts at Vantage'),
+  pnw('vantage', 203, 'How did a forest end up under lava?', 'Washington\'s state gem, petrified wood, and the Columbia River basalts at Vantage'),
   pnw('twin-sisters', 204, 'Why is a mountain near Bellingham made of olivine?', 'Twin Sisters dunite, serpentinite and the mantle on the surface'),
   pnw('agates', 205, 'Where do the agates on Washington beaches come from?', 'Agate and jasper in Puget Sound gravel, and thundereggs in central Oregon'),
   pnw('stone-walk', 206, 'What is the Capitol in Olympia made of?', 'A stone walk: Wilkeson, Tenino and Chuckanut sandstones'),

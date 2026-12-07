@@ -1,0 +1,206 @@
+{
+  "id": "cascades",
+  "n": 202,
+  "title": "What are the Cascade volcanoes made of?",
+  "teaches": "The ash of Mount St. Helens in 1980; andesite and dacite as the Cascades' main rocks, with basalt from smaller vents; pumice and tuff; and how to tell a lahar deposit from glacial till",
+  "parts": [
+    {
+      "title": "Street lights in the morning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At 8:32 on the morning of Sunday 18 May 1980, the north side of Mount St. Helens collapsed and the volcano erupted. A column of ash rose more than 20 km and the wind carried it east. By 9:45 the cloud had reached Yakima, about 135 km away, and it was so dense that the street lights came on. Ash fell all day across eastern Washington like a fine grey snow, nearly 5 cm deep at Ritzville, more than 300 km from the mountain. Roads closed, cars stalled with clogged air filters, and people swept it off their roofs.[^ash] In all, about 540 million tonnes of it settled over more than 57,000 square kilometres."
+        },
+        {
+          "type": "text",
+          "text": "Under a lens, volcanic ash turns out to be nothing like the ash of a fire. It is rock: tiny curved shards of glass, the walls of gas bubbles burst apart, with broken crystals of feldspar and dark minerals among them. The magma that rose inside St. Helens was **dacite**, the pale, sticky, gas-rich melt of the lesson on pumice rafts. When the side of the mountain slid away, the pressure on it dropped all at once, and the gas in it expanded and blew the froth to pieces."
+        }
+      ]
+    },
+    {
+      "title": "A range of middle and pale lavas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The big Cascade volcanoes are built mostly of **andesite** and dacite, layer on layer of lava flows, domes and ash. Mount Rainier and Mount Baker are mostly andesite; Glacier Peak and Mount St. Helens have erupted much dacite. Both melts are sticky, so their lava piles up into steep cones and domes, and both hold gas that can blow them apart. Between and around the great cones, hundreds of smaller vents, shield volcanoes and cinder cones, have erupted runny **basalt**, especially in the south of the Washington Cascades around Mount Adams."
+        },
+        {
+          "type": "diagram",
+          "id": "volcano",
+          "caption": "A Cascade volcano and what it leaves around it. A schematic, not to scale."
+        },
+        {
+          "type": "text",
+          "text": "In the hand, a Cascade lava is usually grey, purplish or reddish brown, fine-grained, and speckled with small crystals that grew before it erupted: white or clear blocks of **plagioclase feldspar**, and black needles of hornblende or stubby crystals of pyroxene. The colour of the whole stone helps only a little. Dacite tends to be paler than andesite, but weathering, heat and oxidation turn either pink, red or brown, so a stone that might be either is named honestly as **andesite or dacite**. Basalt is darker and heavier, often with gas holes, and usually shows few crystals larger than a grain of salt, apart from glassy green olivine in some flows."
+        }
+      ]
+    },
+    {
+      "title": "Pumice, ash and tuff",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Not all of an explosive eruption goes up in the plume. Some of the froth falls back as **pumice**, pale and light enough to float, the stone of the lesson on the pumice rafts. On the north side of St. Helens, the area flattened in 1980 is now called the Pumice Plain, after the pale stones that hot flows of gas, ash and pumice laid across it."
+        },
+        {
+          "type": "text",
+          "text": "Ash that settles and hardens becomes **tuff**, an often pale rock, lighter than most stones but far too heavy to float, that feels gritty and is easy to scratch with steel. Where a hot flow of ash comes to rest still hot, its glass shards weld together into a hard **welded tuff**, sometimes with dark flattened lenses of squashed pumice. Tuffs from older eruptions are common in the Cascade foothills."
+        }
+      ]
+    },
+    {
+      "title": "Mud from the mountain",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The most far-reaching rocks of a Cascade volcano are made by water. A **lahar** is a flow of mud and boulders from a volcano, set off by an eruption melting snow and ice, or by a collapse of rock weakened by hot springs. About 5,600 years ago a huge lahar from Mount Rainier, the Osceola mudflow, poured down the White River valley and spread across the lowland where Enumclaw, Auburn and Kent stand now; the Geology course's lesson on mud under Auburn tells the story."
+        },
+        {
+          "type": "text",
+          "text": "A lahar deposit looks at first like the glacial till of the previous lesson: unsorted boulders, gravel and sand in a hard mud. The stones tell them apart. The stones in a lahar deposit are almost all volcanic, andesite and dacite from one mountain, many still angular, while till holds stones from everywhere the ice passed, including the speckled granitic rocks from the north. The mud is a weaker clue: a lahar from Rainier is often rich in clay, made from rock that hot springs inside the volcano had already rotted.[^clay]"
+        }
+      ]
+    },
+    {
+      "title": "The tray: lavas and ash",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds stones from the Cascades, with a granitic rock from the ice among them. Use the lens for crystals and gas holes, heft for basalt and pumice, and drop the light ones in water. Name a fine-grained lava with feldspar crystals as honestly as it allows."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Pumice from a Cascade volcano floats; most other stones sink.",
+          "options": {
+            "tests": [
+              8
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Lavas, pumice and tuff from the Cascades, and one stone the ice brought.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "cascades",
+            "species": [
+              "andesite",
+              "dacite",
+              "basalt",
+              "vesicular-basalt",
+              "scoria",
+              "pumice",
+              "tuff",
+              "obsidian",
+              "rhyolite",
+              "granodiorite"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "heft",
+              "magnet",
+              "float",
+              "edge"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the Cascade volcanoes.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What is volcanic ash, such as the ash that fell on Yakima in 1980?",
+                "choices": [
+                  "Tiny shards of glass and broken crystals from magma blown apart by its gas",
+                  "Soot from forests burnt by the eruption",
+                  "Dust from the rock of the mountain, ground by earthquakes",
+                  "Dried mud from melted snow"
+                ],
+                "answer": 0,
+                "why": "The gas in the dacite magma expanded and shattered the froth into glass shards and crystals; nothing in it burnt."
+              },
+              {
+                "ask": "Which rocks make up most of the big Cascade volcanoes such as Rainier, Baker and St. Helens?",
+                "choices": [
+                  "Andesite and dacite",
+                  "Granite and gneiss",
+                  "Basalt only",
+                  "Limestone and sandstone"
+                ],
+                "answer": 0,
+                "why": "The great cones are built of sticky middle and pale lavas; runny basalt erupts from smaller vents around them."
+              },
+              {
+                "ask": "A pinkish-grey, fine-grained stone from a Cascade river has small white feldspar crystals and a few black needles. What is the honest name?",
+                "choices": [
+                  "Andesite or dacite",
+                  "Dacite, because it is pale",
+                  "Granite",
+                  "Basalt"
+                ],
+                "answer": 0,
+                "why": "Colour is changed by weathering and oxidation, so in the hand andesite and dacite often can't be told apart."
+              },
+              {
+                "ask": "A road cut in a valley below a Cascade volcano shows unsorted boulders in hard mud. Nearly all the boulders are grey andesite and many are angular. What is it most likely?",
+                "choices": [
+                  "A lahar deposit",
+                  "Glacial till from the Puget lobe",
+                  "A river gravel",
+                  "A hot flow of ash and pumice, set as tuff"
+                ],
+                "answer": 0,
+                "why": "Till holds stones from everywhere the ice passed, including granitic rocks from the north; stones from one volcano point to a lahar. A river would have sorted and rounded them, and tuff is ash, not boulders."
+              },
+              {
+                "ask": "From an earlier tray: a pale, light stone full of tiny holes floats in water. What is it?",
+                "choices": [
+                  "Pumice",
+                  "Scoria",
+                  "Tuff",
+                  "Chalk"
+                ],
+                "answer": 0,
+                "why": "Pumice is so full of gas bubbles that it floats. Scoria is dark and heavier and sinks; tuff and chalk have no bubbles."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Volcanic ash is rock, shards of glass and crystals from magma blown apart by its own gas, as the dacite of Mount St. Helens was in 1980.",
+    "The big Cascade volcanoes are built mostly of andesite and dacite, often hard to tell apart in the hand, with basalt from smaller vents around them.",
+    "Settled ash hardens into tuff, and a hot flow can weld it into a hard welded tuff.",
+    "A lahar deposit looks like till, but its stones come from one volcano, mostly angular andesite or dacite, often in clay-rich mud."
+  ],
+  "footnotes": {
+    "clay": {
+      "kind": "technical",
+      "title": "Rotten rock inside a volcano",
+      "text": "Hot, acidic water circulating inside a volcano attacks its feldspar and glass and turns them to clay minerals, weakening whole sections of the cone. Rock like that can collapse without an eruption, and a lahar made from it carries far, because the clay keeps the mud slippery. The clay-rich Osceola mudflow came from such a collapse at Rainier's summit, and it lowered the summit of the mountain."
+    },
+    "ash": {
+      "kind": "digression",
+      "title": "Cleaning up the ash",
+      "text": "Eastern Washington towns spent weeks clearing the 1980 ash. It is mostly glass, so it is abrasive: it scored car paint and wore out engines, and drivers were told to change their oil and filters often."
+    }
+  }
+}
