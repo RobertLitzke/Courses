@@ -30,6 +30,7 @@ import { knapFigure } from './knap';
 import { agateStill } from './agate';
 import { growerFigure } from './grower';
 import { geodeStill, stenoStill } from './geode';
+import { ophioliteStill } from './ophiolite';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -58,4 +59,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   grower: growerFigure,
   geode: geodeStill,
   steno: stenoStill,
+  ophiolite: ophioliteStill,
 };

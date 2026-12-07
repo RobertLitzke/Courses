@@ -1,0 +1,227 @@
+{
+  "id": "copper",
+  "n": 11,
+  "title": "Why is copper named after an island?",
+  "teaches": "Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite",
+  "parts": [
+    {
+      "title": "The island of copper",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Around 1350 BC a king wrote to the pharaoh of Egypt from a land called Alashiya. He sent a gift of copper and apologised for how little it was: \"the hand of Nergal\", the god of plague, had killed the men of his country, and there was no one left to smelt the ore, heating it in a furnace with charcoal to drive the metal out. The clay tablet survives among the royal letters found at Amarna in Egypt, and its clay matches the rocks of one place, the mountains of Cyprus.[^alashiya]"
+        },
+        {
+          "type": "text",
+          "text": "Copper was the island's wealth for thousands of years. A ship that sank off the south coast of Turkey around 1300 BC, found by a sponge diver in 1982, carried about ten tonnes of copper cast in flat slabs shaped like an ox hide, much of it from Cyprus, together with one tonne of tin: the two metals for bronze, in the right proportion. The Romans called the metal *aes Cyprium*, Cyprian bronze, later shortened to *cuprum*, the source of the English word copper. Hills of black slag, the glassy waste left by smelting, still stand in the Cypriot countryside."
+        },
+        {
+          "type": "text",
+          "text": "So the metal is named after the island because the island was where the Mediterranean world got its copper. That leaves the deeper question of why one island should hold so much of it. The answer, worked out only in the 1960s, is that the mountains of Cyprus are not ordinary continental rock. They are a piece of ocean floor."
+        }
+      ]
+    },
+    {
+      "title": "Ocean floor on a mountain",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Troodos mountains in the centre of the island rise to almost 2,000 m. Walking up them from the coast, a geologist passes through a strange sequence of rocks. At the bottom of the slopes are dark lavas in rounded heaps like stacks of pillows, the shape lava takes when it erupts under water and its skin freezes at once. Higher up is a rock made entirely of vertical sheets of basalt, each a metre or two wide, standing side by side like books on a shelf. Above that is gabbro, coarse-grained and speckled, and on the summit a dark, slick, green rock, serpentinite."
+        },
+        {
+          "type": "text",
+          "text": "In 1968 the British geologist Ian Gass pointed out that this was exactly the layering that new studies of the sea floor predicted for ocean crust, pushed up and laid bare, and the deepest layers now form the highest ground because the middle of the slab was pushed up furthest and the top layers worn off it. On the sea floor, lava erupts as pillows; the vertical sheets are the feeder cracks, called **dykes**, through which magma rose to erupt, each split down the middle by the next as the sea floor pulled apart; the gabbro is the magma chamber below, cooled slowly; and the serpentinite is the mantle, the hot rock under the crust, altered by water. A slab of ocean floor like this, pushed up onto land when the plates of the Earth's surface moved together, is called an **ophiolite**, from the Greek for snake stone, after the mottled green serpentinite. Cyprus's slab formed about 90 million years ago, and the mountains were raised further as the mantle rock in their core took up water, turned to serpentinite and expanded.[^umber]"
+        },
+        {
+          "type": "diagram",
+          "id": "ophiolite",
+          "caption": "An ophiolite: a slice of old ocean floor, from the sea-floor mud at the top to the mantle at the bottom, with the copper ore where hot springs left it."
+        }
+      ]
+    },
+    {
+      "title": "Ore from hot springs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1979 the research submarine Alvin, diving 2,600 m down on a ridge of the Pacific sea floor off Mexico, found chimneys of rock pouring out what looked like black smoke. It was water at about 350 °C, kept liquid by the pressure of the deep. Sea water seeps down through cracks in new, hot ocean crust, is heated by the magma below, and dissolves copper, iron, zinc and sulphur from the rock. When it gushes back out into cold sea water, those metals turn solid at once as tiny grains of sulphides, minerals of metal joined to sulphur, the black \"smoke\", and build what are now called **black smokers**, chimneys and mounds around the vents.[^smoke]"
+        },
+        {
+          "type": "text",
+          "text": "The copper ores of Cyprus are fossil mounds of exactly this kind, lying on top of the pillow lavas, made of the brassy sulphides from the lesson on gold: pyrite, the iron sulphide, and chalcopyrite, the copper and iron sulphide. They formed on the sea floor when the crust was new, and the ophiolite carried them up onto land. Similar ores are found in old ocean floor all over the world."
+        }
+      ]
+    },
+    {
+      "title": "The green rocks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The same hot sea water that made the ore also changed the rock it passed through. It turned the black basalt of the lavas and dykes dull green, by converting its minerals into green ones that contain water: soft, flaky **chlorite** and hard, pistachio-coloured **epidote**. Basalt altered in this way is called **greenstone**. Deeper down, water turned the mantle rock into **serpentinite**, made of the mineral serpentine. Green rocks of this kind mark old ocean floor in mountain belts everywhere, and they are common in river gravel downstream of them."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Green minerals and rocks",
+          "points": [
+            "**Chlorite**: dark green, soft enough to scratch with a fingernail, in small flakes that bend but, unlike mica's, do not spring back.",
+            "**Epidote**: yellowish pistachio green, hard (about 6 to 7, so it scratches glass), often in veins and small glassy prisms.",
+            "**Serpentine**: green, mottled, waxy and slippery to the touch, scratched by steel and in places by a fingernail.",
+            "**Greenstone**: dull green, fine-grained and very tough; under a lens, specks of epidote and flakes of chlorite.",
+            "**Jade**: also green, but not scratched by steel, and very tough."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Serpentine and jade are often confused, and serpentine is sold, sometimes honestly and sometimes not, as \"new jade\" or under trade names that include the word jade. Hardness tells them apart: a steel nail or knife scratches serpentine easily and hardly marks jade. Serpentinite can also carry veins of asbestos, as the lesson on fibre warned. The summit of the Troodos mountains was once an asbestos mine. **Leave any fibrous or silky veins in green rock alone.**"
+        }
+      ]
+    },
+    {
+      "title": "Malachite and azurite",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Where copper ore reaches the surface, rain and air attack its sulphides. The sulphur washes away as acid, and the copper, combined with carbon dioxide from water and air, forms two vividly coloured minerals: green **malachite** and deep blue **azurite**, both copper carbonates, compounds of copper with carbon and oxygen. They often grow together, and a green or blue stain on a rock face has guided prospectors to buried copper ore since the Bronze Age. A green crust on an old copper roof or statue forms in a similar way."
+        },
+        {
+          "type": "text",
+          "text": "Malachite grows in rounded, layered masses which, cut and polished, show curving bands of light and dark green. Polished malachite fills rock shops as beads, carvings and eggs, and in the 1830s a whole hall of the Winter Palace in St Petersburg was panelled with it. Azurite was ground for the blue of medieval paintings, and in many of them it has slowly altered to malachite, so some painted skies have turned green. Both minerals are easy to name: unlike most coloured minerals they leave a coloured streak (pale green for malachite, pale blue for azurite), because the copper colours the powder as well as the lump; they are soft (about 3.5 to 4, scratched by steel) and they feel heavy for their size. Handle them freely, but don't grind or sand them, since copper dust is harmful to breathe or swallow."
+        }
+      ]
+    },
+    {
+      "title": "The tray: ocean floor and copper",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most of these stones are green, so colour narrows them only a little. Hardness splits them into soft and hard, the streak names malachite, azurite and the greenish-black chalcopyrite, native copper is heavy and bends, and the lens shows chlorite's flakes and epidote's prisms."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Green rocks of the old ocean floor, the copper minerals, and a lookalike.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "copper",
+            "species": [
+              "malachite",
+              "azurite",
+              "chalcopyrite",
+              "copper",
+              "chlorite",
+              "epidote",
+              "serpentinite",
+              "greenstone",
+              "jade"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on copper and the ocean floor.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What showed that the Troodos mountains were once ocean floor?",
+                "choices": [
+                  "Their layers match ocean crust: pillow lavas, then sheeted dykes, then gabbro, then altered mantle",
+                  "They contain fossil fish",
+                  "They are made of salt",
+                  "They are lower than the mountains around them"
+                ],
+                "answer": 0,
+                "why": "Ian Gass saw that the sequence of rocks was the layering expected for ocean crust, tipped up onto land."
+              },
+              {
+                "ask": "How did the copper ore of Cyprus form?",
+                "choices": [
+                  "Hot sea water carried metals up through new crust to vents on the sea floor",
+                  "Copper settled out of rivers as nuggets",
+                  "Meteorites brought it",
+                  "It cooled from a lava made of copper"
+                ],
+                "answer": 0,
+                "why": "The ore bodies are fossil mounds from sea-floor hot springs, like the black smokers found in 1979."
+              },
+              {
+                "ask": "A plain green carving, not banded, is sold as jade. A steel nail scratches it easily. What is it most likely to be?",
+                "choices": [
+                  "Serpentine",
+                  "Jade",
+                  "Epidote",
+                  "Malachite"
+                ],
+                "answer": 0,
+                "why": "Jade is not scratched by steel, so this is a softer green stone sold as jade, most often serpentine. Malachite is soft too, but banded."
+              },
+              {
+                "ask": "A bright blue mineral, soft and heavy, leaves a pale blue streak. What is it?",
+                "choices": [
+                  "Azurite",
+                  "Sapphire",
+                  "Blue fluorite",
+                  "Blue glass"
+                ],
+                "answer": 0,
+                "why": "Azurite's colour comes from copper, which colours the powder too. Sapphire, fluorite and glass are blue only in the lump and leave a white streak, and none is heavy for its size."
+              },
+              {
+                "ask": "From an earlier tray: a waxy grey pebble glows at a thin edge with a torch behind it and scratches glass. What is it?",
+                "choices": [
+                  "Chalcedony",
+                  "Obsidian",
+                  "Serpentine",
+                  "Calcite"
+                ],
+                "answer": 0,
+                "why": "Chalcedony is quartz too fine to see, as hard as quartz and translucent at an edge. Serpentine and calcite are too soft to scratch glass, and obsidian is glassy, not waxy."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "An **ophiolite** is old ocean floor pushed onto land, recognised by its layers: pillow lavas, sheeted dykes, gabbro and serpentinite.",
+    "Hot sea water circulating through new ocean crust dissolves metals and drops them as copper and iron sulphides at sea-floor vents, which is where the copper of Cyprus came from.",
+    "The same water turns basalt into green **greenstone** (chlorite and epidote) and mantle rock into serpentinite; serpentine is scratched by steel and jade is not.",
+    "Green malachite and blue azurite form where copper ore weathers at the surface, and unlike most coloured minerals they leave a coloured streak."
+  ],
+  "footnotes": {
+    "alashiya": {
+      "kind": "digression",
+      "title": "Reading the clay",
+      "text": "Which land Alashiya was had been argued over for a century. In 2003 a team of archaeologists examined the clay of the Alashiya letters under the microscope and by chemical analysis, and found that it matched the weathered rocks at the edge of the Troodos ophiolite, settling the question for most scholars."
+    },
+    "umber": {
+      "kind": "digression",
+      "title": "Cyprus umber",
+      "text": "Over the pillow lavas of Cyprus lies a thin brown sediment rich in iron and manganese, settled from the plumes of the old sea-floor vents. Dug and ground, it is the paint pigment umber, and the dark brown \"burnt umber\" of artists' paint boxes has long come from Cyprus."
+    },
+    "smoke": {
+      "kind": "technical",
+      "title": "Why the smoke is black",
+      "text": "The hot vent water is acidic and short of oxygen, so it can carry metals dissolved. Mixing with cold, alkaline, oxygen-bearing sea water drops its temperature by hundreds of degrees in a moment, and the metal sulphides come out of solution as particles a few thousandths of a millimetre across, too fine to settle at once, which colour the plume black."
+    }
+  }
+}
