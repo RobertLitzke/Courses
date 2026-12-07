@@ -148,6 +148,7 @@
     "home": { "title": "The Home", "icon": "icons/candidates/home.svg" },
     "bicycles": { "title": "The Bicycle", "icon": "icons/candidates/bicycles.svg" },
     "radio": { "title": "Radio", "icon": "icons/candidates/radio.svg" },
-    "cities": { "title": "Cities", "icon": "icons/candidates/cities.svg" }
+    "cities": { "title": "Cities", "icon": "icons/candidates/cities.svg" },
+    "cooking": { "title": "Cooking (working title)", "icon": "icons/candidates/cooking.svg" }
   }
 }
