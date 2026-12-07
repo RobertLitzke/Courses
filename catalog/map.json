@@ -12,6 +12,7 @@
     "clouds": [670, 110],
     "astronomy": [870, 110],
     "geology": [670, 330],
+    "rocks": [490, 250],
     "rivers": [870, 330],
     "botany": [530, 600],
     "soil": [730, 600],
@@ -20,7 +21,7 @@
     "ecology": [830, 830]
   },
   "shelves": [
-    { "title": "Sky and Earth", "note": "Weather, water, rock and the stars", "courses": ["clouds", "astronomy", "geology", "rivers"] },
+    { "title": "Sky and Earth", "note": "Weather, water, rocks, minerals and the stars", "courses": ["clouds", "astronomy", "geology", "rocks", "rivers"] },
     { "title": "Living things", "note": "Plants, fungi, bats and the ground under them", "courses": ["botany", "soil", "bats", "fungi", "ecology"] },
     { "title": "Making things", "note": "Machines to understand and use well, how cloth is made, and why recipes work", "courses": ["photography", "cooking", "electronics", "systems", "synthesizers", "textiles"] },
     { "title": "Money", "note": "Making savings last", "courses": ["finance"] },
@@ -136,9 +137,6 @@
     },
     {
       "id": "sky-photos", "title": "Photographing the sky", "between": ["clouds", "photography"], "promise": "Exposing for clouds, polarisers, the light near sunset, time lapses."
-    },
-    {
-      "id": "sky-rocks", "title": "Rocks from the sky", "between": ["geology", "astronomy"], "promise": "Meteorites, craters and where the Moon came from.", "at": 0.62
     }
   ],
   "candidates": {
@@ -149,7 +147,6 @@
     "home": { "title": "The Home", "icon": "icons/candidates/home.svg" },
     "bicycles": { "title": "The Bicycle", "icon": "icons/candidates/bicycles.svg" },
     "radio": { "title": "Radio", "icon": "icons/candidates/radio.svg" },
-    "cities": { "title": "Cities", "icon": "icons/candidates/cities.svg" },
-    "rocks": { "title": "Rocks and minerals (working title)", "icon": "icons/candidates/rocks.svg" }
+    "cities": { "title": "Cities", "icon": "icons/candidates/cities.svg" }
   }
 }

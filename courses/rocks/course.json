@@ -1,0 +1,27 @@
+{
+  "title": "Rocks & Minerals",
+  "subtitle": "Telling one stone from another",
+  "department": "Science",
+  "order": 21,
+  "summary": "In 1797 Smithson Tennant burned a diamond and found nothing left but carbon, the same element as pencil lead, and the difference between the two is the key to every stone you will ever pick up. The course teaches identification through the stories that taught people how: Bartholin's calcite that doubles every word, the spinel in the British crown that was called a ruby for six centuries, Meissen's hunt for porcelain, the Stonehenge stones traced to Wales and Scotland, and the trail of glacial gravel that led to Canada's diamonds. Along the way it reads granite, basalt, sandstone, limestone, slate and marble, the agates and green stones on a beach, and the rubies, opals, labradorite and fakes in a shop window. A tray of specimens to test and name runs through every lesson, and branches cover meteorites, the Pacific Northwest, the Albany and Saratoga region, gems, ores and collecting.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "rocks.save",
+  "theme": {
+    "bg": "#3a1512",
+    "panel": "#4d2520",
+    "text": "#f4e6dc",
+    "accent": "#f08a5a",
+    "spine": "#120b0a",
+    "good": "#3f8f5a",
+    "bad": "#b4372f",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-07",
+    "note": "First numbered version: the plan of the course, and its first lessons.",
+    "history": []
+  }
+}

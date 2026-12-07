@@ -1,0 +1,46 @@
+/* Design tokens, from the course icon: a deep garnet ground, lessons on pale
+   paper, and the icon's crystal reds and oranges as accents. */
+
+:root {
+  --bg: #3a1512; /* keep in sync with theme_color in vite.config.ts, index.html and theme.bg in course.json */
+  --bg-2: #4d2520;
+  --panel: #f3ece4;
+  --panel-2: #ddd1c6;
+  --ink: #26211d;
+  --ink-soft: #625a52;
+  --text: #f4e6dc;
+  --muted: #c9b2a8;
+  --sun: #f08a5a;
+  --sun-deep: #c8352b;
+  --rose: #e0553a;
+  --teal: #4d8fa3;
+  --violet: #8a74b8; /* branch colours */
+  --leaf: #8a9a5b;
+  --ice: #9bb7c9;
+  --ember: #d98a3c;
+  --title: #f6b48a;
+  --hero-text: #fbeee4; /* the title over the home page's banner (banner.ts), and its hard shadow */
+  --hero-shadow: #120b0a;
+  --paper: #fbf8f2;
+  --good: #3f8f5a;
+  --bad: #b4372f;
+  --display: 'Fraunces', Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }
+
+/* The home test box: collapsed until opened. */
+details.home-test { background: var(--panel); color: var(--ink); border-radius: 10px; padding: 10px 14px; margin: 12px 0; border-left: 4px solid var(--sun-deep); }
+details.home-test summary { cursor: pointer; font-weight: 600; }
+details.home-test p { margin: 8px 0; }
+details.home-test .home-safety { color: var(--bad); }
+
+/* The Home tests page. */
+.home-tests-page { max-width: 40rem; margin: 0 auto; padding: 16px; }
+.home-tests-page section { background: var(--panel); color: var(--ink); border-radius: 10px; padding: 4px 16px; margin: 12px 0; }
+
+@media (max-width: 640px) {
+  .wordmark span { white-space: normal; max-width: 15em; }
+}

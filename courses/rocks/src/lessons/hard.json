@@ -1,0 +1,229 @@
+{
+  "id": "hard",
+  "n": 2,
+  "title": "Why did the diamond cutter need a hammer?",
+  "teaches": "Hardness and the Mohs scale, the pocket scratch bands, telling a scratch from a powder trail, and toughness: why jade outlasts diamond under a hammer",
+  "parts": [
+    {
+      "title": "A steel blade against the largest diamond",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On 26 January 1905 Frederick Wells, the surface manager of the Premier mine near Pretoria, saw something glinting in the wall of the open pit, about 5.5 m below the surface. It turned out to be a diamond of 3,106 carats, 621 g, about the size of a fist, and still the largest gem diamond ever found. It was named the Cullinan, after the mine's chairman, Thomas Cullinan. The government of the Transvaal bought it and gave it to King Edward VII, who sent it to Amsterdam to be cut by Joseph Asscher's firm."
+        },
+        {
+          "type": "text",
+          "text": "Asscher studied the stone for months. Then he spent four days cutting a groove 13 mm deep into one side of it, set a steel blade in the groove, and on 10 February 1908 struck the back of the blade with a heavy steel rod, his hammer. The blade broke and the diamond did not. He fitted a second blade and struck again, and the stone fell cleanly into two pieces along the plane he had chosen.[^faint] Those pieces were cut into nine large stones, among them the two biggest in the British Crown Jewels."
+        },
+        {
+          "type": "text",
+          "text": "Two things in that story look contradictory. Asscher needed four days to cut a groove, grinding it with other diamonds, because nothing else will mark a diamond. Yet a single blow on a blade of ordinary steel, a far softer material, split the whole stone. A diamond is the hardest thing in nature, and it is also something a jeweller can break with a hammer."
+        }
+      ]
+    },
+    {
+      "title": "Hardness means resisting a scratch",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To a mineralogist **hardness** means one thing: how well a surface resists being scratched. A scratch is a tiny furrow ploughed by a sharper, harder point, and to make one the point must break bonds in the surface as it goes. A mineral with strong bonds packed close together, in every direction, is hard. Quartz, a framework of silicon and oxygen bonded strongly all round, is hard. Talc, made of sheets held together by weak bonds like graphite's, is soft enough to rub off on a finger. Calcite, between them, has bonds of middling strength."
+        },
+        {
+          "type": "text",
+          "text": "In 1812 Friedrich Mohs, a mineralogist at the Joanneum museum in Graz, put this to practical use. He chose ten common minerals and numbered them in order, each one scratching all those before it: talc (1), gypsum (2), calcite (3), fluorite (4), apatite (5), orthoclase feldspar (6), quartz (7), topaz (8), corundum (9) and diamond (10). Any other mineral could be placed between two of them by trying which it scratches and which scratch it. The scale is still the one used in the field."
+        },
+        {
+          "type": "text",
+          "text": "Mohs's scale is an order, like places in a race, and not a measurement. The steps are far from equal. Measured with an instrument that drags a diamond point across a surface under a set load, corundum is about four times as hard as quartz, and diamond nearly four times as hard again.[^direction]"
+        },
+        {
+          "type": "diagram",
+          "id": "mohs",
+          "caption": "Mohs's ten minerals in his order, with the hardness of each measured by instrument, scaled so that quartz is 100."
+        }
+      ]
+    },
+    {
+      "title": "Three bands from a pocket",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Out of doors nobody carries Mohs's ten minerals. Three ordinary things divide the scale into bands that do most of the work. A fingernail is about 2.5, so it scratches talc, gypsum and little else. A steel nail or a knife blade is about 5.5, so it scratches calcite, fluorite and most dark minerals, but not quartz or feldspar. Glass is also about 5.5, so a stone that scratches a glass bottle belongs in the hardest band, with quartz, feldspar, garnet and the gems."
+        },
+        {
+          "type": "text",
+          "text": "The difficulty is that a soft material dragged across a hard one leaves a line too. A steel nail drawn across quartz leaves a grey line of steel, worn off the nail by the quartz. Soft chalk on a blackboard does the same. A scratch is a groove: it survives wiping with a wet finger and catches a fingernail. A powder trail wipes away. Guess first, then try the tools on Mohs's minerals."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scratch",
+          "caption": "A fingernail or a steel nail dragged across a mineral, or the mineral dragged across glass.",
+          "task": "Wipe away a powder trail, and find a groove that stays",
+          "goal": "wipe"
+        },
+        {
+          "type": "text",
+          "text": "When the tool and the stone are close in hardness, both wear a little and the mark is faint. Steel on apatite, or feldspar on glass, can go either way. That is why the pocket test is read in bands, and why a result near a boundary sends you to a different test rather than to a decimal point. Test on a spot that does not matter, and press firmly but not hard: too much force on a brittle mineral crumbles it, and crumbs are not scratches."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Scratch bands.",
+          "options": {
+            "tests": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Jade is softer than quartz and tougher than diamond",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hardness answers only one question. Asscher's hammer asked another: how well a stone resists being broken. That property is **toughness**, and it has little to do with hardness."
+        },
+        {
+          "type": "text",
+          "text": "Jade shows the difference. Between about 5300 and 4000 BC, people quarried a green stone high on Monte Viso in the Italian Alps, ground it into long polished axe heads, and passed them hand to hand as far as Scotland and Denmark, more than 1,500 km away. Many of those axes show no sign of use and were treasures rather than tools. The stone was jadeite, and its hardness is about 6.5 to 7, a little softer than quartz. Yet a jade axe will survive blows that would chip a diamond."
+        },
+        {
+          "type": "text",
+          "text": "Two different minerals are sold as jade, which the French chemist Augustin Damour showed in 1863. **Nephrite** is a mass of fine amphibole fibres; **jadeite** is a mass of small interlocking pyroxene crystals. In both, the fibres or grains lie in every direction and are knotted into each other like felt. A crack that starts at the surface runs into a fibre turned another way, and must change direction or stop. Chinese carvers could not cut nephrite with steel, which is softer, so they ground it slowly with wet sand of quartz or harder minerals, the same way Asscher cut his groove with diamond.[^jade]"
+        },
+        {
+          "type": "text",
+          "text": "Diamond is the opposite. Its crystal is one unbroken pattern from edge to edge, with flat planes across it along which fewer bonds join one side to the other. A blow in the right direction drives a crack straight along such a plane with nothing to stop it. That was what Asscher's groove was for: it put the blade on one of those planes. His hammer never had to overcome the diamond's hardness, only the few bonds across one plane. The next lesson is about those planes."
+        }
+      ]
+    },
+    {
+      "title": "The tray, with a scratch test",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The tray now has the scratch test. Run it, and on the small chart beside the stone, where each candidate is a dot placed by hardness and by heft, the dots for every mineral that could not give that result fade. Wet the stone first if it looks dull. One of the stones is from the last tray."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Wet, look and scratch, then name each stone.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "hard",
+            "species": [
+              "gypsum",
+              "calcite",
+              "fluorite",
+              "quartz",
+              "jade",
+              "talc"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on hardness and toughness.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A steel knife drawn across a white pebble leaves a grey line that comes off with a wet finger. What does that tell you?",
+                "choices": [
+                  "The pebble is harder than the steel",
+                  "The pebble is softer than steel",
+                  "The pebble is calcite",
+                  "Nothing, since the line has gone"
+                ],
+                "answer": 0,
+                "why": "The line was steel worn off by a harder surface. A groove that stayed would have meant the pebble was the softer one."
+              },
+              {
+                "ask": "Why was Asscher able to split the largest diamond ever found with a steel blade?",
+                "choices": [
+                  "A blow along a plane where the bonds are fewer splits a crystal, however hard its surface",
+                  "Steel cuts diamond if it strikes fast enough",
+                  "The Cullinan was softer than most diamonds",
+                  "Heating the diamond first had made it brittle"
+                ],
+                "answer": 0,
+                "why": "Hardness is resistance to scratching. Splitting depends on how the bonds are arranged, and diamond has planes along which it splits cleanly."
+              },
+              {
+                "ask": "Corundum is 9 on Mohs's scale and quartz 7. What follows?",
+                "choices": [
+                  "Corundum scratches quartz; the numbers say nothing about how much harder it is",
+                  "Corundum is about 30 percent harder than quartz",
+                  "Corundum is twice as hard as quartz",
+                  "Corundum and quartz scratch each other equally"
+                ],
+                "answer": 0,
+                "why": "Mohs's scale is an order. Measured by instrument, corundum is about four times as hard as quartz."
+              },
+              {
+                "ask": "Jade is softer than quartz. Why does a jade axe survive blows that would chip a diamond?",
+                "choices": [
+                  "Its fibres or grains interlock in every direction and stop cracks",
+                  "It is softer, so it bends instead of breaking",
+                  "Its water content cushions each blow",
+                  "Its bonds are stronger than diamond's"
+                ],
+                "answer": 0,
+                "why": "Toughness comes from the felted structure: a crack runs into a fibre turned another way and has to stop or turn."
+              },
+              {
+                "ask": "A stone from the last tray shows interlocking pink, grey and black grains. It scratches glass. Which fits?",
+                "choices": [
+                  "Granite, whose quartz and feldspar both scratch glass",
+                  "Obsidian, a volcanic glass",
+                  "Gypsum, scratched by a fingernail",
+                  "Calcite, scratched by steel"
+                ],
+                "answer": 0,
+                "why": "Interlocking grains of several minerals make a rock, and the quartz and feldspar in granite are both harder than glass."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Hardness** is resistance to scratching and comes from strong, closely packed bonds; Mohs's scale of ten minerals, from talc to diamond, is an order and not a measure.",
+    "A fingernail (about 2.5) and steel or glass (about 5.5) sort minerals into three bands, and a result near either boundary calls for another test.",
+    "A line is a scratch only if it survives wiping and catches a fingernail, since a softer material leaves a powder trail on a harder one.",
+    "**Toughness**, resistance to breaking, is a separate property: jade's interlocking fibres stop cracks, while diamond splits along planes of fewer bonds."
+  ],
+  "footnotes": {
+    "faint": {
+      "kind": "digression",
+      "title": "Did Asscher faint?",
+      "text": "A popular story has Asscher strike the blow with a doctor and nurse standing by, and faint as the stone fell apart. It appears in later books, and his own family denied it: his nephew Louis said that no Asscher would ever faint over any operation on any diamond. Treat it as a legend."
+    },
+    "direction": {
+      "kind": "technical",
+      "title": "Hardness can depend on direction",
+      "text": "Because bonds are arranged differently along different directions in a crystal, some minerals are harder one way than another. Kyanite, a blue bladed mineral found in schist, is scratched by steel along the length of its blades but not across them: about 4.5 one way and 6.5 the other. For most minerals the difference is too small to notice."
+    },
+    "jade": {
+      "kind": "digression",
+      "title": "Jade is ground, not carved",
+      "text": "A jade carving in a museum was made by abrasion: a rotating disc, drill or string carried wet grit across the stone, and the grit, harder than jade, wore it away grain by grain. A large piece could take years. The word jade comes through French from the Spanish piedra de la ijada, \"stone of the flank\", from a belief that it cured pains in the side."
+    }
+  }
+}

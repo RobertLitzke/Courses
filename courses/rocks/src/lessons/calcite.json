@@ -1,0 +1,231 @@
+{
+  "id": "calcite",
+  "n": 3,
+  "title": "Why does a calcite crystal show two of everything?",
+  "teaches": "Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most stones in the field show no crystal faces",
+  "parts": [
+    {
+      "title": "A crystal from Iceland",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the 1660s Danish sailors brought back from eastern Iceland lumps of a perfectly clear mineral that broke into slanted boxes. In 1669 the Copenhagen physician and mathematician Rasmus Bartholin laid one of them on a printed page and saw every letter twice. Turning the crystal made one set of letters stay still while the other circled around it. Bartholin measured the effect carefully and published a small book about it, but could not explain it."
+        },
+        {
+          "type": "text",
+          "text": "The mineral, called Iceland spar, is clear **calcite**, calcium carbonate (a compound of calcium, carbon and oxygen), the same mineral that makes up limestone, marble, chalk and the shells of snails. It does two strange things at once. It doubles whatever is seen through it, and every time it is broken, the pieces come out as the same slanted box. Both come from the way its atoms are arranged."
+        },
+        {
+          "type": "diagram",
+          "id": "double",
+          "caption": "Print seen through a clear rhomb of calcite."
+        }
+      ]
+    },
+    {
+      "title": "Every piece the same shape",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "About a century later, in Paris, the priest and naturalist René Just Haüy is said to have dropped a cluster of calcite crystals belonging to a friend.[^hauy] Whatever happened to the cluster, Haüy noticed that the broken pieces were all slanted boxes with the same angles, about 75° and 105°,[^angles] though the crystals had been six-sided columns with pointed ends. He broke more calcite of every shape he could find and always got the same box. From that he argued in 1784 that a crystal is built from countless tiny identical units stacked in rows, and that its outer shape depends on how the stacking is stepped back at the faces."
+        },
+        {
+          "type": "text",
+          "text": "Haüy could never see his units. In 1914 William Lawrence Bragg worked out the arrangement of atoms in calcite from the way the crystal scattered X-rays, and the picture fitted Haüy's guess. The atoms repeat in a slanted three-dimensional pattern, and across three sets of planes in that pattern there are fewer bonds than in any other direction. A blow splits the crystal along whichever of those planes it reaches first, so every fragment is bounded by the same three planes and has the same angles."
+        },
+        {
+          "type": "text",
+          "text": "Breaking along planes of weaker bonding is called **cleavage**. A mineral with no such planes breaks wherever the crack happens to run, which is **fracture**. Quartz is the common example: its framework of silicon and oxygen is bonded strongly in every direction, so a crack curves through it freely and leaves a smooth hollow ringed with ridges, like the inside of a mussel shell. That is **conchoidal fracture**, from the Greek for mussel, and glass, obsidian and flint break the same way. Strike each crystal in the figure a few times."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "cleave",
+          "caption": "Calcite, rock salt and quartz under repeated blows. The inset shows the bonds: weak ones dashed orange.",
+          "task": "Break calcite twice and quartz once",
+          "goal": "cleave"
+        }
+      ]
+    },
+    {
+      "title": "Counting directions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Minerals differ in how many directions they cleave and at what angles, which makes cleavage one of the best clues for naming them. Mica cleaves in one direction only, so it peels into sheets thinner than paper. Feldspar cleaves in two directions at nearly a right angle, so it breaks into blocky pieces with a stepped surface. Rock salt (halite) cleaves in three directions at right angles and breaks into cubes. Calcite cleaves in three directions that are not at right angles, into slanted boxes called rhombs. Fluorite cleaves in four directions and can be split into octahedra, like two pyramids base to base."
+        },
+        {
+          "type": "text",
+          "text": "Hardness and cleavage are separate questions asked of the same bonds. Diamond is the hardest mineral, and it still has four directions of cleavage, which is what Joseph Asscher's groove was cut to find. Calcite is soft and cleaves perfectly. Quartz is hard and has no cleavage at all."
+        }
+      ]
+    },
+    {
+      "title": "The flash",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a stone found outdoors the crystals are rarely bigger than a fingernail, and no one counts angles on them. The practical test is light. A cleavage surface is flat to within a few atoms, and in a broken crystal there are usually several of them, stepped like terraces but all parallel. Turn the stone slowly under a lamp or in the sun, and at one angle every one of those surfaces catches the light at once and the whole crystal flashes like a small mirror. Tilt it a little further and the flash goes out all together."
+        },
+        {
+          "type": "text",
+          "text": "This is the quickest way to tell feldspar from quartz in a granite: each feldspar grain flashes as a unit when it is turned, while the quartz grains have curved surfaces with a greasy look, like glass smeared with oil, that glint here and there but never flash together. Calcite flashes the same way, and so do mica and many dark minerals. Glass and flint never do."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "The flash.",
+          "options": {
+            "tests": [
+              3
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Flat faces of another kind can confuse the test. A crystal that grew into open space, such as a quartz crystal in a geode, has smooth **crystal faces** that also shine. Those faces are the outside of the crystal as it grew, not planes it breaks along, and lesson 10 is about them. Most stones in a field or on a beach show none: their crystals grew crowded against each other and took the shapes of whatever space was left, and any faces they had are worn away. Cleavage survives, because every new break exposes it again."
+        }
+      ]
+    },
+    {
+      "title": "Why calcite doubles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Light passing through a crystal is slowed by its atoms, and in calcite the slanted pattern makes light travel at two different speeds depending on the direction in which its waves vibrate. Ordinary light vibrates in all directions, so on entering the crystal it splits into two beams, one for each speed, which bend by different amounts and come out side by side. Every point of the page beneath is seen twice. This is **double refraction**, and calcite shows it more strongly than any other common clear mineral.[^sunstone]"
+        },
+        {
+          "type": "text",
+          "text": "The two beams differ in another way: each vibrates in a single direction, at right angles to the other. Christiaan Huygens worked out the geometry of the two beams in 1690, and in 1808 Étienne-Louis Malus, looking at the windows of the Luxembourg Palace through a piece of Iceland spar, found that light reflected from glass vibrates in one direction too. That property, polarisation, is what microscopes for minerals are built on, and the side branch on crystals follows it further."
+        }
+      ]
+    },
+    {
+      "title": "The tray, with the flash",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The tray now includes the flash. Wet the stone if it is dull, and turn it in the light. Flat flashes mean cleavage; curved surfaces mean fracture; many tiny winks mean a rock of small crystals."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Wet, look, scratch and turn each stone, then name it.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "calcite",
+            "species": [
+              "calcite",
+              "halite",
+              "muscovite",
+              "fluorite",
+              "quartz",
+              "k-feldspar"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on cleavage and fracture.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Every piece of a broken calcite crystal is the same slanted box. Why?",
+                "choices": [
+                  "The crystal splits along three sets of planes where its bonds are fewest",
+                  "Calcite crystals are built of visible boxes glued together",
+                  "Calcite is soft, so it crumbles into the simplest shape",
+                  "Water inside the crystal splits it along straight lines"
+                ],
+                "answer": 0,
+                "why": "Cleavage follows planes of weaker bonding in the atomic pattern, and calcite has three such sets, not at right angles."
+              },
+              {
+                "ask": "A pale grain in a granite is turned under a lamp. At one angle the whole grain flashes at once. What is it most likely to be?",
+                "choices": [
+                  "Feldspar, which cleaves",
+                  "Quartz, which fractures",
+                  "Glass",
+                  "A grain of sand"
+                ],
+                "answer": 0,
+                "why": "Parallel cleavage surfaces flash together. Quartz has no cleavage, so it glints but never flashes as a unit."
+              },
+              {
+                "ask": "A black stone breaks with smooth curved surfaces ringed by ridges, like the inside of a shell. What does that show?",
+                "choices": [
+                  "It has no cleavage: conchoidal fracture, as in glass or flint",
+                  "It has one perfect cleavage",
+                  "It is soft enough to scratch with a fingernail",
+                  "It is made of calcite"
+                ],
+                "answer": 0,
+                "why": "Curved shell-like breaks come from materials bonded equally strongly in every direction, such as glass, obsidian, flint and quartz."
+              },
+              {
+                "ask": "Which mineral breaks into cubes?",
+                "choices": [
+                  "Rock salt, with three cleavages at right angles",
+                  "Calcite, with three cleavages not at right angles",
+                  "Mica, with one cleavage",
+                  "Quartz, with no cleavage"
+                ],
+                "answer": 0,
+                "why": "Three cleavage directions at right angles make cubes; calcite's three, at 75° and 105°, make slanted rhombs."
+              },
+              {
+                "ask": "A white mineral from an earlier tray scratches glass but has no flat flashes. Which fits best?",
+                "choices": [
+                  "Quartz",
+                  "Calcite",
+                  "Gypsum",
+                  "Fluorite"
+                ],
+                "answer": 0,
+                "why": "Quartz is the only one of these harder than glass, and it has no cleavage. The others are soft and cleave."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Cleavage** is breaking along planes where a crystal's bonds are fewest, so every fragment repeats the same angles, as Haüy found with calcite.",
+    "Counting cleavage directions names many minerals: one in mica, two near right angles in feldspar, three at right angles in rock salt and three slanted in calcite.",
+    "Turned in the light, parallel cleavage faces flash together, which separates feldspar and calcite from quartz, glass and flint and their curved **conchoidal fracture**.",
+    "Clear calcite shows double refraction: light splits into two beams travelling at different speeds, so everything seen through it appears twice."
+  ],
+  "footnotes": {
+    "sunstone": {
+      "kind": "digression",
+      "title": "A Viking sunstone?",
+      "text": "The Norse sagas mention a sólarsteinn, a sunstone used to find the Sun on cloudy days. In 1967 the Danish archaeologist Thorkild Ramskou suggested it was Iceland spar, which can show the direction of the hidden Sun from the polarisation of light in the sky. A calcite crystal found in 2002 among the navigation gear of an English warship wrecked off Alderney in 1592 lends the idea some weight, but no sunstone has been found in a Viking context, and it remains a hypothesis."
+    },
+    "hauy": {
+      "kind": "digression",
+      "title": "Haüy and the Revolution",
+      "text": "In August 1792 Haüy, who had refused the oath the Revolution demanded of priests, was locked up with other clergy in the seminary of Saint-Firmin in Paris. His former student Étienne Geoffroy Saint-Hilaire obtained his release days before the September massacres, in which most of the priests held there were killed. Haüy went on to become professor of mineralogy at the Muséum in Paris."
+    },
+    "angles": {
+      "kind": "technical",
+      "title": "Calcite's angles",
+      "text": "The faces of a calcite cleavage rhomb meet at 74° 55′ and 105° 5′, the same in every specimen, which is what let Haüy and later mineralogists use angles to identify minerals."
+    }
+  }
+}

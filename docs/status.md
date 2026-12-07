@@ -25,6 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.1 beta | 3 | 25 | 0 | 3 | 3 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.1 beta | 3 | 18 | 0 | 3 | 3 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -57,6 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.1 beta | 2026-12-07 | no: 25 lessons to write, 3 to copy-edit, 3 to fact-check |
+| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 18 lessons to write, 3 to copy-edit, 3 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -731,6 +733,34 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 28 | Why does day-old rice make better fried rice? (`leftovers`) |  | planned, listed as coming |  | Staling and retrogradation, reheating and re-crisping, and leftovers into new dishes. |
 | 29 | Can you cook without a recipe? (`no-recipe`) |  | planned, listed as coming |  | A framework for any dish, ratios worth knowing, and tasting as you go. |
 
+## Rocks & Minerals <a id="rocks"></a>
+
+`courses/rocks`, version 0.1 (beta, 2026-12-07). Rocks & Minerals. Outline v3 (7 Dec 2026) in project files rocks/outline-v3.md: 21 trunk lessons and branches S, P, N, M, G, O and H. Specimens are drawn (models/specimens); Rob is not photographing, so photos come from Commons when picked.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Why is diamond hard and graphite soft? (`carbon`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Atoms and bonds as the cause of a mineral's properties, what a mineral is and what a rock is, and why to look at a wet or fresh surface. |
+| 2 | Why did the diamond cutter need a hammer? (`hard`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Hardness and the Mohs scale, the pocket scratch bands, telling a scratch from a powder trail, and toughness: why jade outlasts diamond under a hammer. |
+| 3 | Why does a calcite crystal show two of everything? (`calcite`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most stones in the field show no crystal faces. |
+| 4 | Why is the Black Prince's Ruby not a ruby? (`colour`) |  | planned, listed as coming |  | Why colour misleads, trace atoms in ruby, sapphire and emerald, streak, and luster. |
+| 5 | Is it gold? (`gold`) |  | planned, listed as coming |  | Heft and specific gravity, the gold pan, gold against pyrite, and the magnet. |
+| 6 | How did Meissen make porcelain? (`feldspar`) |  | planned, listed as coming |  | Feldspar and quartz, the commonest minerals, told apart by cleavage flash and fracture. |
+| 7 | Why does labradorite flash blue? (`labradorite`) |  | planned, listed as coming |  | Colour from structure: labradorite, moonstone and opal, and anorthosite. |
+| 8 | How can a rock be woven into cloth? (`fibre`) |  | planned, listed as coming |  | The silica tetrahedron and its chains, sheets and frameworks, the dark minerals, garnet and asbestos. |
+| 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | planned, listed as coming |  | Flint, chert, agate, jasper, opal and petrified wood: quartz too fine to see. |
+| 10 | How does a hollow rock fill with crystals? (`geode`) |  | planned, listed as coming |  | Crystals growing into open space, Steno's constant angles, geodes, and amethyst heated into citrine. |
+| 11 | Why is copper named after an island? (`copper`) |  | planned, listed as coming |  | Old ocean floor on land, the green minerals, copper ore, and malachite and azurite. |
+| 12 | Where did Stonehenge's stones come from? (`texture`) |  | planned, listed as coming |  | Reading texture: crystals, cemented grains or layers, and tracing a stone to its source. |
+| 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | planned, listed as coming |  | Granite, granodiorite, diorite, gabbro and anorthosite, porphyry and pegmatite. |
+| 14 | Why did pumice float across an ocean? (`lava`) |  | planned, listed as coming |  | Basalt, andesite, dacite, obsidian, pumice and scoria, and honest naming of fine-grained rocks. |
+| 15 | Why did city sidewalks come from one kind of stone? (`sandstone`) |  | planned, listed as coming |  | Grain size, sorting and maturity: sandstone, greywacke, bluestone, shale and conglomerate. |
+| 16 | Why did one limestone refuse to fizz? (`limestone`) |  | planned, listed as coming |  | The vinegar test, limestone and dolostone, fossils and stromatolites, and fluorite. |
+| 17 | How did slate roof the world? (`slate`) |  | planned, listed as coming |  | Foliation: slate, phyllite, schist and gneiss, and garnet. |
+| 18 | Why did Michelangelo go to Carrara? (`marble`) |  | planned, listed as coming |  | Marble, quartzite, serpentinite, greenstone and hornfels. |
+| 19 | How did a trail of boulders lead to diamonds? (`cobbles`) |  | planned, listed as coming |  | Why a beach or creek bar holds stones from far away, erratics and indicator minerals, and things that are not rocks. |
+| 20 | How did Verneuil fool the jewellers? (`fake`) |  | planned, listed as coming |  | Synthetic, imitation and treated stones, how they are spotted, and what makes a stone valuable. |
+| 21 | Why do old marble gravestones blur? (`graves`) |  | planned, listed as coming |  | How building stones weather, and naming every stone in a cemetery. |
+
 ## Clocks in living things <a id="clocks"></a>
 
 `courses/clocks`, version 0.1 (beta, 2026-12-01). A bridge between Botany and Geology (catalog/map.json, bridge clocks). Outline and reviews in project files bridges/clocks/. Its catalog description waits for Gemini (queued 2026-12-01).
@@ -831,7 +861,6 @@ Waiting for the Gemini copy edit (`tools/encyclopedia-review-queue.json`):
 | --- | --- | --- |
 | How a sensor counts light | bridge: Circuitry + Photography: Out of Auto | Photodiodes, gain and where noise comes from. |
 | Photographing the sky | bridge: Clouds + Photography: Out of Auto | Exposing for clouds, polarisers, the light near sunset, time lapses. |
-| Rocks from the sky | bridge: Geology + Astronomy | Meteorites, craters and where the Moon came from. |
 | People of the Salish Sea | candidate course (icon only) |  |
 | Music Theory | candidate course (icon only) |  |
 | PNW Forests | candidate course (icon only) |  |
@@ -840,4 +869,3 @@ Waiting for the Gemini copy edit (`tools/encyclopedia-review-queue.json`):
 | The Bicycle | candidate course (icon only) |  |
 | Radio | candidate course (icon only) |  |
 | Cities | candidate course (icon only) |  |
-| Rocks and minerals (working title) | candidate course (icon only) |  |

@@ -1,0 +1,243 @@
+{
+  "id": "carbon",
+  "n": 1,
+  "title": "Why is diamond hard and graphite soft?",
+  "teaches": "Atoms and bonds as the cause of a mineral's properties, what a mineral is and what a rock is, and why to look at a wet or fresh surface",
+  "parts": [
+    {
+      "title": "A diamond that left nothing behind",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1694 two scholars at the court of Cosimo III de' Medici in Florence, Giuseppe Averani and Cipriano Targioni, set a diamond under the Grand Duke's great burning glass, a lens wide enough to bring sunlight to a point hot enough to melt metal. The diamond cracked, sparkled and shrank, and then it was gone. There was no ash, no melted drop and no smoke they could catch. The most durable thing anyone knew of had simply vanished into the air."
+        },
+        {
+          "type": "text",
+          "text": "In 1772 Antoine Lavoisier repeated the trick in Paris with a lens of his own, this time with the diamond under a glass bell jar so that whatever it turned into stayed inside. When the diamond was gone, he shook the air in the jar with limewater, which turns milky when carbon dioxide (then called \"fixed air\") bubbles through it. It went milky, exactly as it did over burning charcoal. Lavoisier wrote that diamond was a combustible, and stopped there."
+        },
+        {
+          "type": "text",
+          "text": "The English chemist Smithson Tennant went one step further in 1797. He heated diamond in a sealed gold tube with saltpetre, which gives off oxygen when hot, so that the diamond burned completely in a vessel that would not burn or react itself. Then he measured all the carbon dioxide it had made. A given weight of diamond made exactly as much carbon dioxide as the same weight of charcoal. The two had to be the same substance: diamond is pure carbon, like soot, charcoal and the graphite in a pencil.[^borrowdale]"
+        },
+        {
+          "type": "text",
+          "text": "That leaves a real puzzle. Diamond scratches every other natural material and is the standard of hardness. Graphite is so soft that it comes off on paper when you drag it across. Both are carbon atoms and nothing else. Whatever makes one hard and the other soft cannot be the atoms themselves."
+        }
+      ]
+    },
+    {
+      "title": "The difference is in the bonds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Atoms in a solid are held to their neighbours by **bonds**. The strongest form where two atoms share a pair of electrons between them, and they act like stiff springs: a great deal of force or heat is needed to break them. Weaker attractions hold atoms that share nothing, and they give way under a fingertip. In both diamond and graphite every carbon atom has [[strong bonds|strong]] to its nearest neighbours. What differs is how many neighbours, and where they sit."
+        },
+        {
+          "type": "text",
+          "text": "In diamond each carbon atom is bonded to four others, pointing to the corners of a tetrahedron, and each of those to four more, in every direction, through the whole crystal. There is no direction in which the atoms are held less tightly. In graphite each atom is bonded to only three neighbours, all in one flat plane, which makes flat sheets of hexagons like chicken wire. The sheets are stacked on top of each other and held only by [[weak bonds|weak]], 2.4 times as long as the bonds inside a sheet.[^weak]"
+        },
+        {
+          "type": "text",
+          "text": "The figure draws both, flat. Diamond appears as a honeycomb, each atom joined to three neighbours on the page and to a fourth that points out of it. Graphite appears edge-on, each row of atoms a sheet seen from the side. Push the top of each sideways."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "lattice",
+          "caption": "Carbon atoms in diamond and in graphite. Dark lines are strong bonds; dashed orange lines are weak ones.",
+          "task": "Push both graphite and diamond",
+          "goal": "compare",
+          "options": {
+            "mode": "carbon"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A gentle push is enough to break the weak bonds between graphite's sheets, and the sheets slide over each other, each still whole. Drawing with a pencil does exactly this: the graphite sheets shear off and stick to the fibres of the paper, and the sliding sheets are why graphite feels greasy and works as a dry lubricant in locks. Diamond offers no such plane. To scratch it, something must break strong bonds, and only another diamond has enough of them packed closely enough to do it.[^forever]"
+        }
+      ]
+    },
+    {
+      "title": "A mineral is one pattern of atoms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Diamond and graphite are two **minerals**. A mineral is a solid formed by nature with a definite chemical make-up and its atoms arranged in a regular, repeating pattern. Mineralogists recognise a little over 6,000 of them, but a dozen or so make up nearly all the rock you will ever pick up. Diamond and graphite show the first rule of this course: the same atoms in a different pattern make a different mineral, with different hardness, colour, weight and way of breaking.[^ice]"
+        },
+        {
+          "type": "text",
+          "text": "The pattern is what the word **crystal** means to a mineralogist. A crystal does not need flat faces or sparkle; a grey grain of quartz in a road stone is a crystal because its atoms repeat in step from one side of the grain to the other. When molten rock cools too fast for the atoms to line up, it freezes as **glass**, with the same atoms and bonds but no repeating pattern. Obsidian, the black volcanic glass, has much the same atoms as granite, mostly silicon and oxygen, but it froze from lava in hours rather than cooling over thousands of years underground. It is natural glass, and so not a mineral."
+        },
+        {
+          "type": "diagram",
+          "id": "order",
+          "caption": "Silicon and oxygen, the two commonest elements in the Earth's crust, drawn flat. On the left they repeat as in a quartz crystal; on the right the same bonds are jumbled, as in glass."
+        },
+        {
+          "type": "text",
+          "text": "Every test in the lessons ahead asks the pattern a question. A scratch asks how strong the bonds are. The way a stone breaks asks where they are weakest. Heft, how heavy a stone feels for its size, asks how heavy the atoms are and how closely they pack, and colour asks which atoms absorb which light. One pattern answers all of these consistently, which is why a handful of cheap tests can name a mineral."
+        }
+      ]
+    },
+    {
+      "title": "A rock is a mixture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **rock** is a natural solid made of minerals, usually several, sometimes one, occasionally of glass or of the remains of living things. Most stones in a field or on a beach are rocks, and the first step with any of them is to make out the minerals inside."
+        },
+        {
+          "type": "text",
+          "text": "Granite is the best place to start, because its crystals are big enough to see. Three kinds show in most granite. Grey, glassy grains with no shape of their own are quartz, which fill the gaps left by the others. Pink or creamy white blocks that catch the light on flat faces are feldspar. Small black flecks are mica, which peels in thin flakes, or hornblende, which does not. The crystals interlock with no gaps, like a jigsaw, because they grew into each other as the melt cooled."
+        },
+        {
+          "type": "text",
+          "text": "Out of doors, though, almost nothing looks like this. A stone that has lain in a field or a stream wears a thin crust of weathered minerals, dust and algae, and its rough surface scatters light so that every colour turns a chalky grey. Water fills that roughness, so light enters the stone and returns with its colour: wet a dull grey cobble and the pink feldspar, the glassy quartz and the black mica appear at once. Breaking a stone to see a fresh face does the same job, with safety glasses on. Looking at a dry, weathered surface is the most common reason a stone gets the wrong name."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "The wet look.",
+          "options": {
+            "tests": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The first tray",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each lesson ends with a tray of stones to name, and the tray grows as the course goes on. For now there are only two tools: water and a hand lens. Wet each stone, look through the lens, and decide whether it is one mineral, a rock of interlocking crystals, or a glass. The dots on the right place each candidate by hardness and weight; they mean little yet, and later tests will fade the ones a result rules out."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Wet each stone, look at it through the lens, and name it.",
+          "task": "Name two stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "carbon",
+            "species": [
+              "granite",
+              "quartz",
+              "k-feldspar",
+              "obsidian"
+            ],
+            "specimens": [
+              "granite-weathered",
+              "quartz-pebble",
+              "obsidian",
+              "k-feldspar"
+            ],
+            "tests": [
+              "wet",
+              "lens"
+            ],
+            "right": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on atoms, minerals and rocks.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Diamond and graphite are both pure carbon. Which explains best why graphite is soft?",
+                "choices": [
+                  "Its carbon sheets are held to each other only by weak bonds, so they slide apart",
+                  "Its carbon atoms are spaced further apart in every direction",
+                  "It holds water between its atoms, which softens it",
+                  "Its bonds are all weak, while diamond's are all strong"
+                ],
+                "answer": 0,
+                "why": "Inside each sheet the bonds are as strong as diamond's. Between the sheets they are weak, so the sheets slide and shear off."
+              },
+              {
+                "ask": "How did Tennant show in 1797 that diamond is carbon?",
+                "choices": [
+                  "Equal weights of diamond and charcoal, burned, made equal weights of carbon dioxide",
+                  "He ground diamond and charcoal to powder and found them identical under a lens",
+                  "He melted diamond and it set again as graphite",
+                  "He dissolved diamond in acid and weighed what was left"
+                ],
+                "answer": 0,
+                "why": "The same weight of each gave the same weight of carbon dioxide, so both had to be the same element."
+              },
+              {
+                "ask": "Obsidian is made of nearly the same atoms as granite. Why is it not a mineral?",
+                "choices": [
+                  "Its atoms have no regular repeating pattern: it is a glass",
+                  "It contains more than one element",
+                  "It formed from molten rock",
+                  "It contains more iron than any mineral can"
+                ],
+                "answer": 0,
+                "why": "A mineral needs ordered atoms. Obsidian cooled too fast for them to line up."
+              },
+              {
+                "ask": "A dull grey cobble from a field looks the same all over. What should you do first?",
+                "choices": [
+                  "Wet it, or look at a freshly broken face",
+                  "Name it from its grey colour",
+                  "Scrub it with a wire brush until it shines",
+                  "Weigh it on a kitchen scale"
+                ],
+                "answer": 0,
+                "why": "A weathered surface scatters light and hides the colours and grains. Water, or a fresh face, shows what the stone is made of."
+              },
+              {
+                "ask": "Through a hand lens a wet stone shows grey glassy grains, pink blocks with flat shiny faces and small black flakes, all fitted together. What is it?",
+                "choices": [
+                  "Granite, a rock of quartz, feldspar and mica",
+                  "Quartz, a single mineral",
+                  "Obsidian, a volcanic glass",
+                  "Feldspar, a single mineral"
+                ],
+                "answer": 0,
+                "why": "Three different minerals interlocking with no gaps make a rock, and those three are the minerals of granite."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A mineral's hardness, breakage and other properties come from its **bonds**: diamond and graphite are both pure carbon, but diamond's atoms are bonded strongly in every direction while graphite's sheets are held only by weak bonds.",
+    "A **mineral** is a natural solid with a set chemical make-up and atoms in a repeating pattern, and a glass such as obsidian, with the same bonds jumbled, is not one.",
+    "Most rocks are mixtures of a few common minerals, and granite's interlocking quartz, feldspar and dark mica are the place to start learning them.",
+    "Weathered surfaces turn every stone a chalky grey, so wet a stone or look at a fresh face, wearing safety glasses to break one, before naming it."
+  ],
+  "footnotes": {
+    "borrowdale": {
+      "kind": "digression",
+      "title": "The only pencils in the world",
+      "text": "In the 1500s shepherds at Seathwaite in Borrowdale, in the English Lake District, found a deposit of graphite so pure it could be sawn into sticks and used to write. For two centuries it was the only such deposit known, and so valuable that the mine was guarded and, from 1752, stealing from it was a felony. Graphite was called plumbago or black lead, which is why a pencil's core is still called its lead though it holds none. Carl Wilhelm Scheele showed in 1779 that it is carbon."
+    },
+    "weak": {
+      "kind": "technical",
+      "title": "What holds graphite's sheets together",
+      "text": "Between the sheets there are no shared electrons, only the van der Waals attraction that every atom feels for its neighbours as their electron clouds jostle. It is about a hundred times weaker, atom for atom, than a carbon–carbon bond inside a sheet. The sheets sit 0.335 nm apart, against 0.142 nm between neighbouring atoms in a sheet."
+    },
+    "forever": {
+      "kind": "technical",
+      "title": "Diamonds are not quite forever",
+      "text": "Diamond forms more than about 150 km down, where the pressure favours its tight packing. At the surface graphite is the more stable form, but turning diamond into graphite means breaking its strong bonds, which at room temperature does not happen at any rate anyone could measure. Heated to about 1,500 °C without air, diamond does turn to graphite; in air it burns long before that, as the diamonds in Florence did."
+    },
+    "ice": {
+      "kind": "digression",
+      "title": "Ice is a mineral",
+      "text": "A snowflake meets every part of the definition: formed by nature, solid, a definite make-up (water) and an ordered pattern of atoms. Glacier ice is therefore a rock, made of one mineral. Liquid water is not a mineral, and neither is mercury, the only metal liquid at room temperature."
+    }
+  }
+}
