@@ -1,0 +1,293 @@
+{
+  "id": "sichuan",
+  "n": 206,
+  "branch": "cuisines",
+  "needs": [
+    "pot",
+    "chilli"
+  ],
+  "title": "Why is there no fish in fish-fragrant aubergine?",
+  "teaches": "Sichuan's named compound flavours, numbing and hot, buying and toasting Sichuan pepper, doubanjiang and red oil, and dry-frying",
+  "parts": [
+    {
+      "title": "A flavour with a misleading name",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A restaurant menu in Chengdu lists *yúxiāng qiézi*, fish-fragrant aubergine. The plate that arrives holds soft, glossy aubergine in a red-brown sauce that smells of garlic and vinegar, and there is no fish in it. Beside it, *gānbiān sìjìdòu*, dry-fried green beans, arrive wrinkled and scattered with dark red chillies."
+        }
+      ]
+    },
+    {
+      "title": "Flavours with names",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sichuan cooks build dishes from a set of **compound flavours**, *fùwèi*, each a fixed combination of seasonings with its own balance. Fuchsia Dunlop, who trained as a chef in Chengdu, lists 23 in her book *Land of Plenty*. Fish-fragrant is one of them: pickled chillies, garlic, ginger and spring onion fried in oil, then a sauce of roughly equal sugar and vinegar with soy, so it is hot, sweet, sour and pungent at once. The name comes from the seasonings of Sichuan fish cookery, and the flavour is used on aubergine, tofu and vegetables."
+        },
+        {
+          "type": "text",
+          "text": "A cook starts from a named target, as in Thai cooking (lesson C1), and the same fish-fragrant sauce can dress aubergine one day and shredded vegetables the next."
+        },
+        {
+          "type": "diagram",
+          "id": "tree",
+          "caption": "Some of Sichuan's compound flavours and the seasonings behind each, coloured by a taste each is known for.",
+          "aspect_ratio": 1.5,
+          "options": {
+            "layout": "across",
+            "root": {
+              "label": "Compound flavours",
+              "children": [
+                {
+                  "label": "Numbing and hot, málà",
+                  "note": "Sichuan pepper and dried chillies in oil",
+                  "color": "chilli"
+                },
+                {
+                  "label": "Fish-fragrant, yúxiāng",
+                  "note": "pickled chilli, garlic, ginger, spring onion; sugar and vinegar",
+                  "color": "sweet"
+                },
+                {
+                  "label": "Strange flavour, guàiwèi",
+                  "note": "sesame paste, soy, vinegar, sugar, chilli oil and Sichuan pepper",
+                  "color": "rich"
+                },
+                {
+                  "label": "Hot and sour, suānlà",
+                  "note": "black vinegar with chilli or white pepper",
+                  "color": "sour"
+                },
+                {
+                  "label": "Home-style, jiācháng",
+                  "note": "chilli bean paste with garlic and spring onion",
+                  "color": "salt"
+                },
+                {
+                  "label": "Red oil, hóngyóu",
+                  "note": "chilli oil with soy and a little sugar",
+                  "color": "chilli"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "clue-board",
+          "caption": "A cold sauce for noodles at a Chengdu snack shop.",
+          "task": "Show the clues one by one",
+          "goal": "clues",
+          "options": {
+            "ideas": [
+              {
+                "name": "Numbing and hot"
+              },
+              {
+                "name": "Fish-fragrant"
+              },
+              {
+                "name": "Strange flavour"
+              }
+            ],
+            "clues": [
+              {
+                "name": "Sweet and sour",
+                "text": "The sauce is sweet and sour, with sugar and black vinegar in it",
+                "rules": [
+                  "Numbing and hot"
+                ]
+              },
+              {
+                "name": "Sesame",
+                "text": "It is thick with sesame paste, and there is no pickled chilli in it",
+                "rules": [
+                  "Fish-fragrant"
+                ]
+              },
+              {
+                "name": "Tingle",
+                "text": "It leaves the lips buzzing",
+                "rules": []
+              }
+            ],
+            "guess": "Which compound flavour is it?",
+            "intro": "Guess first, then show the clues.",
+            "end": "Strange flavour, guàiwèi: salty, sweet, sour, nutty, hot and numbing at once, usually poured over cold dishes such as noodles or cucumber."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Getting the most from Sichuan pepper",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The buzz of **Sichuan pepper** comes from sanshool, which mostly sets off the nerves that sense light touch and vibration rather than those that sense heat (lesson 6). The two sensations reach different nerves, so chilli and Sichuan pepper add to each other in *málà* instead of competing. Sanshool is fragile and breaks down in air and light. Grinding exposes far more of it, so ground Sichuan pepper loses most of its tingle within a few months."
+        },
+        {
+          "type": "text",
+          "text": "Buy the husks whole[^canker], and pick out the shiny black seeds, which are gritty and have little flavour, and any twigs. Toast the husks in a dry pan over low heat for a minute or two, shaking, until they smell lemony and darken slightly, then grind them as needed. Red Sichuan pepper is warm and woody; green, from a related species, *Zanthoxylum armatum*, is sharper, more citrusy and often more numbing."
+        }
+      ]
+    },
+    {
+      "title": "Doubanjiang and the oil it colours",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Doubanjiang**, chilli bean paste, is the base of mapo tofu (lesson 20), twice-cooked pork and many braises. The best known comes from Pixian, now part of Chengdu, where broad beans are fermented with salt and chopped chillies and left to mature for months or years, turning from bright red to a deep reddish brown as they age. It is very salty, so a dish built on it needs little extra salt."
+        },
+        {
+          "type": "text",
+          "text": "It is fried before anything wet goes in. Chopped finely, so it cooks evenly, a spoonful goes into oil over medium-low heat and is stirred for a minute or two until the oil turns red and the paste smells rich. That coloured, flavoured oil then carries the paste's taste through the whole dish. Too hot, and the paste scorches and turns bitter before the oil has taken its colour."
+        }
+      ]
+    },
+    {
+      "title": "Dry-frying",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "*Gānbiān*, dry-frying, cooks a vegetable in a little oil over steady heat for long enough that it loses much of its water. Green beans fried this way wrinkle and blister, their flavour concentrates and their texture turns chewy and tender rather than crisp. The aromatics go in only at the end, once the beans have done their drying, so the chillies and Sichuan pepper do not burn."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: fish-fragrant aubergine",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 with rice · Sichuan · 40 minutes, 15 of them salting",
+          "points": [
+            "2 aubergines, about 500 g (1 lb), in fingers 2 cm (¾ in) thick and 7 cm (3 in) long, and ½ tsp fine salt",
+            "3 tbsp neutral oil",
+            "1½ tbsp Sichuan pickled chillies, red chillies fermented in brine, sour and hot, finely chopped; or doubanjiang",
+            "3 cloves garlic and 1 tbsp ginger, finely chopped; 4 spring onions, whites and greens sliced separately",
+            "For the sauce: 150 ml (⅔ cup) water, 1½ tbsp sugar, 1½ tbsp Chinkiang black vinegar (a dark, malty rice vinegar; balsamic is a rough stand-in), 1 tbsp light soy sauce and 1 tsp cornflour"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toss the aubergine with the salt and leave for 15 minutes; the salt draws out water (lesson 2), so the pieces brown faster and take up less oil. Pat dry. Stir the sauce ingredients together."
+        },
+        {
+          "type": "text",
+          "text": "Heat 2 tbsp oil in a wok or wide frying pan over medium-high heat and fry the aubergine in two batches for 6 to 8 minutes, turning, until golden and soft right through. Set aside. Add the last tablespoon of oil, lower the heat to medium-low and fry the pickled chillies for about a minute, until the oil turns red. Add the garlic, ginger and spring onion whites for 30 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Stir the sauce again, stand back and pour it in, since it spits, and let it bubble for a minute until it thickens and turns glossy. Return the aubergine and toss gently for a minute to coat. Taste: sweet and sour should be about even, with heat behind them. If you used doubanjiang, which is saltier, leave out 2 tsp of the soy. Scatter with the spring onion greens."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: dry-fried green beans",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 as a side · Sichuan · 20 minutes",
+          "points": [
+            "400 g (14 oz) green beans, trimmed and dried well",
+            "3 tbsp neutral oil",
+            "6 to 10 dried red chillies, snipped in half and seeds shaken out; 1 tsp whole Sichuan pepper husks",
+            "2 cloves garlic and 2 tsp ginger, finely chopped",
+            "2 tbsp yácài, Sichuan preserved mustard greens, if you have them; ½ tsp fine salt, or less with the yácài"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil in a wok over medium-high heat and add the beans. Fry, tossing every 30 seconds or so, for 6 to 8 minutes, until they are wrinkled, blistered in patches and tender. Lift them out, leaving about a tablespoon of oil, so the chillies can fry gently on a low heat without the beans in the way."
+        },
+        {
+          "type": "text",
+          "text": "Open a window, as frying chillies makes the air sting. Lower the heat to low and add the chillies and Sichuan pepper; stir for 20 to 30 seconds, until the chillies darken a shade and the oil smells toasty, and move on before they turn black. Add the garlic, ginger and yácài for 30 seconds, then return the beans with the salt and toss for a minute over medium heat."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Sichuan cooking.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What does fish-fragrant mean on a Sichuan menu?",
+                "choices": [
+                  "A compound flavour of pickled chilli, garlic, ginger and spring onion with sugar and vinegar",
+                  "A dish made with fish",
+                  "A dish cooked in fish oil",
+                  "A dish served with a fish-shaped garnish"
+                ],
+                "answer": 0,
+                "why": "It names a balance of seasonings, most likely borrowed from Sichuan fish cookery, and is used on vegetables and tofu."
+              },
+              {
+                "ask": "Why can chilli heat and Sichuan pepper's tingle be layered so strongly in one dish?",
+                "choices": [
+                  "They reach different nerves, so they add to each other rather than competing",
+                  "The pepper cancels the chilli's heat",
+                  "Both are forms of capsaicin",
+                  "The tingle only starts after the heat fades"
+                ],
+                "answer": 0,
+                "why": "Capsaicin acts on heat-sensing nerves; sanshool on those that sense touch and vibration."
+              },
+              {
+                "ask": "Why buy Sichuan pepper whole and grind it as needed?",
+                "choices": [
+                  "Its numbing compound breaks down in air and light once ground",
+                  "Ground pepper is hotter",
+                  "Whole husks are cheaper to toast",
+                  "The seeds give the flavour and must stay whole"
+                ],
+                "answer": 0,
+                "why": "Sanshool is fragile; ground pepper loses its buzz within months, and the black seeds are gritty and best removed."
+              },
+              {
+                "ask": "How should doubanjiang be cooked at the start of a dish?",
+                "choices": [
+                  "Fried in oil over medium-low heat until the oil turns red",
+                  "Stirred in at the end, raw",
+                  "Boiled in water",
+                  "Fried over the highest heat until dark"
+                ],
+                "answer": 0,
+                "why": "Gentle frying colours and flavours the oil without scorching the paste, and the red oil carries it through the dish."
+              },
+              {
+                "ask": "In dry-fried green beans, why do the chillies and Sichuan pepper go in after the beans have fried?",
+                "choices": [
+                  "They burn in seconds, while the beans need several minutes to wrinkle",
+                  "They make the beans soggy",
+                  "They stop the beans browning",
+                  "Spices must always go in last"
+                ],
+                "answer": 0,
+                "why": "Long frying suits the beans; the aromatics need only half a minute, so they go in at the end."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Sichuan cooks work from named compound flavours, each a fixed balance of seasonings, so fish-fragrant names a taste of chilli, garlic, ginger, sugar and vinegar, not an ingredient.",
+    "Chilli and Sichuan pepper reach different nerves, so numbing and hot build on each other instead of competing.",
+    "Buy Sichuan pepper whole and grind it after a gentle toast, and fry chilli bean paste slowly until its oil turns red.",
+    "Dry-frying drives water out of green beans until they wrinkle, and the chillies and pepper go in only for the last half minute."
+  ],
+  "footnotes": {
+    "canker": {
+      "kind": "digression",
+      "title": "A pepper from the citrus family",
+      "text": "Sichuan pepper is the dried fruit husk of prickly ash trees, *Zanthoxylum*, in the same family as lemons and oranges, which is why it smells of citrus peel. In 1968 the United States stopped imports because the husks could carry citrus canker, a bacterial disease of citrus trees, and Sichuan pepper was legally available there again only from 2005, once importers began heating it to kill the bacteria."
+    }
+  }
+}

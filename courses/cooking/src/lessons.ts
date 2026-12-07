@@ -66,7 +66,7 @@ const COMING: CookingLesson[] = [
   c('italian', 203, 'How does Italian cooking do so much with so little?', 'Few ingredients, starch and cheese, and timing'),
   c('mexican', 204, 'Why toast a dried chilli before soaking it?', 'Dried chillies, toasting and soaking, and salsas raw and roasted'),
   c('japanese', 205, 'Why does so much Japanese food start with dashi?', 'Dashi, miso and soy as the base of a cuisine', ['pot', 'umami']),
-  c('sichuan', 206, 'Why does Sichuan pepper make your lips buzz?', 'Numbing and hot together, and doubanjiang', ['pot', 'chilli']),
+  c('sichuan', 206, 'Why is there no fish in fish-fragrant aubergine?', 'Compound flavours, numbing and hot, and doubanjiang', ['pot', 'chilli']),
   // Branch L: lighter (off lesson 11)
   l('less-salt', 301, 'How do you keep the flavour with less salt?', 'Acid, umami and salt on the surface', ['salt', 'umami']),
   l('creamy', 302, 'How do you make a sauce creamy without cream?', 'Cashews, white beans, blended vegetables and yogurt', ['roasting']),

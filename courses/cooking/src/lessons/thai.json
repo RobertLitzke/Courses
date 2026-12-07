@@ -1,0 +1,277 @@
+{
+  "id": "thai",
+  "n": 201,
+  "branch": "cuisines",
+  "needs": [
+    "pot"
+  ],
+  "title": "How does a Thai dish balance four tastes at once?",
+  "teaches": "Sour, sweet, salty and hot and where each comes from, how the tastes temper one another, a meal balanced across its dishes, and seasoning at the end",
+  "parts": [
+    {
+      "title": "A bowl finished at the table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a noodle stall in Bangkok, a bowl of rice noodles in clear broth arrives tasting mild, almost plain. Beside it stands a rack of four small jars: dried chilli flakes, white sugar, sliced chillies in vinegar, and a salty sauce with more chillies floating in it. The customer stirs in a spoon of sugar and a splash of the vinegar, adds a pinch of flakes, tastes, adds a little more vinegar, and only then starts to eat. The cook has left the last step of the seasoning to the person eating, and every bowl that leaves the stall ends up different."
+        }
+      ]
+    },
+    {
+      "title": "Each taste has several sources",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thai cooks name the tastes *priao* (sour), *wan* (sweet), *khem* (salty) and *phet* (hot). The jars on the table cover them all, and a kitchen has several ingredients for each, chosen as much for the aroma they bring as for the taste."
+        },
+        {
+          "type": "text",
+          "text": "**Lime juice** is the sharpest sour, with a fresh smell that fades within minutes of boiling, so it goes in at the end. **Tamarind**, the sticky pulp of a pod, is fruitier and rounder and stands up to simmering, so it suits curries and stir-fried noodles. Unripe green mango is sour and crisp, and goes into salads raw. Vinegar, usually with chillies sliced into it, is the sour of the table rack, sprinkled on at the last moment. **Palm sugar**, boiled down from the sap of palm trees, tastes of caramel and is less sharply sweet than white sugar. **Light soy sauce**, salt and salted soybean paste bring the salt, and the soybean paste adds savouriness as well (lesson 5). For heat there are fresh bird's-eye chillies, which taste green and sharp, dried chillies, which turn smoky when toasted, and black and white pepper, the older hot spices of the region.[^phrik]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Ingredients from a Thai kitchen, sorted by the taste each mainly brings.",
+          "task": "Sort all nine",
+          "goal": "sorted",
+          "options": {
+            "ask": "Which taste does it bring?",
+            "groups": [
+              {
+                "name": "Sour",
+                "color": "sour"
+              },
+              {
+                "name": "Sweet",
+                "color": "sweet"
+              },
+              {
+                "name": "Salty",
+                "color": "salt"
+              },
+              {
+                "name": "Hot",
+                "color": "chilli"
+              }
+            ],
+            "items": [
+              {
+                "name": "Lime juice",
+                "group": 0,
+                "why": "Sharp and fresh; it goes in off the heat, because boiling dulls its smell."
+              },
+              {
+                "name": "Tamarind pulp",
+                "group": 0,
+                "why": "Fruity and round, and it keeps its taste through a long simmer."
+              },
+              {
+                "name": "Green mango",
+                "group": 0,
+                "why": "Sour and crunchy, eaten raw in salads."
+              },
+              {
+                "name": "Palm sugar",
+                "group": 1,
+                "why": "Sweet with a caramel note, softer than white sugar."
+              },
+              {
+                "name": "White sugar from the table rack",
+                "group": 1,
+                "why": "Sweetness with no aroma of its own."
+              },
+              {
+                "name": "Light soy sauce",
+                "group": 2,
+                "why": "Salt with some savouriness."
+              },
+              {
+                "name": "Salted soybean paste",
+                "group": 2,
+                "why": "Salty and savoury, with whole fermented beans in it."
+              },
+              {
+                "name": "Bird's-eye chillies",
+                "group": 3,
+                "why": "Fierce, green-tasting heat."
+              },
+              {
+                "name": "Toasted dried chilli flakes",
+                "group": 3,
+                "why": "Heat with a smoky, roasted smell."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Tastes that temper one another",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tastes mixed together do not simply add up. Sugar takes the edge off sourness without making a dressing taste sweet, and the sourness in turn stops the sugar cloying. A dressing with all four in proportion reads as one bright taste, with none sticking out, which extends the pairing of acid and sweetness in lesson 3 to salt and heat."
+        },
+        {
+          "type": "text",
+          "text": "The soup and the larb below each state their target as an order of strength, sour first and then salty and hot; a curry made rich with coconut might aim at salty, then sweet. The order tells the cook which taste should lead, and seasoning becomes a matter of tasting and adding a little of whatever falls short of it."
+        }
+      ]
+    },
+    {
+      "title": "A meal balanced across its dishes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A Thai meal is shared, with rice at the centre and several dishes around it: perhaps a curry, a sharp salad, a clear soup, a stir-fry and a relish of pounded chillies with raw vegetables to dip. Each dish leans its own way. The salad is sour and hot, the curry rich and salty-sweet, the soup sour and fragrant, and the rice carries them all. A spoon of the salad eaten alone can taste almost too sharp, and taken with rice and curry it tastes right."
+        }
+      ]
+    },
+    {
+      "title": "Aromatics first, seasoning last",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lemongrass, galangal and makrut lime leaves are tough and their aromas sit deep in their fibres, so they go in early and simmer, and they are pushed to the side of the bowl rather than eaten. A curry paste is fried in thick coconut cream until the fat begins to separate and the paste smells cooked (lesson 13), before the thinner milk and the vegetables go in."
+        },
+        {
+          "type": "text",
+          "text": "The seasoning comes at the end. Simmering concentrates salt as water boils away, palm sugar needs a minute to dissolve, and lime loses its fresh smell if it boils, so a Thai cook adjusts the taste with the pot off the heat, in front of the finished dish."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: hot and sour mushroom soup, tom yum het",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Thai · 20 minutes",
+          "points": [
+            "1 litre (4 cups) water or light vegetable stock",
+            "2 stalks lemongrass, bruised with the back of a knife and cut in 4 cm (1½ in) lengths; 5 thin slices galangal, a hard, peppery relative of ginger (ginger is a milder stand-in); 5 makrut lime leaves, torn, or 4 strips of lime zest",
+            "3 to 5 bird's-eye chillies, bruised: 3 for a medium heat, 5 for a fierce one",
+            "300 g (10 oz) mixed mushrooms, such as oyster and shiitake, torn into pieces; 200 g (7 oz) cherry tomatoes, halved",
+            "2 tbsp light soy sauce, ½ tsp salt and 1 tsp palm or white sugar",
+            "3 to 4 tbsp lime juice, about 2 limes; 1 tsp dried chilli flakes; a handful of coriander leaves"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Bring the water to the boil with the lemongrass, galangal, lime leaves and chillies, and simmer for 5 minutes. Add the mushrooms and simmer for 3 minutes, then the tomatoes for 1 minute more."
+        },
+        {
+          "type": "text",
+          "text": "Take the pot off the heat. Stir in the soy sauce, salt and sugar, then the lime juice and chilli flakes. Taste: the soup should be sour first, then salty and hot, with sweetness only in the background. Add lime, soy or chilli a little at a time until it is, and serve with coriander. The pieces of lemongrass, galangal and lime leaf stay in the bowl for their aroma and are left at the side."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: mushroom larb with toasted rice",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 with sticky rice · Isan, northeastern Thai · 25 minutes",
+          "points": [
+            "2 tbsp raw sticky or jasmine rice",
+            "500 g (1 lb) oyster or chestnut mushrooms, chopped into small pieces, and 1 tbsp neutral oil",
+            "2 tbsp lime juice, 1½ tbsp light soy sauce, ½ tsp sugar and 1 to 2 tsp chilli flakes",
+            "2 shallots, thinly sliced; 2 spring onions, sliced",
+            "A large handful each of mint and coriander leaves",
+            "To serve: 300 g (1½ cups) sticky rice, soaked and steamed; ¼ white cabbage in wedges, 1 cucumber in batons and a handful of long or green beans"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toast the rice in a dry pan over medium heat, shaking often, for 6 to 8 minutes until deep gold and nutty, then grind it coarsely in a mortar or spice grinder. This toasted rice powder, *khao khua*, gives larb its roasted smell and a little crunch."
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil in a wide pan over high heat and cook the mushrooms in two batches, without crowding, until they have given up their water and browned (lesson 10), about 6 minutes a batch. Tip them into a bowl and let them cool for a minute. Toss with the lime, soy, sugar and chilli, then the shallots, spring onions and herbs, and 1 tbsp of the rice powder. Taste: sour and hot should lead, then salt. Scatter with the rest of the rice powder and eat with sticky rice and the raw vegetables."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Thai balance.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why is lime juice added to a Thai soup off the heat?",
+                "choices": [
+                  "Boiling drives off its fresh smell",
+                  "Lime juice curdles in hot liquid",
+                  "It turns bitter if it boils",
+                  "It stops the vegetables cooking"
+                ],
+                "answer": 0,
+                "why": "The aroma of lime is volatile and fades quickly at a boil; its sourness stays, but the dish tastes flatter."
+              },
+              {
+                "ask": "Which sour ingredient suits a long simmer best?",
+                "choices": [
+                  "Tamarind",
+                  "Lime juice",
+                  "Green mango",
+                  "Rice vinegar sprinkled at the table"
+                ],
+                "answer": 0,
+                "why": "Tamarind's fruity sourness holds up to heat, so it goes into curries and noodles early."
+              },
+              {
+                "ask": "A Thai salad tastes almost too sharp on its own. Why might the cook leave it that way?",
+                "choices": [
+                  "It is eaten with rice and richer dishes, and the meal as a whole is balanced",
+                  "Thai salads are meant to be eaten alone",
+                  "The sharpness fades as the salad sits",
+                  "Sourness is not counted as one of the tastes"
+                ],
+                "answer": 0,
+                "why": "A shared meal balances across its dishes, so one dish can lean hard one way."
+              },
+              {
+                "ask": "What does a little sugar do in a sour dressing?",
+                "choices": [
+                  "It softens the sourness without making the dressing taste sweet",
+                  "It makes the dressing more sour",
+                  "It adds saltiness",
+                  "It thickens the dressing"
+                ],
+                "answer": 0,
+                "why": "Mixed tastes temper one another; a small amount of sugar rounds off sharpness long before it reads as sweet."
+              },
+              {
+                "ask": "Why is a Thai dish seasoned at the end of cooking?",
+                "choices": [
+                  "Simmering concentrates salt and dulls lime, so the final taste is only known when the cooking is done",
+                  "Seasoning added early burns",
+                  "Thai ingredients have no taste until the end",
+                  "Soy sauce cannot be heated"
+                ],
+                "answer": 0,
+                "why": "As water boils away the salt gets stronger, and fresh aromas fade, so the cook tastes the finished pot and adjusts."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Thai cooking balances sour, sweet, salty and hot, and picks each source for its aroma as well as its taste: lime is fresh and fragile, tamarind fruity and heat-proof.",
+    "Tastes temper each other, so a little sugar softens sourness and a dressing with all four in proportion reads as one bright taste.",
+    "A shared meal is balanced across its dishes, which lets a salad be sharp and a curry rich.",
+    "Simmer tough aromatics early and season at the end, off the heat, tasting against the order the dish should follow."
+  ],
+  "footnotes": {
+    "phrik": {
+      "kind": "digression",
+      "title": "Pepper before chillies",
+      "text": "In Thai, a chilli is *phrik* and pepper is *phrik thai*, Thai pepper. Pepper and long pepper were the hot spices of Siam until Portuguese traders brought chillies from the Americas in the sixteenth century. The newcomer took over the old word for heat, and pepper had to be renamed."
+    }
+  }
+}

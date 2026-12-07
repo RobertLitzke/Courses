@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.2 beta | 35 | 0 | 0 | 29 | 35 | 0 | 0 |
+| [Kitchen Theory](#cooking) | 0.2 beta | 41 | 0 | 0 | 35 | 41 | 0 | 0 |
 | [Rocks & Minerals](#rocks) | 0.2 beta | 21 | 0 | 0 | 21 | 21 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.2 beta | 2026-12-07 | no: 29 to copy-edit, 35 to fact-check |
+| Kitchen Theory | 0.2 beta | 2026-12-07 | no: 35 to copy-edit, 41 to fact-check |
 | Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 21 to copy-edit, 21 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -739,6 +739,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | T4 | Why does pounded curry paste taste different from blended? (`blender`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | Crushing against cutting, what a mortar, a blender and a food processor each do to plant cells, the order of pounding, heat and liquid in a blender, and choosing the tool for the job. |
 | T5 | Is your oven the temperature it says? (`thermometer`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | How an oven thermostat cycles, checking an oven and finding its hot spots, instant-read, oven and infrared thermometers and their limits, calibrating a probe, and the temperatures worth knowing. |
 | T6 | How do you look after cast iron and carbon steel? (`cast-iron`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | Seasoning as oil hardened into a coating, rust, washing, acid, how iron heats, carbon steel and enamelled iron, and restoring a rusty pan. |
+| C1 | How does a Thai dish balance four tastes at once? (`thai`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) | Fact check | Sour, sweet, salty and hot and where each comes from, how the tastes temper one another, a meal balanced across its dishes, and seasoning at the end. |
+| C2 | Why do Indian recipes add spices three times? (`indian`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) | Fact check | How heat and time change a spice, whole spices at the start, ground spices in the masala, a fresh finish, and the southern habit of tempering first. |
+| C3 | How does Italian cooking do so much with so little? (`italian`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) | Fact check | A dish built around one ingredient, what each of a few ingredients does, parmesan as a seasoning, finishing pasta in its sauce, and cooking from the store cupboard. |
+| C4 | Why toast a dried chilli before soaking it? (`mexican`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) | Fact check | Dried chillies and their flavours, toasting without burning, soaking, blending and frying a chilli sauce, and salsas raw and roasted. |
+| C5 | Why does so much Japanese food start with dashi? (`japanese`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) | Fact check | Dashi in place of water, first and second dashi, one base of dashi, soy and mirin at different strengths, the order of seasoning in a simmered dish, and the drop lid. |
+| C6 | Why is there no fish in fish-fragrant aubergine? (`sichuan`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) | Fact check | Sichuan's named compound flavours, numbing and hot, buying and toasting Sichuan pepper, doubanjiang and red oil, and dry-frying. |
 
 ## Rocks & Minerals <a id="rocks"></a>
 

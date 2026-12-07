@@ -1,0 +1,289 @@
+{
+  "id": "indian",
+  "n": 202,
+  "branch": "cuisines",
+  "needs": [
+    "pot"
+  ],
+  "title": "Why do Indian recipes add spices three times?",
+  "teaches": "How heat and time change a spice, whole spices at the start, ground spices in the masala, a fresh finish, and the southern habit of tempering first",
+  "parts": [
+    {
+      "title": "A handwritten aloo matar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A handwritten recipe for aloo matar, potatoes and peas in a tomato gravy, names cumin at three points. Whole seeds go into the hot oil before anything else. Ground cumin goes in with the coriander and chilli once the onions have browned. At the very end, a pinch of seeds roasted in a dry pan and crushed goes over the top with the garam masala. It looks like repetition, and a cook who puts all of it in at once ends up with a curry that tastes flatter and dustier."
+        }
+      ]
+    },
+    {
+      "title": "Heat and time change a spice",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A spice's smell is a mixture of many compounds. Some are light and leave quickly, such as the citrusy, floral notes of coriander seed; others are heavier and stay. Perfumers sort a scent the same way, into top notes that fade in minutes and base notes that last for hours. In a pot, a long simmer drives off the top notes, while the heavier compounds dissolve into the fat and mellow alongside the onion and tomato, and hot oil adds roasted notes of its own by browning the seeds (lesson 10)."
+        },
+        {
+          "type": "text",
+          "text": "So the same cumin gives something different at each point. Fried whole at the start, it makes a nutty, roasted base that runs through the dish. Ground and cooked with the onions and tomatoes, it blends into an earthy body. Scattered at the end, it keeps the sharp, fresh top notes that the simmering would otherwise have taken."
+        }
+      ]
+    },
+    {
+      "title": "Whole spices in hot fat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whole spices go into hot oil or ghee first: cumin or mustard seeds, cardamom pods, a piece of cinnamon, cloves, bay leaves, dried chillies. Seeds are ready in seconds, when cumin darkens a shade and smells nutty or mustard seeds start to pop. Their flavour then seeps slowly into the dish as it cooks, and the larger pieces, such as the cinnamon and bay, are usually left on the side of the plate."
+        }
+      ]
+    },
+    {
+      "title": "Ground spices in the masala",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ground spices go in with the **masala**, the cooked-down base of onions, ginger, garlic and tomato. Onions first, until golden, then ginger and garlic, then turmeric, coriander, cumin and chilli powder with a splash of water, since a fine powder scorches within seconds in plain hot oil (lesson 4). The tomatoes follow, and the whole base fries until the oil pools at its edges. Ground spices taste raw and dusty until they have cooked this way, turmeric most of all, which tastes harsh and medicinal uncooked."
+        }
+      ]
+    },
+    {
+      "title": "A fresh finish",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The last additions are the most fragile. **Garam masala**, a blend of warm spices such as cardamom, cinnamon, cloves, black pepper and cumin, goes in at the end because its aromas are the first to fade; *garam* means warm, a property in the old Ayurvedic sorting of foods, not chilli heat. Dried fenugreek leaves, *kasuri methi*, are rubbed between the palms over the pot. Fresh coriander, slivers of ginger, a squeeze of lemon and, for dal, a *tadka* of whole seeds sizzled in ghee and poured over (lesson 4) all bring back the top notes the cooking spent."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "The spices of a North Indian curry, sorted by when each goes in.",
+          "task": "Sort all eleven",
+          "goal": "sorted",
+          "options": {
+            "ask": "When does it go in?",
+            "groups": [
+              {
+                "name": "Whole, in hot fat at the start",
+                "color": "ink"
+              },
+              {
+                "name": "Ground, after the onions",
+                "color": "soft"
+              },
+              {
+                "name": "At the end",
+                "color": "steel"
+              }
+            ],
+            "items": [
+              {
+                "name": "Cumin seeds for the base",
+                "group": 0,
+                "why": "They toast in seconds in hot oil and flavour the fat for the whole dish."
+              },
+              {
+                "name": "Green cardamom pods",
+                "group": 0,
+                "why": "Whole pods release their aroma slowly through a long cook."
+              },
+              {
+                "name": "A bay leaf",
+                "group": 0,
+                "why": "A large, tough leaf that gives its flavour over time and is not eaten."
+              },
+              {
+                "name": "Ground turmeric",
+                "group": 1,
+                "why": "Raw turmeric tastes harsh; it needs a minute or two of cooking in the masala."
+              },
+              {
+                "name": "Ground cumin",
+                "group": 1,
+                "why": "Ground spice scorches in plain hot oil, so it goes in once the onions have browned, with a splash of water."
+              },
+              {
+                "name": "Ground coriander",
+                "group": 1,
+                "why": "It thickens and flavours the masala as it cooks out."
+              },
+              {
+                "name": "Kashmiri chilli powder",
+                "group": 1,
+                "why": "It colours the fat red and cooks with the base."
+              },
+              {
+                "name": "Cumin seeds, dry-roasted and crushed",
+                "group": 2,
+                "why": "A late pinch keeps the sharp, fresh notes the long cook drives off."
+              },
+              {
+                "name": "Garam masala",
+                "group": 2,
+                "why": "Its aroma is the most fragile, so it is added just before serving."
+              },
+              {
+                "name": "Kasuri methi, dried fenugreek leaves",
+                "group": 2,
+                "why": "Crumbled in at the end, it adds a sweet, hay-like smell."
+              },
+              {
+                "name": "Fresh coriander leaves",
+                "group": 2,
+                "why": "Heat would wilt them and drive off their smell."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The south tempers first",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In much of the south the tempering, or tadka, comes first and does more of the work: black mustard seeds popping in coconut oil, curry leaves crackling, split urad dal fried golden for crunch, dried chillies and a pinch of asafoetida[^hing]. The vegetables go into that, and coconut and tamarind often take the place of tomato and cream. In Bengal the first spices are often *panch phoron*, a mix of whole cumin, fennel, mustard, fenugreek and nigella seeds fried together."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: aloo matar",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · North Indian · 20 minutes active, 45 total",
+          "points": [
+            "3 tbsp neutral oil or ghee",
+            "1 tsp cumin seeds, 1 bay leaf and 2 green cardamom pods, cracked open",
+            "1 large onion, finely chopped, and 1 tbsp each grated ginger and garlic",
+            "1 tsp ground coriander, ½ tsp ground cumin, ½ tsp ground turmeric and 1 tsp Kashmiri chilli powder, a mild, bright red chilli (or paprika with a pinch of cayenne)",
+            "2 ripe tomatoes, grated, or 200 g (¾ cup) chopped tinned tomatoes",
+            "500 g (1 lb) waxy potatoes, in 2.5 cm (1 in) cubes; 200 g (1⅓ cups) frozen peas; 1 tsp fine salt; 400 ml (1⅔ cups) water, plus 2 tbsp",
+            "To finish: ½ tsp garam masala, ½ tsp cumin seeds dry-roasted and crushed, 1 tsp kasuri methi, a handful of coriander leaves and a squeeze of lemon"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil in a heavy pot over medium heat. Add the cumin seeds, bay and cardamom and let them sizzle for about 30 seconds, until the cumin darkens a shade. Add the onion and cook, stirring often, for about 10 minutes until golden. Stir in the ginger and garlic for a minute."
+        },
+        {
+          "type": "text",
+          "text": "Add the ground spices with 2 tbsp water and stir for a minute. Add the tomatoes and cook for 6 to 8 minutes, until thick and the oil shows at the edges. Add the potatoes, salt and water, cover and simmer for 15 to 18 minutes until the potatoes are tender. Add the peas for 3 to 4 minutes, and crush a few pieces of potato against the side to thicken the gravy."
+        },
+        {
+          "type": "text",
+          "text": "Toast the ½ tsp cumin seeds in a dry pan over medium heat for about a minute, until darker and fragrant, and crush them. Off the heat, lift out the bay leaf, stir in the garam masala and roasted cumin, rub the kasuri methi between your palms over the pot, and finish with coriander and lemon. Taste for salt."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: cabbage thoran",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 as a side · Kerala · 25 minutes",
+          "points": [
+            "2 tbsp coconut oil",
+            "1 tsp black mustard seeds, and 1 tsp split urad dal, a small pale lentil, for crunch (optional)",
+            "2 dried red chillies, broken in half; 12 curry leaves, fresh or frozen from an Indian grocer (the dish is plainer without them); a pinch of asafoetida",
+            "2 shallots or 1 small onion and 1 green chilli, finely chopped; ½ tsp ground turmeric",
+            "500 g (1 lb) white cabbage, finely shredded, and ¾ tsp fine salt",
+            "60 g (¾ cup) grated coconut, fresh or frozen, crushed with ½ tsp cumin seeds and 1 clove garlic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Crush the coconut, cumin and garlic together in a mortar, or pulse them in a small blender, until rough. Heat the oil in a wide pan over medium-high heat and add the mustard seeds. Keep a lid in your hand: when they start to pop, after about 30 seconds, add the urad dal and stir until it turns golden. Add the chillies, curry leaves, which spit, and asafoetida, then the shallots and green chilli, and cook for 2 minutes."
+        },
+        {
+          "type": "text",
+          "text": "Add the turmeric, cabbage and salt, toss well, cover and cook over medium heat for 6 to 8 minutes, stirring once or twice, until the cabbage is just tender. Stir in the coconut mixture and cook uncovered for 2 minutes more, until it smells toasted. Serve with rice and a dal."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on spices in Indian cooking.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does garam masala go in at the end?",
+                "choices": [
+                  "Its aromas are the most fragile and would fade in a long simmer",
+                  "It turns sour in hot fat",
+                  "It needs no cooking because it is already ground",
+                  "It thickens the sauce"
+                ],
+                "answer": 0,
+                "why": "Light, volatile aroma compounds leave first; added last, they are still there when the dish is eaten."
+              },
+              {
+                "ask": "Why are ground spices added after the onions, with a splash of water, rather than into plain hot oil?",
+                "choices": [
+                  "A fine powder scorches within seconds in hot fat",
+                  "Water makes them hotter",
+                  "Oil cannot dissolve ground spices",
+                  "They taste better boiled"
+                ],
+                "answer": 0,
+                "why": "A powder has a huge surface and almost no water of its own, so it burns fast; the onions or a little water keep it below scorching."
+              },
+              {
+                "ask": "Cumin is added whole at the start and crushed at the end. What does each give?",
+                "choices": [
+                  "A roasted base from the start, fresh top notes from the end",
+                  "The same flavour twice, for strength",
+                  "Colour from the start, heat from the end",
+                  "Nothing different; it is habit"
+                ],
+                "answer": 0,
+                "why": "Long cooking mellows and roasts the spice and drives off its lightest aromas; a late addition keeps them."
+              },
+              {
+                "ask": "What is the masala in a North Indian curry?",
+                "choices": [
+                  "The cooked-down base of onion, ginger, garlic, tomato and ground spices",
+                  "A dry rub for grilling",
+                  "A type of chilli",
+                  "The rice served alongside"
+                ],
+                "answer": 0,
+                "why": "The base is fried until the oil separates, cooking out the raw taste of the ground spices."
+              },
+              {
+                "ask": "How does a South Indian dish such as thoran often begin?",
+                "choices": [
+                  "With mustard seeds, curry leaves and dal fried in oil, before the vegetables go in",
+                  "With a long-cooked tomato base",
+                  "With garam masala in cream",
+                  "With spices boiled in water"
+                ],
+                "answer": 0,
+                "why": "In much of the south the tempering comes first and carries much of the flavour."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A spice's lightest aromas leave first under heat, so the same spice gives a roasted base early, an earthy body in the middle and fresh notes at the end.",
+    "Whole spices go into hot fat first; ground spices follow the onions, with a splash of water so they do not scorch, and cook until they lose their raw taste.",
+    "Garam masala, dried fenugreek and fresh herbs go in last, to put back the top notes the cooking spent.",
+    "In much of South India the tempering of mustard seeds and curry leaves comes first and carries much of the flavour."
+  ],
+  "footnotes": {
+    "hing": {
+      "kind": "digression",
+      "title": "A Roman substitute",
+      "text": "Asafoetida is the dried resin of a giant fennel, *Ferula*, that grows in Iran and Afghanistan. Raw it smells of sulphur, and fried in oil for a few seconds it turns mellow and oniony, which is why Jain cooks, who eat no onion or garlic, rely on it. Roman cooks prized silphium, a related plant from Cyrene in Libya, as a seasoning and a medicine, and gathered it to extinction; Pliny the Elder wrote that a single stalk found in his day was sent to the emperor Nero as a curiosity. He also describes a cheaper resin from Persia sold in its place, which was most likely asafoetida."
+    }
+  }
+}
