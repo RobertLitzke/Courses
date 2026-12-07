@@ -1,0 +1,275 @@
+{
+  "id": "mexican",
+  "n": 204,
+  "branch": "cuisines",
+  "needs": [
+    "pot"
+  ],
+  "title": "Why toast a dried chilli before soaking it?",
+  "teaches": "Dried chillies and their flavours, toasting without burning, soaking, blending and frying a chilli sauce, and salsas raw and roasted",
+  "parts": [
+    {
+      "title": "Fifteen seconds on the comal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dried ancho chilli from the packet is brown-black, wrinkled and stiff as leather, and smells faintly of raisins. Pressed flat on a hot, dry *comal*, the flat griddle of a Mexican kitchen, for fifteen seconds a side, it softens, blisters and puffs a little, and the kitchen fills with a smell of cocoa and dried fruit. Thirty seconds more and it starts to smoke, black spots spread across the skin, and the sauce made from it will taste bitter however long it simmers."
+        }
+      ]
+    },
+    {
+      "title": "A dried chilli is its own ingredient",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Drying changes a chilli's flavour as well as its water. Poblanos, mirasols and chilacas for drying are left to ripen to red or brown on the plant, so their sugars rise, and then dried in the sun or over smoke, which browns them a little and changes their smell. Several take a new name. A ripe poblano dried becomes an **ancho**, sweet and raisiny. A dried mirasol is a **guajillo**, bright red, tangy and mild. A dried chilaca is a **pasilla**, almost black, bitter-edged and herbal. A ripe jalapeño smoked dry is a **chipotle**. The small, thin **chile de árbol** keeps its fierce heat and little else.[^spread]"
+        },
+        {
+          "type": "text",
+          "text": "A Mexican cook chooses dried chillies as much for flavour and colour as for heat, and often blends two or three, such as ancho for sweetness and guajillo for colour and tang."
+        }
+      ]
+    },
+    {
+      "title": "Toasting without burning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dry pan browns a chilli's skin, and with no water to hold it at 100 °C the skin heats fast (lesson 10). The browning makes new roasted, cocoa-like smells while the heat drives out the stale ones. The chilli also turns soft and pliable, which makes it easier to open and seed."
+        },
+        {
+          "type": "text",
+          "text": "The same thinness that lets it toast in seconds lets it burn in seconds more. A chilli's skin is thin and rich in sugar, and once it blackens it gives bitter, acrid compounds. So the cues are smell and feel, not colour alone: fragrant, pliable and a shade darker means done, and a wisp of smoke means take it off now. Thick anchos take 10 to 20 seconds a side over medium heat; a thin árbol takes a few seconds, or a few seconds in a spoon of hot oil instead."
+        }
+      ]
+    },
+    {
+      "title": "Soaking, blending and frying the sauce",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Toasted chillies go into just-boiled water for 15 to 20 minutes, with a plate on top to keep them under, until soft. Taste the soaking water before using it: it can turn bitter, and fresh water often makes a cleaner sauce. Blend the chillies with tomato, onion, garlic and a little water for a full minute, then push the purée through a sieve to catch the tough skins, which never blend smooth."
+        },
+        {
+          "type": "text",
+          "text": "The sauce is then fried. Poured into a few spoons of hot oil in a deep pan, it spits hard, so stand back. Over 5 to 10 minutes of steady bubbling it darkens to brick red and thickens as water boils off, and the raw, grassy taste of the blended chillies turns deep and round, much as a paste frying in a curry pot changes (lesson 13). Only then is it thinned with stock or water and seasoned."
+        }
+      ]
+    },
+    {
+      "title": "Raw and roasted salsas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The same few ingredients make very different salsas depending on whether they are cooked. **Pico de gallo** is raw: tomato, white onion, fresh chilli and coriander chopped small with lime and salt, which draws out a little juice as it sits for 10 minutes (lesson 2). It is crisp, sharp and fresh. **Salsa roja asada** uses the same tomato, onion, garlic and chilli charred on a dry comal until blistered and soft, then blended or pounded in a *molcajete* (lesson T4). The charring browns their sugars and adds smoke, so the salsa tastes sweeter, deeper and softer. Tomatillos make two green salsas, bright and tart when boiled, sweet and smoky when charred."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Ingredients for a Mexican meal: which go onto the dry comal first?",
+          "task": "Sort all nine",
+          "goal": "sorted",
+          "options": {
+            "ask": "Onto the dry pan first, or used as they are?",
+            "groups": [
+              {
+                "name": "Onto the dry pan first",
+                "color": "ink"
+              },
+              {
+                "name": "Used as they are",
+                "color": "soft"
+              }
+            ],
+            "items": [
+              {
+                "name": "Dried ancho chillies for a sauce",
+                "group": 0,
+                "why": "A short toast wakes their aroma and softens them for seeding."
+              },
+              {
+                "name": "Dried guajillo chillies",
+                "group": 0,
+                "why": "Toasted briefly, then soaked and blended for colour and tang."
+              },
+              {
+                "name": "Unpeeled garlic for a roasted salsa",
+                "group": 0,
+                "why": "The skin shields the clove while it softens and sweetens; peel it afterwards."
+              },
+              {
+                "name": "White onion and fresh chillies for salsa roja",
+                "group": 0,
+                "why": "Blistered on the dry pan, they soften and lose their raw bite."
+              },
+              {
+                "name": "Plum tomatoes for salsa roja",
+                "group": 0,
+                "why": "Charred until blistered and soft, they turn sweet and smoky."
+              },
+              {
+                "name": "Chipotles in adobo, from a tin",
+                "group": 1,
+                "why": "Already smoked and cooked in their sauce, ready to chop in."
+              },
+              {
+                "name": "Tomatoes for pico de gallo",
+                "group": 1,
+                "why": "Pico is a raw salsa; its freshness is the point."
+              },
+              {
+                "name": "White onion for pico de gallo",
+                "group": 1,
+                "why": "Raw and crisp; a short rest with lime and salt tames it."
+              },
+              {
+                "name": "Coriander leaves",
+                "group": 1,
+                "why": "Scattered on raw, they bring the sharp green smell that is the reason to add them."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Recipe: roasted tomato salsa, salsa roja asada",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 400 ml (1⅔ cups) · Mexican · 20 minutes",
+          "points": [
+            "4 plum tomatoes, about 400 g (14 oz)",
+            "½ white onion, in two thick slices; 2 cloves garlic, unpeeled",
+            "1 or 2 jalapeño or serrano chillies",
+            "½ tsp fine salt, the juice of ½ lime and a small handful of coriander"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat a heavy dry frying pan or griddle over medium-high heat and open a window, since charring chillies gives off fumes that make you cough. Lay the tomatoes, onion, garlic and chillies in it. Turn them now and then: the garlic is done in about 8 minutes, when soft inside its blackened skin; the chillies and onion in 8 to 10, when blistered and soft; the tomatoes in 10 to 12, when blackened in patches and collapsing."
+        },
+        {
+          "type": "text",
+          "text": "Peel the garlic and pull the stems off the chillies; for a milder salsa, scrape out the chilli seeds, and wash your hands afterwards, keeping them away from your eyes. The blackened tomato skins can stay in for a smokier salsa. Blend everything to a chunky purée, or pound it in a mortar, with the salt, lime and coriander. Taste, add salt or lime, and thin with a spoon of water if it is very thick."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: red chilaquiles",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Mexican · 40 minutes",
+          "points": [
+            "3 dried guajillo and 2 dried ancho chillies",
+            "2 plum tomatoes or 200 g (¾ cup) tinned, ¼ white onion, 1 clove garlic, ½ tsp dried oregano and 1 tsp fine salt",
+            "1 tbsp neutral oil and 300 ml (1¼ cups) water: 250 ml (1 cup) for blending, the rest to thin",
+            "250 g (9 oz) corn tortillas, about 12 small ones, cut in wedges and brushed with oil, or 200 g (7 oz) plain tortilla chips",
+            "To serve: 4 fried eggs, soured cream or crema, crumbled queso fresco or feta, thinly sliced onion and coriander"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "If using corn tortillas[^nixtamal], bake the wedges on trays at 200 °C (400 °F) for 12 to 15 minutes, turning once, until crisp. Toast the chillies on a dry pan over medium heat for 10 to 20 seconds a side, until fragrant and pliable. Pull off the stems, open them and shake out the seeds. Soak them in just-boiled water for 15 minutes, then drain."
+        },
+        {
+          "type": "text",
+          "text": "Blend the chillies with the tomatoes, onion, garlic, oregano and 250 ml (1 cup) fresh water for a full minute, and press through a sieve. Heat the oil in a wide, deep pan over medium-high heat, stand back and pour in the sauce, which will spit. Simmer, stirring, for 8 to 10 minutes until it darkens and coats a spoon, thinning with the rest of the water if it gets too thick, and season with the salt. Meanwhile fry the eggs in a little oil until the whites are set and the yolks still soft."
+        },
+        {
+          "type": "text",
+          "text": "Add the tortilla chips and toss for about a minute, until they are coated and softened at the edges but still crunchy in places. Serve at once, topped with the eggs, cream, cheese, onion and coriander; left to sit, the chips go soft all through."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on dried chillies and salsas.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why toast a dried chilli before soaking it?",
+                "choices": [
+                  "Browning the dry skin makes new roasted aromas and drives out stale ones",
+                  "Toasting makes it hotter",
+                  "It sterilises the chilli",
+                  "It stops the chilli absorbing water"
+                ],
+                "answer": 0,
+                "why": "A dry skin heats past 100 °C at once and browns, which builds flavour; it also softens the chilli for seeding."
+              },
+              {
+                "ask": "What happens if a dried chilli is toasted until it smokes and blackens?",
+                "choices": [
+                  "The sauce tastes bitter, and soaking or simmering will not fix it",
+                  "It becomes sweeter",
+                  "Its heat disappears",
+                  "Nothing; the soaking water washes off the burn"
+                ],
+                "answer": 0,
+                "why": "Burnt sugars and skin make bitter, acrid compounds that stay in the purée."
+              },
+              {
+                "ask": "Why is a blended chilli sauce fried in hot oil before it is thinned?",
+                "choices": [
+                  "Water boils off and the sauce darkens and deepens, losing its raw taste",
+                  "It makes the sauce less hot",
+                  "It cools the sauce so it does not split",
+                  "It thins the sauce"
+                ],
+                "answer": 0,
+                "why": "Cooked hard in a little fat, the purée concentrates and browns, as any paste fried before the liquid does."
+              },
+              {
+                "ask": "What is an ancho?",
+                "choices": [
+                  "A ripe poblano, dried",
+                  "A smoked jalapeño",
+                  "A fresh green chilli",
+                  "A blend of ground chillies"
+                ],
+                "answer": 0,
+                "why": "Dried chillies take new names; the smoked jalapeño is the chipotle."
+              },
+              {
+                "ask": "A salsa made from charred tomatoes, onion and chilli tastes sweeter than pico de gallo made from the same things raw. Why?",
+                "choices": [
+                  "Charring browns their sugars and softens them",
+                  "The heat adds sugar",
+                  "Raw onion cancels sweetness",
+                  "Pico de gallo has more salt"
+                ],
+                "answer": 0,
+                "why": "Browning at the hot, dry surface makes sweet, roasted flavours, and cooking collapses the cells so the salsa is softer."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Dried chillies are ingredients in their own right, ripened and sometimes smoked, chosen for flavour and colour as well as heat.",
+    "Toast a dried chilli only until it is fragrant and pliable; past that, the skin blackens and the sauce made from it tastes bitter.",
+    "Soak, blend and sieve the chillies, then fry the purée in a little hot oil until it darkens before thinning it.",
+    "Raw salsas are bright and crisp, and the same ingredients charred on a dry pan turn sweet, smoky and soft."
+  ],
+  "footnotes": {
+    "spread": {
+      "kind": "digression",
+      "title": "Chillies from the Americas",
+      "text": "Chillies were first domesticated in Mexico, from a small wild pepper eaten by birds, at least 6,000 years ago, and other species were domesticated in South America. Columbus carried them to Spain in 1493, and Portuguese ships took them to India and Southeast Asia within a few decades. The first Chinese record, in 1591, describes them as a garden ornament, and by the eighteenth century cooks in Sichuan and Hunan had taken them up. The chillies of Thai, Indian and Sichuan cooking all descend from American plants."
+    },
+    "nixtamal": {
+      "kind": "digression",
+      "title": "Corn cooked with lime",
+      "text": "Masa for tortillas is made by simmering dried corn with slaked lime, calcium hydroxide, a process called nixtamalisation that Mesoamerican cooks have used for at least 3,000 years. The alkali loosens the hulls and releases niacin, a B vitamin that plain corn holds in a form the body cannot use. When corn spread to Europe and the American South without the process, people who lived on it fell ill with pellagra. Joseph Goldberger showed in the 1910s and 1920s that the disease came from diet, not germs, and niacin was identified as the missing nutrient in 1937."
+    }
+  }
+}
