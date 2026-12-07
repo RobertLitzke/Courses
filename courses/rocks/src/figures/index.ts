@@ -28,6 +28,8 @@ import { layersFigure } from './layers';
 import { silicatesFigure } from './silicates';
 import { knapFigure } from './knap';
 import { agateStill } from './agate';
+import { growerFigure } from './grower';
+import { geodeStill, stenoStill } from './geode';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -53,4 +55,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   silicates: silicatesFigure,
   knap: knapFigure,
   agate: agateStill,
+  grower: growerFigure,
+  geode: geodeStill,
+  steno: stenoStill,
 };

@@ -44,6 +44,9 @@ export const COL = {
   gas: '#9bb7c9',
   /** Ice, in the cobble figure. */
   ice: '#9fc6dd',
+  /** Crystal faces in the grower: the cube faces and the octahedron (corner) faces. */
+  cubeFace: '#3f6fa0',
+  octaFace: '#b0528a',
   /** Rain and acid, in the gravestone figure. */
   acid: '#7a9a3a',
 } as const;

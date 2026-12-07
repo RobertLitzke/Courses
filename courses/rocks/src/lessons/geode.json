@@ -1,0 +1,236 @@
+{
+  "id": "geode",
+  "n": 10,
+  "title": "How does a hollow rock fill with crystals?",
+  "teaches": "Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine",
+  "parts": [
+    {
+      "title": "The cave of giant crystals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In April 2000, two miners were drilling a new tunnel 300 m underground in the silver and lead mine at Naica, in the desert of northern Mexico. The drill broke through into a hollow. Behind it was a chamber about the size of a small church, criss-crossed from wall to wall by clear, milky beams of crystal, some 11 m long and more than 1 m thick, the largest crystals anyone had ever seen. The air inside was as hot as 58 °C and almost saturated with water, so hot and damp that a person could stay only ten minutes before overheating. Explorers later went in wearing suits packed with ice.[^suits]"
+        },
+        {
+          "type": "text",
+          "text": "The crystals were gypsum, the soft mineral at 2 on the Mohs scale. Every one of them had flat, polished faces and straight edges, as though cut by a jeweller, though nobody had touched them. The question this lesson answers is how rock, deep underground and in the dark, can build shapes so regular, and how they came to be so large."
+        }
+      ]
+    },
+    {
+      "title": "Room to grow",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most mineral grains in a rock never show a crystal face. They grew crowded together, from cooling molten rock or in squeezed rock, and each one filled whatever space its neighbours left. A crystal can only build its own faces where it grows into open space: a crack, a gas hole in lava, a pocket in limestone, or a cave like Naica's, filled with water."
+        },
+        {
+          "type": "text",
+          "text": "The water carries the crystal's ingredients dissolved in it. When it holds more than it can keep dissolved, because it cools, loses gas or mixes with other water, it is **supersaturated**, and the dissolved atoms start to come out as solid. If they come out quickly, millions of tiny crystals start at once and none gets large. If they come out slowly, only a few crystals start, and each new atom has time to find its place on a face that already exists, so the few grow large and well formed."
+        },
+        {
+          "type": "text",
+          "text": "Naica is the extreme case. Its cave was flooded for hundreds of thousands of years with hot water, rich in dissolved gypsum, held at about 54 °C, just below the temperature above which anhydrite, a calcium sulphate mineral without water, forms instead of gypsum. At that temperature the water was only very slightly supersaturated with gypsum, so new crystals hardly ever started and the existing ones thickened by less than a thousandth of a millimetre a year. The miners found the cave empty of water only because the mine had been pumping out the groundwater for decades to keep the tunnels dry. Since the pumps were switched off in 2015, the cave has flooded again."
+        }
+      ]
+    },
+    {
+      "title": "Steno's angles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The first person to see what crystal faces have in common was a Danish anatomist, Niels Stensen, known as Steno, working at the court of Florence in the 1660s. Steno collected quartz crystals and noticed that no two had the same shape. Some were stubby, some long, some lopsided, with one face of the six-sided column broad and its neighbour narrow. Yet when he cut them across and traced the outlines, the angle between neighbouring faces was always the same, whatever the size or shape. In 1669 he wrote that crystals of one mineral could change the lengths of their sides without changing their angles.[^steno]"
+        },
+        {
+          "type": "diagram",
+          "id": "steno",
+          "caption": "Three quartz crystals, cut across the column. The sides have very different lengths, but every corner is 120°."
+        },
+        {
+          "type": "text",
+          "text": "A century later the French mineralogist Jean-Baptiste Romé de l'Isle tested the idea on hundreds of minerals, using a simple hinged protractor, the contact goniometer, made by his assistant Arnould Carangeot. In 1783 he concluded that each mineral has its own fixed set of angles between faces. That **law of constant angles** is what led Haüy, in the lesson on calcite, to suspect that a crystal is built of identical small units stacked in a regular pattern. The faces are planes of the atomic pattern, so their angles are set by the pattern, while their sizes depend only on how much each face happened to grow."
+        }
+      ]
+    },
+    {
+      "title": "Why salt can grow as cubes or octahedra",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A mineral's atomic pattern allows faces in several directions, each at its fixed angle. Which of them appear on a particular crystal depends on how fast each grows. A face grows outward by adding layers of atoms, and different faces of the same crystal add layers at different speeds, depending on the temperature and on what else is dissolved in the water."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "grower",
+          "caption": "A crystal of a cubic mineral, such as salt, fluorite or pyrite, cut across and seen growing from a small seed. Its cube faces and corner (octahedron) faces move outward at different speeds; dashed lines show earlier outlines. Cut this way, a cube shows as a square and an octahedron as a diamond.",
+          "task": "Grow both a cube and an octahedron",
+          "goal": "both"
+        },
+        {
+          "type": "text",
+          "text": "It seems natural that the fastest faces would take over, but **the slow faces win**. A fast face races outward, runs into its neighbours on both sides and shrinks to an edge or a point, so a grown crystal is bounded by the faces that grew slowest. A small change in the growing water can swap which faces are slow. Table salt grown from plain water forms cubes, but with a little urea (a simple compound found in urine and fertiliser) dissolved in the water it grows as octahedra, with eight triangular faces. Fluorite and pyrite form both cubes and octahedra in nature, and diamond usually forms octahedra. All the while, the angles between faces stay fixed."
+        },
+        {
+          "type": "text",
+          "text": "Quartz is easy to recognise by its faces when it has them: a six-sided column, often finely grooved across its length, ending in a point of six triangular faces. A clear six-sided crystal that scratches glass is almost certainly quartz."
+        }
+      ]
+    },
+    {
+      "title": "Geodes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **geode** is a hollow stone lined with crystals that grew into it from the walls. In lava, gas bubbles leave round holes as the rock cools. Water carrying silica seeps through them, and the first thing it lays on the walls is usually a rind of chalcedony, the fine-grained quartz of the lesson on flint. Later, if the water deposits silica more slowly, quartz crystals grow from the rind with their points facing inward, where there is space. If the hole fills completely the result is a solid agate; if the supply stops first, a hollow is left. Geodes also form in limestone and in mudstone, where they often grow around a lump of other mineral that later dissolved."
+        },
+        {
+          "type": "diagram",
+          "id": "geode",
+          "caption": "A geode in lava, cut through: a chalcedony rind on the wall of an old gas hole, then amethyst crystals pointing into the space."
+        },
+        {
+          "type": "text",
+          "text": "The purple quartz in many geodes is **amethyst**. Its colour comes from a few iron atoms in the quartz, altered over time by natural radiation from the surrounding rock. Heating undoes the change: amethyst warmed to roughly 400 to 500 °C turns yellow or orange-brown, and this is how most of the **citrine** sold in shops is made. Natural citrine is rare and paler. The large amethyst geodes sold in rock shops, some taller than a person, come mostly from old lava flows in southern Brazil and Uruguay, where they were dug out of the basalt by hand.[^citrine]"
+        },
+        {
+          "type": "text",
+          "text": "Other minerals grow into cavities too. Calcite is common in geodes, as pointed or flat-topped crystals that are softer than quartz and are scratched by steel. Gypsum, the Naica mineral, is softer still, scratched by a fingernail."
+        }
+      ]
+    },
+    {
+      "title": "The tray: crystals from cavities",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Crystals with good faces are the easiest stones to name, since the shape itself is a clue. Hardness separates the clear and pale ones: quartz scratches glass, calcite and fluorite are scratched by steel, and gypsum by a fingernail."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Crystals that grew into open space, with an earlier stone among them.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "geode",
+            "species": [
+              "quartz",
+              "amethyst",
+              "citrine",
+              "calcite",
+              "fluorite",
+              "gypsum",
+              "pyrite",
+              "agate"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "edge"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on growing crystals.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did the Naica crystals grow so large?",
+                "choices": [
+                  "The water stayed only slightly supersaturated for a very long time, so few crystals started and each grew slowly",
+                  "Gypsum is a hard mineral that resists dissolving",
+                  "The cave was very cold, which slows growth",
+                  "Many small crystals joined together into large ones"
+                ],
+                "answer": 0,
+                "why": "Slow growth means few crystals start, and each new atom adds to a face that already exists."
+              },
+              {
+                "ask": "What did Steno notice about his quartz crystals?",
+                "choices": [
+                  "Their shapes and sizes varied, but the angles between neighbouring faces did not",
+                  "They were all the same shape, whatever their size",
+                  "Larger crystals had more faces",
+                  "Their angles changed with the rock they grew in"
+                ],
+                "answer": 0,
+                "why": "The law of constant angles: faces can be broad or narrow, but their angles are fixed by the atomic pattern."
+              },
+              {
+                "ask": "On a growing crystal, which faces end up on the finished shape?",
+                "choices": [
+                  "The ones that grew slowest",
+                  "The ones that grew fastest",
+                  "Whichever started largest",
+                  "All the faces the mineral allows, equally"
+                ],
+                "answer": 0,
+                "why": "Fast faces run into their neighbours and shrink away, so the slow faces bound the crystal."
+              },
+              {
+                "ask": "A shop sells a bright orange-yellow quartz as citrine. What is it most likely to be?",
+                "choices": [
+                  "Amethyst that has been heated",
+                  "Quartz dyed with iron",
+                  "Glass",
+                  "Natural citrine"
+                ],
+                "answer": 0,
+                "why": "Amethyst heated to about 400 to 500 °C turns yellow or orange-brown; natural citrine is rare and pale."
+              },
+              {
+                "ask": "From an earlier tray: a brassy mineral that scratches glass and leaves a greenish-black streak. What is it?",
+                "choices": [
+                  "Pyrite",
+                  "Gold",
+                  "Chalcopyrite",
+                  "Galena"
+                ],
+                "answer": 0,
+                "why": "Gold is soft with a golden streak, chalcopyrite is too soft to scratch glass, and galena is grey with a grey streak. Pyrite often grows as cubes."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Crystal faces grow only into open space, such as cracks and gas holes, and slow growth from water that is only slightly supersaturated gives a few large crystals rather than many small ones.",
+    "The angles between a mineral's faces are fixed by its atomic pattern, whatever the crystal's size or shape: the **law of constant angles**, first seen by Steno.",
+    "The slowest-growing faces are the ones left on a crystal, so one mineral can grow as cubes or octahedra depending on the water it grew from.",
+    "Geodes are cavities usually lined with chalcedony and then crystals pointing inward; amethyst is quartz coloured by iron and radiation, and most citrine is heated amethyst."
+  ],
+  "footnotes": {
+    "suits": {
+      "kind": "technical",
+      "title": "Working in the heat",
+      "text": "At over 50 °C and near 100% humidity, sweat cannot evaporate, so the body cannot cool itself and core temperature climbs within minutes. The suits used by the researchers held packs of ice against the body and fed cooled air to a mask, which let them work for up to about an hour at a time."
+    },
+    "steno": {
+      "kind": "digression",
+      "title": "The anatomist bishop",
+      "text": "Steno is better known for other work. Dissecting the head of a large shark in 1666, he saw that its teeth matched the \"tongue stones\" found in rock and argued that they were fossil teeth, and he set out the principles by which rock layers are read in order, oldest at the bottom. Soon afterwards he converted to Catholicism, gave up science, became a bishop, and in 1988 was beatified by the Catholic Church."
+    },
+    "citrine": {
+      "kind": "technical",
+      "title": "Where amethyst's colour comes from",
+      "text": "Iron atoms take the place of a few silicon atoms in the quartz. Gamma rays from traces of radioactive elements in the rock knock an electron from some of them, and the iron left behind absorbs yellow-green light, so the crystal looks purple. Heating lets the electrons return, the purple goes, and the remaining iron gives a yellow colour. Strong sunlight over many years can fade some amethyst in the same way."
+    }
+  }
+}

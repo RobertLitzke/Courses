@@ -63,3 +63,20 @@ describe('the knapping block', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the crystal grower', () => {
+  it('leaves the slow faces', async () => {
+    const { habit, outline } = await import('../src/figures/grower');
+    expect(habit(1)).toBe('both');
+    expect(habit(2)).toBe('cube');
+    expect(habit(0.5)).toBe('octahedron');
+    expect(outline(1, 1)).toHaveLength(8);
+    expect(outline(1, 2)).toHaveLength(4);
+  });
+  it('is done on a cube and an octahedron', async () => {
+    const h = FIGURES.grower(context(), 'both');
+    setSlider(h.node, 0, 2);
+    setSlider(h.node, 0, 0.5);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
