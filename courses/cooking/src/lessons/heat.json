@@ -5,7 +5,7 @@
   "teaches": "Conduction, convection and radiation, how fast water, steam, oil and air deliver heat, the square law for thickness and where it bends, and carry-over cooking",
   "parts": [
     {
-      "title": "Twenty minutes for one, ten for the other",
+      "title": "Small potatoes and big ones",
       "blocks": [
         {
           "type": "text",
@@ -13,12 +13,12 @@
         },
         {
           "type": "text",
-          "text": "Heat has to travel from the water into the potato, and then from the potato's surface to its centre. Each step has its own speed, and which one is slower decides how the time changes with size."
+          "text": "Heat has to travel from the water into the potato, and then from the potato's surface to its centre."
         }
       ]
     },
     {
-      "title": "Why water cooks faster than air",
+      "title": "Air, water and steam at the surface",
       "blocks": [
         {
           "type": "text",
@@ -76,7 +76,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Once heat has entered the surface, conduction carries it inward, and conduction is the same slow spreading that carried salt into a slice in lesson 2, only about a hundred times faster. The time it takes follows the same law: the time to heat the centre grows with the square of the distance from the surface to the centre. A slice twice as thick takes four times as long; three times as thick, nine times."
+          "text": "Once heat has entered the surface, conduction carries it inward, and conduction spreads heat through food much as diffusion spread salt in lesson 2, though about a hundred times faster. The time it takes follows the same law: the time to heat the centre grows with the square of the distance from the surface to the centre. A slice twice as thick takes four times as long; three times as thick, nine times."
         },
         {
           "type": "text",
@@ -91,7 +91,7 @@
         },
         {
           "type": "text",
-          "text": "Doubling the thickness from 1 cm to 2 cm takes the centre's heating from about 3 minutes to about 11, and a slab 4 cm thick takes about 45. A slab heats only through its two faces. A chunk or a whole potato heats from every side at once, so its centre gets hot two to three times sooner than a slab's of the same thickness, but the square law still holds for it: a chunk twice as wide takes about four times as long. That is why potatoes for a mash or a stew are cut into pieces before they go in."
+          "text": "To bring the centre to 90 °C (194 °F), a slab 1 cm thick takes about 3 minutes, a slab 2 cm thick about 11 and a slab 4 cm thick about 45. A slab heats only through its two faces. A chunk or a whole potato heats from every side at once, so its centre gets hot two to three times sooner than a slab's of the same thickness, but the square law still holds for it: a chunk twice as wide takes about four times as long. That is why potatoes for a mash or a stew are cut into pieces before they go in."
         },
         {
           "type": "text",
@@ -108,7 +108,7 @@
         },
         {
           "type": "text",
-          "text": "Carry-over is small in thin food and large in big food. A slice of courgette barely changes; a whole roasted cauliflower, a tray of jacket potatoes, a frittata or a baked custard can go on cooking noticeably for 5 to 10 minutes. Take large things off the heat a little before they are done, and let the rest finish the job. Lesson 17 returns to the idea for eggs, where a few degrees separate silky from rubbery."
+          "text": "Carry-over is small in thin food and large in big food. A slice of courgette barely changes; a whole roasted cauliflower, a tray of jacket potatoes, a frittata or a baked custard can go on cooking noticeably for 5 to 10 minutes. Take large things off the heat a little before they are done, and let the rest finish the job. Lesson 17 puts numbers on it for eggs."
         }
       ]
     },
@@ -141,7 +141,7 @@
         },
         {
           "type": "text",
-          "text": "Choosing potatoes of one size is the point of the recipe: they will all be done at the same moment. If some are much bigger, halve them so that every piece is about the same thickness."
+          "text": "Choose potatoes of one size so that they finish together. If some are much bigger, halve them so that every piece is about the same thickness."
         },
         {
           "type": "text",
@@ -149,7 +149,7 @@
         },
         {
           "type": "text",
-          "text": "Roast for 25 to 35 minutes, without turning, until the undersides and edges are deep brown and crisp. Smashing the potatoes thin is what makes this fast: the outside is already cooked, and a flat potato exposes far more surface to the hot tray and air, so it crisps in the time it takes to roast. Scatter with the herbs to serve."
+          "text": "Roast for 25 to 35 minutes, without turning, until the undersides and edges are deep brown and crisp. Smashing makes the crust. A flat potato puts far more surface against the hot tray, so it browns and crisps within the roasting time. Scatter with the herbs to serve."
         }
       ]
     },

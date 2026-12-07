@@ -2,7 +2,7 @@
   "id": "pans",
   "n": 9,
   "title": "Why does food stick, and how hot is hot?",
-  "teaches": "Hobs and pan materials, conductivity against heat capacity, seasoning, why food sticks and when it releases, and two pan heats with their cues: skating water for searing, quietly foaming butter for gentle cooking",
+  "teaches": "Hobs and pan materials, conductivity against heat capacity, seasoning, why food sticks and when it releases, and two pan heats with their cues: skating water for searing, foaming butter for gentle cooking",
   "parts": [
     {
       "title": "Café eggs and crisp eggs",
@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "A cook needs to read the pan itself. The cues are a drop of water and a knob of butter, and each works because of what water does at a hot surface."
+          "text": "The cues that work are a drop of water and a knob of butter, read in the pan itself."
         }
       ]
     },
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "The pan's metal decides the rest. **Conductivity** is how fast heat spreads through the metal, which governs hot spots: in a pan with poor conductivity, the ring over the flame runs far hotter than the rim. **Heat capacity** is how much heat the pan holds, set mostly by its weight; a heavy pan stores enough to stay hot when cold food lands in it, while a thin one drops in temperature and recovers slowly."
+          "text": "**Conductivity** is how fast heat spreads through the metal, which governs hot spots: in a pan with poor conductivity, the ring over the flame runs far hotter than the rim. **Heat capacity** is how much heat the pan holds, set mostly by its weight; a heavy pan stores enough to stay hot when cold food lands in it, while a thin one drops a long way when the food goes in."
         },
         {
           "type": "diagram",
@@ -66,7 +66,7 @@
         },
         {
           "type": "text",
-          "text": "Aluminium and copper spread heat evenly but are soft and react with acid, so good pans use them as a core sandwiched in stainless steel, which is tough and inert but conducts poorly on its own; this is a **clad** pan. Cast iron conducts poorly too and develops hot spots over a small burner, but it is so heavy that once fully preheated, for five minutes or more, it holds a steady, even heat that is ideal for searing. Carbon steel, the metal of woks and French crêpe pans, behaves like a thinner, lighter cast iron. **Nonstick** pans are aluminium coated with PTFE, the plastic sold as Teflon, which food barely grips; the coating starts to break down above about 260 °C (500 °F), so a nonstick pan is never heated empty on full power.[^ptfe]"
+          "text": "Aluminium and copper spread heat evenly but are soft and react with acid, so good pans use them as a core sandwiched in stainless steel, which is tough and inert but conducts poorly on its own; this is a **clad** pan. Cast iron conducts poorly too and develops hot spots over a small burner, but it is so heavy that once fully preheated, for five minutes or more, it holds a steady, even heat that is ideal for searing. Carbon steel, the metal of woks and French crêpe pans, behaves like a thinner, lighter cast iron. **Non-stick** pans are aluminium coated with PTFE, the plastic sold as Teflon, which food barely grips; the coating starts to break down above about 260 °C (500 °F), so a non-stick pan is never heated empty on full power.[^ptfe]"
         }
       ]
     },
@@ -83,12 +83,12 @@
         },
         {
           "type": "text",
-          "text": "Cast iron and carbon steel are **seasoned**: a thin film of oil is baked onto them until it polymerises, its molecules linking into a hard, slick coat bonded to the iron, much like the varnish that forms on a neglected baking tray. A well-seasoned pan behaves almost like nonstick, and each use with fat adds to the layer. The tools branch has a lesson on looking after one."
+          "text": "Cast iron and carbon steel are **seasoned**: a thin film of oil is baked onto them until it polymerises, its molecules linking into a hard, slick coat bonded to the iron, much like the varnish that forms on a neglected baking tray. A well-seasoned pan behaves almost like non-stick, and each use with fat adds to the layer. The tools branch has a lesson on looking after one."
         }
       ]
     },
     {
-      "title": "Searing heat: the water skates",
+      "title": "Searing heat and the skating drop",
       "blocks": [
         {
           "type": "text",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "title": "Gentle heat: butter foams quietly",
+      "title": "Gentle heat and foaming butter",
       "blocks": [
         {
           "type": "text",
@@ -109,7 +109,7 @@
         },
         {
           "type": "text",
-          "text": "When the foam dies down, the water has gone and the temperature climbs. The milk solids sink, turn golden and smell of hazelnuts, the French *beurre noisette*, delicious on its own terms but past gentle heat. A few moments later they burn. Watching the foam tells you which stage you are at more reliably than any dial."
+          "text": "When the foam dies down, the water has gone and the temperature climbs. The milk solids sink, turn golden and smell of hazelnuts, the French *beurre noisette*, good in its own right, but no longer gentle. A few moments later they burn. Judge the stage by the foam, not by the dial."
         },
         {
           "type": "interactive_diagram",
@@ -161,9 +161,9 @@
                 "why": "Gentle heat sweetens them without browning, which would turn garlic bitter."
               },
               {
-                "name": "Water drops hiss and vanish in a second",
+                "name": "Water drops sit and slowly boil away",
                 "group": 1,
-                "why": "The pan is hot, but below the Leidenfrost point: fine for gentle cooking, not yet for searing."
+                "why": "The pan is only a little above 100 °C, right for butter and far too cool to sear."
               },
               {
                 "name": "A fried egg with crisp, lacy edges",
@@ -180,7 +180,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Heat a dry carbon-steel, cast-iron or stainless steel pan over medium-high heat and flick a few drops of water in each minute. Note the minute they stop hissing away and start to skate. Add a tablespoon of neutral oil, tilt it round, and crack in an egg: the edges should bubble, puff and brown within a minute. In a second pan over low heat, melt a teaspoon of butter until it foams quietly, slide in an egg, add a teaspoon of water and cover the pan; the white sets glossy and pale in about 3 minutes. Put the two eggs side by side."
+          "text": "Heat a dry carbon-steel, cast-iron or stainless steel pan over medium-high heat and flick a few drops of water in each minute. Note the minute they stop hissing away and start to skate. Add a tablespoon of neutral oil, tilt it round, and crack in an egg: the edges should bubble, puff and brown within a minute. In a non-stick pan over low heat, melt a teaspoon of butter until it foams, slide in an egg, add a teaspoon of water and cover the pan; the white sets glossy and pale in about 3 minutes. Put the two eggs side by side."
         }
       ]
     },
@@ -197,11 +197,11 @@
         },
         {
           "type": "text",
-          "text": "For crisp eggs, heat the oil in a carbon-steel, cast-iron or stainless steel pan until water skates, then crack in the eggs. Tilt the pan and spoon hot oil over the whites, avoiding the yolk, for about a minute, until the whites puff and the edges are brown and lacy. Lift out with a slotted spatula and season with flaky salt and the chilli."
+          "text": "For crisp eggs, heat a dry carbon-steel, cast-iron or stainless steel pan until water skates, add the oil, and when it shimmers crack in the eggs. Tilt the pan and spoon hot oil over the whites, avoiding the yolk, for about a minute, until the whites puff and the edges are brown and lacy. Lift out with a slotted spatula and season with flaky salt and the chilli."
         },
         {
           "type": "text",
-          "text": "For tender eggs, melt the butter in a nonstick pan over low heat until it foams quietly without colouring. Crack in the eggs, add a teaspoon of water, cover with a lid and cook for 2½ to 3 minutes, until the white is just set and the yolk still runny; the trapped steam sets the top of the white without flipping. Season and scatter with chives."
+          "text": "For tender eggs, melt the butter in a non-stick pan over low heat until it foams without colouring. Crack in the eggs, add a teaspoon of water, cover with a lid and cook for 2½ to 3 minutes, until the white is just set and the yolk still runny; the trapped steam sets the top of the white without flipping. Season and scatter with chives."
         }
       ]
     },
@@ -222,7 +222,7 @@
         },
         {
           "type": "text",
-          "text": "Heat a large cast-iron or nonstick pan over medium-high heat with the oil until a drop of water skates. Add the gnocchi straight from the packet, without boiling them, in one layer, and leave them for 3 to 4 minutes until the undersides are golden and they release on their own. Toss and cook another 3 minutes. Turn the heat down to medium, add the butter, and when it foams add the garlic and chilli for 30 seconds, then the greens with 2 tbsp (30 ml) water. Toss until the greens wilt, then finish with the cheese and lemon zest."
+          "text": "Heat a large cast-iron pan over medium-high heat until a drop of water skates, then add the oil. Add the gnocchi straight from the packet, without boiling them, in one layer, and leave them for 3 to 4 minutes until the undersides are golden and they release on their own. Toss and cook another 3 minutes. Turn the heat down to medium, add the butter, and when it foams add the garlic and chilli for 30 seconds, then the greens with 2 tbsp (30 ml) water. Toss until the greens wilt, then finish with the cheese and lemon zest."
         }
       ]
     },
@@ -278,14 +278,14 @@
                   "Aluminium reflects heat away from food"
                 ],
                 "answer": 0,
-                "why": "Searing needs a pan that does not cool much when food lands in it. Cast iron's mass holds heat; a thin pan drops in temperature and recovers slowly."
+                "why": "Searing needs a pan that does not cool much when food lands in it. Cast iron's mass holds heat; a thin pan drops a long way."
               },
               {
-                "ask": "Why should a nonstick pan not be heated empty on full power?",
+                "ask": "Why should a non-stick pan not be heated empty on full power?",
                 "choices": [
                   "Its PTFE coating starts to break down above about 260 °C",
                   "The aluminium underneath will melt",
-                  "Nonstick pans conduct heat too slowly to heat evenly",
+                  "Non-stick pans conduct heat too slowly to heat evenly",
                   "Heating it empty removes its seasoning"
                 ],
                 "answer": 0,
@@ -298,20 +298,20 @@
     }
   ],
   "summary": [
-    "A hob's dial says nothing exact about the pan's temperature, so read the pan itself: water drops that bead and skate mean searing heat, near 190 °C.",
-    "Butter foaming quietly is at gentle heat, held near 100 °C by its boiling water; match the fat to the heat, with neutral oil for searing and butter for tender eggs, garlic and shallots.",
+    "The dial does not tell you the pan's temperature, so read the pan: water drops that bead and skate mean searing heat, near 190 °C.",
+    "Butter that foams without browning is at gentle heat, held near 100 °C by its boiling water; match the fat to the heat, with neutral oil for searing and butter for tender eggs, garlic and shallots.",
     "Preheat the pan before the fat and the fat before the food, and let food release on its own once its crust has formed.",
-    "Cast iron's weight holds heat for searing, aluminium and copper spread it evenly, and nonstick stays below about 260 °C."
+    "Cast iron's weight holds heat for searing, aluminium and copper spread it evenly, and non-stick stays below about 260 °C."
   ],
   "footnotes": {
     "leidenfrost": {
       "kind": "digression",
       "title": "Leidenfrost's spoon",
-      "text": "Leidenfrost, a professor of medicine in Duisburg, watched drops of water dance in a red-hot iron spoon and timed how long they lasted. He found that a drop on a moderately hot spoon vanished in seconds while one on a much hotter spoon survived for over half a minute, the opposite of what anyone expected. The vapour layer under the drop is only a fraction of a millimetre thick, but it conducts heat poorly enough to protect the drop."
+      "text": "Leidenfrost, a professor of medicine in Duisburg, watched drops of water dance in a red-hot iron spoon and timed how long they lasted. He found that a drop on a moderately hot spoon vanished in seconds while one on a much hotter spoon survived for over half a minute, which Leidenfrost had not expected. The vapour layer under the drop is only a fraction of a millimetre thick, but it conducts heat poorly enough to protect the drop."
     },
     "ptfe": {
       "kind": "digression",
-      "title": "A gas cylinder that went quiet",
+      "title": "A gas cylinder that came out empty",
       "text": "PTFE was found by accident in 1938, when the DuPont chemist Roy Plunkett opened a cylinder of tetrafluoroethylene gas that should have been full and found nothing came out. Inside was a white, waxy powder: the gas had joined itself into long chains. The new plastic was so slippery and inert that almost nothing stuck to it, and it was sold as Teflon."
     }
   }
