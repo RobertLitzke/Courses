@@ -1,0 +1,267 @@
+{
+  "id": "creamy",
+  "n": 302,
+  "branch": "lighter",
+  "needs": [
+    "roasting"
+  ],
+  "title": "How do you make a sauce creamy without cream?",
+  "teaches": "What makes a sauce feel creamy, cashew cream, beans and starch, blended vegetables and the gluey potato, yogurt and silken tofu",
+  "parts": [
+    {
+      "title": "No cream in the creamy soup",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The chalkboard outside a café reads \"Creamy roast squash soup\", and the soup is velvety, thick enough to coat the spoon, pale orange with a swirl of something white on top. Asked what cream goes into it, the cook says none: the squash is roasted, then blended with water and a small bowl of soaked cashews, and the swirl is more cashew, thinned with water."
+        }
+      ]
+    },
+    {
+      "title": "Creamy is a texture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cream is thick enough to coat the mouth, smooth enough that no particle can be felt, and slippery, because its fat sits in tiny droplets that also carry aroma (lesson 4). UK double cream does this with 48 percent fat (US heavy cream has about 36). Other ingredients can supply the body and smoothness, and some of the slip, with less fat."
+        },
+        {
+          "type": "text",
+          "text": "Smoothness has a size limit. The tongue stops feeling separate particles below roughly 30 micrometres, a third of the width of a hair, which is why chocolate makers grind their sugar and cocoa finer than that. A purée with pieces above the limit feels grainy however rich it is, so the blender and the sieve matter as much as the ingredients."
+        }
+      ]
+    },
+    {
+      "title": "Nuts blended into a cream",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cashews are about 44 percent fat and soften readily, with little skin or fibre.[^almond] Soaked in hot water for 30 minutes, or simmered for 10, then blended with water in a high-speed blender (lesson T4), they break into a smooth cream: their fat leaves the cells as droplets coated by the nuts' own proteins, an emulsion like milk (lesson 21). Blended with twice their weight in water, they make a cream of about 15 percent fat, and it can be boiled without splitting. Coconut milk is the same droplet arrangement with more fat, about 20 percent in a tin. Without a high-speed blender, blend for longer and push the cream through a sieve."
+        }
+      ]
+    },
+    {
+      "title": "Starch and cell walls",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **white bean** purée gets its body from the beans' starch and fine fragments, and a spoon of olive oil blended in makes it glossy. Roast squash, cauliflower and carrots get theirs from broken cell walls and the pectin that held them together (lesson 18), and roasting first (lesson 11) adds a sweetness and depth that boiling would leave out. Blended oats and cooked rice add starch."
+        },
+        {
+          "type": "text",
+          "text": "**Potato** behaves differently. Its cells are packed with swollen starch, and a blender's blades burst them, so a potato soup blitzed for long turns from silky to gluey and elastic, like wallpaper paste. Mash potato or put it through a ricer, which breaks the cells apart without tearing them open, or let a little potato give body to a soup that is mostly other vegetables."
+        }
+      ]
+    },
+    {
+      "title": "Yogurt and silken tofu",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thick yogurt brings creaminess from a protein gel and a little fat, with sourness on top. Heated hard it curdles, as it does in a hot curry (lesson 22), so stir it in off the heat, or beat a teaspoon of cornflour into each 150 g first. **Silken tofu**, blended, turns into a smooth, neutral custard that gives a sauce or a dressing body from protein, with very little fat; it takes on whatever it is seasoned with."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Ways to make a sauce or soup creamy without cream, sorted by what does the work.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "What makes it creamy?",
+            "groups": [
+              {
+                "name": "Fat in droplets",
+                "color": "oil"
+              },
+              {
+                "name": "Starch",
+                "color": "starch"
+              },
+              {
+                "name": "Cell walls and pectin",
+                "color": "pectin"
+              },
+              {
+                "name": "Protein",
+                "color": "protein"
+              }
+            ],
+            "items": [
+              {
+                "name": "Cashew cream",
+                "group": 0,
+                "why": "Nut fat blended into droplets, held by the nuts' proteins."
+              },
+              {
+                "name": "Coconut milk",
+                "group": 0,
+                "why": "Coconut fat in droplets, as in dairy cream."
+              },
+              {
+                "name": "White bean purée",
+                "group": 1,
+                "why": "Bean starch and fine fragments thicken it."
+              },
+              {
+                "name": "Porridge oats blended into soup",
+                "group": 1,
+                "why": "Oat starch swells and thickens."
+              },
+              {
+                "name": "Roast squash, blended",
+                "group": 2,
+                "why": "Broken cell walls and pectin give body, and roasting adds sweetness."
+              },
+              {
+                "name": "Cauliflower purée",
+                "group": 2,
+                "why": "Soft cell walls blend into a smooth, pale body."
+              },
+              {
+                "name": "Thick yogurt",
+                "group": 3,
+                "why": "A protein gel, sour and creamy; keep it off the boil."
+              },
+              {
+                "name": "Blended silken tofu",
+                "group": 3,
+                "why": "Soy protein in water, set into a soft gel that blends smooth."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Recipe: roast squash soup with cashew cream",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · 20 minutes active, 1 hour total",
+          "points": [
+            "1 butternut squash, about 1.1 kg (2½ lb), peeled, seeded and cut in 3 cm (1¼ in) chunks",
+            "1 onion, in wedges, and 4 cloves garlic, unpeeled",
+            "2 tbsp olive oil and 1 tsp fine salt",
+            "75 g (½ cup) cashews, soaked in just-boiled water for 30 minutes",
+            "About 1 litre (4 cups) water or light vegetable stock",
+            "Cashews are a tree nut; for a nut-free soup use 150 g (⅔ cup) white beans in their placeTo finish: juice of ½ lemon, a pinch of chilli flakes and 2 tbsp pumpkin seeds"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 220 °C (425 °F). Toss the squash, onion and garlic with the oil and half the salt, spread them out on a large tray with space between the pieces, and roast for 35 to 40 minutes, turning once, until soft and browned at the edges."
+        },
+        {
+          "type": "text",
+          "text": "Drain the cashews and blend them with 150 ml (⅔ cup) fresh water until completely smooth, about 2 minutes in a high-speed blender; set aside a third of this cream. Squeeze the garlic from its skins and let the vegetables cool for 5 minutes. Blend them with the rest of the cashew cream, 500 ml (2 cups) of the water and the remaining salt until smooth, in batches: fill the jug no more than half full, open the vent in the lid and hold a folded cloth over it, since hot food blended in a sealed jug can blow the lid off. Warm the soup in a pan, adding up to 500 ml more water to the thickness you like. Toast the pumpkin seeds in a dry pan over medium heat for 2 to 3 minutes, until they pop and colour. Season the soup with lemon, and serve with a swirl of the reserved cream, chilli and the seeds."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: pasta in a creamy tomato and white bean sauce",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · 25 minutes",
+          "points": [
+            "2 tbsp olive oil and 3 cloves garlic, sliced",
+            "One 400 g (14 oz) tin chopped tomatoes and ½ tsp fine salt",
+            "One 400 g (14 oz) tin cannellini beans, drained and rinsed",
+            "350 g (12 oz) short pasta, such as penne",
+            "A handful of basil and grated parmesan to serve"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Warm the oil and garlic over medium-low heat until the garlic is pale gold, then add the tomatoes and salt and simmer for 10 minutes. Meanwhile cook the pasta in salted water, and before draining it save a mug of the cooking water."
+        },
+        {
+          "type": "text",
+          "text": "Let the sauce stand for a few minutes off the heat, then blend it with the beans and a ladle of the saved water, in a half-full jug with the vent open, until completely smooth and pale orange; it should look like a tomato cream sauce. Return it to the pan, add the pasta a minute before it is done with a splash more of the water, and toss over the heat until the sauce clings. Tear in the basil and serve with parmesan."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on creaminess.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does a purée feel grainy even when it is rich?",
+                "choices": [
+                  "Some particles are bigger than the tongue can ignore, roughly 30 micrometres",
+                  "It has too much fat",
+                  "It was not salted",
+                  "It was blended cold"
+                ],
+                "answer": 0,
+                "why": "Below about 30 micrometres the tongue stops feeling separate pieces; above it, grit shows however much fat there is."
+              },
+              {
+                "ask": "What makes cashew cream creamy?",
+                "choices": [
+                  "The nuts' fat breaks into droplets held by their own proteins, like milk",
+                  "Soaking dissolves the fat into the water",
+                  "The nuts' starch swells into a gel when soaked",
+                  "Blending heats the nuts until their fat melts and sets"
+                ],
+                "answer": 0,
+                "why": "Blended finely, cashews make an emulsion of nut fat in water."
+              },
+              {
+                "ask": "Why can a blended potato soup turn gluey?",
+                "choices": [
+                  "The blades burst swollen starch granules, releasing sticky starch",
+                  "Potatoes contain gluten",
+                  "It was not salted enough",
+                  "The potatoes were roasted first"
+                ],
+                "answer": 0,
+                "why": "Overworked potato starch turns elastic and paste-like; blend it briefly or mash it."
+              },
+              {
+                "ask": "Why roast squash before blending it into soup?",
+                "choices": [
+                  "Browning adds sweetness and depth that boiling would leave out",
+                  "Roasting removes all its water",
+                  "It makes the squash less smooth",
+                  "Raw squash cannot be blended"
+                ],
+                "answer": 0,
+                "why": "Roasting browns the surface and concentrates the sugars, which boiled squash never gets."
+              },
+              {
+                "ask": "How do you keep yogurt from curdling in a hot sauce?",
+                "choices": [
+                  "Stir it in off the heat, or beat in a little cornflour first",
+                  "Boil it hard so it sets",
+                  "Add it straight from the fridge into a boiling sauce",
+                  "Add more salt"
+                ],
+                "answer": 0,
+                "why": "Its proteins tighten and squeeze out whey when boiled; starch and gentle heat protect them."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Creaminess is thickness, smoothness and a slippery coating, and fat is only one way to get it.",
+    "Smooth means no particles above about 30 micrometres, so a strong blender or a sieve is part of the recipe.",
+    "Cashew cream is an emulsion like milk, and it can be boiled without splitting; beans and roast vegetables give body through starch and cell walls.",
+    "Blend potato only briefly, because burst starch turns a soup gluey."
+  ],
+  "footnotes": {
+    "almond": {
+      "kind": "digression",
+      "title": "Almond milk for Lent",
+      "text": "Nut creams are an old idea. In medieval Europe the Church forbade milk, butter and eggs, as well as meat, during Lent and on many other fast days, so cooks pounded blanched almonds with water and strained them into almond milk for sauces, pottages and puddings, and even curdled it into a soft almond cheese. *The Forme of Cury*, compiled by the cooks of Richard II around 1390, calls for almond milk in many of its recipes. It was the same emulsion as the cashew cream here: nut fat in droplets, held in water by the nuts' own proteins."
+    }
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "id": "less-oil",
+  "n": 303,
+  "branch": "lighter",
+  "needs": [
+    "roasting"
+  ],
+  "title": "How do you get crisp with less oil?",
+  "teaches": "What oil does in frying and what replaces it, drying first, a thin film of oil, contact heat, pre-browned crumbs, and using an air fryer well",
+  "parts": [
+    {
+      "title": "A spoon of oil, as the box promised",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The new air fryer's box shows golden chips and promises them with a single spoon of oil. The first batch goes in straight from a bowl of cold water: 500 g of potato chips, a teaspoon of oil drizzled over the heap in the basket, 15 minutes at 200 °C. They come out pale and leathery, several stuck together in a clump, with a few thin ends burnt brown."
+        }
+      ]
+    },
+    {
+      "title": "The jobs oil does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a deep fryer, oil at 180 °C drives the water out of a surface in seconds, because liquid carries heat into food many times faster than hot air does. It also touches every side of every piece at once, and it fries the surface as the water leaves (lesson T1). In an oven or air fryer each of these needs a stand-in. Drying the food first takes over the first job, since there is less water to drive off. A thin film of oil over all of it does the frying. Hot metal underneath and moving air all round bring the heat."
+        }
+      ]
+    },
+    {
+      "title": "Dry before anything else",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A wet surface cannot rise above 100 °C until its water has gone (lesson 10). In a pan of hot oil that water flashes off in seconds; in hot air it takes ten minutes or more, and the surface dries slowly into a leathery skin instead of a crisp crust. So the potatoes must go in dry: drained, spread on a cloth and patted, or better, par-boiled for a few minutes and left to steam dry in a colander, where the rough, cooked starch on the outside dries into a shell that browns well."
+        },
+        {
+          "type": "text",
+          "text": "Salt on cut aubergine or courgette for 15 minutes draws water to the surface to be blotted off (lesson 2), so the pieces go in drier."
+        }
+      ]
+    },
+    {
+      "title": "A film, not a puddle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A spoon of oil drizzled over a heap of chips pools under some pieces and misses others, and the bare sides dry out tough while the oily ones fry. The same spoon tossed with the chips in a bowl, with the hands, coats them all over in a thin film, and that film lets every side brown. A tablespoon is enough for 750 g of chips this way. An oil spray coats crumbs and tofu evenly with less still."
+        }
+      ]
+    },
+    {
+      "title": "Hot metal underneath",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dark baking tray heated in the oven before the food goes on it fries the underside by contact, as a pan would, and food laid cut side down on it browns there first (lesson 11). An air fryer's basket, preheated for a few minutes, does the same for the pieces that touch it. In either, spread the food in a single layer with gaps, so the steam leaves and the hot air reaches every side, and turn or shake it halfway. Lining the basket with foil or paper blocks the air it depends on, and a loose sheet can be lifted by the fan onto the element; use only the perforated liners sold for air fryers, weighed down by the food."
+        }
+      ]
+    },
+    {
+      "title": "Crumbs that arrive golden",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Breadcrumbs fried in oil brown in a minute; in an oven they take so long that the food inside overcooks while they stay pale. The fix is to brown them first. Toss panko, coarse Japanese breadcrumbs,[^panko] in a frying pan with a teaspoon of oil for every 30 g until pale gold, then use them as the coating: the oven only has to heat them through and set the egg that holds them on. On tofu, a dusting of cornflour dries into a crisp shell (lesson 20); toss the cubes with it and a teaspoon of oil and roast them on a hot tray."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Habits for crisping with a little oil in an oven or air fryer.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Does it help, or does it work against crisping?",
+            "groups": [
+              {
+                "name": "Helps",
+                "color": "good"
+              },
+              {
+                "name": "Works against it",
+                "color": "bad"
+              }
+            ],
+            "items": [
+              {
+                "name": "Par-boiling potatoes and letting them steam dry",
+                "group": 0,
+                "why": "Their surface dries into a rough starch shell that browns well."
+              },
+              {
+                "name": "Tossing the food with oil in a bowl",
+                "group": 0,
+                "why": "A thin film covers each piece all over, so all of it can brown."
+              },
+              {
+                "name": "Preheating a dark tray or the basket",
+                "group": 0,
+                "why": "Hot metal fries the underside by contact."
+              },
+              {
+                "name": "Browning the breadcrumbs in a pan first",
+                "group": 0,
+                "why": "They arrive golden, and the oven only has to heat them."
+              },
+              {
+                "name": "Putting chips in straight from a bowl of water",
+                "group": 1,
+                "why": "The surface water has to boil off first, and the skin dries chewy."
+              },
+              {
+                "name": "Drizzling oil over the heap",
+                "group": 1,
+                "why": "It pools under some pieces and misses others."
+              },
+              {
+                "name": "Lining the air fryer basket with foil",
+                "group": 1,
+                "why": "It blocks the moving air that does the cooking."
+              },
+              {
+                "name": "Filling the basket to the brim",
+                "group": 1,
+                "why": "Steam is trapped between the pieces and the air cannot reach them."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Recipe: chips with one spoon of oil",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 · 15 minutes active, 50 total",
+          "points": [
+            "750 g (1⅔ lb) floury potatoes, such as Maris Piper or Russet, in 1 cm (⅜ in) chips",
+            "1 tbsp vinegar for the water",
+            "1 tbsp neutral oil, such as sunflower or rapeseed",
+            "½ tsp flaky salt to finish"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 220 °C (425 °F) with a dark baking tray inside, or preheat an air fryer to 200 °C (400 °F). Boil the chips in 2 litres of water with the vinegar for 5 to 6 minutes, until the edges are just soft but they still hold together; the acid keeps them from breaking up (lesson 3). Drain, spread them out in the colander and leave them for 5 minutes to steam dry."
+        },
+        {
+          "type": "text",
+          "text": "Toss them in a bowl with the oil until they shine all over. For the oven, spread them on the hot tray in one layer, with gaps, and roast for 30 to 35 minutes, turning at half time, until deep golden."
+        },
+        {
+          "type": "text",
+          "text": "For an air fryer, preheat it for 3 minutes and cook the oiled chips in two batches, so they lie no more than two deep, for 15 to 20 minutes each, shaking the basket twice. Either way, salt them as they come out."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: crumbed cauliflower with a herb yogurt dip",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 as a starter · 20 minutes active, 45 total",
+          "points": [
+            "1 small cauliflower, about 600 g (1⅓ lb), in bite-sized florets",
+            "60 g (1 cup) panko and 2 tsp neutral oil",
+            "3 tbsp plain flour, ½ tsp fine salt, ½ tsp smoked paprika and ½ tsp garlic powder",
+            "2 eggs, beaten",
+            "For the dip: 150 g (⅔ cup) thick yogurt, a small handful of chopped dill or mint, a squeeze of lemon and a pinch of salt"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 220 °C (425 °F) with a dark tray inside. Toast the panko with the oil in a frying pan over medium heat, stirring, for 3 to 4 minutes until pale gold, and tip it into a bowl; it finishes browning in the oven."
+        },
+        {
+          "type": "text",
+          "text": "Toss the florets in the flour, salt and spices in a bag or bowl, then through the egg, then press them into the toasted crumbs. Lay a sheet of baking paper on the hot tray, so the egg cannot glue the crumbs to the metal, and spread the florets on it with space between them; the paper is thin enough to pass on the heat. Bake for 20 to 25 minutes, until a knife slides into the stems. Stir the herbs, lemon and salt into the yogurt and serve the cauliflower hot."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on crisping with less oil.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Chips from the air fryer came out pale and leathery. Which pair of changes would fix them?",
+                "choices": [
+                  "Drying them well and tossing them with the oil in a bowl before they go in",
+                  "Adding them straight from cold water",
+                  "Cooking a bigger batch at once",
+                  "Lining the basket with foil"
+                ],
+                "answer": 0,
+                "why": "A dry surface with a thin film of oil all over can brown; wet, unevenly oiled chips dry into a tough skin."
+              },
+              {
+                "ask": "Why toss food with oil in a bowl rather than drizzle oil over it on the tray?",
+                "choices": [
+                  "Tossing coats every face thinly; drizzling pools on some pieces and misses others",
+                  "Drizzled oil evaporates",
+                  "Tossing uses more oil",
+                  "Oil in a bowl gets hotter"
+                ],
+                "answer": 0,
+                "why": "In hot air, only the parts that carry a film of oil fry and brown."
+              },
+              {
+                "ask": "What does preheating the baking tray do?",
+                "choices": [
+                  "The hot metal fries the underside by contact, as a pan would",
+                  "It stops the food sticking by cooling the tray",
+                  "It makes the oven reach temperature sooner",
+                  "Nothing; the air does all the cooking"
+                ],
+                "answer": 0,
+                "why": "Metal carries heat many times faster than air, so the side that touches it browns first."
+              },
+              {
+                "ask": "Why brown breadcrumbs in a pan before coating food for the oven?",
+                "choices": [
+                  "In the oven they would stay pale while the food inside overcooked",
+                  "Raw breadcrumbs will not stick to egg",
+                  "Toasting makes them softer",
+                  "It removes their salt"
+                ],
+                "answer": 0,
+                "why": "Pre-browned crumbs only need heating through, which the oven does in the time the food takes."
+              },
+              {
+                "ask": "Why should an air fryer basket not be filled to the brim?",
+                "choices": [
+                  "Steam is trapped and the hot air cannot reach every piece",
+                  "The fan will stop",
+                  "The food cooks too fast",
+                  "The oil will catch fire"
+                ],
+                "answer": 0,
+                "why": "An air fryer is a small fan oven; it crisps only what the moving air can reach."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Oil carries heat fast and covers the whole surface; without much of it, a dry surface and moving hot air have to stand in.",
+    "A tablespoon of oil tossed through 750 g of chips in a bowl coats them all; drizzled on a tray, it pools.",
+    "A preheated tray or basket fries the underside by contact, so long as the food lies in one layer.",
+    "Brown breadcrumbs in a pan first, so the oven only has to heat them through."
+  ],
+  "footnotes": {
+    "panko": {
+      "kind": "digression",
+      "title": "Bread with no crust",
+      "text": "Traditional panko is made from bread baked by electricity rather than in an oven: an electric current passed through the dough between two plates heats it from within, like a filament. The loaf sets without browning and without a crust, and shredded rather than ground it gives the pale, jagged flakes that stay crisp on fried and baked food."
+    }
+  }
+}
