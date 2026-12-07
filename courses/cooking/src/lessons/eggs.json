@@ -1,0 +1,276 @@
+{
+  "id": "eggs",
+  "n": 17,
+  "title": "Why do custards curdle?",
+  "teaches": "How heat sets egg proteins, the temperatures at which white and yolk set, time as well as temperature, custards and their curdling point, water baths and tempering, and eggs cooked safely",
+  "parts": [
+    {
+      "title": "A crème caramel full of holes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A crème caramel comes out of the oven golden on top and firm when the dish is nudged. Turned out onto a plate the next day, it is riddled with small holes like a sponge, it weeps liquid into the caramel, and the spoon finds it grainy where it should be silky."
+        }
+      ]
+    },
+    {
+      "title": "Proteins that unfold and link",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Raw egg white is about 90 percent water and 10 percent protein, and the yolk is about half water, with protein and fat. Each protein starts out as a long chain folded into a compact ball, floating separately in the water. Heat shakes the balls open. The unfolded chains, now sticky along their length, bond to their neighbours, and as more of them link up they form a mesh that traps the water around it. A runny white becomes a soft, opaque gel."
+        },
+        {
+          "type": "text",
+          "text": "Heat a little more and the mesh keeps tightening. The chains pull closer together and squeeze out the water they were holding, so the gel turns firm, then rubbery, and finally separates into hard curds and liquid. A curdled custard and a rubbery omelette are the same thing, protein linked so tightly that it has wrung itself dry."
+        },
+        {
+          "type": "text",
+          "text": "Each protein in an egg unfolds at its own temperature, which is why the white and yolk set at different points."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scale-guess",
+          "caption": "Rough temperatures at which egg proteins set, and where a custard thickens and curdles. Each also depends on how long the egg stays there.",
+          "task": "Guess the hidden bar",
+          "goal": "guess",
+          "options": {
+            "title": "Setting temperature, °C",
+            "unit": "°C",
+            "items": [
+              {
+                "label": "White begins to set, soft and milky",
+                "value": 62,
+                "color": "warm"
+              },
+              {
+                "label": "Yolk thickens",
+                "value": 65,
+                "color": "sweet"
+              },
+              {
+                "label": "Yolk sets firm",
+                "value": 70,
+                "color": "sweet"
+              },
+              {
+                "label": "White sets firm",
+                "value": 80,
+                "color": "warm"
+              },
+              {
+                "label": "A custard of milk, sugar and egg thickens",
+                "value": 80,
+                "color": "rich"
+              },
+              {
+                "label": "The custard curdles",
+                "value": 88,
+                "color": "bad",
+                "bold": true
+              }
+            ],
+            "guess": {
+              "item": 5,
+              "ask": "At what temperature does a custard of eggs, milk and sugar curdle?",
+              "options": [
+                72,
+                88,
+                96
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "Diluted with milk, the egg proteins are spread far apart and take more heat to find each other, and sugar holds on to some of the water (lesson 24), so a custard thickens only at about 80 °C (176 °F). That leaves a window of about eight degrees: below it the custard stays thin, and somewhere around 88 °C (190 °F) its proteins clump and squeeze out their water. A crème caramel baked in a hot oven passes that point at its edges long before its centre sets, and the trapped water turns to steam bubbles, which leave the holes."
+        }
+      ]
+    },
+    {
+      "title": "Time counts as well as heat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Setting is a reaction, so it takes time. Egg white held at 62 °C (144 °F) for a few minutes stays runny; held there for an hour it becomes a soft, delicate jelly. Sous-vide cooks hold eggs at 63 to 65 °C (145 to 149 °F) for 45 minutes to an hour, until the egg is set evenly all through.[^onsen]"
+        },
+        {
+          "type": "text",
+          "text": "The same rule works in the other direction. A boiled egg's yolk sets from the outside in, as heat soaks into it by the square law of lesson 8, so the minutes in the pot decide how far the setting has reached. A pan of scrambled eggs keeps setting from its own heat after it leaves the hob, which is why they should come off while they still look a little wet."
+        }
+      ]
+    },
+    {
+      "title": "Keeping a custard below curdling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **water bath**, or bain-marie, sets the dish of custard in a roasting tin of hot water in the oven. The water cannot rise much past 100 °C, and in practice, losing heat to evaporation, it stays a little below, so the custard's edges never get much hotter than the centre. Bake at a low oven setting, 150 to 160 °C (300 to 320 °F), and take the custard out when the centre still wobbles like jelly. The heat already inside the dish keeps cooking it for some minutes after it leaves the oven, and that carry-over finishes the centre."
+        },
+        {
+          "type": "text",
+          "text": "On the hob, custard sauce goes the same way. Heat the milk first, then pour it onto the beaten eggs and sugar a little at a time while whisking, which warms the eggs gently instead of plunging them into hot liquid; this is **tempering**. Back in the pan over low heat, stir constantly until the custard coats the back of a spoon and a finger drawn through it leaves a clean line, at about 80 to 82 °C (176 to 180 °F), then strain it into a cold bowl to stop the cooking. If it starts to look grainy, plunge the pan into cold water and whisk hard, or blend it."
+        },
+        {
+          "type": "text",
+          "text": "A custard thickened with flour or cornflour as well as eggs, such as pastry cream, behaves differently. The starch granules get between the proteins and stop them clumping, so it can and must be brought to a full boil. The boil also destroys an enzyme in the yolk that would otherwise break the starch down and leave the cream runny by the next day."
+        }
+      ]
+    },
+    {
+      "title": "Eggs and safety",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Raw and lightly cooked eggs can carry *Salmonella*, which is a real risk for young children, pregnant women, older people and anyone unwell. The US Department of Agriculture's advice is to cook eggs until both white and yolk are firm, and dishes containing eggs to 71 °C (160 °F). Custards and pastry cream pass that point as they thicken. For a soft-boiled egg, a raw mayonnaise or a mousse served to someone at risk, use **pasteurised eggs**, which have been held in warm water long enough to kill bacteria without setting them. Keep eggs in the fridge and throw out cracked ones."
+        }
+      ]
+    },
+    {
+      "title": "Try it tonight (15 minutes)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bring a pan of water to a full boil and lower in four large eggs straight from the fridge. Turn the heat down to a steady simmer. Counting from the moment the eggs go in, lift one out after 6 minutes, one after 8, one after 10 and one after 12, and drop each into a bowl of cold water. Peel and halve them side by side."
+        },
+        {
+          "type": "text",
+          "text": "The 6-minute yolk is runny and the white just set; at 8 minutes the yolk is jammy, set at the edge and soft in the middle; at 10 it is set but moist and bright; at 12 it is pale and chalky, and the white is rubbery. A grey-green ring round the 12-minute yolk is iron from the yolk meeting sulphur released from the overheated white, harmless but a sign of an egg cooked past its best. For anyone at risk, use pasteurised eggs for the softer ones."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: crème caramel",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 6 · French · 25 minutes active, 1 hour 15 total plus 4 hours chilling",
+          "points": [
+            "For the caramel: 120 g (½ cup plus 2 tbsp) sugar and 3 tbsp water",
+            "500 ml (2 cups) whole milk and 1 tsp vanilla extract, or a split vanilla pod",
+            "3 eggs and 2 yolks",
+            "75 g (⅓ cup plus 1 tbsp) sugar and a pinch of salt",
+            "6 ramekins of about 150 ml (⅔ cup), and a deep roasting tin"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 150 °C (300 °F, gas 2) and put a kettle on. Make the caramel: heat the sugar and water in a small pan without stirring, swirling now and then, until it turns a deep amber, then divide it quickly between the ramekins and tilt to coat the bases."
+        },
+        {
+          "type": "text",
+          "text": "Warm the milk with the vanilla until it steams, about 70 °C (158 °F). Whisk the eggs, yolks, sugar and salt in a bowl without beating in air, then pour in the hot milk a little at a time, whisking. Strain the custard into a jug, skim off any foam, and pour it into the ramekins. Set them in the roasting tin on the pulled-out oven shelf, pour hot water from the kettle around them to halfway up their sides, and slide the shelf gently back in."
+        },
+        {
+          "type": "text",
+          "text": "Bake for 30 to 40 minutes, until the edges are set and the centres wobble like jelly when the tin is nudged; an instant-read thermometer in the centre should show about 80 °C (176 °F). Lift them out of the water, cool, then chill for at least 4 hours. To serve, run a thin knife round each, put a plate on top and turn it over; the caramel, dissolved by the custard's moisture, runs down as a sauce."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: onsen tamago by an off-heat steep",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes 4 · Japanese · 5 minutes active, 25 total",
+          "points": [
+            "4 large eggs, straight from the fridge (pasteurised for anyone at risk)",
+            "1 litre (4 cups) water, plus 200 ml (¾ cup) cold tap water",
+            "To serve: 3 tbsp dashi from lesson 5, 1 tbsp soy sauce and 1 tsp mirin, mixed; sliced spring onion"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Bring the litre of water to a boil in a heavy, lidded pan, turn off the heat, and pour in the cold water. Lower in the eggs, put the lid on at once, and leave them for 17 to 20 minutes, 17 for a runnier yolk. The water starts at about 85 °C (185 °F). Four cold eggs and the pan's walls pull it down into the 70s within minutes, and it keeps cooling, while the eggs warm from the outside in and never catch up with it. The yolk thickens and most of the white stays soft. Pans differ, so treat the time as a first guess: a thin, light pan loses heat faster, and if the whites come out too runny, use less cold water next time."
+        },
+        {
+          "type": "text",
+          "text": "Lift the eggs into cold water for a minute, then crack each into a small bowl. The white is soft and milky and the yolk is thick and custardy. Spoon over the dashi mixture and scatter with spring onion, or slide one onto a bowl of rice or noodles."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on eggs.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A baked custard comes out full of holes and weeping liquid. What went wrong?",
+                "choices": [
+                  "Parts of it got hot enough to curdle, squeezing out water that turned to steam",
+                  "It was baked too short a time to set",
+                  "The milk was too cold when it went in",
+                  "It had too little sugar to set"
+                ],
+                "answer": 0,
+                "why": "Past about 88 °C a custard's proteins clump and wring out their water. A hot oven heats the edges past that point before the centre sets; a water bath and a low oven prevent it."
+              },
+              {
+                "ask": "Why does a custard of eggs, milk and sugar set at a higher temperature than eggs alone?",
+                "choices": [
+                  "The milk and sugar spread the egg proteins out, so they need more heat to link up",
+                  "Sugar stops the milk from thickening",
+                  "Milk proteins set first and shield the egg",
+                  "Milk cools the eggs as it evaporates"
+                ],
+                "answer": 0,
+                "why": "Diluted proteins meet each other less often. A custard thickens at about 80 °C, well above the 62 to 70 °C at which plain egg sets."
+              },
+              {
+                "ask": "What does a water bath do for a baked custard?",
+                "choices": [
+                  "It keeps the custard's edges from getting much hotter than the centre",
+                  "It adds steam that keeps the top moist",
+                  "It cooks the custard faster",
+                  "It stops the caramel from burning"
+                ],
+                "answer": 0,
+                "why": "The water stays at or a little below 100 °C, so the custard around the edges never overheats while the middle catches up."
+              },
+              {
+                "ask": "Why is hot milk poured slowly onto beaten eggs, whisking, when making a custard sauce?",
+                "choices": [
+                  "It warms the eggs gently, so they do not set in lumps",
+                  "It dissolves the sugar before it can burn",
+                  "It whips air into the custard",
+                  "It cools the milk so the custard does not boil"
+                ],
+                "answer": 0,
+                "why": "Tempering raises the eggs' temperature a little at a time. Eggs dropped into hot milk would set in strands before they were mixed in."
+              },
+              {
+                "ask": "Pastry cream is boiled, but a plain custard sauce must never boil. Why the difference?",
+                "choices": [
+                  "The starch in pastry cream stops the egg proteins clumping",
+                  "Pastry cream has less egg",
+                  "Boiling sets the milk proteins in pastry cream",
+                  "Pastry cream is cooked in a water bath"
+                ],
+                "answer": 0,
+                "why": "Starch granules get between the proteins and keep them from curdling, and the boil destroys a yolk enzyme that would otherwise thin the starch."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Heat unfolds egg proteins into a mesh that holds water, and too much heat tightens the mesh until the water is squeezed out.",
+    "A custard thickens near 80 °C and curdles around 88 °C, so a water bath, a low oven and tempering keep it inside that narrow window.",
+    "Setting takes time, which is why eggs held at 63 °C for an hour set evenly and scrambled eggs should leave the pan looking wet.",
+    "Starch lets pastry cream boil without curdling, and any dish with egg is safe once it reaches 71 °C."
+  ],
+  "footnotes": {
+    "onsen": {
+      "kind": "digression",
+      "title": "Eggs from a hot spring",
+      "text": "At hot springs in Japan, eggs are lowered in baskets into water at about 65 to 70 °C (149 to 158 °F) and left for half an hour or more. At that temperature the yolk's proteins set while most of the white, whose main protein, ovalbumin, needs about 80 °C, stays soft, so the egg comes out with a firm, creamy yolk and a white that is still soft and milky, the reverse of a boiled egg. These *onsen tamago*, hot-spring eggs, are sold by the springs, and at Owakudani near Hakone eggs boiled in the sulphurous springs come out with black shells."
+    }
+  }
+}

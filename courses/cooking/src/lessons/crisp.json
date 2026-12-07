@@ -1,0 +1,272 @@
+{
+  "id": "crisp",
+  "n": 20,
+  "title": "Why is my tofu soggy, and why does crisp go soft?",
+  "teaches": "Crispness as a dry, glassy surface, water moving from a wet centre into a crisp crust, thin starch coats, what tofu is, why marinades barely get in, and what does flavour tofu",
+  "parts": [
+    {
+      "title": "Crackling at the oven, chewy at the table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cubes of tofu come out of a hot oven with crusts that crackle against the spoon. They go into a bowl, get tossed with a sticky soy and garlic sauce, and are carried to the table. By the time everyone has sat down and served the rice, the crusts are soggy and the cubes bend on the chopsticks."
+        }
+      ]
+    },
+    {
+      "title": "Crisp is dry and glassy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A crisp surface, on a chip, a cracker, a roast potato's edge or a fried crust, is starch and protein dried almost completely. With nearly all the water gone, the molecules lock into a rigid, disordered solid, a **glass**, much like boiled sugar set hard. Bitten, a glass snaps instead of bending, and the sound of the fracture is part of what we hear and feel as crunch."
+        },
+        {
+          "type": "text",
+          "text": "A few percent of water in that glass is enough to loosen the molecules, and the brittle solid turns rubbery and then soft. That is why crackers left open go stale on a humid day, and it is the first thing that happens to fried or roasted food as it sits. The centre of a cube of tofu or a chip is still moist, the crust is dry, and water moves from wet to dry, the same slow spreading that carried salt in lesson 2. Within minutes the crust has drawn in enough water to lose its snap. A wet sauce on the outside speeds it up from the other side."
+        },
+        {
+          "type": "text",
+          "text": "So crisp food is served at once and the sauce goes on at the table or in the last seconds. Anything that must be sauced and left to wait will turn soft, so for that, choose a dish that is meant to be soft. A crust can be dried again, in a hot, dry oven or an air fryer for a few minutes, but not in a microwave, which heats the water inside and drives it into the crust."
+        }
+      ]
+    },
+    {
+      "title": "A thin starch coat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The fastest crisp crust is a very thin coat of starch. Cornflour or potato starch dusted over a damp surface clings in a fine film. In hot oil or a hot oven its little bit of water evaporates in seconds, the starch gelatinises and then dries into a thin, brittle film, often with tiny blisters, far crisper than the food's own surface would become. Flour makes a heavier, more bready crust, because its protein browns and toughens, and many tempura-style batters mix the two."
+        },
+        {
+          "type": "text",
+          "text": "The coat must be thin. A thick, pasty layer holds its own water and steams, and the result is gummy. Pat the food dry, toss it with just enough starch to coat it, shake off the excess, and cook it on a hot surface with room between pieces, as lessons 10 and 11 found for browning."
+        }
+      ]
+    },
+    {
+      "title": "Tofu is a soy curd",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tofu is a fresh cheese made from beans. Soaked soybeans are ground with water and strained to give soy milk, and a **coagulant** is stirred into the hot milk: **nigari**, magnesium chloride from seawater, or **gypsum**, calcium sulphate. The salts link the soy proteins into curds, a different way of setting from the acid that sets paneer (lesson 22), which are ladled into a cloth-lined mould and pressed. **Silken** tofu is set in its container without breaking the curd or pressing it, and is like a set custard. **Soft**, **firm** and **extra-firm** tofu are pressed harder and harder, and run from about 85 percent water down to about 75. For frying and roasting, firm or extra-firm is easier to handle, and it browns faster with less water to drive off."
+        },
+        {
+          "type": "text",
+          "text": "Pressing a block between towels under a weight for 15 to 30 minutes removes some water, but less than it seems, and it matters less than a dry surface. What fries well is a block cut into pieces, patted dry, and cooked with space around each piece."
+        }
+      ]
+    },
+    {
+      "title": "Getting flavour into tofu",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A block of tofu left overnight in soy sauce, garlic and ginger comes out pale and bland a few millimetres in. Flavour molecules move into the dense curd by diffusion, and by lesson 2's square law the time to reach a depth grows with the square of that depth: an hour gets them a millimetre or two in, a night perhaps several millimetres, and the inside of a thick block stays as it was."
+        },
+        {
+          "type": "text",
+          "text": "**Cut it thin or small.** A 2 cm cube has its centre only 1 cm from the surface, and crumbled tofu, as in lesson 16's pad kra pao, has no centre at all. **Simmer it** in a well-seasoned liquid: heat speeds diffusion, and 10 minutes in a simmering broth flavours tofu more than a night in a cold marinade. **Salt it.** Andrea Nguyen, in *Asian Tofu* (2012), soaks cubes in hot salted water for 15 minutes before frying; the salt reaches only the outer millimetre or two, but they come out seasoned at the surface, firmer and crisper. **Freeze it**, which works for a reason of its own."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "clue-board",
+          "caption": "Three blocks of firm tofu cut into cubes and simmered in the same sauce for 10 minutes.",
+          "task": "Show the clues one by one",
+          "goal": "clues",
+          "options": {
+            "ideas": [
+              {
+                "name": "Straight from the packet"
+              },
+              {
+                "name": "Pressed for 20 minutes"
+              },
+              {
+                "name": "Frozen and thawed"
+              }
+            ],
+            "clues": [
+              {
+                "name": "No room",
+                "text": "Fresh tofu is a dense gel already full of water; there is nowhere for more liquid to go",
+                "rules": [
+                  "Straight from the packet"
+                ]
+              },
+              {
+                "name": "Squeezed, not opened",
+                "text": "Pressing squeezes out some water, but the curd stays dense and closes up again when wet",
+                "rules": [
+                  "Pressed for 20 minutes"
+                ]
+              },
+              {
+                "name": "Holes made by ice",
+                "text": "Water expands as it freezes, and ice crystals push the curd aside into thin walls; once thawed, the spaces they left are open channels",
+                "rules": []
+              }
+            ],
+            "guess": "Which takes up the most sauce?",
+            "intro": "Guess first, then show the clues.",
+            "end": "Frozen and thawed. After thawing, the water can be squeezed out like a sponge, and the sauce soaks into the holes. The texture turns chewier and more open, the texture of tofu in Japanese simmered dishes."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Freezing works because water expands as it freezes. In a block of tofu frozen overnight, the ice grows into crystals that push the protein aside into a network of thin walls. Thawed, the block is visibly spongy and pale yellow; pressed, it gives up a surprising amount of water, and dropped into a sauce, it soaks it up through its open channels.[^koya]"
+        }
+      ]
+    },
+    {
+      "title": "Tempeh and seitan",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Tempeh**, from Java, is whole cooked soybeans bound into a firm cake by the white threads of a mould, *Rhizopus*, which grows through them for a day or two in a warm place. It is drier and nuttier than tofu and slices without crumbling; steaming or simmering it for 10 minutes first softens a faint bitterness and lets it take up flavour. **Seitan** is wheat gluten, the stretchy protein left when flour dough is washed until the starch runs out, as lesson 23 shows. It is chewy, absorbs a simmering broth well and browns readily."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: crispy tofu with soy and garlic glaze",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 · 15 minutes active, 55 total",
+          "points": [
+            "400 g (14 oz) extra-firm tofu, cut into 2 cm (¾ in) cubes",
+            "1 litre (4 cups) just-boiled water with 1 tbsp fine salt, for the soak",
+            "2 tbsp cornflour or potato starch, and 2 tbsp neutral oil",
+            "Glaze: 3 tbsp soy sauce, 2 tbsp maple syrup or brown sugar, 1 tbsp rice vinegar, 2 cloves garlic and 1 tsp ginger, both grated, 1 tsp cornflour and 3 tbsp water",
+            "To finish: sliced spring onion and toasted sesame seeds; rice and greens to serve"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Soak the tofu cubes in the hot salted water for 15 minutes. Heat the oven to 220 °C (425 °F, gas 7), or 200 °C (400 °F) with a fan, with a dark metal tray inside. Drain the tofu and spread it on a clean tea towel, patting it dry. Toss it in a bowl with the oil, then with the cornflour until each cube is thinly coated."
+        },
+        {
+          "type": "text",
+          "text": "Spread the tofu on the hot tray with space between the cubes and roast for 25 to 30 minutes, turning the cubes every 10 minutes so each face meets the tray, until golden and crisp. In an air fryer, cook at 200 °C (390 °F) for 15 to 18 minutes in a single layer, shaking twice."
+        },
+        {
+          "type": "text",
+          "text": "Meanwhile stir the 1 tsp cornflour into the 3 tbsp water, add it to the rest of the glaze in a small pan and simmer, stirring, until glossy and thick enough to coat a spoon, about 1 minute after it boils. Toss the hot tofu with the glaze in a bowl at the table, scatter with spring onion and sesame, and eat at once."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: mapo tofu with mushrooms",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 · Sichuan · 20 minutes active, 30 total",
+          "points": [
+            "400 g (14 oz) soft or silken-firm tofu, in 2 cm (¾ in) cubes",
+            "250 g (9 oz) chestnut or shiitake mushrooms, finely chopped",
+            "3 tbsp (45 ml) neutral oil",
+            "2 tbsp doubanjiang (Sichuan chilli bean paste) and 1 tbsp fermented black beans, rinsed and chopped",
+            "3 cloves garlic and 1 tbsp ginger, finely chopped",
+            "1 tsp chilli flakes and 1 tsp Sichuan peppercorns",
+            "250 ml (1 cup) water or vegetable stock, 1 tsp soy sauce, ½ tsp sugar",
+            "2 tsp cornflour stirred into 2 tbsp cold water; 3 spring onions, sliced"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toast the Sichuan peppercorns in a dry wok for a minute until fragrant, then grind them and set aside. Bring 1 litre (4 cups) of water with 1 tsp fine salt to a simmer, slide in the tofu and simmer gently for 3 minutes; this firms the soft curd so it holds together in the sauce, and seasons it. Lift it out with a slotted spoon."
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil in a wok over high heat and fry the chopped mushrooms for 5 to 6 minutes, stirring only now and then, until they have given up their water and browned. Turn the heat to medium, add the doubanjiang and fry for a minute until the oil turns red, then the black beans, garlic, ginger and chilli flakes for 30 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Add the water or stock, soy sauce and sugar, bring to a simmer, and slide in the tofu. Simmer for 5 minutes, nudging the tofu with the back of a spoon rather than stirring. Stir the cornflour slurry and add it in two or three parts until the sauce is glossy and clings. Scatter with the ground Sichuan pepper and spring onion and serve with rice."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on crisp and tofu.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Crisp tofu tossed in sauce goes soft within minutes. Why?",
+                "choices": [
+                  "Water from the moist centre and the sauce moves into the dry crust and softens it",
+                  "The sauce's sugar dissolves the starch coat",
+                  "The tofu cools and its fat sets",
+                  "The crust absorbs oil from the sauce and turns greasy"
+                ],
+                "answer": 0,
+                "why": "A crisp crust is a dry glass that a little water turns rubbery. Water moves into it from the inside and from the sauce, so sauce at the last moment and eat at once."
+              },
+              {
+                "ask": "Why does a thin coat of cornflour make tofu crisper than tofu fried bare?",
+                "choices": [
+                  "The thin starch film dries in seconds into a glassy shell",
+                  "Cornflour adds sugar that caramelises",
+                  "Cornflour absorbs oil and fries it from inside",
+                  "The cornflour stops water getting out of the tofu"
+                ],
+                "answer": 0,
+                "why": "A thin starch layer loses its water fast and sets into a brittle glass, crisper than the tofu's own wet surface would become."
+              },
+              {
+                "ask": "A block of tofu marinated overnight is bland a few millimetres in. What would flavour it better?",
+                "choices": [
+                  "Cutting it smaller and simmering it in the seasoned liquid",
+                  "Marinating it for two nights",
+                  "Pressing it harder before marinating",
+                  "Adding more soy sauce to the marinade"
+                ],
+                "answer": 0,
+                "why": "Flavour moves in by diffusion, and the time it takes grows with the square of the distance. Smaller pieces and a hot liquid close that distance and speed it up."
+              },
+              {
+                "ask": "Why does tofu that has been frozen and thawed soak up so much sauce?",
+                "choices": [
+                  "Ice crystals tore open channels through the curd",
+                  "Freezing breaks the protein down into a liquid",
+                  "Freezing removes all the water from tofu",
+                  "Thawed tofu is warmer and absorbs faster"
+                ],
+                "answer": 0,
+                "why": "Water expands as it freezes and pushes the protein into thin walls around the ice. Thawed and squeezed, the block is a sponge."
+              },
+              {
+                "ask": "How should a tray of chips that has gone soft be re-crisped?",
+                "choices": [
+                  "In a hot, dry oven or air fryer for a few minutes",
+                  "In the microwave on full power",
+                  "Covered with foil in a low oven",
+                  "Sprinkled with water and reheated"
+                ],
+                "answer": 0,
+                "why": "Dry heat drives the water back out of the crust. A microwave heats the water inside and pushes more of it into the crust."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A crisp crust is starch and protein dried into a glass, and a little water from the food's centre or a sauce turns it soft, so serve crisp things at once.",
+    "A thin coat of cornflour or potato starch dries in seconds into a brittle crust, while a thick coat steams.",
+    "Marinades barely get into dense tofu; small pieces simmered in a seasoned liquid take far more flavour, and frozen tofu soaks it up.",
+    "Re-crisp food in a hot, dry oven, never in a microwave."
+  ],
+  "footnotes": {
+    "koya": {
+      "kind": "digression",
+      "title": "Tofu frozen on a mountain",
+      "text": "Freezing tofu on purpose is centuries old. In Japan, *kōya-dōfu* takes its name from Mount Kōya, the seat of a Buddhist monastery complex, where tofu left outside on winter nights froze and was then dried into light, spongy blocks that keep for months. It is still sold dried in Japanese shops today."
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "id": "vegetables",
+  "n": 18,
+  "title": "Why does broccoli go grey and soft?",
+  "teaches": "Cell walls and pectin, chlorophyll turning olive with heat and acid, blanching and shocking, calcium and acid keeping vegetables firm, and potatoes that hold their shape",
+  "parts": [
+    {
+      "title": "An hour under the heat lamp",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the start of a hotel breakfast, the tray of steamed broccoli on the buffet is bright green, and each floret holds its shape on the fork. By the end of service, after an hour under the heat lamp with a lid on, the broccoli is a dull olive-grey, slumps when lifted, and smells faintly of cabbage."
+        }
+      ]
+    },
+    {
+      "title": "Walls of cellulose glued with pectin",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A plant cell is wrapped in a wall of **cellulose** fibres, and neighbouring cells are glued together by **pectin**, the same glue that holds a bean together in lesson 14. A raw vegetable is crisp because its cells are full of water and pressed tight against their walls, like inflated balloons packed in a box. Heat does two things to that structure. It kills the cells, so they lose their pressure and the vegetable goes limp; and over a longer time it dissolves pectin, so the cells come apart and the vegetable turns soft and then mushy."
+        },
+        {
+          "type": "text",
+          "text": "Pectin behaves as it did in lesson 14: acid and calcium firm it, and alkali, the chemical opposite of acid, dissolves it. Vegetables cooked with tomatoes or vinegar stay firmer, pickles keep their crunch, and tinned tomatoes often have calcium chloride added to keep them whole. Baking soda is an alkali, and a pinch in the water keeps green vegetables bright green, as the next section explains, while turning them mushy within minutes."
+        }
+      ]
+    },
+    {
+      "title": "Green turns olive",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The green of a vegetable is **chlorophyll**, a molecule built around a single atom of magnesium. Acid knocks the magnesium out and puts hydrogen in its place, which turns the molecule a dull olive-brown.[^copper] On its own, at room temperature, acid does this over hours; heat speeds it up enormously. The acid need not be added: vegetables carry their own, which leaks from the cells as they cook. In a covered pot, or left sitting hot, those acids stay in contact with the chlorophyll and the green fades within 5 to 10 minutes."
+        },
+        {
+          "type": "text",
+          "text": "In the first minute of cooking, green vegetables get brighter. Raw leaves and florets hold air in the spaces between their cells, which scatters light and mutes the colour; heat drives the air out, and the chlorophyll shows through clear and vivid. Alkali has the opposite effect to acid on the colour: it keeps the magnesium in place, so beans boiled with soda stay vividly green even as they fall apart."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Which keeps a bright green, and which turns olive?",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Bright or olive?",
+            "groups": [
+              {
+                "name": "Stays bright green",
+                "color": "pectin"
+              },
+              {
+                "name": "Turns olive",
+                "color": "soft"
+              }
+            ],
+            "items": [
+              {
+                "name": "Broccoli boiled 3 minutes, uncovered, in plenty of water",
+                "group": 0,
+                "why": "Short cooking and lots of water dilute the vegetable's own acids before they reach the chlorophyll."
+              },
+              {
+                "name": "Green beans dressed with lemon the night before",
+                "group": 1,
+                "why": "Hours in acid knock the magnesium out of chlorophyll, even without heat."
+              },
+              {
+                "name": "Spinach blanched for 30 seconds, then plunged into iced water",
+                "group": 0,
+                "why": "Shocking stops the cooking before the colour can change."
+              },
+              {
+                "name": "Peas simmered 30 minutes in a tomato curry",
+                "group": 1,
+                "why": "Long heat with the tomatoes' acid turns them khaki."
+              },
+              {
+                "name": "Broccoli steamed 12 minutes with the lid on",
+                "group": 1,
+                "why": "Too long, and the lid keeps the vegetable's own acids in contact with it."
+              },
+              {
+                "name": "Green beans boiled with a pinch of baking soda",
+                "group": 0,
+                "why": "Alkali keeps chlorophyll green, but it also dissolves the pectin, so the beans turn mushy."
+              },
+              {
+                "name": "Herbs pounded into a pesto and served at once",
+                "group": 0,
+                "why": "No heat and only a short time in contact with acid."
+              },
+              {
+                "name": "Broccoli kept hot under a lid for an hour",
+                "group": 1,
+                "why": "Time and the vegetable's own acids do the damage, even without boiling."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "For green vegetables the rule is fast cooking in plenty of boiling water, uncovered, and acid only at the table. A squeeze of lemon on broccoli just before serving tastes bright; the same lemon in the cooking water dulls it."
+        }
+      ]
+    },
+    {
+      "title": "Blanching and shocking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To cook greens ahead of time, cook them briefly in well-salted boiling water until barely tender, a minute for spinach, 2 to 3 for green beans and broccoli, then lift them straight into a bowl of iced water. This is **blanching** and **shocking**. The cold takes away the heat that would otherwise keep cooking the vegetable for minutes, and so keeps the colour. Drain them well, and they will keep in the fridge for a day or two, ready to be warmed in a hot pan with butter or oil, or dressed cold."
+        },
+        {
+          "type": "text",
+          "text": "Use about 10 g of salt a litre. It seasons the vegetables, as in lesson 2, but it does not keep them green."
+        }
+      ]
+    },
+    {
+      "title": "Potatoes that hold together",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Floury** potatoes, such as Russets and Maris Pipers, are dense with starch; as they cook, their cells swell and separate easily, giving a fluffy mash and crisp roast potatoes. **Waxy** potatoes, such as Charlottes, red-skinned and new potatoes, have less starch and more water and their cells stay stuck together, so they hold their shape in a salad or a curry. All-purpose potatoes such as Yukon Golds sit between."
+        },
+        {
+          "type": "text",
+          "text": "For pieces that hold their shape, start potatoes in cold, salted water and bring them up to a simmer. Started in boiling water, the outside of each piece cooks long before the centre, and by the time the middle is tender the edges have fallen away into the water. Started cold, the heat arrives more evenly, and on the way up the potatoes pass slowly through 55 to 70 °C (130 to 160 °F), where an enzyme in their cell walls works to strengthen the pectin, so they emerge firmer.[^pme] A splash of vinegar in the water firms them further, which suits a potato salad."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: gomaae, spinach with sesame",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 as a side · Japanese · 15 minutes",
+          "points": [
+            "300 g (10 oz) spinach, washed, roots trimmed",
+            "2 litres (8 cups) water with 1 tbsp fine salt (about 10 g a litre), and a bowl of iced water",
+            "3 tbsp white sesame seeds",
+            "1 tbsp soy sauce, 2 tsp sugar and 1 tsp mirin (or 1 extra tsp sugar)"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toast the sesame seeds in a dry pan over medium heat, shaking, until golden and fragrant, about 3 minutes, then grind them roughly in a mortar or spice grinder; leave some texture. Stir in the soy sauce, sugar and mirin to make a thick paste."
+        },
+        {
+          "type": "text",
+          "text": "Bring a large pot of salted water to a rolling boil. Hold the spinach by its leaves and lower the stems in for 10 seconds, then drop the whole bunch in for 30 seconds more. Lift it into the iced water, and when cold, gather it into a log and squeeze out as much water as you can. Cut the log into 4 cm (1½ in) lengths, toss with the sesame dressing just before serving, and serve cold or at room temperature."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: aloo gobi",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Indian · 20 minutes active, 40 total",
+          "points": [
+            "500 g (1 lb) waxy potatoes, in 2 cm (¾ in) cubes",
+            "1 medium cauliflower (about 600 g), in small florets",
+            "4 tbsp (60 ml) neutral oil and 1 tsp cumin seeds",
+            "1 onion, finely sliced; 1 tbsp grated ginger and 2 cloves garlic, grated; 1 green chilli, slit",
+            "1 tsp ground coriander, ½ tsp ground turmeric, ½ tsp Kashmiri chilli powder",
+            "1 tsp fine salt",
+            "To finish: ½ tsp garam masala, 1 tsp amchur or the juice of ½ lemon, and a small handful (about 15 g) chopped coriander"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil in a wide, heavy pan with a lid over medium-high heat and fry the cumin until it darkens. Add the onion and cook for 6 to 8 minutes until golden at the edges, then the ginger, garlic and chilli for a minute and the ground spices for 30 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Add the potatoes and salt and toss to coat. Cover and cook over medium-low heat for 10 minutes, stirring now and then; the potatoes cook in their own steam and the spiced oil. Add the cauliflower and 2 tbsp water, toss, and cover again for 10 to 12 minutes, until both are just tender. Uncover, turn the heat up, and cook for 3 to 5 minutes, turning gently, until the edges colour. The waxy potatoes hold their cubes, and the cauliflower, steamed in so little water, keeps its bite. Off the heat, add the garam masala and amchur or lemon, and scatter with coriander."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on vegetables.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does broccoli kept hot under a lid for an hour turn olive?",
+                "choices": [
+                  "Heat and the vegetable's own acids replace the magnesium in its chlorophyll",
+                  "The lid traps steam that washes the green out",
+                  "The broccoli runs out of water and its colour concentrates",
+                  "Light from the heat lamp bleaches it"
+                ],
+                "answer": 0,
+                "why": "Chlorophyll is green only while it holds its magnesium. Heat with acid, even the vegetable's own, swaps it for hydrogen and the colour dulls."
+              },
+              {
+                "ask": "You want bright green beans for a salad tomorrow. What should you do?",
+                "choices": [
+                  "Boil them briefly in salted water, then plunge them into iced water",
+                  "Boil them with a pinch of baking soda to keep them green",
+                  "Dress them with lemon today so the flavour soaks in",
+                  "Steam them with the lid on until very soft"
+                ],
+                "answer": 0,
+                "why": "Blanching and shocking stop the cooking with the colour still bright. Soda keeps them green but turns them mushy, and lemon left on overnight turns them olive."
+              },
+              {
+                "ask": "Why do vegetables cooked with tomatoes stay firmer than those cooked in plain water?",
+                "choices": [
+                  "Acid slows the breakdown of the pectin between their cells",
+                  "Tomatoes coat them and stop water getting in",
+                  "Tomatoes lower the temperature of the pot",
+                  "Tomato sugar sets around the vegetables"
+                ],
+                "answer": 0,
+                "why": "Pectin holds plant cells together, and acid keeps it from dissolving, as with beans."
+              },
+              {
+                "ask": "You have waxy potatoes, cut in chunks, for a potato salad. Which start keeps the pieces whole?",
+                "choices": [
+                  "Into cold salted water, brought up to a simmer",
+                  "Into salted water at a rolling boil",
+                  "Into boiling water with a pinch of baking soda",
+                  "Into boiling water, then covered and boiled hard"
+                ],
+                "answer": 0,
+                "why": "A cold start heats the pieces evenly and holds them at 55 to 70 °C long enough to firm their pectin, so the edges do not fall away before the centre is cooked."
+              },
+              {
+                "ask": "Green vegetables look brighter after the first minute in boiling water. Why?",
+                "choices": [
+                  "Heat drives out the air between their cells, so the chlorophyll shows clearly",
+                  "The boiling water adds magnesium to the chlorophyll",
+                  "Salt in the water dyes them",
+                  "The heat makes new chlorophyll"
+                ],
+                "answer": 0,
+                "why": "Air in the spaces between raw cells scatters light. Once heat pushes it out, the green shows through, before acid and time start to dull it."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Pectin glues plant cells together; acid and calcium keep it firm, while alkali and long cooking dissolve it.",
+    "Chlorophyll turns olive when heat and acid replace its magnesium, so cook green vegetables fast, uncovered, and add acid at the table.",
+    "Blanch and shock green vegetables in iced water to cook them ahead and keep them bright.",
+    "For potatoes that hold their shape, choose a waxy variety and start it in cold salted water."
+  ],
+  "footnotes": {
+    "copper": {
+      "kind": "digression",
+      "title": "Pickles greened with copper",
+      "text": "Swap chlorophyll's magnesium for copper instead of hydrogen and the molecule stays a vivid green that heat and acid cannot shift. Cooks once did this on purpose: eighteenth-century recipes told them to boil pickled cucumbers and beans in copper pans, or with a copper coin, to green them. In 1820 the chemist Frederick Accum's *Treatise on Adulterations of Food* named the practice among the poisons in Britain's food supply. Copper chlorophyll is still used today, but as a measured food colouring, E141."
+    },
+    "pme": {
+      "kind": "technical",
+      "title": "Precooking potatoes",
+      "text": "Makers of frozen chips and tinned potatoes precook them at around 60 to 70 °C before the main cooking, and their potatoes come out firmer for it. The enzyme at work is pectin methylesterase. In that range it trims small chemical groups off the pectin chains, leaving sites where calcium from the potato's own cells can link them together. Above about 70 °C the enzyme is destroyed, so potatoes dropped into boiling water get little of the benefit."
+    }
+  }
+}

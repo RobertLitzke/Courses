@@ -1,0 +1,241 @@
+{
+  "id": "dessert",
+  "n": 24,
+  "title": "Can you make a set dessert in an hour?",
+  "teaches": "What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set",
+  "parts": [
+    {
+      "title": "Chill overnight",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Friends are coming for dinner at eight. It is seven, the shopping is done, and the plan for dessert was a cheesecake, until a last read through the recipe reaches its final line: bake, cool, then chill overnight."
+        }
+      ]
+    },
+    {
+      "title": "Each set has its own timetable",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Agar** is a gel made from red seaweed.[^agar] Its long chains dissolve only in boiling water, and as the liquid cools below about 40 °C (104 °F) they twist round each other in pairs, like two strands of a rope, and the pairs link into a firm mesh. It sets at room temperature in about 30 to 40 minutes, and does not melt again until about 85 °C (185 °F), so an agar dessert holds its shape on a hot day."
+        },
+        {
+          "type": "text",
+          "text": "**Starch** thickens on heating, as lesson 19 showed, and sets further as it cools, when its long chains begin to line up and bind; a cornflour pudding or a lemon pie filling firms over two hours or more in the fridge. **Eggs** set with heat, at about 62 to 85 °C (lesson 17); a baked custard is set when it leaves the oven but needs hours of chilling to firm and to cool for serving."
+        },
+        {
+          "type": "text",
+          "text": "**Fat** sets by cooling, and this is the slow one when the dish is large. Chocolate's cocoa butter turns solid below about 30 °C (86 °F), so a small pot of chocolate and cream firms in an hour or two in the fridge. A cheesecake is thick, and heat leaves a thick mass slowly, by the square law of lesson 8, so it needs a night to chill through. Ice cream must be frozen as it is churned and then hardened for hours."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scale-guess",
+          "caption": "Rough time from the end of cooking until each dessert is set enough to serve. Times vary with the size of the dish.",
+          "task": "Guess the hidden bar",
+          "goal": "guess",
+          "options": {
+            "title": "Minutes until set (log scale)",
+            "unit": "min",
+            "log": true,
+            "items": [
+              {
+                "label": "Mango pudding set with agar, small cups at room temperature",
+                "value": 40,
+                "color": "sweet",
+                "bold": true
+              },
+              {
+                "label": "Chocolate pots, small cups in the fridge",
+                "value": 120,
+                "color": "rich"
+              },
+              {
+                "label": "Cornflour pudding, a bowl in the fridge",
+                "value": 150,
+                "color": "starch"
+              },
+              {
+                "label": "Crème caramel, chilled",
+                "value": 240,
+                "color": "warm"
+              },
+              {
+                "label": "Baked cheesecake, chilled",
+                "value": 480,
+                "color": "rich"
+              }
+            ],
+            "guess": {
+              "item": 0,
+              "ask": "About how long does a mango pudding set with agar take, in small cups at room temperature?",
+              "options": [
+                5,
+                40,
+                240
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "For an hour's notice, choose agar, which sets without a fridge at all. Small portions cool through far faster than one big dish, so chocolate pots in small cups, made at seven, are set by about nine, a late but workable dessert; the same mixture in one large bowl would not be."
+        }
+      ]
+    },
+    {
+      "title": "Working with agar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Agar is sold as powder, flakes or bars, and powder is the easiest to measure: about 1 gram firmly sets 250 ml (1 cup) of liquid, and half that gives a soft, wobbly set. It must boil for a minute or two to dissolve fully; warmed but not boiled, it leaves gritty specks and the dessert stays liquid. Because it sets at about 40 °C, it begins to set in the pan if left, so pour it into its moulds promptly."
+        },
+        {
+          "type": "text",
+          "text": "Agar sets firm and clean and a little brittle, not wobbly and melting in the mouth. Strong acid boiled with it weakens the set, so citrus juice and very sour fruit purées are stirred in after boiling, once the mixture has cooled a little. Fresh pineapple, kiwi and papaya carry enzymes that cut proteins. Agar is not a protein, so they leave it alone, but they will thin and turn bitter a dessert set with egg or dairy unless the fruit is cooked or tinned first."
+        }
+      ]
+    },
+    {
+      "title": "Sugar in a set dessert",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sugar holds on to water, competing with the agar, starch or egg for it, so a sweeter mixture sets a little softer, and a custard with more sugar thickens at a slightly higher temperature. Cutting the sugar in a recipe by more than a quarter can make a cornflour pudding firmer and a custard set sooner. The sugar in a set recipe is part of its structure, so make a small test batch before cutting it by more than a quarter."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: mango and coconut pudding set with agar",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 6 · 10 minutes active, 50 total",
+          "points": [
+            "400 g (1⅔ cups) mango purée, from ripe mangoes or a tin of Alphonso or Kesar pulp",
+            "200 ml (¾ cup) coconut milk",
+            "200 ml (¾ cup) water",
+            "2 g (1 tsp) agar powder, for a soft, spoonable set; 3 g (1½ tsp) for one firm enough to turn out",
+            "50 g (¼ cup) sugar, less if the purée is sweetened, and a pinch of salt",
+            "2 tbsp lime juice; to serve, diced mango and a little more coconut milk"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Whisk the agar and sugar into the cold water in a small pan, bring to the boil, and boil for 2 minutes, whisking, until no specks remain. Take off the heat and whisk in the coconut milk, then the mango purée, salt and lime juice; the mixture will be warm, not hot."
+        },
+        {
+          "type": "text",
+          "text": "Pour at once into six small glasses or cups. They will begin to set within 15 minutes at room temperature and be firm in about 40; chill them if there is time, but they need no fridge. Serve topped with diced mango and a spoon of coconut milk."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: chocolate pots",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 6 · 10 minutes active, about 2 hours to set",
+          "points": [
+            "150 g (5 oz) dark chocolate, about 70 percent, finely chopped",
+            "250 ml (1 cup) double or heavy cream",
+            "100 ml (⅓ cup plus 1 tbsp) whole milk",
+            "1 tbsp sugar and a good pinch of flaky salt",
+            "To serve: a spoon of crème fraîche or a few raspberries"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Bring the cream, milk and sugar just to a simmer, take off the heat, and pour over the chocolate in a bowl. Leave for 2 minutes, then stir slowly from the centre outwards until smooth and glossy. Stir in the salt."
+        },
+        {
+          "type": "text",
+          "text": "Pour into six small cups or espresso cups, about 70 ml each, and put them in the fridge. In small cups they set in about 2 hours, firm enough to hold a spoon upright; a single large bowl would take much longer. Take them out 10 minutes before serving so that they soften slightly, and top with crème fraîche or raspberries."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on set desserts.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "You have an hour before dessert. Which setting method suits best?",
+                "choices": [
+                  "Agar, which sets at room temperature in about 40 minutes",
+                  "A baked cheesecake",
+                  "A large bowl of chocolate mousse in the fridge",
+                  "Homemade ice cream"
+                ],
+                "answer": 0,
+                "why": "Agar gels as it cools below about 40 °C, without a fridge. Fat-set and egg-set desserts in large dishes take hours to cool through."
+              },
+              {
+                "ask": "An agar jelly stays liquid. What is the likely cause?",
+                "choices": [
+                  "The agar was not boiled long enough to dissolve",
+                  "It was not left in the fridge overnight",
+                  "It had too little sugar",
+                  "It was stirred while it set"
+                ],
+                "answer": 0,
+                "why": "Agar dissolves only in boiling liquid. Warmed but not boiled, it stays as undissolved specks and cannot form a gel."
+              },
+              {
+                "ask": "Why do chocolate pots in small cups set faster than the same mixture in one large bowl?",
+                "choices": [
+                  "Small portions lose heat faster, so the cocoa butter sets sooner",
+                  "Small cups hold less sugar",
+                  "The chocolate thickens more in small cups",
+                  "Large bowls let air in"
+                ],
+                "answer": 0,
+                "why": "Fat sets by cooling, and heat leaves a thin layer far faster than a thick one, by the square law."
+              },
+              {
+                "ask": "Why is lime juice added to an agar pudding after it has boiled?",
+                "choices": [
+                  "Strong acid boiled with agar weakens the set",
+                  "Lime juice stops the agar dissolving",
+                  "Acid makes agar set too fast",
+                  "Boiling destroys the lime's sugar"
+                ],
+                "answer": 0,
+                "why": "Acid breaks agar's chains when they are hot. Added once the mixture has cooled a little, it does far less harm."
+              },
+              {
+                "ask": "A cornflour pudding made with half the sugar comes out firmer than usual. Why?",
+                "choices": [
+                  "Sugar competes for water, so less sugar leaves more water for the starch to bind",
+                  "Sugar makes starch swell more",
+                  "Less sugar raises the boiling point",
+                  "Sugar dissolves the starch granules"
+                ],
+                "answer": 0,
+                "why": "Sugar holds water away from the starch. With less sugar, the starch takes up more water and the set is firmer."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Agar sets as it cools below about 40 °C and holds up to about 85 °C, so an agar dessert sets at room temperature in about 40 minutes.",
+    "Small portions cool through far faster than one large dish.",
+    "Agar must boil to dissolve, and acid goes in after the boil.",
+    "Sugar holds water, so it softens a set; change it in a set recipe only with a test."
+  ],
+  "footnotes": {
+    "agar": {
+      "kind": "digression",
+      "title": "From a Kyoto inn to the microbiology lab",
+      "text": "Japanese tradition credits the discovery of dried agar, *kanten*, to an innkeeper, Minoya Tarōzaemon, in the 1650s: he threw a leftover seaweed jelly outside on a winter night, and found that freezing and thawing had turned it into a dry, spongy sheet that set again when boiled. Two centuries later, in 1881, Fanny Hesse, who worked with her husband Walther in Robert Koch's circle in Germany, suggested agar to replace gelatin for growing bacteria, because it stayed solid at body temperature. She had learned of it from a Dutch neighbour who had lived in Java. Agar plates are still the standard way to grow bacteria."
+    }
+  }
+}
