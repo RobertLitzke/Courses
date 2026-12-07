@@ -22,6 +22,10 @@ import { chromiumFigure } from './chromium';
 import { streakFigure } from './streak';
 import { gemColoursStill } from './gem-colours';
 import { panFigure } from './pan';
+import { kilnFigure } from './kiln';
+import { lensGraniteStill } from './lens-granite';
+import { layersFigure } from './layers';
+import { silicatesFigure } from './silicates';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -41,4 +45,8 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   streak: streakFigure,
   'gem-colours': gemColoursStill,
   pan: panFigure,
+  kiln: kilnFigure,
+  'lens-granite': lensGraniteStill,
+  layers: layersFigure,
+  silicates: silicatesFigure,
 };

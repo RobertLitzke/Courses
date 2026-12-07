@@ -1,0 +1,228 @@
+{
+  "id": "feldspar",
+  "n": 6,
+  "title": "How did Meissen make porcelain?",
+  "teaches": "Feldspar, the commonest mineral in the crust, told from quartz by its flash; the two feldspars and the two micas; feldspar weathering to clay; and porcelain from kaolin, quartz and feldspar",
+  "parts": [
+    {
+      "title": "White gold",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For two hundred years Europe bought porcelain from China and could not make it. Chinese bowls and vases were white right through, thin enough to glow when held up to a candle, and hard enough to ring when tapped, and European potters, firing local clays, got only coarse earthenware or soft imitations. Princes paid fortunes for the real thing. Augustus the Strong, Elector of Saxony and King of Poland, filled a palace in Dresden with it, and in 1717 traded a regiment of 600 dragoons to the King of Prussia for 151 Chinese vases.[^dragoons]"
+        },
+        {
+          "type": "text",
+          "text": "Augustus also held, under guard, a young apothecary named Johann Friedrich Böttger, who had boasted that he could make gold. Böttger could not, and to keep his head he was set to work on porcelain instead, under Ehrenfried Walther von Tschirnhaus, a mathematician who had built great burning lenses, like the one that consumed the diamond in Florence, and used them to melt every mineral he could find. In 1708, after years of firing tests, they produced a hard, white, translucent porcelain. In 1710 Augustus founded a factory for it in the castle at Meissen, near Dresden, and kept the recipe a state secret."
+        },
+        {
+          "type": "text",
+          "text": "The secret was a matter of minerals. The Chinese recipe, which a French Jesuit at the porcelain city of Jingdezhen, François Xavier d'Entrecolles, described in a letter to Paris in 1712, used two materials: a fine white clay called kaolin and a crumbly white stone called petuntse. Both, it turns out, come from one mineral, **feldspar**: kaolin is feldspar that has rotted to clay, and petuntse is a stone still full of fresh feldspar."
+        }
+      ]
+    },
+    {
+      "title": "The commonest mineral",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Feldspar is the most abundant mineral in the Earth's crust, about half of it by weight. It is a framework of silicon, aluminium and oxygen, like quartz with some silicon swapped for aluminium, and the charge that swap leaves is balanced by atoms of potassium, sodium or calcium tucked into the gaps. Because those tucked-in atoms are held less firmly than the framework, feldspar has two directions of cleavage, nearly at right angles. It is harder than steel (about 6), but it weathers far faster than quartz."
+        },
+        {
+          "type": "text",
+          "text": "There are two kinds worth telling apart. **Potassium feldspar** (orthoclase and microcline) is often pink to salmon, coloured by specks of iron oxide, though plenty is white or grey. **Plagioclase**, with sodium and calcium, is usually white or grey. Plagioclase has a clue of its own: on a cleavage face that catches the light, a lens shows fine, perfectly straight parallel stripes, as if ruled with a pin. Each stripe is a thin slab of crystal turned to the mirror image of its neighbour, a repeated twin that potassium feldspar seldom shows.[^twins]"
+        },
+        {
+          "type": "diagram",
+          "id": "lens-granite",
+          "caption": "A wet granite through a 10x hand lens, drawn, with the clue that names each mineral."
+        }
+      ]
+    },
+    {
+      "title": "Feldspar or quartz",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a granite or a sand the first question is always which pale grains are feldspar and which are quartz. Both scratch steel, both may be white or pink, and colour will not separate them. The flash will. Turn the stone under a lamp: each feldspar grain flashes as a block when its cleavage faces line up with the light, and often shows a stepped, terraced surface. Quartz never flashes. Its grains are usually grey and glassy (pink and purple quartz exist, and they do not flash either), they have no straight edges of their own because they crystallised last and filled the gaps, and their broken surfaces are curved."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "The flash, on a coarse granite.",
+          "options": {
+            "tests": [
+              3
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Two more minerals almost always come with them. The **micas** have a single perfect cleavage and peel into thin flexible sheets that spring back when bent. **Muscovite** is clear to silvery and was once used in sheets for windows and stove doors.[^muscovy] **Biotite** is black, with iron and magnesium in it. Both glitter on a broken rock face as their flakes catch the light."
+        }
+      ]
+    },
+    {
+      "title": "Feldspar rots to clay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rain is a weak acid, because it dissolves a little carbon dioxide from the air. Over years it reaches the potassium, sodium and calcium tucked into feldspar's framework, carries them away, and leaves behind a soft white residue of aluminium, silicon, oxygen and water: the clay mineral **kaolinite**. Weathered feldspar in an old granite boulder turns chalky and dull, while the quartz beside it stays glassy and unchanged. Kaolin, the porcelain clay, is mostly kaolinite, dug where the feldspar in a granite has rotted completely. The potassium that rain carries off is one of the nutrients that soils are made from, which the bridge From rock to soil follows."
+        },
+        {
+          "type": "text",
+          "text": "Petuntse, the other Chinese ingredient, is a granite-like stone only partly decomposed, still rich in fresh feldspar and quartz. That gives feldspar two parts in porcelain. Rotted to kaolin, it is the clay that can be shaped. Fresh, it is the flux, the ingredient that melts and binds the rest. Quartz, the third mineral, is a stiff filler that keeps the cup in shape: of the three minerals in the mix, feldspar melts first, from about 1,150 °C, and the melt flows between the clay and quartz grains, glues them together and fills the pores. Cooled, that glassy glue is what makes porcelain hard, watertight and translucent. Böttger's first recipe used alabaster, a fine-grained gypsum, as its flux; European makers soon moved to feldspar, which nearly all hard porcelain uses today. Mix and fire your own."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "kiln",
+          "caption": "A porcelain cup fired with a candle behind it. The body is kaolin and quartz with a share of feldspar.",
+          "task": "Fire a cup that glows and keeps its shape",
+          "goal": "porcelain"
+        },
+        {
+          "type": "text",
+          "text": "Too little feldspar or too cool a kiln leaves a chalky body that drinks water; too much and the cup slumps as it softens. The window is narrow, about a quarter feldspar near 1,350 °C, which is why it took years of firings to find, and why Chinese and European potters alike guarded it."
+        }
+      ]
+    },
+    {
+      "title": "The tray: feldspars, quartz and mica",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray includes white potassium feldspar, pink quartz and a feldspar that has started to rot to clay, the three stones most often misnamed. Turn each one in the light before trusting its colour, and wet any that look chalky."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Feldspars, quartz and micas, some of them odd-coloured or weathered.",
+          "task": "Name four stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "feldspar",
+            "species": [
+              "k-feldspar",
+              "plagioclase",
+              "quartz",
+              "muscovite",
+              "biotite",
+              "granite"
+            ],
+            "specimens": [
+              "kspar-white",
+              "quartz-rose",
+              "plag-weathered",
+              "plagioclase",
+              "muscovite",
+              "granite-grey"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet"
+            ],
+            "right": 4
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on feldspar, quartz and mica.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A white grain in a granite scratches steel. How can you tell whether it is feldspar or quartz?",
+                "choices": [
+                  "Turn it in the light: feldspar flashes on its cleavage, quartz does not",
+                  "Scratch it with glass: only feldspar scratches glass",
+                  "Check the streak: feldspar leaves white, quartz leaves grey",
+                  "Feel its heft: feldspar is twice as heavy as quartz"
+                ],
+                "answer": 0,
+                "why": "Both are harder than steel, alike in heft and leave no useful streak. Feldspar's two cleavages flash; quartz has none."
+              },
+              {
+                "ask": "A white cleavage face shows fine, straight, parallel lines under a lens. What is the mineral?",
+                "choices": [
+                  "Plagioclase feldspar",
+                  "Potassium feldspar",
+                  "Quartz",
+                  "Muscovite mica"
+                ],
+                "answer": 0,
+                "why": "The stripes are repeated twins, typical of plagioclase and seldom seen in potassium feldspar."
+              },
+              {
+                "ask": "What does feldspar do in a porcelain body in the kiln?",
+                "choices": [
+                  "It melts first and glues the clay and quartz grains together",
+                  "It burns away, leaving tiny pores that make the cup light",
+                  "It turns into quartz, which makes the cup hard",
+                  "It stays solid and keeps the cup from slumping"
+                ],
+                "answer": 0,
+                "why": "Feldspar is the flux: it melts from about 1,150 °C and the melt fills the pores, making porcelain hard and translucent."
+              },
+              {
+                "ask": "In an old granite boulder, some pale grains are chalky and dull while others stay glassy. Which are which?",
+                "choices": [
+                  "The chalky ones are feldspar turning to clay; the glassy ones are quartz",
+                  "The chalky ones are quartz worn by sand; the glassy ones are feldspar",
+                  "The chalky ones are mica; the glassy ones are feldspar",
+                  "Both are quartz, at different depths"
+                ],
+                "answer": 0,
+                "why": "Rain leaches feldspar into the clay mineral kaolinite. Quartz resists the weather and stays glassy."
+              },
+              {
+                "ask": "From an earlier tray: a black, heavy, metallic stone that a magnet grabs and that leaves a black streak. What is it?",
+                "choices": [
+                  "Magnetite",
+                  "Hematite",
+                  "Biotite",
+                  "Galena"
+                ],
+                "answer": 0,
+                "why": "Only magnetite of these is strongly magnetic. Hematite streaks red-brown, galena grey, and biotite is a soft black mica."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "**Feldspar**, the commonest mineral in the crust, cleaves in two directions and flashes when turned, while quartz beside it is glassy and never flashes.",
+    "Potassium feldspar is often pink and plagioclase white or grey, and a cleavage face ruled with fine parallel stripes marks plagioclase.",
+    "The micas peel into thin elastic sheets, silvery **muscovite** and black **biotite**.",
+    "Rain leaches feldspar into the clay **kaolinite**, and porcelain joins that clay to quartz with fresh feldspar, which melts first in the kiln and glues the grains together."
+  ],
+  "footnotes": {
+    "dragoons": {
+      "kind": "digression",
+      "title": "The dragoon vases",
+      "text": "The tall blue-and-white jars Augustus received from Frederick William I of Prussia in 1717, in exchange for 600 soldiers, are still called the dragoon vases. Several are in the Dresden porcelain collection in the Zwinger. Augustus called his passion for porcelain a sickness, the maladie de porcelaine."
+    },
+    "twins": {
+      "kind": "technical",
+      "title": "Twinned crystals",
+      "text": "A twin is a crystal in which two parts share a plane but have their atoms arranged as mirror images across it. In plagioclase the twinning repeats every fraction of a millimetre, so a cleavage face is made of strips that tilt very slightly differently and catch the light alternately. Potassium feldspar more often shows a single twin, which splits a crystal into two halves of different shine."
+    },
+    "muscovy": {
+      "kind": "digression",
+      "title": "Muscovy glass",
+      "text": "Muscovite is named after Muscovy, the old name for the Russian state around Moscow, where clear sheets of it, sometimes half a metre across, were mined and sold across Europe as window panes. Mica sheets were later used in the windows of iron stoves and lanterns because they do not crack with heat as glass does."
+    }
+  }
+}

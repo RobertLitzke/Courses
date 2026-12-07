@@ -1,0 +1,47 @@
+// @vitest-environment happy-dom
+// Part II's figures: the models against known numbers, and each goal reachable.
+import { describe, expect, it } from 'vitest';
+import { FIGURES } from '../src/figures';
+import { bodyOf } from '../src/figures/kiln';
+import { boosted, colourWord, flashBrightness } from '../src/figures/layers';
+import { context, setSlider } from './helpers';
+
+describe('the porcelain kiln', () => {
+  it('makes porcelain from the classic recipe and not from clay alone', () => {
+    expect(bodyOf(0.25, 1350)).toBe('porcelain');
+    expect(bodyOf(0, 1450)).toBe('porous');
+    expect(bodyOf(0.25, 1000)).toBe('porous');
+    expect(bodyOf(0.5, 1400)).toBe('slumped');
+  });
+  it('is done on a porcelain cup', async () => {
+    const h = FIGURES.kiln(context(), 'porcelain');
+    setSlider(h.node, 0, 0.25);
+    setSlider(h.node, 1, 1350);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('thin layers', () => {
+  it('boosts blue from thin layers and orange from thicker ones', () => {
+    expect(colourWord(boosted(155))).toBe('blue');
+    expect(colourWord(boosted(200))).toBe('orange');
+    expect(flashBrightness(0)).toBe(1);
+    expect(flashBrightness(15)).toBeLessThan(0.01);
+  });
+  it('is done after a blue and an orange flash', async () => {
+    const h = FIGURES.layers(context(), 'flash');
+    setSlider(h.node, 0, 0);
+    setSlider(h.node, 1, 156);
+    setSlider(h.node, 1, 200);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('the silicate builder', () => {
+  it('is done after all five structures', async () => {
+    const { click } = await import('./helpers');
+    const h = FIGURES.silicates(context(), 'all');
+    for (const s of ['Single chains', 'Double chains', 'Sheets', 'Frameworks']) click(h.node, s);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

@@ -53,7 +53,7 @@ const X1 = 380;
 const nmX = (nm: number) => X0 + ((nm - 400) / 300) * (X1 - X0);
 
 /** A rough colour for a wavelength, for drawing the spectrum. */
-function spectral(nm: number): string {
+export function spectral(nm: number): string {
   const stops: [number, number[]][] = [[400, [110, 0, 160]], [440, [40, 40, 220]], [490, [0, 170, 200]], [520, [40, 190, 60]], [570, [220, 220, 0]], [600, [250, 140, 0]], [650, [230, 30, 20]], [700, [150, 0, 0]]];
   let i = 0;
   while (i < stops.length - 2 && nm > stops[i + 1][0]) i++;
