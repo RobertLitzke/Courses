@@ -97,3 +97,22 @@ describe('a grain between crossed polarisers', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the cut stone', () => {
+  it('returns light over a wide range for diamond and a narrow one for glass', async () => {
+    const { returned, critical } = await import('../src/figures/gems');
+    expect(critical(2.42)).toBeCloseTo(24.4, 1);
+    expect(returned(44, 2.42)).toBe(5);
+    expect(returned(50, 2.42)).toBe(5);
+    expect(returned(44, 1.54)).toBe(5);
+    expect(returned(50, 1.54)).toBe(0);
+    expect(returned(34, 1.54)).toBe(0);
+  });
+  it('is done when a glass stone returns all five rays', async () => {
+    const h = FIGURES.cut(context(), 'back');
+    guess(h.node, 'Diamond');
+    const glass = [...h.node.querySelectorAll('button')].find((b) => b.textContent === 'Glass' && !(b as HTMLButtonElement).disabled);
+    (glass as HTMLButtonElement | undefined)?.click();
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

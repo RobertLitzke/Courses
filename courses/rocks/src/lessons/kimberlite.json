@@ -1,0 +1,190 @@
+{
+  "id": "kimberlite",
+  "n": 502,
+  "title": "How do diamonds reach the surface?",
+  "teaches": "The Eureka diamond and the Kimberley rush; diamonds forming more than 150 km down under the old cores of continents; kimberlite, the fast, gassy magma that carries them up in pipes; why speed matters; and diamonds as samples of the deep Earth, from the Cullinan to a speck of water-bearing ringwoodite",
+  "parts": [
+    {
+      "title": "A pebble on a farm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1867 a fifteen-year-old boy, Erasmus Jacobs, picked up a shiny pebble near the Orange River on his father's farm in South Africa. It passed from hand to hand, from a neighbour to a trader to a mineralogist in Grahamstown, who identified it as a diamond of 21¼ carats. Diamonds until then had come from river gravels in India and Brazil. Within four years prospectors were finding them not only in gravels but in a low hill on a farm called Vooruitzigt, and in 1871 they began to dig the hill away. The town that grew round the diggings was named Kimberley."
+        },
+        {
+          "type": "text",
+          "text": "The hill turned out to be the top of something strange: a roughly round column of soft, yellowish ground, the 'yellow ground', which became hard, blue-grey rock below, the 'blue ground', going straight down, with ordinary rock all round it. Thousands of diggers, each with a claim a few metres square, followed the diamonds down with picks and shovels. By 1914, when digging stopped, the **Big Hole** was 240 m deep and had produced about 2,700 kg of diamonds. The blue rock was named **kimberlite**, and the column a **pipe**."
+        }
+      ]
+    },
+    {
+      "title": "Made deep, carried fast",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Diamond is carbon packed into its densest form, and it is stable only under enormous pressure. At the temperatures inside the Earth, that means depths of more than about 150 km, far below the crust, in the mantle. At lower pressures graphite is the stable form of carbon, and a diamond at the surface survives only because turning into graphite is extremely slow at low temperature. Most diamonds formed in the deep, cold keels of rock under the oldest cores of continents, called **cratons**, often between one and three and a half billion years ago."
+        },
+        {
+          "type": "diagram",
+          "id": "kimberlite",
+          "caption": "A kimberlite pipe rising through the old keel of a continent. Schematic."
+        },
+        {
+          "type": "text",
+          "text": "Kimberlite is a magma that starts deeper than 150 km, rich in carbon dioxide and water, that rises through the mantle, tearing off chunks of the rock it passes through, diamonds included. Its gas makes it rise fast, in hours to days, by some estimates tens of kilometres an hour near the top, and it ends in an explosive eruption that leaves a carrot-shaped pipe of broken rock below a crater. The speed matters. A diamond carried slowly upward through hot rock would be dissolved by the magma or turn to graphite; only a fast ride brings it up intact, then cools it before it can change. Kimberlite eruptions are rare, and almost all known pipes are tens of millions of years old or more."
+        }
+      ]
+    },
+    {
+      "title": "Finding the pipes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most kimberlite pipes are barren or too poor to mine, and they are small targets, often a few hundred metres across. Prospectors look for the other minerals that kimberlite carries up in far greater numbers than diamonds, the **indicator minerals**: purple-red pyrope garnet, bright green chrome diopside and black ilmenite, all heavy and tough enough to survive in stream gravels and glacial till. Following those grains back to their source, as the lesson on the boulder trails told, led to the great finds in Canada's Northwest Territories in 1991."
+        }
+      ]
+    },
+    {
+      "title": "Messengers from the deep",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Because they formed so deep and survive almost anything, diamonds are the only samples of the deep Earth that reach us unchanged, and the minerals trapped inside them are sealed time capsules. In 1905 the Premier mine near Pretoria produced the largest gem diamond ever found, the **Cullinan**, of 3,106 carats, about 620 g, which was cut into the two largest stones in the British Crown Jewels. Studies of other large, clear diamonds of the same type show that some formed far deeper than most, at 360 to 750 km, with tiny droplets of liquid metal trapped inside."
+        },
+        {
+          "type": "text",
+          "text": "In 2014 geologists studying a small, ugly diamond from Brazil found inside it a speck of **ringwoodite**, a mineral that forms only between 525 and 660 km down, and the ringwoodite held water in its structure. It was the first ringwoodite ever found that came from inside the Earth rather than from a meteorite, and evidence that parts of the deep mantle hold a great deal of water locked in their minerals."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a kimberlite concentrate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds the heavy minerals a prospector washes out of a stream near a pipe, with a few lookalikes."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Heft each grain or pebble against quartz of the same size.",
+          "options": {
+            "tests": [
+              5
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Heavy minerals from a stream below a kimberlite pipe, and the gravel around them.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "kimberlite",
+            "species": [
+              "garnet",
+              "augite",
+              "magnetite",
+              "diamond",
+              "olivine",
+              "quartz",
+              "basalt",
+              "serpentinite",
+              "pyrite",
+              "glass"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "tester"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on how diamonds reach the surface",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why are diamonds mined from kimberlite pipes?",
+                "choices": [
+                  "Kimberlite rises fast from below about 150 km, where diamonds are stable, and carries them up before they can dissolve or change",
+                  "Kimberlite makes diamonds as it cools at the surface",
+                  "Diamonds form wherever carbon is heated",
+                  "Kimberlite is made of compressed coal"
+                ],
+                "answer": 0,
+                "why": "Diamonds form deep; only a fast, deep-sourced magma brings them up intact."
+              },
+              {
+                "ask": "Why doesn't a diamond turn into graphite on a ring?",
+                "choices": [
+                  "At surface temperatures the change is extremely slow, though graphite is the stable form",
+                  "Diamond is the stable form at the surface",
+                  "Graphite is the stable form only deep underground",
+                  "The ring's metal draws heat away and keeps it cool"
+                ],
+                "answer": 0,
+                "why": "The diamond is out of its stable range, but at room temperature its strong bonds rearrange far too slowly to matter."
+              },
+              {
+                "ask": "Where under a continent do most diamonds form?",
+                "choices": [
+                  "In the deep, cold keels under the oldest cores of continents, below about 150 km",
+                  "In the crust just under volcanoes",
+                  "Under young volcanic islands",
+                  "In the crust, where coal is squeezed by mountain building"
+                ],
+                "answer": 0,
+                "why": "Cratons have thick, cool roots that reach into the depth where diamond is stable."
+              },
+              {
+                "ask": "Why do prospectors look for purple garnet and green chrome diopside in stream gravel?",
+                "choices": [
+                  "They are indicator minerals that kimberlite carries up in far greater numbers than diamonds, so their grains lead back to a pipe",
+                  "They form by weathering of diamonds in the stream",
+                  "They form only where diamonds have been mined",
+                  "They are magnetic and easy to find with a magnet"
+                ],
+                "answer": 0,
+                "why": "Indicator grains are common and tough; following them upstream finds the pipe."
+              },
+              {
+                "ask": "From an earlier tray: a clear stone beeps on a heat tester and its back edges look single, not doubled, through the top. What is it?",
+                "choices": [
+                  "Diamond",
+                  "Glass",
+                  "Cubic zirconia",
+                  "Quartz"
+                ],
+                "answer": 0,
+                "why": "Diamond and moissanite both beep, but moissanite doubles its back edges."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Diamonds form more than about 150 km down, mostly in the cold keels under the oldest parts of continents, often billions of years ago.",
+    "Kimberlite is a gas-rich magma that rises from below those depths in hours to days and erupts, leaving a carrot-shaped pipe; only that fast ride brings diamonds up before they dissolve or turn to graphite.",
+    "Prospectors find pipes by tracing indicator minerals such as purple pyrope garnet and green chrome diopside back to their source.",
+    "Diamonds are sealed samples of the deep Earth, and the specks trapped inside them suggest that parts of the deep mantle hold water."
+  ],
+  "footnotes": {}
+}

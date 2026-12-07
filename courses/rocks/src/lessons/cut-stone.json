@@ -1,0 +1,182 @@
+{
+  "id": "cut-stone",
+  "n": 501,
+  "title": "Why does a well-cut diamond sparkle?",
+  "teaches": "Marcel Tolkowsky's 1919 calculation of the round brilliant; refraction, the critical angle and total internal reflection; why diamond's high refractive index makes it forgiving to cut and glass is not; dispersion and fire; and how a stone's brightness, fire and sparkle are told apart",
+  "parts": [
+    {
+      "title": "An engineer's diamond",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Marcel Tolkowsky was born in Antwerp in 1899 into a family that had cut diamonds for generations, and he trained not as a cutter but as an engineer, in London. In 1919, at twenty, he published a short book called *Diamond Design*. In it he did something the cutters had never done: he traced rays of light through a diamond with geometry and the laws of optics, facet by facet, and worked out the angles that would send the most light back out of the top of the stone to the eye. His answer was a round stone with 57 or 58 facets: a low, faceted top called the **crown**, and a pointed back called the **pavilion**, whose facets slope at about 40¾°, with the crown's at about 34½°."
+        },
+        {
+          "type": "text",
+          "text": "Cutters had been close to these proportions already, by long trial and error, but Tolkowsky's calculation gave them a reason and a standard, and his proportions are still the starting point of the round brilliant, the cut of most diamonds in engagement rings. Why there is a best angle at all comes from what happens to light when it tries to leave a stone."
+        }
+      ]
+    },
+    {
+      "title": "Light trapped inside",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Light slows down when it enters a transparent material and bends at the surface, which is **refraction**. How much it slows is the material's **refractive index**: about 1.5 for glass and quartz, 2.15 for cubic zirconia, and 2.42 for diamond, which slows light to well under half its speed in air."
+        },
+        {
+          "type": "text",
+          "text": "Going the other way, from inside a stone out into air, light bends away from the perpendicular to the facet, and beyond a certain slant from that perpendicular it cannot get out at all. Light meeting a facet at more than that **critical angle** is reflected back inside entirely, as if from a perfect mirror; this is **total internal reflection**. The higher the refractive index, the smaller the critical angle: about 41° for glass and only 24° for diamond. That is the whole secret of a brilliant. Its pavilion facets, the back facets, are sloped so that light entering the top meets them at more than the critical angle, is reflected from one back facet to the other, and comes back up through the top."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "cut",
+          "caption": "Light through a cut stone, side on. A simplified flat-topped model: a real brilliant's crown facets shift its best angles a few degrees.",
+          "task": "Cut a glass stone that returns all five rays",
+          "goal": "back"
+        },
+        {
+          "type": "text",
+          "text": "Cut the back too shallow and the light, reflected once, meets the second facet or the top at too small a slant and leaks away; looking into such a stone, jewellers see a dull patch called a window, where you can read print through it. Cut it too steep and the light leaks out through the far side, leaving a dark centre. The figure's simple stone has no crown facets, so its best angles come out a few degrees steeper than Tolkowsky's, but the pattern is the same. Because diamond's critical angle is so small, it returns light over a wide range of angles, and a stone cut a few degrees off still looks bright. Glass forgives very little, which is one reason a glass imitation looks lifeless beside a diamond even when it is cut the same way."
+        }
+      ]
+    },
+    {
+      "title": "Fire",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The refractive index is slightly different for each colour: violet light slows and bends more than red. This spreading of white light into colours is **dispersion**, and in a cut stone it sends separate flashes of colour out of the top, which jewellers call **fire**. Diamond has strong dispersion for a natural stone, but not the strongest. Cubic zirconia has more, and moissanite more than twice as much as diamond, so both flash with more colour than a diamond; to a trained eye the extra fire is itself a clue that a stone is not diamond."
+        },
+        {
+          "type": "text",
+          "text": "Jewellers describe a cut stone's appearance in three words. **Brightness** is the white light it returns, which is the cut's work with total internal reflection. **Fire** is the coloured flashes of dispersion. **Scintillation** is the sparkle, the pattern of light and dark facets that flickers as the stone or the viewer moves. A well-cut diamond balances all three."
+        }
+      ]
+    },
+    {
+      "title": "Cutting other stones",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most coloured stones, sapphire and emerald and garnet, are cut with deeper backs than a diamond, because their refractive indices, from about 1.55 to 1.8, give larger critical angles. Cutters of coloured stones also juggle colour against brightness, since a deeper stone shows a richer colour, and weight against both, since the uncut crystal, the rough, is valuable and every bit ground away is lost. Many sapphires and rubies are cut deep or lopsided to keep weight, and leak light through their backs."
+        }
+      ]
+    },
+    {
+      "title": "The tray: clear stones on the counter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds clear stones of the kind sold in rings. The cut shows in the drawing; the tests tell them apart."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Clear cut stones from a jeweller's counter.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "cut-stone",
+            "species": [
+              "diamond",
+              "cubic-zirconia",
+              "moissanite",
+              "glass",
+              "quartz",
+              "sapphire",
+              "spinel",
+              "citrine"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "heft",
+              "tester",
+              "double"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on cut stones",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does a well-cut diamond send so much light back out of its top?",
+                "choices": [
+                  "Light meeting its back facets at more than 24°, diamond's critical angle, is reflected entirely and returns through the top",
+                  "Diamond's surface is polished so smooth that it reflects like a mirror",
+                  "Diamond absorbs the dull colours and lets only white light out",
+                  "Diamond absorbs light and gives it out again later"
+                ],
+                "answer": 0,
+                "why": "Total internal reflection: diamond's small critical angle traps the light until it can leave through the top."
+              },
+              {
+                "ask": "What is the critical angle?",
+                "choices": [
+                  "The slant beyond which light inside a stone cannot get out and is reflected back entirely",
+                  "The angle at which a stone cleaves",
+                  "The angle between the top and the back facets",
+                  "The angle at which a stone looks darkest"
+                ],
+                "answer": 0,
+                "why": "Past it, light is totally reflected; the higher the refractive index, the smaller it is."
+              },
+              {
+                "ask": "Why does a glass imitation look dull beside a diamond cut the same way?",
+                "choices": [
+                  "Glass's critical angle is about 41°, so much of the light leaks through its back unless the angles are almost perfect",
+                  "Glass is coloured",
+                  "Glass absorbs more light than diamond",
+                  "Glass has stronger dispersion than diamond"
+                ],
+                "answer": 0,
+                "why": "A small refractive index means a large critical angle, and a narrow range of cuts that return the light."
+              },
+              {
+                "ask": "A clear stone flashes much more coloured fire than diamonds beside it. What does that suggest?",
+                "choices": [
+                  "It may be cubic zirconia or moissanite, which have stronger dispersion than diamond",
+                  "It is a diamond of the finest colour grade",
+                  "It is glass",
+                  "It has been dyed"
+                ],
+                "answer": 0,
+                "why": "Extra fire is a warning sign; diamond's dispersion is strong, but less than theirs."
+              },
+              {
+                "ask": "From an earlier tray: a pale stone on a microscope stage between crossed polarisers stays dark at every angle. What could it be?",
+                "choices": [
+                  "Garnet, spinel or glass",
+                  "Quartz",
+                  "Calcite",
+                  "Mica"
+                ],
+                "answer": 0,
+                "why": "Cubic minerals and glass do not split light, so they stay dark; quartz, calcite and mica blink."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Light inside a stone that meets a facet at more than the **critical angle** is reflected entirely, and a brilliant's back facets are sloped so that light entering the top is reflected twice and comes back out.",
+    "Diamond's high refractive index gives it a critical angle of only 24°, so it returns light over a wide range of cutting angles, while glass, at about 41°, leaks light unless cut almost perfectly.",
+    "Tolkowsky's 1919 calculation set the round brilliant's proportions, with back facets at about 40¾°.",
+    "**Dispersion** splits white light into the coloured flashes called fire; cubic zirconia and moissanite show more of it than diamond."
+  ],
+  "footnotes": {}
+}

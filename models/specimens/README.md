@@ -6,7 +6,7 @@ can do with a kitchen kit, a procedural drawing of each stone, and a lesson
 figure in which the reader runs tests, watches the possibilities narrow and
 names the stone. Used by Rocks & Minerals (the tray block in most lessons).
 
-- `species.ts`: about 95 species (`Species`): hardness, specific gravity,
+- `species.ts`: about 105 species (`Species`): hardness, specific gravity,
   streak, how it breaks, magnetism, fizz in vinegar, light through a thin
   edge, texture, and a short note. No DOM.
 - `specimens.ts`: one fresh specimen of each species plus odd ones

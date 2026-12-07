@@ -1,0 +1,184 @@
+{
+  "id": "grading",
+  "n": 504,
+  "title": "How are gems graded?",
+  "teaches": "How the 4Cs and the D-to-Z colour scale gave diamonds a common language; colour, clarity, cut and carat weight, and why price climbs faster than size; how coloured stones are judged differently; and how grading labs tell natural, laboratory-grown and treated stones apart",
+  "parts": [
+    {
+      "title": "Starting at D",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Until the middle of the twentieth century, buying a diamond meant trusting the jeweller's words. One shop's 'blue-white' or 'AAA' was another shop's 'commercial white', and no two systems agreed. In 1931 Robert Shipley, a former jeweller, founded the Gemological Institute of America to train jewellers in the science of gems, and he reduced the qualities that matter to four words beginning with C: colour, clarity, cut and carat."
+        },
+        {
+          "type": "text",
+          "text": "In 1953 his colleague Richard Liddicoat published a colour scale for diamonds that the trade still uses. It runs from D, colourless, through E, F and on down to Z, a clear yellow or brown. It starts at D, by the usual account, because A, B and C, with grades such as A, AA and AAA, were already used loosely in the old systems, and Liddicoat wanted a fresh start that no one could confuse with them. Graders judge colour by setting the stone face down on white card beside master stones of known grade."
+        }
+      ]
+    },
+    {
+      "title": "The four Cs",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "How a diamond is graded",
+          "points": [
+            "**Colour**: from D, colourless, to Z, light yellow or brown, mostly from traces of nitrogen. Diamonds with more colour than Z, strong pinks, blues and yellows, are graded on a separate scale as **fancy colours** and can be worth more than colourless.",
+            "**Clarity**: the specks and cracks, called inclusions, that a trained grader sees inside and on the stone under a **loupe**, a jeweller's 10× lens, from Flawless through very very slightly included (VVS) and very slightly included (VS) to included (I), where flaws show to the eye.",
+            "**Cut**: how well the proportions and polish return light, from Excellent to Poor, judged for round brilliants against ideal proportions like Tolkowsky's.",
+            "**Carat**: weight, not size; one carat is 0.2 g, so five carats make a gram."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The carat began as the seed of the carob tree, once used by gem traders to balance their scales, and was agreed internationally as exactly 0.2 g from 1907. A diamond's price rises much faster than its weight, because large stones are so much rarer than small ones: a two-carat stone costs far more than two one-carat stones of the same quality. Prices also jump at round weights, so a stone of 0.99 carats sells for noticeably less than one of 1.00, although no one could tell them apart by eye. Weight is not width either, since a stone's width grows only as the cube root of its weight."
+        },
+        {
+          "type": "diagram",
+          "id": "carat",
+          "caption": "Round brilliant diamonds of four weights, drawn to scale from above."
+        }
+      ]
+    },
+    {
+      "title": "Coloured stones",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rubies, sapphires and emeralds are judged mainly by colour, and there is no single scale. Graders describe the hue, how dark or light the stone is, which they call tone, and how strong the colour is, its saturation, and the best stones have a pure, intense colour that is neither too dark nor too pale. Clarity counts for less: almost every emerald has inclusions, which the trade calls its garden, and an inclusion-free one is suspicious. Where a stone came from can matter as much as how it looks. Rubies from Myanmar and sapphires from Kashmir carry large premiums, so laboratories issue reports on origin, read from the inclusions and the trace elements inside the stone."
+        }
+      ]
+    },
+    {
+      "title": "Natural, grown or treated",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Since the 2010s, diamonds grown in laboratories have become cheap and common. They are real diamond, the same carbon in the same structure, harder than anything else and indistinguishable by any home test, a diamond tester included. The difference shows only in a laboratory, from the pattern in which the crystal grew, traces of nitrogen or other elements, and the way it glows under strong ultraviolet light. Grading laboratories now say on every report whether a diamond is natural or laboratory-grown, and often inscribe the girdle, the narrow edge round the stone, with a report number written by laser, too small to see without a loupe."
+        },
+        {
+          "type": "text",
+          "text": "Treatments must be disclosed too. Most sapphires and rubies are heated to improve their colour, which the trade accepts. Emeralds are usually soaked in oil or resin to hide cracks. Diamonds can be laser-drilled to remove a dark inclusion, or have their cracks filled with glass. A report from a well-known laboratory, naming the stone, its grades and any treatment, is what makes an expensive stone saleable, and for the costliest it is worth more than any jeweller's word."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a grader's bench",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds the stones a grader sees on a busy day: diamonds, coloured stones, and the synthetics and imitations that come in mixed with them."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Stones from a gem laboratory's bench.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "grading",
+            "species": [
+              "diamond",
+              "cubic-zirconia",
+              "moissanite",
+              "ruby",
+              "synthetic-ruby",
+              "sapphire",
+              "spinel",
+              "emerald",
+              "garnet",
+              "glass"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "heft",
+              "tester",
+              "double"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on grading gems",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does the diamond colour scale start at D?",
+                "choices": [
+                  "Liddicoat wanted a fresh start that could not be confused with the loose A, AA and AAA grades used before",
+                  "Liddicoat reserved A to C for synthetic stones",
+                  "A to C are kept for coloured diamonds",
+                  "A to C are kept for diamonds with no colour at all in daylight"
+                ],
+                "answer": 0,
+                "why": "Starting at D avoided the old, inconsistent trade grades."
+              },
+              {
+                "ask": "What does a carat measure?",
+                "choices": [
+                  "Weight: one carat is 0.2 g",
+                  "Width in millimetres",
+                  "How pure the colour is",
+                  "How well the stone is cut"
+                ],
+                "answer": 0,
+                "why": "Carat is weight; width grows only as the cube root of weight."
+              },
+              {
+                "ask": "Why does a 0.99-carat diamond sell for noticeably less than a 1.00-carat one of the same quality?",
+                "choices": [
+                  "Prices jump at round weights that buyers ask for, though the stones look the same",
+                  "Weight below a carat is measured less exactly",
+                  "A one-carat stone is twice as wide",
+                  "Smaller stones are cut less carefully"
+                ],
+                "answer": 0,
+                "why": "Demand clusters at round numbers, so price steps up there."
+              },
+              {
+                "ask": "How is a laboratory-grown diamond told from a natural one?",
+                "choices": [
+                  "Only in a laboratory, from its growth pattern, trace elements and how it glows under strong ultraviolet light",
+                  "A diamond tester stays silent on it",
+                  "It conducts heat less well, so a diamond tester stays silent",
+                  "It shows doubled back edges through the top"
+                ],
+                "answer": 0,
+                "why": "It is real diamond, so every home test gives the same answer."
+              },
+              {
+                "ask": "From an earlier tray: a clear stone flashes far more coloured fire than diamonds beside it, beeps on a heat tester, and shows doubled back edges through the top. What is it?",
+                "choices": [
+                  "Moissanite",
+                  "Diamond",
+                  "Cubic zirconia",
+                  "Glass"
+                ],
+                "answer": 0,
+                "why": "Moissanite beeps like diamond but doubles light and has stronger fire; cubic zirconia and glass stay silent on the tester."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Diamonds are graded by the four Cs: colour on the D-to-Z scale, clarity under a 10× loupe, cut, and carat weight, one carat being 0.2 g.",
+    "Price rises much faster than weight and jumps at round weights, while width grows only as the cube root of weight.",
+    "Coloured stones are judged mainly by hue, tone and saturation, and origin can matter as much as appearance.",
+    "Laboratory-grown diamonds are real diamond and pass every home test; only a gem laboratory can tell them from natural ones, and the same goes for most treatments."
+  ],
+  "footnotes": {}
+}

@@ -1,0 +1,199 @@
+{
+  "id": "organic-gems",
+  "n": 503,
+  "title": "Can a gem be grown by an animal?",
+  "teaches": "Pearls from natural to cultured, and the necklace that bought a Fifth Avenue mansion; why nacre shimmers; amber as fossil resin; jet and Victorian mourning; precious coral; and how each is told from its plastic and glass imitations without harming it",
+  "parts": [
+    {
+      "title": "A necklace for a mansion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "During the First World War, the jeweller Pierre Cartier made a trade that New York still talks about. Morton Plant, a railway and shipping magnate, owned a marble mansion on Fifth Avenue; his wife Maisie wanted a double strand of natural pearls that Cartier had for sale, valued at about a million dollars. Cartier took the mansion, and paid a small sum besides, in exchange for the necklace. The building is still Cartier's New York shop."
+        },
+        {
+          "type": "text",
+          "text": "Forty years later, in 1957, after Maisie Plant's death, the same pearls were sold at auction for about $165,000, a fraction of their old value, while the mansion had become one of the most valuable corners in Manhattan. The pearls had not changed. What had changed was that, from the 1920s onward, pearls could be grown on purpose."
+        }
+      ]
+    },
+    {
+      "title": "Pearls, natural and cultured",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A pearl is made by a mollusc, an oyster or mussel, the same way it makes the lining of its shell. When something gets into the soft tissue, usually a parasite or a bit of damaged tissue, rarely the grain of sand of the familiar story, the animal walls it off with layer after layer of **nacre**: microscopic flat tiles of aragonite, a form of calcium carbonate, glued with a little protein. Nacre shimmers for the same reason as the labradorite of the lesson on labradorite: its thin, even layers reflect light from many depths at once, and the reflections strengthen some colours and cancel others, giving the soft rainbow sheen called **orient**."
+        },
+        {
+          "type": "text",
+          "text": "Natural pearls are rare and seldom round, and for centuries divers in the Persian Gulf, the Red Sea and off Sri Lanka opened thousands of oysters to find one. In Japan, Kokichi Mikimoto, a noodle seller's son, set out to make oysters do it on demand, and in 1893 he succeeded with half-round pearls grown against the shell. Others soon found how to grow round ones, by slipping a bead of shell and a scrap of oyster tissue into the animal, and Mikimoto's company was selling round **cultured pearls** worldwide by the 1920s. A cultured pearl is real nacre, laid down by a living oyster, around a bead. The market for natural pearls collapsed, helped down by the Depression of the 1930s, and the pearling fleets of the Gulf dwindled."
+        },
+        {
+          "type": "text",
+          "text": "Telling them apart takes an X-ray, which shows the bead and its boundary inside a cultured pearl and fine concentric rings in a natural one. Telling either kind of pearl from an imitation is easier. Jewellers rub two pearls very gently together: real nacre feels slightly gritty, from the edges of its tiles, while a coated glass or plastic bead feels smooth. The lens shows nacre's surface as fine, wavy contour lines, and an imitation's coating as smooth or flaking at the drill hole. Vinegar slowly dissolves pearls, which is the basis of the story Pliny tells of Cleopatra dropping a pearl into a cup to win a bet,[^cleopatra] so never test a pearl, or coral, with it."
+        }
+      ]
+    },
+    {
+      "title": "Amber, jet and coral",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Amber** is resin from ancient trees that was buried and slowly hardened over millions of years. Most amber in jewellery comes from the shores of the Baltic, where it is about 40 to 45 million years old and washes up on beaches after storms, and some holds insects, spiders or feathers caught in the sticky resin as it flowed. It is very light, only a little denser than water, warm to the touch, and soft enough to be scratched by a fingernail's edge or a pin. Younger resin that has not fully hardened is called **copal**, and is often sold as amber."
+        },
+        {
+          "type": "text",
+          "text": "**Jet** is fossil wood, close to coal but harder and tougher, which takes a deep black polish. The finest came from the cliffs near Whitby in Yorkshire, from Jurassic trees about 180 million years old. After the death of Prince Albert in 1861, Queen Victoria wore black for the rest of her life, and so for a time did much of the country; Whitby's jet workshops employed hundreds of people making mourning brooches and beads. Jet is light and warm like amber, and leaves a brown streak, which separates it from black glass, sold as French jet, and from black onyx."
+        },
+        {
+          "type": "text",
+          "text": "**Precious coral** is the red or pink skeleton of a branching colony of tiny sea animals, made of calcium carbonate, fished in the Mediterranean and off Japan and Taiwan for thousands of years. Its polished surface often shows fine parallel stripes along the branch, which dyed shell, glass and plastic imitations lack. Several kinds of coral are now protected, and old coral jewellery can be hard to sell across borders."
+        }
+      ]
+    },
+    {
+      "title": "Telling them from plastic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plastic and glass imitate all four; plastic is light and warm like amber and jet. The lens is the best test: amber shows swirls of flow, natural bubbles of odd shapes and bits of plant matter, while plastic often has perfectly round bubbles, a mould line, or too-perfect insects. Amber floats in a strong salt solution, about one part salt to four of water by weight, where glass sinks, though many plastics float too, so the test rules out glass but not plastic. Collectors also use a hot needle, under which amber smells of pine and plastic of acrid smoke, but it leaves a mark and is best left to a dealer."
+        }
+      ]
+    },
+    {
+      "title": "The tray: gems from living things",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray mixes gems that living things made with stones and plastics that imitate them. Heft and the lens do most of the work; the fizz is for loose stones, never for jewellery."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Heft each against a quartz pebble of the same size: amber, jet and plastic are light.",
+          "options": {
+            "tests": [
+              5
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Pearls, amber, jet, coral and their imitations.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "organic-gems",
+            "species": [
+              "pearl",
+              "amber",
+              "jet",
+              "coral",
+              "plastic",
+              "glass",
+              "opal",
+              "obsidian",
+              "coal",
+              "calcite"
+            ],
+            "tests": [
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "float",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on gems from living things",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why were Maisie Plant's pearls worth so much less in 1957 than when Cartier traded them?",
+                "choices": [
+                  "Cultured pearls, grown on purpose in oysters, had flooded the market from the 1920s",
+                  "Natural pearls were found to dissolve in damp air",
+                  "Pearls had gone out of fashion entirely",
+                  "War had closed the pearl markets of Europe"
+                ],
+                "answer": 0,
+                "why": "Natural pearls became far less scarce once cultured pearls could be grown on demand."
+              },
+              {
+                "ask": "What is a cultured pearl?",
+                "choices": [
+                  "Real nacre laid down by a living oyster around a bead that a person placed inside it",
+                  "A natural pearl that has been bleached and polished",
+                  "A pearl made in a laboratory without an oyster",
+                  "A natural pearl that has been polished"
+                ],
+                "answer": 0,
+                "why": "The oyster makes the nacre; people supply the bead and start the process."
+              },
+              {
+                "ask": "Why does nacre shimmer with soft colours?",
+                "choices": [
+                  "Its thin, even layers reflect light from many depths, strengthening some colours and cancelling others",
+                  "It contains coloured dyes",
+                  "Its surface is covered in tiny prisms",
+                  "It glows in the dark"
+                ],
+                "answer": 0,
+                "why": "The same thin-layer effect as labradorite's flash."
+              },
+              {
+                "ask": "A light, warm, golden bead holds a perfectly round bubble and shows a faint mould line. What is it most likely?",
+                "choices": [
+                  "Plastic",
+                  "Amber",
+                  "Citrine",
+                  "Copal"
+                ],
+                "answer": 0,
+                "why": "Round bubbles and a mould line point to plastic; amber's bubbles and swirls are irregular."
+              },
+              {
+                "ask": "From an earlier tray: a heavy, purple-red grain from a stream below a kimberlite pipe scratches glass. What is it?",
+                "choices": [
+                  "Pyrope garnet",
+                  "Ruby",
+                  "Red jasper",
+                  "Hematite"
+                ],
+                "answer": 0,
+                "why": "Garnet is heavy and harder than glass; pyrope is the kimberlite indicator."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A pearl is nacre, thin tiles of aragonite laid down by a mollusc around an irritant; a cultured pearl is the same nacre grown around a bead that a person placed in the oyster.",
+    "Nacre's thin layers make its shimmer, real pearls feel faintly gritty when rubbed gently together, and vinegar dissolves them, so pearls and coral are never tested with it.",
+    "Amber is fossil tree resin and jet is fossil wood, both light and warm; precious coral is the skeleton of colonial sea animals.",
+    "Plastic imitates all of them, and the lens, looking for round bubbles and mould lines, is the gentlest test."
+  ],
+  "footnotes": {
+    "cleopatra": {
+      "kind": "digression",
+      "title": "Cleopatra's pearl",
+      "text": "Pliny the Elder, writing about a century later, says Cleopatra wagered Mark Antony that she could spend ten million sesterces on a single banquet, then dropped one of her two great pearl earrings into a cup of vinegar, let it dissolve and drank it. Modern attempts show that ordinary vinegar does dissolve a pearl, but over a day or more, not in moments, so if the story is true she must have crushed it first or used something stronger."
+    }
+  }
+}

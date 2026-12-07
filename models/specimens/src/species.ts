@@ -162,6 +162,18 @@ export const SPECIES: readonly Species[] = [
   m('moonstone', 'moonstone', [6, 6.5], [2.56, 2.62], null, 'flat', 'A feldspar whose thin inner layers scatter light into a soft blue-white glow.',
     { base: '#e9e7e2', sheen: 'glass', translucent: true, flash: '#9fc3e8' }, { kind: 'gem' }),
 
+  // Gems from living things (branch on organic gems)
+  m('pearl', 'pearl', [2.5, 4.5], [2.6, 2.85], null, 'dull', 'Layers of aragonite and a little protein laid down by a mollusc around an irritant or a bead: soft, and it fizzes in acid.',
+    { base: '#efe9de', sheen: 'pearl', flash: '#f3d9e4' }, { kind: 'gem', fizz: 'fizzes', lens: ['nacre', 'fine wavy edges of overlapping layers, like the contours on a map'] }),
+  m('coral', 'coral', [3, 4], [2.6, 2.7], null, 'dull', 'The skeleton of a colony of sea animals, made of calcium carbonate: precious red coral is polished into beads.',
+    { base: '#c8463c', sheen: 'wax' }, { kind: 'gem', fizz: 'fizzes', lens: ['grooves', 'fine parallel grooves and stripes running along the branch'] }),
+  m('amber', 'amber', [2, 2.5], [1.05, 1.1], null, 'shell', 'Fossil tree resin, millions of years old: light, warm to the touch, and sometimes holding insects.',
+    { base: '#d68a24', sheen: 'wax', translucent: true }, { kind: 'gem', edge: true, lens: ['swirls', 'swirls of flow, bubbles, and sometimes bits of plant or insect'] }),
+  m('jet', 'jet', [2.5, 4], [1.3, 1.35], '#5a4632', 'shell', 'A hard, black fossil wood, close to coal, that takes a mirror polish: the stone of Victorian mourning jewellery.',
+    { base: '#1b1917', sheen: 'wax' }, { kind: 'gem' }),
+  m('plastic', 'plastic', [2, 3], [1.05, 1.4], null, 'shell', 'Moulded or cast plastic, the usual imitation of amber, jet and coral: light, warm, and often showing round bubbles or mould lines.',
+    { base: '#e0962e', sheen: 'wax', translucent: true }, { kind: 'not-rock', lens: ['moulded', 'perfectly round bubbles and a faint line where the mould joined'] }),
+
   // Igneous rocks
   r('granite', 'granite', [6, 7], [2.6, 2.7], 'crystals', 'specks', 'A coarse igneous rock of quartz, two feldspars and a little dark mineral, cooled slowly underground.',
     { base: '#d9cfc4', grains: [{ color: '#e3a58e', share: 0.3, size: 0.07, shape: 'block' }, { color: '#cfd0cc', share: 0.3, size: 0.06, shape: 'glass' }, { color: '#2a2622', share: 0.08, size: 0.03, shape: 'flake' }] }),

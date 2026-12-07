@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 41 | 47 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.2 beta | 43 | 0 | 0 | 43 | 43 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.2 beta | 47 | 0 | 0 | 47 | 47 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.3 beta | 2026-12-07 | no: 41 to copy-edit, 47 to fact-check |
-| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 43 to copy-edit, 43 to fact-check |
+| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 47 to copy-edit, 47 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -801,6 +801,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 402 | How did X-rays photograph a crystal's atoms? (`laue`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Von Laue's 1912 experiment that showed X-rays are waves and crystals are regular lattices; the Braggs' rule for reflection from layers of atoms and the first crystal structures, salt and diamond; and X-ray diffraction as the way minerals are identified today, even on Mars. |
 | 403 | What does a rock look like sliced thinner than paper? (`thin-sections`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarised light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel. |
 | 404 | Why does polarised light make crystals glow? (`polarised`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Malus's discovery of polarisation by reflection in 1808; what a polariser does and why crossed polarisers go black; how a doubly refracting crystal between them lets light through except at four positions a turn; why cubic minerals and glass stay dark; and where the bright colours come from. |
+| 501 | Why does a well-cut diamond sparkle? (`cut-stone`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Marcel Tolkowsky's 1919 calculation of the round brilliant; refraction, the critical angle and total internal reflection; why diamond's high refractive index makes it forgiving to cut and glass is not; dispersion and fire; and how a stone's brightness, fire and sparkle are told apart. |
+| 502 | How do diamonds reach the surface? (`kimberlite`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The Eureka diamond and the Kimberley rush; diamonds forming more than 150 km down under the old cores of continents; kimberlite, the fast, gassy magma that carries them up in pipes; why speed matters; and diamonds as samples of the deep Earth, from the Cullinan to a speck of water-bearing ringwoodite. |
+| 503 | Can a gem be grown by an animal? (`organic-gems`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Pearls from natural to cultured, and the necklace that bought a Fifth Avenue mansion; why nacre shimmers; amber as fossil resin; jet and Victorian mourning; precious coral; and how each is told from its plastic and glass imitations without harming it. |
+| 504 | How are gems graded? (`grading`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How the 4Cs and the D-to-Z colour scale gave diamonds a common language; colour, clarity, cut and carat weight, and why price climbs faster than size; how coloured stones are judged differently; and how grading labs tell natural, laboratory-grown and treated stones apart. |
 
 ## Clocks in living things <a id="clocks"></a>
 
