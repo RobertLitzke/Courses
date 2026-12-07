@@ -1,0 +1,234 @@
+{
+  "id": "meteorwrong",
+  "n": 102,
+  "title": "Meteorite or meteorwrong?",
+  "teaches": "How a meteorite hunter checks a candidate: heft, the magnet, streak and a look inside; the usual impostors (slag, iron concretions, magnetite and basalt); moissanite, a mineral first found in a meteorite crater; and what to do with a stone that might be from space",
+  "parts": [
+    {
+      "title": "One in three hundred",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 2006 a farmer near the village of Conception Junction in Missouri turned up a heavy, rusty lump in one of his fields, about 17 kg of it. It sat on the farm for several years before it reached a dealer, and in January 2011 two collectors brought it to Randy Korotev, a geochemist at Washington University in St. Louis who has spent decades answering a question the public keeps asking him: is this rock a meteorite?"
+        },
+        {
+          "type": "text",
+          "text": "Almost every rock sent to Korotev is not. He calls them **meteorwrongs**, and he has found that only about one candidate in 300 turns out to be real.[^korotev] This one was. Under the rust it was a **pallasite**, a stony-iron meteorite like the Pallas iron in the lesson on L'Aigle, with olivine crystals set in iron-nickel metal. Korotev's laboratory analysed the olivine, and a specialist in iron meteorites, John Wasson at the University of California, Los Angeles, analysed the metal and found that it matched no pallasite already known. In August 2011 the Meteoritical Society, which names every new meteorite after the place where it was found, entered it as **Conception Junction**."
+        },
+        {
+          "type": "text",
+          "text": "The farmer's stone was unusual in being real, and ordinary in everything else: it was found by chance, by someone who was not looking for meteorites, and it looked like a rusty rock. Most of the work of telling a meteorite from a meteorwrong can be done at a kitchen table with a magnet, a streak plate and a file, before anyone sends anything to a laboratory."
+        }
+      ]
+    },
+    {
+      "title": "The checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Heft.** Nearly all meteorites are heavy for their size. An ordinary rock is about 2.7 times as heavy as the same volume of water; a stony meteorite is about 3.3 to 3.7 times, because of its metal and its dense minerals, and an iron about 7.5 to 8. Held beside a pebble of quartz of the same size, a stony meteorite feels distinctly heavy, and an iron feels like a lump of steel."
+        },
+        {
+          "type": "text",
+          "text": "**The magnet.** By Korotev's count, about 95 in 100 meteorites pull on a fridge magnet, because of the iron-nickel metal in them. Use a weak magnet, a fridge magnet or a compass needle: a strong rare-earth magnet tugs at many ordinary Earth rocks and tells little. A stone that does not pull at all is very unlikely to be a meteorite. A stone that does pull is only a candidate, because magnetite, slag and many basalts pull too."
+        },
+        {
+          "type": "text",
+          "text": "**Streak.** Rub a corner on the unglazed back of a ceramic tile, the streak plate of the home tests. A stony meteorite leaves no streak, or a faint grey one. A red-brown streak means hematite and a yellow-brown one limonite, the iron oxides of rust; a black streak means magnetite. Meteorites hold almost none of these unless they have weathered for a long time, so a strong coloured streak usually ends the question."
+        },
+        {
+          "type": "text",
+          "text": "**Inside.** With a file or a grinding stone, take a small flat window off one corner, no bigger than a fingernail. In most stony meteorites the window shows bright specks of metal, shining like polished steel, scattered through grey stone; in an iron the whole window is bright metal. Very few meteorites have holes from gas bubbles, none have the layers of a sedimentary rock, and almost none hold quartz grains. The window is the only cut worth making at home. A stone with a rounded shape, a dark crust, no holes, heavy heft, a pull on the magnet and metal in the window is worth sending to an expert."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "The two home checks a meteorite hunter starts with.",
+          "options": {
+            "tests": [
+              4,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The usual meteorwrongs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A handful of materials make up most of the stones that people mistake for meteorites, and each has a giveaway."
+        },
+        {
+          "type": "diagram",
+          "id": "meteorwrong",
+          "caption": "The usual meteorwrongs against a stony meteorite, check by check."
+        },
+        {
+          "type": "text",
+          "text": "**Slag**, the glassy waste from smelting iron and other metals, is the commonest meteorwrong of all. It is often heavy, often magnetic, and dark, and it turns up in fields, along railways and on beaches, anywhere smelter waste was dumped or used as fill. Its giveaway is gas bubbles: broken open, slag is full of round holes, and much of it is glassy. As the lesson on cobbles warned, old slag can hold lead and arsenic, so wash your hands after handling it."
+        },
+        {
+          "type": "text",
+          "text": "**Iron concretions** are lumps of hematite or limonite that grew in sediment, often round, heavy and rusty, sometimes with a dark shiny skin that looks like fusion crust. They streak red-brown or yellow-brown, and broken open they show concentric rusty layers or a hollow centre, never metal. **Magnetite** is heavy and pulls hard on a magnet, but it leaves a black streak and its window shows one dark mineral all through, with no bright metal. **Basalt** and other dark lavas may pull weakly on a magnet and can have a dark weathered skin, but they are no heavier than ordinary rock and many have gas holes. Lumps of manufactured iron, from old machinery, cannon balls and ballast, are heavy and magnetic and show bright metal; they rust far faster than most meteorites and, etched with acid in a laboratory, show no Widmanstätten pattern."
+        }
+      ]
+    },
+    {
+      "title": "A gem from a crater",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some of what is known about meteorites came from a mistake. In 1893 the French chemist Henri Moissan was examining fragments of the Canyon Diablo iron meteorite, from Meteor Crater in Arizona, and found tiny, extremely hard crystals in them. At first he thought they were diamond. They turned out to be **silicon carbide**, a compound of silicon and carbon, and the mineral was named **moissanite** in his honour. Natural moissanite is one of the rarest minerals on Earth, known only as tiny grains in a few meteorites and rocks.[^moissan]"
+        },
+        {
+          "type": "text",
+          "text": "Every moissanite in a jewellery shop is made in a factory. Since the late 1990s, clear crystals of silicon carbide have been grown and cut as gems, and, as the lesson on Verneuil's rubies showed, a moissanite fools the jeweller's heat tester, which beeps for it as for diamond, but gives itself away by the doubled back facets seen through the top of the stone. The Geology course's lesson on round holes on the Moon tells how Meteor Crater itself was finally shown to be the scar of an impact."
+        }
+      ]
+    },
+    {
+      "title": "Finding out for certain",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A stone that passes the checks is worth an expert's eye. Photograph it from several sides with a coin for scale, note where and when it was found, and send the photographs, with the results of the heft, magnet and streak checks, to a natural history museum or a university geology department; many have someone who answers these questions. A meteorite can be confirmed for certain only in a laboratory, by measuring its chemistry, as Wasson did with Conception Junction."
+        },
+        {
+          "type": "text",
+          "text": "Until then, keep the stone dry, because the metal in a meteorite rusts. Do not clean it with acid or a wire brush, which damage the crust, and do not saw it in half, since a laboratory needs only a small piece. Who owns a meteorite depends on where it was found: in many places it belongs to the owner of the land, and in some countries, and on some public land, to the state. Ask before you collect, as with any stone."
+        }
+      ]
+    },
+    {
+      "title": "The tray: the meteorite table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray is a table of drawn candidates, most of them meteorwrongs. Start with heft and the magnet, then use the streak and the lens to rule out the impostors. A stone that passes every check here is still only a probable meteorite."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Candidates brought in as meteorites: slag, rusty iron minerals (limonite and hematite), magnetite, pyrite, basalt and two real ones.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "meteorwrong",
+            "species": [
+              "iron-meteorite",
+              "stony-meteorite",
+              "slag",
+              "limonite",
+              "hematite",
+              "magnetite",
+              "basalt",
+              "vesicular-basalt",
+              "pyrite"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "streak",
+              "heft",
+              "magnet",
+              "fizz"
+            ],
+            "count": 6,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on meteorites and meteorwrongs.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A dark, heavy stone pulls on a fridge magnet. What does that tell you?",
+                "choices": [
+                  "It is a candidate, since magnetite, slag and many basalts pull too",
+                  "It is an iron meteorite, since only metal pulls on a magnet",
+                  "It is magnetite, since magnetite is the only magnetic mineral",
+                  "It is not a meteorite, since meteorites are too small to pull"
+                ],
+                "answer": 0,
+                "why": "Most meteorites pull on a magnet, but so do several common Earth materials; a stone that does not pull at all is very unlikely to be one."
+              },
+              {
+                "ask": "A heavy, rusty, round lump leaves a red-brown streak and is layered inside. What is it most likely?",
+                "choices": [
+                  "An iron concretion",
+                  "An iron meteorite",
+                  "A stony meteorite",
+                  "Slag"
+                ],
+                "answer": 0,
+                "why": "A red-brown streak is hematite, and concentric rusty layers are how a concretion grows. A weathered meteorite can be rusty too, but its window shows bright metal, not layers."
+              },
+              {
+                "ask": "A dark, heavy, magnetic lump from beside an old railway is full of round holes and glassy where it is broken. What is it?",
+                "choices": [
+                  "Slag",
+                  "A stony meteorite",
+                  "Magnetite",
+                  "Basalt"
+                ],
+                "answer": 0,
+                "why": "Gas bubbles and glass are slag's giveaway. Very few meteorites have holes, magnetite is not glassy, and basalt is no heavier than ordinary rock."
+              },
+              {
+                "ask": "Where did moissanite, sold today as a diamond imitation, first turn up?",
+                "choices": [
+                  "As tiny crystals in fragments of an iron meteorite from Meteor Crater",
+                  "In a diamond mine in South Africa",
+                  "In Verneuil's furnace",
+                  "In the sands of a river in Sri Lanka"
+                ],
+                "answer": 0,
+                "why": "Moissan found silicon carbide in the Canyon Diablo meteorite in 1893; the gems sold now are all made in factories."
+              },
+              {
+                "ask": "From an earlier tray: a white rock fizzes at once in vinegar and shows sparkling interlocking crystals. What is it?",
+                "choices": [
+                  "Marble",
+                  "Quartzite",
+                  "Chalk",
+                  "Granite"
+                ],
+                "answer": 0,
+                "why": "Marble is recrystallised calcite, so it fizzes and sparkles. Quartzite never fizzes, chalk is fine and dull, and granite has several minerals."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Only about one in 300 stones sent to an expert as a meteorite is real; the rest are meteorwrongs.",
+    "A stony meteorite is heavy, pulls on a weak magnet, leaves little or no streak and shows bright metal in a small filed window, and seldom has gas holes, layers or quartz.",
+    "Slag shows gas bubbles, iron concretions streak red or yellow, magnetite streaks black, and basalt is no heavier than ordinary rock.",
+    "Only a laboratory confirms a meteorite, so photograph a candidate, keep it dry, and don't clean it with acid or saw it up before an expert has seen it."
+  ],
+  "footnotes": {
+    "moissan": {
+      "kind": "digression",
+      "title": "A doubtful discovery",
+      "text": "Silicon carbide had already been made in a furnace by the American inventor Edward Acheson in 1891, and sold as an abrasive under the name carborundum. Some later scientists suspected that the crystals Moissan found were grit from the carborundum saw used to cut his meteorite. Natural moissanite has since been found in other meteorites and in a few rocks on Earth, so the mineral is real, whatever the source of his first grains. Moissan won the Nobel Prize in Chemistry in 1906 for isolating fluorine."
+    },
+    "korotev": {
+      "kind": "technical",
+      "title": "Why one in 300",
+      "text": "The ratio is low because meteorites are rare on the ground and dark, heavy, rusty rocks are common. Estimates run to tens of thousands of tonnes of meteoritic material reach the Earth each year, nearly all of it as dust; the pieces big enough to pick up are spread so thinly that most are found in deserts and on the Antarctic ice, where a dark stone stands out and little else lies on the surface."
+    }
+  }
+}
