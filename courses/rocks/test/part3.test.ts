@@ -60,3 +60,19 @@ describe('the lava froth', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the sand journey', () => {
+  it('matures from greywacke to quartz sandstone', async () => {
+    const { sandAt } = await import('../src/figures/sand');
+    expect(sandAt(0).name).toBe('greywacke');
+    expect(sandAt(150).name).toBe('arkose');
+    expect(sandAt(900).name).toBe('quartz sandstone');
+  });
+  it('is done after an immature and a mature sand', async () => {
+    const { setSlider, guess } = await import('./helpers');
+    const h = FIGURES.sand(context(), 'mature');
+    guess(h.node, 'Quartz');
+    setSlider(h.node, 0, 900);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
