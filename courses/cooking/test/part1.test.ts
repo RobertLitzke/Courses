@@ -26,3 +26,23 @@ describe('the salt bench', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the heat bench', () => {
+  it('heats a 1 cm slice in about 3 minutes and a 2 cm one in about 11', async () => {
+    const { minutesTo, simulate } = await import('../src/figures/heat-bench');
+    expect(minutesTo(1)).toBeGreaterThan(2.5);
+    expect(minutesTo(1)).toBeLessThan(3.2);
+    expect(minutesTo(2)).toBeGreaterThan(10);
+    expect(minutesTo(2)).toBeLessThan(12.5);
+    const r = simulate(5, 30, 60);
+    expect(Math.max(...r.centre)).toBeGreaterThan(r.centre[300] + 5);
+  });
+  it('is done after a guess and a 2 cm slice cooked through', async () => {
+    const h = FIGURES['heat-bench'](context(), 'through');
+    guess(h.node, 'About 11 minutes');
+    setSlider(h.node, 0, 2);
+    const time = h.node.querySelectorAll('input[type=range]')[1] as HTMLInputElement;
+    setSlider(h.node, 1, Number(time.max));
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

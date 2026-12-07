@@ -1,0 +1,249 @@
+{
+  "id": "browning",
+  "n": 10,
+  "title": "Why do my mushrooms go grey, and how do onions go brown?",
+  "teaches": "Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster",
+  "parts": [
+    {
+      "title": "A grey puddle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Half a kilo of sliced mushrooms goes into a hot frying pan with a spoon of oil. Within two minutes the pan has gone quiet; the mushrooms have shrunk, a grey-brown liquid is pooling around them, and they are simmering in it. Ten minutes later they are soft, wet and grey. A restaurant serves the same mushrooms golden at the edges, firm and nutty, from the same kind of pan."
+        },
+        {
+          "type": "text",
+          "text": "The difference has little to do with the pan's maximum heat and a great deal to do with water. A mushroom is about 90 percent water, and the moment it gets hot, its cells start to let that water go."
+        }
+      ]
+    },
+    {
+      "title": "Water caps the temperature at 100 °C",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Liquid water at sea level cannot get hotter than 100 °C (212 °F). Any extra heat goes into turning it into steam, and each kilogram of water needs 2.26 megajoules to boil away, more than five times the heat it took to bring it from fridge cold to boiling. A home burner delivers about 1.5 to 2 kilowatts into a pan, enough to boil off roughly 40 to 50 g (about 1½ oz) of water a minute and no more."
+        },
+        {
+          "type": "text",
+          "text": "So while there is standing water in a pan, the pan sits near 100 °C however high the flame. That is far too cool for browning, which needs the food's surface at 140 °C (285 °F) or more. A pan of mushrooms browns only once the water they have released has boiled away. Water, in effect, is a **thermostat**. While food is wet, its surface is held near 100 °C; once it dries, the temperature climbs and browning begins. The next six lessons keep coming back to it."
+        }
+      ]
+    },
+    {
+      "title": "Crowding",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Crowding the pan makes this much worse. A single layer of mushrooms covers the pan; a second layer adds just as much water but no more hot metal to boil it from, and the upper mushrooms steam in the vapour rising from the lower ones. Double the load and the wet stage more than doubles."
+        },
+        {
+          "type": "text",
+          "text": "The figure tracks the pan's temperature and the water standing in it for a load of mushrooms in a 28 cm (11 in) pan on a home burner. Predict first, then change the load."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "crowded-pan",
+          "caption": "A pan of mushrooms on a home burner: the pan's temperature (red line), the water standing in the pan (blue band) and when browning gets going (brown shading). The model is a simple energy budget with rough coefficients.",
+          "task": "Get 200 g or more browning within 5 minutes",
+          "goal": "brown",
+          "options": {
+            "mode": "pan"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A load that fits in one layer releases its water about as fast as the pan can boil it off, so the pan never sinks to 100 °C and browning starts within a few minutes. Beyond one layer, water pools faster than it can boil, the pan drops to 100 °C and stays there for minutes. The cure is to cook in batches, each one small enough to leave space between the pieces, and to let the pan reheat for a minute between batches."
+        },
+        {
+          "type": "text",
+          "text": "Salt changes the timing, not the total. Salt draws water out of mushrooms by osmosis, as lesson 2 showed, so salted at the start they release their water sooner and the pan goes wet sooner; the water has to boil away either way. Salting once they have browned keeps them firmer and lets the browning start without a puddle to fight."
+        }
+      ]
+    },
+    {
+      "title": "The Maillard reaction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Browning on mushrooms, toast, roasted vegetables, coffee beans and onions is mostly the **Maillard reaction**, named after the French chemist Louis-Camille Maillard, who described it in 1912.[^maillard] A sugar molecule reacts with an amino acid, and the products break apart and recombine through hundreds of steps into brown pigments and many hundreds of aroma compounds, the roasted, nutty, savoury smells of cooked food."
+        },
+        {
+          "type": "text",
+          "text": "The reaction runs at any temperature, but slowly at room temperature and far faster in the heat: as a rough guide it doubles in speed with every 10 °C, so a surface at 160 °C (320 °F) browns many times faster than one at 120 °C (250 °F). That steep curve is why a dry surface browns in minutes and a wet one, held at 100 °C, hardly at all. **Caramelisation** is a separate reaction of sugar on its own, without amino acids, and it needs higher temperatures still; in most savoury cooking, including onions, Maillard browning does most of the work."
+        },
+        {
+          "type": "text",
+          "text": "The reaction also runs faster in alkaline conditions, at the top of lesson 3's pH scale, which is why pretzels, dipped in an alkaline bath before baking, turn deep brown,[^pretzel] and why a pinch of baking soda speeds the browning of onions."
+        }
+      ]
+    },
+    {
+      "title": "Onions in 20 minutes, not 60",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recipe that says onions brown in 10 minutes is wrong, as the journalist Tom Scocca showed in a 2012 Slate column that collected dozens of them. Deeply browned onions over gentle heat take 45 minutes to an hour. Onions are wet and full of sugar, so they spend a long time releasing water and then brown slowly, and a cook who turns up the heat to hurry them gets burnt edges and pale middles."
+        },
+        {
+          "type": "text",
+          "text": "The burning happens on the pan, not in the onions. As the onions cook, sugars and proteins leak out and stick to the metal, where, with no water to protect them, they brown fast. This brown crust is the **fond**, and it is flavour, until it burns. **Deglazing** rescues it: a splash of water, about 2 tablespoons, hisses onto the hot pan, dissolves the fond and coats the onions with it. The pan is clean again and can run hot."
+        },
+        {
+          "type": "text",
+          "text": "That gives a faster method. Cook sliced onions over medium-high heat, stirring often. Each time the fond darkens to a deep brown, add a splash of water and scrape it up. Repeat four or five times, and in about 20 minutes the onions are as deeply browned as an hour's slow cooking makes them. A pinch of baking soda, about ⅛ teaspoon for a kilogram of onions, speeds the browning further and makes the onions soft and jammy, good for a soup or a spread and too soft for a garnish."
+        },
+        {
+          "type": "text",
+          "text": "Browning is not always wanted. **Sweating** onions, cooking them gently in fat with a lid on or a pinch of salt so that they soften in their own steam without colour, gives a sweet, mild base for a risotto or a pale soup. The same onion gives a different flavour at each stage, which lesson 13 uses to build a pot."
+        }
+      ]
+    },
+    {
+      "title": "Try it tonight (15 minutes)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Heat two frying pans, about 26 cm (10 in) across, over medium-high heat with a spoon of oil each. Put 400 g (14 oz) of sliced mushrooms into one, piled up. Put 150 g (5 oz) into the other, in a single layer with space around each slice. Leave both alone for 3 minutes, then stir every minute. Note when each pan goes quiet and wet, and when the mushrooms turn golden. The small batch browns first, usually in 4 to 5 minutes; the crowded pan sits in its own liquid for several minutes before it gets there."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: seared mushrooms on toast",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 · 20 minutes",
+          "points": [
+            "400 g (14 oz) mixed mushrooms, torn or thickly sliced",
+            "3 tbsp (45 ml) neutral oil",
+            "15 g (1 tbsp) butter, 1 clove garlic, sliced, and a few thyme leaves",
+            "1 tbsp soy sauce or a splash of sherry vinegar",
+            "Salt and black pepper",
+            "2 thick slices of sourdough, toasted",
+            "To finish: chopped parsley and a spoon of crème fraîche or ricotta (optional)"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat a large pan over medium-high heat until a drop of water skates, add half the oil and half the mushrooms in a single layer, and leave them untouched for 3 minutes, until the undersides are golden. Toss and cook 2 minutes more, then tip them onto a plate. Repeat with the rest. Return all the mushrooms to the pan, turn the heat to medium, add the butter, garlic and thyme, and toss for a minute as the butter foams. Add the soy sauce or vinegar to deglaze, season with salt and pepper now, and spoon onto the toast with parsley and the crème fraîche or ricotta."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: mujaddara, lentils and rice with browned onions",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Levantine · 25 minutes active, 50 total",
+          "points": [
+            "3 large onions (about 750 g), halved and thinly sliced",
+            "4 tbsp (60 ml) olive oil",
+            "A pinch of baking soda, about ⅛ tsp (optional)",
+            "200 g (1 cup) brown or green lentils, rinsed",
+            "200 g (1 cup) long-grain rice, rinsed",
+            "1 tsp ground cumin, ½ tsp ground cinnamon, ½ tsp black pepper",
+            "10 g (1⅔ tsp) fine salt, plus a pinch for the onions, and 600 ml (2½ cups) water",
+            "To serve: 250 g (1 cup) plain yogurt with the juice of ½ lemon, and a cucumber and tomato salad"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Simmer the lentils in plenty of unsalted water for 15 minutes, until they are tender outside but still firm in the middle, then drain. Meanwhile heat the oil in a wide, heavy pan over medium-high heat and add the onions with a pinch of salt and the soda, if using. Stir every minute or so. When the fond on the pan turns dark brown, add 2 tbsp water and scrape it up. Repeat until the onions are deep brown, about 20 minutes. Lift out a third of them for the top."
+        },
+        {
+          "type": "text",
+          "text": "Stir the spices into the onions left in the pan for 30 seconds, then add the rice, drained lentils, salt and 600 ml (2½ cups) water. Bring to a boil, cover, and cook on the lowest heat for 15 minutes, then rest off the heat, covered, for 10 minutes. Fluff with a fork, top with the reserved onions and serve with yogurt and salad."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on browning.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A pan of courgette slices sits in its own liquid and will not brown, although the flame is on full. What is holding it back?",
+                "choices": [
+                  "Standing water holds the pan near 100 °C until it has boiled away",
+                  "Courgettes contain no sugar, so they cannot brown",
+                  "The flame is too hot and is boiling the oil",
+                  "The salt in the courgettes stops the Maillard reaction"
+                ],
+                "answer": 0,
+                "why": "While liquid water stands in the pan, the burner's heat goes into boiling it, and the surface cannot pass about 100 °C."
+              },
+              {
+                "ask": "You have 600 g of mushrooms and one pan that holds 300 g in a single layer. What gives the best browning?",
+                "choices": [
+                  "Two batches of 300 g, reheating the pan between them",
+                  "All 600 g at once on a higher flame",
+                  "All 600 g at once with a lid on to speed things up",
+                  "All 600 g, salted well first to draw out the water"
+                ],
+                "answer": 0,
+                "why": "A second layer adds water without adding hot surface to boil it from, so the crowded pan stalls near 100 °C. Batches keep it dry and hot."
+              },
+              {
+                "ask": "Why does a splash of water help onions brown faster without burning?",
+                "choices": [
+                  "It dissolves the fond onto the onions before it burns, so the pan can run hotter",
+                  "It cools the onions so they brown more evenly",
+                  "Water speeds up the Maillard reaction",
+                  "It steams the onions soft so that they caramelise"
+                ],
+                "answer": 0,
+                "why": "The browning residue on the pan burns long before the onions do. Deglazing dissolves it onto the onions and leaves the pan clean for more high heat."
+              },
+              {
+                "ask": "A pinch of baking soda makes onions brown faster. Why?",
+                "choices": [
+                  "The Maillard reaction runs faster in alkaline conditions",
+                  "Baking soda adds sugar for the reaction",
+                  "Baking soda releases gas that dries the onions",
+                  "Baking soda raises the boiling point of water"
+                ],
+                "answer": 0,
+                "why": "Raising the pH, making the food less acidic, speeds Maillard browning; the soda also softens the onions, so they turn jammy."
+              },
+              {
+                "ask": "Which explains why toast browns but bread steamed for the same time does not?",
+                "choices": [
+                  "Browning needs surface temperatures well above 100 °C, which a wet surface cannot reach",
+                  "Steam washes away the sugars that brown",
+                  "Toasters use radiation, which is the only heat that browns food",
+                  "Bread needs oil to brown"
+                ],
+                "answer": 0,
+                "why": "The Maillard reaction speeds up steeply with temperature. A steamed surface is held near 100 °C, while toast's dry surface climbs far higher."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "While food is wet its surface is held near 100 °C, so browning starts only once the water it releases has boiled away.",
+    "Give food room: cook in single layers, in batches if need be, and let the pan recover between them, because crowding adds water without adding hot surface.",
+    "The **Maillard reaction** between sugars and amino acids makes the browns and roasted aromas of cooked food, and it speeds up steeply with temperature and in alkaline conditions.",
+    "To brown onions faster without burning, run the pan hotter and deglaze with a splash of water each time the fond darkens."
+  ],
+  "footnotes": {
+    "maillard": {
+      "kind": "digression",
+      "title": "The same reaction in your blood",
+      "text": "Maillard was studying how amino acids join into proteins in the body when he heated them with sugar and saw them brown. The first steps of the same reaction run slowly at body temperature: glucose in the blood attaches to haemoglobin over the weeks a red blood cell lives, and the share of altered haemoglobin, measured as HbA1c, is the standard test of long-term blood sugar in diabetes."
+    },
+    "pretzel": {
+      "kind": "technical",
+      "title": "The pretzel bath",
+      "text": "Traditional German pretzels are dipped for a few seconds in a weak solution of lye, sodium hydroxide, before baking. The strongly alkaline surface browns to a deep mahogany within the bake and develops the pretzel's particular flavour. In the oven the thin layer of lye reacts with carbon dioxide and turns into harmless sodium carbonate. A bath of baked baking soda is a gentler home substitute."
+    }
+  }
+}

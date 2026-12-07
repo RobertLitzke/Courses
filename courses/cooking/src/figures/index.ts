@@ -13,6 +13,8 @@ import { COL } from './kit';
 import { photoFigure } from './photo';
 import { saltBenchFigure } from './salt-bench';
 import { phLadderStill } from './ph-ladder';
+import { heatBenchFigure } from './heat-bench';
+import { crowdedPanFigure } from './crowded-pan';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -21,4 +23,6 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   check: checkFigure,
   'salt-bench': saltBenchFigure,
   'ph-ladder': phLadderStill,
+  'heat-bench': heatBenchFigure,
+  'crowded-pan': crowdedPanFigure,
 };
