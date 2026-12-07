@@ -1,0 +1,261 @@
+{
+  "id": "knife",
+  "n": 102,
+  "branch": "tools",
+  "needs": [
+    "aroma"
+  ],
+  "title": "Why is a sharp knife safer?",
+  "teaches": "What makes an edge sharp, honing and sharpening, holding a knife and the food, and how the cut changes the taste of onion and garlic",
+  "parts": [
+    {
+      "title": "A blade that sinks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a knife shop, the seller rests a freshly sharpened blade on a ripe tomato and draws it back once, barely holding the handle. The edge sinks through the taut skin under the knife's own weight, and a slice falls away whole, its seeds still in place. An edge that parts a tomato with no push at all would part a fingertip as easily, and it looks like the wrong thing to hand to someone learning to cook."
+        }
+      ]
+    },
+    {
+      "title": "An edge is a very thin wedge",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A knife cuts by pushing a thin wedge into the food. At its very tip, the **apex**, a sharp edge is about a thousandth of a millimetre across, so a light push on the handle puts roughly a thousand times the pressure on the food that the same push would through a fingertip, and the food parts. Use wears the apex: it rolls over to one side and rounds off, until it is many times wider. The same push then spreads over a wider line, the pressure falls, and the edge crushes before it cuts."
+        },
+        {
+          "type": "text",
+          "text": "That is why a blunt knife is the dangerous one. An old knife from the back of the drawer, pressed on the same tomato, dents the skin and does not cut. It needs more force, and the extra force sends the blade skidding off the smooth skin towards the fingers, or lurching down when it finally breaks through."
+        }
+      ]
+    },
+    {
+      "title": "Honing and sharpening",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **honing steel**, the rod sold with many knife sets, does not remove metal. It pushes a rolled-over edge back into line. A few light strokes on each side, at the same angle as the edge, restore a dulled knife; do it every few uses."
+        },
+        {
+          "type": "text",
+          "text": "Once the edge itself has worn round, only **sharpening** helps: grinding away metal on a whetstone, a guided sharpener or by a professional until two fresh faces meet at a new apex. Most European kitchen knives are ground at about 20 degrees a side, many Japanese ones nearer 15[^sakai]; a thinner angle cuts more easily but chips and rolls sooner. Sharpen when honing no longer brings the edge back, which for most home cooks is once or twice a year."
+        }
+      ]
+    },
+    {
+      "title": "Grip, claw and even pieces",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hold the knife in a **pinch grip**: thumb and the side of the forefinger pinch the blade just in front of the handle, and the other fingers wrap the handle. It gives more control than holding the handle alone. Hold the food in a **claw**, fingertips curled under and knuckles forward, so the flat of the blade rides against the knuckles and the fingertips are always behind the edge."
+        },
+        {
+          "type": "text",
+          "text": "Give the food a flat base before cutting it: halve an onion or slice a strip off a round carrot so it lies still. Put a damp cloth under the board so it cannot slide. Cut by drawing the blade forward or back as it goes down, rather than pressing straight down, which uses the length of the edge and needs less force."
+        },
+        {
+          "type": "text",
+          "text": "Pieces of one size finish together, because heat takes the same time to reach the centre of each (lesson 8's square law); mixed sizes leave some hard and some mushy in the same pan."
+        },
+        {
+          "type": "text",
+          "text": "Keep knives in a block, on a magnetic strip or in sleeves, never loose in a drawer where a reaching hand finds the edge. Let a falling knife fall, and step back rather than catch it."
+        }
+      ]
+    },
+    {
+      "title": "Broken cells and the bite of garlic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The sharp bite of garlic and onion appears only when their cells break, letting an enzyme reach the compounds stored beside it (lesson 7). The cut sets how many cells break. A clove left whole and roasted barely makes any, and turns sweet and soft. Sliced thinly with a sharp knife, it breaks cells only along each cut. Minced, crushed or grated, it breaks nearly all of them, and within seconds the paste is fiercely sharp."
+        },
+        {
+          "type": "text",
+          "text": "Onions work the same way. A blunt knife that crushes as it cuts breaks extra cells and releases more of the compound that stings the eyes. Fewer tears come from a sharp knife and a chilled onion, and from cutting the root end last, since it tends to hold more of that compound."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "The same garlic, prepared different ways.",
+          "task": "Sort all six",
+          "goal": "sorted",
+          "options": {
+            "ask": "Mild and sweet, or sharp?",
+            "groups": [
+              {
+                "name": "Mild and sweet",
+                "color": "sweet"
+              },
+              {
+                "name": "Sharp and pungent",
+                "color": "chilli"
+              }
+            ],
+            "items": [
+              {
+                "name": "Whole cloves roasted in their skins",
+                "group": 0,
+                "why": "Few cells are broken, and heat destroys the enzyme before it can work."
+              },
+              {
+                "name": "Garlic grated raw into a dressing",
+                "group": 1,
+                "why": "Grating breaks nearly every cell, so the enzyme makes as much of the sharp compound as it can."
+              },
+              {
+                "name": "Thin slices fried golden in oil",
+                "group": 0,
+                "why": "Only the cut faces react, and frying turns what little forms mellow and nutty."
+              },
+              {
+                "name": "Crushed to a paste with salt",
+                "group": 1,
+                "why": "Every cell is broken, and the salt grinds them finer still."
+              },
+              {
+                "name": "Whole peeled cloves simmered in a stew",
+                "group": 0,
+                "why": "Barely cut, and the heat stops the enzyme; the cloves soften into the sauce."
+              },
+              {
+                "name": "Finely minced and stirred into raw salsa",
+                "group": 1,
+                "why": "Mincing breaks many cells, and with no heat nothing tames the result."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Recipe: chopped salad",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 as a side · Iranian and Levantine · 15 minutes",
+          "points": [
+            "2 small cucumbers, 3 ripe tomatoes, ½ red onion",
+            "A small handful each of mint and parsley",
+            "Juice of 1 lemon, 3 tbsp olive oil, ½ tsp fine salt, ½ tsp dried mint or sumac"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Halve the tomatoes and scoop out the seeds and juice with a teaspoon. Cut the cucumbers and tomato halves into 5 mm (¼ in) dice: slice lengthways into planks, the planks into batons, and the batons across. Halve the onion through the root, slice it towards the root without cutting through, then across, for a fine dice that holds together while it is cut. Slice the herbs finely with one or two passes, rather than chopping them back and forth, which bruises them."
+        },
+        {
+          "type": "text",
+          "text": "Toss everything with the lemon, oil, salt and dried mint just before eating; the salt draws water from the tomato and cucumber (lesson 2), so dressed early it turns watery."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: spaghetti with garlic, oil and chilli",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 · Italian · 15 minutes",
+          "points": [
+            "200 g (7 oz) spaghetti",
+            "5 cloves garlic, sliced as thinly as you can",
+            "5 tbsp (75 ml) olive oil and ½ tsp chilli flakes",
+            "A handful of parsley, finely chopped; grated parmesan, optional"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Boil the spaghetti in 2 litres of water with 20 g (1 tbsp) salt (lesson 2). About 5 minutes after it goes in, put the oil and the garlic slices in a cold frying pan and warm them over medium-low heat, so the garlic sizzles gently and turns pale gold in about 4 minutes; it turns bitter within seconds if it goes brown. Take the pan off the heat, add the chilli for a few seconds, then 4 tbsp of the pasta water, which spits as it hits the oil."
+        },
+        {
+          "type": "text",
+          "text": "Lift the pasta into the pan a minute before it is done and toss it hard over the heat with more pasta water until the sauce turns cloudy and clings. Stir in the parsley."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on knives.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why is a blunt knife more dangerous than a sharp one?",
+                "choices": [
+                  "It needs more force, so it is more likely to slip or jump when it breaks through",
+                  "Its edge is thicker and cuts deeper",
+                  "It is heavier to hold",
+                  "It tears the food, which makes the board slippery"
+                ],
+                "answer": 0,
+                "why": "A rounded edge spreads the push over a wider line, so more force is needed, and force is what makes the blade skid."
+              },
+              {
+                "ask": "What does a honing steel do?",
+                "choices": [
+                  "Pushes a rolled-over edge back into line without removing metal",
+                  "Grinds a new edge",
+                  "Polishes the blade against rust",
+                  "Makes the edge thinner"
+                ],
+                "answer": 0,
+                "why": "Honing straightens an edge bent by use. Once the edge has worn round, only sharpening on a stone restores it."
+              },
+              {
+                "ask": "Which garlic tastes sharpest?",
+                "choices": [
+                  "Crushed to a paste and used raw",
+                  "Thinly sliced and fried golden",
+                  "Whole cloves roasted in the skin",
+                  "Whole cloves simmered in a stew"
+                ],
+                "answer": 0,
+                "why": "Crushing breaks every cell, and the pungent compound forms within seconds. Heat and few broken cells keep the others mild."
+              },
+              {
+                "ask": "Why should food be cut into pieces of the same size?",
+                "choices": [
+                  "Heat reaches the centre of each at the same time, so they finish together",
+                  "They look neater but cook no differently",
+                  "Smaller pieces always taste better",
+                  "It keeps the knife sharp longer"
+                ],
+                "answer": 0,
+                "why": "Cooking time grows with the square of thickness, so mixed sizes leave some pieces raw and others overcooked."
+              },
+              {
+                "ask": "How should the hand holding the food be placed?",
+                "choices": [
+                  "Fingertips curled under, with the knuckles guiding the side of the blade",
+                  "Fingers flat on the food to hold it still",
+                  "Holding the far end of the food, away from the blade",
+                  "Pressing down on the back of the knife"
+                ],
+                "answer": 0,
+                "why": "In a claw the blade rides against the knuckles, and the fingertips stay behind the edge."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A sharp knife is safer, because it cuts with little force and stays under control where a blunt one skids.",
+    "Hone often to straighten the edge, and sharpen a few times a year once it has worn round.",
+    "Cut pieces to one size so they finish cooking together, and hold the food in a claw.",
+    "The more cells a cut breaks, the sharper garlic and onion taste; whole or sliced and cooked, they turn mild and sweet."
+  ],
+  "footnotes": {
+    "sakai": {
+      "kind": "digression",
+      "title": "Tobacco knives in Sakai",
+      "text": "Many of those thin Japanese edges are ground in Sakai, near Osaka, which has made blades since swordsmiths worked there more than six centuries ago. Its kitchen-knife trade grew after Portuguese traders brought tobacco to Japan in the sixteenth century, and Sakai's smiths began making the fine blades used to shred tobacco leaves, good enough that the shogunate granted them a seal of quality. When the carrying of swords was banned in 1876, many sword makers turned to kitchen knives, and Sakai remains one of the main sources of knives for Japan's professional chefs."
+    }
+  }
+}

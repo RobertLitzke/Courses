@@ -9,6 +9,8 @@ export * from 'didactics/figure';
 export const COL = {
   ink: '#26211d',
   soft: '#625a52',
+  /** With ink and soft, the neutral group colours: a sort whose groups are not ingredients, tastes or temperatures. */
+  steel: '#6f7d86',
   paper: '#fbf8f2',
   grid: 'rgba(38, 33, 29, 0.14)',
   /** The reader's own guess or choice, wherever it is shown. */

@@ -1,0 +1,267 @@
+{
+  "id": "thermometer",
+  "n": 105,
+  "branch": "tools",
+  "needs": [
+    "pans"
+  ],
+  "title": "Is your oven the temperature it says?",
+  "teaches": "How an oven thermostat cycles, checking an oven and finding its hot spots, instant-read, oven and infrared thermometers and their limits, calibrating a probe, and the temperatures worth knowing",
+  "parts": [
+    {
+      "title": "A new flat, the same biscuits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recipe for shortbread has worked for years: 160 °C (320 °F) for 25 minutes, pale gold. In the oven of a new flat, the first batch comes out brown at 18 minutes, and the back row is darker than the front. Nothing about the recipe changed; the dial on the new oven means something different from the dial on the old one."
+        }
+      ]
+    },
+    {
+      "title": "An oven swings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An oven's thermostat is a switch. When the air inside falls below the setting, the element or burner comes on at full power; when the air passes the setting, it goes off. The air temperature therefore rises and falls in a cycle, often 10 to 15 °C either side of the dial, and the average can sit well away from the number on it. It is not unusual for an oven to be 10 to 20 °C out, and an oven drifts further as it ages."
+        }
+      ]
+    },
+    {
+      "title": "The preheat signal comes early",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The preheat signal means only that the air has reached the setting once. The walls and floor are still cooler, and they hold most of the oven's heat. Open the door at that moment and the air falls fast; an oven left 15 to 20 minutes more holds its heat better, which matters most for bread, pastry and anything that should rise or crisp quickly. Fan ovens move the air faster against the food, which heats it faster, so recipes give them a setting about 20 °C lower."
+        }
+      ]
+    },
+    {
+      "title": "Checking an oven",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An **oven thermometer**, a dial or digital one that stays on the shelf, shows what the oven is really doing. Put it in the middle of the middle shelf, set the oven to 180 °C (350 °F), and check it 20 minutes after the preheat signal, then every few minutes for a quarter of an hour, noting the highest and lowest figures. The midpoint between them is the oven's true temperature at that setting. If the midpoint is 195 °C with the dial at 180, set the dial 15 °C lower from then on; if it runs cool, set it higher. Check again at a high setting such as 220 °C, since the error can change."
+        },
+        {
+          "type": "text",
+          "text": "Hot spots need a different test. Cover a large tray with slices of white bread and toast them at 180 °C for 8 to 10 minutes without turning. The pattern of gold and pale slices is a map of the oven; many ovens run hotter at the back and near the element or fan. In everyday baking, turn trays halfway through so each side spends time in the hot part."
+        }
+      ]
+    },
+    {
+      "title": "A probe for the inside of food",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An **instant-read thermometer**, a thin probe with a digital readout, measures the inside of food, which is what decides whether it is done. Push the tip into the thickest part, or the centre of a liquid, away from the pan, and wait for the number to settle. Check it now and then in a glass packed with ice and topped with water, where it should show 0 °C (32 °F);[^celsius] boiling water reads 100 °C (212 °F) only at sea level, about 1 °C less for every 300 m (1,000 ft) of height (lesson 15)."
+        },
+        {
+          "type": "text",
+          "text": "An **infrared thermometer** is aimed at a surface and measures the heat that surface gives off. It is quick for a pan, a pizza stone or a griddle, but it sees only the surface, never the inside of the food, and it puts shiny metal much too low, because polished steel and aluminium give off little heat for their temperature. On seasoned cast iron or a dark pan the figure is true."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Three thermometers, and the jobs each suits.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Which thermometer?",
+            "groups": [
+              {
+                "name": "Instant-read probe",
+                "color": "ink"
+              },
+              {
+                "name": "Oven thermometer",
+                "color": "soft"
+              },
+              {
+                "name": "Infrared",
+                "color": "steel"
+              }
+            ],
+            "items": [
+              {
+                "name": "The centre of a loaf of bread",
+                "group": 0,
+                "why": "Only a probe reaches inside; a crusty loaf is done at about 95 to 99 °C in the middle."
+              },
+              {
+                "name": "A custard sauce on the hob",
+                "group": 0,
+                "why": "Dipped into the liquid, it shows the 80 to 82 °C at which the custard thickens (lesson 17)."
+              },
+              {
+                "name": "Frying oil in a pot",
+                "group": 0,
+                "why": "A probe or clip-on thermometer in the oil, away from the bottom, shows whether it has recovered (lesson T1)."
+              },
+              {
+                "name": "Leftovers reheated in the microwave",
+                "group": 0,
+                "why": "Stir, let it stand, take it out, then check that the coolest part has reached 74 °C (lesson 28). A metal probe never goes in the microwave."
+              },
+              {
+                "name": "Whether the oven reaches 200 °C",
+                "group": 1,
+                "why": "It sits on the shelf and shows the air's swings over several minutes."
+              },
+              {
+                "name": "Whether the oven is right at 220 °C as well as 180 °C",
+                "group": 1,
+                "why": "The error can change with the setting, so check a high one too."
+              },
+              {
+                "name": "The surface of a cast-iron griddle before flatbreads go on",
+                "group": 2,
+                "why": "It reads the dark surface at once without touching it."
+              },
+              {
+                "name": "Whether a pizza stone's surface is hot",
+                "group": 2,
+                "why": "It gives the surface at once; leave the stone longer after that, since the inside lags."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hob settings have no units",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "\"Medium\" on a strong gas burner, a small electric ring and an induction zone means three different heats, and the same pan responds differently on each. Learn a hob by what it does: how many minutes a litre of water takes to boil, lid on, on the largest ring, and how long a dry pan takes to make a drop of water skate across its surface rather than sizzle (lesson 9). Recipes that describe what should happen in the pan, such as \"until the onions are soft and just golden, about 8 minutes\", are more use than the number on the knob."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: map your oven",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "About 1 hour, once",
+          "points": [
+            "An oven thermometer",
+            "A large baking tray and 8 to 12 slices of white sandwich bread",
+            "A notebook, or a note taped inside a cupboard door"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Set the oven to 180 °C (350 °F), conventional, with the thermometer on the middle shelf. Twenty minutes after the preheat signal, check it every 3 minutes for 15 minutes and write down the highest and lowest. Then take the thermometer out with an oven glove, lay the bread over the tray edge to edge and toast it on the middle shelf for 8 to 10 minutes, until the palest slices are just gold, without turning, so the map shows the oven as it is. Photograph the tray before you move it."
+        },
+        {
+          "type": "text",
+          "text": "Write down the midpoint at 180 °C and the hot side or corner. From then on, set the dial by the difference, lower if the oven runs hot and higher if it runs cool, and turn trays at half time if one side browned much faster."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: crème anglaise by thermometer",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 500 ml (2 cups) · French · 20 minutes",
+          "points": [
+            "400 ml (1⅔ cups) whole milk and 100 ml (⅓ cup plus 1 tbsp) double cream",
+            "1 vanilla pod, split, or 1 tsp vanilla extract",
+            "5 egg yolks and 75 g (⅓ cup plus 1 tbsp) sugar"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Scrape the vanilla seeds into the milk and cream, add the pod, and warm until steaming, about 70 °C (158 °F); lift out the pod. Whisk the yolks and sugar in a bowl, then pour in the hot milk slowly, whisking, to temper them (lesson 17). Return everything to the pan over low heat and stir constantly with a spatula, checking with the probe in the middle of the liquid."
+        },
+        {
+          "type": "text",
+          "text": "Take it off the heat the moment it reads 80 to 82 °C (176 to 180 °F) and coats the spatula, and strain it at once into a cold bowl; above about 85 °C it starts to curdle. Stir in the vanilla extract if using. Serve warm or cold, with fruit or a crumble."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on thermometers.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "An oven set to 180 °C swings between 165 and 195 °C over ten minutes on an oven thermometer. What is going on?",
+                "choices": [
+                  "The thermostat switches the heat on and off, and the oven's midpoint is about right",
+                  "The thermometer is broken",
+                  "The oven is 15 °C too hot",
+                  "The fan is faulty"
+                ],
+                "answer": 0,
+                "why": "A thermostat cycles around its setting. The midpoint of the highest and lowest figures is a good guide to the true temperature."
+              },
+              {
+                "ask": "Why wait after the preheat signal before baking bread?",
+                "choices": [
+                  "The walls and shelves, which hold most of the heat, are still cooler than the air",
+                  "The thermostat needs time to settle on the right number",
+                  "The oven light needs to warm up",
+                  "The air is too dry right after preheating"
+                ],
+                "answer": 0,
+                "why": "The signal comes when the air first reaches the setting. Without hot walls the temperature falls fast when the door opens."
+              },
+              {
+                "ask": "How do you check an instant-read thermometer?",
+                "choices": [
+                  "In a glass of ice and water, where it should read 0 °C",
+                  "In hot tap water",
+                  "Against the oven dial",
+                  "In the freezer"
+                ],
+                "answer": 0,
+                "why": "Iced water is reliably 0 °C. Boiling water is 100 °C only at sea level."
+              },
+              {
+                "ask": "An infrared thermometer pointed at a shiny steel pan reads 120 °C, but water dropped in skates. Why?",
+                "choices": [
+                  "Shiny metal gives off little heat for its temperature, so the reading is far too low",
+                  "The pan is only 120 °C on the surface",
+                  "Infrared thermometers read the air above the pan",
+                  "The water is cooling the pan"
+                ],
+                "answer": 0,
+                "why": "Polished metal gives off little infrared. Infrared reads true on dark or seasoned surfaces."
+              },
+              {
+                "ask": "Why are recipes that describe what happens in the pan more useful than a hob setting?",
+                "choices": [
+                  "Medium on one hob is a different heat from medium on another",
+                  "Hob settings are always too hot",
+                  "Recipes are written for gas only",
+                  "Pans heat at the same rate on every hob"
+                ],
+                "answer": 0,
+                "why": "Hob numbers have no units. A cue such as soft and just golden in 8 minutes works on any hob."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "An oven cycles above and below its setting and is often 10 to 20 °C out, so find its true midpoint with an oven thermometer and set the dial by the difference.",
+    "Wait 15 to 20 minutes after the preheat signal for the walls to heat, and map hot spots with a tray of toast.",
+    "Use an instant-read probe for the inside of food, checked in iced water at 0 °C, and an infrared thermometer only on dark surfaces.",
+    "Learn a hob by what it does to water and onions, not by the numbers on its knobs."
+  ],
+  "footnotes": {
+    "celsius": {
+      "kind": "digression",
+      "title": "Celsius upside down",
+      "text": "When the Swedish astronomer Anders Celsius proposed his scale in 1742, water boiled at 0 degrees and froze at 100. The scale was turned the right way up within a few years. In Lyon, Jean-Pierre Christin built a thermometer with 0 for freezing in 1743, and in 1745 the botanist Carl Linnaeus had one made the same way for his greenhouse in Uppsala, a year after Celsius died."
+    }
+  }
+}

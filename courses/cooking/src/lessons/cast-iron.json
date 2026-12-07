@@ -1,0 +1,255 @@
+{
+  "id": "cast-iron",
+  "n": 106,
+  "branch": "tools",
+  "needs": [
+    "pans"
+  ],
+  "title": "How do you look after cast iron and carbon steel?",
+  "teaches": "Seasoning as oil hardened into a coating, rust, washing, acid, how iron heats, carbon steel and enamelled iron, and restoring a rusty pan",
+  "parts": [
+    {
+      "title": "A pan from a car-boot sale",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The cast-iron frying pan cost three pounds at a car-boot sale. It is heavy, black inside and freckled with orange rust round the rim, with a size number cast into its base. The black inside is slick enough that a fried egg slides across it, yet one night left wet in the sink would start new rust by morning."
+        }
+      ]
+    },
+    {
+      "title": "Seasoning is hardened oil",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bare iron is grey and rough, and it rusts. The black surface of a used pan is **seasoning**: oil that has been heated, in a very thin film, until it has turned into a hard, smooth coating bonded to the metal. Heat and the oxygen in the air break the oil's long fatty chains open, and the broken ends bond to one another and to the iron, building a tough network, the same chemistry that dries linseed oil into the skin of an oil painting. It keeps water off the iron, so the pan rusts far less, and gives food a slick surface to release from."
+        },
+        {
+          "type": "text",
+          "text": "Any neutral cooking oil works, though oils with many double bonds in their chains, such as flaxseed, harden fastest. The coat builds best in thin layers baked hot: a film thick enough to pool turns sticky and gummy instead of hard, and later peels off in flakes. Every time a pan is used to fry or roast with a little fat, it adds a little to the seasoning, which is why an old pan in daily use is the best-seasoned of all."
+        }
+      ]
+    },
+    {
+      "title": "Washing, rust and acid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Wash a cast-iron pan while it is still warm, with hot water, a brush or a scourer and, if it needs it, a little washing-up liquid. Today's washing-up liquids are mild detergents; the old rule against soap dates from soaps made with lye, a strong alkali that could strip the coating. Never soak the pan and never put it in a dishwasher. Dry it at once, then set it on a low heat for a minute to drive off the last water, and wipe a few drops of oil over the inside with paper while it is warm."
+        },
+        {
+          "type": "text",
+          "text": "Rust is iron reacting with water and oxygen. A spot of it is no disaster: scrub it off with steel wool, wash, dry on the heat and oil the patch. Acid does more damage than water. Tomatoes or vinegar simmered for more than about half an hour dissolve the seasoning and some of the iron, which gives the food a metallic taste and leaves dull patches on the pan.[^ironfish] A splash of wine to free the brown bits after searing (lesson 10) does no harm; a tomato sauce simmered for an hour belongs in a different pot."
+        }
+      ]
+    },
+    {
+      "title": "Slow to heat, slow to cool",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cast iron is a poor conductor for a metal, carrying heat about a quarter as well as aluminium and an eighth as well as copper. On a ring smaller than the pan, it gets hot over the flame and stays much cooler at the edges, so heat it slowly, for 5 to 10 minutes over a medium flame, until the whole surface is evenly hot. It is also heavy, and a heavy pan holds a great deal of heat (lesson 9), so once hot it hardly cools when food goes in. That makes it the pan for searing and flatbreads, and for the oven, where the walls heat it evenly from every side."
+        },
+        {
+          "type": "text",
+          "text": "**Carbon steel** is iron with a little carbon in it, made into thinner, lighter pans: woks (lesson 16), crêpe and omelette pans, and the French pans used in restaurant kitchens. It heats and cools faster than cast iron and is looked after the same way. **Enamelled cast iron**, coated inside with a layer of glass, needs no seasoning, does not rust and stands up to acid, which makes it the pot for long braises and tomato sauces, but food sticks to it more readily when frying."
+        }
+      ]
+    },
+    {
+      "title": "Jobs for an iron pan",
+      "blocks": [
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Jobs for a seasoned cast-iron or carbon-steel pan.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Good in iron, or better in another pan?",
+            "groups": [
+              {
+                "name": "Good in iron",
+                "color": "good"
+              },
+              {
+                "name": "Better in another pan",
+                "color": "bad"
+              }
+            ],
+            "items": [
+              {
+                "name": "Searing slices of halloumi or tofu",
+                "group": 0,
+                "why": "The stored heat keeps the surface hot as the food goes in, so it browns instead of steaming."
+              },
+              {
+                "name": "Cornbread baked in the oven",
+                "group": 0,
+                "why": "A preheated pan gives a crisp, brown crust on the bottom and sides."
+              },
+              {
+                "name": "Charring tortillas or flatbreads",
+                "group": 0,
+                "why": "A dry, very hot surface that holds its heat."
+              },
+              {
+                "name": "A pan pizza",
+                "group": 0,
+                "why": "Oil and stored heat fry the base crisp."
+              },
+              {
+                "name": "A tomato sauce simmered for an hour",
+                "group": 1,
+                "why": "The long acid simmer dissolves seasoning and iron and tastes metallic; use enamel or stainless steel."
+              },
+              {
+                "name": "Caramel, judged by its colour",
+                "group": 1,
+                "why": "Against a black surface the colour is hard to read; a pale stainless pan shows it."
+              },
+              {
+                "name": "A soft French omelette in a pan that is not yet seasoned",
+                "group": 1,
+                "why": "Eggs stick to a new seasoning; a non-stick or a long-used pan is kinder."
+              },
+              {
+                "name": "Boiling potatoes for mash",
+                "group": 1,
+                "why": "Twenty minutes of boiling water wears the seasoning and leaves the pan wet, for no gain over any other pot."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Recipe: seasoning or restoring a pan",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "About 3 hours for three coats, mostly in the oven",
+          "points": [
+            "Steel wool and washing-up liquid, for a rusty pan",
+            "1 to 2 tsp flaxseed, rapeseed or sunflower oil",
+            "Kitchen paper"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "For a rusty or sticky pan, scrub it with steel wool and hot soapy water down to clean metal, rinse, and dry it completely on the hob. Heat the oven to 250 °C (480 °F), or as hot as it goes. Rub a few drops of oil all over the pan, inside, outside and the handle, then wipe it off again with clean paper as if you had made a mistake, until it looks dry, not greasy, with only a faint sheen. What is left is the right amount."
+        },
+        {
+          "type": "text",
+          "text": "Open a window: the oil smokes for the first part of the bake and may set off the smoke alarm. Bake the pan upside down for 1 hour, with a sheet of foil on the shelf below in case of drips. Turn off the oven and leave the pan to cool inside. Repeat the oiling and baking two or three times for a fresh coat, handling the pan with oven gloves; the pan should turn from brown to a smooth, satin black. Fry something oily in it first, such as the halloumi slices from the sort above or a batch of shallow-fried potatoes, and avoid acid for a few weeks."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: skillet cornbread",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 8 · American South · 10 minutes active, 45 total with the oven heating",
+          "points": [
+            "40 g (3 tbsp) butter, for the pan",
+            "180 g (1¼ cups) fine or medium cornmeal or polenta and 120 g (1 cup) plain flour",
+            "2 tsp baking powder, ½ tsp baking soda, 1 tsp fine salt, 1 tbsp sugar",
+            "2 eggs and 350 ml (1½ cups) buttermilk, or milk soured with 1 tbsp lemon juice (lesson 26)"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Put the butter in a 25 cm (10 in) cast-iron pan and put it in the oven as it heats to 220 °C (425 °F, gas 7), or 200 °C (400 °F) with a fan. Mix the dry ingredients in a bowl, and beat the eggs into the buttermilk in another. From now on the handle is as hot as the pan, so use an oven glove every time you touch it."
+        },
+        {
+          "type": "text",
+          "text": "When the butter has melted and begun to brown, take the pan out, swirl the butter round the sides, and pour all but about 1 tbsp of it into the buttermilk, leaving that in the pan. Stir the wet ingredients into the dry until just combined (lesson 23), pour the batter into the hot pan, where it should sizzle at the edges, and bake for 20 to 25 minutes, until golden and a skewer comes out clean. Turn it out and eat it warm, with butter and honey or alongside the black beans of lesson 14."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on iron pans.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What is the seasoning on a cast-iron pan?",
+                "choices": [
+                  "Oil heated in thin layers until it has set into a hard coating",
+                  "Grease left from past cooking",
+                  "A factory paint",
+                  "A layer of rust that protects the iron"
+                ],
+                "answer": 0,
+                "why": "Heat and air break oil's chains and join them into a tough network bonded to the iron, like drying linseed oil."
+              },
+              {
+                "ask": "Why is a thin film of oil better than a thick one when seasoning?",
+                "choices": [
+                  "A thin film hardens completely; a thick one stays sticky and flakes",
+                  "A thick film uses too much oil",
+                  "A thin film soaks into the iron",
+                  "A thick film rusts"
+                ],
+                "answer": 0,
+                "why": "Oil must meet air and heat throughout to harden. Pools stay gummy."
+              },
+              {
+                "ask": "Is washing-up liquid bad for a seasoned pan?",
+                "choices": [
+                  "No; modern detergent does not strip a hardened seasoning, though soaking does harm",
+                  "Yes; any soap removes seasoning",
+                  "Only if the water is hot",
+                  "Yes, unless the pan is enamelled"
+                ],
+                "answer": 0,
+                "why": "The old rule came from lye soaps. The danger to iron is long contact with water and acid."
+              },
+              {
+                "ask": "Why should a cast-iron pan be heated slowly before searing?",
+                "choices": [
+                  "Iron conducts heat poorly, so it needs time to heat evenly across its surface",
+                  "Seasoning only works below 150 °C",
+                  "The handle gets hot too quickly",
+                  "Slow heating makes it non-stick"
+                ],
+                "answer": 0,
+                "why": "Over a small flame the middle overheats while the edges stay cool. Five to ten minutes on medium spreads the heat to the edges."
+              },
+              {
+                "ask": "Which pot suits a tomato sauce simmered for an hour?",
+                "choices": [
+                  "An enamelled cast-iron or stainless steel pot",
+                  "A bare cast-iron pan",
+                  "A carbon-steel wok",
+                  "Any iron pan, if it is well seasoned"
+                ],
+                "answer": 0,
+                "why": "Long acid simmering dissolves seasoning and iron. Enamel and stainless steel do not react."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Seasoning is oil baked in thin layers until it sets into a hard, smooth coating that keeps water off the iron.",
+    "Wash an iron pan without soaking, dry it on the heat and wipe it with a few drops of oil; scrub off rust and re-season.",
+    "Keep long acid simmers out of bare iron, and use enamel or stainless steel for them.",
+    "Cast iron heats unevenly but holds a lot of heat, so preheat it slowly and use it for searing and baking."
+  ],
+  "footnotes": {
+    "ironfish": {
+      "kind": "digression",
+      "title": "An iron fish in the soup pot",
+      "text": "Iron that leaves a pan ends up in the food, and in places where iron deficiency is common that can be useful. In 2008 the Canadian science student Christopher Charles, working in Cambodia, where many women were anaemic, designed a small iron ingot in the shape of a fish, a local symbol of luck, to be boiled in the family's soup or drinking water with a squeeze of lemon. Acid dissolves a little iron from it each time. A randomised trial among Cambodian women, published in 2017, found that the fish did not raise their haemoglobin, since much of the anaemia there had causes other than a lack of iron, but the chemistry is the same that makes a tomato sauce taste of the pan."
+    }
+  }
+}
