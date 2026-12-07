@@ -1,0 +1,235 @@
+{
+  "id": "symmetry",
+  "n": 401,
+  "title": "Why do crystals come in so few shapes?",
+  "teaches": "Symmetry as the repeat of a crystal's pattern; why a repeating pattern can turn only by a half, third, quarter or sixth of a turn; the seven crystal systems with a mineral for each; how a crystal's symmetry helps name it; and the quasicrystals that broke the rule",
+  "parts": [
+    {
+      "title": "A New Year's gift",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the winter of 1610, as he later told it, the astronomer Johannes Kepler was crossing a bridge in Prague, worrying about what to give his patron for the new year, when snowflakes began to land on his coat. Each had six arms. He went home and wrote a short book about them as his gift, *On the Six-Cornered Snowflake*. Why six, he asked, and never five or seven? He guessed that ice was built of tiny identical balls packed as closely as they would go, as a grocer stacks cannon balls or a bee packs its cells, and that the six-fold shape of the flake came from the packing. He could not prove it, and said so."
+        },
+        {
+          "type": "text",
+          "text": "Kepler's guess was right in spirit. Almost every crystal is a pattern of atoms that repeats, the same arrangement over and over in three directions, and the shape of the whole crystal follows from the symmetry of the pattern. That puts a surprisingly strict limit on the shapes crystals can have."
+        }
+      ]
+    },
+    {
+      "title": "Turning a pattern",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shape has **rotational symmetry** if a part turn leaves it looking the same. A square looks the same after a quarter turn, so it has four-fold symmetry; an equilateral triangle, three-fold; a hexagon, six-fold. A starfish has five-fold symmetry, and so does a pentagon. A flower or a starfish can have any number of arms. A repeating pattern cannot."
+        },
+        {
+          "type": "text",
+          "text": "The reason is that a repeating pattern must fill space with no gaps. Try fitting regular tiles of one shape round a single point, as in the figure, and only three shapes close the circle exactly: triangles, squares and hexagons."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tiles",
+          "caption": "Fitting regular tiles of one shape round a point.",
+          "task": "Find the shape that leaves a gap",
+          "goal": "gap"
+        },
+        {
+          "type": "text",
+          "text": "The tiles are flat, but the same arithmetic holds for each layer of atoms in a crystal, since every layer must itself repeat without gaps. Polygons with seven or more sides leave gaps in the same way as the octagon. A repeating pattern can turn by a half, a third, a quarter or a sixth of a turn and match itself, and by nothing else: no five-fold, no seven-fold, no eight-fold symmetry in any crystal. This is why salt crystals are cubes and quartz crystals six-sided prisms, and why no mineral grows as a pentagonal prism. Pyrite sometimes grows as a twelve-faced shape whose faces look like pentagons, the **pyritohedron**, but its pentagons are irregular, with one edge a different length from the other four, and the whole shape has only two-fold and three-fold symmetry."
+        }
+      ]
+    },
+    {
+      "title": "Seven families",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Combining the allowed turns with mirror planes, flat planes across which one half of the pattern is the reflection of the other, gives a limited number of ways for a pattern to be symmetrical, and mineralogists sort them into seven **crystal systems**. Each mineral belongs to one, whatever the size or shape of a particular crystal."
+        },
+        {
+          "type": "key_ideas",
+          "title": "The seven crystal systems",
+          "points": [
+            "**Cubic**: three equal directions at right angles; cubes, octahedra and twelve-faced shapes. Halite, pyrite, galena, fluorite, magnetite, garnet, diamond.",
+            "**Tetragonal**: like a cube stretched or squashed along one direction; square prisms. Zircon, chalcopyrite.",
+            "**Hexagonal**: a six-fold axis; six-sided prisms. Beryl, emerald, apatite.",
+            "**Trigonal**: a three-fold axis; often six-sided prisms whose ends show the three-fold pattern, or slanted rhombs. Quartz, calcite, corundum, tourmaline, hematite.",
+            "**Orthorhombic**: three unequal directions at right angles; brick and matchbox shapes. Olivine, topaz, sulfur, barite.",
+            "**Monoclinic**: one direction tilted; slanted prisms. Gypsum, orthoclase (potassium feldspar), mica, hornblende, augite.",
+            "**Triclinic**: no right angles and no turns that match the pattern except a whole turn. Plagioclase feldspar, microcline, kyanite, turquoise."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Real crystals are seldom perfect. A crystal that grew faster on one side, or against a wall, is lopsided, with some faces large and others small, but the angles between its faces never change, as Steno found with quartz in the lesson on geodes, and the symmetry shows in those angles, not in the outline."
+        }
+      ]
+    },
+    {
+      "title": "Symmetry in the hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a rock-shop table, symmetry is a quick first sort. A crystal that is a cube or an octahedron is cubic: pyrite if brassy and heavy, galena if grey and very heavy, fluorite if glassy and purple or green, magnetite if black and magnetic. A round crystal with twelve or twenty-four faces is most often garnet. A six-sided prism is quartz, beryl or apatite; quartz is trigonal, and its six-sided prism hides a three-fold pattern that shows in the faces of its point, which alternate large and small. Quartz also shows fine horizontal lines across its prism faces and a six-faced point; beryl usually has a flat end. A long prism with a rounded triangular cross-section and lengthwise grooves is tourmaline. A clear crystal that breaks into slanted rhombs is calcite."
+        },
+        {
+          "type": "text",
+          "text": "Symmetry also explains the cleavage of the lesson on calcite. The planes of weak bonds in a crystal repeat with the pattern, so a cubic mineral such as halite or galena cleaves in three equal directions at right angles, giving cubes, and a trigonal one such as calcite in three directions that are equal but slanted, giving rhombs."
+        }
+      ]
+    },
+    {
+      "title": "Five-fold after all",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On 8 April 1982, at the National Bureau of Standards near Washington, the Israeli materials scientist Dan Shechtman was studying a rapidly cooled alloy of aluminium and manganese with an electron microscope. The pattern of spots it made had ten-fold symmetry, which by every textbook was impossible for a crystal. He checked for every known trick, such as several crystals grown together at angles, and found none. For two years no journal would take the paper, and his group leader asked him to leave the group. Linus Pauling, twice a Nobel laureate, is reported to have said that there are no quasicrystals, only quasi-scientists."
+        },
+        {
+          "type": "text",
+          "text": "Shechtman was right. His alloy was ordered, every atom in its place, but its pattern never exactly repeats. In the 1970s the mathematician Roger Penrose had drawn a tiling of the same kind: two shapes of rhomb that cover a floor with no gaps and five-fold symmetry, because the pattern never repeats. Such materials are called **quasicrystals**, and the definition of a crystal was changed to include them. Shechtman received the Nobel Prize in Chemistry in 2011. In 2009 a natural quasicrystal turned up in a grain from a meteorite found in the Koryak Mountains of far-eastern Russia, the first ever found in a rock, and it was named **icosahedrite**.[^khatyrka]"
+        }
+      ]
+    },
+    {
+      "title": "The tray: crystal shapes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray holds well-formed crystals of the kind sold on rock-shop tables. Look at the shape first, then test."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Turn a crystal in the light and count the directions its faces flash.",
+          "options": {
+            "tests": [
+              3
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Crystals of several systems from a rock-shop table.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "symmetry",
+            "species": [
+              "halite",
+              "pyrite",
+              "galena",
+              "fluorite",
+              "magnetite",
+              "garnet",
+              "quartz",
+              "beryl",
+              "tourmaline",
+              "calcite",
+              "gypsum",
+              "k-feldspar"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "double"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on crystal symmetry.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why can no crystal have five-fold symmetry?",
+                "choices": [
+                  "A crystal's pattern must repeat with no gaps, and pentagons cannot fill space round a point without leaving a gap",
+                  "No mineral contains five kinds of atom",
+                  "Five-fold crystals are possible but grow too slowly to form",
+                  "Atoms always bond in pairs, so a crystal's symmetry must be two-fold, four-fold or six-fold"
+                ],
+                "answer": 0,
+                "why": "Only half, third, quarter and sixth turns fit a repeating pattern; three-fold symmetry is odd and allowed, so evenness is not the rule."
+              },
+              {
+                "ask": "A brassy crystal has twelve faces that look like pentagons. Does that break the rule?",
+                "choices": [
+                  "No: it is a pyritohedron of pyrite, whose pentagons are irregular, and its symmetry is only two-fold and three-fold",
+                  "Yes: pyrite is the one five-fold mineral",
+                  "Yes: it must be a quasicrystal",
+                  "No: twelve faces is a cubic shape, and cubes have five-fold symmetry"
+                ],
+                "answer": 0,
+                "why": "The faces are not regular pentagons, so the shape has no five-fold axis."
+              },
+              {
+                "ask": "Which pair of minerals belong to the cubic system?",
+                "choices": [
+                  "Garnet and fluorite",
+                  "Quartz and calcite",
+                  "Gypsum and mica",
+                  "Olivine and topaz"
+                ],
+                "answer": 0,
+                "why": "Garnet grows as twelve-faced shapes and fluorite as cubes or octahedra; quartz and calcite are trigonal, gypsum and mica monoclinic, olivine and topaz orthorhombic."
+              },
+              {
+                "ask": "What did Dan Shechtman find in 1982?",
+                "choices": [
+                  "An ordered alloy with ten-fold symmetry whose pattern never exactly repeats, now called a quasicrystal",
+                  "A natural mineral with true five-fold symmetry in the rock of an Israeli mine",
+                  "The first crystal with seven-fold symmetry that repeats",
+                  "That quartz is really cubic"
+                ],
+                "answer": 0,
+                "why": "A quasicrystal is ordered but not periodic, which is how it escapes the rule."
+              },
+              {
+                "ask": "From an earlier tray: a clear, double-pointed crystal from a pit near Herkimer scratches glass and leaves a diamond tester silent. What is it?",
+                "choices": [
+                  "Quartz",
+                  "Diamond",
+                  "Calcite",
+                  "Cubic zirconia"
+                ],
+                "answer": 0,
+                "why": "Double-pointed quartz; diamond beeps, calcite does not scratch glass, and cubic zirconia is sold cut."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A crystal is a repeating pattern of atoms, and a repeating pattern can turn only by a half, third, quarter or sixth of a turn, so no crystal has five-fold symmetry.",
+    "Mineralogists sort the possible symmetries into seven crystal systems, from cubic to triclinic, and each mineral belongs to one whatever the shape of a given crystal.",
+    "Symmetry is a quick first sort: cubes and octahedra are cubic minerals such as pyrite, galena and fluorite, twelve-faced balls are garnet, and six-sided prisms are quartz, beryl or apatite.",
+    "Quasicrystals, found by Shechtman in 1982 and later in a meteorite, are ordered but never exactly repeat, which lets them have five-fold symmetry."
+  ],
+  "footnotes": {
+    "khatyrka": {
+      "kind": "digression",
+      "title": "A quasicrystal from space",
+      "text": "The physicist Paul Steinhardt spent years searching collections for a natural quasicrystal, and the mineralogist Luca Bindi found it in a museum grain; an expedition in 2011 went back to the Koryak stream for more. The grains turned out to come from a meteorite, now called Khatyrka, and the quasicrystal formed, as best anyone can tell, in a collision between bodies in the early solar system."
+    }
+  }
+}

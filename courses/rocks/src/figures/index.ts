@@ -46,6 +46,7 @@ import { headstonesFigure } from './headstones';
 import { meteoriteStill, meteorwrongStill, strewnFigure } from './meteorite';
 import { backlightFigure } from './backlight';
 import { varvesFigure } from './varves';
+import { braggFigure, polarFigure, thinSectionStill, tilesFigure } from './crystals';
 import { goreStill, karstStill, slateColourStill, springsStill, stromatoliteStill, vugStill } from './albany';
 import { duniteStill, flowStill, furnaceStill, sourcesStill, volcanoStill } from './pnw';
 
@@ -106,4 +107,8 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   slatecolour: slateColourStill,
   vug: vugStill,
   gore: goreStill,
+  tiles: tilesFigure,
+  bragg: braggFigure,
+  thinsection: thinSectionStill,
+  polar: polarFigure,
 };

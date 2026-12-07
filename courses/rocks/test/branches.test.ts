@@ -45,3 +45,55 @@ describe('the varves', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+const setRange = (node: HTMLElement, value: number) => {
+  const input = node.querySelector('input[type=range]') as HTMLInputElement;
+  input.value = String(value);
+  input.dispatchEvent(new Event('input'));
+};
+
+describe('tiles round a point', () => {
+  it('closes the circle only for triangles, squares and hexagons', async () => {
+    const { around } = await import('../src/figures/crystals');
+    expect(around(3)).toEqual({ fit: 6, gap: 0 });
+    expect(around(4)).toEqual({ fit: 4, gap: 0 });
+    expect(around(6)).toEqual({ fit: 3, gap: 0 });
+    expect(around(5)).toEqual({ fit: 3, gap: 36 });
+    expect(around(8)).toEqual({ fit: 2, gap: 90 });
+  });
+  it('is done once the pentagons are shown', async () => {
+    const h = FIGURES.tiles(context(), 'gap');
+    guess(h.node, 'Pentagons');
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('Bragg reflection', () => {
+  it('is bright only where the extra path is a whole number of wavelengths', async () => {
+    const { bragg, extra } = await import('../src/figures/crystals');
+    expect(extra(14)).toBeCloseTo(1, 6);
+    expect(bragg(14)).toBeCloseTo(1, 6);
+    expect(bragg(10)).toBeLessThan(0.05);
+    expect(bragg(29)).toBeGreaterThan(0.8);
+  });
+  it('is done at a bright angle after the guess', async () => {
+    const h = FIGURES.bragg(context(), 'bright');
+    guess(h.node, 'It flashes bright only at a few exact angles');
+    setRange(h.node, 14);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('a grain between crossed polarisers', () => {
+  it('goes dark four times a turn', async () => {
+    const { shine } = await import('../src/figures/crystals');
+    for (const d of [0, 90, 180, 270]) expect(shine(d)).toBeLessThan(1e-9);
+    for (const d of [45, 135, 225, 315]) expect(shine(d)).toBeCloseTo(1, 9);
+  });
+  it('is done when a quartz grain is turned to extinction', async () => {
+    const h = FIGURES.polar(context(), 'dark');
+    guess(h.node, 'Four times');
+    setRange(h.node, 90);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

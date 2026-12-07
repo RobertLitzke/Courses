@@ -1,0 +1,199 @@
+{
+  "id": "thin-sections",
+  "n": 403,
+  "title": "What does a rock look like sliced thinner than paper?",
+  "teaches": "How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarised light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel",
+  "parts": [
+    {
+      "title": "A gentleman in Sheffield",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Henry Clifton Sorby never needed a job. His father, a Sheffield toolmaker, died when he was 21 and left him a comfortable income, and he spent the rest of a long life doing science in a laboratory in his own house. In the late 1840s he learned a trick from a naturalist friend, William Crawford Williamson, who used it on fossil plants: glue a chip of stone to a glass slide, grind it flat, turn it over and grind it again, thinner and thinner, until light comes through it. Sorby turned the trick on ordinary rocks. In 1851 he published a description of a sandstone seen this way, one of the first studies of a rock in thin section."
+        },
+        {
+          "type": "text",
+          "text": "Many geologists of the day found the idea faintly ridiculous. Rocks were studied by walking over them, hammer in hand, mapping where one kind gave way to another, and a microscope was for insects and pond water. Sorby answered, in a debate with the physicist John Tyndall, that mountains must indeed be examined with the microscope. Within a few decades, the polarising microscope was a standard tool of geology."
+        }
+      ]
+    },
+    {
+      "title": "Thinner than paper",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **thin section** is a slice of rock 0.03 mm thick, about a third of the thickness of a sheet of printer paper, glued to a glass slide under a thin cover glass. At that thickness most minerals are transparent; only metal ores such as pyrite and magnetite stay black. Under the microscope the grains appear in their true shapes and in place, so the three texture questions, whether the grains interlock, are cemented, or are lined up, can be answered at a glance, even for a rock far too fine for the hand lens."
+        },
+        {
+          "type": "text",
+          "text": "Sorby's microscope had something more. Below the slide was a polariser, a **Nicol prism**, made of clear calcite, which the Edinburgh physicist William Nicol had designed in 1828 to let through only light vibrating in one direction, and above it a second one, which could be turned. With one polariser, each mineral shows its own colour and shape: quartz clear, feldspar slightly cloudy where weathering has begun to turn it into clay, biotite brown. With both, turned at right angles to each other, the field goes black, and the mineral grains light up in greys and bright colours, each according to how it bends light. The next lesson explains why."
+        },
+        {
+          "type": "diagram",
+          "id": "thinsection",
+          "caption": "One view of a granite thin section, with one polariser and between crossed polarisers. Schematic."
+        }
+      ]
+    },
+    {
+      "title": "What a slice shows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Between crossed polarisers, minerals that look alike in the hand become easy to tell apart. Quartz shines in clean greys and whites. Plagioclase shows fine parallel stripes of light and dark, like a barcode: each stripe is a thin layer of crystal turned the other way, called **twinning**, and it marks plagioclase as surely as any test. Mica blazes in pinks, greens and blues. Garnet, a cubic mineral, stays black at every angle."
+        },
+        {
+          "type": "text",
+          "text": "Texture shows just as clearly. A granite is a mosaic of interlocking grains that grew against one another. A sandstone shows rounded grains, often with a thin rim of clay or iron oxide, held together by a cement of calcite or of quartz grown over the grains. A schist shows its micas lined up, wrapping around grains of garnet that grew while the rock was squeezed, and the specks trapped inside a garnet as it grew can show that it rolled as the rock was squeezed. Geologists use these textures to read a rock's history: what it crystallised from, how it was buried, which way it was pushed."
+        }
+      ]
+    },
+    {
+      "title": "Bubbles that remember",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sorby noticed something smaller still. Many crystals in his sections held tiny pockets of liquid, each with a bubble, like those in Herkimer diamonds. In 1858 he proposed that each pocket had been full of hot liquid when the crystal grew, and that the bubble had opened as the liquid cooled and shrank more than the crystal around it. By measuring how big the bubble was, he estimated the temperature at which the crystal grew. Modern geologists do the same thing more precisely, by heating a section on a microscope stage until the bubble vanishes; these **fluid inclusions** are one of the main ways of finding how hot the water was that laid down a vein of ore."
+        }
+      ]
+    },
+    {
+      "title": "Steel under the microscope",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sheffield made steel, and in 1863 Sorby turned his methods on it. Steel is opaque, so he polished a surface instead of slicing it, etched it lightly with acid, and looked at it by reflected light. The polished iron showed grains and patterns, some like the pearly layers of a shell, and he showed that the strength of steel depended on how a small amount of carbon was arranged among the iron crystals. Metallurgists paid little attention for twenty years, then took up his methods, which are still in use. The same reasoning applies to a rock and a sword: the properties of the whole come from the grains and how they fit together."
+        }
+      ]
+    },
+    {
+      "title": "The tray: rocks under the lens",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Without a polarising microscope, the hand lens is the field version of Sorby's method. Wet each stone, then look closely at how its grains fit."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Wet a stone and look again with the lens.",
+          "options": {
+            "tests": [
+              1
+            ]
+          }
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Rocks of the three families, read by their texture.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "thin-sections",
+            "species": [
+              "granite",
+              "gabbro",
+              "basalt",
+              "sandstone",
+              "limestone",
+              "shale",
+              "schist",
+              "gneiss",
+              "marble",
+              "quartzite",
+              "garnet-rock"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "heft",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on thin sections.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "How thick is a standard thin section, and why that thick?",
+                "choices": [
+                  "0.03 mm, thin enough that most minerals let light through",
+                  "1 mm, thick enough to hold together",
+                  "0.3 mm, so that colours are strong enough to see",
+                  "One atom, to see each atom"
+                ],
+                "answer": 0,
+                "why": "At 0.03 mm almost every mineral except the metal ores is transparent, and since the colours depend on thickness, one standard makes them comparable."
+              },
+              {
+                "ask": "Between crossed polarisers, a grain shows fine parallel stripes of light and dark, like a barcode. What is it?",
+                "choices": [
+                  "Plagioclase feldspar, showing its twinning",
+                  "Quartz",
+                  "Garnet",
+                  "Mica"
+                ],
+                "answer": 0,
+                "why": "Repeated thin twins turned opposite ways give plagioclase its stripes; quartz is plain grey, garnet black, mica brightly coloured."
+              },
+              {
+                "ask": "Which mineral stays black at every angle between crossed polarisers?",
+                "choices": [
+                  "Garnet",
+                  "Quartz",
+                  "Calcite",
+                  "Biotite"
+                ],
+                "answer": 0,
+                "why": "Garnet is cubic: light passes through it the same way in every direction, so it does not get through the second polariser."
+              },
+              {
+                "ask": "What did Sorby learn from the tiny bubbles in liquid-filled pockets in crystals?",
+                "choices": [
+                  "Roughly how hot the liquid was when the crystal grew, since the bubble opened as the liquid cooled and shrank",
+                  "How old the crystal was",
+                  "How deep the sea was above it",
+                  "That air leaks into rocks over time"
+                ],
+                "answer": 0,
+                "why": "The bubble's size, or the temperature at which it vanishes when the crystal is heated, records the growth temperature."
+              },
+              {
+                "ask": "From an earlier tray: a dark red crystal from an Adirondack pit scratches glass and breaks into flat plates with sharp edges. What is it?",
+                "choices": [
+                  "Garnet",
+                  "Hematite",
+                  "Red jasper",
+                  "Rhodochrosite"
+                ],
+                "answer": 0,
+                "why": "Gore Mountain garnet breaks along its parting into sharp plates; hematite gives a red-brown streak and jasper breaks with curved fractures."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A thin section is a slice of rock 0.03 mm thick, at which most minerals are transparent, so grains can be seen in their true shapes and in place; Sorby first studied rocks this way around 1850.",
+    "Between crossed polarisers, minerals light up in their own ways: quartz in greys, plagioclase in barcode stripes, mica in bright colours, and garnet stays black.",
+    "Thin sections show texture at once, interlocking, cemented or aligned grains, and tiny fluid inclusions in crystals record how hot they grew.",
+    "Sorby turned the same approach on polished steel, showing that its strength depends on how carbon is arranged among its grains."
+  ],
+  "footnotes": {}
+}

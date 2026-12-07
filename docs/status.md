@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 41 | 47 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.2 beta | 39 | 0 | 0 | 39 | 39 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.2 beta | 43 | 0 | 0 | 43 | 43 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.3 beta | 2026-12-07 | no: 41 to copy-edit, 47 to fact-check |
-| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 39 to copy-edit, 39 to fact-check |
+| Rocks & Minerals | 0.2 beta | 2026-12-07 | no: 43 to copy-edit, 43 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -797,6 +797,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 306 | Why are Herkimer diamonds so clear? (`herkimer`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | The double-pointed quartz crystals of the Mohawk valley: how they grew loose and slowly in cavities of the Cambrian Little Falls dolostone long after the rock formed, what their specks of tar and moving bubbles record, how to tell them from diamond, glass and cubic zirconia, and how a fee dig works. |
 | 307 | How did a mountain of garnet become sandpaper? (`gore`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Henry Hudson Barton and the garnet mine on Gore Mountain; why its garnets grew so large, deep in an old mountain belt; the black hornblende rims and the parting that makes crushed garnet cut; and the anorthosite and labradorite of the High Peaks. |
 | 308 | Where may you collect rocks in New York? (`ny-collecting`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm. |
+| 401 | Why do crystals come in so few shapes? (`symmetry`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Symmetry as the repeat of a crystal's pattern; why a repeating pattern can turn only by a half, third, quarter or sixth of a turn; the seven crystal systems with a mineral for each; how a crystal's symmetry helps name it; and the quasicrystals that broke the rule. |
+| 402 | How did X-rays photograph a crystal's atoms? (`laue`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Von Laue's 1912 experiment that showed X-rays are waves and crystals are regular lattices; the Braggs' rule for reflection from layers of atoms and the first crystal structures, salt and diamond; and X-ray diffraction as the way minerals are identified today, even on Mars. |
+| 403 | What does a rock look like sliced thinner than paper? (`thin-sections`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarised light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel. |
+| 404 | Why does polarised light make crystals glow? (`polarised`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Malus's discovery of polarisation by reflection in 1808; what a polariser does and why crossed polarisers go black; how a doubly refracting crystal between them lets light through except at four positions a turn; why cubic minerals and glass stay dark; and where the bright colours come from. |
 
 ## Clocks in living things <a id="clocks"></a>
 
