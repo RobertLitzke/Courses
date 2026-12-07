@@ -1,0 +1,251 @@
+{
+  "id": "protein-bowl",
+  "n": 305,
+  "branch": "lighter",
+  "needs": [
+    "roasting"
+  ],
+  "title": "How do you build a filling bowl?",
+  "teaches": "What makes a meal filling, how much protein common foods bring, pairing legumes and grains, and a bowl built to last the afternoon",
+  "parts": [
+    {
+      "title": "Hungry by half past three",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lunch at one o'clock is a big, handsome salad: a mixing bowl of leaves, cucumber, tomato, grated carrot and a lemon dressing. It looks like plenty and takes a long time to eat. By half past three the stomach is rumbling and the salad is long gone."
+        }
+      ]
+    },
+    {
+      "title": "Protein, fat and bulk",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A full stomach stretches and sends a signal that it has had enough. Protein and fat slow the stomach's emptying and set off hormones from the gut that dampen appetite for hours, and protein does this more strongly per calorie than either fat or carbohydrate. Fibre and water add bulk without many calories, which is why soups and vegetables fill well for few calories.[^satiety]"
+        },
+        {
+          "type": "text",
+          "text": "The salad had the bulk and the water, but almost no protein and little fat beyond the dressing, so it filled the stomach and then left it quickly. Adding a portion of beans, eggs, tofu or yogurt changes how long the same bowl lasts more than adding more leaves does."
+        }
+      ]
+    },
+    {
+      "title": "Protein per portion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An adult needs roughly 0.8 g of protein a day for each kilogram of body weight, about 55 g for someone of 70 kg, and a little more with age or hard exercise. Spread over three meals, 20 to 30 g a meal is a useful target for a filling bowl."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scale-guess",
+          "caption": "Protein in an ordinary portion, in grams. Rounded from food tables; tofu and yogurt vary most by brand.",
+          "task": "Guess the hidden bar",
+          "goal": "guess",
+          "options": {
+            "title": "Protein in a portion",
+            "unit": "g",
+            "items": [
+              {
+                "label": "150 g Greek yogurt",
+                "value": 15,
+                "color": "protein"
+              },
+              {
+                "label": "100 g firm tofu",
+                "value": 14,
+                "color": "protein"
+              },
+              {
+                "label": "150 g cooked lentils",
+                "value": 13,
+                "color": "protein",
+                "bold": true
+              },
+              {
+                "label": "2 eggs",
+                "value": 12,
+                "color": "protein"
+              },
+              {
+                "label": "150 g cooked quinoa",
+                "value": 7,
+                "color": "protein"
+              },
+              {
+                "label": "150 g cooked rice",
+                "value": 4,
+                "color": "protein"
+              }
+            ],
+            "guess": {
+              "item": 2,
+              "ask": "Two eggs bring about 12 g of protein. How much does a 150 g portion of cooked lentils bring?",
+              "options": [
+                4,
+                13,
+                30
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lentils, beans, chickpeas and edamame bring protein and fibre together; tofu and tempeh bring protein with little fibre. Grains bring some protein but mostly starch, and leaves almost none."
+        }
+      ]
+    },
+    {
+      "title": "Legumes and grains together",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Proteins are built from amino acids, and the body cannot make nine of them, so they must come from food. Legumes are low in one of these, methionine, and grains are low in another, lysine, so each fills the other's gap. Rice and dal, beans and tortillas, hummus and bread all pair them. The pairing need not happen in the same bowl, since what counts is the whole day's food, but a meal that has both supplies all nine. Soy, eggs and dairy carry all nine in good proportion on their own."
+        }
+      ]
+    },
+    {
+      "title": "A bowl built to last",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Start with the protein: a portion of legumes, tofu, eggs or yogurt large enough to reach about 20 g. Then add a base of grain or greens, vegetables both roasted and raw, a sauce with some fat, such as tahini or a yogurt dressing (lesson 21), which slows digestion and carries flavour, and something crunchy or sharp, such as seeds or quick pickles (lesson 3), so it stays interesting to the bottom. Every part except the eggs keeps for days when cooked ahead (lesson 27)."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: lentils, roast cauliflower and jammy eggs with herb yogurt",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 · 20 minutes active, 40 total · about 30 g protein a bowl",
+          "points": [
+            "½ cauliflower, about 400 g (14 oz), in florets; 1 tbsp olive oil; ½ tsp ground cumin; ¼ tsp fine salt",
+            "100 g (½ cup) green or brown lentils, rinsed (about 250 g cooked), and ¼ tsp fine salt",
+            "2 eggs",
+            "150 g (⅔ cup) thick yogurt, a handful of chopped mint and parsley, ½ small garlic clove, grated, juice of ½ lemon and a pinch of salt",
+            "To finish: a handful of rocket (arugula), 2 tbsp pumpkin seeds, and ½ red onion, thinly sliced, in 3 tbsp vinegar with a pinch of salt and sugar"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Put the onion in its vinegar to pickle for 20 minutes. Heat the oven to 220 °C (425 °F) with a tray inside. Toss the cauliflower with the oil, cumin and salt and roast on the hot tray for 25 minutes, turning once, until browned. Meanwhile simmer the lentils in plenty of water for 20 to 25 minutes, until tender but holding their shape, then drain and salt them."
+        },
+        {
+          "type": "text",
+          "text": "Lower the eggs into boiling water for 6½ minutes, then into cold water for 2 minutes, and peel. Stir the herbs, garlic, lemon and salt into the yogurt. Divide the rocket, lentils and cauliflower between two bowls, add a halved egg to each, and spoon over the yogurt. Toast the seeds in a dry pan for 2 to 3 minutes, until they pop, and finish the bowls with them and the drained onions."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: soba with tofu, edamame and miso-ginger dressing",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 · 25 minutes · about 30 g protein a bowl",
+          "points": [
+            "150 g (5 oz) dried soba noodles",
+            "200 g (7 oz) firm tofu, pressed for 10 minutes under a weight in a folded tea towel, then cut in 2 cm (¾ in) cubes",
+            "1 tsp cornflour",
+            "150 g (1 cup) frozen shelled edamame",
+            "For the dressing: 1 tbsp white miso, 1 tbsp rice vinegar, 1 tsp grated ginger, 1 tsp toasted sesame oil, 2 tsp honey or sugar and 1 tbsp water",
+            "To finish: 1 small cucumber in batons, 2 spring onions, sliced, and 1 tbsp toasted sesame seeds",
+            "1 tbsp neutral oil"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toss the tofu in the cornflour and fry it in the oil in a non-stick pan over medium-high heat for 8 to 10 minutes, turning, until golden on most sides (lesson 20). Cook the soba as the packet says (some soba is part wheat, so check the label if that matters), adding the edamame for the last 3 minutes, then drain and rinse under cold water until cool, which washes off surface starch so the noodles do not stick."
+        },
+        {
+          "type": "text",
+          "text": "Whisk the dressing until smooth. Toss the noodles and edamame with most of it, divide between bowls, and top with the tofu, cucumber, spring onions and sesame, with the rest of the dressing spooned over the tofu."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on filling meals.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A large salad of leaves and vegetables leaves you hungry two hours later. What is it mostly missing?",
+                "choices": [
+                  "Protein, and some fat",
+                  "Water",
+                  "Fibre",
+                  "Volume"
+                ],
+                "answer": 0,
+                "why": "Leaves bring bulk and water, but protein and fat are what slow the stomach and keep appetite down for hours."
+              },
+              {
+                "ask": "Roughly how much protein does a 150 g portion of cooked lentils bring?",
+                "choices": [
+                  "About 13 g",
+                  "About 1 g",
+                  "About 40 g",
+                  "About 4 g"
+                ],
+                "answer": 0,
+                "why": "Cooked lentils are about 9 percent protein, close to two eggs for a normal portion."
+              },
+              {
+                "ask": "Why are rice and dal, or beans and tortillas, good pairings?",
+                "choices": [
+                  "Grains and legumes are each low in an amino acid the other supplies",
+                  "They have the same protein",
+                  "Grains make legumes easier to cook",
+                  "They must be eaten together or the protein is wasted"
+                ],
+                "answer": 0,
+                "why": "Legumes are low in methionine and grains in lysine; together they cover both, though the body can also combine them across a day."
+              },
+              {
+                "ask": "Why does a bowl with a tahini sauce last longer than the same bowl with a fat-free dressing?",
+                "choices": [
+                  "Fat slows the stomach's emptying and carries flavour",
+                  "The sauce adds water",
+                  "Fat-free dressings have more sugar",
+                  "Tahini is mostly fibre"
+                ],
+                "answer": 0,
+                "why": "Fat delays emptying and triggers signals that hold off hunger; a yogurt sauce would add protein, which does the same."
+              },
+              {
+                "ask": "Which of these brings the most protein in an ordinary portion?",
+                "choices": [
+                  "150 g Greek yogurt",
+                  "150 g cooked rice",
+                  "A large handful of salad leaves",
+                  "150 g cooked quinoa"
+                ],
+                "answer": 0,
+                "why": "Greek yogurt is strained, so its protein is concentrated, about 10 percent by weight."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Protein and fat slow the stomach and dampen appetite, so a bowl lasts the afternoon when it has both as well as bulk.",
+    "Aim for about 20 to 30 g of protein a meal; a portion of lentils, tofu, Greek yogurt or two eggs each brings 12 to 15 g.",
+    "Legumes and grains fill each other's amino acid gaps, and the body combines them across a day as well as a meal.",
+    "Start the bowl with about 20 g of protein, and give it a sauce with some fat and something crunchy or sharp."
+  ],
+  "footnotes": {
+    "satiety": {
+      "kind": "digression",
+      "title": "The satiety index",
+      "text": "In 1995 Susanna Holt and colleagues in Sydney fed volunteers 240-calorie portions of 38 foods and asked them every 15 minutes for two hours how full they felt, then counted what they ate at a buffet afterwards. Taking white bread as 100, boiled potatoes scored 323, the highest of all, and croissants 47, the lowest. Water, fibre and protein pushed a food up the list and fat pulled it down; the authors noted that a 240-calorie portion of a fatty food is small. Boiled potatoes, mostly water and starch, beat every protein-rich food on the list, a reminder that bulk counts alongside protein."
+    }
+  }
+}

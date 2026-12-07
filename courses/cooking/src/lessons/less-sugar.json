@@ -1,0 +1,270 @@
+{
+  "id": "less-sugar",
+  "n": 304,
+  "branch": "lighter",
+  "needs": [
+    "roasting"
+  ],
+  "title": "What does sugar do in a dessert besides sweeten?",
+  "teaches": "Sugar as a holder of water, a tenderiser, a browner, a foam and freezing aid and a preservative; which desserts take a cut and which do not; and sweetness from fruit, aroma and warmth",
+  "parts": [
+    {
+      "title": "A sorbet that bends the spoon",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lemon sorbet made with half the sugar the recipe called for goes into the freezer as a pale slush. The next afternoon it is a solid block that bends a spoon, and the shavings that come off it are coarse and icy. It tastes fine once it melts on the tongue."
+        }
+      ]
+    },
+    {
+      "title": "Water held in syrup",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sugar dissolves readily and binds water, which is why sorbet scoops, cake stays moist and jam keeps. In a sorbet, dissolved sugar lowers the freezing point of the water around it, so at freezer temperature part of the mix stays liquid between the ice crystals and the sorbet stays soft enough to scoop. Halve the sugar and much more of the water freezes, into a hard mass. Ice cream and frozen yogurt behave the same way."
+        },
+        {
+          "type": "text",
+          "text": "In a cake, sugar holds water inside the crumb, so the cake stays moist for longer and stales more slowly (lesson 28). In jam, sugar at about 60 to 65 percent of the weight binds so much of the water that most moulds and bacteria are held back, though not all, which is why a sealed jar of full-sugar jam keeps in a cupboard. A low-sugar jam lacks that protection: keep it in the fridge and follow its recipe's storage time."
+        }
+      ]
+    },
+    {
+      "title": "Tender crumb and stable foam",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sugar competes with flour for water, so less gluten forms (lesson 23), and dissolved sugar raises the temperatures at which egg proteins set and starch swells. A cake batter with its full sugar stays fluid for longer in the oven and rises further before it sets, which leaves a tender, open crumb. Cut the sugar hard and the batter sets sooner, lower and tighter, and the cake turns out dense and a little tough."
+        },
+        {
+          "type": "text",
+          "text": "Sugar also builds structure where air is the point. Beaten into butter, its sharp crystals cut tiny air pockets that leaven a creamed cake. Beaten into egg whites, it dissolves into the film around each bubble and makes it thick and stable, so a meringue with too little sugar weeps and collapses."
+        }
+      ]
+    },
+    {
+      "title": "Browning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Above about 160 °C sugar caramelises, and together with protein it browns at lower temperatures in the Maillard reaction (lesson 10). Cake tops and biscuit edges get their colour and much of their flavour from these reactions. A low-sugar cake bakes paler, and the browning it misses is flavour as well as colour."
+        }
+      ]
+    },
+    {
+      "title": "Which desserts take a cut",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quick breads, muffins, crumbles and stewed fruit lose little with a quarter less sugar, especially when ripe fruit brings its own sugar and moisture; very ripe bananas carry a banana bread through a third less. Meringue, sorbet and ice cream, jam meant to keep, caramel and light sponges do not take a cut, because there sugar does structural work that nothing else in the recipe can."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Desserts with a quarter of their sugar taken out.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Fine with a quarter less sugar, or trouble?",
+            "groups": [
+              {
+                "name": "Fine",
+                "color": "good"
+              },
+              {
+                "name": "Trouble",
+                "color": "bad"
+              }
+            ],
+            "items": [
+              {
+                "name": "Banana bread with very ripe bananas",
+                "group": 0,
+                "why": "The bananas bring sugar and moisture of their own."
+              },
+              {
+                "name": "A fruit crumble",
+                "group": 0,
+                "why": "The fruit is sweet already, and the topping still browns."
+              },
+              {
+                "name": "Stewed apples or plums",
+                "group": 0,
+                "why": "Sugar here is only for taste; cut it to taste."
+              },
+              {
+                "name": "Oat and raisin muffins",
+                "group": 0,
+                "why": "A quick batter with fruit tolerates a modest cut, baking a little paler."
+              },
+              {
+                "name": "Meringue",
+                "group": 1,
+                "why": "Sugar thickens the film round each bubble; with less, it weeps and collapses."
+              },
+              {
+                "name": "Lemon sorbet",
+                "group": 1,
+                "why": "With too little sugar, most of the water freezes and the sorbet sets rock hard."
+              },
+              {
+                "name": "Strawberry jam for the cupboard",
+                "group": 1,
+                "why": "Below about 60 percent sugar it will not keep without the fridge."
+              },
+              {
+                "name": "A light Victoria sponge",
+                "group": 1,
+                "why": "Sugar keeps the crumb tender and holds the air beaten into the butter."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sweetness from elsewhere",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fruit gets sweeter as it ripens: a green banana is mostly starch, and by the time its skin is brown-freckled most of that starch has turned to sugar. Roasting fruit drives off water and browns its sugars, so roast plums or pears taste sweeter than raw ones with no sugar added. Vanilla, cinnamon, cardamom and orange zest smell of sweet things, and that smell makes a dessert seem sweeter than its sugar alone would (lesson 1). A pinch of salt helps by taking the edge off bitterness."
+        },
+        {
+          "type": "text",
+          "text": "Temperature matters too. Sweet taste is stronger in warm food than cold[^warm], so a dessert served warm needs less sugar to taste sweet than the same dessert eaten from the fridge, and a cut that tastes fine in a warm crumble can taste sharp in a cold mousse."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: banana bread with a third less sugar",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes one 900 g (2 lb) loaf · 15 minutes active, 1 hour 20 total, plus cooling",
+          "points": [
+            "3 very ripe bananas, brown-speckled, about 350 g (12 oz) peeled",
+            "75 g (⅓ cup) melted butter or neutral oil and 2 eggs",
+            "100 g (½ cup) light brown sugar, where a standard loaf uses about 150 g",
+            "1 tsp vanilla extract, 1 tsp ground cinnamon and ¼ tsp fine salt",
+            "220 g (1¾ cups) plain flour, 1 tsp baking soda, and 75 g (¾ cup) chopped walnuts if you like"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 175 °C (350 °F) and line a 900 g loaf tin. Mash the bananas well in a bowl, then beat in the butter, eggs, sugar, vanilla, cinnamon and salt."
+        },
+        {
+          "type": "text",
+          "text": "Stir in the flour, baking soda and walnuts, if using, until just combined. Scrape into the tin and bake for 55 to 65 minutes, until a skewer comes out clean; cover loosely with foil after 40 minutes if the top is browning fast. Cool in the tin for 10 minutes, then on a rack. The bananas keep it moist for three days well wrapped."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: roast plums with orange and cardamom",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · 10 minutes active, 35 total",
+          "points": [
+            "8 ripe plums, halved and stoned",
+            "Zest and juice of 1 orange",
+            "4 green cardamom pods, cracked, and 1 tbsp honey or brown sugar",
+            "Thick yogurt to serve"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 200 °C (400 °F). Lay the plums cut side up in a baking dish just big enough to hold them, scatter over the zest and cardamom, pour over the orange juice and drizzle with the honey or sprinkle with the sugar."
+        },
+        {
+          "type": "text",
+          "text": "Roast for 20 to 25 minutes, until soft and bubbling, with dark, sticky edges. Serve warm, when they taste sweetest, with the yogurt and the juices spooned over."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on sugar.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does a sorbet made with half the sugar freeze rock hard?",
+                "choices": [
+                  "Less dissolved sugar means more of the water freezes",
+                  "Sugar adds air",
+                  "Lemon juice freezes harder without sugar",
+                  "The freezer was too cold"
+                ],
+                "answer": 0,
+                "why": "Sugar lowers the freezing point, so with enough of it part of the mix stays liquid between the ice crystals."
+              },
+              {
+                "ask": "How does sugar keep a cake tender?",
+                "choices": [
+                  "It limits gluten and delays the setting of egg and starch, so the batter rises further first",
+                  "It makes the crumb set firmer straight from the oven",
+                  "It adds fat",
+                  "It stops the cake browning"
+                ],
+                "answer": 0,
+                "why": "Sugar takes water from the flour and raises the temperatures at which proteins and starch set."
+              },
+              {
+                "ask": "Why does low-sugar jam belong in the fridge?",
+                "choices": [
+                  "Without about 60 percent sugar, too much free water is left for moulds to grow",
+                  "Low-sugar jam is runnier",
+                  "It tastes better cold",
+                  "Sugar has nothing to do with keeping"
+                ],
+                "answer": 0,
+                "why": "At high levels sugar binds so much water that most microbes cannot use it."
+              },
+              {
+                "ask": "Which dessert takes a quarter less sugar most easily?",
+                "choices": [
+                  "A fruit crumble",
+                  "A meringue",
+                  "A lemon sorbet",
+                  "Jam for the cupboard"
+                ],
+                "answer": 0,
+                "why": "Its fruit brings sweetness and moisture, and the flour and butter carry the structure; the topping browns a little less."
+              },
+              {
+                "ask": "Why does a warm crumble need less sugar than a cold mousse to taste equally sweet?",
+                "choices": [
+                  "Sweet taste is stronger in warm food",
+                  "Heat adds sugar",
+                  "Cold food has no taste",
+                  "The crumble has more fruit acid"
+                ],
+                "answer": 0,
+                "why": "The taste cells pass on the sweet signal more strongly as food warms towards body temperature."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Sugar binds water, so sorbet stays scoopable, cake stays moist and sealed jam keeps.",
+    "With less sugar, a cake turns denser and paler and a meringue weeps.",
+    "Quick breads, crumbles and stewed fruit take a quarter less sugar well; meringue, sorbet, keeping jam and light sponges do not.",
+    "Ripe or roasted fruit and sweet spices add sweetness without sugar, and a dessert served warm tastes sweeter than the same one cold."
+  ],
+  "footnotes": {
+    "warm": {
+      "kind": "digression",
+      "title": "Why melted ice cream tastes sweeter",
+      "text": "In 2005 Karel Talavera and colleagues in Leuven traced the effect to TRPM5, a channel in sweet-sensing taste cells that passes on the receptor's signal and opens more readily as they warm from 15 to 35 °C. Ice cream that tastes balanced frozen tastes cloying once it melts, and a cold drink needs more sugar than the same drink at room temperature."
+    }
+  }
+}

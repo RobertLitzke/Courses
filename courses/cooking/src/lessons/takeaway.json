@@ -1,0 +1,263 @@
+{
+  "id": "takeaway",
+  "n": 306,
+  "branch": "lighter",
+  "needs": [
+    "roasting"
+  ],
+  "title": "How do you make takeaway at home, lighter?",
+  "teaches": "Why takeaway food is rich, keeping the oil that does a job, onions softened under a lid, fat put where it is tasted, the oven in place of the fryer, and a lighter curry and sweet and sour",
+  "parts": [
+    {
+      "title": "A layer of red on the lid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A Friday-night takeaway curry arrives with a layer of bright red oil across its surface, a few millimetres deep, and when the lid comes off the sweet and sour tofu beside it, the batter glistens. Both are good, and both are hard to match at home with a spoon or two of oil."
+        }
+      ]
+    },
+    {
+      "title": "The work oil does in a takeaway",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a restaurant kitchen, oil fries the curry base fast over a fierce flame, dissolves and carries the spices' aromas (lesson 4), gives the sauce its gloss and coating feel, and deep-fries anything that should be crisp in a minute. Much of that red layer is oil coloured by chilli and paprika that rose as the sauce settled, and a home cook gets most of its effect from a tablespoon or two."
+        }
+      ]
+    },
+    {
+      "title": "Keep the oil that does a job",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whole spices need hot fat to bloom, a paste needs fat to fry in until it smells cooked (lesson 13), and vegetables need a film of oil, or a thin coat such as a yogurt marinade, to brown in the oven. A tablespoon or two covers all of this for a pot that feeds four. Oil left floating on a finished curry, or stirred in for gloss, adds richness that a spoon of cream or yogurt can supply with less fat. A little strongly scented oil added last is another matter (see below)."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Oil in a takeaway-style curry and sweet and sour.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Is the oil doing a job, or could it go?",
+            "groups": [
+              {
+                "name": "Doing a job",
+                "color": "ink"
+              },
+              {
+                "name": "Could go",
+                "color": "soft"
+              }
+            ],
+            "items": [
+              {
+                "name": "A tablespoon to bloom cumin seeds",
+                "group": 0,
+                "why": "Spice aroma dissolves in hot fat; without it the seeds stay raw."
+              },
+              {
+                "name": "Oil to fry the spice paste until it smells cooked",
+                "group": 0,
+                "why": "Frying in fat cooks out the raw taste; a little is enough."
+              },
+              {
+                "name": "A teaspoon of toasted sesame oil stirred in at the end",
+                "group": 0,
+                "why": "A little goes a long way, because its aroma reaches the nose at once."
+              },
+              {
+                "name": "Oil tossed with peppers before they roast",
+                "group": 0,
+                "why": "A thin film lets them brown in the oven."
+              },
+              {
+                "name": "A slick left floating on the finished curry",
+                "group": 1,
+                "why": "It looks rich but most of it stays in the tray."
+              },
+              {
+                "name": "A ladle of ghee stirred in before serving",
+                "group": 1,
+                "why": "A spoon of cream or yogurt at the end gives the richness with far less fat."
+              },
+              {
+                "name": "Deep-frying the tofu for sweet and sour",
+                "group": 1,
+                "why": "A hot oven with a cornflour coat crisps it with a spoon of oil."
+              },
+              {
+                "name": "Extra oil to stop the onions catching",
+                "group": 1,
+                "why": "A lid and a splash of water soften them without it."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Onions under a lid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A curry base cooked the restaurant way fries a lot of onion in several tablespoons of oil, which keeps it frying rather than stewing as the onion gives up its water. At home, the same onions soften in one spoon of oil with a lid on and 3 tablespoons of water for 8 minutes, steaming in their own juice, and then brown in 8 to 10 more with the lid off, once their water has gone (lesson 10). They come out close in sweetness and colour."
+        }
+      ]
+    },
+    {
+      "title": "Fat where it is tasted",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fat added last sits at the surface, like the flakes of salt on the soup in lesson L1, and its aroma reaches the nose at once (lesson 4). Two or three tablespoons of cream swirled into a curry off the heat, or a teaspoon of sesame oil over noodles as they are served, read as richer than an extra tablespoon of oil fried in at the start. Thick yogurt or cashew cream (lesson L2) does the same with less fat still."
+        }
+      ]
+    },
+    {
+      "title": "The oven instead of the fryer",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Crisp pieces in a takeaway are usually deep-fried. Tofu tossed in cornflour and a spoon of oil and roasted on a hot tray (lesson L3) comes out crisp, and a sauce thickened with cornflour clings to it with no oil at all (lesson 19). Peppers and onions roasted on a second tray char at the edges, close to the taste a fierce wok gives them (lesson 16). Sauce softens a crust within minutes (lesson 20), so toss the two together only when serving."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: lighter paneer tikka masala",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 with rice · British-Indian takeaway style · 30 minutes active, 1 hour total",
+          "points": [
+            "250 g (9 oz) paneer, in 2.5 cm (1 in) cubes; 1 green pepper and 1 red onion, in chunks. Paneer is about a fifth fat, so for a leaner curry use pressed firm tofu for half or all of it",
+            "For the marinade: 100 g (⅓ cup) thick yogurt, 1 tsp each grated ginger and garlic, 1 tsp garam masala, 1 tsp Kashmiri chilli powder (mild and red; or paprika with a pinch of cayenne), ½ tsp fine salt and 1 tbsp lemon juice",
+            "For the sauce: 1 tbsp neutral oil, 1 tsp cumin seeds, 2 onions finely chopped, 1 tbsp each grated ginger and garlic, 1 tsp ground coriander, 1 tsp Kashmiri chilli powder, ½ tsp turmeric",
+            "400 g (14 oz) passata (sieved tomatoes), 200 ml (¾ cup) water and ¾ tsp fine salt",
+            "To finish: 1 tsp kasuri methi (dried fenugreek leaves; leave out if you have none), ½ tsp garam masala, 3 tbsp double cream or cashew cream, and coriander leaves"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Stir the paneer, pepper and onion into the marinade and leave for 15 minutes, or up to a day in the fridge. Heat the oven as hot as it goes, 240 to 250 °C (465 to 480 °F), spread the pieces on a lined tray and roast for 12 to 15 minutes, until charred at the edges."
+        },
+        {
+          "type": "text",
+          "text": "Meanwhile heat the oil in a heavy pan and sizzle the cumin seeds for 30 seconds. Add the onions and 3 tbsp water, cover and cook over medium heat for 8 minutes, then uncover and cook for 8 to 10 more, stirring, until golden. Add the ginger and garlic for a minute, then the ground spices with a splash of water for another. Add the passata, water and salt and simmer for 10 minutes. For a smooth sauce, let it stand off the heat for a few minutes and blend it in a half-full jug with the lid's vent open and a cloth held over it."
+        },
+        {
+          "type": "text",
+          "text": "Add the roasted paneer and vegetables and simmer for 3 minutes. Off the heat, rub in the kasuri methi, stir in the garam masala and swirl in the cream, with coriander on top."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: oven-crisp sweet and sour tofu",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 with rice · Chinese takeaway style · 15 minutes active, 40 total",
+          "points": [
+            "400 g (14 oz) firm tofu, pressed for 15 minutes under a weight and cut in 2.5 cm (1 in) cubes",
+            "2 tbsp cornflour, ½ tsp fine salt and 1 tbsp neutral oil",
+            "1 red and 1 green pepper and 1 onion, in chunks, tossed with 1 tsp oil",
+            "One 225 g (8 oz) tin pineapple chunks in juice",
+            "For the sauce: 120 ml (½ cup) of the pineapple juice, 3 tbsp rice vinegar, 2 tbsp tomato ketchup, 1 tbsp soy sauce, 1 tbsp sugar and 2 tsp cornflour"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 220 °C (425 °F) with two trays inside. Drain the pineapple, keeping 120 ml of its juice for the sauce. Toss the tofu with the cornflour and salt, then with the oil, and spread it on one hot tray; spread the vegetables on the other. Roast for 25 to 30 minutes, turning the tofu once, until it is golden and crisp and the vegetables are charred at the edges."
+        },
+        {
+          "type": "text",
+          "text": "Stir the cornflour into a spoon of the cold juice until smooth, then whisk it in a small pan with the rest of the sauce ingredients, including the ketchup.[^ketchup] Bring to a simmer, stirring, until thick and glossy, about 2 minutes. Add the pineapple and the vegetables and warm through. Toss the tofu with the sauce as you serve it and eat at once, while the coating is still crisp."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on lighter takeaway.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Which oil in a curry is most worth keeping?",
+                "choices": [
+                  "The spoonful that blooms the whole spices and fries the paste",
+                  "The layer floating on top when it is served",
+                  "Ghee stirred in at the end for gloss",
+                  "Oil added so the onions never catch"
+                ],
+                "answer": 0,
+                "why": "Spice aroma dissolves in hot fat and the paste needs to fry; the rest adds richness that cream or yogurt gives with less fat."
+              },
+              {
+                "ask": "How can onions for a curry base soften with much less oil?",
+                "choices": [
+                  "Covered with a splash of water at first, then uncovered to brown",
+                  "Boiled in a pan of water for 20 minutes",
+                  "Added raw at the end",
+                  "Fried over the highest heat"
+                ],
+                "answer": 0,
+                "why": "They steam in their own juice under the lid, then brown once the water has gone."
+              },
+              {
+                "ask": "Why does a few spoons of cream stirred in at the end taste richer than more fat cooked in from the start?",
+                "choices": [
+                  "Fat at the surface meets the mouth first and carries aroma straight to the nose",
+                  "Cream has more fat than oil",
+                  "Long cooking turns fat into sugar",
+                  "Cream thickens the sauce like flour"
+                ],
+                "answer": 0,
+                "why": "Added last, the fat stays on the surface and its aroma has not been cooked away."
+              },
+              {
+                "ask": "How do you get crisp tofu for sweet and sour without deep-frying?",
+                "choices": [
+                  "Toss it in cornflour and a spoon of oil and roast it on a hot tray",
+                  "Simmer it in the sauce",
+                  "Microwave it",
+                  "Fry it in a cold pan"
+                ],
+                "answer": 0,
+                "why": "A thin starch coat dries into a crust on hot metal in a hot oven."
+              },
+              {
+                "ask": "Why toss crisp tofu with its sauce only at the table?",
+                "choices": [
+                  "Water from the sauce softens the crust within minutes",
+                  "The sauce burns the tofu",
+                  "Tofu cannot be reheated",
+                  "The sauce thins as it waits"
+                ],
+                "answer": 0,
+                "why": "A crisp crust is dry and glassy, and moisture from a sauce softens it quickly."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A home kitchen needs only the oil that blooms spices, fries the paste and browns vegetables; much of a takeaway's oil is there for gloss.",
+    "Onions soften under a lid with a little water and then brown uncovered, in one spoon of oil.",
+    "A little cream, yogurt or sesame oil added last tastes richer than more fat cooked in from the start.",
+    "Roast what a takeaway would deep-fry, and sauce crisp pieces only as they are served."
+  ],
+  "footnotes": {
+    "ketchup": {
+      "kind": "digression",
+      "title": "Ketchup before tomatoes",
+      "text": "Ketchup began as a fish brine. The word most likely comes from *kê-tsiap*, a fermented fish sauce that British traders met in Southeast Asia and southern China in the late 1600s. Back home, cooks without the fish made their own versions from mushrooms and walnuts, salted and left to ferment into a dark, savoury liquid, and tomato ketchup appeared in America in the early 1800s; Heinz began bottling it in 1876. The sweet, sharp tomato sauce of today kept the name and lost the fish."
+    }
+  }
+}
