@@ -1,0 +1,288 @@
+{
+  "id": "aroma",
+  "n": 7,
+  "title": "Why do some herbs go in at the start, and why is crushed garlic sharper?",
+  "teaches": "Volatile aroma and heat, woody and tender herbs, whole and ground spices, toasting, and the enzyme reaction that makes cut garlic and onion sharp",
+  "parts": [
+    {
+      "title": "Basil that vanished",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tomato sauce for pasta gets a large handful of torn basil at the start, along with the tomatoes, and simmers for half an hour. It tastes of tomato and not much else; the basil has turned into dark wet flecks with no smell. A sprig of rosemary that went into a pot of beans at the same time is the opposite: after half an hour its smell fills the kitchen and the beans taste of it."
+        },
+        {
+          "type": "text",
+          "text": "Both herbs owe their flavour to aroma molecules, and in both cases heat drove the molecules out of the leaf. The difference is where they went next, and how tightly each leaf was holding on to them."
+        }
+      ]
+    },
+    {
+      "title": "Smell has to fly",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A molecule can be smelled only if it reaches the nose, which means it has to evaporate. Aroma compounds are **volatile**: small, light molecules that slip into the air at room temperature, from a sprig of mint on the counter or from food in the mouth as you breathe out. Heat speeds evaporation, so a hot dish smells stronger than the same dish cold, and the same heat empties a pot of its aromas over a long simmer, carrying them away with the steam."
+        },
+        {
+          "type": "text",
+          "text": "A tender herb such as basil, parsley, coriander, mint, dill, chervil or chives keeps its aroma in tiny glands on or just below the surface of soft, thin leaves. Heat ruptures those glands quickly, the aroma floods out and much of it leaves the pot with the steam. Some of its compounds also change in the heat, so cooked basil tastes duller and more like hay than fresh basil, not simply weaker."
+        },
+        {
+          "type": "text",
+          "text": "A woody herb such as rosemary, thyme, bay, sage or oregano grows tough, leathery leaves with oil glands sunk inside them, an adaptation to hot, dry hillsides.[^dry] Its main aroma compounds, the resinous, medicinal-smelling camphor, cineole and thymol, are sturdier. In a simmering pot they seep out over a long simmer, fast enough to flavour the liquid and slowly enough that some always remain."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "When each herb goes into a cooked dish.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "When does it go in?",
+            "groups": [
+              {
+                "name": "Early, in the pot or the oven",
+                "color": "warm"
+              },
+              {
+                "name": "At the end or at the table",
+                "color": "aroma"
+              }
+            ],
+            "items": [
+              {
+                "name": "Bay leaves in a pot of beans",
+                "group": 0,
+                "why": "Bay's leathery leaf gives up its aroma slowly over a long simmer, and is lifted out before serving."
+              },
+              {
+                "name": "Basil in a tomato sauce",
+                "group": 1,
+                "why": "Its aroma is volatile and changes with heat. Torn in off the heat, it smells of basil; simmered, it smells of hay."
+              },
+              {
+                "name": "Thyme sprigs in a stew",
+                "group": 0,
+                "why": "Thyme's sturdy oils need time in hot liquid to come out; the bare stems are fished out at the end."
+              },
+              {
+                "name": "Coriander leaves on a dal",
+                "group": 1,
+                "why": "Coriander's citrusy smell fades within minutes of heat."
+              },
+              {
+                "name": "Rosemary with roasting potatoes",
+                "group": 0,
+                "why": "Rosemary stands up to the oven, and its oils perfume the fat the potatoes roast in."
+              },
+              {
+                "name": "Mint in a pea soup",
+                "group": 1,
+                "why": "Mint loses its brightness when boiled; stirred in just before blending, it keeps its bite."
+              },
+              {
+                "name": "Dried oregano in a pizza sauce",
+                "group": 0,
+                "why": "Dried woody herbs need heat and moisture to release their oils, so they go into the sauce as it cooks."
+              },
+              {
+                "name": "Chives on scrambled eggs",
+                "group": 1,
+                "why": "Chives are tender and mild; heat turns them limp and grassy, so they go on at the table."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "One herb can serve at both ends of the cooking, with a few stems simmered in the pot for depth and leaves added at the end for brightness. Coriander stems pounded into a curry paste and coriander leaves scattered on top are the commonest example."
+        }
+      ]
+    },
+    {
+      "title": "Spices keep best whole",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Spices follow the same rule as herbs. A whole seed or bark keeps its aroma sealed in, and a jar of whole cumin, coriander or cardamom stays lively for a year or more. Grinding breaks open the oil cells and exposes their contents to air, so ground spice loses its smell within months, and the jar from three years ago smells of dust."
+        },
+        {
+          "type": "text",
+          "text": "Toasting whole spices in a dry pan for a minute or two, until they darken a shade and smell nutty, drives some aroma to the surface and builds new roasted flavours. Grinding them straight afterwards, in a mortar or a cheap blade grinder kept for spice, gives a powder that smells far stronger than anything from a jar. Lesson 4 drew aroma out of spices into hot fat; dry toasting suits spices headed for a rub, a dressing or a garnish."
+        }
+      ]
+    },
+    {
+      "title": "A cut clove makes its own sting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An unbroken garlic clove smells of very little. Its cells hold a harmless sulphur compound, alliin, in one compartment and an enzyme, alliinase, in another. An enzyme is a protein that drives one particular reaction, and this one is kept apart from its fuel until the cell breaks. Cutting or crushing tears the cells open, the enzyme meets the alliin, and within seconds they make **allicin**, the hot, pungent compound of raw garlic.[^allicin] Allicin is the plant's defence against animals that bite into the clove."
+        },
+        {
+          "type": "text",
+          "text": "The more cells you break, the more allicin forms. A clove sliced with a sharp knife breaks the cells along each cut; chopped, it breaks more; crushed in a press or grated on a microplane, it breaks almost all of them. So the same clove tastes mild in thin slices, sharper chopped and fiercest as a paste, especially after the paste has stood for a minute or two."
+        },
+        {
+          "type": "text",
+          "text": "Heat ends the reaction. It destroys the enzyme and breaks allicin down into milder, sweeter sulphur compounds, which is why a whole roasted head of garlic spreads like butter and tastes almost sweet. Garlic added to hot oil and fried until golden turns nutty; taken too far, it turns bitter in seconds, so it usually goes into the pan after onions or spices, as in lesson 4's tadka."
+        },
+        {
+          "type": "text",
+          "text": "Onions run a similar reaction with a twist. Their enzyme makes a sulphur compound that a second enzyme turns into a volatile irritant, the vapour that rises into your eyes as you chop.[^tears] The same chemistry makes raw onion sharp. Soaking sliced raw onion in cold water for ten minutes washes much of the sharpness away, and a splash of vinegar or lime softens it further, which is why raw onion in a salad is usually sliced thin and given a few minutes in the dressing first."
+        }
+      ]
+    },
+    {
+      "title": "Try it tonight (10 minutes)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Take one clove of garlic. Cut two thin slices from it, and crush the rest to a paste with the flat of the knife and a pinch of salt. Wait two minutes, then put a slice on one piece of bread and a dab of paste the same size on another, and taste each. Slice a quarter of a red onion thinly, put half in a bowl of cold water for ten minutes and leave the other half on the board, then taste one from each pile."
+        },
+        {
+          "type": "text",
+          "text": "The paste is far fiercer than the slice, though both came from one clove, and the soaked onion tastes sweeter and milder than the dry one. In both cases you are tasting how many cells were broken and how much of the product was left in place."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: salsa verde",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 250 ml (1 cup) · Italian · 15 minutes",
+          "points": [
+            "A large bunch of flat-leaf parsley (about 60 g leaves and tender stems)",
+            "About 10 g each of mint and basil leaves (a small handful)",
+            "1 small clove garlic",
+            "2 tbsp capers, rinsed",
+            "1 tsp Dijon mustard",
+            "1 tbsp red wine vinegar or lemon juice",
+            "120 ml (½ cup) extra virgin olive oil",
+            "A pinch of fine salt and black pepper"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Chop the herbs finely with a sharp knife rather than in a blender; a blender bruises tender leaves and turns the sauce dark and grassy. Crush the garlic to a paste with a pinch of salt, and chop the capers. Stir everything together with the mustard, vinegar and oil. Taste and adjust the salt and acid. Spoon it over roast potatoes, grilled vegetables, white beans, eggs or halloumi. It is best on the day; after a day the herbs darken and the garlic takes over."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: gremolata on roasted carrots",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 as a side · Italian · 10 minutes active, 40 total",
+          "points": [
+            "600 g (1⅓ lb) carrots, halved lengthways if thick",
+            "2 tbsp olive oil, ½ tsp fine salt",
+            "2 sprigs rosemary or thyme",
+            "For the gremolata: a small bunch of parsley, finely chopped",
+            "The finely grated zest of 1 lemon",
+            "1 small clove garlic, grated"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toss the carrots with the oil, salt and woody herbs and roast on a metal tray at 220 °C (425 °F, gas 7) for 30 to 35 minutes, turning once, until browned at the edges and tender. Mix the gremolata just before serving and scatter it over the hot carrots. The woody herbs went in at the start to perfume the oil; the parsley, lemon zest and raw garlic go on at the end, where their bright, raw smells meet the heat only at the table."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on aroma.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does basil simmered for half an hour in a sauce add little flavour?",
+                "choices": [
+                  "Its volatile aroma leaves with the steam and the rest changes in the heat",
+                  "Basil's flavour dissolves only in fat, and the sauce has none",
+                  "Basil needs acid to release its flavour, and tomatoes are not acidic enough",
+                  "The leaves absorb the sauce and dilute their own flavour"
+                ],
+                "answer": 0,
+                "why": "Tender herbs hold their aroma in fragile glands. Heat releases it quickly, steam carries it away, and some of the compounds turn hay-like."
+              },
+              {
+                "ask": "A recipe for slow-cooked beans asks for thyme at the start and parsley at the end. Why?",
+                "choices": [
+                  "Thyme's sturdy oils need time in the heat; parsley's fresh aroma fades with heat",
+                  "Thyme is a stronger herb and must be diluted by long cooking",
+                  "Parsley would turn the beans green if it went in early",
+                  "Thyme softens the beans, while parsley seasons them"
+                ],
+                "answer": 0,
+                "why": "Woody herbs release their aroma slowly and keep some through a long simmer; tender herbs are best added where heat cannot drive their aroma off."
+              },
+              {
+                "ask": "Two cloves of garlic go into a dressing, one sliced thinly and one grated to a paste. Which tastes sharper, and why?",
+                "choices": [
+                  "The grated one, because breaking more cells lets more enzyme make allicin",
+                  "The sliced one, because thin slices expose more of the clove's surface",
+                  "Both taste the same, since they are the same amount of garlic",
+                  "The grated one, because grating heats the garlic and concentrates it"
+                ],
+                "answer": 0,
+                "why": "Allicin forms only where the enzyme meets alliin in broken cells, so the more finely garlic is cut, the sharper it gets."
+              },
+              {
+                "ask": "Why is a whole head of roasted garlic sweet and mild?",
+                "choices": [
+                  "Few cells were broken, and heat stopped the enzyme and turned what allicin formed into milder compounds",
+                  "Roasting turns the garlic's sulphur into sugar",
+                  "The skins absorb the sharp compounds as it roasts",
+                  "Garlic loses all its flavour compounds in the oven"
+                ],
+                "answer": 0,
+                "why": "Left whole, few cells break, and heat then stops the enzyme and converts what allicin there is into gentler sulphur compounds."
+              },
+              {
+                "ask": "Why does a jar of ground cumin lose its smell faster than a jar of whole seeds?",
+                "choices": [
+                  "Grinding opens the oil cells, so the volatile aroma escapes into the air",
+                  "Ground cumin absorbs water from the air, which destroys its flavour",
+                  "Ground spice is usually bulked out with fillers that have no smell",
+                  "Ground spice is usually made from older, weaker seeds"
+                ],
+                "answer": 0,
+                "why": "Whole seeds keep their aroma sealed inside. Grinding exposes it, and volatile molecules evaporate over weeks and months."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Aroma has to evaporate to be smelled, so heat both releases it and carries it off with the steam.",
+    "Woody herbs like rosemary, thyme and bay go in early and simmer, while tender herbs like basil, coriander and mint go in at the end or at the table.",
+    "Cutting garlic or onion lets an enzyme make the sharp compounds, so the finer you cut them raw, the sharper they taste; heat stops the reaction and mellows them.",
+    "Buy spices whole and toast and grind them as needed, since ground spice loses its aroma within months."
+  ],
+  "footnotes": {
+    "dry": {
+      "kind": "digression",
+      "title": "Why dried oregano beats dried basil",
+      "text": "Rosemary, thyme and oregano come from hot, dry Mediterranean hillsides, where their leathery leaves and sunken oil glands help them survive drought and deter grazing animals. The same features let them survive drying in a jar, which is why dried oregano is a staple while dried basil, a tender herb, keeps little of its fresh smell."
+    },
+    "allicin": {
+      "kind": "technical",
+      "title": "The discovery of allicin",
+      "text": "Chester Cavallito and John Bailey isolated allicin in 1944 while looking for natural antibiotics, and found that it kills many bacteria in the lab. It is unstable, and over hours to days it turns into other sulphur compounds that give older chopped garlic its different, heavier smell."
+    },
+    "tears": {
+      "kind": "digression",
+      "title": "The enzyme that makes onions sting",
+      "text": "For decades chemists assumed the onion's tear gas formed on its own once the first enzyme had acted. In 2002 Shinsuke Imai and colleagues at House Foods in Japan reported in *Nature* that a second, separate enzyme makes it. The work won them an Ig Nobel Prize in 2013."
+    }
+  }
+}
