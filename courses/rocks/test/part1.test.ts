@@ -5,6 +5,8 @@ import { FIGURES } from '../src/figures';
 import { graphiteSlide, honeycomb } from '../src/figures/lattice';
 import { scratchMark } from '../src/figures/scratch';
 import { cleave } from '../src/figures/cleave';
+import { bands, colourName } from '../src/figures/chromium';
+import { washedOut } from '../src/figures/pan';
 import { click, context, guess, setSlider } from './helpers';
 
 describe('the lattice, carbon mode', () => {
@@ -60,6 +62,55 @@ describe('cleavage', () => {
     click(h.node, 'Strike it');
     click(h.node, 'Quartz');
     click(h.node, 'Strike it');
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('chromium colour', () => {
+  it('puts the bands where ruby and emerald have them', () => {
+    expect(bands(1)[0]).toBe(555);
+    expect(bands(0)[0]).toBe(610);
+  });
+  it('looks red with a strong field and green with a weak one', () => {
+    expect(colourName(1)).toBe('red');
+    expect(colourName(0)).toBe('green');
+    expect(colourName(0.5)).toBe('between');
+  });
+  it('is done once both have been seen', async () => {
+    const h = FIGURES.chromium(context(), 'both');
+    setSlider(h.node, 0, 1);
+    setSlider(h.node, 0, 0);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('the streak plate', () => {
+  it('is done after three minerals, one with no streak', async () => {
+    const h = FIGURES.streak(context(), 'rub');
+    guess(h.node, 'Red-brown');
+    click(h.node, 'pyrite');
+    click(h.node, 'Rub it on the plate');
+    click(h.node, 'quartz');
+    click(h.node, 'Rub it on the plate');
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('the gold pan', () => {
+  it('washes out light grains before heavy ones', () => {
+    const quartz = { sg: 2.65, flat: false };
+    const mica = { sg: 2.9, flat: true };
+    const gold = { sg: 17, flat: true };
+    expect(washedOut(mica, 2)).toBe(true);
+    expect(washedOut(quartz, 2)).toBe(false);
+    expect(washedOut(quartz, 3)).toBe(true);
+    expect(washedOut(gold, 9)).toBe(false);
+    expect(washedOut(gold, 10)).toBe(true);
+  });
+  it('is done with only heavy grains and gold left', async () => {
+    const h = FIGURES.pan(context(), 'pan');
+    guess(h.node, 'The grains heaviest for their size');
+    setSlider(h.node, 0, 4);
     await expect(h.done).resolves.toBeUndefined();
   });
 });

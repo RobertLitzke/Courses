@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.1 beta | 11 | 17 | 0 | 8 | 11 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.1 beta | 3 | 18 | 0 | 3 | 3 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.1 beta | 5 | 16 | 0 | 5 | 5 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.1 beta | 2026-12-07 | no: 17 lessons to write, 8 to copy-edit, 11 to fact-check |
-| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 18 lessons to write, 3 to copy-edit, 3 to fact-check |
+| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 16 lessons to write, 5 to copy-edit, 5 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -742,8 +742,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Why is diamond hard and graphite soft? (`carbon`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Atoms and bonds as the cause of a mineral's properties, what a mineral is and what a rock is, and why to look at a wet or fresh surface. |
 | 2 | Why did the diamond cutter need a hammer? (`hard`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Hardness and the Mohs scale, the pocket scratch bands, telling a scratch from a powder trail, and toughness: why jade outlasts diamond under a hammer. |
 | 3 | Why does a calcite crystal show two of everything? (`calcite`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most stones in the field show no crystal faces. |
-| 4 | Why is the Black Prince's Ruby not a ruby? (`colour`) |  | planned, listed as coming |  | Why colour misleads, trace atoms in ruby, sapphire and emerald, streak, and luster. |
-| 5 | Is it gold? (`gold`) |  | planned, listed as coming |  | Heft and specific gravity, the gold pan, gold against pyrite, and the magnet. |
+| 4 | Why is the Black Prince's Ruby not a ruby? (`colour`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Why colour misleads in the field and matters in a gem, trace atoms in ruby, sapphire, emerald and amethyst, streak, and lustre. |
+| 5 | Is it gold? (`gold`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Heft and specific gravity, the gold pan and heavy minerals in streams, gold against pyrite, chalcopyrite and mica, and the magnet. |
 | 6 | How did Meissen make porcelain? (`feldspar`) |  | planned, listed as coming |  | Feldspar and quartz, the commonest minerals, told apart by cleavage flash and fracture. |
 | 7 | Why does labradorite flash blue? (`labradorite`) |  | planned, listed as coming |  | Colour from structure: labradorite, moonstone and opal, and anorthosite. |
 | 8 | How can a rock be woven into cloth? (`fibre`) |  | planned, listed as coming |  | The silica tetrahedron and its chains, sheets and frameworks, the dark minerals, garnet and asbestos. |
