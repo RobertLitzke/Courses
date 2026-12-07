@@ -1,0 +1,352 @@
+{
+  "id": "pot",
+  "n": 13,
+  "title": "How do you build a soup, stew or curry?",
+  "teaches": "Building a wet dish in layers: aromatics in fat, spices and pastes fried until the oil separates, deglazing, simmering with the lid on or off, adding each ingredient when it needs, and finishing off the heat",
+  "parts": [
+    {
+      "title": "Chickpeas in spiced water",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Almost any curry recipe from northern India begins with twenty minutes in which nothing seems to happen. Onions cook slowly until golden, then ginger and garlic go in, then the ground spices, then tomatoes, which fry until the paste turns dark and red oil seeps out at its edges. Only then does the water go in. A cook in a hurry tips everything into the pot at once and simmers it for half an hour instead, and the chana masala that results smells of curry but tastes of chickpeas in thin, raw-tasting spice."
+        },
+        {
+          "type": "text",
+          "text": "Those twenty minutes let each ingredient go in at a temperature and a time that suit it, and an Italian minestrone and a Thai curry follow much the same order."
+        }
+      ]
+    },
+    {
+      "title": "Aromatics in fat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Almost every savoury pot starts with a few aromatic vegetables, chopped and cooked in fat: onion nearly everywhere, joined by carrot and celery in Italy, by green pepper in Louisiana, by ginger and chilli in India. Cooked gently with a pinch of salt, they soften and sweeten without colour, the sweating of lesson 10, and give a mild base for a pale soup or a risotto. Cooked hotter until golden or brown, they add the roasted depth of the Maillard reaction, as an Indian onion masala does."
+        },
+        {
+          "type": "text",
+          "text": "This stage cannot be hurried by adding liquid. Once water is in the pot, its contents are held near 100 °C and the onions will soften but never brown. Garlic and ginger, which burn faster than onion, go in for the last minute."
+        }
+      ]
+    },
+    {
+      "title": "Spices and pastes, fried until the oil separates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ground spices, tomato paste and curry pastes go into the fat next, before the liquid. Lesson 4 showed that spices give up their aroma to hot fat far better than to water. Pastes gain a second benefit. Tomato paste fried for two or three minutes darkens from bright red to brick, and its raw, tinny edge turns sweet and savoury as its sugars and amino acids brown. Stirred straight into a pot of liquid, it never gets the chance."
+        },
+        {
+          "type": "text",
+          "text": "The cue across many cuisines is the oil. As a masala of onion, tomato and spices fries, it gives off water, and while it is wet the oil stays mixed into it. Once enough water has gone, the paste turns glossy, darkens and the oil seeps out around its edges.[^oil] That is the sign that it has stopped steaming and started frying, and Indian cooks give this stage its own name, *bhuna*. A Thai curry paste is fried the same way in thick coconut cream until the cream's own fat splits out and the paste smells toasty."
+        },
+        {
+          "type": "text",
+          "text": "Frying leaves a brown crust on the pan, the fond of lesson 10. The liquid that goes in next, whether water, tomatoes or wine, lifts it into the pot, where it becomes part of the sauce."
+        }
+      ]
+    },
+    {
+      "title": "Each ingredient at the time it needs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Once the liquid is in, the pot simmers, with the lid on to keep the liquid or off to let it reduce, as lesson 12 found. What goes in now goes in by how long it needs, longest first, so that everything finishes together. Whole spices go in early, and dried beans, cooked first in plain water until tender (lesson 14), go in early too; potatoes and carrots need about 20 minutes; pasta about 10; greens and peas only a few. Tomato paste is fried before the liquid, and lemon juice and coriander leaves never simmer at all."
+        },
+        {
+          "type": "text",
+          "text": "Sort these for a pot of minestrone or a curry."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "When does each go into a soup or curry?",
+          "task": "Sort all nine",
+          "goal": "sorted",
+          "options": {
+            "ask": "When does it go in?",
+            "groups": [
+              {
+                "name": "Into the fat, before the liquid",
+                "color": "oil"
+              },
+              {
+                "name": "Into the liquid, to simmer",
+                "color": "water"
+              },
+              {
+                "name": "At the end, off the heat",
+                "color": "aroma"
+              }
+            ],
+            "items": [
+              {
+                "name": "Tomato paste",
+                "group": 0,
+                "why": "It needs a few minutes of frying to darken and lose its raw edge; in liquid it stays at 100 °C and never browns."
+              },
+              {
+                "name": "Ground cumin and coriander",
+                "group": 0,
+                "why": "Fat draws out their aroma, and a minute of frying takes away the raw, dusty taste."
+              },
+              {
+                "name": "A parmesan rind",
+                "group": 1,
+                "why": "It gives up glutamate and richness slowly over a long simmer, and is fished out before serving."
+              },
+              {
+                "name": "Lemon juice",
+                "group": 2,
+                "why": "Acid brightens a heavy pot best at the end; simmered, its fresh edge fades."
+              },
+              {
+                "name": "Diced potato",
+                "group": 1,
+                "why": "It needs about 20 minutes in liquid to cook through."
+              },
+              {
+                "name": "Chopped coriander leaves",
+                "group": 2,
+                "why": "A tender herb, it loses its aroma within minutes of heat."
+              },
+              {
+                "name": "Diced onion and carrot",
+                "group": 0,
+                "why": "They soften, sweeten or brown in fat; in water they only boil."
+              },
+              {
+                "name": "Tinned chickpeas",
+                "group": 1,
+                "why": "Already cooked, they need 10 to 15 minutes to take up the sauce's flavour and soften further."
+              },
+              {
+                "name": "A swirl of olive oil or butter",
+                "group": 2,
+                "why": "Stirred in or drizzled at the end, fresh fat carries aroma and adds a gloss that long cooking would dull."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The finish",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The last layer happens off the heat. A pot that has simmered for an hour has lost its brightest aromas with the steam. Taste it and ask what it lacks, as in lesson 1, and check the salt last, because a pot that reduces concentrates the salt already in it. Acid lifts a heavy stew (lesson 3); a drizzle of good oil, a knob of butter or a spoon of yogurt rounds a thin one (lesson 4); tender herbs, a pinch of garam masala or grated zest put back the aromas the steam carried off (lesson 7)."
+        },
+        {
+          "type": "text",
+          "text": "Many cuisines name their first layer."
+        }
+      ]
+    },
+    {
+      "title": "First layers by cuisine",
+      "blocks": [
+        {
+          "type": "diagram",
+          "id": "tree",
+          "caption": "The aromatic bases of some cuisines. Each goes into fat before the liquid.",
+          "aspect_ratio": 1.5,
+          "options": {
+            "layout": "across",
+            "root": {
+              "label": "A first layer in fat",
+              "children": [
+                {
+                  "label": "Italy: soffritto",
+                  "note": "onion, carrot and celery in olive oil",
+                  "color": "pectin"
+                },
+                {
+                  "label": "France: mirepoix",
+                  "note": "the same three, often in butter",
+                  "color": "rich"
+                },
+                {
+                  "label": "Spain: sofrito",
+                  "note": "onion, garlic, pepper and tomato, cooked down",
+                  "color": "sweet"
+                },
+                {
+                  "label": "Louisiana: the trinity",
+                  "note": "onion, celery and green pepper",
+                  "color": "pectin"
+                },
+                {
+                  "label": "India: onion masala",
+                  "note": "onion, ginger, garlic, then ground spices and tomato",
+                  "color": "chilli"
+                },
+                {
+                  "label": "Thailand: curry paste",
+                  "note": "chilli, lemongrass, galangal, shallot and garlic, fried in coconut cream",
+                  "color": "hot"
+                },
+                {
+                  "label": "Mexico: a fried salsa",
+                  "note": "toasted dried chillies, tomato, onion and garlic, blended and fried",
+                  "color": "chilli"
+                },
+                {
+                  "label": "China: ginger, garlic and spring onion",
+                  "note": "seconds in hot oil before the rest",
+                  "color": "aroma"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Recipe: minestrone with a parmesan rind",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 6 · Italian · 25 minutes active, 1 hour total",
+          "points": [
+            "3 tbsp (45 ml) olive oil, plus more to finish",
+            "1 onion, 1 carrot and 2 celery sticks, finely diced",
+            "2 cloves garlic, sliced",
+            "1 tbsp tomato paste",
+            "1 tin (400 g, 14 oz) chopped tomatoes",
+            "1.5 litres (6 cups) water and a piece of parmesan rind about 5 cm (2 in) across",
+            "1 large potato, in 1.5 cm (½ in) cubes; 1 courgette, in 1.5 cm (½ in) dice",
+            "1 tin (400 g, 14 oz) cannellini or borlotti beans, drained",
+            "75 g (½ cup) small pasta such as ditalini",
+            "150 g (5 oz) cavolo nero or kale, stripped and shredded",
+            "1½ tsp fine salt, ¼ tsp ground black pepper; to finish, grated parmesan and basil or pesto"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Cook the onion, carrot and celery in the oil with a pinch of the salt over medium-low heat for 10 to 12 minutes, until soft and sweet but barely coloured. Add the garlic for a minute, then the tomato paste, and stir for 2 to 3 minutes until it darkens to brick red and starts to catch on the pan. Pour in the tomatoes, scraping up the base, then the water, the rind,[^rind] the potato and the rest of the salt."
+        },
+        {
+          "type": "text",
+          "text": "Simmer with the lid ajar for 20 minutes. Add the courgette, beans and pasta and simmer 10 minutes more, until the pasta is tender, then add the greens for the last 3 to 4 minutes. Fish out the rind. Off the heat, taste for salt and pepper, and serve with a drizzle of olive oil, grated parmesan and basil or a spoon of pesto. The pasta keeps drinking the broth as it sits, so add about 100 ml (½ cup) of water a portion when you reheat it."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: chana masala",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Indian · 25 minutes active, 45 total",
+          "points": [
+            "3 tbsp (45 ml) neutral oil or ghee, and 1 tsp cumin seeds",
+            "2 onions (about 300 g), finely chopped",
+            "1 tbsp grated ginger, 4 cloves garlic, grated, 1 green chilli, slit",
+            "2 tsp ground coriander, 1 tsp ground cumin, ½ tsp ground turmeric, 1 tsp Kashmiri chilli powder",
+            "200 g (¾ cup) tinned chopped tomatoes or 2 ripe tomatoes, grated",
+            "2 tins (400 g, 14 oz each) chickpeas, drained",
+            "300 ml (1¼ cups) water and 1 tsp fine salt",
+            "To finish: 1 tsp garam masala, 1 tsp amchur (dried mango powder) or the juice of ½ lemon, and a handful of chopped coriander"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil over medium-high heat and add the cumin seeds. When they darken and crackle, after about 30 seconds, add the onions and a pinch of the salt. Cook, stirring often, for 12 to 15 minutes until deep golden; if the pan's base starts to darken too fast, add 2 tbsp water and scrape. Add the ginger, garlic and chilli for a minute, then the ground spices for 30 seconds, then the tomatoes."
+        },
+        {
+          "type": "text",
+          "text": "Keep frying over medium heat, stirring and scraping, for 6 to 8 minutes, until the paste is thick and dark and the oil seeps out at its edges. Add the chickpeas, water and the rest of the salt, bring to a simmer and cook uncovered for 15 minutes. Mash a ladleful of chickpeas against the side of the pot to thicken the sauce. Off the heat, stir in the garam masala and amchur or lemon, taste, and scatter with coriander. Serve with rice from lesson 12 or flatbreads."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on building a pot.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A curry made by putting everything into the pot at once tastes raw and thin. Which change helps most?",
+                "choices": [
+                  "Fry the onions, then the spices and tomatoes, in the oil before adding the water",
+                  "Simmer it twice as long",
+                  "Add more ground spice",
+                  "Add the water hot instead of cold"
+                ],
+                "answer": 0,
+                "why": "In water the pot stays near 100 °C, so nothing browns and the spices give up less aroma. Frying each layer in fat first builds the flavour that long simmering cannot."
+              },
+              {
+                "ask": "A recipe says to fry the masala until the oil separates. What is the oil telling you?",
+                "choices": [
+                  "Enough water has gone that the paste has started to fry",
+                  "The spices have burnt and the pan should come off the heat",
+                  "Too much oil was used at the start",
+                  "The tomatoes have turned sour"
+                ],
+                "answer": 0,
+                "why": "While the paste is wet, the oil stays mixed in and the temperature stays near 100 °C. When the water has cooked off, the oil seeps out and the paste begins to fry and darken."
+              },
+              {
+                "ask": "Why does tomato paste go into the fat before the liquid?",
+                "choices": [
+                  "It needs a few minutes above 100 °C to darken and lose its raw taste",
+                  "Tomato paste does not dissolve in water",
+                  "The fat stops the tomato from turning the soup sour",
+                  "Tomato paste thickens only in hot oil"
+                ],
+                "answer": 0,
+                "why": "Frying lets its sugars and amino acids brown, which needs a temperature that a pot of liquid cannot reach."
+              },
+              {
+                "ask": "A well-salted stew has simmered for two hours and tastes heavy and dull. What should you reach for first?",
+                "choices": [
+                  "A squeeze of lemon or a splash of vinegar, then taste again",
+                  "Another spoon of salt",
+                  "Another hour of simmering",
+                  "A spoon of sugar"
+                ],
+                "answer": 0,
+                "why": "A long simmer drives off the bright aromas. Acid at the end lifts a heavy dish; salt is checked last, because reduction has already concentrated it."
+              },
+              {
+                "ask": "In a minestrone, the pasta goes in 10 minutes before the end and the greens in the last 3 or 4. Why not add everything with the water?",
+                "choices": [
+                  "Each goes in by how long it needs, so all are done at once",
+                  "Pasta and greens would thicken the soup too early",
+                  "Greens release acid that stops the potatoes softening",
+                  "Pasta needs salted water and the soup is salted at the end"
+                ],
+                "answer": 0,
+                "why": "Adding ingredients longest-cooking first means the potatoes are tender, the pasta cooked and the greens still bright at the same moment."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Build a pot in order: aromatics in fat, then spices and pastes fried until the oil separates, then the liquid, which lifts the fond off the pan.",
+    "Anything meant to brown must cook before the liquid goes in, since a pot of liquid stays near 100 °C.",
+    "Add each ingredient by how long it needs, longest first, so that everything finishes together.",
+    "Finish off the heat with acid, fresh fat or tender herbs for whatever the pot lacks, and check the salt last."
+  ],
+  "footnotes": {
+    "oil": {
+      "kind": "technical",
+      "title": "Why the oil comes out",
+      "text": "A wet masala holds its oil as fine drops trapped among water and the pulp of onion and tomato, a loose emulsion. As the water boils off, the drops crowd together, merge and run out to the edges. Because this happens only once most of the water has gone, Indian cooks can judge the moment by eye that a thermometer would show as the paste passing well above 100 °C."
+    },
+    "rind": {
+      "kind": "digression",
+      "title": "Edible to the dot",
+      "text": "The rind of a true Parmigiano Reggiano is the cheese itself, dried and hardened by months of ageing, with no wax or coating, and the makers' consortium says it is edible once scraped. Its surface is pricked with the name in rows of dots, stamped into the young wheel by a mould, so even a small offcut proves where it came from. Italian cooks keep the rinds in the freezer for exactly this kind of soup."
+    }
+  }
+}

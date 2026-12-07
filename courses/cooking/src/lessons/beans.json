@@ -1,0 +1,285 @@
+{
+  "id": "beans",
+  "n": 14,
+  "title": "Why won't my beans soften?",
+  "teaches": "Seed coats and pectin, old beans and hard water, soaking in salted water, acid and calcium keeping beans firm, baking soda, cooking kidney beans safely, and aquafaba",
+  "parts": [
+    {
+      "title": "Two hours and still hard",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Soaked dried chickpeas go into a pot with tinned tomatoes, onions and spices for a stew, and simmer for two hours. They are still chalky in the middle. Another hour on, the sauce has thickened to a paste and the chickpeas have barely changed, although the packet promised tender chickpeas in an hour and a half."
+        },
+        {
+          "type": "text",
+          "text": "A bean softens when the glue holding its cells together dissolves, and several things in an ordinary kitchen, the tomatoes among them, keep that glue firm."
+        }
+      ]
+    },
+    {
+      "title": "Water in, glue out",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dried bean is a seed, and its tough **seed coat** lets water in only slowly, and inside it the cells of the bean are packed with starch and protein and stuck to one another by **pectin**, a gel-like glue in the cell walls. A bean is cooked when water has reached its centre, so that the starch swells, and enough pectin has dissolved that the cells come apart and the bean turns creamy."
+        },
+        {
+          "type": "text",
+          "text": "Water creeps into a bean by the same slow spreading that carried salt into a slice in lesson 2, so the time grows with the square of the size: a bean twice as wide takes about four times as long to soak through. A red lentil, split and only a couple of millimetres thick, needs no soaking and cooks in 15 minutes. A chickpea or a kidney bean, around a centimetre across, needs eight hours or more in cold water to take up its fill, roughly doubling in weight. A soaked bean cooks faster and more evenly, because the water is already at its centre when the heat arrives."
+        },
+        {
+          "type": "text",
+          "text": "Pectin is held together partly by **calcium and magnesium**, which link its long chains to one another like rungs. Anything that adds those minerals or strengthens the links keeps a bean firm; anything that takes them away or breaks the chains softens it."
+        }
+      ]
+    },
+    {
+      "title": "Age, hard water and acid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Age** comes first. Beans stored for a year or more, especially somewhere warm and humid, slowly change inside: their pectin becomes more tightly cross-linked and their cell walls stiffen, and no amount of cooking makes them fully tender. This is the hard-to-cook defect. Beans from a shop with a quick turnover, ideally from the latest harvest, cook far better than a bag that has sat at the back of the cupboard."
+        },
+        {
+          "type": "text",
+          "text": "**Hard water** carries dissolved calcium and magnesium into the pot, where they reinforce the pectin. In a hard-water area, beans may take noticeably longer than the packet says."
+        },
+        {
+          "type": "text",
+          "text": "**Acid** keeps pectin firm as well, which is why the stew's chickpeas never softened. Tomatoes, wine, vinegar and lemon all slow beans down, sometimes almost to a stop. The rule is to cook beans until tender in plain or salted water first, and to add tomatoes and other acids once they are soft. **Sugar** in large amounts slows softening too. Boston baked beans, cooked for hours with molasses, which is sweet, slightly acidic and rich in calcium, keep their shape partly because of it."
+        }
+      ]
+    },
+    {
+      "title": "Salt in the soak, soda in the pot",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Salt in the soak** softens the seed coat. Sodium in the soaking water swaps places with some of the calcium and magnesium in the coat's pectin, loosening it, so the skins cook up tender and fewer beans split. About 10 to 15 g of salt to a litre of water (2 to 3 teaspoons to a quart) is enough. The kitchen rule that salt makes beans tough has it backwards; salted beans are also seasoned all through, as in lesson 2."
+        },
+        {
+          "type": "text",
+          "text": "**Baking soda** goes further. In alkaline water, pectin chains break apart much faster, so about ¼ teaspoon to a litre of cooking water cuts the time and gives the very soft, almost melting chickpeas wanted for hummus. Too much makes beans mushy and gives them a soapy taste, and it speeds the loss of some B vitamins, so it is a tool for stubborn old beans rather than every pot. Hummus is the exception, where the aim is to overcook: recipes use about 1 teaspoon for 250 g of dried chickpeas, and the soda is rinsed off afterwards."
+        },
+        {
+          "type": "text",
+          "text": "Sort these common choices."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Compared with fresh, unsoaked beans cooked in plain soft water, does each choice make beans soften sooner or later?",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Sooner or later than plain?",
+            "groups": [
+              {
+                "name": "Softens sooner",
+                "color": "water"
+              },
+              {
+                "name": "Stays firm longer",
+                "color": "sour"
+              }
+            ],
+            "items": [
+              {
+                "name": "Soaking in salted water",
+                "group": 0,
+                "why": "Sodium displaces calcium in the seed coat's pectin, so the skins soften."
+              },
+              {
+                "name": "Tomatoes in the pot from the start",
+                "group": 1,
+                "why": "Acid keeps pectin firm; add tomatoes once the beans are tender."
+              },
+              {
+                "name": "A pinch of baking soda",
+                "group": 0,
+                "why": "Alkaline water breaks pectin chains faster."
+              },
+              {
+                "name": "A bag kept two years in a warm cupboard",
+                "group": 1,
+                "why": "Old beans develop the hard-to-cook defect, and some never soften fully."
+              },
+              {
+                "name": "Very hard tap water",
+                "group": 1,
+                "why": "Its calcium and magnesium reinforce the pectin."
+              },
+              {
+                "name": "Smaller beans of the same kind",
+                "group": 0,
+                "why": "Water and heat reach the centre sooner, by the square of the size."
+              },
+              {
+                "name": "A spoon of molasses or vinegar",
+                "group": 1,
+                "why": "Acid, and in molasses a lot of sugar, both slow softening."
+              },
+              {
+                "name": "Soaking overnight before cooking",
+                "group": 0,
+                "why": "The water is already at the centre when the heat arrives."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kidney beans must boil",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Raw red kidney beans contain a protein, **phytohaemagglutinin**, that causes severe vomiting within a few hours; a handful of undercooked beans is enough. Hard boiling destroys it, but warming does not, and beans held at around 80 °C (176 °F) can be more toxic than raw ones.[^lectin] Soak dried kidney beans, drain them, and bring them to a hard, rolling boil in fresh water for at least 10 minutes before turning down to a simmer; that is the UK Food Standards Agency's minimum, and the US Food and Drug Administration advises 30 minutes. A slow cooker on its low setting may never get the beans hot enough, so boil them first if they are going into one. Tinned kidney beans are already cooked and safe as they are."
+        },
+        {
+          "type": "text",
+          "text": "Other beans carry less of the protein, and a proper boil before the simmer suits them all."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: black beans in the pot",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 6 · Mexican · 15 minutes active, 2 hours plus an overnight soak",
+          "points": [
+            "500 g (1 lb) dried black beans, picked over and rinsed",
+            "For the soak: 2 litres (8 cups) water with 25 g (4 tsp) fine salt",
+            "½ onion, 3 cloves garlic, 2 bay leaves, or a sprig of epazote, a pungent Mexican herb, if you can find it",
+            "2 tbsp olive oil, and about 1 tsp fine salt for the pot",
+            "To serve: lime wedges, chopped onion, coriander, crumbled feta or queso fresco, and warm tortillas or rice"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Soak the beans in the salted water for 8 to 24 hours, then drain and rinse them. Put them in a large pot with fresh water to cover by 5 cm (2 in), the onion, garlic, herbs and oil. Bring to a full boil for 10 minutes, then turn down to the gentlest simmer, partly covered."
+        },
+        {
+          "type": "text",
+          "text": "Start checking after 45 minutes: bite a few, since they never finish all at once. Fresh black beans take 1 to 1½ hours, old ones longer; add hot water if the level drops below the beans. When they are creamy all through, add the salt, taste, and simmer 10 minutes more. The dark broth is part of the dish: serve the beans in it, with the lime, onion, coriander and cheese at the table. They keep 3 to 4 days in the fridge."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: hummus from dried chickpeas",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 750 ml (3 cups) · Levantine · 20 minutes active, 1½ hours plus an overnight soak",
+          "points": [
+            "250 g (1¼ cups) dried chickpeas, soaked overnight in 1.5 litres (6 cups) water with 20 g (1 tbsp) fine salt",
+            "1 tsp baking soda",
+            "120 g (½ cup) tahini",
+            "3 to 4 tbsp lemon juice, and 1 small clove garlic",
+            "About 6 tbsp (90 ml) ice-cold water, and ¾ tsp fine salt",
+            "To serve: olive oil, ground cumin or paprika, and parsley",
+            "Shortcut: 2 tins (400 g each) chickpeas, drained, simmered 20 minutes in 1 litre (4 cups) water with ½ tsp baking soda"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Drain the soaked chickpeas, cover them with fresh water by 5 cm (2 in), add the baking soda and bring to the boil. Skim off the foam, then simmer for 40 minutes to an hour, until they are so soft that one crushes to paste between your fingers with no resistance. Drain them, rinse off the soda, and keep a few whole ones back for the top."
+        },
+        {
+          "type": "text",
+          "text": "Blend the warm chickpeas with the lemon juice, garlic and salt until smooth, then add the tahini and blend again. With the motor running, add the ice water a spoon at a time until the hummus turns pale and fluffy. Taste for lemon and salt. Spread it in a bowl, make a well with a spoon, and finish with olive oil, the whole chickpeas, a pinch of cumin or paprika and parsley. Cook the chickpeas well past the point a bean salad would want; only very soft ones blend smooth.[^aquafaba]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on beans.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Your chilli's dried beans have simmered for two hours with tomatoes and are still hard. What went wrong?",
+                "choices": [
+                  "The tomatoes' acid kept the pectin firm; the beans should have softened first",
+                  "Tomatoes absorb the water the beans need",
+                  "Chilli powder toughens the seed coat",
+                  "Two hours is never enough for kidney beans"
+                ],
+                "answer": 0,
+                "why": "Acid strengthens the pectin between the bean's cells. Cook beans until tender before adding tomatoes, vinegar or molasses."
+              },
+              {
+                "ask": "Why soak beans in salted water rather than plain?",
+                "choices": [
+                  "Sodium loosens the seed coat's pectin, so the skins soften and fewer beans split",
+                  "Salt draws water out of the bean so that it cooks faster",
+                  "Salt kills bacteria during a long soak",
+                  "Salted water stops the beans from foaming"
+                ],
+                "answer": 0,
+                "why": "Sodium takes the place of some of the calcium and magnesium in the coat's pectin, loosening it. It also seasons the bean through."
+              },
+              {
+                "ask": "A bag of chickpeas from the back of the cupboard stays firm after three hours of cooking. What is the most likely reason?",
+                "choices": [
+                  "They are old, and their pectin and cell walls have stiffened",
+                  "They were soaked in salted water",
+                  "The pot was boiling too hard",
+                  "Chickpeas always need a pressure cooker"
+                ],
+                "answer": 0,
+                "why": "Beans stored a long time, especially warm and humid, develop the hard-to-cook defect. A pinch of soda helps; sometimes nothing fully does."
+              },
+              {
+                "ask": "Why does a pinch of baking soda make chickpeas soft enough for silky hummus?",
+                "choices": [
+                  "Alkaline water breaks pectin chains apart faster",
+                  "It adds salt that softens the seed coat",
+                  "It raises the boiling point of the water",
+                  "It dissolves the starch inside the chickpea"
+                ],
+                "answer": 0,
+                "why": "Pectin breaks down far faster in alkaline water, so the cells fall apart. Too much tastes soapy, so a pinch is enough."
+              },
+              {
+                "ask": "You want to cook dried kidney beans in a slow cooker. What should you do first?",
+                "choices": [
+                  "Soak them, then boil them hard for at least 10 minutes",
+                  "Rinse them well in cold water",
+                  "Soak them in salted water for a day",
+                  "Nothing; the slow cooker's long time makes them safe"
+                ],
+                "answer": 0,
+                "why": "A toxin in raw kidney beans is destroyed by a hard boil. A slow cooker on low may never get hot enough, and warming without boiling can make it worse."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Beans soften when the pectin gluing their cells together breaks down; calcium, magnesium, acid and age keep it firm.",
+    "Soak beans in salted water to soften their skins and season them, and add tomatoes and other acids only once they are tender.",
+    "A pinch of baking soda breaks down pectin fast, for very soft chickpeas or stubborn old beans, but too much turns them soapy.",
+    "Boil dried kidney beans hard for at least 10 minutes before simmering or slow cooking them."
+  ],
+  "footnotes": {
+    "lectin": {
+      "kind": "technical",
+      "title": "Worse when warm",
+      "text": "Beans warmed to about 80 °C (176 °F) have been found up to five times more toxic than raw ones, according to the US Food and Drug Administration, and outbreaks have followed slow-cooker recipes. The toxin, phytohaemagglutinin, is a lectin, a protein that latches on to sugars on the surface of cells, here the cells lining the gut. Gentle heat seems to free more of it to act before destroying it, while a hard boil unfolds it for good."
+    },
+    "aquafaba": {
+      "kind": "digression",
+      "title": "Meringue from bean water",
+      "text": "The cloudy liquid from a tin of chickpeas, or from cooking them, holds dissolved proteins and starches that whip into a stable white foam much like egg white. Cooks noticed it only recently: in 2014 a French musician, Joël Roessel, posted foams made from it, and in 2015 an American software engineer, Goose Wohlt, worked out a meringue that held its shape and named the liquid **aquafaba**, Latin for bean water. It is now a standard egg-free substitute in mayonnaise, mousse and macarons."
+    }
+  }
+}

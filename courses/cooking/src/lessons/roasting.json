@@ -5,15 +5,15 @@
   "teaches": "How an oven heats by air, radiation and the tray, tray colour and material, rack position, fans and air fryers, why a crowded tray steams, and cutting vegetables to finish together",
   "parts": [
     {
-      "title": "Same oven, same vegetables",
+      "title": "A tray of boiled vegetables",
       "blocks": [
         {
           "type": "text",
-          "text": "Two trays of the same chopped vegetables go into the same oven at 220 °C (425 °F). One is a dark metal baking sheet with the pieces spread out; the other is a glass dish with the same amount heaped in. After 35 minutes the first tray holds browned, crisp-edged potatoes and squash with caramelised tips on the onions. The second holds soft, pale vegetables in a pool of liquid, as if they had been boiled."
+          "text": "A recipe promises cauliflower with charred, nutty edges after 35 minutes at 220 °C (425 °F). The florets go into a deep glass dish, piled up so that a whole head fits, and come out soft, pale and steaming, as if they had been boiled. The oven really was at 220 °C."
         },
         {
           "type": "text",
-          "text": "Everything in an oven heats in hot air, and hot air turns out to be a poor way to deliver heat. What reaches the food from the walls and through the tray, and what happens to the water the food gives off, matters more than the number on the dial."
+          "text": "Oven air delivers heat slowly (lesson 8). Most of the heat reaches roasting food as radiation from the walls and conduction from the tray, and what happens to the steam the food gives off decides whether it browns."
         }
       ]
     },
@@ -26,11 +26,11 @@
         },
         {
           "type": "text",
-          "text": "The tray matters as much as the oven. A dark, thin metal tray absorbs radiation well and passes heat to the food quickly, so undersides brown well. A shiny tray reflects some of the radiation and browns more slowly. Glass and ceramic dishes conduct heat poorly and take longer to heat, so food in them cooks gently and colours mostly on top, good for a gratin or a crumble and poor for crisp potatoes. A thin film of oil on the vegetables and the tray fills the gaps between them, carrying the tray's heat into every point of contact and spreading heat evenly across each surface."
+          "text": "A dark, thin metal tray absorbs radiation well and passes heat to the food quickly, so undersides brown well. A shiny tray reflects some of the radiation and browns more slowly. Glass and ceramic dishes conduct heat poorly and take longer to heat, so food in them cooks gently and colours mostly on top, good for a gratin or a crumble and poor for crisp potatoes. A thin film of oil on the vegetables and the tray fills the gaps between them, carrying the tray's heat into every point of contact and spreading heat evenly across each surface."
         },
         {
           "type": "text",
-          "text": "Rack position chooses between those routes. In an oven heated from below, the bottom rack gets the most heat through the tray and crisps undersides; the top rack catches hot air rising and radiation from the roof, and browns tops. Oven thermostats switch the element on and off, so the air temperature often swings 10 °C or more either side of the setting, and the setting itself can be off. A cheap oven thermometer hung on a rack shows what the oven actually does."
+          "text": "Where the rack sits decides which route does more. In an oven heated from below, the bottom rack gets the most heat through the tray and crisps undersides; the top rack catches hot air rising and radiation from the roof, and browns tops. Oven thermostats switch the element on and off, so the air temperature often swings 10 °C or more either side of the setting, and the setting itself can be off. A cheap oven thermometer hung on a rack shows what the oven actually does."
         }
       ]
     },
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A fan oven blows the hot air round, stripping away the cooler, moist layer of air that clings to each piece of food and replacing it with fresh hot air. Heat arrives faster, so recipes usually lower the setting for a fan by 20 °C, or by 25 °F in American recipes, or keep the temperature and shorten the time. Moving air also carries away steam, so the surface dries and browns sooner."
+          "text": "A fan oven blows the hot air round, stripping away the cooler, moist layer of air that clings to each piece of food and replacing it with fresh hot air. Heat arrives faster, so recipes lower the setting by 20 °C (25 °F in American recipes) for a fan, or keep the temperature and shorten the time. Moving air also carries away steam, so the surface dries and browns sooner."
         },
         {
           "type": "text",
@@ -52,11 +52,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Vegetables are 80 to 95 percent water, and as they heat they give it off. On a tray with space between the pieces, the steam escapes into the oven's air, the surfaces dry, and once dry they climb past 100 °C (212 °F) and brown, as in lesson 10's frying pan. Packed close or heaped, the pieces trap the steam among themselves, the released water pools on the tray, and they sit at 100 °C until it has evaporated, which may be longer than they take to cook through."
+          "text": "Vegetables are 80 to 95 percent water, and as they heat they give it off. On a tray with space between the pieces, the steam escapes into the oven's air, the surfaces dry, and once dry they climb past 100 °C (212 °F) and brown, as in lesson 10's frying pan. Packed close, they do what lesson 10's mushrooms did: the steam stays among them and holds them at 100 °C until it has gone, which may be longer than they take to cook through."
         },
         {
           "type": "text",
-          "text": "Give each piece room to breathe, about a finger's width apart, and use two trays rather than one heaped one. A tray that is preheated in the oven starts the undersides browning the moment the vegetables land. Turning them once, halfway, gives two browned faces."
+          "text": "Leave about a finger's width between pieces, and use two trays rather than one heaped one. A tray that is preheated in the oven starts the undersides browning the moment the vegetables land. Turning them once, halfway, gives two browned faces."
         }
       ]
     },
@@ -173,7 +173,7 @@
         },
         {
           "type": "text",
-          "text": "Drying the chickpeas matters as much as the heat. Water on their skins has to evaporate before they can crisp, so rub them in a clean tea towel and leave them to air-dry for 10 minutes if you have time. Finish with the lemon juice, spoonfuls of yogurt and the coriander."
+          "text": "Water on the chickpeas' skins has to evaporate before they can crisp, so rub them in a clean tea towel and leave them to air-dry for 10 minutes if you have time. Finish with the lemon juice, spoonfuls of yogurt and the coriander."
         }
       ]
     },

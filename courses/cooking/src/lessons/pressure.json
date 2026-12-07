@@ -1,0 +1,268 @@
+{
+  "id": "pressure",
+  "n": 15,
+  "title": "How does a pressure cooker cook chickpeas in 40 minutes?",
+  "teaches": "Boiling point and pressure, how much faster food cooks at 115 to 121 °C, what pressure suits and what it does not, altitude, and using a pressure cooker safely",
+  "parts": [
+    {
+      "title": "Papin's digester",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1679 a young French physicist working in London, Denis Papin, showed the Royal Society a heavy iron pot with a lid clamped down by a screw. He called it a steam digester. Sealed in with a little water and heated, food in it cooked far hotter than in any open pot, and Papin reported that it turned old, tough food tender in a fraction of the usual time and softened even bones until they could be crushed between the fingers. Steam trapped in a sealed iron pot can burst it, so Papin added a valve, a weighted lever over a small hole that lifted to let steam out once the pressure reached a set level, and it is often called the first safety valve.[^papin]"
+        },
+        {
+          "type": "text",
+          "text": "A modern pressure cooker is the same idea in aluminium or stainless steel, and it turns dried chickpeas, which take two to three hours to simmer tender without soaking, into hummus-soft chickpeas in about 40 minutes, unsoaked. Lesson 10 found that a wet pot cannot get hotter than the boiling point of water; a pressure cooker raises the boiling point."
+        }
+      ]
+    },
+    {
+      "title": "Boiling point follows the pressure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Water boils when the steam pushing up out of it matches the air pressing down on it, so that bubbles of steam can form throughout. At sea level that air pressure is one atmosphere, about 1 bar, and water boils at 100 °C (212 °F). Push harder and the water has to get hotter before it can boil; push less and it boils cooler."
+        },
+        {
+          "type": "text",
+          "text": "A pressure cooker traps its own steam. As the water heats, the steam builds until the pressure inside is roughly double the air outside, and the valve holds it there. An electric cooker at its high setting holds about 0.7 to 0.8 bar (10 to 12 pounds per square inch, psi) above the air outside, where water boils at about 115 to 118 °C (239 to 244 °F); a hob-top cooker at 1 bar (15 psi) above it reaches about 121 °C (250 °F). The food sits in water and steam at that temperature throughout, with no dry surface anywhere to get hotter."
+        },
+        {
+          "type": "text",
+          "text": "Twenty degrees sounds modest, but the chemistry of cooking speeds up steeply with temperature. As a rough rule, the reactions that break down pectin and soften starch and protein go about twice as fast for every 10 °C, so food at 120 °C softens around four times as fast as at 100 °C. Guess the hidden time in the chart."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scale-guess",
+          "caption": "Rough cooking times for soaked chickpeas until tender. Pressure times leave out the 10 to 20 minutes the cooker takes to come up to pressure and release it. The scale is logarithmic: each step is ten times the last.",
+          "task": "Guess the hidden bar",
+          "goal": "guess",
+          "options": {
+            "title": "Minutes until tender",
+            "unit": "min",
+            "log": true,
+            "items": [
+              {
+                "label": "Simmered in La Paz, about 88 °C",
+                "value": 180,
+                "color": "cold"
+              },
+              {
+                "label": "Simmered in Denver, about 95 °C",
+                "value": 100,
+                "color": "warm"
+              },
+              {
+                "label": "Simmered at sea level, 100 °C",
+                "value": 75,
+                "color": "water"
+              },
+              {
+                "label": "Electric pressure cooker, about 117 °C",
+                "value": 15,
+                "color": "hot",
+                "bold": true
+              },
+              {
+                "label": "Hob-top pressure cooker, about 121 °C",
+                "value": 12,
+                "color": "hot"
+              }
+            ],
+            "guess": {
+              "item": 3,
+              "ask": "About how long do soaked chickpeas take in an electric pressure cooker?",
+              "options": [
+                4,
+                15,
+                35,
+                60
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "Measured times come out a little shorter than the rough rule predicts, since the softening of beans speeds up more steeply with temperature than the rule assumes. Unsoaked chickpeas need about 40 minutes at high pressure, soaked ones about 15."
+        }
+      ]
+    },
+    {
+      "title": "High up, everything is slower",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At altitude the air presses less, so water boils cooler: about 1 °C lower for every 300 m (1,000 ft) of height. In Denver, a mile up, water boils at about 95 °C (203 °F); in La Paz, at about 3,600 m, at about 88 °C (190 °F). A pot boiling furiously there is still only 88 °C, and beans, pasta and potatoes take far longer, and a pressure cooker brings the temperature back up."
+        }
+      ]
+    },
+    {
+      "title": "Wet heat only",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Everything inside a pressure cooker sits in water or steam at one temperature, so it does one kind of cooking very well and other kinds not at all. It suits anything that would otherwise simmer for a long time: dried beans and chickpeas, whole grains such as farro and brown rice, stocks, roots, and the potatoes for a mash."
+        },
+        {
+          "type": "text",
+          "text": "It cannot brown, because there is no surface above about 120 °C, and it cannot reduce, because no steam escapes. Brown the onions and fry the spices first, with the lid off, using the cooker's sauté setting or a pan, exactly as lesson 13 builds a pot; then add the liquid and seal. Afterwards, with the lid off again, simmer the sauce down if it is thin. Flour and cornflour thicken best afterwards too, since starch settles and scorches on the base under pressure, and milk, cream and yogurt go in at the end, where they are less likely to curdle."
+        },
+        {
+          "type": "text",
+          "text": "The cooker needs enough thin liquid to make steam, usually at least 250 ml (1 cup), or it overheats and stops. And when the timer ends, the food keeps cooking while the pressure falls on its own over 10 to 20 minutes, the **natural release**, and recipe times assume it; releasing the steam at once through the valve, a **quick release**, stops the cooking sooner and suits vegetables that would turn mushy."
+        }
+      ]
+    },
+    {
+      "title": "Steam under pressure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A modern cooker has several layers of protection: a main valve that holds the pressure, a second valve or a plug that lets go if the first sticks, and a lid that locks while there is pressure inside and cannot be opened against it. A blocked valve or a worn seal still needs attention, so clean the valve and check the seal as the maker says."
+        },
+        {
+          "type": "text",
+          "text": "Beans and grains foam as they cook, and the foam can carry skins and starch into the valve. Fill a cooker no more than half full for beans, lentils and grains, two thirds for everything else, and 1 teaspoon of oil in the water keeps the foam down. Never force a lid that will not open; it means there is still pressure. After a quick release, open the lid away from your face, because the last of the steam escapes towards you."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: rajma from dried kidney beans",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Indian · 25 minutes active, about 1 hour plus an overnight soak",
+          "points": [
+            "250 g (1¼ cups) dried red kidney beans, soaked overnight in 1.5 litres (6 cups) water with 20 g (1 tbsp) fine salt",
+            "750 ml (3 cups) water, 1 bay leaf and 1 tsp fine salt for the cooker",
+            "3 tbsp (45 ml) neutral oil or ghee and 1 tsp cumin seeds",
+            "2 onions, finely chopped; 1 tbsp grated ginger and 4 cloves garlic, grated",
+            "2 tsp ground coriander, 1 tsp Kashmiri chilli powder, ½ tsp ground turmeric",
+            "200 g (¾ cup) tinned chopped tomatoes",
+            "To finish: 1 tsp garam masala, 1 tbsp butter or cream (optional), chopped coriander; serve with rice"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Drain the beans and put them in the cooker with the water, bay and salt. Seal and cook at high pressure for 15 minutes in an electric cooker, or 12 minutes on a hob-top one, then let the pressure fall naturally. Fifteen minutes at about 117 °C destroys the kidney beans' toxin from lesson 14 at least as thoroughly as an open boil. The beans cook in plain salted water, without the tomatoes, because lesson 14's acid would keep them firm."
+        },
+        {
+          "type": "text",
+          "text": "While they cook, fry the cumin in the oil in a wide pan until it darkens, then the onions with a pinch of salt until deep golden, about 12 minutes. Add the ginger and garlic for a minute, the ground spices for 30 seconds, then the tomatoes, and fry until the paste darkens and the oil separates, about 6 minutes."
+        },
+        {
+          "type": "text",
+          "text": "Check that the beans are completely creamy, then tip them and their liquid into the masala. Simmer uncovered for 10 to 15 minutes, mashing a few beans against the side of the pan, until the sauce coats a spoon. Taste for salt, stir in the garam masala and the butter or cream off the heat, and scatter with coriander."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: toor dal with a tadka",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Indian · 15 minutes active, about 50 total",
+          "points": [
+            "200 g (1 cup) toor dal (split pigeon peas), rinsed well",
+            "750 ml (3 cups) water, ½ tsp ground turmeric and 1 tsp neutral oil",
+            "1 tsp fine salt, stirred in after cooking, and about 250 ml (1 cup) hot water to thin",
+            "For the tadka: 2 tbsp ghee or oil, ½ tsp mustard seeds, 1 tsp cumin seeds, 2 dried red chillies, a pinch of asafoetida, 2 cloves garlic, sliced, 1 green chilli, slit, and 1 tomato, chopped",
+            "To finish: the juice of ½ lemon and chopped coriander"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Put the dal, water, turmeric and oil in the cooker; the oil keeps the foam down. Seal and cook at high pressure for 10 minutes, then let the pressure fall naturally for 10 minutes before releasing the rest. Whisk the dal until smooth, stir in the salt, and add hot water until it pours like thick soup."
+        },
+        {
+          "type": "text",
+          "text": "Make the tadka in a small pan as lesson 4 describes: heat the ghee, add the mustard and cumin seeds and, when they crackle, the dried chillies, asafoetida, garlic and green chilli until the garlic turns pale gold. Add the tomato and fry for 2 to 3 minutes until it softens, then pour everything over the dal. Add the lemon juice, taste for salt and scatter with coriander. In an open pot, the same dal simmers in about an hour."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on pressure.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does food cook faster in a pressure cooker?",
+                "choices": [
+                  "The trapped steam raises the boiling point, so the water inside reaches about 115 to 121 °C",
+                  "The pressure forces water into the food",
+                  "The sealed lid stops heat escaping, so the burner works harder",
+                  "Steam under pressure moves faster and hits the food harder"
+                ],
+                "answer": 0,
+                "why": "Raising the pressure raises water's boiling point. Cooking reactions speed up steeply with temperature, roughly doubling every 10 °C."
+              },
+              {
+                "ask": "Why should onions be browned before the lid goes on, not under pressure?",
+                "choices": [
+                  "Under pressure everything sits in water and steam near 120 °C, too cool for browning",
+                  "The sealed lid traps the onions' sugars in the liquid",
+                  "Browning under pressure burns the onions",
+                  "The pressure stops the onions softening"
+                ],
+                "answer": 0,
+                "why": "Browning needs a dry surface well above 100 °C. Inside a sealed cooker, the food is held at the steam's temperature, so the browning happens first with the lid off."
+              },
+              {
+                "ask": "A cook in Denver finds that pasta takes noticeably longer than the packet says. Why?",
+                "choices": [
+                  "Water there boils at about 95 °C, so the pasta cooks at a lower temperature",
+                  "The dry air there pulls water out of the pasta",
+                  "Thinner air carries heat away from the pot faster",
+                  "Pasta absorbs less water in thin air"
+                ],
+                "answer": 0,
+                "why": "At high altitude the air presses less, so water boils below 100 °C. A rolling boil there is cooler, and everything in water takes longer."
+              },
+              {
+                "ask": "A pressure-cooked curry comes out thin and watery. What is the best fix?",
+                "choices": [
+                  "Simmer it with the lid off for a few minutes",
+                  "Cook it under pressure for longer",
+                  "Add flour before sealing it next time",
+                  "Use a quick release instead of a natural one"
+                ],
+                "answer": 0,
+                "why": "A sealed cooker loses almost no water, so it cannot reduce. Reducing with the lid off afterwards does the job; flour added before sealing tends to scorch on the base."
+              },
+              {
+                "ask": "Why should a pressure cooker be no more than half full of beans?",
+                "choices": [
+                  "Beans foam, and the foam can block the valve",
+                  "A full cooker takes too long to reach pressure",
+                  "Half full is needed for the steam to reach 121 °C",
+                  "Beans cook unevenly in a full cooker"
+                ],
+                "answer": 0,
+                "why": "Beans and grains throw up foam that can carry skins into the valve. Keeping the cooker half full and adding a little oil keeps the foam away from it."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Water's boiling point rises with pressure, so a pressure cooker cooks in water and steam at about 115 to 121 °C (239 to 250 °F) instead of 100 °C.",
+    "Softening reactions roughly double in speed for every 10 °C, which turns hours of simmering beans, grains and stocks into minutes.",
+    "A pressure cooker can neither brown nor reduce: brown the base before sealing, and thicken or reduce with the lid off afterwards.",
+    "At altitude water boils below 100 °C, so add time or use pressure."
+  ],
+  "footnotes": {
+    "papin": {
+      "kind": "digression",
+      "title": "A philosophical supper",
+      "text": "In April 1682 Papin cooked a whole dinner in his digesters for members of the Royal Society. The diarist John Evelyn, one of the guests, wrote that the bones came out \"as soft as cheese\", and that everything was cooked in its own juice with no added water. Papin went on to sketch a piston moved by steam, one of the ideas that led to the steam engine, but he died poor in London around 1712, and his grave is unknown."
+    }
+  }
+}
