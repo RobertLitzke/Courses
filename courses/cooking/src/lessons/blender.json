@@ -1,0 +1,263 @@
+{
+  "id": "blender",
+  "n": 104,
+  "branch": "tools",
+  "needs": [
+    "aroma"
+  ],
+  "title": "Why does pounded curry paste taste different from blended?",
+  "teaches": "Crushing against cutting, what a mortar, a blender and a food processor each do to plant cells, the order of pounding, heat and liquid in a blender, and choosing the tool for the job",
+  "parts": [
+    {
+      "title": "Twenty minutes with a pestle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A Thai cook in a market in Chiang Mai sits with a heavy granite mortar between her knees and pounds lemongrass, galangal, chillies, shallots and garlic for twenty minutes, until they are a dense, brick-red paste that holds its shape on the pestle. Fried in coconut cream, it fills the stall with the smell of toasted chilli and lemongrass before the first vegetables go in."
+        }
+      ]
+    },
+    {
+      "title": "Crushing against cutting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The same ingredients whizzed in a blender for a minute need several spoons of water to turn at all, and come out as a loose, bright purée that fries with a splutter and smells thinner. Their aroma is held inside their cells, in oils and juices (lesson 7), and the two tools break the cells in different ways."
+        },
+        {
+          "type": "text",
+          "text": "A **mortar and pestle**[^molcajete] crushes. Each blow squashes the fibres against the stone and tears the cell walls open, so the oils and juices run out and mix with the fibres into a thick, sticky paste. Very little water is needed, because the plant's own juice is the liquid. A **blender** cuts. Its blades spin at speed and slice the ingredients into ever smaller pieces, but a piece much larger than a cell still keeps most of its cells whole. It also needs liquid to keep the mixture circulating down onto the blades, and that water thins the paste and keeps it from frying properly later. The friction of the blades warms the paste, too, and heat begins to cook off the most delicate aromas."
+        },
+        {
+          "type": "text",
+          "text": "So a pounded paste releases more of its aroma for a given amount of ingredients, and fries more readily in fat, which is where those aromas are carried (lesson 4). A blended paste is quicker and can be very good, especially if it is pounded briefly afterwards, or if the fibrous ingredients are chopped finely and pounded first."
+        }
+      ]
+    },
+    {
+      "title": "Hard things first",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pound in order from hardest and driest to softest and wettest. Dry spices are ground first, with the salt, whose crystals act as an abrasive, and are usually tipped out to be stirred back in at the end, since a fine powder only cakes on the stone while the fibres are pounded. Then the fibrous ingredients, such as lemongrass, galangal and lime zest, which need the most work and would only skid about in a wet paste. Then the chillies, and last the shallots and garlic, which turn to mush quickly and would make everything before them slippery and hard to crush. Pound straight down and grind round the sides, and keep a hand cupped over the mortar's mouth to stop pieces flying out."
+        }
+      ]
+    },
+    {
+      "title": "Chopping without liquid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **food processor** has a wide bowl and a flat blade that spins near the bottom. It chops rather than purées, and needs no liquid, so it suits jobs where pieces are wanted, such as a chunky salsa or breadcrumbs. A **high-speed blender** goes the other way, spinning fast enough to break even cell walls into fragments, which is why it makes silky soups and nut creams that a food processor leaves grainy."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Which tool suits each job best?",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Which tool?",
+            "groups": [
+              {
+                "name": "Mortar and pestle",
+                "color": "ink"
+              },
+              {
+                "name": "Blender",
+                "color": "water"
+              },
+              {
+                "name": "Food processor",
+                "color": "soft"
+              }
+            ],
+            "items": [
+              {
+                "name": "A Thai red curry paste with a deep, oily aroma",
+                "group": 0,
+                "why": "Crushing tears the cells open and needs no water, so the paste fries well."
+              },
+              {
+                "name": "Toasted whole spices for one dish",
+                "group": 0,
+                "why": "A small amount is easiest to grind by hand, and the fragrance is released as you work."
+              },
+              {
+                "name": "A smooth, pourable tomato soup",
+                "group": 1,
+                "why": "Only fast blades in a liquid break the pieces finely enough for a silky texture."
+              },
+              {
+                "name": "Cashew cream for a sauce",
+                "group": 1,
+                "why": "Soaked nuts need a powerful blender, and water, to turn completely smooth."
+              },
+              {
+                "name": "A chunky salsa with pieces of tomato and onion",
+                "group": 2,
+                "why": "A few pulses chop without turning it to purée."
+              },
+              {
+                "name": "Breadcrumbs from a stale loaf",
+                "group": 2,
+                "why": "Dry pieces chopped by the wide blade, with no liquid needed."
+              },
+              {
+                "name": "Pastry, butter rubbed into flour",
+                "group": 2,
+                "why": "Short pulses cut cold butter into the flour before it can melt."
+              },
+              {
+                "name": "Garlic crushed to a paste with salt",
+                "group": 0,
+                "why": "Too small an amount for a machine; salt grinds it smooth in a minute."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Basil goes dark in a blender",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The difference shows quickly in pesto. Pounded in a mortar, basil turns into a creamy, bright green sauce. Whizzed for long in a blender, it can turn darker and taste grassier. Cut basil browns as enzymes released from its broken cells react with oxygen, faster when warm. The pestle tears the leaves too, but in a cool stone bowl, where the oily nut paste coats them at once and little air is worked in; a blender beats air through the leaves and warms them. A blender pesto stays greener if the bowl and the oil are cold, the basil goes in with the oil, and the machine runs in short pulses only until the leaves are chopped."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: Thai red curry paste in a mortar",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes enough for 2 curries · Thai · 45 minutes, 15 of them soaking",
+          "points": [
+            "10 large dried red chillies, seeds shaken out, soaked in hot water 15 minutes and squeezed dry",
+            "1 tsp coriander seeds, ½ tsp cumin seeds and ½ tsp white peppercorns, toasted in a dry pan over medium heat for 1 to 2 minutes, shaking, until fragrant",
+            "1 tsp coarse salt",
+            "2 stalks lemongrass, tender inner part, finely sliced; 2 cm (¾ in) galangal, or ginger, finely chopped",
+            "Zest of 1 lime, or 4 makrut lime leaves, finely shredded; 4 coriander roots or a handful of stalks, chopped",
+            "4 small shallots and 6 cloves garlic, chopped"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Wear gloves to handle the soaked chillies, or wash your hands well before touching your eyes. Grind the toasted spices with the salt in the mortar to a fine powder and tip it out. Pound the lemongrass, galangal, lime zest and coriander roots with a pinch of the spice mix for 5 to 10 minutes, until fibrous and pulpy. Add the chillies, cut small, and pound until they disappear into the mixture, then the shallots and garlic, and pound until smooth and sticky. Stir in the spice powder."
+        },
+        {
+          "type": "text",
+          "text": "With a blender, put everything in at once with 2 to 3 tablespoons of water, or oil if the paste will be fried straight away, and blend to a paste, scraping down often; then pound it for a few minutes in a mortar if you have one. Use it as you would the green paste in lesson 6's curry; the curry comes out red, with a deeper, drier chilli heat. It keeps about a week in the fridge in a sealed jar, or 3 months frozen in portions."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: pesto alla genovese",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 with 350 g (12 oz) pasta · Italian · 15 minutes",
+          "points": [
+            "1 clove garlic and a pinch of coarse salt",
+            "2 tbsp pine nuts",
+            "50 g (2 large handfuls) basil leaves, dry",
+            "30 g (⅓ cup) grated parmesan and 15 g grated pecorino",
+            "80 ml (⅓ cup) mild olive oil"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "In a mortar, pound the garlic with the salt to a cream, add the pine nuts and pound until smooth. Add the basil a handful at a time, grinding it round the walls with the pestle rather than beating it, until it is a fine, bright green paste. Stir in the cheeses, then the oil in a thin stream."
+        },
+        {
+          "type": "text",
+          "text": "In a blender or small processor, chill the bowl and oil in the fridge for 20 minutes first. Pulse the garlic, salt and pine nuts, add the basil and oil and pulse until just chopped fine, then stir in the cheese by hand. Toss with pasta and a few spoons of its water, as in lesson 2."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on grinding and blending.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does a pounded curry paste smell stronger than a blended one made from the same ingredients?",
+                "choices": [
+                  "Crushing tears more cells open, and the paste is not diluted by water",
+                  "Pounding adds heat that cooks the paste",
+                  "Granite adds minerals to the paste",
+                  "Blending removes the oils"
+                ],
+                "answer": 0,
+                "why": "A blade slices pieces that still hold whole cells, and needs added liquid to work; the mortar releases the juices and oils themselves."
+              },
+              {
+                "ask": "In what order should a paste be pounded?",
+                "choices": [
+                  "Hard dry spices first, then fibrous ingredients, then soft wet ones",
+                  "Soft ingredients first so they make a base",
+                  "All at once",
+                  "Wet ingredients first to stop the dry ones flying out"
+                ],
+                "answer": 0,
+                "why": "Fibrous things need the most work and skid about in a wet paste, so they go before garlic and shallots turn everything slippery."
+              },
+              {
+                "ask": "Why does a blender need liquid to make a paste?",
+                "choices": [
+                  "The mixture must keep circulating down onto the blades",
+                  "Liquid keeps the blades sharp",
+                  "Liquid stops the paste going brown",
+                  "Liquid makes the paste taste stronger"
+                ],
+                "answer": 0,
+                "why": "Without it the ingredients sit above the blades in a pocket of air. The added water then thins the paste."
+              },
+              {
+                "ask": "Which job suits a food processor better than a blender?",
+                "choices": [
+                  "Chopping a chunky salsa",
+                  "Making a silky soup",
+                  "Making cashew cream",
+                  "Puréeing baby food smooth"
+                ],
+                "answer": 0,
+                "why": "Its wide bowl and low blade chop without liquid. A blender purées."
+              },
+              {
+                "ask": "How do you keep blender pesto from turning dark?",
+                "choices": [
+                  "Chill the bowl and oil and pulse briefly",
+                  "Blend it for longer to emulsify it",
+                  "Add the basil first and blend hot",
+                  "Leave it uncovered so it can breathe"
+                ],
+                "answer": 0,
+                "why": "Enzymes from broken basil cells brown it as they meet air, and the blades' heat speeds them. Cold and short pulses slow it."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A mortar crushes and tears cells open, releasing their oils into a dense paste; a blender slices and needs liquid, which thins the result.",
+    "Pound from hard and dry to soft and wet: spices with salt, then fibres, then chillies, then shallots and garlic.",
+    "Use a food processor to chop without liquid and a blender to purée in it.",
+    "Keep blender pesto green with a cold bowl, cold oil and short pulses."
+  ],
+  "footnotes": {
+    "molcajete": {
+      "kind": "digression",
+      "title": "A mortar made from a volcano",
+      "text": "Mexican cooks have ground salsas and spices in a *molcajete*, a three-legged mortar of volcanic basalt, since long before the Spanish arrived in 1519; the name comes from Nahuatl, the language of the Aztecs. The rough, porous stone acts like a grater as well as a crusher. A new one sheds grit, so it is cured before use by grinding handfuls of raw rice in it, and then garlic and salt, until the rice comes out clean and white."
+    }
+  }
+}

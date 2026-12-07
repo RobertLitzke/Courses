@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.2 beta | 29 | 0 | 0 | 23 | 29 | 0 | 0 |
+| [Kitchen Theory](#cooking) | 0.2 beta | 35 | 0 | 0 | 29 | 35 | 0 | 0 |
 | [Rocks & Minerals](#rocks) | 0.1 beta | 18 | 3 | 0 | 18 | 18 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.2 beta | 2026-12-07 | no: 23 to copy-edit, 29 to fact-check |
+| Kitchen Theory | 0.2 beta | 2026-12-07 | no: 29 to copy-edit, 35 to fact-check |
 | Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 3 lessons to write, 18 to copy-edit, 18 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -733,6 +733,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 27 | How do you cook once and eat well all week? (`meal-prep`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Cooking components instead of whole meals, what keeps in the fridge or freezer and what must be made fresh, cooling and storing cooked food safely, and assembling something new each day. |
 | 28 | Why does day-old rice make better fried rice? (`leftovers`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Starch firming as it cools, why bread stales fastest in the fridge, heat reversing staling, re-crisping in dry heat, reheating leftovers safely, rice and Bacillus cereus, and turning leftovers into new dishes. |
 | 29 | Can you cook without a recipe? (`no-recipe`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | A framework for any savoury dish (fat, aromatics, main ingredients, liquid, seasoning and a finish), choosing a direction by cuisine, ratios worth remembering, planning the order, and tasting before serving. |
+| T1 | Why isn't food fried in hot oil greasy? (`frying`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | Steam pushing outward against oil, oil temperature and recovery, where the oil in fried food comes from, light batters, shallow and deep frying, and oil fires. |
+| T2 | Why is a sharp knife safer? (`knife`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | What makes an edge sharp, honing and sharpening, holding a knife and the food, and how the cut changes the taste of onion and garlic. |
+| T3 | Why does the microwave heat unevenly? (`microwave`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | How microwaves heat water, how deep they reach, hot and cold spots, why frozen food thaws unevenly, standing time, what a microwave does well and badly, and its hazards. |
+| T4 | Why does pounded curry paste taste different from blended? (`blender`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | Crushing against cutting, what a mortar, a blender and a food processor each do to plant cells, the order of pounding, heat and liquid in a blender, and choosing the tool for the job. |
+| T5 | Is your oven the temperature it says? (`thermometer`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | How an oven thermostat cycles, checking an oven and finding its hot spots, instant-read, oven and infrared thermometers and their limits, calibrating a probe, and the temperatures worth knowing. |
+| T6 | How do you look after cast iron and carbon steel? (`cast-iron`) | Tools | awaiting Gemini review (queued 2026-12-07) | Fact check | Seasoning as oil hardened into a coating, rust, washing, acid, how iron heats, carbon steel and enamelled iron, and restoring a rusty pan. |
 
 ## Rocks & Minerals <a id="rocks"></a>
 

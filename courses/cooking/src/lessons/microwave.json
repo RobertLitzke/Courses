@@ -1,0 +1,257 @@
+{
+  "id": "microwave",
+  "n": 103,
+  "branch": "tools",
+  "needs": [
+    "heat"
+  ],
+  "title": "Why does the microwave heat unevenly?",
+  "teaches": "How microwaves heat water, how deep they reach, hot and cold spots, why frozen food thaws unevenly, standing time, what a microwave does well and badly, and its hazards",
+  "parts": [
+    {
+      "title": "The queue at the office microwave",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lunchtime in an office kitchen, and a queue has formed at the one microwave. A tub of curry from someone's freezer goes in on full power for four minutes and comes out bubbling at the rim, with a dried, darkened ring where the sauce has boiled away, while the spoon hits a frozen lump in the centre. Two more minutes, and the rim is scorched while the middle is barely warm. The next person puts in a mug of soup and takes it out evenly hot in ninety seconds."
+        }
+      ]
+    },
+    {
+      "title": "Waves that heat water",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A microwave oven fills its box with radio waves at 2.45 gigahertz, a field that swings back and forth 2.45 billion times a second. A water molecule is lopsided, with a slight positive charge at one end and a slight negative charge at the other, so it twists to follow the field. Jostling against its neighbours as it twists, it passes the energy on as heat. Fat warms only a little, and sugar mostly through the water it is dissolved in; dry food, glass, ceramics and most plastics barely warm at all."
+        },
+        {
+          "type": "text",
+          "text": "The waves do not reach far. In a wet food most of their energy is absorbed in the outer 1 to 2 cm (½ to ¾ in), less in salty food, so a thick dish heats from a hot outer shell inward, a little like an oven heating its surface. Everything deeper is warmed by conduction from that shell, slowly, by lesson 8's square law. That is why a mug of soup heats well and a deep tub of stew does not."
+        }
+      ]
+    },
+    {
+      "title": "Hot spots and the turntable",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The waves bounce off the metal walls and cross one another. Where they meet in step they reinforce; where they meet out of step they cancel. The result is a fixed pattern of hot and cold spots about 6 cm (2½ in) apart, half the waves' length of 12.2 cm. The turntable carries the food through that pattern so every part spends some time in a hot spot; food at the very middle of the plate, which only spins in place, gets the least of the benefit.[^spencer] Ovens without a turntable stir the waves instead, with a slowly turning metal fan hidden in the roof."
+        },
+        {
+          "type": "text",
+          "text": "Edges and corners overheat, because they take in waves from several sides at once, which is why the rim of the curry dried out and the corners of a square dish of lasagne turn leathery. A round dish helps, and so does arranging food in a ring with a hollow middle, thick parts outwards."
+        }
+      ]
+    },
+    {
+      "title": "Thawing frozen food",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ice absorbs microwaves far less than liquid water, because its molecules are locked in a crystal and cannot twist. So the first part of a frozen block to thaw, usually an edge, starts to soak up the energy and heats faster still, until it boils while the ice beside it stays frozen. **Defrost** settings switch the power on and off in cycles, giving the heat time to spread from the thawed parts into the frozen ones by conduction. For a frozen portion, use the defrost setting and check every 2 minutes, break it up or stir it as soon as it can be stirred, then heat on full power."
+        }
+      ]
+    },
+    {
+      "title": "Standing time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a recipe says to leave food to stand for a few minutes after microwaving, it is not padding. Heat keeps moving from the hot shell into the cooler centre, and the hot and cold spots level out. Stir what can be stirred, cover what cannot, and leave it 2 or 3 minutes before checking that it is steaming hot all through, 74 °C (165 °F) for leftovers (lesson 28)."
+        }
+      ]
+    },
+    {
+      "title": "Jobs for steam, not for browning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A microwave heats water and cannot raise a surface above about 100 °C while the food is wet, so it does not brown or crisp (lesson 10). It is excellent for jobs that need only steam and warmth. A rim that boils dry can still scorch, as the office curry's did, because once its water has gone nothing holds it at 100 °C."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Jobs for the microwave.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Does the microwave do it well?",
+            "groups": [
+              {
+                "name": "Well",
+                "color": "good"
+              },
+              {
+                "name": "Badly, or dangerously",
+                "color": "bad"
+              }
+            ],
+            "items": [
+              {
+                "name": "Steaming broccoli in a covered bowl with a spoon of water",
+                "group": 0,
+                "why": "Fast heat and very little water keep the colour bright (lesson 18)."
+              },
+              {
+                "name": "Reheating rice with a splash of water, covered",
+                "group": 0,
+                "why": "Wet food that wants steam; stir halfway and check it is steaming hot."
+              },
+              {
+                "name": "Melting chocolate in 20-second bursts, stirring between",
+                "group": 0,
+                "why": "Short bursts and stirring keep any spot from scorching."
+              },
+              {
+                "name": "Puffing a poppadom",
+                "group": 0,
+                "why": "A thin, dried dough holds just enough water to puff as steam, and with no wet inside to soften it again it stiffens crisp as it cools."
+              },
+              {
+                "name": "Re-crisping roast potatoes",
+                "group": 1,
+                "why": "It drives steam into the crust and softens it (lesson 20)."
+              },
+              {
+                "name": "Warming a bread roll",
+                "group": 1,
+                "why": "It softens for a minute, then turns tough and leathery as it cools."
+              },
+              {
+                "name": "Cooking an egg in its shell",
+                "group": 1,
+                "why": "Steam builds inside the shell and the egg can burst, in the oven or in your hand."
+              },
+              {
+                "name": "Heating a full block of frozen stew on full power",
+                "group": 1,
+                "why": "The thawed edges boil while the middle stays frozen; defrost first and stir."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Water heated in a clean, smooth mug can pass 100 °C without bubbling, with nothing to start the bubbles, and then boil up violently when a spoon or a teabag goes in. Heat drinks in 30-second bursts, let the mug stand for a minute, and keep your face away when the teabag goes in. Metal with thin edges or points, such as a fork or a foil-trimmed plate, concentrates the field and sparks. And never run the oven empty: with nothing to absorb them, the waves reflect back into the magnetron that makes them and can damage it."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: broccoli steamed in the microwave",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 · 8 minutes",
+          "points": [
+            "300 g (10 oz) broccoli, in florets of the same size, stalk peeled and sliced",
+            "2 tbsp water",
+            "To dress: 1 tsp soy sauce, 1 tsp toasted sesame oil, ½ tsp grated ginger, a pinch of chilli flakes"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Put the broccoli in a wide microwave-safe bowl, with the stalk slices round the edge, and add the water. Cover with a plate and microwave on full power for 2½ to 3 minutes in an 800 W oven, 2 to 2½ at 1000 W, until bright green and just tender to a knife. Leave covered for 1 minute, drain, and toss with the dressing."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: poppadoms without oil",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes 4 · Indian · 5 minutes",
+          "points": [
+            "4 uncooked poppadoms, from a packet"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Lay one poppadom flat on a plate, off the very middle of the turntable, and microwave on full power for 30 to 50 seconds (the shorter time in a 1000 W oven), watching, until it has puffed and turned pale and blistered all over; a brown patch means it has gone too far. If a patch stays hard, turn it over for 10 seconds more. It stiffens into a crisp sheet as it cools for a minute. Each one is different, so watch the first."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the microwave.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What does a microwave oven mainly heat?",
+                "choices": [
+                  "The water in the food",
+                  "The air in the oven",
+                  "The plate, which then heats the food",
+                  "The fat in the food"
+                ],
+                "answer": 0,
+                "why": "Water molecules twist to follow the rapidly reversing field and pass the energy on as heat. Dry food, glass and most plastics barely warm."
+              },
+              {
+                "ask": "Why does the centre of a deep dish stay cold?",
+                "choices": [
+                  "Microwaves are mostly absorbed in the outer 1 to 2 cm, and the centre warms only by conduction",
+                  "Microwaves cannot reach the middle of the turntable",
+                  "The centre has less water",
+                  "The plate shields the centre"
+                ],
+                "answer": 0,
+                "why": "Past the outer shell the heat must spread by conduction, which is slow for a thick piece."
+              },
+              {
+                "ask": "Why does frozen food thaw unevenly on full power?",
+                "choices": [
+                  "Ice absorbs microwaves poorly, so thawed parts take most of the energy and overheat",
+                  "Ice reflects microwaves back at the walls",
+                  "Frozen food has no water",
+                  "The turntable stops when food is frozen"
+                ],
+                "answer": 0,
+                "why": "Locked in a crystal, ice cannot twist. Defrost cycles give heat time to spread from thawed parts into frozen ones."
+              },
+              {
+                "ask": "Why leave microwaved food to stand before eating?",
+                "choices": [
+                  "Heat keeps spreading from hot spots into cooler parts",
+                  "The microwaves keep working after the oven stops",
+                  "It lets the magnetron cool down",
+                  "It lets steam escape so the food crisps"
+                ],
+                "answer": 0,
+                "why": "Standing lets conduction level out the hot and cold spots."
+              },
+              {
+                "ask": "Why can water heated in a smooth mug boil up suddenly when a spoon goes in?",
+                "choices": [
+                  "It has passed 100 °C without bubbling, and the spoon gives the bubbles somewhere to start",
+                  "The spoon is cold and causes steam",
+                  "The metal spoon sparks in the hot water",
+                  "The mug cracks"
+                ],
+                "answer": 0,
+                "why": "With nothing to start bubbles, water can superheat. Heat drinks in short bursts and let them stand a minute before adding anything."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A microwave heats the water in food, mostly in the outer 1 to 2 cm, and the inside warms by slow conduction.",
+    "Waves crossing in the box leave hot and cold spots, so a turntable, stirring and standing time spread the heat.",
+    "Ice barely absorbs microwaves, so use the defrost setting and stir before heating frozen food on full power.",
+    "Microwaves steam and reheat wet food well but cannot brown it; eggs in shells, superheated water and thin metal are the hazards."
+  ],
+  "footnotes": {
+    "spencer": {
+      "kind": "digression",
+      "title": "A chocolate bar in a radar lab",
+      "text": "In 1945 Percy Spencer, an engineer at the American company Raytheon who built magnetrons, the valves that make microwaves for radar, noticed that a chocolate bar in his pocket had melted while he stood near one. He tried popcorn kernels next, which popped, and an egg, which burst. Raytheon filed a patent on microwave cooking that year, and its first microwave oven, the Radarange of 1947, stood nearly as tall as a person and was sold to restaurants and ships. The same melting can be used at home to measure the speed of light. With the turntable removed, the melted spots on a plate of grated cheese sit half a wavelength apart, and the wavelength times the frequency on the oven's label, usually 2.45 GHz, gives the speed of light."
+    }
+  }
+}
