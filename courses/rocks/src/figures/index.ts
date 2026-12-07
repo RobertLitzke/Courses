@@ -34,6 +34,7 @@ import { ophioliteStill } from './ophiolite';
 import { texturesFigure } from './textures';
 import { coolingFigure } from './cooling';
 import { igneousGridStill } from './igneous-grid';
+import { bubblesFigure } from './bubbles';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -66,4 +67,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   textures: texturesFigure,
   cooling: coolingFigure,
   'igneous-grid': igneousGridStill,
+  bubbles: bubblesFigure,
 };

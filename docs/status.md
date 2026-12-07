@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.1 beta | 24 | 5 | 0 | 18 | 24 | 0 | 0 |
-| [Rocks & Minerals](#rocks) | 0.1 beta | 13 | 8 | 0 | 13 | 13 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.1 beta | 14 | 7 | 0 | 14 | 14 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.1 beta | 2026-12-07 | no: 5 lessons to write, 18 to copy-edit, 24 to fact-check |
-| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 8 lessons to write, 13 to copy-edit, 13 to fact-check |
+| Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 7 lessons to write, 14 to copy-edit, 14 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
@@ -753,7 +753,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 11 | Why is copper named after an island? (`copper`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
 | 12 | Where did Stonehenge's stones come from? (`texture`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from. |
 | 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Coarse igneous rocks: crystal size from cooling, colour from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer. |
-| 14 | Why did pumice float across an ocean? (`lava`) |  | planned, listed as coming |  | Basalt, andesite, dacite, obsidian, pumice and scoria, and honest naming of fine-grained rocks. |
+| 14 | Why did pumice float across an ocean? (`lava`) |  | awaiting Gemini review (queued 2026-12-08) | Fact check | Fine-grained and glassy volcanic rocks named honestly at group level, gas bubbles and why pumice floats, scoria, amygdules, tuff, obsidian traced to its volcano, and the magnet on basalt. |
 | 15 | Why did city sidewalks come from one kind of stone? (`sandstone`) |  | planned, listed as coming |  | Grain size, sorting and maturity: sandstone, greywacke, bluestone, shale and conglomerate. |
 | 16 | Why did one limestone refuse to fizz? (`limestone`) |  | planned, listed as coming |  | The vinegar test, limestone and dolostone, fossils and stromatolites, and fluorite. |
 | 17 | How did slate roof the world? (`slate`) |  | planned, listed as coming |  | Foliation: slate, phyllite, schist and gneiss, and garnet. |

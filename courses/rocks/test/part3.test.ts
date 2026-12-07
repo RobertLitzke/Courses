@@ -42,3 +42,21 @@ describe('the cooling melt', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the lava froth', () => {
+  it('floats pale froth with enough bubbles and never dark', async () => {
+    const { froth } = await import('../src/figures/bubbles');
+    expect(froth('pale', 0.5).floats).toBe(false);
+    expect(froth('pale', 0.7).floats).toBe(true);
+    expect(froth('pale', 0.7).name).toBe('pumice');
+    expect(froth('dark', 0.9).floats).toBe(false);
+    expect(froth('dark', 0.9).name).toBe('scoria');
+  });
+  it('is done when a stone floats', async () => {
+    const { setSlider, guess } = await import('./helpers');
+    const h = FIGURES.bubbles(context(), 'float');
+    guess(h.node, 'It sinks');
+    setSlider(h.node, 0, 0.75);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});

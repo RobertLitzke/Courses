@@ -1,0 +1,216 @@
+{
+  "id": "lava",
+  "n": 14,
+  "title": "Why did pumice float across an ocean?",
+  "teaches": "Fine-grained and glassy volcanic rocks named honestly at group level, gas bubbles and why pumice floats, scoria, amygdules, tuff, obsidian traced to its volcano, and the magnet on basalt",
+  "parts": [
+    {
+      "title": "Rafts of stone",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In August 1883 the volcano Krakatau, in the strait between Java and Sumatra, blew itself apart in one of the largest eruptions in recorded history. Ships sailing through the strait in the following weeks found the sea covered with floating stone, in places a metre or more thick, so dense that some had to force their way through it. The rafts drifted west on the currents, and within a year pumice from Krakatau was washing up on the coast of East Africa, some 7,000 km away."
+        },
+        {
+          "type": "text",
+          "text": "It happened again in July 2012, when an airline passenger flying over the Pacific north of New Zealand saw what looked like an ice shelf on the sea. It was a raft of fresh pumice covering about 400 km², from an eruption nobody had noticed at an underwater volcano nearly a kilometre below the surface. Rafts like these can drift for years, carrying barnacles, corals and crabs that settle on them across whole oceans.[^rafts]"
+        },
+        {
+          "type": "text",
+          "text": "Rock is two to three times as dense as water, so a stone that floats needs explaining. So does the fact that another volcanic rock, just as full of holes, sinks."
+        }
+      ]
+    },
+    {
+      "title": "Gas in the melt",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Deep underground, magma holds water and carbon dioxide dissolved in it under pressure, as a closed bottle of fizzy drink holds its gas. As the magma rises, the pressure falls and the gas comes out as bubbles, just as a bottle foams when it is opened. What happens next depends on the kind of magma."
+        },
+        {
+          "type": "text",
+          "text": "Pale magma, rich in silica, is stiff and sticky, thousands to millions of times thicker than dark magma. The bubbles cannot rise through it and escape, so they grow where they are, until the magma becomes a froth that may then burst apart in an explosion. Frozen, that froth is **pumice**: pale glass with so many bubbles that it is lighter than water. Dark, runny basalt magma lets its bubbles rise and burst, so its froth keeps fewer of them. Frozen, it is **scoria**, dark red or black, full of holes but heavy enough to sink."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "bubbles",
+          "caption": "A piece of frozen lava froth dropped into water. Choose the melt and how much of the rock is gas bubbles. The bubbles are taken as sealed.",
+          "task": "Make a stone that floats",
+          "goal": "float"
+        },
+        {
+          "type": "text",
+          "text": "Pumice floats because its bubbles are sealed, and it sinks in the end when water seeps in through cracks and fills them, which can take months or years. Lava that kept only a few bubbles shows them as scattered round or stretched holes, called **vesicles**. Water seeping through an old lava flow often fills those holes with white calcite, quartz or agate, and the filled holes, often almond-shaped, are called **amygdules**, from the Greek for almond."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "The float and the magnet.",
+          "options": {
+            "tests": [
+              8,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Naming fine-grained lava",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lavas cool too quickly to grow crystals that the eye can see. Of the two clues in the igneous grid from the lesson on granite, crystal size and colour, only colour is left, and in fine-grained rock it is a weaker clue. The names follow the same order from dark to pale: **basalt**, black or dark grey and heavy; **andesite**, medium grey; **dacite**, paler grey; and **rhyolite**, pale grey, pink or cream, often with streaks or bands from flowing. Scattered larger crystals, if there are any, help. White feldspar crystals are common in all of them, but glassy quartz grains point to dacite or rhyolite, and dark needles of hornblende to andesite."
+        },
+        {
+          "type": "text",
+          "text": "Even with those clues the neighbours overlap, and geologists in the field often cannot tell them apart without a chemical analysis. So an honest name is often a pair. A medium-grey lava with white crystals is \"andesite or dacite\", and that is the right answer, not a failure. A magnet helps with the darkest: basalt usually holds grains of magnetite, the magnetic iron oxide from the lesson on gold, so a strong magnet clings to it weakly or tugs when hung on a thread, while most pale lavas ignore it."
+        },
+        {
+          "type": "text",
+          "text": "**Tuff** is the rock made when volcanic ash, the fine dust and shards of shattered froth from an explosive eruption, settles and hardens. It is light, soft enough to carve, and looks like a sandstone, but under a lens its grains are angular shards of glass and pumice rather than worn sand. The great statues of Easter Island are carved from tuff, and much of ancient Rome was built of it."
+        }
+      ]
+    },
+    {
+      "title": "Glass with an address",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When pale lava cools fastest of all, it freezes into **obsidian**, volcanic glass, the knapper's favourite from the lesson on flint. Obsidian is black although its make-up is as pale as rhyolite's: with no crystals to scatter light, a little iron spread evenly through the glass darkens the whole of it, as a drop of ink darkens a glass of water. At a thin edge it is clear or smoky. Each volcano's obsidian has its own pattern of trace elements, rare elements present in tiny amounts, such as zirconium, strontium and rubidium, fixed when its magma formed. Measuring them in a blade or a flake identifies the flow it came from, often without damaging the tool."
+        },
+        {
+          "type": "text",
+          "text": "Archaeologists have used this to map trade routes thousands of years old. In Franchthi Cave in southern Greece, obsidian in layers more than 10,000 years old came from the island of Melos, across open sea, so people were sailing the Aegean long before farming reached it. Obsidian from single volcanoes in Turkey was carried hundreds of kilometres to early villages in Syria and Iraq."
+        }
+      ]
+    },
+    {
+      "title": "The tray: lava and its froth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Name these by colour, holes, heft and the water test. Expect pairs: a grey lava may honestly be \"andesite or dacite\"."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Fine-grained and glassy volcanic rocks, with an earlier stone among them.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "lava",
+            "species": [
+              "basalt",
+              "andesite",
+              "dacite",
+              "rhyolite",
+              "obsidian",
+              "pumice",
+              "scoria",
+              "vesicular-basalt",
+              "tuff"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "edge",
+              "float"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on lava.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does pumice float while scoria, also full of holes, sinks?",
+                "choices": [
+                  "Sticky pale magma traps many more bubbles than runny dark magma",
+                  "Pumice is made of a lighter element than scoria",
+                  "Scoria's holes are filled with water from the start",
+                  "Pumice is not a rock but a dried sponge"
+                ],
+                "answer": 0,
+                "why": "Bubbles cannot escape stiff pale magma, so its froth can be more than 60% gas; basalt lets its bubbles rise and burst."
+              },
+              {
+                "ask": "A medium-grey, fine-grained lava has a few white feldspar crystals and no visible quartz. What is the honest name?",
+                "choices": [
+                  "Andesite or dacite",
+                  "Granite",
+                  "Basalt, certainly",
+                  "Obsidian"
+                ],
+                "answer": 0,
+                "why": "Grey lavas of middle silica overlap, and often only a chemical analysis can split them. A pair is the right answer."
+              },
+              {
+                "ask": "A dark, heavy, fine-grained stone tugs a magnet hung on a thread. What does that suggest?",
+                "choices": [
+                  "Basalt with magnetite grains",
+                  "Rhyolite",
+                  "Pumice",
+                  "Tuff"
+                ],
+                "answer": 0,
+                "why": "Basalt usually holds a little magnetite, so a magnet clings weakly. Pale lavas, pumice and tuff usually ignore it."
+              },
+              {
+                "ask": "How can archaeologists tell which volcano an obsidian blade came from?",
+                "choices": [
+                  "Each volcano's obsidian has its own pattern of trace elements",
+                  "By the blade's colour alone",
+                  "By the age of the blade's owner",
+                  "Obsidian from every volcano is identical"
+                ],
+                "answer": 0,
+                "why": "Trace elements such as zirconium and rubidium are fixed when the magma forms and differ from one source to the next."
+              },
+              {
+                "ask": "From an earlier tray: a coarse rock is mostly pale, with pink feldspar, glassy grey quartz and flecks of black mica. What is it?",
+                "choices": [
+                  "Granite",
+                  "Gabbro",
+                  "Diorite",
+                  "Rhyolite"
+                ],
+                "answer": 0,
+                "why": "Coarse, pale and with pink feldspar and quartz is granite. Rhyolite has the same make-up but is fine-grained."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Gas comes out of rising magma as bubbles; sticky pale magma traps them as pumice, light enough to float until water seeps in, while runny basalt loses them and freezes as scoria, which sinks.",
+    "Fine-grained lavas run from dark basalt through grey andesite and dacite to pale rhyolite, and an honest name is often a pair such as \"andesite or dacite\".",
+    "Filled gas holes are amygdules, hardened volcanic ash is tuff, and a weak pull on a magnet usually points to basalt.",
+    "Obsidian carries its volcano's trace-element fingerprint, which lets archaeologists trace ancient trade."
+  ],
+  "footnotes": {
+    "rafts": {
+      "kind": "digression",
+      "title": "Hitching a ride",
+      "text": "A pumice raft from an underwater eruption near Tonga in 2019 drifted west for a year and reached the coast of Queensland, Australia. Scientists who studied it found it carrying a whole community of living things that had settled on it at sea, including corals, which has made pumice rafts a possible way for reef animals to spread between distant islands."
+    }
+  }
+}
