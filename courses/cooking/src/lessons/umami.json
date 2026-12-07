@@ -1,0 +1,212 @@
+{
+  "id": "umami",
+  "n": 5,
+  "title": "Why do kombu and shiitake taste stronger together?",
+  "teaches": "Glutamate and the nucleotides, synergy against simply adding more, everyday sources of umami, and MSG",
+  "parts": [
+    {
+      "title": "Three cups of broth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Soak a piece of kombu, the dried kelp sold in flat dark sheets, in a cup of water for an hour, and soak a few dried shiitake mushrooms in a second cup. Each broth tastes faintly savoury and rather thin. Now mix half of one with half of the other. The mixture tastes several times stronger than either, full and meaty, although it holds only half as much of each ingredient."
+        },
+        {
+          "type": "text",
+          "text": "Japanese cooks have built stocks on this pairing for centuries. The explanation came in the twentieth century, from a run of Japanese chemists who identified what kombu and mushrooms each contribute and then measured what happens when the two meet on the tongue."
+        }
+      ]
+    },
+    {
+      "title": "Glutamate and its partners",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Umami, the savoury taste, is the taste of **glutamate**, an amino acid.[^milk] Bound into proteins it has no taste; it registers only when it is free, loose in the food. Free glutamate builds up wherever proteins break down: as tomatoes ripen, as parmesan ages, as soybeans ferment into soy sauce and miso, and as kelp dries. Kombu is one of the richest sources known.[^kombu]"
+        },
+        {
+          "type": "text",
+          "text": "A second family of compounds, the **nucleotides**, have little taste of their own. Two matter in the kitchen. Inosinate, identified in 1913 by Shintaro Kodama, is found mainly in meat and dried fish. Guanylate, found in 1957 by Akira Kuninaka, is concentrated in dried mushrooms, especially shiitake, where it forms as the dried caps are soaked and gently warmed.[^guanylate]"
+        },
+        {
+          "type": "text",
+          "text": "The umami receptor is a pair of proteins on the taste cell, shaped like a clam with a hinge. Glutamate sits in the hinge and closes it partway. A nucleotide binds just outside the hinge and holds the clam shut, so the same glutamate now sets off a much stronger signal. In 1967 Shizuko Yamaguchi of the Ajinomoto company measured the effect with taste panels: a mix of equal parts glutamate and inosinate tasted about seven to eight times as strong as glutamate alone at the same total weight. That is **synergy**, a whole stronger than the sum of its parts."
+        }
+      ]
+    },
+    {
+      "title": "How much glutamate is in a food",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The chart gives typical free glutamate in milligrams per 100 g. One bar is hidden; guess it before you see it."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scale-guess",
+          "caption": "Free glutamate in some everyday foods, milligrams per 100 g. Values are typical; each food varies with ripeness, age and brand.",
+          "task": "Guess the hidden bar",
+          "goal": "guess",
+          "options": {
+            "title": "Free glutamate, mg per 100 g",
+            "unit": "mg",
+            "items": [
+              { "label": "Fresh peas", "value": 100, "color": "pectin" },
+              { "label": "Ripe tomatoes", "value": 250, "color": "sweet" },
+              { "label": "Soy sauce", "value": 800, "color": "umami" },
+              { "label": "Parmesan aged two years", "value": 1600, "color": "rich", "bold": true },
+              { "label": "Dried kombu", "value": 2200, "color": "aroma" }
+            ],
+            "guess": {
+              "item": 3,
+              "ask": "How much free glutamate is in 100 g of parmesan aged two years?",
+              "options": [160, 600, 1600, 5000]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "Weight for weight, aged parmesan holds about six times the free glutamate of ripe tomatoes. That explains a habit of Italian cooks: an old parmesan rind dropped into a pot of minestrone or beans gives up its glutamate over an hour of simmering and is lifted out before serving."
+        }
+      ]
+    },
+    {
+      "title": "Stacking against pairing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "There are two ways to make a dish more savoury, and they work differently. **Stacking** adds more glutamate: tomato paste, then parmesan, then a splash of soy sauce. Each adds to the total, and a soup that tasted thin fills out. Because the receptor saturates, though, each further spoonful helps less than the last, and the salt that comes with soy sauce, miso and cheese soon sets the limit."
+        },
+        {
+          "type": "text",
+          "text": "**Pairing** adds a nucleotide to glutamate that is already there. A few dried shiitake soaked in a tomato sauce, or a pinch of dried porcini powder in a pot of beans, multiplies the effect of the glutamate in the pot without adding much salt. In plant cooking the nucleotide almost always comes from dried mushrooms, and the glutamate from kombu, tomatoes, cheese, soy sauce, miso or nutritional yeast."
+        },
+        {
+          "type": "text",
+          "text": "Cuisines found these pairs long before anyone could explain them: kombu with shiitake in Japanese temple cooking, tomato with dried porcini and parmesan in Italian ragù and risotto, soy sauce with dried mushrooms in Chinese braises."
+        }
+      ]
+    },
+    {
+      "title": "MSG, the seasoning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Monosodium glutamate, MSG, is glutamate as a dry white crystal, today made by fermenting sugar with bacteria. To the tongue, its glutamate is the same as the glutamate in a tomato. A pinch acts like a splash of soy sauce without the colour or the soy flavour, and it carries about a third of the sodium of the same weight of salt, so a little MSG lets you use less salt for the same savoury result."
+        },
+        {
+          "type": "text",
+          "text": "Its bad name dates from a 1968 letter to the *New England Journal of Medicine* by Robert Ho Man Kwok, who wondered whether the numbness and palpitations he felt after Chinese restaurant meals came from the cooking wine, the salt or the MSG. Readers' letters and then newspaper stories turned the guess into \"Chinese restaurant syndrome\". Double-blind trials since then, in which neither the volunteers nor the researchers knew who had MSG, have found no consistent reaction at the amounts used in food, which come to well under a gram in a seasoned serving."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: kombu and shiitake dashi, and miso soup",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Japanese · 15 minutes active, 45 minutes total with a 30-minute soak",
+          "points": [
+            "For the dashi: 1 litre (4 cups) cold water",
+            "10 g kombu (a piece about 10 by 10 cm, or 4 by 4 in)",
+            "4 dried shiitake (about 10 g)",
+            "For the soup: 50 to 70 g (3 to 4 tbsp) white or red miso",
+            "200 g (7 oz) silken or medium tofu, in 2 cm (¾ in) cubes",
+            "1 tbsp dried wakame, soaked 5 minutes and drained",
+            "2 spring onions, thinly sliced"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Put the kombu and shiitake in the cold water and leave for at least 30 minutes, or overnight in the fridge. Cold soaking gives the mushrooms' enzymes time to make guanylate. Heat the pan slowly over medium-low heat and take out the kombu just as small bubbles start to rise, before it boils; boiling kombu draws out slippery alginates and a bitter, seaweedy edge. Simmer the shiitake for 5 more minutes, then lift them out, slice them and keep them for the soup."
+        },
+        {
+          "type": "text",
+          "text": "Lower the heat so the dashi no longer bubbles. Put the miso in a ladle or sieve, lower it into the pan and whisk it in with chopsticks until it dissolves; start with the smaller amount and taste. Add the tofu, wakame and sliced shiitake and warm them through for 2 minutes without letting the soup boil, since boiling dulls miso's aroma. Serve with the spring onion on top."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on umami.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "A tomato sauce tastes thin. You add a few dried shiitake to simmer in it. Why might that help more than another spoon of tomato paste?",
+                "choices": [
+                  "The mushrooms' guanylate multiplies the effect of the tomato's glutamate",
+                  "The mushrooms add more glutamate than tomato paste does",
+                  "The mushrooms absorb the excess water and thicken the sauce",
+                  "The mushrooms lower the sauce's acidity so that it tastes fuller"
+                ],
+                "answer": 0,
+                "why": "Glutamate and a nucleotide together give a far stronger umami signal than either alone, so a small amount of mushroom amplifies the glutamate already there."
+              },
+              {
+                "ask": "Why does a parmesan rind simmered in a pot of beans make them taste more savoury?",
+                "choices": [
+                  "Aged parmesan is rich in free glutamate, which dissolves into the liquid",
+                  "The rind's wax seals the beans' own flavour in",
+                  "The rind's fat coats the beans and stops their flavour escaping",
+                  "The rind releases enzymes that turn the beans' starch into sugar"
+                ],
+                "answer": 0,
+                "why": "As parmesan ages its proteins break down and free glutamate builds up, more than 1 g per 100 g in a well-aged cheese."
+              },
+              {
+                "ask": "A soup tastes thin, and you keep adding soy sauce. Each spoon helps less, and soon the soup is too salty. What is happening?",
+                "choices": [
+                  "Stacking glutamate gives diminishing returns, and soy sauce brings salt with it",
+                  "Soy sauce loses its glutamate when it is heated",
+                  "The soup's acid is destroying the glutamate as fast as it is added",
+                  "Soy sauce contains nucleotides that cancel out glutamate"
+                ],
+                "answer": 0,
+                "why": "The umami receptor saturates, so more glutamate helps less and less, while the salt keeps adding up. A nucleotide source such as dried mushroom works better."
+              },
+              {
+                "ask": "What have double-blind trials found about MSG at the amounts used in food?",
+                "choices": [
+                  "No consistent reaction compared with a placebo",
+                  "Reliable headaches in about half of people",
+                  "Reactions only when it is eaten without food",
+                  "Effects that match those of the same weight of salt"
+                ],
+                "answer": 0,
+                "why": "When neither the volunteers nor the researchers know who received MSG, reactions at food amounts do not differ consistently from a placebo."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Umami is the taste of free **glutamate**, which builds up as foods ripen, age, ferment or dry, as in tomatoes, parmesan, soy sauce, miso and kombu.",
+    "Pairing glutamate with a nucleotide such as the guanylate in dried shiitake multiplies the savoury taste, while simply adding more glutamate gives smaller and smaller gains.",
+    "When a savoury dish tastes thin, a spoon of miso or soy sauce often fixes it, until its salt sets the limit; for a deep stock, combine kombu, tomato or miso with dried mushrooms.",
+    "MSG is the same glutamate as in a tomato, and controlled trials find no consistent reaction to it at the amounts used in food."
+  ],
+  "footnotes": {
+    "guanylate": {
+      "kind": "technical",
+      "title": "Why dried shiitake, not fresh",
+      "text": "Fresh shiitake contain little free guanylate. Drying and then soaking let the mushroom's own enzymes break down its RNA into nucleotides, and a slow, cool soak followed by gentle heating gives the most. Boiling too soon destroys the enzymes before they have done the work."
+    },
+    "milk": {
+      "kind": "digression",
+      "title": "Umami from the start",
+      "text": "Human breast milk carries about ten times the free glutamate of cow's milk, and newborns respond to it. One idea is that umami evolved as a signal of protein-rich food, since free glutamate appears wherever protein is being broken down."
+    },
+    "kombu": {
+      "kind": "digression",
+      "title": "The white bloom on kombu",
+      "text": "The white powder on dried kombu is not mould. It is mostly mannitol, a sugar alcohol that crystallises on the surface as the kelp dries, with some salt and glutamate. Wipe the kombu lightly with a damp cloth to remove grit, but do not wash the powder off."
+    }
+  }
+}

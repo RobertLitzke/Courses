@@ -1,0 +1,296 @@
+{
+  "id": "fat",
+  "n": 4,
+  "title": "Why do spices go into hot oil first, and which fat do you use?",
+  "teaches": "Fat as a solvent for aroma, blooming whole and ground spices, fat as richness, choosing a fat by heat and then by flavour, garlic stored in oil",
+  "parts": [
+    {
+      "title": "Two pots of the same dal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cook two pots of red lentils with the same water, salt and turmeric. Into the first, stir a teaspoon of cumin seeds, three sliced cloves of garlic and a pinch of chilli powder while it simmers. For the second, fry the same cumin, garlic and chilli in a spoonful of ghee for a minute until the seeds crackle and the garlic turns golden, then pour the sizzling fat over the finished dal. Cooks in North India call that last step a **tadka**."
+        },
+        {
+          "type": "text",
+          "text": "The second pot smells of cumin from across the kitchen and tastes of it in every spoonful. The first tastes faintly of boiled seeds. The spices and the quantities are identical; the difference lies in where the flavour went and what heat it saw on the way."
+        }
+      ]
+    },
+    {
+      "title": "Aroma dissolves in fat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most of the molecules that give spices, herbs and alliums their smell are small, oily compounds. They dissolve readily in fat and only sparingly in water. Cuminaldehyde, the main aroma of cumin, behaves this way, and so do the pigments and aromas of turmeric, paprika and chilli. Drop a pinch of turmeric into a spoon of warm oil and the oil turns gold at once; stir the same pinch into water and it sits as a cloudy suspension that settles out."
+        },
+        {
+          "type": "text",
+          "text": "In a pot of simmering water, those compounds stay locked in the seed or leach out slowly, and much of what does escape leaves with the steam. Hot fat pulls them out of the spice and holds them. Once the fat is stirred into the dish it spreads them through every mouthful, and because fat coats the tongue and leaves the mouth slowly, the aroma lingers rather than flashing past."
+        },
+        {
+          "type": "text",
+          "text": "Heat adds a second change. Oil for a tadka sits at about 160 to 180 °C (320 to 355 °F), far above water's 100 °C (212 °F), hot enough to toast the outside of a seed. Toasting builds new roasted flavours by the same browning reactions that colour bread crust, which lesson 10 covers. A seed simmered in water never gets hot enough for that."
+        }
+      ]
+    },
+    {
+      "title": "Whole seeds take a minute, ground spice takes seconds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Frying spices in fat is called **blooming**, and its timing depends on the spice's size. A whole cumin or mustard seed needs 30 seconds to a minute in hot fat: the seeds darken a shade, smell toasty and start to crackle as the water inside them turns to steam. Ground spice has vastly more surface for its weight, so it toasts in seconds and burns soon after, turning bitter and dark."
+        },
+        {
+          "type": "text",
+          "text": "That gives the order of most tadkas (also called tempering) and spice pastes. Whole spices go into the hot fat first. Fresh aromatics such as garlic, ginger, curry leaves or onion follow, and their moisture cools the pan a little. Ground spices go in last, often with the pan off the heat or straight after a splash of liquid, for a few seconds only. In a curry that cooks on, ground spices are usually stirred into the softened onions, where the onions' water keeps the temperature down."
+        }
+      ]
+    },
+    {
+      "title": "Richness is a texture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fat also changes how a dish feels. It coats the tongue, smooths sharp edges and makes a soup or sauce seem fuller. Lesson 1's diagnosis already uses this: a dish that tastes thin, even when its salt is right, often wants a knob of butter, a spoon of cream or yogurt, a drizzle of olive oil or a scattering of cheese. Too much has the opposite effect, and the dish turns heavy, which acid can lift."
+        },
+        {
+          "type": "text",
+          "text": "Fat added at the end tastes richer than the same amount cooked in at the start. A spoon of butter swirled into a pan sauce off the heat, or good olive oil poured over a bowl of beans at the table, stays as droplets that the tongue can feel. Cooked for an hour, the same fat merges into the dish and its own flavour fades."
+        }
+      ]
+    },
+    {
+      "title": "Pick a fat by the heat, then by the flavour",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cookbooks often print tables of **smoke points**, the temperature at which a fat starts to give off a steady blue smoke as it breaks down. The numbers mislead more than they help. The same plant gives oils with very different smoke points depending on processing: unrefined sunflower oil smokes at around 110 °C (230 °F) and refined sunflower oil above 220 °C (430 °F). Published values for any one oil also vary by tens of degrees between sources.[^smoke]"
+        },
+        {
+          "type": "text",
+          "text": "A simpler rule works better. First ask how hot the pan will get. For searing, stir-frying and deep frying, the fat runs at 180 to 230 °C (355 to 445 °F), and the fat should be a refined neutral oil (groundnut, rapeseed, sunflower, rice bran, vegetable) or ghee. For sautéing, roasting and blooming spices, at moderate heat, olive oil, butter, ghee or a neutral oil all work. Then choose by flavour within that set. Keep strongly flavoured fats that suffer in heat, such as toasted sesame oil, a fine extra virgin olive oil or chilli oil, for finishing, where their aroma survives."
+        },
+        {
+          "type": "text",
+          "text": "Butter is a special case. It is about 80 percent fat, with water and milk solids making up the rest. The water boils off first, which is the quiet foaming of butter in a pan, and then the milk solids brown and go nutty. Taken further they burn, so plain butter suits gentle heat only. **Ghee** is butter cooked until the water has gone and the solids have browned, then strained of them; with no solids left to burn, it takes the heat of a tadka or a sear."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Sort each fat by the job it suits best.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "Which job suits it best?",
+            "groups": [
+              {
+                "name": "High heat: sear, stir-fry, fry",
+                "color": "hot"
+              },
+              {
+                "name": "Moderate heat: sauté, roast, bloom",
+                "color": "warm"
+              },
+              {
+                "name": "Off the heat: finish a dish",
+                "color": "rich"
+              }
+            ],
+            "items": [
+              {
+                "name": "Refined groundnut oil",
+                "group": 0,
+                "why": "Refining removes the particles and free fatty acids that smoke early, and its mild flavour suits any dish."
+              },
+              {
+                "name": "Ghee",
+                "group": 0,
+                "why": "With its milk solids strained out, ghee takes high heat, which is why it is the classic fat for a tadka."
+              },
+              {
+                "name": "Toasted sesame oil",
+                "group": 2,
+                "why": "Its flavour comes from roasting the seeds, and further heat turns it bitter. A few drops at the end go a long way."
+              },
+              {
+                "name": "Butter",
+                "group": 1,
+                "why": "Its milk solids brown and then burn, so it suits gentle and moderate heat, or melting over food at the end."
+              },
+              {
+                "name": "Everyday olive oil",
+                "group": 1,
+                "why": "It handles sautéing and roasting well, and its flavour is welcome in most Mediterranean dishes."
+              },
+              {
+                "name": "Chilli oil",
+                "group": 2,
+                "why": "The chilli flakes in it scorch in a hot pan. It is made to spoon over noodles, dumplings and eggs."
+              },
+              {
+                "name": "Refined rapeseed oil",
+                "group": 0,
+                "why": "A refined neutral oil like this is a standard choice for deep frying and stir-frying."
+              },
+              {
+                "name": "A fine extra virgin olive oil",
+                "group": 2,
+                "why": "Its grassy, peppery aroma is volatile and fades with heat, so it is poured over beans, soups and salads at the table."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Garlic in oil needs the fridge",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fresh garlic, herbs or chillies kept in oil make a tempting jar of flavour, and a real risk. Spores of the bacterium *Clostridium botulinum* live in soil and turn up on garlic and herbs. They are harmless in air, but oil shuts out oxygen, and at room temperature the spores can grow and make botulinum toxin, which causes a paralysing illness without any change in smell or taste.[^botulism] Make garlic or herb oil in small amounts, keep it in the fridge and use it within four days, or freeze it. Oils cooked hot with dried chilli flakes and no fresh garlic, like the chilli oil below, are much lower risk, but they still keep best in the fridge."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: red lentil dal with a cumin tadka",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Indian · 10 minutes active, 30 total",
+          "points": [
+            "200 g (1 cup) red lentils (masoor dal), rinsed until the water runs clear",
+            "900 ml (3¾ cups) water",
+            "½ tsp ground turmeric",
+            "8 g (1⅓ tsp) fine salt",
+            "1 small tomato, chopped (optional)",
+            "For the tadka: 2 tbsp (30 g) ghee",
+            "1 tsp cumin seeds and 2 dried red chillies",
+            "3 cloves garlic, thinly sliced",
+            "A pinch of asafoetida (hing), if you have it",
+            "½ tsp Kashmiri chilli powder or paprika",
+            "To finish: coriander leaves and half a lemon"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Simmer the lentils with the water, turmeric and salt, half covered, for 20 to 25 minutes, stirring now and then and skimming off any foam, until they have broken down into a thick soup. Stir in the tomato for the last 5 minutes, once the lentils are already soft. Add 50 to 100 ml (¼ to ½ cup) of water if it thickens past the consistency of double cream."
+        },
+        {
+          "type": "text",
+          "text": "Just before serving, heat the ghee in a small pan over medium-high heat. Add the cumin seeds and dried chillies; when the seeds darken a shade and crackle, after about 30 seconds, add the garlic and fry until it is pale gold. Take the pan off the heat, stir in the asafoetida and chilli powder for five seconds, and pour everything over the dal. Taste for salt, finish with lemon juice and coriander, and serve with rice or flatbread."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: chilli oil",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 300 ml (1¼ cups) · Chinese · 15 minutes",
+          "points": [
+            "40 g (⅔ cup) coarse chilli flakes, Sichuan or Korean gochugaru for less heat",
+            "1 tsp ground Sichuan pepper (optional)",
+            "1 tsp fine salt and 1 tsp sugar",
+            "1 tbsp toasted sesame seeds",
+            "250 ml (1 cup) neutral oil",
+            "2 star anise, a small piece of cinnamon and 2 bay leaves",
+            "1 tbsp soy sauce"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Put the chilli flakes, Sichuan pepper, salt, sugar and sesame seeds in a heatproof bowl. Heat the oil with the whole spices over medium heat until the spices sizzle steadily and the oil reaches about 120 °C (250 °F), 5 to 8 minutes; without a thermometer, it is ready when a chilli flake dropped in sizzles at once but does not darken within ten seconds. Lift out the whole spices and pour the oil over the chilli in two or three stages, stirring between. Oil much hotter than this blackens the flakes and turns them bitter; cooler oil leaves them raw-tasting. Stir in the soy sauce once the bubbling stops. Keep it in a jar in the fridge, use it within a month, and spoon it over noodles, eggs, dumplings, rice and roasted vegetables."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on fat and spice.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Cumin seeds simmered in a pot of soup add little flavour, but the same seeds fried in oil and stirred in taste strongly of cumin. Which explanation fits best?",
+                "choices": [
+                  "Cumin's aroma dissolves in fat, and frying toasts the seeds at a heat water cannot reach",
+                  "Oil softens the seed coats so that the seeds dissolve completely",
+                  "Water destroys cumin's flavour, while oil preserves it unchanged",
+                  "Frying adds salt from the oil, which brings out the cumin"
+                ],
+                "answer": 0,
+                "why": "Most aroma compounds dissolve better in fat than in water, and oil can reach well above 100 °C, hot enough to toast the outside of the seed."
+              },
+              {
+                "ask": "A recipe tells you to add ground coriander and cumin to a pan of hot oil before anything else. What is the likely result?",
+                "choices": [
+                  "The ground spices burn within seconds and taste bitter",
+                  "They bloom slowly and give the best possible aroma",
+                  "Nothing changes, since ground spices cannot be overcooked",
+                  "They absorb all the oil and turn into a paste"
+                ],
+                "answer": 0,
+                "why": "Ground spice has a huge surface for its weight, so it toasts in seconds in hot fat. It goes in last, or into onions whose water keeps the pan cooler."
+              },
+              {
+                "ask": "Why can ghee take the heat of a tadka when plain butter in the same pan would burn?",
+                "choices": [
+                  "Ghee has had its milk solids removed, and those solids are what burn in butter",
+                  "Ghee is made from a different kind of milk with a higher melting point",
+                  "Ghee contains added oil that raises its smoke point",
+                  "Ghee is more acidic, which protects it from burning"
+                ],
+                "answer": 0,
+                "why": "Butter is fat, water and milk solids. Ghee is the fat alone, cooked and strained of its solids, which would otherwise brown and then burn."
+              },
+              {
+                "ask": "You want to stir-fry tofu and greens over the highest heat your hob gives, and finish with a nutty flavour. Which pair of fats fits?",
+                "choices": [
+                  "Refined groundnut oil to cook, toasted sesame oil at the end",
+                  "Toasted sesame oil to cook, refined groundnut oil at the end",
+                  "Butter to cook, extra virgin olive oil at the end",
+                  "Extra virgin olive oil to cook, butter at the end"
+                ],
+                "answer": 0,
+                "why": "Pick the cooking fat by the heat, a refined neutral oil for a stir-fry, and keep the strongly flavoured, heat-sensitive fat for finishing."
+              },
+              {
+                "ask": "Why should a jar of fresh garlic in olive oil be kept in the fridge and used within four days?",
+                "choices": [
+                  "Botulism spores on garlic can grow without oxygen and make toxin at room temperature",
+                  "The garlic turns the oil rancid within a day at room temperature",
+                  "Olive oil solidifies in the cold, which stops the garlic losing flavour",
+                  "Garlic in oil goes mouldy, which you would see and smell"
+                ],
+                "answer": 0,
+                "why": "Oil shuts out air, and *Clostridium botulinum* spores from soil can grow in it at room temperature, making a toxin that gives no warning smell or taste."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Most aroma compounds dissolve in **fat** rather than water, so spices fried in oil or ghee and stirred into a dish taste far stronger than the same spices simmered in it.",
+    "Bloom whole spices first, add fresh aromatics, and add ground spices last for a few seconds, since their large surface burns quickly.",
+    "Choose a fat by the heat the pan will reach, then by its flavour: refined neutral oils or ghee for searing and frying, butter and olive oil for moderate heat, toasted and fine oils to finish.",
+    "Keep fresh garlic or herbs in oil in the fridge and use them within four days, because botulism spores can grow in oil at room temperature."
+  ],
+  "footnotes": {
+    "smoke": {
+      "kind": "technical",
+      "title": "Smoke point is not stability",
+      "text": "Smoke point measures when a fat starts to break down visibly, not how much it degrades over a long cook. In 2018 the Australian laboratory Modern Olives heated ten common oils for six hours and found that extra virgin olive oil, despite a modest smoke point, formed fewer harmful polar compounds than several oils with higher ones, because its antioxidants slow oxidation."
+    },
+    "botulism": {
+      "kind": "digression",
+      "title": "The Vancouver garlic of 1985",
+      "text": "In 1985, 36 people fell ill with botulism after eating at a restaurant in Vancouver, traced to a jar of chopped garlic in soybean oil kept unrefrigerated. A smaller outbreak in Kingston, New York, in 1989 had the same cause. Afterwards the US Food and Drug Administration required commercial garlic-in-oil to be acidified, since the bacterium cannot grow in food more acidic than about pH 4.6, the scale from lesson 3."
+    }
+  }
+}

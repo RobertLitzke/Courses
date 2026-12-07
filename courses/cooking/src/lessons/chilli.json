@@ -1,0 +1,292 @@
+{
+  "id": "chilli",
+  "n": 6,
+  "title": "How do you rescue a dish that is too hot?",
+  "teaches": "Capsaicin and the heat receptor, mustard, wasabi and Sichuan pepper, why water does not cool chilli and milk does, rescuing a dish and adding heat in stages",
+  "parts": [
+    {
+      "title": "One chilli too many",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A green curry for four, made with a paste whose recipe called for \"six green chillies\". The chillies at the shop were small Thai bird's eye chillies rather than the long mild ones the recipe writer had in mind, and six went in. The first spoonful makes your eyes water and your lips burn, and someone reaches for a glass of water, which helps only until it is swallowed."
+        },
+        {
+          "type": "text",
+          "text": "Nothing can take the heat back out of the pot. What a cook can change is how much heat reaches each mouthful and how long it stays there, and both depend on what the hot compound dissolves in."
+        }
+      ]
+    },
+    {
+      "title": "Capsaicin, a pain the mouth reads as heat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The heat of chillies comes from **capsaicin** and a few close relatives. Capsaicin triggers TRPV1, the receptor on pain nerves that normally warns of scalding temperatures, which is why chilli registers as burning and why the burn feels the same on the lips, in the eyes and on a cut finger. It is not a taste: no taste bud detects it."
+        },
+        {
+          "type": "text",
+          "text": "Inside the fruit, capsaicin is made in the pale ribs, the placenta, that hold the seeds. The seeds pick it up by touching the ribs, so scraping out both ribs and seeds removes most of a chilli's heat while keeping its fruity flavour. Drying concentrates capsaicin along with everything else, and it survives cooking almost untouched, so an hour of simmering does not make a curry milder."
+        },
+        {
+          "type": "text",
+          "text": "Chillies vary enormously. In 1912 the American pharmacist Wilbur Scoville measured heat by diluting a chilli extract in sugar water until a panel of tasters could no longer detect it; a pepper whose extract had to be diluted 5,000 times scored 5,000 **Scoville heat units**. Laboratories now measure capsaicin directly, but the scale kept his name."
+        },
+        {
+          "type": "diagram",
+          "id": "scale",
+          "caption": "Typical heat of some chillies in Scoville heat units, on a scale where each mark is ten times the last. Each kind varies with the plant, the weather and the fruit.",
+          "options": {
+            "title": "Heat, Scoville units",
+            "log": true,
+            "items": [
+              { "label": "Poblano", "value": 1500, "color": "pectin" },
+              { "label": "Jalapeño", "value": 5000, "color": "pectin" },
+              { "label": "Cayenne", "value": 40000, "color": "chilli" },
+              { "label": "Thai bird's eye", "value": 75000, "color": "chilli", "bold": true },
+              { "label": "Scotch bonnet or habanero", "value": 250000, "color": "chilli" },
+              { "label": "Pure capsaicin", "value": 16000000, "color": "hot" }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A bird's eye chilli is typically ten to twenty times as hot as a jalapeño of the same weight. A recipe that says \"two chillies\" without naming the kind is therefore a guess, and the safe reading is to start with fewer."
+        }
+      ]
+    },
+    {
+      "title": "Mustard, wasabi and the tingle of Sichuan pepper",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mustard, wasabi and horseradish burn too, but differently. Their heat comes from allyl isothiocyanate, which the plant makes only when its cells are crushed and an enzyme meets its precursor, a defence that bursts out of damaged tissue. The compound triggers TRPA1, a neighbouring pain receptor, and it is volatile, so it rises up the nose, stings sharply and fades within moments. Capsaicin is not volatile; it stays on the tongue and lingers."
+        },
+        {
+          "type": "text",
+          "text": "That difference governs how each is used. Mustard powder mixed with cold water reaches full strength after about 10 minutes, as the enzyme works, and loses its punch if cooked for long. Grated wasabi and horseradish are used fresh. Chilli can go in at any stage and stay hot."
+        },
+        {
+          "type": "text",
+          "text": "Sichuan pepper, the dried husk of a prickly ash berry, does something else again. Its compound, hydroxy-alpha-sanshool, excites the light-touch nerves in the lips and tongue, producing a buzzing numbness that Sichuan cooks pair with chilli heat as *málà*, numbing and hot.[^sanshool]"
+        }
+      ]
+    },
+    {
+      "title": "Why water fails and milk works",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Capsaicin barely dissolves in water. A sip of cold water cools the mouth for a moment, then sweeps the capsaicin around and leaves it where it was. Capsaicin dissolves readily in fat and in alcohol, and it is held by some proteins. Predict which drink calms the burn fastest, then turn on the evidence."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "clue-board",
+          "caption": "Four drinks after a mouthful of chilli, and what a taste trial found.",
+          "task": "Show the clues one by one",
+          "goal": "clues",
+          "options": {
+            "ideas": [
+              { "name": "Water" },
+              { "name": "Sparkling water" },
+              { "name": "Sugar water" },
+              { "name": "Milk" }
+            ],
+            "clues": [
+              {
+                "name": "Insoluble",
+                "text": "Capsaicin barely dissolves in water, so plain water mostly moves it around",
+                "rules": ["Water"]
+              },
+              {
+                "name": "Fizz stings too",
+                "text": "Carbonation adds its own prickle, and the fizzy drink did no better than still water",
+                "rules": ["Sparkling water"]
+              },
+              {
+                "name": "Sweet helps a little",
+                "text": "Sugar water eased the burn more than water, but less than the best drink tested",
+                "rules": ["Sugar water"]
+              }
+            ],
+            "guess": "Which drink calms the burn fastest?",
+            "intro": "Four drinks to try after a mouthful of hot chilli. Guess first, then show the clues.",
+            "end": "Milk did best. In the trial, skimmed milk worked about as well as whole milk, which suggests its proteins, not only its fat, carry the capsaicin away."
+          }
+        },
+        {
+          "type": "text",
+          "text": "The trial was run in 2019 by Alissa Nolden and John Hayes at Penn State, who gave volunteers a spicy sauce, then one of several drinks, and had them rate the burn as it faded.[^milk] Yogurt, lassi and raita work for the same reason as milk, and so does coconut milk in a curry, through its fat. Starchy food such as rice, bread or potato helps less directly: it dilutes each mouthful and gives the burning tongue a rest between hot bites."
+        }
+      ]
+    },
+    {
+      "title": "Rescuing the pot",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The fix for a pot that is too hot is to lower the amount of capsaicin in each spoonful. Add more of everything except chilli: more coconut milk, more vegetables, more tofu, more stock, then rebalance the salt, sugar and acid. Splitting the pot works well: freeze half of the over-hot curry and finish the other half with a second tin of coconut milk and more vegetables and tofu, so that nothing is wasted."
+        },
+        {
+          "type": "text",
+          "text": "Fat, sugar and acid each soften the burn a little. Fat dissolves some capsaicin and holds it in droplets that coat the tongue less directly. Sugar and lime juice give the mouth other sensations to attend to. Serving matters as much as the pot: plenty of rice, a bowl of raita or yogurt, cucumber and something sweet on the side let each person control their own heat."
+        },
+        {
+          "type": "text",
+          "text": "Prevention is easier. Add chilli in stages, starting with half, and taste after a few minutes of simmering; heat also builds over the first few mouthfuls of a meal, so taste twice before adding more. Fresh chillies are best added early when you want their heat spread evenly through the dish, and dried flakes, chilli oil or sliced fresh chilli at the table let each person choose."
+        }
+      ]
+    },
+    {
+      "title": "Try it tonight (5 minutes)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Put a small pinch of chilli flakes on your tongue and hold it there until the burn builds, about 30 seconds. Take a sip of cold water and notice how long the relief lasts. Then take a spoonful of milk or plain yogurt, hold it for a few seconds and swallow. Most people find the water gives brief relief and the burn returns, while the dairy brings it down and keeps it down."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: green curry with tofu, from a quick paste",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Thai · 30 minutes active, 40 total",
+          "points": [
+            "For the paste: 2 to 6 green chillies (2 if they are bird's eye, 6 if they are long and mild), stems removed",
+            "2 shallots (60 g), 4 cloves garlic, a 3 cm (1¼ in) piece of galangal or ginger",
+            "2 stalks lemongrass, tender inner part only, sliced",
+            "A handful of coriander stems, the zest of 1 lime",
+            "1 tsp ground coriander, ½ tsp ground cumin, 1 tsp fine salt, 2 tbsp neutral oil",
+            "For the curry: 400 ml (1 tin, 14 fl oz) coconut milk",
+            "400 g (14 oz) firm tofu, in 2 cm (¾ in) cubes",
+            "300 g (10 oz) mixed vegetables: green beans, courgette, aubergine, peppers",
+            "200 ml (a generous ¾ cup) water or vegetable stock",
+            "1 tbsp soy sauce, 1 to 2 tsp palm or brown sugar, juice of 1 lime",
+            "A handful of Thai basil leaves"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Blend the paste ingredients to a coarse purée, adding a splash of water if the blades stick. Start with the smaller number of chillies; more can be added later as a fresh chilli sliced into the pot, but less cannot."
+        },
+        {
+          "type": "text",
+          "text": "Spoon the thick cream from the top of the coconut milk into a wide pan and simmer it over medium heat for 3 to 5 minutes, until oil starts to separate and pool. Fry the paste in it for 3 to 4 minutes, stirring, until it smells fragrant and loses its raw edge; this blooms the paste's aromas in the coconut fat, as lesson 4 described. Add the rest of the coconut milk, the water, the vegetables and the tofu, and simmer for 8 to 10 minutes until the vegetables are just tender."
+        },
+        {
+          "type": "text",
+          "text": "Season with soy sauce, sugar and lime juice, tasting between each, until it is hot, salty, sweet and sour at once with none of them standing out. Stir in the basil off the heat and serve with jasmine rice and the raita below."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: cucumber and mint raita",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Indian · 10 minutes",
+          "points": [
+            "250 g (1 cup) plain yogurt, whole milk",
+            "½ cucumber (150 g), coarsely grated",
+            "½ tsp fine salt, plus a pinch for the cucumber",
+            "½ tsp cumin seeds, toasted in a dry pan and crushed",
+            "A small handful of mint leaves, chopped"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toss the grated cucumber with a pinch of salt, leave it for 5 minutes and squeeze out the water, so that the raita does not turn thin. Stir it into the yogurt with the salt, cumin and mint. Serve cold beside anything hot."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on chilli heat.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A stew is far too hot. Which change lowers the heat of each spoonful?",
+                "choices": [
+                  "Adding more of every ingredient except chilli",
+                  "Simmering it for another hour to cook off the capsaicin",
+                  "Stirring in a squeeze of lime just before serving",
+                  "Taking out the chilli pieces you can see"
+                ],
+                "answer": 0,
+                "why": "Capsaicin survives cooking and is already spread through the liquid, so the only real fix is to dilute it with more of everything else."
+              },
+              {
+                "ask": "Why does a sip of water give only a few seconds' relief from chilli?",
+                "choices": [
+                  "Capsaicin barely dissolves in water, so water moves it around rather than removing it",
+                  "Water dissolves capsaicin and carries it deeper into the tongue",
+                  "Water raises the mouth's temperature and makes the receptor fire faster",
+                  "Water reacts with capsaicin to make a stronger compound"
+                ],
+                "answer": 0,
+                "why": "Cold water cools the mouth briefly, but capsaicin stays on the tongue because it hardly dissolves in water."
+              },
+              {
+                "ask": "Why does the sting of wasabi fade within seconds while chilli heat lingers?",
+                "choices": [
+                  "Wasabi's compound is volatile and leaves through the nose; capsaicin stays on the tongue",
+                  "Wasabi is milder, so the receptor stops responding sooner",
+                  "Wasabi's compound dissolves in saliva and is swallowed at once",
+                  "Chilli heat is a taste and wasabi heat is a smell"
+                ],
+                "answer": 0,
+                "why": "Allyl isothiocyanate evaporates readily and rises up the nose before dispersing; capsaicin is not volatile and stays put."
+              },
+              {
+                "ask": "You want a chilli's fruity flavour with much less heat. What should you remove?",
+                "choices": [
+                  "The pale ribs and the seeds",
+                  "The skin",
+                  "The stem and the tip",
+                  "Nothing; soaking it in water removes the heat"
+                ],
+                "answer": 0,
+                "why": "Capsaicin is made in the ribs that hold the seeds, and the seeds pick it up by contact. The flesh carries most of the flavour."
+              },
+              {
+                "ask": "In a 2019 trial, skimmed milk cooled chilli burn about as well as whole milk. What does that suggest?",
+                "choices": [
+                  "Milk's proteins do much of the work, not only its fat",
+                  "Fat makes chilli burn worse",
+                  "Milk's sugar is what removes capsaicin",
+                  "The cold temperature of milk is the whole effect"
+                ],
+                "answer": 0,
+                "why": "If fat were the only reason, whole milk would have done clearly better. Proteins such as casein appear to carry capsaicin away as well."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Chilli heat is capsaicin setting off the pain receptor that warns of scalding, so it is a burn rather than a taste, and it survives long cooking.",
+    "Add chilli in stages, tasting after a few minutes, because chillies of one name can differ tenfold in heat and the burn builds over a meal.",
+    "Capsaicin cannot be taken out of a pot, so dilute it with more of everything except chilli; at the table, milk, yogurt and starchy sides calm the burn and water does not.",
+    "Mustard, wasabi and horseradish burn briefly and up the nose because their compound is volatile, while Sichuan pepper numbs instead of burning."
+  ],
+  "footnotes": {
+    "sanshool": {
+      "kind": "digression",
+      "title": "A buzz at 50 hertz",
+      "text": "In 2013 Nobuhiro Hagura and colleagues at University College London put Sichuan pepper on volunteers' lips and asked them to match the tingle to a vibrating probe on a fingertip. They chose a frequency of about 50 vibrations a second, evidence that sanshool works by triggering the nerves that sense light touch and vibration."
+    },
+    "milk": {
+      "kind": "technical",
+      "title": "The Penn State drinks trial",
+      "text": "Nolden and Hayes tested plain water, seltzer, sugar water, several sweetened and fizzy drinks, and skimmed and whole milk. Both milks lowered the burn most, the sweet drinks came next, and water and seltzer did least. The authors suggest that casein, milk's main protein, helps carry capsaicin away, alongside milk's fat and sugar."
+    }
+  }
+}
