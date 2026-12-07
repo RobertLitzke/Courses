@@ -1,0 +1,209 @@
+{
+  "id": "marble",
+  "n": 18,
+  "title": "Why did Michelangelo go to Carrara?",
+  "teaches": "Metamorphic rocks without foliation: marble, quartzite (which breaks through its grains), hornfels, greenstone and serpentinite; why sculptors want marble; and the trade names that mix them up",
+  "parts": [
+    {
+      "title": "The Giant",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1464 the cathedral workshop of Florence bought a huge block of white marble, more than 5 m tall, for a statue of the biblical hero David. One sculptor began roughing it out and gave up, and in 1476 a second tried and abandoned it in turn. For a quarter of a century the spoiled block, known as the Giant, lay out in the cathedral yard, too tall and too thin, with a hole already cut between its legs. In 1501 a 26-year-old sculptor, Michelangelo Buonarroti, took it on. Three years later his *David* stood in the main square of Florence, carved from the block everyone else had given up."
+        },
+        {
+          "type": "text",
+          "text": "The block came, like most of the finest statuary marble in Europe, from the mountains above the town of Carrara, 100 km to the north-west. Michelangelo did not trust others to choose his stone. For his later commissions he went to Carrara himself, once staying eight months, climbing the quarries, picking out blocks and supervising their cutting.[^quarry] A flaw inside a block, a crack, a band of other mineral, or a grain coarser in one part than another, could ruin years of carving, so he wanted to see each one."
+        },
+        {
+          "type": "text",
+          "text": "Plenty of other white rock was available, some of it harder and more durable. Sculptors wanted marble, and they wanted one particular marble."
+        }
+      ]
+    },
+    {
+      "title": "Rocks with no direction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Marble** is limestone that was heated, deep underground, until its calcite recrystallised. The fossils and layers of the limestone are erased, and the rock becomes a mass of interlocking calcite crystals, evenly sized and pointing every way. Like the foliated rocks of the lesson on slate it is metamorphic, but it has no foliation: calcite crystals are not flat, so even under a squeeze they do not line up to give the rock a direction to split. Marble keeps the chemistry of its limestone. It is scratched by steel and fizzes in vinegar, best as scraped powder, as the lesson on limestone showed."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Scratch bands and the fizz.",
+          "options": {
+            "tests": [
+              2,
+              10
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Those properties are what a sculptor needs. At 3 on the Mohs scale, marble is soft enough to carve with iron chisels and rasps, and its even, fine crystals let the chisel take off exactly as much as intended in any direction, since there are no layers or flakes to break along. Light enters pure marble a little way, up to a centimetre or so, and scatters among the crystals before coming back out, so a polished statue has a soft glow rather than a hard shine, close to the look of skin.[^glow] Carrara's best marble is almost pure calcite, very fine and even, and was available in blocks large enough for colossal statues."
+        },
+        {
+          "type": "text",
+          "text": "**Quartzite** looks much the same: pale, sugary and with no direction. It is sandstone that was heated until its quartz grains grew into one another, welding the rock together. It is far too hard to carve, scratching glass and steel, and it never fizzes. These two tests, a steel nail and a drop of vinegar, tell marble from quartzite at once. Quartzite also differs from the sandstone it came from in how it breaks."
+        },
+        {
+          "type": "diagram",
+          "id": "through-grains",
+          "caption": "A crack in sandstone winds round the grains, through the weak cement. In quartzite the grains are welded, so the crack runs straight through them."
+        },
+        {
+          "type": "text",
+          "text": "In sandstone the grains are held only by a cement, weaker than the grains themselves, so a crack follows the cement round them. Sandstone made of quartz grains also scratches glass, because the grains do. But broken sandstone has a grainy face, and grains can be rubbed loose from it, while a broken face of quartzite is smooth and glassy, crossing the grains."
+        }
+      ]
+    },
+    {
+      "title": "Baked, sheared and soaked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Hornfels** forms when mud rock is baked by a body of magma pushing up beside it, close enough to heat it but without a squeeze. Its new minerals grow in every direction, so it is dark, fine-grained, very hard and tough, rings when struck, and breaks into sharp, angular pieces with no tendency to split. Several other rocks of old ocean floor, met in the lesson on copper, belong here too. **Greenstone**, basalt turned green by hot sea water, is usually massive, though where it was squeezed as well it can show a weak foliation."
+        },
+        {
+          "type": "text",
+          "text": "**Serpentinite** is soft, slick, mottled green and black, and often sheared into shiny, curved surfaces that feel soapy to the touch. Polished, it is sold as \"green marble\", though it contains no calcite and does not fizz. Like other serpentinites it can contain veins of asbestos: **don't saw, sand or break serpentinite, and leave alone any piece with fibrous veins.** A polished slab or carving is safe to handle as it is."
+        },
+        {
+          "type": "text",
+          "text": "In the trade, \"marble\" means almost any stone that takes a polish and is soft enough to cut easily: true marble, but also polished limestone (often full of fossils), travertine, serpentinite and sometimes dolostone. Vinegar on scraped powder sorts most of them: marble, limestone and travertine fizz at once, dolostone only slowly, and serpentinite not at all."
+        }
+      ]
+    },
+    {
+      "title": "The tray: rocks with no direction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most of these stones have no bands or flakes, so hardness and vinegar carry the weight. Scratch first, then fizz the powder of anything steel will mark."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Metamorphic rocks without foliation, their parent rocks, and an earlier stone.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "marble",
+            "species": [
+              "marble",
+              "quartzite",
+              "hornfels",
+              "greenstone",
+              "serpentinite",
+              "limestone",
+              "sandstone",
+              "dolostone"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "float",
+              "fizz"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on rocks without foliation.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A white, sugary rock is scratched by a steel nail and its powder fizzes in vinegar. What is it?",
+                "choices": [
+                  "Marble",
+                  "Quartzite",
+                  "Dolostone",
+                  "Granite"
+                ],
+                "answer": 0,
+                "why": "Interlocking calcite crystals, soft and fizzing at once, make marble. Quartzite is too hard for steel and never fizzes, and dolostone fizzes only slowly."
+              },
+              {
+                "ask": "Both sandstone and quartzite scratch glass. How can you tell a broken piece of quartzite from sandstone?",
+                "choices": [
+                  "Quartzite breaks through its grains, leaving a smooth glassy face",
+                  "Quartzite fizzes in vinegar",
+                  "Quartzite is always pink",
+                  "Sandstone is heavier"
+                ],
+                "answer": 0,
+                "why": "Quartzite's grains are welded, so cracks cross them. In sandstone the crack follows the weaker cement round the grains."
+              },
+              {
+                "ask": "Why does marble have no foliation, even when it was squeezed?",
+                "choices": [
+                  "Its calcite crystals are not flat, so they cannot line up into a splitting direction",
+                  "It was never heated",
+                  "It is an igneous rock",
+                  "Its crystals are too large"
+                ],
+                "answer": 0,
+                "why": "Foliation needs flat minerals such as mica lined up. Calcite grows as chunky crystals."
+              },
+              {
+                "ask": "A polished green stone sold as green marble is soft and slick and does not fizz. What is it most likely to be, and what is the caution?",
+                "choices": [
+                  "Serpentinite: don't saw or sand it, since it can hold asbestos",
+                  "True marble: no caution needed",
+                  "Greenstone: it may be too hard to polish",
+                  "Quartzite: it may scratch glass"
+                ],
+                "answer": 0,
+                "why": "Serpentinite is sold as green marble, but has no calcite. Its dust, and any fibrous veins, should be avoided."
+              },
+              {
+                "ask": "From an earlier tray: a rock splits into thin, hard sheets that ring when tapped, cutting across faint stripes of its old layers. What is it?",
+                "choices": [
+                  "Slate",
+                  "Shale",
+                  "Schist",
+                  "Sandstone"
+                ],
+                "answer": 0,
+                "why": "Slate's cleavage was set by a squeeze and can cross its original beds. Shale is soft and splits only along its beds."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Marble is recrystallised limestone, soft and fizzing, and quartzite is recrystallised sandstone, hard and never fizzing; steel and vinegar tell them apart at once.",
+    "Quartzite breaks through its welded grains, leaving a smooth face, while sandstone breaks round them through its cement.",
+    "Sculptors prize fine, pure marble because it is soft, even in every direction and glows where light enters it.",
+    "Hornfels is mud rock baked hard with no direction; serpentinite, sold as green marble, **should never be sawn or sanded**, and fibrous veins in it left alone."
+  ],
+  "footnotes": {
+    "quarry": {
+      "kind": "digression",
+      "title": "Getting a block down the mountain",
+      "text": "Until railways and lorries reached the Carrara quarries, blocks of many tonnes were lowered down the steep slopes on wooden sledges running over greased timber sleepers, held back by ropes wound round posts, a method called *lizzatura*. The men who guided them worked a few metres in front of a sliding block of marble, and the work was among the most dangerous in the quarries."
+    },
+    "glow": {
+      "kind": "technical",
+      "title": "Why marble glows",
+      "text": "Calcite is nearly transparent, so light entering polished marble is not stopped at the surface. It bounces between crystal boundaries, losing a little at each, and some comes back out a short distance from where it went in. Skin does the same, which is why marble statues look soft and alive and why modern computer graphics borrowed measurements of marble to draw skin."
+    }
+  }
+}
