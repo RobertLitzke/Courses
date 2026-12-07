@@ -80,7 +80,7 @@ export function volcanoStill(): { node: HTMLElement } {
   s.append(svg('rect', { x: 290, y: ground, width: 110, height: 12, fill: '#d8cdbd', stroke: COL.ink, 'stroke-width': 0.5 }));
   s.append(svg('rect', { x: 0, y: ground, width: 104, height: 20, fill: '#8a7a64', stroke: COL.ink, 'stroke-width': 0.5 }));
   for (let i = 0; i < 14; i++) s.append(svg('circle', { cx: 7 + i * 7, cy: ground + 6 + (i % 3) * 5, r: 1.6 + (i % 4), fill: ['#6f6c6a', '#a69c90', '#4a4743'][i % 3], stroke: COL.ink, 'stroke-width': 0.4 }));
-  const tag = (x: number, y: number, a: string, b: string, anchor: 'start' | 'middle' | 'end' = 'start') => s.append(
+  const tag = (x: number, y: number, a: string, b: string, anchor?: 'middle' | 'end') => s.append(
     label(x, y, a, { bold: true, size: 'small', anchor }), label(x, y + 13, b, { size: 'small', soft: true, anchor }));
   tag(170, 50, 'dacite dome', 'sticky lava that piles up', 'end');
   s.append(line(172, 56, 186, 68, COL.soft, 1));
@@ -189,7 +189,7 @@ export function furnaceStill(): { node: HTMLElement } {
   // Taps.
   s.append(svg('path', { d: `M${x0 + w},120 l40,0 q14,0 18,26 l4,30`, fill: 'none', stroke: '#3e5560', 'stroke-width': 6, 'stroke-linecap': 'round' }));
   s.append(svg('path', { d: `M${x0},176 l-40,0`, fill: 'none', stroke: '#e0782a', 'stroke-width': 6, 'stroke-linecap': 'round' }));
-  const tag = (x: number, y: number, a: string, b: string, anchor: 'start' | 'end' = 'start') => s.append(
+  const tag = (x: number, y: number, a: string, b: string, anchor?: 'end') => s.append(
     label(x, y, a, { bold: true, size: 'small', anchor }), label(x, y + 13, b, { size: 'small', soft: true, anchor }));
   tag(x0 + w + 8, 100, 'slag', 'lighter, floats');
   tag(x0 + w + 8, 200, 'poured away,', 'into the Sound');
