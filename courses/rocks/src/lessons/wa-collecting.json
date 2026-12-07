@@ -30,9 +30,9 @@
           "points": [
             "**National parks** (Olympic, Mount Rainier, North Cascades): no collecting of any rock, mineral or fossil, on land or beach.",
             "**State parks**: removing natural objects, rocks included, is forbidden by state law, so the agates of a state park beach stay there.",
-            "**National forests**: small amounts of common rocks and minerals for personal use are generally allowed, but some forests and districts set their own rules or ask for a permit, and the Mount St. Helens National Volcanic Monument forbids collecting. Check with the ranger district.",
+            "**National forests**: small amounts of common rocks and minerals for personal use are usually allowed, but some forests, such as the Gifford Pinchot, ask for a free permit from the ranger district first, and the Mount St. Helens National Volcanic Monument forbids collecting. Check with the ranger district.",
             "**Bureau of Land Management land**, mostly east of the Cascades: casual collecting by hand is allowed, and petrified wood up to 25 pounds a day plus one piece, and 250 pounds a year, not for sale.",
-            "**State trust land** of the Department of Natural Resources: managed to earn money for schools, and generally not open to collecting without permission; ask the region office.",
+            "**State land** managed by the Department of Natural Resources: much of it is trust land managed to earn money for schools, and removing rocks needs the department's written permission; ask the region office.",
             "**Tribal land**: only with the tribe's permission.",
             "**Private land**, including fee-dig sites: only with the owner's permission."
           ]
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Beaches are the most confusing. In most states the **tidelands**, between high and low tide, belongs to the public, but in the nineteenth and early twentieth centuries Washington sold much of its tidelands to private owners, and today a large share of the tidelands of Puget Sound, by most estimates more than half, is private. A public beach access may lead onto a strip of public beach between private tidelands on either side, and the boundaries are seldom marked. County parcel maps show who owns a tideland, and public beaches are listed by the state and by counties."
+          "text": "Beaches are the most confusing. In most states the **tidelands**, between high and low tide, belong to the public, but from statehood in 1889 until 1971 Washington sold much of its tidelands to private owners, and today a large share of the tidelands of Puget Sound, by most estimates more than half, is private. A public beach access may lead onto a strip of public beach between private tidelands on either side, and the boundaries are seldom marked. County parcel maps show who owns a tideland, and public beaches are listed by the state and by counties."
         },
         {
           "type": "text",
@@ -197,7 +197,7 @@
     "tomanowos": {
       "kind": "digression",
       "title": "Tomanowos",
-      "text": "The Clackamas regarded the meteorite as a being that had come from the sky, and rainwater gathered in its hollows was used to wash and heal. In 1999 the Confederated Tribes of Grand Ronde asked the museum to return it; the agreement reached in 2000 left it in New York but gave the tribe access for an annual private ceremony, and says that the museum will return it if it ever stops displaying it."
+      "text": "The Clackamas regarded the meteorite as a being that had come from the sky, and rainwater gathered in its hollows was held to have power. In 1999 the Confederated Tribes of Grand Ronde asked the museum to return it; the agreement reached in 2000 left it in New York but gave the tribe access for an annual private ceremony, and says that the museum will return it if it ever stops displaying it."
     },
     "rcw": {
       "kind": "technical",

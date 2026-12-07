@@ -81,7 +81,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This tray holds minerals whose structures were among the first solved by X-rays. Watch for cleavage, the visible sign of their layers."
+          "text": "This tray holds salt and diamond, among the first structures solved by X-rays, with other minerals whose layers show as cleavage. Watch for cleavage, the visible sign of their layers."
         },
         {
           "type": "diagram",
@@ -96,7 +96,7 @@
         {
           "type": "interactive_diagram",
           "id": "tray",
-          "caption": "Salt, diamond and their neighbours, the first structures seen with X-rays.",
+          "caption": "Salt, diamond and their neighbours, among the first structures seen with X-rays.",
           "task": "Name three stones right",
           "goal": "name",
           "options": {
@@ -210,7 +210,7 @@
     "war": {
       "kind": "digression",
       "title": "Sound ranging",
-      "text": "Lawrence Bragg learned of his Nobel Prize in 1915 while serving as an artillery officer in France, where he was working on a way to locate German guns by the sound of their firing, recorded by microphones spread along the front. The method, sound ranging, was widely used by both sides by the end of the war."
+      "text": "Lawrence Bragg learned of his Nobel Prize in 1915 while serving as an artillery officer on the Western Front, where he was working on a way to locate German guns by the sound of their firing, recorded by microphones spread along the front. The method, sound ranging, was widely used by both sides by the end of the war."
     }
   }
 }

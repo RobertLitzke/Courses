@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A natural ruby grows slowly over thousands of years, face by face, in rock. As the chromium supply changes, its colour is laid down in bands parallel to the crystal's faces, so the bands are straight and meet at the crystal's fixed angles. And it traps fine needles and grains of other minerals that grew alongside it. A Verneuil ruby grows in hours, droplet by droplet, on the rounded, spinning top of the boule. Its colour lies in curved lines, like the grooves of a record, and it traps round bubbles of gas from the flame."
+          "text": "A natural ruby grows slowly, face by face, in rock. As the chromium supply changes, its colour is laid down in bands parallel to the crystal's faces, so the bands are straight and meet at the crystal's fixed angles. And it traps fine needles and grains of other minerals that grew alongside it. A Verneuil ruby grows in hours, droplet by droplet, on the rounded, spinning top of the boule. Its colour lies in curved lines, like the grooves of a record, and it traps round bubbles of gas from the flame."
         },
         {
           "type": "diagram",
@@ -66,7 +66,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Two imitations of diamond are common enough in jewellery to meet in any shop. **Cubic zirconia** is zirconium oxide, grown in large crystals since the 1970s. It is hard (8 to 8.5), clear and fiery, splitting white light into flashes of colour, and costs very little. **Moissanite** is silicon carbide, first found in nature by the chemist Henri Moissan in 1893, as tiny grains in rock from a meteorite crater, and grown as gems since the late 1990s. It is almost as hard as diamond and more fiery."
+          "text": "Two imitations of diamond are common enough in jewellery to meet in any shop. **Cubic zirconia** is zirconium oxide, grown in large crystals since the 1970s. It is hard (8 to 8.5), clear and fiery, splitting white light into flashes of colour, and costs very little. **Moissanite** is silicon carbide, first reported in nature by the chemist Henri Moissan in 1893, as tiny grains in rock from a meteorite crater, and grown as gems since the late 1990s. It is almost as hard as diamond and more fiery."
         },
         {
           "type": "text",
@@ -214,12 +214,12 @@
     "laser": {
       "kind": "digression",
       "title": "The ruby that made the first laser",
-      "text": "The first working laser, built by Theodore Maiman in California in 1960, was a rod of synthetic ruby a few centimetres long, its ends silvered to make mirrors, lit by a coiled flash lamp. The chromium atoms that make ruby red are what produced the laser's deep red beam. Synthetic corundum, called sapphire crystal, is also the scratch-resistant window on many watch faces."
+      "text": "The first working laser, built by Theodore Maiman in California in 1960, was a rod of synthetic ruby about two centimetres long, its ends silvered to make mirrors, lit by a coiled flash lamp. The chromium atoms that make ruby red are what produced the laser's deep red beam. Synthetic corundum, called sapphire crystal, is also the scratch-resistant window on many watch faces."
     },
     "tester": {
       "kind": "technical",
       "title": "How a diamond tester works",
-      "text": "The pen's tip is a tiny heater beside a temperature sensor. Touched to a stone, it measures how fast the tip cools. Diamond carries heat away several times faster than copper and far faster than any other gem, so the tip cools at once and the pen beeps. Moissanite comes close enough to fool it, which is why newer testers also check whether the stone conducts electricity, as moissanite does slightly and diamond does not."
+      "text": "The pen's tip is a tiny heater beside a temperature sensor. Touched to a stone, it measures how fast the tip cools. Diamond carries heat away several times faster than copper and far faster than any other gem, so the tip cools at once and the pen beeps. Moissanite comes close enough to fool it, which is why newer testers also check whether the stone conducts electricity, as moissanite does slightly and diamond, except the rare blue ones, does not."
     }
   }
 }

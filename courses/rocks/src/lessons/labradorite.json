@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The answer is the same as for a soap bubble or a film of oil on a wet road. When light meets a thin transparent layer, a little reflects from its top surface and a little from its bottom. The light reflected from the bottom crosses the layer twice, so it travels a little further than the light reflected from the top, and for one wavelength that extra distance is exactly a whole wavelength, so the two waves line up crest to crest and reinforce each other. Other wavelengths come out of step and partly cancel. The layer sends back one colour strongly and the rest weakly, and which colour depends on how thick the layer is: thicker layers favour longer waves, towards the red end of the spectrum."
+          "text": "The answer is the same as for a soap bubble or a film of oil on a wet road. When light meets a stack of thin transparent layers, a little reflects at each boundary. The light reflected one repeat deeper crosses that repeat twice, so it travels a little further than the light reflected just above it, and for one wavelength that extra distance is exactly a whole wavelength, so the two waves line up crest to crest and reinforce each other. Other wavelengths come out of step and partly cancel. The layer sends back one colour strongly and the rest weakly, and which colour depends on how thick the layer is: thicker layers favour longer waves, towards the red end of the spectrum."
         },
         {
           "type": "text",
-          "text": "Labradorite's plagioclase is a mix of sodium and calcium versions that stay mixed when the crystal is hot. As it cooled very slowly deep underground, the mixture separated into alternating layers of two slightly different plagioclases, each a few hundred nanometres thick, a few hundred times thinner than a hair. Those layers are stacked by the thousand, all parallel, and act together like a pile of soap films. Because the reflection goes out only along the layers' mirror direction, the flash appears at one tilt and vanishes at others."
+          "text": "Labradorite's plagioclase is a mix of sodium and calcium versions that stay mixed when the crystal is hot. As it cooled very slowly deep underground, the mixture separated into alternating layers of two slightly different plagioclases, each a hundred nanometres or so thick, a few hundred times thinner than a hair. Those layers are stacked by the thousand, all parallel, and act together like a pile of soap films. Because the reflection goes out only along the layers' mirror direction, the flash appears at one tilt and vanishes at others."
         },
         {
           "type": "interactive_diagram",
@@ -37,7 +37,7 @@
         },
         {
           "type": "text",
-          "text": "Layers about 150 nm thick send back blue, the commonest labradorite colour; slightly thicker ones give green, gold and orange, and a single stone often shows patches of several because the layers vary from place to place. The Finnish variety sold as spectrolite has layers that run through every colour.[^spectrolite] Colour made this way, by the size and spacing of structures rather than by what absorbs light, is called **structural colour**, and labradorite's own kind of it has its own name, **labradorescence**."
+          "text": "Layers that repeat about every 150 nm send back blue, the commonest labradorite colour; slightly wider spacings give green, gold and orange, and a single stone often shows patches of several because the layers vary from place to place. The Finnish variety sold as spectrolite has layers that run through every colour.[^spectrolite] Colour made this way, by the size and spacing of structures rather than by what absorbs light, is called **structural colour**, and labradorite's own kind of it has its own name, **labradorescence**."
         }
       ]
     },
@@ -67,7 +67,7 @@
         },
         {
           "type": "text",
-          "text": "Anorthosite is far commoner on the Moon. The pale highlands that make up most of the Moon's face are anorthosite, formed as plagioclase crystals floated to the top of an ocean of molten rock that covered the young Moon. In 1971 the Apollo 15 astronauts David Scott and James Irwin picked up a white fist-sized lump of it that became known as the Genesis Rock, about 4.5 billion years old, whose story is told in a Geology branch."
+          "text": "Anorthosite is far commoner on the Moon. The pale highlands that make up most of the Moon's face are anorthosite, formed as plagioclase crystals floated to the top of an ocean of molten rock that covered the young Moon. In 1971 the Apollo 15 astronauts David Scott and James Irwin picked up a white fist-sized lump of it that became known as the Genesis Rock, about 4 billion years old, whose story is told in a Geology branch."
         }
       ]
     },
@@ -181,7 +181,7 @@
   ],
   "summary": [
     "Some minerals and gems get their colour from **structure** rather than from absorbing atoms, so the colour changes with angle and vanishes when the stone is ground to powder.",
-    "Labradorite's flash comes from stacked layers of two plagioclases a few hundred nanometres thick, which reinforce one colour set by the layer thickness.",
+    "Labradorite's flash comes from stacked layers of two plagioclases, repeating every 150 to 300 nanometres, which reinforce one colour set by the layer thickness.",
     "Moonstone's floating glow comes from finer layers in potassium feldspar, and precious opal's colours from rows of equal silica spheres.",
     "**Anorthosite**, a rock almost entirely of plagioclase, holds labradorite on Earth and makes up the pale highlands of the Moon."
   ],

@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.3",
+    "version": "0.4",
     "stage": "beta",
     "date": "2026-12-07",
-    "note": "Every planned lesson is now written: the 21 main lessons and all seven branches, from meteorites and the Pacific Northwest to gems, ores and starting a collection. Facts are still being checked.",
+    "note": "Every lesson's facts have been checked, with about 170 corrections, and the specimen trays now show clear stones letting torchlight through.",
     "history": [
+      {
+        "version": "0.3",
+        "stage": "beta",
+        "date": "2026-12-07",
+        "note": "Every planned lesson is now written: the 21 main lessons and all seven branches, from meteorites and the Pacific Northwest to gems, ores and starting a collection. Facts are still being checked."
+      },
       {
         "version": "0.2",
         "stage": "beta",

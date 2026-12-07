@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1464 the cathedral workshop of Florence bought a huge block of white marble, more than 5 m tall, for a statue of the biblical hero David. One sculptor began roughing it out and gave up, and in 1476 a second tried and abandoned it in turn. For a quarter of a century the spoiled block, known as the Giant, lay out in the cathedral yard, too tall and too thin, with a hole already cut between its legs. In 1501 a 26-year-old sculptor, Michelangelo Buonarroti, took it on. Three years later his *David* stood in the main square of Florence, carved from the block everyone else had given up."
+          "text": "In 1464 the cathedral workshop of Florence ordered a statue of the biblical hero David, and the next year a huge block of white marble, more than 5 m tall, was bought for it. One sculptor began roughing it out and gave up, and in 1476 a second tried and abandoned it in turn. For a quarter of a century the spoiled block, known as the Giant, lay out in the cathedral yard, too tall and too thin, with, it is said, a hole already cut between its legs. In 1501 a 26-year-old sculptor, Michelangelo Buonarroti, took it on. Three years later his *David* stood in the main square of Florence, carved from the block everyone else had given up."
         },
         {
           "type": "text",
-          "text": "The block came, like most of the finest statuary marble in Europe, from the mountains above the town of Carrara, 100 km to the north-west. Michelangelo did not trust others to choose his stone. For his later commissions he went to Carrara himself, once staying eight months, climbing the quarries, picking out blocks and supervising their cutting.[^quarry] A flaw inside a block, a crack, a band of other mineral, or a grain coarser in one part than another, could ruin years of carving, so he wanted to see each one."
+          "text": "The block came from the mountains above the town of Carrara, 100 km to the north-west, where most of the finest statuary marble in Europe is quarried, though the Giant itself was of an ordinary grade. Michelangelo did not trust others to choose his stone. For his later commissions he went to Carrara himself, once staying eight months, climbing the quarries, picking out blocks and supervising their cutting.[^quarry] A flaw inside a block, a crack, a band of other mineral, or a grain coarser in one part than another, could ruin years of carving, so he wanted to see each one."
         },
         {
           "type": "text",
@@ -45,7 +45,7 @@
         },
         {
           "type": "text",
-          "text": "**Quartzite** looks much the same: pale, sugary and with no direction. It is sandstone that was heated until its quartz grains grew into one another, welding the rock together. It is far too hard to carve, scratching glass and steel, and it never fizzes. These two tests, a steel nail and a drop of vinegar, tell marble from quartzite at once. Quartzite also differs from the sandstone it came from in how it breaks."
+          "text": "**Quartzite** looks much the same: pale, sugary and with no direction. It is sandstone that was heated until its quartz grains grew into one another, welding the rock together. It is far too hard to carve, scratching glass and steel, and it never fizzes. These two tests, a steel knife and a drop of vinegar, tell marble from quartzite at once. Quartzite also differs from the sandstone it came from in how it breaks."
         },
         {
           "type": "diagram",
@@ -203,7 +203,7 @@
     "glow": {
       "kind": "technical",
       "title": "Why marble glows",
-      "text": "Calcite is nearly transparent, so light entering polished marble is not stopped at the surface. It bounces between crystal boundaries, losing a little at each, and some comes back out a short distance from where it went in. Skin does the same, which is why marble statues look soft and alive and why modern computer graphics borrowed measurements of marble to draw skin."
+      "text": "Calcite is nearly transparent, so light entering polished marble is not stopped at the surface. It bounces between crystal boundaries, losing a little at each, and some comes back out a short distance from where it went in. Skin does the same, which is why marble statues look soft and alive and why modern computer graphics draws marble and skin with the same method of light scattered beneath the surface."
     }
   }
 }

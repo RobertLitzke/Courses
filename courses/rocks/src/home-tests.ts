@@ -19,7 +19,7 @@ export interface HomeTest {
 
 export const KIT = [
   'your fingernail',
-  'a steel pocket knife or a steel nail',
+  'a steel pocket knife',
   'a glass bottle or jar',
   'unglazed porcelain: the rough ring under a mug, or the back of a plain porcelain tile',
   'a fridge magnet',
@@ -36,10 +36,10 @@ export const HOME_TESTS: readonly HomeTest[] = [
   { n: 3, title: 'The flash', time: '1 minute', how: 'Turn the stone slowly under a lamp or in sunlight, watching for flat faces that light up all at once.', tells: 'Faces that flash together are cleavage; curved, shell-like breaks that never flash together are fracture.' },
   { n: 4, title: 'Streak', time: '1 minute', how: 'Rub the stone firmly across unglazed porcelain and look at the colour of the powder it leaves.', tells: 'The colour of the mineral\'s powder, which is steadier than the colour of the stone. A hard mineral leaves no streak and scratches the porcelain instead.' },
   { n: 5, title: 'Heft', time: '1 minute', how: 'Hold the stone in one hand and a quartz pebble of about the same size in the other.', tells: 'Whether it is light, ordinary or heavy for its size: metal ores, garnet and meteorites are heavy, pumice and coal light.' },
-  { n: 6, title: 'The magnet', time: '1 minute', how: 'Touch a fridge magnet to the stone. For a weak pull, hang the magnet on a thread and bring the stone close.', tells: 'Magnetite, many basalts and gabbros, and meteorites pull on a magnet.' },
-  { n: 7, title: 'Edge light', time: '1 minute', how: 'Shine a torch through a thin edge of the stone in a dim room.', tells: 'Agate, chalcedony and flint glow at a thin edge; jasper, chert and most rocks stay dark.' },
+  { n: 6, title: 'The magnet', time: '1 minute', how: 'Touch a fridge magnet to the stone. For a weak pull, hang the magnet on a thread and bring the stone close.', tells: 'Magnetite, many basalts and gabbros, and most meteorites pull on a magnet.' },
+  { n: 7, title: 'Edge light', time: '1 minute', how: 'Shine a torch through a thin edge of the stone in a dim room.', tells: 'Agate, chalcedony and flint glow at a thin edge; jasper, most cherts and most rocks stay dark.' },
   { n: 8, title: 'The float', time: '1 minute', how: 'Drop the stone into a glass of water.', tells: 'Pumice floats; nearly every other stone sinks.' },
-  { n: 9, title: 'The rub', time: '1 minute', how: 'Rub a pinch of fine sediment, or powder scraped from a soft rock, between finger and thumb.', tells: 'Silt feels gritty; clay feels smooth and sticky when damp.', safety: 'Never taste a stone or test its grit on your teeth.' },
+  { n: 9, title: 'The rub', time: '1 minute', how: 'Rub a pinch of fine sediment, or powder scraped from a soft rock, between finger and thumb.', tells: 'Sand feels gritty; silt feels smooth and floury, like talc; clay feels sticky and can be rolled into a thread when damp.', safety: 'Never taste a stone or test its grit on your teeth.' },
   { n: 10, title: 'The fizz', time: '3 minutes', how: 'Scrape a little powder from the stone with a nail onto a saucer and add a few drops of white vinegar. Watch closely.', tells: 'Calcite, limestone, marble and concrete bubble at once; dolomite and dolostone only slowly; quartz and most other stones never.' },
   { n: 11, title: 'Sort a handful', time: '10 minutes', how: 'Wet ten cobbles from a beach, creek or garden, and sort them with the lens: interlocking crystals, cemented grains, layers or bands, or none of these.', tells: 'The three rock families, and the stones that fit none of them (glass, slag, brick, concrete).' },
 ];

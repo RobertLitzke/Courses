@@ -22,7 +22,7 @@ export function froth(melt: Froth, bubbles: number): { kept: number; density: nu
   const density = GLASS_DENSITY[melt] * (1 - kept);
   const name = kept < 0.05
     ? melt === 'pale' ? 'obsidian' : 'basalt'
-    : kept < 0.35
+    : kept < (melt === 'pale' ? 0.6 : 0.35)
       ? melt === 'pale' ? 'rhyolite with gas holes' : 'vesicular basalt'
       : melt === 'pale' ? 'pumice' : 'scoria';
   return { kept, density, floats: density < 1, name };

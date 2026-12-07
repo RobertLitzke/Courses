@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the winter of 1610, as he later told it, the astronomer Johannes Kepler was crossing a bridge in Prague, worrying about what to give his patron for the new year, when snowflakes began to land on his coat. Each had six arms. He went home and wrote a short book about them as his gift, *On the Six-Cornered Snowflake*. Why six, he asked, and never five or seven? He guessed that ice was built of tiny identical balls packed as closely as they would go, as a grocer stacks cannon balls or a bee packs its cells, and that the six-fold shape of the flake came from the packing. He could not prove it, and said so."
+          "text": "In the winter of 1610, as he later told it, the astronomer Johannes Kepler was crossing a bridge in Prague, worrying about what to give his patron for the new year, when snowflakes began to land on his coat. Each had six arms. He went home and wrote a short book about them as his gift, *On the Six-Cornered Snowflake*. Why six, he asked, and never five or seven? He wondered whether the six-fold shape came from the way identical tiny balls pack as closely as they can, as cannon balls are stacked, or the seeds of a pomegranate, or a bee's cells, but he could not make the idea work. He could not prove it, and said so."
         },
         {
           "type": "text",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "The reason is that a repeating pattern must fill space with no gaps. Try fitting regular tiles of one shape round a single point, as in the figure, and only three shapes close the circle exactly: triangles, squares and hexagons."
+          "text": "The reason is that a crystal's pattern repeats by shifting, every unit the same as the last, and a turn must carry the whole repeat onto itself. Try fitting regular tiles of one shape round a single point, as in the figure, and only three shapes close the circle exactly: triangles, squares and hexagons."
         },
         {
           "type": "interactive_diagram",
@@ -37,7 +37,7 @@
         },
         {
           "type": "text",
-          "text": "The tiles are flat, but the same arithmetic holds for each layer of atoms in a crystal, since every layer must itself repeat without gaps. Polygons with seven or more sides leave gaps in the same way as the octagon. A repeating pattern can turn by a half, a third, a quarter or a sixth of a turn and match itself, and by nothing else: no five-fold, no seven-fold, no eight-fold symmetry in any crystal. This is why salt crystals are cubes and quartz crystals six-sided prisms, and why no mineral grows as a pentagonal prism. Pyrite sometimes grows as a twelve-faced shape whose faces look like pentagons, the **pyritohedron**, but its pentagons are irregular, with one edge a different length from the other four, and the whole shape has only two-fold and three-fold symmetry."
+          "text": "The tiles are flat, but the same arithmetic holds for each layer of atoms in a crystal, since every layer must itself repeat by shifting. Polygons with seven or more sides leave gaps in the same way as the octagon. A repeating pattern can turn by a half, a third, a quarter or a sixth of a turn and match itself, and by nothing else: no five-fold, no seven-fold, no eight-fold symmetry in any crystal. This is why salt crystals are cubes and quartz crystals six-sided prisms, and why no mineral grows as a pentagonal prism. Pyrite sometimes grows as a twelve-faced shape whose faces look like pentagons, the **pyritohedron**, but its pentagons are irregular, with one edge a different length from the other four, and the whole shape has only two-fold and three-fold symmetry."
         }
       ]
     },
@@ -85,7 +85,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On 8 April 1982, at the National Bureau of Standards near Washington, the Israeli materials scientist Dan Shechtman was studying a rapidly cooled alloy of aluminium and manganese with an electron microscope. The pattern of spots it made had ten-fold symmetry, which by every textbook was impossible for a crystal. He checked for every known trick, such as several crystals grown together at angles, and found none. For two years no journal would take the paper, and his group leader asked him to leave the group. Linus Pauling, twice a Nobel laureate, is reported to have said that there are no quasicrystals, only quasi-scientists."
+          "text": "On 8 April 1982, at the National Bureau of Standards near Washington, the Israeli materials scientist Dan Shechtman was studying a rapidly cooled alloy of aluminium and manganese with an electron microscope. The pattern of spots it made had ten-fold symmetry, which by every textbook was impossible for a crystal. He checked for every known trick, such as several crystals grown together at angles, and found none. It took two years before anyone would publish it, and his group leader asked him to leave the group. Linus Pauling, twice a Nobel laureate, is reported to have said that there are no quasicrystals, only quasi-scientists."
         },
         {
           "type": "text",
@@ -161,7 +161,7 @@
               {
                 "ask": "Why can no crystal have five-fold symmetry?",
                 "choices": [
-                  "A crystal's pattern must repeat with no gaps, and pentagons cannot fill space round a point without leaving a gap",
+                  "A crystal's pattern repeats by shifting, and a five-fold turn can never carry such a repeat onto itself, just as pentagons cannot close the circle round a point",
                   "No mineral contains five kinds of atom",
                   "Five-fold crystals are possible but grow too slowly to form",
                   "Atoms always bond in pairs, so a crystal's symmetry must be two-fold, four-fold or six-fold"

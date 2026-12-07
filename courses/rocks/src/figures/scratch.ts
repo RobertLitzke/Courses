@@ -4,7 +4,7 @@
 // one; when the two are within half a step of the Mohs scale, both wear
 // a little and the result is hard to call, which is why the pocket tests are
 // read as bands. Hardnesses are the Mohs values of the reference minerals and
-// common pocket values for the tools (fingernail 2.5, steel nail 5.5, bottle
+// common pocket values for the tools (fingernail 2.5, steel knife 5.5, bottle
 // glass 5.5).
 // Goal 'wipe': after the guess, wipe a powder trail away and see a groove stay.
 
@@ -27,7 +27,7 @@ export const MOHS: readonly { name: string; h: number; color: string }[] = [
 export type Tool = 'nail' | 'steel' | 'glass';
 export const TOOLS: Record<Tool, { label: string; h: number }> = {
   nail: { label: 'Fingernail on the stone', h: 2.5 },
-  steel: { label: 'Steel nail on the stone', h: 5.5 },
+  steel: { label: 'Steel knife on the stone', h: 5.5 },
   glass: { label: 'Stone on a glass bottle', h: 5.5 },
 };
 
@@ -42,7 +42,8 @@ export function scratchMark(tool: Tool, h: number): { mark: Mark; on: 'stone' | 
     if (t - h > 0.5) return { mark: 'trail', on: 'glass' };
     return { mark: 'faint', on: 'glass' };
   }
-  if (t - h > 0.5) return { mark: 'groove', on: 'stone' };
+  // A fingernail scratches gypsum (2) even though the gap is only 0.5.
+  if (t - h > 0.5 || (tool === 'nail' && h <= 2)) return { mark: 'groove', on: 'stone' };
   if (h - t > 0.5) return { mark: tool === 'nail' ? 'none' : 'trail', on: 'stone' };
   return { mark: 'faint', on: 'stone' };
 }
@@ -66,7 +67,7 @@ export const scratchFigure = figure(['wipe'], (_ctx, t) => {
     const surface = r.on === 'glass' ? '#cfe3e6' : m.color;
     const parts: SVGElement[] = [
       svg('rect', { x: 40, y: 40, width: 320, height: 90, rx: 10, fill: surface, stroke: COL.ink, 'stroke-width': 1, opacity: r.on === 'glass' ? 0.7 : 1 }),
-      label(40, 26, r.on === 'glass' ? `A glass bottle, with ${m.name} (${m.h}) dragged across it` : `${m.name[0].toUpperCase()}${m.name.slice(1)} (Mohs ${m.h}), with a ${tool === 'nail' ? 'fingernail' : 'steel nail'} (about ${TOOLS[tool].h}) dragged across it`, { bold: true }),
+      label(40, 26, r.on === 'glass' ? `A glass bottle, with ${m.name} (${m.h}) dragged across it` : `${m.name[0].toUpperCase()}${m.name.slice(1)} (Mohs ${m.h}), with a ${tool === 'nail' ? 'fingernail' : 'steel knife'} (about ${TOOLS[tool].h}) dragged across it`, { bold: true }),
     ];
     const y = 85;
     if (r.mark === 'groove') parts.push(line(70, y, 330, y + 6, COL.ink, 1.6), line(70, y + 2, 330, y + 8, tint(COL.paper, 0.8), 1));
@@ -81,7 +82,7 @@ export const scratchFigure = figure(['wipe'], (_ctx, t) => {
     const words: Record<Mark, string> = {
       groove: r.on === 'glass' ? `A groove in the glass that no wiping removes: ${m.name} is harder than glass.` : `A groove in the ${m.name} that stays when wiped and catches a fingernail: the ${tool === 'nail' ? 'fingernail' : 'steel'} is harder.`,
       trail: wiped
-        ? `Wiped away. It was ${tool === 'steel' && r.on === 'stone' ? 'steel worn off the nail' : `${m.name} powder worn off the stone`}, left by the softer of the two on the harder: no scratch at all.`
+        ? `Wiped away. It was ${tool === 'steel' && r.on === 'stone' ? 'steel worn off the blade' : `${m.name} powder worn off the stone`}, left by the softer of the two on the harder: no scratch at all.`
         : `A line, but wide and soft-edged. Wipe it before deciding.`,
       faint: `A faint mark and a little wear on both: the two are close in hardness, so call it a draw and try another test.`,
       none: `Nothing: the fingernail is softer and leaves no mark of its own.`,
@@ -100,7 +101,7 @@ export const scratchFigure = figure(['wipe'], (_ctx, t) => {
   tools.pick(1);
   paint();
   guessFirst(t, f, {
-    ask: 'A steel nail dragged across a quartz pebble leaves a grey line. What is the line?',
+    ask: 'A steel knife dragged across a quartz pebble leaves a grey line. What is the line?',
     options: ['A scratch in the quartz', 'Steel worn off onto the quartz', 'Quartz powder from the pebble'],
     answer: 1,
     why: ['Steel is softer than quartz, so it cannot cut it.', 'Quartz is harder, so it wears the steel, and the line of metal wipes off.', 'Quartz powder would need the steel to be the harder one.'],

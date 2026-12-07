@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1981 a Canadian geologist, Chuck Fipke, began searching for diamonds in the Barren Lands of northern Canada, a vast country of lakes, bare rock and low ridges of gravel left by the ice sheets of the last ice age. Diamonds come from narrow pipes of a rare volcanic rock called kimberlite, which brings them up from more than 150 km down. Nobody had found one in that part of Canada, and the pipes, worn down and hidden under lakes and gravel, were almost impossible to see."
+          "text": "In 1981 a Canadian geologist, Chuck Fipke, began searching for diamonds in the far north-west of Canada, and his trail led him east into the Barren Lands, a vast country of lakes, bare rock and low ridges of gravel left by the ice sheets of the last ice age. Diamonds come from narrow pipes of a rare volcanic rock called kimberlite, which brings them up from more than 150 km down. Nobody had found one in that part of Canada, and the pipes, worn down and hidden under lakes and gravel, were almost impossible to see."
         },
         {
           "type": "text",
@@ -41,7 +41,7 @@
         },
         {
           "type": "text",
-          "text": "Rivers sort what they carry. A fast current moves cobbles, stones from the size of a fist to the size of a head, a slower one only sand, and still water lets clay settle, so each bar of a river holds stones of a similar size. On the way, soft and weak rocks such as shale, limestone and mica schist wear away within a few kilometres, while hard, tough rocks, quartzite, granite, basalt, chert and vein quartz, survive and grow rounder. A beach adds waves, which sort the stones by size along the shore. So a river bar far from the mountains holds mostly the toughest rocks of the whole area that drains into it, and the softer ones only near their source."
+          "text": "Rivers sort what they carry. A fast current moves cobbles, stones from the size of a fist to the size of a head, a slower one only sand, and still water lets clay settle, so each bar of a river holds stones of a similar size. On the way, soft and weak rocks such as shale and mica schist break up within a few kilometres, and limestone wears down far faster than the hard rocks, while hard, tough rocks, quartzite, granite, basalt, chert and vein quartz, survive and grow rounder. A beach adds waves, which sort the stones by size along the shore. So a river bar far from the mountains holds mostly the toughest rocks of the whole area that drains into it, and the softer ones only near their source."
         }
       ]
     },
@@ -152,7 +152,7 @@
                   "They are the lightest stones"
                 ],
                 "answer": 0,
-                "why": "Shale, limestone and mica schist break down within a few kilometres; tough, hard rocks last and grow rounder."
+                "why": "Shale and mica schist break down within a few kilometres and limestone wears fast; tough, hard rocks last and grow rounder."
               },
               {
                 "ask": "A huge boulder of granite sits alone on a plain of limestone. What is the likeliest explanation?",
@@ -203,7 +203,7 @@
     "erratic": {
       "kind": "digression",
       "title": "The rocks that convinced Agassiz",
-      "text": "In the 1830s the Swiss naturalist Louis Agassiz argued that the great boulders scattered across the plains of northern Europe, far from any rock like them, had been carried by ice sheets, not by Noah's flood as many then believed. The idea of ice ages grew from the erratics, and the Geology course tells the story."
+      "text": "In the 1830s the Swiss naturalist Louis Agassiz argued that the great boulders scattered across the Swiss Jura, far from any rock like them, had been carried there by ice, not by a great flood or by drifting icebergs as many then believed. The idea of ice ages grew from the erratics, and the Geology course tells the story."
     },
     "kimberlite": {
       "kind": "technical",

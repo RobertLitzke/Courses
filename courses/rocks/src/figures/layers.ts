@@ -63,21 +63,21 @@ export const layersFigure = figure(['flash'], (_ctx, t) => {
       svg('path', { d: 'M250,60 L360,52 L380,140 L270,160 Z', fill: '#59606a', stroke: COL.ink, 'stroke-width': 1.2 }),
       svg('path', { d: 'M262,72 L352,66 L368,134 L280,148 Z', fill: face, opacity: visible ? bright * 0.9 : 0 }),
       label(315, 182, 'what you see', { size: 'small', anchor: 'middle', soft: true }),
-      label(110, 196, `layers ${Math.round(d)} nm thick`, { size: 'small', anchor: 'middle', soft: true }),
+      label(110, 196, `layers repeat every ${Math.round(d)} nm`, { size: 'small', anchor: 'middle', soft: true }),
     );
     redraw(g, ...parts);
     const word = colourWord(nm);
     f.readout.textContent = bright < 0.15
       ? `Tilted ${tilt}° from the angle the layers reflect at: the light goes elsewhere, and the stone looks plain grey.`
       : !visible
-        ? `Layers this ${nm < 380 ? 'thin boost ultraviolet' : 'thick boost infrared'} light, which the eye cannot see, so there is no flash.`
+        ? `Layers this ${nm < 380 ? 'close together boost ultraviolet' : 'far apart boost infrared'} light, which the eye cannot see, so there is no flash.`
         : `The layers send back ${word} light (about ${Math.round(nm)} nm) and little else${bright < 0.7 ? ', dimmer as the stone tilts away' : ''}.`;
     if (bright > 0.7 && word === 'blue') seen.blue = true;
     if (bright > 0.7 && word === 'orange') seen.orange = true;
     if (seen.blue && seen.orange) t.done();
   };
 
-  const sD = slider('Layer thickness', { min: 110, max: 240, step: 2, value: d, show: (v) => `${v} nm`, onInput: (v) => { d = v; paint(); }, color: 'plagioclase' });
+  const sD = slider('Layer spacing', { min: 110, max: 240, step: 2, value: d, show: (v) => `${v} nm`, onInput: (v) => { d = v; paint(); }, color: 'plagioclase' });
   const sT = slider('Tilt of the stone', { min: -25, max: 25, step: 1, value: tilt, show: (v) => `${v}°`, onInput: (v) => { tilt = v; paint(); }, color: 'light' });
   f.controls.append(sT.node, sD.node);
   paint();

@@ -1,7 +1,7 @@
 // Lesson 4: why chromium makes ruby red and emerald green. A chromium atom
 // in a crystal absorbs light in two bands, and where those bands fall depends
 // on how hard its neighbouring oxygen atoms press on it (the crystal field).
-// In ruby the oxygens are closer and the main band sits near 555 nm, in the
+// In ruby the oxygens pull harder and the main band sits near 555 nm, in the
 // yellow-green, with a second near 405 nm, in the violet: red light and some
 // blue pass, and the stone looks red. In emerald the field is weaker and the
 // bands sit near 610 nm and 430 nm: green passes, and the stone looks green.
@@ -94,9 +94,9 @@ export const chromiumFigure = figure(['both'], (_ctx, t) => {
     if (name === 'red') seen.red = true;
     if (name === 'green') seen.green = true;
     f.readout.textContent = name === 'red'
-      ? 'Oxygens pressed close: chromium swallows yellow-green and violet, red and some blue get through, and the stone is red, as in ruby.'
+      ? 'Oxygens pulling hard: chromium swallows yellow-green and violet, red and some blue get through, and the stone is red, as in ruby.'
       : name === 'green'
-        ? 'Oxygens further off: the bands slide toward the red, green gets through best, and the stone is green, as in emerald.'
+        ? 'Oxygens pulling less: the bands slide toward the red, green gets through best, and the stone is green, as in emerald.'
         : 'In between: red and green get through about equally. Alexandrite sits here, green by daylight and red by lamplight.';
     if (seen.red && seen.green) t.done();
   };

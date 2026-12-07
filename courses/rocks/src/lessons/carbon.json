@@ -13,11 +13,11 @@
         },
         {
           "type": "text",
-          "text": "In 1772 Antoine Lavoisier repeated the trick in Paris with a lens of his own, this time with the diamond under a glass bell jar so that whatever it turned into stayed inside. When the diamond was gone, he shook the air in the jar with limewater, which turns milky when carbon dioxide (then called \"fixed air\") bubbles through it. It went milky, exactly as it did over burning charcoal. Lavoisier wrote that diamond was a combustible, and stopped there."
+          "text": "In 1772 Antoine Lavoisier repeated the trick in Paris with the Academy of Sciences' great burning lens, this time with the diamond under a glass bell jar so that whatever it turned into stayed inside. When the diamond was gone, he shook the air in the jar with limewater, which turns milky when carbon dioxide (then called \"fixed air\") bubbles through it. It went milky, exactly as it did over burning charcoal. Lavoisier wrote that diamond was a combustible, and stopped there."
         },
         {
           "type": "text",
-          "text": "The English chemist Smithson Tennant went one step further in 1797. He heated diamond in a sealed gold tube with saltpetre, which gives off oxygen when hot, so that the diamond burned completely in a vessel that would not burn or react itself. Then he measured all the carbon dioxide it had made. A given weight of diamond made exactly as much carbon dioxide as the same weight of charcoal. The two had to be the same substance: diamond is pure carbon, like soot, charcoal and the graphite in a pencil.[^borrowdale]"
+          "text": "The English chemist Smithson Tennant went one step further in 1797. He heated diamond with saltpetre in a gold tube, which gives off oxygen when hot, so that the diamond burned completely in a vessel that would not burn or react itself. Then he measured all the carbon dioxide it had made. A given weight of diamond made exactly as much carbon dioxide as the same weight of charcoal. The two had to be the same substance: diamond is pure carbon, like soot, charcoal and the graphite in a pencil.[^borrowdale]"
         },
         {
           "type": "text",
@@ -65,7 +65,7 @@
         },
         {
           "type": "text",
-          "text": "The pattern is what the word **crystal** means to a mineralogist. A crystal does not need flat faces or sparkle; a grey grain of quartz in a road stone is a crystal because its atoms repeat in step from one side of the grain to the other. When molten rock cools too fast for the atoms to line up, it freezes as **glass**, with the same atoms and bonds but no repeating pattern. Obsidian, the black volcanic glass, has much the same atoms as granite, mostly silicon and oxygen, but it froze from lava in hours rather than cooling over thousands of years underground. It is natural glass, and so not a mineral."
+          "text": "The pattern is what the word **crystal** means to a mineralogist. A crystal does not need flat faces or sparkle; a grey grain of quartz in a road stone is a crystal because its atoms repeat in step from one side of the grain to the other. When molten rock cools too fast for the atoms to line up, it freezes as **glass**, with the same atoms and bonds but no repeating pattern. Obsidian, the black volcanic glass, has much the same atoms as granite, mostly silicon and oxygen, but it froze from thick, stiff lava at the surface, too fast for crystals to grow, rather than cooling over thousands of years underground. It is natural glass, and so not a mineral."
         },
         {
           "type": "diagram",
@@ -222,7 +222,7 @@
     "borrowdale": {
       "kind": "digression",
       "title": "The only pencils in the world",
-      "text": "In the 1500s shepherds at Seathwaite in Borrowdale, in the English Lake District, found a deposit of graphite so pure it could be sawn into sticks and used to write. For two centuries it was the only such deposit known, and so valuable that the mine was guarded and, from 1752, stealing from it was a felony. Graphite was called plumbago or black lead, which is why a pencil's core is still called its lead though it holds none. Carl Wilhelm Scheele showed in 1779 that it is carbon."
+      "text": "In the 1500s, the story goes, shepherds at Seathwaite in Borrowdale, in the English Lake District, found a deposit of graphite so pure it could be sawn into sticks and used to write. For two centuries it was the only such deposit known, and so valuable that the mine was guarded and, from 1752, stealing from it was a felony. Graphite was called plumbago or black lead, which is why a pencil's core is still called its lead though it holds none. Carl Wilhelm Scheele showed in 1779 that it is carbon."
     },
     "weak": {
       "kind": "technical",
@@ -237,7 +237,7 @@
     "ice": {
       "kind": "digression",
       "title": "Ice is a mineral",
-      "text": "A snowflake meets every part of the definition: formed by nature, solid, a definite make-up (water) and an ordered pattern of atoms. Glacier ice is therefore a rock, made of one mineral. Liquid water is not a mineral, and neither is mercury, the only metal liquid at room temperature."
+      "text": "A snowflake meets every part of the definition: formed by nature, solid, a definite make-up (water) and an ordered pattern of atoms. Glacier ice is therefore a rock, made of one mineral. Liquid water is not a mineral. Mercury, the only metal liquid at room temperature, is the one exception the mineralogists' rules allow, counted as a mineral because it always has been."
     }
   }
 }

@@ -238,7 +238,7 @@ export function thinSectionStill(): { node: HTMLElement } {
       const pts = gr.pts.map(([x, y]) => `${(ox + x).toFixed(1)},${(128 + y).toFixed(1)}`).join(' ');
       let fill = plain[gr.kind];
       if (crossed) {
-        if (gr.kind === 'biotite') fill = ['#c24a8a', '#3fa06a', '#3a7ac2'][Math.floor(gr.grey * 3) % 3];
+        if (gr.kind === 'biotite') fill = ['#7a5a2a', '#5f6a2e', '#8a6a3a'][Math.floor(gr.grey * 3) % 3];
         else { const v = Math.round(40 + gr.grey * 200); fill = `rgb(${v},${v},${v})`; }
       }
       gg.append(svg('polygon', { points: pts, fill, stroke: crossed ? '#222' : '#9a948a', 'stroke-width': 0.8 }));
@@ -262,7 +262,7 @@ export function thinSectionStill(): { node: HTMLElement } {
     s.append(label(ox, 226, sub, { size: 'small', soft: true, anchor: 'middle' }));
   };
   view(104, false, 'One polariser', 'quartz clear, feldspar cloudy, mica brown');
-  view(296, true, 'Crossed polarisers', 'greys, striped plagioclase, bright mica');
+  view(296, true, 'Crossed polarisers', 'greys, striped plagioclase, muddy brown mica');
   s.append(line(14, 250, 58, 250, COL.ink, 2), label(64, 254, 'about 1 mm', { size: 'small' }));
   return { node };
 }

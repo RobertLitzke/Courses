@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Marcel Tolkowsky was born in Antwerp in 1899 into a family that had cut diamonds for generations, and he trained not as a cutter but as an engineer, in London. In 1919, at twenty, he published a short book called *Diamond Design*. In it he did something the cutters had never done: he traced rays of light through a diamond with geometry and the laws of optics, facet by facet, and worked out the angles that would send the most light back out of the top of the stone to the eye. His answer was a round stone with 57 or 58 facets: a low, faceted top called the **crown**, and a pointed back called the **pavilion**, whose facets slope at about 40¾°, with the crown's at about 34½°."
+          "text": "Marcel Tolkowsky was born in Antwerp in 1899 into a family that had cut diamonds for generations, and he trained not as a cutter but as an engineer, in London. In 1919, at nineteen, he published a short book called *Diamond Design*. In it he did something the cutters had never done: he traced rays of light through a diamond with geometry and the laws of optics, facet by facet, and worked out the angles that would send the most light back out of the top of the stone to the eye. His answer was a round stone with 57 or 58 facets: a low, faceted top called the **crown**, and a pointed back called the **pavilion**, whose facets slope at about 40¾°, with the crown's at about 34½°."
         },
         {
           "type": "text",
@@ -37,7 +37,7 @@
         },
         {
           "type": "text",
-          "text": "Cut the back too shallow and the light, reflected once, meets the second facet or the top at too small a slant and leaks away; looking into such a stone, jewellers see a dull patch called a window, where you can read print through it. Cut it too steep and the light leaks out through the far side, leaving a dark centre. The figure's simple stone has no crown facets, so its best angles come out a few degrees steeper than Tolkowsky's, but the pattern is the same. Because diamond's critical angle is so small, it returns light over a wide range of angles, and a stone cut a few degrees off still looks bright. Glass forgives very little, which is one reason a glass imitation looks lifeless beside a diamond even when it is cut the same way."
+          "text": "Cut the back too shallow and the light meets the first back facet at too small a slant and passes straight through, or comes round to the top at too great a slant to get out; looking into such a stone, jewellers see a dull patch called a window, where you can read print through it. Cut it too steep and the light leaks out through the far side, leaving a dark centre. The figure's simple stone has no crown facets, so its best angles come out a few degrees steeper than Tolkowsky's, but the pattern is the same. Because diamond's critical angle is so small, it returns light over a wide range of angles, and a stone cut a few degrees off still looks bright. Glass forgives very little, which is one reason a glass imitation looks lifeless beside a diamond even when it is cut the same way."
         }
       ]
     },
@@ -156,7 +156,7 @@
                 "why": "Extra fire is a warning sign; diamond's dispersion is strong, but less than theirs."
               },
               {
-                "ask": "From an earlier tray: a pale stone on a microscope stage between crossed polarisers stays dark at every angle. What could it be?",
+                "ask": "From an earlier tray: a pale stone between crossed polarisers stays dark at every angle, whichever way it is set. What could it be?",
                 "choices": [
                   "Garnet, spinel or glass",
                   "Quartz",

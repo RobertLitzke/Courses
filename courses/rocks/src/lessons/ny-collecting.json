@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "The survey's geologists sent back crates of specimens, and in 1843 the legislature created a State Cabinet of Natural History in Albany to keep them. James Hall, whose name runs through this branch, worked from it for decades, and in 1870, when the cabinet was renamed the **New York State Museum**, he became its first director. Its halls in Albany still show the stromatolites, the Helderberg fossils, the Gore Mountain garnet and the Herkimer crystals of this branch, along with some of the survey's own specimens, still labelled with where they were found."
+          "text": "The survey's geologists sent back crates of specimens, and in 1843 the legislature created a State Cabinet of Natural History in Albany to keep them. James Hall, whose name runs through this branch, worked from it for decades, and in 1870, when the cabinet was renamed the **New York State Museum**, he became its first director. Its collections in Albany hold the stromatolites, the Helderberg fossils, the Gore Mountain garnet and the Herkimer crystals of this branch, along with some of the survey's own specimens, still labelled with where they were found."
         },
         {
           "type": "text",
@@ -29,11 +29,11 @@
           "title": "Collecting in New York, by land manager",
           "points": [
             "**State parks and historic sites** (Thacher, Saratoga Spa and the rest): the park rules forbid removing or damaging anything in a park, so rocks and fossils stay where they lie.",
-            "**State land under the Department of Environmental Conservation** (the Forest Preserve of the Adirondacks and Catskills, state forests, wildlife management areas): the rules forbid removing any rock, soil, fossil or mineral without a written permit.",
+            "**State land under the Department of Environmental Conservation** (the Forest Preserve of the Adirondacks and Catskills, state forests, wildlife management areas): the rules forbid removing any rock, soil, fossil or mineral without a permit.",
             "**National park sites**, such as Saratoga National Historical Park: no collecting.",
-            "**Road cuts and roadsides**: the strip beside a road belongs to the state, county or town, and stopping on the Thruway and other highways is not allowed except in an emergency, so a road cut is only for looking at, from a safe place to stand.",
+            "**Road cuts and roadsides**: the strip beside a road is controlled by the state, county or town, and stopping on the Thruway and other expressways is not allowed except in an emergency, so a road cut is only for looking at, from a safe place to stand.",
             "**Railway land**: private, and dangerous; keep off the tracks and the cuts beside them.",
-            "**Private land**, including farm fields, stone walls and streams: ask the owner. The bed of a small stream usually belongs to the land on either side of it, while the beds of the Hudson, the Mohawk and other navigable waters belong to the state.",
+            "**Private land**, including farm fields, stone walls and streams: ask the owner. The bed of a small stream usually belongs to the land on either side of it, while the state owns the beds of the Hudson and the Mohawk, tidal waters and the largest lakes; on other rivers the public may boat, but the bed is usually private.",
             "**Fee-dig sites and mine tours** (the Herkimer pits, the Gore Mountain tour, fossil parks such as Penn Dixie near Buffalo): open to anyone who pays, under their own rules."
           ]
         },
@@ -156,7 +156,7 @@
               {
                 "ask": "Why is a road cut on a highway only for looking at?",
                 "choices": [
-                  "The roadside belongs to the state or county, stopping on highways is not allowed except in emergencies, and loose rock falls from cuts",
+                  "The roadside belongs to the state or county, stopping on expressways is not allowed except in emergencies, and loose rock falls from cuts",
                   "Road cuts hold no interesting rocks",
                   "The rock in road cuts is too hard to break",
                   "Road cuts are always fenced"
@@ -183,7 +183,7 @@
   ],
   "summary": [
     "A stone belongs to whoever owns or manages the land it lies on, so collecting needs their permission.",
-    "In New York, state parks and national park sites forbid collecting, and the Department of Environmental Conservation's lands forbid it without a written permit.",
+    "In New York, state parks and national park sites forbid collecting, and the Department of Environmental Conservation's lands forbid it without a permit.",
     "Road cuts are for looking at from a safe place, private land needs the owner's word, and fee-dig mines give it to anyone who pays.",
     "Take a few pieces, note where each came from, keep back from rock faces, and wear **safety glasses** whenever a hammer touches rock."
   ],

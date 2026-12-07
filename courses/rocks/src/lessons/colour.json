@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "It is not a ruby. It is a **spinel**, a different mineral with different atoms, which mineralogists only learned to tell from ruby by chemical analysis in the 1780s. For four hundred years the most expert jewellers in Europe looked at it and saw a ruby, because what they were judging by was its colour, and its colour is exactly a ruby's."
+          "text": "It is not a ruby. It is a **spinel**, a different mineral with different atoms, which mineralogists only learned to tell from ruby, by the shape of its crystals, in the 1780s. For four hundred years the most expert jewellers in Europe looked at it and saw a ruby, because what they were judging by was its colour, and its colour is exactly a ruby's."
         },
         {
           "type": "text",
@@ -26,11 +26,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A crystal is coloured when its atoms absorb some wavelengths of white light and let the rest through. Pure **corundum**, aluminium oxide, absorbs none of the visible light and is colourless. Replace about one aluminium atom in a hundred with chromium and the crystal turns red: that is **ruby**. Replace a few with iron and titanium instead and it turns blue: that is blue **sapphire**. Gem dealers call corundum of any colour other than red a sapphire, so there are yellow, pink and green sapphires too."
+          "text": "A crystal is coloured when its atoms absorb some wavelengths of white light and let the rest through. Pure **corundum**, aluminium oxide, absorbs none of the visible light and is colourless. Replace fewer than one aluminium atom in a hundred with chromium and the crystal turns red: that is **ruby**. Replace a few with iron and titanium instead and it turns blue: that is blue **sapphire**. Gem dealers call corundum of any colour other than red a sapphire, so there are yellow, pink and green sapphires too."
         },
         {
           "type": "text",
-          "text": "Beryl, a silicate of beryllium and aluminium, works the same way. A trace of chromium or vanadium makes **emerald**; iron makes the sea-blue aquamarine. Quartz, colourless as rock crystal, turns purple as **amethyst** when it holds a little iron and has been exposed to the weak natural radiation of the surrounding rock for a long time, and smoky brown when it holds aluminium instead and has had the same long exposure. The radiation knocks electrons out of place around the trace atoms, and those displaced electrons are what absorb the light. In each case the mineral is the same; only a fraction of a percent of its atoms differ."
+          "text": "Beryl, a silicate of beryllium and aluminium, works the same way. A trace of chromium or vanadium makes **emerald**; iron makes the sea-blue aquamarine. Quartz, colourless as rock crystal, turns purple as **amethyst** when it holds a little iron and has been exposed to the weak natural radiation of the surrounding rock for a long time, and smoky brown when it holds aluminium instead and has had the same long exposure. The radiation knocks electrons away from the trace atoms, and the gaps they leave are what absorb the light. In each case the mineral is the same; only a fraction of a percent of its atoms differ."
         },
         {
           "type": "diagram",
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Chromium does not have a colour of its own. What it absorbs depends on its surroundings. In both ruby and emerald a chromium atom sits in a cage of six oxygen atoms, and the electric pull of those oxygens sets how much energy the chromium's outer electrons can take up. Each colour of light carries its own amount of energy, violet the most and red the least, so that amount of energy decides which colour is absorbed. In ruby the cage is tight and the pull strong; in emerald the cage is looser. Slide the figure between the two."
+          "text": "Chromium does not have a colour of its own. What it absorbs depends on its surroundings. In both ruby and emerald a chromium atom sits in a cage of six oxygen atoms, and the electric pull of those oxygens sets how much energy the chromium's outer electrons can take up. Each colour of light carries its own amount of energy, violet the most and red the least, so that amount of energy decides which colour is absorbed. In ruby the pull is strong; in emerald, whose oxygens are also held tightly by silicon, it is weaker. Slide the figure between the two."
         },
         {
           "type": "interactive_diagram",
@@ -68,7 +68,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Red spinel is magnesium aluminium oxide, also coloured by chromium in a tight cage of oxygens. Its red can be indistinguishable from ruby's, and the old word \"balas ruby\" for the large red stones from Badakhshan, in what is now Afghanistan, shows that jewellers took them for a kind of ruby. Once chemists could analyse a stone, the difference was plain: spinel contains magnesium, ruby none."
+          "text": "Red spinel is magnesium aluminium oxide, also coloured by chromium in a tight cage of oxygens. Its red can be indistinguishable from ruby's, and the old word \"balas ruby\" for the large red stones from Badakhshan, on the border of what are now Afghanistan and Tajikistan, shows that jewellers took them for a kind of ruby. When chemists later analysed both, the difference was plain: spinel contains magnesium, ruby none."
         },
         {
           "type": "text",
@@ -85,7 +85,7 @@
         },
         {
           "type": "text",
-          "text": "The more reliable test for colour is the **streak**: rub the mineral across a piece of unglazed white porcelain, such as the rough ring on the foot of a mug or the back of a tile, and look at the colour of the powder it leaves. Powder has no smooth surface to reflect light and no thickness to darken it, so it shows the colours the mineral truly absorbs, and the streak of a mineral hardly varies from specimen to specimen. Guess first, then rub the others."
+          "text": "The more reliable test for colour is the **streak**: rub the mineral across a piece of unglazed white porcelain, such as the rough ring on the foot of a porcelain mug or the back of a porcelain tile, and look at the colour of the powder it leaves. Powder has no smooth surface to reflect light and no thickness to darken it, so it shows the colours the mineral truly absorbs, and the streak of a mineral hardly varies from specimen to specimen. Guess first, then rub the others."
         },
         {
           "type": "interactive_diagram",
@@ -110,7 +110,7 @@
         },
         {
           "type": "text",
-          "text": "One more property of a mineral's surface is worth naming: **lustre**, the kind of shine a surface has. Three words cover most stones: **metallic**, shining like polished metal and opaque even at a thin edge (pyrite, galena, hematite); **glassy**, like a broken bottle (quartz, feldspar, calcite); and **dull** or earthy, like dry clay (weathered feldspar, limonite, chalk). A few more describe single minerals well: pearly for the cleavage face of mica or gypsum, silky for fibrous minerals, greasy for some quartz, and adamantine, a hard bright fire, for diamond.[^lustre]"
+          "text": "One more property of a mineral's surface is worth naming: **lustre**, the kind of shine a surface has. Three words cover most stones: **metallic**, shining like polished metal and opaque even at a thin edge (pyrite, galena, magnetite); **glassy**, like a broken bottle (quartz, feldspar, calcite); and **dull** or earthy, like dry clay (weathered feldspar, limonite, chalk). A few more describe single minerals well: pearly for the cleavage face of mica or gypsum, silky for fibrous minerals, greasy for some quartz, and adamantine, a hard bright fire, for diamond.[^lustre]"
         }
       ]
     },
@@ -170,7 +170,7 @@
                   "Spinel was not discovered until the 20th century"
                 ],
                 "answer": 0,
-                "why": "Both are coloured red by a trace of chromium. Spinel was separated from ruby by chemistry in the 1780s; it contains magnesium."
+                "why": "Both are coloured red by a trace of chromium. Spinel was separated from ruby in the 1780s; it contains magnesium."
               },
               {
                 "ask": "Ruby and emerald are both coloured by chromium. Which explains best why one is red and the other green?",

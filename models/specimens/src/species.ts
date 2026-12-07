@@ -49,7 +49,7 @@ export interface Species {
 }
 
 const m = (id: string, name: string, h: [number, number], sg: [number, number], streak: string | null, breaks: Breaks, about: string, look: Look, more: Partial<Species> = {}): Species =>
-  ({ id, name, kind: 'mineral', hardness: h, sg, streak, breaks, magnet: 'no', fizz: 'no', edge: false, texture: 'one', about, look, ...more });
+  ({ id, name, kind: 'mineral', hardness: h, sg, streak, breaks, magnet: 'no', fizz: 'no', edge: look.translucent === true, texture: 'one', about, look, ...more });
 
 const r = (id: string, name: string, h: [number, number], sg: [number, number], texture: Texture, breaks: Breaks, about: string, look: Look, more: Partial<Species> = {}): Species =>
   ({ id, name, kind: 'rock', hardness: h, sg, streak: null, breaks, magnet: 'no', fizz: 'no', edge: false, texture, about, look, ...more });
@@ -93,7 +93,7 @@ export const SPECIES: readonly Species[] = [
     { base: '#efe6cf', sheen: 'glass', translucent: true, crystal: 'rhomb' }, { fizz: 'fizzes' }),
   m('dolomite', 'dolomite', [3.5, 4], [2.84, 2.86], null, 'flat', 'Calcium magnesium carbonate: like calcite, but vinegar barely touches it except as powder.',
     { base: '#e8d9c6', sheen: 'pearl', crystal: 'rhomb' }, { fizz: 'powder' }),
-  m('gypsum', 'gypsum', [2, 2], [2.3, 2.33], null, 'sheets', 'Calcium sulfate: soft enough to scratch with a fingernail, splitting into flexible sheets.',
+  m('gypsum', 'gypsum', [2, 2], [2.3, 2.33], null, 'sheets', 'Calcium sulfate with water locked in its crystals: soft enough to scratch with a fingernail, splitting into flexible sheets.',
     { base: '#ece9e2', sheen: 'pearl', translucent: true, crystal: 'blade' }),
   m('halite', 'halite', [2.5, 2.5], [2.17, 2.17], null, 'flat', 'Rock salt: clear cubes that break into smaller cubes.',
     { base: '#f2ece6', sheen: 'glass', translucent: true, crystal: 'cube' }),
@@ -177,7 +177,7 @@ export const SPECIES: readonly Species[] = [
     { base: '#c8463c', sheen: 'wax' }, { kind: 'gem', fizz: 'fizzes', lens: ['grooves', 'fine parallel grooves and stripes running along the branch'] }),
   m('amber', 'amber', [2, 2.5], [1.05, 1.1], null, 'shell', 'Fossil tree resin, millions of years old: light, warm to the touch, and sometimes holding insects.',
     { base: '#d68a24', sheen: 'wax', translucent: true }, { kind: 'gem', edge: true, lens: ['swirls', 'swirls of flow, bubbles, and sometimes bits of plant or insect'] }),
-  m('jet', 'jet', [2.5, 4], [1.3, 1.35], '#5a4632', 'shell', 'A hard, black fossil wood, close to coal, that takes a mirror polish: the stone of Victorian mourning jewellery.',
+  m('jet', 'jet', [2.5, 4], [1.3, 1.35], '#5a4632', 'shell', 'A black fossil wood, close to coal but tough, that takes a mirror polish: the stone of Victorian mourning jewellery.',
     { base: '#1b1917', sheen: 'wax' }, { kind: 'gem' }),
   m('plastic', 'plastic', [2, 3], [1.05, 1.4], null, 'shell', 'Moulded or cast plastic, the usual imitation of amber, jet and coral: light, warm, and often showing round bubbles or mould lines.',
     { base: '#e0962e', sheen: 'wax', translucent: true }, { kind: 'not-rock', lens: ['moulded', 'perfectly round bubbles and a faint line where the mould joined'] }),
@@ -241,7 +241,7 @@ export const SPECIES: readonly Species[] = [
     { base: '#f1eee6' }, { fizz: 'fizzes' }),
   r('dolostone', 'dolostone', [3.5, 4], [2.8, 2.9], 'one', 'dull', 'Rock of dolomite: like limestone, but vinegar fizzes only on its powder, and slowly.',
     { base: '#c4b6a2' }, { fizz: 'powder' }),
-  r('banded-iron', 'banded iron formation', [5.5, 7], [3.2, 3.8], 'layers', 'shell', 'Thin alternating bands of iron oxide and chert from ancient seas, two to three billion years old: the source of most iron ore.',
+  r('banded-iron', 'banded iron formation', [5.5, 7], [3.2, 3.8], 'layers', 'shell', 'Thin alternating bands of iron oxide and chert from ancient seas, mostly 1.8 to 2.8 billion years old: the source of most iron ore.',
     { base: '#5a3a32', sheen: 'metal', bands: { colors: ['#2e2a2c', '#a83a2a', '#3a3436', '#c25a3a'], width: 0.05, wavy: true } }, { magnet: 'weak' }),
   r('chert', 'chert', [6.5, 7], [2.6, 2.65], 'one', 'shell', 'Microcrystalline quartz in beds and nodules: hard, dull to waxy, breaking in sharp shells.',
     { base: '#5b5650', sheen: 'wax' }),
@@ -263,7 +263,7 @@ export const SPECIES: readonly Species[] = [
     { base: '#4a5a78', foliation: 0.8 }),
   r('gneiss', 'gneiss', [6, 7], [2.65, 2.9], 'layers', 'specks', 'A coarse, banded rock of light and dark minerals, cooked and squeezed deep in a mountain belt.',
     { base: '#b7aea4', bands: { colors: ['#e6dfd4', '#2a2824', '#d7c3b4', '#3a3530'], width: 0.06, wavy: true } }),
-  r('garnet-rock', 'garnet amphibolite', [6, 7], [3.1, 3.6], 'crystals', 'specks', 'A dark rock of hornblende and plagioclase dotted with big red garnets.',
+  r('garnet-rock', 'garnet amphibolite', [6, 7], [3.0, 3.3], 'crystals', 'specks', 'A dark rock of hornblende and plagioclase dotted with big red garnets.',
     { base: '#28302a', grains: [{ color: '#8e2a2e', share: 0.2, size: 0.1, shape: 'round' }, { color: '#cfcfc8', share: 0.12, size: 0.04, shape: 'block' }] }),
   r('marble', 'marble', [3, 3], [2.7, 2.75], 'crystals', 'specks', 'Limestone recrystallised by heat: interlocking sugary grains, scratched by steel, fizzing in acid.',
     { base: '#efece6', grains: [{ color: '#e4e0d8', share: 0.5, size: 0.02, shape: 'block' }] }, { fizz: 'fizzes' }),

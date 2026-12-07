@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1789 the French geologist Déodat de Dolomieu was travelling through the Alps of the Tyrol, collecting rocks. Among the pale grey crags he picked up a stone that looked exactly like limestone. Limestone had a sure test: drip acid on it and it fizzes, giving off bubbles of carbon dioxide. This stone barely reacted. Dolomieu described it in 1791 as a new kind of rock, and a year later the mineral it was made of was named **dolomite** in his honour. The pale mountains where he found it are now called the Dolomites.[^prison]"
+          "text": "In 1789 the French geologist Déodat de Dolomieu was travelling through the Alps of the Tyrol, collecting rocks. Among the pale grey crags he picked up a stone that looked exactly like limestone. Limestone had a sure test: drip acid on it and it fizzes, giving off bubbles of carbon dioxide. This stone barely reacted. Dolomieu described it in 1791 as a new kind of rock, and a year later the rock, and then the mineral it was made of, was named **dolomite** in his honour. The pale mountains where he found it are now called the Dolomites.[^prison]"
         },
         {
           "type": "text",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Limestone is made of calcite, the mineral of the lesson on double images: calcium carbonate, in which calcium atoms alternate with carbonate groups, each a carbon atom with three oxygens. Acid pulls the carbonate groups apart, and its carbon and oxygen come off as carbon dioxide gas: the fizz. Geologists in the field use a drop of dilute hydrochloric acid, but ordinary white vinegar is acid enough, and safe to use at home. Vinegar is weaker, so scrape a little powder from the stone with a nail first: powder has far more surface for the acid to work on, and the bubbles show clearly."
+          "text": "Limestone is made of calcite, the mineral of the lesson on double images: calcium carbonate, in which calcium atoms alternate with carbonate groups, each a carbon atom with three oxygens. Acid pulls the carbonate groups apart, and its carbon and oxygen come off as carbon dioxide gas: the fizz. Geologists in the field use a stronger acid, but ordinary white vinegar is acid enough, and safe to use at home. Vinegar is weaker, so scrape a little powder from the stone with a nail first: powder has far more surface for the acid to work on, and the bubbles show clearly."
         },
         {
           "type": "diagram",
@@ -82,7 +82,7 @@
         },
         {
           "type": "text",
-          "text": "Fluorite gave its name to something else. In 1852 the physicist George Stokes studied how some fluorite, lit with ultraviolet light, glowed blue. He called the effect **fluorescence**, after the mineral. Not every fluorite fluoresces; the glow depends on traces of other elements in the crystal. With a small ultraviolet torch of the kind sold for checking banknotes, many rocks and minerals glow in a dark room, but never look into the torch or shine it at anyone's eyes, since ultraviolet light damages them."
+          "text": "Fluorite gave its name to something else. In 1852 the physicist George Stokes studied how some substances, among them quinine and some fluorite, glow blue when lit with ultraviolet light. He called the effect **fluorescence**, after the mineral. Not every fluorite fluoresces; the glow depends on traces of other elements in the crystal. With a small ultraviolet torch of the kind sold for checking banknotes, many rocks and minerals glow in a dark room, but never look into the torch or shine it at anyone's eyes, since ultraviolet light damages them."
         }
       ]
     },
@@ -210,7 +210,7 @@
     "prison": {
       "kind": "digression",
       "title": "Written in soot",
-      "text": "In 1799, sailing home from Napoleon's expedition to Egypt, Dolomieu was shipwrecked in southern Italy and thrown into a prison in Messina, where he spent almost two years in a cell. Denied pen and paper, he wrote a treatise on mineralogy in the margins of his Bible, it is said with a sharpened splinter of wood dipped in soot from his lamp. He was freed in 1801 and died later that year."
+      "text": "In 1799, as Dolomieu sailed home from Napoleon's expedition to Egypt, a storm drove his ship into Taranto in southern Italy, where he was taken prisoner; he then spent almost two years in a prison cell in Messina. Denied pen and paper, he wrote a treatise on mineralogy in the margins of his Bible, it is said with a sharpened splinter of wood dipped in soot from his lamp. He was freed in 1801 and died later that year."
     },
     "hold": {
       "kind": "technical",

@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1817 Johan August Arfwedson, a young chemist working in the private laboratory of Jöns Jakob Berzelius in Stockholm, was analysing a pale grey mineral called **petalite**, found on the island of Utö, in the archipelago off Stockholm. He measured its silica and its alumina carefully, and they came to only about 96 percent of its weight. The rest behaved like an alkali, like the soda or potash in other minerals, yet it was neither. It was a new element. Berzelius suggested the name lithion, from the Greek for stone, because it had been found in a mineral, while sodium and potassium had first been known from plant ashes; the metal became lithium."
+          "text": "In 1817 Johan August Arfwedson, a young chemist working in the private laboratory of Jöns Jakob Berzelius in Stockholm, was analysing a pale grey mineral called **petalite**, found on the island of Utö, in the archipelago off Stockholm. He measured its silica and its alumina carefully, and they came to only about 96 percent of its weight. The rest behaved like an alkali, like the soda or potash in other minerals, yet it was neither. It was a new element. Berzelius suggested the name lithion, from the Greek for stone, because it had been found in a mineral, while potassium had first been known from plant ashes and sodium from animal blood; the metal became lithium."
         },
         {
           "type": "text",
-          "text": "Neither of them could free the metal itself. That was first done in quantity in 1855, by Robert Bunsen and Augustus Matthiessen, who passed an electric current through molten lithium chloride. Lithium proved to be the lightest of all metals, about half as dense as water, so soft it can be cut with a knife, and reactive enough that it is kept under oil, away from air and moisture. For more than a century its uses were modest, in greases, glass, ceramics and medicine. Then in 1991 the first lithium-ion batteries went on sale, and lithium became one of the most sought-after metals in the world."
+          "text": "Neither of them could free the metal itself. That was first done in quantity in 1855, by Robert Bunsen and Augustus Matthiessen, who passed an electric current through molten lithium chloride. Lithium proved to be the lightest of all metals, about half as dense as water, so soft it can be cut with a knife, and reactive enough that it is kept coated in petroleum jelly or under argon, away from air and moisture. For more than a century its uses were modest, in greases, glass, ceramics and medicine. Then in 1991 the first lithium-ion batteries went on sale, and lithium became one of the most sought-after metals in the world."
         }
       ]
     },
@@ -49,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "Each way has its costs. A hard-rock mine moves a great deal of rock. A clay mine digs and treats a great volume of soft rock. Brine ponds use water in some of the driest places on Earth, where farmers and Indigenous communities also need it. In the early 2020s Australia mined the most lithium and Chile came second, but most of the lithium from both countries was shipped to China to be refined into the chemicals that batteries need."
+          "text": "Each way has its costs. A hard-rock mine moves a great deal of rock. A clay mine digs and treats a great volume of soft rock. Brine ponds use water in some of the driest places on Earth, where farmers and Indigenous communities also need it. In the early 2020s Australia mined the most lithium and Chile came second, but most of Australia's lithium was shipped to China to be refined, and China made most of the world's battery chemicals."
         }
       ]
     },
@@ -62,7 +62,7 @@
         },
         {
           "type": "text",
-          "text": "These are the **rare earths**, seventeen elements that behave almost identically in chemistry. Most of them are not rare in the crust; cerium is about as common as copper. They are rarely concentrated into deposits worth mining, and they are hard to separate from one another. Their great modern use is in magnets. Neodymium mixed with iron and boron makes the strongest permanent magnets known, invented in the early 1980s, and they are in electric car motors, wind turbines, headphones and the little motors that make phones vibrate."
+          "text": "These are the **rare earths**, seventeen elements that behave very much alike in chemistry. Most of them are not rare in the crust; cerium is about as common as copper. They are rarely concentrated into deposits worth mining, and they are hard to separate from one another. Their great modern use is in magnets. Neodymium mixed with iron and boron makes the strongest permanent magnets known, invented in the early 1980s, and they are in electric car motors, wind turbines, headphones and the little motors that make phones vibrate."
         },
         {
           "type": "text",
@@ -80,7 +80,7 @@
         {
           "type": "diagram",
           "id": "home-test",
-          "caption": "Try each pale crystal with a copper coin and a steel nail.",
+          "caption": "Try each pale crystal with a copper coin and a steel knife.",
           "options": {
             "tests": [
               2

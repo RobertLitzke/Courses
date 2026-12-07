@@ -60,7 +60,7 @@ const mid = (r: [number, number]) => (r[0] + r[1]) / 2;
 /** Colour names for streaks, by the nearest of a few. */
 export function streakName(hex: string | null): string {
   if (!hex) return 'none';
-  const named: [string, string][] = [['#1a1918', 'black'], ['#2f3326', 'greenish black'], ['#5d6065', 'lead grey'], ['#8a3324', 'red-brown'], ['#b58238', 'yellow-brown'], ['#d4a72c', 'gold-yellow'], ['#b8643a', 'copper red'], ['#5fa877', 'pale green'], ['#5f86c8', 'pale blue'], ['#b9c4a8', 'pale green-grey'], ['#b5543a', 'brick red'], ['#2a2a2a', 'dark grey'], ['#1c1c1e', 'black'], ['#2a2a26', 'greyish black']];
+  const named: [string, string][] = [['#1a1918', 'black'], ['#2f3326', 'greenish black'], ['#5d6065', 'lead grey'], ['#8a3324', 'red-brown'], ['#b58238', 'yellow-brown'], ['#d4a72c', 'gold-yellow'], ['#b8643a', 'copper red'], ['#5fa877', 'pale green'], ['#5f86c8', 'pale blue'], ['#b9c4a8', 'pale green-grey'], ['#b5543a', 'brick red'], ['#2a2a2a', 'dark grey'], ['#1c1c1e', 'black'], ['#2a2a26', 'greyish black'], ['#e6dccb', 'brownish white'], ['#5a4632', 'brown']];
   const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const q = p(hex);
   let best = named[0];

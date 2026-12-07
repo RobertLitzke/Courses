@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "Natural pearls are rare and seldom round, and for centuries divers in the Persian Gulf, the Red Sea and off Sri Lanka opened thousands of oysters to find one. In Japan, Kokichi Mikimoto, a noodle seller's son, set out to make oysters do it on demand, and in 1893 he succeeded with half-round pearls grown against the shell. Others soon found how to grow round ones, by slipping a bead of shell and a scrap of oyster tissue into the animal, and Mikimoto's company was selling round **cultured pearls** worldwide by the 1920s. A cultured pearl is real nacre, laid down by a living oyster, around a bead. The market for natural pearls collapsed, helped down by the Depression of the 1930s, and the pearling fleets of the Gulf dwindled."
+          "text": "Natural pearls are rare and seldom round, and for centuries divers in the Persian Gulf, the Red Sea and off Sri Lanka opened thousands of oysters to find one. In Japan, Kokichi Mikimoto, a noodle seller's son, set out to make oysters do it on demand, and in 1893 he succeeded with half-round pearls grown against the shell. Others soon found how to grow round ones, by slipping a bead of shell and a scrap of oyster tissue into the animal, and Mikimoto's company was selling round **cultured pearls** worldwide by the 1920s. A cultured pearl is real nacre, laid down by a living mollusc, around a bead, or for most freshwater pearls a scrap of tissue alone. The market for natural pearls collapsed, helped down by the Depression of the 1930s, and the pearling fleets of the Gulf dwindled."
         },
         {
           "type": "text",
@@ -39,15 +39,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Amber** is resin from ancient trees that was buried and slowly hardened over millions of years. Most amber in jewellery comes from the shores of the Baltic, where it is about 40 to 45 million years old and washes up on beaches after storms, and some holds insects, spiders or feathers caught in the sticky resin as it flowed. It is very light, only a little denser than water, warm to the touch, and soft enough to be scratched by a fingernail's edge or a pin. Younger resin that has not fully hardened is called **copal**, and is often sold as amber."
+          "text": "**Amber** is resin from ancient trees that was buried and slowly hardened over millions of years. Most amber in jewellery comes from the shores of the Baltic, where it is about 40 to 45 million years old and washes up on beaches after storms, and some holds insects, spiders or feathers caught in the sticky resin as it flowed. It is very light, only a little denser than water, warm to the touch, and soft enough to be scratched by a pin. Younger resin that has not fully hardened is called **copal**, and is often sold as amber."
         },
         {
           "type": "text",
-          "text": "**Jet** is fossil wood, close to coal but harder and tougher, which takes a deep black polish. The finest came from the cliffs near Whitby in Yorkshire, from Jurassic trees about 180 million years old. After the death of Prince Albert in 1861, Queen Victoria wore black for the rest of her life, and so for a time did much of the country; Whitby's jet workshops employed hundreds of people making mourning brooches and beads. Jet is light and warm like amber, and leaves a brown streak, which separates it from black glass, sold as French jet, and from black onyx."
+          "text": "**Jet** is fossil wood, close to coal but harder and tougher, which takes a deep black polish. The finest came from the cliffs near Whitby in Yorkshire, from Jurassic trees about 180 million years old. After the death of Prince Albert in 1861, Queen Victoria wore black for the rest of her life, and so for a time did much of the country; Whitby's jet workshops employed well over a thousand people making mourning brooches and beads. Jet is light and warm like amber, and leaves a brown streak, which separates it from black glass, sold as French jet, and from black onyx."
         },
         {
           "type": "text",
-          "text": "**Precious coral** is the red or pink skeleton of a branching colony of tiny sea animals, made of calcium carbonate, fished in the Mediterranean and off Japan and Taiwan for thousands of years. Its polished surface often shows fine parallel stripes along the branch, which dyed shell, glass and plastic imitations lack. Several kinds of coral are now protected, and old coral jewellery can be hard to sell across borders."
+          "text": "**Precious coral** is the red or pink skeleton of a branching colony of tiny sea animals, made of calcium carbonate, fished in the Mediterranean for thousands of years, and off Japan and Taiwan since the nineteenth and early twentieth centuries. Its polished surface often shows fine parallel stripes along the branch, which dyed shell, glass and plastic imitations lack. Several kinds of coral are now protected, and old coral jewellery can be hard to sell across borders."
         }
       ]
     },
@@ -136,7 +136,7 @@
               {
                 "ask": "What is a cultured pearl?",
                 "choices": [
-                  "Real nacre laid down by a living oyster around a bead that a person placed inside it",
+                  "Real nacre laid down by a living oyster around a bead or scrap of tissue that a person placed inside it",
                   "A natural pearl that has been bleached and polished",
                   "A pearl made in a laboratory without an oyster",
                   "A natural pearl that has been polished"
@@ -184,7 +184,7 @@
     }
   ],
   "summary": [
-    "A pearl is nacre, thin tiles of aragonite laid down by a mollusc around an irritant; a cultured pearl is the same nacre grown around a bead that a person placed in the oyster.",
+    "A pearl is nacre, thin tiles of aragonite laid down by a mollusc around an irritant; a cultured pearl is the same nacre grown around a bead or scrap of tissue that a person placed in the oyster.",
     "Nacre's thin layers make its shimmer, real pearls feel faintly gritty when rubbed gently together, and vinegar dissolves them, so pearls and coral are never tested with it.",
     "Amber is fossil tree resin and jet is fossil wood, both light and warm; precious coral is the skeleton of colonial sea animals.",
     "Plastic imitates all of them, and the lens, looking for round bubbles and mould lines, is the gentlest test."

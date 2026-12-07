@@ -2,7 +2,7 @@
   "id": "agricola",
   "n": 602,
   "title": "What did a Renaissance mine look like?",
-  "teaches": "Georgius Agricola, a town doctor in the silver boom town of Joachimsthal, and his De re metallica of 1556; how sixteenth-century miners found veins, drained and aired their shafts and smelted their ore; the coin that named the dollar; and the miners' lung disease that turned out to be radon",
+  "teaches": "Georgius Agricola, a town doctor in the silver boom town of Joachimsthal, and his De re metallica of 1556; how sixteenth-century miners found veins, drained and aired their shafts and smelted their ore; the coin that named the dollar; and the miners' lung disease that turned out to be lung cancer from radon",
   "parts": [
     {
       "title": "The doctor of a silver town",
@@ -37,7 +37,7 @@
         },
         {
           "type": "text",
-          "text": "Agricola also wrote on minerals themselves, and sorted them by what can be seen and tested, colour, lustre, hardness, taste and smell, instead of by their supposed magical powers, and he is often called the father of mineralogy. Several of his tests, by heft, by streak, by how a stone breaks, are in this course's kit."
+          "text": "Agricola also wrote on minerals themselves, and sorted them by what can be seen and tested, colour, lustre, hardness, taste and smell, instead of by their supposed magical powers, and he is often called the father of mineralogy. Several of his tests, by heft, by hardness, by how a stone breaks, are in this course's kit."
         }
       ]
     },
@@ -46,7 +46,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The miners of the Ore Mountains believed that their mines were haunted. Agricola reports their belief in small mine spirits who played tricks underground, and the miners blamed one spirit, the kobold, for an ore that looked like silver ore but yielded no silver when smelted and gave off poisonous, garlic-smelling fumes. They called it kobold ore. In the 1730s a Swedish chemist found that it held a new metal, which he named **cobalt**, after the goblin; the fumes were arsenic, which cobalt ores often carry. A copper-coloured ore that gave no copper was called Kupfernickel, Old Nick's copper, Old Nick being the devil, and the new metal found in it in 1751 was named **nickel**."
+          "text": "The miners of the Ore Mountains believed that their mines were haunted. Agricola reports their belief in small mine spirits who played tricks underground, and the miners blamed one spirit, the kobold, for an ore that looked like silver ore but yielded no silver when smelted and gave off poisonous, garlic-smelling fumes. They called it kobold ore. In the 1730s a Swedish chemist found that it held a new metal, which kept the miners' name, **cobalt**, after the goblin; the fumes were arsenic, which cobalt ores often carry. A copper-coloured ore that gave no copper was called Kupfernickel, Old Nick's copper, Old Nick being the devil, and the new metal found in it in 1751 was named **nickel**."
         }
       ]
     },
@@ -59,7 +59,7 @@
         },
         {
           "type": "text",
-          "text": "It was not explained for nearly four centuries. Late in the 1800s doctors found that it was lung cancer. In 1898 Marie and Pierre Curie extracted two new elements, polonium and radium, from the black pitchblende that Joachimsthal's miners had long thrown away, and in the twentieth century the cause was traced to **radon**, a radioactive gas that seeps from the uranium-bearing rock of the Ore Mountains and collects in mine air. Joachimsthal's pitchblende is uraninite, uranium oxide, and from the 1940s the town's mines were reopened for uranium, worked in part by political prisoners."
+          "text": "It was not explained for nearly four centuries. Late in the 1800s doctors found that it was lung cancer. In 1898 Marie and Pierre Curie extracted two new elements, polonium and radium, from Joachimsthal's black pitchblende, an ore its miners had once thrown away as worthless, and in the twentieth century the cause was traced to **radon**, a radioactive gas that seeps from the uranium-bearing rock of the Ore Mountains and collects in mine air. Joachimsthal's pitchblende is uraninite, uranium oxide, and from the 1940s the town's mines were reopened for uranium, worked in part by political prisoners."
         }
       ]
     },
