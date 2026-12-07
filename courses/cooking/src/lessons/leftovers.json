@@ -1,0 +1,245 @@
+{
+  "id": "leftovers",
+  "n": 28,
+  "title": "Why does day-old rice make better fried rice?",
+  "teaches": "Starch firming as it cools, why bread stales fastest in the fridge, heat reversing staling, re-crisping in dry heat, reheating leftovers safely, rice and Bacillus cereus, and turning leftovers into new dishes",
+  "parts": [
+    {
+      "title": "A wok of porridge",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The rice was cooked twenty minutes ago, specially, and it goes into a hot wok with oil, egg and spring onion. Within a minute it has formed a sticky mass that clings to the spatula and the wok's sides, the grains have smeared into one another, and the eggs are coated in paste."
+        }
+      ]
+    },
+    {
+      "title": "Starch that sets again",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cooking rice swells its starch with water (lesson 19), and leaves the surface of each grain soft and sticky with loose starch. As cooked starch cools, its long chains slowly line up again and pack into tiny crystals, pushing some of the water out from between them. This is **retrogradation**, the setting of starch as it cools that firms a cornflour pudding (lesson 24). A day-old grain is firmer, its surface is drier and no longer tacky, and it holds its shape in a hot pan long enough to toast. The crystals melt again as the rice heats through, but by then the dry surface has met the hot oil and crisped, so the grains stay apart."
+        },
+        {
+          "type": "text",
+          "text": "The same change is why bread goes stale. A stale loaf has not mainly dried out. Sealed in a bag it still turns firm and crumbly, because the starch in its crumb is crystallising. Above about 60 °C (140 °F) the crystals melt, which is why a day-old loaf warmed in a hot oven for a few minutes comes out soft again, and why a stale roll softens briefly in a microwave and then turns harder than before as it cools."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "clue-board",
+          "caption": "Three thick slices from the same fresh loaf, each sealed in a bag and kept for two days. The frozen one was thawed on the morning of the third.",
+          "task": "Show the clues one by one",
+          "goal": "clues",
+          "options": {
+            "ideas": [
+              {
+                "name": "On the counter"
+              },
+              {
+                "name": "In the fridge"
+              },
+              {
+                "name": "In the freezer, thawed"
+              }
+            ],
+            "clues": [
+              {
+                "name": "Water frozen still",
+                "text": "Starch chains need water to move into line; frozen, they are locked in place and barely change",
+                "rules": [
+                  "In the freezer, thawed"
+                ]
+              },
+              {
+                "name": "Warmth slows it",
+                "text": "Near room temperature the chains move too freely to settle into crystals quickly",
+                "rules": [
+                  "On the counter"
+                ]
+              },
+              {
+                "name": "Just above freezing",
+                "text": "Between about 0 and 10 °C the chains still move, but slowly enough to pack together, and crystals form fastest",
+                "rules": []
+              }
+            ],
+            "guess": "Which slice is stalest after two days?",
+            "intro": "Guess first, then show the clues.",
+            "end": "The fridge. Bread stales several times faster there than on the counter. Keep bread for a day or two in a bag at room temperature, and freeze anything longer, sliced, so it can go straight into a toaster."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Firm rice for frying",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For fried rice, start from rice cooked the day before, spread on a tray and put in the fridge within an hour of cooking, uncovered or loosely covered so its surface dries as well as firms. Break up any clumps with wet fingers before it goes in the wok. With no leftovers, cook the rice with a little less water than usual, spread it on a tray and chill it in the fridge for an hour; it will not be as good as day-old rice, but much better than rice straight from the pot."
+        },
+        {
+          "type": "text",
+          "text": "The wok then needs to be very hot and the batch small (lesson 16), since cold rice cools the pan and too much at once steams instead of frying."
+        }
+      ]
+    },
+    {
+      "title": "Rice and the bacterium that survives cooking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cooked rice carries a risk of its own, which is the reason for the 1-hour rule in lesson 27. Uncooked rice often carries spores of *Bacillus cereus*, a soil bacterium. Its spores survive boiling. As cooked rice cools slowly on the side, the spores germinate and the bacteria multiply, and some strains make a toxin that heat does not destroy: reheating kills the bacteria but leaves the toxin, which causes vomiting within a few hours. So the safety of fried rice is decided when the rice was cooled. Rice put in the fridge within an hour, kept no more than 3 to 4 days and reheated until steaming is safe; frying alone does not make it so."
+        }
+      ]
+    },
+    {
+      "title": "Reheating to eat, re-crisping to enjoy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reheat leftovers until they are steaming hot all through, 74 °C (165 °F), stirring soups and stews so no cold pocket is left in the middle, and reheat them only once. That is for safety; texture needs a different heat for different foods. Wet dishes, such as curries, stews, beans and rice, reheat well in a covered pan or a microwave with a splash of water, since steam is what they need. Crisp foods need the opposite, dry heat (lesson 20): a hot oven or air fryer for 5 to 10 minutes, or a dry frying pan, which drives water out of the crust. Bread for the table can be revived by running it under the tap for a second and warming it in a hot oven, 200 °C (400 °F), for 5 to 8 minutes."
+        }
+      ]
+    },
+    {
+      "title": "Leftovers as ingredients",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The best use of many leftovers is a dish built for them. Firm rice becomes fried rice. Stale bread soaks up tomato juice and dressing in Tuscan **panzanella**,[^bronzino] turns into toasted crumbs (lesson 1), or thickens a bread soup. Stale tortillas, cut and fried or baked crisp, become Mexican **chilaquiles**, simmered for a minute in salsa. Cooked vegetables, potatoes or pasta set in beaten egg become a frittata."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: egg fried rice",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 · Chinese · 15 minutes",
+          "points": [
+            "About 400 g (3 cups) cooked rice, chilled overnight, clumps broken up",
+            "3 eggs, beaten with a pinch of salt",
+            "3 tbsp neutral oil",
+            "4 spring onions, white and green parts sliced separately; 1 clove garlic, finely chopped",
+            "100 g (¾ cup) frozen peas, thawed",
+            "1 tbsp light soy sauce, ½ tsp sugar, ¼ tsp ground white pepper, 1 tsp toasted sesame oil"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat a wok over the highest heat until it smokes, add 1 tablespoon of oil and swirl, then pour in the eggs. Let them puff for a few seconds, scramble them into large soft curds and lift them out while still slightly wet."
+        },
+        {
+          "type": "text",
+          "text": "Add the rest of the oil, then the spring onion whites and garlic for 15 seconds. On a weak hob, fry the rice in two batches and bring it all together for the seasoning. Add the rice and spread it across the wok, leaving it untouched for 30 seconds so it toasts, then toss and press it for 3 to 4 minutes until every grain is hot and a few are crisp. Add the peas for a minute, then the soy sauce, sugar and pepper around the edge of the wok so they sizzle. Return the eggs, add the spring onion greens and sesame oil, toss to break the egg into pieces, and serve at once."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: panzanella",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Italian · 20 minutes active, about 50 total",
+          "points": [
+            "250 g (about ½ loaf) day-old or older country bread, crusts on",
+            "800 g (1¾ lb) ripe tomatoes, in chunks, and 1 tsp fine salt",
+            "½ cucumber, ½ red onion, thinly sliced, and a large handful of basil",
+            "2 tbsp red wine vinegar and 5 tbsp (75 ml) olive oil"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Toss the tomatoes with the salt in a colander over a bowl and leave for 15 minutes; the salt draws out their juice (lesson 2). Tear the bread into bite-sized chunks. If it is rock hard, sprinkle it with water and leave it 5 minutes to soften a little; if it is only a day old, toast the chunks in a 200 °C (400 °F) oven for 10 minutes until dry at the edges."
+        },
+        {
+          "type": "text",
+          "text": "Whisk the vinegar and oil into the collected tomato juice, with a spoon of water if there is little juice. Toss the bread with the dressing and leave it for 5 minutes to soak, then add the tomatoes, cucumber, onion and torn basil. Leave it for 20 minutes before serving so the bread softens in the juice without falling apart. It is best eaten the day it is made."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on leftovers.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does freshly cooked rice turn to a sticky mass in a hot wok?",
+                "choices": [
+                  "Its grains are soft and coated in loose starch, so they smear together before they can toast",
+                  "It contains more water than day-old rice",
+                  "Fresh rice has more protein",
+                  "It is too cold for the wok"
+                ],
+                "answer": 0,
+                "why": "As cooked rice cools and sits, its starch firms and its surface dries. Fresh grains are soft, sticky and break apart in the pan."
+              },
+              {
+                "ask": "Where does a loaf of bread go stale fastest?",
+                "choices": [
+                  "In the fridge",
+                  "On the counter in a bag",
+                  "In the freezer",
+                  "In a bread bin"
+                ],
+                "answer": 0,
+                "why": "Starch crystallises fastest just above freezing, so bread stales several times faster in the fridge. Freezing stops it."
+              },
+              {
+                "ask": "Why does a stale loaf soften in a hot oven?",
+                "choices": [
+                  "Heat melts the starch crystals that made the crumb firm",
+                  "The oven puts water back into the bread",
+                  "Heat kills the bacteria that cause staling",
+                  "The crust melts into the crumb"
+                ],
+                "answer": 0,
+                "why": "Staling is mostly starch crystallising, not drying. Above about 60 °C the crystals melt, until the bread cools again."
+              },
+              {
+                "ask": "Why must cooked rice be cooled quickly, even if it will be reheated thoroughly later?",
+                "choices": [
+                  "A toxin made by Bacillus cereus while it cools slowly survives reheating",
+                  "Reheating rice twice makes it indigestible",
+                  "Rice loses its vitamins as it cools",
+                  "Slow cooling makes the rice too firm to eat"
+                ],
+                "answer": 0,
+                "why": "The spores survive boiling and multiply in warm rice. Reheating kills the bacteria but not the toxin, so the cooling decides the safety."
+              },
+              {
+                "ask": "Leftover roast potatoes have gone soft. How should they be reheated?",
+                "choices": [
+                  "In a hot oven or air fryer, uncovered",
+                  "Covered in the microwave",
+                  "In a covered pan with a splash of water",
+                  "Wrapped in foil in a low oven"
+                ],
+                "answer": 0,
+                "why": "Crispness is a dry crust, so it needs dry heat to drive the water back out. Steam and covering soften it further."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Cooked starch firms as it cools and its chains crystallise, so day-old rice fries into separate grains while fresh rice smears.",
+    "Bread stales fastest in the fridge and barely at all in the freezer, and a hot oven melts the crystals that made it firm.",
+    "Cool cooked rice within an hour, because the toxin Bacillus cereus makes in warm rice survives any reheating.",
+    "Reheat leftovers until steaming hot all through, using steam for wet dishes and dry heat for anything that should be crisp."
+  ],
+  "footnotes": {
+    "bronzino": {
+      "kind": "digression",
+      "title": "A painter's bread salad",
+      "text": "The Florentine painter Agnolo Bronzino, best known for his cool, glassy portraits of the Medici court, also wrote comic verse. In one poem he told anyone who wanted to rise above the stars to dip their bread and eat a salad of chopped onion with purslane and cucumbers, which beats \"every other pleasure of this life\". That is panzanella before the tomato, which had only just reached Italy from the Americas and would not be eaten widely for a long time. Tuscan bread is traditionally baked without salt, and a good many Tuscan dishes, bread soups among them, were built to use it up once it had gone hard."
+    }
+  }
+}

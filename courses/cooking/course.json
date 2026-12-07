@@ -18,10 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.1",
+    "version": "0.2",
     "stage": "beta",
     "date": "2026-12-07",
-    "note": "First numbered version: the plan of the course, and its first three lessons on taste, salt and acid.",
-    "history": []
+    "note": "All 29 trunk lessons are written: Part III on texture (eggs, vegetables, starch, crisp and tofu, emulsions, cheese, bread, set desserts) and Part IV on planning (weeknight timing, adapting recipes, meal prep, leftovers, cooking without a recipe), with two new live figures, split and rescue and the kitchen timeline.",
+    "history": [
+      {
+        "version": "0.1",
+        "stage": "beta",
+        "date": "2026-12-07",
+        "note": "First numbered version: the plan of the course, and its first three lessons on taste, salt and acid."
+      }
+    ]
   }
 }
