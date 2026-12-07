@@ -1,0 +1,225 @@
+{
+  "id": "fake",
+  "n": 20,
+  "title": "How did Verneuil fool the jewellers?",
+  "teaches": "Synthetic, imitation and treated stones; flame-grown ruby and how its curved growth lines give it away; diamond and its imitations told apart by heft, a heat tester and doubled edges; treatments from heated amethyst to dyed howlite; and what makes a stone valuable",
+  "parts": [
+    {
+      "title": "Rubies from a flame",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Around 1885, rubies of a fine red began to appear on the gem market in Geneva. They passed every test a jeweller could make: they were as hard as ruby, as heavy, the same colour, and under the lens they looked clean. But too many of them came out of nowhere, and the trade grew suspicious. They were the first rubies made by people to reach the market, grown by melting powder in a flame and sold as natural stones. Who made them has never been discovered."
+        },
+        {
+          "type": "text",
+          "text": "A French chemist, Auguste Verneuil, studied the Geneva stones. He had worked with Edmond Frémy, who in 1877 had grown the first tiny ruby crystals in a laboratory, and he perfected the flame method and published it in 1902. Fine powdered aluminium oxide with a trace of chromium is sprinkled down through a hot flame of hydrogen and oxygen. The powder melts into droplets that fall on a slowly turning rod, building up a pear-shaped crystal of ruby, called a boule, several centimetres long in a few hours. It is not a fake in the usual sense: it is corundum with chromium, chemically and physically the same mineral as natural ruby, as the lesson on colour explained. Within a few years Verneuil's process was making millions of carats a year, and the price of small rubies fell.[^laser]"
+        },
+        {
+          "type": "text",
+          "text": "If a stone is truly the same mineral, how can anyone tell it was not dug from the ground? The answer is in how it grew."
+        }
+      ]
+    },
+    {
+      "title": "The fingerprint of growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A natural ruby grows slowly over thousands of years, face by face, in rock. As the chromium supply changes, its colour is laid down in bands parallel to the crystal's faces, so the bands are straight and meet at the crystal's fixed angles. And it traps fine needles and grains of other minerals that grew alongside it. A Verneuil ruby grows in hours, droplet by droplet, on the rounded, spinning top of the boule. Its colour lies in curved lines, like the grooves of a record, and it traps round bubbles of gas from the flame."
+        },
+        {
+          "type": "diagram",
+          "id": "growth-lines",
+          "caption": "A natural ruby (left) and a flame-grown ruby (right) under magnification. The bands and inclusions record how each grew."
+        },
+        {
+          "type": "text",
+          "text": "Gemmologists learned to look for curved lines and round bubbles under a microscope, and they are still the commonest sign of a flame-grown stone. A good hand lens sometimes shows them in a large synthetic, held so that light comes through the stone from behind."
+        }
+      ]
+    },
+    {
+      "title": "Synthetic, imitation, treated",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three different things go by the loose name of fake, and the gem trade keeps them apart."
+        },
+        {
+          "type": "key_ideas",
+          "title": "What a stone in a shop can be",
+          "points": [
+            "**Synthetic**: made by people, but the same mineral as the natural gem. Synthetic ruby and sapphire are flame-grown corundum; synthetic emerald is grown from hot solutions. Legal to sell, if declared.",
+            "**Imitation**: a different material made to look like the gem. Glass imitates almost anything; cubic zirconia and moissanite imitate diamond; dyed howlite imitates turquoise.",
+            "**Treated**: a natural stone whose appearance has been improved. Heating, oiling and dyeing are the commonest treatments, some accepted and some not."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Many treatments are routine and accepted. Most citrine is heated amethyst, as the lesson on geodes showed. Most sapphires are heated to improve their colour, and most emeralds have their surface-reaching cracks filled with oil or resin to hide them. A treatment is honest when it is disclosed and does not fade or wash out. Others are meant to deceive: howlite, a common white mineral with grey veins, is dyed blue and sold as turquoise; the dye sits in its cracks and pores, and is often visible there under a lens."
+        }
+      ]
+    },
+    {
+      "title": "Is it a diamond?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two imitations of diamond are common enough in jewellery to meet in any shop. **Cubic zirconia** is zirconium oxide, grown in large crystals since the 1970s. It is hard (8 to 8.5), clear and fiery, splitting white light into flashes of colour, and costs very little. **Moissanite** is silicon carbide, first found in nature by the chemist Henri Moissan in 1893, as tiny grains in rock from a meteorite crater, and grown as gems since the late 1990s. It is almost as hard as diamond and more fiery."
+        },
+        {
+          "type": "text",
+          "text": "Three tests sort them. **Heft**: cubic zirconia is much denser than diamond, so a set stone of the same size feels noticeably heavy. **A diamond tester**, the small pen-shaped instrument jewellers use, measures how fast the stone carries heat away from its tip; diamond conducts heat better than any other gem and makes it beep, and cubic zirconia leaves it silent.[^tester] But moissanite conducts heat almost as well and beeps too. For moissanite, look through the top of the stone at the edges of the facets on its far side: moissanite splits light in two, as calcite does in the lesson on double images, so its back edges look doubled, while diamond's are single."
+        }
+      ]
+    },
+    {
+      "title": "What makes a stone valuable",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A synthetic ruby is as beautiful and as durable as a natural one, and is worth a tiny fraction of it. Value in gems comes from **rarity** as much as from beauty, durability and size: a natural ruby of fine colour and an inch across is rarer than a large diamond, while a synthetic can be grown to order. Fashion and demand matter too. Amethyst was as costly as ruby until large deposits were found in Brazil in the 1800s, and its price collapsed."
+        },
+        {
+          "type": "text",
+          "text": "By the same measure, most of what a reader finds is common. A beach agate, a geode from a rock shop or a polished pebble of jasper is beautiful, and worth little more than its polishing, because there are so many. To the person who found it, a stone's worth lies mostly in the finding, and in naming it right."
+        }
+      ]
+    },
+    {
+      "title": "The tray: a jeweller's counter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "This tray is a shop counter: name each stone, saying whether it is natural, synthetic or an imitation. The diamond tester and a look for doubled back edges join the tests. Remember that a synthetic gives every test result of its natural twin, and only the lens may tell them apart."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Gems natural and synthetic, imitations and a treated stone.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "fake",
+            "species": [
+              "ruby",
+              "synthetic-ruby",
+              "spinel",
+              "sapphire",
+              "emerald",
+              "diamond",
+              "cubic-zirconia",
+              "moissanite",
+              "dyed-howlite",
+              "citrine",
+              "glass"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet",
+              "edge",
+              "tester",
+              "double"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on synthetic, imitation and treated stones.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Under magnification a ruby shows curved colour lines and round bubbles. What is it?",
+                "choices": [
+                  "A flame-grown synthetic ruby",
+                  "A natural ruby",
+                  "A spinel",
+                  "A garnet"
+                ],
+                "answer": 0,
+                "why": "A Verneuil boule grows droplet by droplet on a curved top, leaving curved lines and gas bubbles. Natural ruby's bands are straight, with mineral needles."
+              },
+              {
+                "ask": "What is the difference between a synthetic gem and an imitation?",
+                "choices": [
+                  "A synthetic is the same mineral made by people; an imitation is a different material that looks alike",
+                  "A synthetic is always glass",
+                  "An imitation is a natural stone that has been heated",
+                  "There is no difference"
+                ],
+                "answer": 0,
+                "why": "Synthetic ruby is corundum, like natural ruby. Cubic zirconia imitating diamond is a different substance."
+              },
+              {
+                "ask": "A clear stone makes a diamond tester beep, but its back facet edges look doubled through the top. What is it?",
+                "choices": [
+                  "Moissanite",
+                  "Diamond",
+                  "Cubic zirconia",
+                  "Glass"
+                ],
+                "answer": 0,
+                "why": "Moissanite conducts heat almost as well as diamond, so the tester beeps, but it splits light in two, doubling the back edges."
+              },
+              {
+                "ask": "Bright blue \"turquoise\" beads show darker blue collecting in their fine cracks under a lens. What is the likeliest explanation?",
+                "choices": [
+                  "Dyed howlite",
+                  "Natural turquoise",
+                  "Synthetic sapphire",
+                  "Lapis lazuli"
+                ],
+                "answer": 0,
+                "why": "Dye soaks into cracks and pores and gathers there; dyed howlite is a common imitation of turquoise."
+              },
+              {
+                "ask": "From an earlier tray: an orange-yellow quartz in a shop is sold as citrine. What is it most likely to be?",
+                "choices": [
+                  "Heated amethyst",
+                  "Natural citrine",
+                  "Yellow glass",
+                  "Topaz"
+                ],
+                "answer": 0,
+                "why": "Most citrine on sale is amethyst heated until its purple turns yellow or orange; natural citrine is rare and pale."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A **synthetic** is the real mineral made by people, an **imitation** is a different material that looks alike, and a **treated** stone is natural but improved.",
+    "Flame-grown rubies and sapphires give the same test results as natural ones, and are told apart, where anything shows, by curved growth lines and round bubbles, where natural stones show straight bands and mineral needles.",
+    "Cubic zirconia is heavy and silent on a diamond tester, while moissanite beeps but shows doubled back edges.",
+    "A gem's value rests on rarity as much as beauty, so synthetics and common finds such as beach agate are worth little however fine they look."
+  ],
+  "footnotes": {
+    "laser": {
+      "kind": "digression",
+      "title": "The ruby that made the first laser",
+      "text": "The first working laser, built by Theodore Maiman in California in 1960, was a rod of synthetic ruby a few centimetres long, its ends silvered to make mirrors, lit by a coiled flash lamp. The chromium atoms that make ruby red are what produced the laser's deep red beam. Synthetic corundum, called sapphire crystal, is also the scratch-resistant window on many watch faces."
+    },
+    "tester": {
+      "kind": "technical",
+      "title": "How a diamond tester works",
+      "text": "The pen's tip is a tiny heater beside a temperature sensor. Touched to a stone, it measures how fast the tip cools. Diamond carries heat away several times faster than copper and far faster than any other gem, so the tip cools at once and the pen beeps. Moissanite comes close enough to fool it, which is why newer testers also check whether the stone conducts electricity, as moissanite does slightly and diamond does not."
+    }
+  }
+}
