@@ -1,0 +1,212 @@
+{
+  "id": "texture",
+  "n": 12,
+  "title": "Where did Stonehenge's stones come from?",
+  "teaches": "Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from",
+  "parts": [
+    {
+      "title": "Merlin's stones",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Around 1136 the writer Geoffrey of Monmouth told how Stonehenge was built. The wizard Merlin, he wrote, had brought a ring of magic stones called the Giants' Dance from a mountain in Ireland, carrying them across the sea by his arts and setting them up on Salisbury Plain. It was a legend, and for eight centuries nobody could say where the stones had really come from."
+        },
+        {
+          "type": "text",
+          "text": "Stonehenge is built of two kinds of stone. The huge upright stones, and the lintels laid across their tops, are **sarsen**, a hard, pale sandstone that lies in blocks on the chalk downs of southern England. Among and inside them stand smaller stones, the **bluestones**, which are nothing like any rock within 200 km. Some are a dark, speckled rock with white spots; others are pale, fine-grained or banded."
+        },
+        {
+          "type": "text",
+          "text": "In 1923 Herbert Henry Thomas, a geologist of the Geological Survey, compared slices of the bluestones under the microscope with rocks from across Britain. The speckled stones matched one place: a dark rock called dolerite, formed from cooled molten rock and spotted with white feldspar, that is found at the surface on the tops of the Preseli Hills in west Wales, 225 km away. The other bluestones matched old lavas and volcanic ash from the same hills. People had moved stones weighing up to about three tonnes each across the length of southern Wales, though not, as it turned out, from Ireland."
+        }
+      ]
+    },
+    {
+      "title": "Texture first",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thomas began where any rock identification should: not with colour but with **texture**, and only then with the minerals. Texture is the way the grains of a rock fit together, and it records how the rock formed. Almost every rock formed in one of three ways, which give the three rock families."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Three questions about texture",
+          "points": [
+            "**Interlocking crystals** of several minerals, fitted edge to edge with no gaps between them: the crystals grew together as molten rock cooled. This is an **igneous** rock, such as granite or basalt.",
+            "**Grains stuck together**, rounded or broken pieces with a finer cement filling the spaces: the pieces were worn from older rock, carried, laid down and cemented. This is a **sedimentary** rock, such as sandstone or conglomerate.",
+            "**Aligned flakes or bands**, flat minerals all lying one way or sorted into stripes: the rock was squeezed and heated deep underground until its minerals grew again. This is a **metamorphic** rock, such as schist or gneiss."
+          ]
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "textures",
+          "caption": "Six rocks seen through a hand lens, one at a time. Sort each into one of the three textures.",
+          "task": "Sort all six rocks",
+          "goal": "sort"
+        },
+        {
+          "type": "text",
+          "text": "The three questions place most rocks in a family at a glance, with a few exceptions to remember. Some metamorphic rocks, such as marble and quartzite, are made of one mineral and have interlocking crystals with no alignment; a later lesson tells them apart from igneous rock. Some igneous rocks cooled too fast to grow crystals at all, giving glass, or are full of gas holes; the lesson on lava covers those. And many rocks are too fine-grained for the lens to answer, so their family has to come from other clues: how hard they are, how they split, and where they were found."
+        },
+        {
+          "type": "text",
+          "text": "Only after the family is clear does colour help, since rocks of every family come in the same greys, browns and pinks. Within igneous rocks, the share of dark minerals separates granite from gabbro; within sedimentary rocks, the size of the grains separates sandstone from shale. Each of the next six lessons takes one group of rocks in turn."
+        },
+        {
+          "type": "diagram",
+          "id": "home-test",
+          "caption": "Sort a handful.",
+          "options": {
+            "tests": [
+              11
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "A rock's fingerprint",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Texture names the family, but tracing a stone to one hillside needs more. Thomas had matched the dolerite to the Preseli Hills as a whole, which have many crags; pinning it to one needs the exact minerals, their sizes, and features found in one outcrop and nowhere else. The Preseli dolerite has white spots of feldspar a centimetre or so across, which few other dolerites show. Later geologists measured the chemistry of each bluestone and of every outcrop in the hills, and narrowed the sources to two or three crags. Archaeologists then dug at their feet and found the quarries, with stone wedges, hearths and a half-detached pillar left lying where it fell, dated to about 3000 BC.[^quarry]"
+        },
+        {
+          "type": "text",
+          "text": "The giant sarsens were traced next. During repairs in 1958 a workman had drilled a core of rock out of one of the uprights and kept it as a souvenir. In 2019, aged 89, he returned it, and in 2020 a study comparing its chemistry with sarsen blocks across southern England found that it matched the sarsens of West Woods, 25 km north of Stonehenge, and nowhere else."
+        },
+        {
+          "type": "text",
+          "text": "The last puzzle was the Altar Stone, a six-tonne slab of greenish sandstone lying flat at the centre of the monument, long thought to come from Wales. In 2024 a team dated individual mineral grains in it. A sandstone is made of grains worn from older rocks, and tiny crystals of the mineral zircon among those grains keep the age of the rock in which each formed, so the mix of ages is a fingerprint of the land the sand came from. The Altar Stone's grains matched the sandstones of north-east Scotland, more than 700 km from Stonehenge, and nothing in Wales.[^zircon]"
+        }
+      ]
+    },
+    {
+      "title": "The tray: the three families",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rocks are now in the tray, and the key below it has a family for each. Wet each stone and use the lens first: interlocking crystals, cemented grains, or aligned flakes. Then use hardness, colour and heft to name the rock within its family."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tray",
+          "caption": "Rocks from the three families, with an earlier stone among them.",
+          "task": "Name three stones right",
+          "goal": "name",
+          "options": {
+            "lesson": "texture",
+            "species": [
+              "granite",
+              "gabbro",
+              "basalt",
+              "sandstone",
+              "conglomerate",
+              "shale",
+              "schist",
+              "gneiss"
+            ],
+            "tests": [
+              "wet",
+              "lens",
+              "scratch",
+              "flash",
+              "streak",
+              "heft",
+              "magnet"
+            ],
+            "count": 5,
+            "review": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on texture and the rock families.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Under the lens, a rock shows crystals of several different minerals fitted edge to edge with no gaps. Which family is it most likely in?",
+                "choices": [
+                  "Igneous",
+                  "Sedimentary",
+                  "Metamorphic, because it has crystals",
+                  "None: it must be glass"
+                ],
+                "answer": 0,
+                "why": "Interlocking crystals of several minerals with no alignment grew from a melt. Metamorphic rocks with interlocking crystals, such as marble, are usually one mineral."
+              },
+              {
+                "ask": "A rock is made of rounded pebbles held in a sandy cement. What is it?",
+                "choices": [
+                  "Conglomerate, a sedimentary rock",
+                  "Granite, an igneous rock",
+                  "Gneiss, a metamorphic rock",
+                  "Basalt, an igneous rock"
+                ],
+                "answer": 0,
+                "why": "Separate worn pieces stuck together by finer cement mark a sedimentary rock."
+              },
+              {
+                "ask": "Why did Thomas look at the bluestones' texture and minerals rather than their colour?",
+                "choices": [
+                  "Texture records how a rock formed, and the mineral grains can match one outcrop, while colour is shared by many rocks",
+                  "The bluestones had no colour",
+                  "Colour cannot be seen under a microscope",
+                  "Texture was easier to measure from a distance"
+                ],
+                "answer": 0,
+                "why": "Rocks of every family share the same few colours; the spotted texture of Preseli dolerite is found in very few places."
+              },
+              {
+                "ask": "How were the Altar Stone's sand grains used to find its source?",
+                "choices": [
+                  "Zircon grains carry the ages of the rocks they formed in, and the mix of ages matched north-east Scotland",
+                  "The grains were the same colour as Scottish sand",
+                  "The grains were too large to have come from Wales",
+                  "The grains contained fossils found only in Scotland"
+                ],
+                "answer": 0,
+                "why": "Each zircon keeps its own age, so a sandstone's mix of zircon ages is a fingerprint of the land its sand came from."
+              },
+              {
+                "ask": "From an earlier tray: a soft, banded green stone, heavy for its size, leaves a pale green streak. What is it?",
+                "choices": [
+                  "Malachite",
+                  "Serpentine",
+                  "Jade",
+                  "Epidote"
+                ],
+                "answer": 0,
+                "why": "The copper in malachite colours its powder too. Serpentine, jade and epidote are green only in the lump and leave a white streak; serpentine is also not banded or heavy."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Texture comes before colour: interlocking crystals mean an igneous rock, grains held in a cement a sedimentary rock, and aligned flakes or bands a metamorphic rock.",
+    "The exceptions to remember are one-mineral metamorphic rocks such as marble and quartzite, glassy or bubbly lavas, and rocks too fine-grained for the lens to answer.",
+    "A rock can be traced to its source by a fingerprint of its texture, minerals, chemistry or the ages of its grains, as the Stonehenge bluestones, sarsens and Altar Stone were."
+  ],
+  "footnotes": {
+    "quarry": {
+      "kind": "digression",
+      "title": "How the bluestones travelled",
+      "text": "The dolerite at the quarry crags stands in natural pillars, split by cooling cracks, so the quarry workers had only to prise them loose. How the stones were then moved is still argued: most archaeologists now think they were dragged overland on sledges or timber rails, rather than rafted round the coast as was once proposed. Some bluestones may first have stood in a stone circle in Wales before being taken east."
+    },
+    "zircon": {
+      "kind": "technical",
+      "title": "Why zircon keeps time",
+      "text": "When a zircon crystal grows, it takes uranium into its lattice but almost no lead. Uranium decays to lead at a known rate, so the ratio of lead to uranium in a zircon gives the time since it grew. Zircon is hard and resists weathering, so it survives being worn out of its parent rock and carried into sand, still keeping its age."
+    }
+  }
+}

@@ -31,6 +31,7 @@ import { agateStill } from './agate';
 import { growerFigure } from './grower';
 import { geodeStill, stenoStill } from './geode';
 import { ophioliteStill } from './ophiolite';
+import { texturesFigure } from './textures';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -60,4 +61,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   geode: geodeStill,
   steno: stenoStill,
   ophiolite: ophioliteStill,
+  textures: texturesFigure,
 };

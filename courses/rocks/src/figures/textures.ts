@@ -1,0 +1,171 @@
+// Lesson 12: sorting rocks by texture. Six lens views, one at a time, each a
+// patch of rock about a centimetre across: the reader sorts it into one of the
+// three textures (interlocking crystals, grains cemented together, aligned and
+// banded), is told why, and moves to the next. Done when all six are sorted
+// right; a wrong pick explains the clue and lets the reader pick again.
+//
+// Drawing: crystals are a jittered grid of four-sided cells, which tile with
+// no gaps, as interlocking crystals do; grains are rounded pebbles or sand
+// placed apart in a cement; foliated rocks are the crystal grid stretched
+// along one direction, banded by row or streaked with thin dark flakes.
+
+import { svg } from 'didactics/dom';
+import { makeRng } from 'didactics/rng';
+import { label, redraw } from 'didactics/draw';
+import { COL, choices, figure, frame, guessFirst } from './kit';
+
+export type Texture = 'crystals' | 'grains' | 'aligned';
+export const TEXTURES: Texture[] = ['crystals', 'grains', 'aligned'];
+const TEXTURE_LABEL: Record<Texture, string> = { crystals: 'Interlocking crystals', grains: 'Grains cemented together', aligned: 'Aligned flakes or bands' };
+
+type Look = { kind: 'cells'; size: number; colours: string[]; weights: number[]; stretch?: number; bands?: boolean; flakes?: boolean }
+  | { kind: 'grains'; size: [number, number]; colours: string[]; cement: string };
+
+export const SAMPLES: { name: string; texture: Texture; why: string; look: Look }[] = [
+  { name: 'granite', texture: 'crystals', why: 'Pink, white, grey and black crystals fit edge to edge with no gaps: they grew together from a melt.',
+    look: { kind: 'cells', size: 26, colours: ['#e3a58e', '#e6e2d6', '#c9cdd0', '#2b2a28'], weights: [0.35, 0.3, 0.25, 0.1] } },
+  { name: 'sandstone', texture: 'grains', why: 'Rounded grains of sand sit apart, with paler cement filling the spaces between them.',
+    look: { kind: 'grains', size: [6, 10], colours: ['#d8c49a', '#c9b282', '#e2d4b0', '#b89a6a'], cement: '#efe4cc' } },
+  { name: 'gneiss', texture: 'aligned', why: 'The crystals are drawn out in one direction and sorted into light and dark bands: the rock was squeezed and heated.',
+    look: { kind: 'cells', size: 12, colours: ['#e6e2d6', '#c9cdd0', '#2b2a28', '#e3a58e'], weights: [0.35, 0.25, 0.25, 0.15], stretch: 3.5, bands: true } },
+  { name: 'basalt', texture: 'crystals', why: 'Tiny crystals, too small for a hand lens and seen here at stronger magnification, fit together with no grains or cement: a fine-grained rock that cooled from lava.',
+    look: { kind: 'cells', size: 7, colours: ['#3a3b38', '#4a4b46', '#2b2c2a', '#5d5f55'], weights: [0.3, 0.3, 0.3, 0.1] } },
+  { name: 'conglomerate', texture: 'grains', why: 'Rounded pebbles of different rocks sit in a finer sandy cement: worn by water, then stuck together.',
+    look: { kind: 'grains', size: [14, 34], colours: ['#8a7a6a', '#c9b8a0', '#6a5a4a', '#a89a8a', '#e0d6c8'], cement: '#c2ab84' } },
+  { name: 'schist', texture: 'aligned', why: 'Flakes of shiny mica all lie the same way, so the rock glitters on one face and splits along it.',
+    look: { kind: 'cells', size: 14, colours: ['#b8b2a6', '#d4cfc4', '#9a9488'], weights: [0.4, 0.4, 0.2], stretch: 4, flakes: true } },
+];
+
+const VW = 300;
+const VH = 200;
+
+function pickColour(rng: () => number, colours: string[], weights: number[]): string {
+  let r = rng();
+  for (let i = 0; i < colours.length; i++) { r -= weights[i]; if (r <= 0) return colours[i]; }
+  return colours[colours.length - 1];
+}
+
+/** A lens view of one sample, drawn from a fixed seed. */
+export function drawSample(i: number, x0: number, y0: number): SVGElement[] {
+  const s = SAMPLES[i];
+  const rng = makeRng(100 + i);
+  const out: SVGElement[] = [];
+  const clip = `tex-clip-${i}`;
+  const defs = svg('defs');
+  const cp = svg('clipPath', { id: clip });
+  cp.append(svg('rect', { x: x0, y: y0, width: VW, height: VH, rx: 10 }));
+  defs.append(cp);
+  out.push(defs);
+  const g = svg('g', { 'clip-path': `url(#${clip})` });
+  const L = s.look;
+  if (L.kind === 'cells') {
+    const sx = L.size * (L.stretch ?? 1);
+    const sy = L.size;
+    const cols = Math.ceil(VW / sx) + 2;
+    const rows = Math.ceil(VH / sy) + 2;
+    const jx = sx * 0.35;
+    const jy = sy * 0.35;
+    const P = Array.from({ length: rows + 1 }, (_, r) => Array.from({ length: cols + 1 }, (_, c) =>
+      [x0 - sx + c * sx + (rng() - 0.5) * 2 * jx + (r % 2) * sx * 0.5, y0 - sy + r * sy + (rng() - 0.5) * 2 * jy]));
+    for (let r = 0; r < rows; r++) {
+      const bandDark = L.bands ? Math.floor(r / 3) % 2 === 1 : false;
+      for (let c = 0; c < cols; c++) {
+        const pts = [P[r][c], P[r][c + 1], P[r + 1][c + 1], P[r + 1][c]];
+        let fill = pickColour(rng, L.colours, L.weights);
+        if (L.bands) fill = bandDark ? (rng() < 0.8 ? '#2b2a28' : '#5d5f55') : (rng() < 0.85 ? pickColour(rng, ['#e6e2d6', '#e3a58e', '#c9cdd0'], [0.45, 0.3, 0.25]) : '#2b2a28');
+        g.append(svg('polygon', { points: pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill, stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 0.6 }));
+      }
+    }
+    if (L.flakes) {
+      for (let k = 0; k < 70; k++) {
+        const x = x0 + rng() * VW;
+        const y = y0 + rng() * VH;
+        const len = 18 + rng() * 26;
+        g.append(svg('line', { x1: x, y1: y, x2: x + len, y2: y + (rng() - 0.5) * 3, stroke: rng() < 0.5 ? '#3a332c' : '#e9e6dc', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+      }
+    }
+  } else {
+    g.append(svg('rect', { x: x0, y: y0, width: VW, height: VH, fill: L.cement }));
+    const placed: [number, number, number][] = [];
+    for (let k = 0; k < 4000 && placed.length < 600; k++) {
+      const r = L.size[0] + rng() * (L.size[1] - L.size[0]);
+      const x = x0 - 10 + rng() * (VW + 20);
+      const y = y0 - 10 + rng() * (VH + 20);
+      if (placed.some(([px, py, pr]) => Math.hypot(px - x, py - y) < (pr + r) * 0.92)) continue;
+      placed.push([x, y, r]);
+      g.append(svg('ellipse', { cx: x, cy: y, rx: r, ry: r * (0.75 + rng() * 0.25), transform: `rotate(${(rng() * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`, fill: pickColour(rng, L.colours, L.colours.map(() => 1 / L.colours.length)), stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 0.6 }));
+    }
+  }
+  out.push(g, svg('rect', { x: x0, y: y0, width: VW, height: VH, rx: 10, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }));
+  return out;
+}
+
+const W = 400;
+const H = 250;
+
+export const texturesFigure = figure(['sort'], (_ctx, t) => {
+  const f = frame(W, H, 3);
+  const g = svg('g');
+  f.svg.append(g);
+  let at = 0;
+  const right = new Set<number>();
+
+  const paint = () => {
+    const parts: SVGElement[] = [label(16, 18, `Through the lens: rock ${Math.min(at + 1, SAMPLES.length)} of ${SAMPLES.length}`, { bold: true })];
+    parts.push(...drawSample(Math.min(at, SAMPLES.length - 1), 50, 34));
+    parts.push(label(200, 248, 'magnified, as through a hand lens', { size: 'small', soft: true, anchor: 'middle' }));
+    redraw(g, ...parts);
+  };
+
+  const pick = choices(TEXTURES.map((k) => TEXTURE_LABEL[k]), (i) => {
+    if (at >= SAMPLES.length) return;
+    const s = SAMPLES[at];
+    const k = TEXTURES[i];
+    if (k === s.texture) {
+      right.add(at);
+      f.readout.textContent = `Right: ${s.name}. ${s.why}`;
+      at += 1;
+      if (at >= SAMPLES.length) {
+        f.readout.textContent += ' All six sorted.';
+        t.done();
+      } else {
+        next.disabled = false;
+      }
+    } else {
+      f.readout.textContent = `Not ${TEXTURE_LABEL[k].toLowerCase()}. Look again: ${hint(s.texture)}`;
+    }
+  });
+  const next = document.createElement('button');
+  next.className = 'chip';
+  next.type = 'button';
+  next.textContent = 'Next rock';
+  next.disabled = true;
+  next.onclick = () => { next.disabled = true; f.readout.textContent = 'Which texture is this?'; pick.node.querySelectorAll('button').forEach((b) => b.classList.remove('on')); paint(); };
+  f.controls.append(pick.node, next);
+  paint();
+  f.readout.textContent = 'Which texture is this?';
+
+  guessFirst(t, f, {
+    ask: 'Rock 1: is this patch made of interlocking crystals, grains cemented together, or aligned flakes or bands?',
+    options: TEXTURES.map((k) => TEXTURE_LABEL[k]),
+    answer: 0,
+    why: [
+      'The coloured pieces fit edge to edge with nothing between them: crystals that grew together.',
+      'There is no cement between the pieces; their edges are straight and fitted, not rounded.',
+      'The pieces point every way, with no direction to them.',
+    ],
+    sliders: [],
+    hidden: [pick.node, next],
+    after: () => { pick.pick(0); },
+  });
+  return f.node;
+});
+
+function hint(k: Texture): string {
+  return k === 'crystals'
+    ? 'do the pieces fit edge to edge, with nothing between them?'
+    : k === 'grains'
+      ? 'are there rounded pieces with something finer filling the gaps?'
+      : 'do the pieces all point the same way, or sit in stripes?';
+}
+
