@@ -38,6 +38,7 @@ import { bubblesFigure } from './bubbles';
 import { sandFigure } from './sand';
 import { grainSizeStill } from './grain-size';
 import { fossilLimestoneStill } from './fossil-limestone';
+import { squeezeFigure } from './squeeze';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -74,4 +75,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   sand: sandFigure,
   'grain-size': grainSizeStill,
   'fossil-limestone': fossilLimestoneStill,
+  squeeze: squeezeFigure,
 };

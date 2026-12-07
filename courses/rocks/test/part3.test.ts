@@ -76,3 +76,20 @@ describe('the sand journey', () => {
     await expect(h.done).resolves.toBeUndefined();
   });
 });
+
+describe('the squeeze', () => {
+  it('names the rock by squeeze and heat', async () => {
+    const { rockAt } = await import('../src/figures/squeeze');
+    expect(rockAt(0, 0)).toBe('shale');
+    expect(rockAt(0, 2)).toBe('hornfels');
+    expect(rockAt(0.8, 0)).toBe('slate');
+    expect(rockAt(0.8, 3)).toBe('gneiss');
+  });
+  it('is done after slate and gneiss', async () => {
+    const { setSlider, guess } = await import('./helpers');
+    const h = FIGURES.squeeze(context(), 'grade');
+    guess(h.node, 'Upright, at right angles to the squeeze');
+    setSlider(h.node, 1, 3);
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
