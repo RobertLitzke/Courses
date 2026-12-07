@@ -1,0 +1,262 @@
+{
+  "id": "starch",
+  "n": 19,
+  "title": "Why is my sauce lumpy, or thin?",
+  "teaches": "Starch granules swelling in hot liquid, flour, cornflour and potato starch, roux and slurries, why lumps form, what thins a sauce, and risotto's starch",
+  "parts": [
+    {
+      "title": "Lumps in the macaroni cheese",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A macaroni cheese is under way. The milk is hot in the pan, two spoonfuls of flour go in, and within seconds the milk is studded with small pale lumps that no amount of whisking will dissolve. Break one open and the middle is dry white powder. Five minutes later the milk around the lumps is still thin."
+        }
+      ]
+    },
+    {
+      "title": "Granules that swell",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Flour, cornflour and potato starch are made largely of starch, stored in the plant as tiny, tightly packed **granules**, a few thousandths of a millimetre across. In cold water they sit unchanged; they sink to the bottom of a glass and can be stirred up again. Heated in water, they start to absorb it, and over a range of a few degrees they puff up to many times their size and leak long starch molecules into the liquid around them. This is **gelatinisation**. The swollen granules crowd together and the loose starch tangles between them, and the liquid thickens."
+        },
+        {
+          "type": "text",
+          "text": "Each starch thickens over its own range of temperatures."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scale-guess",
+          "caption": "Rough temperatures at which each starch, stirred into cold liquid and then heated, reaches its full thickness.",
+          "task": "Guess the hidden bar",
+          "goal": "guess",
+          "options": {
+            "title": "Full thickness, °C",
+            "unit": "°C",
+            "items": [
+              {
+                "label": "Potato starch",
+                "value": 70,
+                "color": "starch"
+              },
+              {
+                "label": "Plain wheat flour",
+                "value": 90,
+                "color": "starch"
+              },
+              {
+                "label": "Cornflour (cornstarch)",
+                "value": 95,
+                "color": "starch",
+                "bold": true
+              }
+            ],
+            "guess": {
+              "item": 2,
+              "ask": "At about what temperature does a cornflour sauce reach its full thickness?",
+              "options": [
+                60,
+                75,
+                95
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "Cornflour needs nearly a boil, which is why a recipe that says to stir until thickened means bring it up to a bubble: a cornflour sauce that has only steamed will look thin, and then thicken suddenly once it boils. Flour also needs a simmer of a couple of minutes, for a second reason. It is only about three quarters starch, and the rest, mostly protein, tastes raw and pasty until it has cooked."
+        }
+      ]
+    },
+    {
+      "title": "Lumps form at the surface of dry starch",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Drop dry flour into hot liquid and the outside of each clump gelatinises at once. The swollen starch at its surface forms a sticky, waterproof skin, and the dry powder inside is sealed off from the water that would let it swell. Whisking breaks the big lumps into smaller ones but cannot reach inside them."
+        },
+        {
+          "type": "text",
+          "text": "The cure is to separate the granules before they meet the heat, so that each swells on its own. A **slurry** does it with cold liquid: cornflour stirred into a few spoons of cold water or milk, where it disperses without swelling, then stirred into the hot sauce. A **roux** does it with fat: flour cooked in melted butter or oil, which coats each granule, so that liquid whisked in reaches them one at a time. Cooking a roux for a minute or two also takes away the raw taste of the flour, and cooked longer, until it turns the colour of peanut butter or darker, it gives a toasted flavour but thickens less, as some of its starch has broken down."
+        },
+        {
+          "type": "text",
+          "text": "A **beurre manié**, butter and flour mashed together raw, rescues a sauce that has turned out too thin: whisk in small pieces and they release their flour grain by grain as the butter melts."
+        }
+      ]
+    },
+    {
+      "title": "A sauce that thins again",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A starch-thickened sauce can thin again after it has thickened. **Overcooking and hard stirring** break the swollen grains apart, especially those of cornflour and potato starch, and a sauce that was thick at the boil turns stringy and thin after ten minutes of whisking. Bring it to the boil, cook a minute or two, then leave it alone. **Acid** cuts the starch chains into shorter pieces, so a lemon or vinegar sauce thickened early and simmered long ends up thinner; add the acid at the end. **Enzymes** break starch down too. Amylase is an enzyme that cuts starch chains, and saliva is full of it, so a spoon that has been in someone's mouth and goes back into a cornflour pudding leaves a pool of liquid by the next day. Egg yolk carries an amylase of its own, which is why pastry cream must boil (lesson 17)."
+        },
+        {
+          "type": "text",
+          "text": "Flour gives an opaque, creamy sauce, the right look for a béchamel or an onion sauce. Cornflour gives a glossy, translucent one, the look of a stir-fry sauce, which sets to a cloudy jelly as it cools; potato starch and arrowroot are clearer still but break down faster if boiled hard."
+        }
+      ]
+    },
+    {
+      "title": "Risotto against pilaf",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rice is starch too, and the two classic ways of cooking it treat its starch in opposite ways. A pilaf, in lesson 12, starts by coating the rinsed grains in hot fat and then leaves them alone in a measured amount of water, so they stay separate. A **risotto** uses unrinsed short, plump grains such as arborio or carnaroli, adds hot liquid a ladle at a time and stirs often. The stirring rubs starch off the surface of each grain into the liquid, where it gelatinises into a creamy sauce that binds the grains together without any cream. A risotto left to sit thickens to a stiff mass as the starch keeps swelling, which is why it is served at once and loosened with a splash of stock if it must wait."
+        }
+      ]
+    },
+    {
+      "title": "Try it tonight (10 minutes)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Warm two small pans of milk, about 250 ml (1 cup) each, until steaming. Into the first, sprinkle 1 tablespoon of cornflour straight from the packet and whisk. For the second, stir 1 tablespoon of cornflour into 2 tablespoons of cold milk in a cup until smooth, then pour that slurry into the hot milk, stirring. Bring both to a gentle boil, stirring, for a minute."
+        },
+        {
+          "type": "text",
+          "text": "The first pan holds small gluey lumps with dry powder inside, and the milk between them stays thinner, because the cornflour sealed in the lumps never swelled. The second thickens smoothly to a pouring custard. Sweeten it with a spoon of sugar and a drop of vanilla, and it is Bird's custard without the packet.[^bird]"
+        }
+      ]
+    },
+    {
+      "title": "Recipe: béchamel",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 500 ml (2 cups) · French · 15 minutes",
+          "points": [
+            "30 g (2 tbsp) butter",
+            "30 g (¼ cup) plain flour",
+            "500 ml (2 cups) whole milk, warmed",
+            "½ tsp fine salt, a grating of nutmeg, and white or black pepper",
+            "Optional: a bay leaf and a slice of onion, warmed in the milk and lifted out before it goes in"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Melt the butter in a heavy pan over medium-low heat, add the flour and stir for 2 minutes, until it smells nutty but has barely coloured. Take the pan off the heat and pour in about a quarter of the warm milk, whisking hard until smooth and thick; then whisk in the rest a little at a time. Back over medium heat, whisk until it comes to the boil, then simmer gently for 3 to 5 minutes, stirring the bottom and corners, until it coats a spoon thickly and tastes of milk, not flour. Season with the salt, nutmeg and pepper."
+        },
+        {
+          "type": "text",
+          "text": "For macaroni cheese, take it off the heat and stir in 150 g (1½ cups) of grated mature cheddar and a teaspoon of mustard, then fold through 250 g (9 oz) of cooked pasta. Lesson 22 explains why the cheese goes in off the heat."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: mushroom risotto",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Italian · 35 minutes",
+          "points": [
+            "10 g (¼ oz) dried porcini, soaked in 250 ml (1 cup) hot water for 15 minutes",
+            "1 litre (4 cups) vegetable stock, kept hot, plus the porcini water",
+            "250 g (9 oz) chestnut mushrooms, sliced",
+            "2 tbsp olive oil and 40 g (3 tbsp) butter",
+            "1 onion, finely chopped, and 1 clove garlic, grated",
+            "300 g (1½ cups) arborio or carnaroli rice, unrinsed",
+            "100 ml (⅓ cup) dry white wine, or 1 tbsp white wine vinegar in 100 ml water",
+            "50 g (½ cup) grated parmesan, salt and pepper, chopped parsley"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Lift the porcini from their water, chop them, and pour the soaking water into the hot stock through a fine sieve, leaving the grit behind. Sear the fresh mushrooms in the oil in a wide pan over high heat in a single layer, in two batches if needed, as lesson 10 describes, then set them aside."
+        },
+        {
+          "type": "text",
+          "text": "Lower the heat to medium, add half the butter and the onion with a pinch of salt and cook for 5 minutes until soft. Add the garlic and porcini, then the rice, and stir for 2 minutes until the grains turn glassy at the edges. Pour in the wine and stir until it is absorbed. Add the stock a ladle at a time, stirring often and adding more each time the last has almost gone, for 18 to 20 minutes, until the rice is tender with a slight bite and the risotto flows when the pan is tilted."
+        },
+        {
+          "type": "text",
+          "text": "Off the heat, stir in the seared mushrooms, the rest of the butter and the parmesan and beat for a few seconds until glossy. Taste for salt, cover for 2 minutes, then loosen with a splash of stock if needed and serve at once, scattered with parsley."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on starch.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Flour stirred straight into hot milk forms lumps with dry powder inside. Why?",
+                "choices": [
+                  "The outside of each clump swells at once and seals the dry flour inside",
+                  "Hot milk curdles around the flour",
+                  "Flour cannot absorb water until it is cooked in fat",
+                  "The milk's fat coats the flour and keeps it dry"
+                ],
+                "answer": 0,
+                "why": "Starch swells the moment it meets hot water, forming a sticky skin on each clump. Dispersing it first, in cold liquid or in fat, lets each granule swell on its own."
+              },
+              {
+                "ask": "A cornflour sauce has been steaming for a minute and is still thin. What should you do?",
+                "choices": [
+                  "Bring it up to a boil; cornflour reaches full thickness near boiling",
+                  "Add more cornflour at once",
+                  "Add an acid to help it thicken",
+                  "Whisk it hard for five minutes"
+                ],
+                "answer": 0,
+                "why": "Cornflour needs nearly 95 °C to thicken fully. More cornflour, added before it boils, would make it too thick once it does."
+              },
+              {
+                "ask": "A lemon sauce thickened with cornflour at the start is thin after simmering for 20 minutes. What is the likely cause?",
+                "choices": [
+                  "The acid and long cooking broke the starch down",
+                  "Lemon juice contains no starch",
+                  "Cornflour only works in milk",
+                  "The sauce was not stirred enough"
+                ],
+                "answer": 0,
+                "why": "Acid cuts starch chains, and long boiling breaks swollen granules. Thicken it near the end and add the lemon last."
+              },
+              {
+                "ask": "You want a glossy, translucent sauce for a stir-fry. Which thickener suits it?",
+                "choices": [
+                  "Cornflour",
+                  "Plain flour in a roux",
+                  "A beurre manié",
+                  "Grated cheese"
+                ],
+                "answer": 0,
+                "why": "Cornflour gives a clear, glossy sauce; flour gives an opaque, creamy one."
+              },
+              {
+                "ask": "Why is risotto stirred often while a pilaf is left alone?",
+                "choices": [
+                  "Stirring rubs starch off the grains into the liquid to make the sauce",
+                  "Stirring stops the risotto from burning, which a pilaf cannot do",
+                  "Risotto rice is harder and needs stirring to soften",
+                  "Stirring cools the risotto so it absorbs more liquid"
+                ],
+                "answer": 0,
+                "why": "Risotto's creaminess is surface starch rubbed into the liquid. A pilaf keeps its grains coated in fat and separate."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Starch thickens when its granules absorb hot water and swell, near boiling for cornflour and at a simmer for flour.",
+    "Dry starch dropped into hot liquid seals itself into lumps, so disperse it first in fat as a roux or in cold liquid as a slurry.",
+    "A thickened sauce breaks down again with long boiling, hard stirring, acid or the amylase in saliva, so thicken near the end and add lemon last.",
+    "For a glossy, clear sauce use cornflour; flour gives an opaque, creamy one."
+  ],
+  "footnotes": {
+    "bird": {
+      "kind": "digression",
+      "title": "Custard without eggs",
+      "text": "In 1837 Alfred Bird, a chemist with a shop in Birmingham, made a custard powder from cornflour, colouring and flavouring because his wife, Elizabeth, could not eat eggs. Thickened by starch instead of egg protein, it could be boiled without curdling. Bird's custard became a British staple. A few years later he made one of the first commercial baking powders for the same reason: Elizabeth could not eat yeast either."
+    }
+  }
+}

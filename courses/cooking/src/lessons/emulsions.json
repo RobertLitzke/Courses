@@ -1,0 +1,246 @@
+{
+  "id": "emulsions",
+  "n": 21,
+  "title": "Why does mayonnaise hold, and how do you bring a split sauce back?",
+  "teaches": "Oil and water, emulsifiers in egg yolk, mustard and tahini, droplet size and pouring rate, rescuing a split sauce, vinaigrette and tahini sauce",
+  "parts": [
+    {
+      "title": "The last of the oil",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ten minutes into making aioli by hand, the bowl holds a thick, pale ointment that clings to the whisk, and the cook's arm aches. There is still half a jug of oil to go, so it goes in all at once. A few seconds of whisking later the sauce slackens, turns glossy in the wrong way, and collapses into a thin yellow liquid with streaks of oil running through it. No amount of whisking brings it back."
+        }
+      ]
+    },
+    {
+      "title": "Oil in drops, water around them",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Oil and water do not mix. Shaken together, oil breaks into drops that float up and merge again within a minute. An **emulsion** is a mixture where the drops of one liquid stay suspended in the other: mayonnaise and aioli are drops of oil packed into a little water from yolk and lemon, and milk and cream are drops of butterfat in water. A thick mayonnaise is about three quarters oil, with drops a few thousandths of a millimetre across pressed so close that they cannot flow past each other, which is why it stands in a spoonful."
+        },
+        {
+          "type": "text",
+          "text": "What keeps the drops apart is an **emulsifier**, a molecule or particle that sits at the boundary between oil and water, with one part that prefers each. Egg yolk is full of them: **lecithin**, a fat-like molecule with one end that dissolves in oil and the other in water, and proteins that unfold at the oil's surface. Each new drop the whisk makes is quickly wrapped in a thin coat, and coated drops bump into each other without merging. Mustard helps with fine particles of seed coat and a gum from its seeds, and garlic crushed to a paste helps a little too."
+        }
+      ]
+    },
+    {
+      "title": "Pour slowly until it thickens",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A whisk can only break oil into drops so fast, and the yolk can only coat them so fast. At the start there is only a teaspoon or two of watery yolk in the bowl, with no thick sauce for the whisk to tear the oil apart against, and a few drops at a time is all it can handle. Oil poured faster stays as free oil, and once enough has pooled, the drops already made run into it and the sauce **splits**."
+        },
+        {
+          "type": "text",
+          "text": "As the emulsion builds, it gets easier. The sauce thickens, the whisk has a stiff body to drive new oil into, and each stroke breaks oil into smaller drops, so the pour can speed up to a thin stream."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "split-rescue",
+          "caption": "Oil poured into one egg yolk while whisking by hand: oil held in the sauce as coated drops (gold) and free oil not yet taken up (line). A simple rate model with rough coefficients.",
+          "task": "Get all the oil in, finishing with a stream",
+          "goal": "hold"
+        },
+        {
+          "type": "text",
+          "text": "A stick blender tears oil apart far harder than a whisk. In a tall, narrow jar it starts at the bottom, where the yolk is, and draws the oil down into itself a little at a time as it is lifted, which is why it can take all the oil at once in the recipe below. A sauce can also split from the other end: past about four parts oil to one of water, the drops are packed so tightly that there is no water left to separate them, and the sauce turns stiff, greasy and then breaks. A teaspoon of water or lemon juice whisked in when it gets very thick prevents that."
+        }
+      ]
+    },
+    {
+      "title": "Bringing a split sauce back",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A split mayonnaise cannot be whisked back together, because its drops have merged and there is too little free emulsifier and water to coat them again. The fix is to start a new emulsion and treat the split sauce as the oil. Put a fresh yolk, or a teaspoon of mustard, or even a tablespoon of water, in a clean bowl, and whisk the split sauce into it a few drops at a time, then a thread as it thickens. Within a couple of minutes the whole lot is a thick, glossy sauce again."
+        },
+        {
+          "type": "text",
+          "text": "A hollandaise that splits from too much heat comes back when whisked, a spoonful at a time, into a spoonful of hot water. A vinaigrette is the exception: it was never firmly joined, so when it separates in the fridge it comes back with a shake."
+        }
+      ]
+    },
+    {
+      "title": "Vinaigrette and tahini",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **vinaigrette** is a temporary emulsion of about three parts oil to one of vinegar or lemon. Shaken in a jar, it turns cloudy as the oil breaks into drops in the vinegar, and within minutes it separates again. A teaspoon of mustard slows that a great deal, coating the drops so that the dressing stays creamy for an hour or more, long enough to dress a salad evenly."
+        },
+        {
+          "type": "text",
+          "text": "**Tahini** behaves strangely when liquid first meets it. Stir a few spoons of lemon juice or water into a bowl of runny tahini and it seizes into a stiff, grainy paste, as if it had gone wrong. The sesame's proteins and fine particles are soaking up the small amount of water and sticking together. Keep adding water a spoon at a time and the paste loosens, lightens in colour, and turns into a smooth, pourable sauce, an emulsion of the sesame oil in water held by the sesame's own particles. Cold water gives a paler, fluffier sauce."
+        }
+      ]
+    },
+    {
+      "title": "Raw eggs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mayonnaise and aioli use raw yolk, so lesson 17's *Salmonella* advice applies: pasteurised eggs for anyone at risk, kept in the fridge and eaten within 3 to 4 days. Lemon and vinegar slow bacteria but do not reliably kill them."
+        }
+      ]
+    },
+    {
+      "title": "Try it tonight (15 minutes)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Put 1 egg yolk, ½ teaspoon of mustard and a pinch of salt in a bowl, and set it on a damp tea towel so it does not spin. Whisk in 100 ml (⅓ cup plus 1 tbsp) of neutral oil, the first quarter a few drops at a time, until it is thick. Now pour in another 50 ml (3½ tbsp) all at once and whisk: within a few seconds it should slacken and split into a greasy, thin liquid."
+        },
+        {
+          "type": "text",
+          "text": "Put a second yolk in a clean bowl and whisk the split sauce into it a few drops at a time, then a thread. Watch it turn thick and glossy again as each drop is broken up and coated. Add 1 teaspoon of lemon juice and half a clove of garlic crushed with a pinch of salt, and it is aioli."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: aioli",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 200 ml (¾ cup) · Provençal · 15 minutes",
+          "points": [
+            "1 egg yolk, at room temperature (pasteurised if needed)",
+            "1 to 2 cloves garlic, crushed to a paste with ½ tsp fine salt",
+            "1 tsp Dijon mustard and 2 tsp lemon juice",
+            "100 ml (⅓ cup plus 1 tbsp) neutral oil and 50 ml (3½ tbsp) olive oil, in one jug"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Whisk the yolk, garlic paste, mustard and half the lemon juice in a bowl set on a damp cloth. Add the oil a few drops at a time, whisking constantly, until about a quarter of it is in and the sauce is thick and pale. Then pour the rest in a thin thread, whisking, and add the remaining lemon juice when it gets very stiff. Taste for salt and lemon. With a stick blender, put everything in a tall, narrow jar, let the oil settle on top, then blend from the bottom and slowly lift the blender as the sauce forms, about 30 seconds."
+        },
+        {
+          "type": "text",
+          "text": "Serve it with roast potatoes from lesson 11, grilled vegetables, a bowl of white beans, or as the dip for a plate of blanched green beans from lesson 18. It keeps 3 to 4 days in the fridge.[^allioli]"
+        }
+      ]
+    },
+    {
+      "title": "Recipe: tahini sauce",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 250 ml (1 cup) · Levantine · 5 minutes",
+          "points": [
+            "120 g (½ cup) tahini, well stirred",
+            "3 tbsp lemon juice and 1 small clove garlic, grated",
+            "½ tsp fine salt",
+            "About 6 to 8 tbsp ice-cold water"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Stir the lemon juice, garlic and salt into the tahini. It will seize into a thick, grainy paste; keep going. Whisk in the cold water a tablespoon at a time until the sauce turns pale and smooth and pours like double cream. Use it on roasted vegetables, falafel, grain bowls or the crisp chickpeas from lesson 11. It thickens in the fridge; loosen it with a little more water."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: mustard vinaigrette",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 120 ml (½ cup) · French · 5 minutes",
+          "points": [
+            "2 tbsp red or white wine vinegar",
+            "1 tsp Dijon mustard and ½ tsp honey",
+            "¼ tsp fine salt and black pepper",
+            "6 tbsp (90 ml) olive oil"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Shake everything in a jar with the lid on for 15 seconds, or whisk the vinegar, mustard, honey and salt in a bowl and whisk in the oil in a thin stream. Taste it on a leaf, not from the spoon, since dressing tastes much sharper alone than on salad. Shake again just before using."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on emulsions.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why does mayonnaise split if the first oil goes in too fast?",
+                "choices": [
+                  "The whisk and yolk cannot break up and coat the oil as fast as it arrives, so free oil pools",
+                  "The oil cooks the egg yolk",
+                  "Too much oil dilutes the lemon",
+                  "Fast pouring traps air bubbles that burst"
+                ],
+                "answer": 0,
+                "why": "At the start there is little sauce to shear oil against. Oil that is not broken up and coated collects, and the drops already made merge into it."
+              },
+              {
+                "ask": "How do you rescue a split mayonnaise?",
+                "choices": [
+                  "Whisk it a few drops at a time into a fresh yolk or a spoon of mustard",
+                  "Whisk it harder for several minutes",
+                  "Put it in the fridge to set",
+                  "Add the rest of the oil quickly"
+                ],
+                "answer": 0,
+                "why": "Its drops have merged and need new emulsifier. Starting a new emulsion and adding the split sauce slowly, like oil, coats them again."
+              },
+              {
+                "ask": "Why does a spoon of mustard keep a vinaigrette creamy for longer?",
+                "choices": [
+                  "It coats the oil drops so they do not merge so quickly",
+                  "It makes the vinegar less acidic",
+                  "It adds oil that mixes with water",
+                  "Its acid dissolves the oil"
+                ],
+                "answer": 0,
+                "why": "Mustard's seed-coat particles and gum act as emulsifiers, sitting at the surface of each oil drop and slowing its return to a separate layer."
+              },
+              {
+                "ask": "Tahini turns stiff and grainy when lemon juice is stirred in. What should you do?",
+                "choices": [
+                  "Keep adding water a spoon at a time until it loosens and turns smooth",
+                  "Throw it away; it has curdled",
+                  "Add more tahini",
+                  "Heat it gently"
+                ],
+                "answer": 0,
+                "why": "A little water makes the sesame particles clump; more water separates them into a smooth sauce."
+              },
+              {
+                "ask": "A mayonnaise has become very stiff and greasy-looking partway through. What helps?",
+                "choices": [
+                  "Whisk in a teaspoon of water or lemon juice before adding more oil",
+                  "Add the rest of the oil quickly to loosen it",
+                  "Add another spoon of mustard and nothing else",
+                  "Chill it for ten minutes"
+                ],
+                "answer": 0,
+                "why": "Past about four parts oil to one of water, the drops are too tightly packed. A little water gives them room again."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "An emulsion holds drops of oil in water, kept apart by emulsifiers such as egg yolk's lecithin and proteins, mustard and tahini.",
+    "Oil goes in a few drops at a time until the sauce thickens, then in a thread, with a little water if it turns stiff and greasy.",
+    "To rescue a split sauce, start a new emulsion with a fresh yolk, mustard or water and add the split sauce to it as if it were the oil.",
+    "Tahini seizes when liquid first goes in and turns smooth as more water is added."
+  ],
+  "footnotes": {
+    "allioli": {
+      "kind": "digression",
+      "title": "Aioli without an egg",
+      "text": "The oldest versions of the sauce have no egg at all. Catalan *allioli*, \"garlic and oil\", is made by pounding garlic and salt to a paste in a mortar and working in olive oil drop by drop with the pestle until the sauce turns thick and white. Garlic crushed that finely releases enough of its own fibres and proteins from the broken cells to hold the oil, though the sauce is fragile and a moment's haste splits it. Egg yolk, added later in Provence and elsewhere, made it far easier."
+    }
+  }
+}

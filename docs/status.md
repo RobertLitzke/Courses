@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.1 beta | 16 | 13 | 0 | 10 | 16 | 0 | 0 |
+| [Kitchen Theory](#cooking) | 0.1 beta | 24 | 5 | 0 | 18 | 24 | 0 | 0 |
 | [Rocks & Minerals](#rocks) | 0.1 beta | 11 | 10 | 0 | 11 | 11 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.1 beta | 2026-12-07 | no: 13 lessons to write, 10 to copy-edit, 16 to fact-check |
+| Kitchen Theory | 0.1 beta | 2026-12-07 | no: 5 lessons to write, 18 to copy-edit, 24 to fact-check |
 | Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 10 lessons to write, 11 to copy-edit, 11 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -700,7 +700,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Kitchen Theory <a id="cooking"></a>
 
-`courses/cooking`, version 0.1 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. Lessons 1 to 14 written 7 Dec 2026; 1 to 6 revised by Rob with Gemini; figures are drawn stills and live figures, with no photos planned for now.
+`courses/cooking`, version 0.1 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. Lessons 1 to 24 written 7 Dec 2026; 1 to 6 revised by Rob with Gemini; figures are drawn stills and live figures, with no photos planned for now.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -720,14 +720,14 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 14 | Why won't my beans soften? (`beans`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Seed coats and pectin, old beans and hard water, soaking in salted water, acid and calcium keeping beans firm, baking soda, cooking kidney beans safely, and aquafaba. |
 | 15 | How does a pressure cooker cook chickpeas in 40 minutes? (`pressure`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Boiling point and pressure, how much faster food cooks at 115 to 121 °C, what pressure suits and what it does not, altitude, and using a pressure cooker safely. |
 | 16 | Why does a stir-fry need a hot wok and small batches? (`wok`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Heat capacity and recovery, burner power at home and in a restaurant, the wok's shape and zones, wok hei, cooking in batches with everything ready, and frying in a wok. |
-| 17 | Why do custards curdle? (`eggs`) |  | planned, listed as coming |  | How heat sets protein, egg temperatures and time, water baths and tempering. |
-| 18 | Why does broccoli go grey and soft? (`vegetables`) |  | planned, listed as coming |  | Cell walls and pectin, chlorophyll and acid, blanching, and potatoes that hold their shape. |
-| 19 | Why is my sauce lumpy, or thin? (`starch`) |  | planned, listed as coming |  | Starch swelling, flour and cornflour, roux and slurries, and what thins a sauce. |
-| 20 | Why is my tofu soggy, and why does crisp go soft? (`crisp`) |  | planned, listed as coming |  | Crisp surfaces, water moving into a crisp crust, starch coats, and how to flavour and crisp tofu. |
-| 21 | Why does mayonnaise hold, and how do you bring a split sauce back? (`emulsions`) |  | planned, listed as coming |  | Oil, water and emulsifiers, droplet size, and rescuing aioli, vinaigrette and tahini. |
-| 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | planned, listed as coming |  | Casein and calcium, cheeses that hold or melt, smooth cheese sauces, and yogurt in a hot curry. |
-| 23 | Can you make bread without kneading? (`bread`) |  | planned, listed as coming |  | Yeast, gluten, and time doing the work of kneading. |
-| 24 | Can you make a set dessert in an hour? (`dessert`) |  | planned, listed as coming |  | What sets a dessert and how long each takes: agar, starch, chocolate and eggs. |
+| 17 | Why do custards curdle? (`eggs`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | How heat sets egg proteins, the temperatures at which white and yolk set, time as well as temperature, custards and their curdling point, water baths and tempering, and eggs cooked safely. |
+| 18 | Why does broccoli go grey and soft? (`vegetables`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Cell walls and pectin, chlorophyll turning olive with heat and acid, blanching and shocking, calcium and acid keeping vegetables firm, and potatoes that hold their shape. |
+| 19 | Why is my sauce lumpy, or thin? (`starch`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Starch granules swelling in hot liquid, flour, cornflour and potato starch, roux and slurries, why lumps form, what thins a sauce, and risotto's starch. |
+| 20 | Why is my tofu soggy, and why does crisp go soft? (`crisp`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Crispness as a dry, glassy surface, water moving from a wet centre into a crisp crust, thin starch coats, what tofu is, why marinades barely get in, and what does flavour tofu. |
+| 21 | Why does mayonnaise hold, and how do you bring a split sauce back? (`emulsions`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Oil and water, emulsifiers in egg yolk, mustard and tahini, droplet size and pouring rate, rescuing a split sauce, vinaigrette and tahini sauce. |
+| 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Casein and calcium, cheeses set by acid and by rennet, which cheeses melt, stretch or hold, smooth cheese sauces with starch or sodium citrate, and yogurt in a hot curry. |
+| 23 | Can you make bread without kneading? (`bread`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Yeast and fermentation, gluten from flour and water, time doing the work of kneading, hydration, tenderness in cakes and pastry, and baking soda and powder. |
+| 24 | Can you make a set dessert in an hour? (`dessert`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set. |
 | 25 | How do you get everything done at once? (`weeknight`) |  | planned, listed as coming |  | The critical path, mise en place, and flavour bases kept ready. |
 | 26 | How do you change a recipe and still have it work? (`adapt`) |  | planned, listed as coming |  | Scaling, substituting by job, and fixing a dish mid-cook. |
 | 27 | How do you cook once and eat well all week? (`meal-prep`) |  | planned, listed as coming |  | Components not meals, cooling and storing safely, and assembling fresh. |
