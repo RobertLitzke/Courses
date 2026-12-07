@@ -1,0 +1,293 @@
+{
+  "id": "no-recipe",
+  "n": 29,
+  "title": "Can you cook without a recipe?",
+  "teaches": "A framework for any savoury dish (fat, aromatics, main ingredients, liquid, seasoning and a finish), choosing a direction by cuisine, ratios worth remembering, planning the order, and tasting before serving",
+  "parts": [
+    {
+      "title": "Half a cabbage and a tin of chickpeas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nothing is planned for dinner, and the fridge holds half a white cabbage, four eggs, the end of a block of feta, a lemon and some natural yogurt. The cupboard adds a tin of chickpeas, garlic, a few spices and a jar of seeds, and no recipe calls for exactly that."
+        }
+      ]
+    },
+    {
+      "title": "Most savoury dishes share a skeleton",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The layers of lesson 13's pot sit under most savoury dishes, wet or dry, and each is a decision to make in order."
+        },
+        {
+          "type": "diagram",
+          "id": "tree",
+          "caption": "The parts of a savoury dish, and the lessons that explain each.",
+          "options": {
+            "layout": "across",
+            "root": {
+              "label": "A dish",
+              "children": [
+                {
+                  "label": "Fat",
+                  "note": "oil, butter or ghee, chosen by the heat (4)",
+                  "color": "oil"
+                },
+                {
+                  "label": "Aromatics",
+                  "note": "onion, garlic, ginger and spices bloomed in the fat (4, 7)",
+                  "color": "aroma"
+                },
+                {
+                  "label": "Main ingredients",
+                  "note": "cut and cooked by what each needs: seared, roasted, simmered (8 to 12, 18)",
+                  "color": "soft"
+                },
+                {
+                  "label": "Liquid, or none",
+                  "note": "a stew, a braise, or a dry roast or stir-fry (12, 13)",
+                  "color": "water"
+                },
+                {
+                  "label": "Seasoning",
+                  "note": "salt from the start, umami for depth, both checked at the end (2, 5)",
+                  "color": "salt"
+                },
+                {
+                  "label": "Finish",
+                  "note": "acid, fresh herbs, crunch and a little richness at the end (1, 3, 7)",
+                  "color": "sour"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "For the fridge above, the main ingredients are cabbage, chickpeas and eggs. Cabbage is mostly water, and given high dry heat its edges char and sweeten, as lesson 11 found on a roasting tray; boiled, it turns sulphurous and soft (lesson 18). Chickpeas from a tin are already cooked, so they only need flavour and a crisp edge, which a hot pan with spices in the oil gives them in under 10 minutes. Eggs cook last, since they are done in minutes and turn rubbery if they wait. The feta, yogurt and lemon belong to the finish."
+        }
+      ]
+    },
+    {
+      "title": "A direction from a cuisine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The skeleton says what kind of thing goes in at each step; a cuisine says which. Cumin, turmeric and chilli bloomed in ghee and a finish of lime and coriander take the same cabbage and chickpeas towards India. Garlic, paprika and chilli in olive oil, finished with garlicky yogurt, lemon, dill and feta, take them to the eastern Mediterranean, the way the recipe below goes. Ginger, garlic and spring onion with soy sauce, rice vinegar and chilli oil take them to China. The branch on cuisines looks at each of these systems in turn. Choosing the aromatics and the finish from one kitchen keeps a dish coherent, while the order of the steps stays the same."
+        }
+      ]
+    },
+    {
+      "title": "Ratios worth remembering",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some proportions recur so often that knowing them saves looking up most recipes.[^escoffier]"
+        },
+        {
+          "type": "key_ideas",
+          "title": "Proportions from earlier lessons",
+          "points": [
+            "Salt: up to about 1 percent of the food's weight, less where cheese or soy sauce bring their own, and 10 g a litre for pasta or vegetable water (lesson 2)",
+            "Vinaigrette: 3 parts oil to 1 part vinegar or lemon, with a spoon of mustard to hold it (lesson 21)",
+            "Quick pickle: equal parts vinegar and water, with 1 tsp salt and 1 tbsp sugar for each 240 ml (1 cup) of the mixture (lesson 3)",
+            "Rice: 360 ml (1½ cups) water to 1 cup of long-grain rice in a small lidded pot, more in a wider one (lesson 12)",
+            "Roux: equal weights of butter and flour; 30 g of each thickens 500 ml (2 cups) of milk to a coating sauce (lesson 19)",
+            "Bread: 65 to 75 percent water to the flour's weight, and 2 percent salt (lesson 23)",
+            "Agar powder: 1 g sets 250 ml (1 cup) firm, and half that gives a soft set (lesson 24)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Start with the longest step",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With no recipe to set the order, the rule from lesson 25 does: start whatever takes longest and needs least attention. Here that is the cabbage, cut into wedges and roasting for 25 minutes. The chickpeas, the yogurt sauce and the eggs fit inside that time, with the eggs last. Read the plan through once before starting, the way you would a recipe, and set out what each step needs."
+        }
+      ]
+    },
+    {
+      "title": "Taste before it goes to the table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The last step is the one from lesson 1: taste, and work out what is missing before reaching for the salt."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "clue-board",
+          "caption": "The roast cabbage, chickpeas, eggs and feta on garlic yogurt, tasted just before serving. It is good, but heavy and a little dull.",
+          "task": "Show the clues one by one",
+          "goal": "clues",
+          "options": {
+            "ideas": [
+              {
+                "name": "More salt"
+              },
+              {
+                "name": "More fat"
+              },
+              {
+                "name": "Something crunchy"
+              },
+              {
+                "name": "Something sour"
+              }
+            ],
+            "clues": [
+              {
+                "name": "Seasoned",
+                "text": "The cabbage and chickpeas were salted as they cooked, and the feta is salty too",
+                "rules": [
+                  "More salt"
+                ]
+              },
+              {
+                "name": "Rich already",
+                "text": "Olive oil, runny yolks and feta give the plate plenty of richness",
+                "rules": [
+                  "More fat"
+                ]
+              },
+              {
+                "name": "Textured",
+                "text": "The cabbage has charred edges, the chickpeas are crisp and there are toasted seeds on top",
+                "rules": [
+                  "Something crunchy"
+                ]
+              },
+              {
+                "name": "Nothing sharp",
+                "text": "The yogurt is mild, and no vinegar or citrus has touched the dish yet",
+                "rules": []
+              }
+            ],
+            "guess": "What does the dish need?",
+            "intro": "Guess first, then show the clues.",
+            "end": "Something sour. A squeeze of lemon over the whole plate lifts the richness, as it lifted a heavy dal in lesson 3. Salt would only have made it heavier."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Heaviness with enough salt is usually a want of acid, as here; flatness is usually a want of salt, and a plate of one soft texture wants crunch. Make one change at a time and taste again after each."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: roast cabbage with crisp chickpeas, eggs and feta",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 2 · eastern Mediterranean, from the fridge · 20 minutes active, 45 total including heating the oven",
+          "points": [
+            "½ white or pointed cabbage (about 500 g), cut into 4 wedges through the core",
+            "4 tbsp (60 ml) olive oil and 1 tsp fine salt",
+            "1 tin (400 g) chickpeas, drained and patted dry; 2 cloves garlic, sliced",
+            "1 tsp sweet or smoked paprika and ½ tsp chilli flakes",
+            "2 to 4 eggs",
+            "Garlic yogurt: 150 g (⅔ cup) natural yogurt, ½ clove garlic, grated, and a pinch of salt",
+            "To finish: 60 g (2 oz) feta, the lemon, a handful of dill or parsley, 2 tbsp pumpkin or sunflower seeds"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oven to 230 °C (450 °F, gas 8), or 210 °C (410 °F) with a fan, with a tray inside. Brush the cabbage wedges with half the oil, salt them, and lay them cut side down on the hot tray. Roast for 25 to 30 minutes, turning once, until the edges are deeply browned and the core is tender to a knife."
+        },
+        {
+          "type": "text",
+          "text": "Meanwhile stir the garlic yogurt together, and toast the seeds in a dry frying pan for 2 to 3 minutes, until they pop, then tip them out. In the same pan, heat the rest of the oil over medium-high heat and fry the chickpeas with a pinch of salt for 6 to 8 minutes, shaking, until they crackle and colour. Turn the heat to low, add the garlic for a minute until golden, then the paprika and chilli for 20 seconds, and tip everything into a bowl. To boil the eggs, lower them into boiling water 8 minutes before the cabbage is ready and cook them for 6½; to fry them, use the same pan in the last 4 minutes."
+        },
+        {
+          "type": "text",
+          "text": "Spread the garlic yogurt on plates, add the cabbage and the chickpeas with their spiced oil, and top with the eggs. Crumble over the feta and scatter with herbs and seeds. Taste a forkful with everything on it before reaching for the lemon, then squeeze it over and taste again."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions to finish the course.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A pot of lentils with onion, garlic and cumin tastes heavy and dull, though it is well salted. What should go in first?",
+                "choices": [
+                  "A squeeze of lemon or a spoon of vinegar",
+                  "More salt",
+                  "A knob of butter",
+                  "More cumin"
+                ],
+                "answer": 0,
+                "why": "Heaviness with enough salt usually means no acid. Acid lifts richness; more salt or fat would make it heavier."
+              },
+              {
+                "ask": "Why do the aromatics usually go into the fat before the liquid?",
+                "choices": [
+                  "Many aroma compounds dissolve in fat and develop in its heat, which water at 100 °C cannot do",
+                  "Fat stops the aromatics burning",
+                  "Liquid would wash the aromatics away",
+                  "It makes the dish less oily"
+                ],
+                "answer": 0,
+                "why": "Blooming spices and softening onions in fat draws out and changes their flavour; in water they cannot get hotter than 100 °C."
+              },
+              {
+                "ask": "With no recipe, which part of the dish should be started first?",
+                "choices": [
+                  "The one that takes longest and needs the least attention",
+                  "The one that is quickest to cook",
+                  "The one listed first in a similar recipe",
+                  "The garnish, so it is ready"
+                ],
+                "answer": 0,
+                "why": "The longest chain sets the finish, and work that runs on its own leaves the hands free for the rest."
+              },
+              {
+                "ask": "A vinaigrette is to dress a salad for four. What proportion of oil to vinegar is a good starting point?",
+                "choices": [
+                  "About 3 to 1",
+                  "About 1 to 1",
+                  "About 1 to 3",
+                  "About 10 to 1"
+                ],
+                "answer": 0,
+                "why": "Three parts oil to one of acid balances most dressings; taste it on a leaf and adjust."
+              },
+              {
+                "ask": "Using the same fridge of vegetables, what most decides whether a dish tastes Indian, eastern Mediterranean or Chinese?",
+                "choices": [
+                  "The aromatics and the finish chosen",
+                  "The cooking method",
+                  "The cut of the vegetables",
+                  "How long it cooks"
+                ],
+                "answer": 0,
+                "why": "The skeleton of steps is shared; the spices, aromatics and finishing flavours belong to a kitchen."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Most savoury dishes are built in the same order: fat, aromatics, main ingredients cooked by what each needs, liquid or none, seasoning, and a finish.",
+    "Choose the aromatics and the finish from one cuisine, and the dish holds together whatever the main ingredients are.",
+    "A few ratios replace most recipes, among them 1 percent salt, 3 parts oil to 1 of acid in a dressing, and equal weights of butter and flour in a roux.",
+    "Taste before serving and make one change at a time, reaching for acid when a well-salted dish tastes heavy."
+  ],
+  "footnotes": {
+    "escoffier": {
+      "kind": "digression",
+      "title": "Five sauces for a whole kitchen",
+      "text": "French cooks reduced their sauces to a system long before anyone wrote down ratios for home cooks. In the early nineteenth century Antonin Carême sorted them into four great sauces from which the rest were made. In *Le Guide culinaire* of 1903, Auguste Escoffier settled on five mother sauces, among them béchamel, hollandaise and tomato, and showed how hundreds of others followed from each by adding a flavouring or a garnish. Most of the sauces in the book were one of the five with something added."
+    }
+  }
+}

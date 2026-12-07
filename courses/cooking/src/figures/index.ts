@@ -16,6 +16,7 @@ import { phLadderStill } from './ph-ladder';
 import { heatBenchFigure } from './heat-bench';
 import { crowdedPanFigure } from './crowded-pan';
 import { splitRescueFigure } from './split-rescue';
+import { kitchenTimelineFigure } from './kitchen-timeline';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -27,4 +28,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   'heat-bench': heatBenchFigure,
   'crowded-pan': crowdedPanFigure,
   'split-rescue': splitRescueFigure,
+  'kitchen-timeline': kitchenTimelineFigure,
 };

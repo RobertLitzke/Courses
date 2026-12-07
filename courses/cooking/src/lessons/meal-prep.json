@@ -1,0 +1,266 @@
+{
+  "id": "meal-prep",
+  "n": 27,
+  "title": "How do you cook once and eat well all week?",
+  "teaches": "Cooking components instead of whole meals, what keeps in the fridge or freezer and what must be made fresh, cooling and storing cooked food safely, and assembling something new each day",
+  "parts": [
+    {
+      "title": "Wednesday dinner in eight minutes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On Wednesday evening dinner takes eight minutes: rice and black beans warmed in a pan, roast squash from a box, pickled onions, tahini sauce and a fried egg with a crisp edge. Everything but the egg was cooked on Sunday afternoon in about an hour. On Monday the same boxes made a burrito bowl, and on Tuesday tacos, and none of the three nights tasted like the one before."
+        }
+      ]
+    },
+    {
+      "title": "Cook parts, not meals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A finished dish is fixed: its flavours and textures are set, and every portion is the same. Prepared **components** stay open. A pot of plain rice, a pot of beans in their broth, a tray of roast vegetables, a sauce and a jar of quick pickles can be put together into a burrito bowl on Monday, tacos on Tuesday and a grain salad with tahini on Wednesday, and each tastes like a different meal because the combination and the last additions change."
+        },
+        {
+          "type": "text",
+          "text": "The components worth cooking ahead are the slow ones, whose hands-on time is small and whose cooking time is long: grains, dried beans, roast vegetables, a braise, a batch of onion masala (lesson 25). The parts that suffer from waiting are left for the day: anything crisp, anything dressed with acid, delicate greens, herbs and fried eggs. The planning of lesson 25 applies to the cooking session too."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "kitchen-timeline",
+          "caption": "A Sunday session of five components and one cook. Dark bars are hands-on work, pale bars cook, roast or pickle on their own. The beans were soaked the night before.",
+          "task": "Finish the session as early as any order can",
+          "goal": "prep",
+          "options": {
+            "mode": "prep"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The beans, pressure-cooked for 25 minutes plus the time to come up to pressure and down again (lesson 15), and the squash, roasting for 30 to 35, set the length of the session. Started in the first quarter of an hour, they leave the pickles, the rice and the sauce to be done while they cook, and the whole session takes under an hour, most of it spent away from the stove."
+        }
+      ]
+    },
+    {
+      "title": "Fridge, freezer or the day",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cooked components keep in the fridge for 3 to 4 days, the US Department of Agriculture's guidance, which this course follows. Whatever will not be eaten by then is better frozen on the day it is cooked than on the day it is about to turn."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Components of a week's meals, and where each belongs.",
+          "task": "Sort all nine",
+          "goal": "sorted",
+          "options": {
+            "ask": "Where does it go?",
+            "groups": [
+              {
+                "name": "Fridge, for 3 to 4 days",
+                "color": "soft"
+              },
+              {
+                "name": "Freezer",
+                "color": "cold"
+              },
+              {
+                "name": "Make it on the day",
+                "color": "ink"
+              }
+            ],
+            "items": [
+              {
+                "name": "Roast squash for this week",
+                "group": 0,
+                "why": "It keeps its texture for several days in the fridge and reheats well in a hot oven."
+              },
+              {
+                "name": "Tahini sauce",
+                "group": 0,
+                "why": "It thickens as it chills; loosen it with water. Thawed from frozen it can turn grainy."
+              },
+              {
+                "name": "A double batch of black beans in their broth",
+                "group": 1,
+                "why": "Beans freeze well in their liquid for 3 months, which protects them from drying out."
+              },
+              {
+                "name": "Cooked rice for next week",
+                "group": 1,
+                "why": "Rice keeps only 3 to 4 days chilled, but frozen flat in portions it reheats in minutes."
+              },
+              {
+                "name": "Onion masala",
+                "group": 1,
+                "why": "Frozen in portions, it goes straight into a hot pan (lesson 25)."
+              },
+              {
+                "name": "Salad leaves with dressing",
+                "group": 2,
+                "why": "Salt and acid draw water out of the leaves, which wilt within an hour (lesson 2)."
+              },
+              {
+                "name": "Crisp-fried tofu",
+                "group": 2,
+                "why": "Its crust softens as water moves in from the moist centre (lesson 20)."
+              },
+              {
+                "name": "Aioli",
+                "group": 0,
+                "why": "It keeps 3 to 4 days in the fridge; frozen, the ice crystals break the emulsion and it splits as it thaws."
+              },
+              {
+                "name": "Sliced avocado",
+                "group": 2,
+                "why": "Cut, it browns within hours as its enzymes meet the air."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Freezing is hardest on foods with a lot of water held in delicate cells. As water freezes it forms crystals that pierce the cell walls, the same effect that opens up frozen tofu (lesson 20). Cucumber, lettuce and raw tomato collapse into a limp, watery mess when thawed. Cooked beans, grains, stews and sauces that are not emulsions, whose structure has already been softened by cooking, barely notice. Freezing faster helps: food spread flat in a thin bag freezes in an hour or two, a deep tub over a day, and smaller crystals do less damage.[^birdseye]"
+        }
+      ]
+    },
+    {
+      "title": "Cooling and storing safely",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bacteria that cause food poisoning multiply fastest between about 4 and 60 °C (40 and 140 °F), and a big pot of cooked food left on the stove to cool spends hours in that range. The USDA's rule is to refrigerate cooked food within **2 hours** of cooking. Cooked rice gets a stricter rule in this course, into the fridge within **1 hour**, because of a bacterium that lesson 28 describes. The fridge itself should be at or below 4 °C (40 °F)."
+        },
+        {
+          "type": "text",
+          "text": "Divide a large batch into shallow containers, no more than about 5 cm (2 in) deep, so heat leaves through a short distance, by the square law of lesson 8. Spread rice on a tray to steam off for 10 to 15 minutes, then box it in meal-sized portions, since leftovers should be reheated only once. It is fine to put warm food in the fridge; a fridge is built to cope, and a covered pot left on the side to cool overnight is far riskier. Label each box with the day it was cooked, eat it within 3 to 4 days, and reheat it until steaming hot all through, 74 °C (165 °F)."
+        }
+      ]
+    },
+    {
+      "title": "Something crisp, something sharp",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Food cooked days ago tastes duller than food just made, because aromas escape or react and textures soften together. A prepared meal comes back to life with something crunchy added at the table, such as toasted seeds, tortilla chips, raw cabbage, radishes or a fried egg with a crisp edge, and something sharp, such as pickled onions, lime, or a spoon of yogurt (lesson 3), with fresh herbs or a few drops of chilli oil to finish."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: a Sunday prep, and three bowls",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Three dinners for 2, with rice and beans left to freeze · about 35 minutes active, 1 hour total",
+          "points": [
+            "Black beans: 500 g (1 lb) dried, soaked overnight in salted water as in lesson 14 and pressure-cooked as in lesson 15 (or 3 tins, drained)",
+            "Rice: 2 cups (370 g), cooked as in lesson 12",
+            "Roast squash: 1 butternut squash (about 1.2 kg or 2⅔ lb), peeled and cut into 2.5 cm (1 in) cubes; 3 tbsp olive oil, 1 tsp fine salt, 1 tsp ground cumin, 1 tsp smoked paprika",
+            "1 jar of pickled red onions, from the recipe in lesson 3",
+            "1 batch of tahini sauce, from the recipe in lesson 21",
+            "On the day: limes, coriander, feta, tortilla chips or warm tortillas, shredded cabbage, toasted pumpkin seeds, eggs"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Start the beans in the pressure cooker. Heat the oven to 220 °C (425 °F, gas 7), or 200 °C (400 °F) with a fan, toss the squash with the oil, salt and spices and spread it over two trays so the cubes do not touch (lesson 11); roast for 30 to 35 minutes, turning once, until browned at the edges. Make the pickled onions next, then start the rice, and make the tahini sauce last. Spread the rice on a tray to steam off, box everything in shallow containers within the hour, and freeze on the same day whatever will not be eaten by Wednesday."
+        },
+        {
+          "type": "text",
+          "text": "**Monday, a burrito bowl.** Warm rice and beans, topped with squash, pickled onions, crumbled feta, coriander and a squeeze of lime, with tortilla chips for crunch."
+        },
+        {
+          "type": "text",
+          "text": "**Tuesday, tacos.** Mash a portion of beans in a hot pan with a little of their broth and a pinch of cumin until thick. Fill warm tortillas with the beans, squash and shredded cabbage, and spoon over tahini sauce thinned with lime juice."
+        },
+        {
+          "type": "text",
+          "text": "**Wednesday, a warm squash and rice salad.** Toss rice reheated until steaming with warm squash, a handful of herbs and pumpkin seeds, dress it with tahini sauce and pickled onions, and top it with a fried egg."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on cooking ahead.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why do cooked components make for better weekday meals than one big batch of a finished dish?",
+                "choices": [
+                  "They can be combined differently and finished fresh each day, so each meal tastes new",
+                  "They keep longer in the fridge than a finished dish",
+                  "They need less cooking in total",
+                  "They freeze better than any finished dish"
+                ],
+                "answer": 0,
+                "why": "A finished dish is the same every night. Components plus a fresh, crisp or sharp addition give a different meal each time."
+              },
+              {
+                "ask": "How soon should cooked rice go into the fridge, by this course's rule?",
+                "choices": [
+                  "Within 1 hour",
+                  "Within 2 hours, like other cooked food",
+                  "Within 4 hours",
+                  "Once it has cooled completely, however long that takes"
+                ],
+                "answer": 0,
+                "why": "Rice gets a stricter rule than the USDA's 2 hours for other cooked food, because of a toxin described in lesson 28."
+              },
+              {
+                "ask": "Why should a big batch of stew be divided into shallow containers before chilling?",
+                "choices": [
+                  "Heat leaves a thin layer far faster, so it spends less time warm enough for bacteria to grow",
+                  "Shallow containers stop the stew from freezing",
+                  "Deep containers make the fridge too cold",
+                  "The stew keeps its flavour better in shallow containers"
+                ],
+                "answer": 0,
+                "why": "By the square law, a layer half as deep cools in about a quarter of the time."
+              },
+              {
+                "ask": "Why does a cucumber turn limp and watery when frozen and thawed, while cooked beans do not?",
+                "choices": [
+                  "Ice crystals pierce the cucumber's delicate, water-filled cells; the beans' structure is already softened by cooking",
+                  "Cucumbers absorb water from the freezer",
+                  "Beans contain antifreeze proteins",
+                  "Frozen cucumbers lose their salt"
+                ],
+                "answer": 0,
+                "why": "Raw vegetables rely on full, intact cells for crunch. Freezing breaks them; cooked food has little crunch left to lose."
+              },
+              {
+                "ask": "A box of roast squash cooked on Sunday will not be eaten until the following week. What should happen to it?",
+                "choices": [
+                  "Freeze it on Sunday, once it has cooled",
+                  "Keep it in the fridge until Wednesday, then freeze it",
+                  "Keep it in the fridge until it smells off",
+                  "Leave it out overnight to cool, then freeze it"
+                ],
+                "answer": 0,
+                "why": "Cooked food keeps 3 to 4 days chilled, and freezing it on the day it is cooked keeps it at its best; smell is no guide to safety."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Cook slow components such as grains, beans, roast vegetables and sauces ahead, and combine them differently each day with something crisp and something sharp added fresh.",
+    "Cooked food keeps 3 to 4 days in a fridge at or below 4 °C; freeze anything that will not be eaten by then on the day it is cooked.",
+    "Refrigerate cooked food within 2 hours and cooked rice within 1 hour, in shallow containers so it cools fast.",
+    "Freezing ruins raw, watery vegetables and emulsions, but beans, grains, stews and most cooked sauces freeze well."
+  ],
+  "footnotes": {
+    "birdseye": {
+      "kind": "digression",
+      "title": "Frozen fast in Labrador",
+      "text": "Between 1912 and 1915 the American naturalist Clarence Birdseye worked as a fur trader in Labrador, where he watched Inuit fishers lay their catch on the ice at about −40 °C. It froze almost at once, and months later, thawed and cooked, it tasted nearly fresh, unlike the slowly frozen food sold in American shops, which thawed soft and leaking. Birdseye worked out that the difference was the size of the ice crystals, and in the 1920s built machines that froze food fast between chilled metal plates. The frozen-food company he sold in 1929 still carries a version of his name."
+    }
+  }
+}

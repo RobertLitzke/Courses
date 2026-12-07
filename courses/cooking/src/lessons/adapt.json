@@ -1,0 +1,305 @@
+{
+  "id": "adapt",
+  "n": 26,
+  "title": "How do you change a recipe and still have it work?",
+  "teaches": "Scaling a recipe up or down, what does not scale with the weights, substituting an ingredient by the job it does, the swaps that fail, and fixing a dish as it cooks",
+  "parts": [
+    {
+      "title": "Half a sauce, twice as salty",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tomato sauce for pasta serves four, and there are two at the table, so every ingredient is halved by weight, salt included. The sauce goes into the 28 cm (11 in) frying pan the recipe names and simmers, uncovered, for the 20 minutes it gives. It comes out thick enough to catch on the bottom, and too salty to eat without a lot of pasta."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "clue-board",
+          "caption": "A tomato sauce for four, halved for two and cooked in the recipe's own pan for the recipe's own time.",
+          "task": "Show the clues one by one",
+          "goal": "clues",
+          "options": {
+            "ideas": [
+              {
+                "name": "The salt was not halved"
+              },
+              {
+                "name": "The spices were old"
+              },
+              {
+                "name": "The pan lost as much water as it would for four"
+              }
+            ],
+            "clues": [
+              {
+                "name": "Weighed",
+                "text": "The salt was weighed out at exactly half",
+                "rules": [
+                  "The salt was not halved"
+                ]
+              },
+              {
+                "name": "Aroma, not salt",
+                "text": "Old spices taste dusty and flat; they do not add salt or take away water",
+                "rules": [
+                  "The spices were old"
+                ]
+              },
+              {
+                "name": "Same surface",
+                "text": "A pot loses water through its open surface, and the same pan over the same heat loses about the same amount a minute whatever is in it",
+                "rules": []
+              }
+            ],
+            "guess": "Why did the halved sauce come out salty and dry?",
+            "intro": "Guess first, then show the clues.",
+            "end": "The pan. Over 20 minutes it boiled off about as much water as it would have from the full recipe, but from half the liquid, so a much larger share went and the salt was left in less sauce."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Weights scale, pans do not",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The ingredients of most recipes scale cleanly by weight. What does not scale is anything that depends on the pan or on the size of each piece."
+        },
+        {
+          "type": "text",
+          "text": "**Evaporation** goes by surface and time (lesson 12), not by the amount in the pot. A halved stew in the same wide pan loses as much water as the whole one, so cook it in a smaller pan, or keep the lid half on, and add the liquid back as it thickens. Doubled in the same pan, a soup reduces too little and comes out thin. **Crowding** works the other way: twice the mushrooms in one pan, or twice the vegetables on one tray, will steam instead of browning (lessons 10 and 11), so a doubled recipe needs two pans or two trays, not one fuller one."
+        },
+        {
+          "type": "text",
+          "text": "**Cooking time** follows the size of each piece, not the quantity. A double batch of potato cubes takes the same time to soften once the water is back at a simmer; it only takes longer to come up to the boil. A cake is different, because doubling it in a deeper tin makes the piece itself thicker, and by lesson 8's square law twice the depth needs far more than twice the time. Bake a doubled cake in two tins of the original size."
+        },
+        {
+          "type": "text",
+          "text": "**Salt and chilli** are best scaled and then checked. Add about three quarters of the scaled salt when the recipe says to, taste at the end, and add the rest if it needs it, since a pan that reduced more or less than the recipe's leaves the salt stronger or weaker."
+        }
+      ]
+    },
+    {
+      "title": "Swap by the job, not the name",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every ingredient in a recipe is there to do something: add acid, add fat, add savoury depth, thicken, or raise a batter. A missing ingredient can be replaced by another that does the same job, even if it looks nothing like it. Tamarind can stand in for lime in a curry. A tablespoon of white miso can do much of the work of a handful of parmesan, since both bring glutamate (lesson 5). For buttermilk,[^buttermilk] which a pancake batter needs for its acid as well as its liquid, stir a tablespoon of lemon juice or vinegar into 240 ml (1 cup) of milk and leave it for 5 minutes."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Swaps that work, sorted by the job each ingredient does.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "What job does the swap do?",
+            "groups": [
+              {
+                "name": "Acid",
+                "color": "sour"
+              },
+              {
+                "name": "Richness",
+                "color": "rich"
+              },
+              {
+                "name": "Savoury depth",
+                "color": "umami"
+              },
+              {
+                "name": "Thickening",
+                "color": "starch"
+              }
+            ],
+            "items": [
+              {
+                "name": "Tamarind paste for lime in a curry",
+                "group": 0,
+                "why": "Both bring sourness; tamarind adds a fruity, darker edge."
+              },
+              {
+                "name": "Milk soured with lemon juice for buttermilk",
+                "group": 0,
+                "why": "The batter needs the acid to react with its baking soda."
+              },
+              {
+                "name": "Coconut milk for cream in a curry",
+                "group": 1,
+                "why": "Both carry fat that rounds the sauce and holds the aroma of the spices (lesson 4)."
+              },
+              {
+                "name": "Full-fat yogurt, stabilised with flour, for cream",
+                "group": 1,
+                "why": "Less fat, with a sour edge; the flour keeps it from splitting in the heat (lesson 22)."
+              },
+              {
+                "name": "White miso for parmesan in a sauce",
+                "group": 2,
+                "why": "Both are rich in glutamate; miso also brings salt, so cut the salt."
+              },
+              {
+                "name": "Soy sauce for some of the salt in a stew",
+                "group": 2,
+                "why": "It salts and adds glutamate at the same time."
+              },
+              {
+                "name": "Potato starch for cornflour",
+                "group": 3,
+                "why": "Both thicken; potato starch thickens at a lower heat and gives a clearer sauce, and boiled hard it thins, so add it at the end."
+              },
+              {
+                "name": "Mashed beans for some of the cream in a soup",
+                "group": 3,
+                "why": "Their starch and fibre thicken the soup about as well as a little cream."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some swaps fail because the two ingredients only look alike. **Baking soda and baking powder** are not interchangeable: soda is about three times stronger and needs an acid in the batter, while powder carries its own (lesson 23). **Flours** differ in protein, so bread flour makes a tough cake and cake flour a weak loaf. **Low-fat yogurt or milk** in a hot sauce curdles where cream would not (lesson 22). And a swap that changes the water in a dish, such as frozen spinach for fresh or tinned tomatoes for fresh ones, changes how long it needs to reduce."
+        }
+      ]
+    },
+    {
+      "title": "Fixing a dish as it cooks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Taste at each layer, from the base to the finish, while there is still time to change course. Taste a dish meant to be eaten cold, such as a potato salad, once it is cold too, since cold food tastes less sweet and a little less salty than the same food warm, and it usually needs more seasoning then."
+        },
+        {
+          "type": "key_ideas",
+          "title": "Faults and fixes",
+          "points": [
+            "Too thin: simmer uncovered to reduce, or stir in a slurry of cornflour and cold water and bring it back to the boil (lesson 19)",
+            "Too thick: loosen with hot water or stock, then taste again, since the salt is now diluted",
+            "Too salty: add more of the unsalted bulk, such as beans, vegetables, unsalted liquid or coconut milk; acid and fat make salt seem softer but take none away",
+            "Too sweet: a squeeze of lemon or a splash of vinegar, then salt (lesson 1)",
+            "Too sour: a pinch of sugar or a spoon of fat or cream; in a tomato sauce, a small pinch of baking soda neutralises some acid, though too much tastes soapy",
+            "Too hot: more of everything else, or dairy or coconut milk (lesson 6)",
+            "Flat: salt first, then acid, then fresh herbs or a little fat to finish"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recipe: chickpea and cauliflower curry, adapted three ways",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 4 · Indian · 20 minutes active, 45 total",
+          "points": [
+            "3 tbsp oil and 1 tsp cumin seeds",
+            "2 onions, finely chopped; 1 tbsp ginger and 4 cloves garlic, grated",
+            "2 tsp ground coriander, 1 tsp ground turmeric, 1 tsp Kashmiri chilli powder, 1 tsp garam masala",
+            "1 tin (400 g) chopped tomatoes",
+            "1 small cauliflower (about 500 g), in small florets",
+            "2 tins (400 g each) chickpeas, drained",
+            "300 ml (1¼ cups) water and 1½ tsp fine salt, 1 tsp to start and the rest to taste",
+            "100 ml (⅓ cup plus 1 tbsp) double cream; lemon juice and coriander to finish"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil in a wide pan, about 28 cm (11 in) across, sizzle the cumin, and cook the onions over medium heat until golden, about 10 minutes. Add the ginger and garlic for a minute, the ground spices except the garam masala for 30 seconds, then the tomatoes, and cook for 5 minutes until thick. Add the cauliflower, chickpeas, water and 1 tsp of the salt, and simmer uncovered for 20 minutes, stirring now and then, until the cauliflower is tender and the sauce has thickened. Stir in the cream and garam masala, simmer 2 minutes, then taste, add the rest of the salt if it needs it, and finish with lemon and coriander."
+        },
+        {
+          "type": "text",
+          "text": "**Halved, for two.** Use 1 onion, half the spices, half a tin of tomatoes, 1 tin of chickpeas, half the cauliflower, 150 ml of water and 50 ml of cream, in a pan about 20 cm (8 in) across with the lid half on while it simmers. Start with ½ tsp of salt and taste at the end. The cooking times stay the same, because the florets are the same size."
+        },
+        {
+          "type": "text",
+          "text": "**With butter beans and courgette.** Use 2 tins (400 g each) of butter beans in place of the chickpeas and 2 courgettes, in 2 cm (¾ in) chunks, in place of the cauliflower. Courgette is mostly water and softens in 6 to 8 minutes, so simmer the sauce with the beans for 12 minutes first, add the courgette for the last 8, and use 100 ml less water, since the courgette gives some of its own. Fold rather than stir: butter beans break easily."
+        },
+        {
+          "type": "text",
+          "text": "**Lighter, with yogurt.** In place of the cream, beat 1 tsp flour into 150 g (⅔ cup) full-fat yogurt. Take the pan off the heat, stir a few spoons of the hot sauce into the yogurt, then stir the yogurt into the pan and warm it over low heat, stirring, for about 2 minutes, until steaming but not bubbling (lesson 22). The sauce is thinner and a little sour, so it may need less lemon."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on adapting recipes.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A soup recipe is doubled and cooked in the same pot for the same time. It comes out thin. Why?",
+                "choices": [
+                  "Evaporation goes by the pot's surface, so twice the soup lost no more water than the single batch",
+                  "The extra vegetables released more water",
+                  "The salt was not doubled",
+                  "Doubled soups always need more thickener"
+                ],
+                "answer": 0,
+                "why": "The open surface sets how much boils off a minute. Double the volume and the same loss is a smaller share, so it stays thinner."
+              },
+              {
+                "ask": "Why should a doubled tray of roast vegetables go on two trays?",
+                "choices": [
+                  "Crowded vegetables steam in their own water instead of browning",
+                  "Two trays cook at a higher oven temperature",
+                  "A full tray burns at the edges",
+                  "The oven fan cannot reach a full tray"
+                ],
+                "answer": 0,
+                "why": "Packed close, the vegetables' water cannot escape fast enough, so the surface stays near 100 °C and never browns."
+              },
+              {
+                "ask": "A pancake batter needs buttermilk and there is none. Which swap does the same job?",
+                "choices": [
+                  "Milk with a tablespoon of lemon juice, left for 5 minutes",
+                  "Plain milk with extra baking soda",
+                  "Double cream thinned with water",
+                  "Milk with a pinch of salt"
+                ],
+                "answer": 0,
+                "why": "Buttermilk brings acid for the baking soda to react with. Milk soured with lemon does the same."
+              },
+              {
+                "ask": "A stew is too salty near the end. What actually lowers the saltiness?",
+                "choices": [
+                  "Adding more unsalted bulk, such as beans, vegetables or unsalted liquid",
+                  "Adding a squeeze of lemon",
+                  "Dropping in a raw potato for 10 minutes and removing it",
+                  "Simmering it for longer"
+                ],
+                "answer": 0,
+                "why": "Only dilution lowers the salt in each spoonful. Acid only changes how it tastes, a potato takes up just the salty liquid it soaks in, and simmering concentrates it."
+              },
+              {
+                "ask": "A cake recipe is doubled and baked in one tin twice as deep. What happens to the baking time?",
+                "choices": [
+                  "It grows to roughly four times as long, because heat must travel twice as deep",
+                  "It stays the same",
+                  "It doubles exactly",
+                  "It halves, because the oven is fuller"
+                ],
+                "answer": 0,
+                "why": "Heat soaks in by the square law, so twice the depth takes about four times as long; bake in two tins instead."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Scale ingredients by weight, but not the pan: evaporation goes by surface, crowding stops browning, and cooking time follows the size of each piece.",
+    "Substitute an ingredient by the job it does, such as acid, fat, glutamate or starch, and not by what it looks like.",
+    "Baking soda and baking powder, and bread and cake flour, are not swaps for each other.",
+    "Taste at every layer and fix as you go; only dilution lowers salt, and a dish eaten cold needs seasoning again once chilled."
+  ],
+  "footnotes": {
+    "buttermilk": {
+      "kind": "digression",
+      "title": "Two kinds of buttermilk",
+      "text": "Buttermilk was once the thin, slightly sour liquid left in the churn after butter had formed, soured by the bacteria that had ripened the cream. Almost none of that is sold now. What a carton labelled buttermilk holds today is cultured buttermilk, low-fat milk fermented with lactic acid bacteria until it thickens and sours, a method that American dairies took up in the early twentieth century. Either kind brings the acid a soda batter needs."
+    }
+  }
+}

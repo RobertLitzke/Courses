@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.1 beta | 24 | 5 | 0 | 18 | 24 | 0 | 0 |
+| [Kitchen Theory](#cooking) | 0.1 beta | 29 | 0 | 0 | 23 | 29 | 0 | 0 |
 | [Rocks & Minerals](#rocks) | 0.1 beta | 13 | 8 | 0 | 13 | 13 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.1 beta | 2026-12-07 | no: 5 lessons to write, 18 to copy-edit, 24 to fact-check |
+| Kitchen Theory | 0.1 beta | 2026-12-07 | no: 23 to copy-edit, 29 to fact-check |
 | Rocks & Minerals | 0.1 beta | 2026-12-07 | no: 8 lessons to write, 13 to copy-edit, 13 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -700,7 +700,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Kitchen Theory <a id="cooking"></a>
 
-`courses/cooking`, version 0.1 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. Lessons 1 to 24 written 7 Dec 2026; 1 to 6 revised by Rob with Gemini; figures are drawn stills and live figures, with no photos planned for now.
+`courses/cooking`, version 0.1 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. All 29 trunk lessons written 7 Dec 2026; 1 to 6 revised by Rob with Gemini; figures are drawn stills and live figures, with no photos planned for now.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -728,11 +728,11 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Casein and calcium, cheeses set by acid and by rennet, which cheeses melt, stretch or hold, smooth cheese sauces with starch or sodium citrate, and yogurt in a hot curry. |
 | 23 | Can you make bread without kneading? (`bread`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Yeast and fermentation, gluten from flour and water, time doing the work of kneading, hydration, tenderness in cakes and pastry, and baking soda and powder. |
 | 24 | Can you make a set dessert in an hour? (`dessert`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set. |
-| 25 | How do you get everything done at once? (`weeknight`) |  | planned, listed as coming |  | The critical path, mise en place, and flavour bases kept ready. |
-| 26 | How do you change a recipe and still have it work? (`adapt`) |  | planned, listed as coming |  | Scaling, substituting by job, and fixing a dish mid-cook. |
-| 27 | How do you cook once and eat well all week? (`meal-prep`) |  | planned, listed as coming |  | Components not meals, cooling and storing safely, and assembling fresh. |
-| 28 | Why does day-old rice make better fried rice? (`leftovers`) |  | planned, listed as coming |  | Staling and retrogradation, reheating and re-crisping, and leftovers into new dishes. |
-| 29 | Can you cook without a recipe? (`no-recipe`) |  | planned, listed as coming |  | A framework for any dish, ratios worth knowing, and tasting as you go. |
+| 25 | How do you get everything done at once? (`weeknight`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | The critical path, hands-on time against cooking time, starting the longest task first, mise en place, and flavour bases kept ready in the freezer. |
+| 26 | How do you change a recipe and still have it work? (`adapt`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Scaling a recipe up or down, what does not scale with the weights, substituting an ingredient by the job it does, the swaps that fail, and fixing a dish as it cooks. |
+| 27 | How do you cook once and eat well all week? (`meal-prep`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Cooking components instead of whole meals, what keeps in the fridge or freezer and what must be made fresh, cooling and storing cooked food safely, and assembling something new each day. |
+| 28 | Why does day-old rice make better fried rice? (`leftovers`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | Starch firming as it cools, why bread stales fastest in the fridge, heat reversing staling, re-crisping in dry heat, reheating leftovers safely, rice and Bacillus cereus, and turning leftovers into new dishes. |
+| 29 | Can you cook without a recipe? (`no-recipe`) |  | awaiting Gemini review (queued 2026-12-07) | Fact check | A framework for any savoury dish (fat, aromatics, main ingredients, liquid, seasoning and a finish), choosing a direction by cuisine, ratios worth remembering, planning the order, and tasting before serving. |
 
 ## Rocks & Minerals <a id="rocks"></a>
 

@@ -1,0 +1,278 @@
+{
+  "id": "weeknight",
+  "n": 25,
+  "title": "How do you get everything done at once?",
+  "teaches": "The critical path, hands-on time against cooking time, starting the longest task first, mise en place, and flavour bases kept ready in the freezer",
+  "parts": [
+    {
+      "title": "Thirty minutes, says the recipe",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The recipe card promises an egg curry with a salad in 30 minutes. Its steps run in order, the curry and then the salad, and the last line says \"serve with steamed rice\". At seven the onions go on the board, and by ten past the curry is simmering. The salad is diced next, and the rice goes on last. The curry is ready before half past and sits on the heat, thickening, while the rice simmers and rests, and it is ten to eight before anyone sits down."
+        }
+      ]
+    },
+    {
+      "title": "Hands and heat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Hands-on time** is chopping, stirring, frying a paste or slicing a cucumber, and it needs the cook. **Cooking time** is a pot simmering under its lid, rice resting, a tray in the oven or a salad sitting in its dressing, and it runs without anyone. A recipe's time often counts only one dish, with every ingredient already chopped and measured, and leaves out the rice or bread served with it."
+        },
+        {
+          "type": "text",
+          "text": "A cook has one pair of hands, so the hands-on work of every dish has to happen one piece after another. Cooking time is different, since three pots can simmer at once. A meal is finished on time when the cooking times overlap and the hands-on work slots into the gaps."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "kitchen-timeline",
+          "caption": "Three dishes and one cook. Dark bars are hands-on work, pale bars are cooking on their own, and the top row shows the cook's hands. The minutes are round figures from the recipes below.",
+          "task": "Get dinner on the table as early as any plan can",
+          "goal": "dinner",
+          "options": {
+            "mode": "dinner"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The rice takes the longest from start to finish, 29 minutes, though only 4 of them need the cook. Started first, its 15 minutes of simmering and 10 of resting cover the curry's chopping and frying and the salad's slicing. Started last, as in the opening, it sets the end of the meal on its own, however fast the rest is done."
+        }
+      ]
+    },
+    {
+      "title": "The longest chain sets the finish",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Project planners call this the **critical path**: the longest chain of steps that must follow one after another, which fixes the earliest possible finish. Everything off that chain has slack and can move. In a kitchen the long chains are nearly always passive ones, such as an oven heating, a pot of water coming to the boil, or rice simmering and resting. Read the recipe through to its last line before starting, since the long step is often hidden near the end, and put those chains in motion before the first knife comes out."
+        },
+        {
+          "type": "text",
+          "text": "Then gather and prepare everything else while those run. This is **mise en place**, French for \"put in place\", the habit that made the wok of lesson 16 work. On a weeknight it does a second job: with the onion sliced and the spices measured into one small bowl, the hands-on work comes in a few short bursts, and they fit in the gaps the long chain leaves."
+        },
+        {
+          "type": "text",
+          "text": "Food that is finished and waiting goes downhill. Crisp things soften (lesson 20), and a curry kept on the heat dries out and catches. Rice can rest 10 to 20 minutes under its lid and loses nothing, which makes it a good dish to finish first."
+        }
+      ]
+    },
+    {
+      "title": "A base in the freezer",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The slowest hands-on work in many wet dishes is the start of lesson 13's pot: chopping onions, garlic and ginger, then cooking them in fat until soft or brown, which takes 10 minutes for one dish's onion and half an hour for a batch browned deep. That work can be done in a batch on a free afternoon and frozen in portions. Most cuisines with a pot have such a base, and keeping one ready is the biggest single saving on a weeknight."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "groups",
+          "caption": "Flavour bases from several kitchens, each cooked in fat at the start of a dish.",
+          "task": "Sort all eight",
+          "goal": "sorted",
+          "options": {
+            "ask": "How long does it cook in the fat?",
+            "groups": [
+              {
+                "name": "Slowly, for 10 minutes or more: worth a batch",
+                "color": "ink"
+              },
+              {
+                "name": "For seconds or a minute: keep it as a paste",
+                "color": "soft"
+              }
+            ],
+            "items": [
+              {
+                "name": "Onion masala: onion, ginger, garlic, tomato and ground spices, fried until the oil separates",
+                "group": 0,
+                "why": "The base of countless north Indian curries; it freezes well in portions."
+              },
+              {
+                "name": "Ginger-garlic paste",
+                "group": 1,
+                "why": "Blended raw, it fries for a minute or two in Indian and Pakistani cooking; it keeps a week in the fridge or months frozen."
+              },
+              {
+                "name": "Soffritto: onion, carrot and celery in olive oil",
+                "group": 0,
+                "why": "Italian; cooked slowly until sweet, it starts soups, ragù and risotto."
+              },
+              {
+                "name": "Sofrito: onion, pepper, garlic and tomato",
+                "group": 0,
+                "why": "Spanish and Latin American kitchens cook it down to a jammy sauce for rice and beans."
+              },
+              {
+                "name": "The holy trinity: onion, celery and green pepper",
+                "group": 0,
+                "why": "The base of Cajun and Creole cooking in Louisiana, cooked down for 10 minutes or more, a cousin of French mirepoix."
+              },
+              {
+                "name": "Ginger, garlic and spring onion",
+                "group": 1,
+                "why": "Chinese cooks fry them for seconds at the start of a stir-fry or braise."
+              },
+              {
+                "name": "Thai curry paste: chillies, lemongrass, galangal, shallot and garlic",
+                "group": 1,
+                "why": "Pounded raw, then fried in oil or coconut cream until fragrant."
+              },
+              {
+                "name": "Doubanjiang with garlic and ginger, fried until the oil turns red",
+                "group": 1,
+                "why": "The start of mapo tofu (lesson 20) and many Sichuan braises."
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Cooked bases keep 3 to 4 days in the fridge, like any cooked food (lesson 27), and 3 months in the freezer. Freeze them flat in a bag or in an ice-cube tray, so a portion can be snapped off and dropped into a hot pan from frozen. Raw garlic, ginger or herbs kept under oil are the exception to keeping a paste on the side. The oil shuts out air, and the bacterium that causes botulism grows without air. Keep any such paste in the fridge and use it within 4 days, or freeze it.[^botulinum]"
+        },
+        {
+          "type": "text",
+          "text": "Sauces kept ready save time at the end of a meal. A jar of soy, sesame, vinegar and chilli for noodles, or a tahini sauce (lesson 21), turns plain noodles or roast vegetables into dinner in the time they take to warm."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: onion masala, a batch for the freezer",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Makes about 6 portions · Indian · about 1 hour, most of it stirring now and then",
+          "points": [
+            "6 tbsp (90 ml) neutral oil",
+            "1 kg (2¼ lb) onions, finely chopped or sliced",
+            "40 g (a 6 cm or 2½ in piece) ginger and 8 cloves garlic, blended or grated to a paste",
+            "2 green chillies, finely chopped",
+            "1 tbsp ground coriander, 2 tsp ground cumin, 1 tsp ground turmeric, 2 tsp Kashmiri chilli powder",
+            "1 tin (400 g) chopped tomatoes, blended smooth, and 2 tsp fine salt"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Heat the oil in a wide, heavy pan over medium-high heat and add the onions with a pinch of the salt. Cook them for 25 to 30 minutes, stirring more often as they colour, until they are a deep golden brown; turn the heat down if they catch, and add a splash of water to free any brown film on the bottom (lesson 10)."
+        },
+        {
+          "type": "text",
+          "text": "Add the ginger-garlic paste and chillies and fry for 2 minutes, then the ground spices for 30 seconds, then the tomatoes and the rest of the salt. Cook, stirring, for 10 to 15 minutes, until the masala is thick and the oil separates and pools at the edges. Spread it in a shallow tray to cool, and within 2 hours divide it into six portions of about 150 g (½ cup) each and freeze them flat in bags."
+        }
+      ]
+    },
+    {
+      "title": "Recipe: egg curry with rice and kachumber",
+      "blocks": [
+        {
+          "type": "key_ideas",
+          "title": "Serves 3 · Indian · 25 minutes active, 30 total with masala from the freezer",
+          "points": [
+            "Rice: 1 cup (185 g) basmati rice and 360 ml (1½ cups) water, as in lesson 12",
+            "6 eggs",
+            "1 portion (150 g) onion masala, frozen is fine",
+            "1 tbsp oil and ½ tsp cumin seeds",
+            "200 ml (¾ cup) coconut milk or water, and ½ tsp fine salt",
+            "To finish: ½ tsp garam masala, a squeeze of lemon, chopped coriander",
+            "Kachumber: ½ cucumber, 2 tomatoes and ½ red onion, all finely diced; juice of ½ lime, ¼ tsp fine salt, a pinch of chilli powder"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Start the rice first: rinse it, bring it to the boil with the water, cover and turn it to its lowest heat, as in lesson 12. Then bring a pan of water to the boil, lower in the eggs and cook them for 9 minutes, and while they cook, dice the kachumber vegetables and toss them with the lime, salt and chilli, so they have 10 minutes to season."
+        },
+        {
+          "type": "text",
+          "text": "Cool the eggs in cold water, peel them and score each a few times with a knife so the sauce can cling. Heat the oil in a pan, sizzle the cumin, then add the masala and fry it for 3 minutes, or 5 from frozen, breaking it up with a spoon as it thaws. Add the coconut milk or water and the salt, bring to a simmer, and add the eggs. Simmer for 10 minutes, spooning the sauce over them."
+        },
+        {
+          "type": "text",
+          "text": "By now the rice has had its 15 minutes and is resting off the heat for its 10. Finish the curry with the garam masala, lemon and coriander, fluff the rice, and serve all three together."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on planning a meal.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "A meal has a rice dish that takes 30 minutes, mostly simmering, and a stir-fry that takes 12 minutes of constant work. What should start first?",
+                "choices": [
+                  "The rice, so it simmers while the stir-fry is prepared and cooked",
+                  "The stir-fry, because it needs the most attention",
+                  "The stir-fry, then the rice once the wok is free",
+                  "Whichever comes first in the recipe"
+                ],
+                "answer": 0,
+                "why": "The rice is the longest chain, and almost all of it runs without the cook. Started first, it covers the stir-fry's hands-on work."
+              },
+              {
+                "ask": "What does the critical path of a meal mean?",
+                "choices": [
+                  "The longest chain of steps that must follow one another, which sets the earliest finish",
+                  "The steps that need the most skill",
+                  "The order the recipe lists the dishes in",
+                  "The time the cook spends standing at the stove"
+                ],
+                "answer": 0,
+                "why": "Steps off that chain have slack and can move around it; steps on it decide when dinner is ready."
+              },
+              {
+                "ask": "Why does a batch of onion masala in the freezer save so much time on a weeknight?",
+                "choices": [
+                  "It removes the slowest hands-on step, browning the onions and aromatics, from the start of each curry",
+                  "Frozen onions cook faster than fresh ones",
+                  "Freezing concentrates the spices",
+                  "It lets the curry skip simmering"
+                ],
+                "answer": 0,
+                "why": "Browning a kilo of onions takes half an hour of attention. Done once in a batch, each portion goes straight into the pan."
+              },
+              {
+                "ask": "A jar of raw garlic paste covered in oil has been on the counter for a week. Is it safe?",
+                "choices": [
+                  "No: oil shuts out air, and botulism bacteria grow without it, so such pastes belong in the fridge for up to 4 days or the freezer",
+                  "Yes: oil preserves anything it covers",
+                  "Yes, as long as it smells normal",
+                  "Only if the garlic was fresh"
+                ],
+                "answer": 0,
+                "why": "Botulism toxin has no smell. Raw garlic or herbs under oil must be kept cold and used within 4 days, or frozen."
+              },
+              {
+                "ask": "Which dish of a meal is best finished first and left to wait?",
+                "choices": [
+                  "Rice, which keeps for 10 to 20 minutes covered without losing anything",
+                  "Crisp fried tofu",
+                  "A stir-fry of greens",
+                  "A salad of dressed leaves"
+                ],
+                "answer": 0,
+                "why": "Crisp things soften, greens dull and dressed leaves wilt as they wait; covered rice loses nothing for 10 to 20 minutes."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Start the longest chain of steps first, usually the one that simmers, rests or bakes on its own, and fit the hands-on work of the other dishes into its gaps.",
+    "Prepare and measure everything before the heat goes on, so the hands-on work comes in short bursts.",
+    "A base of onions and aromatics cooked in a batch and frozen in portions takes the slowest step out of a weeknight curry, soup or stew.",
+    "Raw garlic, ginger or herbs under oil must be refrigerated and used within 4 days, or frozen, because botulism bacteria grow without air."
+  ],
+  "footnotes": {
+    "botulinum": {
+      "kind": "digression",
+      "title": "A sausage poisoning in Württemberg",
+      "text": "Botulism takes its name from the Latin *botulus*, a sausage. In the 1810s and 1820s the German doctor and poet Justinus Kerner collected over two hundred cases of a paralysing illness among people in Württemberg who had eaten blood sausage left to sit, and guessed that a poison formed in it when air was kept out. In 1895 Émile van Ermengem found the bacterium, now *Clostridium botulinum*, in a ham that had killed three musicians at a funeral in Ellezelles, Belgium. Its spores are common in soil, which is how they reach garlic and herbs, and the toxin is destroyed by boiling but has no taste or smell."
+    }
+  }
+}
