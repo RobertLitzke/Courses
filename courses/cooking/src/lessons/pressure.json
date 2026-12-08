@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1679 a young French physicist working in London, Denis Papin, showed the Royal Society a heavy iron pot with a lid clamped down by a screw. He called it a steam digester. Sealed in with a little water and heated, food in it cooked far hotter than in any open pot, and Papin reported that it turned old, tough food tender in a fraction of the usual time and softened even bones until they could be crushed between the fingers. Steam trapped in a sealed iron pot can burst it, so Papin added a valve, a weighted lever over a small hole that lifted to let steam out once the pressure reached a set level, and it is often called the first safety valve.[^papin]"
+          "text": "In 1679 a young French physicist working in London, Denis Papin, demonstrated a heavy iron pot with a screw-clamped lid to the Royal Society. He called it a steam digester. Sealed with a splash of water over coals, food inside cooked far hotter than any open pot allowed, turning tough cuts tender in a fraction of the usual time and softening even beef bones until they yielded between the fingers. Because trapped steam can burst a sealed vessel, Papin fitted a weighted lever over a small vent that lifted whenever pressure climbed too high, an invention widely credited as the first safety valve.[^papin]"
         },
         {
           "type": "text",
-          "text": "A modern pressure cooker is the same idea in aluminium or stainless steel, and it turns dried chickpeas, which take two to three hours to simmer tender without soaking, into hummus-soft chickpeas in about 40 minutes, unsoaked. Lesson 10 found that a wet pot cannot get hotter than the boiling point of water; a pressure cooker raises the boiling point."
+          "text": "A modern pressure cooker works on the exact same principle in aluminium or stainless steel, turning unsoaked dried chickpeas (normally two to three hours of simmering) hummus-soft in about 40 minutes. Lesson 10 showed that an open wet pot cannot climb past water's boiling point; a pressure cooker moves that boiling point higher."
         }
       ]
     },
@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Water boils when the steam pushing up out of it matches the air pressing down on it, so that bubbles of steam can form throughout. At sea level that air pressure is one atmosphere, about 1 bar, and water boils at 100 °C (212 °F). Push harder and the water has to get hotter before it can boil; push less and it boils cooler."
+          "text": "Water boils once the vapour pushing upward matches the air pressing down on it, allowing steam bubbles to form throughout the liquid. At sea level that atmospheric pressure is roughly 1 bar, setting the boiling point at 100 °C (212 °F). Press down harder and water must grow hotter before it can boil; press less and it boils cooler."
         },
         {
           "type": "text",
-          "text": "A pressure cooker traps its own steam. As the water heats, the steam builds until the pressure inside is roughly double the air outside, and the valve holds it there. An electric cooker at its high setting holds about 0.7 to 0.8 bar (10 to 12 pounds per square inch, psi) above the air outside, where water boils at about 115 to 118 °C (239 to 244 °F); a hob-top cooker at 1 bar (15 psi) above it reaches about 121 °C (250 °F). The food sits in water and steam at that temperature throughout, with no dry surface anywhere to get hotter."
+          "text": "A pressure cooker uses its own trapped steam to push down on the liquid until the pressure inside reaches roughly double the outside air, where the valve holds it steady. An electric cooker on high holds about 0.7 to 0.8 bar (10 to 12 psi) above atmospheric pressure, raising boiling water to roughly 115 to 118 °C (239 to 244 °F); a hob-top cooker at 1 bar (15 psi) reaches 121 °C (250 °F).[^botulism] Everything inside sits bathed in water and steam at that elevated temperature."
         },
         {
           "type": "text",
-          "text": "Twenty degrees sounds modest, but the chemistry of cooking speeds up steeply with temperature. As a rough rule, the reactions that break down pectin and soften starch and protein go about twice as fast for every 10 °C, so food at 120 °C softens around four times as fast as at 100 °C. Guess the hidden time in the chart."
+          "text": "Twenty degrees sounds modest until you see how steeply cooking chemistry accelerates with heat. As a rule of thumb, the reactions that dissolve pectin and soften starch and protein run roughly twice as fast for every 10 °C rise, so food at 120 °C softens about four times faster than at 100 °C. Make a guess before revealing the hidden bar below."
         },
         {
           "type": "interactive_diagram",
@@ -84,7 +84,7 @@
         },
         {
           "type": "text",
-          "text": "Measured times come out a little shorter than the rough rule predicts, since the softening of beans speeds up more steeply with temperature than the rule assumes. Unsoaked chickpeas need about 40 minutes at high pressure, soaked ones about 15."
+          "text": "Real bean times come out a little shorter than the doubling rule predicts, because the softening of beans speeds up more steeply with temperature than the rule assumes. Unsoaked chickpeas finish in about 40 minutes at high pressure, soaked ones in about 15."
         }
       ]
     },
@@ -93,7 +93,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At altitude the air presses less, so water boils cooler: about 1 °C lower for every 300 m (1,000 ft) of height. In Denver, a mile up, water boils at about 95 °C (203 °F); in La Paz, at about 3,600 m, at about 88 °C (190 °F). A pot boiling furiously there is still only 88 °C, and beans, pasta and potatoes take far longer, and a pressure cooker brings the temperature back up."
+          "text": "At high altitude thinner air presses less on the pot, lowering water's boiling point by about 1 °C for every 300 m (1,000 ft) gained. In Denver, a mile above sea level, water boils near 95 °C (203 °F); in La Paz, around 3,600 m up, it boils near 88 °C (190 °F). Even a furious boil there stays stuck at 88 °C, stretching cooking times for beans, pasta and potatoes unless a pressure cooker restores the heat."
         }
       ]
     },
@@ -102,15 +102,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Everything inside a pressure cooker sits in water or steam at one temperature, so it does one kind of cooking very well and other kinds not at all. It suits anything that would otherwise simmer for a long time: dried beans and chickpeas, whole grains such as farro and brown rice, stocks, roots, and the potatoes for a mash."
+          "text": "Because everything inside a sealed cooker sits in liquid and steam at one uniform temperature, it shines at long wet cooks: dried beans and chickpeas, chewy whole grains like farro and brown rice, stocks, root vegetables and potatoes for mash."
         },
         {
           "type": "text",
-          "text": "It cannot brown, because there is no surface above about 120 °C, and it cannot reduce, because no steam escapes. Brown the onions and fry the spices first, with the lid off, using the cooker's sauté setting or a pan, exactly as lesson 13 builds a pot; then add the liquid and seal. Afterwards, with the lid off again, simmer the sauce down if it is thin. Flour and cornflour thicken best afterwards too, since starch settles and scorches on the base under pressure, and milk, cream and yogurt go in at the end, where they are less likely to curdle."
+          "text": "It cannot sear or build a crisp crust, since every surface stays wet at around 115 to 121 °C (slow Maillard browning can occur over a long cook, especially with a pinch of baking soda, but nothing like the rapid browning of a hot dry pan), and it cannot reduce a sauce because almost no steam escapes. Brown onions and fry spices first with the lid off, using the sauté setting or a separate pan just as in lesson 13, then add liquid and seal. Once open again, boil a thin sauce down uncovered. Stir in flour or cornflour after pressure cooking too, as raw starch tends to settle and scorch on the base, and add milk, cream or yogurt off the heat so they do not curdle."
         },
         {
           "type": "text",
-          "text": "The cooker needs enough thin liquid to make steam, usually at least 250 ml (1 cup), or it overheats and stops. And when the timer ends, the food keeps cooking while the pressure falls on its own over 10 to 20 minutes, the **natural release**, and recipe times assume it; releasing the steam at once through the valve, a **quick release**, stops the cooking sooner and suits vegetables that would turn mushy."
+          "text": "A cooker also needs enough thin liquid to generate steam (usually at least 250 ml, or 1 cup) or the base overheats and shuts off. When the timer finishes, letting pressure drop on its own over 10 to 20 minutes (a **natural release**) keeps food gently cooking, and bean and grain recipes count on that extra time; opening the valve immediately (a **quick release**) halts cooking faster and keeps tender vegetables from turning to mush."
         }
       ]
     },
@@ -119,11 +119,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A modern cooker has several layers of protection: a main valve that holds the pressure, a second valve or a plug that lets go if the first sticks, and a lid that locks while there is pressure inside and cannot be opened against it. A blocked valve or a worn seal still needs attention, so clean the valve and check the seal as the maker says."
+          "text": "Modern cookers stack multiple safeguards: a main valve that regulates pressure, a backup valve or silicone plug that vents if the main one jams, and a locking pin that keeps the lid from opening while pressure remains inside. Keep the valve clear and check the rubber gasket periodically as the maker advises."
         },
         {
           "type": "text",
-          "text": "Beans and grains foam as they cook, and the foam can carry skins and starch into the valve. Fill a cooker no more than half full for beans, lentils and grains, two thirds for everything else, and 1 teaspoon of oil in the water keeps the foam down. Never force a lid that will not open; it means there is still pressure. After a quick release, open the lid away from your face, because the last of the steam escapes towards you."
+          "text": "Beans, lentils and grains throw up starchy foam that can carry loose skins straight into the vent. Never fill the pot more than halfway for beans and grains, or two-thirds full for anything else, and add 1 teaspoon of oil to calm the foam. Never force a locked lid; if it resists, pressure is still inside. After a quick release, tilt the lid open away from your face so it acts as a shield against the last burst of steam."
         }
       ]
     },
@@ -135,7 +135,7 @@
           "title": "Serves 4 · Indian · 25 minutes active, about 1 hour plus an overnight soak",
           "points": [
             "250 g (1¼ cups) dried red kidney beans, soaked overnight in 1.5 litres (6 cups) water with 20 g (1 tbsp) fine salt",
-            "750 ml (3 cups) water, 1 bay leaf and 1 tsp fine salt for the cooker",
+            "750 ml (3 cups) water, 1 bay leaf, 1 tsp neutral oil and 1 tsp fine salt for the cooker",
             "3 tbsp (45 ml) neutral oil or ghee and 1 tsp cumin seeds",
             "2 onions, finely chopped; 1 tbsp grated ginger and 4 cloves garlic, grated",
             "2 tsp ground coriander, 1 tsp Kashmiri chilli powder, ½ tsp ground turmeric",
@@ -145,15 +145,15 @@
         },
         {
           "type": "text",
-          "text": "Drain the beans and put them in the cooker with the water, bay and salt. Seal and cook at high pressure for 15 minutes in an electric cooker, or 12 minutes on a hob-top one, then let the pressure fall naturally. Fifteen minutes at about 117 °C destroys the kidney beans' toxin from lesson 14 at least as thoroughly as an open boil. The beans cook in plain salted water, without the tomatoes, because lesson 14's acid would keep them firm."
+          "text": "Drain the soaked beans and place them in the cooker with the water, bay leaf, oil and salt. Seal and cook at high pressure for 15 minutes in an electric cooker, or 12 minutes in a hob-top one, then let pressure drop naturally. Fifteen minutes near 117 °C destroys red kidney beans' toxin (lesson 14) even faster than an open boil, and cooking them in plain salted water keeps the tomatoes' acid from holding them firm."
         },
         {
           "type": "text",
-          "text": "While they cook, fry the cumin in the oil in a wide pan until it darkens, then the onions with a pinch of salt until deep golden, about 12 minutes. Add the ginger and garlic for a minute, the ground spices for 30 seconds, then the tomatoes, and fry until the paste darkens and the oil separates, about 6 minutes."
+          "text": "While the beans cook, fry the cumin seeds in oil in a wide pan until they darken, then cook the onions with a pinch of salt for about 12 minutes until deep golden. Stir in the ginger and garlic for a minute, the ground spices for 30 seconds, and finally the tomatoes, frying for about 6 minutes until the masala darkens and oil separates at the edges."
         },
         {
           "type": "text",
-          "text": "Check that the beans are completely creamy, then tip them and their liquid into the masala. Simmer uncovered for 10 to 15 minutes, mashing a few beans against the side of the pan, until the sauce coats a spoon. Taste for salt, stir in the garam masala and the butter or cream off the heat, and scatter with coriander."
+          "text": "Check that the beans crush easily and feel completely creamy, then tip them along with their cooking liquid into the masala. Simmer uncovered for 10 to 15 minutes, mashing a few beans against the side of the pan until the sauce thickens enough to coat a spoon. Adjust salt, stir in the garam masala and optional butter or cream off the heat, and finish with coriander."
         }
       ]
     },
@@ -173,11 +173,11 @@
         },
         {
           "type": "text",
-          "text": "Put the dal, water, turmeric and oil in the cooker; the oil keeps the foam down. Seal and cook at high pressure for 10 minutes, then let the pressure fall naturally for 10 minutes before releasing the rest. Whisk the dal until smooth, stir in the salt, and add hot water until it pours like thick soup."
+          "text": "Put the dal, water, turmeric and oil (to keep foaming down) in the cooker. Seal and cook on high pressure for 10 minutes, let the pressure fall naturally for 10 minutes, then vent whatever remains. Whisk the dal smooth, stir in the salt, and thin with hot water until it pours like thick soup."
         },
         {
           "type": "text",
-          "text": "Make the tadka in a small pan as lesson 4 describes: heat the ghee, add the mustard and cumin seeds and, when they crackle, the dried chillies, asafoetida, garlic and green chilli until the garlic turns pale gold. Add the tomato and fry for 2 to 3 minutes until it softens, then pour everything over the dal. Add the lemon juice, taste for salt and scatter with coriander. In an open pot, the same dal simmers in about an hour."
+          "text": "Build the tadka in a small pan as in lesson 4: heat the ghee, add the mustard and cumin seeds, and once they crackle add the dried chillies, asafoetida, garlic and green chilli until the garlic turns pale gold. Toss in the chopped tomato for 2 to 3 minutes until softened, then pour the sizzling tadka over the dal. Finish with lemon juice, taste for salt and scatter with coriander. In an open pot, the same dal takes roughly an hour of simmering."
         }
       ]
     },
@@ -205,13 +205,13 @@
               {
                 "ask": "Why should onions be browned before the lid goes on, not under pressure?",
                 "choices": [
-                  "Under pressure everything sits in water and steam near 120 °C, too cool for browning",
+                  "Under pressure everything sits in wet steam near 120 °C, too cool and wet for quick, crisp browning",
                   "The sealed lid traps the onions' sugars in the liquid",
                   "Browning under pressure burns the onions",
                   "The pressure stops the onions softening"
                 ],
                 "answer": 0,
-                "why": "Browning needs a dry surface well above 100 °C. Inside a sealed cooker, the food is held at the steam's temperature, so the browning happens first with the lid off."
+                "why": "Fast browning and crisping need a dry surface at 140 °C or more (lesson 10). Inside a sealed cooker, wet steam holds temperatures near 115 to 121 °C, so brown your aromatics first with the lid off."
               },
               {
                 "ask": "A cook in Denver finds that pasta takes noticeably longer than the packet says. Why?",
@@ -255,14 +255,19 @@
   "summary": [
     "Water's boiling point rises with pressure, so a pressure cooker cooks in water and steam at about 115 to 121 °C (239 to 250 °F) instead of 100 °C.",
     "Softening reactions roughly double in speed for every 10 °C, which turns hours of simmering beans, grains and stocks into minutes.",
-    "A pressure cooker can neither brown nor reduce: brown the base before sealing, and thicken or reduce with the lid off afterwards.",
+    "A pressure cooker cannot sear or reduce: brown the base before sealing, and thicken or reduce with the lid off afterwards.",
     "At altitude water boils below 100 °C, so add time or use pressure."
   ],
   "footnotes": {
     "papin": {
       "kind": "digression",
       "title": "A philosophical supper",
-      "text": "In April 1682 Papin cooked a whole dinner in his digesters for members of the Royal Society. The diarist John Evelyn, one of the guests, wrote that the bones came out \"as soft as cheese\", and that everything was cooked in its own juice with no added water. Papin went on to sketch a piston moved by steam, one of the ideas that led to the steam engine, but he died poor in London around 1712, and his grave is unknown."
+      "text": "In April 1682 Papin hosted a whole banquet cooked in his digesters for members of the Royal Society. Guest and diarist John Evelyn marvelled that the hardest beef and mutton bones came out \"as soft as cheese, without water or other liquor, and with less than eight ounces of coals.\" Papin later sketched a steam-driven piston that helped inspire the steam engine, yet he died penniless in London around 1712 and lies in an unmarked grave."
+    },
+    "botulism": {
+      "kind": "digression",
+      "title": "Why canning needs 121 °C",
+      "text": "That 121 °C (250 °F) threshold at 15 psi is also the benchmark for hospital autoclaves and safe home canning. Spores of *Clostridium botulinum*, the bacterium behind botulism, can survive hours in 100 °C boiling water; in low-acid jars of beans or vegetables they can wake up without oxygen and produce deadly toxin. At 121 °C under pressure, those spores are wiped out within minutes."
     }
   }
 }
