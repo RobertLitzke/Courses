@@ -12,6 +12,15 @@
           "text": "In the winter of 1610, as he later told it, the astronomer Johannes Kepler was crossing a bridge in Prague, worrying about what to give his patron for the new year, when snowflakes began to land on his coat. Each had six arms. He went home and wrote a short book about them as his gift, *On the Six-Cornered Snowflake*. Why six, he asked, and never five or seven? He wondered whether the six-fold shape came from the way identical tiny balls pack as closely as they can, as cannon balls are stacked, or the seeds of a pomegranate, or a bee's cells, but he could not make the idea work. He could not prove it, and said so."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A six-armed snow crystal photographed through a microscope by Wilson Bentley, published in 1902.",
+          "options": {
+            "photo": "bentley-snowflake",
+            "aspect": 1.27
+          }
+        },
+        {
           "type": "text",
           "text": "Kepler's guess was right in spirit. Almost every crystal is a pattern of atoms that repeats, the same arrangement over and over in three directions, and the shape of the whole crystal follows from the symmetry of the pattern. That puts a surprisingly strict limit on the shapes crystals can have."
         }

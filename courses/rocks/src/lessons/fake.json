@@ -30,6 +30,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Curved colour bands in a flame-grown synthetic sapphire, seen through a microscope. A Verneuil ruby shows the same curves.",
+          "options": {
+            "photo": "curved-striae",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
           "id": "growth-lines",
           "caption": "A natural ruby (left) and a flame-grown ruby (right) under magnification. The bands and inclusions record how each grew."
         },

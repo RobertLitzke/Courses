@@ -30,6 +30,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "A thin section of granite between crossed polarisers: quartz and feldspar in greys and stripes, mica in bright colours.",
+          "options": {
+            "photo": "granite-xpl",
+            "aspect": 1.33
+          }
+        },
+        {
+          "type": "diagram",
           "id": "thinsection",
           "caption": "One view of a granite thin section, with one polariser and between crossed polarisers. Schematic."
         }

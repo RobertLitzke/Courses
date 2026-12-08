@@ -14,6 +14,15 @@
         {
           "type": "text",
           "text": "What he found was striking. Granite headstones, though none was more than a few decades old, showed no sign of wear. Many sandstones were flaking away in sheets, taking the inscriptions with them. And the white marble tablets, the most admired, were in the worst state of all: sugary, crumbling and blackened, and some of them unreadable within a few decades of being carved. Edinburgh was then known as Auld Reekie, Old Smoky, for the coal smoke that hung over it, and Geikie suspected the acid in its smoky rain.[^reekie]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A marble headstone of the 1800s in Cedar Hill Cemetery, Newark, Ohio, its carving softened and its lettering nearly gone.",
+          "options": {
+            "photo": "marble-headstone",
+            "aspect": 0.75
+          }
         }
       ]
     },

@@ -12,6 +12,15 @@
           "text": "In 1789 the French geologist Déodat de Dolomieu was travelling through the Alps of the Tyrol, collecting rocks. Among the pale grey crags he picked up a stone that looked exactly like limestone. Limestone had a sure test: drip acid on it and it fizzes, giving off bubbles of carbon dioxide. This stone barely reacted. Dolomieu described it in 1791 as a new kind of rock, and a year later the rock, and then the mineral it was made of, was named **dolomite** in his honour. The pale mountains where he found it are now called the Dolomites.[^prison]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Tre Cime di Lavaredo, three peaks of dolostone in the Dolomites, the mountains named after Dolomieu.",
+          "options": {
+            "photo": "dolomites",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Dolomieu's stone shows both the power of the fizz test and its limit. Almost every limestone fizzes, so the test picks them out from the many grey rocks that look alike. But a rock can be made of the same kind of mineral and still hardly fizz, and the reason lies in how firmly the mineral holds on to its carbon.[^hold]"
         }

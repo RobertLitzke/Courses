@@ -14,6 +14,15 @@
         {
           "type": "text",
           "text": "They are not diamonds. They are quartz, as a steel blade or a diamond tester shows in a moment. What makes them special is their shape and their clarity. Each is a six-sided prism with a six-sided point at both ends, often as clear as window glass, with faces so bright and flat that they look cut and polished. Most quartz is cloudy or white and grows with one end stuck to rock. The Mohawk valley's crystals grew in an unusual way."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A Herkimer diamond: a quartz crystal pointed at both ends.",
+          "options": {
+            "photo": "herkimer-diamond",
+            "aspect": 1.48
+          }
         }
       ]
     },

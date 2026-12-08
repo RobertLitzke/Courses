@@ -14,6 +14,15 @@
         {
           "type": "text",
           "text": "Cutters had been close to these proportions already, by long trial and error, but Tolkowsky's calculation gave them a reason and a standard, and his proportions are still the starting point of the round brilliant, the cut of most diamonds in engagement rings. Why there is a best angle at all comes from what happens to light when it tries to leave a stone."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A round brilliant, the cut Tolkowsky calculated.",
+          "options": {
+            "photo": "round-brilliant",
+            "aspect": 1.5
+          }
         }
       ]
     },

@@ -16,6 +16,15 @@
           "text": "Stonehenge is built of two kinds of stone. The huge upright stones, and the lintels laid across their tops, are **sarsen**, a hard, pale sandstone that lies in blocks on the chalk downs of southern England. Among and inside them stand smaller stones, the **bluestones**, which are nothing like any rock within 200 km. Some are a dark, speckled rock with white spots; others are pale, fine-grained or banded."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Stonehenge. The big uprights and the lintels across them are sarsen; the smaller bluestones stand among and inside them.",
+          "options": {
+            "photo": "stonehenge",
+            "aspect": 1.75
+          }
+        },
+        {
           "type": "text",
           "text": "In 1923 Herbert Henry Thomas, a geologist of the Geological Survey, compared slices of the bluestones under the microscope with rocks from across Britain. The speckled stones matched one place: a dark rock called dolerite, formed from cooled molten rock and spotted with white patches of altered feldspar, that is found at the surface on the tops of the Preseli Hills in west Wales, 225 km away. The other bluestones matched old lavas and volcanic ash from the same hills. People had moved stones weighing two to five tonnes each across the length of southern Wales, though not, as it turned out, from Ireland."
         }

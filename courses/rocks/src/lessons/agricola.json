@@ -25,6 +25,15 @@
           "text": "The book has twelve parts and about 290 woodcuts, and it describes the whole business, from finding a vein to selling the metal, so exactly that it was used as a working manual in the mines of Europe and of Spanish America for two centuries. Its first English translation, in 1912, was made by Herbert Hoover, then a mining engineer and later President of the United States, and his wife Lou Henry Hoover, a geologist."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A woodcut from De re metallica (1556): a water wheel turns a drum that winds a chain, hauling loads up a shaft, while the man in the cabin above controls the wheel.",
+          "options": {
+            "photo": "agricola-hoist",
+            "aspect": 0.6
+          }
+        },
+        {
           "type": "key_ideas",
           "title": "What De re metallica shows",
           "points": [

@@ -26,6 +26,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Garnets from Gore Mountain in their rock of black hornblende and pale feldspar, on display at Wittenberg University in Ohio.",
+          "options": {
+            "photo": "gore-garnet",
+            "aspect": 1.23
+          }
+        },
+        {
+          "type": "diagram",
           "id": "gore",
           "caption": "A Gore Mountain garnet in its rim of hornblende, and what happens when it is crushed. Schematic."
         },

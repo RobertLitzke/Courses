@@ -16,6 +16,15 @@
           "text": "The block came from the mountains above the town of Carrara, 100 km to the north-west, where most of the finest statuary marble in Europe is quarried, though the Giant itself was of an ordinary grade. Michelangelo did not trust others to choose his stone. For his later commissions he went to Carrara himself, once staying eight months, climbing the quarries, picking out blocks and supervising their cutting.[^quarry] A flaw inside a block, a crack, a band of other mineral, or a grain coarser in one part than another, could ruin years of carving, so he wanted to see each one."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Marble quarries cut into the mountains above Carrara.",
+          "options": {
+            "photo": "carrara-quarries",
+            "aspect": 1.8
+          }
+        },
+        {
           "type": "text",
           "text": "Plenty of other white rock was available, some of it harder and more durable. Sculptors wanted marble, and they wanted one particular marble."
         }
