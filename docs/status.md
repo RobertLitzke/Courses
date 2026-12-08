@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 38 | 0 | 0 | 9 |
+| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 35 | 0 | 0 | 12 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 38 to copy-edit |
+| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 35 to copy-edit |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -713,9 +713,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | Why do some herbs go in at the start, and why is crushed garlic sharper? (`aroma`) |  | done |  | Volatile aroma and heat, woody and tender herbs, whole and ground spices, toasting, and the enzyme reaction that makes cut garlic and onion sharp. |
 | 8 | Why does a thick piece take so much longer? (`heat`) |  | done |  | Conduction, convection and radiation, how fast water, steam, oil and air deliver heat, the square law for thickness and where it bends, and carry-over cooking. |
 | 9 | Why does food stick, and how hot is hot? (`pans`) |  | done |  | Hobs and pan materials, conductivity against heat capacity, seasoning, why food sticks and when it releases, and two pan heats with their cues: skating water for searing, foaming butter for gentle cooking. |
-| 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | awaiting Gemini review (queued 2026-12-07) |  | Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster. |
-| 11 | Why does one tray roast and another steam? (`roasting`) |  | awaiting Gemini review (queued 2026-12-07) |  | How an oven heats by air, radiation and the tray, tray colour and material, rack position, fans and air fryers, why a crowded tray steams, and cutting vegetables to finish together. |
-| 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | awaiting Gemini review (queued 2026-12-07) |  | Boiling, simmering and the 100 °C ceiling, where the water in a pot goes, rice by absorption plus evaporation, reducing, and how a rice cooker knows the rice is done. |
+| 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | done |  | Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster. |
+| 11 | Why does one tray roast and another steam? (`roasting`) |  | done |  | How an oven heats by air, radiation and the tray, tray colour and material, rack position, fans and air fryers, why a crowded tray steams, and cutting vegetables to finish together. |
+| 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | done |  | Boiling, simmering and the 100 °C ceiling, where the water in a pot goes, rice by absorption plus evaporation, reducing, and how a rice cooker knows the rice is done. |
 | 13 | How do you build a soup, stew or curry? (`pot`) |  | awaiting Gemini review (queued 2026-12-07) |  | Building a wet dish in layers: aromatics in fat, spices and pastes fried until the oil separates, deglazing, simmering with the lid on or off, adding each ingredient when it needs, and finishing off the heat. |
 | 14 | Why won't my beans soften? (`beans`) |  | awaiting Gemini review (queued 2026-12-07) |  | Seed coats and pectin, old beans and hard water, soaking in salted water, acid and calcium keeping beans firm, baking soda, cooking kidney beans safely, and aquafaba. |
 | 15 | How does a pressure cooker cook chickpeas in 40 minutes? (`pressure`) |  | awaiting Gemini review (queued 2026-12-07) |  | Boiling point and pressure, how much faster food cooks at 115 to 121 °C, what pressure suits and what it does not, altitude, and using a pressure cooker safely. |
