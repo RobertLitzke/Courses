@@ -86,6 +86,33 @@
           "text": "A recipe that says onions brown in 10 minutes is wrong, as the journalist Tom Scocca showed in a 2012 Slate column that collected dozens of them. Deeply browned onions over gentle heat take 45 minutes to an hour. Onions are wet and full of sugar, so they spend a long time releasing water and then brown slowly, and a cook who turns up the heat to hurry them gets burnt edges and pale middles."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Two sliced onions over medium-low heat, half an hour in: soft, pale and already much reduced.",
+          "options": {
+            "photo": "onions-half-hour",
+            "aspect": 1.78
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The same pan nearly two hours in. The onions have turned sticky and pale gold, and brown fond is building on the sides of the pan.",
+          "options": {
+            "photo": "onions-sticky",
+            "aspect": 1.78
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Finished after about four hours on low heat: golden brown, with dark fond round the pan. Heat this gentle takes far longer than the hour the text gives, and the cook says another hour would have darkened them further.",
+          "options": {
+            "photo": "onions-golden",
+            "aspect": 1.78
+          }
+        },
+        {
           "type": "text",
           "text": "The burning happens on the pan, not in the onions. As the onions cook, sugars and proteins leak out and stick to the metal, where, with no water to protect them, they brown fast. This brown crust is the **fond**. It tastes good until it burns. **Deglazing** rescues it: a splash of water, about 2 tablespoons, hisses onto the hot pan, dissolves the fond and coats the onions with it. The pan is clean again and can run hot."
         },
