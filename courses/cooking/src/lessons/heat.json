@@ -9,11 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A bag of potatoes holds small ones the size of a walnut and big ones the size of a fist. Boil them together and the small ones fall apart while the centres of the big ones are still hard. A rule of thumb that says \"boil potatoes for 20 minutes\" cannot be right for both, and halving a big potato does far more than halve its cooking time."
-        },
-        {
-          "type": "text",
-          "text": "Heat has to travel from the water into the potato, and then from the potato's surface to its centre."
+          "text": "A bag of potatoes often mixes walnut-sized ones with fist-sized ones. Boil them together and the small ones fall apart while the big ones are still hard in the middle. A recipe saying \"boil potatoes for 20 minutes\" cannot hold for both, and cutting a large potato in half trims far more than half off its cooking time, because heat first has to cross from the water into the skin and then work its way to the centre."
         }
       ]
     },
@@ -22,11 +18,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Conduction** passes heat from molecule to molecule through a solid or a still liquid: from a hot pan into the base of a pancake, and from the outside of a potato to its middle. **Convection** carries heat with a moving fluid, as boiling water swirls past a potato or a fan blows hot air round an oven.[^rumford] **Radiation** carries heat as infrared light across empty space, from the glowing element of a grill, the walls of a hot oven or a bed of coals, and needs nothing to travel through."
+          "text": "**Conduction** passes heat from molecule to molecule through a solid or a still liquid: from a hot pan into a pancake, and from the skin of a potato to its core. **Convection** moves heat along with a circulating fluid, as boiling water swirls past a potato or a fan drives hot air around an oven.[^rumford] **Radiation** sends heat across empty space as infrared light, from a glowing grill element, hot oven walls or a bed of coals."
         },
         {
           "type": "text",
-          "text": "Most cooking mixes them, but the medium touching the food matters most, because it sets how fast heat crosses into the surface. You can reach into a 200 °C (390 °F) oven for a moment without harm, but you cannot put a hand into a pot of water at 100 °C (212 °F).[^blagden] Air is thin and carries little heat; water is dense and carries a great deal; condensing steam delivers more again, because each gram that turns back to water on the cold food gives up the large amount of heat it took to boil it."
+          "text": "Most cooking uses a mix of all three, but whatever touches the food sets how fast heat enters the surface. You can reach briefly into a 200 °C (390 °F) oven without burning yourself, yet dipping a hand into 100 °C (212 °F) boiling water scalds instantly.[^blagden] Thin oven air transfers heat sluggishly, dense water transfers it far faster, and condensing steam delivers more still, because every gram of steam that turns back to liquid on cool food dumps the large burst of heat it absorbed when boiling."
         },
         {
           "type": "diagram",
@@ -67,7 +63,7 @@
         },
         {
           "type": "text",
-          "text": "The spread is a factor of a hundred from oven air to boiling water. It explains why a potato roasts in an hour but boils in twenty minutes, why steamed vegetables cook at least as fast as boiled ones, and why an air fryer, which only moves hot air faster, browns food sooner than a still oven at the same setting."
+          "text": "Boiling water delivers heat roughly a hundred times faster than still oven air. That gap accounts for a potato roasting in an hour while boiling in twenty minutes, steamed vegetables cooking at least as quickly as boiled ones, and an air fryer browning food faster than a conventional oven at the exact same temperature simply by blowing hot air harder past the surface."
         }
       ]
     },
@@ -76,11 +72,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Once heat has entered the surface, conduction carries it inward, and conduction spreads heat through food much as diffusion spread salt in lesson 2, though about a hundred times faster. The time it takes follows the same law: the time to heat the centre grows with the square of the distance from the surface to the centre. A slice twice as thick takes four times as long; three times as thick, nine times."
+          "text": "Once heat reaches the surface, conduction moves it inward by the same mathematics that governed salt diffusion in lesson 2, only about a hundred times faster. The time required to heat the middle grows with the square of the distance from the surface: double the thickness and heating takes four times as long; triple it and it takes nine times."
         },
         {
           "type": "text",
-          "text": "The figure heats a slab of potato from both faces in boiling water, starting at room temperature. The bar shows the temperature across the slice at the moment you lift it out, and the curve below follows the centre over time, including after it leaves the water. Guess first."
+          "text": "The figure below heats a room-temperature slab of potato from both faces in boiling water. The bar shows temperature across the slice when you lift it out, and the curve tracks the centre before and after it leaves the pot. Make a guess before running it."
         },
         {
           "type": "interactive_diagram",
@@ -91,11 +87,11 @@
         },
         {
           "type": "text",
-          "text": "To bring the centre to 90 °C (194 °F), a slab 1 cm thick takes about 3 minutes, a slab 2 cm thick about 11 and a slab 4 cm thick about 45. A slab heats only through its two faces. A chunk or a whole potato heats from every side at once, so its centre gets hot two to three times sooner than a slab's of the same thickness, but the square law still holds for it: a chunk twice as wide takes about four times as long. That is why potatoes for a mash or a stew are cut into pieces before they go in."
+          "text": "To bring the centre to 90 °C (194 °F), a 1 cm slab takes about 3 minutes, a 2 cm slab about 11 and a 4 cm slab about 45. A slab heats through two flat faces, whereas a chunk or whole potato absorbs heat from every side at once, so its centre warms two to three times sooner than a slab of the same thickness. Even so, the square law still governs it: a chunk twice as wide takes about four times as long, which is why potatoes for mash or stew get cut down to matching pieces before going into the pot."
         },
         {
           "type": "text",
-          "text": "The square law holds when conduction inside the food is the slow step, as it is for anything thicker than a few millimetres in water, steam or oil. It bends for thin pieces in air. A thin slice of courgette in an oven heats through so quickly inside that the slow step is the air delivering heat to its surface; then the time grows roughly in step with the thickness, not its square, and a fan or a hotter oven speeds it up more than cutting thinner does."
+          "text": "That square law rules whenever internal conduction is the bottleneck, which is true for almost anything thicker than a few millimetres in water, steam or oil. Thin slices in an oven behave differently. A thin round of courgette conducts heat to its middle so quickly that the slow step becomes the oven air feeding the surface; here cooking time scales roughly with thickness itself rather than its square, so turning on the fan or raising the oven temperature speeds things up more than slicing even thinner."
         }
       ]
     },
@@ -104,11 +100,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Lift a large piece out of the heat and its centre keeps warming for some minutes. The outer layers are far hotter than the middle, and conduction carries on moving that heat inward even while the surface starts to cool. In the figure, a slab 5 cm (2 in) thick lifted out after 30 minutes has a centre near 62 °C (144 °F) that climbs to about 71 °C (160 °F) as it rests. This is **carry-over cooking**."
+          "text": "Pull a thick piece of food off the heat and its centre keeps warming for several minutes. Because the outer layers are much hotter than the middle, conduction continues driving heat inward even as the surface begins to cool. In the simulation above, a 5 cm (2 in) slab lifted out after 30 minutes has a centre near 62 °C (144 °F) that climbs to about 71 °C (160 °F) on the counter. This is **carry-over cooking**."
         },
         {
           "type": "text",
-          "text": "Carry-over is small in thin food and large in big food. A slice of courgette barely changes; a whole roasted cauliflower, a tray of jacket potatoes, a frittata or a baked custard can go on cooking noticeably for 5 to 10 minutes. Take large things off the heat a little before they are done, and let the rest finish the job. Lesson 17 puts numbers on it for eggs."
+          "text": "Thin food barely carries over at all, while large, dense pieces keep cooking noticeably for 5 to 10 minutes: a whole roasted cauliflower, jacket potatoes, a thick frittata or a baked custard. Pull big items a little before they seem done and let resting finish them. Lesson 17 puts exact numbers on it for eggs."
         }
       ]
     },
@@ -117,11 +113,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Cut one potato into slices 1 cm (⅜ in) thick and another into slices 2 cm (¾ in) thick. Put them all into a pan of salted water as it comes to a boil, and test a slice of each size with the tip of a knife every 2 minutes. Note when each slides off the knife without resistance."
+          "text": "Cut one potato into slices 1 cm (⅜ in) thick and another into slices 2 cm (¾ in) thick. Drop them all into a pan of salted water as it comes to a boil, and probe a slice of each size with the tip of a knife every 2 minutes, noting when each slides off the blade without resistance."
         },
         {
           "type": "text",
-          "text": "The thin slices usually soften in about 7 to 9 minutes and the thick ones in about 15 to 20. That is about twice as long rather than four times. The centre's heating follows the square law, but once hot, both sizes need a few more minutes for their cells to soften, and that part does not depend on thickness."
+          "text": "The thin slices usually turn tender in 7 to 9 minutes and the thick ones in 15 to 20, closer to twice as long than four times. Reaching cooking temperature follows the square law, but once hot, both thicknesses need several extra minutes for their starches and cell walls to soften, and that flat softening time is the same regardless of size."
         }
       ]
     },
@@ -141,15 +137,15 @@
         },
         {
           "type": "text",
-          "text": "Choose potatoes of one size so that they finish together. If some are much bigger, halve them so that every piece is about the same thickness."
+          "text": "Pick potatoes of a similar size so they finish together, halving any noticeably larger ones so every piece shares roughly the same thickness."
         },
         {
           "type": "text",
-          "text": "Put the potatoes in a pan with the cold salted water, bring to the boil and simmer for 18 to 25 minutes, until a knife slides in easily. Drain and leave them in the colander for 5 minutes to steam dry. Heat the oven to 230 °C (450 °F, gas 8). Oil a metal baking tray with 1 tbsp of the oil, set the potatoes on it well apart and press each one flat with the base of a glass to about 1.5 cm (⅝ in) thick, so that the skins split and the edges turn ragged. Drizzle with the rest of the oil and season with flaky salt and pepper."
+          "text": "Put the potatoes in a pan with the cold salted water, bring to the boil and simmer for 18 to 25 minutes until a knife slides in easily. Drain and leave them in the colander for 5 minutes to steam dry. Heat the oven to 230 °C (450 °F, gas 8). Coat a metal baking tray with 1 tbsp of the oil, space the potatoes well apart and press each flat with the base of a glass to about 1.5 cm (⅝ in) thick, splitting the skins and roughing up the edges. Drizzle with the remaining oil and season with flaky salt and pepper."
         },
         {
           "type": "text",
-          "text": "Roast for 25 to 35 minutes, without turning, until the undersides and edges are deep brown and crisp. Smashing makes the crust. A flat potato puts far more surface against the hot tray, so it browns and crisps within the roasting time. Scatter with the herbs to serve."
+          "text": "Roast for 25 to 35 minutes without turning, until the undersides and ragged edges turn deep brown and crisp. Flattening the potatoes presses far more surface directly onto the hot metal tray, giving you crisp crust right through the batch. Scatter with the herbs to serve."
         }
       ]
     },
@@ -194,7 +190,7 @@
                   "Lengthen the time, since thin slices lose water and cool"
                 ],
                 "answer": 0,
-                "why": "For thin pieces in air, the slow step is heat crossing into the surface, not conduction inside, so the time grows roughly with thickness, not its square."
+                "why": "For thin pieces in air, heat crossing into the surface is the bottleneck rather than internal conduction, so cooking time scales roughly with thickness itself."
               },
               {
                 "ask": "A whole cauliflower roasts for an hour. Why should it come out of the oven a little before the centre is fully tender?",
@@ -234,12 +230,12 @@
     "rumford": {
       "kind": "digression",
       "title": "Count Rumford's apple pie",
-      "text": "In a 1797 essay on how heat moves through liquids, Benjamin Thompson, Count Rumford, recalled burning his mouth on apple pie that stayed scalding long after the rest of the meal had cooled. He showed that liquids carry heat mainly by circulating, and that anything which stops them circulating, such as the pulp of a pie filling or the starch in a thick soup, leaves only slow conduction to carry the heat back out."
+      "text": "In a 1797 essay on how heat moves through fluids, Benjamin Thompson, Count Rumford, recalled burning his mouth on apple pie in England and thick rice soup in Munich long after the rest of the meal had cooled. To test why, he timed how slowly heat escaped from stewed apples, then replaced the apple fibre with an equal weight of eiderdown in water and got the same slow cooling. Trapped liquid cannot circulate by convection, leaving only sluggish conduction to carry the heat out."
     },
     "blagden": {
       "kind": "digression",
       "title": "The hot room of 1775",
-      "text": "In 1775 the physician Charles Blagden and his colleagues spent several minutes at a time in a London room heated to over 100 °C (212 °F). Their bodies stayed near normal temperature, protected by the dry air's poor heat delivery and by sweating, while eggs placed on a tin frame in the same room roasted hard in about 20 minutes."
+      "text": "In 1775 the physician Charles Blagden joined George Fordyce and fellow Royal Society members in a London room heated as high as 127 °C (260 °F). Protected by dry air's poor heat transfer and heavy sweating, they walked out with normal body temperatures, as did a dog brought along in a basket. Meanwhile, eggs on a tin frame roasted hard in 20 minutes, a beefsteak cooked through in 33, and a second steak fanned with a pair of bellows was done in 13, an accidental preview of the air fryer."
     }
   }
 }

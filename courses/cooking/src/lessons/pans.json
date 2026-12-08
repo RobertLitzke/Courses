@@ -9,11 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "One cook wants a fried egg with a soft, glossy white and no colour, the kind served in a French café. Another wants the Spanish and Thai kind, with a puffed white, crisp lacy brown edges and a runny yolk. Both recipes say \"heat a pan over medium heat\", and on most hobs \"medium\" gives neither. The dial says what the hob is doing, not how hot the pan is, and the two eggs need pans about 100 °C apart."
-        },
-        {
-          "type": "text",
-          "text": "The cues that work are a drop of water and a knob of butter, read in the pan itself."
+          "text": "One cook wants a fried egg with a soft, glossy white and zero browning, the French café kind. Another wants the Spanish or Thai version, puffed up with crisp, lacy brown edges and a runny yolk. Both recipes call for \"medium heat\", yet on most hobs that setting gives neither, because a dial only controls how fast energy enters the pan rather than the temperature of its surface. Those two eggs need pans roughly 100 °C apart, and the most reliable gauges are right in your kitchen: a drop of water and a knob of butter."
         }
       ]
     },
@@ -22,11 +18,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A gas flame heats the base and the lower sides of a pan and responds the moment you turn the knob. An induction hob makes the pan itself the heater, by inducing electric currents in its iron, so it responds as fast as gas and wastes less heat, but it works only with magnetic pans: cast iron, carbon steel and most stainless steel, not plain aluminium or copper. Electric coils and ceramic tops heat slowly and cool slowly, so a cook on one learns to turn the heat down a minute before the food needs it."
+          "text": "A gas flame heats the base and lower sides of a pan and responds the instant you turn the knob. An induction hob turns the pan itself into the heater by inducing electric currents in magnetic metal, so it reacts just as fast and wastes far less heat, though it only works with magnetic cookware: cast iron, carbon steel and stainless steel built with a magnetic base (if a fridge magnet sticks to the bottom, it will work), never plain aluminium or copper. Electric coils and ceramic tops warm up and cool down slowly, so cooks on them learn to drop the heat a minute ahead of time."
         },
         {
           "type": "text",
-          "text": "**Conductivity** is how fast heat spreads through the metal, which governs hot spots: in a pan with poor conductivity, the ring over the flame runs far hotter than the rim. **Heat capacity** is how much heat the pan holds, set mostly by its weight; a heavy pan stores enough to stay hot when cold food lands in it, while a thin one drops a long way when the food goes in."
+          "text": "**Conductivity** measures how quickly heat spreads sideways through the metal, which governs hot spots: in a poorly conducting pan, the ring over the burner runs much hotter than the outer edge. **Heat capacity** is how much thermal energy the pan stores, set mainly by its weight. A heavy pan holds enough heat to stay hot when cold food drops in, while a thin pan loses its edge at once."
         },
         {
           "type": "diagram",
@@ -66,7 +62,7 @@
         },
         {
           "type": "text",
-          "text": "Aluminium and copper spread heat evenly but are soft and react with acid, so good pans use them as a core sandwiched in stainless steel, which is tough and inert but conducts poorly on its own; this is a **clad** pan. Cast iron conducts poorly too and develops hot spots over a small burner, but it is so heavy that once fully preheated, for five minutes or more, it holds a steady, even heat that is ideal for searing. Carbon steel, the metal of woks and French crêpe pans, behaves like a thinner, lighter cast iron. **Non-stick** pans are aluminium coated with PTFE, the plastic sold as Teflon, which food barely grips; the coating starts to break down above about 260 °C (500 °F), so a non-stick pan is never heated empty on full power.[^ptfe]"
+          "text": "Aluminium and copper spread heat evenly, yet both are soft and react with acidic ingredients.[^tin] To get around that, **clad** pans sandwich an aluminium or copper core between layers of tough, inert stainless steel, which conducts poorly on its own. Cast iron conducts poorly too, so hot spots persist over a small burner unless you shift the pan or preheat it in the oven; what makes it a favourite for searing is sheer mass, which stores enough heat after a five-minute preheat to keep temperatures steady when cold food hits the metal. Carbon steel, used for woks and French crêpe pans, behaves like a thinner, more nimble version of cast iron. **Non-stick** pans coat aluminium with PTFE, the slick plastic sold as Teflon; because the coating starts to degrade above about 260 °C (500 °F), a non-stick pan should never sit empty on high heat.[^ptfe]"
         }
       ]
     },
@@ -75,15 +71,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A metal surface that looks smooth is rough on a microscopic scale. Wet food, especially food rich in protein or starch such as eggs, tofu and potatoes, flows into those pits, and as it heats the proteins bond directly to the metal. A layer of hot fat between food and pan helps by filling the pits, and so does heat: in a properly hot pan, water at the food's surface flashes to steam and briefly pushes the food away from the metal while a crust forms."
+          "text": "Even polished metal is pitted under a microscope. Wet food rich in protein or starch, such as eggs, tofu and potatoes, settles into those tiny valleys, and as it heats, proteins form chemical bonds directly with the metal. Hot fat helps by filling the pits, and high heat helps too: on a properly hot surface, moisture at the bottom of the food flashes to steam, lifting it briefly off the metal while a crust begins to form."
         },
         {
           "type": "text",
-          "text": "That crust is why food lets go. Once the surface has dried and browned, it no longer clings, and a piece of tofu or a potato cake that was stuck fast slides free if you wait another minute. Prising it off early tears the crust. The rule is to preheat the pan before the fat, so that the metal is hot all through, and then the fat before the food, so that the food lands in hot oil rather than warming up with it."
+          "text": "Once that surface dries and browns into a crust, it stops gripping the pan. A slab of tofu or a potato cake that feels welded down after one minute will usually slide free a minute later, whereas forcing a spatula under it early tears the crust off. To stack the odds in your favour, heat the empty pan first until the metal is hot all through, then add the fat and let it heat before the food goes in."
         },
         {
           "type": "text",
-          "text": "Cast iron and carbon steel are **seasoned**: a thin film of oil is baked onto them until it polymerises, its molecules linking into a hard, slick coat bonded to the iron, much like the varnish that forms on a neglected baking tray. A well-seasoned pan behaves almost like non-stick, and each use with fat adds to the layer. The tools branch has a lesson on looking after one."
+          "text": "Cast iron and carbon steel rely on **seasoning**: a microscopic film of oil baked onto the pan until it polymerises into a hard, slick coat bonded to the iron, much like the tough brown patina on a well-used baking tray. Well-seasoned iron behaves almost like non-stick, and every meal cooked with fat reinforces the layer. The tools branch has a lesson on looking after one."
         }
       ]
     },
@@ -92,11 +88,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Flick a few drops of water into a pan as it heats. At first they sit and boil away. As the pan gets hotter they hiss and vanish in a second or two. Then, near 190 °C (375 °F), the drops gather into round beads that skate across the pan for many seconds before they disappear. Underneath each bead, the bottom layer has turned to steam so fast that the bead floats on its own vapour, insulated from the metal. This is the **Leidenfrost effect**, first described by the German physician Johann Gottlob Leidenfrost in 1756.[^leidenfrost]"
+          "text": "Flick a few drops of water into a dry pan as it warms. At first they sit and simmer away. As the metal gets hotter they hiss and vanish in a second or two. Then, near 190 °C (375 °F), the drops pull into glossy beads that glide across the metal for many seconds before disappearing. The underside of each bead flashes into steam so fast that the droplet floats on a cushion of its own vapour, insulated from the pan. Johann Gottlob Leidenfrost first described this **Leidenfrost effect** in 1756.[^leidenfrost]"
         },
         {
           "type": "text",
-          "text": "Skating water marks searing heat. It is the right pan for mushrooms, halloumi, a stir-fry and the crisp, lacy fried egg, cooked in a neutral oil. It is too hot for butter, whose milk solids burn within moments, and too hot for a tender egg, whose white blisters and toughens on contact."
+          "text": "Skating water means searing heat. Paired with a neutral oil, it is the right surface for mushrooms, halloumi, a stir-fry or a crisp, lacy fried egg. At this temperature butter scorches in seconds, and a café-style egg blisters and turns rubbery on contact."
         }
       ]
     },
@@ -105,11 +101,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Butter is about 16 percent water. Melt it over low to medium heat and it foams as that water boils off, with a soft, steady crackle. While the foam lasts, the boiling water holds the butter near 100 °C (212 °F), the same limit that holds a crowded pan near boiling in lesson 10. That is the moment for a tender egg, an omelette, scrambled eggs, or garlic and shallots softening without colour."
+          "text": "Butter is about 16 percent water. Melt it over low to medium heat and it foams with a soft, steady crackle as that water boils off. While the foam lasts, boiling water pins the butter near 100 °C (212 °F), the same boiling-point ceiling that traps a crowded pan in lesson 10. That foamy window is ideal for tender eggs, French omelettes, scrambled eggs, or softening garlic and shallots without browning them."
         },
         {
           "type": "text",
-          "text": "When the foam dies down, the water has gone and the temperature climbs. The milk solids sink, turn golden and smell of hazelnuts, the French *beurre noisette*, good in its own right, but no longer gentle. A few moments later they burn. Judge the stage by the foam, not by the dial."
+          "text": "Once the foam subsides, the water is gone and the temperature climbs rapidly. The milk solids sink, brown and smell of toasted hazelnuts (*beurre noisette* in French cooking), which is delicious in its own right, though moments later it scorches. Watch the foam rather than trusting the burner dial."
         },
         {
           "type": "interactive_diagram",
@@ -180,7 +176,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Heat a dry carbon-steel, cast-iron or stainless steel pan over medium-high heat and flick a few drops of water in each minute. Note the minute they stop hissing away and start to skate. Add a tablespoon of neutral oil, tilt it round, and crack in an egg: the edges should bubble, puff and brown within a minute. In a non-stick pan over low heat, melt a teaspoon of butter until it foams, slide in an egg, add a teaspoon of water and cover the pan; the white sets glossy and pale in about 3 minutes. Put the two eggs side by side."
+          "text": "Heat a dry carbon-steel, cast-iron or stainless steel pan over medium-high heat and flick a few drops of water in every minute, noting when they stop hissing away and start skating. Tip or wipe out any remaining beads so the oil will not spit, add a tablespoon of neutral oil, swirl it round, and crack in an egg: the edges should bubble, puff and brown within a minute. In a non-stick pan over low heat, melt a teaspoon of butter until it foams, slide in an egg, add a teaspoon of water and cover the pan so the white sets glossy and pale in about 3 minutes. Put the two eggs side by side."
         }
       ]
     },
@@ -197,11 +193,11 @@
         },
         {
           "type": "text",
-          "text": "For crisp eggs, heat a dry carbon-steel, cast-iron or stainless steel pan until water skates, add the oil, and when it shimmers crack in the eggs. Tilt the pan and spoon hot oil over the whites, avoiding the yolk, for about a minute, until the whites puff and the edges are brown and lacy. Lift out with a slotted spatula and season with flaky salt and the chilli."
+          "text": "For crisp eggs, heat a dry carbon-steel, cast-iron or stainless steel pan until water skates, tip out the drops, add the oil, and when it shimmers crack in the eggs. Tilt the pan and spoon hot oil over the whites, avoiding the yolk, for about a minute until the whites puff and the edges turn brown and lacy. Lift out with a slotted spatula and finish with flaky salt and chilli."
         },
         {
           "type": "text",
-          "text": "For tender eggs, melt the butter in a non-stick pan over low heat until it foams without colouring. Crack in the eggs, add a teaspoon of water, cover with a lid and cook for 2½ to 3 minutes, until the white is just set and the yolk still runny; the trapped steam sets the top of the white without flipping. Season and scatter with chives."
+          "text": "For tender eggs, melt the butter in a non-stick pan over low heat until it foams without colouring. Crack in the eggs, add a teaspoon of water, cover with a lid and cook for 2½ to 3 minutes until the white is just set and the yolk still runny; the trapped steam sets the top of the white without flipping. Season and scatter with chives."
         }
       ]
     },
@@ -222,7 +218,7 @@
         },
         {
           "type": "text",
-          "text": "Heat a large cast-iron pan over medium-high heat until a drop of water skates, then add the oil. Add the gnocchi straight from the packet, without boiling them, in one layer, and leave them for 3 to 4 minutes until the undersides are golden and they release on their own. Toss and cook another 3 minutes. Turn the heat down to medium, add the butter, and when it foams add the garlic and chilli for 30 seconds, then the greens with 2 tbsp (30 ml) water. Toss until the greens wilt, then finish with the cheese and lemon zest."
+          "text": "Heat a large cast-iron pan over medium-high heat until a drop of water skates, tip out the water, and add the oil. Add the gnocchi straight from the packet, unboiled, in a single layer and leave them undisturbed for 3 to 4 minutes until their undersides brown and release on their own. Toss and cook for another 3 minutes. Lower the heat to medium, add the butter, and when it foams stir in the garlic and chilli for 30 seconds, followed by the greens and 2 tbsp (30 ml) water. Toss until the greens wilt, then finish with the cheese and lemon zest."
         }
       ]
     },
@@ -298,21 +294,26 @@
     }
   ],
   "summary": [
-    "The dial does not tell you the pan's temperature, so read the pan: water drops that bead and skate mean searing heat, near 190 °C.",
-    "Butter that foams without browning is at gentle heat, held near 100 °C by its boiling water; match the fat to the heat, with neutral oil for searing and butter for tender eggs, garlic and shallots.",
+    "Read the pan instead of the dial: water drops that bead and skate mean searing heat, near 190 °C.",
+    "Butter that foams without browning sits at gentle heat, held near 100 °C by its boiling water; use neutral oil for searing and butter for tender eggs, garlic and shallots.",
     "Preheat the pan before the fat and the fat before the food, and let food release on its own once its crust has formed.",
     "Cast iron's weight holds heat for searing, aluminium and copper spread it evenly, and non-stick stays below about 260 °C."
   ],
   "footnotes": {
+    "tin": {
+      "kind": "digression",
+      "title": "When a copper pan's lining melts",
+      "text": "Before stainless steel, copper pans were lined with a thin coat of tin to keep acidic tomatoes and wine from reacting with the copper. Tin is soft and melts at 232 °C (450 °F): leave an empty tin-lined copper pan over a strong flame and the lining puddles into liquid metal, forcing a trip to a retinning workshop."
+    },
     "leidenfrost": {
       "kind": "digression",
       "title": "Leidenfrost's spoon",
-      "text": "Leidenfrost, a professor of medicine in Duisburg, watched drops of water dance in a red-hot iron spoon and timed how long they lasted. He found that a drop on a moderately hot spoon vanished in seconds while one on a much hotter spoon survived for over half a minute, which Leidenfrost had not expected. The vapour layer under the drop is only a fraction of a millimetre thick, but it conducts heat poorly enough to protect the drop."
+      "text": "Leidenfrost, a professor of medicine in Duisburg, heated polished iron spoons over glowing coals and timed drops of water against a pendulum beating seconds. The first drop on the glowing iron lasted about 30 seconds; as the spoon cooled, the next lasted about 10, and later drops only a few seconds. The vapour cushion beneath the bead is only a fraction of a millimetre thick, yet it insulates well enough to hold back a red-hot spoon."
     },
     "ptfe": {
       "kind": "digression",
-      "title": "A gas cylinder that came out empty",
-      "text": "PTFE was found by accident in 1938, when the DuPont chemist Roy Plunkett opened a cylinder of tetrafluoroethylene gas that should have been full and found nothing came out. Inside was a white, waxy powder: the gas had joined itself into long chains. The new plastic was so slippery and inert that almost nothing stuck to it, and it was sold as Teflon."
+      "title": "From a jammed gas cylinder to a frying pan",
+      "text": "PTFE turned up by accident in April 1938, when DuPont chemist Roy Plunkett and his assistant Jack Rebok opened a full cylinder of tetrafluoroethylene gas and nothing came out. Sawing the cylinder open revealed a waxy white powder: the gas had polymerised on its own into a slippery, inert plastic later named Teflon. It took sixteen years to reach the stove, when French engineer Marc Grégoire figured out how to bond PTFE to aluminium for his fishing gear and his wife Colette talked him into coating a frying pan, launching Tefal."
     }
   }
 }
