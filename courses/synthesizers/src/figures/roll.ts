@@ -7,7 +7,7 @@ import { svg } from 'didactics/dom';
 import { redraw, small } from 'didactics/draw';
 import { arpPick, arpSequence } from '../core/arp';
 import { ARP_MODE } from '../core/params';
-import { COL, figure, frame, slider } from './kit';
+import { COL, figure, frame, pills, slider } from './kit';
 
 const W = 400;
 const H = 230;
@@ -71,7 +71,7 @@ export const rollFigure = figure(['roll-done'], (_ctx, t) => {
     modesSeen.add(mode);
     if (modesSeen.size >= 3 && octaves >= 2) t.done();
   };
-  const sm = slider('Mode', 0, MODES.length - 1, 1, mode, (v) => MODES[v].name, (v) => { mode = v; paint(); }, 'filter');
+  const sm = pills('Mode', { options: MODES.map((m) => m.name), value: mode, onInput: (v) => { mode = v; paint(); }, color: 'filter' });
   const so = slider('Octaves', 1, 3, 1, octaves, (v) => String(v), (v) => { octaves = v; paint(); }, 'filter');
   const sr = slider('Rate', 0, RATES.length - 1, 1, rate, (v) => RATES[v].name, (v) => { rate = v; paint(); }, 'filter');
   f.controls.append(sm.node, so.node, sr.node);

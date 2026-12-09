@@ -7,7 +7,7 @@
 import { svg } from 'didactics/dom';
 import { redraw, small } from 'didactics/draw';
 import { sounder } from '../audio/tone';
-import { COL, figure, frame, slider } from './kit';
+import { COL, figure, frame, pills, slider } from './kit';
 
 const W = 400;
 const H = 210;
@@ -102,7 +102,7 @@ export const curveFigure = figure(['curves'], (ctx, t) => {
     seen.add(curve);
     if (seen.size === 3) t.done();
   };
-  const sc = slider('Curve', 0, 2, 1, curve, (v) => CURVES[v].name, (v) => { curve = v; paint(); }, 'filter');
+  const sc = pills('Curve', { options: CURVES.map((c) => c.name), value: curve, onInput: (v) => { curve = v; paint(); }, color: 'filter' });
   const ss = slider('Strike', 0, STRIKES.length - 1, 1, strike, (v) => `${Math.round(STRIKES[v] * 100)} %`, (v) => { strike = v; paint(); }, 'filter');
   f.controls.append(sc.node, ss.node, sound.button);
   paint();

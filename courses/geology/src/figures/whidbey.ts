@@ -6,7 +6,7 @@
 
 import { svg } from 'didactics/dom';
 import { arrow, label, line, note, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { COL, figure, frame, guessFirst, pills, player, slider } from './kit';
 
 const W = 400;
 
@@ -250,7 +250,7 @@ export const driftCellFigure = figure(['starved'], (ctx, t) => {
     if (bulk && w < 8 && t.goal === 'starved') t.done();
   };
   const as = slider('Waves from', -45, 45, 1, angle, (v) => (v === 0 ? 'straight on' : `${Math.abs(v)}° ${v < 0 ? 'left' : 'right'}`), (v) => { angle = v; paint(); }, 'water');
-  const bs = slider('Bulkhead', 0, 1, 1, 0, (v) => (v ? 'built' : 'none'), (v) => { bulk = v; paint(); }, 'ink');
+  const bs = pills('Bulkhead', { options: ['None', 'Built'], value: 0, onInput: (v) => { bulk = v; paint(); } });
   const ys = slider('Years since', 0, 60, 1, 0, (v) => `${v}`, (v) => { years = v; paint(); }, 'old');
   isOpen = guessFirst(t, f, {
     ask: 'Someone builds a concrete bulkhead at the foot of this eroding bluff to protect a house on top. What happens to the beach a kilometre down the shore? Guess first.',
@@ -267,6 +267,8 @@ export const driftCellFigure = figure(['starved'], (ctx, t) => {
 // ---- W4: what the trench keeps ---------------------------------------------------------------
 
 const RIDERS = ['Ordinary seafloor, with chert on top', 'A seamount', 'An island arc'];
+/** The same three, short enough for the pills. */
+const RIDER_PILLS = ['Seafloor and chert', 'Seamount', 'Island arc'];
 
 export const accreteFigure = figure(['accreted'], (ctx, t) => {
   const f = frame(W, 240, 4);
@@ -331,7 +333,7 @@ export const accreteFigure = figure(['accreted'], (ctx, t) => {
             : 'The arc is welded on: a new piece of North America. The plate breaks behind it, and a new trench starts on its far side. Pieces added this way are called terranes.';
     if (kind === 2 && p >= 90 && t.goal === 'accreted') t.done();
   };
-  const ks = slider('On the plate', 0, 2, 1, 0, (v) => RIDERS[v], (v) => { kind = v; paint(); }, 'rose');
+  const ks = pills('On the plate', { options: RIDER_PILLS, value: 0, onInput: (v) => { kind = v; paint(); }, color: 'rose' });
   const ps = slider('Time', 0, 100, 1, 0, (v) => `${Math.round(v * 0.6)} million years`, (v) => { p = v; paint(); }, 'old');
   isOpen = guessFirst(t, f, {
     ask: 'Three things ride an ocean plate into a trench: ordinary seafloor topped with chert, a seamount, and a whole island arc. Which of them end up added to the continent? Guess first, then send each one in.',

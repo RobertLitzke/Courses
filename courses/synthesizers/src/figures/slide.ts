@@ -6,7 +6,7 @@
 
 import { svg } from 'didactics/dom';
 import { redraw, small } from 'didactics/draw';
-import { COL, figure, frame, slider } from './kit';
+import { COL, figure, frame, pills, slider } from './kit';
 
 const W = 400;
 const H = 230;
@@ -93,7 +93,7 @@ export const slideFigure = figure(['legato-glide'], (_ctx, t) => {
     if (mode === 1 && glide >= 2) t.done();
   };
   const sg = slider('Glide', 0, GLIDES.length - 1, 1, glide, (v) => (GLIDES[v] === 0 ? 'Off' : `${Math.round(GLIDES[v] * 1000)} ms`), (v) => { glide = v; paint(); }, 'filter');
-  const sm = slider('Mode', 0, 1, 1, mode, (v) => MODES[v], (v) => { mode = v; paint(); }, 'filter');
+  const sm = pills('Mode', { options: MODES, value: mode, onInput: (v) => { mode = v; paint(); }, color: 'filter' });
   f.controls.append(sm.node, sg.node);
   paint();
   return f.node;

@@ -8,7 +8,7 @@ import { el, svg } from 'didactics/dom';
 import { arrow, label, line, note, redraw, small } from 'didactics/draw';
 import { heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapView, reliefFor, rgb, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { COL, figure, frame, guessFirst, pills, player, slider } from './kit';
 import { lonLats } from './mapkit';
 
 const W = 400;
@@ -273,7 +273,7 @@ export const bluffFigure = figure(['failed'], (ctx, t) => {
       : `${date}: ${Math.round(total)} mm of rain so far. Water seeps out where the sand meets the clay. ${s > FAILS_AT * 0.6 ? 'The water in the sand is getting high.' : 'It drains about as fast as it comes in.'}`;
     if (failed && t.goal === 'failed') t.done();
   };
-  const ks = slider('Winter', 0, 2, 1, 0, (v) => WINTERS[v], (v) => { kind = v; paint(); }, 'water');
+  const ks = pills('Winter', { options: WINTERS, value: 0, onInput: (v) => { kind = v; paint(); }, color: 'water' });
   const ds = slider('Day', 0, DAYS - 1, 1, 0, (v) => new Date(Date.UTC(1996, 11, 1 + v)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), (v) => { day = v; paint(); }, 'old');
   isOpen = guessFirst(t, f, {
     ask: 'Two winters bring the bluff the same 600 mm of rain. In one, a little falls every day. In the other, it all comes in two stormy fortnights. Which brings the bluff down? Guess first, then play both winters.',

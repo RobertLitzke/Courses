@@ -6,7 +6,7 @@
 
 import { svg } from 'didactics/dom';
 import { redraw, small } from 'didactics/draw';
-import { COL, figure, frame, slider } from './kit';
+import { COL, figure, frame, pills, slider } from './kit';
 
 const W = 400;
 const H = 190;
@@ -75,7 +75,7 @@ export const cycleFigure = figure(['loop-slow'], (_ctx, t) => {
   };
   const sr = slider('Rise', 0, RISES.length - 1, 1, rise, (v) => (RISES[v] === 0 ? 'instant' : `${Math.round(RISES[v] * 1000)} ms`), (v) => { rise = v; paint(); }, 'filter');
   const sf = slider('Fall', 0, FALLS.length - 1, 1, fall, (v) => `${Math.round(FALLS[v] * 1000)} ms`, (v) => { fall = v; paint(); }, 'filter');
-  const sm = slider('Mode', 0, 2, 1, mode, (v) => MODES[v], (v) => { mode = v; paint(); }, 'filter');
+  const sm = pills('Mode', { options: MODES, value: mode, onInput: (v) => { mode = v; paint(); }, color: 'filter' });
   f.controls.append(sm.node, sr.node, sf.node);
   paint();
   return f.node;

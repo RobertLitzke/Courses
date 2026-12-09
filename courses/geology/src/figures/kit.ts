@@ -42,7 +42,7 @@ export type ColorKey = keyof typeof COL;
 export const BEDS = ['#b4553a', '#e3c27a', '#8f9aa3', '#d9b98a', '#7c8f6a', '#c99a6b', '#a7a2c2', '#e8d8b5'] as const;
 
 /** The slider coloured by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
-export const { slider, dial, prose, tint } = courseKit(COL);
+export const { slider, dial, pills, prose, tint } = courseKit(COL);
 
 /** Hex to [r, g, b]. */
 export const rgbOf = (hex: string): [number, number, number] => {

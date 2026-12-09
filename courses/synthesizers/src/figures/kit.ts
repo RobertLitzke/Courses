@@ -30,7 +30,7 @@ export const COL = {
 export type ColorKey = keyof typeof COL;
 
 /** The slider coloured by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
-export const { slider, prose, tint } = courseKit(COL);
+export const { slider, pills, prose, tint } = courseKit(COL);
 
 /** A frequency as it reads best: 440 Hz, 2.4 kHz. */
 export const hz = (f: number) => (f < 1000 ? `${Math.round(f)} Hz` : `${(f / 1000).toFixed(f < 10000 ? 1 : 0)} kHz`);
