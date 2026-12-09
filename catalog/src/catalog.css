@@ -265,8 +265,8 @@ html { overflow-x: clip; }
 .desk-card h3 a { color: var(--ink); text-decoration: none; }
 .desk-main .desk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .desk-meta { margin: 4px 0 0; font: 0.82rem/1.35 var(--sans); color: var(--soft); }
-.desk-card .effort { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #eadbbf; color: var(--ink); font: 500 0.78rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* Under the card's button, so it adds no height; beside it on a phone, where the button runs the card's width. */
+.desk-card .effort { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--pill); color: var(--ink); font: 500 0.78rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Under the card's button, so it adds no height; under the card's text on a phone. */
 .desk-side { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-left: auto; }
 .ticks { display: inline-flex; gap: 3px; }
 .ticks i { width: 14px; height: 6px; border-radius: 3px; background: #e3d3b8; }
@@ -374,11 +374,22 @@ html { overflow-x: clip; }
   .home-head h1 { font-size: 2.1rem; }
   .home-tag { display: none; }
   .desk-card { padding: 12px 14px; }
-  .desk-main { flex-wrap: wrap; }
-  .desk-main .desk-text { flex-basis: calc(100% - 62px); }
-  .desk-main > .desk-side { width: 100%; flex-direction: row; }
-  .desk-main .desk-side .btn { flex: 1; }
   .desk-also .ico, .desk-main .ico { width: 48px; height: 48px; border-radius: 11px; }
+  /* The time badge sits under the text it belongs to: the main card's button
+     runs the card's width below, the other card's stays at the right. */
+  .desk-main, .desk-also { display: grid; column-gap: 14px; row-gap: 8px; align-items: center; }
+  .desk-main { grid-template-columns: auto minmax(0, 1fr); }
+  .desk-also { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .desk-main > .desk-side, .desk-also > .desk-side { display: contents; }
+  .desk-card .effort { grid-column: 2; justify-self: start; }
+  .desk-main .effort { order: 1; margin-top: -2px; }
+  .desk-main .desk-side .btn { order: 2; grid-column: 1 / -1; margin-top: 4px; }
+  .desk-also .ico { grid-row: 1 / span 2; }
+  .desk-also .desk-text { grid-column: 2; grid-row: 1; }
+  .desk-also .effort { grid-row: 2; }
+  .desk-also .desk-side .btn { grid-column: 3; grid-row: 1 / span 2; }
+  /* The page's buttons start under its title, not pushed to the right edge. */
+  .home-tools { margin-left: 0; }
 }
 
 /* A course in beta (course.json `release`): a small stamp on its cover and
@@ -419,10 +430,10 @@ html { overflow-x: clip; }
 /* ---------- Night (didactics/reading): the catalog in the dark ----------
    The catalog is already on paper, so Paper is its own look; Night turns the
    paper dark and the ink light, keeping the orange, teal and gold. */
-:root { --card: #fbf3e4; }
+:root { --card: #fbf3e4; --pill: #eadbbf; }
 [data-look="night"] {
   --paper: #1c1814; --ink: #eadfcb; --soft: #b5a690; --rule: #4a3f34;
-  --link: #e98a5f; --head: #6cc0b6; --card: #2a241e;
+  --link: #e98a5f; --head: #6cc0b6; --card: #2a241e; --pill: #3d352c;
   color-scheme: dark;
 }
 [data-look="night"] .map { --region: #241f1a; }
