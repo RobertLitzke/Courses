@@ -12,6 +12,7 @@ import { cpSync, existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeHtml as writeStatus } from './status.mjs';
+import { writeEpisodes } from './audio-script.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -89,4 +90,7 @@ try {
 } catch (e) {
   console.warn(`status.html left out: ${e.message}`);
 }
+// Episode scripts for the Android app (tools/audio-script.mjs), in each course's audio/ and the index in dist/audio/.
+const audio = writeEpisodes(dist);
+console.log(`Wrote ${audio.episodes} episode scripts for ${audio.courses} courses.`);
 console.log(`\nBuilt ${courses.length} courses and the catalog into dist/.`);

@@ -25,9 +25,11 @@
     "pictures:paleoart": "node tools/pictures-check.mjs --paleoart",
     "icons": "node tools/process-icons.mjs",
     "status": "node tools/status.mjs",
-    "release": "node tools/release.mjs"
+    "release": "node tools/release.mjs",
+    "audio-script": "node tools/audio-script.mjs",
+    "audio-tags": "node tools/audio-tags.mjs"
   },
   "dependencies": {
-    "didactics": "github:RobertLitzke/Didactics#521afbc836939abbef5b641bd7aa89d7368b6ffa"
+    "didactics": "github:RobertLitzke/Didactics#bbe435b3affe2e5c2131c3ce54c763d7c888fee0"
   }
 }

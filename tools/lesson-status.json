@@ -3,6 +3,7 @@
     "What tools/status.mjs (npm run status) can't read from the repository. Everything else in docs/status.md comes from the lesson files, lessons.ts, review-queue.json and pending-photos.json.",
     "Per course: student (default for its lessons: done | pending), gemini ('never' = no copy edit yet and not queued; leave out when the review queue says it all), geminiNote, facts (pending | 'done YYYY-MM-DD ...'), expectsPhotos (true: a written lesson with no photo counts as awaiting photos), note (one line under the course heading), planned (lessons in an outline that are not yet in lessons.ts: { id, n, code, title, teaches, branch }). A course with no folder yet (only an outline) is listed by its key with a title, an order and its planned lessons, each with a code and a branch title.",
     "Per lesson, under lessons.<id>: student, facts, gemini ('done' to clear a course-wide 'never'), images (what picture is missing or a stand-in), noPhotos (true: needs none), about (a plainer summary than its teaches line), note.",
+    "Per course, audio: 'tagged' once every lesson has its audio tags for the Android app (npm run audio-tags); catalog/test/audio.test.ts then fails on a spoken paragraph that points at the screen.",
     "When a thread finishes a step for a lesson, change it here (or in the queue it came from) and run npm run status."
   ],
   "courses": {
@@ -97,12 +98,14 @@
       }
     },
     "geology": {
+      "audio": "tagged",
       "student": "done",
       "facts": "done 2026-11-03 (full read, /mnt/project-files/geology/fact-review.md)",
       "expectsPhotos": true,
       "note": "Every lesson was fact-checked on 3 Nov. Gemini's later fact notes still need checking against that review when the queue is run."
     },
     "astronomy": {
+      "audio": "tagged",
       "student": "done",
       "facts": "pending",
       "expectsPhotos": true,

@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # The Android app (android/) has its own workflow; a change there leaves the site as it is.
+    paths-ignore: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:

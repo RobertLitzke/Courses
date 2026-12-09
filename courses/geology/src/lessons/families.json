@@ -88,7 +88,8 @@
         },
         {
           "type": "text",
-          "text": "The chart below puts a rock through any depth and temperature. The dashed line is the usual warming with depth in continental crust, about 25 °C per kilometre. Where a rock lands off that line, something unusual is going on: hot and shallow beside a body of magma, or cold and deep where one plate dives under another, which makes the blueschist of lesson 5 (the blue corner of the chart)."
+          "text": "The chart below puts a rock through any depth and temperature. The dashed line is the usual warming with depth in continental crust, about 25 °C per kilometre. Where a rock lands off that line, something unusual is going on: hot and shallow beside a body of magma, or cold and deep where one plate dives under another, which makes the blueschist of lesson 5 (the blue corner of the chart).",
+          "audio": "figure"
         },
         {
           "type": "interactive_diagram",
@@ -117,7 +118,8 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Move the dot slowly and the families stop looking like boxes. Buried mud becomes mudstone or shale, still sedimentary; heated further it becomes slate, then **phyllite** (slate whose flakes have grown big enough to shine), then schist and gneiss, each grading into the next with no sharp break. Geologists draw the line between sedimentary and metamorphic at around 200 °C, but a mudstone at 180 °C and a slate at 220 °C are close kin, and their boundary is a matter of convention. The same is true at the hot end. Past about 650 to 700 °C the pale minerals in a gneiss begin to melt while the dark ones stay solid, and the rock that results is called **migmatite**, Greek for \"mixed rock\": part metamorphic, with streaks and pods of what is already granite."
+          "text": "Move the dot slowly and the families stop looking like boxes. Buried mud becomes mudstone or shale, still sedimentary; heated further it becomes slate, then **phyllite** (slate whose flakes have grown big enough to shine), then schist and gneiss, each grading into the next with no sharp break. Geologists draw the line between sedimentary and metamorphic at around 200 °C, but a mudstone at 180 °C and a slate at 220 °C are close kin, and their boundary is a matter of convention. The same is true at the hot end. Past about 650 to 700 °C the pale minerals in a gneiss begin to melt while the dark ones stay solid, and the rock that results is called **migmatite**, Greek for \"mixed rock\": part metamorphic, with streaks and pods of what is already granite.",
+          "say": "Followed slowly through rising depth and temperature, the families stop looking like boxes. Buried mud becomes mudstone or shale, still sedimentary; heated further it becomes slate, then phyllite (slate whose flakes have grown big enough to shine), then schist and gneiss, each grading into the next with no sharp break. Geologists draw the line between sedimentary and metamorphic at around 200 °C, but a mudstone at 180 °C and a slate at 220 °C are close kin, and their boundary is a matter of convention. The same is true at the hot end. Past about 650 to 700 °C the pale minerals in a gneiss begin to melt while the dark ones stay solid, and the rock that results is called migmatite, Greek for \"mixed rock\": part metamorphic, with streaks and pods of what is already granite."
         },
         {
           "type": "diagram",

@@ -77,7 +77,8 @@
         },
         {
           "type": "text",
-          "text": "One station turns its S-minus-P gap into a distance, which puts the quake somewhere on a circle around it. A second station's circle crosses the first at two points. A third circle picks one of them. In practice seismologists use dozens or hundreds of stations, and a computer finds the point and the depth that best fit every arrival, but the principle is the one in the figure."
+          "text": "One station turns its S-minus-P gap into a distance, which puts the quake somewhere on a circle around it. A second station's circle crosses the first at two points. A third circle picks one of them. In practice seismologists use dozens or hundreds of stations, and a computer finds the point and the depth that best fit every arrival, but the principle is the one in the figure.",
+          "say": "One station turns its S-minus-P gap into a distance, which puts the quake somewhere on a circle around it. A second station's circle crosses the first at two points. A third circle picks one of them. In practice seismologists use dozens or hundreds of stations, and a computer finds the point and the depth that best fit every arrival, but the principle is the same."
         },
         {
           "type": "interactive_diagram",
