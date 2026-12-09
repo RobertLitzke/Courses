@@ -1,0 +1,10 @@
+*.iml
+.gradle/
+.kotlin/
+build/
+local.properties
+/.idea/
+*.apk
+*.aab
+# The sherpa-onnx AAR (~57 MB) is downloaded by the build (app/build.gradle.kts).
+/app/libs/*.aar
