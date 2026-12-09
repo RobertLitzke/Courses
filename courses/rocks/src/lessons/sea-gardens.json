@@ -12,6 +12,15 @@
           "text": "A few kilometres west of Saratoga Springs, beside a quiet road, a ledge of grey rock lies almost flush with the grass. Its surface is covered in rings: rounded patches a metre or so across, each made of concentric bands, crowded together like the cut ends of cabbages laid side by side. The rock is the **Hoyt Limestone**, laid down in a warm shallow sea about 500 million years ago, in the Cambrian, when this part of North America lay near the equator and no plant or animal yet lived on land."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Stromatolites in the Hoyt Limestone at Lester Park, west of Saratoga Springs. Each set of rings is a dome planed flat by the ice.",
+          "options": {
+            "photo": "lester-park",
+            "aspect": 1.33
+          }
+        },
+        {
           "type": "text",
           "text": "People noticed the cabbage heads early in the nineteenth century, and argued for decades over what they were. Some took them for concretions, lumps that grow in sediment by chemistry alone. In 1883 James Hall, the New York State Palaeontologist and one of the leading palaeontologists in America, decided they were the remains of living things. He could not say what kind, so he named them *Cryptozoon*, \"hidden life\"."
         },

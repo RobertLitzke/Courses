@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the early 1950s Toshiba asked a small company that made water boilers for it to design a rice cooker that switched itself off. The owner, Yoshitada Minami, handed much of the testing to his wife, Fumiko. For about five years she cooked pot after pot, varying the water and the heat, and carried prototypes up to the roof in the sun, into a steamy bathroom and under a *kotatsu*, the heated table of a Japanese winter, to see whether the cooker would behave in every season. Toshiba put the cooker on sale on 10 December 1955, and within a year it was selling more than 200,000 a month."
+          "text": "In the early 1950s Toshiba asked a small subcontractor that made electric water boilers to design a rice cooker that could switch itself off. The company's owner, Yoshitada Minami, handed much of the testing to his wife, Fumiko. For nearly five years she cooked batch after batch, adjusting water levels and heat, and lugged prototypes up to the roof in the summer sun, into a steamy bathroom, and under a *kotatsu* (a heated Japanese winter table) to be sure the machine behaved reliably in every season. Toshiba launched the cooker on 10 December 1955, and within a year it was selling more than 200,000 a month."
         },
         {
           "type": "text",
-          "text": "Her problem was the same one that a cook at a stove faces. A pot of rice that comes out soupy one evening scorches on the bottom the next, from what felt like the same recipe. The rice cooker settles it without a timer."
+          "text": "Fumiko Minami was wrestling with the same unpredictability every home cook hits on a stove, where what seems like the exact same recipe produces soupy rice one night and scorched rice the next. The cooker solved that problem without using a timer at all."
         }
       ]
     },
@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Water at sea level boils at 100 °C (212 °F), and lesson 10 showed that while liquid water remains, extra heat goes into making steam rather than raising the temperature. A pot at a furious rolling boil and a pot at a gentle boil, with steady small bubbles, are both at 100 °C. The bigger flame only boils water away faster and wastes gas."
+          "text": "Water at sea level boils at 100 °C (212 °F),[^darwin] and as lesson 10 showed, while liquid water remains, turning up the heat only produces steam faster instead of raising the temperature. A furious rolling boil and a gentle boil with steady small bubbles both sit at 100 °C; the bigger flame just boils your pot dry sooner and wastes fuel."
         },
         {
           "type": "text",
-          "text": "So pasta, potatoes and beans cook just as fast at a gentle boil as at a rolling one. Bring the pot up on full heat with the lid on, then turn the flame down to a **gentle boil**, with bubbles still breaking all over the surface. A **simmer**, with a bubble breaking the surface every second or two, sits a little below boiling, roughly 85 to 95 °C (185 to 203 °F), and suits stews, stocks and anything that would toughen or break up in a turbulent pot."
+          "text": "Pasta, potatoes and beans therefore cook just as fast at a gentle boil as at a violent one. Bring the pot up on high with the lid on, then turn down to a **gentle boil** where bubbles still break across the surface. A **simmer**, where a bubble surfaces every second or two, runs slightly cooler at roughly 85 to 95 °C (185 to 203 °F), suiting stews, stocks and delicate ingredients that break apart or toughen in rough water."
         },
         {
           "type": "text",
-          "text": "Salting pasta water changes the flavour, not the heat. About 10 g of salt to a litre (2 teaspoons to a quart) seasons the pasta well, and raises the boiling point by less than a fifth of a degree."
+          "text": "Salting pasta water is for flavour rather than temperature. About 10 g of fine salt per litre (roughly 1½ teaspoons per quart) seasons the pasta nicely while raising the boiling point by less than a fifth of a degree."
         }
       ]
     },
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Rice cooked by the absorption method, in just enough water that none is left to drain, loses its water to the grains and to the air. The grains take some of it in as their starch swells, and the rest leaves as steam. A recipe that says one cup of rice to one and a half cups of water is a guess at both at once."
+          "text": "In the absorption method, where you add just enough water that none is left to drain, the water goes two places: into the grains as their starch swells, and out into the air as steam. A recipe specifying one cup of rice to one and a half cups of water is really bundling both losses into one guess."
         },
         {
           "type": "interactive_diagram",
@@ -81,15 +81,15 @@
         },
         {
           "type": "text",
-          "text": "Rice takes in about one cup of water for each cup of rice, whatever the variety. America's Test Kitchen sealed seventeen kinds of rice in bags with exactly that much water, where none could escape, and every one cooked through. Everything a recipe adds beyond that is there to replace the steam."
+          "text": "Rice absorbs roughly one cup of water per cup of rice regardless of variety. America's Test Kitchen sealed seventeen kinds of rice in airtight bags with exactly that much water, and every one cooked through. Everything a recipe adds beyond that replaces the steam. Brown rice recipes ask for extra water because its intact bran stretches cooking time to 40 minutes or more, giving the pot far longer to steam water away."
         },
         {
           "type": "text",
-          "text": "The steam does not depend on how much rice is in the pot. It depends on how wide the pot is, how well the lid fits and how hard the pot boils. Double the rice in the same pot and the rice needs twice the water to absorb, but the pot loses about the same amount as steam. Two cups of rice need about two and a half cups of water, not the three that doubling the recipe gives, and the extra half cup is why the big batch came out soupy. A wider pan, a lid that rattles or a flame left too high loses more, and the rice scorches before it is cooked."
+          "text": "Steam loss tracks the pot's width, how snugly the lid seals, and how hard the water boils rather than the amount of rice inside. Double the rice in the same pot and the grains need twice the water to absorb, yet evaporation stays almost unchanged: two cups of rice need about two and a half cups of water, not the three cups you get by blindly doubling the recipe, which is why doubled batches turn mushy. Switch to a wider pan, a rattling lid or a higher flame and more water escapes, scorching the bottom before the grains finish."
         },
         {
           "type": "text",
-          "text": "The same rule runs the other way when the aim is to lose water. A sauce **reduces**, boiling down and thickening, through its surface, so a wide frying pan with no lid thickens a tomato sauce much faster than a tall, narrow pot, and a lid slows a stew that is boiling down too fast."
+          "text": "The same geometry works in reverse when you want to drive water off. A sauce **reduces** and thickens through its exposed surface, so a wide, uncovered frying pan concentrates a tomato sauce far faster than a tall, narrow pot, while putting on a lid keeps a simmering stew from drying out."
         }
       ]
     },
@@ -98,11 +98,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "While free water remains in the pot, the bottom stays near 100 °C, held there by the boiling. Once the grains have taken up the last of it and the rest has gone as steam, nothing is left to hold the temperature down, and the base of the pot begins to climb past 100 °C within a minute or two. A switch under the pot that responds to that rise turns the heater off. The Minamis' cooker used the same idea one step removed: a measured amount of water in an outer pot boiled away in about the time the rice needed, and when it had gone the temperature rose and a bimetal strip, two metals that expand at different rates and bend as they warm, cut the power. Most simple cookers today sense the inner pot directly, with a magnet.[^curie]"
+          "text": "While free water remains in the pot, boiling pins the base near 100 °C. Once the grains have drunk the last of it and the rest has escaped as steam, nothing holds the base down anymore, and its temperature climbs past 100 °C within a minute or two. A switch triggered by that temperature jump turns the cooker off. The Minamis' 1955 machine used that principle one step removed: a measured splash of water in an outer jacket boiled dry right around the time the rice finished, letting the outer wall heat up and bend a bimetal strip (two metals that expand at different rates) to cut the power. Simple cookers today sense the inner pot directly with a magnet.[^curie]"
         },
         {
           "type": "text",
-          "text": "A cook at a stove can read the same moment without a sensor. The signs are small steam holes in the surface of the rice, a faint crackle from the base, and no water running when you tilt the pot; that is the time to take it off the heat. Then leave it covered for 10 minutes. The grains on top are drier than those at the bottom, and resting lets the moisture even out and the grains firm up so that they do not break when you fluff them."
+          "text": "On a stove you can read the same transition without a sensor: small steam tunnels dimple the top of the rice, a faint crackle rises from the base, and tilting the pot shows no free liquid running to the edge. Pull the pot off the heat then and leave it covered for 10 minutes so the wetter bottom grains share moisture with the drier top ones and firm up enough to fluff cleanly."
         }
       ]
     },
@@ -111,7 +111,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Rinsing white rice in a few changes of water before cooking washes off loose surface starch, which would otherwise thicken the cooking water and glue the grains together. It suits rice meant to be fluffy and separate, such as basmati for a pilaf; for a risotto or a rice pudding, the loose starch is the point and the rice goes in unrinsed."
+          "text": "Rinsing white rice in a few changes of cold water before cooking washes away loose surface starch that would otherwise thicken the cooking liquid and glue the grains together. Rinse when you want light, separate grains, as in basmati for a pilaf; leave rice unrinsed for risotto or rice pudding, where that loose starch builds the creamy body."
         }
       ]
     },
@@ -130,11 +130,11 @@
         },
         {
           "type": "text",
-          "text": "Rinse the rice in a bowl of cold water, swirling and draining three or four times, until the water runs almost clear, then drain it well in a sieve. Put the rice, water and salt in the pot and bring it to the boil uncovered. Stir once to free any grains from the bottom, cover, and turn the heat to its lowest setting."
+          "text": "Rinse the rice in a bowl of cold water, swirling and draining three or four times until the water runs nearly clear, then drain thoroughly in a sieve. Put the rice, water and salt in the pot and bring to the boil uncovered. Stir once to loosen any grains from the base, put the lid on, and drop the heat to its lowest setting."
         },
         {
           "type": "text",
-          "text": "Cook for 15 minutes without lifting the lid, then check: the surface should be pocked with small holes and no water should run when you tilt the pot. Take it off the heat and leave it covered for 10 minutes, then fluff with a fork. If a new pot or a wider one scorches the rice, add 2 to 3 tablespoons more water next time; if the rice is wet, use less."
+          "text": "Cook for 15 minutes without lifting the lid, then check that the surface is pocked with small steam holes and no water runs when you tilt the pot. Take it off the heat and rest it covered for 10 minutes, then fluff with a fork. If a wider pot scorches the bottom, add 2 to 3 tablespoons more water next time; if the rice turns out wet, trim the water back."
         }
       ]
     },
@@ -155,11 +155,11 @@
         },
         {
           "type": "text",
-          "text": "Rinse the rice until the water runs almost clear, then soak it in fresh water for 20 minutes and drain it well. Soaked grains have already taken in some water, so they need less in the pot and cook more evenly, and basmati soaked this way lengthens into long, separate grains."
+          "text": "Rinse the rice until the water runs almost clear, then soak it in fresh cold water for 20 minutes and drain well. Soaked grains already hold water inside, so they need less in the pot, cook more evenly, and stretch into long, separate strands."
         },
         {
           "type": "text",
-          "text": "Heat the ghee in a pot with a tight lid over medium heat and add the cumin, bay and cardamom. When the cumin darkens a shade and smells toasty, after 30 seconds or so, add the drained rice and stir gently for 2 minutes, until every grain is coated and the tips turn opaque. Add the water and salt, bring to the boil, cover and cook on the lowest heat for 12 minutes. Rest off the heat, covered, for 10 minutes, then fluff with a fork and scatter with coriander."
+          "text": "Heat the ghee in a tight-lidded pot over medium heat and add the cumin, bay and cardamom. When the cumin darkens a shade and smells toasty, after about 30 seconds, add the drained rice and stir gently for 2 minutes until every grain is glossy with fat and the edges look opaque. Pour in the water and salt, bring to the boil, cover and cook on the lowest heat for 12 minutes. Rest off the heat, covered, for 10 minutes, then fluff with a fork and scatter with coriander."
         }
       ]
     },
@@ -236,15 +236,20 @@
   ],
   "summary": [
     "Boiling water stays at 100 °C (212 °F) however hard it boils, so once a pot boils, turn the flame down to a gentle boil or a simmer.",
-    "Rice takes in about a cup of water for each cup of rice, plus whatever the pot loses as steam, which depends on its width and lid, not on the amount of rice.",
+    "Rice takes in about a cup of water for each cup of rice, plus whatever the pot loses as steam, which depends on its width and lid rather than the amount of rice.",
     "A sauce reduces through its surface, so use a wide pan with no lid to thicken it and a lid to keep a stew's liquid.",
     "Rice is done when its free water has gone and the base of the pot starts to climb past 100 °C, which is what a rice cooker's switch detects; rest it covered for 10 minutes."
   ],
   "footnotes": {
+    "darwin": {
+      "kind": "digression",
+      "title": "Darwin's cursed pot in the Andes",
+      "text": "Lower air pressure at high altitude drops water's boiling point by roughly 1 °C for every 300 metres climbed: in Denver it boils near 95 °C, and in La Paz near 88 °C. Crossing the Andes in March 1835, Charles Darwin noted in *The Voyage of the Beagle* that potatoes left boiling in his camp pot all night were still hard by morning. He overheard his guides conclude that \"the cursed pot (which was a new one) did not choose to boil potatoes.\""
+    },
     "curie": {
       "kind": "digression",
       "title": "A magnet that lets go",
-      "text": "Most simple rice cookers today use a magnet and a lump of ferrite, a magnetic ceramic, under the pot. The magnet clings to the ferrite and holds the switch closed until the ferrite reaches its **Curie temperature**, set by its recipe to about 103 °C (217 °F). At that temperature the ferrite stops being magnetic at all, the magnet drops away with a click, and the heater turns off. Pierre Curie described the effect in 1895, decades before anyone put it under a pot of rice."
+      "text": "Most simple rice cookers today pair a permanent magnet with a piece of ferrite, a magnetic ceramic, under the pot. The magnet clings to the ferrite and holds the power switch closed until the ferrite hits its **Curie temperature**, formulated to sit just above boiling (often near 103 °C, or 217 °F). At that point the ferrite abruptly stops being magnetic, the magnet drops away with a click, and the heater switches off. Pierre Curie described the effect in 1895, decades before anyone built it into a kitchen appliance."
     }
   }
 }

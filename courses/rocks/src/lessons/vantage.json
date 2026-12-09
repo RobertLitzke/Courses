@@ -16,6 +16,15 @@
           "text": "Beck spent years digging and identifying the wood from thin slices under the microscope. He found dozens of kinds of tree, perhaps 50: swamp trees, and also elm, maple, sweetgum, walnut, Douglas fir and spruce, and a few logs of **ginkgo**, a tree that now grows wild almost nowhere.[^beck] The land around Vantage gets only about 20 cm of rain a year now; the trees needed a wet, warm climate. In the mid-1930s the state made the site a park, the Ginkgo Petrified Forest State Park, and workers of the Civilian Conservation Corps excavated logs and built a trailside museum, with an interpretive centre above the river finished in 1938. In 1975 the legislature made **petrified wood** Washington's state gem."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Petrified logs at Ginkgo Petrified Forest State Park, above the Columbia River at Vantage.",
+          "options": {
+            "photo": "vantage-logs",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The logs are about 15.5 million years old. To see how they came to lie inside lava, it helps to know what the cliffs around them are."
         }

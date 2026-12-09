@@ -29,6 +29,15 @@
           "text": "A boulder left by the ice on ground of a different kind is an **erratic**, and the Puget Lowland is scattered with them. **Wedgwood Rock**, in a residential street in north-east Seattle, is about 6 m tall and weighs around 680 tonnes; climbing it has been forbidden by city ordinance since 1970.[^wedgwood] **Big Rock** in Coupeville, on Whidbey Island, is a house-sized boulder of greenstone, the dark green altered lava of the lesson on copper, standing among the houses of the town."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Wedgwood Rock, a glacial erratic in north-east Seattle.",
+          "options": {
+            "photo": "wedgwood-rock",
+            "aspect": 1.33
+          }
+        },
+        {
           "type": "text",
           "text": "Most of what the ice carried was not boulders but a mass of mixed debris. Beneath the ice it plastered the ground with **till**, an unsorted, concrete-hard mix of clay, sand and stones; ahead of it and as it melted, its rivers spread **outwash**, layers of sand and gravel sorted by the water. These deposits make up most of the hills of the Puget Lowland, and where the Sound's waves cut into them they stand as steep bluffs.[^till]"
         }

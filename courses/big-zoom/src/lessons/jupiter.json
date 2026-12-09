@@ -29,6 +29,15 @@
           "text": "That made no sense for background stars. According to the tables, Jupiter was then moving slowly westward against the stars. Stars that stood still would have been left to its east, but these were now all to its west, as if Jupiter had moved east past them. Galileo began to watch every clear night. On 10 January there were only two, both to the east, and he guessed the third was hidden behind the planet. On 13 January there were four. Within a week he had concluded that these were not stars at all but four bodies going round Jupiter, as the Moon goes round the Earth, carried along with the planet as it moved."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Galileo's printed diagrams of Jupiter and its moons, night by night, from Sidereus Nuncius (March 1610).",
+          "options": {
+            "photo": "galileo-jupiter",
+            "aspect": 0.68
+          }
+        },
+        {
           "type": "interactive_diagram",
           "id": "nights",
           "caption": "Jupiter and its four large moons on the evenings after 7 January 1610, as the P950 would have shown them, with Galileo's notes for the nights he recorded",

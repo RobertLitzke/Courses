@@ -14,6 +14,15 @@
         {
           "type": "text",
           "text": "It was not a disease. In 1934 a government chemist, examining shells at the Natural History Museum in London, traced it to fumes from the oak of the cabinets, and in 1985 two Glasgow scientists, Norman Tennent and Thomas Baird, identified the white crust as calcium acetate and other calcium salts. Wood, oak above all, slowly gives off acetic acid, the acid in vinegar, and in a closed drawer the fumes build up. Shells, eggshells, calcite and limestone are all calcium carbonate, and the acid reacts with them, as vinegar does in the fizz test, leaving crystals of calcium salts on the surface. The damp air of a closed drawer speeds it up. The bloom seemed to spread from drawer to drawer because every drawer was made of the same wood and gave off the same fumes."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Two shells kept in damp acetic acid fumes for a few weeks, crusted with the white bloom of Byne's disease.",
+          "options": {
+            "photo": "bynes-disease",
+            "aspect": 1.33
+          }
         }
       ]
     },

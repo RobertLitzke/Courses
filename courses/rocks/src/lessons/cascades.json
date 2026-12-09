@@ -12,6 +12,15 @@
           "text": "At 8:32 on the morning of Sunday 18 May 1980, the north side of Mount St. Helens collapsed and the volcano erupted. A column of ash rose more than 20 km and the wind carried it east. By 9:45 the cloud had reached Yakima, about 135 km away, and it was so dense that the street lights came on. Ash fell all day across eastern Washington like a fine grey snow, nearly 5 cm deep at Ritzville, more than 300 km from the mountain. Roads closed, cars stalled with clogged air filters, and people swept it off their roofs.[^ash] In all, about 490 million tonnes of it settled over more than 57,000 square kilometres."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Mount St. Helens erupting on the morning of 18 May 1980, photographed by Austin Post of the US Geological Survey.",
+          "options": {
+            "photo": "st-helens-1980",
+            "aspect": 0.8
+          }
+        },
+        {
           "type": "text",
           "text": "Under a lens, volcanic ash turns out to be nothing like the ash of a fire. It is rock: tiny curved shards of glass, the walls of gas bubbles burst apart, with broken crystals of feldspar and dark minerals among them. The magma that rose inside St. Helens was **dacite**, the pale, sticky, gas-rich melt of the lesson on pumice rafts. When the side of the mountain slid away, the pressure on it dropped all at once, and the gas in it expanded and blew the froth to pieces."
         }

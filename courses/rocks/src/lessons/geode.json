@@ -12,6 +12,15 @@
           "text": "In April 2000, two miners were drilling a new tunnel 300 m underground in the silver and lead mine at Naica, in the desert of northern Mexico. The drill broke through into a hollow. Behind it was a chamber about the size of a small church, criss-crossed from wall to wall by clear, milky beams of crystal, some 11 m long and more than 1 m thick, among the largest crystals ever found. The air inside was as hot as 58 °C and almost saturated with water, so hot and damp that a person could stay only ten minutes before overheating. Explorers later went in wearing suits packed with ice.[^suits]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Gypsum crystals in the Cave of Crystals at Naica. The person among them gives the scale.",
+          "options": {
+            "photo": "naica-crystals",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The crystals were gypsum, the soft mineral at 2 on the Mohs scale. Every one of them had flat, polished faces and straight edges, as though cut by a jeweller, though nobody had touched them. The question this lesson answers is how rock, deep underground and in the dark, can build shapes so regular, and how they came to be so large."
         }

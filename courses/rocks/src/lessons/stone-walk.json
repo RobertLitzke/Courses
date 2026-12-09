@@ -12,6 +12,15 @@
           "text": "The Legislative Building in Olympia, the domed capitol of Washington State, finished in 1928 after six years of building, is one of the tallest masonry domes in the world, rising 287 feet, about 87 m, above the ground. Its outside is entirely of one stone: a fine, even, pale grey-buff **sandstone** from the quarries at Wilkeson, in the foothills east of Tacoma. Inside, the builders went shopping: grey marble from Alaska lines the main corridors, and the chambers of the Senate and House and the reception room are panelled in marbles from Germany, France and Italy."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Legislative Building in Olympia in 1927, its walls and dome of Wilkeson sandstone.",
+          "options": {
+            "photo": "capitol-1927",
+            "aspect": 0.8
+          }
+        },
+        {
           "type": "text",
           "text": "Wilkeson stone is one of three sandstones that built much of western Washington between the 1880s and the 1930s. **Tenino** sandstone came from quarries 12 miles, about 20 km, south-east of Olympia, and went into Olympia's old capitol, into Seattle buildings and as far as San Francisco. **Chuckanut** sandstone came from quarries on the shore south of Bellingham. All three are mostly sands laid down by rivers about 40 to 50 million years ago, when this coast was low, warm and swampy, and the Chuckanut beds still hold fossil leaves of palm trees from that climate.[^palms]"
         }

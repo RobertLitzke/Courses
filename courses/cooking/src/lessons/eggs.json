@@ -97,6 +97,15 @@
         {
           "type": "text",
           "text": "The same rule works in the other direction. A boiled egg's yolk sets from the outside in, as heat soaks into it by the square law of lesson 8, so the minutes in the pot decide how far the setting has reached. A pan of scrambled eggs keeps setting from its own heat after it leaves the hob, which is why they should come off while they still look a little wet."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Eggs boiled for 4, 7 and 9 minutes, left to right. The yolk sets from the outside in: runny at 4 minutes, set round a soft centre at 7, nearly set through at 9.",
+          "options": {
+            "photo": "eggs-boiled-times",
+            "aspect": 2
+          }
         }
       ]
     },

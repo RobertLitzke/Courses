@@ -29,6 +29,15 @@
           "text": "In the early afternoon of 26 April 1803, people across a wide area of Normandy, in northern France, saw a fireball streak across a clear sky. Near the town of L'Aigle it burst with a roar that lasted several minutes, and stones rained down, more than 3,000 of them, from the size of a pea to a few kilograms each, thudding into fields and lanes."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A stone from the fall at L'Aigle, in the Muséum national d'histoire naturelle in Paris. The dark skin is its fusion crust.",
+          "options": {
+            "photo": "laigle-stone",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The French Academy of Sciences sent a young physicist, Jean-Baptiste Biot, to investigate. Biot went from village to village, interviewing farmers, townspeople and officials, and collecting stones. He found that the witnesses, who had never met, told the same story. He found that every stone had the same thin black crust and the same grey interior, unlike any rock of the district, and like the stones Howard had analysed. And he marked on a map where each stone had been picked up: they lay in an ellipse about 10 km long and 4 km wide, the pattern that pieces of one object breaking up in flight would make."
         },
@@ -63,6 +72,15 @@
         {
           "type": "text",
           "text": "In 1804 William Thomson, an English mineralogist living in Naples, dipped a polished slice of an iron meteorite in nitric acid to clean it, and a pattern of crossing bands appeared, because the acid ate into parts of the metal faster than others. Count Alois von Beckh Widmanstätten in Vienna found the same pattern independently in 1808, and it carries his name. The **Widmanstätten pattern** is made of plates of two iron-nickel alloys that grew out of one another as the metal cooled. They grow only if the metal cools extremely slowly, over millions of years, as it did deep in the core of an asteroid. Iron that cools in a furnace or a lava flow in days or years never shows bands this coarse, so an etched Widmanstätten pattern is proof that a piece of metal came from space.[^widman]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Widmanstätten pattern on an etched slice of the Gibeon iron meteorite from Namibia.",
+          "options": {
+            "photo": "widmanstatten",
+            "aspect": 1
+          }
         },
         {
           "type": "diagram",

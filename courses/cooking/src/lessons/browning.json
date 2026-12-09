@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Half a kilo of sliced mushrooms goes into a hot frying pan with a spoon of oil. Within two minutes the sizzling has stopped; the mushrooms have shrunk, a grey-brown liquid is pooling around them, and they are simmering in it. Ten minutes later they are soft, wet and grey. A restaurant serves the same mushrooms golden at the edges, firm and nutty, from the same kind of pan."
+          "text": "Half a kilo of sliced mushrooms hits a hot frying pan with a spoon of oil. Within two minutes the sizzle dies down, the mushrooms shrink, and a grey-brown pool gathers underneath them. Ten minutes later they come out soft, damp and pale, even though a restaurant turns the exact same mushrooms golden, firm and nutty in a pan just like yours."
         },
         {
           "type": "text",
-          "text": "Water explains it. A mushroom is about 90 percent water, and the moment it gets hot, its cells start to let that water go."
+          "text": "The culprit is water. A mushroom is about 90 percent water, and as soon as it heats up, its cells begin dumping that moisture onto the metal."
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Liquid water at sea level cannot get hotter than 100 °C (212 °F). Any extra heat goes into turning it into steam, and each kilogram of water needs 2.26 megajoules to boil away, more than five times the heat it took to bring it from fridge cold to boiling. A home burner delivers about 1.5 to 2 kilowatts into a pan, enough to boil off roughly 40 to 50 g (about 1½ oz) of water a minute and no more."
+          "text": "Liquid water at sea level cannot get hotter than 100 °C (212 °F). Extra heat goes straight into turning liquid into steam, and boiling away one kilogram of water absorbs 2.26 megajoules, more than five times the energy needed to bring fridge-cold water to the boil. A home burner puts roughly 1.5 to 2 kilowatts into a pan, enough to boil off about 40 to 50 g (1½ oz) of water per minute."
         },
         {
           "type": "text",
-          "text": "So while there is standing water in a pan, the pan sits near 100 °C however high the flame. That is far too cool for browning, which needs the food's surface at 140 °C (285 °F) or more. A pan of mushrooms browns only once the water they have released has boiled away. Water acts as a **thermostat**. While food is wet, its surface is held near 100 °C; once it dries, the temperature climbs and browning begins."
+          "text": "Because of that energy sink, standing water acts as a **thermostat** that pins the pan and food surface near 100 °C however high you turn the flame. Real browning requires a surface at 140 °C (285 °F) or higher, so mushrooms only begin taking on colour once their puddle has boiled dry and temperatures are free to climb."
         }
       ]
     },
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A single layer of mushrooms covers the pan; a second layer adds just as much water but no more hot metal to boil it from, and the upper mushrooms steam in the vapour rising from the lower ones. Double the load and the wet stage more than doubles."
+          "text": "A single layer of mushrooms spreads across the hot base of the pan; piling on a second layer doubles the water without adding any more hot metal to boil it off, while the upper pieces steam in vapour rising from below. Double the load and the wet, stalling phase more than doubles."
         },
         {
           "type": "text",
-          "text": "The figure tracks the pan's temperature and the water standing in it for a load of mushrooms in a 28 cm (11 in) pan on a home burner. Predict first, then change the load."
+          "text": "The figure tracks pan temperature and standing water for a batch of mushrooms in a 28 cm (11 in) pan on a home burner. Make a prediction first, then adjust the load."
         },
         {
           "type": "interactive_diagram",
@@ -53,11 +53,11 @@
         },
         {
           "type": "text",
-          "text": "A load that fits in one layer releases its water about as fast as the pan can boil it off, so the pan never sinks to 100 °C and browning starts within a few minutes. Beyond one layer, water pools faster than it can boil, the pan drops to 100 °C and stays there for minutes. The cure is to cook in batches, each one small enough to leave space between the pieces, and to let the pan reheat for a minute between batches."
+          "text": "A single-layer batch sheds water about as fast as the burner can evaporate it, so the pan never drops all the way to 100 °C and browning starts within minutes. Beyond one layer, liquid pools faster than it boils, stalling the pan at 100 °C. Cooking in smaller batches with breathing room between pieces, and giving the pan a minute to reheat between rounds, avoids the puddle altogether."
         },
         {
           "type": "text",
-          "text": "Salt changes the timing, not the total. Salt draws water out of mushrooms by osmosis, as lesson 2 showed, so salted at the start they release their water sooner and the pan goes wet sooner; the water has to boil away either way. Salting once they have browned keeps them firmer and lets the browning start without a puddle to fight."
+          "text": "Salt shifts when that moisture appears. Because salt draws liquid out by osmosis (lesson 2), salting mushrooms at the start wets the pan earlier; waiting until they have taken on colour lets their surfaces brown before any extra liquid comes out."
         }
       ]
     },
@@ -66,15 +66,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Browning on mushrooms, toast, roasted vegetables, coffee beans and onions is mostly the **Maillard reaction**, named after the French chemist Louis-Camille Maillard, who described it in 1912.[^maillard] A sugar molecule reacts with an amino acid, and the products break apart and recombine through hundreds of steps into brown pigments and a great many aroma compounds, the roasted, nutty, savoury smells of cooked food."
+          "text": "The golden crust on mushrooms, toast, roasted vegetables, coffee beans and browned onions comes mainly from the **Maillard reaction**, named after the French chemist Louis-Camille Maillard, who reported it in 1912.[^maillard] When a sugar molecule reacts with an amino acid, the resulting fragments split and recombine through hundreds of pathways into brown pigments and the roasted, nutty, savoury aromas of cooked food."
         },
         {
           "type": "text",
-          "text": "The reaction runs at any temperature, but slowly at room temperature and far faster in the heat: as a rough guide it doubles in speed with every 10 °C, so a surface at 160 °C (320 °F) browns many times faster than one at 120 °C (250 °F). That steep curve is why a dry surface browns in minutes and a wet one, held at 100 °C, hardly at all. **Caramelisation** is a separate reaction of sugar on its own, without amino acids, and it needs higher temperatures still; in most savoury cooking, including onions, Maillard browning does most of the work."
+          "text": "The reaction can run at room temperature, only at a glacial pace; heat accelerates it steeply, roughly doubling or tripling its rate with every 10 °C rise. A dry surface at 160 °C (320 °F) therefore browns dozens of times faster than one at 120 °C (250 °F), while a wet surface pinned at 100 °C barely moves. **Caramelisation** is a separate reaction involving sugars alone, with no amino acids, and it typically needs higher temperatures still; in most savoury cooking, onions included, Maillard browning does the bulk of the work."
         },
         {
           "type": "text",
-          "text": "The reaction also runs faster in alkaline conditions, at the top of lesson 3's pH scale, which is why pretzels, dipped in an alkaline bath before baking, turn deep brown,[^pretzel] and why a pinch of baking soda speeds the browning of onions."
+          "text": "Alkalinity speeds Maillard browning too, sitting toward the top of lesson 3's pH scale. That is why pretzels dipped in an alkaline bath bake to a deep mahogany,[^pretzel] and why a tiny pinch of baking soda pushes onions to brown much faster."
         }
       ]
     },
@@ -83,19 +83,46 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A recipe that says onions brown in 10 minutes is wrong, as the journalist Tom Scocca showed in a 2012 Slate column that collected dozens of them. Deeply browned onions over gentle heat take 45 minutes to an hour. Onions are wet and full of sugar, so they spend a long time releasing water and then brown slowly, and a cook who turns up the heat to hurry them gets burnt edges and pale middles."
+          "text": "Any recipe promising deeply browned onions in 10 minutes is wishful thinking, as the journalist Tom Scocca documented in a 2012 *Slate* column gathering dozens of offenders. Over gentle heat they really take 45 minutes to an hour: onions hold a lot of water and sugar, so they spend a long stretch steaming down before browning slowly, and cranking up the burner to rush them usually produces scorched edges and pale middles."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Two sliced onions over medium-low heat, half an hour in: soft, pale and already much reduced.",
+          "options": {
+            "photo": "onions-half-hour",
+            "aspect": 1.78
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The same pan nearly two hours in. The onions have turned sticky and pale gold, and brown fond is building on the sides of the pan.",
+          "options": {
+            "photo": "onions-sticky",
+            "aspect": 1.78
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Finished after about four hours on low heat: golden brown, with dark fond round the pan. Heat this gentle takes far longer than the hour the text gives, and the cook says another hour would have darkened them further.",
+          "options": {
+            "photo": "onions-golden",
+            "aspect": 1.78
+          }
         },
         {
           "type": "text",
-          "text": "The burning happens on the pan, not in the onions. As the onions cook, sugars and proteins leak out and stick to the metal, where, with no water to protect them, they brown fast. This brown crust is the **fond**. It tastes good until it burns. **Deglazing** rescues it: a splash of water, about 2 tablespoons, hisses onto the hot pan, dissolves the fond and coats the onions with it. The pan is clean again and can run hot."
+          "text": "Onions rarely burn on their own; what scorches first is the thin glaze left behind on the metal. As onions cook, sugars and proteins seep onto the bare pan where, with no water left to cool them, they darken rapidly into a savoury brown crust called the **fond**.[^fond] **Deglazing** captures it before it chars: splashing in about 2 tablespoons of water dissolves the fond off the metal and paints it straight back onto the onions, leaving the pan clean enough to stay hot."
         },
         {
           "type": "text",
-          "text": "Cook sliced onions over medium-high heat, stirring often. Each time the fond darkens to a deep brown, add a splash of water and scrape it up. Repeat four or five times, and in about 20 minutes the onions are as deeply browned as an hour's slow cooking makes them. A pinch of baking soda, about ⅛ teaspoon for a kilogram of onions, speeds the browning further and makes the onions soft and jammy, good for a soup or a spread and too soft for a garnish."
+          "text": "Cook sliced onions over medium-high heat, stirring often. Each time the fond turns a deep brown, add a splash of water and scrape the base clean. Four or five rounds take roughly 20 minutes and match the colour and depth of an hour's slow cook. A pinch of baking soda (about ⅛ teaspoon per kilogram of onions) speeds things even further while breaking down the cell walls into a soft, jammy consistency suited to soups or spreads, though too mushy for a crisp garnish."
         },
         {
           "type": "text",
-          "text": "Browning is not always wanted. **Sweating** onions, cooking them gently in fat with a lid on or a pinch of salt so that they soften in their own steam without colour, gives a sweet, mild base for a risotto or a pale soup. The same onion gives a different flavour at each stage, which lesson 13 uses to build a pot."
+          "text": "Colour is sometimes what you want to avoid. **Sweating** onions gently in fat with a lid or a pinch of salt lets them soften in their own steam with no browning at all, giving a sweet, mild base for risotto or a pale soup. Lesson 13 builds a whole pot around how the same onion shifts flavour from raw to sweated to deeply browned."
         }
       ]
     },
@@ -104,7 +131,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Heat two frying pans, about 26 cm (10 in) across, over medium-high heat with a spoon of oil each. Put 400 g (14 oz) of sliced mushrooms into one, piled up. Put 150 g (5 oz) into the other, in a single layer with space around each slice. Leave both alone for 3 minutes, then stir every minute. Note when each pan stops sizzling and turns wet, and when the mushrooms turn golden. The small batch browns first, usually in 4 to 5 minutes; the crowded pan sits in its own liquid for several minutes before it gets there."
+          "text": "Heat two frying pans, about 26 cm (10 in) across, over medium-high heat with a spoon of oil in each. Pile 400 g (14 oz) of sliced mushrooms into one, and spread 150 g (5 oz) in a single layer with space around each slice in the other. Leave both untouched for 3 minutes, then stir once a minute. Watch when each pan falls quiet and pools with liquid, and when golden edges appear: the sparse pan usually browns in 4 to 5 minutes while the crowded one is still simmering in its own juice."
         }
       ]
     },
@@ -126,7 +153,7 @@
         },
         {
           "type": "text",
-          "text": "Heat a large pan over medium-high heat until a drop of water skates, add half the oil and half the mushrooms in a single layer, and leave them untouched for 3 minutes, until the undersides are golden. Toss and cook 2 minutes more, then tip them onto a plate. Repeat with the rest. Return all the mushrooms to the pan, turn the heat to medium, add the butter, garlic and thyme, and toss for a minute as the butter foams. Add the soy sauce or vinegar to deglaze, season with salt and pepper now, and spoon onto the toast with parsley and the crème fraîche or ricotta."
+          "text": "Heat a large pan over medium-high heat until a drop of water skates, tip out the water, and add half the oil and half the mushrooms in a single layer. Leave them untouched for 3 minutes until the undersides are golden, then toss and cook 2 minutes more before tipping them onto a plate. Repeat with the second batch. Return all the mushrooms to the pan, drop the heat to medium, add the butter, garlic and thyme, and toss for a minute as the butter foams. Deglaze with the soy sauce or vinegar, season with salt and pepper now, and spoon onto toast with parsley and crème fraîche or ricotta."
         }
       ]
     },
@@ -139,7 +166,7 @@
           "points": [
             "3 large onions (about 750 g), halved and thinly sliced",
             "4 tbsp (60 ml) olive oil",
-            "A pinch of baking soda, about ⅛ tsp (optional)",
+            "A pinch of baking soda, about ⅛ tsp (optional; skip for firmer onion strands on top)",
             "200 g (1 cup) brown or green lentils, rinsed",
             "200 g (1 cup) long-grain rice, rinsed",
             "1 tsp ground cumin, ½ tsp ground cinnamon, ½ tsp black pepper",
@@ -149,7 +176,7 @@
         },
         {
           "type": "text",
-          "text": "Simmer the lentils in plenty of unsalted water for 15 minutes, until they are tender outside but still firm in the middle, then drain. Meanwhile heat the oil in a wide, heavy pan over medium-high heat and add the onions with a pinch of salt and the soda, if using. Stir every minute or so. When the fond on the pan turns dark brown, add 2 tbsp water and scrape it up. Repeat until the onions are deep brown, about 20 minutes. Lift out a third of them for the top."
+          "text": "Simmer the lentils in plenty of unsalted water for 15 minutes until tender outside but still firm at the core, then drain. Meanwhile heat the oil in a wide, heavy pan over medium-high heat and add the onions with a pinch of salt and the baking soda, if using. Stir every minute or so; whenever the fond darkens to a deep brown, splash in 2 tbsp water and scrape it up. Repeat until the onions are deeply browned, about 20 minutes, then lift out a third to scatter on top later."
         },
         {
           "type": "text",
@@ -237,13 +264,18 @@
   "footnotes": {
     "maillard": {
       "kind": "digression",
-      "title": "The same reaction in your blood",
-      "text": "Maillard was studying how amino acids join into proteins in the body when he heated them with sugar and saw them brown. The first steps of the same reaction run slowly at body temperature: glucose in the blood attaches to haemoglobin over the weeks a red blood cell lives, and the share of altered haemoglobin, measured as HbA1c, is the standard test of long-term blood sugar in diabetes."
+      "title": "Powdered eggs, diabetes, and a forgotten paper",
+      "text": "Maillard was trying to understand how amino acids link into proteins when he heated them with sugars and watched the mixture turn brown. Food scientists paid little heed until World War II, when American soldiers' powdered eggs and dried potatoes turned dark and bitter in warm storage; in 1953 the USDA chemist John Hodge finally mapped out the full Maillard pathways to solve the problem. The first steps of the same reaction also run slowly in human blood: glucose binds to haemoglobin over a red blood cell's lifespan, and the resulting share (HbA1c) is now the standard test of long-term blood sugar."
     },
     "pretzel": {
       "kind": "technical",
       "title": "The pretzel bath",
-      "text": "Traditional German pretzels are dipped for a few seconds in a weak solution of lye, sodium hydroxide, before baking. The strongly alkaline surface browns to a deep mahogany within the bake and develops the pretzel's particular flavour. In the oven the thin layer of lye reacts with carbon dioxide and turns into harmless sodium carbonate. A bath of baked baking soda is a gentler home substitute."
+      "text": "Traditional German pretzels are dipped briefly in a weak solution of food-grade lye (sodium hydroxide) before baking. The strongly alkaline crust browns to a deep mahogany and develops that unmistakable pretzel aroma. In the oven, the thin film of lye reacts with carbon dioxide and acids in the dough to leave harmless sodium carbonate; at home, a bath of baking soda that has been baked in an oven to turn it into sodium carbonate gives a gentler version of the same trick."
+    },
+    "fond": {
+      "kind": "digression",
+      "title": "Why the crust is called the fond",
+      "text": "In French, *fond* means \"base\" or \"bottom\", from the same Latin root as the English \"foundation\". Long before anyone knew about Maillard chemistry, French cooks treated the browned glaze stuck to a roasting pan as the literal foundation of the sauce that followed, scraping it up with wine, stock or water to carry its roasted flavour into the dish."
     }
   }
 }

@@ -1,20 +1,5 @@
 [
  {
-  "lesson": "fibres",
-  "part": "A shirt from before the pharaohs",
-  "after": "In 1913 the Egyptologist Flinders Petrie excavated a cemetery at Tarkhan, about 50 km sout",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The Tarkhan dress, a linen shirt with pleated sleeves from a cemetery south of Cairo, about 5,000 years old.",
-   "options": {
-    "photo": "tarkhan-dress",
-    "aspect": 1
-   }
-  },
-  "search": "Commons, Category:Tarkhan dress (UCL Petrie Museum UC28614B); a full view of the dress"
- },
- {
   "lesson": "king-cotton",
   "part": "The cotton famine",
   "after": "The **Lancashire cotton famine** began in earnest in 1862. Mills went on short time and th",
@@ -118,35 +103,5 @@
    }
   },
   "search": "Commons, Category:Levi Strauss & Co.; the patent drawing (US patent 139,121), kind scan"
- },
- {
-  "lesson": "wax-print",
-  "part": "African print from Holland",
-  "after": "Across West and Central Africa, brightly patterned cotton cloth called wax print, or simpl",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Wax-print cloth for sale in a West African market.",
-   "options": {
-    "photo": "wax-print-market",
-    "aspect": 1.5
-   }
-  },
-  "search": "Commons, Category:African wax prints; a photo of stacked wax-print cloth in a market"
- },
- {
-  "lesson": "utility",
-  "part": "Utility and CC41",
-  "after": "Under the **Utility scheme**, introduced by the Board of Trade in 1941, a large share of t",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The CC41 label of Utility clothing.",
-   "options": {
-    "photo": "cc41-label",
-    "aspect": 1
-   }
-  },
-  "search": "Commons, Category:Utility clothing or 'CC41'; a photo of the label or logo"
  }
 ]

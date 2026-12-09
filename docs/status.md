@@ -21,14 +21,14 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 42 | 0 | 6 | 0 |
-| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 10 | 7 |
+| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 38 | 0 | 0 | 9 |
+| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 32 | 0 | 0 | 15 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -54,14 +54,14 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.3 beta | 2026-11-28 | no: 42 to copy-edit, 6 awaiting photos |
-| Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 10 awaiting photos |
+| Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 38 to copy-edit |
+| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 32 to copy-edit |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -625,7 +625,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why did Neanderthals make string? (`string`) |  | done |  | The four layers of any cloth (fibre, yarn, structure, finish), why twist holds fibres together, S and Z twist, and plying. |
-| 2 | Why does wool itch and silk shine? (`fibres`) |  | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Flax, wool, cotton and silk; plant against animal fibre; staple length, crimp and scales; preparing fibre; how each was domesticated. |
+| 2 | Why does wool itch and silk shine? (`fibres`) |  | awaiting Gemini review (queued 2026-11-27) |  | Flax, wool, cotton and silk; plant against animal fibre; staple length, crimp and scales; preparing fibre; how each was domesticated. |
 | 3 | How long did it take to spin a sail? (`spinning`) |  | awaiting Gemini review (queued 2026-11-27) |  | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
 | 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | awaiting Gemini review (queued 2026-11-27) |  | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
 | 5 | Why does colour wash out? (`dye`) |  | awaiting Gemini review (queued 2026-11-27) |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
@@ -669,10 +669,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | W5 | How did a Kashmir shawl give Paisley its name? (`paisley`) | Cloth traditions | awaiting Gemini review (queued 2026-11-27) |  | Pashm from Himalayan goats; Kashmir twill tapestry (kani) shawls and the hours in them; the buta motif; the shawl craze in Europe around 1800; imitations at Norwich, Edinburgh, Lyon and Paisley on drawlooms and Jacquard looms; the collapse of the Kashmir trade; pashmina and shahtoosh today. |
 | F1 | When did clothes start to fit the body? (`cut`) | Fashion and form | awaiting Gemini review (queued 2026-12-02) | Photos (1 photo parked in pending-photos.json) | Draped and loom-shaped clothing (peplos, toga, sari, Andean tunics); the T-tunic with gores; the 14th century turn to fitted, cut and buttoned clothing; the pourpoint of Charles de Blois; tailors and Alcega's pattern book of 1580; how much cloth fit costs; the bias cut. |
 | F2 | How did workwear twill become denim? (`denim`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Jean and denim and the towns they are named after; warp-faced 3/1 twill with an indigo warp and white weft; ring dyeing and why denim fades; Jacob Davis, Levi Strauss and the 1873 rivet patent; from miners' overalls to a global uniform; stonewashing and sandblasting. |
-| F3 | How did Dutch wax prints become West African fashion? (`wax-print`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | Javanese batik and wax resist; Dutch attempts to machine-print batik for Java and why they failed there; the crackle; how the cloth reached the Gold Coast; West African women traders who chose and named the designs; wax print today, Chinese copies and questions of authenticity. |
+| F3 | How did Dutch wax prints become West African fashion? (`wax-print`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | Javanese batik and wax resist; Dutch attempts to machine-print batik for Java and why they failed there; the crackle; how the cloth reached the Gold Coast; West African women traders who chose and named the designs; wax print today, Chinese copies and questions of authenticity. |
 | F4 | Why did men give up silk for wool? (`suit`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | The silk and embroidery of 18th century men's court dress; Beau Brummell and the dark wool coat; why fulled wool suits tailoring; the French Revolution and plain dress; the Great Male Renunciation; the lounge suit and ready-made suits; quiet fit as a new kind of status. |
 | F5 | What do skeletons say about corsets? (`corsets`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | Stays and corsets as engineered garments: panels, boning, busk, eyelets and lacing; how much corsets reduced the waist; the crinoline cage and its fire risk; what skeletons show about rib shape and health; the rib-removal myth; dress reform. |
-| F6 | Why did the state set the length of a hem? (`utility`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) | Photos (1 photo parked in pending-photos.json) | British clothes rationing from June 1941 and the coupon system; the Utility scheme and the CC41 mark; the austerity orders that limited pleats, pockets, buttons and trouser turn-ups; London designers' utility collections; Make Do and Mend; what rationing showed about cloth as a strategic resource. |
+| F6 | Why did the state set the length of a hem? (`utility`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | British clothes rationing from June 1941 and the coupon system; the Utility scheme and the CC41 mark; the austerity orders that limited pleats, pockets, buttons and trouser turn-ups; London designers' utility collections; Make Do and Mend; what rationing showed about cloth as a strategic resource. |
 | F7 | Why do styles change at all? (`styles`) | Fashion and form | awaiting Gemini review (queued 2026-11-27) |  | Sumptuary laws; Veblen's conspicuous consumption, leisure and waste; Simmel's trickle-down theory of imitation and distinction; trickle-across and trickle-up (bubble-up) from youth and street styles; Laver's timeline; why fast turnover depends on cheap cloth. |
 
 ## Light in the sky <a id="sky-light"></a>
@@ -713,12 +713,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | Why do some herbs go in at the start, and why is crushed garlic sharper? (`aroma`) |  | done |  | Volatile aroma and heat, woody and tender herbs, whole and ground spices, toasting, and the enzyme reaction that makes cut garlic and onion sharp. |
 | 8 | Why does a thick piece take so much longer? (`heat`) |  | done |  | Conduction, convection and radiation, how fast water, steam, oil and air deliver heat, the square law for thickness and where it bends, and carry-over cooking. |
 | 9 | Why does food stick, and how hot is hot? (`pans`) |  | done |  | Hobs and pan materials, conductivity against heat capacity, seasoning, why food sticks and when it releases, and two pan heats with their cues: skating water for searing, foaming butter for gentle cooking. |
-| 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | awaiting Gemini review (queued 2026-12-07) |  | Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster. |
-| 11 | Why does one tray roast and another steam? (`roasting`) |  | awaiting Gemini review (queued 2026-12-07) |  | How an oven heats by air, radiation and the tray, tray colour and material, rack position, fans and air fryers, why a crowded tray steams, and cutting vegetables to finish together. |
-| 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | awaiting Gemini review (queued 2026-12-07) |  | Boiling, simmering and the 100 °C ceiling, where the water in a pot goes, rice by absorption plus evaporation, reducing, and how a rice cooker knows the rice is done. |
-| 13 | How do you build a soup, stew or curry? (`pot`) |  | awaiting Gemini review (queued 2026-12-07) |  | Building a wet dish in layers: aromatics in fat, spices and pastes fried until the oil separates, deglazing, simmering with the lid on or off, adding each ingredient when it needs, and finishing off the heat. |
-| 14 | Why won't my beans soften? (`beans`) |  | awaiting Gemini review (queued 2026-12-07) |  | Seed coats and pectin, old beans and hard water, soaking in salted water, acid and calcium keeping beans firm, baking soda, cooking kidney beans safely, and aquafaba. |
-| 15 | How does a pressure cooker cook chickpeas in 40 minutes? (`pressure`) |  | awaiting Gemini review (queued 2026-12-07) |  | Boiling point and pressure, how much faster food cooks at 115 to 121 °C, what pressure suits and what it does not, altitude, and using a pressure cooker safely. |
+| 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | done |  | Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster. |
+| 11 | Why does one tray roast and another steam? (`roasting`) |  | done |  | How an oven heats by air, radiation and the tray, tray colour and material, rack position, fans and air fryers, why a crowded tray steams, and cutting vegetables to finish together. |
+| 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | done |  | Boiling, simmering and the 100 °C ceiling, where the water in a pot goes, rice by absorption plus evaporation, reducing, and how a rice cooker knows the rice is done. |
+| 13 | How do you build a soup, stew or curry? (`pot`) |  | done |  | Building a wet dish in layers: aromatics in fat, spices and pastes fried until the oil separates, deglazing, simmering with the lid on or off, adding each ingredient when it needs, and finishing off the heat. |
+| 14 | Why won't my beans soften? (`beans`) |  | done |  | Seed coats and pectin, old beans and hard water, soaking in salted water, acid and calcium keeping beans firm, baking soda, cooking kidney beans safely, and aquafaba. |
+| 15 | How does a pressure cooker cook chickpeas in 40 minutes? (`pressure`) |  | done |  | Boiling point and pressure, how much faster food cooks at 115 to 121 °C, what pressure suits and what it does not, altitude, and using a pressure cooker safely. |
 | 16 | Why does a stir-fry need a hot wok and small batches? (`wok`) |  | awaiting Gemini review (queued 2026-12-07) |  | Heat capacity and recovery, burner power at home and in a restaurant, the wok's shape and zones, wok hei, cooking in batches with everything ready, and frying in a wok. |
 | 17 | Why do custards curdle? (`eggs`) |  | awaiting Gemini review (queued 2026-12-07) |  | How heat sets egg proteins, the temperatures at which white and yolk set, time as well as temperature, custards and their curdling point, water baths and tempering, and eggs cooked safely. |
 | 18 | Why does broccoli go grey and soft? (`vegetables`) |  | awaiting Gemini review (queued 2026-12-07) |  | Cell walls and pectin, chlorophyll turning olive with heat and acid, blanching and shocking, calcium and acid keeping vegetables firm, and potatoes that hold their shape. |
@@ -844,7 +844,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Photographing the Moon (`moon`) |  | awaiting Gemini review (queued 2026-12-01) |  | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
 | 2 | The Moon on the horizon (`horizon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
 | 3 | Star trails and the turning Earth (`trails`) |  | awaiting Gemini review (queued 2026-12-01) |  | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
-| 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
+| 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) |  | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
 
 ## From rock to soil <a id="rock-soil"></a>
 

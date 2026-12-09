@@ -25,6 +25,15 @@
           "text": "The red walls Hancock saw are a rock called **banded iron formation**. It is made of thin layers, a few millimetres to a few centimetres thick, of dark iron oxide, hematite or magnetite, alternating with layers of chert, the fine-grained quartz of the lesson on flint, often stained red as jasper. The bands go on, layer after layer, through hundreds of metres of rock, and in the Hamersley Range some thin bands can be followed across much of the basin, for hundreds of kilometres. In the hand, the dark bands leave a red-brown streak where they are hematite and pull on a magnet where they are magnetite."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Walls of banded iron formation in Kalmina Gorge, Karijini National Park, in the Hamersley Range.",
+          "options": {
+            "photo": "kalmina-gorge",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "Nearly all the world's iron ore comes from such rock, and nearly all of it is very old. Most banded iron formations were laid down on the sea floor between about 2.8 and 1.8 billion years ago, and almost none formed after that, apart from a short burst about 700 million years ago. Something about the oceans of that time let them lay down iron on a scale that has never been repeated."
         }

@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "eggs-boiled-times",
+    "kind": "photo",
+    "about": "Three eggs in egg cups, boiled for 4, 7 and 9 minutes",
+    "file": "photos/eggs-boiled-times.webp",
+    "width": 1024,
+    "height": 495,
+    "author": "Wikisearcher",
+    "license": "CC-BY-SA-3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boiled_eggs,_increasing_in_boiling_time_from_left_to_right.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "onions-half-hour",
+    "kind": "photo",
+    "about": "Sliced onions in a skillet half an hour into slow cooking, soft and pale",
+    "file": "photos/onions-half-hour.webp",
+    "width": 1024,
+    "height": 576,
+    "author": "ccbarr",
+    "license": "CC-BY-SA-2.0",
+    "sourceUrl": "https://www.flickr.com/photos/ccbarr/34528393470/",
+    "source": "Flickr"
+  },
+  {
+    "id": "onions-sticky",
+    "kind": "photo",
+    "about": "The same onions nearly two hours in, sticky and turning gold, with browning on the pan",
+    "file": "photos/onions-sticky.webp",
+    "width": 1024,
+    "height": 576,
+    "author": "ccbarr",
+    "license": "CC-BY-SA-2.0",
+    "sourceUrl": "https://www.flickr.com/photos/ccbarr/34751973272/",
+    "source": "Flickr"
+  },
+  {
+    "id": "onions-golden",
+    "kind": "photo",
+    "about": "The same onions finished, golden brown, with a brown fond on the pan's sides",
+    "file": "photos/onions-golden.webp",
+    "width": 1024,
+    "height": 576,
+    "author": "ccbarr",
+    "license": "CC-BY-SA-2.0",
+    "sourceUrl": "https://www.flickr.com/photos/ccbarr/34783775281/",
+    "source": "Flickr"
+  }
+]

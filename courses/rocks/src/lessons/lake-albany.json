@@ -12,6 +12,15 @@
           "text": "In 1878 a young Swedish geologist, Gerard De Geer, was mapping clays near Stockholm when he noticed that they were made of pairs of thin layers, one pale and silty, one dark and fine, repeated hundreds of times. He guessed that each pair was one year's mud laid down in a lake in front of the melting ice sheet. He later called a pair a **varve**, from the Swedish for a turn or cycle. If he was right, the clays were a calendar."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Varved clay from Baumkirchen, Austria, laid down in an ice-age lake: each pale and dark pair is one year.",
+          "options": {
+            "photo": "varved-clay",
+            "aspect": 1
+          }
+        },
+        {
           "type": "text",
           "text": "De Geer spent decades counting varves from one exposure to the next across Sweden, matching thick and thin years as a carpenter matches the grain of planks, and in 1912 he published a timescale for the retreat of the ice, year by year, over thousands of years. In 1920 De Geer and his student Ernst Antevs brought the method to North America, and Antevs counted the varved clays of New England and the Hudson valley. Long before radiocarbon dating, it gave one of the first counts in years of how long the ice took to melt back.[^radiocarbon]"
         }

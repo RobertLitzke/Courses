@@ -12,6 +12,15 @@
           "text": "In the 1660s Danish sailors brought back from eastern Iceland lumps of a perfectly clear mineral that broke into slanted boxes. In 1669 the Copenhagen physician and mathematician Rasmus Bartholin laid one of them on a printed page and saw every letter twice. Turning the crystal made one set of letters stay still while the other circled around it. Bartholin measured the effect carefully and published a small book about it, but could not explain it."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A clear calcite crystal, Iceland spar, on a printed page: every letter shows twice.",
+          "options": {
+            "photo": "iceland-spar-print",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "The mineral, called Iceland spar, is clear **calcite**, calcium carbonate (a compound of calcium, carbon and oxygen), the same mineral that makes up limestone, marble, chalk and the shells of oysters. It does two strange things at once. It doubles whatever is seen through it, and every time it is broken, the pieces come out as the same slanted box. Both come from the way its atoms are arranged."
         },

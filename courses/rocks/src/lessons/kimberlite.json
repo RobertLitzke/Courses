@@ -14,6 +14,15 @@
         {
           "type": "text",
           "text": "The hill turned out to be the top of something strange: a roughly round column of soft, yellowish ground, the 'yellow ground', which became hard, blue-grey rock below, the 'blue ground', going straight down, with ordinary rock all round it. Thousands of diggers, each with a claim a few metres square, followed the diamonds down with picks and shovels. By 1914, when digging stopped, the **Big Hole** was 240 m deep and had produced about 2,700 kg of diamonds. The blue rock was named **kimberlite**, and the column a **pipe**."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Big Hole at Kimberley today, partly filled with water.",
+          "options": {
+            "photo": "big-hole",
+            "aspect": 1.33
+          }
         }
       ]
     },
