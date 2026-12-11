@@ -11,6 +11,7 @@ import { WRITTEN } from '../src/lessons';
 import { orbitAt, TODAY } from '../src/figures/pacemaker';
 import { alpsCooling, frontAt, lengthFor, RHONE_LAKES, seaLevel } from '../src/figures/iceage';
 import { JURA_KM } from '../src/figures/ice';
+import { GROUNDS, sway } from '../src/figures/faults';
 import { atollAt, PLATE_VEL, sunk } from '../src/figures/hotspot';
 import { iceSpread, turnAt } from '../src/figures/drift';
 import { rockAt } from '../src/figures/families';
@@ -407,6 +408,23 @@ describe('figures', () => {
     expect(Math.hypot(...PLATE_VEL) / 10).toBeGreaterThan(8);
     expect(Math.hypot(...PLATE_VEL) / 10).toBeLessThan(12);
     expect(sunk(5)).toBeGreaterThan(sunk(1));
+  });
+
+  it('building sway: each ground peaks near its own period, and bedrock never drops to nothing', () => {
+    const [rock, soil, mud] = GROUNDS;
+    const peak = (g: typeof rock) => [...Array(30)].map((_, i) => i + 1).reduce((a, n) => (sway(g, n) > sway(g, a) ? n : a), 1);
+    expect(peak(soil)).toBeGreaterThanOrEqual(5);
+    expect(peak(soil)).toBeLessThanOrEqual(7);
+    expect(peak(mud)).toBeGreaterThanOrEqual(18);
+    expect(peak(mud)).toBeLessThanOrEqual(22);
+    // A low building rides its ground: its top shakes about as hard as the ground does.
+    expect(sway(mud, 1) / mud.gain).toBeCloseTo(1, 0);
+    expect(sway(mud, 4)).toBeGreaterThan(sway(soil, 4));
+    expect(sway(soil, 4)).toBeGreaterThan(sway(rock, 4));
+    // Tall buildings on rock still shake, less than low ones.
+    expect(sway(rock, 30)).toBeGreaterThan(0.3);
+    expect(sway(rock, 30)).toBeLessThan(sway(rock, 2));
+    expect(sway(mud, 30)).toBeLessThan(sway(mud, 20) / 2);
   });
 
   it('lessons 17 to 19: faults snap, magma explodes, a megathrust lifts and drops the coast', async () => {

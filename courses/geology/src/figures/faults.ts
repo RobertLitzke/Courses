@@ -212,22 +212,47 @@ export const stickFigure = figure(['compared'], (ctx, t) => {
 
 // ---- The same earthquake on three kinds of ground ------------------------------------------
 
-export interface Ground { name: string; period: number; gain: number; color: string }
-/** Each ground's own period of shaking (seconds) and how much it amplifies the waves from the rock below. */
+export interface Ground { name: string; period: number | null; gain: number; color: string }
+/**
+ * Each ground's own period of ringing in seconds (null for bedrock, which passes the waves on
+ * without ringing) and how much stronger its shaking is than that of bare bedrock.
+ */
 export const GROUNDS: Ground[] = [
-  { name: 'Bedrock', period: 0.2, gain: 1, color: '#9a8f86' },
+  { name: 'Bedrock', period: null, gain: 1, color: '#9a8f86' },
   { name: 'Stiff soil', period: 0.6, gain: 1.6, color: '#c9a66b' },
   { name: 'Old lake mud', period: 2, gain: 4, color: '#7d8a6a' },
 ];
 /** A building sways back and forth about once every 0.1 s per storey. */
 export const buildingPeriod = (storeys: number) => 0.1 * storeys;
-/** How hard a building of `storeys` sways on `g`, relative to a one-storey building on bedrock. */
-const response = (g: Ground, storeys: number) => {
-  const r = buildingPeriod(storeys) / g.period;
-  const damping = 0.2;
-  return g.gain / Math.sqrt((1 - r * r) ** 2 + (2 * damping * r) ** 2);
+
+/*
+ * The shaking is a spread of periods, not one steady wave. The waves that reach the bedrock
+ * carry most of their energy between about 0.1 s and 1 s, with a weaker tail of slower waves.
+ * A layer of soft ground acts as a damped oscillator on top of the rock: it passes slow waves,
+ * swells the ones near its own period, and soaks up the quick ones. A building is a second
+ * damped oscillator on top of that. Each period is added up by its energy (random phases), and
+ * the answer is the shaking at the top of the building compared with bare bedrock.
+ */
+const PERIODS = Array.from({ length: 110 }, (_, i) => 0.04 * 1.06 ** i);
+/** How a damped oscillator of natural period `own` passes on base shaking of period `T`. */
+const pass = (own: number, T: number, damping: number) => {
+  const r = own / T;
+  const d = 2 * damping * r;
+  return Math.sqrt(1 + d * d) / Math.sqrt((1 - r * r) ** 2 + d * d);
 };
-export const sway = (g: Ground, storeys: number): number => response(g, storeys) / response(GROUNDS[0], 1);
+const fromRock = (T: number) => 1 / Math.sqrt(1 + (0.1 / T) ** 4) / Math.sqrt(1 + T * T);
+const layer = (g: Ground, T: number) => (g.period === null ? 1 : pass(g.period, T, g.period > 1 ? 0.12 : 0.25));
+const rms = (f: (T: number) => number) => Math.sqrt(PERIODS.reduce((sum, T) => sum + f(T) ** 2, 0));
+const ROCK = rms(fromRock);
+/** Scale each layer so that its ground shakes `gain` times as hard as bare bedrock. */
+const SCALE = GROUNDS.map((g) => (g.gain * ROCK) / rms((T) => fromRock(T) * layer(g, T)));
+const BUILDING_DAMPING = 0.1;
+/** How hard the top of a building of `storeys` shakes on `g`, as a multiple of the shaking of bare bedrock. */
+export const sway = (g: Ground, storeys: number): number => {
+  const k = SCALE[GROUNDS.indexOf(g)];
+  const own = buildingPeriod(storeys);
+  return rms((T) => k * fromRock(T) * layer(g, T) * pass(own, T, BUILDING_DAMPING)) / ROCK;
+};
 
 export const groundFigure = figure(['resonant'], (_ctx, t) => {
   const H = 250;
@@ -250,33 +275,38 @@ export const groundFigure = figure(['resonant'], (_ctx, t) => {
       // The waves come up from the rock below.
       parts.push(svg('path', { d: `M${x0 + 20},${H - 22} q6,-6 12,0 q6,6 12,0 q6,-6 12,0`, fill: 'none', stroke: COL.paper, 'stroke-width': 1.2, opacity: 0.8 }));
       const s = sway(gr, storeys);
-      const hgt = Math.min(140, 10 + storeys * 4.4);
+      const hgt = Math.min(112, 6 + storeys * 3.5);
       const bw = 26;
       const cx = x0 + colW / 2;
-      const lean = Math.min(30, s * 4.5);
+      const lean = Math.min(32, 3 + s * 2);
       for (const side of [-1, 1]) {
         const dx = side * lean;
         parts.push(svg('polygon', { points: `${cx - bw / 2},${top} ${cx + bw / 2},${top} ${cx + bw / 2 + dx},${top - hgt} ${cx - bw / 2 + dx},${top - hgt}`, fill: COL.ink, opacity: 0.18 }));
       }
       parts.push(svg('rect', { x: cx - bw / 2, y: top - hgt, width: bw, height: hgt, fill: '#d9d2c7', stroke: COL.ink, 'stroke-width': 1 }));
       const level = s / swayMax;
-      const strong = s >= 4;
-      parts.push(note(cx, 20, `sways ×${s.toFixed(1)}`, { anchor: 'middle', bold: true, fill: strong ? COL.bad : level > 0.6 ? COL.heat : COL.ink }));
-      parts.push(small(cx, 33, `ground rings every ${gr.period} s`, { anchor: 'middle', soft: true }));
+      const strong = s >= 6;
+      parts.push(note(cx, 20, `top shakes ×${s.toFixed(1)}`, { anchor: 'middle', bold: true, fill: strong ? COL.bad : level > 0.6 ? COL.heat : COL.ink }));
+      parts.push(small(cx, 33, `ground shakes ×${gr.gain}`, { anchor: 'middle', soft: true }));
+      parts.push(small(cx, 45, gr.period === null ? 'no ringing of its own' : `rings every ${gr.period} s`, { anchor: 'middle', soft: true }));
     });
     redraw(g, ...parts);
     if (!isOpen()) return;
     const lake = GROUNDS[2];
     const bp = buildingPeriod(storeys);
-    const s = sway(lake, storeys);
-    f.readout.textContent = `${storeys} storeys: the building sways back and forth about once every ${bp.toFixed(1)} s. ` + (Math.abs(bp - lake.period) / lake.period < 0.2
-      ? `That is close to the ${lake.period} s that the lake mud rings at, so each push of the ground arrives in time with the last sway and builds on it: resonance. On the mud it sways ${s.toFixed(1)} times as hard as a low building on rock.`
-      : bp < lake.period
-        ? 'It is stiffer than the lake mud’s slow swing, so it rides the mud more or less as one piece.'
-        : 'It sways more slowly than the mud rings, so the mud’s pushes partly cancel.');
-    if (Math.abs(bp - lake.period) / lake.period < 0.2 && t.goal === 'resonant') t.done();
+    const mud = lake.period ?? 2;
+    const vs = (sway(lake, storeys) / lake.gain).toFixed(1);
+    const near = Math.abs(bp - mud) / mud < 0.2;
+    f.readout.textContent = `${storeys} storeys: the building sways back and forth about once every ${bp.toFixed(1)} s. ` + (near
+      ? `That is close to the ${mud} s that the lake mud rings at, so each push of the ground arrives in time with the last sway and adds to it. This is resonance, and the top shakes ${vs} times as hard as the mud under it.`
+      : bp <= mud / 2
+        ? `It is much stiffer than the mud’s ${mud} s swing, so it moves with the mud more or less as one piece, and its top shakes about as hard as the ground (×${vs}).`
+        : bp < mud
+          ? `That is getting closer to the mud’s ${mud} s, so the mud’s pushes start to add to its sway. The top shakes ${vs} times as hard as the ground.`
+          : `It sways more slowly than the mud rings, so many of the mud’s pushes arrive out of step and partly cancel. The top shakes ${vs} times as hard as the ground.`);
+    if (near && t.goal === 'resonant') t.done();
   };
-  const ss = slider('Building height', 1, 30, 1, storeys, (v) => `${v} storeys`, (v) => { storeys = v; paint(); }, 'heat');
+  const ss = slider('Building height', 1, 30, 1, storeys, (v) => (v === 1 ? '1 storey' : `${v} storeys`), (v) => { storeys = v; paint(); }, 'heat');
   const isOpen = guessFirst(t, f, {
     ask: 'The same earthquake waves arrive, through the same rock, under three four-storey buildings: one on bedrock, one on stiff soil and one on soft mud that settled in an old lake. Which sways hardest? Guess first.',
     options: ['On bedrock', 'On stiff soil', 'On the old lake mud'],
