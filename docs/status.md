@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 26 | 0 | 0 | 21 |
+| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 23 | 0 | 0 | 24 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 26 to copy-edit |
+| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 23 to copy-edit |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -725,9 +725,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 19 | Why is my sauce lumpy, or thin? (`starch`) |  | done |  | Starch granules swelling in hot liquid, flour, cornflour and potato starch, roux and slurries, why lumps form, what thins a sauce, and risotto's starch. |
 | 20 | Why is my tofu soggy, and why does crisp go soft? (`crisp`) |  | done |  | Crispness as a dry, glassy surface, water moving from a wet centre into a crisp crust, thin starch coats, what tofu is, why marinades barely get in, and what does flavour tofu. |
 | 21 | Why does mayonnaise hold, and how do you bring a split sauce back? (`emulsions`) |  | done |  | Oil and water, emulsifiers in egg yolk, mustard and tahini, droplet size and pouring rate, rescuing a split sauce, vinaigrette and tahini sauce. |
-| 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | awaiting Gemini review (queued 2026-12-07) |  | Casein and calcium, cheeses set by acid and by rennet, which cheeses melt, stretch or hold, smooth cheese sauces with starch or sodium citrate, and yogurt in a hot curry. |
-| 23 | Can you make bread without kneading? (`bread`) |  | awaiting Gemini review (queued 2026-12-07) |  | Yeast and fermentation, gluten from flour and water, time doing the work of kneading, hydration, tenderness in cakes and pastry, and baking soda and powder. |
-| 24 | Can you make a set dessert in an hour? (`dessert`) |  | awaiting Gemini review (queued 2026-12-07) |  | What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set. |
+| 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | done |  | Casein and calcium, cheeses set by acid and by rennet, which cheeses melt, stretch or hold, smooth cheese sauces with starch or sodium citrate, and yogurt in a hot curry. |
+| 23 | Can you make bread without kneading? (`bread`) |  | done |  | Yeast and fermentation, gluten from flour and water, time doing the work of kneading, hydration, tenderness in cakes and pastry, and baking soda and powder. |
+| 24 | Can you make a set dessert in an hour? (`dessert`) |  | done |  | What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set. |
 | 25 | How do you get everything done at once? (`weeknight`) |  | awaiting Gemini review (queued 2026-12-07) |  | The critical path, hands-on time against cooking time, starting the longest task first, mise en place, and flavour bases kept ready in the freezer. |
 | 26 | How do you change a recipe and still have it work? (`adapt`) |  | awaiting Gemini review (queued 2026-12-07) |  | Scaling a recipe up or down, what does not scale with the weights, substituting an ingredient by the job it does, the swaps that fail, and fixing a dish as it cooks. |
 | 27 | How do you cook once and eat well all week? (`meal-prep`) |  | awaiting Gemini review (queued 2026-12-07) |  | Cooking components instead of whole meals, what keeps in the fridge or freezer and what must be made fresh, cooling and storing cooked food safely, and assembling something new each day. |

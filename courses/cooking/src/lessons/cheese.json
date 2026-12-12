@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Cubes of paneer can be fried golden on every side in a hot pan, simmered for ten minutes in a spinach sauce, and still come out of the pot as neat cubes, soft and squeaky. A cube of mozzarella dropped in the same hot pan has slumped within a minute into a stringy puddle stuck to the metal, though both are fresh white cheeses that taste mild and milky."
+          "text": "Fry cubes of paneer golden on every side, simmer them ten minutes in spinach sauce, and they still lift out as neat, squeaky squares. Drop a cube of fresh mozzarella into that same hot pan and within a minute it slumps into a stretchy puddle fused to the metal. Both are mild, milky, fresh white cheeses. Why do they behave like completely different materials?"
         }
       ]
     },
@@ -18,15 +18,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "About 80 percent of the protein in milk is **casein**. It floats in milk not as single molecules but as tiny clusters, each made of thousands of casein molecules held together by bridges of **calcium phosphate**. The outside of each cluster carries a fuzzy layer of one particular casein with an electric charge, and since like charges repel, the clusters push each other away and milk stays a liquid. Cheese starts when something lets the clusters stick together into curds."
+          "text": "Roughly 80 percent of the protein in cow's milk is **casein**. Instead of floating as loose strands, casein molecules pack into microscopic clusters held together by bridges of **calcium phosphate**. A fuzzy outer coat of one special casein gives every cluster a negative electric charge. Like charges repel, so the clusters bounce clear of one another and milk stays smoothly liquid. Every cheese begins by breaking that truce so the clusters clump into curds."
         },
         {
           "type": "text",
-          "text": "**Acid and heat.** Add lemon juice or vinegar to hot milk and the acid dissolves the calcium bridges and neutralises the charged layer. The casein clusters collapse and clump at once into soft curds, and the **whey**, the thin liquid left behind, runs clear and greenish. **Paneer** and Mexican *queso fresco* are made this way, and **ricotta** is made the same way from whey left over from other cheeses, often with milk added. Stripped of most of its calcium and set while hot, their protein forms a tangled, tightly bonded mesh that heat cannot loosen; it softens, but it does not flow. **Halloumi** is made with rennet but its curds are then cooked for half an hour in hot whey, which fixes its protein in the same way, so it too can be fried and grilled."
+          "text": "**Acid and heat.** Stir lemon juice or vinegar into hot milk and acid dissolves the calcium bridges while neutralising that outer charged coat. The casein clusters collapse immediately into soft curds, leaving clear, greenish **whey** behind. **Paneer** and Latin American *queso blanco* are made this way; **ricotta** uses the same heat-and-acid trick on leftover whey (often enriched with milk) to capture whey proteins instead. Set hot and stripped of calcium, their proteins lock into a tight, permanent mesh that softens slightly in a pan yet refuses to flow. **Halloumi** takes a different path to the same result: it is set with rennet and no acid starter, leaving its pH high, then poached for half an hour in hot whey. That hot soak tightens its calcium-rich protein web so you can fry or grill it crisp without it melting away.[^squeak]"
         },
         {
           "type": "text",
-          "text": "**Rennet.** Rennet is an enzyme, originally from the stomach of a calf and now usually made by fermentation, that snips off the charged layer without removing the calcium. The clusters then join into a firm, elastic curd that keeps most of its calcium. Most cheeses, from mozzarella to cheddar to parmesan, are made this way. Their protein is held by calcium bridges that loosen when warmed, so with enough moisture and fat they melt."
+          "text": "**Rennet.** Rennet is an enzyme that snips off the negatively charged fuzzy coat without stripping away the calcium bridges.[^rennet] Free to touch, the clusters knit into a firm, springy curd that holds onto its calcium. Most cheeses, from mozzarella to cheddar to parmesan, start with rennet. Because calcium bridges loosen when warmed, rennet cheeses with enough moisture and fat melt smoothly."
         }
       ]
     },
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Among rennet cheeses, how a cheese behaves in heat depends on its moisture, its fat, how acidic it has become and how long it has aged. **Mozzarella** and provolone start as rennet curds that are then left to sour until they have lost part of their calcium, and are kneaded in hot water; the proteins line up into long strands, which is why they stretch. A young, moist cheese such as a mild cheddar, Gruyère or Monterey Jack melts smoothly. A long-aged, dry cheese such as parmesan has had many of its proteins cut short by enzymes over months, so it softens and browns but tends to separate into fat and grains rather than flow. **Feta**, though set with rennet, sours in its brine until its proteins clump together in heat instead of flowing, so it softens and browns at the edges but keeps its shape."
+          "text": "Even among rennet cheeses, heat behaviour shifts with moisture, fat, acidity and age. **Mozzarella** and provolone start as rennet curds left to sour until they lose part of their calcium, then get kneaded and pulled in hot water. Stretching aligns their proteins into long parallel fibres, giving them that famous elastic pull. Moist, supple cheeses such as mild cheddar, Monterey Jack and Gruyère melt into smooth pools. By contrast, a dry, long-aged cheese such as parmesan has very little water left to keep its tightly packed proteins apart, so under direct heat it clumps and leaks oil instead of flowing cleanly. **Feta** is set with rennet too, yet sours in its brine until its acidity rivals an acid-set cheese; it softens and browns at the corners while keeping its block shape."
         },
         {
           "type": "interactive_diagram",
@@ -63,42 +63,42 @@
               {
                 "name": "Paneer",
                 "group": 0,
-                "why": "Set by acid and heat, its protein mesh has lost the calcium that would let it flow."
+                "why": "Set by acid and heat, its calcium-stripped protein mesh locks firmly instead of flowing."
               },
               {
                 "name": "Mozzarella",
                 "group": 2,
-                "why": "Kneaded in hot water, its proteins lie in long strands that pull out into strings."
+                "why": "Kneaded in hot water, its proteins align into long strands that pull out into strings."
               },
               {
                 "name": "Halloumi",
                 "group": 0,
-                "why": "Its curds are cooked in hot whey, which fixes the protein so it browns without melting."
+                "why": "Made without acidifying starter and poached in hot whey, its high-pH curd tightens so it browns without melting."
               },
               {
                 "name": "Mild cheddar",
                 "group": 1,
-                "why": "Young and moist, with its calcium bridges intact, it flows when warm."
+                "why": "Young and moist, with its calcium bridges intact, it flows smoothly when warm."
               },
               {
                 "name": "Ricotta",
                 "group": 0,
-                "why": "Made from whey proteins and casein set by heat and acid, it firms rather than melts."
+                "why": "Heat and acid permanently set its whey proteins into curds that firm rather than melt."
               },
               {
                 "name": "Gruyère",
                 "group": 1,
-                "why": "A classic melting cheese, used in fondue for its smooth flow."
+                "why": "Balanced in fat, moisture and calcium, it is a classic fondue cheese prized for its silky melt."
               },
               {
                 "name": "Provolone",
                 "group": 2,
-                "why": "Made like mozzarella by stretching hot curd, it strings when melted."
+                "why": "Stretched in hot water like mozzarella, its aligned proteins pull into strings when hot."
               },
               {
                 "name": "Feta",
                 "group": 0,
-                "why": "Salty and acidic, it softens and browns at the edges but keeps its shape."
+                "why": "High acidity in its brine locks its casein tightly, so it softens and browns at the edges without puddling."
               }
             ]
           }
@@ -110,19 +110,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A cheese sauce goes grainy or stringy, with a slick of fat on top, when its proteins tighten into clumps and squeeze out the fat, much like an overheated custard in lesson 17. The fixes keep the proteins apart."
+          "text": "A cheese sauce turns grainy or stringy under an oily slick for the same reason a custard curdles (lesson 17): overheated proteins tighten into clumps and squeeze out their trapped fat. The fixes keep those proteins apart."
         },
         {
           "type": "text",
-          "text": "**Keep the heat down.** Take the pan off the heat before the cheese goes in, and stir it into the hot sauce in handfuls, letting each melt before the next. A cheese sauce never needs to boil once the cheese is in."
+          "text": "**Keep the heat gentle.** Pull the pan off the hob before adding grated cheese, and stir it in a handful at a time so each batch melts before the next goes in. Once cheese enters the pot, never let the sauce boil."
         },
         {
           "type": "text",
-          "text": "**Put starch in the liquid.** Swollen starch granules from lesson 19 get between the cheese proteins and stop them clumping, which is why a béchamel takes cheese so well. In 2025 a group of Italian physicists working at universities and institutes in Barcelona, Dresden, Padua and Klosterneuburg published a study of *cacio e pepe*, pasta with pecorino and pepper, in the journal *Physics of Fluids*. Measuring sauces with different amounts of starch, they found that the cheese clumps as it heats unless there is enough starch, and that about 2 to 3 grams for every 100 grams of cheese kept it smooth. Pasta water alone rarely carries that much."
+          "text": "**Buffer with starch.** Swollen starch granules from lesson 19 wedge between cheese proteins so they cannot clump, which is why béchamel absorbs cheddar so effortlessly. In 2025, a team of Italian physicists working in Barcelona, Dresden, Padua and Klosterneuburg published a study of *cacio e pepe* (pasta with pecorino and black pepper) in *Physics of Fluids*, earning that year's Ig Nobel Prize in Physics. Testing sauces across different starch levels, they found that pecorino clumps unless starch reaches roughly 2 to 3 grams per 100 grams of cheese, far more than ordinary pasta water usually contains."
         },
         {
           "type": "text",
-          "text": "**Use an emulsifying salt.** **Sodium citrate**, sold as a powder, binds calcium the way acid does but without making the sauce sour, so the casein lets go of its bridges and disperses evenly in the liquid. About 2 to 3 percent of the cheese's weight, dissolved in milk or even water, makes cheddar, Gruyère and even blue cheese into a smooth sauce. Processed cheese slices are made the same way.[^processed]"
+          "text": "**Add an emulsifying salt.** **Sodium citrate**, sold as a white powder, plucks calcium out of the casein clusters and swaps in sodium without making the sauce sour. Freed from their calcium bridges, the proteins disperse evenly through the liquid. Dissolve roughly 2 to 4 percent of the cheese's weight in milk or even plain water, and cheddar, Gruyère or blue cheese melts into a glossy, unbreakable sauce. Commercial processed cheese slices rely on the same chemistry.[^processed]"
         }
       ]
     },
@@ -131,11 +131,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Yogurt stirred into a simmering curry often splits into white flecks in a thin sauce. It is acidic and heat sets its proteins, so it curdles the way a cheese sauce does, and low-fat yogurt, with less fat to shield the protein, curdles fastest. Several habits stop it."
+          "text": "Spoon cold yogurt straight into a bubbling curry and it frequently splits into chalky white flecks floating in thin gravy. Yogurt is already acidic, so sudden heat snaps its proteins into tight curds. Low-fat yogurt splits fastest because it has less milkfat shielding those proteins."
         },
         {
           "type": "text",
-          "text": "Use full-fat yogurt, at room temperature. Take the curry off the heat, stir a few spoons of the hot sauce into the yogurt to temper it, then stir the yogurt into the pot. Or stabilise it with starch: a teaspoon of flour or gram flour beaten into each 100 g (½ cup) of yogurt protects it enough that it can then simmer, which is how many north Indian kitchens add yogurt to a curry."
+          "text": "Start with full-fat yogurt at room temperature and whisk it smooth first. Pull the curry off the heat, stir a few spoonfuls of hot sauce into the yogurt to temper it, then fold it gently back into the pan. Alternatively, beat a teaspoon of plain flour or gram flour into every 100 g (½ cup) of yogurt: the starch shields the proteins well enough for the curry to simmer afterwards, a standard technique in many north Indian kitchens."
         }
       ]
     },
@@ -146,21 +146,21 @@
           "type": "key_ideas",
           "title": "Serves 4 · Indian · 40 minutes active, 1 hour 30 total",
           "points": [
-            "For the paneer: 2 litres (8 cups) whole milk and 4 tbsp (60 ml) lemon juice or white vinegar, plus a muslin or clean tea towel",
-            "300 g (10 oz) spinach, blanched and shocked as in lesson 18, squeezed",
-            "2 tbsp ghee or oil, ½ tsp cumin seeds",
+            "For the paneer: 2 litres (8 cups) whole milk and 4 tbsp (60 ml) lemon juice or white vinegar, plus muslin or a clean tea towel",
+            "300 g (10 oz) spinach, blanched and shocked as in lesson 18, then squeezed dry",
+            "2 tbsp ghee or neutral oil, ½ tsp cumin seeds",
             "1 onion, finely chopped; 1 tbsp ginger and 3 cloves garlic, grated; 1 green chilli",
             "1 tsp ground coriander, ½ tsp garam masala, ½ tsp Kashmiri chilli powder, 1 tsp fine salt",
-            "1 tomato, chopped, and 4 tbsp double cream, or full-fat yogurt with 1 tsp flour beaten into it"
+            "1 tomato, chopped, and 4 tbsp double cream (or full-fat yogurt whisked with 1 tsp flour)"
           ]
         },
         {
           "type": "text",
-          "text": "Make the paneer: bring the milk to a boil in a large pan, stirring so it does not catch, then turn off the heat and stir in the lemon juice a spoon at a time. Within a minute the milk separates into white curds and greenish whey; if the whey is still milky, add another spoon. Pour into a muslin-lined colander, rinse the curds briefly with cold water to wash off the lemon, gather the cloth into a tight bundle and press it under a heavy pan for 30 to 45 minutes. You will have about 300 g (10 oz) of firm paneer. Cut it into 2 cm (¾ in) cubes."
+          "text": "Make the paneer first. Bring the milk to a boil in a large pan, stirring so it does not catch on the base. Turn off the heat and stir in the lemon juice a tablespoon at a time. Within a minute the milk breaks into snowy curds and pale greenish whey; if the liquid still looks milky, add another spoonful of acid. Tip into a muslin-lined colander, rinse briefly under cold water to wash away sourness, gather the cloth into a tight bundle, and press it flat under a heavy pan for 30 to 45 minutes. You will get roughly 300 g (10 oz) of firm paneer. Cut it into 2 cm (¾ in) cubes."
         },
         {
           "type": "text",
-          "text": "Blend the spinach to a rough purée with a few spoons of water. Fry the paneer cubes in half the ghee over medium-high heat until golden on two sides, and set them aside. In the rest of the ghee, fry the cumin, then the onion until golden, 8 minutes; the ginger, garlic and chilli for a minute; the ground spices and salt for 30 seconds; then the tomato until soft. Add the spinach and 100 ml (⅓ cup) water and simmer for 5 minutes. Stir in the paneer and simmer 3 minutes more, then, off the heat, stir in the cream or the yogurt and flour."
+          "text": "Blitz the spinach with a few spoons of water to a coarse purée. Fry the paneer cubes in half the ghee over medium-high heat until golden on two sides, then lift them out. In the remaining ghee, sizzle the cumin seeds, fry the onion for 8 minutes until golden, then add ginger, garlic and chilli for a minute, ground spices and salt for 30 seconds, and the tomato until soft. Pour in the spinach purée and 100 ml (⅓ cup plus 1 tbsp) water and simmer for 5 minutes. Fold in the paneer for 3 minutes, then take the pan off the heat and stir through the cream or flour-stabilised yogurt."
         }
       ]
     },
@@ -173,17 +173,17 @@
           "points": [
             "240 g (8½ oz) spaghetti or tonnarelli",
             "160 g (5½ oz) pecorino romano, finely grated",
-            "4 g (1¼ tsp) cornflour or potato starch and 40 ml (2½ tbsp) water",
+            "4 g (about 1¼ tsp) cornflour or potato starch and 50 ml (3 tbsp) water",
             "1 to 2 tsp whole black peppercorns"
           ]
         },
         {
           "type": "text",
-          "text": "Toast the peppercorns in a dry pan for a minute until fragrant, then crush them coarsely. Stir the cornflour into the water in a small pan and heat, stirring, until it turns into a clear, thick gel, then take it off the heat and let it cool for a few minutes. Whisk the gel with the pecorino and most of the pepper, or blend them in a small blender, into a thick cream, adding a spoon of cold water if needed."
+          "text": "Toast the peppercorns in a dry pan for a minute until fragrant, then crack them coarsely. Stir the cornflour into the cold water in a small pan and heat while stirring until it turns into a thick, clear gel. Pull it off the heat and let it cool for a couple of minutes, then whisk or blend it with the finely grated pecorino and most of the pepper until you have a smooth paste, adding a spoonful of cold water if it feels overly stiff."
         },
         {
           "type": "text",
-          "text": "Boil the pasta in lightly salted water, since the pecorino is salty, and keep a cup of the cooking water. Drain the pasta, let it stand a minute so it is no longer scalding, then toss it with the cheese cream, adding pasta water a spoon at a time until the sauce coats every strand. Serve at once with the rest of the pepper. The starch, at about 2.5 grams for every 100 grams of cheese, keeps the pecorino from clumping even if the pasta is still hot."
+          "text": "Boil the pasta in lightly salted water (pecorino is already salty) and scoop out a mug of pasta water before draining. Let the drained pasta steam off for a minute so it is hot rather than scalding, then toss it with the cheese paste, loosening it with splashes of pasta water until every strand turns glossy. Finish with the remaining pepper and serve immediately. At 2.5 grams of starch per 100 grams of cheese, the gel stops the pecorino clumping even in a hot pan."
         }
       ]
     },
@@ -206,7 +206,7 @@
                   "It is salted heavily, which stops melting"
                 ],
                 "answer": 0,
-                "why": "Acid dissolves the calcium bridges that would loosen with heat, and the hot set fixes the protein into a mesh that softens but does not flow."
+                "why": "Acid dissolves the calcium bridges that loosen when heated, and setting the curd hot locks the protein into a tight mesh that softens without flowing."
               },
               {
                 "ask": "A cheese sauce turns grainy with fat on top. What most likely caused it?",
@@ -217,7 +217,7 @@
                   "The milk was cold"
                 ],
                 "answer": 0,
-                "why": "Heat tightens cheese proteins into clumps that squeeze out the fat. Add cheese off the heat, in handfuls."
+                "why": "Excess heat tightens cheese proteins into clumps that expel their fat. Melt grated cheese off the heat in small handfuls."
               },
               {
                 "ask": "Why does a little starch keep cacio e pepe smooth?",
@@ -228,7 +228,7 @@
                   "Starch lowers the temperature of the pasta"
                 ],
                 "answer": 0,
-                "why": "A 2025 study found that about 2 to 3 grams of starch for every 100 grams of cheese prevented the clumping."
+                "why": "Swollen starch physically separates cheese proteins; the 2025 study showed that 2 to 3 grams of starch per 100 grams of cheese prevents clumping."
               },
               {
                 "ask": "What does sodium citrate do in a cheese sauce?",
@@ -239,7 +239,7 @@
                   "It stops the cheese browning"
                 ],
                 "answer": 0,
-                "why": "Like acid, it takes the calcium away from the casein clusters, but it does not make the sauce sour, so any cheese melts glossy."
+                "why": "Sodium citrate swaps sodium for calcium on the casein clusters at neutral pH, letting even aged cheeses melt into a smooth emulsion."
               },
               {
                 "ask": "How do you stop yogurt from splitting in a hot curry?",
@@ -250,7 +250,7 @@
                   "Add lemon juice to the yogurt first"
                 ],
                 "answer": 0,
-                "why": "Yogurt's proteins curdle with heat and acid. Fat, gentle warming and a little starch all protect them."
+                "why": "Acidic yogurt curdles under sudden heat. Milkfat, gentle tempering off the hob and a little starch all shield its proteins."
               }
             ]
           }
@@ -259,16 +259,26 @@
     }
   ],
   "summary": [
-    "Cheeses set with acid and heat, such as paneer, lose their calcium and hold their shape when fried.",
-    "Rennet keeps most of the calcium, so rennet cheeses soften and melt when warmed.",
-    "Keep a cheese sauce smooth by adding cheese off the heat and having starch or sodium citrate in the liquid.",
-    "Stir yogurt into a curry off the heat, tempered, or stabilised with a little flour."
+    "Cheeses set with acid and heat, such as paneer, lose their calcium bridges and lock into a mesh that holds its shape in a hot pan.",
+    "Rennet preserves most of milk's calcium, letting moist rennet cheeses soften and melt when warmed.",
+    "Keep cheese sauces silky by melting grated cheese off the heat with starch or sodium citrate in the liquid.",
+    "Keep yogurt from splitting in hot curries by using full-fat yogurt, tempering it off the heat, or whisking in a little flour first."
   ],
   "footnotes": {
+    "squeak": {
+      "kind": "digression",
+      "title": "Why halloumi and fresh curds squeak",
+      "text": "That rubbery squeak against your teeth comes from tight, elastic strands of intact casein brushing across tooth enamel, vibrating much like a wet finger rubbed along clean glass. Both fresh cheddar curds and hot-poached halloumi keep a springy, unaged protein network; as most cheeses mature, enzymes snip those long strands shorter and the squeak disappears within days."
+    },
+    "rennet": {
+      "kind": "digression",
+      "title": "From calf stomachs to fermentation tanks",
+      "text": "Tradition traces cheese to prehistoric herders storing milk in pouches made from young ruminants' stomachs, whose natural digestive enzyme (chymosin) clotted the milk on warm journeys. Since the 1990s most cheese in the United States, and much of Europe's, has been set with chymosin brewed by engineered microbes in fermentation tanks, alongside plant rennets from cardoon thistle flowers. A few protected traditional cheeses, such as Parmigiano-Reggiano, still mandate animal rennet."
+    },
     "processed": {
       "kind": "digression",
       "title": "Cheese that cannot split",
-      "text": "In 1911 two Swiss cheesemakers in Thun, Walter Gerber and Fritz Stettler, looking for a way to keep Emmental from spoiling on its way to warm countries, melted it with sodium citrate and found that it set into a smooth, stable block. In 1916 James L. Kraft patented his own method in the United States, and sold processed cheese in tins to the US Army in the First World War. The same salts let a slice of American cheese melt smoothly over a burger or a toastie."
+      "text": "In 1911 two Swiss cheesemakers in Thun, Walter Gerber and Fritz Stettler, tried to stop Emmental spoiling during export to hot climates. Melting the cheese with sodium citrate produced a smooth, shelf-stable block that never oiled off. Five years later, James L. Kraft patented his own emulsifying-salt method in the United States and supplied tinned processed cheese to the US Army during the First World War. Those same salts give a slice of American cheese its glossy melt on a burger."
     }
   }
 }

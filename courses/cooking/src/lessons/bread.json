@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On 8 November 2006 Mark Bittman's column in *The New York Times* ran under the headline \"The Secret of Great Bread: Let Time Do the Work\". It described a loaf from Jim Lahey of the Sullivan Street Bakery in Manhattan: flour, water, salt and a quarter of a teaspoon of yeast stirred together in a bowl for 30 seconds, left on the counter overnight, folded, shaped, risen again for an hour or two, and baked in a heavy covered pot. There was no kneading at all, and the loaf came out with the crackling crust and open, glossy holes of a professional baker's bread."
+          "text": "On 8 November 2006, Mark Bittman's column in *The New York Times* ran under the headline \"The Secret of Great Bread: Let Time Do the Work\". It shared a recipe from Jim Lahey of Manhattan's Sullivan Street Bakery: stir flour, water, salt and a quarter teaspoon of yeast together for 30 seconds, leave the bowl on the counter overnight, fold and shape the dough, let it rise once more, and bake it inside a heavy covered pot. Nobody kneaded a stroke. Yet out came a loaf with the crackling crust and open, glossy crumb of a professional bakery."
         }
       ]
     },
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Baker's yeast is a single-celled fungus, *Saccharomyces cerevisiae*. In a wet dough it feeds on sugars, some present in the flour and more released from its starch by the flour's own enzymes, and turns them into carbon dioxide and alcohol. The gas inflates the dough; the alcohol mostly bakes off. Alongside them yeast and the bacteria that come with flour make hundreds of other compounds, and these are the taste of bread. A dough risen fast with lots of yeast in a warm place tastes flat and yeasty; one risen slowly with a pinch of yeast overnight has had time to build a deeper, slightly tangy flavour."
+          "text": "Baker's yeast is a single-celled fungus, *Saccharomyces cerevisiae*. In wet dough it feeds on sugars (some already present in flour, and more snipped off its starch by the flour's own enzymes) and converts them into carbon dioxide and alcohol. The gas inflates the dough; most of the alcohol evaporates in the oven. Along the way, yeast and the wild bacteria carried on flour produce hundreds of aromatic compounds that create the flavour of real bread. Rush a dough in a warm room with plenty of yeast and it tastes flat and faintly yeasty. Slow it down overnight with a pinch of yeast and it builds a deep, slightly tangy complexity."
         },
         {
           "type": "text",
-          "text": "Temperature sets the pace. Yeast is most active around 25 to 35 °C (77 to 95 °F), slows in a cool kitchen and nearly stops in the fridge, which is why recipes can stretch a rise over a night or two by chilling the dough."
+          "text": "Temperature sets the clock. Yeast works fastest around 25 to 35 °C (77 to 95 °F), slows down in a cool kitchen, and goes nearly dormant in the fridge. That is why bakers can stretch a rise across a night or two simply by chilling the dough."
         }
       ]
     },
@@ -31,11 +31,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Wheat flour[^natufian] contains two proteins, **glutenin** and **gliadin**, that do nothing while the flour is dry. Wet them and they bond to each other and to themselves into **gluten**: glutenin forms long, springy chains that give dough its elasticity, and gliadin lets them slide, giving it stretch. A well-developed gluten network is a web of sheets that traps the yeast's gas in bubbles, so the dough rises instead of leaking, and sets in the oven into the chewy walls of the crumb. Wash a ball of dough under a running tap and the starch runs off as milky water, leaving a stretchy grey lump of almost pure gluten; seasoned and simmered, that is seitan (lesson 20)."
+          "text": "Wheat flour[^natufian] holds two proteins, **glutenin** and **gliadin**, that sit inert while dry. Add water and they link together into **gluten**: glutenin forms long, coiled chains that give dough springy elasticity, while gliadin lets those chains slide past one another so the dough can stretch. Together they weave thin, elastic sheets that trap yeast gas in bubbles and bake into a chewy crumb. Wash a ball of dough under a running tap and the white starch rinses away, leaving a grey, rubbery lump of nearly pure gluten. Seasoned and simmered, that lump is seitan (lesson 20)."
         },
         {
           "type": "text",
-          "text": "At first the network is a tangle. Kneading stretches and folds it over and over until the chains line up into sheets. A wet dough given time gets there on its own. The flour's own enzymes trim the proteins so they move more freely, and the water lets them slide into alignment; the gentle stretching of gas bubbles as the dough rises does a little kneading of its own. In 1974 the French baking scientist Raymond Calvel showed that just resting flour and water for 20 minutes before kneading, the **autolyse**, cut the kneading needed. Lahey's loaf takes the idea to its end: 12 to 18 hours of rest replace the kneading entirely."
+          "text": "At first, wet gluten is a disordered tangle. Kneading physically stretches and folds it until the chains line up into strong sheets. Given enough water and enough hours, however, dough gets there on its own. Natural enzymes in the flour gently relax the proteins, water gives them room to slide into alignment, and slowly expanding gas bubbles stretch the mesh from within. In 1974 the French baking scientist Raymond Calvel showed that simply resting flour and water alone for 20 minutes before kneading (a step called **autolyse**) sharply reduced the labour needed. Lahey's loaf pushes that principle all the way: 12 to 18 hours of rest replace kneading altogether."
         },
         {
           "type": "interactive_diagram",
@@ -58,32 +58,32 @@
             "clues": [
               {
                 "name": "Work",
-                "text": "Kneading lines up the gluten chains by hand",
+                "text": "Kneading aligns the gluten chains by hand",
                 "rules": [
                   "Kneaded for 10 minutes, risen 2 hours"
                 ]
               },
               {
                 "name": "Time",
-                "text": "A wet dough left for hours lines up its own gluten, helped by enzymes and the stretching of gas bubbles",
+                "text": "Left for hours, a wet dough aligns its own gluten with help from enzymes and rising gas bubbles",
                 "rules": [
                   "Stirred for 30 seconds, rested 12 hours"
                 ]
               },
               {
                 "name": "One hour",
-                "text": "An hour is far too short for a dough stirred for half a minute to sort out its gluten",
+                "text": "One hour is nowhere near long enough for a briefly stirred dough to organise its gluten",
                 "rules": []
               }
             ],
             "guess": "Which loaf spreads flat and dense, because its gluten is still a tangle?",
             "intro": "Guess first, then show the clues.",
-            "end": "The one stirred and baked after an hour. It had neither the kneading nor the time, so its gluten could not hold the gas."
+            "end": "The dough stirred and baked after an hour. With neither kneading nor time, its gluten stayed tangled and could not hold the gas."
           }
         },
         {
           "type": "text",
-          "text": "Bakers state the water in a dough as **hydration**, the weight of water as a percentage of the weight of flour. A stiff bagel dough is about 55 percent; a typical sandwich loaf 60 to 65; Lahey's loaf about 75, wet and sticky. In a wetter dough the proteins move more freely, the gluten lines up more easily, and the crumb bakes more open."
+          "text": "Bakers express water in dough as **hydration**: the weight of water divided by the weight of flour. A stiff bagel dough sits near 55 percent, a typical sandwich loaf at 60 to 65 percent, and Lahey's wet, sticky dough around 75 percent. Extra water lets flour proteins move freely, so gluten links up more easily and the loaf bakes with a wider, more open crumb."
         }
       ]
     },
@@ -92,7 +92,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Cakes, muffins, pancakes and pastry need as little gluten as possible, because a strong network makes them tough and chewy, so the rules for bread run in reverse. Mix as little as possible once water meets the flour: muffin batter stirred only until no dry flour shows, lumps and all, comes out tender, while beaten smooth it bakes into rubbery tunnels. Fat rubbed into flour first, as for pastry or scones, coats the proteins and keeps water off them. Sugar competes for the water. Cake and pastry flours are milled from softer wheats with less protein; bread flour from harder wheats with more."
+          "text": "For cakes, muffins, pancakes and pastry, a strong gluten web is the enemy: it turns tender crumb tough and rubbery. The rules of bread therefore run backwards. Once liquid meets flour, stir as little as possible. Muffin batter folded just until no dry streaks remain (lumps and all) bakes light and tender, whereas batter beaten smooth emerges dense and riddled with tunnels. Rubbing fat into flour first, as in pastry or scones, coats the proteins so water cannot reach them.[^shortening] Sugar also competes for water. Flour choice matters too: cake and pastry flours come from softer, lower-protein wheats, while bread flour is milled from harder, higher-protein grain."
         }
       ]
     },
@@ -101,7 +101,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Cakes and quick breads rise on carbon dioxide made by chemistry instead of yeast. **Baking soda**, sodium bicarbonate, releases it as soon as it meets an acid, such as yogurt, buttermilk, lemon, brown sugar or cocoa, so a batter leavened with soda and an acid should go into the oven quickly. **Baking powder** is soda with a dry acid already mixed in, and most is double-acting: some gas forms when it is wet and more once it is hot in the oven. Measure both exactly: too much leaves a soapy, bitter taste and a coarse crumb."
+          "text": "Cakes and quick breads skip yeast and inflate with chemical carbon dioxide instead. **Baking soda** (sodium bicarbonate) fizzes the moment it meets an acid such as yogurt, buttermilk, lemon juice, brown sugar or natural (non-Dutch-processed) cocoa. Get a soda-leavened batter into the oven promptly before those bubbles escape. **Baking powder** already packs a dry acid alongside the soda, and most supermarket baking powder is double-acting: one burst of gas forms when wet, and a second fires in the heat of the oven. Measure both accurately. Too much leaves a coarse crumb and a bitter, soapy aftertaste."
         }
       ]
     },
@@ -112,24 +112,24 @@
           "type": "key_ideas",
           "title": "Makes 1 loaf · 15 minutes active, about 16 hours total",
           "points": [
-            "400 g (3 cups) strong white bread flour (higher in protein, so more gluten), or plain flour, plus extra for dusting",
+            "400 g (about 3¼ cups) strong white bread flour (higher in protein, so more gluten), or plain flour, plus extra for dusting",
             "8 g (1¼ tsp) fine salt",
-            "1 g (¼ tsp) instant yeast, the dried kind that is mixed straight into the flour",
+            "1 g (¼ tsp) instant yeast, the fine dried kind stirred straight into flour",
             "300 ml (1¼ cups) cool water",
-            "A heavy pot with a lid, 4 to 6 litres, such as a cast-iron casserole"
+            "A heavy lidded pot, 4 to 6 litres, such as a cast-iron casserole (check that its lid knob is safe at 240 °C)"
           ]
         },
         {
           "type": "text",
-          "text": "Stir the flour, salt and yeast in a large bowl, add the water, and mix with a spoon or your hand for 30 seconds, until there is no dry flour; the dough will be wet and shaggy. Cover the bowl and leave it at room temperature, about 20 °C (68 °F), for 12 to 18 hours, until it has more than doubled, is dotted with bubbles and smells of yeast and beer."
+          "text": "Stir the flour, salt and yeast together in a large bowl, pour in the water, and mix with a wooden spoon or your hand for about 30 seconds until no dry flour remains. The dough will look wet and shaggy. Cover the bowl and leave it at room temperature, around 20 °C (68 °F), for 12 to 18 hours until it has more than doubled, looks bubbly on top, and smells lightly of beer."
         },
         {
           "type": "text",
-          "text": "Turn it onto a well-floured surface, fold it over on itself twice, cover and rest 15 minutes. Then, with floured hands, tuck the edges underneath to make a round ball, put it seam-side down on a well-floured tea towel or baking paper, cover and let it rise for 1 to 2 hours, until it holds a fingerprint."
+          "text": "Scrape the dough onto a generously floured worktop, fold it over on itself twice, cover it and rest 15 minutes. With floured hands, tuck the edges underneath to form a neat round. Set it seam-side down on a heavily floured tea towel or a square of baking paper, cover loosely, and let it rise for 1 to 2 hours until a gentle poke leaves an indent that springs back slowly."
         },
         {
           "type": "text",
-          "text": "Half an hour before baking, put the pot and its lid in the oven and heat to 240 °C (465 °F, gas 9). Turn the dough off the towel into the hot pot so the seam is now on top, or lower it in on its paper, cover and bake 30 minutes; the trapped steam keeps the crust soft long enough for the loaf to spring up. Uncover and bake another 15 to 20 minutes, until deep brown. Cool on a rack for at least an hour before cutting; the crumb is still setting."
+          "text": "Half an hour before baking, put the empty pot and its lid in the oven and heat to 240 °C (465 °F, gas 9). Carefully flip the dough from the towel into the hot pot so the seam faces up (or lower it in by the corners of the baking paper), put the lid on, and bake for 30 minutes. Trapped steam keeps the crust supple while the loaf surges upward.[^oven-spring] Lift off the lid and bake another 15 to 20 minutes until deeply browned. Cool on a wire rack for at least an hour before slicing, as the interior crumb finishes setting as it cools."
         }
       ]
     },
@@ -140,20 +140,20 @@
           "type": "key_ideas",
           "title": "Makes 6 · Indian · 25 minutes active, 2 hours total",
           "points": [
-            "300 g (2¼ cups) plain flour",
+            "300 g (2⅓ cups) plain flour",
             "1 tsp instant yeast, 1 tsp sugar, ½ tsp baking powder and 1 tsp fine salt",
             "125 g (½ cup) full-fat yogurt",
             "About 100 ml (⅓ cup plus 1 tbsp) warm water and 2 tbsp neutral oil",
-            "To finish: 30 g (2 tbsp) butter or ghee, melted with 1 clove garlic, grated, and chopped coriander"
+            "To finish: 30 g (2 tbsp) butter or ghee, melted with 1 grated garlic clove and chopped fresh coriander"
           ]
         },
         {
           "type": "text",
-          "text": "Mix the dry ingredients, then the yogurt, oil and enough water to make a soft, slightly sticky dough. Leave it covered for 10 minutes, then fold it over on itself a few times in the bowl until it turns smooth; it needs no long kneading. Cover and leave in a warm place for 1 to 1½ hours, until doubled."
+          "text": "Stir the dry ingredients together, then mix in the yogurt, oil and enough warm water to form a soft, slightly tacky dough. Cover and rest for 10 minutes, then fold the dough over on itself a few times in the bowl until smooth; no marathon kneading is required. Cover and leave in a warm spot for 1 to 1½ hours until doubled."
         },
         {
           "type": "text",
-          "text": "Divide into 6 balls and rest them 10 minutes. Heat a cast-iron pan over high heat until water skates. Roll or stretch one ball into a teardrop about 5 mm (¼ in) thick, lay it in the dry pan and cook 1 to 2 minutes, until big bubbles rise and the underside has dark blisters. Flip and cook 1 minute more, pressing the bubbles down. Brush with the garlic butter, scatter with coriander and wrap in a tea towel while you cook the rest."
+          "text": "Divide into 6 balls and let them relax for 10 minutes. Heat a dry cast-iron pan over high heat until a drop of water skates across it. Roll or stretch one ball into a teardrop roughly 5 mm (¼ in) thick, lay it straight into the hot pan, and cook for 1 to 2 minutes until large bubbles puff up and the underside chars in spots. Flip and cook for another minute, pressing the bubbles lightly against the iron. Brush with garlic butter, scatter with coriander, and keep wrapped in a clean tea towel while cooking the rest."
         }
       ]
     },
@@ -176,7 +176,7 @@
                   "Cold water makes stronger gluten"
                 ],
                 "answer": 0,
-                "why": "Gluten forms when glutenin and gliadin meet water, and given hours in a wet dough the chains align on their own, which kneading would otherwise do."
+                "why": "Glutenin and gliadin bond as soon as they get wet. Given hours in a wet dough, enzymes, water and rising gas bubbles align the chains without hand kneading."
               },
               {
                 "ask": "Why does a dough risen slowly overnight taste better than one risen fast in two hours?",
@@ -187,7 +187,7 @@
                   "It absorbs more salt"
                 ],
                 "answer": 0,
-                "why": "The gas comes quickly; the flavour takes time. A slow rise with little yeast builds a deeper taste."
+                "why": "Gas builds quickly, while complex flavour takes hours. A slow rise with minimal yeast gives yeast and wild bacteria time to create aromatic compounds."
               },
               {
                 "ask": "Muffins baked from a batter beaten smooth come out tough with tunnels. What should change?",
@@ -198,7 +198,7 @@
                   "Add more baking powder"
                 ],
                 "answer": 0,
-                "why": "Once water meets flour, mixing builds gluten. Little mixing keeps a cake or muffin tender."
+                "why": "Once liquid hits flour, every extra stir builds gluten. Minimal mixing keeps muffins and cakes tender."
               },
               {
                 "ask": "A dough is described as 75 percent hydration. What does that mean?",
@@ -209,7 +209,7 @@
                   "It uses 75 percent bread flour"
                 ],
                 "answer": 0,
-                "why": "Hydration is the water's weight as a percentage of the flour's. Wetter doughs develop gluten more easily and bake with a more open crumb."
+                "why": "Hydration expresses water weight as a percentage of flour weight. Wetter doughs develop gluten more readily and bake with a more open crumb."
               },
               {
                 "ask": "A batter is leavened with baking soda alone and yogurt. Why should it go into the oven quickly?",
@@ -220,7 +220,7 @@
                   "The flour absorbs the soda over time"
                 ],
                 "answer": 0,
-                "why": "Soda reacts with acid straight away, so the bubbles start escaping once the batter is mixed. Baking powder holds part of its gas back for the oven's heat."
+                "why": "Baking soda reacts with acid immediately on contact, so bubbles start escaping as soon as you mix. Double-acting baking powder holds much of its lift for the hot oven."
               }
             ]
           }
@@ -229,16 +229,26 @@
     }
   ],
   "summary": [
-    "Yeast turns sugars into gas and flavour, slowly in the cool and fast in the warm, and a slow rise tastes better.",
-    "Glutenin and gliadin form gluten once wet, and a wet dough left for 12 hours or more lines it up as well as kneading does.",
-    "For tender cakes, muffins and pastry, mix as little as possible once water meets the flour.",
-    "Baking soda reacts at once with an acid in the batter, such as yogurt or buttermilk, while baking powder carries its own acid and works partly in the oven."
+    "Yeast converts flour sugars into carbon dioxide and flavour compounds; warm dough rises fast, while a slow cool rise builds far better taste.",
+    "Glutenin and gliadin link into gluten as soon as flour gets wet, and a wet dough rested for 12 hours or more aligns that network without kneading.",
+    "To keep cakes, muffins and pastry tender, limit gluten by mixing minimally, using lower-protein flour and rubbing in fat.",
+    "Baking soda fizzes immediately on meeting an acid like yogurt or buttermilk, whereas double-acting baking powder saves much of its gas for the oven."
   ],
   "footnotes": {
     "natufian": {
       "kind": "digression",
       "title": "Bread before farming",
-      "text": "The oldest bread yet found is older than farming. At Shubayqa 1, a hunter-gatherer site in the desert of north-eastern Jordan, archaeologists led by Amaia Arranz-Otaegui identified charred crumbs of a flatbread baked about 14,400 years ago, reported in 2018. The people who made it, the Natufians, ground wild wheat, barley and the tubers of club-rush into flour, some four thousand years before anyone in the region is known to have sown a crop. It was unleavened: yeast-raised bread came much later."
+      "text": "The oldest bread yet discovered predates agriculture by millennia. At Shubayqa 1, a hunter-gatherer site in north-eastern Jordan, archaeologists led by Amaia Arranz-Otaegui reported in 2018 that charred crumbs from a fireplace were flatbread baked roughly 14,400 years ago. The Natufian people who made it ground wild wheat, barley and club-rush tubers into flour some four thousand years before anyone in the region sowed a crop. It was unleavened; yeast-raised loaves arrived much later."
+    },
+    "shortening": {
+      "kind": "digression",
+      "title": "Why pastry fat is called shortening",
+      "text": "Bakers once called pastry that crumbled easily \"short\", and the fat that made it so became shortening. The chemistry fits the word: fat coating the flour keeps water from linking glutenin and gliadin into long elastic sheets, so the gluten stays in short pieces and shortcrust pastry breaks tender. Cold pockets of butter that melt into steam add flaky layers on top of that."
+    },
+    "oven-spring": {
+      "kind": "digression",
+      "title": "What a covered pot copies from a bakery",
+      "text": "During the first ten minutes in a hot oven, trapped gas expands, water flashes to steam, and yeast puts out one final burst of carbon dioxide before heat kills it around 60 °C. Bakers call this rapid lift \"oven spring\". Commercial deck ovens inject steam so the dough's skin stays moist and stretchy instead of baking into a rigid shell too early, while surface starch gelatinises into a glossy, blistered glaze. At home, a preheated lidded pot traps the loaf's own moisture to do the same job."
     }
   }
 }
