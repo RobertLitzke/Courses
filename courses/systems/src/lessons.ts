@@ -55,7 +55,7 @@ const COMING: SystemsLesson[] = [
 export const BRANCHES: TreeBranch[] = [
   { id: 'maps', title: 'Maps and places', promise: 'Map tiles, the nearest car, routes across a continent and traffic from phones', from: 'edge', kind: 'further', color: 'var(--b-sky)', prefix: 'M' },
   { id: 'studio', title: 'Design studio', promise: 'Whole designs from a blank page, then how a real team did it', from: 'chaos', kind: 'hands-on', color: 'var(--b-violet)', prefix: 'D' },
-  { id: 'data', title: 'Data and evaluation pipelines', promise: 'Whether a new model is better, labels you can trust, one dataset many teams build on, and catching bad data before it ships', from: 'streams', kind: 'further', color: 'var(--b-gold)', prefix: 'P' },
+  { id: 'data', title: 'Data and evaluation pipelines', short: 'Data pipelines', promise: 'Whether a new model is better, labels you can trust, one dataset many teams build on, and catching bad data before it ships', from: 'streams', kind: 'further', color: 'var(--b-gold)', prefix: 'P' },
 ];
 
 /** How many lessons the trunk has: "Lesson 3 of 24". */

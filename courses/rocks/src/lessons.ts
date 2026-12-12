@@ -96,8 +96,8 @@ const COMING: RocksLesson[] = [
 /** The branches. */
 export const BRANCHES: TreeBranch[] = [
   { id: 'sky', title: 'Stones from the sky', promise: 'Meteorites, and how to tell one from a meteorwrong', from: 'gold', kind: 'further', color: 'var(--b-moon)', prefix: 'S' },
-  { id: 'pnw', title: 'The Pacific Northwest', promise: 'Beach cobbles, volcanoes, petrified wood, olivine, agates and slag', from: 'cobbles', kind: 'local', color: 'var(--b-sound)', prefix: 'P' },
-  { id: 'albany', title: 'Albany, Saratoga and nearby', promise: 'Stromatolites, fizzy springs, Herkimer diamonds and a mountain of garnet', from: 'cobbles', kind: 'local', color: 'var(--b-fir)', prefix: 'N' },
+  { id: 'pnw', title: 'The Pacific Northwest', short: 'Northwest', promise: 'Beach cobbles, volcanoes, petrified wood, olivine, agates and slag', from: 'cobbles', kind: 'local', color: 'var(--b-sound)', prefix: 'P' },
+  { id: 'albany', title: 'Albany, Saratoga and nearby', short: 'Albany', promise: 'Stromatolites, fizzy springs, Herkimer diamonds and a mountain of garnet', from: 'cobbles', kind: 'local', color: 'var(--b-fir)', prefix: 'N' },
   { id: 'crystals', title: 'Crystals up close', promise: 'Symmetry, X-rays and thin sections', from: 'calcite', kind: 'further', color: 'var(--b-ice)', prefix: 'M' },
   { id: 'gems', title: 'Gems further', promise: 'Sparkle, diamond pipes, pearls and grading', from: 'fake', kind: 'further', color: 'var(--b-gold)', prefix: 'G' },
   { id: 'ores', title: 'Ores and metals', promise: 'Cut-off grade, Agricola, tin, banded iron and lithium', from: 'copper', kind: 'people', color: 'var(--b-clay)', prefix: 'O' },

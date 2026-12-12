@@ -21,11 +21,11 @@ const BRANCH_COMING: GeoLesson[] = [
 
 /** The branches: Pacific Northwest geology, read with what the trunk teaches, and three that go further than the trunk (the Moon, fossils, the deep Earth). */
 export const BRANCHES: TreeBranch[] = [
-  { id: 'whidbey', title: 'Whidbey Island', promise: 'Bluffs, kettles, terranes and a fault', from: 'kettles', kind: 'local', color: 'var(--b-sound)', prefix: 'W' },
+  { id: 'whidbey', title: 'Whidbey Island', short: 'Whidbey', promise: 'Bluffs, kettles, terranes and a fault', from: 'kettles', kind: 'local', color: 'var(--b-sound)', prefix: 'W' },
   { id: 'seattle', title: 'Seattle', promise: 'Drumlins, a fault under downtown, slides and fill', from: 'faults', kind: 'local', color: 'var(--b-fir)', prefix: 'S' },
-  { id: 'floods', title: 'The ice age floods', promise: 'A lake that drained in days, again and again', from: 'kettles', kind: 'local', color: 'var(--b-lichen)', prefix: 'F' },
+  { id: 'floods', title: 'The ice age floods', short: 'Floods', promise: 'A lake that drained in days, again and again', from: 'kettles', kind: 'local', color: 'var(--b-lichen)', prefix: 'F' },
   { id: 'cascadia', title: 'Cascadia', promise: 'The 1700 earthquake and the volcanoes', from: 'barnacles', kind: 'local', color: 'var(--b-moss)', prefix: 'C' },
-  { id: 'moon', title: 'The Moon and planets', promise: 'Craters, Apollo’s rocks and where the Moon came from', from: 'age', kind: 'further', color: 'var(--b-moon)', prefix: 'P' },
+  { id: 'moon', title: 'The Moon and planets', short: 'Moon', promise: 'Craters, Apollo’s rocks and where the Moon came from', from: 'age', kind: 'further', color: 'var(--b-moon)', prefix: 'P' },
   { id: 'fossils', title: 'Fossils', promise: 'The chemistry that turns wood and bone to stone', from: 'smith', kind: 'further', color: 'var(--b-sand)', prefix: 'L' },
   { id: 'deep', title: 'Deep Earth', promise: 'Weighing the planet, earthquake waves and the deepest hole', from: 'quakes', kind: 'further', color: 'var(--b-ember)', prefix: 'D' },
 ];

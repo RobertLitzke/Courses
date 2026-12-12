@@ -79,7 +79,7 @@ const COMING: CookingLesson[] = [
 /** The launch branches: tools, cuisines as systems, and lighter cooking. */
 export const BRANCHES: TreeBranch[] = [
   { id: 'tools', title: 'Tools', promise: 'Frying, knives, the microwave, the blender, the thermometer and cast iron', from: 'pans', kind: 'hands-on', color: 'var(--b-violet)', prefix: 'T' },
-  { id: 'cuisines', title: 'Cuisines as systems', promise: 'How Thai, Indian, Italian, Mexican, Japanese and Sichuan cooking build flavour', from: 'pot', kind: 'people', color: 'var(--b-clay)', prefix: 'C' },
+  { id: 'cuisines', title: 'Cuisines as systems', short: 'Cuisines', promise: 'How Thai, Indian, Italian, Mexican, Japanese and Sichuan cooking build flavour', from: 'pot', kind: 'people', color: 'var(--b-clay)', prefix: 'C' },
   { id: 'lighter', title: 'Lighter', promise: 'Less salt, less cream, less oil and less sugar, with the same flavour', from: 'roasting', kind: 'further', color: 'var(--b-gold)', prefix: 'L' },
 ];
 

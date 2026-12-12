@@ -1,5 +1,5 @@
 {
-  "$comment": "The catalog's map. `courses`: where each course sits, x across 0-1000 and y down 0-1000, at least 190 apart (catalog/src/map-size.ts). Each shelf is drawn as a region round its courses, so keep a shelf's courses together and its region clear of the others'. `bridges`: short courses that join two courses, drawn on the line between them. A bridge with no `folder` is in preparation; give it the folder of its course (courses/<folder>) once written. `at` (0-1, default 0.5) moves its card along the line from the first course to the second. `in` places it in each course's lesson tree (Didactics bridges): `after`, the trunk lesson it forks after, and `needs`, the lessons there it leans on (default: `after`); the tree hints how many of them, on both sides, the reader has done. `lessons` are its lessons in order, shown as Coming until it has a folder. `candidates`: courses not yet written, with the icon already made for each (catalog/icons/candidates/, from catalog/icons/icons.json); the page does not draw them yet. Move one to `courses` when its course exists. `shelves`: the front page's rows, top to bottom, each a title, a few words and its courses left to right; every course but a bridge's own sits on one.",
+  "$comment": "The catalog's map. `courses`: where each course sits, x across 0-1000 and y down 0-1000, at least 190 apart (catalog/src/map-size.ts). Each shelf is drawn as a region round its courses, so keep a shelf's courses together and its region clear of the others'. `bridges`: short courses that join two courses, drawn on the line between them. A bridge with no `folder` is in preparation; give it the folder of its course (courses/<folder>) once written. `short` is its one- or two-word name on a course's map (Didactics course-map). `at` (0-1, default 0.5) moves its card along the line from the first course to the second. `in` places it in each course's lesson tree (Didactics bridges): `after`, the trunk lesson it forks after, and `needs`, the lessons there it leans on (default: `after`); the tree hints how many of them, on both sides, the reader has done. `lessons` are its lessons in order, shown as Coming until it has a folder. `candidates`: courses not yet written, with the icon already made for each (catalog/icons/candidates/, from catalog/icons/icons.json); the page does not draw them yet. Move one to `courses` when its course exists. `shelves`: the front page's rows, top to bottom, each a title, a few words and its courses left to right; every course but a bridge's own sits on one.",
   "courses": {
     "photography": [130, 110],
     "electronics": [130, 380],
@@ -29,7 +29,7 @@
   ],
   "bridges": [
     {
-      "id": "oscillator", "title": "Building an oscillator", "between": ["electronics", "synthesizers"], "promise": "A 555 timer, a capacitor and a speaker: the synth's first two modules on a breadboard.",
+      "id": "oscillator", "title": "Building an oscillator", "short": "Oscillator", "between": ["electronics", "synthesizers"], "promise": "A 555 timer, a capacitor and a speaker: the synth's first two modules on a breadboard.",
       "folder": "oscillator",
       "in": {"electronics": {"after": "switches", "needs": ["capacitors", "switches"]}, "synthesizers": {"after": "vowels", "needs": ["timbre", "vowels"]}},
       "lessons": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "id": "sky-light", "title": "Light in the sky", "between": ["clouds", "astronomy"], "promise": "Blue sky, red sunsets and the green flash, rainbows, halos and twinkling stars.", "at": 0.27,
+      "id": "sky-light", "title": "Light in the sky", "short": "Sky light", "between": ["clouds", "astronomy"], "promise": "Blue sky, red sunsets and the green flash, rainbows, halos and twinkling stars.", "at": 0.27,
       "in": {"clouds": {"after": "ice-realm", "needs": ["middle-sky", "ice-realm"]}, "astronomy": {"after": "colour", "needs": ["spectra", "colour"]}},
       "folder": "sky-light",
       "lessons": [
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "id": "rock-soil", "title": "From rock to soil", "between": ["geology", "soil"], "folder": "rock-soil", "promise": "Weathering, wind-blown loess and the till the glaciers left.",
+      "id": "rock-soil", "title": "From rock to soil", "short": "Rock to soil", "between": ["geology", "soil"], "folder": "rock-soil", "promise": "Weathering, wind-blown loess and the till the glaciers left.",
       "in": {"geology": {"after": "families", "needs": ["dunes", "families"]}, "soil": {"after": "made-of"}},
       "lessons": [
         {"id": "rot", "title": "How rock rots", "teaches": "Weathering by water, ice, roots and acid, and why granite crumbles to sand"},
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "id": "plants-cloth", "title": "Plants into cloth", "between": ["botany", "textiles"], "promise": "Flax, cotton and the dye plants: what in a plant becomes a thread or a colour.", "folder": "plants-cloth",
+      "id": "plants-cloth", "title": "Plants into cloth", "short": "Plants to cloth", "between": ["botany", "textiles"], "promise": "Flax, cotton and the dye plants: what in a plant becomes a thread or a colour.", "folder": "plants-cloth",
       "in": {"botany": {"after": "phloem", "needs": ["cells", "phloem"]}, "textiles": {"after": "fibres", "needs": ["string", "fibres"]}},
       "lessons": [
         {"id": "flax", "title": "Fibres from a stem", "teaches": "The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches"},
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "id": "testing", "title": "Testing a theory", "folder": "testing", "between": ["philosophy", "astronomy"], "promise": "Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific.", "at": 0.15,
+      "id": "testing", "title": "Testing a theory", "short": "Testing", "folder": "testing", "between": ["philosophy", "astronomy"], "promise": "Neptune, a planet that wasn't, and the 1919 eclipse: how astronomy shaped ideas about what makes a theory scientific.", "at": 0.15,
       "in": {"philosophy": {"after": "hume", "needs": ["hume"]}, "astronomy": {"after": "bending", "needs": ["neptune", "bending"]}},
       "lessons": [
         {"id": "vulcan", "title": "A planet found and a planet that wasn't", "teaches": "Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else"},
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "id": "big-zoom", "title": "The sky at 2000 mm", "between": ["photography", "astronomy"], "promise": "The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why.", "at": 0.82, "folder": "big-zoom",
+      "id": "big-zoom", "title": "The sky at 2000 mm", "short": "2000 mm", "between": ["photography", "astronomy"], "promise": "The Moon, Jupiter's moons and star trails with a long zoom: what the camera can show of the sky, and why.", "at": 0.82, "folder": "big-zoom",
       "in": {"photography": {"after": "lens", "needs": ["shutter", "lens"]}, "astronomy": {"after": "falling", "needs": ["shadows", "falling"]}},
       "lessons": [
         {"id": "moon", "title": "Photographing the Moon", "teaches": "Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat"},
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "id": "old-weather", "title": "Old weather in the rocks", "folder": "old-weather",
+      "id": "old-weather", "title": "Old weather in the rocks", "short": "Old weather", "folder": "old-weather",
       "between": ["clouds", "geology"], "promise": "Fossil dunes, ice-age winds and rain shadows written in stone.", "at": 0.4,
       "in": {"clouds": {"after": "local-sky", "needs": ["local-sky"]}, "geology": {"after": "dunes", "needs": ["dunes"]}},
       "lessons": [
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "clocks", "title": "Clocks in living things", "folder": "clocks", "between": ["botany", "geology"], "promise": "Tree rings, buried trees and lichens that date earthquakes and glaciers, the best of them to the year.", "at": 0.42,
+      "id": "clocks", "title": "Clocks in living things", "short": "Living clocks", "folder": "clocks", "between": ["botany", "geology"], "promise": "Tree rings, buried trees and lichens that date earthquakes and glaciers, the best of them to the year.", "at": 0.42,
       "in": {"botany": {"after": "rings", "needs": ["rings"]}, "geology": {"after": "faults", "needs": ["erratics", "faults"]}},
       "lessons": [
         {"id": "fault-trees", "title": "The trees on the San Andreas", "teaches": "How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812"},
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "id": "shores", "title": "Shores that move", "between": ["geology", "ecology"], "promise": "Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops.", "at": 0.85, "folder": "shores",
+      "id": "shores", "title": "Shores that move", "short": "Shores", "between": ["geology", "ecology"], "promise": "Barnacle lines, sunken marshes and what lives on a shore that an earthquake lifts or drops.", "at": 0.85, "folder": "shores",
       "in": {"geology": {"after": "barnacles", "needs": ["barnacles"]}, "ecology": {"after": "seastar", "needs": ["seastar", "stripes"]}},
       "lessons": [
         {"id": "bands", "title": "Why the bands sit where they do", "teaches": "The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level"},
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "forest-floor", "title": "The rot under the forest", "between": ["soil", "fungi"], "folder": "forest-floor", "promise": "White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil.",
+      "id": "forest-floor", "title": "The rot under the forest", "short": "Forest rot", "between": ["soil", "fungi"], "folder": "forest-floor", "promise": "White rot, brown rot and the fungi in a compost heap: how dead wood and leaves become soil.",
       "in": {"soil": {"after": "organic-matter", "needs": ["food-web", "organic-matter"]}, "fungi": {"after": "rot", "needs": ["tips", "rot"]}},
       "lessons": [
         {"id": "two-rots", "title": "What the rots leave behind", "teaches": "Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long"},
@@ -133,10 +133,10 @@
       ]
     },
     {
-      "id": "sensor", "title": "How a sensor counts light", "between": ["electronics", "photography"], "promise": "Photodiodes, gain and where noise comes from."
+      "id": "sensor", "title": "How a sensor counts light", "short": "Sensors", "between": ["electronics", "photography"], "promise": "Photodiodes, gain and where noise comes from."
     },
     {
-      "id": "sky-photos", "title": "Photographing the sky", "between": ["clouds", "photography"], "promise": "Exposing for clouds, polarisers, the light near sunset, time lapses."
+      "id": "sky-photos", "title": "Photographing the sky", "short": "Sky photos", "between": ["clouds", "photography"], "promise": "Exposing for clouds, polarisers, the light near sunset, time lapses."
     }
   ],
   "candidates": {

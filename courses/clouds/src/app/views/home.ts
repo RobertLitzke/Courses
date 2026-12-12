@@ -2,7 +2,8 @@
 // branches that fork off it, and the cloud-seeding lesson hung off the end.
 
 import { BRANCHES, TREE_LESSONS, lessonName } from '../../core/lessons';
-import { bridgeForks } from 'didactics/bridges';
+import { bridgeForks, bridgesHere } from 'didactics/bridges';
+import { courseMapButton, courseMapData } from 'didactics/course-map';
 import { passed } from 'didactics/progress';
 import site from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
@@ -89,5 +90,16 @@ export const homeView: View = (root, nav) => {
     ),
   );
   root.append(page);
-  return keepPlace(page, 'clouds.home-place');
+  // The course map in the top bar (Didactics course-map), read afresh each time it opens.
+  const unmap = courseMapButton(page, {
+    data: () => {
+      const now = getSave();
+      return courseMapData({ lessons: TREE_LESSONS, branches: BRANCHES, save: now, bridges: bridgesHere(site, 'clouds', (id) => passed(now, id)), site });
+    },
+  });
+  const unplace = keepPlace(page, 'clouds.home-place');
+  return () => {
+    unmap();
+    unplace();
+  };
 };
