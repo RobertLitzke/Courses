@@ -9,11 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A new carbon-steel wok sits on the biggest burner of a home hob until it smokes. Broccoli, peppers, tofu and the sauce go in together, and the hiss lasts a few seconds. Then the wok fills with steam, and five minutes of stirring later the broccoli has turned khaki and soft and the tofu is pale and slick. The wok was smoking hot when the food went in; within a few seconds it was at 100 °C."
-        },
-        {
-          "type": "text",
-          "text": ""
+          "text": "Heat a new carbon-steel wok on your biggest home burner until it smokes, then tip in broccoli, peppers, tofu and sauce all at once. You get a promising hiss for three seconds. Moments later the wok is billowing steam, and after five minutes of stirring you are left with soggy khaki broccoli and pale, slippery tofu. Even though the wok started smoking hot, the food dragged it straight down to 100 °C."
         }
       ]
     },
@@ -22,15 +18,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A wok on full heat with nothing in it soon climbs past 250 °C (480 °F). Cold food cools the wok in two ways at once. It soaks up the heat stored in the metal, so the wok's temperature drops the moment the food lands; a thin carbon-steel wok holds little heat, so it drops a long way. And as the food heats, it gives off water, which lesson 10 showed pins the wok near 100 °C until it has boiled away. Vegetables lose less water than mushrooms, but they still lose plenty, and every gram has to be boiled off by the burner."
+          "text": "Empty over a fierce flame, a wok easily climbs past 250 °C (480 °F). Cold food knocks that temperature down in two ways at once. First, it drains the heat stored in the metal, and because thin carbon steel holds little heat, its temperature plunges on contact. Second, warming food leaks water. As lesson 10 showed, liquid water pins the pan near 100 °C until every gram has boiled away. Greens shed less water than mushrooms, yet a heaped wok still gives off far more moisture than a domestic burner can evaporate on the spot."
         },
         {
           "type": "text",
-          "text": "What decides the result is **recovery**: whether the burner can put heat back into the wok faster than the food takes it out. If it can, the wok stays above 100 °C, water flashes to steam the moment it appears, and the food sears. If it cannot, water pools, and the stir-fry becomes a braise."
+          "text": "Everything comes down to **recovery**: can your burner pump heat back into the wok faster than the food strips it away? Stay ahead of the water and it flashes straight to steam, leaving the surface dry enough to sear. Fall behind, water pools in the base, and your stir-fry turns into a braise."
         },
         {
           "type": "text",
-          "text": "A restaurant wok burner is rated at 30 kW or more; a large home burner gives 3 to 5 kW. Much of the restaurant flame goes past the wok, but it still puts several times more heat into the metal than a home hob can. The figure runs a wok of greens on a chosen burner. Guess first, then find out how large a batch your own hob can handle."
+          "text": "Commercial wok burners are rated at 30 kW or more, whereas a large home gas burner delivers 3 to 5 kW (and since much of a flame's heat washes past the pan, only around 2 kW reaches the food). Even accounting for wasted flame, a restaurant jet puts several times more energy into the steel than a home hob ever can. The simulation below runs a wok of greens on different burners. Make a guess first, then test how large a batch your own stove can realistically handle."
         },
         {
           "type": "interactive_diagram",
@@ -44,7 +40,7 @@
         },
         {
           "type": "text",
-          "text": "At home, the answer is smaller batches. On a burner putting about 2 kW into the wok, roughly 200 g (7 oz) at a time stays dry and sears; 500 g of greens is three batches, each tipped into a bowl as it is done, and everything goes back together for the last minute with the sauce. Each batch takes a minute or two, so the whole dish still cooks in about a quarter of an hour."
+          "text": "On a home hob, smaller batches replace raw burner power. With roughly 2 kW entering the wok, about 200 g (7 oz) of vegetables at a time stays dry enough to sear. Split 500 g of greens into three quick batches, tipping each out into a bowl as it finishes, then reunite everything in the wok for the last minute with the sauce. Each batch takes only a couple of minutes, so the whole pan of vegetables still finishes in under ten."
         }
       ]
     },
@@ -53,11 +49,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A traditional wok is thin carbon steel with a round bottom. The base, sitting in the flame, is the hottest part; the curved sides get steadily cooler towards the rim. That gives a cook **zones**: food sears in the bottom and is pushed up the sides to wait while the next ingredient goes in, and the round shape lets food be tossed and stirred without flying out. Thin steel heats and cools fast, so it follows the burner closely."
+          "text": "A classic wok is thin carbon steel hammered or spun into a round bowl. The bottom, sitting straight in the flame, runs searingly hot while the curved walls grow progressively cooler towards the rim. That geometry builds natural **zones**: you sear one ingredient at the bottom, push it up the gentler slope to wait, and sear the next below it. The high curve also lets you toss food cleanly without scattering it across the hob, and thin steel responds the instant you adjust the flame.[^toss]"
         },
         {
           "type": "text",
-          "text": "On a flat electric or induction hob a round wok touches the heat at one point and barely gets hot. A flat-bottomed carbon-steel wok, or a large heavy frying pan, works better there. Cast iron holds more heat but takes a long time to recover once it has cooled, so a heavy pan needs even smaller batches."
+          "text": "Flat electric and induction hobs change the geometry. A round-bottomed wok meets a flat surface at a single tiny point and barely conducts heat. Use a flat-bottomed carbon-steel wok instead, or a wide frying pan. Heavy cast iron is a mixed trade-off: its high thermal mass resists the initial temperature crash on a single batch, but it is far too heavy to toss, slow to cool when you lower the heat for garlic, and slow to reheat between back-to-back batches once it does cool down."
         }
       ]
     },
@@ -66,11 +62,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Cantonese cooks call the smoky, charred taste of a good stir-fry ***wok hei***, \"the breath of the wok\". Its source is still disputed. Part of it is the browning of lesson 10, happening very fast on a surface well above 200 °C. Part seems to come from the flame itself. When a cook tosses food over a restaurant burner, fine droplets of oil fly up through the flame and catch fire, and their smoke and partly burnt oil settle back onto the food.[^hei]"
+          "text": "Cantonese cooks call the smoky, faintly charred aroma of a great stir-fry ***wok hei***, \"the breath of the wok\". Exactly what produces it is still debated. Part of the flavour is ultra-fast browning (lesson 10) on metal well above 200 °C. Another part appears to come from fire meeting fat: as a restaurant cook tosses food over a roaring jet burner, microscopic droplets of oil atomise into the flame, ignite for a split second, and drift back onto the food as aromatic smoke.[^hei]"
         },
         {
           "type": "text",
-          "text": "A home cook can get some of the effect from a very hot, dry wok and small batches, so that the food can brown, and from leaving the food untouched for 20 to 30 seconds before each toss, so that it sits on the hottest metal. The flame-through-oil part is harder to copy indoors, and unsafe to try."
+          "text": "At home you can capture a fair share of that character by keeping the wok smoking hot, cooking in small dry batches, and letting ingredients sit undisturbed for 20 to 30 seconds before each toss so they actually scorch in spots. Trying to ignite oil mist indoors over a domestic stove is neither practical nor safe."
         }
       ]
     },
@@ -79,11 +75,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A stir-fry is over in minutes, and once the first batch is in, there is no time to chop the next. Restaurant cooks work from **mise en place**, French for \"put in place\": every vegetable cut, the tofu pressed and cubed, the aromatics chopped, and the sauce mixed in a bowl, all within reach before the wok goes on the heat. Without it, the garlic burns while the next vegetable is still being chopped."
+          "text": "Once a stir-fry starts, it is over in minutes, leaving no time to look for a knife. Restaurant kitchens run on **mise en place**, French for \"put in place\": every vegetable sliced, tofu pressed and cubed, aromatics chopped, and the sauce whisked in a bowl within arm's reach before the heat goes on. Improvise mid-cook and your garlic will burn while you are still hunting for the soy sauce."
         },
         {
           "type": "text",
-          "text": "Cut everything to a size that cooks in the time it has: thin slices of carrot, broccoli in small florets with its stems sliced thin, and leafy greens added last, since they wilt in seconds. The sauce goes in at the end, usually thickened with a spoon of **cornflour** stirred into cold liquid first, which turns glossy and clings to the food within 30 seconds of boiling; lesson 19 explains why."
+          "text": "Size every piece to match its cooking time: slice carrots and broccoli stems thin, break florets small, and hold leafy greens for the very end since they wilt in seconds. Most stir-fry sauces go in last, thickened with a spoon of **cornflour** stirred into cold liquid beforehand. Within 30 seconds of hitting the boiling wok, the sauce turns glossy and clings to every piece. Lesson 19 explains how starch pulls off that trick."
         }
       ]
     },
@@ -92,11 +88,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The wok's shape makes it a good deep-fryer, since about 500 ml (2 cups) of oil fills the curved bottom deeply. Oil at 170 to 180 °C (340 to 355 °F) fries crisp because the food's surface water turns to steam so fast that it pushes outward, keeping the oil from soaking in while a crust forms. Oil that is too cool lets the steam slow down and the oil seep in, and the result is greasy. The tools branch covers frying in full."
+          "text": "Thanks to its curved bowl, a wok doubles neatly as a deep-fryer: just 500 ml (2 cups) of oil creates a deep pool in the base. Oil held at 170 to 180 °C (340 to 355 °F) turns food crisp rapidly as surface water flashes to steam, forming a dry crust before the food spends long enough submerged to turn soggy. Cool oil drags out the frying time and leaves a greasy, oil-soaked coat (most oil actually gets pulled into the crust as food cools after leaving the pan, which is why draining promptly matters too). The tools branch covers frying in full."
         },
         {
           "type": "text",
-          "text": "Fill the wok no more than a third deep, set it on a flat ring or a stable burner, and lower food in gently, away from you. If the oil catches fire, turn off the heat and smother it with a lid or a damp tea towel; never throw water on it, because the water sinks, flashes to steam and throws burning oil into the air."
+          "text": "Never fill a wok more than a third full of oil, steady it on a flat burner or wok ring, and slide food in gently away from you. If oil ever catches fire, turn off the heat if it is safe to reach and smother the flames with a metal lid or baking sheet. Leave it covered until completely cool, since lifting the lid early lets oxygen reignite it. Never use a wet cloth or throw water on burning oil: water sinks beneath the oil, flashes instantly to steam, and blasts flaming oil into the air.[^oilfire]"
         }
       ]
     },
@@ -119,11 +115,11 @@
         },
         {
           "type": "text",
-          "text": "Mix the sauce in a bowl and set it by the hob, with everything else cut and in separate bowls. Pat the tofu dry and toss it in the 2 tbsp cornflour. Heat the wok on full until a drop of water skates, add 2 tbsp of the oil, and fry the tofu in one layer with space between the cubes, in two batches if the wok will not hold it, turning every minute or so, for 5 to 6 minutes until golden on most sides. Tip it into a bowl."
+          "text": "Whisk the sauce in a bowl and line up every cut ingredient beside the hob. Pat the tofu dry and toss it in the 2 tbsp cornflour. Heat the wok on full until a drop of water skates across it, swirl in 2 tbsp oil, and fry the tofu in a single spaced layer (in two batches if needed), turning every minute or so for 5 to 6 minutes until golden on most sides. Tip it into a bowl."
         },
         {
           "type": "text",
-          "text": "Add 1 tbsp of oil and half the broccoli and pepper. Leave them for 30 seconds, then toss for 2 minutes until bright and charred in spots, and tip them out. Repeat with the rest of the oil and vegetables. Return everything to the wok with the garlic, ginger and spring onion and toss for 30 seconds. Stir the sauce, pour it in around the edge, and toss for about 30 seconds until it thickens and coats everything. Serve at once."
+          "text": "Add 1 tbsp oil and half the broccoli and pepper. Leave them untouched for 30 seconds to pick up colour, then toss for 2 minutes until bright green and charred in spots; tip out. Repeat with the remaining oil and vegetables. Return everything to the wok along with the garlic, ginger and spring onion and toss for 30 seconds. Give the sauce a quick stir (cornflour settles), pour it around the hot rim, and toss for about 30 seconds until glossy and thickened. Serve straight away."
         }
       ]
     },
@@ -137,18 +133,18 @@
             "300 g (10 oz) firm tofu, pressed, then crumbled with your fingers",
             "4 cloves garlic and 2 to 4 bird's eye chillies, pounded together roughly in a mortar",
             "2 shallots, thinly sliced; 6 green beans, in 1 cm (½ in) pieces",
-            "A large handful of holy basil (*kra pao*) leaves, or Thai sweet basil",
+            "A large handful of holy basil (*kra pao*) leaves (or Thai sweet basil, though it has a sweeter, aniseed note)",
             "Sauce: 1 tbsp light soy sauce, 1 tbsp mushroom stir-fry sauce, 1 tsp dark soy sauce, 1 tsp sugar, 2 tbsp water",
             "3 tbsp (45 ml) neutral oil for the wok, plus 2 tbsp for the eggs; 2 eggs; and jasmine rice to serve"
           ]
         },
         {
           "type": "text",
-          "text": "Mix the sauce. Heat 2 tbsp of the oil in the wok until very hot, add the crumbled tofu in an even layer and leave it for a minute before stirring; fry for about 5 minutes in all, until it is dry and browned in places. Push it up the side of the wok, add the last tablespoon of oil to the bottom, and fry the garlic and chilli paste for 20 seconds until fragrant, then the shallots and beans for a minute."
+          "text": "Mix the sauce first. Heat 2 tbsp oil in the wok until shimmering hot, scatter in the crumbled tofu in an even layer, and let it sit undisturbed for a minute before stirring. Fry for about 5 minutes total until dry and browned in places. Push the tofu up the cooler side of the wok, add the last tablespoon of oil to the base, and fry the pounded garlic and chilli for 20 seconds until fragrant, followed by the shallots and beans for a minute."
         },
         {
           "type": "text",
-          "text": "Stir everything together, add the sauce and toss until it is absorbed and glossy, then take the wok off the heat and stir in the basil until it just wilts. Meanwhile fry the eggs in a separate pan as lesson 9 describes, heating the pan dry until water skates and then frying each egg in 1 tbsp oil for about a minute, until the edges are brown and crisp and the yolk still runs. Serve the pad kra pao over rice with an egg on each plate."
+          "text": "Fold everything back together, pour in the sauce, and toss until absorbed and glossy. Take the wok off the heat and stir through the basil just until it wilts. Meanwhile, fry the eggs in a separate pan as lesson 9 describes: heat the pan dry until water skates, then fry each egg in 1 tbsp oil for about a minute until its edges turn lacy and crisp while the yolk stays runny. Serve the pad kra pao over jasmine rice with a fried egg on top."
         }
       ]
     },
@@ -171,7 +167,7 @@
                   "Adding more oil to raise the temperature"
                 ],
                 "answer": 0,
-                "why": "Each batch is small enough for the burner to boil off its water as it appears, so the wok stays hot enough to sear. A full load releases more water than the burner can drive off."
+                "why": "Smaller batches release water slowly enough for a home burner to boil it off immediately, keeping the wok above 100 °C so the food sears instead of stewing."
               },
               {
                 "ask": "Why can a restaurant cook stir-fry a large portion at once?",
@@ -182,7 +178,7 @@
                   "Restaurants pre-cook the vegetables"
                 ],
                 "answer": 0,
-                "why": "Recovery decides the result. A burner rated at 30 kW or more can keep driving off water as fast as a large load releases it, which a home hob cannot."
+                "why": "Recovery decides the result. A 30 kW commercial burner drives off water as fast as a full load sheds it, which a domestic hob cannot match."
               },
               {
                 "ask": "Why is a stir-fry's sauce mixed in a bowl before cooking starts?",
@@ -193,7 +189,7 @@
                   "Mixing in the wok would cool it too much"
                 ],
                 "answer": 0,
-                "why": "With mise en place, everything is cut and measured before the heat goes on, so each step happens on time and nothing burns while the next is prepared."
+                "why": "Working from mise en place, with everything sliced and mixed before the flame goes on, ensures nothing scorches while you scramble for the next ingredient."
               },
               {
                 "ask": "Which pan is likely to stir-fry best on a flat induction hob?",
@@ -204,18 +200,18 @@
                   "A thin aluminium saucepan"
                 ],
                 "answer": 0,
-                "why": "Induction heats the metal that touches the surface. A flat base makes full contact and carbon steel is magnetic; a round bottom touches at one point and a plain aluminium pan does not heat on induction."
+                "why": "Induction heats magnetic metal in close contact with the surface. A flat carbon-steel base conducts efficiently; a round bottom touches at a single point, and plain aluminium or glass will not heat on induction at all."
               },
               {
                 "ask": "A wok of oil catches fire. What should you do?",
                 "choices": [
-                  "Turn off the heat and cover it with a lid or a damp tea towel",
+                  "Turn off the heat and smother it with a metal lid or baking sheet",
                   "Pour a glass of water on it",
                   "Carry the wok outside",
                   "Blow it out"
                 ],
                 "answer": 0,
-                "why": "Smothering cuts off the oxygen. Water sinks under the oil, flashes to steam and throws burning oil out of the wok."
+                "why": "A metal lid or baking sheet starves the fire of oxygen; leave it covered until cool. Water sinks under the oil, flashes to steam and blasts burning oil into the air."
               }
             ]
           }
@@ -224,16 +220,26 @@
     }
   ],
   "summary": [
-    "A stir-fry sears only while the burner puts heat back faster than the food's water takes it out, so cook in batches small enough for your hob to recover.",
-    "A wok's hot base and cooler sides let food sear in the middle and wait up the sides, and a flat-bottomed wok suits a flat hob.",
-    "Cut and mix everything before the heat goes on, and add a cornflour-thickened sauce in the last 30 seconds.",
-    "Never put water on an oil fire; turn off the heat and smother it with a lid."
+    "A stir-fry sears only while your burner puts heat back faster than the food's water steals it, so cook in batches small enough for your hob to recover.",
+    "A wok's fierce centre and gentler walls create cooking zones; on a flat hob, switch to a flat-bottomed carbon-steel wok or wide frying pan.",
+    "Slice, prep and mix everything before lighting the burner, and add cornflour-thickened sauce in the final 30 seconds.",
+    "Never put water on an oil fire: turn off the heat and smother it with a metal lid or baking sheet until cool."
   ],
   "footnotes": {
+    "toss": {
+      "kind": "digression",
+      "title": "The physics of tossing fried rice",
+      "text": "In 2020, mechanical engineers Hungtang Ko and David Hu at Georgia Tech filmed professional chefs at high speed and published a study on wok tossing in the *Journal of the Royal Society Interface*. Chefs rarely lift a heavy wok off the stove; instead they keep one edge pivoted on the rim and slide and tilt it in an out-of-phase see-saw motion roughly three times a second, launching rice into the air so it cools and mixes without scorching. The researchers also noted the physical toll: nearly two-thirds of surveyed Chinese restaurant chefs reported shoulder pain from tossing heavy woks all shift."
+    },
     "hei": {
       "kind": "technical",
       "title": "Flame, oil and smoke",
-      "text": "The cookbook author Grace Young popularised the phrase *wok hei* in English with her book *The Breath of a Wok* (2004). Since then food writers and chemists have tried to pin down its source. The cook J. Kenji López-Alt found that passing a blowtorch over food as it is tossed, so that the flying oil droplets catch fire, reproduces much of the smoky flavour at home, which suggests that the burning oil droplets matter as much as the browning on the metal."
+      "text": "Cookbook author Grace Young popularised the phrase *wok hei* in English with *The Breath of a Wok* (2004), and food writers and chemists have argued over its chemistry since. Food writer J. Kenji López-Alt demonstrated that sweeping a kitchen blowtorch over food while tossing it, briefly igniting the airborne mist of oil droplets, reproduces much of that distinctive smoky flavour at home, pointing to combusted oil vapour as a crucial partner to high-heat browning on the metal."
+    },
+    "oilfire": {
+      "kind": "digression",
+      "title": "Why water makes an oil fire explode",
+      "text": "Burning cooking oil sits above 300 °C, far past water's boiling point, and water is denser than oil. Throw water onto a flaming pan and it sinks straight to the bottom, flashes instantaneously to steam, and expands to roughly 1,600 times its liquid volume, violently blasting droplets of burning oil outward as a fireball. For the same reason many fire services now advise a lid or a fire blanket rather than a damp tea towel: water dripping from a cloth that is too wet triggers the same flare-up, and the cloth itself can catch fire."
     }
   }
 }
