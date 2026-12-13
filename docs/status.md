@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 51 | 0 | 0 | 3 |
+| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 48 | 0 | 0 | 6 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 51 to copy-edit |
+| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 48 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
@@ -761,9 +761,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Why is diamond hard and graphite soft? (`carbon`) |  | done |  | How atoms and chemical bonds determine a mineral's properties, the difference between minerals and rocks, and why a wet or fresh surface matters. |
 | 2 | Why did the diamond cutter need a hammer? (`hard`) |  | done |  | Hardness and the Mohs scale, pocket scratch bands, telling a true scratch from a powder trail, and toughness: why jade survives blows that chip diamond. |
 | 3 | Why does a calcite crystal show two of everything? (`calcite`) |  | done |  | Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most field stones lack crystal faces. |
-| 4 | Why is the Black Prince's Ruby not a ruby? (`colour`) |  | awaiting Gemini review (queued 2026-12-08) |  | Why colour misleads in the field and matters in a gem, trace atoms in ruby, sapphire, emerald and amethyst, streak, and lustre. |
-| 5 | Is it gold? (`gold`) |  | awaiting Gemini review (queued 2026-12-08) |  | Heft and specific gravity, the gold pan and heavy minerals in streams, gold against pyrite, chalcopyrite and mica, and the magnet. |
-| 6 | How did Meissen make porcelain? (`feldspar`) |  | awaiting Gemini review (queued 2026-12-08) |  | Feldspar, the commonest mineral in the crust, told from quartz by its flash; the two feldspars and the two micas; feldspar weathering to clay; and porcelain from kaolin, quartz and feldspar. |
+| 4 | Why is the Black Prince's Ruby not a ruby? (`colour`) |  | done |  | Why colour misleads in the field yet prizes gems, how trace atoms colour ruby, sapphire, emerald, and amethyst, plus streak and lustre. |
+| 5 | Is it gold? (`gold`) |  | done |  | Heft and specific gravity, how streams and gold pans concentrate heavy minerals, telling gold from pyrite, chalcopyrite, and mica, and using a magnet. |
+| 6 | How did Meissen make porcelain? (`feldspar`) |  | done |  | Feldspar as the crust's commonest mineral group, telling it from quartz by its flash, potassium feldspar and plagioclase, the two micas, weathering to clay, and how kaolin, quartz, and feldspar make porcelain. |
 | 7 | Why does labradorite flash blue? (`labradorite`) |  | awaiting Gemini review (queued 2026-12-08) |  | Colour from structure rather than from atoms: labradorite's thin layers, moonstone's sheen and opal's stacked spheres; and anorthosite, the rock of plagioclase, on Earth and on the Moon. |
 | 8 | How can a rock be woven into cloth? (`fibre`) |  | awaiting Gemini review (queued 2026-12-08) |  | The silica tetrahedron and the structures it builds, why each breaks as it does, the dark minerals by shape, garnet and tourmaline, and asbestos with its dust warning. |
 | 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | awaiting Gemini review (queued 2026-12-08) |  | Quartz too fine to see: flint, chert, chalcedony, agate and jasper, their waxy lustre, shell fracture and glowing edges, why they knap well, where they form, and petrified wood. |

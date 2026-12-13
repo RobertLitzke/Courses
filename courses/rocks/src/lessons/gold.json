@@ -2,22 +2,22 @@
   "id": "gold",
   "n": 5,
   "title": "Is it gold?",
-  "teaches": "Heft and specific gravity, the gold pan and heavy minerals in streams, gold against pyrite, chalcopyrite and mica, and the magnet",
+  "teaches": "Heft and specific gravity, how streams and gold pans concentrate heavy minerals, telling gold from pyrite, chalcopyrite, and mica, and using a magnet",
   "parts": [
     {
       "title": "A crown that might be silver inside",
       "blocks": [
         {
           "type": "text",
-          "text": "Some time in the third century BC, King Hiero II of Syracuse gave a goldsmith a weighed amount of gold to make a wreath-shaped crown for a temple. The crown came back weighing exactly what the gold had, but Hiero heard a rumour that the goldsmith had kept some gold and made up the weight with silver. He asked Archimedes, the greatest mathematician of the age, to find out without damaging the crown."
+          "text": "Sometime in the third century BC, King Hiero II of Syracuse handed a weighed quantity of gold to a goldsmith to fashion a votive wreath for a temple. When the finished crown arrived, it matched the original weight down to the last fraction, yet rumour reached Hiero that the craftsman had skimmed off gold and padded the weight with cheaper silver. The king turned to Archimedes, the foremost mathematician of the ancient world, to test the crown without cutting or scratching it."
         },
         {
           "type": "text",
-          "text": "The famous version comes from the Roman architect Vitruvius, writing about two centuries later. Archimedes stepped into a full bath, saw the water spill over, and ran home naked shouting \"Eureka\", \"I have found it\". His idea, as Vitruvius tells it, was that silver is lighter than gold, so a crown with silver in it would be bulkier than a lump of pure gold of the same weight, and would spill more water when dipped in a full vessel. The crown spilled more, and in the story the goldsmith was caught."
+          "text": "The celebrated bathtub story comes from the Roman architect Vitruvius, writing roughly two centuries later. Stepping into a brim-full bath, Archimedes watched water spill over the rim and supposedly sprinted home naked shouting \"Eureka\", \"I have found it\". In Vitruvius's telling, because silver is less dense than gold, an adulterated crown of the same weight had to be bulkier and therefore overflow more water than a matching weight of pure gold. The crown spilled more, and the goldsmith stood exposed."
         },
         {
           "type": "text",
-          "text": "In 1586 the young Galileo pointed out that this could hardly have worked. Gold is 19.3 times as heavy as the same volume of water and silver 10.5 times, so a crown of about a kilogram made with 300 g of silver in place of gold would be only about 13 cm³ bigger, a little less than a tablespoon. In a vessel 20 cm across, that is a difference in the water level of less than half a millimetre, less than the bulge of water a brim-full vessel holds above its rim before it spills. Galileo suggested what Archimedes more likely did, using the principle Archimedes himself had written down, now called Archimedes' principle: hang the crown and an equal weight of pure gold from the two ends of a balance, and lower both into water. Water pushes up on anything in it with a force equal to the weight of the water it pushes aside, so the bulkier crown is pushed up more, by the weight of its extra 13 cm³ of water, 13 g, and the beam tips towards the gold. A difference of 13 g on a balance is easy to see.[^bilancetta]"
+          "text": "In 1586 a 22-year-old Galileo Galilei showed that spilling water could never have worked in practice. Gold is 19.3 times denser than water and silver 10.5 times, so replacing 300 g of gold with silver in a 1 kg crown adds only about 13 cm³ of extra volume, shy of a tablespoon. Inside a basin 20 cm wide, that extra volume raises the water level by less than half a millimetre, smaller than the dome of surface tension water forms above a full rim before spilling. Galileo proposed a far sharper method built on Archimedes' own buoyancy law: hang the crown and an equal weight of pure gold from opposite ends of a balance beam, then submerge both in water. Buoyancy pushes upward on each object with a force equal to the weight of water it displaces, so the bulkier crown gets an extra 13 g of upward lift from its extra 13 cm³ of displaced water, tipping the beam unmistakably towards the pure gold.[^bilancetta]"
         }
       ]
     },
@@ -26,15 +26,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "What Archimedes was measuring is now called **specific gravity**: how many times heavier a substance is than the same volume of water. Water is 1. The minerals that make up nearly all ordinary rock are surprisingly alike: quartz is 2.65, feldspar about 2.6, calcite 2.7, and most rocks between 2.5 and 3. The dark minerals are a little heavier, around 3 to 3.5. Then there is a gap, and beyond it come the metal ores: pyrite and magnetite about 5, galena, the lead ore, 7.5, and gold 15 to 19, depending on how much silver it holds."
+          "text": "The property Archimedes exploited is called **specific gravity**: how many times heavier a material is than an equal volume of water. Water sits at 1. Most common rock-forming minerals cluster tightly together: quartz is 2.65, feldspar roughly 2.6, and calcite 2.7, putting ordinary rocks between 2.5 and 3. Darker iron-rich silicates sit slightly higher, around 3 to 3.5. Beyond a wide gap come the metallic ores: pyrite and magnetite hover near 5, the lead ore galena reaches 7.5, and natural gold runs from 15 to 19.3 depending on how much silver is alloyed with it."
         },
         {
           "type": "text",
-          "text": "Specific gravity depends on how heavy the atoms are and how closely they pack. Quartz is built of silicon and oxygen, two light atoms. Galena is lead, one of the heaviest common atoms, joined to sulfur. Gold is nothing but gold atoms, packed as tightly as spheres can be."
+          "text": "Two factors govern specific gravity: atomic mass and how tightly the atoms pack. Quartz consists of silicon and oxygen, two lightweight elements. Galena pairs sulfur with lead, one of the heaviest common atoms. Gold packs heavy gold atoms together as densely as equal spheres can possibly fit."
         },
         {
           "type": "text",
-          "text": "You do not need a balance to use this. A hand is a good judge of **heft**, whether a stone feels heavy for its size. Hold a suspect in one palm and a quartz pebble of about the same size in the other and bounce them gently. Ordinary rock feels ordinary. Pyrite or magnetite feels distinctly heavy, galena startlingly so, and a gold nugget feels like lead."
+          "text": "You rarely need scales to spot that gap, because your palm is a surprisingly sensitive gauge of **heft**, how heavy a stone feels for its size. Hold an unknown specimen in one hand and a quartz pebble of roughly equal size in the other, tossing both gently up and down. Common rocks feel unremarkable; pyrite and magnetite register as distinctly dense, galena feels startlingly weighty, and a genuine gold nugget feels heavier than a lump of lead the same size."
         },
         {
           "type": "diagram",
@@ -50,15 +50,15 @@
       ]
     },
     {
-      "title": "What the river sorts",
+      "title": "Heavy grains in a stream",
       "blocks": [
         {
           "type": "text",
-          "text": "Rivers use the same principle on a large scale. When a stream slows, at the inside of a bend or behind a boulder, it drops the heaviest grains first, and over thousands of years gold, magnetite and garnet gather in those places while the lighter sand moves on. Miners have always worked such places. In 1556, the year after the death of the German physician Georgius Agricola, his *De re metallica* appeared, a great illustrated book on mining, with woodcuts of men washing gold-bearing sand over sloping boards covered with cloth that caught the heavy grains, and of panning in wooden bowls.[^hoover]"
+          "text": "Rivers sort minerals by specific gravity on a grand scale. Wherever a current slows, along the inside of a bend or in the calm pocket behind a boulder, the densest grains drop out first. Over thousands of years, gold, magnetite, and garnet accumulate in those traps while lighter quartz sand sweeps downstream. Prospectors have mined these pockets since antiquity. In 1556, a year after the death of the German physician Georgius Agricola, his monumental illustrated treatise *De re metallica* appeared, filled with woodcuts of miners washing auriferous sand down cloth-lined wooden sluices to snag heavy flakes, or swirling gravel in shallow wooden bowls.[^fleece][^hoover]"
         },
         {
           "type": "text",
-          "text": "A gold pan is a small river. Gravel is swirled under water so that every grain is lifted and falls back, and some of it goes over the lip each time. Guess which grains stay before you swirl."
+          "text": "A gold pan works like a miniature river. Swirling gravel underwater lifts every grain into suspension before letting it settle back, carrying the lightest grains out over the rim with each tilt. Predict which grains will survive before you swirl."
         },
         {
           "type": "interactive_diagram",
@@ -69,7 +69,7 @@
         },
         {
           "type": "text",
-          "text": "What is left at the bottom of a pan in almost any stream is \"black sand\", mostly magnetite, with red grains of garnet. Gold, if there is any, is usually in flakes smaller than a grain of rice. Flakes of mica are the classic disappointment: weathered black mica turns golden and glitters, but it is not much denser than quartz, and a thin flake drifts down like a leaf, so it is the first thing to wash out of the pan. Shape matters a little; density matters most."
+          "text": "Almost any stream leaves a residue of \"black sand\" at the bottom of the pan, chiefly magnetite speckled with tiny red garnets. If gold is present at all, it usually appears as flakes smaller than a grain of rice. Weathered black mica is the classic false alarm: it turns bright gold and glitters temptingly in the sun, yet it is barely denser than quartz, and its flat sheets flutter downward like autumn leaves, washing straight over the lip at the first swirl. Grain shape nudges the result slightly, while high density wins out in the end."
         }
       ]
     },
@@ -78,11 +78,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Three minerals look like gold, and the tests already in hand separate them. **Gold** is soft (2.5 to 3), so a pin pressed into it leaves a dent rather than a scratch, and a flake bends instead of breaking. Its streak is gold-yellow, it never tarnishes, and it is far heavier than anything that looks like it."
+          "text": "When a yellow metallic glint shows up in solid rock, the main candidates are gold, pyrite, and chalcopyrite, and tools you already know how to use sort them swiftly. True **gold** is soft (2.5 to 3 on Mohs's scale), so pressing a steel pin into it leaves a dimple instead of a scratch, and a thin flake bends cleanly without snapping. It leaves a warm gold-yellow streak, resists tarnish, and feels astonishingly heavy for its size."
         },
         {
           "type": "text",
-          "text": "**Pyrite**, iron sulfide, is the original fool's gold. It is paler and more brassy, it often grows as cubes with fine parallel stripes on their faces, and it is harder than steel, so a pin skids off it. It is brittle, its streak is greenish black, and it weighs about a quarter as much as gold for its size. **Chalcopyrite**, copper iron sulfide, the most important copper ore, is a deeper yellow, softer than steel, often tarnished in peacock blues and purples, with the same greenish-black streak. A pin and a streak plate settle all three."
+          "text": "**Pyrite**, an iron sulfide, earned the nickname fool's gold.[^frobisher] Paler and brassier than gold, it often forms sharp cubes etched with fine parallel lines on their faces, and because it is harder than steel (6 to 6.5), a pin skates straight off it. Strike it and it shatters brittly; rub it on porcelain and it leaves a greenish-black streak, all at roughly a quarter of gold's density. **Chalcopyrite**, a copper iron sulfide and the world's main copper ore, has a richer yellow tone, tarnishes easily into iridescent peacock blues and purples, and is soft enough for a steel pin to scratch, while sharing pyrite's greenish-black streak. A pocket pin and a streak plate settle all three on the spot."
         }
       ]
     },
@@ -91,15 +91,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "One more test costs nothing: a fridge magnet. **Magnetite**, iron oxide, is the only common mineral a magnet grabs firmly, and it is black, heavy, and leaves a black streak. Some pieces are magnets themselves, and attract iron filings; this lodestone was the first compass, used in China by the 11th century.[^lodestone] Pyrrhotite, a bronze iron sulfide, is weakly magnetic, and so are many dark rocks that hold small grains of magnetite: hang the magnet from a thread and bring the stone close, and a weak pull swings it."
+          "text": "A plain fridge magnet adds another zero-cost field test. **Magnetite**, an iron oxide, is the only common mineral a magnet grabs eagerly, combining dark metallic heft with a black streak. Rare specimens are natural magnets themselves, able to pick up iron filings; known as lodestone, these stones gave China the first magnetic compasses by the 11th century.[^lodestone] Pyrrhotite, a bronze-toned iron sulfide, responds weakly to a magnet, as do many dark volcanic rocks laced with microscopic grains of magnetite: suspend your magnet on a thread and bring the stone close, and even a faint attraction will pull it sideways."
         },
         {
           "type": "text",
-          "text": "Hematite, the other iron oxide, is barely magnetic at all, so a black heavy stone with a red-brown streak that ignores the magnet is hematite. **Galena**, lead sulfide, is grey, metallic, very heavy and not magnetic, and it breaks into small cubes; wash your hands after handling it. Rusty yellow-brown crusts and nodules with a yellow-brown streak are called **limonite**, a field name for a mixture of iron oxides that have taken up water, mostly the mineral goethite."
+          "text": "Hematite, the other widespread iron oxide, barely notices a fridge magnet, so a dense black stone that ignores the magnet and leaves a red-brown streak points straight to hematite. **Galena**, lead sulfide, is metallic grey, very heavy, and non-magnetic, splitting into crisp little cubes; wash your hands thoroughly after handling it. Rusty yellow-brown crusts and lumps with a yellow-brown streak are lumped under the field term **limonite**, a mixture of hydrated iron oxides dominated by the mineral goethite."
         },
         {
           "type": "text",
-          "text": "A heavy black stone that the magnet grabs hard is usually magnetite or slag from an old furnace. Now and then it is an iron meteorite, a piece of a shattered asteroid. A side branch from this lesson follows stones that fall from the sky and how to tell the rare real one from the many look-alikes."
+          "text": "Most heavy black stones that snap sharply to a magnet turn out to be magnetite or glassy slag from an old smelter. Once in a blue moon, however, one is an iron meteorite, a fragment from the metallic core of a shattered asteroid. A side branch from this lesson looks at stones that fall from the sky and how to separate the rare genuine find from everyday look-alikes."
         }
       ]
     },
@@ -108,7 +108,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The tray now has every test of Part I: water, lens, scratch, flash, streak, heft and magnet. Use as few as you need. The dots on the right show how far heft separates them: the metal ores sit high above everything else."
+          "text": "Every field tool from Part I is now on the tray: water, hand lens, scratch, flash, streak, heft, and magnet. Use only the tests you need. Notice on the side chart how cleanly heft pulls the metallic ores high above ordinary rock-forming minerals."
         },
         {
           "type": "interactive_diagram",
@@ -155,16 +155,16 @@
               {
                 "ask": "Why is Galileo's balance a better test of the crown than spilled water?",
                 "choices": [
-                  "The crown's extra volume weighs 13 g in water, easy to see on a balance",
+                  "The crown's extra volume produces 13 g of extra buoyancy in water, tipping a balance clearly",
                   "Silver dissolves in water, so the crown loses weight",
                   "A balance measures hardness as well as weight",
                   "Gold floats on water and silver does not"
                 ],
                 "answer": 0,
-                "why": "Water pushes up on each object with the weight of water it displaces. The bulkier crown gets 13 g more lift, a clear tilt, while the spilled water differs by less than half a millimetre."
+                "why": "Submerged in water, each object feels an upward lift equal to the weight of water it displaces. The bulkier crown gets 13 g more lift, tilting the beam clearly, whereas the spilled water level changes by less than half a millimetre."
               },
               {
-                "ask": "A brassy cube skids a pin off its surface and leaves a greenish-black streak. What is it?",
+                "ask": "A brassy cube turns away a steel pin and leaves a greenish-black streak. What is it?",
                 "choices": [
                   "Pyrite",
                   "Gold",
@@ -172,7 +172,7 @@
                   "Mica"
                 ],
                 "answer": 0,
-                "why": "Pyrite is harder than steel, grows as cubes and leaves a greenish-black streak. Gold dents and streaks yellow; chalcopyrite is softer than steel."
+                "why": "Pyrite is harder than steel, forms cubes, and streaks greenish black. Gold dents under a pin and streaks yellow, while chalcopyrite is softer than steel."
               },
               {
                 "ask": "Glittering golden flakes in creek sand wash out of a pan at the first swirl. What are they most likely?",
@@ -183,7 +183,7 @@
                   "Magnetite, the black sand"
                 ],
                 "answer": 0,
-                "why": "Gold and pyrite are heavy and stay. Mica flakes are light and thin, so they are the first to go."
+                "why": "Gold and pyrite are dense enough to settle at the bottom. Mica flakes are thin and relatively light, so moving water sweeps them out first."
               },
               {
                 "ask": "A heavy black stone ignores a fridge magnet and leaves a red-brown streak. What is it?",
@@ -194,7 +194,7 @@
                   "An iron meteorite"
                 ],
                 "answer": 0,
-                "why": "Magnetite and iron meteorites grab the magnet, and galena streaks grey. Hematite's red-brown streak is the giveaway."
+                "why": "Magnetite and iron meteorites pull strongly on a magnet, and galena leaves a grey streak. Hematite's red-brown streak and lack of magnetism give it away."
               },
               {
                 "ask": "From an earlier tray: a clear purple crystal scratches glass and leaves no streak. What is it?",
@@ -205,7 +205,7 @@
                   "Calcite"
                 ],
                 "answer": 0,
-                "why": "Amethyst is quartz, 7 on Mohs's scale. Fluorite and calcite are softer than steel and cleave, and gypsum is scratched by a fingernail."
+                "why": "Amethyst is purple quartz (hardness 7). Fluorite and calcite are softer than steel and cleave cleanly, while gypsum yields to a fingernail."
               }
             ]
           }
@@ -214,26 +214,36 @@
     }
   ],
   "summary": [
-    "**Specific gravity** compares a mineral's weight with the same volume of water: the common rock minerals are 2.6 to 3.5, metal ores about 5 to 7.5 and gold 15 to 19, so a hand can feel the difference.",
-    "Moving water sorts grains by density, so gold, magnetite and garnet gather where streams slow down and stay in a pan after the light grains wash out.",
-    "Gold dents under a pin and streaks yellow; pyrite and chalcopyrite both leave greenish-black streaks, and only chalcopyrite is soft enough for a pin to scratch.",
-    "A fridge magnet grabs magnetite and iron meteorites and ignores hematite; wash your hands after handling galena, which is lead."
+    "**Specific gravity** compares a mineral's weight with an equal volume of water: common rock-forming minerals sit around 2.6 to 3.5, metal ores between 5 and 7.5, and gold from 15 to 19.3, a jump your hand can easily feel as **heft**.",
+    "Moving water sorts grains by density, concentrating heavy minerals like gold, magnetite, and garnet where currents slow and keeping them in a gold pan as lighter sand and mica wash away.",
+    "Gold dents under a pin and streaks yellow; both pyrite and chalcopyrite streak greenish black, with chalcopyrite soft enough for a pin to scratch while hard pyrite turns the point away.",
+    "A fridge magnet grabs magnetite and iron meteorites while ignoring hematite; always wash your hands after handling galena, which is a lead ore."
   ],
   "footnotes": {
     "bilancetta": {
       "kind": "digression",
       "title": "Galileo's little balance",
-      "text": "Galileo described his method in La Bilancetta, written in 1586 when he was 22 and unpublished in his lifetime. His balance had a fine wire wound round one arm so that the position of the counterweight could be read by counting turns, precise enough to give the share of gold and silver in an alloy."
+      "text": "Galileo outlined his method in La Bilancetta (\"The Little Balance\"), written in 1586 when he was 22 and published only after his death. He wound a fine wire tightly around one arm of the balance so the counterweight's position could be read by counting wire turns, yielding precision sharp enough to measure the exact share of gold and silver in an alloy."
+    },
+    "fleece": {
+      "kind": "digression",
+      "title": "The real Golden Fleece",
+      "text": "Writing around the turn of the first century AD, the Greek geographer Strabo reported that in Colchis, on the Black Sea coast of modern Georgia, mountain torrents carried gold down, and the people caught it in perforated troughs and fleecy sheepskins laid in the water. The sand washed through while the heavy flakes stuck in the wool, and Strabo suggested this was the origin of the myth of Jason and the Golden Fleece."
     },
     "hoover": {
       "kind": "digression",
       "title": "A president's translation",
-      "text": "The standard English translation of De re metallica, published in 1912, was made by a mining engineer and his wife, a geologist: Herbert and Lou Henry Hoover, who spent five years on it. Hoover was elected President of the United States sixteen years later."
+      "text": "The standard English edition of De re metallica, published in 1912, was translated from Renaissance Latin over five years by an American mining engineer and his geologist wife: Herbert and Lou Henry Hoover. Sixteen years later, Herbert Hoover was elected President of the United States."
+    },
+    "frobisher": {
+      "kind": "digression",
+      "title": "Thirteen hundred tons of fool's gold",
+      "text": "In 1576 the English navigator Martin Frobisher brought back a black rock from Baffin Island in the Canadian Arctic. The royal assayer and two other experts found nothing in it, but an Italian, Giovanni Battista Agnello, claimed it held gold. Investors paid for two more voyages, in 1577 and 1578, and some 1,350 tons of the rock came home. Five years of smelting at Dartford produced no gold, the venture went bankrupt, and the ore ended up mending roads and walls. It was not even pyrite: the black rock was a worthless stone rich in hornblende."
     },
     "lodestone": {
       "kind": "technical",
-      "title": "Where lodestones come from",
-      "text": "Most magnetite is attracted to a magnet without being one. Lodestones are pieces that have been magnetised, and the leading explanation is lightning: the huge current of a strike makes a magnetic field strong enough to set the magnetite near the surface. That fits where lodestones are found: at outcrops near the surface, not deep in mines."
+      "title": "Magnetised by lightning",
+      "text": "Ordinary magnetite pulls on a magnet without acting as one itself. Lodestones are rare pieces of magnetite permanently magnetised in place, and the leading explanation is lightning: the enormous electrical surge of a strike generates a magnetic field powerful enough to lock surface magnetite's magnetic domains into alignment. That matches where lodestones turn up: in exposed surface outcrops, rarely deep underground."
     }
   }
 }

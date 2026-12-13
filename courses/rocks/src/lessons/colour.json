@@ -2,22 +2,22 @@
   "id": "colour",
   "n": 4,
   "title": "Why is the Black Prince's Ruby not a ruby?",
-  "teaches": "Why colour misleads in the field and matters in a gem, trace atoms in ruby, sapphire, emerald and amethyst, streak, and lustre",
+  "teaches": "Why colour misleads in the field yet prizes gems, how trace atoms colour ruby, sapphire, emerald, and amethyst, plus streak and lustre",
   "parts": [
     {
       "title": "The red stone in the crown",
       "blocks": [
         {
           "type": "text",
-          "text": "At the front of the Imperial State Crown, in the cross above the second-largest stone cut from the Cullinan diamond, sits a dark red stone the size of a hen's egg, 170 carats, polished but never faceted. It is called the Black Prince's Ruby. By a tradition first written down in the 18th century, Pedro of Castile gave it to Edward, the Black Prince, in 1367, and Henry V wore it on his helmet at Agincourt in 1415. Whatever the truth of those stories, a \"great balas ruby\" appears in an inventory of Henry VIII's crown in 1521, and the stone has been among the crown jewels, with an interruption under Cromwell, ever since."
+          "text": "At the front of the British Imperial State Crown, set in the cross directly above the second-largest stone cut from the Cullinan diamond, sits a dark red gem the size of a hen's egg. Weighing roughly 170 carats, polished smoothly rather than faceted, it is known as the Black Prince's Ruby. According to a legend first written down in the 18th century, Pedro of Castile gave the stone to Edward, the Black Prince, in 1367, and Henry V wore it on his helmet at Agincourt in 1415. Whatever happened in the Middle Ages, a \"great balas ruby\" appears in a 1521 inventory of Henry VIII's crown, and apart from an interruption under Oliver Cromwell's Commonwealth, the gem has stayed in the Crown Jewels ever since."
         },
         {
           "type": "text",
-          "text": "It is not a ruby. It is a **spinel**, a different mineral with different atoms, which mineralogists only learned to tell from ruby, by the shape of its crystals, in the 1780s. For four hundred years the most expert jewellers in Europe looked at it and saw a ruby, because what they were judging by was its colour, and its colour is exactly a ruby's."
+          "text": "Despite its famous name, the stone is actually a red **spinel**, a distinct mineral with a different atomic formula. Mineralogists first learned to separate spinel from true ruby by their crystal shapes in 1783, through the work of Jean-Baptiste Romé de l'Isle. For four centuries before that, Europe's sharpest jewellers looked straight at the gem and saw a ruby, because they judged by colour and its deep crimson matches a fine ruby's perfectly."
         },
         {
           "type": "text",
-          "text": "There is a second puzzle inside the first. Ruby is red because it holds a trace of chromium. Emerald, as green as ruby is red, owes its colour to a trace of chromium too. The same atom gives two opposite colours, and the same colour comes from two different minerals."
+          "text": "The confusion runs deeper than mistaken identity. Ruby owes its red to a trace of chromium, yet emerald owes its vivid green to a trace of chromium as well. Depending on the crystal hosting it, one element produces opposite colours, while two unrelated minerals can look identical."
         }
       ]
     },
@@ -26,20 +26,20 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A crystal is coloured when its atoms absorb some wavelengths of white light and let the rest through. Pure **corundum**, aluminium oxide, absorbs none of the visible light and is colourless. Replace fewer than one aluminium atom in a hundred with chromium and the crystal turns red: that is **ruby**. Replace a few with iron and titanium instead and it turns blue: that is blue **sapphire**. Gem dealers call corundum of any colour other than red a sapphire, so there are yellow, pink and green sapphires too."
+          "text": "A transparent crystal looks coloured when its atoms absorb certain wavelengths of white light and let the remaining light pass through. Pure **corundum** (aluminium oxide) absorbs no visible light and is completely colourless. Swap fewer than one aluminium atom in a hundred for chromium and the crystal turns deep red: **ruby**. Swap a small fraction for iron and titanium instead and it turns blue: blue **sapphire**. In the gem trade, corundum of any colour other than red is called sapphire, giving yellow, pink, and green sapphires alongside the blue."
         },
         {
           "type": "text",
-          "text": "Beryl, a silicate of beryllium and aluminium, works the same way. A trace of chromium or vanadium makes **emerald**; iron makes the sea-blue aquamarine. Quartz, colourless as rock crystal, turns purple as **amethyst** when it holds a little iron and has been exposed to the weak natural radiation of the surrounding rock for a long time, and smoky brown when it holds aluminium instead and has had the same long exposure. The radiation knocks electrons away from the trace atoms, and the gaps they leave are what absorb the light. In each case the mineral is the same; only a fraction of a percent of its atoms differ."
+          "text": "Beryl, a silicate of beryllium and aluminium, behaves much the same way. A trace of chromium or vanadium turns it into **emerald**, whereas iron produces sea-blue aquamarine. Pure quartz is colourless rock crystal, yet trace iron exposed over geological time to weak natural radiation from surrounding rock turns it purple as **amethyst**; trace aluminium given the same long irradiation yields smoky brown quartz. Radiation knocks electrons out of place around those trace atoms, and the resulting gaps absorb specific wavelengths of light. Through all those shades, the underlying mineral stays identical, with only a tiny fraction of a percent of its atoms changed."
         },
         {
           "type": "diagram",
           "id": "gem-colours",
-          "caption": "Three minerals, colourless when pure, and the trace atoms that colour their gem varieties; below, two minerals coloured by their own copper."
+          "caption": "Three minerals that are colourless when pure alongside the trace atoms that colour their gem varieties; below, two minerals coloured by their own copper."
         },
         {
           "type": "text",
-          "text": "A few minerals are coloured by one of their own main ingredients, and those keep the same colour in every specimen. Malachite and azurite are copper carbonates, always green and always blue. Pyrite is brassy on any fresh surface, gold always yellow. Those are the minerals for which colour is a fair clue. For most others it is the least reliable property there is."
+          "text": "Only a handful of minerals take their colour from one of their own main chemical ingredients, and those keep the same hue in every specimen. Malachite and azurite are copper carbonates, invariably green and blue; fresh pyrite is always brassy yellow, and gold is always warm yellow. For these minerals colour is a genuine clue, whereas for almost everything else it can easily lead you astray."
         }
       ]
     },
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Chromium does not have a colour of its own. What it absorbs depends on its surroundings. In both ruby and emerald a chromium atom sits in a cage of six oxygen atoms, and the electric pull of those oxygens sets how much energy the chromium's outer electrons can take up. Each colour of light carries its own amount of energy, violet the most and red the least, so that amount of energy decides which colour is absorbed. In ruby the pull is strong; in emerald, whose oxygens are also held tightly by silicon, it is weaker. Slide the figure between the two."
+          "text": "A chromium atom has no fixed colour of its own; the wavelengths it absorbs depend on the atoms crowding around it. In both ruby and emerald, each chromium atom sits inside a tight cage of six oxygen atoms, whose electric field governs how much energy the chromium's outer electrons can absorb. Because each wavelength of light carries a specific energy, from high-energy violet down to low-energy red, that cage sets which part of the spectrum disappears. In ruby the oxygen cage squeezes tightly and exerts a strong pull; in emerald, where silicon atoms also tug heavily on those same oxygens, the pull on chromium is weaker. Slide the control below between the two."
         },
         {
           "type": "interactive_diagram",
@@ -59,7 +59,7 @@
         },
         {
           "type": "text",
-          "text": "In ruby the strong pull places chromium's main absorption in the yellow-green, and what passes is red with a little blue, which is why fine ruby has a slightly purplish red. In emerald the weaker pull moves the absorption towards the yellow and orange, and green passes best. A rare chrysoberyl called alexandrite sits almost exactly between the two, and looks green by daylight and red by candlelight, because the two lights contain different amounts of red to begin with.[^alexandrite]"
+          "text": "Ruby's strong electric field pushes chromium's main absorption into the yellow-green, leaving red and a hint of blue to pass through, which gives fine ruby its slightly purplish red.[^laser] In emerald the weaker field shifts absorption towards yellow and orange, letting green shine through brightest. Alexandrite, a rare variety of chrysoberyl, sits right on the balance point between the two: it looks green in daylight and shifts to red under candlelight because the two light sources supply different shares of red to start with.[^alexandrite]"
         }
       ]
     },
@@ -68,11 +68,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Red spinel is magnesium aluminium oxide, also coloured by chromium in a tight cage of oxygens. Its red can be indistinguishable from ruby's, and the old word \"balas ruby\" for the large red stones from Badakhshan, on the border of what are now Afghanistan and Tajikistan, shows that jewellers took them for a kind of ruby. When chemists later analysed both, the difference was plain: spinel contains magnesium, ruby none."
+          "text": "Red spinel is magnesium aluminium oxide, coloured by chromium sitting in a tight oxygen cage just like ruby. Its shade matches ruby so closely that medieval traders called the large red gems from Badakhshan, straddling the modern border of Afghanistan and Tajikistan, \"balas rubies\". Once chemists analysed both minerals, the hidden ingredient stood out immediately: spinel is rich in magnesium, while ruby contains none."
         },
         {
           "type": "text",
-          "text": "Today a gemmologist separates them in minutes without harming either. Spinel is a little softer (8 on Mohs's scale against 9) and lighter for its size, but the test that settles it uses light. Ruby is doubly refracting like calcite, though much more weakly, and spinel, whose atoms are arranged alike in every direction, is not. Between two crossed polarising filters a ruby turned through a full circle blinks light and dark four times, while a spinel stays dark. The Black Prince's stone is a spinel, and so is the Timur Ruby, a 352-carat stone in a necklace in the same royal collection."
+          "text": "Modern gemmologists tell them apart in minutes without scratching either stone. Spinel is slightly softer (8 on Mohs's scale compared with ruby's 9) and noticeably lighter for its size, though the decisive test uses polarised light. Ruby is doubly refracting like calcite, albeit much more weakly, whereas spinel's cubic atomic lattice behaves the same in every direction and never splits light. Placed between two crossed polarising filters and rotated a full turn, a ruby flashes light and dark four times while a spinel stays completely dark. By that test both the Black Prince's Ruby and the 352-carat Timur Ruby, mounted in a necklace in the same royal collection, are spinels.[^timur]"
         }
       ]
     },
@@ -81,11 +81,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Out of doors, colour misleads in the other direction too: one mineral comes in many colours. Quartz may be clear, white, pink, purple, brown or black. Feldspar may be pink or white. Weathering stains everything brown, and a film of tarnish turns brassy minerals purple and blue. In 1774 the German mineralogist Abraham Gottlob Werner, aged 24, published the first system for describing minerals by their outward look, and gave it whole chapters on colour with named shades. Werner's colour names outlived his system.[^werner]"
+          "text": "In the field, colour misleads from the opposite direction as well, since a single mineral often turns up in a whole spectrum of shades. Quartz can be clear, milky white, pink, purple, brown, or black; feldspar appears pink, white, or grey; weathering coats unrelated stones in rusty brown, and thin films of tarnish paint brassy ores iridescent blue and purple. Back in 1774, the 24-year-old German mineralogist Abraham Gottlob Werner published the first systematic guide to identifying minerals by outward appearance, devoting whole chapters to finely named shades of colour. His classification faded, yet his colour vocabulary outlived it.[^werner]"
         },
         {
           "type": "text",
-          "text": "The more reliable test for colour is the **streak**: rub the mineral across a piece of unglazed white porcelain, such as the rough ring on the foot of a porcelain mug or the back of a porcelain tile, and look at the colour of the powder it leaves. Powder has no smooth surface to reflect light and no thickness to darken it, so it shows the colours the mineral truly absorbs, and the streak of a mineral hardly varies from specimen to specimen. Guess first, then rub the others."
+          "text": "A far steadier test of colour is the **streak**: drag the stone across a piece of unglazed white porcelain, such as the bare ring on the base of a coffee mug or the back of a bathroom tile, and examine the powder it leaves behind. Crushed into fine powder, a mineral loses the surface glare and thickness that disguise its bulk colour, exposing the wavelengths it genuinely absorbs. A mineral's streak barely changes from one specimen to the next. Make your guess first, then rub the minerals below."
         },
         {
           "type": "interactive_diagram",
@@ -96,7 +96,7 @@
         },
         {
           "type": "text",
-          "text": "Hematite, the main iron ore, can be black and shiny as a mirror, steel grey or earthy red, and its streak is red-brown every time. Pyrite and gold, alike in colour, leave greenish black and gold-yellow streaks. Magnetite leaves black, and galena, the lead ore, lead grey. Porcelain is about 7 on Mohs's scale, so quartz, corundum and anything else as hard or harder leave no powder, only a scratch on the plate. In practice the streak test is most useful for the dark, metallic-looking minerals."
+          "text": "Hematite, the chief ore of iron, ranges from mirror-bright black crystals to steel-grey lumps and earthy red crusts, yet it leaves the same red-brown streak every time. Pyrite and gold look deceptively alike in sunlight, yet pyrite streaks greenish black while gold leaves a bright gold-yellow mark. Magnetite streaks black, and the lead ore galena leaves lead grey. Because unglazed porcelain sits around 6.5 to 7 on Mohs's scale, quartz, corundum, and anything harder scratch the tile instead of powdering onto it. In practice, streak shines brightest when sorting dark, metallic-looking minerals."
         },
         {
           "type": "diagram",
@@ -110,7 +110,7 @@
         },
         {
           "type": "text",
-          "text": "One more property of a mineral's surface is worth naming: **lustre**, the kind of shine a surface has. Three words cover most stones: **metallic**, shining like polished metal and opaque even at a thin edge (pyrite, galena, magnetite); **glassy**, like a broken bottle (quartz, feldspar, calcite); and **dull** or earthy, like dry clay (weathered feldspar, limonite, chalk). A few more describe single minerals well: pearly for the cleavage face of mica or gypsum, silky for fibrous minerals, greasy for some quartz, and adamantine, a hard bright fire, for diamond.[^lustre]"
+          "text": "A surface's **lustre**, the quality of light it reflects, narrows down candidates quickly. Most specimens fall into **metallic** lustre, gleaming like polished metal and staying opaque even along thin edges (pyrite, galena, magnetite); **glassy** lustre, shining like broken glass (quartz, feldspar, calcite); or **dull** and earthy surfaces, like dry clay (weathered feldspar, limonite, chalk). A few more specialised labels capture distinctive stones neatly: pearly on cleavage sheets of mica or gypsum, silky on fibrous minerals, greasy on certain forms of quartz, and adamantine for the sharp, bright brilliance of diamond.[^lustre]"
         }
       ]
     },
@@ -119,12 +119,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The tray adds the streak. Some of these stones cannot be told apart with the tests in a pocket, and when that happens the right answer is a short list. Pick two or three names when you cannot decide."
+          "text": "Streak testing joins the tray here. A few of these specimens cannot be separated cleanly using pocket tools alone; whenever the evidence leaves a tie, select the two or three candidates that fit."
         },
         {
           "type": "interactive_diagram",
           "id": "tray",
-          "caption": "Test each stone with what you have, then name it, or give two or three names it could be.",
+          "caption": "Test each stone with your tools, then name it or pick the two or three candidates that fit.",
           "task": "Name three stones right",
           "goal": "name",
           "options": {
@@ -164,27 +164,27 @@
               {
                 "ask": "Why did jewellers call the Black Prince's spinel a ruby for centuries?",
                 "choices": [
-                  "Chromium colours both the same red, and they judged by colour",
+                  "Chromium colours both the same deep red, and jewellers judged by colour",
                   "Spinel turns into ruby after centuries in daylight",
                   "Both contain exactly the same atoms in different amounts",
                   "Spinel was not discovered until the 20th century"
                 ],
                 "answer": 0,
-                "why": "Both are coloured red by a trace of chromium. Spinel was separated from ruby in the 1780s; it contains magnesium."
+                "why": "Trace chromium turns both minerals red. Mineralogists separated spinel from ruby in 1783, and chemical analysis showed spinel contains magnesium."
               },
               {
-                "ask": "Ruby and emerald are both coloured by chromium. Which explains best why one is red and the other green?",
+                "ask": "Ruby and emerald are both coloured by chromium. What best explains why one is red and the other green?",
                 "choices": [
-                  "Ruby's oxygens pull harder on the chromium, so it absorbs a different colour",
+                  "Ruby's surrounding oxygens exert a stronger pull on the chromium, shifting which wavelengths it absorbs",
                   "Ruby contains far more chromium than emerald does",
                   "Emerald also contains copper, which turns it green",
                   "Ruby forms in hotter rock, which reddens the chromium"
                 ],
                 "answer": 0,
-                "why": "The strength of the pull from the surrounding oxygen atoms sets which colours chromium absorbs; it is stronger in ruby."
+                "why": "The electric pull of the six surrounding oxygen atoms sets which colours chromium absorbs, and that pull is stronger in ruby than in emerald."
               },
               {
-                "ask": "A shiny black metallic mineral leaves a red-brown streak. What is it most likely to be?",
+                "ask": "A shiny black metallic mineral leaves a red-brown streak. Which mineral is it most likely to be?",
                 "choices": [
                   "Hematite",
                   "Magnetite",
@@ -192,7 +192,7 @@
                   "Galena"
                 ],
                 "answer": 0,
-                "why": "Hematite's streak is red-brown in every form. Magnetite leaves black, pyrite greenish black and galena lead grey."
+                "why": "Hematite always streaks red-brown regardless of its outer look. Magnetite streaks black, pyrite greenish black, and galena lead grey."
               },
               {
                 "ask": "A clear purple crystal leaves no streak on porcelain. Why not?",
@@ -203,7 +203,7 @@
                   "Clear minerals are too pure to make powder"
                 ],
                 "answer": 0,
-                "why": "Porcelain is about 7. Amethyst, a quartz, is 7 too, so it scratches the plate rather than leaving powder on it."
+                "why": "Unglazed porcelain has a hardness of about 6.5 to 7, so amethyst (a quartz at 7) scratches the plate instead of leaving powder behind."
               },
               {
                 "ask": "From an earlier tray: a white mineral breaks into slanted boxes and is scratched by steel but not by a fingernail. Which is it?",
@@ -214,7 +214,7 @@
                   "Gypsum"
                 ],
                 "answer": 0,
-                "why": "Three slanted cleavages and a hardness of 3 make calcite. Quartz has no cleavage, feldspar scratches glass, and gypsum is scratched by a fingernail."
+                "why": "Three slanted cleavages and a hardness of 3 point straight to calcite. Quartz has no cleavage, feldspar scratches glass, and gypsum yields to a fingernail."
               }
             ]
           }
@@ -223,26 +223,36 @@
     }
   ],
   "summary": [
-    "Most minerals take their colour from a trace of another atom, so one mineral comes in many colours; chromium makes corundum into ruby, and iron and titanium make it sapphire.",
-    "The same trace atom can give different colours, because the pull of its neighbouring atoms sets what it absorbs: chromium turns ruby red and emerald green.",
-    "Colour can't tell red spinel from ruby, as the Black Prince's Ruby shows; gemmologists use hardness, heft and double refraction instead.",
-    "The **streak**, a mineral's colour as powder on unglazed porcelain, hardly varies and is most useful for metallic minerals, while minerals as hard as the porcelain, about 7, or harder leave none."
+    "Most minerals get their colour from trace impurities, so one mineral can appear in many shades: trace chromium turns corundum into ruby, whereas iron and titanium turn it into blue sapphire.",
+    "The same trace atom can even produce different colours depending on the electric pull of its neighbouring atoms, which is why chromium makes ruby red and emerald green.",
+    "Colour alone cannot distinguish red spinel from ruby, as the Black Prince's Ruby demonstrates; gemmologists rely on hardness, density, and double refraction instead.",
+    "A mineral's **streak** (its powder colour on unglazed porcelain) stays consistent from specimen to specimen and works best for metallic minerals, while stones around hardness 6.5 to 7 or harder scratch the plate without leaving powder."
   ],
   "footnotes": {
+    "laser": {
+      "kind": "digression",
+      "title": "The glow that powered the first laser",
+      "text": "Chromium in ruby does more than absorb yellow-green light: electrons boosted by blue or ultraviolet light drop back down and emit extra deep-red light of their own. That red fluorescence gives natural rubies an unmistakable inner glow in sunlight, and in May 1960 physicist Theodore Maiman harnessed the same transition in a synthetic ruby rod to fire the world's first working laser."
+    },
     "alexandrite": {
       "kind": "technical",
-      "title": "Why alexandrite changes colour",
-      "text": "Alexandrite lets through about as much red light as green. Daylight is rich in blue and green, so the green wins; a candle or a warm lamp gives off mostly red and yellow, so the red wins. Our eyes judge the colour against the light around it, which strengthens the switch."
+      "title": "Alexandrite's colour switch",
+      "text": "Alexandrite transmits roughly equal amounts of red and green light. Daylight is rich in blue and green, letting the green dominate; candlelight and warm tungsten bulbs emit mostly red and yellow, tipping the balance to red. Our eyes automatically adjust for the ambient light, making the colour shift look even sharper."
+    },
+    "timur": {
+      "kind": "digression",
+      "title": "A drilled hole and a misattributed conqueror",
+      "text": "The Black Prince's Ruby actually has a narrow hole bored right through it from an earlier setting, now neatly plugged with a tiny genuine ruby. The even larger 352.5-carat Timur Ruby is engraved with the names of the Mughal emperors and the Persian and Afghan rulers who owned it, from Jahangir to Ahmad Shah Durrani. Research in 1996 found that the conqueror Timur probably never did, and the stone was taken for a ruby until it was shown at London's Great Exhibition in 1851 and reclassified as a spinel."
     },
     "werner": {
       "kind": "digression",
       "title": "Darwin's colour chart",
-      "text": "In 1814 the Edinburgh painter Patrick Syme published Werner's Nomenclature of Colours, a book of painted swatches with Werner's names and examples from animals, plants and minerals. Charles Darwin carried a copy on the Beagle and used its names in his notes."
+      "text": "In 1814 the Edinburgh painter Patrick Syme published Werner's Nomenclature of Colours, matching Werner's names to hand-painted swatches and everyday examples from animals, plants, and minerals. Charles Darwin packed a copy aboard HMS Beagle and used Syme's precise colour names throughout his field notes."
     },
     "lustre": {
       "kind": "technical",
-      "title": "Where lustre comes from",
-      "text": "A metal's loose electrons reflect almost all the light that reaches it, which gives metallic lustre and keeps even a thin flake opaque. Other minerals let much of the light in, and their shine depends on how much they slow it, which also sets how strongly they bend it: diamond bends light more than almost any other natural mineral, which gives it its adamantine lustre, and glassy minerals bend it about as much as glass."
+      "title": "Light and lustre",
+      "text": "A metal's free-moving electrons reflect almost all incoming light, creating metallic lustre and keeping even paper-thin flakes opaque. Non-metallic minerals let light penetrate, and their shine depends on how strongly they slow and bend it: diamond bends light more strongly than almost any other natural mineral, producing its crisp adamantine sparkle, while glassy minerals bend light about as much as ordinary glass."
     }
   }
 }
