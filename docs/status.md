@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 14 | 0 | 0 | 33 |
+| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 11 | 0 | 0 | 36 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 14 to copy-edit |
+| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 11 to copy-edit |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -737,9 +737,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | T2 | Why is a sharp knife safer? (`knife`) | Tools | done |  | What makes an edge sharp, honing and sharpening, holding a knife and the food, and how the cut changes the taste of onion and garlic. |
 | T3 | Why does the microwave heat unevenly? (`microwave`) | Tools | done |  | How microwaves heat water, how deep they reach, hot and cold spots, why frozen food thaws unevenly, standing time, what a microwave does well and badly, and its hazards. |
 | T4 | Why does pounded curry paste taste different from blended? (`blender`) | Tools | done |  | Crushing against cutting, what a mortar, a blender and a food processor each do to plant cells, the order of pounding, heat and liquid in a blender, and choosing the tool for the job. |
-| T5 | Is your oven the temperature it says? (`thermometer`) | Tools | awaiting Gemini review (queued 2026-12-07) |  | How an oven thermostat cycles, checking an oven and finding its hot spots, instant-read, oven and infrared thermometers and their limits, calibrating a probe, and the temperatures worth knowing. |
-| T6 | How do you look after cast iron and carbon steel? (`cast-iron`) | Tools | awaiting Gemini review (queued 2026-12-07) |  | Seasoning as oil hardened into a coating, rust, washing, acid, how iron heats, carbon steel and enamelled iron, and restoring a rusty pan. |
-| C1 | How does a Thai dish balance four tastes at once? (`thai`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) |  | Sour, sweet, salty and hot and where each comes from, how the tastes temper one another, a meal balanced across its dishes, and seasoning at the end. |
+| T5 | Is your oven the temperature it says? (`thermometer`) | Tools | done |  | How an oven thermostat cycles, checking an oven and finding its hot spots, instant-read, oven and infrared thermometers and their limits, calibrating a probe, and the temperatures worth knowing. |
+| T6 | How do you look after cast iron and carbon steel? (`cast-iron`) | Tools | done |  | Seasoning as oil hardened into a coating, rust, washing, acid, how iron heats, carbon steel and enamelled iron, and restoring a rusty pan. |
+| C1 | How does a Thai dish balance four tastes at once? (`thai`) | Cuisines as systems | done |  | Sour, sweet, salty and hot and where each comes from, how the tastes temper one another, a meal balanced across its dishes, and seasoning at the end. |
 | C2 | Why do Indian recipes add spices three times? (`indian`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) |  | How heat and time change a spice, whole spices at the start, ground spices in the masala, a fresh finish, and the southern habit of tempering first. |
 | C3 | How does Italian cooking do so much with so little? (`italian`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) |  | A dish built around one ingredient, what each of a few ingredients does, parmesan as a seasoning, finishing pasta in its sauce, and cooking from the store cupboard. |
 | C4 | Why toast a dried chilli before soaking it? (`mexican`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) |  | Dried chillies and their flavours, toasting without burning, soaking, blending and frying a chilli sauce, and salsas raw and roasted. |
