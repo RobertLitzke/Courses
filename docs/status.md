@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-12. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-13. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 23 | 0 | 0 | 24 |
+| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 20 | 0 | 0 | 27 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 23 to copy-edit |
+| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 20 to copy-edit |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -728,9 +728,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | done |  | Casein and calcium, cheeses set by acid and by rennet, which cheeses melt, stretch or hold, smooth cheese sauces with starch or sodium citrate, and yogurt in a hot curry. |
 | 23 | Can you make bread without kneading? (`bread`) |  | done |  | Yeast and fermentation, gluten from flour and water, time doing the work of kneading, hydration, tenderness in cakes and pastry, and baking soda and powder. |
 | 24 | Can you make a set dessert in an hour? (`dessert`) |  | done |  | What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set. |
-| 25 | How do you get everything done at once? (`weeknight`) |  | awaiting Gemini review (queued 2026-12-07) |  | The critical path, hands-on time against cooking time, starting the longest task first, mise en place, and flavour bases kept ready in the freezer. |
-| 26 | How do you change a recipe and still have it work? (`adapt`) |  | awaiting Gemini review (queued 2026-12-07) |  | Scaling a recipe up or down, what does not scale with the weights, substituting an ingredient by the job it does, the swaps that fail, and fixing a dish as it cooks. |
-| 27 | How do you cook once and eat well all week? (`meal-prep`) |  | awaiting Gemini review (queued 2026-12-07) |  | Cooking components instead of whole meals, what keeps in the fridge or freezer and what must be made fresh, cooling and storing cooked food safely, and assembling something new each day. |
+| 25 | How do you get everything done at once? (`weeknight`) |  | done |  | The critical path, hands-on time against cooking time, starting the longest task first, mise en place, and flavour bases kept ready in the freezer. |
+| 26 | How do you change a recipe and still have it work? (`adapt`) |  | done |  | Scaling a recipe up or down, what does not scale with the weights, substituting an ingredient by the job it does, the swaps that fail, and fixing a dish as it cooks. |
+| 27 | How do you cook once and eat well all week? (`meal-prep`) |  | done |  | Cooking components instead of whole meals, what keeps in the fridge or freezer and what must be made fresh, cooling and storing cooked food safely, and assembling something new each day. |
 | 28 | Why does day-old rice make better fried rice? (`leftovers`) |  | awaiting Gemini review (queued 2026-12-07) |  | Starch firming as it cools, why bread stales fastest in the fridge, heat reversing staling, re-crisping in dry heat, reheating leftovers safely, rice and Bacillus cereus, and turning leftovers into new dishes. |
 | 29 | Can you cook without a recipe? (`no-recipe`) |  | awaiting Gemini review (queued 2026-12-07) |  | A framework for any savoury dish (fat, aromatics, main ingredients, liquid, seasoning and a finish), choosing a direction by cuisine, ratios worth remembering, planning the order, and tasting before serving. |
 | T1 | Why isn't food fried in hot oil greasy? (`frying`) | Tools | awaiting Gemini review (queued 2026-12-07) |  | Steam pushing outward against oil, oil temperature and recovery, where the oil in fried food comes from, light batters, shallow and deep frying, and oil fires. |
