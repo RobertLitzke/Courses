@@ -13,7 +13,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A lemon sorbet made with half the sugar the recipe called for goes into the freezer as a pale slush. The next afternoon it is a solid block that bends a spoon, and the shavings that come off it are coarse and icy. It tastes fine once it melts on the tongue."
+          "text": "A lemon sorbet made with half the sugar called for goes into the freezer as a pale slush. By the next afternoon it has turned into a solid block that bends a spoon, yielding only coarse, icy shavings. Strangely, once those shavings melt on your tongue, the flavour is fine."
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sugar dissolves readily and binds water, which is why sorbet scoops, cake stays moist and jam keeps. In a sorbet, dissolved sugar lowers the freezing point of the water around it, so at freezer temperature part of the mix stays liquid between the ice crystals and the sorbet stays soft enough to scoop. Halve the sugar and much more of the water freezes, into a hard mass. Ice cream and frozen yogurt behave the same way."
+          "text": "Sugar dissolves readily and holds tightly onto water, which is why sorbet scoops, cake stays tender and jam keeps. In a sorbet, dissolved sugar lowers water's freezing point,[^dextrose] so even in a −18 °C freezer part of the mixture stays liquid as a concentrated syrup between tiny ice crystals, keeping the texture scoopable. Halve the sugar and far more of that water freezes into a rock-hard mass. Ice cream and frozen yogurt obey the same rule."
         },
         {
           "type": "text",
-          "text": "In a cake, sugar holds water inside the crumb, so the cake stays moist for longer and stales more slowly (lesson 28). In jam, sugar at about 60 to 65 percent of the weight binds so much of the water that most moulds and bacteria cannot grow, so a sealed jar of full-sugar jam keeps in a cupboard; once opened, it goes in the fridge. A low-sugar jam lacks that protection: keep it in the fridge and follow its recipe's storage time."
+          "text": "In a cake, sugar binds water inside the crumb so slices stay moist and stale more slowly (lesson 28). In jam, sugar at roughly 60 to 65 percent by weight locks up so much water that bacteria and most moulds cannot grow, allowing a sealed jar of full-sugar jam to sit safely in a cupboard until opened (then it moves to the fridge). Low-sugar jam lacks that safeguard, so store it in the fridge from the start and follow its recipe's shelf life."
         }
       ]
     },
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sugar competes with flour for water, so less gluten forms (lesson 23), and dissolved sugar raises the temperatures at which egg proteins set and starch swells. A cake batter with its full sugar stays fluid for longer in the oven and rises further before it sets, which leaves a tender, open crumb. Cut the sugar hard and the batter sets sooner, lower and tighter, and the cake turns out dense and a little tough."
+          "text": "Sugar competes with flour for water, limiting gluten formation (lesson 23), and dissolved sugar raises the temperatures at which egg proteins set and starch swells. A cake batter with its full sugar stays fluid longer in the oven and rises higher before locking in place, producing a tender, open crumb. Slash the sugar too sharply and the batter sets early and bakes lower, tighter and noticeably tougher."
         },
         {
           "type": "text",
-          "text": "Sugar also builds structure where air is the point. Beaten into butter, its sharp crystals cut tiny air pockets that leaven a creamed cake. Beaten into egg whites, it dissolves into the film around each bubble and makes it thick and stable, so a meringue with too little sugar weeps and collapses."
+          "text": "Sugar also builds structure wherever trapped air matters. Beaten into butter, its sharp crystals cut microscopic air pockets that later expand with steam and leavening gas to lift a creamed cake. Whisked into egg whites, it dissolves into the liquid film around each bubble and thickens it so it drains slowly; a meringue short on sugar weeps and collapses."
         }
       ]
     },
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Above about 160 °C table sugar caramelises. Glucose and fructose, from honey, brown sugar, fruit or table sugar split by heat and acid, also brown with protein at lower temperatures in the Maillard reaction (lesson 10). Cake tops and biscuit edges get their colour and much of their flavour from these reactions. A low-sugar cake bakes paler, and the browning it misses is flavour as well as colour."
+          "text": "Above about 160 °C, table sugar caramelises on its own. Glucose and fructose (from honey, brown sugar, fruit, or table sugar split apart by heat and acid) also react with proteins at lower temperatures in the Maillard reaction (lesson 10). Cake tops and biscuit edges draw both their golden colour and much of their toasted flavour from these reactions, so a low-sugar bake comes out paler and noticeably plainer."
         }
       ]
     },
@@ -57,7 +57,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Quick breads, muffins, crumbles and stewed fruit lose little with a quarter less sugar, especially when ripe fruit brings its own sugar and moisture; very ripe bananas carry a banana bread through a third less. Meringue, sorbet and ice cream, jam meant to keep, caramel and light sponges do not take a cut, because there sugar does structural work that nothing else in the recipe can."
+          "text": "Quick breads, muffins, crumbles and stewed fruit barely suffer from a quarter less sugar, especially when ripe fruit supplies its own sweetness and moisture; heavily speckled bananas easily carry a banana bread with a third less. Meringue, sorbet, ice cream, cupboard jam, caramel and light sponges resist cutting, because in all of them sugar does structural work nothing else in the bowl can replace."
         },
         {
           "type": "interactive_diagram",
@@ -128,11 +128,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Fruit gets sweeter as it ripens: a green banana is mostly starch, and by the time its skin is brown-freckled most of that starch has turned to sugar. Roasting fruit drives off water and browns its sugars, so roast plums or pears taste sweeter than raw ones with no sugar added. Vanilla, cinnamon, cardamom and orange zest smell of sweet things, and that smell makes a dessert seem sweeter than its sugar alone would (lesson 1). A pinch of salt helps by taking the edge off bitterness."
+          "text": "Fruit grows sweeter as it ripens: a green banana is mostly starch, and by the time its peel is speckled brown most of that starch has converted to sugar. Roasting fruit drives off water and browns its natural sugars, so roast plums or pears taste far sweeter than raw ones with no added sugar. Vanilla, cinnamon, cardamom and orange zest carry aromas the brain links to sweetness, making a dessert taste sweeter than its sugar alone would predict (lesson 1), while a small pinch of salt rounds off bitterness."
         },
         {
           "type": "text",
-          "text": "Temperature matters too. Sweet taste is stronger in warm food than cold[^warm], so a dessert served warm needs less sugar to taste sweet than the same dessert eaten from the fridge, and a cut that tastes fine in a warm crumble can taste sharp in a cold mousse."
+          "text": "Temperature plays a part too. Sweet receptors signal more strongly in warm food than in cold,[^warm] so a warm crumble tastes pleasantly sweet on a sugar level that would feel sharp and austere in a chilled mousse."
         }
       ]
     },
@@ -152,11 +152,11 @@
         },
         {
           "type": "text",
-          "text": "Heat the oven to 175 °C (350 °F) and line a 900 g loaf tin. Mash the bananas well in a bowl, then beat in the butter (cooled for a few minutes, so it does not scramble the eggs), eggs, sugar, vanilla, cinnamon and salt."
+          "text": "Heat the oven to 175 °C (350 °F) and line a 900 g loaf tin. Mash the bananas well in a bowl, then beat in the melted butter (cooled for a few minutes so it does not scramble the eggs), eggs, sugar, vanilla, cinnamon and salt."
         },
         {
           "type": "text",
-          "text": "Stir in the flour, baking soda and walnuts, if using, until just combined. Scrape into the tin and bake for 55 to 65 minutes, until a skewer comes out clean; cover loosely with foil after 40 minutes if the top is browning fast. Cool in the tin for 10 minutes, then on a rack. The bananas keep it moist for three days well wrapped."
+          "text": "Fold in the flour, baking soda and walnuts (if using) until just combined. Scrape into the tin and bake for 55 to 65 minutes until a skewer comes out clean, tenting loosely with foil after 40 minutes if the top browns quickly. Cool in the tin for 10 minutes, then turn out onto a rack; well wrapped, the bananas keep the crumb moist for three days."
         }
       ]
     },
@@ -175,11 +175,11 @@
         },
         {
           "type": "text",
-          "text": "Heat the oven to 200 °C (400 °F). Lay the plums cut side up in a baking dish just big enough to hold them, scatter over the zest and cardamom, pour over the orange juice and drizzle with the honey or sprinkle with the sugar."
+          "text": "Heat the oven to 200 °C (400 °F). Arrange the plums cut side up in a baking dish just snug enough to hold them, scatter over the orange zest and cracked cardamom pods, pour in the orange juice and drizzle with the honey or sprinkle with the sugar."
         },
         {
           "type": "text",
-          "text": "Roast for 20 to 25 minutes, until soft and bubbling, with dark, sticky edges. Serve warm, when they taste sweetest, with the yogurt and the juices spooned over."
+          "text": "Roast for 20 to 25 minutes until slumped, bubbling and dark and sticky at the edges. Fish out the cardamom pods (or leave them for diners to set aside) and serve warm, when the fruit tastes sweetest, with thick yogurt and the syrupy juices spooned over."
         }
       ]
     },
@@ -255,16 +255,21 @@
     }
   ],
   "summary": [
-    "Sugar binds water, so sorbet stays scoopable, cake stays moist and sealed jam keeps.",
-    "With less sugar, a cake turns denser and paler and a meringue weeps.",
-    "Quick breads, crumbles and stewed fruit take a quarter less sugar well; meringue, sorbet, keeping jam and light sponges do not.",
-    "Ripe or roasted fruit and sweet spices add sweetness without sugar, and a dessert served warm tastes sweeter than the same one cold."
+    "Sugar binds water, keeping sorbet scoopable, cake moist and sealed jam safe in the cupboard.",
+    "Cut sugar too far and a cake bakes denser and paler while a meringue weeps and collapses.",
+    "Quick breads, crumbles and stewed fruit handle a quarter less sugar easily; meringue, sorbet, keeping jam and light sponges do not.",
+    "Ripe or roasted fruit and sweet spices boost perceived sweetness without extra sugar, and warm desserts taste sweeter than cold ones."
   ],
   "footnotes": {
     "warm": {
       "kind": "digression",
-      "title": "Why melted ice cream tastes sweeter",
-      "text": "In 2005 Karel Talavera and colleagues in Leuven traced the effect to TRPM5, a channel in sweet-sensing taste cells that passes on the receptor's signal and opens more readily as they warm from 15 to 35 °C. Ice cream that tastes balanced frozen tastes cloying once it melts, and a cold drink needs more sugar than the same drink at room temperature."
+      "title": "Warm sweetness",
+      "text": "In 2005, Karel Talavera and colleagues at KU Leuven traced this effect to TRPM5, a temperature-sensitive channel inside sweet-sensing taste cells that passes on the receptor's signal and opens far more readily as food warms from 15 to 35 °C. That is why ice cream balanced straight from the freezer turns cloying once it melts, and why a chilled soft drink needs more sugar than the same drink at room temperature."
+    },
+    "dextrose": {
+      "kind": "digression",
+      "title": "Dextrose in the gelateria",
+      "text": "Freezing-point depression depends on the *number* of dissolved molecules in the water, not their size or how sweet they taste. A molecule of dextrose (glucose) weighs roughly half as much as a molecule of table sugar (sucrose), so gram for gram it packs nearly twice as many molecules, giving almost double the antifreeze power at only about 70 percent of the sweetness. That is why Italian gelaterias replace part of the table sugar in fruit sorbets with dextrose: they stay soft and scoopable without tasting cloying."
     }
   }
 }
