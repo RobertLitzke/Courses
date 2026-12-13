@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 8 | 0 | 0 | 39 |
+| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 5 | 0 | 0 | 42 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 8 to copy-edit |
+| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 5 to copy-edit |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -743,9 +743,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | C2 | Why do Indian recipes add spices three times? (`indian`) | Cuisines as systems | done |  | How heat and time change a spice, whole spices at the start, ground spices in the masala, a fresh finish, and the southern habit of tempering first. |
 | C3 | How does Italian cooking do so much with so little? (`italian`) | Cuisines as systems | done |  | A dish built around one ingredient, what each of a few ingredients does, parmesan as a seasoning, finishing pasta in its sauce, and cooking from the store cupboard. |
 | C4 | Why toast a dried chilli before soaking it? (`mexican`) | Cuisines as systems | done |  | Dried chillies and their flavours, toasting without burning, soaking, blending and frying a chilli sauce, and salsas raw and roasted. |
-| C5 | Why does so much Japanese food start with dashi? (`japanese`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) |  | Dashi in place of water, first and second dashi, one base of dashi, soy and mirin at different strengths, the order of seasoning in a simmered dish, and the drop lid. |
-| C6 | Why is there no fish in fish-fragrant aubergine? (`sichuan`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-07) |  | Sichuan's named compound flavours, numbing and hot, buying and toasting Sichuan pepper, doubanjiang and red oil, and dry-frying. |
-| L1 | How do you keep the flavour with less salt? (`less-salt`) | Lighter | awaiting Gemini review (queued 2026-12-07) |  | How quickly taste adapts to less salt, salt where the tongue meets it, umami, acid and aroma in place of salt, salt substitutes, and the salt already in the cupboard. |
+| C5 | Why does so much Japanese food start with dashi? (`japanese`) | Cuisines as systems | done |  | Dashi in place of water, first and second dashi, one base of dashi, soy and mirin at different strengths, the order of seasoning in a simmered dish, and the drop lid. |
+| C6 | Why is there no fish in fish-fragrant aubergine? (`sichuan`) | Cuisines as systems | done |  | Sichuan's named compound flavours, numbing and hot, buying and toasting Sichuan pepper, doubanjiang and red oil, and dry-frying. |
+| L1 | How do you keep the flavour with less salt? (`less-salt`) | Lighter | done |  | How quickly taste adapts to less salt, salt where the tongue meets it, umami, acid and aroma in place of salt, salt substitutes, and the salt already in the cupboard. |
 | L2 | How do you make a sauce creamy without cream? (`creamy`) | Lighter | awaiting Gemini review (queued 2026-12-07) |  | What makes a sauce feel creamy, cashew cream, beans and starch, blended vegetables and the gluey potato, yogurt and silken tofu. |
 | L3 | How do you get crisp with less oil? (`less-oil`) | Lighter | awaiting Gemini review (queued 2026-12-07) |  | What oil does in frying and what replaces it, drying first, a thin film of oil, contact heat, pre-browned crumbs, and using an air fryer well. |
 | L4 | What does sugar do in a dessert besides sweeten? (`less-sugar`) | Lighter | awaiting Gemini review (queued 2026-12-07) |  | Sugar as a holder of water, a tenderiser, a browner, a foam and freezing aid and a preservative; which desserts take a cut and which do not; and sweetness from fruit, aroma and warmth. |

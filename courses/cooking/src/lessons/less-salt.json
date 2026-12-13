@@ -10,11 +10,11 @@
   "teaches": "How quickly taste adapts to less salt, salt where the tongue meets it, umami, acid and aroma in place of salt, salt substitutes, and the salt already in the cupboard",
   "parts": [
     {
-      "title": "Six weeks without the salt cellar",
+      "title": "Ten weeks without the salt cellar",
       "blocks": [
         {
           "type": "text",
-          "text": "After a check-up and a talk about blood pressure, you put the salt cellar away in the cupboard. For the first week the evening soup tastes of hot water and vegetables, and a slice of shop bread tastes of nothing much. By the tenth week the same soup tastes fine, and a bowl of restaurant ramen, once ordinary, tastes so salty that it is hard to finish."
+          "text": "After a check-up and a talk about blood pressure, you tuck the salt cellar to the back of the cupboard. During the first week, evening vegetable soup tastes like hot water and your usual scrambled eggs seem oddly hollow. By week ten, that same lightly seasoned soup tastes rich and balanced, while a bowl of restaurant ramen you used to love feels so aggressively salty it is hard to finish."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Taste for salt is learned, and it moves.[^richter] In 1982 Mary Bertino, Gary Beauchamp and Karl Engelman put volunteers on a low-salt diet and measured how salty they liked their food. Over two to three months, the level they preferred fell, and foods salted the old way tasted too salty. The volunteers stayed on the low-salt diet throughout; a steady cut is hard for the first weeks and ordinary after two or three months."
+          "text": "Your appetite for salt is largely learned, and it shifts.[^richter] In a 1982 study, researchers Mary Bertino, Gary Beauchamp and Karl Engelman placed volunteers on a steady low-sodium diet and tracked how salty they liked their food. Over two to three months, their preferred level dropped markedly, and foods salted the old way started tasting too salty. Cutting salt consistently feels bleak for the first few weeks, then becomes your new normal within a couple of months."
         },
         {
           "type": "text",
-          "text": "For a reference point, the World Health Organization advises adults to eat under 5 g of salt a day, about a level teaspoon, and adults in Britain and the United States average about 8 to 9 g. Most of it comes from bread, cheese, stock cubes, sauces and ready food rather than the cook's pinch."
+          "text": "For context, the World Health Organization advises adults to stay under 5 g of salt a day (about one level teaspoon),[^salt-vs-sodium] whereas adults in Britain and the United States average roughly 8 to 9 g. Most of that sodium hides inside shop-bought bread, cheese, stock cubes, bottled sauces and ready meals rather than the cook's pinch at the stove."
         }
       ]
     },
@@ -36,11 +36,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Salt is tasted where it touches the tongue, and salt dissolved evenly through a dish arrives there in a weak solution. The same amount concentrated at the surface dissolves on contact into a strong one. A few flakes on a roast potato taste saltier than the same weight stirred into the cooking water, and in 2010 a team in the Netherlands led by Martijn Noort found that bread with its salt packed into some layers tasted saltier than bread with the same salt spread evenly through it."
+          "text": "You only taste salt that actually touches your tongue. Salt dissolved evenly throughout a thick dish reaches taste buds in a weak, diluted solution, whereas the same weight perched on the surface dissolves straight into a punchy hit of brine. A tiny pinch of flakes on a hot roast potato registers far saltier than the same salt stirred into boiling water. In 2010, a Dutch research team led by Martijn Noort showed the same principle in bread: loaves with salt concentrated into distinct stripes tasted noticeably saltier than loaves containing the same total salt mixed evenly through the dough."
         },
         {
           "type": "text",
-          "text": "With less salt to spend, add part of it early, where it soaks into thick ingredients (lesson 2), and keep the rest for the surface: flaky salt scattered over a dish as it is served, or on the cut face of a tomato. Coarse flakes dissolve in bursts, each one a small hit of strong brine."
+          "text": "When working with a smaller salt budget, spend part of it early so thick vegetables and grains season inside (lesson 2), and save the rest for the surface. Finishing flakes scattered over cooked food or a cut tomato burst on contact, delivering a strong salty hit for little sodium."
         }
       ]
     },
@@ -49,12 +49,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Savouriness from glutamate makes a dish taste fuller in the same way salt does, and it brings much less sodium with it. **MSG** is about 12 percent sodium by weight against salt's 39 percent, and a teaspoon of it is lighter than a teaspoon of salt, so a spoonful carries about a fifth of the sodium. A little MSG in place of some of the salt cuts the sodium while the soup still tastes seasoned (lesson 5). Parmesan, miso, tomato paste and soy sauce all bring glutamate too, though miso and soy bring a good deal of salt with it."
+          "text": "Savoury umami from glutamate gives food the same round fullness as salt while carrying far less sodium. **MSG** (monosodium glutamate) is about 12 percent sodium by weight compared with table salt's 39 percent, and because MSG crystals pack less densely, a level teaspoon delivers roughly a fifth of the sodium of a teaspoon of fine salt. Swapping a fraction of your salt for a pinch of MSG keeps soups and stews tasting properly seasoned on much less sodium (lesson 5). Parmesan, miso, tomato paste and soy sauce all supply glutamate too, though miso and soy bring substantial salt along with them."
         },
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
-          "caption": "Sodium in a level teaspoon of each, in milligrams. Rounded; brands differ.",
+          "caption": "Sodium in one level teaspoon of each, in milligrams. Rounded figures; brands vary.",
           "task": "Guess the hidden bar",
           "goal": "guess",
           "options": {
@@ -85,7 +85,7 @@
             ],
             "guess": {
               "item": 1,
-              "ask": "A teaspoon of fine salt holds about 2,300 mg of sodium. How much does a teaspoon of MSG hold?",
+              "ask": "A level teaspoon of fine salt holds about 2,300 mg of sodium. Roughly how much does a teaspoon of MSG hold?",
               "options": [
                 450,
                 1200,
@@ -96,7 +96,7 @@
         },
         {
           "type": "text",
-          "text": "Acid helps a lightly salted dish: a squeeze of lemon or a splash of vinegar at the end makes it taste brighter and less flat, so the lack of salt is noticed less (lesson 3). Aroma helps too. In 2009 Gaëlle Lawrence and colleagues in Dijon found that water with a little salt tasted saltier when it carried a smell people link with salty food. Toasted spices, smoked paprika, garlic, herbs and browned surfaces (lesson 10) give the nose more to find, and chilli heat gives the tongue something besides salt."
+          "text": "Acidity rescues lightly salted food: a squeeze of lemon or splash of vinegar right at the end sharpens flavours so you scarcely miss the extra salt (lesson 3). Aroma pulls its weight too. In 2009, Gaëlle Lawrence and colleagues in Dijon showed that lightly salted water actually tasted saltier when paired with aromas people associate with salty food. Toasted spices, smoked paprika, garlic, fresh herbs and deeply browned crusts (lesson 10) keep the nose engaged, while chilli heat gives the tongue lively contrast."
         }
       ]
     },
@@ -105,11 +105,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Salt substitutes replace part of the sodium chloride with potassium chloride, which tastes salty but has a bitter, metallic edge that grows with the share of potassium. Potassium is a risk for people with kidney disease and for those taking some blood-pressure medicines, so they should ask a doctor before using a substitute."
+          "text": "Commercial salt substitutes replace part of the sodium chloride with potassium chloride. Potassium tastes salty yet leaves a bitter, metallic aftertaste that grows noticeable as its share rises. More importantly, extra potassium can be dangerous for people with kidney disease or those taking certain blood-pressure medications, so check with a doctor before switching to a potassium salt substitute."
         },
         {
           "type": "text",
-          "text": "Much of the salt in a home-cooked dish arrives in other ingredients. A stock cube can hold 2 to 5 g of salt, a tablespoon of soy sauce about 2.5 g, 30 g of parmesan about half a gram, and 30 g of feta closer to a gram. Taste the dish after these go in and before adding any salt of your own, and choose low-salt stock and tinned beans in plain water where you can."
+          "text": "Keep an eye on the salt arriving through other pantry items. One stock cube can pack 2 to 5 g of salt, a tablespoon of soy sauce roughly 2.5 g, 30 g of parmesan around half a gram, and 30 g of feta nearly a full gram. Always taste after adding cheese, miso, olives or stock before reaching for the salt pot, and buy reduced-salt stock and tinned beans packed in plain water whenever possible."
         }
       ]
     },
@@ -120,21 +120,21 @@
           "type": "key_ideas",
           "title": "Serves 4 · 15 minutes active, 40 total",
           "points": [
-            "2 tbsp olive oil, 1 onion and 1 carrot, finely chopped, and 3 cloves garlic, sliced",
+            "2 tbsp olive oil, 1 onion and 1 carrot, finely chopped, plus 3 cloves garlic, sliced",
             "1 tsp cumin seeds and 1 tsp smoked paprika",
             "2 tbsp tomato paste",
             "150 g (¾ cup) red lentils, rinsed; one 400 g (14 oz) tin chopped tomatoes; 1 litre (4 cups) water",
-            "1 tsp fine salt, plus either ½ tsp MSG (monosodium glutamate, sold as a white crystalline seasoning) or 1 tbsp white miso (a mild fermented soybean paste)",
-            "To finish: juice of ½ lemon, chopped parsley, and flaky salt at the table"
+            "1 tsp fine salt (use ¾ tsp if finishing with miso), plus either ½ tsp MSG or 1 tbsp white miso",
+            "To finish: juice of ½ lemon, chopped fresh parsley and flaky salt at the table"
           ]
         },
         {
           "type": "text",
-          "text": "Warm the oil in a heavy pot over medium heat and cook the onion and carrot for 10 minutes, until soft and starting to brown at the edges. Add the cumin seeds and garlic for a minute, then the paprika and tomato paste, and stir for 2 minutes until the paste darkens."
+          "text": "Warm the olive oil in a heavy pot over medium heat and sweat the onion and carrot for 10 minutes until soft and lightly browned at the edges. Add the cumin seeds and garlic for 1 minute, then stir in the smoked paprika and tomato paste for 2 minutes until darkened and fragrant."
         },
         {
           "type": "text",
-          "text": "Add the lentils, tomatoes, water, salt and the MSG if using it, bring to the boil and simmer, partly covered, for 20 minutes, until the lentils have collapsed. Blend roughly or leave as it is. Off the heat, if using miso instead of MSG, whisk it smooth in a ladle of the hot soup and stir it back in, so it does not stay in lumps; add the lemon juice. Taste: it should taste full and bright, though it holds about half the salt a usual soup of this size would take. Serve with parsley, and let each person add a few flakes of salt on top."
+          "text": "Add the lentils, tinned tomatoes, water, salt and MSG (if using). Bring to the boil, partly cover, and simmer for 20 minutes until the lentils break down. Blend briefly or leave rustic. Off the heat, if using white miso instead of MSG, whisk it smooth in a ladleful of hot soup before stirring it back into the pot so it dissolves cleanly, then stir in the lemon juice. Taste: the soup should feel deep and bright despite carrying roughly half the salt of a standard pot this size. Ladle into bowls with chopped parsley and let everyone add a tiny pinch of flaky salt on top."
         }
       ]
     },
@@ -147,16 +147,16 @@
           "points": [
             "800 g (1¾ lb) small potatoes, halved",
             "2 tbsp olive oil",
-            "½ tsp flaky salt, the zest of 1 lemon and 1 tsp chopped rosemary"
+            "½ tsp flaky salt, finely grated zest of 1 lemon and 1 tsp chopped fresh rosemary"
           ]
         },
         {
           "type": "text",
-          "text": "Heat the oven to 220 °C (425 °F) with a dark baking tray inside. Toss the potatoes with the oil, without salt, and spread them cut side down on the hot tray, or two trays, so they sit in one layer with gaps. Roast for 30 to 35 minutes, turning once, until deep golden and tender."
+          "text": "Heat the oven to 220 °C (425 °F, gas 7), or 200 °C (400 °F) fan, with a dark baking tray inside. Toss the halved potatoes with the olive oil alone (no salt yet) and lay them cut-side down on the hot tray, or split across two trays so none crowd. Roast for 30 to 35 minutes, turning once, until crisp, deep golden and tender inside."
         },
         {
           "type": "text",
-          "text": "Mix the salt, zest and rosemary. Tip the hot potatoes into a bowl, scatter over the mixture and toss once, so the flakes cling to the oily surface and dissolve on the tongue at once."
+          "text": "Mix the flaky salt, lemon zest and chopped rosemary in a small bowl. Tip the piping-hot potatoes into a serving bowl, scatter over the salt mixture and toss once so the crystals cling to the oily crusts and hit the tongue first."
         }
       ]
     },
@@ -171,59 +171,59 @@
           "options": {
             "items": [
               {
-                "ask": "Why does a few flakes of salt on top of a dish taste saltier than the same salt stirred in?",
+                "ask": "Why does a pinch of flaky salt scattered on top of a dish taste saltier than the same weight stirred inside?",
                 "choices": [
-                  "Salt at the surface dissolves on the tongue into a strong solution",
-                  "Stirred salt sinks to the bottom of the dish and misses the tongue",
-                  "Flakes hold more sodium per gram than fine salt",
-                  "Stirred salt evaporates with the steam"
+                  "Surface crystals dissolve straight onto the tongue as a concentrated hit of brine",
+                  "Stirred salt sinks to the bottom and never reaches the tongue",
+                  "Flaky salt contains more sodium per gram than fine salt",
+                  "Salt stirred into cooking liquid evaporates with the steam"
                 ],
                 "answer": 0,
-                "why": "Salt is tasted where it touches the tongue; concentrated at the surface, it hits harder than the same salt diluted through the dish."
+                "why": "You taste salt where it meets the tongue. Concentrated at the surface, the same small dose registers far more vividly than when diluted through the whole dish."
               },
               {
-                "ask": "Someone cuts their salt steadily. What usually happens over the next two to three months?",
+                "ask": "Someone cuts their daily salt steadily. What typically happens over the next two to three months?",
                 "choices": [
-                  "Their preferred saltiness falls, and old favourites start to taste too salty",
-                  "Their taste for salt never changes",
-                  "They need more salt to taste anything",
-                  "Food tastes flat for good"
+                  "Their preferred salt level drops, and old restaurant favourites start tasting too salty",
+                  "Their salt preference stays fixed for life",
+                  "They need extra salt just to detect basic flavours",
+                  "Food tastes permanently flat"
                 ],
                 "answer": 0,
-                "why": "In the 1982 trial by Bertino, Beauchamp and Engelman, the preferred level of salt fell over a low-salt diet."
+                "why": "In the 1982 study by Bertino, Beauchamp and Engelman, volunteers on a steady low-sodium diet preferred noticeably less salt after two to three months."
               },
               {
-                "ask": "Why can a little MSG stand in for some of the salt in a soup?",
+                "ask": "Why can a small pinch of MSG replace part of the salt in a soup?",
                 "choices": [
-                  "Its glutamate makes the soup taste fuller, and a teaspoon carries about a fifth of the sodium of a teaspoon of salt",
-                  "It contains no sodium at all",
-                  "It is a salt substitute made of potassium",
-                  "It makes the tongue more sensitive to salt"
+                  "Its glutamate adds savoury fullness while a teaspoon carries roughly a fifth of the sodium of fine salt",
+                  "It contains zero sodium",
+                  "It is a potassium-based salt substitute",
+                  "It physically sensitises salt receptors on the tongue"
                 ],
                 "answer": 0,
-                "why": "MSG is about 12 percent sodium against salt's 39 percent, and its savouriness fills some of the gap salt leaves."
+                "why": "MSG is about 12 percent sodium by weight (versus 39 percent for salt) and is less dense, so its umami fills the flavour gap for a fraction of the sodium."
               },
               {
-                "ask": "A lightly salted stew tastes flat. Which addition at the end helps most without adding salt?",
+                "ask": "A lightly salted stew tastes flat right before serving. Which addition lifts it most without adding sodium?",
                 "choices": [
                   "A squeeze of lemon or a splash of vinegar",
-                  "More water",
-                  "A spoon of cream",
-                  "Longer simmering"
+                  "An extra splash of water",
+                  "A spoonful of double cream",
+                  "Ten more minutes of simmering"
                 ],
                 "answer": 0,
-                "why": "Acid brightens a dish and makes the missing salt less noticeable."
+                "why": "Bright acidity sharpens flavours and makes a lower salt level far less noticeable."
               },
               {
-                "ask": "Who should ask a doctor before using a potassium salt substitute?",
+                "ask": "Who should consult a doctor before using a potassium-based salt substitute?",
                 "choices": [
-                  "People with kidney disease or taking some blood-pressure medicines",
+                  "People with kidney disease or taking certain blood-pressure medications",
                   "Anyone cooking for children",
-                  "People who eat a lot of bread",
-                  "Nobody; potassium is always harmless"
+                  "People who eat bread regularly",
+                  "Nobody: potassium is safe in any amount"
                 ],
                 "answer": 0,
-                "why": "Their bodies may not clear extra potassium safely."
+                "why": "Impaired kidneys or certain blood-pressure drugs can stop the body from clearing excess potassium safely."
               }
             ]
           }
@@ -232,16 +232,21 @@
     }
   ],
   "summary": [
-    "Taste for salt adapts: after two or three months of eating less, the old level tastes too salty.",
-    "Salt on the surface tastes stronger than salt stirred through, so keep part of it for flakes on top.",
-    "Glutamate, acid and aroma make a dish taste full with less salt; by weight MSG has about a third of the sodium in salt.",
-    "Stock cubes, soy sauce and cheese bring much of a dish's salt, so taste before adding more; people with kidney disease or on some blood-pressure medicines should ask a doctor before using a potassium substitute."
+    "Your salt palate adapts: after two to three months of eating less salt, old levels taste noticeably too salty.",
+    "Salt hits hardest where it meets the tongue, so reserve part of your allowance for flaky crystals on the surface.",
+    "Glutamate, bright acidity and bold aromas carry flavour with less sodium; by weight, MSG has less than a third of the sodium in salt (and roughly a fifth per teaspoon).",
+    "Watch hidden salt in stock cubes, soy sauce and cheese, and check with a doctor before using potassium salt substitutes if you have kidney disease or take blood-pressure medication."
   ],
   "footnotes": {
     "richter": {
       "kind": "digression",
       "title": "A boy who ate salt by the handful",
-      "text": "Appetite for salt is also set by the body's need. In 1940 Lawson Wilkins and Curt Richter described a three-year-old boy in Baltimore who had eaten salt by the handful since he was one; his adrenal glands were failing, so his kidneys could not hold on to sodium, and the salt was keeping him alive. Admitted to hospital for tests and put on the ordinary ward diet, he died within a week. Learned taste moves the preferred level up and down; a failing body can override it entirely. Richter showed in rats that animals with their adrenal glands removed choose salty water and survive, the clearest case of a craving matched to a need."
+      "text": "Salt appetite also answers to raw biology. In 1940, doctors Lawson Wilkins and Curt Richter reported the tragic case of a three-year-old boy in Baltimore who had eaten plain salt by the handful since he was a year old. His adrenal glands were failing, so his kidneys could not retain sodium, and his intense craving was keeping him alive. Admitted to hospital for testing and placed on a standard ward diet without extra salt, he died within a week. Learned preference shifts what we enjoy; severe physiological need can override it completely. Richter went on to show that rats without adrenal glands instinctively drink salty water to survive."
+    },
+    "salt-vs-sodium": {
+      "kind": "technical",
+      "title": "Salt versus sodium on food labels",
+      "text": "Food labels in Britain and Europe list **salt**, whereas US labels list **sodium**, and confusing the two can throw your count off by more than double. Table salt (sodium chloride) is roughly 40 percent sodium and 60 percent chloride by weight. That is why 5 g of salt equals about 2,000 mg (2 g) of sodium, and a quick rule of thumb converts either way: multiply sodium by 2.5 to get salt, or divide salt by 2.5 to get sodium."
     }
   }
 }

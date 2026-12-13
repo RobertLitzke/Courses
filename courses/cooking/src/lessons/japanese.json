@@ -10,11 +10,11 @@
   "teaches": "Dashi in place of water, first and second dashi, one base of dashi, soy and mirin at different strengths, the order of seasoning in a simmered dish, and the drop lid",
   "parts": [
     {
-      "title": "A pan on the back of the hob",
+      "title": "One broth, three meals",
       "blocks": [
         {
           "type": "text",
-          "text": "On the back of the hob in a Kyoto home, a pan of dashi made before breakfast waits with its lid on. By evening it will have gone into the morning's miso soup, the broth for a bowl of udon at lunch and the simmering liquid for a dish of pumpkin at dinner. A spoonful on its own is pale gold, smells faintly of the sea, and tastes of very little."
+          "text": "In a Kyoto kitchen, a jug of pale gold dashi brewed before breakfast sits chilled in the fridge, ready for the day. Before midnight it will have anchored the morning's miso soup, formed the broth for a lunchtime bowl of udon, and simmered a pot of sweet pumpkin for dinner. Sip a spoonful plain and it smells faintly of the sea while tasting remarkably mild."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Dashi**, the light broth that takes the place of water or stock in Japanese soups, simmered dishes and sauces, is classically made from kelp and *katsuobushi*, shavings of dried, smoked bonito. Kelp with dried shiitake, the version used here, has been the dashi of Buddhist temple cooking for centuries and does the same job. It is savoury from glutamate and its partner nucleotides (lesson 5), yet tastes of little on its own. Its job is to make everything cooked in it taste fuller, so that a simmered vegetable or a bowl of noodles needs less soy and salt to taste complete."
+          "text": "**Dashi** is the light stock that stands in for plain water across Japanese soups, simmered dishes and sauces. Classically it is steeped from dried kelp (*kombu*) and *katsuobushi*, paper-thin shavings of dried, smoked and often mould-fermented skipjack tuna (often called bonito).[^katsuobushi] Kelp paired with dried shiitake mushrooms, the version used in this course, has anchored Japanese Buddhist temple cooking (*shōjin ryōri*) for centuries and relies on the same synergy, with the mushroom's guanylate in place of the fish's inosinate. Packed with glutamate and partner nucleotides (lesson 5), dashi tastes subtle on its own yet deepens everything cooked in it, letting simmered vegetables and noodle bowls feel complete with far less soy sauce and salt."
         },
         {
           "type": "text",
-          "text": "**First dashi**, *ichiban dashi*, is the clear, delicate broth from the first steeping, kept for clear soups where it is tasted almost alone. The used kelp and mushrooms then simmer again in fresh water for **second dashi**, *niban dashi*, cloudier and plainer, which goes into miso soup and simmered dishes where stronger seasonings cover it."
+          "text": "**First dashi** (*ichiban dashi*) is the clear, aromatic broth from the initial gentle steeping, drawn off before the kelp boils so it stays delicate; cooks save it for clear soups where the broth itself takes centre stage. The spent kelp and mushrooms then simmer a second time in fresh water to yield **second dashi** (*niban dashi*), cloudier and plainer, ideal for miso soup and simmered dishes where stronger seasonings lead."
         }
       ]
     },
@@ -36,16 +36,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Soy sauce brings salt, colour and more glutamate. **Mirin**, a sweet seasoning brewed from rice, brings sweetness, a little alcohol and a gloss; boil it for a moment first if you want to drive off the alcohol's sharp smell.[^mirin] With dashi, the three make a family of sauces that differ mainly in how much dashi there is for each part of soy: concentrated for a dipping sauce, since only part of each noodle meets it, and dilute for a broth that is drunk."
+          "text": "Soy sauce supplies salt, dark colour and extra glutamate. **Mirin**, a sweet seasoning brewed from glutinous rice, adds mellow sweetness, gloss and a touch of alcohol; simmer it for a minute first if you want to soften its sharp alcoholic edge.[^mirin] Combine those two with dashi and you get an entire family of Japanese sauces that differ mainly in dilution: concentrated for a dipping sauce (since only part of each noodle meets it) and far lighter for a hot broth you drink from the bowl."
         },
         {
           "type": "text",
-          "text": "Light soy sauce, *usukuchi*, is saltier than the usual dark soy but paler, and Kansai cooks use it in broths so the colour stays clear."
+          "text": "Japanese light soy sauce (*usukuchi*) is paler than regular dark soy (*koikuchi*) yet noticeably saltier. Cooks in Kyoto and Osaka rely on it in broths and simmered vegetables so the finished dish stays pale and clean-looking."
         },
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
-          "caption": "Parts of dashi for each part of soy sauce, with about as much mirin as soy. Typical home proportions; cooks and regions vary.",
+          "caption": "Parts of dashi for each part of soy sauce, with roughly as much mirin as soy. Typical home ratios; cooks and regions vary.",
           "task": "Guess the hidden bar",
           "goal": "guess",
           "options": {
@@ -71,7 +71,7 @@
             ],
             "guess": {
               "item": 1,
-              "ask": "A hot noodle broth is drunk, not dipped. How many parts of dashi go with each part of soy?",
+              "ask": "A hot noodle broth is drunk rather than dipped. Roughly how many parts of dashi go with each part of soy?",
               "options": [
                 4,
                 10,
@@ -87,15 +87,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "For simmered dishes, *nimono*, Japanese cooks learn an order for the seasonings: *sa, shi, su, se, so*. That is *satō* (sugar), *shio* (salt), *su* (vinegar), *seuyu*, an old spelling of *shōyu* (soy sauce), and *miso*. The order follows how fast each seasoning moves into food and how easily its smell is lost."
+          "text": "When simmering vegetables or tofu (*nimono*), Japanese cooks follow a classic order for seasonings: *sa, shi, su, se, so*. That stands for *satō* (sugar), *shio* (salt), *su* (vinegar), *seuyu* (an older spelling of *shōyu*, soy sauce), and *miso*. The sequence tracks both how quickly each seasoning penetrates food and how easily heat strips away its aroma."
         },
         {
           "type": "text",
-          "text": "A sugar molecule is about six times the weight of a unit of salt and moves through water about three times more slowly, so sugar needs a head start to get into a piece of pumpkin or tofu. Salt, added after it, draws water out of the surface (lesson 2) and firms it, which would slow any sugar still outside. Vinegar, soy and miso carry much of their flavour as volatile aroma, which a long simmer drives off, so they go in for the last part of the cooking, and miso last of all, without boiling (lesson 5)."
+          "text": "A sucrose molecule is roughly six times heavier than a formula unit of salt (and far bulkier than the tiny sodium and chloride ions salt splits into in water), so sugar diffuses about three times more slowly. Adding sugar first gives it a head start into dense pumpkin or tofu. Salt goes in second because it pulls water from the surface (lesson 2) and tightens outer cells, making it harder for sugar to follow behind it. Vinegar, soy sauce and miso owe much of their character to volatile fermented aromas that vanish under prolonged boiling, so they wait for the final stage, with miso stirred in last off the boil (lesson 5)."
         },
         {
           "type": "text",
-          "text": "Much of a nimono cooks under a **drop lid**, *otoshibuta*: a lid, or a disc of baking paper with a hole in the middle, laid directly on the food inside the pot. It keeps the pieces under a shallow liquid, sends the bubbling liquid back over their tops so they season evenly without being turned, and stops them tumbling against each other and breaking."
+          "text": "Most simmered dishes cook beneath a **drop lid** (*otoshibuta*): a small wooden lid, or a trimmed circle of baking paper with a steam vent cut in the middle, resting straight on top of the food inside the pot. It holds pieces submerged in shallow broth, forces bubbling liquid back across their tops so they season evenly without stirring, and keeps soft chunks from knocking against one another and crumbling."
         }
       ]
     },
@@ -104,21 +104,21 @@
       "blocks": [
         {
           "type": "key_ideas",
-          "title": "Serves 4 as a side · Japanese · 10 minutes active, 30 total",
+          "title": "Serves 4 as a side · Japanese · 10 minutes active, 45 total including resting",
           "points": [
-            "500 g (1 lb) kabocha squash, seeded, in 4 to 5 cm (1½ to 2 in) pieces; butternut squash works too and softens sooner",
-            "300 ml (1¼ cups) dashi (lesson 5), or instant kombu dashi made up as the packet says",
-            "1½ tbsp sugar and 1½ tbsp mirin, or 1½ tbsp water with 1½ tsp more sugar",
+            "500 g (1 lb) kabocha squash, seeded and cut into 4 to 5 cm (1½ to 2 in) chunks (butternut squash works too and cooks a little faster)",
+            "300 ml (1¼ cups) dashi (lesson 5), or instant kombu dashi made to packet instructions",
+            "1½ tbsp sugar and 1½ tbsp mirin (or swap the mirin for 1½ tbsp water plus 1½ tsp extra sugar)",
             "1½ tbsp soy sauce"
           ]
         },
         {
           "type": "text",
-          "text": "Kabocha is hard and slippery: microwave a whole one for 2 minutes to soften the skin, and halve it on a damp cloth with a heavy knife before cutting it into pieces. Shave a strip of skin from each piece in a few places, so the seasoning gets in, and pare the sharp edges with a knife; rounded edges do not break off as the squash softens. Lay the pieces skin side down in one layer in a small pan, add the dashi and bring to the boil."
+          "text": "Whole kabocha is dense and slippery: microwave it for 2 minutes to soften the rind, steady it on a damp cloth, and halve it carefully with a heavy knife before cutting into chunks. Peel away a few patchy strips of green skin so seasoning can enter, and bevel the sharp corners slightly with a paring knife (a trick called *mentori*) so the edges do not break off as the squash softens. Arrange the chunks skin-side down in a single snug layer in a small saucepan, pour in the dashi, and bring to the boil."
         },
         {
           "type": "text",
-          "text": "Add the sugar and mirin, cover with a drop lid and simmer over medium-low heat for 8 minutes. Add the soy sauce, replace the drop lid and simmer for 5 to 7 minutes more, until a skewer slides in easily and the liquid has reduced to a few spoons. Leave the squash in its liquid off the heat for 15 minutes, where it keeps taking up the seasoning, and serve warm or at room temperature."
+          "text": "Add the sugar and mirin, lay a drop lid directly over the squash, and simmer gently over medium-low heat for 8 minutes. Pour in the soy sauce, replace the drop lid, and simmer 5 to 7 minutes longer until a skewer glides through effortlessly and only a few spoonfuls of glossy broth remain. Take the pot off the heat and let the squash sit in its liquid for 15 minutes to absorb more flavour, then serve warm or at room temperature."
         }
       ]
     },
@@ -129,20 +129,20 @@
           "type": "key_ideas",
           "title": "Serves 2 · Japanese · 25 minutes",
           "points": [
-            "2 sheets aburaage, thin fried tofu pouches, halved into triangles or squares",
-            "For the tofu: 200 ml (¾ cup) dashi, 2 tbsp sugar, 1 tbsp mirin and 1½ tbsp soy sauce",
-            "For the broth: 500 ml (2 cups) dashi, 50 ml (3½ tbsp) light soy sauce, or a little less ordinary soy, and 50 ml (3½ tbsp) mirin",
+            "2 sheets aburaage (thin fried tofu pouches), halved into triangles or squares",
+            "For simmering the tofu: 200 ml (¾ cup) dashi, 2 tbsp sugar, 1 tbsp mirin and 1½ tbsp soy sauce",
+            "For the broth: 500 ml (2 cups) dashi, 50 ml (3½ tbsp) regular soy sauce (or 40 to 45 ml / about 3 tbsp saltier Japanese light soy sauce) and 50 ml (3½ tbsp) mirin",
             "2 portions frozen or fresh udon noodles",
-            "2 spring onions, thinly sliced, and shichimi togarashi, Japanese seven-spice chilli, to serve"
+            "2 spring onions, thinly sliced, plus shichimi togarashi (Japanese seven-spice chilli) to serve"
           ]
         },
         {
           "type": "text",
-          "text": "Pour boiling water over the aburaage and leave for a minute to wash off surface oil, then press dry. Simmer it with the tofu dashi, sugar and mirin under a drop lid for 5 minutes, add the soy and simmer for 5 to 8 minutes more, until the liquid has almost gone and the tofu is glossy and sweet-salty."
+          "text": "Pour boiling water over the aburaage[^kitsune] in a colander and let sit for 1 minute to rinse off excess frying oil, then squeeze gently dry. Simmer the pouches with the 200 ml dashi, sugar and mirin under a drop lid for 5 minutes, add the soy sauce, and simmer 5 to 8 minutes more until almost dry and glossy, sweet and savoury."
         },
         {
           "type": "text",
-          "text": "For the broth, bring the dashi, light soy and mirin to a simmer for a minute and keep it hot. Cook the udon as the packet says, drain, and divide between two deep bowls. Ladle over the broth, lay the tofu on top and finish with spring onion and a shake of shichimi."
+          "text": "For the broth, bring the 500 ml dashi, soy sauce and mirin to a simmer for 1 minute and keep hot. Cook the udon noodles according to the packet, drain well, and divide between two deep bowls. Ladle over the hot broth, lay the glazed tofu pouches on top, and finish with sliced spring onion and a shake of shichimi."
         }
       ]
     },
@@ -157,59 +157,59 @@
           "options": {
             "items": [
               {
-                "ask": "Why does a noodle dipping sauce have much less dashi per part of soy than a hot noodle broth?",
+                "ask": "Why does a noodle dipping sauce use much less dashi per part of soy than a hot noodle broth?",
                 "choices": [
-                  "Only part of each noodle meets the dipping sauce, while the broth is drunk",
-                  "Dipping sauce is served cold, so it needs more salt to taste",
-                  "Dashi cannot be served cold",
-                  "Hot broth is always made with sweeter mirin"
+                  "Only part of each noodle briefly meets a dipping sauce, whereas you drink a hot broth",
+                  "Cold dipping sauce needs extra salt to register on the tongue",
+                  "Dashi loses flavour when chilled",
+                  "Hot broth always uses a sweeter mirin"
                 ],
                 "answer": 0,
-                "why": "A sauce that coats briefly must be concentrated; a broth that is drunk must be dilute."
+                "why": "A brief dip requires a bold, concentrated sauce; a broth meant to be sipped straight from the bowl has to be far more dilute."
               },
               {
-                "ask": "In the order sa, shi, su, se, so, why does sugar come before salt?",
+                "ask": "In the seasoning order sa, shi, su, se, so, why does sugar go in before salt?",
                 "choices": [
-                  "Sugar moves into food more slowly, and salt firms the surface and slows it further",
-                  "Sugar burns if added late",
-                  "Salt dissolves sugar",
+                  "Sugar diffuses into food much more slowly, and salt tightens the surface and slows it further",
+                  "Sugar scorches if added near the end",
+                  "Salt needs sugar to dissolve properly",
                   "Sugar makes salt taste stronger"
                 ],
                 "answer": 0,
-                "why": "Sugar molecules are bigger and diffuse more slowly; a head start lets them reach the inside."
+                "why": "Large sucrose molecules move about three times slower than salt ions, so sugar needs a head start before salt firms the surface."
               },
               {
-                "ask": "Why are soy sauce and miso added late to a simmered dish?",
+                "ask": "Why do soy sauce and miso wait until late in a simmered dish?",
                 "choices": [
-                  "Much of their value is aroma, which a long simmer drives off",
-                  "They make vegetables hard",
-                  "They thicken too much",
-                  "They lose their salt in the heat"
+                  "Much of their character sits in volatile aromas that long boiling drives away",
+                  "They turn vegetables tough and fibrous",
+                  "They thicken the broth too quickly",
+                  "Boiling destroys their saltiness"
                 ],
                 "answer": 0,
-                "why": "Their salt stays, but the fermented aromas fade with long boiling."
+                "why": "Salt survives boiling, yet the complex fermented aromas of soy and miso vanish quickly over high heat."
               },
               {
-                "ask": "What does a drop lid do in a simmered dish?",
+                "ask": "What does a drop lid (otoshibuta) do in a simmered pot?",
                 "choices": [
-                  "Keeps the pieces under a shallow liquid and stops them tumbling and breaking",
-                  "Traps steam so the pot boils faster",
-                  "Keeps the liquid from reducing at all",
-                  "Stops the food from browning"
+                  "Keeps food submerged in shallow broth and stops soft pieces tumbling and breaking",
+                  "Seals steam tightly so the pot reaches a higher temperature",
+                  "Stops the broth from reducing at all",
+                  "Prevents the food from browning on the bottom"
                 ],
                 "answer": 0,
-                "why": "Resting on the food, it sends the bubbling liquid back over the tops so they season evenly without stirring."
+                "why": "Resting directly on the ingredients, it redirects bubbling broth over their tops for even seasoning without stirring."
               },
               {
-                "ask": "What is dashi's main job in Japanese cooking?",
+                "ask": "What is dashi's main role across Japanese cooking?",
                 "choices": [
-                  "To make whatever is cooked in it taste fuller, so less soy and salt are needed",
-                  "To give every dish a strong fish taste",
-                  "To thicken sauces",
-                  "To colour soups brown"
+                  "To build savoury depth in place of plain water so dishes taste full with less salt and soy",
+                  "To give every dish a strong fishy flavour",
+                  "To thicken soups and glazes",
+                  "To tint clear broths brown"
                 ],
                 "answer": 0,
-                "why": "Its glutamate and nucleotides add savouriness, standing where water or stock would elsewhere."
+                "why": "Glutamate and partner nucleotides give dashi its savoury fullness, standing where water or heavy stock would elsewhere."
               }
             ]
           }
@@ -218,16 +218,26 @@
     }
   ],
   "summary": [
-    "Dashi takes the place of water, adding savouriness so that dishes cooked in it need less salt and soy.",
-    "Dashi, soy and mirin make a family of sauces that differ mainly in strength: concentrated for dipping, dilute for broth.",
-    "In a simmered dish sugar goes in before salt, because it moves into food more slowly, and aromatic soy and miso go in last.",
-    "A drop lid laid on the food seasons it evenly in a little liquid and keeps soft pieces whole."
+    "Dashi replaces plain water with savoury depth, letting dishes taste rich and complete with less soy sauce and salt.",
+    "Dashi, soy sauce and mirin form one flexible sauce family whose strength shifts by dilution: concentrated for dipping, dilute for sipping.",
+    "In simmered dishes, follow sa-shi-su-se-so: sugar goes in first because it diffuses slowly, while aromatic soy and miso wait until near the end.",
+    "A drop lid resting straight on the food circulates shallow broth evenly and keeps delicate pieces intact."
   ],
   "footnotes": {
+    "katsuobushi": {
+      "kind": "digression",
+      "title": "A fish as hard as wood",
+      "text": "Traditional top-grade *katsuobushi* (*honkarebushi*) goes through simmering, weeks of wood smoking, and months of sun-drying and fermentation with beneficial *Aspergillus* moulds until its moisture drops below 15 percent. The finished fillets look and feel like polished blocks of mahogany, earning katsuobushi a reputation as the world's hardest food. Cooks shave them into translucent pink curls on a wooden box plane (*kezuriki*) that looks just like a carpenter's tool."
+    },
     "mirin": {
       "kind": "digression",
       "title": "Mirin by the glass",
-      "text": "Mirin is brewed from glutinous rice, rice koji and a distilled spirit, and the koji's enzymes turn the rice starch into sugars over months. In the Edo period it was drunk as a sweet liqueur, and in summer Edo's drinkers mixed it with shōchū and drank it chilled as *yanagikage*, \"willow shade\". The sweet sake drunk at New Year, *toso*, is still made by steeping spices in mirin or sake."
+      "text": "True mirin (*hon-mirin*) is brewed from steamed glutinous rice, rice koji and distilled spirit; over several months, enzymes from the koji break rice starch into sweet sugars. During the Edo period people drank it as a sweet liqueur, and on hot summer days they mixed chilled mirin with shōchū for a cocktail called *yanagikage* (\"willow shade\"). The spiced New Year's drink *toso* is still steeped in mirin or sake."
+    },
+    "kitsune": {
+      "kind": "digression",
+      "title": "Fox noodles",
+      "text": "*Kitsune* means fox in Japanese. In folklore, foxes are messengers of Inari, the Shinto deity of rice and prosperity, and sweet simmered fried tofu pouches (*aburaage*) are said to be their favourite food. Lay them over hot udon noodles and the dish becomes *kitsune udon*; stuff them with sushi rice and they become *inarizushi*."
     }
   }
 }
