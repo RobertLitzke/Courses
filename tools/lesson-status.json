@@ -473,6 +473,15 @@
         },
         "meal-prep": {
           "gemini": "done"
+        },
+        "leftovers": {
+          "gemini": "done"
+        },
+        "no-recipe": {
+          "gemini": "done"
+        },
+        "frying": {
+          "gemini": "done"
         }
       }
     },

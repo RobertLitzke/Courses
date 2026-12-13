@@ -13,12 +13,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The onion pakoras looked right going in: thick slices of onion in a spiced gram-flour batter, dropped by the spoonful into a pan of oil. They sank, sat on the bottom, and bubbled lazily. Five minutes later they came out pale gold and heavy, and the kitchen paper under them turned translucent in a ring around each one. Bitten, the inside was soft and slick, and the second was harder to finish than the first."
+          "text": "The onion pakoras looked promising going in: sliced onions coated in spiced gram-flour batter, spooned into a pot of oil. Instead of rising, they sank to the bottom and bubbled lazily. Five minutes later they came out pale gold and heavy, staining the kitchen paper beneath them with translucent rings of oil. Bite into one and the middle feels soft and slick; by the second, you have had enough."
         },
         {
           "type": "interactive_diagram",
           "id": "clue-board",
-          "caption": "Onion pakoras that came out heavy and greasy.",
+          "caption": "Onion pakoras that turned out heavy and greasy.",
           "task": "Show the clues one by one",
           "goal": "clues",
           "options": {
@@ -36,27 +36,27 @@
             "clues": [
               {
                 "name": "Paper",
-                "text": "Kitchen paper draws oil off the surface; it cannot push any in",
+                "text": "Kitchen paper blots oil from the surface; it cannot push oil inside.",
                 "rules": [
                   "They were drained on paper"
                 ]
               },
               {
                 "name": "Any neutral oil",
-                "text": "Sunflower, rapeseed and groundnut oil all fry well at 175 °C; they differ in smoke point and flavour, not in greasiness",
+                "text": "Refined sunflower, rapeseed and groundnut oils all fry cleanly at 175 °C. They differ in smoke point and flavour, rather than greasiness.",
                 "rules": [
                   "Sunflower oil was used"
                 ]
               },
               {
                 "name": "Lazy bubbles",
-                "text": "The pakoras sank and bubbled slowly for the first minute",
+                "text": "The pakoras sat on the bottom and bubbled sluggishly for the first minute.",
                 "rules": []
               }
             ],
             "guess": "Why were the pakoras greasy?",
-            "intro": "Guess first, then show the clues.",
-            "end": "The oil was too cool. Food in oil at the right heat floats within seconds in a rush of bubbles, because its surface water is boiling hard; the lazy bubbles meant the oil was well below the working range of 170 to 180 °C."
+            "intro": "Guess first, then reveal the clues.",
+            "end": "The oil was too cool. At the right heat, surface water boils hard enough to float the food within seconds in a vigorous rush of bubbles. Sluggish bubbling meant the oil was well below the 170 to 180 °C working range."
           }
         }
       ]
@@ -66,15 +66,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Oil for frying is usually at 170 to 190 °C (340 to 375 °F), far above the boiling point of water. When wet food goes in, the water at its surface boils at once, and the bubbles that pour off it are steam leaving the food. While that outward rush lasts, oil cannot soak in; it can only heat the surface. The surface dries, and once dry it climbs above 100 °C and browns into a crust, while the inside steams in its own water and never passes 100 °C. This is the drying and browning of lesson 10, only faster, because the oil is so much hotter than the 100 °C at which wet food stalls."
+          "text": "Frying oil sits between 170 and 190 °C (340 and 375 °F), well above water's boiling point. Drop wet food in and its surface moisture flashes straight into steam. Those furious bubbles are steam escaping outward, and while that current holds, oil stays at the surface and transfers heat without soaking in. As the outer layer dries, it climbs past 100 °C and browns into a crisp crust, while the moist interior steams at or below 100 °C. It is the same drying-then-browning sequence from lesson 10, just accelerated by the extreme heat of the oil."
         },
         {
           "type": "text",
-          "text": "Too cool, and the surface water boils slowly. The food sits in the oil far longer before a crust forms, and the crust that forms is thick and open. Too hot, and the outside browns or burns before the inside is cooked. For most fried food, 170 to 180 °C (340 to 355 °F) is the working range; chips cooked twice use a cooler first fry of about 140 to 150 °C (285 to 300 °F) to cook the inside, then a hotter second one to crisp them."
+          "text": "Cool oil slows everything down. Water boils off sluggishly, so the food lingers in the pot before setting a crust, building a thicker, more open outer layer that traps oil. Overheated oil causes the opposite failure, scorching the outside before the centre cooks through. Most foods fry best between 170 and 180 °C (340 and 355 °F). Twice-cooked chips split the job: a cooler first fry at 140 to 150 °C (285 to 300 °F) softens the potato through, and a hot second fry crisps the surface."
         },
         {
           "type": "text",
-          "text": "Much of the oil in fried food arrives at the end. As food comes out and starts to cool, the steam inside its crust condenses back to water, the pressure in its pores drops, and the oil clinging to the surface is drawn in. A thin, well-dried crust has less surface for oil to cling to, which is what the right temperature buys. Lift food out and set it on a rack or paper at once, so surface oil runs off while the steam is still pushing outward."
+          "text": "Surprisingly, most of the oil inside fried food enters after it leaves the pot.[^oil-uptake] As a piece cools, steam trapped in its crust condenses back into liquid water, creating gentle suction inside the tiny pores that pulls surface oil inward. Frying at the right temperature keeps cooking brief and the crust thin, leaving less pore space to fill. Lift food straight onto a wire rack or kitchen paper so excess oil drains away while steam is still pushing out."
         }
       ]
     },
@@ -83,11 +83,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Cold food takes heat from the oil, and oil holds about half as much heat as the same weight of water, so a pan of oil drops fast. 200 g of raw chips can take a litre of oil at 180 °C down by 30 or 40 degrees in the first minute. The recovery depends on how much oil there is and how hard the burner works, just as the wok in lesson 16 depended on its burner. Fry in small batches, with the food no more than a single loose layer, use plenty of oil in a heavy pot, and keep the heat high for the first minute after each batch goes in. A clip-on or instant-read thermometer takes the guessing out of it (branch lesson T5)."
+          "text": "Cold ingredients pull heat out of oil rapidly, because oil holds roughly half as much heat energy per gram as water. Dropping 200 g of raw chips into a litre of 180 °C oil can drag the temperature down by 30 to 40 °C in the first minute. How fast it climbs back depends on the volume of oil and the power of your burner, much like wok cooking in lesson 16. Fry in small batches arranged in a single loose layer, use a generous depth of oil in a heavy pot, and turn the heat up for the first minute after each batch goes in. A clip-on or instant-read thermometer removes the guesswork (branch lesson T5)."
         },
         {
           "type": "text",
-          "text": "A cube of bread dropped into oil at about 180 °C sizzles at once and turns golden in 30 to 40 seconds, which makes a fair gauge without a thermometer; a drop of batter should sink a little and rise straight back up, fizzing."
+          "text": "Without a thermometer, drop in a 2 cm cube of bread: at around 180 °C it sizzles instantly and turns golden in 30 to 40 seconds. A test droplet of batter should dip briefly and shoot back to the surface, fizzing."
         }
       ]
     },
@@ -96,7 +96,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A batter is a thin coat that dries into a crisp shell, the same idea as the starch coat of lesson 20. Gluten makes it chewy (lesson 23), and a stretchy wheat batter fries into a bready crust that holds oil. Tempura[^tempura] batter is made with ice-cold water and plain flour, often with some cornflour or rice flour, and stirred only a few strokes, lumps and all, just before frying, so no gluten has time to form. Sparkling water adds bubbles that expand in the heat. The gluten rule applies only to wheat. Gram flour, made from chickpeas, has none, so pakora batter can be mixed thoroughly and still fry crisp."
+          "text": "A frying batter is simply a thin coating engineered to dry into a fragile, crisp shell, much like the starch coating in lesson 20. Gluten works against that goal (lesson 23): a stretchy wheat batter fries into a chewy, bready coat that clings to oil. That is why tempura[^tempura] batter pairs plain flour (often cut with cornflour or rice flour) with ice-cold water and gets only a few quick strokes right before frying, leaving lumps behind so gluten barely forms. Sparkling water helps too, expanding into lacy bubbles in the hot oil. Chickpea gram flour contains no gluten at all, so you can mix pakora batter thoroughly and still get a crisp crunch."
         }
       ]
     },
@@ -105,7 +105,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Deep frying**, in oil at least 3 cm (1¼ in) deep, lets the food float clear of the bottom and cook on most sides at once; floating food shows its top, so it is turned once. **Shallow frying** in 1 to 2 cm (½ to ¾ in) of oil cooks one side at a time, uses far less oil and suits flat things such as fritters, breaded slices of aubergine or halloumi, and cutlets of tofu. The rules carry over: hot oil, small batches and a rack straight after."
+          "text": "**Deep frying**, in oil at least 3 to 5 cm (1¼ to 2 in) deep for small pieces and deeper for larger ones, lets food float clear of the pot floor and cook on nearly all sides at once; turn floating pieces once to brown the exposed top. **Shallow frying**, in 1 to 2 cm (½ to ¾ in) of oil, cooks one face at a time, uses far less oil, and suits flat foods such as fritters, breaded aubergine or halloumi slices, and tofu cutlets. The same three habits govern both: hot oil, small batches, and a rack the moment they come out."
         }
       ]
     },
@@ -114,11 +114,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Hot oil is the most dangerous thing in a home kitchen. Use a deep, heavy pot with oil no higher than a third of its depth, so the foam that rises when food goes in cannot spill over the edge onto the flame. Dry wet food before it goes in, and lower it in with a spider (a long-handled wire scoop) or a slotted spoon, away from you. Never leave hot oil alone. Hot oil left on the heat starts to smoke, then can catch fire; if it smokes, turn off the heat and let it cool before any food goes in."
+          "text": "A pot of hot oil is the biggest fire hazard in a home kitchen. Choose a deep, heavy pot and fill it no more than a third full so bubbling oil and foam cannot boil over onto the burner. Pat damp food dry before frying, lower pieces gently away from you with a spider (a long-handled wire scoop) or slotted spoon, and never walk away from heating oil. If the oil begins to smoke, switch off the heat immediately and let it cool before adding anything."
         },
         {
           "type": "text",
-          "text": "If it does, turn off the heat and slide a lid or a baking tray over the pan, or use a fire blanket, and leave it covered until it is completely cold. Never pour water on burning oil: the water sinks, flashes into steam and throws burning oil across the room. Never carry a burning pan."
+          "text": "If oil does catch fire, turn off the burner and slide a tight lid, metal baking tray or fire blanket over the pot, then leave it covered until completely cold. Never throw water onto burning oil: water is heavier than oil, sinks to the bottom, flashes into steam, and blasts flaming droplets across the kitchen. Never try to carry a burning pan."
         }
       ]
     },
@@ -127,7 +127,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Frying oil can be used several times. Let it cool completely, strain it through a fine sieve or a coffee filter into a clean jar, and keep it in a dark cupboard. Each use breaks it down a little, so it darkens and starts to smoke at a lower temperature; throw it out when it foams up as food goes in. Oil used for strongly flavoured food, such as onion pakoras, carries that taste into the next batch. Spent oil goes, cold, into a sealed bottle or jar and then the rubbish, never down the sink, where it sets and blocks the pipe."
+          "text": "Frying oil does not have to be single-use. Once completely cool, strain it through a fine sieve or coffee filter into a clean jar and store it in a dark cupboard. Each round of frying degrades the oil slightly, darkening its colour and lowering its smoke point. Discard it once it turns dark and syrupy, smells off, smokes below frying temperature, or holds a persistent blanket of foam after food goes in. Keep in mind that oil picks up strong flavours, so oil used for spiced onion pakoras will lend that taste to the next batch. Pour cold spent oil into a sealed bottle or jar for the rubbish; never pour it down the sink, where it coats pipes and builds into stubborn blockages."
         }
       ]
     },
@@ -136,23 +136,23 @@
       "blocks": [
         {
           "type": "key_ideas",
-          "title": "Makes about 16, for 4 as a snack · Indian · 30 minutes active, 40 total",
+          "title": "Makes about 16, serving 4 as a snack · Indian · 30 minutes active, 40 total",
           "points": [
             "2 large onions (about 400 g), halved and thinly sliced",
             "1 tsp fine salt",
             "120 g (1 cup) gram flour and 2 tbsp rice flour or cornflour",
-            "1 tsp cumin seeds, ½ tsp ground turmeric, ½ tsp chilli powder, 1 green chilli, chopped, a handful of coriander, chopped",
+            "1 tsp cumin seeds, ½ tsp ground turmeric, ½ tsp chilli powder, 1 chopped green chilli, and a handful of chopped coriander",
             "2 to 4 tbsp cold water",
-            "Neutral oil for frying, about 1 litre (4 cups), in a heavy pot 20 cm (8 in) across and at least 10 cm (4 in) deep, so the oil is about 3 cm (1¼ in) deep"
+            "About 1 litre (4 cups) neutral oil, in a heavy pot 20 cm (8 in) wide and at least 10 cm (4 in) deep (giving roughly 3 cm / 1¼ in of oil)"
           ]
         },
         {
           "type": "text",
-          "text": "Toss the onions with the salt and leave for 10 minutes; the salt draws out their water (lesson 2). Leave that liquid in the bowl, since it makes most of the batter. Add the flours and spices and squeeze everything together with your hand. Add 2 tbsp water, then more a spoon at a time only until the onions are coated in a thick, sticky batter; it should cling, not run."
+          "text": "Toss the sliced onions with the salt and rest for 10 minutes so osmosis draws out their moisture (lesson 2). Keep that liquid in the bowl, because it supplies most of the moisture for your batter. Add the flours and spices and scrunch everything together by hand. Stir in 2 tbsp of cold water, adding more a spoonful at a time only until the onions are coated in a thick, sticky batter that clings without dripping."
         },
         {
           "type": "text",
-          "text": "Heat the oil to 175 °C (350 °F), or until a cube of bread browns in about 40 seconds. Drop in loose spoonfuls, five or six at a time, so they float within seconds; that makes three batches. Fry for 4 to 5 minutes, turning once, until deep golden and crisp. Raise the heat for the first minute after each batch goes in, then turn it back to where the oil holds 175 °C. Lift out onto a rack. Eat them hot, with the raita of lesson 6 or a green chutney."
+          "text": "Heat the oil to 175 °C (350 °F), or until a 2 cm cube of bread browns in about 40 seconds. Drop in loose spoonfuls, five or six per batch (three batches in total), so they rise to the surface within seconds. Boost the heat for the first minute after each batch goes in, then adjust to hold 175 °C. Fry for 4 to 5 minutes, turning once, until deep golden and crisp. Drain straight onto a wire rack and serve hot with raita (lesson 6) or green chutney."
         }
       ]
     },
@@ -166,17 +166,17 @@
             "About 500 g mixed vegetables: sweet potato in 5 mm (¼ in) slices, green beans, mushrooms, courgette batons, shiso or sage leaves",
             "100 g (¾ cup) plain flour and 30 g (¼ cup) cornflour",
             "1 egg yolk and 180 ml (¾ cup) ice-cold sparkling water",
-            "About 1 litre (4 cups) neutral oil, in the same deep pot as the pakoras",
-            "For the dipping sauce: 4 tbsp dashi (lesson 5), 1 tbsp soy sauce and 1 tbsp mirin; grated daikon or a little salt to serve"
+            "About 1 litre (4 cups) neutral oil, in the same deep pot used for the pakoras",
+            "Dipping sauce: 4 tbsp dashi (lesson 5), 1 tbsp soy sauce and 1 tbsp mirin; grated daikon or flaky salt to serve"
           ]
         },
         {
           "type": "text",
-          "text": "Bring the dashi, soy sauce and mirin just to a simmer, then take off the heat to cool. Heat the oil to 175 °C (350 °F). Pat the vegetables dry. Only when the oil is hot, mix the batter: beat the yolk into the cold water, tip in the flour and cornflour all at once, and stir a few strokes with chopsticks; it should be thin and lumpy."
+          "text": "Bring the dashi, soy sauce and mirin just to a simmer, then set aside to cool. Heat the oil to 175 °C (350 °F) and pat the vegetables completely dry. Wait until the oil is hot before mixing the batter: whisk the egg yolk into the ice-cold sparkling water, tip in both flours at once, and give it just a few brisk strokes with chopsticks. It should stay thin and visibly lumpy."
         },
         {
           "type": "text",
-          "text": "Dip the vegetables a few at a time, let the excess run off, and fry for 2 to 3 minutes, 3 to 4 for sweet potato, until the batter is crisp and pale gold. Set on a rack and serve at once with the dipping sauce. Keep the batter bowl over ice if frying takes a while."
+          "text": "Dip a few pieces of vegetable at a time, shake off excess batter, and fry for 2 to 3 minutes (3 to 4 minutes for sweet potato) until the coating is crisp and pale gold. Lift onto a wire rack and serve immediately with the dipping sauce. If you are frying several batches, rest the batter bowl inside a larger bowl of ice."
         }
       ]
     },
@@ -191,59 +191,59 @@
           "options": {
             "items": [
               {
-                "ask": "Why does food fried at the right temperature take up little oil while it is in the pan?",
+                "ask": "Why does food fried at the right temperature absorb very little oil while it is in the pot?",
                 "choices": [
-                  "Steam rushing out of its surface keeps the oil from soaking in",
+                  "Steam rushing out of its surface pushes the oil back",
                   "Hot oil is too thick to enter the food",
                   "The crust is waterproof from the first second",
                   "Hot oil evaporates before it can soak in"
                 ],
                 "answer": 0,
-                "why": "Surface water boils hard in hot oil, and the outward flow of steam keeps the oil at the surface while the crust forms."
+                "why": "Surface water boils vigorously in hot oil, and that outward current of steam keeps oil outside while the crust dries."
               },
               {
-                "ask": "When does much of the oil enter fried food?",
+                "ask": "When does most of the oil enter fried food?",
                 "choices": [
-                  "After it comes out, as the steam inside condenses and draws surface oil in",
-                  "In the first seconds in the oil",
-                  "Only if the oil is reused",
-                  "While it is still bubbling hard in the pan"
+                  "After it leaves the pot, as steam inside cools, condenses and pulls surface oil inward",
+                  "During the first few seconds in the oil",
+                  "Only when the oil has been reused",
+                  "While it is still bubbling furiously in the pot"
                 ],
                 "answer": 0,
-                "why": "Cooling steam lowers the pressure in the crust's pores. Draining at once, on a rack or paper, removes the oil before it can be drawn in."
+                "why": "Condensing steam lowers pressure inside the crust's pores. Draining immediately on a rack or paper removes surface oil before it gets drawn in."
               },
               {
-                "ask": "Why fry in small batches?",
+                "ask": "Why should you fry in small batches?",
                 "choices": [
-                  "Cold food cools the oil, and a big batch drops it too far to recover quickly",
+                  "Cold food pulls down the oil temperature, and a big batch drops it too far to recover quickly",
                   "Small pieces brown faster",
-                  "Big batches make the oil foam over",
+                  "Big batches always make the oil foam over",
                   "Oil can only coat a few pieces at once"
                 ],
                 "answer": 0,
-                "why": "Oil holds about half the heat of water. A large batch pulls it far below frying temperature, and the food stews and soaks up oil."
+                "why": "Oil holds roughly half the heat of water per gram. Crowding the pot drags the temperature below frying range, leaving food pale and greasy."
               },
               {
-                "ask": "Why is tempura batter mixed with ice-cold water and only a few strokes?",
+                "ask": "Why is tempura batter mixed with ice-cold water and just a few strokes?",
                 "choices": [
-                  "To keep gluten from forming, so the crust fries thin and crisp",
-                  "To keep the vegetables cold",
-                  "To make the batter thicker",
-                  "So the batter does not brown"
+                  "To limit gluten development so the crust fries thin and crisp",
+                  "To keep the vegetables chilled",
+                  "To thicken the batter",
+                  "To stop the batter browning"
                 ],
                 "answer": 0,
-                "why": "Cold water and little stirring keep the flour's proteins from forming a chewy gluten network."
+                "why": "Cold water and minimal stirring keep wheat proteins from linking into a chewy, oil-trapping gluten network."
               },
               {
-                "ask": "A pan of oil catches fire. What should you do?",
+                "ask": "A pan of oil catches fire on the hob. What should you do?",
                 "choices": [
-                  "Turn off the heat and cover the pan with a lid, tray or fire blanket, then leave it",
-                  "Pour water on it",
-                  "Carry it outside",
-                  "Blow on it"
+                  "Turn off the heat and cover the pan with a tight lid, metal tray or fire blanket, then leave it to cool",
+                  "Pour water over it",
+                  "Carry the pan outside",
+                  "Blow the flames out"
                 ],
                 "answer": 0,
-                "why": "A cover cuts off the air. Water flashes into steam under the oil and throws burning oil across the room."
+                "why": "Covering the pan starves the fire of oxygen. Water sinks beneath burning oil, flashes to steam, and throws flames across the room."
               }
             ]
           }
@@ -252,16 +252,21 @@
     }
   ],
   "summary": [
-    "In oil at 170 to 190 °C, steam rushing out of the food keeps the oil out while the surface dries into a crust.",
-    "Most oil soaks in as fried food cools, so fry hot, in small batches, and drain on a rack at once.",
-    "Keep batters cold and barely mixed, so no gluten forms and the crust fries thin.",
-    "Never put water on burning oil; turn off the heat and cover the pan until it is cold."
+    "In oil at 170 to 190 °C, steam rushing out of the food holds oil at bay while the surface dries into a crisp crust.",
+    "Most oil enters after frying as cooling steam creates suction in the crust, so fry hot, work in small batches, and drain immediately on a rack.",
+    "Keep wheat batters ice-cold and barely stirred so gluten stays undeveloped and the shell fries light.",
+    "Never put water on an oil fire: switch off the heat and smother the pan with a lid, tray or fire blanket until cold."
   ],
   "footnotes": {
+    "oil-uptake": {
+      "kind": "digression",
+      "title": "Catching the oil red-handed",
+      "text": "In 1996, Swiss food scientists G. Ufheil and F. Escher tested when fried potatoes actually absorb fat by using red-dyed frying oil. Slices fried in clear oil and briefly dipped into red oil only as they cooled turned bright red on the outside, while slices fried in red oil and rinsed quickly before cooling picked up almost none. Roughly 80 percent of the oil in fried potato slices enters after they leave the fryer, pulled into cooling pores by condensing steam."
+    },
     "tempura": {
       "kind": "digression",
       "title": "A Portuguese word in a Japanese kitchen",
-      "text": "Frying in batter reached Japan with the Portuguese: traders from the 1540s, Jesuit missionaries from 1549, and from the 1570s a settled base at Nagasaki. The likeliest source of the word tempura is their Latin *tempora*, the Ember Days, seasons of fasting when Catholics gave up meat and ate fried fish and vegetables instead, though the derivation is not certain. By the eighteenth century tempura was sold from street stalls in Edo, now Tokyo, skewered and eaten standing up."
+      "text": "Batter-frying reached Japan via Portuguese traders in the 1540s, Jesuit missionaries from 1549, and the trading port established at Nagasaki in the 1570s. The likeliest origin of the word *tempura* is the Latin *quattuor tempora*, the Ember Days when Catholics abstained from meat and ate fried fish and vegetables instead, though some linguists link it to the Portuguese *tempero* (seasoning). By the eighteenth century, vendors in Edo (modern Tokyo) were frying tempura on skewers at street stalls to eat standing up."
     }
   }
 }
