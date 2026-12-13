@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.3",
+    "version": "0.4",
     "stage": "beta",
-    "date": "2026-12-07",
-    "note": "All three launch branches are written: tools, cuisines and lighter cooking, eighteen lessons beside the 29 in the trunk. None has been fact-checked yet.",
+    "date": "2026-12-13",
+    "note": "Every lesson has been fact-checked and copy-edited, with recipes tightened for the steps that most often go wrong and each cuisine's traditional staples named honestly.",
     "history": [
+      {
+        "version": "0.3",
+        "stage": "beta",
+        "date": "2026-12-07",
+        "note": "All three launch branches are written: tools, cuisines and lighter cooking, eighteen lessons beside the 29 in the trunk. None has been fact-checked yet."
+      },
       {
         "version": "0.2",
         "stage": "beta",

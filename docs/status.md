@@ -24,7 +24,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [Kitchen Theory](#cooking) | 0.3 beta | 47 | 0 | 0 | 2 | 0 | 0 | 45 |
+| [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| Kitchen Theory | 0.3 beta | 2026-12-07 | no: 2 to copy-edit |
+| Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -700,7 +700,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Kitchen Theory <a id="cooking"></a>
 
-`courses/cooking`, version 0.3 (beta, 2026-12-07). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. All 29 trunk lessons written 7 Dec 2026; 1 to 6 revised by Rob with Gemini; figures are drawn stills and live figures, with no photos planned for now.
+`courses/cooking`, version 0.4 (beta, 2026-12-13). Kitchen Theory. Outline v3 (7 Dec 2026) in project files cooking/outline.md: 29 trunk lessons and launch branches T, C and L. All 29 trunk lessons written 7 Dec 2026; 1 to 6 revised by Rob with Gemini; figures are drawn stills and live figures, with no photos planned for now.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -749,8 +749,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | L2 | How do you make a sauce creamy without cream? (`creamy`) | Lighter | done |  | What makes a sauce feel creamy, cashew cream, beans and starch, blended vegetables and the gluey potato, yogurt and silken tofu. |
 | L3 | How do you get crisp with less oil? (`less-oil`) | Lighter | done |  | What oil does in frying and what replaces it, drying first, a thin film of oil, contact heat, pre-browned crumbs, and using an air fryer well. |
 | L4 | What does sugar do in a dessert besides sweeten? (`less-sugar`) | Lighter | done |  | Sugar as a holder of water, a tenderiser, a browner, a foam and freezing aid and a preservative; which desserts take a cut and which do not; and sweetness from fruit, aroma and warmth. |
-| L5 | How do you build a filling bowl? (`protein-bowl`) | Lighter | awaiting Gemini review (queued 2026-12-07) |  | What makes a meal filling, how much protein common foods bring, pairing legumes and grains, and a bowl built to last the afternoon. |
-| L6 | How do you make takeaway at home, lighter? (`takeaway`) | Lighter | awaiting Gemini review (queued 2026-12-07) |  | Why takeaway food is rich, keeping the oil that does a job, onions softened under a lid, fat put where it is tasted, the oven in place of the fryer, and a lighter curry and sweet and sour. |
+| L5 | How do you build a filling bowl? (`protein-bowl`) | Lighter | done |  | What makes a meal filling, how much protein common foods bring, pairing legumes and grains, and a bowl built to last the afternoon. |
+| L6 | How do you make takeaway at home, lighter? (`takeaway`) | Lighter | done |  | Why takeaway food is rich, keeping the oil that does a job, onions softened under a lid, fat put where it is tasted, the oven in place of the fryer, and a lighter curry and sweet and sour. |
 
 ## Rocks & Minerals <a id="rocks"></a>
 
