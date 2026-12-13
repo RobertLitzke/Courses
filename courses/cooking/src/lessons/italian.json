@@ -13,7 +13,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Put two tins of plum tomatoes, five tablespoons of butter and a halved onion in a pot. Let it simmer uncovered for 45 minutes, crushing the tomatoes against the side with a spoon now and then, and lift out the onion at the end. Tossed with pasta, this sauce from Marcella Hazan's cookbooks tastes rounder and fuller than one built from garlic, herbs, wine and stock."
+          "text": "Tip two 400 g tins of plum tomatoes, five tablespoons of butter and a peeled, halved onion into a saucepan. Simmer uncovered for 45 minutes, crushing the tomatoes occasionally against the side of the pot, then lift out and discard the onion. Tossed with hot pasta, this famous sauce from Marcella Hazan tastes deeper and rounder than many sauces crowded with garlic, herbs, wine and stock."
         }
       ]
     },
@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "With three ingredients and salt, each one is tasted, and each does something the others cannot. The tomato brings sourness, sweetness and a good deal of free glutamate (lesson 5). The butter's fat dissolves the tomato's fat-soluble aromas and carries them round the mouth (lesson 4), and its richness softens the acid the way cream softens a sharp sauce (lesson 3). The onion gives up sugars and a mild savoury depth as it simmers, and is lifted out before its texture or its sharper notes take over."
+          "text": "When a sauce has only three ingredients and salt, you taste every single one, and each performs a role the others cannot. Plum tomatoes supply sweetness, bright acidity and abundant free glutamate (lesson 5). Butterfat dissolves fat-soluble tomato aromas and carries them across the palate (lesson 4), while softening sharp acidity much as cream softens a sharp sauce (lesson 3). The simmering onion lends gentle sweetness and savoury depth, then comes out at the end so the sauce stays silky and cleanly tomato-forward rather than chunky or overtly oniony."
         },
         {
           "type": "text",
-          "text": "The 45 minutes matter as much as the ingredients. Water boils off and concentrates the sauce, the raw, tinny edge of a tinned tomato cooks away, and the butter and tomato juices cook down into a glossy sauce with the fat showing in drops at the surface. A short simmer with the same three things tastes thin and sharp."
+          "text": "Those 45 minutes matter just as much as the ingredients. Uncovered simmering boils off excess water to concentrate flavour, cooks away the sharp, tinny edge of tinned tomatoes, and brings butter and tomato juices into a glossy sauce flecked with golden droplets on top. Simmer the same pot for only 10 minutes and it tastes thin and sharp."
         },
         {
           "type": "text",
-          "text": "Cacio e pepe (lesson 22) and spaghetti with garlic and oil (lesson T2) are built the same way, around one main ingredient with a few others to support it, so a watery tomato or a stale cheese shows at once."
+          "text": "Cacio e pepe (lesson 22) and spaghetti with garlic and oil (lesson T2) follow the same principle: build around one star ingredient with a small supporting cast, where a watery tomato or stale cheese has nowhere to hide."
         }
       ]
     },
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Parmigiano-Reggiano is aged for at least a year, usually two. Over that time enzymes break its proteins into free amino acids, glutamate among them, so a spoon of it grated over a dish adds salt and savouriness at once, as a seasoning more than a topping. The white grains that crunch in an old piece are crystals of another freed amino acid.[^crystals] The rind, too hard to grate, can simmer in a soup to give up the same savouriness (lesson 13). Pecorino romano, made from sheep's milk, is saltier and sharper, and the two are often used together."
+          "text": "Parmigiano-Reggiano ages for at least 12 months, and often 24 or more. Over those months, enzymes cleave milk proteins into free amino acids, including glutamate. A spoonful grated over pasta therefore works less like a mild topping and more like a seasoning, adding salt and savoury depth in one move. Those tiny crunchy white flecks in older wedges are crystals of another freed amino acid.[^crystals] Even the hard rind earns its keep: drop it into a simmering soup to donate glutamate to the broth (lesson 13). Sheep's-milk Pecorino Romano is saltier and sharper, so cooks frequently blend the two."
         }
       ]
     },
@@ -48,12 +48,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In Italy pasta carries just enough sauce to coat each piece, with little left in the bowl. Lift the pasta out of its salted water (lesson 2) a minute before it is done and add it to the pan with the sauce and a splash of its cooking water. Tossed over the heat for that last minute, it finishes cooking in the sauce, and the starch on its surface and in the water binds the fat and liquid into a coating that clings (lessons 21 and 22)."
+          "text": "In Italy, sauce coats each strand of pasta thinly rather than pooling underneath it. Pull the pasta from its salted water (lesson 2) a minute before it is fully tender, transfer it straight into the sauce pan, and add a splash of the starchy cooking water.[^bronze-die] Tossed briskly over medium heat for that final minute, the pasta absorbs flavour as it finishes cooking, while dissolved starch binds fat and water into a glossy emulsion that clings (lessons 21 and 22)."
         },
         {
           "type": "interactive_diagram",
           "id": "clue-board",
-          "caption": "A bowl of pasta where the sauce has pooled at the bottom and the pasta is slippery.",
+          "caption": "A bowl of pasta where the sauce has pooled at the bottom and the strands look slippery.",
           "task": "Show the clues one by one",
           "goal": "clues",
           "options": {
@@ -71,27 +71,27 @@
             "clues": [
               {
                 "name": "The sauce",
-                "text": "It had simmered for 45 minutes, and a spoon drawn through it left a clear line in the pan",
+                "text": "It simmered for 45 minutes; drawing a spoon across the pan left a clean trail.",
                 "rules": [
                   "The sauce was too thin"
                 ]
               },
               {
                 "name": "The colander",
-                "text": "The pasta went from the colander to the bowl without going under the tap",
+                "text": "The drained pasta went straight into the bowl without touching tap water.",
                 "rules": [
                   "The pasta was rinsed after draining"
                 ]
               },
               {
                 "name": "The sink",
-                "text": "The cooking water was poured away with the draining",
+                "text": "All the starchy cooking water went straight down the drain.",
                 "rules": []
               }
             ],
             "guess": "Why did the sauce slide off the pasta?",
-            "intro": "Guess first, then show the clues.",
-            "end": "The pasta was sauced in the bowl, without its water. Spooned onto bare drained pasta, even a thick sauce stays separate; tossed together over the heat with a little starchy water, the two bind."
+            "intro": "Guess first, then reveal the clues.",
+            "end": "The pasta was sauced in the bowl, without its water. Ladled over bare drained pasta, even a thick sauce slips straight off; tossed over heat with a splash of starchy water, fat and liquid bind onto every strand."
           }
         }
       ]
@@ -101,7 +101,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Many classic Italian dishes come from *cucina povera*, the cooking of households with little to spend: beans and pasta in one pot, stale bread soaked into soups and salads (lesson 28), a cheese rind saved for the minestrone. A dried pulse, a tin of tomatoes, a hard cheese, olive oil and a few fresh herbs or vegetables are enough, as the pasta e ceci below shows. The tomato itself is a newcomer to that cupboard.[^latini]"
+          "text": "Many beloved Italian dishes grew out of *cucina povera*, the resourceful cooking of households with tight budgets: beans and small pasta simmered in one pot, stale bread reviving salads and soups (lesson 28), a saved cheese rind enriching minestrone. Dried pulses, tinned tomatoes, a wedge of aged cheese, good olive oil and one or two fresh herbs are enough for dinner, as pasta e ceci demonstrates below. Remarkably, the tomato itself arrived in that cupboard relatively late.[^latini]"
         }
       ]
     },
@@ -112,20 +112,20 @@
           "type": "key_ideas",
           "title": "Serves 4 · Italian, after Marcella Hazan · 10 minutes active, 50 total",
           "points": [
-            "800 g (28 oz) whole plum tomatoes, from two tins, with their juice",
-            "70 g (5 tbsp) butter",
+            "Two 400 g tins (800 g / 28 oz total) whole plum tomatoes, with their juices",
+            "70 g (5 tbsp) unsalted butter",
             "1 medium onion, peeled and halved",
-            "About ¾ tsp fine salt",
-            "400 g (14 oz) spaghetti or rigatoni, and grated parmesan to serve"
+            "About ¾ tsp fine salt, plus more to taste",
+            "400 g (14 oz) spaghetti or rigatoni, plus grated parmesan to serve"
           ]
         },
         {
           "type": "text",
-          "text": "Put the tomatoes, butter and onion in a pot and bring to a gentle simmer. Cook uncovered for about 45 minutes, crushing the tomatoes against the side now and then, until the sauce has thickened and drops of fat float free on its surface. Lift out the onion, which can be eaten on toast, and season the sauce with salt."
+          "text": "Combine the tomatoes, butter and halved onion in a medium saucepan and bring to a gentle simmer. Cook uncovered for about 45 minutes, crushing the tomatoes occasionally against the side of the pot with a wooden spoon, until the sauce thickens and droplets of butter float free on the surface. Lift out the onion (it is delicious spread on warm toast) and season the sauce with salt."
         },
         {
           "type": "text",
-          "text": "Cook the pasta in well-salted water until a minute short of done. Lift it into the sauce with a ladle of its water and toss over medium heat for a minute until the sauce clings, adding a splash more water if it looks tight. Serve with parmesan."
+          "text": "Boil the pasta in generously salted water until 1 minute short of al dente. Transfer it straight into the sauce with a ladleful of pasta water and toss over medium heat for 1 minute until glossy and clinging, loosening with another splash of water if tight. Serve topped with grated parmesan."
         }
       ]
     },
@@ -136,23 +136,23 @@
           "type": "key_ideas",
           "title": "Serves 4 · Roman · 15 minutes active, 40 total",
           "points": [
-            "3 tbsp olive oil, plus more to finish",
-            "1 onion, 1 small carrot and 1 stick celery, finely chopped; 2 cloves garlic, sliced",
-            "1 sprig rosemary and a pinch of chilli flakes",
+            "3 tbsp olive oil, plus extra to finish",
+            "1 onion, 1 small carrot and 1 celery stick, finely chopped; 2 cloves garlic, sliced",
+            "1 sprig fresh rosemary and a pinch of chilli flakes",
             "1 tbsp tomato paste",
-            "Two 400 g (14 oz) tins chickpeas, one drained and one with its liquid",
-            "1 litre (4 cups) water or light vegetable stock, 1 tsp fine salt (½ tsp with stock) and a parmesan rind, if you have one",
-            "150 g (5 oz) small pasta such as ditalini, short tubes; any small shape works",
-            "To serve: black pepper, about 30 g (⅓ cup) grated parmesan and a little olive oil"
+            "Two 400 g (14 oz) tins chickpeas, one drained and one kept with its liquid",
+            "1 litre (4 cups) water or light vegetable stock, 1 tsp fine salt (½ tsp if using salted stock), and a parmesan rind if you have one",
+            "150 g (5 oz) small pasta such as ditalini (short tubes), or any small soup shape",
+            "To serve: freshly ground black pepper, about 30 g (⅓ cup) grated parmesan and olive oil"
           ]
         },
         {
           "type": "text",
-          "text": "Warm the oil in a heavy pot over medium heat and cook the onion, carrot and celery for 10 minutes until soft and sweet. Add the garlic, rosemary and chilli for a minute, then the tomato paste, and stir until it darkens. (Roman cooks often melt an anchovy fillet into the oil at this point; here the tomato paste and parmesan rind supply that savoury depth.) Add the chickpeas with the liquid from one tin, the water, salt and rind, and simmer for 10 minutes."
+          "text": "Warm the olive oil in a heavy pot over medium heat and sweat the onion, carrot and celery for 10 minutes until soft and sweet. Stir in the garlic, rosemary and chilli flakes for 1 minute, then fry the tomato paste until it darkens a shade. (Traditional Roman recipes often melt an anchovy fillet into the oil here; the caramelised tomato paste and parmesan rind build that savoury depth instead.) Add both tins of chickpeas along with the liquid from one tin, plus the water, salt and parmesan rind, and simmer for 10 minutes."
         },
         {
           "type": "text",
-          "text": "Lift out the rosemary and rind. Scoop out about a third of the chickpeas with some liquid, blend them smooth with a stick blender or in a jug blender, and stir them back. Add the pasta and simmer, stirring often so it does not catch, for the time on the packet, adding water if it gets too thick; the pasta's starch thickens the soup as it cooks. Let it rest for 5 minutes, then serve with a thread of olive oil, black pepper and parmesan."
+          "text": "Fish out the rosemary sprig and cheese rind. Scoop out roughly a third of the chickpeas with a splash of broth, blend them completely smooth with a stick or jug blender, and stir the purée back in. Tip in the pasta and simmer, stirring frequently so it does not stick, for the time on the packet. Add splashes of hot water if it thickens too far, as the pasta sheds starch into the pot. Let it rest for 5 minutes off the heat, then ladle into bowls finished with olive oil, black pepper and parmesan."
         }
       ]
     },
@@ -167,59 +167,59 @@
           "options": {
             "items": [
               {
-                "ask": "What does the butter do in a tomato sauce made with butter and onion?",
+                "ask": "What role does butter play in a tomato sauce made with butter and onion?",
                 "choices": [
-                  "Carries the tomato's aromas and softens its acidity",
-                  "Thickens the sauce like a roux",
-                  "Makes the sauce sweeter by adding sugar",
-                  "Stops the tomatoes from browning"
+                  "It carries fat-soluble tomato aromas and rounds off sharp acidity",
+                  "It thickens the sauce like a flour roux",
+                  "It sweetens the sauce by adding sugar",
+                  "It prevents the tomatoes from browning"
                 ],
                 "answer": 0,
-                "why": "Fat dissolves aroma compounds and coats the tongue, and its richness rounds off sharpness."
+                "why": "Fat dissolves aromatic compounds and coats the palate, softening sharp tomato acid into a rounder flavour."
               },
               {
-                "ask": "Why simmer that sauce for 45 minutes rather than 10?",
+                "ask": "Why simmer that three-ingredient tomato sauce for 45 minutes instead of 10?",
                 "choices": [
-                  "To concentrate it and cook off the raw taste of the tinned tomato",
+                  "To concentrate the sauce and mellow the sharp, tinny edge of the tomatoes",
                   "To kill bacteria in the tin",
-                  "To dissolve the onion",
-                  "To make the butter brown"
+                  "To dissolve the halved onion completely",
+                  "To brown the butter"
                 ],
                 "answer": 0,
-                "why": "Evaporation concentrates flavour, and the longer cook mellows the tomato and brings the fat and juices together."
+                "why": "Evaporation concentrates sweetness and glutamate while prolonged simmering softens sharp tinned notes and knits the sauce together."
               },
               {
-                "ask": "Why is parmesan grated over pasta used almost like a seasoning?",
+                "ask": "Why does grated parmesan act almost like a seasoning rather than just a cheese topping?",
                 "choices": [
-                  "Long ageing frees glutamate, so it adds salt and savouriness",
-                  "It adds sourness",
-                  "It thickens the sauce",
-                  "It cools the dish down"
+                  "Long ageing breaks proteins down into free glutamate, delivering salt and savoury depth together",
+                  "It adds crisp acidity",
+                  "It acts as a starch thickener",
+                  "It cools hot pasta quickly"
                 ],
                 "answer": 0,
-                "why": "Enzymes break proteins into free amino acids over a year or more of ageing, glutamate among them."
+                "why": "Over 12 to 24 months of ageing, enzymes release abundant free amino acids, especially umami-rich glutamate."
               },
               {
-                "ask": "Why toss pasta with its sauce and some cooking water over the heat?",
+                "ask": "Why finish pasta in the sauce pan with a splash of its cooking water over heat?",
                 "choices": [
-                  "The starch binds fat and water into a sauce that clings",
-                  "The water dilutes the salt",
-                  "It cools the pasta so it stays firm",
-                  "The heat melts the pasta's surface"
+                  "Dissolved starch binds fat and liquid into a glossy sauce that clings to every strand",
+                  "The water washes off excess salt",
+                  "It cools the pasta down so it stays firm",
+                  "Heat melts the outside of the pasta"
                 ],
                 "answer": 0,
-                "why": "Starch in the water and on the pasta works like an emulsifier, so the sauce coats instead of pooling."
+                "why": "Starch from the pasta and its cooking water emulsifies fat and liquid so the sauce coats rather than pooling."
               },
               {
-                "ask": "A pasta e ceci is too thin. What thickens it without adding anything new?",
+                "ask": "Your pasta e ceci looks too thin. How can you thicken it using only what is already in the pot?",
                 "choices": [
-                  "Blending some of the chickpeas and letting the pasta's starch cook into the liquid",
-                  "Adding flour",
-                  "Covering it and simmering it for another hour",
-                  "Adding more water"
+                  "Purée part of the chickpeas and let the pasta cook directly in the broth to release starch",
+                  "Whisk in plain flour",
+                  "Put the lid on and simmer for another hour",
+                  "Pour in extra water"
                 ],
                 "answer": 0,
-                "why": "Puréed chickpeas and the starch released by the pasta give body from what is already in the pot."
+                "why": "Blended chickpeas and starch shed directly from the simmering pasta give rich body without any extra thickener."
               }
             ]
           }
@@ -228,21 +228,26 @@
     }
   ],
   "summary": [
-    "With few ingredients each one is tasted, so build a dish around one main ingredient and give every other one a job.",
-    "A long, open simmer concentrates a tomato sauce and cooks out the raw taste of the tin.",
-    "Aged hard cheese seasons as much as it tops, bringing salt and glutamate together.",
-    "Finish pasta in its sauce with a splash of the starchy cooking water, so the two bind instead of pooling."
+    "When a dish uses few ingredients, every single one shows: centre the plate on one star ingredient and give every companion a clear job.",
+    "An uncovered 45-minute simmer concentrates tinned tomatoes, mellows their sharp edge and knits fat and juice into a glossy sauce.",
+    "Long-aged hard cheeses like Parmigiano-Reggiano season as much as they top, supplying salt and free glutamate together.",
+    "Always finish pasta in its sauce over heat with a splash of starchy cooking water so the sauce clings instead of pooling."
   ],
   "footnotes": {
     "crystals": {
       "kind": "digression",
       "title": "The crunch in old parmesan",
-      "text": "The white grains in a well-aged parmesan are not salt. They are mostly crystals of tyrosine, an amino acid freed as the cheese's proteins break down, which dissolves so poorly that it comes out of solution as the cheese ages. They form only with long ageing, and the same crystals turn up in aged gouda and comté, alongside crystals of calcium lactate."
+      "text": "Those crisp white specks in a wedge of aged Parmigiano-Reggiano are not salt crystals. They are mostly tyrosine, an amino acid freed as enzymes break down milk proteins over many months; tyrosine dissolves poorly in water, so it slowly crystallises out as the cheese dries. Similar crunchy crystals appear in aged Comté and Gouda, often alongside crystals of calcium lactate."
+    },
+    "bronze-die": {
+      "kind": "digression",
+      "title": "Bronze dies",
+      "text": "Check two boxes of dried spaghetti side by side: one looks glossy and yellow, the other pale and faintly dusty. The shiny pasta was extruded rapidly through slick Teflon-coated dies; the pale pasta was pushed slowly through traditional bronze dies, which leave microscopic scratches across every strand. That rougher surface holds sauce better and sheds extra starch into the boiling pot."
     },
     "latini": {
       "kind": "digression",
       "title": "Tomato sauce, 1692",
-      "text": "Tomatoes reached Europe from the Americas in the sixteenth century, and in Italy they were first grown as a curiosity; in 1544 the botanist Pietro Andrea Mattioli called them *pomi d'oro*, golden apples, from which *pomodoro* comes. One of the first printed recipes for a tomato sauce appeared in Naples in 1692, in Antonio Latini's *Lo scalco alla moderna*, as a sauce \"in the Spanish style\" of roasted tomatoes chopped with onion, peppers and wild thyme, dressed with salt, oil and vinegar. The first printed recipe for pasta with tomato sauce followed only in the 1830s, from the Neapolitan cook Ippolito Cavalcanti."
+      "text": "Tomatoes arrived in Europe from the Americas in the sixteenth century and were initially grown in Italy as ornamental curiosities. In 1544, botanist Pietro Andrea Mattioli described a yellow variety as *pomi d'oro* (golden apples), giving the fruit its Italian name, *pomodoro*. One of the earliest printed tomato sauce recipes appeared in Naples in 1692 in Antonio Latini's *Lo scalco alla moderna*: a sauce \"in the Spanish style\" of roasted tomatoes chopped with onion, peppers and wild thyme, dressed with salt, oil and vinegar. Pairing tomato sauce with pasta only reached print in the 1830s, in the Neapolitan nobleman Ippolito Cavalcanti's cookbook."
     }
   }
 }
