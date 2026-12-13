@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 54 | 0 | 0 | 0 |
+| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 51 | 0 | 0 | 3 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -58,7 +58,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 54 to copy-edit |
+| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 51 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
@@ -758,9 +758,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why is diamond hard and graphite soft? (`carbon`) |  | awaiting Gemini review (queued 2026-12-08) |  | Atoms and bonds as the cause of a mineral's properties, what a mineral is and what a rock is, and why to look at a wet or fresh surface. |
-| 2 | Why did the diamond cutter need a hammer? (`hard`) |  | awaiting Gemini review (queued 2026-12-08) |  | Hardness and the Mohs scale, the pocket scratch bands, telling a scratch from a powder trail, and toughness: why jade outlasts diamond under a hammer. |
-| 3 | Why does a calcite crystal show two of everything? (`calcite`) |  | awaiting Gemini review (queued 2026-12-08) |  | Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most stones in the field show no crystal faces. |
+| 1 | Why is diamond hard and graphite soft? (`carbon`) |  | done |  | How atoms and chemical bonds determine a mineral's properties, the difference between minerals and rocks, and why a wet or fresh surface matters. |
+| 2 | Why did the diamond cutter need a hammer? (`hard`) |  | done |  | Hardness and the Mohs scale, pocket scratch bands, telling a true scratch from a powder trail, and toughness: why jade survives blows that chip diamond. |
+| 3 | Why does a calcite crystal show two of everything? (`calcite`) |  | done |  | Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most field stones lack crystal faces. |
 | 4 | Why is the Black Prince's Ruby not a ruby? (`colour`) |  | awaiting Gemini review (queued 2026-12-08) |  | Why colour misleads in the field and matters in a gem, trace atoms in ruby, sapphire, emerald and amethyst, streak, and lustre. |
 | 5 | Is it gold? (`gold`) |  | awaiting Gemini review (queued 2026-12-08) |  | Heft and specific gravity, the gold pan and heavy minerals in streams, gold against pyrite, chalcopyrite and mica, and the magnet. |
 | 6 | How did Meissen make porcelain? (`feldspar`) |  | awaiting Gemini review (queued 2026-12-08) |  | Feldspar, the commonest mineral in the crust, told from quartz by its flash; the two feldspars and the two micas; feldspar weathering to clay; and porcelain from kaolin, quartz and feldspar. |
