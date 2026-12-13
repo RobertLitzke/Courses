@@ -8,6 +8,10 @@
 // The bridges sit on a last shelf; the map and the full listing are at #map
 // (page.ts).
 //
+// Under the desk, the reader's progress: each course begun, how many of its
+// lessons are done, and the lesson to open next in it, with the days in a row
+// a lesson was finished. Courses not begun are left out.
+//
 // Each book has a ribbon to keep it among the reader's favourites, and above the
 // shelves a filter shows all the books, only the favourites, or only those
 // under way (begun and not finished). Both are kept in this browser's storage,
@@ -15,6 +19,7 @@
 
 import { el, svg } from 'didactics/dom';
 import { effortLine } from 'didactics/effort';
+import { finishDays, localDay, streak } from 'didactics/streak';
 import type { Bridge, CatalogEntry, CatalogMap, LessonInfo } from '../registry';
 import { installSlip } from './install';
 import { splitIcon } from './split';
@@ -160,6 +165,94 @@ function welcome(courses: readonly CatalogEntry[], pick: () => number): HTMLElem
       el('p.facts', {}, el('span', {}, '15 to 25 minutes a lesson'), el('span', {}, 'works offline'), el('span', {}, 'no account')),
     ),
     one ? el('a.btn.gold', { href: lessonHref(one, one.lessonList[0]), title: `${one.title}: ${one.lessonList[0].title}` }, 'Show me one') : null,
+  );
+}
+
+/** One course on the progress overview. */
+export interface Standing {
+  course: CatalogEntry;
+  done: number;
+  total: number;
+  /** The lesson to open: the one under way, or the next to start; null when every lesson is done. */
+  place: Place | null;
+}
+
+/** Each course begun on this device, the most recent first and the finished ones last. */
+export function standings(courses: readonly CatalogEntry[], read: Read): Standing[] {
+  const where = places(courses, read);
+  const out: Standing[] = [];
+  for (const p of where) out.push({ course: p.course, done: Math.min(p.course.lessonCount, progress(p.course, read).done), total: p.course.lessonCount, place: p });
+  for (const c of courses) {
+    if (where.some((p) => p.course === c)) continue;
+    const { done } = progress(c, read);
+    if (done > 0 && done >= c.lessonCount) out.push({ course: c, done: c.lessonCount, total: c.lessonCount, place: null });
+  }
+  return out;
+}
+
+/** Days in a row, up to today, on which a lesson was finished in any course. */
+export function daysInARow(courses: readonly CatalogEntry[], read: Read, today: string): number {
+  return streak(courses.flatMap((c) => finishDays(readSave(c, read)?.lessons).map((d) => d.slice(0, 10))), today);
+}
+
+/** How many rows show before "Show all". */
+const OVERVIEW_ROWS = 4;
+
+function standingRow(s: Standing): HTMLElement {
+  const c = s.course;
+  const p = s.place;
+  return el(
+    'li.ov',
+    {},
+    icon(c),
+    el(
+      'div.ov-text',
+      {},
+      el('p.ov-title', {}, el('a', { href: `./${c.folder}/` }, c.title), el('span.ov-count', {}, `${s.done} of ${lessonsLine(s.total)}`)),
+      el('span.ov-bar', { role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(s.total), 'aria-valuenow': String(s.done), 'aria-label': `${c.title}: ${s.done} of ${lessonsLine(s.total)} done` }, el('i', { style: { width: `${s.total ? (s.done / s.total) * 100 : 0}%` } })),
+      el(
+        'p.ov-next',
+        {},
+        p
+          ? [p.part === null ? 'Next: ' : 'Continue: ', el('a', { href: lessonHref(c, p.lesson) }, p.lesson.title), p.part === null ? '' : `, part ${p.part + 1} of ${p.lesson.parts}`]
+          : '✓ Finished',
+      ),
+    ),
+  );
+}
+
+/** The progress overview: every course begun, with its lessons done and the one to open next. Null before anything is begun. */
+export function progressOverview(courses: readonly CatalogEntry[], read: Read, now: number): HTMLElement | null {
+  const all = standings(courses, read);
+  if (!all.length) return null;
+  const finished = all.reduce((n, s) => n + s.done, 0);
+  const days = daysInARow(courses, read, localDay(now));
+  const rows = all.map(standingRow);
+  const more = all.length - OVERVIEW_ROWS;
+  for (const r of rows.slice(OVERVIEW_ROWS)) r.hidden = true;
+  const toggle = more > 0
+    ? el('button.ov-more', {
+        type: 'button',
+        'aria-expanded': 'false',
+        onclick: () => {
+          const open = toggle!.getAttribute('aria-expanded') !== 'true';
+          toggle!.setAttribute('aria-expanded', String(open));
+          for (const r of rows.slice(OVERVIEW_ROWS)) r.hidden = !open;
+          toggle!.textContent = open ? 'Show fewer' : `Show ${more} more`;
+        },
+      }, `Show ${more} more`)
+    : null;
+  const facts = [
+    `${all.length} ${all.length === 1 ? 'course' : 'courses'} started`,
+    `${finished} ${finished === 1 ? 'lesson' : 'lessons'} finished`,
+    days >= 2 ? `${days} days in a row` : null,
+  ].filter((f): f is string => f !== null);
+  return el(
+    'section.overview',
+    { 'aria-label': 'Your progress' },
+    el('div.overview-head', {}, el('h2', {}, 'Your progress'), el('p', {}, facts.flatMap((f, i) => (i ? [' · ', el('span', {}, f)] : [el('span', {}, f)])))),
+    el('ol.overview-list', {}, rows),
+    toggle,
   );
 }
 
@@ -361,6 +454,7 @@ export function homePage(courses: readonly CatalogEntry[], read: Read, map: Cata
       el('nav.home-tools', { 'aria-label': 'Other pages' }, el('a.btn.ghost', { href: '#map' }, 'Map'), el('a.btn.ghost', { href: '#review' }, due ? `Review · ${due}` : 'Review'), el('a.btn.ghost', { href: '#settings' }, 'Settings')),
     ),
     desk,
+    progressOverview(courses, read, now),
     filterBar,
     empty,
     shelfEls,

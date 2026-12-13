@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { bridgeProblems, type BridgeSite } from 'didactics/bridges';
 import { readEncyclopedia } from 'didactics/vite';
 import { infoProblems, mapProblems, readCatalog, readMap, type CatalogEntry, type CatalogMap } from '../registry';
-import { begun, homePage, places, underWay } from '../src/home';
+import { begun, daysInARow, homePage, places, progressOverview, standings, underWay } from '../src/home';
 import { mapPage as catalogPage, regionBox, standing } from '../src/page';
 
 const courses = resolve(__dirname, '../../courses');
@@ -255,6 +255,50 @@ describe('the shelves', () => {
     // A finished course is not under way.
     store['soil.save'] = JSON.stringify({ lessons: { grit: { done: true }, water: { done: true }, worms: { done: true }, side: { done: true } } });
     expect(underWay(entry(), read)).toBe(false);
+  });
+
+  it('shows each course begun in the progress overview, with lessons done and the lesson to open', () => {
+    const read = saves({
+      'soil.save': { lessons: { grit: { done: true, finishedAt: '2026-12-11' }, water: { done: true, finishedAt: '2026-12-12' } } },
+      'e.save': { lessons: {}, resume: { volts: { part: 1, seen: Date.parse('2026-12-12T20:00:00Z') } } },
+      'f.save': { lessons: { one: { done: true, finishedAt: '2026-12-13' } } },
+    });
+    const finished = entry({ folder: 'fungi', title: 'Fungi', save: 'f.save', lessonCount: 1, lessonList: [{ id: 'one', n: 1, title: 'One', parts: 2 }] });
+    const untouched = entry({ folder: 'bats', title: 'Bats', save: 'b.save' });
+    const list = [entry(), electronics, finished, untouched];
+    expect(standings(list, read).map((s) => [s.course.folder, s.done, s.place?.lesson.id ?? null])).toEqual([['electronics', 0, 'volts'], ['soil', 2, 'worms'], ['fungi', 1, null]]);
+    expect(daysInARow(list, read, '2026-12-13')).toBe(3);
+    expect(daysInARow(list, read, '2026-12-15')).toBe(0);
+
+    const page = homePage(list, read, map, { now: new Date(2026, 11, 13, 9).getTime() });
+    const box = page.querySelector('.overview')!;
+    // Under the desk, above the shelves; a course not begun is not in it.
+    expect(page.querySelector('.desk + .overview + .shelf-filter')).not.toBeNull();
+    expect(box.querySelector('.overview-head p')!.textContent).toBe('3 courses started · 3 lessons finished · 3 days in a row');
+    const rows = [...box.querySelectorAll('.ov')];
+    expect(rows.map((r) => r.querySelector('.ov-title a')!.textContent)).toEqual(['Electronics', 'Soil', 'Fungi']);
+    expect(rows[0].querySelector('.ov-next')!.textContent).toBe('Continue: Volts, part 2 of 6');
+    expect(rows[1].querySelector('.ov-count')!.textContent).toBe('2 of 4 lessons');
+    expect(rows[1].querySelector('.ov-next a')!.getAttribute('href')).toBe('./soil/#/lesson/worms');
+    expect(rows[1].querySelector('.ov-bar')!.getAttribute('aria-valuenow')).toBe('2');
+    expect(rows[2].querySelector('.ov-next')!.textContent).toBe('✓ Finished');
+    expect(box.querySelector('.ov-more')).toBeNull();
+  });
+
+  it('leaves the overview out before anything is begun, and folds a long one', () => {
+    expect(progressOverview([entry()], () => null, Date.now())).toBeNull();
+    expect(homePage([entry()], () => null, map, { installed: true }).querySelector('.overview')).toBeNull();
+    const many = Array.from({ length: 6 }, (_, i) => entry({ folder: `c${i}`, title: `C${i}`, save: `c${i}.save` }));
+    const box = progressOverview(many, (k) => JSON.stringify({ lessons: { grit: { done: true, finishedAt: k === 'c0.save' ? '2026-12-13' : '2026-01-01' } } }), new Date(2026, 11, 13, 9).getTime())!;
+    const hidden = () => [...box.querySelectorAll<HTMLElement>('.ov')].filter((r) => r.hidden).length;
+    // One day is not yet a streak worth a word.
+    expect(box.querySelector('.overview-head p')!.textContent).not.toMatch(/in a row/);
+    expect(hidden()).toBe(2);
+    const more = box.querySelector<HTMLButtonElement>('.ov-more')!;
+    expect(more.textContent).toBe('Show 2 more');
+    more.click();
+    expect(hidden()).toBe(0);
+    expect(more.textContent).toBe('Show fewer');
   });
 
   it('offers the next trunk lesson when nothing is under way', () => {
