@@ -5,7 +5,7 @@
   "teaches": "Caching in front of a database, hit-rate arithmetic, invalidation, and consistent hashing",
   "summary": [
     "**Database load is (1 − hit rate) of reads.** Raising the hit rate from 90% to 99% cuts database load to a tenth, so a database sized for misses fails when the cache does.",
-    "**memcached servers know nothing of each other.** They keep no disk copies or replicas, the client hashes each key to pick a server, and with cache-aside the application fills the cache after a miss.",
+    "**memcached is a pool of independent servers.** The servers know nothing of each other and keep no disk copies or replicas, the client hashes each key to pick a server, and with cache-aside the application fills the cache after a miss.",
     "**Delete cache entries on writes, never update them.** Two concurrent updates can arrive out of order and leave a stale value indefinitely, while two deletes leave the entry empty in either order.",
     "**Consistent hashing moves only the necessary keys.** Hash modulo n moves about 91% of keys when 10 servers become 11, while a ring moves only the eleventh on the new server's arc."
   ],
@@ -19,7 +19,7 @@
         },
         {
           "type": "text",
-          "text": "In May 2003 Brad Fitzpatrick wrote a program to put that spare memory to work. It ran on any machine with RAM to give and stored values under keys, handing them back when asked. He called it **memcached**. It kept nothing on disk, made no copies, and its servers did not know about each other. If one restarted, whatever it held was gone, and the program reading from it queried the database instead, as it would have without the cache. Within a few years Facebook, Wikipedia, YouTube, Twitter and thousands of other sites ran it.[^memcached]"
+          "text": "In May 2003 Brad Fitzpatrick wrote a program to put that spare memory to work and called it **memcached**. A memcached server ran on each machine with RAM to give, storing values under keys and handing them back when asked. Together the servers formed one **distributed cache**, a pool whose capacity was the memory of all its machines. The client library inside the web application hashed each key to choose the server that held it, so every web server looked for a given key on the same machine. The servers kept nothing on disk, made no copies, and did not know about each other. If one restarted, the keys it held were gone, and readers of those keys queried the database instead, as they would have without the cache. Within a few years Facebook, Wikipedia, YouTube, Twitter and thousands of other sites ran it.[^memcached]"
         },
         {
           "type": "text",
@@ -42,7 +42,7 @@
         },
         {
           "type": "text",
-          "text": "The cluster has no leader and no shared state. The client library holds the list of servers and picks one for each key by hashing it, so the same key always goes to the same server. The latency figures from Lesson 1 show why querying a cache on another machine is worthwhile. A network round trip inside the datacentre takes about 0.5 ms, while a database query that reads from disk takes several milliseconds, and one that queues behind other queries (Lesson 2) takes even longer."
+          "text": "The pool has no leader and no shared state. Every client holds the same list of servers and picks one for each key by hashing it, so the same key always goes to the same server. Because each key lives on exactly one server, the pool holds the sum of its servers' memory, and a write needs to delete a key in only one place. A separate cache inside each web server would instead keep dozens of copies of the same popular items, each needing its own invalidation. The latency figures from Lesson 1 show why querying a cache on another machine is worthwhile. A network round trip inside the datacentre takes about 0.5 ms, while a database query that reads from disk takes several milliseconds, and one that queues behind other queries (Lesson 2) takes even longer."
         }
       ]
     },
@@ -51,7 +51,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The usual way to use memcached is called **cache-aside**, where the application queries the cache first. If the item is there (a **hit**), the cache returns the answer. If not (a **miss**), the application queries the database, sends the reply on, and stores it in the cache for next time. The cache never communicates with the database; the application handles both steps."
+          "text": "The usual way to use memcached is called **cache-aside**, where the application first queries the cache server that holds the key. If the item is there (a **hit**), the cache returns the answer. If not (a **miss**), the application queries the database, sends the reply on, and stores it in the cache for next time. The cache never communicates with the database; the application handles both steps."
         },
         {
           "type": "text",
@@ -60,7 +60,7 @@
         {
           "type": "interactive_diagram",
           "id": "memcached-flow",
-          "caption": "Cache-aside at 20,000 reads a second in front of a database with a capacity of 4,000 reads a second (the dots run at a two-hundredth of that rate, in slow motion). Blue dots are requests and green dots are responses. A request answered at the cache is a hit, and one that proceeds to the database is a miss.",
+          "caption": "Cache-aside at 20,000 reads a second, through a pool of 16 memcached servers, in front of a database with a capacity of 4,000 reads a second (the dots run at a two-hundredth of that rate, in slow motion). Blue dots are requests and green dots are responses. A request answered at the cache is a hit, and one that proceeds to the database is a miss.",
           "goal": "ninetynine",
           "task": "Estimate how much the database load falls when the hit rate rises from 90% to 99%, then raise the hit rate to 99%.",
           "aspect_ratio": 2.9
@@ -84,12 +84,12 @@
         },
         {
           "type": "text",
-          "text": "The simplest invalidation strategy is to update the cache with the new value on every write, but this introduces a race condition. Suppose two writers update the same row at nearly the same time: writer A writes v1 to the database, and then writer B writes v2. Each writer then sends its value to the cache. If writer A is delayed between its two steps by a runtime pause or a slow network packet, writer B's cache update arrives first and writer A's arrives second. The database now holds v2 while the cache holds v1, and the cache will serve stale data until the entry expires."
+          "text": "The simplest invalidation strategy is to update the cache with the new value on every write, but this introduces a race condition. Suppose two writers update the same row at nearly the same time: writer A writes v1 to the database, and then writer B writes v2. Each writer then sends its value to the cache server that holds the key. If writer A is delayed between its two steps by a runtime pause or a slow network packet, writer B's cache update arrives first and writer A's arrives second. The database now holds v2 while the cache holds v1, and the cache will serve stale data until the entry expires."
         },
         {
           "type": "interactive_diagram",
           "id": "memcached-race",
-          "caption": "Two writers update the same row, and writer A pauses briefly between updating the database and updating the cache. Time runs down the page.",
+          "caption": "Two writers update the same row, and writer A pauses briefly between updating the database and updating the cache. The cache lane is the memcached server that the row's key hashes to. Time runs down the page.",
           "goal": "delete",
           "task": "Run the simulation with set on write, then with delete on write.",
           "aspect_ratio": 1.47

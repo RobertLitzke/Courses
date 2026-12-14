@@ -231,7 +231,7 @@
     "fitzpatrick": {
       "kind": "digression",
       "title": "Danga's tools",
-      "text": "Fitzpatrick's company, Danga Interactive, wrote much of the infrastructure software LiveJournal needed and released it as open source: memcached (covered in lesson 5), the load balancer Perlbal, the distributed file store MogileFS and the job queue Gearman. Six Apart acquired LiveJournal and Danga Interactive in January 2005."
+      "text": "Fitzpatrick's company, Danga Interactive, wrote much of the infrastructure software LiveJournal needed and released it as open source: the distributed memory cache memcached (covered in lesson 5), the load balancer Perlbal, the distributed file store MogileFS and the job queue Gearman. Six Apart acquired LiveJournal and Danga Interactive in January 2005."
     },
     "names": {
       "kind": "technical",

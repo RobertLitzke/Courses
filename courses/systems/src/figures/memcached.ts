@@ -99,7 +99,7 @@ export const FIGS = {
     });
     // In memory: a hash table of items, each on a least-recently-used list.
     const y0 = 196;
-    p.push(small(16, y0, 'In memory: a hash table of items, oldest-used evicted first', { bold: true }));
+    p.push(small(16, y0, 'In each server\'s memory: a hash table of items, oldest-used evicted first', { bold: true }));
     for (let i = 0; i < 6; i++) {
       const x = 22 + i * 24;
       p.push(svg('rect', { x, y: y0 + 12, width: 22, height: 18, fill: COL.paper, stroke: COL.cache, 'stroke-width': 1 }));
@@ -136,6 +136,8 @@ export const FIGS = {
     ];
     const d = liveDiagram(ctx, { parts, links, seed: 8 }, {
       w: W, h: 150, lines: 3, speed: 150,
+      // Both are pools, not single machines: the client hashes each key to one of the cache servers.
+      sub: (p) => (p.id === 'web' || p.id === 'cache' ? `${p.servers} servers` : undefined),
       onFrame: () => {
         if (!open()) return;
         const c = cacheAside(READS, h);
@@ -165,7 +167,7 @@ export const FIGS = {
       { id: 'a', label: 'Writer A' },
       { id: 'b', label: 'Writer B' },
       { id: 'db', label: 'Database' },
-      { id: 'cache', label: 'Cache' },
+      { id: 'cache', label: 'Cache server' },
     ];
     const T = 160;
     const view = sequenceView(f.svg, { x: 0, y: 4, w: W, h: 292, lanes, tMax: T, colors: SEQUENCE });
