@@ -1,0 +1,13 @@
+{
+  "name": "playboard",
+  "version": "0.1.0",
+  "description": "A football field for lesson figures: plays written as data, drawn as a broadcast-style board, run with a play button and a time scrubber, with a what-if switch and a guess-first read. Shared by courses (Xs and Os).",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

@@ -7,6 +7,7 @@
     "more-course-icons-2": { "file": "sources/more-course-icons-2.jpg", "note": "Rob, 2026-11-07: Bats, Rivers & Sea, Water Life, The Home, Bicycles, Radio, Cities, Coming Soon (bats.png and rivers.png were the stand-ins before it)" },
     "philosophy-icon": { "file": "sources/philosophy.jpg", "note": "Rob, 2026-11-27: Philosophy (replaces the drawn stand-in)" },
     "textiles-icon": { "file": "sources/textiles.jpg", "note": "Rob, 2026-11-27: Fabric & Form (textiles)" },
+    "football-sheet": { "file": "sources/football-sheet.jpg", "note": "Rob, 2026-12-19: three 1970s-style football tiles; the left, The Spiral, is Xs and Os" },
     "sky-light-icon": { "file": "sources/sky-light.png", "note": "2026-12-01: the Clouds and Astronomy icons cut corner to corner, as the catalog draws a bridge (catalog/src/split.ts); a stand-in for the Light in the sky bridge until it has a painting of its own" },
     "big-zoom-icon": { "file": "sources/big-zoom.jpg", "note": "2026-12-01: The sky at 2000 mm, the Out of Auto and Astronomy tiles split corner to corner (a stand-in until a painted one)" }
   },
@@ -34,7 +35,7 @@
     "rivers": { "sheet": "more-course-icons-2", "box": [676, 317, 483, 483], "to": "courses/rivers" },
     "cooking": { "file": "sources/cooking.png", "to": "courses/cooking", "note": "Rob, 2026-12-07: a painted pot on a green tile, for Kitchen Theory" },
     "rocks": { "file": "sources/rocks.png", "to": "courses/rocks", "note": "Rob, 2026-12-07: red crystals on a black tile, for Rocks & Minerals" },
-    "football": { "file": "sources/football.png", "to": "courses/football", "note": "Stand-in drawn by Claude, 2026-12-19: a football with chalk X and O on a maroon tile, for Xs and Os; replace with a painted tile if Rob wants one" },
+    "football": { "sheet": "football-sheet", "box": [105, 378, 757, 757], "to": "courses/football", "note": "Rob, 2026-12-19: The Spiral, for Xs and Os" },
     "forest-floor": { "file": "sources/forest-floor.png", "to": "courses/forest-floor", "note": "Bridge, 2026-12-01: the Dirt and Fungi icons split corner to corner, as the catalog draws a bridge (catalog/src/split.ts)" },
     "salish-sea": { "sheet": "more-course-icons", "box": [990, 289, 548, 548] },
     "music-theory": { "sheet": "course-icons-2", "box": [1211, 1688, 470, 469] },

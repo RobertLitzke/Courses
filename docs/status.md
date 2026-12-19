@@ -26,6 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 48 | 0 | 0 | 6 |
+| [Xs and Os](#football) | 0.1 beta | 1 | 35 | 0 | 0 | 1 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -59,6 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 48 to copy-edit |
+| Xs and Os | 0.1 beta | 2026-12-19 | no: 35 lessons to write, 1 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
@@ -812,6 +814,49 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 605 | Where will lithium come from? (`lithium`) |  | awaiting Gemini review (queued 2026-12-08) |  | Arfwedson's analysis of petalite in 1817 and the naming of lithium; pegmatites, the last watery melt of a granite, and the rare elements they gather; spodumene and lepidolite; lithium from hard rock, desert brines and clay; the rare earths, named from a Swedish quarry at Ytterby, and the magnets made from them; and why both are mined in so few places. |
 | 701 | How do you start a collection? (`collection`) |  | awaiting Gemini review (queued 2026-12-08) |  | James Smithson, the chemist whose fortune founded the Smithsonian, and the fire that destroyed his minerals and notes; why a collection is the stones and their records together; numbering each stone and keeping a catalogue, with a copy kept elsewhere; choosing what to keep and how big; and trays, boxes and ways to arrange a collection. |
 | 702 | How do you clean a specimen? (`cleaning`) |  | awaiting Gemini review (queued 2026-12-08) |  | Byne's disease, the white bloom on shells and calcite in old oak cabinets, blamed on bacteria in 1899 and traced to acid fumes from the wood; cleaning with water, soap and soft brushes; which stones water, heat, vinegar or vibration will harm; using vinegar to free quartz from calcite; and storing specimens away from damp, sunlight and acid fumes, with pyrite decay as a warning. |
+
+## Xs and Os <a id="football"></a>
+
+`courses/football`, version 0.1 (beta, 2026-12-19). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+
+| Code | Lesson | Branch | Status | Also waiting on | What it covers |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Why does a team get four tries to go ten yards? (`downs`) |  | awaiting fact check |  | The field, downs and distance, scoring, and the line of scrimmage that split football from rugby. |
+| 2 | What makes a formation legal? (`formation`) |  | planned, listed as coming |  | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
+| 3 | Why does an offense count the defenders in the box? (`gaps`) |  | planned, listed as coming |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
+| 4 | Why do receivers run past the first-down marker? (`routes`) |  | planned, listed as coming |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
+| 5 | How does a defense wall off every gap? (`fronts`) |  | planned, listed as coming |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
+| 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | planned, listed as coming |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
+| 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | planned, listed as coming |  | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
+| 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | planned, listed as coming |  | How scoring values changed, the drop kick, and the punt as a weapon. |
+| 9 | Why was the first forward pass a gamble? (`pass`) |  | planned, listed as coming |  | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |
+| 10 | How did Carlisle beat the big schools? (`wing`) |  | planned, listed as coming |  | Pop Warner's single wing, Jim Thorpe, and deception in the backfield. |
+| 11 | How did defenses build a wall against the single wing? (`seven`) |  | planned, listed as coming |  | The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski. |
+| 12 | How did a college game become a professional league? (`pros`) |  | planned, listed as coming |  | Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban. |
+| 13 | How did the Bears win a championship 73 to 0? (`motion`) |  | planned, listed as coming |  | The modern T formation, the man in motion, and the quarterback at the center of the offense. |
+| 14 | Why leave a defender unblocked on purpose? (`option`) |  | planned, listed as coming |  | The split T, the option read, the veer and the wishbone's triple option. |
+| 15 | How did the Giants build the modern 4-3? (`fourthree`) |  | planned, listed as coming |  | Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker. |
+| 16 | Why could everyone see the Packers sweep coming? (`sweep`) |  | planned, listed as coming |  | Lombardi's power sweep, running to daylight, and Jim Brown. |
+| 17 | Why is the 1958 championship called the greatest game? (`tv`) |  | planned, listed as coming |  | Unitas and Berry, television, the AFL's passing game and Super Bowl III. |
+| 18 | Why did kickers start kicking sideways? (`toe`) |  | planned, listed as coming |  | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
+| 19 | How did 1970s defenses choke the game down? (`seventies`) |  | planned, listed as coming |  | Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back. |
+| 20 | Why did teams take a lineman off the field? (`threefour`) |  | planned, listed as coming |  | The 3-4 front, the nose tackle, and the disguised fourth rusher. |
+| 21 | What changed when defenders could no longer hit receivers? (`rules78`) |  | planned, listed as coming |  | The 1978 contact and blocking rules, narrower hash marks, and the passing boom in the numbers. |
+| 22 | Why did San Diego number its routes? (`coryell`) |  | planned, listed as coming |  | Air Coryell, the numbered route tree, vertical stretches and the receiving tight end. |
+| 23 | How can a short pass replace a run? (`westcoast`) |  | planned, listed as coming |  | Bill Walsh's West Coast offense, progressions, scripted plays, and The Catch. |
+| 24 | How did Lawrence Taylor and the 46 break pass protection? (`rush`) |  | planned, listed as coming |  | The edge rusher and the left tackle, the 46 front, stunts, and the hot receiver. |
+| 25 | Why would a defensive lineman drop into coverage? (`zoneblitz`) |  | planned, listed as coming |  | LeBeau's zone blitz: five rushers, three deep, three under, and simulated pressure. |
+| 26 | What if the receivers choose their routes after the snap? (`shoot`) |  | planned, listed as coming |  | The run and shoot, the Air Raid, option routes, Mesh and Four Verticals. |
+| 27 | Why did a middle linebacker run 20 yards downfield? (`tampa`) |  | planned, listed as coming |  | Cover 2's weak middle, the Tampa 2, and the Smash concept. |
+| 28 | Why did the option come back in the shotgun? (`read`) |  | planned, listed as coming |  | The zone read, the spread emptying the box, and the scrape exchange. |
+| 29 | How does a run play work without a fixed hole? (`zone`) |  | planned, listed as coming |  | Zone blocking, the wide zone and its cutback, play action and pre-snap motion. |
+| 30 | How can one play be a run and a pass? (`rpo`) |  | planned, listed as coming |  | The run-pass option, the conflict defender, and the downfield blocking rule. |
+| 31 | How did defenses stop choosing between man and zone? (`match`) |  | planned, listed as coming |  | Pattern-match coverage: Cover 3 match and Quarters. |
+| 32 | Why are modern defenses inviting teams to run? (`fangio`) |  | planned, listed as coming |  | Two-high shells, the nickel as base, light boxes, Tite fronts and creepers. |
+| 33 | What happens in the forty seconds before the snap? (`chess`) |  | planned, listed as coming |  | Audibles, hard counts, disguise and rotation, the helmet radio, and the week's game plan. |
+| 34 | Why does the kickoff look so different now? (`kickoff`) |  | planned, listed as coming |  | Coverage lanes and returns, onside kicks, punt protection, fakes and the 2024 kickoff. |
+| 35 | Why do coaches go for it on fourth down now? (`fourth`) |  | planned, listed as coming |  | Expected points, win probability, and the choice between going for it, kicking and punting. |
+| 36 | Can you call both sides of the ball? (`filmroom`) |  | planned, listed as coming |  | Six real snaps to read from the quarterback's seat and the coordinator's booth. |
 
 ## Clocks in living things <a id="clocks"></a>
 

@@ -10,6 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run"
   },
+  "dependencies": {
+    "playboard": "*"
+  },
   "devDependencies": {
     "@fontsource-variable/fraunces": "^5.2.0",
     "@types/node": "^20.19.43",

@@ -1,0 +1,212 @@
+{
+  "id": "downs",
+  "n": 1,
+  "title": "Why does a team get four tries to go ten yards?",
+  "teaches": "The field, downs and distance, scoring, and the line of scrimmage that split football from rugby",
+  "parts": [
+    {
+      "title": "A game nobody tried to win",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In November 1881 Princeton and Yale met at the Polo Grounds in Manhattan for the championship of college football, and for most of the afternoon neither tried to score.[^polo] Princeton got the ball early and kept it for nearly the whole first half, its players falling on it, picking it up and falling on it again. After the break Yale did the same. Nothing in the rules forced either side to move forward, and a team that could not lose the ball could not lose the game. It ended 0 to 0, as the same fixture had the year before, and the crowd went home angry."
+        },
+        {
+          "type": "text",
+          "text": "The game they were playing had changed shape only a few years earlier. When Rutgers beat Princeton 6 to 4 in New Brunswick in 1869, in what is counted as the first intercollegiate game, the rules were closer to soccer. In 1876 Harvard, Yale, Princeton and Columbia agreed on rules taken from English rugby, in which play restarts with a **scrum**: both packs bind together around the ball and shove until it squirts out to one side or the other. Possession in a scrum is a matter of luck and weight."
+        },
+        {
+          "type": "text",
+          "text": "Walter Camp, a Yale player who sat on the rules convention for nearly fifty years, wanted something more orderly. In 1880 he persuaded the convention to replace the scrum with a [[line of scrimmage|los]]: the ball is set down, each side lines up on its own side of it, and one player of the team that has the ball puts it in play by snapping it back to a teammate.[^snap] The same year Camp cut each side from fifteen players to eleven. The change gave one team clear possession at every restart, and that is what made the 1881 game possible. A side that kept the ball did not have to do anything with it."
+        }
+      ]
+    },
+    {
+      "title": "Five yards in three downs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Camp's answer came the next spring. From 1882 a team had three plays, called **downs**, to gain five yards. If it did, it earned three more; if it failed, the ball went to the other side where the last play ended. A team could also keep the ball by losing ten yards in three downs, a loophole that lasted only a short while. To let the officials measure, the field was chalked with lines across it every five yards, and the grid of lines gave the game its nickname.[^gridiron]"
+        },
+        {
+          "type": "text",
+          "text": "The distance and the number of tries set how hard it is to keep the ball, and the right balance depends on how far one play usually goes. In the 1880s almost every play was a run into a crowd, and most gained between nothing and four yards. Today a play is a run or a pass, and the spread of gains is much wider: about a quarter gain nothing at all, most of the rest gain a few yards, and a handful gain twenty or more. The figure below runs twelve drives from a team's own 25-yard line under whatever rule you set. It uses rough shapes for each kind of offense, not real league numbers, and it goes for it on every last down, which real teams seldom do."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "downs",
+          "caption": "Twelve drives from the offense's own 25. Each bar is one drive: yellow ticks are first downs, a gold bar reached the end zone.",
+          "task": "Set the rule of 1882: runs only, 5 yards, 3 downs",
+          "goal": "rules"
+        },
+        {
+          "type": "text",
+          "text": "With runs only, five yards in three downs is generous: a team keeps the ball about three times in four, and drives often go the length of the field. When the rules were rewritten in 1906 to open up a game that had grown dangerous (lesson 7), the distance doubled to ten yards in three downs. Set that rule with runs only and fewer than one series in three succeeds. Offenses struggled, which is one reason the forward pass, also made legal in 1906, slowly caught on. In 1912 the rule makers added a fourth down, and ten yards in four downs has stood ever since."
+        },
+        {
+          "type": "text",
+          "text": "Today's mix of runs and passes converts ten yards in four downs most of the time when every fourth down is played. In practice a team facing fourth down far from the end zone usually punts, kicking the ball away so the other side starts deep in its own half, which makes the real rule closer to ten yards in three downs with a fourth kept in reserve. When to use that fourth down is the subject of lesson 35."
+        }
+      ]
+    },
+    {
+      "title": "The field",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The modern field has been set since 1912. It is 100 yards from goal line to goal line, with an **end zone** 10 yards deep beyond each, so 120 yards in all, and it is 53⅓ yards (160 feet) wide. A yard line crosses it every five yards, numbered every ten from each goal line up to the 50 in the middle, so a team on its own 25 has 75 yards to go. Two rows of short **hash marks** run down the middle. When a play ends near a sideline, the ball is brought in to the nearer hash mark for the next play, so every play starts somewhere between the hashes."
+        },
+        {
+          "type": "diagram",
+          "id": "field",
+          "caption": "The field from above, with an offense on its own 25 going right: the line of scrimmage in blue, the line to gain in yellow. The goalposts stand on the end lines."
+        },
+        {
+          "type": "text",
+          "text": "Television marks the two lines that matter on every play. The blue [[line of scrimmage|los]] runs through the ball, and the yellow [[line to gain|first]] sits ten yards on, or wherever the current set of downs ends.[^yellow] Neither is painted on the grass. The officials carry a pair of poles joined by a ten-yard chain along the sideline to mark the same distance, and when a play ends close to the line they bring the chain onto the field to measure."
+        }
+      ]
+    },
+    {
+      "title": "Ways to score",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **touchdown**, worth 6 points, is scored by carrying the ball into the opponent's end zone or catching a pass there. The scoring team then gets one more play, the **try**: a kick through the goalposts from short range for 1 point, or a run or pass into the end zone from close in for 2.[^two] A **field goal**, a kick through the goalposts from anywhere on the field during the normal run of play, is worth 3. A **safety**, worth 2 to the defense, comes when the offense is tackled in its own end zone."
+        },
+        {
+          "type": "text",
+          "text": "These values were argued over for thirty years. In 1883 a field goal counted 5 points and a touchdown 4, so a good kicker mattered more than a good runner, and lesson 8 follows how the numbers moved until the touchdown reached 6 in 1912. Each change shifted what a coach should try for, which is a pattern the course will see again and again: the rules set the price of each choice, and teams follow the price."
+        }
+      ]
+    },
+    {
+      "title": "One play, start to finish",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A football game is a string of separate plays, each a few seconds long, with a pause between them. In the pause the offense meets in a **huddle** (or reads its call from the sideline) and lines up; the defense lines up opposite. Then the ball is snapped and everyone moves at once until the ball carrier is tackled, steps out of bounds, scores, or a pass falls incomplete, and the officials blow the whistle. Where the ball went down becomes the line of scrimmage for the next play."
+        },
+        {
+          "type": "text",
+          "text": "The board below draws a play the way the rest of the course will. Seen from above, the offense is in blue at the bottom going up the field and the defense in red at the top. Before the snap the white lines show each offensive player's assignment. Press Play to run it, or drag the time slider to step through it; Half speed slows it down. The ticks on the slider mark the moments the text below the field describes."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "First and 10: a run up the middle from the I formation, against a 4-3 defense.",
+          "task": "Run the play to the whistle",
+          "goal": "watch",
+          "options": { "play": "first-down" }
+        },
+        {
+          "type": "text",
+          "text": "Broadcasters and coaches name every situation by down and distance: \"second and 6\" is the second down with six yards still to gain. \"Third and long\" means a third down with many yards to go, when the defense expects a pass, and \"fourth and 1\" is the last down, needing one yard. The play you just ran used both halves of a first down's arithmetic: four yards gained, six still owed, three downs left to find them."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on downs, the field and scoring.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Princeton and Yale play to 0 to 0 in 1881?",
+                "choices": [
+                  "The new line of scrimmage gave a team clear possession, and nothing forced it to gain ground, so each side kept the ball for a half",
+                  "Neither team was allowed to kick, so the ball could not be advanced",
+                  "The game was stopped by the referee for fighting before anyone scored",
+                  "Scoring was not counted until 1883, so the result was recorded as a tie"
+                ],
+                "answer": 0,
+                "why": "Camp's line of scrimmage of 1880 gave one side the ball at every restart, and until downs arrived in 1882 a team that held it had no reason to give it up. Kicking was legal, the game was not called off, and points were counted before 1883, just at other values."
+              },
+              {
+                "ask": "A team has the ball \"second and 6\". What does that mean?",
+                "choices": [
+                  "It is on its second down and needs 6 more yards for a first down",
+                  "It has gained 6 yards on its second play of the game",
+                  "It is 6 yards from the end zone on second down",
+                  "It has 6 seconds to run its second play"
+                ],
+                "answer": 0,
+                "why": "Down and distance names the down and the yards still needed to reach the line to gain. It says nothing about the end zone, the game clock or the total gained."
+              },
+              {
+                "ask": "In 1906 the distance went up to 10 yards in three downs. Why did offenses of the time find that so hard?",
+                "choices": [
+                  "Almost every play was a run that gained a few yards at most, so three of them rarely added up to ten",
+                  "The field was made longer at the same time",
+                  "The ball was placed farther back after every play",
+                  "Teams had to punt on third down"
+                ],
+                "answer": 0,
+                "why": "With runs averaging two or three yards, ten yards in three tries succeeded less than a third of the time; the fourth down added in 1912 restored the balance. The field did not grow, the ball was spotted where the play ended, and nothing forced a punt."
+              },
+              {
+                "ask": "A team trails by 8 points and scores a touchdown. What does it need on the try to tie the game?",
+                "choices": [
+                  "A run or pass into the end zone for 2 points",
+                  "A kick through the goalposts for 1 point",
+                  "A field goal for 3 points",
+                  "Nothing more: the touchdown ties it"
+                ],
+                "answer": 0,
+                "why": "The touchdown brings the deficit to 2, and only the two-point try makes up 2. The kick is worth 1, a field goal is not an option on the try, and 6 points do not cover 8."
+              },
+              {
+                "ask": "What does the yellow line on a television broadcast show?",
+                "choices": [
+                  "How far the offense must reach for a first down",
+                  "Where the ball was snapped on this play",
+                  "The middle of the field",
+                  "How far a field goal can be kicked from"
+                ],
+                "answer": 0,
+                "why": "The yellow line marks the line to gain, which the officials' ten-yard chain also measures. The blue line marks the line of scrimmage, where the ball was snapped, and neither line is painted on the grass."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "The **line of scrimmage**, Walter Camp's change of 1880, gave one team clear possession at every restart and split football from rugby's scrum.",
+    "Because a team that never lost the ball could never lose the game, Camp added **downs** in 1882; the rule settled at ten yards in four downs in 1912.",
+    "How hard it is to make a first down depends on how far a typical play goes, so the right distance changed as offenses moved from runs alone to runs and passes.",
+    "A touchdown is worth 6 points and a try 1 or 2 more, a field goal 3, and a safety 2 for the defense."
+  ],
+  "footnotes": {
+    "polo": {
+      "kind": "digression",
+      "title": "Polo at the Polo Grounds",
+      "text": "The Polo Grounds took its name from the game first played there: the newspaper owner James Gordon Bennett Jr. laid out a polo field at 110th Street and Sixth Avenue in 1876, and baseball's New York Gothams moved in a few years later. The name followed the team to its later homes farther up Manhattan."
+    },
+    "snap": {
+      "kind": "technical",
+      "title": "A snap with the foot",
+      "text": "The first snaps were made with the foot: the center stood over the ball and heeled or kicked it back to the quarterback, a habit carried over from rugby. Snapping by hand became the norm in the following decade."
+    },
+    "gridiron": {
+      "kind": "digression",
+      "title": "Why it is called a gridiron",
+      "text": "A gridiron is an iron grate for cooking over a fire. With lines chalked across the field every five yards, and for some years lines running lengthwise too, the field looked like one from the stands, and the name stuck to the sport itself."
+    },
+    "yellow": {
+      "kind": "digression",
+      "title": "The line that is not there",
+      "text": "The yellow first-down line first appeared on an ESPN broadcast in September 1998, made by the company Sportvision. The hard part was drawing it under the players: the system had to know which pixels were grass and which were people, so the line could pass behind a running back's legs."
+    },
+    "two": {
+      "kind": "technical",
+      "title": "How long the two-point try has been there",
+      "text": "College football added the two-point try in 1958; the NFL followed only in 1994. In 2015 the NFL moved its kicked try back to the 15-yard line, a kick of about 33 yards, after kickers had made nearly all of the old short ones."
+    }
+  }
+}
