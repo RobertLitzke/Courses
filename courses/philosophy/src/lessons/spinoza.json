@@ -9,16 +9,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On 27 July 1656 the leaders of the Portuguese Jewish congregation in Amsterdam read out a decree of *herem*, the strongest form of expulsion from the community, against a 23-year-old merchant named Baruch de Espinosa. \"Cursed be he by day and cursed be he by night,\" it ran; no one was to speak with him, write to him, stay under the same roof or come within four cubits of him, or read anything he wrote. It did not say exactly what he had done, only that he held \"abominable heresies\". He was never readmitted.[^herem]"
+          "text": "On 27 July 1656, elders of Amsterdam's Portuguese Jewish congregation pronounced *herem* (the strongest form of expulsion) against a 23-year-old merchant named Baruch de Espinosa. \"Cursed be he by day and cursed be he by night,\" the decree ran; nobody was to speak with him, write to him, stay under his roof, step within four cubits, or read a page he wrote. The text omitted specifics, citing only \"abominable heresies\". He was never readmitted.[^herem]"
         },
         {
           "type": "text",
-          "text": "He changed his first name to its Latin form, Benedictus, and is known as Spinoza. He lived quietly in small Dutch towns, earned part of his living grinding lenses for microscopes and telescopes,[^lenses] turned down a professorship at Heidelberg in 1673 to keep his freedom to think, and died in The Hague in 1677, aged 44, probably of a lung disease made worse by glass dust. His main book, the *Ethics*, was published after his death by friends, without his name on it. Within a few years it was banned across much of Europe."
+          "text": "Adopting the Latin form of his first name, Benedictus, Spinoza lived quietly in small Dutch towns, earning part of his keep grinding lenses for microscopes and telescopes.[^lenses] In 1673 he declined a professorship at Heidelberg to protect his freedom of thought, dying in The Hague in 1677, aged 44, probably of lung disease worsened by glass dust. Friends printed his masterpiece, the *Ethics*, posthumously and anonymously; within years authorities banned it across much of Europe."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "The portrait thought to be the only one painted in Spinoza's lifetime, about 1665, now in the Herzog August Library in Wolfenbüttel.",
+          "caption": "The portrait thought to be the only surviving likeness painted in Spinoza's lifetime, around 1665, now in the Herzog August Library in Wolfenbüttel.",
           "options": {
             "photo": "spinoza-portrait",
             "aspect": 0.79
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "Spinoza's heresy was a picture of the world in which God is not a person who makes choices, and neither, in the way we usually think, are we."
+          "text": "Spinoza's heresy sketched a universe where God makes no choices, and neither, in the everyday sense, do we."
         }
       ]
     },
@@ -35,15 +35,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The *Ethics* is written like Euclid's geometry, in definitions, axioms and numbered propositions, each proved from the ones before. Its first part argues that there can be only one substance, one thing that exists in itself and depends on nothing else, and that this substance is infinite and has infinitely many aspects. Spinoza called it God, and also Nature: *Deus sive Natura*, \"God, or Nature\". Everything else, including stars, stones and human beings, is a way that one substance exists, as waves are ways the sea exists."
+          "text": "The *Ethics* mimics Euclid's geometry: definitions, axioms, and numbered propositions proved sequentially from what came before. Part I argues that only one substance exists (one thing depending on nothing outside itself), infinite and expressing itself across infinitely many aspects. Spinoza calls it God, and equally Nature: *Deus sive Natura*, \"God, or Nature\". Stars, stones, and human minds are modes of that single substance, like waves forming across one sea."
         },
         {
           "type": "text",
-          "text": "This God does not plan, judge, reward or punish, and has no purposes. Everything follows from its nature with the same necessity with which the angles of a triangle add up to two right angles. \"In nature there is nothing contingent,\" Spinoza wrote; \"all things have been determined from the necessity of the divine nature to exist and to produce an effect in a certain way.\" Some readers called him an atheist, since his God is not the God of the Bible. Others, such as the poet Novalis, called him \"a God-intoxicated man\". Albert Einstein, asked in 1929 whether he believed in God, replied that he believed in \"Spinoza's God\".[^einstein]"
+          "text": "This God neither plans, judges, rewards, nor punishes, and pursues no goals. Everything unfolds from its nature with the same necessity that makes a triangle's angles sum to two right angles. \"In nature there is nothing contingent,\" Spinoza wrote; \"all things have been determined from the necessity of the divine nature to exist and to produce an effect in a certain way.\" Enemies branded him an atheist, since his God bore little resemblance to the God of scripture. Admirers like the poet Novalis hailed \"a God-intoxicated man\". Asked in 1929 whether he believed in God, Albert Einstein replied that he believed in \"Spinoza's God\".[^einstein]"
         },
         {
           "type": "text",
-          "text": "The view that every event, including every human choice, is fixed by what came before it and the laws of nature is called **determinism**. In 1814 the French mathematician Pierre-Simon Laplace gave it its best-known image: an intellect that knew, at one moment, the position of every particle in the universe and every force acting on it would be able to predict the whole future and reconstruct the whole past. Philosophers call this imagined mind **Laplace's demon**."
+          "text": "The claim that every event (human choices included) is fixed by prior conditions plus natural laws is **determinism**. In 1814 French mathematician Pierre-Simon Laplace gave it its best-known picture: a mind knowing the position of every particle in the universe and every force acting on it at one instant could compute the entire future and recover the entire past. Philosophers call that imagined mind **Laplace's demon**."
         }
       ]
     },
@@ -52,11 +52,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In a letter of 1674, Spinoza explained why we still feel free even if everything is fixed. Take a stone that is thrown and keeps moving. Now suppose that the stone, while it moves, could think and know that it was trying to keep moving. It would believe itself completely free, and think it went on moving only because it wanted to. \"This is that human freedom which all boast of possessing, and which consists solely in this, that men are conscious of their desire and ignorant of the causes by which they are determined.\""
+          "text": "In a 1674 letter, Spinoza explained why we still *feel* free inside a determined world. Picture a thrown stone flying through the air. Imagine that mid-flight the stone could think and notice its own push to keep moving. It would swear it moved strictly because it wanted to. \"This is that human freedom which all boast of possessing, and which consists solely in this, that men are conscious of their desire and ignorant of the causes by which they are determined.\""
         },
         {
           "type": "text",
-          "text": "Spinoza did not conclude that nobody is free. He redefined freedom. A person is in bondage when they are pushed about by passions they do not understand, such as jealousy, fear and greed, as the stone is pushed by the throw. A person is free to the degree that they act from an understanding of the causes of things, including the causes of their own feelings. Understanding why you are angry, on his view, already weakens the anger's hold. For Spinoza, a free person does not escape cause and effect, but understands it."
+          "text": "Spinoza refused to give up on freedom altogether; he redefined it. People live in bondage whenever blind passions (jealousy, fear, greed) shove them around like the hand that hurled the stone. Freedom grows as you act from clear understanding of what causes things, your own emotions included. Grasping why anger flares already loosens its grip. Rather than dodging cause and effect, Spinoza's free person understands it."
         },
         {
           "type": "interactive_diagram",
@@ -80,32 +80,32 @@
               {
                 "name": "Your decision to study tonight was caused by earlier events, including your own reasons",
                 "group": "Determinism",
-                "why": "Determinism includes your reasons and efforts among the causes."
+                "why": "Determinism counts your reasons and efforts among the causes."
               },
               {
                 "name": "Whatever you do, you will die on the day already fixed for you",
                 "group": "Fatalism",
-                "why": "Fatalism says the outcome is fixed whatever you do, so your choices make no difference to it."
+                "why": "Fatalism insists the outcome arrives regardless of your actions, making choices pointless."
               },
               {
                 "name": "If you had wanted something different, you would have chosen differently",
                 "group": "Determinism",
-                "why": "A determinist accepts this: your wants make a difference, though your wants were caused too."
+                "why": "Determinists accept this: your wants shape outcomes, even though those wants were caused too."
               },
               {
                 "name": "There is no point in revising, since your exam result is already settled",
                 "group": "Fatalism",
-                "why": "The lazy argument. On determinism the result depends partly on whether you revise."
+                "why": "The classic lazy argument. Under determinism, whether you revise helps determine the grade."
               },
               {
                 "name": "A perfect predictor who knew everything about the world now could tell what you will choose",
                 "group": "Determinism",
-                "why": "This is Laplace's demon. Prediction is possible because choices have causes."
+                "why": "Laplace's demon: prediction works precisely because choices have causes."
               },
               {
                 "name": "The oracle's prophecy will come true however hard you try to avoid it",
                 "group": "Fatalism",
-                "why": "Oedipus's story. Fate works around his choices, not through them."
+                "why": "The Oedipus story: fate bends around his choices rather than running through them."
               }
             ]
           }
@@ -117,7 +117,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Determinism seems to threaten responsibility. If every choice you make was fixed by events before you were born, it is hard to see how you could have done otherwise, and if you could not have done otherwise, it seems unfair to blame you. Philosophers have set this out as an argument."
+          "text": "Determinism seems to collide with moral responsibility. If prior events before your birth locked in every choice you make, how could you have done otherwise, and why blame you if you could not? Philosophers often state the challenge in five steps.[^consequence-arg]"
         },
         {
           "type": "diagram",
@@ -153,15 +153,15 @@
         },
         {
           "type": "text",
-          "text": "There are three main responses. **Libertarians** (no relation to the political view) accept the argument and deny determinism: at least some choices are not fixed in advance. **Hard determinists** accept the argument and determinism, and conclude that nobody has free will. **Compatibilists** reject the argument: they hold that free will and determinism are compatible, because being free means something other than escaping causes."
+          "text": "Three main camps divide the field. **Libertarians** (unrelated to the political movement) accept the argument and reject determinism, insisting some choices stay open. **Hard determinists** accept both the argument and determinism, concluding nobody has free will. **Compatibilists** reject the argument itself: freedom and determinism coexist because acting freely means something other than escaping causes."
         },
         {
           "type": "text",
-          "text": "David Hume, in 1748, gave the classic compatibilist account. Liberty, he said, means \"a power of acting or not acting, according to the determinations of the will\": if you choose to stay, you can stay, and if you choose to go, you can go. Its opposite is not cause but constraint, being chained or forced. A prisoner is unfree, and a person who walks out of a room because they want to is free, even if their wanting had causes. Libertarians reply that this freedom is too thin. If what you want was fixed before you were born, being able to act on it is the freedom of Spinoza's stone."
+          "text": "In 1748 David Hume stated the classic compatibilist case. Liberty means \"a power of acting or not acting, according to the determinations of the will\": choose to stay and you stay; choose to leave and you leave. Freedom's opposite is constraint (chains or coercion), never causation. Someone locked in a cell is unfree; someone walking out because they want to is free, even if their wish had prior causes. Libertarians reply that this sets the bar too low: acting on wishes pre-set before birth sounds like the freedom of Spinoza's stone."
         },
         {
           "type": "text",
-          "text": "In 1969 the American philosopher Harry Frankfurt gave compatibilism a new argument. In the version later writers made standard, Black, a neuroscientist, has secretly fitted a device to Jones's brain. Black wants Jones to vote for a certain candidate. If Jones were about to decide to vote the other way, the device would make him vote Black's way; but Jones decides on his own to vote for that candidate, and the device never does anything. Jones could not have done otherwise, yet he seems fully responsible, since he chose exactly as he would have without the device. If so, responsibility does not require the ability to do otherwise, and if free will is the control that responsibility needs, the fourth premise above is false.[^frankfurt]"
+          "text": "In 1969 American philosopher Harry Frankfurt handed compatibilists a clever thought experiment. In the standard modern version, neuroscientist Black secretly plants a chip in Jones's brain, ready to force Jones to vote for Black's preferred candidate should Jones waver. In the end Jones votes for that candidate on his own; the chip never fires. Jones could not have done otherwise, yet he seems fully responsible because he chose just as he would have without the chip. If so, responsibility does not require the ability to do otherwise, which undercuts premise 4 above.[^frankfurt]"
         },
         {
           "type": "interactive_diagram",
@@ -179,10 +179,10 @@
               "Not sure"
             ],
             "who": [
-              "You chose compatibilism, the most common view among philosophers.",
-              "You chose libertarianism. Its defenders owe an account of how an uncaused choice is any more yours than a caused one.",
-              "You chose hard determinism or something like it. Its defenders, such as Derk Pereboom, argue that we can live well without blame.",
-              "Not sure is a common answer; most philosophers hold one of the first three, but often loosely."
+              "You chose compatibilism, the majority view among philosophers.",
+              "You chose libertarianism. Its defenders still need to explain how an uncaused choice belongs more to you than a caused one.",
+              "You chose hard determinism or a close cousin such as hard incompatibilism. Defenders like Derk Pereboom argue we can live well without moral blame.",
+              "Undecided is common; even philosophers who pick one of the first three often hold it tentatively."
             ],
             "poll": {
               "shares": [
@@ -202,11 +202,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1983 the American neuroscientist Benjamin Libet published an experiment that seemed to bring the question into the laboratory. He asked volunteers to flex a wrist whenever they felt like it, and to note, by watching a fast-moving dot on a clock face, the moment they first felt the urge to move. Electrodes on the scalp recorded a slow build-up of electrical activity in the brain, which neuroscientists had found in 1965 and named the **readiness potential**."
+          "text": "In 1983 American neuroscientist Benjamin Libet appeared to bring free will into the laboratory. He asked volunteers to flick a wrist whenever they pleased, noting the instant they felt the urge by reading a fast-moving dot on a clock face. Scalp electrodes tracked a slow ramp of brain activity (discovered in 1965 and called the **readiness potential**)."
         },
         {
           "type": "text",
-          "text": "The readiness potential began about half a second before the movement. The volunteers reported feeling the urge only about a fifth of a second before it. So the brain seemed to start preparing the movement about a third of a second before the person was aware of deciding. Many writers concluded that the brain decides before we know it, and that conscious will is an illusion."
+          "text": "That ramp began roughly half a second before movement, while volunteers reported feeling the urge only a fifth of a second beforehand. The brain appeared to start preparing roughly a third of a second before conscious awareness caught up. Popular writers leapt to the conclusion that the brain decides behind your back and conscious will is an illusion."
         },
         {
           "type": "interactive_diagram",
@@ -224,20 +224,20 @@
               "Not sure"
             ],
             "who": [
-              "You chose the reading that made the experiment famous. Most researchers now think it goes too far, for the reasons below.",
-              "You chose a compatibilist reply: you are not something separate from your brain, so your brain deciding is you deciding.",
-              "You chose the view of most researchers who have looked at the experiment closely since 2012.",
-              "Libet himself was unsure, and argued that we keep a power to veto a movement after the urge appears."
+              "That reading made the study famous, though most researchers now think it overreaches for the reasons below.",
+              "That is a compatibilist reply: you are not separate from your brain, so your brain deciding *is* you deciding.",
+              "Most neuroscientists who re-examined the study after 2012 land here.",
+              "Libet himself hesitated, arguing people retain a conscious \"veto\" to cancel a movement after the urge arises."
             ]
           }
         },
         {
           "type": "text",
-          "text": "The experiment has been heavily criticised. The volunteers were making a trivial choice with no reasons on either side, which is unlike most decisions people care about. Timing a feeling against a moving dot is unreliable. And in 2012 Aaron Schurger and colleagues argued that the readiness potential may not be a decision at all, but the build-up of random background activity that happens to cross a threshold, which looks like a ramp when averaged over many trials. On this reading, the brain was not deciding early; it was idling until something tipped it over. Libet himself thought the experiment left room for free will, since people could still veto a movement after feeling the urge."
+          "text": "Critics spotted major cracks. Picking when to flick a wrist carries no real stakes or reasons, unlike meaningful choices. Timing an inner urge against a racing dot invites error. Then in 2012 Aaron Schurger and colleagues argued that the readiness potential may reflect random neural noise drifting over a trigger threshold; averaged across dozens of trials, noise crossing a threshold looks like a smooth upward ramp. Rather than deciding early, the brain may simply idle until noise tips it over. Libet himself kept room for freedom, arguing we can consciously veto an action after feeling the urge."
         },
         {
           "type": "text",
-          "text": "Even if the readiness potential were a decision, it would tell against free will only on one picture of it, the picture of a mind separate from the brain that steps in at the last moment. Compatibilists never held that picture. Indeterminism does not help the libertarian much either: if quantum physics makes some events in the brain random, a choice that depends on a random event is not obviously more under your control."
+          "text": "Even if the ramp *were* an early decision, it would only undercut one picture of free will, a mind separate from the brain stepping in at the last instant, which compatibilists never held. Quantum randomness helps libertarians little either: a decision triggered by a dice roll inside a neuron feels no more under your control than a determined one."
         }
       ]
     },
@@ -246,11 +246,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Compatibilism is the majority view among professional philosophers and is still argued over, in versions descended from Hume and Frankfurt and in Daniel Dennett's books. Libertarianism has a substantial minority, and hard determinism and the view that we should give up blame, defended by Derk Pereboom and others, a smaller one. The reading of Libet's experiment as a proof that free will is an illusion is abandoned by most researchers in the field, though it survives in popular books."
+          "text": "Compatibilism leads the field among philosophers, updated in versions descending from Hume, Frankfurt, and Daniel Dennett. Libertarianism holds a sizeable minority; hard determinism and hard incompatibilism (the view, defended by Derk Pereboom and others, that free will fails under determinism *and* indeterminism alike) draw a smaller share. Most neuroscientists reject the headline reading that Libet disproved free will, though it lingers in popular science books."
         },
         {
           "type": "text",
-          "text": "Spinoza's system as a whole, with its single substance and its geometrical proofs, is respected history, much admired and seldom defended. His influence is much wider than his followers: on Einstein, on the German philosophers of the late 18th century, on modern ideas of freedom of thought, and on psychologists who see in his account of the passions an early version of the idea that understanding a feeling changes it. Fatalism, the view that what will happen will happen whatever we do, has few defenders and is the commonest mistake people make about determinism."
+          "text": "Few philosophers endorse Spinoza's single-substance geometry in full, yet his influence reaches well beyond his followers: shaping Einstein, late-18th-century German thought,[^pantheism-war] defences of free inquiry, and psychological insights linking self-understanding to emotional calm. Fatalism (the claim that outcomes happen regardless of your efforts) draws few academic defenders and remains the most common confusion people bring to determinism."
         },
         {
           "type": "quiz",
@@ -268,7 +268,7 @@
                   "They are two names for the same view, one scientific and one religious"
                 ],
                 "answer": 0,
-                "why": "On determinism your revision is a cause of your exam result. On fatalism the result comes regardless."
+                "why": "Under determinism, studying helps cause your exam score. Under fatalism, the score arrives regardless."
               },
               {
                 "ask": "What does Spinoza's thinking stone show?",
@@ -279,7 +279,7 @@
                   "Human beings are freer than stones because they can think"
                 ],
                 "answer": 0,
-                "why": "The stone would think it moves because it wants to. We feel free because we know our desires and not their causes."
+                "why": "The flying stone would attribute its motion to its own wish. Humans feel free when aware of desires yet blind to their causes."
               },
               {
                 "ask": "Which view holds that free will and determinism can both be true?",
@@ -290,7 +290,7 @@
                   "Fatalism"
                 ],
                 "answer": 0,
-                "why": "Compatibilists say freedom means acting on your own reasons without constraint, which is possible even if those reasons were caused."
+                "why": "Compatibilists define freedom as acting on your own reasons without external constraint, compatible with those reasons having causes."
               },
               {
                 "ask": "In Frankfurt's case, Jones votes on his own, but a device would have forced the same vote. What does the case suggest?",
@@ -301,7 +301,7 @@
                   "Responsibility depends on whether the device was switched on"
                 ],
                 "answer": 0,
-                "why": "Jones chose exactly as he would have without the device, so he seems responsible though no other choice was open."
+                "why": "Because Jones voted as he would have without the chip, he looks responsible even with no alternative open."
               },
               {
                 "ask": "Which criticism of Libet's experiment did Schurger and colleagues raise in 2012?",
@@ -312,7 +312,7 @@
                   "Libet only tested people who believed in free will"
                 ],
                 "answer": 0,
-                "why": "Averaged over many trials, random build-up looks like a ramp, so the ramp need not be the brain deciding early."
+                "why": "Averaged across many trials, random neural noise crossing a threshold forms a smooth ramp without marking an early decision."
               }
             ]
           }
@@ -321,31 +321,41 @@
     }
   ],
   "summary": [
-    "**Spinoza's God is Nature.** It is one infinite substance, with no plans or purposes, from which everything follows by necessity.",
-    "**Feeling free is not being free.** Spinoza's thinking stone would believe it chooses, knowing its desire but not its cause, and for him freedom is acting from knowledge of causes.",
-    "**Determinism is not fatalism.** Determinism fixes every event by the past and the laws of nature with your choices among the causes, while fatalism says the outcome comes regardless.",
-    "**Compatibilists say free will and determinism fit together.** Hume defined liberty as acting as you will without constraint, and Frankfurt argued responsibility does not need alternatives."
+    "**Spinoza equates God with Nature.** One infinite substance exists, lacking personal plans or purposes; everything follows from its nature by necessity.",
+    "**Feeling free differs from escaping causes.** Spinoza's flying stone assumes it chooses freely while ignoring what threw it; true freedom comes from understanding causes.",
+    "**Determinism differs from fatalism.** Determinism counts your choices among the causes shaping outcomes, whereas fatalism claims outcomes happen no matter what you do.",
+    "**Compatibilists reconcile free will with determinism.** Hume defines liberty as acting on your own will without constraint, and Frankfurt argues moral responsibility requires no alternative options."
   ],
   "footnotes": {
     "herem": {
       "kind": "technical",
       "title": "Why Spinoza was expelled",
-      "text": "The decree gives no details. Later accounts suggest he had been saying that God has a body, that the soul is mortal and that the Law of Moses was not given by God. His family's business had also failed, and he had gone to a Dutch court to be freed from his father's debts, which may not have helped."
-    },
-    "frankfurt": {
-      "kind": "technical",
-      "title": "Frankfurt cases",
-      "text": "Harry Frankfurt's paper \"Alternate Possibilities and Moral Responsibility\" appeared in 1969. Critics have argued about whether the device must detect some sign of Jones's decision before it is made, which might leave him a small alternative after all. Philosophers call such examples Frankfurt cases."
+      "text": "The *herem* cites no specific doctrines. Later reports suggest Spinoza had claimed God possesses a body, the soul dies with the body, and the Law of Moses lacked divine authorship. His family firm had also collapsed, and turning to a Dutch court to shed his father's debts probably alienated congregation leaders further."
     },
     "lenses": {
       "kind": "digression",
       "title": "The lens grinder",
-      "text": "Spinoza's lenses were well regarded; the Dutch scientist Christiaan Huygens, who built telescopes, mentioned them in letters. The image of the lonely lens grinder is partly a legend, though: Spinoza had friends, correspondents and patrons, including a small pension from a supporter."
+      "text": "Optics experts admired Spinoza's work; Dutch scientist Christiaan Huygens praised his lenses in letters. The lonely hermit myth is overstated too: Spinoza kept friends, lively correspondence, and patrons, including a small pension from a supporter."
     },
     "einstein": {
       "kind": "digression",
       "title": "Einstein's telegram",
-      "text": "In 1929 Rabbi Herbert Goldstein of New York cabled Einstein: \"Do you believe in God?\" Einstein replied that he believed in Spinoza's God, \"who reveals himself in the orderly harmony of what exists, not in a God who concerns himself with the fates and actions of human beings\"."
+      "text": "In 1929 Rabbi Herbert Goldstein of New York cabled Einstein: \"Do you believe in God?\" Einstein answered that he believed in Spinoza's God, \"who reveals himself in the orderly harmony of what exists, not in a God who concerns himself with the fates and actions of human beings\"."
+    },
+    "consequence-arg": {
+      "kind": "technical",
+      "title": "The Consequence Argument",
+      "text": "Philosopher Peter van Inwagen formulated the best-known modern version of this argument in the 1970s and 1980s, naming it the Consequence Argument: if you cannot change the past and cannot change the laws of nature, you cannot change the consequences of combining them."
+    },
+    "frankfurt": {
+      "kind": "technical",
+      "title": "Frankfurt cases",
+      "text": "Harry Frankfurt's paper \"Alternate Possibilities and Moral Responsibility\" appeared in 1969. Later critics debated whether the neuroscientist's chip would have to detect an early neural sign of Jones's choice before firing, potentially leaving Jones a small alternative after all."
+    },
+    "pantheism-war": {
+      "kind": "digression",
+      "title": "The Pantheism Controversy",
+      "text": "For a century after his death, calling a thinker a \"Spinozist\" functioned as an insult. In 1785 Friedrich Jacobi revealed that the admired German writer Gotthold Ephraim Lessing had embraced Spinoza, sparking a national feud that rescued Spinoza's reputation for Goethe, Herder, and Hegel."
     }
   }
 }

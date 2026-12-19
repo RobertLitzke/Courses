@@ -9,16 +9,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Late in 1619 a 23-year-old French gentleman serving as a volunteer in the army of the Duke of Bavaria found himself in winter quarters on the Danube, probably near Ulm, in southern Germany, with nothing to do. He spent his days, he wrote later, \"shut up alone in a stove-heated room\", thinking. On the night of 10 November, after a day of intense excitement over an idea, he had three vivid dreams, which he wrote up and interpreted as a sign that he had been called to rebuild all of knowledge on new foundations.[^dreams]"
+          "text": "Late in 1619, a 23-year-old French volunteer in the army of the Duke of Bavaria took winter quarters on the Danube, probably near Ulm or Neuburg in southern Germany, with nothing to do. He spent his days, as he later wrote, \"shut up alone in a stove-heated room\", thinking. On the night of 10 November, after an exhilarating day turning over a new idea, he had three strange dreams, which he recorded and read as a calling to rebuild all knowledge on fresh foundations.[^dreams]"
         },
         {
           "type": "text",
-          "text": "René Descartes had been educated by the Jesuits at La Flèche, one of the best schools in France, and had left it convinced that most of what he had been taught was uncertain. Mathematics was the exception: its proofs were certain, and everything else, he thought, should be made as solid. Eighteen years later he published his plan in the *Discourse on the Method* (1637), and in 1641 carried it out in six short *Meditations on First Philosophy*."
+          "text": "René Descartes had studied under the Jesuits at La Flèche, one of the finest schools in France, leaving convinced that most of what he had learned rested on shaky ground. Mathematics alone delivered certainty; everything else, he decided, deserved equally firm footing. He sketched his plan in the *Discourse on the Method* (1637) and carried it through four years later in six short *Meditations on First Philosophy* (1641)."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "Descartes in the portrait in the Louvre, a copy after a small painting by Frans Hals of about 1649.",
+          "caption": "Descartes in the Louvre portrait, a copy after a small painting by Frans Hals from about 1649.",
           "options": {
             "photo": "descartes-hals",
             "aspect": 0.82
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "In this lesson we follow the Meditations. Descartes tries to doubt everything that can be doubted, to see whether anything survives. Something does, and what he builds on it gave modern philosophy two of its main problems: how we know there is a world outside our minds at all, and how a mind is connected to a body."
+          "text": "In the *Meditations* Descartes tries doubting every belief that leaves room for doubt, looking to see whether anything survives. Something does, and what he builds on it handed modern philosophy two main problems: how we know an external world exists at all, and how a mind interacts with a body."
         }
       ]
     },
@@ -35,12 +35,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Descartes did not think everything was doubtful. His **method of doubt** was a test: treat any belief that could possibly be false as if it were false, and see what is left. He did not go through his beliefs one by one, which would take forever, but attacked their foundations, in three steps that each go further than the last."
+          "text": "Descartes never genuinely doubted everything around him. His **method of doubt** worked as a stress test: treat any belief that could conceivably be false as if it were false, and inspect what stays standing. Checking beliefs one by one would take forever, so he went straight for their foundations in three escalating waves."
         },
         {
           "type": "diagram",
           "id": "argument",
-          "caption": "The three waves of doubt in the first Meditation. Each reaches beliefs the one before it could not.",
+          "caption": "The three waves of doubt in the First Meditation. Each reaches beliefs the previous wave left untouched.",
           "options": {
             "steps": [
               {
@@ -61,20 +61,20 @@
         },
         {
           "type": "text",
-          "text": "The dream argument is the step most people remember. Descartes's point was not that he might be dreaming at this moment so much as that nothing in his experience could prove he was not. A dream can feel as real as waking life, and the test you would use to check, pinching yourself, say, could itself be dreamed. The next wave goes further. Even beliefs that are true in dreams and in waking life alike, such as that a square has four sides, could be the work of an all-powerful deceiver, God or what he called an evil spirit, *genius malignus*, who makes you go wrong every time you add."
+          "text": "The dream argument is the piece most readers recall. Descartes meant less that he might be asleep right then than that no feature of experience proves he is awake. Dreams can feel indistinguishable from waking life, and any test you try (pinching yourself, checking a clock) could happen inside the dream too. The third wave digs deeper. Beliefs that stay true even in dreams, like a square having four sides, still fall prey to an all-powerful deceiver (either God or an evil spirit, *genius malignus*) warping your mind every time you count."
         },
         {
           "type": "text",
-          "text": "Descartes was not the first to wonder about dreams. About 1,900 years earlier the Chinese philosopher Zhuangzi told how he once dreamed he was a butterfly, flitting about happily, with no idea he was Zhuangzi. Then he woke up and was Zhuangzi again. \"But he did not know if he was Zhuangzi who had dreamed he was a butterfly, or a butterfly dreaming he was Zhuangzi.\" Zhuangzi's conclusion was different from Descartes's. He did not want certainty; he called this \"the transformation of things\" and took it as a reason to hold every fixed identity lightly. Branch lesson E1, on Daoism, returns to him."
+          "text": "Descartes was hardly the first to wonder about dreams. About 1,900 years earlier, the Chinese thinker Zhuangzi described dreaming he was a butterfly, fluttering happily with no memory of being Zhuangzi. Then he woke up as Zhuangzi again: \"But he did not know if he was Zhuangzi who had dreamed he was a butterfly, or a butterfly dreaming he was Zhuangzi.\" Zhuangzi drew the opposite moral. Instead of hunting for certainty, he called it \"the transformation of things\" and treated fixed identities lightly. Branch lesson E1, on Daoism, picks him up again."
         },
         {
           "type": "text",
-          "text": "The modern version of the demon is a brain in a vat: a brain kept alive in a laboratory and fed electrical signals by a computer that produce exactly the experiences you are having now. The American philosopher Hilary Putnam used it in 1981, and the film *The Matrix* made it famous. Nothing in your experience could tell you that you are not such a brain."
+          "text": "The modern update of the evil demon is the brain in a vat: a brain kept alive in a laboratory while a computer feeds it electrical signals matching your current experience. Hilary Putnam made the scenario famous in 1981, and *The Matrix* (1999) brought it to cinemas.[^vat] Nothing inside your experience can prove you are not that brain."
         },
         {
           "type": "interactive_diagram",
           "id": "verdict",
-          "caption": "Descartes's dream, now. Your answer is saved on the Verdicts page.",
+          "caption": "Descartes's dream, updated. Your answer is saved on the Verdicts page.",
           "task": "Give your verdict",
           "goal": "answer",
           "options": {
@@ -87,10 +87,10 @@
               "Not sure"
             ],
             "who": [
-              "You chose G. E. Moore's answer, given below. Most philosophers agree that you know it, though they disagree about how.",
-              "You chose the most common answer. Certainty may be impossible, but knowledge does not require it.",
-              "You chose scepticism about the external world. Only about 5 percent of philosophers in the 2020 survey accepted or leaned towards it.",
-              "Descartes began his second Meditation unsure in the same way, and looked for one thing he could not doubt."
+              "You chose G. E. Moore's answer, below. Most philosophers agree you know it, though they disagree over how.",
+              "You chose the most common view: absolute certainty may be impossible, yet knowledge demands less than certainty.",
+              "You chose external-world scepticism. Only about 5 percent of philosophers in the 2020 survey accepted or leaned towards it.",
+              "Descartes started his Second Meditation in the same spot, searching for one claim doubt could not crack."
             ]
           }
         }
@@ -101,15 +101,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At the bottom of his doubt Descartes found one thing the demon could not touch. However much the demon deceives me, he wrote, it can never make me nothing while I think I am something. To be deceived, I must exist. \"So after considering everything very thoroughly, I must finally conclude that this proposition, *I am, I exist*, is necessarily true whenever it is put forward by me or conceived in my mind.\" In the *Discourse* he had put it in a shorter form, in French: *je pense, donc je suis*, I think, therefore I am. In Latin, in a later book, it became the famous *cogito, ergo sum*."
+          "text": "At the floor of his doubt, Descartes hit one claim the demon could not touch. Let the deceiver fool me all it likes, he reasoned; it can never make me nothing while I think I am something. To be deceived, I must exist. \"So after considering everything very thoroughly, I must finally conclude that this proposition, *I am, I exist*, is necessarily true whenever it is put forward by me or conceived in my mind.\" Earlier, in the French *Discourse*, he compressed this to *je pense, donc je suis*: I think, therefore I am. In Latin, in a later book, it became the famous *cogito, ergo sum*."
         },
         {
           "type": "text",
-          "text": "What he knew to exist was a thinking thing: something that doubts, understands, affirms, denies, wills and imagines. He did not yet know he had a body, since the body was among the things he could doubt. From this foundation Descartes rebuilt the world. He argued that God exists, using a version of Anselm's argument from lesson 7 and one of his own, and that God, being good, would not let him be deceived about what he perceives clearly and distinctly. So the world exists after all, and mathematics and physics can be trusted."
+          "text": "What he knew existed was a thinking thing: something doubting, understanding, affirming, denying, willing, and imagining. He could still doubt having a body. Starting from that single anchor, Descartes tried to rebuild the world. He argued that God exists (using a version of Anselm's proof from lesson 7 alongside a causal proof of his own), and that a good God would never allow deception over things perceived \"clearly and distinctly\". With God guaranteeing his faculties, the external world, maths, and physics came back."
         },
         {
           "type": "text",
-          "text": "Most readers have found the rebuilding much weaker than the demolition. Descartes used his clear and distinct perceptions to prove God, and then used God to show that clear and distinct perceptions can be trusted. Antoine Arnauld pointed out the circle in 1641, in objections printed with the *Meditations* themselves,[^circle] and it is now called the **Cartesian circle**."
+          "text": "Readers have almost universally judged the demolition stronger than the reconstruction. Descartes relied on clear and distinct perceptions to prove God exists, then relied on God to prove clear and distinct perceptions are trustworthy. The theologian Antoine Arnauld spotted the loop immediately in 1641, inside the objections printed with the *Meditations* themselves.[^circle] Later readers named it the **Cartesian circle**."
         }
       ]
     },
@@ -118,15 +118,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Descartes concluded that a person is two different things joined together. The mind is a thinking thing, with no size, shape or location. The body is an extended thing, a machine of matter in space that works by the same laws as any other machine. Since he could doubt that he had a body but not that he had a mind, he argued, they must be distinct. This view, that mind and body are two different kinds of substance, is called **substance dualism**, or Cartesian dualism."
+          "text": "Descartes concluded that a human being combines two distinct substances. Mind is a thinking thing with no size, shape, or physical location; body is an extended thing, a material machine governed by the same mechanical laws as any clock or pump. Because he could doubt having a body without doubting his mind, he argued the two must be separate. That split is **substance dualism** (often called Cartesian dualism)."
         },
         {
           "type": "text",
-          "text": "Six hundred years earlier the Persian philosopher Ibn Sina, whom we met in lesson 8 as the philosopher al-Ghazali attacked, had argued for something similar with a thought experiment of his own. Suppose a man were created all at once and fully grown, floating in the air with his eyes covered, his limbs held apart so that they touch nothing, in air so still he cannot feel it. He would have no sensation of his body at all. Yet he would still know that he exists. So, Ibn Sina concluded, the self he knows is not the body. Scholars call this the **floating man**, and it was read in Latin Europe for centuries before Descartes.[^avicenna]"
+          "text": "Six hundred years earlier, the Persian thinker Ibn Sina (attacked by al-Ghazali in lesson 8) made a kindred argument with his own thought experiment. Imagine a fully grown person created instantaneously, floating blindfolded in empty air, limbs spread so nothing touches anything else, in air so still they feel no breeze. Stripped of every bodily sensation, Ibn Sina argued, the person would still know they exist. The self they grasp cannot therefore be the body. Scholars call this the **floating man**, and Latin Europe read it for centuries before Descartes.[^avicenna]"
         },
         {
           "type": "text",
-          "text": "Dualism has an obvious problem, and it was put most sharply by a 24-year-old princess. Elisabeth of Bohemia, exiled in the Netherlands, had read the *Meditations* and wrote to Descartes in May 1643. If the mind has no size, shape or location and cannot touch anything, how can it make the body move? Everything we know about motion involves one body pushing another."
+          "text": "Dualism runs into an obvious problem, pressed home in May 1643 by a 24-year-old princess. Elisabeth of Bohemia, living in exile in the Netherlands, read the *Meditations* and wrote to Descartes with a blunt question: if the mind lacks size, shape, and physical contact, how does it push the body into motion? Every example of moving matter we know involves one body striking another."
         },
         {
           "type": "interactive_diagram",
@@ -165,12 +165,12 @@
                 ]
               }
             ],
-            "end": "The correspondence continued until Descartes's death in 1650, mostly on the passions and how to live well. He never answered Elisabeth's question to her satisfaction, and philosophers since have not done much better."
+            "end": "They kept writing until Descartes died in 1650, mostly about emotions and living well. He never satisfied Elisabeth on the mind-body link, and later philosophers still struggle with it."
           }
         },
         {
           "type": "text",
-          "text": "Descartes's own attempt to locate the meeting point was the pineal gland, a small structure in the middle of the brain, which he chose because it is single while most parts of the brain come in pairs. In 1649 Queen Christina of Sweden persuaded him to come to Stockholm to teach her philosophy, at five in the morning. He caught pneumonia that winter and died in February 1650.[^christina]"
+          "text": "Descartes placed the meeting point in the pineal gland, a small structure near the centre of the brain, chosen because it is single while most brain structures come in pairs. In 1649 Queen Christina of Sweden summoned him to Stockholm to teach her philosophy at five in the morning. He caught pneumonia during the winter and died in February 1650.[^christina]"
         }
       ]
     },
@@ -179,11 +179,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Philosophers have spent nearly four centuries trying to answer the sceptic Descartes created and then answered to his own satisfaction. One of the most direct replies came in 1939, when the English philosopher G. E. Moore gave a lecture to the British Academy. He held up his hands and said, in effect: here is one hand, and here is another, so there are at least two external objects, so an external world exists. Moore admitted he could not prove the premise. But he argued that he was more certain that he had hands than he could ever be of any premise in the sceptic's argument, so it was more reasonable to reject the sceptic's premise than to give up his hands."
+          "text": "Philosophers have spent nearly four centuries answering the sceptic Descartes set loose. One famously blunt reply came in 1939, during a lecture to the British Academy by English philosopher G. E. Moore. Holding up his hands, he announced, in effect: here is one hand, and here is another; therefore at least two external objects exist, proving an external world exists. Moore admitted he could not prove he had hands from anything simpler. Still, he argued, he was far more certain of his hands than of any premise powering the sceptic's doubt, making it more reasonable to drop the sceptic's premise than abandon his hands."
         },
         {
           "type": "text",
-          "text": "Moore's reply sounds like a joke and is not. It turns the sceptic's argument around. The sceptic says: if you cannot rule out the dream, you do not know you have hands. Moore says: I do know I have hands, so I must be able to rule out the dream, whether or not I can say how. Which way to run the argument depends on which premise you are more sure of. Many philosophers since have argued that knowledge does not require certainty, which lets them grant Descartes his doubts and still claim to know a great deal."
+          "text": "It sounds like a joke, yet it flips the sceptic's argument upside down. Where the sceptic claims \"if you cannot rule out dreaming, you cannot know you have hands\", Moore counters \"I *do* know I have hands, so I must be able to rule out dreaming, whether or not I can explain how\". Which way the argument runs depends on which premise commands greater confidence. Many later epistemologists added that knowledge requires solid grounds rather than airtight certainty, letting them acknowledge Descartes's doubts while keeping everyday knowledge intact."
         },
         {
           "type": "interactive_diagram",
@@ -193,7 +193,7 @@
           "goal": "answer",
           "options": {
             "key": "mind",
-            "ask": "Is the mind ultimately something physical, a working of the brain?",
+            "ask": "Is the mind, in the end, something physical, a working of the brain?",
             "choices": [
               "Yes",
               "No: it is something more",
@@ -201,8 +201,8 @@
             ],
             "who": [
               "You are with about half of professional philosophers, who accept or lean towards physicalism.",
-              "You are with about a third, which includes dualists and those who think the mind is physical in some respects and not others. Lesson 24 takes up the strongest arguments on this side.",
-              "Many philosophers who specialise in the mind are unsure too, which is why lesson 24 is open-ended."
+              "You are with about a third, covering dualists and thinkers who treat the mind as partly non-physical. Lesson 24 explores the strongest cases here.",
+              "Many specialists in philosophy of mind remain undecided too, keeping lesson 24 open-ended."
             ],
             "poll": {
               "shares": [
@@ -221,11 +221,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sceptical arguments are still argued over, though few philosophers accept their conclusion: in the 2020 survey only about 5 percent accepted or leaned towards scepticism about the external world. The puzzles are alive, in debates about what knowledge requires, and in a newer form: the Swedish philosopher Nick Bostrom argued in 2003 that if civilisations like ours commonly reach the stage of running detailed simulations of minds, and many choose to run them, we are probably living in one. The mind and body problem is also very much alive, as lesson 24 shows."
+          "text": "External-world scepticism attracts few takers (about 5 percent in the 2020 survey), yet the puzzle behind it stays active, both in debates over what knowledge demands and in modern simulation arguments. In 2003, Swedish philosopher Nick Bostrom argued that if civilisations like ours routinely run detailed simulations of conscious minds, we are likely living inside one. The mind-body question remains equally unresolved, returning in lesson 24."
         },
         {
           "type": "text",
-          "text": "Substance dualism in Descartes's form is respected history with a small minority of defenders. The phrase \"the ghost in the machine\", which Gilbert Ryle coined in 1949 to mock it, is better known than any defence. Some of Descartes's views are abandoned outright: the pineal gland as the seat of the soul, and his claim that animals are machines without thought, which, according to a memoir of the time, led some of his followers to cut up live dogs without concern for their cries. Descartes's \"I think, therefore I am\" itself survives almost everywhere as a starting point, though philosophers still argue about what exactly it proves: that thinking is going on is certain, but whether there is an *I* doing it is a further question that lesson 13 takes up."
+          "text": "Descartes's substance dualism draws only a small minority today; Gilbert Ryle's 1949 jibe, \"the ghost in the machine\", travels further than any modern defence. Two Cartesian claims are dropped completely: the pineal gland as the seat of the soul, and the view of animals as mindless machines, which a contemporary memoir reports inspired some Cartesians to dissect live dogs without pity.[^animals] The *cogito* itself remains a familiar starting point, though critics ask what it strictly proves: thinking is certainly happening, yet whether a single lasting *I* does the thinking is a further leap, examined in lesson 13."
         },
         {
           "type": "quiz",
@@ -243,7 +243,7 @@
                   "To replace philosophy with mathematics as the only reliable subject"
                 ],
                 "answer": 0,
-                "why": "Doubt was a test. Descartes wanted foundations that no possible doubt could shake, then to rebuild on them."
+                "why": "Doubt served as a filter. Descartes hunted for foundations immune to doubt so he could rebuild reliable knowledge on top."
               },
               {
                 "ask": "What does the evil demon add that the dream argument does not?",
@@ -254,7 +254,7 @@
                   "Doubt about things you see from far away"
                 ],
                 "answer": 0,
-                "why": "Two and three make five in dreams too. Only a deceiver who corrupts your reasoning reaches that far."
+                "why": "Two and three add up to five inside dreams too; only an active deceiver corrupting reasoning reaches arithmetic."
               },
               {
                 "ask": "Why can the demon not deceive Descartes about his own existence?",
@@ -265,7 +265,7 @@
                   "He remembers existing yesterday"
                 ],
                 "answer": 0,
-                "why": "Any deception needs someone to deceive. So \"I am, I exist\" is certain whenever he thinks it."
+                "why": "Deception requires someone there to be fooled, making \"I am, I exist\" certain whenever he thinks it."
               },
               {
                 "ask": "What was Elisabeth's objection to Descartes's dualism?",
@@ -276,7 +276,7 @@
                   "The pineal gland is found in animals as well as humans"
                 ],
                 "answer": 0,
-                "why": "Every known case of motion is one body pushing another. A mind with no extension has nothing to push with."
+                "why": "Every familiar instance of motion involves one physical body pushing another. An unextended mind has nothing to push with."
               },
               {
                 "ask": "How does G. E. Moore answer the sceptic?",
@@ -287,7 +287,7 @@
                   "He argues that God would not allow him to be deceived"
                 ],
                 "answer": 0,
-                "why": "Moore turns the argument round. Which premise you give up depends on which you are more certain of."
+                "why": "Moore reverses the sceptical inference: which premise gets dropped depends on which one you know more securely."
               }
             ]
           }
@@ -296,31 +296,41 @@
     }
   ],
   "summary": [
-    "**Methodical doubt tests what survives.** Descartes doubted the senses, waking life because of dreams, and even arithmetic because a deceiver might corrupt it, to find what could not be doubted.",
-    "**One's own existence survives any doubt.** To be deceived at all, one must exist and think, so \"I am, I exist\" holds even against the demon.",
-    "**Descartes's rebuilding is weaker than his doubt.** Proving God with clear ideas and then trusting clear ideas because of God is the Cartesian circle.",
-    "**Dualism struggles to explain how mind moves body.** Descartes split a person into a thinking thing and an extended thing, and Elisabeth asked how something with no extension moves a body."
+    "**Methodical doubt searches for solid ground.** Descartes doubted sensory reports, waking life (via dreams), and even arithmetic (via an evil demon) to isolate what could not be doubted.",
+    "**Your own existence survives every doubt.** Being fooled requires a thinker to fool, so \"I am, I exist\" holds even against the demon.",
+    "**Descartes's reconstruction loops back on itself.** Using clear ideas to prove God, then citing God to validate clear ideas, is the Cartesian circle.",
+    "**Dualism struggles to link mind and body.** Descartes divided mind from extended matter, prompting Elisabeth to ask how something without size or contact can move flesh."
   ],
   "footnotes": {
     "dreams": {
       "kind": "technical",
       "title": "How we know about the dreams",
-      "text": "Descartes's notebook from 1619 is lost. The dreams are known from Adrien Baillet's biography of 1691, which paraphrased it. In the first Descartes is blown by a whirlwind towards a college chapel; in the second he hears a thunderclap and sees sparks in his room; in the third he finds a book of poems opened at a line by Ausonius, \"What path in life shall I follow?\""
+      "text": "Descartes's 1619 notebook is lost; we know the dreams through Adrien Baillet's 1691 biography, which paraphrased it. In the first, wind blasts Descartes towards a college chapel; in the second, thunder cracks and sparks fill his room; in the third, a poetry anthology falls open to a line by Ausonius: \"What path in life shall I follow?\""
     },
-    "avicenna": {
+    "vat": {
       "kind": "technical",
-      "title": "Did Descartes know Ibn Sina?",
-      "text": "There is no direct evidence that Descartes read the floating man, though it was discussed by Latin scholastics he could have known. The two arguments also differ. Ibn Sina asks what a person with no sensation would know; Descartes asks what a person can doubt."
+      "title": "Turning the vat against the sceptic",
+      "text": "Philosopher Gilbert Harman introduced the brain-in-a-vat image in 1973. In 1981 Hilary Putnam used it not to endorse scepticism, but to try refuting it: if your mind had never interacted with real brains or vats, your word \"brain\" could refer only to simulated brains, making the claim \"I am a brain in a vat\" self-defeating."
     },
     "circle": {
       "kind": "digression",
       "title": "Objections and replies",
-      "text": "Descartes sent the Meditations to other thinkers before publishing and printed their objections, with his replies, in the same volume. The objectors included Thomas Hobbes, of lesson 11, Pierre Gassendi and the theologian Antoine Arnauld, who raised the circle."
+      "text": "Before publishing, Descartes circulated the *Meditations* among rival thinkers and bound their objections alongside his replies in the same edition. Contributors included Thomas Hobbes (lesson 11), Pierre Gassendi, and Antoine Arnauld, who raised the circle."
+    },
+    "avicenna": {
+      "kind": "technical",
+      "title": "Did Descartes know Ibn Sina?",
+      "text": "No direct proof shows Descartes read the floating man, though Latin scholastic authors he knew discussed it. Their aims also differ: Ibn Sina asks what someone stripped of sensation would know, while Descartes asks what a thinker can doubt."
     },
     "christina": {
       "kind": "digression",
       "title": "A fatal job",
-      "text": "Some historians have argued that Descartes was poisoned by a Catholic priest who feared he would stop Christina's conversion, but the evidence is thin, and pneumonia in a Swedish winter is the usual explanation. Christina did convert to Catholicism, in 1654, and gave up her throne."
+      "text": "A few historians have speculated that Descartes was poisoned to prevent him blocking Christina's conversion, though evidence is thin and pneumonia during a Swedish winter remains the standard account. Christina abdicated in 1654 and converted to Catholicism."
+    },
+    "animals": {
+      "kind": "digression",
+      "title": "Beast-machines",
+      "text": "Because Descartes viewed animals as mindless automata (*bêtes-machines*) lacking immaterial souls, later Cartesians argued they felt no conscious pain. In a memoir of the Port-Royal abbey, Nicolas Fontaine described French followers nailing dogs to boards for dissection, mocking anyone who pitied cries they compared to creaking clockwork."
     }
   }
 }

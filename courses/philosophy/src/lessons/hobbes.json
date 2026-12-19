@@ -9,20 +9,20 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the spring of 1588 England was waiting for an invasion. The Spanish Armada, the largest fleet Europe had yet seen, was being prepared to carry an army across the Channel, and rumours of it reached every village. In Westport, near Malmesbury in Wiltshire, the wife of a quarrelsome country vicar went into labour early, and gave birth, so the family story went, because of her terror at the news. Eighty-four years later her son wrote his life in Latin verse, and said that his mother had brought forth twins together: \"myself and fear\"."
+          "text": "In spring 1588 England braced for invasion. The Spanish Armada, the largest fleet Europe had ever seen, was assembling to carry troops across the Channel, and rumours rattled every village. In Westport, near Malmesbury in Wiltshire, the wife of a quarrelsome country vicar went into premature labour, driven, family lore said, by terror at the news. Eighty-four years later her son wrote his autobiography in Latin verse, reporting that his mother gave birth to twins: \"myself and fear\"."
         },
         {
           "type": "text",
-          "text": "Thomas Hobbes spent most of his long life as tutor and secretary to the Cavendish family, the Earls of Devonshire, and came to philosophy late. When he was about forty, his friend John Aubrey reports, he saw a copy of Euclid lying open in a gentleman's library at the theorem about right-angled triangles, read it, and swore, \"By God, this is impossible!\" He followed the proof back step by step to the beginning and fell in love with geometry. From then on he wanted a science of politics as certain as Euclid's.[^galileo]"
+          "text": "Thomas Hobbes spent most of his long career tutoring and advising the Cavendish family, Earls of Devonshire, arriving at philosophy late. Around age forty, his friend John Aubrey wrote, Hobbes spotted Euclid's *Elements* lying open in a gentleman's library at the theorem about right-angled triangles, read it, and swore, \"By God, this is impossible!\" Tracing the proof backwards step by step, he fell in love with geometry and resolved to build a political science just as airtight.[^galileo]"
         },
         {
           "type": "text",
-          "text": "In 1640, as England slid towards civil war, Hobbes fled to Paris, fearing that his writings in defence of the king's power had made him a target. The war that followed killed perhaps one in twenty-five people in England, and the king was beheaded in 1649. In 1651 Hobbes published his answer to the question the war had made urgent: why anyone should obey a government at all. The book was *Leviathan*."
+          "text": "In 1640, as England moved towards civil war, Hobbes fled to Paris, fearing his writings backing royal authority would put him in danger. The ensuing war killed perhaps one in twenty-five people in England, ending with Charles I beheaded in 1649. In 1651 Hobbes published his answer to the question the bloodshed made unavoidable: why obey a government at all? The book was *Leviathan*."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "The title page of Leviathan (1651), engraved by Abraham Bosse. The sovereign's body is made of hundreds of tiny people, all facing him.",
+          "caption": "The title page of *Leviathan* (1651), engraved by Abraham Bosse. The sovereign's body is composed of hundreds of tiny citizens, all turned towards him.",
           "options": {
             "photo": "leviathan-title",
             "aspect": 0.75
@@ -35,15 +35,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Hobbes began with a thought experiment. Take away all government: no laws, no police, no courts, nobody with the power to make anyone keep a promise. Philosophers call this imagined condition the **state of nature**. He asked what people would do in it."
+          "text": "Hobbes starts with a thought experiment. Strip away government: no laws, no police, no courts, nobody able to enforce a promise. Philosophers call that imagined world the **state of nature**. What happens to people inside it?"
         },
         {
           "type": "text",
-          "text": "Hobbes's answer starts from three claims. People are roughly equal: even the weakest can kill the strongest, by a trick or with friends, so nobody is safe. They want the same scarce things. And each has a right to do whatever keeps them alive. From these he found three causes of quarrel. People attack to gain what others have, which he called competition. They attack to stop others attacking them first, which he called diffidence, meaning mistrust. And they attack for reputation, to be feared, which he called glory. The second is the important one: even peaceful people, who want nothing of anyone else's, have reason to strike first."
+          "text": "Hobbes builds from three premises. Humans are roughly equal (even the weakest can kill the strongest using guile or allies), so nobody sits safe. People compete over the same scarce resources. And each holds a right to do whatever preserves life. Three causes of conflict follow: people attack for gain (competition), strike first to avoid being struck (diffidence, meaning mistrust), and fight for reputation to deter rivals (glory). The second is the decisive one: even peaceful folk wanting nothing from neighbours have rational grounds to attack first."
         },
         {
           "type": "text",
-          "text": "The result is \"a war of every man against every man\". In such a condition, Hobbes wrote in the most quoted sentence in English political philosophy, there is no farming, because no one is sure to reap what they sow, no trade, no building, no knowledge, no arts, \"and which is worst of all, continual fear and danger of violent death: and the life of man, solitary, poor, nasty, brutish, and short\"."
+          "text": "Out comes \"a war of every man against every man\". In the most quoted line of English political philosophy, Hobbes warns there is no farming (since nobody knows they will harvest what they plant), no trade, no building, no arts, \"and which is worst of all, continual fear and danger of violent death: and the life of man, solitary, poor, nasty, brutish, and short\"."
         },
         {
           "type": "interactive_diagram",
@@ -61,10 +61,10 @@
               "Not sure"
             ],
             "who": [
-              "You chose Hobbes's answer. He pointed to civil wars, and to the way people lock their doors even with police nearby.",
-              "You chose the view of many anthropologists and historians, who point to stateless societies that kept peace by custom, kinship and reputation. Hobbes would ask how large such societies were.",
-              "You chose the answer the prisoner's dilemma below makes precise: it depends on whether people expect to meet again.",
-              "Hobbes thought his readers would agree once they looked at their own behaviour. Many of them did not."
+              "You sided with Hobbes. He cited civil wars, and noted that citizens still lock their doors even with police nearby.",
+              "You sided with many anthropologists and historians, who point to stateless societies keeping order through custom, kinship, and reputation. Hobbes would ask how large those societies grew.",
+              "You picked the exact factor the prisoner's dilemma below tests: whether people expect to meet again.",
+              "Hobbes expected readers to nod once they inspected their own precautions; plenty pushed back instead."
             ]
           }
         }
@@ -75,15 +75,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Three centuries after Hobbes, two mathematicians at the RAND Corporation in California, Merrill Flood and Melvin Dresher, found a simple game that captured his problem exactly. Their colleague Albert Tucker gave it a story in 1950. Two people are arrested for a crime and questioned separately. If both stay silent, both get a short sentence. If both confess, both get a long one. If one confesses and the other stays silent, the one who confesses goes free and the other gets the longest sentence of all. It is called the **prisoner's dilemma**."
+          "text": "Three centuries after Hobbes, two mathematicians at the RAND Corporation in California, Merrill Flood and Melvin Dresher, devised a tiny game capturing his trap precisely. Their colleague Albert Tucker dressed it in a story in 1950. Two suspects are arrested and interrogated separately. If both keep silent, both serve a short sentence. If both confess, both serve a long one. If one confesses while the other stays quiet, the confessor walks free and the silent suspect gets the harshest sentence of all. That setup is the **prisoner's dilemma**."
         },
         {
           "type": "text",
-          "text": "Whatever the other prisoner does, you are better off confessing: if they stay silent, you go free instead of serving a short sentence, and if they confess, you avoid the longest sentence. So each prisoner, reasoning carefully, confesses, and both end up worse off than if both had stayed silent. Game theorists call the two moves cooperating and defecting. In the version used below, both cooperating earns 3 points each, both defecting 1 point each, and a defector who meets a cooperator gets 5 points while the cooperator gets nothing."
+          "text": "No matter what the other prisoner chooses, confessing beats silence: if they stay quiet you walk free instead of doing short time, and if they confess you dodge the worst sentence. Reasoning rationally, both confess, leaving both worse off than if they had stayed quiet. Game theorists call the two moves cooperating and defecting. Below, mutual cooperation scores 3 points each, mutual defection scores 1 each, and a defector facing a cooperator takes 5 while the cooperator gets 0."
         },
         {
           "type": "text",
-          "text": "This is Hobbes's state of nature in miniature. Everyone would be better off at peace, but no one can afford to be the only one who keeps the peace. In 1980 the political scientist Robert Axelrod invited experts in game theory to send him computer programs to play the game over and over against one another. The winner was the simplest program entered, written by the psychologist Anatol Rapoport: **tit for tat**, which cooperates on the first move and then copies whatever its partner did last. Axelrod then ran his strategies as a population in which the higher-scoring kinds became more common in each generation, like species in an ecosystem. The figure does the same with three strategies.[^axelrod]"
+          "text": "That matches Hobbes's state of nature in miniature: peace beats war for everybody, yet nobody can afford to go unarmed alone. In 1980 political scientist Robert Axelrod invited game theorists to submit computer programs to play the game repeatedly against one another. The simplest entry won, submitted by psychologist Anatol Rapoport: **tit for tat**, cooperating on round one and copying its partner's previous move thereafter. Axelrod then simulated populations where higher-scoring strategies multiplied across generations, much like competing species. The diagram runs that setup with three strategies.[^axelrod]"
         },
         {
           "type": "interactive_diagram",
@@ -94,7 +94,7 @@
         },
         {
           "type": "text",
-          "text": "When pairs meet once, defection wins every time, exactly as Hobbes predicted for strangers with no government. When the same pairs meet again and again, tit for tat can take over, because a defector gains once against it and then faces defection in return, while tit for tat players do well with each other. Axelrod called this \"the shadow of the future\". It is a qualified answer to Hobbes: cooperation can grow without a sovereign, but only among people who expect to deal with each other repeatedly and can remember how they were treated."
+          "text": "When pairs meet once, defection wins every time, exactly as Hobbes predicted among strangers without a state. When pairs meet repeatedly, tit for tat can dominate: defectors cash in only once before triggering retaliation, while tit for tat players reap steady rewards together. Axelrod called this \"the shadow of the future\". It qualifies Hobbes's pessimism: cooperation can emerge without a ruler, provided people expect repeated dealings and remember past moves."
         }
       ]
     },
@@ -103,7 +103,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Hobbes's own way out did not rely on repeated meetings. Reason, he said, tells each person to seek peace, and to give up their right to all things on condition that everyone else does the same. But a promise alone is not enough, since a person who keeps it while others break it is simply a victim. \"Covenants, without the sword, are but words.\" So people must together hand their power to one person or assembly, the sovereign, strong enough to punish anyone who breaks the peace. That agreement is the **social contract**, and the state it creates is the Leviathan, a sea monster from the Book of Job, \"that mortal god\".[^leviathan]"
+          "text": "Hobbes sought a faster exit than repeated play. Reason counsels everyone to seek peace, he argued, surrendering their right to everything on condition others do likewise. Yet naked promises break down whenever one keeper gets exploited by cheaters: \"Covenants, without the sword, are but words.\" People must therefore pool their power under one person or assembly, the sovereign, strong enough to punish rule-breakers. That pact is the **social contract**, and the state it builds is the Leviathan, named after the sea monster in the Book of Job, which Hobbes called \"that mortal god\".[^leviathan][^no-sovereign]"
         },
         {
           "type": "diagram",
@@ -135,7 +135,7 @@
         },
         {
           "type": "text",
-          "text": "Hobbes's sovereign had to be close to absolute. Dividing its power, between a king and a parliament for example, would only start the war again, which was how he read England's civil war. Subjects keep one right, the right to defend their own lives, so no one is obliged to kill themselves or to go quietly to execution. Everything else the sovereign commands, including what may be taught and printed, they must accept. Bad government, Hobbes thought, is always better than the war of all against all."
+          "text": "Hobbes made his sovereign nearly absolute. Splitting authority between king and parliament only invites fresh civil war, which is how he read England's collapse. Subjects retain one slim right: self-defence, meaning nobody owes a duty to kill themselves or march quietly to execution. Everything else (including what books get printed or taught) falls under the sovereign's command. Even harsh government beats the war of all against all."
         }
       ]
     },
@@ -144,15 +144,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Hobbes's most influential opponent was another Englishman, John Locke. His *Two Treatises of Government* were published anonymously in 1689, the year after King James II was driven from the throne, though most of the book was written earlier. Its main target was not Hobbes but a royalist writer, Sir Robert Filmer, who had argued that kings rule by a right inherited from Adam, the first father. Locke spent his whole first treatise dismantling that claim, and in the second set out his own account of why governments exist.[^filmer]"
+          "text": "Hobbes's most influential challenger was fellow Englishman John Locke. Published anonymously in 1689, just after King James II fled the throne, Locke's *Two Treatises of Government* had mostly been drafted years earlier. His primary target was Sir Robert Filmer, a royalist who traced kingship back to Adam, the first father. Locke dismantled Filmer's theory in the First Treatise and laid out his own account of legitimate government in the Second.[^filmer]"
         },
         {
           "type": "text",
-          "text": "Locke's state of nature is not a war. It is governed by a law of nature, which reason can know, that no one may harm another's life, health, liberty or possessions. People in it can own property, which they gain by mixing their labour with things that belong to no one. The trouble is that everyone is judge in their own case, and there is no one to enforce the law impartially. So people agree to form a government, giving it the power to make and enforce laws, but only to protect the rights they already had."
+          "text": "Locke's state of nature is no automatic war. A law of nature, legible to reason, forbids harming anyone's life, health, liberty, or possessions. People can already own property before states exist, gained by mixing their labour with unclaimed land and goods. The flaw is impartial enforcement: left alone, everyone judges their own disputes. So people form a government strictly to legislate and enforce rights they already hold."
         },
         {
           "type": "text",
-          "text": "This changes what the contract is. For Locke, government rests on the **consent** of the governed, and holds its power in trust. A government that seizes people's property or lives without law breaks that trust, and the people may resist and replace it. Thomas Jefferson's Declaration of Independence of 1776 put Locke's argument in a sentence: governments derive \"their just powers from the consent of the governed\", and when a government destroys the rights it exists to protect, \"it is the right of the people to alter or to abolish it\"."
+          "text": "That transforms the bargain. Government rests on the **consent** of the governed, holding power as a trust. Seize lives or property lawlessly, and the rulers break that trust, freeing citizens to resist and replace them. In 1776 Thomas Jefferson condensed Locke into the Declaration of Independence: governments draw \"their just powers from the consent of the governed\", and when one wrecks those rights, \"it is the right of the people to alter or to abolish it\"."
         },
         {
           "type": "interactive_diagram",
@@ -170,16 +170,16 @@
               "Not sure"
             ],
             "who": [
-              "You chose a view close to Hobbes's, and to Socrates' argument in the Crito in lesson 1: staying and accepting benefits counts as agreeing.",
-              "You chose Locke's answer: obedience is owed to a government that keeps its trust.",
-              "You chose the view of philosophical anarchists such as Robert Paul Wolff, who argue there is no general duty to obey the law as such, only to do what is right.",
-              "Political philosophers have not settled it either. Many now doubt that any argument for a general duty to obey the law works."
+              "That sits close to Hobbes, and to Socrates in the *Crito* (lesson 1): staying and enjoying protection counts as agreeing.",
+              "That is Locke's answer: obedience lasts as long as the government keeps its trust.",
+              "That matches philosophical anarchists such as Robert Paul Wolff, who argue no general duty binds you to law as such, only to doing right.",
+              "Political philosophers leave this unsettled too; many doubt any single argument yields a blanket duty to obey the law."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Locke's critics pointed out that almost no one has ever actually consented to a government. Locke answered that anyone who lives in a country and enjoys its protection gives tacit consent. David Hume, whom lesson 14 meets, replied in 1748 that this is like saying a man carried onto a ship while asleep has freely agreed to obey the captain, since he could always jump into the sea."
+          "text": "Critics noticed almost nobody literally signs a contract with their country. Locke replied that residing there and enjoying its protection gives tacit consent. David Hume (met properly in lesson 14) replied in 1748: calling residency \"consent\" resembles claiming a man hauled aboard a ship while asleep agreed to obey the captain simply because he stayed aboard instead of jumping into the sea."
         }
       ]
     },
@@ -188,11 +188,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The social contract as a way of thinking about government is still argued over. Lesson 22 meets its most important modern form, John Rawls's, in which the contract is a thought experiment about what rules people would choose, not an event in history. The prisoner's dilemma and its relatives are a working tool of economics, biology and international relations, used to study everything from price wars to arms races to cooperation among vampire bats, and they keep Hobbes's problem alive."
+          "text": "Contract theory still anchors debates over political legitimacy, led today by John Rawls's thought-experiment version in lesson 22, which treats the contract as a test of fair rules rather than a historical signing. Meanwhile, the prisoner's dilemma works as an everyday tool across economics, evolutionary biology, and international relations, modelling price wars, arms races, and blood-sharing among vampire bats."
         },
         {
           "type": "text",
-          "text": "Hobbes's absolute sovereign is respected history. Almost no political philosopher now defends it, and most think the 20th century showed that unlimited states can be worse than the disorder they were meant to prevent. Hobbes's picture of the state of nature is also widely doubted as history, since anthropologists find that stateless societies managed conflict in many ways. Locke's ideas of consent, rights and the right to resist are built into modern constitutions; his theory of property, which justified taking land from people who did not farm it in the European way, has been heavily criticised, including for its use against indigenous peoples in America."
+          "text": "Hobbes's absolute sovereign convinces virtually no political philosopher now; 20th-century dictatorships taught hard lessons about unchecked state power. His historical portrait of stateless life fares poorly too, as anthropologists document stateless societies managing disputes through custom and reciprocity. Locke's legacy splits: consent, individual rights, and resistance run through modern constitutions, whereas his labour theory of property has been heavily criticised for helping excuse the seizure of indigenous American lands.[^americas]"
         },
         {
           "type": "quiz",
@@ -210,7 +210,7 @@
                   "They have no idea of right and wrong without a government to teach it"
                 ],
                 "answer": 0,
-                "why": "Hobbes called it diffidence. Even someone who wants nothing of anyone else's has reason to fear others and strike first."
+                "why": "Hobbes called it diffidence. Even someone wanting nothing from others has reason to fear attack and strike first."
               },
               {
                 "ask": "In a one-off prisoner's dilemma, why does each player defect?",
@@ -221,7 +221,7 @@
                   "Defecting gives the best result for both players together"
                 ],
                 "answer": 0,
-                "why": "Defecting is better against a cooperator (5 rather than 3) and against a defector (1 rather than 0), so each defects, and both do worse than if both cooperated."
+                "why": "Defecting beats cooperating against a cooperator (5 vs 3) and against a defector (1 vs 0), leaving both worse off than mutual cooperation."
               },
               {
                 "ask": "What lets tit for tat spread in a population where pairs meet many times?",
@@ -232,7 +232,7 @@
                   "It changes strategy at random, so no one can predict and exploit it"
                 ],
                 "answer": 0,
-                "why": "Repetition is the shadow of the future: exploiting a tit for tat player pays only once."
+                "why": "Repetition creates \"the shadow of the future\": exploiting a tit for tat player pays off only once."
               },
               {
                 "ask": "How does Locke's state of nature differ from Hobbes's?",
@@ -243,7 +243,7 @@
                   "It is a war of all against all, but one that ends quickly"
                 ],
                 "answer": 0,
-                "why": "For Locke people already have rights to life, liberty and property; government exists to protect them, and loses its claim when it does not."
+                "why": "Locke treats rights to life, liberty, and property as pre-existing; government serves to protect them and forfeits authority if it fails."
               },
               {
                 "ask": "Hume compares tacit consent to a man carried onto a ship asleep. What is his point?",
@@ -254,7 +254,7 @@
                   "Consent can be given while asleep if it is later confirmed"
                 ],
                 "answer": 0,
-                "why": "Most people cannot leave their country, so living in it is no more consent than staying aboard is consent to the captain."
+                "why": "Most citizens cannot easily leave their country, so staying put proves no more voluntary consent than remaining on a ship mid-ocean."
               }
             ]
           }
@@ -263,31 +263,41 @@
     }
   ],
   "summary": [
-    "**Hobbes's state of nature is constant war.** Equality, scarcity and mistrust make life there \"solitary, poor, nasty, brutish, and short\".",
-    "**One-off prisoner's dilemmas reward defection.** Defecting pays whatever the other does, so both end up worse off, but in Axelrod's repeated tournaments tit for tat won.",
-    "**Hobbes's answer is a sovereign with the sword.** People give their power to one ruler, since \"covenants, without the sword, are but words\".",
-    "**For Locke, government rests on consent.** It exists to protect rights to life, liberty and property, and one that breaks that trust may be resisted."
+    "**Hobbes's state of nature breeds constant war.** Equality, scarcity, and mistrust leave life \"solitary, poor, nasty, brutish, and short\".",
+    "**One-off prisoner's dilemmas favour defection.** Defecting beats cooperating regardless of the other player's move, yet tit for tat won Axelrod's repeated tournaments.",
+    "**Hobbes prescribes a sovereign holding the sword.** Citizens surrender power to a ruler because \"covenants, without the sword, are but words\".",
+    "**Locke ties legitimacy to consent.** Government exists to guard rights to life, liberty, and property, and citizens may resist rulers who break that trust."
   ],
   "footnotes": {
-    "axelrod": {
-      "kind": "technical",
-      "title": "Axelrod's tournaments",
-      "text": "The first tournament, in 1980, had 14 entries, each playing every other for 200 moves. Axelrod published the results and held a second with 62 entries, many designed to beat tit for tat. It won again. His book The Evolution of Cooperation (1984) describes both. The figure here uses three strategies and a simple rule of growth, so it shows the idea, not his exact results."
-    },
-    "filmer": {
-      "kind": "technical",
-      "title": "Locke and Filmer",
-      "text": "Filmer's Patriarcha was written decades earlier but printed in 1680, when it became the royalists' main text. Locke's treatises were probably written in the early 1680s, during the crisis over whether the Catholic James could inherit the throne, and kept hidden until it was safe."
-    },
     "galileo": {
       "kind": "digression",
       "title": "Hobbes and Galileo",
-      "text": "On a tour of Europe in 1636 Hobbes visited Galileo near Florence, then under house arrest. He came away convinced that everything, including human beings and their passions, could be explained as matter in motion."
+      "text": "Travelling through Europe in 1636, Hobbes visited Galileo near Florence while the astronomer lived under house arrest. Hobbes left convinced that everything, human passions included, could be explained as matter in motion."
+    },
+    "axelrod": {
+      "kind": "technical",
+      "title": "Axelrod's tournaments",
+      "text": "Axelrod's 1980 opening tournament drew 14 entries playing 200 moves per pairing; his second drew 62 entries, many designed specifically to beat tit for tat, yet it won again. His book *The Evolution of Cooperation* (1984) describes both. The interactive diagram uses three strategies and a simplified growth rule to illustrate the idea rather than exact tournament scores."
     },
     "leviathan": {
       "kind": "digression",
       "title": "The frontispiece",
-      "text": "The first edition of Leviathan opens with an engraving of a giant king rising over a landscape, holding a sword and a bishop's staff. His body is made of hundreds of tiny people, all facing him: the state as the subjects joined into one person."
+      "text": "The first edition of *Leviathan* opens with a giant crowned sovereign rising over a valley, holding a sword (civil power) and a bishop's crosier (church power). His torso and arms consist of hundreds of tiny figures facing inwards: subjects fused into a single body politic."
+    },
+    "no-sovereign": {
+      "kind": "technical",
+      "title": "Outside the contract",
+      "text": "In Hobbes's model, subjects make the social contract *with one another*, not with the sovereign. Because the sovereign never signed the pact, it cannot legally breach the contract or owe subjects compensation, which is why Hobbes's subjects have no right of rebellion of the kind Locke later defended."
+    },
+    "filmer": {
+      "kind": "technical",
+      "title": "Locke and Filmer",
+      "text": "Filmer's *Patriarcha* circulated decades before its 1680 printing, when it became the royalist rallying text. Locke likely drafted the *Two Treatises* in the early 1680s during the crisis over whether the Catholic James could inherit the throne, keeping them hidden until after James fled."
+    },
+    "americas": {
+      "kind": "technical",
+      "title": "Locke on land in America",
+      "text": "In the *Second Treatise*, Locke wrote, \"In the beginning all the world was America\", treating hunter-gatherer or lightly farmed territory as unowned commons open to anyone who ploughed and fenced it. English colonists and later legal theorists invoked that logic to argue indigenous nations lacked true title to land they had inhabited for millennia."
     }
   }
 }
