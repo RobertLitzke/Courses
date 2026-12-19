@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In April 1550 the Holy Roman Emperor Charles V, who was also king of Spain and ruler of most of the Americas then known to Europeans, did something no empire is known to have done before. He ordered that no new conquests be made in the Americas until a panel of theologians and lawyers had decided whether they were just. The panel of fourteen judges met in the Castilian city of Valladolid that August, and again the following spring, to hear two men argue the case."
+          "text": "In April 1550 Holy Roman Emperor Charles V, who also wore the Spanish crown and claimed most of the Americas then known to Europeans, did something no European empire is known to have done before. He suspended all new conquests across the Americas until a panel of theologians and jurists ruled on whether those wars were just. Fourteen judges convened in the Castilian city of Valladolid that August, returning the following spring to hear two rivals argue the case."
         },
         {
           "type": "text",
-          "text": "For the conquest spoke Juan Ginés de Sepúlveda, the emperor's official historian and one of the finest scholars of Greek in Spain, who had translated Aristotle's *Politics* into Latin. Against it spoke Bartolomé de las Casas, a 66-year-old Dominican friar and bishop who had spent most of his life in the Americas. Sepúlveda spoke for three hours. Las Casas answered by reading aloud from a Latin treatise of his own, and took five days.[^sessions]"
+          "text": "For the conquest spoke Juan Ginés de Sepúlveda, the emperor's official historian and one of Spain's leading Greek scholars, who had translated Aristotle's *Politics* into Latin. Against it spoke Bartolomé de las Casas, a 66-year-old Dominican friar and bishop who had spent decades in the Americas. Sepúlveda presented his case in three hours. Las Casas responded by reading aloud from his own Latin treatise for five straight days.[^sessions]"
         },
         {
           "type": "diagram",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "Lesson 4 left one part of Aristotle unexamined. Nineteen centuries after Aristotle wrote it, that argument was used to decide the fate of millions of people."
+          "text": "Lesson 4 left one piece of Aristotle set aside. Nineteen centuries after Aristotle wrote it, that argument weighed on the fate of millions."
         }
       ]
     },
@@ -35,20 +35,20 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The argument had started forty years earlier. In the Spanish colonies, settlers were granted *encomiendas*: rights to the labour of a number of indigenous people, in return for a duty to protect them and teach them Christianity. In practice the system was close to slavery. On Hispaniola, the first island settled, the indigenous Taíno population fell from hundreds of thousands to a few tens of thousands within a generation, through overwork, violence and above all new diseases."
+          "text": "The clash had begun forty years earlier. Spanish settlers received *encomiendas*, royal grants awarding them indigenous labour in exchange for protecting the workers and teaching them Christianity. In practice the arrangement worked much like slavery. On Hispaniola, the first island colonised, the indigenous Taíno population collapsed from hundreds of thousands to a few tens of thousands within a single generation, battered by overwork, violence, and above all imported diseases."
         },
         {
           "type": "text",
-          "text": "On the Sunday before Christmas 1511, a Dominican friar named Antonio de Montesinos preached to the colonists of Santo Domingo, including the governor, with a question that became famous: \"Are these not men? Do they not have rational souls? Are you not obliged to love them as yourselves?\" The colonists complained to the king. In the congregation, or soon hearing of it, was a young settler and priest named Bartolomé de las Casas, who held an encomienda himself."
+          "text": "On the Sunday before Christmas in 1511, Dominican friar Antonio de Montesinos confronted Santo Domingo's colonists (the governor included) with a question that became famous: \"Are these not men? Do they not have rational souls? Are you not obliged to love them as yourselves?\" Outraged colonists sent complaints straight to Spain. In the congregation, or soon hearing of it, was a young settler and priest who held an encomienda himself: Bartolomé de las Casas."
         },
         {
           "type": "text",
-          "text": "Las Casas gave up his encomienda in 1514, after reading a passage in the Bible that says an offering made from goods taken from the poor is like killing a son in front of his father. He spent the next fifty years arguing for the indigenous peoples at the Spanish court, became a Dominican, and in 1542 wrote *A Short Account of the Destruction of the Indies*, a catalogue of massacres and torture that was printed ten years later and translated across Europe.[^africa]"
+          "text": "In 1514 Las Casas surrendered his encomienda after reading a biblical warning that offering a sacrifice from goods taken from the poor is like killing a son in front of his father. Over the next fifty years he campaigned at court on behalf of indigenous peoples, joined the Dominican order, and in 1542 composed *A Short Account of the Destruction of the Indies*, an inventory of massacres and torture published ten years later and translated across Europe.[^africa][^black-legend]"
         },
         {
           "type": "diagram",
           "id": "timeline",
-          "caption": "The road to Valladolid. The argument began in the Caribbean and reached the emperor's court within forty years.",
+          "caption": "The road to Valladolid. What began in a Caribbean church reached the emperor's court within forty years.",
           "options": {
             "title": "From Hispaniola to Valladolid",
             "spacing": "even",
@@ -100,16 +100,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sepúlveda had set out his case in a dialogue called *Democrates Alter*, which the royal councils had refused to license for printing. He gave four reasons why the conquest was a just war. The one that drew on philosophy came from the first book of Aristotle's *Politics*. Aristotle had argued that some human beings are slaves by nature: they can understand reason when they hear it but cannot reason and plan for themselves, and they are better off ruled by those who can, as the body is better off ruled by the soul. Aristotle had Greeks and the peoples they called barbarians in mind."
+          "text": "Sepúlveda had laid out his brief in a dialogue called *Democrates Alter*, denied a printing licence by royal councils. He offered four justifications for war. The one drawn from philosophy came from Book I of Aristotle's *Politics*, where Aristotle proposed that some humans are slaves by nature: able to follow reason when told, unable to reason and plan for themselves, and therefore better off ruled by wiser masters (just as the body is ruled by the soul). Aristotle had Greeks and non-Greek \"barbarians\" in view."
         },
         {
           "type": "text",
-          "text": "Sepúlveda claimed the indigenous peoples of the Americas were natural slaves in this sense, citing what he took as evidence: human sacrifice, cannibalism in some places, and, he said, no written laws or private property. His other three reasons were that their crimes against natural law, such as human sacrifice, justified war against them; that innocent victims of sacrifice had to be rescued; and that war cleared the way for preaching Christianity."
+          "text": "Sepúlveda painted indigenous Americans as natural slaves in that mould, pointing to what he treated as proof: human sacrifice, cannibalism in certain regions, and (he claimed) an absence of written laws or private property. His remaining three arguments held that crimes against natural law justified punitive war, that innocent victims of sacrifice needed rescuing, and that conquest cleared the ground for Christian preaching."
         },
         {
           "type": "diagram",
           "id": "argument",
-          "caption": "Sepúlveda's main argument, set out as lesson 4 set out a syllogism.",
+          "caption": "Sepúlveda's main argument, set out like a syllogism from lesson 4.",
           "options": {
             "steps": [
               {
@@ -146,9 +146,9 @@
               "Not sure"
             ],
             "who": [
-              "You chose the reading most logicians would give. The argument is valid in form, so the debate was about whether its premises were true.",
-              "You chose a reading some scholars would defend: \"may rightly be ruled\" does not license conquest, killing and forced labour, which is what the war meant in practice.",
-              "Separating the form from the premises is hard when the conclusion is this repugnant, which is the reason lesson 4 drew the distinction."
+              "You chose the answer most logicians give. The form is valid, pushing the entire fight onto whether the premises are true.",
+              "You took a point some scholars defend: \"may rightly be ruled\" stops short of licensing violent conquest, killing, and forced labour.",
+              "Separating structure from content feels unnatural with a conclusion this ugly, which is exactly why lesson 4 distinguished validity from soundness."
             ]
           }
         }
@@ -159,15 +159,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Las Casas attacked the second premise with evidence. He described the cities of the Aztecs and the Incas, larger and better ordered, he said, than many in Spain, their laws, their markets, their temples, roads and crafts. People who build and govern such things plainly reason for themselves. Where they practised human sacrifice, he argued, they were mistaken in good faith about what their gods required, as many ancient peoples, including the Greeks and Romans, had once been; and a mistake of that kind is answered by persuasion, not by war."
+          "text": "Las Casas attacked the second premise with evidence. Aztec and Inca cities, he argued, were larger and better ordered than many towns in Spain, complete with laws, markets, temples, paved roads, and skilled crafts. Societies capable of building and administering all that clearly govern themselves by reason. As for human sacrifice, he treated it as an honest mistake about what the gods demanded (a mistake ancient Greeks and Romans had made too), calling for persuasion rather than invasion."
         },
         {
           "type": "text",
-          "text": "He also attacked the first premise's reach. Aristotle's natural slaves, Las Casas said, if they exist at all, are rare individuals, born with some defect, as some are born blind. A whole people of them is impossible, since God does not make nature fail on such a scale. In another book he put the point in a line that became famous: \"All the peoples of the world are human beings.\"[^vitoria]"
+          "text": "He also narrowed the first premise. If Aristotle's natural slaves exist at all, Las Casas wrote, they must be rare individuals born with some severe impairment, comparable to blindness. An entire population could never be defective, because God does not let nature fail across whole continents. In another book he put the point in a line that became famous: \"All the peoples of the world are human beings.\"[^vitoria]"
         },
         {
           "type": "text",
-          "text": "Both men argued within the tradition of **natural law**, the view, going back to Aristotle and the Stoics and developed by Thomas Aquinas, that there is a moral law built into human nature which every reasoning person can know without revelation. Sepúlveda used natural law to say that sacrifice and idolatry were crimes that justified punishment. Las Casas used it to say that the peoples of the Americas were free by nature, owned their lands and had rightful rulers, and that no one could be made Christian by force."
+          "text": "Both rivals argued from **natural law**, the tradition descending from Aristotle and the Stoics through Thomas Aquinas: a moral law built into human nature, accessible to reason without divine revelation. Sepúlveda invoked natural law to frame sacrifice and idolatry as punishable crimes. Las Casas used it to insist that indigenous peoples were naturally free, held valid title to their lands and rulers, and could never be forced into Christianity."
         }
       ]
     },
@@ -176,7 +176,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The judges never gave a verdict. Each wrote his opinion separately, the papers were lost or left unread, and expeditions resumed within a few years; royal ordinances of 1573 kept them going under a new name, \"pacifications\". Sepúlveda's book was still refused a licence to print. Both men claimed to have won. The encomienda system declined slowly over the following century, mostly because the indigenous population had fallen so far."
+          "text": "The panel issued no collective verdict. Judges filed separate opinions that were later lost or ignored, and armed expeditions resumed within a few years; Philip II's royal ordinances of 1573 kept them going under a new name, \"pacifications\". Sepúlveda still failed to win a printing licence, yet both speakers claimed victory. Meanwhile, the encomienda faded gradually across the following century, mostly because catastrophic epidemics had shrunk the indigenous population.[^repartimiento]"
         },
         {
           "type": "interactive_diagram",
@@ -194,16 +194,16 @@
               "Not sure"
             ],
             "who": [
-              "You chose Las Casas's main line of attack, which is about the facts.",
-              "You chose the modern answer. Even a person who reasons poorly keeps the same rights as anyone else, which is the basis of human rights law.",
-              "You chose the answer most readers now give. Las Casas himself attacked both, but he did not deny that natural slaves might exist.",
-              "The question of what was wrong matters, since an argument refuted only on the facts can come back when people think the facts have changed, as it did in defences of slavery in the 19th century."
+              "You chose Las Casas's main factual assault.",
+              "You chose the modern principle: even people who reason poorly keep the same basic rights, which is the basis of human rights law.",
+              "Most readers today land here. Las Casas attacked both, though he left the theoretical possibility of rare natural slaves intact.",
+              "Spotting the exact weak link matters: knock out only the factual premise, and the argument resurfaces whenever prejudice reshapes the supposed facts, just as happened in 19th-century defences of slavery."
             ]
           }
         },
         {
           "type": "text",
-          "text": "The debate is often called the first time a European empire stopped to ask whether its own conquest was just. It did not end the conquest, but it put the question in terms that outlasted it: whether there are rights that belong to people as human beings, whatever their religion, customs or state of civilisation. Scholars of Las Casas, and some historians of human rights, trace that idea through him, the Pope's bull of 1537[^pope] and the lawyers of the University of Salamanca to the Universal Declaration of Human Rights of 1948, whose first article says that all human beings are born free and equal in dignity and rights."
+          "text": "Valladolid is often remembered as the first time a European empire halted to ask whether its own expansion was morally just. Though it failed to halt conquest, it framed rights as belonging to people simply for being human, regardless of faith, custom, or empire. Many historians of human rights trace a lineage from Las Casas, the papal bull of 1537,[^pope] and the jurists of Salamanca straight to the 1948 Universal Declaration of Human Rights, whose opening article affirms that all human beings are born free and equal in dignity and rights."
         }
       ]
     },
@@ -212,11 +212,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Natural slavery, as a justification for anything, is abandoned. No philosopher defends it, and it is now the standard example of a respected philosopher's argument being used to defend an atrocity. Aristotle's own view of slaves and of women, mentioned in lesson 4, is read today as a lesson in how a great thinker can take the prejudices of his time for nature."
+          "text": "Natural slavery is entirely discredited. No philosopher defends it, and teachers regularly use Valladolid to show how a prestigious thinker's doctrine can be bent to excuse atrocity. Aristotle's remarks on enslaved people and women from lesson 4 are now read as an example of a great thinker taking the prejudices of his time for nature."
         },
         {
           "type": "text",
-          "text": "Universal human rights, which Las Casas argued for, are still argued over in the sense that philosophers still debate what grounds them: human nature, human reason, an agreement between states, or something else. That there are such rights is accepted by almost everyone. Natural law is respected history in most philosophy departments but alive in Catholic moral philosophy, where a modern version defended by John Finnis and others is still taught."
+          "text": "By contrast, almost everyone affirms universal human rights, though philosophers still debate what grounds them (human nature, reason, political agreement, or something else). Outside Catholic moral philosophy, classical natural law survives mainly as an influential historical school; inside it, updated versions defended by John Finnis and others remain actively taught."
         },
         {
           "type": "quiz",
@@ -234,7 +234,7 @@
                   "Anyone who works with their hands rather than their mind"
                 ],
                 "answer": 0,
-                "why": "Aristotle's natural slaves can follow reason but not exercise it for themselves. He argued that being ruled is good for them."
+                "why": "Aristotle's natural slaves grasp reason when directed by others without exercising it for themselves, so he claimed being ruled benefits them."
               },
               {
                 "ask": "How did Las Casas attack the claim that the peoples of the Americas were natural slaves?",
@@ -245,7 +245,7 @@
                   "He showed that Spaniards also practised human sacrifice"
                 ],
                 "answer": 0,
-                "why": "People who build cities and govern them reason for themselves, so the second premise is false."
+                "why": "Societies capable of building cities and enforcing laws reason for themselves, refuting Sepúlveda's second premise."
               },
               {
                 "ask": "Sepúlveda's argument is valid. What follows from that?",
@@ -256,7 +256,7 @@
                   "Its author must have believed it sincerely"
                 ],
                 "answer": 0,
-                "why": "Validity means true premises would guarantee the conclusion. So a false conclusion means a false premise somewhere."
+                "why": "Valid form forces a true conclusion whenever the premises hold. A false conclusion therefore guarantees at least one false premise."
               },
               {
                 "ask": "What is natural law?",
@@ -267,7 +267,7 @@
                   "Customs that every society has, whether or not they are good"
                 ],
                 "answer": 0,
-                "why": "Natural law runs from Aristotle and the Stoics through Aquinas. Both sides at Valladolid used it."
+                "why": "Running from Aristotle and the Stoics through Aquinas, natural law gave both debaters at Valladolid their shared framework."
               },
               {
                 "ask": "Why might it matter whether Sepúlveda's argument fails in its first premise or its second?",
@@ -278,7 +278,7 @@
                   "The judges at Valladolid were allowed to consider only the second premise"
                 ],
                 "answer": 0,
-                "why": "Refuting the facts leaves the principle standing. If ruling others is never justified by a lack of reason, the argument cannot come back."
+                "why": "Disproving the facts leaves the principle intact. Rejecting the first premise closes the argument altogether: lesser reasoning never justifies owning or ruling another person."
               }
             ]
           }
@@ -287,31 +287,41 @@
     }
   ],
   "summary": [
-    "**Aristotle's natural slavery was used to justify conquest.** At Valladolid in 1550 Sepúlveda argued that the indigenous peoples could not govern themselves and might rightly be ruled.",
-    "**Las Casas answered with evidence of reason.** Cities, laws and crafts showed people who reasoned for themselves, and a whole people of natural slaves was impossible.",
-    "**Both sides argued from natural law.** A moral law built into human nature and knowable by reason was common ground, so the debate turned on which of Sepúlveda's premises failed.",
-    "**Universal human rights outlasted the conquests.** No verdict was given and natural slavery is now abandoned, but philosophers still argue about what grounds those rights."
+    "**Aristotle's natural slavery was used to justify conquest.** At Valladolid in 1550, Sepúlveda claimed indigenous Americans lacked self-governing reason and could rightly be ruled.",
+    "**Las Casas countered with evidence of reason.** Complex cities, laws, and crafts proved self-government, and whole peoples could not be born naturally defective.",
+    "**Both debaters appealed to natural law.** Because both accepted a moral law built into human nature and discoverable by reason, the clash turned on which premise broke.",
+    "**Universal human rights outlasted the debate.** Judges returned no verdict and natural slavery is now rejected outright, while debate continues over what grounds universal rights."
   ],
   "footnotes": {
+    "sessions": {
+      "kind": "digression",
+      "title": "A debate in turns",
+      "text": "The two rivals never debated face to face. Each presented separately to the panel, and the Dominican theologian Domingo de Soto produced a surviving summary comparing both cases."
+    },
     "africa": {
       "kind": "technical",
       "title": "Las Casas and African slavery",
-      "text": "In 1516 Las Casas proposed that colonists be allowed to import African slaves so that indigenous people could be spared. He later wrote, in his History of the Indies, that he bitterly regretted it, having learned that the enslavement of Africans was just as unjust. By then the Atlantic slave trade was well established, and he was one of the few to say so."
+      "text": "In 1516 Las Casas recommended importing enslaved Africans so indigenous Americans could be spared. Years later, in his *History of the Indies*, he confessed bitter regret, having realised enslaving Africans was equally unjust. By then the Atlantic trade was already entrenching itself, and few voices joined his apology."
+    },
+    "black-legend": {
+      "kind": "digression",
+      "title": "The \"Black Legend\"",
+      "text": "*A Short Account of the Destruction of the Indies* spread rapidly across England, France, and the Dutch Republic, later paired with stark engravings by Theodor de Bry. Spain's Protestant rivals used Las Casas's own reports to brand Spanish rule as uniquely cruel (a propaganda tradition historians call the Black Legend), while often overlooking abuses inside their own colonies."
     },
     "vitoria": {
       "kind": "technical",
       "title": "The Salamanca lawyers",
-      "text": "In 1539 Francisco de Vitoria, a theologian at the University of Salamanca, argued in lectures that the peoples of the Americas had true ownership of their lands and true rulers before the Spanish came, and that neither their unbelief nor their sins removed those rights. His work is often counted among the beginnings of international law."
+      "text": "In 1539 Francisco de Vitoria, a theologian at the University of Salamanca, argued in his lectures that indigenous peoples held rightful ownership of their lands and legitimate rulers before Spain arrived, and that neither unbelief nor sin stripped away those rights. Legal historians count his work among the foundations of international law."
+    },
+    "repartimiento": {
+      "kind": "technical",
+      "title": "What replaced the encomienda",
+      "text": "The fading of the *encomienda* did not end forced labour. Colonial officials shifted towards state-run draft quotas, such as the *repartimiento* in New Spain and the *mita* in Peru (adapted from an older Inca labour tax), pulling rotating waves of indigenous workers into silver mines like Potosí."
     },
     "pope": {
       "kind": "digression",
       "title": "Sublimis Deus",
-      "text": "In 1537 Pope Paul III issued a bull, Sublimis Deus, declaring that the Indians were true human beings capable of the faith, and must not be deprived of their liberty or property. It was widely ignored in the colonies, and a year later, under pressure from the Spanish crown, the Pope cancelled the companion letter that punished anyone who enslaved Indians."
-    },
-    "sessions": {
-      "kind": "digression",
-      "title": "A debate in turns",
-      "text": "The two men never argued face to face. Each addressed the judges in turn, and the theologian Domingo de Soto wrote a summary of both cases for the panel, which survives."
+      "text": "In 1537 Pope Paul III issued the bull *Sublimis Deus*, declaring indigenous Americans true human beings capable of receiving the faith and forbidding anyone from stripping their liberty or property. Colonists largely ignored it, and a year later, pressured by the Spanish crown, Paul III revoked the companion letter that threatened excommunication for enslavers."
     }
   }
 }
