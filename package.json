@@ -30,6 +30,6 @@
     "audio-tags": "node tools/audio-tags.mjs"
   },
   "dependencies": {
-    "didactics": "github:RobertLitzke/Didactics#1b24c9638400084dfa5da8911fde914584e53194"
+    "didactics": "github:RobertLitzke/Didactics#9a74d914d68ee993909199a3777714ddc1cbe94d"
   }
 }

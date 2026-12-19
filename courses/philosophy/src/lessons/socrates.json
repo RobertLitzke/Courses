@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Here is a case to decide before any history. Suppose you live in ancient Athens, which had no public prosecutors: when someone was killed, a private citizen, usually a relative of the dead person, had to bring the charge, and if nobody did, there was no trial. A farm worker on your family's land gets drunk and kills one of the household's servants in a fight. Your father ties the man up, throws him in a ditch and sends a messenger to the city to ask the religious officials what should be done with him. Before the messenger comes back, the man in the ditch dies of cold and hunger. You think your father caused the death. Nobody else is going to prosecute him, so if you do nothing, no court will ever hear the case. Athenians also believed that an unpunished killing left a religious pollution on everyone who lived with the killer. Your family says the dead worker was a killer himself, that your father meant no harm, and that it is shameful for anyone to take their own father to court."
+          "text": "Suppose you live in ancient Athens, which had no public prosecutors. If someone was killed, a private citizen (usually a relative of the dead person) had to bring the charge; otherwise there was no trial. Out on your family's farm on the island of Naxos, a hired farm worker gets drunk, picks a quarrel with one of the household servants, and cuts his throat. Your father ties the killer hand and foot, drops him in a ditch, and sends a messenger to Athens to ask the religious authorities what to do. Before the messenger returns, the bound worker dies of hunger, cold, and neglect. You believe your father caused that death. Nobody else plans to prosecute, and Athenians hold that an unpunished killing casts religious pollution over everyone sharing a roof with the killer. Your family objects that the dead worker was a killer himself, that your father meant no murder, and that suing one's own father is shameful."
         },
         {
           "type": "interactive_diagram",
@@ -27,20 +27,16 @@
               "Not sure"
             ],
             "who": [
-              "That is what Euthyphro decided, and he was sure he was right.",
-              "That is what Euthyphro's family told him, and what most Athenians would have said.",
-              "Socrates never answers the question directly. Both Euthyphro and his family say piety, respect for the gods and what they ask, is on their side, so Socrates wants to know first what piety is.",
-              "Socrates claimed to be unsure too, and spent the dialogue finding out what the question turns on."
+              "That is what Euthyphro decided, convinced he was right.",
+              "That is what Euthyphro's family urged, and what most Athenians would have said.",
+              "Socrates never answers directly. Both sides claim piety (proper respect for the gods) is with them, so Socrates wants to know what piety actually is first.",
+              "Socrates claimed to be unsure too, and spent the conversation uncovering what the dispute turns on."
             ]
           }
         },
         {
           "type": "text",
-          "text": "The case comes from Plato, who presents it as real. In the spring of 399 BC a seer named Euthyphro was on his way to bring exactly this charge against his father. On the porch of the office that heard religious cases in Athens he met Socrates, who was there for a case of his own: a young man named Meletus had charged him with impiety, failing to respect the city's gods. Within a few weeks Socrates was dead, sentenced by a jury of 500 of his fellow citizens. Plato, who was about 29 and one of the young men who followed Socrates around the city, wrote up their conversation on the porch as the dialogue *Euthyphro*, and the trial that followed as the *Apology* (from the Greek for a speech in one's defence).[^sources]"
-        },
-        {
-          "type": "text",
-          "text": "In this lesson we follow both: how Socrates questioned Euthyphro, which is an early example of the questioning philosophers still do, and why a city that prided itself on free speech put him to death."
+          "text": "Plato presents this case as real. In the spring of 399 BC a seer named Euthyphro walked up to the porch of the Athenian office that handled religious law, intending to charge his father with exactly that killing.[^porch] There he ran into Socrates, awaiting a hearing of his own: a young man named Meletus had charged him with impiety, failing to honour the city's gods. Within two months Socrates was dead, condemned by a jury of around 500 fellow citizens. Plato, then about twenty-nine and a follower of Socrates, recorded the porch conversation in the *Euthyphro* and the trial speech in the *Apology* (from the Greek for a courtroom defence).[^sources]"
         }
       ]
     },
@@ -49,12 +45,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Socrates was born in Athens around 470 BC, is said to have been the son of a stonemason and a midwife, and fought as a foot soldier in three campaigns of the Peloponnesian War, the 27-year war between Athens and Sparta. He wrote no philosophy. What we know of him comes from three people who did write: Plato, the soldier and historian Xenophon, and the comic playwright Aristophanes, whose play *The Clouds* (423 BC) shows a Socrates who runs a school of nonsense from a basket hung in the air."
+          "text": "Born in Athens around 470 BC, Socrates was said to be the son of a stonemason and a midwife. He served as an armoured foot soldier in three campaigns connected with the Peloponnesian War, Athens' 27-year struggle against Sparta. He wrote nothing himself. What we know comes largely from three contemporaries: Plato, the soldier and historian Xenophon, and the comic playwright Aristophanes, whose play *The Clouds* (423 BC) caricatures Socrates bobbing overhead in a basket above a school of quibbling nonsense."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "Socrates as later sculptors imagined him: snub-nosed and bearded. This head is a Roman copy of a Greek portrait made after his death.",
+          "caption": "Socrates as later sculptors pictured him: snub-nosed and bearded. This marble head is a Roman copy of a Greek portrait carved after his death.",
           "options": {
             "photo": "socrates-bust",
             "aspect": 0.8
@@ -62,11 +58,11 @@
         },
         {
           "type": "text",
-          "text": "Athens had professional teachers called [[Sophists|other]], who travelled from city to city and charged high fees to teach young men how to speak well in the assembly and the law courts. Socrates charged nothing and claimed to know nothing. In the *Apology* he explains how this started. His friend Chaerephon went to the oracle of Apollo at Delphi and asked whether anyone was wiser than Socrates, and the priestess answered that no one was. Socrates, sure he knew nothing important, set out to prove the god wrong by finding someone wiser. He questioned politicians, poets and craftsmen, and found that each believed he knew things he did not. He concluded that he was wiser than they were in one small way: they thought they knew things they did not, and he was aware of his ignorance.[^nothing]"
+          "text": "At the time, travelling teachers called [[Sophists|other]] charged steep fees to train young men in rhetoric, debate, and civic success in the assembly and courts. Socrates charged nothing and claimed no expertise. In the *Apology* he traces his habit to a visit to Delphi: his friend Chaerephon asked Apollo's oracle whether anyone was wiser than Socrates, and the priestess replied no. Stunned, Socrates went hunting for someone wiser to prove the oracle wrong. He interviewed politicians, poets, and skilled craftspeople, finding that each claimed knowledge far beyond their real competence. In the end he concluded he held one small advantage: they mistook their ignorance for wisdom, while he knew how little he knew.[^nothing]"
         },
         {
           "type": "text",
-          "text": "He spent the rest of his life at it, questioning anyone who would talk to him in the market and the gymnasiums about the things they claimed to understand: what courage is, what justice is, what piety is. These are questions of a particular kind. Collecting more facts does not settle them, and no experiment can, yet some answers to them are clearly better than others. That is still the best short description of [[philosophy|claim]]: careful argument about questions of that kind."
+          "text": "He spent the rest of his life questioning anyone willing to stop in the market or gymnasium about terms they used casually: courage, justice, piety. Questions like these cannot be settled by collecting extra measurements or running a lab test, yet some answers clearly fail where others hold up. Careful argument over that sort of question remains as good a short definition of [[philosophy|claim]] as any."
         }
       ]
     },
@@ -75,12 +71,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Socrates hears Euthyphro's plan and is delighted, or pretends to be. A man who is willing to prosecute his own father on a religious charge must know exactly what piety is, he says, and since Socrates is about to be tried for impiety, he would like to learn it. Euthyphro is happy to explain. What follows is the method now called the **Socratic method**: ask for a definition, test it against cases, and see whether it fits with everything else the speaker believes."
+          "text": "Hearing Euthyphro's plan, Socrates welcomes him warmly (perhaps wryly). Anyone willing to haul his own father into court on religious grounds must know exactly what piety is, Socrates says, and since he faces an impiety trial himself, he wants a lesson. Euthyphro happily obliges. Their exchange showcases what later readers called the **Socratic method**: ask for a definition, test it against cases, and check whether it sits well with the speaker's other beliefs."
         },
         {
           "type": "interactive_diagram",
           "id": "dialogue",
-          "caption": "The Euthyphro, shortened. At each turn pick what Euthyphro says. His real answers are among the choices; Socrates' replies follow Plato's text closely, in plain modern words.",
+          "caption": "The *Euthyphro*, shortened. At each turn pick what Euthyphro says. His real answers are among the choices; Socrates' replies follow Plato's text closely, in plain modern words.",
           "task": "Talk it through to the end",
           "goal": "end",
           "options": {
@@ -105,7 +101,7 @@
                 "replies": [
                   {
                     "say": "What is dear to the gods is pious, and what is not dear to them is impious.",
-                    "answer": "But you tell me yourself that the gods quarrel. Zeus may love what you are doing to your father, and Kronos, the father Zeus overthrew, hate it. Then the same act is pious and impious at once."
+                    "answer": "But you tell me yourself that the gods quarrel. Zeus may love putting a father on trial, while Kronos, the father Zeus overthrew, would hate it. Then the same act is pious and impious at once."
                   },
                   {
                     "say": "What helps other people is pious.",
@@ -145,11 +141,11 @@
         },
         {
           "type": "text",
-          "text": "Socrates never says Euthyphro is wrong to prosecute. He takes each definition seriously, finds a case it gets wrong or a belief of Euthyphro's that it contradicts, and asks for a better one. Each definition is a [[claim|claim]], and each of Socrates' replies is an [[objection|objection]]: a reason to think the claim false. Philosophers call this kind of questioning the elenchus, Greek for a test or cross-examination."
+          "text": "Socrates never tells Euthyphro he is wrong to prosecute his father. Instead he treats each proposed definition seriously, spots either a case it mishandles or another belief of Euthyphro's that collides with it, and presses for a repair. Each definition serves as a [[claim|claim]], and each reply from Socrates is an [[objection|objection]]: a reason to doubt or reject that claim. Philosophers call this style of cross-examination the *elenchus*, Greek for a test or refutation."
         },
         {
           "type": "text",
-          "text": "Two habits from this exchange run through the rest of the course. The first is to look for the **hidden premise**: the unstated belief an argument needs. The definition \"what is dear to the gods\" needs the premise that the gods agree, and the Greek gods plainly did not. The second is the **principle of charity**: before attacking an argument, put it in its strongest form. When \"dear to the gods\" fails, it is Socrates who suggests mending it to \"dear to all the gods\" instead of pouncing on the first slip. An argument beaten only in its weakest form has not been beaten."
+          "text": "Two habits from the porch turn up across the entire course. First, hunt for the **hidden premise**: the unstated assumption propping up an argument. Defining piety as \"what is dear to the gods\" silently assumes the gods agree, which Greek mythology plainly contradicted. Second, observe the **principle of charity**: tackle an opponent's strongest version rather than their clumsiest slip. When \"dear to the gods\" collapses, Socrates himself repairs it to \"dear to all the gods\" before pressing further."
         }
       ]
     },
@@ -158,16 +154,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "That mended definition, what all the gods love, runs into the question that has made this short dialogue famous. Is something good because the gods love it, or do the gods love it because it is good?"
+          "text": "That repaired definition (what all the gods love) runs straight into the question that made the dialogue famous: is something good because the gods love it, or do the gods love it because it is good?"
         },
         {
           "type": "text",
-          "text": "Each answer has a cost. If a thing is good only because the gods love or command it, then goodness is the gods' choice, and they could as easily have chosen cruelty. That makes morality arbitrary, and it makes the praise \"God is good\" empty, since it would only mean that God does what God wants. If instead the gods love good things because they are good, then goodness does not depend on the gods at all. They recognise it, as a good judge recognises a good argument, and we can ask what makes those things good without asking the gods. For a believer that is a cost too, since it makes God answer to a standard that is not God's own, and it leaves Euthyphro without the definition he wanted. A choice between two answers that both cost something is called a [[dilemma|objection]], and this one is still known as the **Euthyphro dilemma**."
+          "text": "Both answers carry a price. If an act counts as good solely because the gods command or love it, goodness rests on pure choice: they might just as readily have endorsed cruelty. Morality becomes arbitrary, and praising God as \"good\" shrinks to saying God obeys God's own whims. Turn it round (the gods love good things because they are already good), and goodness stands independently of divine approval. Gods recognise goodness much as a skilled judge recognises sound reasoning, so anyone could investigate what makes acts good without consulting religion. For believers, that creates a different bind: God answers to a standard outside God, and Euthyphro still lacks a definition tied to divine love. A fork between two costly answers is a [[dilemma|objection]]; this one is the **Euthyphro dilemma**."
         },
         {
           "type": "interactive_diagram",
           "id": "verdict",
-          "caption": "The question Euthyphro could not answer, put in modern words.",
+          "caption": "Euthyphro's question, put as a modern choice.",
           "task": "Give your verdict",
           "goal": "answer",
           "options": {
@@ -180,16 +176,16 @@
               "Not sure"
             ],
             "who": [
-              "You chose divine command theory. Its defenders, such as William of Ockham in the 14th century, accept that God could have commanded otherwise.",
-              "Most philosophers since Plato, religious ones included, have taken this side, which makes goodness something even God answers to.",
-              "Most secular philosophers stand here; they still owe an account of what makes acts right, which later lessons try to give.",
-              "The dialogue ends without an answer, though Socrates' questions point towards the second one."
+              "You chose divine command theory. Thinkers such as William of Ockham in the 14th century accepted that God could have commanded differently.",
+              "Most philosophers since Plato, including many religious ones, lean this way, placing goodness above sheer command.",
+              "Most secular philosophers stand here, though they still owe an account of what makes acts right (which later lessons examine).",
+              "The dialogue itself stops without settling it, though Socrates' questions tilt towards the second choice."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Religious philosophers have answers of their own. Thomas Aquinas in the 13th century held that God commands what is good because goodness is part of God's nature, so it is neither arbitrary nor outside God. The American philosopher Robert Adams defended a version of divine command theory on which God's commands could never be cruel because God is loving. Critics reply that the same question can be asked about God's nature: is it good because it is God's, or because it is loving and kind?"
+          "text": "Theologians and religious philosophers have tried several escapes. In the 13th century Thomas Aquinas argued that God commands what is good because goodness is identical with God's own nature, making it neither arbitrary nor external. In the late 20th century, American philosopher Robert Adams defended a version of divine command theory tying rightness specifically to the commands of a *loving* God, who would never command cruelty. Critics reply that the old fork simply moves up a level: is God's nature good because it belongs to God, or because it is loving and just?"
         }
       ]
     },
@@ -198,12 +194,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Socrates' own case came to court a few weeks later. The charge, brought by Meletus with two more powerful backers, the politician Anytus and the orator Lycon, was that Socrates did not recognise the gods of the city, introduced new divine beings, and corrupted the young. The jury was 500 citizens chosen by lot, and the trial lasted a single day."
+          "text": "Socrates faced trial weeks later. Meletus, backed by the democratic politician Anytus and the orator Lycon, accused him of failing to recognise the city's gods, introducing new divine beings, and corrupting the young.[^daimonion] A jury of around 500 citizens was chosen by lot, and the trial wrapped up in a single day."
         },
         {
           "type": "diagram",
           "id": "timeline",
-          "caption": "Socrates' Athens. The war with Sparta ended in defeat and eight months of rule by the Thirty, a group of thirty pro-Spartan Athenians who killed their opponents, before democracy came back. Socrates' birth year is approximate.",
+          "caption": "Socrates' Athens. Defeat against Sparta brought eight months of rule by the Thirty, pro-Spartan oligarchs who executed political opponents before democracy returned. Socrates' birth year is approximate.",
           "options": {
             "title": "Socrates' lifetime",
             "spacing": "even",
@@ -246,20 +242,20 @@
         },
         {
           "type": "text",
-          "text": "Socrates had been questioning people in public since at least the 420s, when The Clouds mocked him. Why prosecute him in 399? Historians point to the politics. Athens had just lost its war, and two men who had spent time with Socrates when young had done the city great harm: the general Alcibiades, who changed sides to Sparta during the war, and Critias, the most violent of the Thirty, whose rule cost about 1,500 Athenians their lives. An amnesty in 403 BC forbade prosecutions for what people had done under the Thirty. Socrates' enemies could not charge him over the Thirty, so a charge of impiety and corrupting the young may have been their way to strike at the man who, many Athenians believed, had taught such men. Plato's account mentions the Thirty only to show Socrates defying them, and makes the trial about philosophy itself."
+          "text": "Socrates had been stopping people in public since at least the 420s, when *The Clouds* parodied him. Why prosecute him in 399 BC? Historians look to recent politics. Athens had barely recovered from losing the war, and two notorious young men who had spent time around Socrates had harmed the city badly: Alcibiades, a brilliant general who defected to Sparta, and Critias, the most ruthless leader of the Thirty, whose brief regime executed about 1,500 Athenians. An amnesty in 403 BC barred direct prosecutions for acts committed under the Thirty. Enemies could not indict Socrates over the coup, so impiety and corrupting the young may have served to bring down a teacher many blamed for producing men like Critias. Plato mentions the Thirty only to note Socrates defying them, casting the trial instead as a clash over philosophy."
         },
         {
           "type": "text",
-          "text": "In Plato's account Socrates makes a defence speech but refuses to beg for mercy, as defendants usually did. He tells the jury that the god has attached him to the city \"like a gadfly\" (a biting fly) to a large, lazy horse, to sting it awake, and that they will not easily find another. He was found guilty by about 280 votes to 220; if thirty votes had gone the other way, he says, he would have been acquitted, since a tie went to the defendant. Athenian law then let the accuser propose a penalty and the defendant propose another, and the jury chose between them. Meletus asked for death. Socrates proposed, as what he really deserved, free meals for life at public expense, the honour given to Olympic champions. Then, at his friends' urging, he offered a fine, which Plato and others would guarantee. The jury voted for death, by a later account 360 votes to 140, a wider margin than it had voted for guilt.[^penalty]"
+          "text": "In Plato's *Apology*, Socrates skips the weeping appeals defendants normally offered. He describes himself as a gadfly (a biting fly) attached by the god to a huge, sluggish horse, Athens, to sting it awake. The jury convicted him by roughly 280 votes to 220; shift thirty votes, he remarks, and he would have walked free. Athenian trials then allowed prosecutor and defendant to propose competing penalties. Meletus asked for death. Socrates proposed what he thought he deserved: free meals for life at public expense, an honour reserved for Olympic victors. Rejecting exile because \"the unexamined life is not worth living\", he finally offered a silver fine guaranteed by Plato and other friends. A later report gives the death vote as 360 to 140, an even bigger margin than the conviction.[^penalty]"
         },
         {
           "type": "text",
-          "text": "Before the sentence was carried out his old friend Crito, a wealthy Athenian of his own age, arranged an escape. Socrates refused it: he had lived seventy years under the laws of Athens and would not break them now that they had turned against him. In Plato's *Phaedo* he spends his last day arguing about whether the soul survives death, then drinks a cup of poison hemlock, walks about until his legs grow heavy, and lies down.[^hemlock] His last words, Plato says, were a reminder to Crito that they owed a cockerel to Asclepius, the god of healing. A sick person who recovered sacrificed a cockerel to Asclepius, and many readers take the line to mean that death was a cure."
+          "text": "Before the execution, Socrates' wealthy contemporary Crito organised a jailbreak. Socrates refused, insisting he had spent seventy years living under Athens' laws and would not break them just because they had turned against him. In Plato's *Phaedo*, he spends his final day debating the immortality of the soul, drinks a cup of poison hemlock, paces the cell until his legs grow heavy, and lies down.[^hemlock] His last words reminded Crito that they owed a cockerel to Asclepius, the god of healing. Because convalescents sacrificed a bird to Asclepius in thanks, many readers take the line to suggest that death was a cure."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "Jacques-Louis David's The Death of Socrates (1787). David shows Socrates still talking as he reaches for the cup, with Plato, who was in fact not there, sitting at the foot of the bed.",
+          "caption": "Jacques-Louis David's *The Death of Socrates* (1787). David shows Socrates still lecturing as he reaches for the cup, and places an elderly Plato at the foot of the bed, though Plato was around twenty-nine and absent that day.",
           "options": {
             "photo": "death-of-socrates",
             "aspect": 1.5
@@ -268,7 +264,7 @@
         {
           "type": "interactive_diagram",
           "id": "verdict",
-          "caption": "Socrates' own choice, at the end.",
+          "caption": "Socrates' last decision.",
           "task": "Give your verdict",
           "goal": "answer",
           "options": {
@@ -281,10 +277,10 @@
               "Not sure"
             ],
             "who": [
-              "This is the argument Plato gives him in the dialogue named after his friend, the *Crito*: by staying in Athens all his life, he had agreed to its laws.",
-              "Many modern readers side here. Martin Luther King Jr. took a middle line: break an unjust law openly and accept the penalty, as Socrates did, rather than escape it.",
-              "Some scholars read the Crito this way: running would have made his defence look like a lie.",
-              "The Crito's argument is still taught as a puzzle about when a law binds you."
+              "That matches Plato's *Crito*: by choosing to stay in Athens for seventy years, Socrates had tacitly consented to its laws.",
+              "Many modern readers take this side. Martin Luther King Jr. carved out a middle path: break unjust laws openly and accept the penalty rather than flee.",
+              "Some scholars read the *Crito* along these lines: running away would have painted his defence speech as hypocrisy.",
+              "The *Crito*'s argument remains a staple debate about when legal authority binds citizens."
             ]
           }
         }
@@ -295,15 +291,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most lessons in this course end on how their ideas are regarded today, and sort them roughly into three kinds: ideas still argued over, ideas that are respected history with few defenders now, and ideas nobody holds any more. The evidence is often the **PhilPapers Survey** of 2020, which asked about 1,800 professional philosophers, most in English-speaking universities, for their views on 100 questions.[^survey] It is a poll of one profession at one moment, not a vote on the truth, but it is the best picture there is of where the field stands."
+          "text": "Most lessons in this course end on how their ideas fare today, and sort them roughly into three kinds: ideas still debated, ideas respected historically with few active defenders, and ideas discarded altogether. The evidence is often the 2020 **PhilPapers Survey**, which polled nearly 1,800 professional philosophers, mainly in English-speaking departments, on 100 philosophical questions.[^survey] A poll of one profession is not a vote on the truth, but it is the best picture there is of where the field stands."
         },
         {
           "type": "text",
-          "text": "For Socrates the sorting is easy. His method is very much alive: it is how philosophy is still taught, in seminars where a definition is proposed and tested against cases, and law schools have called their way of questioning students the Socratic method since the 1870s. The Euthyphro dilemma is still the standard objection to divine command theory. His boldest claim, which appears across Plato's early dialogues, was that nobody does wrong knowingly, so all wrongdoing comes from ignorance. Philosophers call this Socratic intellectualism, and it has few defenders. Aristotle, who studied under Plato, answered it (as we will see in lesson 4) by pointing out that people often know exactly what they should do and do something else."
+          "text": "For Socrates the sorting is easy. His style of questioning remains standard in philosophy seminars, and law schools have used a version of it since Harvard adopted the technique in the 1870s. The Euthyphro dilemma stays the classic objection to divine command theory. By contrast, his bold claim across Plato's early dialogues that nobody ever does wrong knowingly (all wrongdoing stems from ignorance), known as **Socratic intellectualism**, commands few defenders. Aristotle, who studied under Plato, objected (as lesson 4 shows) that people regularly know what they ought to do and act otherwise."
         },
         {
           "type": "text",
-          "text": "A common view of philosophy is that it is just opinion, so any answer is as good as another. The Euthyphro is evidence against it. Euthyphro's definitions were not mere opinions that Socrates happened not to share. Each failed for a reason Euthyphro himself had to accept. Philosophy rarely ends with everyone agreeing, but bad answers get thrown out: no philosopher now defends piety as \"whatever the gods love\" without an answer to Socrates' question."
+          "text": "People sometimes dismiss philosophy as pure opinion, assuming any answer beats any other equally well. The *Euthyphro* pushes against that. Euthyphro's definitions collapsed under principles he himself accepted, regardless of Socrates' preferences. Philosophy rarely ends in total consensus, yet weak answers still get weeded out: no serious thinker defends piety as \"whatever the gods love\" today without first answering Socrates."
         },
         {
           "type": "quiz",
@@ -321,7 +317,7 @@
                   "It is too vague to apply to any real case"
                 ],
                 "answer": 0,
-                "why": "Socrates wanted the one feature that makes every pious act pious, and an example does not give it. The gods' disagreement was his answer to the definition \"what is dear to the gods\"."
+                "why": "Socrates wanted the single feature shared by all pious acts, whereas an example supplies just one case. The gods' quarrels came up against the later definition, \"what is dear to the gods\"."
               },
               {
                 "ask": "Someone argues: \"Lying is wrong because it harms people, so this white lie is wrong.\" What premise is hidden in the argument?",
@@ -332,7 +328,7 @@
                   "That every harmful act is wrong"
                 ],
                 "answer": 0,
-                "why": "The argument already says lies are wrong because they harm, and a white lie is plainly a lie, so the unstated step is that this one does harm. That is where a critic would push."
+                "why": "The claim already states that lies are wrong when they cause harm, and a white lie clearly counts as a lie; the missing link is that this white lie actually harms someone."
               },
               {
                 "ask": "Which statement puts the Euthyphro dilemma correctly?",
@@ -343,7 +339,7 @@
                   "Euthyphro must choose between respecting his father and obeying the gods"
                 ],
                 "answer": 0,
-                "why": "The dilemma asks which comes first, the goodness or the command, and both answers carry a cost. The third choice is Socrates' objection to an earlier definition."
+                "why": "The dilemma asks which comes first, goodness or the command, showing that either side carries a cost. The third option is Socrates' rebuttal to an earlier definition."
               },
               {
                 "ask": "Why do some historians think politics lay behind a charge of impiety?",
@@ -354,7 +350,7 @@
                   "The Clouds had accused him of treason, and the charge stuck"
                 ],
                 "answer": 0,
-                "why": "The amnesty blocked charges for what was done under the Thirty, and his links with the men who had harmed Athens may have given his enemies a motive."
+                "why": "The 403 BC amnesty blocked direct prosecutions for crimes under the Thirty, and Socrates' past association with Critias and Alcibiades likely motivated his accusers."
               },
               {
                 "ask": "A friend says: \"Philosophy is just opinion; every answer is as good as any other.\" Which reply fits this lesson best?",
@@ -365,7 +361,7 @@
                   "Wrong: philosophy has settled most of its big questions by now"
                 ],
                 "answer": 0,
-                "why": "Euthyphro's definitions fell to objections drawn from his own beliefs. Philosophy seldom ends in agreement, but some answers are clearly worse than others."
+                "why": "Euthyphro's definitions buckled under consequences of his own beliefs. Agreement is rare, yet plainly flawed answers still get ruled out."
               }
             ]
           }
@@ -374,36 +370,46 @@
     }
   ],
   "summary": [
-    "**Philosophy argues about questions experiments cannot settle.** What piety, justice or courage is cannot be measured, yet some answers are clearly better than others.",
-    "**The Socratic method tests definitions against cases.** Ask what something is, find a case the answer gets wrong, and ask again.",
-    "**Most arguments rest on a hidden premise.** Finding the unstated belief an argument needs shows where it can fail, as defining piety as dear to the gods assumes the gods agree.",
-    "**The Euthyphro dilemma splits morality from command.** If acts are right because God commands them, morality is arbitrary, and if God commands them because they are right, God answers to rightness."
+    "**Philosophy tackles questions experiments cannot settle.** What piety, justice, or courage is cannot be weighed in a lab, yet some answers withstand scrutiny far better than others.",
+    "**The Socratic method tests definitions against cases.** Ask for a general rule, hunt for counterexamples or contradictions, and revise.",
+    "**Arguments often rely on hidden premises.** Exposing an unstated assumption, such as assuming the gods agree, reveals where a claim can break.",
+    "**The Euthyphro dilemma separates morality from command.** Calling acts right because God commands them makes morality arbitrary; saying God commands them because they are right sets a standard beyond God."
   ],
   "footnotes": {
+    "porch": {
+      "kind": "digression",
+      "title": "The Royal Stoa",
+      "text": "The porch was the Stoa Basileios, standing on the northwest corner of the Athenian Agora. It served as office for the *archon basileus* (King Archon), a citizen chosen annually by lot to oversee state festivals, impiety indictments, and preliminary hearings for homicide. Archaeologists uncovered its foundations in 1970, and the limestone steps still sit in place."
+    },
     "sources": {
       "kind": "technical",
       "title": "How we know",
-      "text": "Plato's dialogues are dramas written years after the events, and scholars do not agree how much of their Socrates is the real man and how much is Plato. The early dialogues, the Euthyphro and Apology among them, are usually thought closest to the historical Socrates. Xenophon also wrote an *Apology of Socrates*, a shorter account of the same trial in which Socrates is more concerned to avoid the miseries of old age."
+      "text": "Plato's dialogues are literary dramas written years after the fact, and scholars disagree on where the historical Socrates ends and Plato's own ideas begin. Early dialogues like the *Euthyphro* and *Apology* are generally treated as closest to the real man. Xenophon also composed an *Apology of Socrates*, a shorter trial account portraying a Socrates content to die before old age dragged him down."
     },
     "nothing": {
       "kind": "digression",
       "title": "\"I know that I know nothing\"",
-      "text": "The famous line is a later summary, not a quotation. In the Apology Socrates says something more careful: that he does not think he knows what he does not know, and that this small difference makes him wiser than the people he questioned."
+      "text": "That familiar slogan is a later paraphrase, not an actual quote. In the *Apology*, Socrates states the point more cautiously: he does not suppose he knows what he does not know, and that narrow edge makes him wiser than the experts he tested."
+    },
+    "daimonion": {
+      "kind": "technical",
+      "title": "The inner voice",
+      "text": "Socrates spoke of a *daimonion* (\"divine sign\") that had accompanied him since childhood. According to Plato, it never urged him to act; it only warned him off when he was about to go wrong. On the day of his trial it stayed silent, which Socrates took to mean that what was happening to him was good. That private sign likely fuelled Meletus' charge about \"new divine beings\"."
     },
     "penalty": {
       "kind": "digression",
       "title": "Free meals",
-      "text": "Meals at the Prytaneum, the city's hall, were given to Olympic victors, generals and benefactors. Socrates' point was that he had done the city more good than a chariot winner, since a victor only makes Athenians feel happy while he made their lives better. The fine he offered at the end was 30 minae, close to ten years' wages for a skilled worker, with Plato among the guarantors."
+      "text": "Meals at the Prytaneum, Athens' civic hall, were granted to Olympic victors, generals, and major benefactors. Socrates argued he had done the city more good than a chariot champion, since a winner merely makes citizens feel glad while he pushed them to live better. When offering a counter-penalty, he first floated 1 mina of silver before raising it to 30 minae (roughly ten years' wages for a skilled worker), backed by Plato and three other friends."
     },
     "hemlock": {
       "kind": "technical",
       "title": "Hemlock",
-      "text": "Poison hemlock, Conium maculatum, kills by paralysing the muscles, so the victim's breathing stops. Real hemlock poisoning usually brings vomiting and convulsions, which Plato does not describe. Some think the Athenians mixed it with something like opium, or that Plato made the death more peaceful than it was; the historian Enid Bloch argued in 2001 that his account fits hemlock poisoning well."
+      "text": "Poison hemlock (*Conium maculatum*) kills by paralysing the muscles until breathing stops. Textbook hemlock poisoning often involves vomiting and spasms, which Plato leaves out. Some historians suspect the Athenians mixed in something sedating like opium, or that Plato smoothed the scene; in 2001 the historian Enid Bloch argued that Plato's description actually matches real hemlock poisoning closely."
     },
     "survey": {
       "kind": "technical",
       "title": "The PhilPapers Survey",
-      "text": "Run by David Bourget and David Chalmers in 2009 and again in 2020. The 2020 survey went to philosophers in leading departments, mostly in the United States, Britain, Canada and Australia; about 1,800 of them answered. It asked whether they accept or lean towards each answer. The survey figures in later lessons are its \"accept or lean towards\" shares for that group."
+      "text": "Conducted by David Bourget and David Chalmers in 2009 and again in 2020. The 2020 survey polled faculty in major philosophy departments (mostly in the United States, Britain, Canada, and Australia), drawing 1,785 responses on 100 questions. The percentages shown later in this course report the share who \"accept or lean towards\" each view."
     }
   }
 }
