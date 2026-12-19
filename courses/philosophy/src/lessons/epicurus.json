@@ -22,7 +22,7 @@
         },
         {
           "type": "text",
-          "text": "Epicurus was born in 341 BC on the island of Samos, to Athenian parents, six years after Plato's death. He taught in Asia Minor and then moved to Athens, where he bought a house with a garden outside the city walls. The school he ran there was known simply as the Garden. Unusually for a Greek school, it took women and slaves as members, and they lived together, ate simply and talked. According to the Roman writer Seneca, a sign over the gate read: \"Stranger, here you will do well to stay; here our highest good is pleasure.\""
+          "text": "Epicurus was born in 341 BC on the island of Samos, to Athenian parents, six years after Plato's death. He taught in Asia Minor and then moved to Athens, where he bought a house with a garden outside the city walls. The school he ran there was known simply as the Garden. Unusually for a Greek school, it took women and slaves as members, and they lived together, ate simply and talked. According to the Roman writer Seneca, a sign over the gate read: \"Stranger, here you will do well to stay; here our highest good is pleasure.\"[^sign]"
         },
         {
           "type": "text",
@@ -325,8 +325,13 @@
   "footnotes": {
     "sources": {
       "kind": "technical",
-      "title": "The cheese and the sign",
-      "text": "The cheese letter is quoted by Diogenes Laertius in his life of Epicurus (book 10 of his Lives of the Eminent Philosophers). The sign over the gate is reported by Seneca in his Letter 21, written more than three centuries later, so it may be a later story."
+      "title": "The cheese letter",
+      "text": "The letter asking for a pot of cheese is quoted by Diogenes Laertius in his life of Epicurus (book 10 of his Lives of the Eminent Philosophers), written in the third century AD."
+    },
+    "sign": {
+      "kind": "digression",
+      "title": "The sign over the Garden gate",
+      "text": "The words over the gate of Epicurus's Garden come from Seneca, a Stoic, in Letter 21 of his Letters to Lucilius, written in the AD 60s, more than three centuries after Epicurus. Seneca quotes the sign approvingly: a visitor who went in, he says, would be served barley porridge and plenty of water, because the Garden's food stills hunger rather than stirring it up. No earlier writer mentions the sign, so it may be a later story."
     },
     "swerve": {
       "kind": "digression",
