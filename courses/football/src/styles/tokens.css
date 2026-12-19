@@ -1,0 +1,32 @@
+/* Design tokens: a deep maroon ground like an old varsity jersey, lessons on
+   pale paper, and gold and chalk white as accents. */
+
+:root {
+  --bg: #451a24; /* keep in sync with theme_color in vite.config.ts and index.html */
+  --bg-2: #5c2a33;
+  --panel: #f4eee4;
+  --panel-2: #ddd3c5;
+  --ink: #221b1a;
+  --ink-soft: #5f5452;
+  --text: #f4e9d8;
+  --muted: #cbb7ad;
+  --sun: #f0b25a;
+  --sun-deep: #c48a32;
+  --rose: #d0607a;
+  --teal: #4d8fa3;
+  --violet: #8a74b8;
+  --leaf: #6aa05a;
+  --ice: #9bb7c9;
+  --ember: #e07a3a;
+  --title: #f3c77a;
+  --hero-text: #f8eee0; /* the title over the home page's banner (banner.ts), and its hard shadow */
+  --hero-shadow: #1f0a0e;
+  --paper: #fbf8f2;
+  --good: #3f8f5a;
+  --bad: #c0392b;
+  --display: 'Fraunces', Georgia, serif;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
+.photo .credit a { color: inherit; }

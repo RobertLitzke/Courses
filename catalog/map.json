@@ -18,14 +18,16 @@
     "soil": [730, 600],
     "bats": [930, 600],
     "fungi": [630, 830],
-    "ecology": [830, 830]
+    "ecology": [830, 830],
+    "football": [960, 990]
   },
   "shelves": [
     { "title": "Sky and Earth", "note": "Weather, water, rocks, minerals and the stars", "courses": ["clouds", "astronomy", "geology", "rocks", "rivers"] },
     { "title": "Living things", "note": "Plants, fungi, bats and the ground under them", "courses": ["botany", "soil", "bats", "fungi", "ecology"] },
     { "title": "Making things", "note": "Machines to understand and use well, how cloth is made, and why recipes work", "courses": ["photography", "cooking", "electronics", "systems", "synthesizers", "textiles"] },
     { "title": "Money", "note": "Making savings last", "courses": ["finance"] },
-    { "title": "Ideas", "note": "Arguing about how to live and what to believe", "courses": ["philosophy"] }
+    { "title": "Ideas", "note": "Arguing about how to live and what to believe", "courses": ["philosophy"] },
+    { "title": "Games", "note": "How football plays evolved, offense against defense", "courses": ["football"] }
   ],
   "bridges": [
     {

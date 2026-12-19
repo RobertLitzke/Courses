@@ -1,0 +1,27 @@
+{
+  "title": "Xs and Os",
+  "subtitle": "How football plays evolved",
+  "department": "Sport",
+  "order": 22,
+  "summary": "In 1881 Princeton and Yale played a whole half without trying to score, because nothing in the rules made them. Every rule since has been an answer to a problem like that, and every play an answer to a defense. The course follows the game from the college scrums of 1869 through the flying wedge, the forward pass, the single wing and the T, Lombardi's sweep and the 4-3, the 1978 rules that set receivers free, the West Coast offense, the zone blitz, the spread and the RPO, and the match coverages built to stop them. Each play is drawn on a field you can run snap by snap, and you make the reads yourself, from the quarterback's seat and the linebacker's. Along the way are the players who made each idea work, from Jim Thorpe and Don Hutson to Jim Brown and Deacon Jones, and the kickers and special teams that decide close games.",
+  "lessons": "src/lessons",
+  "icon": "public/icons/icon.svg",
+  "save": "football.save",
+  "theme": {
+    "bg": "#451a24",
+    "panel": "#5c2a33",
+    "text": "#f4e9d8",
+    "accent": "#f0b25a",
+    "spine": "#2a1015",
+    "good": "#3f8f5a",
+    "bad": "#c0392b",
+    "display": "Georgia, serif"
+  },
+  "release": {
+    "version": "0.1",
+    "stage": "beta",
+    "date": "2026-12-19",
+    "note": "The course is planned: 36 lessons from the first college games to today's defenses, with branches on the great players before 1970, famous plays and Seattle. Lessons arrive over the coming weeks.",
+    "history": []
+  }
+}
