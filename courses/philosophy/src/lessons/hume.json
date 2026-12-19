@@ -9,12 +9,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In January 1739 a 27-year-old Scot who had spent three years living cheaply in France, most of them in a small town[^france], published the first two volumes of a book he expected to change philosophy. David Hume's *A Treatise of Human Nature* aimed to do for the study of the mind what Newton had done for the heavens. It sold slowly, and the few reviews it got were puzzled or hostile. \"Never literary attempt was more unfortunate than my Treatise of Human Nature,\" Hume wrote at the end of his life. \"It fell dead-born from the press.\""
+          "text": "In January 1739 a 27-year-old Scot who had spent three years living cheaply in France, mostly in a quiet provincial town,[^france] published the first two volumes of a book meant to remake philosophy. David Hume's *A Treatise of Human Nature* aimed to do for the human mind what Newton had done for astronomy. Sales crawled, and the few reviews that appeared were baffled or hostile. Looking back near the end of his life, Hume wrote: \"Never literary attempt was more unfortunate than my Treatise of Human Nature. It fell dead-born from the press.\""
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "David Hume, painted by Allan Ramsay in 1766, when he was famous for his History of England rather than for the Treatise.",
+          "caption": "David Hume, painted by Allan Ramsay in 1766, when he was known mainly for his *History of England* rather than for the *Treatise*.",
           "options": {
             "photo": "hume-ramsay",
             "aspect": 0.84
@@ -22,15 +22,15 @@
         },
         {
           "type": "text",
-          "text": "He rewrote its main ideas in shorter books, which did better, and became famous in his lifetime for a six-volume *History of England* and for his essays. He never got a university post: Edinburgh turned him down in 1745 and Glasgow in 1752, because of his reputation as an enemy of religion. In Paris, where he worked at the British embassy in the 1760s, he was celebrated in the salons as *le bon David*."
+          "text": "Hume later recast its main arguments into shorter books that sold far better, and won contemporary fame through his essays and a six-volume *History of England*. University jobs eluded him: Edinburgh rejected him in 1745 and Glasgow in 1752 over his reputation as an enemy of religion. In Paris, serving at the British embassy in the 1760s, salon guests lionised him as *le bon David*."
         },
         {
           "type": "text",
-          "text": "In the summer of 1776 Hume was dying of a disease of the bowels, and knew it. On 7 July the young lawyer and diarist James Boswell called on him in Edinburgh, curious, as he wrote, to see whether the famous unbeliever still denied a life after death with death before his eyes. Hume was cheerful. He told Boswell that he had not believed in religion since he began reading Locke and Samuel Clarke, and that the idea of a life after death was \"a most unreasonable fancy\". Boswell left disturbed. Hume died on 25 August, as calm as he had been all summer.[^boswell]"
+          "text": "In summer 1776 Hume lay dying of bowel disease, fully aware of what was coming. On 7 July the young lawyer and diarist James Boswell paid a visit in Edinburgh, keen to see whether the famous unbeliever would hold his nerve facing death. Hume stayed cheerful, remarking that he had stopped believing in religion once he began reading Locke and Samuel Clarke, and calling an afterlife \"a most unreasonable fancy\". Boswell walked out shaken. Hume died on 25 August, as calm as he had been all summer.[^boswell]"
         },
         {
           "type": "text",
-          "text": "Hume's dead-born book contained an argument that philosophers still cannot answer: we have no good reason, only a habit, to expect the future to resemble the past."
+          "text": "Inside that ignored book sat an argument philosophers still have no consensus answer for: we expect the future to resemble the past out of habit rather than proof."
         }
       ]
     },
@@ -39,11 +39,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Hume was an **empiricist**, from the Greek for experience. Descartes, in lesson 10, had thought reason could find truths about the world by itself. Locke had disagreed, arguing that the mind at birth has no ideas in it, and Hume followed Locke and went further. Everything in the mind, Hume said, is either an impression, a vivid perception such as seeing red or feeling anger, or an idea, a fainter copy of an impression, as when you remember or imagine red. Every idea comes from some impression. A person born blind has no idea of colour.[^blue]"
+          "text": "Hume was an **empiricist** (from the Greek for experience). Descartes, in lesson 10, trusted reason to uncover truths about the world on its own. Locke pushed back, insisting the mind enters life empty of ideas, and Hume carried that claim further. Everything inside the mind divides into **impressions** (vivid, immediate perceptions like seeing red or feeling anger) and **ideas** (fainter copies formed when you recall or imagine red). Every idea traces back to some earlier impression. Someone born blind carries no idea of colour.[^blue]"
         },
         {
           "type": "text",
-          "text": "This gave Hume a test for words. When a philosopher uses a term, ask from what impression its idea is derived. If there is none, the word means nothing. He applied it fiercely. All reasoning, he said, concerns either relations of ideas, such as the truths of arithmetic, which can be known by thought alone, or matters of fact, which can be known only by experience. A book that contains neither, a book of medieval theology, say, should be treated as he advised at the end of his *Enquiry* of 1748: \"Commit it then to the flames: for it can contain nothing but sophistry and illusion.\""
+          "text": "That gave Hume a sharp test for philosophical words. Hear an abstract term, and ask which impression produced its idea. No impression means no real meaning. He applied it strictly. All reasoning, he said, concerns one of two things: *relations of ideas* (such as arithmetic, known by thought alone) and *matters of fact* (known strictly through experience).[^humes-fork] As for a volume of medieval theology holding neither, he closed his 1748 *Enquiry* with a famous flourish: \"Commit it then to the flames: for it can contain nothing but sophistry and illusion.\""
         }
       ]
     },
@@ -52,12 +52,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most of what we believe about the world goes beyond anything we have experienced. You have seen the sun rise every morning of your life, and you expect it to rise tomorrow. You have eaten bread and been nourished, and you expect the next loaf to nourish you. Reasoning from observed cases to unobserved ones is called **induction**. Science depends on it, and so does every ordinary decision. Hume asked what justifies it."
+          "text": "Most of what we believe stretches past what we have directly observed. You have watched the sun rise every morning of your life, so you expect sunrise tomorrow. Bread has nourished you before, so you expect the next loaf will too. Reasoning from observed cases to unobserved ones is **induction**. Science runs on it, and so does everyday planning. Hume asked what justifies the leap."
         },
         {
           "type": "diagram",
           "id": "argument",
-          "caption": "Hume's argument that induction has no rational justification.",
+          "caption": "Hume's argument that induction lacks a rational justification.",
           "options": {
             "steps": [
               {
@@ -84,11 +84,11 @@
         },
         {
           "type": "text",
-          "text": "The third premise is the subtle one. You might say: the future has always resembled the past before, so it will probably go on doing so. But that is itself an inductive argument, reasoning from past cases of the future resembling the past to future cases, so it takes for granted the very thing in question. An argument that assumes its own conclusion is called **circular**."
+          "text": "Step three is the trap. It feels natural to reply: \"Past futures resembled past pasts, so the next future probably will too.\" Yet that relies on induction itself, taking past regularity as proof of future regularity. An argument that sneaks its conclusion into its own premises is **circular**."
         },
         {
           "type": "text",
-          "text": "Bertrand Russell gave the problem its best-known image in 1912. A chicken, he wrote, is fed every morning by the farmer, and every morning its confidence grows that the farmer's arrival means food. \"The man who has fed the chicken every day throughout its life at last wrings its neck instead, showing that more refined views as to the uniformity of nature would have been useful to the chicken.\" The chicken's reasoning was exactly ours, and its evidence grew stronger every day until the day it was wrong."
+          "text": "In 1912 Bertrand Russell gave the puzzle its most memorable image. A chicken gets fed every morning by the farmer, growing more confident daily that footsteps at dawn mean grain. \"The man who has fed the chicken every day throughout its life at last wrings its neck instead, showing that more refined views as to the uniformity of nature would have been useful to the chicken.\" Our reasoning matches the chicken's, and the chicken's evidence looked strongest the morning before it failed."
         },
         {
           "type": "interactive_diagram",
@@ -106,16 +106,16 @@
               "Not sure"
             ],
             "who": [
-              "Hume would ask what supports the science, and the answer is observations of the past, which brings the problem back.",
-              "You chose Hume's view. He thought the habit was unavoidable and served us well; he just denied it was reasoned.",
-              "You chose the view of most philosophers: induction is rational, but no justification of it has won general agreement.",
-              "Hume himself said that when he left his study he could not help believing in tomorrow, however hard he had argued."
+              "Hume would ask what supports the science, tracing it back to past observations and reopening the circle.",
+              "That matches Hume's verdict. He saw the habit as unavoidable and useful, only denying it rests on rational proof.",
+              "That matches most philosophers: induction feels rational, even though no justification has won general agreement.",
+              "Hume himself admitted that once he stepped out of his study, no argument could stop him expecting tomorrow."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Hume did not conclude that we should stop expecting the sun to rise. We cannot stop, he said. \"Custom, then, is the great guide of human life.\" Nature has made us expect the future to resemble the past, as it has made us breathe, and philosophy cannot undo it. His point was about what reason can do, not about what we should believe: our most basic beliefs about the world rest on instinct, not on argument."
+          "text": "Hume never urged anyone to stop expecting sunrise. We could not stop if we tried. \"Custom, then, is the great guide of human life.\" Nature wires us to expect continuity just as it wires us to breathe, beyond philosophy's reach. His point targeted what pure argument can achieve: our deepest everyday expectations rest on instinct and habit rather than deductive proof."
         }
       ]
     },
@@ -124,11 +124,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The same reasoning took Hume to causation. When one billiard ball strikes another and the second moves, you see the first ball move, the contact, and the second ball move. Hume's answer here matched al-Ghazali's on fire and cotton in lesson 8, more than six centuries earlier, apparently without his knowing it. You do not see any force or power or necessary connection passing between them. All experience ever gives is **constant conjunction**: things of one kind always followed by things of another."
+          "text": "That same line of thought led Hume to causation. Watch one billiard ball strike another: you see the first move, the click of contact, and the second roll away. Echoing al-Ghazali's fire and cotton from lesson 8 (apparently without knowing him), Hume insisted you never observe any invisible force or necessary tie crossing between the balls. Experience supplies only **constant conjunction**: one type of event regularly followed by another."
         },
         {
           "type": "text",
-          "text": "Since every idea must come from an impression, the idea of necessary connection needs a source, and Hume found it inside us. After seeing one kind of event followed by another many times, the mind is carried by habit from the first to the expectation of the second, and we feel that transition and project it onto the world. Necessity, he wrote, \"exists in the mind, not in objects\". Al-Ghazali had used the gap to make room for God; Hume used it to show the limits of human reason."
+          "text": "Since every idea requires a parent impression, where does our idea of \"necessary connection\" come from? Hume located it inside us. After watching events follow in sequence over and over, habit carries the mind from the first straight to expecting the second; we feel that inner pull and project it back onto the billiard balls. Necessity, he wrote, \"exists in the mind, not in objects\". Where al-Ghazali opened room for God, Hume mapped the boundary of human reason."
         }
       ]
     },
@@ -137,11 +137,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At the end of a section of the *Treatise* on morality, Hume added a paragraph that has had a life of its own. In every book on morality he had read, he said, the author goes on for a while in the ordinary way, establishing that God exists or describing human affairs, when suddenly, instead of sentences joined by *is* and *is not*, he finds nothing but sentences joined by *ought* and *ought not*. This change is imperceptible but important. An *ought* expresses some new relation, and it seems \"altogether inconceivable, how this new relation can be a deduction from others, which are entirely different from it\"."
+          "text": "Tucked at the end of a section of the *Treatise* on morality sits a paragraph that sparked centuries of argument. In every moral treatise he had read, Hume observed, authors proceed normally for pages (stating facts about God or human affairs), then suddenly swap out *is* and *is not* for *ought* and *ought not*. The shift slips by unnoticed, yet matters enormously. An *ought* asserts a new relation, leaving it \"altogether inconceivable, how this new relation can be a deduction from others, which are entirely different from it\"."
         },
         {
           "type": "text",
-          "text": "The principle drawn from this passage, that no set of purely factual premises can by itself entail a conclusion about what ought to be done, is called the **is-ought gap**, or Hume's law. That a drug relieves pain is a fact; that you ought to take it follows only if you add a premise about what is good, such as that relieving pain is good. Arguments that skip this step are everywhere. \"It's natural, so it's fine\" and \"it's always been done this way, so it should go on\" both try to cross the gap without a bridge."
+          "text": "The rule drawn from that paragraph (purely factual premises never by themselves entail a conclusion about what ought to be done) is the **is-ought gap**, or Hume's law. That a pill eases pain states a fact; concluding you ought to swallow it requires an extra premise, such as that easing pain is good. Everyday arguments skip the step constantly: \"It's natural, so it's fine\" and \"We've always done it this way, so keep doing it\" both assume an unstated value."
         },
         {
           "type": "interactive_diagram",
@@ -158,9 +158,9 @@
               "Not sure"
             ],
             "who": [
-              "Hume is often read as on your side: moral judgements come from sentiment, not reason. But he thought human sentiments are similar enough to make moral argument possible.",
-              "You hold moral realism after meeting the is-ought gap. Realists reply that the gap shows only that some moral premises must be taken as basic, as some factual ones are.",
-              "The gap makes the question harder for both sides, which is why it is still argued over."
+              "Readers often place Hume on this side, since he grounded moral judgements in sentiment rather than reason. Still, he thought shared human feelings leave room for real moral argument.",
+              "You stuck with moral realism past the is-ought gap. Realists answer that the gap shows only that basic moral premises sit at the foundation, much like basic factual ones.",
+              "The gap sharpens the problem for both camps, keeping the debate open."
             ],
             "poll": {
               "shares": [
@@ -180,11 +180,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The problem of induction is still argued over and still has no agreed answer. Some philosophers think it is a pseudo-problem, since being reasonable just means reasoning inductively; others try to justify induction by probability theory or by its success, which Hume would call circular; Karl Popper, in the branch lesson on science, tried to do without it. Nobody has shown that Hume was wrong about deduction: the future does not follow logically from the past."
+          "text": "No consensus has closed the problem of induction. Some follow Strawson in calling it a pseudo-problem, holding that reasoning inductively simply *is* part of being rational; others appeal to probability or past success, inviting Hume's charge of circularity; Karl Popper (in the branch lesson on science) tried to bypass induction altogether. Nobody has overturned Hume's core logical point: the future never follows deductively from the past."
         },
         {
           "type": "text",
-          "text": "Cause as nothing but constant conjunction and habit, in Hume's strict form, is respected history. Most philosophers now think causal claims say more than that one thing regularly follows another, and modern accounts tie causes to what would have happened otherwise. The is-ought gap is still argued over, and still widely accepted as a warning, though some philosophers argue that certain facts, such as that a promise was made, already carry an ought with them.[^searle]"
+          "text": "Hume's strict claim that causation consists in nothing but constant conjunction plus mental habit has few modern takers. Most accounts today say causal statements assert more than regular sequence, tying causes to what would have happened otherwise.[^counterfactual] Meanwhile, the is-ought gap stays widely endorsed as a caution, though critics still argue certain institutional facts (like making a promise) already carry an *ought* inside them.[^searle]"
         },
         {
           "type": "quiz",
@@ -202,7 +202,7 @@
                   "The future is too far away to be experienced at all"
                 ],
                 "answer": 0,
-                "why": "Arguing that induction has worked in the past, so it will in future, uses induction to defend induction."
+                "why": "Arguing that induction worked before, so it will keep working, uses induction to defend induction."
               },
               {
                 "ask": "Russell's chicken is fed every day, and then its neck is wrung. What does the example show?",
@@ -213,7 +213,7 @@
                   "Induction always fails in the end"
                 ],
                 "answer": 0,
-                "why": "The chicken reasoned as we do, and its evidence was strongest just before it was wrong."
+                "why": "The chicken reasoned just as we do, and its confidence peaked right before its evidence broke down."
               },
               {
                 "ask": "According to Hume, where does our idea of a necessary connection between cause and effect come from?",
@@ -224,7 +224,7 @@
                   "From God, who places the idea in us at birth"
                 ],
                 "answer": 0,
-                "why": "We see only constant conjunction. The feeling of being carried from one to the other is projected onto the world."
+                "why": "Experience shows only constant conjunction. We project the mind's habitual expectation back onto physical objects."
               },
               {
                 "ask": "\"Eating meat is natural for humans, so it is morally acceptable.\" What would Hume's is-ought gap say about this argument?",
@@ -235,7 +235,7 @@
                   "It is an argument from induction, and so cannot be trusted"
                 ],
                 "answer": 0,
-                "why": "No purely factual premise yields an ought by itself. The hidden premise is a moral one, and it is where a critic would push."
+                "why": "Facts alone yield no *ought*. An unstated moral premise bridges the step, which is where a critic can push back."
               },
               {
                 "ask": "What did Hume think we should do about the problem of induction in daily life?",
@@ -246,7 +246,7 @@
                   "Treat all expectations about the future as equally likely"
                 ],
                 "answer": 0,
-                "why": "Custom is the great guide of human life. Hume's point was about the limits of reason, not advice to stop believing."
+                "why": "Custom guides human life. Hume aimed to map the limits of reason rather than urge people to abandon ordinary belief."
               }
             ]
           }
@@ -255,31 +255,41 @@
     }
   ],
   "summary": [
-    "**Every idea comes from an impression.** Hume's empiricism holds that a word with no impression behind it means nothing.",
-    "**Induction cannot be justified without circularity.** Reason cannot prove the future will resemble the past, and experience can do so only by assuming it.",
-    "**Custom, not reason, guides expectation.** We never see a cause, only constant conjunction, so Hume put necessity in the mind and held we cannot help reasoning inductively.",
-    "**No ought follows from an is alone.** An argument from facts to what we should do needs a moral premise."
+    "**Every idea derives from an impression.** Hume's empiricism asks which sensory or inner impression lies behind a term; without one, the word lacks meaning.",
+    "**Induction cannot escape circularity.** Pure reason cannot guarantee the future matches the past, and experience justifies induction only by assuming it.",
+    "**Habit, rather than proof, drives expectation.** We observe constant conjunction rather than hidden causal force, locating necessity inside the mind.",
+    "**No ought follows from facts alone.** Moving from what *is* to what *ought* to be requires an explicit moral premise."
   ],
   "footnotes": {
+    "france": {
+      "kind": "digression",
+      "title": "La Flèche again",
+      "text": "Hume drafted most of the *Treatise* in La Flèche, France, home to the Jesuit college where Descartes had studied, and debated miracles with the Jesuits there."
+    },
     "boswell": {
       "kind": "technical",
       "title": "Boswell's account",
-      "text": "Boswell noted the conversation in his journal and wrote it up the next March, in an account titled \"An Account of My Last Interview with David Hume, Esq.\" He later asked Samuel Johnson about it; Johnson insisted Hume must have been lying about his calm. Adam Smith, Hume's closest friend, wrote that he had always thought Hume came as close to the idea of a perfectly wise and virtuous man as human frailty allows, and was attacked for it for years."
-    },
-    "searle": {
-      "kind": "technical",
-      "title": "Getting an ought from an is",
-      "text": "In 1964 the American philosopher John Searle argued that from the fact that Jones said \"I promise to pay you five dollars\" it follows that Jones ought to pay, given the rules of the institution of promising. Critics reply that the rules smuggle in an ought."
+      "text": "Boswell logged the visit in his journal and wrote it up the following March as \"An Account of My Last Interview with David Hume, Esq.\" Samuel Johnson refused to believe Hume had remained calm. Adam Smith, Hume's closest friend, later wrote that Hume came as close to a perfectly wise and virtuous person as human frailty permits, earning years of abuse for the tribute."
     },
     "blue": {
       "kind": "digression",
       "title": "The missing shade of blue",
-      "text": "Hume raised an exception to his own rule. A person who had seen every shade of blue but one could probably imagine the missing shade between its neighbours, without ever having had the impression. He called it a \"singular\" case not worth altering his general maxim for."
+      "text": "Hume spotted a quirk in his own rule. Someone who had seen every shade of blue except one could probably picture the missing shade sitting between its neighbours without ever perceiving it. He brushed it off as a singular exception, too minor to rewrite the rule."
     },
-    "france": {
-      "kind": "digression",
-      "title": "La Flèche again",
-      "text": "Hume wrote most of the Treatise in La Flèche in France, the town of the Jesuit college where Descartes had been educated, and argued about miracles with the Jesuits there."
+    "humes-fork": {
+      "kind": "technical",
+      "title": "Hume's fork",
+      "text": "Philosophers nickname this split between *relations of ideas* and *matters of fact* \"Hume's fork\". In the 1920s and 1930s the logical positivists revived it as the verification principle, declaring sentences meaningless unless testable by observation or true by definition. Critics pointed out a snag: the principle itself fails both tests."
+    },
+    "counterfactual": {
+      "kind": "technical",
+      "title": "What would have happened otherwise",
+      "text": "In 1973 American philosopher David Lewis proposed analysing causation through counterfactuals: saying A caused B means that if A had not happened, B would not have happened. It captures far more than regular sequence, though it runs into tricky cases (if a backup assassin stood ready to shoot, the victim would have died even if the first shooter had held fire)."
+    },
+    "searle": {
+      "kind": "technical",
+      "title": "Getting an ought from an is",
+      "text": "In 1964 American philosopher John Searle argued that the factual claim that Jones said \"I promise to pay you five dollars\" implies Jones ought to pay, given the rules of promising. Critics reply that those institutional rules smuggle an *ought* in beforehand."
     }
   }
 }

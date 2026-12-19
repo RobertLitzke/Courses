@@ -9,12 +9,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On 6 July 1942 Otto Frank, a businessman in Amsterdam, moved his wife and two daughters into a set of rooms at the back of his company's building on the Prinsengracht canal, behind a door soon hidden by a bookcase. Four more people joined them. For more than two years a few of his employees kept them alive. One of them, Miep Gies, bought their food with illegally obtained ration cards, brought them news and books, and lied to German officials, Dutch police and neighbours whenever she had to. On 4 August 1944 the hiding place was raided. Seven of the eight people in it died in the camps. Miep Gies gathered up the diary of the younger daughter, Anne, from the floor and kept it unread until the war was over.[^gies]"
+          "text": "On 6 July 1942 Otto Frank, a businessman in Amsterdam, moved his wife and two daughters into rear rooms inside his company's building on the Prinsengracht canal, behind a doorway soon hidden behind a swinging bookcase. Four others joined them. For over two years a small circle of employees kept the eight alive. One helper, Miep Gies, bought groceries with illegal ration cards, carried news and books upstairs, and lied to German officials, Dutch police, and curious neighbours whenever necessary. On 4 August 1944 police raided the annexe; seven of the eight died in concentration camps. Miep Gies gathered the younger daughter Anne's diary from the floor and kept it unread until the war ended.[^gies]"
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "The bookcase in front of the door to the rooms at the back of 263 Prinsengracht, as the Anne Frank House museum shows it today.",
+          "caption": "The bookcase in front of the door to the rear rooms at 263 Prinsengracht, as preserved at the Anne Frank House.",
           "options": {
             "photo": "frank-bookcase",
             "aspect": 0.75
@@ -22,7 +22,7 @@
         },
         {
           "type": "text",
-          "text": "Almost everyone who hears this story thinks Miep Gies did right, and that her lies were part of what she did right. Yet Immanuel Kant, one of the greatest moral philosophers in history, argued that lying is always wrong, even to a murderer asking where his victim is hiding. Most of his followers today disagree with him on that point, though they keep the rest of his ethics."
+          "text": "Almost everyone who hears this story thinks Miep Gies acted rightly, including when she lied. Yet Immanuel Kant, one of the most influential moral philosophers in history, argued that lying is always wrong, even to a murderer asking where a friend hides. Most modern Kantians break with him there while keeping the rest of his framework."
         }
       ]
     },
@@ -31,12 +31,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Kant was born in 1724 in Königsberg, a port on the Baltic in East Prussia, now Kaliningrad in Russia, and spent almost his whole life there. He was the son of a harness maker, taught at the university for decades, and was famous for the regularity of his habits; his neighbours are said to have set their clocks by his afternoon walk, though the story is probably exaggerated.[^walk] In his late fifties and early sixties he published, in quick succession, the books that made him the most influential philosopher of modern times: the *Critique of Pure Reason* in 1781, and in 1785 a short book on ethics, the *Groundwork of the Metaphysics of Morals*."
+          "text": "Born in 1724 in Königsberg, a Baltic port in East Prussia (now Kaliningrad, Russia), Kant barely left his home city. The son of a harness maker, he taught at Königsberg's university for decades and became famous for rigid routines; neighbours supposedly set their watches by his afternoon walk, though early biographers probably exaggerated.[^walk] In his late fifties and early sixties he published the books that reshaped modern philosophy: the *Critique of Pure Reason* (1781), followed four years later by a short book on ethics, the *Groundwork of the Metaphysics of Morals* (1785)."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "Kant in a copy by Johann Christoph Frisch of a portrait painted by Johann Gottlieb Becker in 1768.",
+          "caption": "Kant in a copy by Johann Christoph Frisch after Johann Gottlieb Becker's portrait of 1768.",
           "options": {
             "photo": "kant-portrait",
             "aspect": 0.82
@@ -44,7 +44,7 @@
         },
         {
           "type": "text",
-          "text": "Kant said it was David Hume who \"interrupted my dogmatic slumber\".[^slumber] Hume's argument in lesson 14, that reason cannot show that one thing must follow another, seemed to Kant to threaten all of science. His answer, set out at the end of this lesson, was one of the boldest moves in philosophy. But his ethics starts from a different question: what makes an action morally good at all."
+          "text": "Kant credited David Hume with having \"interrupted my dogmatic slumber\".[^slumber] Hume's claim in lesson 14 (that reason cannot prove one event must follow another) threatened to undermine all of science. His reply to Hume comes at the end of this lesson. His ethics, though, starts with a different question: what gives an action moral worth at all?"
         }
       ]
     },
@@ -53,20 +53,20 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Kant's answer was that an action's moral worth does not lie in its results, which are often outside our control, but in the principle the person acted on. Consider a shopkeeper who never cheats children, because word would get around and hurt his business. He does the right thing, but for a selfish reason. Kant thought such an action deserves no moral credit. An action has moral worth only when it is done because it is right: from **duty**, as Kant put it, and not merely in line with it."
+          "text": "Moral worth, Kant argued, lives inside the principle behind an action rather than its outcomes, which are often beyond our control. Picture a shopkeeper who never cheats children because bad word would ruin his trade. He does the right thing for a self-interested reason, earning no moral credit from Kant. An act holds moral worth solely when done *because* it is right: from **duty**, rather than merely lining up with duty."
         },
         {
           "type": "text",
-          "text": "To act from duty is to follow a rule you give yourself by reason. Kant distinguished two kinds of command. A **hypothetical imperative** says what to do if you want something: if you want to be trusted, keep your promises. It binds you only as long as you want the goal. A **categorical imperative** commands without any 'if': keep your promises. Kant thought morality must be categorical, binding every rational being whatever they happen to want, and that it rests on one supreme principle, which he called *the* categorical imperative."
+          "text": "Acting from duty means obeying a rule you impose on yourself through reason. Kant split commands into two kinds. A **hypothetical imperative** attaches an *if*: if you want trust, keep your promises. Drop the goal, and the command vanishes. A **categorical imperative** drops the *if*: keep your promises. Morality must be categorical, binding every rational agent regardless of personal wants, resting on one supreme principle he called *the* categorical imperative."
         },
         {
           "type": "text",
-          "text": "He gave it in several forms, which he thought came to the same thing. The first: \"Act only according to that maxim through which you can at the same time will that it become a universal law.\" A maxim is the personal rule behind an action, such as \"I will borrow money by promising to repay it, though I know I will not.\" To test it, imagine everyone acted on it. Ask whether you could still act on it in that world, and whether you could want that world to exist."
+          "text": "Kant stated that principle in several formulations he treated as equivalent.[^third-formula] The first runs: \"Act only according to that maxim through which you can at the same time will that it become a universal law.\" A maxim is your personal rule behind an act, such as \"I will borrow money by promising to repay it, knowing I will not.\" Test it by imagining everyone followed it: ask whether the practice could still work in that world, and whether you could want to live there."
         },
         {
           "type": "interactive_diagram",
           "id": "groups",
-          "caption": "Kant's test on six maxims. Two are his own examples from the Groundwork.",
+          "caption": "Kant's test applied to six maxims. Two come straight from the *Groundwork*.",
           "task": "Sort all six",
           "goal": "sorted",
           "options": {
@@ -85,39 +85,39 @@
               {
                 "name": "Borrow money with a promise to repay that I know I will break",
                 "group": "Fails the test",
-                "why": "Kant's own example. If everyone did it, no one would accept a promise to repay, so the maxim could not even be acted on."
+                "why": "Kant's own example. If everyone did it, nobody would trust a promise to repay, so the maxim breaks itself."
               },
               {
                 "name": "Never help anyone in need, though I could easily do so",
                 "group": "Fails the test",
-                "why": "Kant's own example. Such a world could exist, but you could not want it, since you will one day need help yourself."
+                "why": "Kant's own example. That world could exist, yet you could not rationally want it, since you will eventually need help yourself."
               },
               {
                 "name": "Keep my promises even when breaking one would be convenient",
                 "group": "Passes the test",
-                "why": "A world where everyone keeps promises is one in which promising works better, not worse."
+                "why": "Universal promise-keeping makes promising stronger, not self-defeating."
               },
               {
                 "name": "Cheat on exams whenever I am sure I will not be caught",
                 "group": "Fails the test",
-                "why": "If everyone did, exams would measure nothing, and cheating on them would gain you nothing."
+                "why": "If everyone cheated, exams would stop meaning anything and cheating would stop paying."
               },
               {
                 "name": "Take a turn doing the washing up in a shared house",
                 "group": "Passes the test",
-                "why": "Everyone doing it is exactly what makes a shared house work."
+                "why": "Everyone pitching in is exactly what keeps a shared house running."
               },
               {
                 "name": "Skip the queue when I am in a hurry",
                 "group": "Fails the test",
-                "why": "If everyone did, there would be no queue to skip."
+                "why": "If everyone skipped ahead, there would be no queue left to skip."
               }
             ]
           }
         },
         {
           "type": "text",
-          "text": "Kant's second formula is the one most people find easier to use: \"So act that you use humanity, whether in your own person or in the person of any other, always at the same time as an end, never merely as a means.\" Using people is unavoidable; you use a bus driver to get to work. What is forbidden is using someone merely as a means, in a way they could not agree to, as when you deceive or coerce them. Every person has a dignity, Kant said, which is beyond price."
+          "text": "Kant's second formula is the one readers usually reach for first: \"So act that you use humanity, whether in your own person or in the person of any other, always at the same time as an end, never merely as a means.\" Relying on other people is unavoidable; you rely on a bus driver to get to work. What morality forbids is treating someone *merely* as a tool, in ways they could never agree to, through deception or coercion. Every person carries dignity, Kant wrote, placing them beyond price."
         }
       ]
     },
@@ -126,7 +126,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1797 the French-Swiss writer Benjamin Constant, a liberal politician, published an essay arguing that moral principles applied without exception make social life impossible. His example was a German philosopher (he did not name him) who had gone so far as to say that it would be a crime to lie to a murderer who asked whether our friend, whom he was pursuing, had taken refuge in our house. Kant recognised himself and replied within months, in a short essay titled *On a Supposed Right to Lie from Philanthropy*."
+          "text": "In 1797 French-Swiss writer and liberal politician Benjamin Constant argued that exceptionless moral rules wreck social life. His target (unnamed) was a German philosopher who held it would be a crime to lie even to a murderer asking if a hunted friend hid inside our house. Kant recognised himself and answered within months in *On a Supposed Right to Lie from Philanthropy*."
         },
         {
           "type": "interactive_diagram",
@@ -165,12 +165,12 @@
                 ]
               }
             ],
-            "end": "Kant did not move. Most of his followers since have thought he was wrong about this case, and that his own principles do not require the answer he gave."
+            "end": "Kant did not move. Most followers since think he erred on the case, and that his own principles do not force the answer he gave."
           }
         },
         {
           "type": "text",
-          "text": "Kant's reasoning has two parts. The first is that a lie, even to a murderer, damages trust in what people say, on which every agreement and every right depends. The second is about consequences, odd in a philosopher who usually set them aside: you cannot know what a lie will cause, and if it causes harm, the harm is yours, while if the truth causes harm, it is the murderer's."
+          "text": "Kant rested his verdict on two claims. First, lying (even to a killer) damages trust in what people say, undermining agreements and rights across society. Second, surprisingly for a thinker wary of consequences, he appealed to consequences: you cannot foresee what a lie triggers, so harm flowing from your lie is your responsibility, whereas harm following an honest answer belongs solely to the murderer."
         },
         {
           "type": "interactive_diagram",
@@ -188,16 +188,16 @@
               "Not sure"
             ],
             "who": [
-              "You chose what almost everyone, including most Kantians, thinks. The question is whether Kant's theory can agree with you.",
-              "You chose Kant's own answer, with the escape route some readers find in his essay.",
-              "You chose a view called moral dilemma or moral remainder: every option does some wrong, and you should feel it even when you choose rightly.",
-              "Kant's essay has puzzled his admirers for more than two centuries."
+              "You sided with almost everyone, most Kantians included. The puzzle is whether Kant's own theory backs you up.",
+              "You picked Kant's answer, paired with the refusal option some readers highlight.",
+              "That position reflects a moral dilemma (or moral remainder): every choice does some wrong, leaving real regret even after picking the lesser one.",
+              "Kant's essay has unsettled his admirers for over two centuries."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Most modern Kantians think Kant misapplied his own theory. In 1986 the American philosopher Christine Korsgaard argued that the murderer is himself acting on a maxim of deception, since he hides his purpose to get the information, and that a maxim of lying to such a deceiver passes the universal law test without defeating itself. She granted that the humanity formula seems to forbid every lie, and argued that in the face of evil the universal law formula is the guide to follow. Others point out that a maxim can be stated more precisely, \"lie when that is the only way to save an innocent person from a murderer\", and that such a maxim could easily be willed as a universal law. On either reading, Miep Gies acted as a Kantian might."
+          "text": "Most modern Kantians think Kant misapplied his own test. In 1986 American philosopher Christine Korsgaard argued that the murderer already acts on deception, hiding his violent aim to trick you into talking, so lying to such a deceiver passes the universal law test without self-contradiction. Admitting the humanity formula still looks stricter, she urged following the universal law formula when confronting evil. Others frame the maxim more narrowly (\"lie when that is the sole way to save an innocent life from a murderer\"), noting it passes easily. Either way, Miep Gies acted as a Kantian could approve."
         }
       ]
     },
@@ -206,11 +206,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Kant's reply to Hume, in the *Critique of Pure Reason*, turned the question around. Hume had assumed that the mind passively receives impressions from the world and then tries to find order in them. Kant proposed that the mind actively shapes experience. Space, time and cause and effect are not things we learn about from experience; they are the forms in which the mind must arrange anything it experiences at all, as a pair of tinted glasses colours everything seen through them. So we can know in advance, without induction, that every event we will ever experience will be in space and time and will have a cause."
+          "text": "In the *Critique of Pure Reason*, Kant flipped Hume's assumption upside down. Hume pictured the mind passively soaking up impressions and hunting for order inside them. Kant proposed that the mind actively shapes experience: space, time, and cause and effect are built-in frameworks through which the mind organises anything it experiences at all, like tinted glasses colouring everything you see. Before observing tomorrow, we can already know that any event we experience will sit in space and time and carry a cause.[^synthetic]"
         },
         {
           "type": "text",
-          "text": "Kant compared this to Copernicus, who explained the movements of the heavens by supposing that the observer moves, not the stars. The price was steep. If space, time and cause are the mind's forms, then we know the world only as it appears to us, never as it is in itself, apart from our minds. Kant called the world in itself the *noumenon* and held that we can think about it but never know it."
+          "text": "Kant compared the turn to Copernicus, who explained the apparent motion of the stars by putting the observer in motion. The cost was steep. If space, time, and causation belong to the mind's lenses, we know the world strictly as it *appears* to us, never as it stands apart from us. Kant named that inaccessible realm the *noumenon* (the thing in itself), which he held we can think about but never know."
         }
       ]
     },
@@ -219,11 +219,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Deontology, the family of views led by Kant's that some actions are right or wrong in themselves and not only by their results, is still argued over and is one of the three main camps in ethics, held by about a third of philosophers in the 2020 survey alongside virtue ethics (lesson 4) and consequentialism (lesson 17). The humanity formula is its most influential part, and the idea of human dignity it expresses runs through modern human rights law and medical ethics, where informed consent is required so that patients are not used merely as means."
+          "text": "Deontology (led by Kant's view that certain acts are right or wrong apart from their consequences) remains one of the three main camps in ethics, attracting roughly a third of philosophers in the 2020 survey alongside virtue ethics (lesson 4) and consequentialism (lesson 17). The humanity formula travels widest, shaping human rights law and medical ethics, where informed consent keeps patients from being treated merely as tools."
         },
         {
           "type": "text",
-          "text": "A common picture of Kant as a rule-following robot who cared nothing for feelings or circumstances is a caricature; his ethics is about reason and freedom, and his later work on virtue gives a large role to character and love of others. But his absolute ban on lying, even to the murderer, is rejected by most Kantians and is respected history at best. Some of his other views are abandoned: his claim that space must be Euclidean, overturned by non-Euclidean geometry and by Einstein's general relativity, and his writings ranking human races, which Kantian philosophers now discuss as a failure to apply his own principle of equal dignity.[^race]"
+          "text": "The common picture of Kant as a rule-following machine distorts his work; his ethics revolves around freedom and respect, and his later writings on virtue reserve room for character and caring for others. Still, his blanket ban on lying to a murderer convinces few Kantians today. Other claims failed against later science: his view that space must be Euclidean gave way to non-Euclidean geometry and Einstein's general relativity, while his lectures ranking human races violate his own principle of equal dignity.[^race]"
         },
         {
           "type": "quiz",
@@ -241,7 +241,7 @@
                   "It is neither right nor wrong, since no one was harmed"
                 ],
                 "answer": 0,
-                "why": "Acting in line with duty is not the same as acting from duty. Only the second earns moral worth."
+                "why": "Acting in line with duty differs from acting *from* duty. Only the second earns moral worth."
               },
               {
                 "ask": "Which is a categorical imperative?",
@@ -252,7 +252,7 @@
                   "If you want to stay healthy, avoid smoking"
                 ],
                 "answer": 0,
-                "why": "A categorical imperative commands without any condition about what you happen to want."
+                "why": "A categorical imperative binds unconditionally, without reference to personal goals."
               },
               {
                 "ask": "Why does the maxim of a false promise fail Kant's universal law test?",
@@ -263,7 +263,7 @@
                   "The Bible forbids lying, and Kant accepted it as an authority"
                 ],
                 "answer": 0,
-                "why": "The test is not about results. Universalised, the maxim defeats itself, since promising would no longer work."
+                "why": "Outcomes are irrelevant here. Once universalised, false promising breaks trust and defeats itself."
               },
               {
                 "ask": "What does it mean to use someone merely as a means?",
@@ -274,7 +274,7 @@
                   "To benefit from what they do without thanking them"
                 ],
                 "answer": 0,
-                "why": "Using a bus driver to get to work is fine; deceiving or coercing someone treats their reason as if it did not count."
+                "why": "Relying on a bus driver is fine; deception or coercion bypasses another person's reasoning as if it did not count."
               },
               {
                 "ask": "How do many modern Kantians answer the murderer at the door?",
@@ -285,7 +285,7 @@
                   "Consequences decide the case, so Kantianism does not apply"
                 ],
                 "answer": 0,
-                "why": "Korsgaard argues that a maxim of lying to someone who deceives you in order to do evil passes the universal law test; others say a more precise maxim passes."
+                "why": "Korsgaard argues lying to a deceptive killer passes the universal law test; others narrow the maxim so it passes cleanly."
               }
             ]
           }
@@ -294,31 +294,41 @@
     }
   ],
   "summary": [
-    "**Moral worth comes from acting from duty.** An act done only for gain may be right but earns no moral credit.",
-    "**Act only on maxims you could universalise.** The categorical imperative commands without conditions, and a maxim that defeats itself when universalised, such as false promising, is forbidden.",
-    "**Never treat people merely as means.** Deceiving or coercing someone treats their reason as if it did not count.",
-    "**Kant forbade lying even to a murderer.** Almost everyone thinks Miep Gies was right to lie to hide the Frank family, and most Kantians think Kant misapplied his own theory."
+    "**Moral worth requires acting from duty.** Doing the right thing purely for profit or reputation may be right, yet earns no moral credit.",
+    "**Act only on maxims you can universalise.** The categorical imperative binds unconditionally, ruling out self-defeating rules like false promising.",
+    "**Never treat people merely as means.** Deceiving or coercing someone overrides their own reason and dignity.",
+    "**Kant barred lying even to a murderer.** Almost everyone credits Miep Gies for lying to protect the Frank family, and most Kantians think Kant misapplied his own theory."
   ],
   "footnotes": {
     "gies": {
       "kind": "technical",
       "title": "Miep Gies",
-      "text": "Hermine Santrouschitz, called Miep, was born in Vienna in 1909 and sent to the Netherlands as a malnourished child after the First World War. She died in 2010, aged 100, and always refused to be called a hero, saying that she had simply done what was necessary."
-    },
-    "race": {
-      "kind": "technical",
-      "title": "Kant on race",
-      "text": "In lectures and essays from 1775 onward Kant set out a theory of human races and ranked them, placing white Europeans at the top. Some scholars argue that he changed his views in the 1790s; others that he never did. Either way, his own principle that every person has equal dignity condemns what he wrote."
+      "text": "Hermine Santrouschitz, nicknamed Miep, was born in Vienna in 1909 and sent to the Netherlands as a malnourished child after the First World War. She died in 2010, aged 100, always refusing the label \"hero\" and saying she had simply done what needed doing."
     },
     "walk": {
       "kind": "digression",
       "title": "The walk",
-      "text": "The story usually told is that Kant missed his walk only once, for several days, when he received Rousseau's Émile and could not put it down. Like the clock story, it is told in early biographies and may be embellished."
+      "text": "Legend says Kant missed his afternoon walk only once, staying indoors for days after receiving Rousseau's *Émile* (1762) because he could not put it down. Like the clock anecdote, early biographers probably dressed it up."
     },
     "slumber": {
       "kind": "digression",
       "title": "Woken by Hume",
-      "text": "The remark is in Kant's Prolegomena of 1783, a shorter guide to the Critique written because readers had found the original impenetrable. One early reviewer accused Kant of simply repeating the idealism of George Berkeley, which annoyed him greatly."
+      "text": "That phrase opens Kant's *Prolegomena* of 1783, a shorter guide written after readers complained the *Critique* was impenetrable. One early reviewer accused Kant of simply repackaging George Berkeley's idealism, which annoyed him greatly."
+    },
+    "third-formula": {
+      "kind": "technical",
+      "title": "The third formulation",
+      "text": "Kant's *Groundwork* adds a third major formulation alongside universal law and humanity: imagine every rational being as both lawmaker and citizen inside a \"kingdom of ends\". Moral rules are the ones such a community of equals would enact together, respecting each member's dignity."
+    },
+    "synthetic": {
+      "kind": "technical",
+      "title": "Synthetic a priori truths",
+      "text": "Kant split statements into *analytic* (true by definition, like \"triangles have three sides\") and *synthetic* (adding new content). Normally synthetic claims require observation, yet Kant argued truths of geometry and \"every event has a cause\" are *synthetic a priori*: informative and knowable without waiting for experience. That was his reply both to Hume's induction and to the *Meno* puzzle from lesson 2."
+    },
+    "race": {
+      "kind": "technical",
+      "title": "Kant on race",
+      "text": "In lectures and essays starting in 1775, Kant developed a hierarchy of human races placing white Europeans at the top. Scholars debate whether he reversed course in the 1790s or kept the view; either way, his own doctrine of equal human dignity condemns those writings."
     }
   }
 }

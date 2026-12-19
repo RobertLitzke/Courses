@@ -20,7 +20,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 8 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 30 | 0 | 6 | 12 |
+| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 27 | 0 | 6 | 15 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -53,7 +53,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 8 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
-| Philosophy | 0.3 beta | 2026-11-28 | no: 30 to copy-edit, 6 awaiting photos |
+| Philosophy | 0.3 beta | 2026-11-28 | no: 27 to copy-edit, 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -587,9 +587,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 10 | How do you know you're not dreaming? (`descartes`) |  | done |  | The method of doubt, "I think, therefore I am", Ibn Sina's floating man, and the problem of how a mind moves a body. |
 | 11 | Why obey anyone? (`hobbes`) |  | done |  | Hobbes's state of nature and social contract, the prisoner's dilemma, and Locke on consent and rebellion. |
 | 12 | Could you have done otherwise? (`spinoza`) |  | done |  | Spinoza's God or Nature and his determinism, freedom as understanding, compatibilism, and what Libet's experiment does and does not show. |
-| 13 | Are you the person you were at ten? (`locke`) |  | awaiting Gemini review (queued 2026-11-28) |  | Personal identity: the ship of Theseus, Locke's memory theory, Reid's brave officer, Nagasena's chariot, Hume's bundle and Parfit's teletransporter. |
-| 14 | Why do you expect the sun to rise tomorrow? (`hume`) |  | awaiting Gemini review (queued 2026-11-28) |  | Hume's empiricism, the problem of induction, cause as habit, and the gap between is and ought. |
-| 15 | Can you lie to a murderer at the door? (`kant`) |  | awaiting Gemini review (queued 2026-11-28) |  | Duty, the categorical imperative, Kant's exchange with Constant about lying, and Kant's answer to Hume. |
+| 13 | Are you the person you were at ten? (`locke`) |  | done |  | Personal identity: the ship of Theseus, Locke's memory theory, Reid's brave officer, Nagasena's chariot, Hume's bundle and Parfit's teletransporter. |
+| 14 | Why do you expect the sun to rise tomorrow? (`hume`) |  | done |  | Hume's empiricism, the problem of induction, cause as habit, and the gap between is and ought. |
+| 15 | Can you lie to a murderer at the door? (`kant`) |  | done |  | Duty, the categorical imperative, Kant's exchange with Constant about lying, and Kant's answer to Hume. |
 | 16 | Would you obey God if he told you to kill your son? (`leap`) |  | awaiting Gemini review (queued 2026-11-28) |  | Faith without proof: Pascal's wager and the many-gods objection, Kierkegaard's Abraham, the knight of faith, and anxiety. |
 | 17 | Is it better to be Socrates dissatisfied than a pig satisfied? (`mill`) |  | awaiting Gemini review (queued 2026-11-28) |  | Bentham's utilitarianism, Mill's higher pleasures, the harm principle, and Nozick's experience machine. |
 | 18 | Who killed God? (`nietzsche`) |  | awaiting Gemini review (queued 2026-11-28) |  | The death of God, nihilism, master and slave morality, eternal recurrence, the Übermensch, and how his sister's editing let the Nazis claim him. |
