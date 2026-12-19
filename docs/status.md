@@ -20,7 +20,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 8 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 39 | 0 | 6 | 3 |
+| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 36 | 0 | 6 | 6 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -53,7 +53,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 8 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
-| Philosophy | 0.3 beta | 2026-11-28 | no: 39 to copy-edit, 6 awaiting photos |
+| Philosophy | 0.3 beta | 2026-11-28 | no: 36 to copy-edit, 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -578,9 +578,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Why did Athens kill Socrates? (`socrates`) |  | done |  | What philosophy is, the Socratic method, the Euthyphro dilemma and the examined life. |
 | 2 | What if everything you see is shadows? (`cave`) |  | done |  | Plato's Forms, the cave, why Plato distrusted the senses, and the branches of philosophy. |
 | 3 | Would you be good if no one could see you? (`gyges`) |  | done |  | The ring of Gyges, Thrasymachus, whether morality is just opinion, and the Republic's ideal city. |
-| 4 | Can you practise being good? (`aristotle`) |  | awaiting Gemini review (queued 2026-11-28) |  | Virtue as habit, the mean, a life going well, Confucius on the same bet, and valid against sound. |
-| 5 | How little do you need to be happy? (`epicurus`) |  | awaiting Gemini review (queued 2026-11-28) |  | Epicurus's garden, pleasure as the absence of pain, sorting desires, "death is nothing to us", and Lucretius's symmetry argument. |
-| 6 | What is up to you? (`stoics`) |  | awaiting Gemini review (queued 2026-11-28) |  | Diogenes the Cynic, the Stoic dichotomy of control, emotions as judgements, and Stoicism in modern therapy. |
+| 4 | Can you practise being good? (`aristotle`) |  | done |  | Virtue as habit, the mean, a life going well, Confucius on the same bet, and valid against sound. |
+| 5 | How little do you need to be happy? (`epicurus`) |  | done |  | Epicurus's garden, pleasure as the absence of pain, sorting desires, "death is nothing to us", and Lucretius's symmetry argument. |
+| 6 | What is up to you? (`stoics`) |  | done |  | Diogenes the Cynic, the Stoic dichotomy of control, emotions as judgements, and Stoicism in modern therapy. |
 | 7 | Can you think God into existence? (`god`) |  | awaiting Gemini review (queued 2026-11-28) |  | The problem of evil, Augustine's free-will answer, and Anselm's ontological argument with Gaunilo's perfect island. |
 | 8 | Can reason overrule scripture? (`faith`) |  | awaiting Gemini review (queued 2026-11-28) |  | Al-Ghazali's fire and cotton, Ibn Rushd's reply that truth cannot contradict truth, and Aristotle's road into Latin Europe. |
 | 9 | Who counts as fully human? (`valladolid`) |  | awaiting Gemini review (queued 2026-11-28) |  | The Valladolid debate of 1550: Sepúlveda's use of Aristotle's "natural slaves", Las Casas's reply, and natural law. |
