@@ -21,7 +21,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
-| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 38 | 0 | 7 | 10 |
+| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 35 | 0 | 7 | 13 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
@@ -55,7 +55,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
-| Fabric & Form | 0.3 beta | 2026-11-28 | no: 38 to copy-edit, 7 awaiting photos |
+| Fabric & Form | 0.3 beta | 2026-11-28 | no: 35 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
@@ -630,10 +630,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 2 | Why does wool itch and silk shine? (`fibres`) |  | done |  | Flax, wool, cotton and silk; plant against animal fibre; staple length, crimp and scales; preparing fibre; how each was domesticated. |
 | 3 | How long did it take to spin a sail? (`spinning`) |  | done |  | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
 | 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | done |  | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
-| 5 | Why does colour wash out? (`dye`) |  | awaiting Gemini review (queued 2026-11-27) |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
-| 6 | Why was purple reserved for emperors? (`purple`) |  | awaiting Gemini review (queued 2026-11-27) |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
+| 5 | Why does color wash out? (`dye`) |  | done |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
+| 6 | Why was purple reserved for emperors? (`purple`) |  | done |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
 | 7 | How long did China keep silk to itself? (`silk`) |  | done |  | Sericulture; silk as Han and Tang currency and tribute; why the secret and the single road are myths; Sogdian merchants; land and sea routes. |
-| 8 | How did Han weavers store a pattern? (`pattern`) |  | awaiting Gemini review (queued 2026-11-27) |  | Pattern shafts as physical stored instructions; the Laoguanshan pattern looms; figured silk; drawlooms and the drawboy. |
+| 8 | How did Han weavers store a pattern? (`pattern`) |  | done |  | Pattern shafts as physical stored instructions; the Laoguanshan pattern looms; figured silk; drawlooms and the drawboy. |
 | 9 | Why are so many cloth words Arabic and Persian? (`words`) |  | awaiting Gemini review (queued 2026-11-27) |  | Cotton's spread across the Islamic world and the Mediterranean; tiraz workshops; Damascus, Mosul, Fustat and Bursa; Turkey red. |
 | 10 | How did sheep pay for a war? (`wool`) |  | awaiting Gemini review (queued 2026-11-27) |  | The medieval wool trade from England to Flanders and Florence; export duties and Edward III's wool scheme; the Calais staple; guilds; fulling mills and the debate over a medieval industrial revolution. |
 | 11 | How did the Inca run an empire on cloth? (`inca`) |  | awaiting Gemini review (queued 2026-11-27) |  | Cloth as Inca state wealth; fine cumbi and everyday awasqa; labour tribute and qullqa storehouses; ritual burning and military reward; the khipu; Paracas and Wari before the Inca; Spanish obrajes and cochineal. |

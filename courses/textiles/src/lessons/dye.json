@@ -1,7 +1,7 @@
 {
   "id": "dye",
   "n": 5,
-  "title": "Why does colour wash out?",
+  "title": "Why does color wash out?",
   "teaches": "Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists",
   "parts": [
     {
@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Huaca Prieta is a mound of shells, ash and rubbish on the coast of northern Peru, built up by fishing people over thousands of years. It was first dug in the 1940s, and excavations there in 2009 turned up small pieces of cotton cloth with faded blue stripes. When the textile researcher Jeffrey Splitstoser and his colleagues tested them with modern chemical methods, they found indigo in five of the eight pieces,[^huaca] and in 2016 they reported the cloth as about 6,000 years old. That made it the oldest indigo-dyed cloth then known anywhere, about 1,500 years older, the team reported, than the earliest indigo from Egypt."
+          "text": "Huaca Prieta is a huge mound of shells, ash, and refuse along the northern coast of Peru, built up over thousands of years by early fishing communities. First excavated in the 1940s, the site yielded small fragments of cotton cloth woven with faded blue stripes during a 2009 dig. When textile researcher Jeffrey Splitstoser and his colleagues analyzed eight fragments chemically, they detected indigo in five of them.[^huaca] In 2016 they dated the cloth to roughly 6,000 years ago, making it the oldest indigo-dyed textile known anywhere, about 1,500 years earlier than the oldest surviving indigo from Egypt."
         },
         {
           "type": "text",
-          "text": "Indigo is one of the very few natural dyes that stays in cotton. Most coloured things in nature, berries, flowers, bark, will stain a cloth, and most of them wash out or fade in sunlight within weeks unless the dyer does something more. In this lesson we look at why, and at the two chemical tricks that dyers in many parts of the world worked out to keep colour in cloth: the mordant and the indigo vat. Lesson 6 is about what people would pay for a colour that lasted."
+          "text": "Indigo stands out because it is one of the rare natural dyes that sticks reliably to cotton. Berries, petals, and tree bark will all stain cloth readily enough, yet almost every colorful plant juice washes away or bleaches in sunlight within weeks unless a dyer alters the chemistry. Keeping color locked inside fiber required two breakthroughs discovered independently around the world: the mordant and the indigo vat, setting the stage for the luxury dye trade in lesson 6."
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most dyes are coloured substances that dissolve in water and soak into a fibre (indigo, below, is the great exception). That is also why it leaves again: whatever water carries in, water can carry out, unless something holds the dye in place. A dye that washes out or fades is called **fugitive**; one that stays is **fast**. Turmeric, onion skins and most berries are fugitive on their own."
+          "text": "Most natural dyes dissolve in water and soak straight into a fiber (indigo, covered below, works differently). That solubility is also the catch: anything water carries into cloth, wash water can carry right back out unless a chemical bond anchors the dye in place. Dyers call a color that washes out or fades **fugitive**, and one that endures **fast**. Turmeric, onion skins, and nearly all berry juices are fugitive on their own."
         },
         {
           "type": "text",
-          "text": "Protein fibres, wool and silk, have chemical groups along their length that hold many dyes reasonably well. Cellulose, in cotton and linen, has few places for a dye to attach, so plant fibres are much harder to dye fast. That difference shaped the ancient world's colours: bright reds and purples were most often on wool and silk, and linen was usually worn white or natural."
+          "text": "Fiber chemistry adds a second hurdle. Animal proteins such as wool and silk carry reactive chemical sites along their molecular chains that grab onto many dyes fairly easily. Cellulose in cotton and linen offers far fewer attachment points, making plant cloth stubbornly hard to dye fast. That divide shaped what people wore across the ancient world: vivid reds and purples appeared mostly on wool and silk, while linen stayed white or undyed."
         }
       ]
     },
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A **mordant**, from the French for biting, is a substance, usually a metal salt, that binds both to the fibre and to the dye, so it works as a bridge between them. The fibre is soaked or simmered in the mordant first and then put into the dye bath. The most important mordant in history is **alum**, a salt of aluminium found as a mineral in a few places, which made alum mines a source of great wealth.[^alum] Iron salts are the other common mordant, and **tannins**, the bitter plant compounds that make strong tea dry the mouth, taken from oak galls or bark, help bind dye to cotton."
+          "text": "A **mordant** (from the French *mordre*, \"to bite\") is a chemical bridge, usually a metallic salt, that bonds tightly to both the fiber and the dye molecule. Dyers simmer or soak the cloth in a mordant bath before immersing it in the dye. History's most important mordant was **alum**, an aluminum salt extracted from minerals found in only a few regions, turning alum mines into major sources of wealth.[^alum] Iron salts served as the other common mordant, while **tannins** (the astringent plant compounds from oak galls or bark that make strong tea feel dry on the tongue) bind readily to cellulose and then hold metal mordants like alum, giving dyers a way to anchor dyes firmly onto cotton."
         },
         {
           "type": "text",
-          "text": "The classic mordant dye is **madder**, the ground root of a Eurasian plant whose main colouring is a compound called alizarin. Madder alone gives a dull orange that washes out. On an alum mordant it gives a fast red; on iron, a fast purple-brown or near-black. The figure washes the same madder-dyed wool again and again."
+          "text": "The classic mordant dye is **madder**, the ground root of a Eurasian plant whose main pigment is alizarin. Without a mordant, madder stains wool a dull orange that quickly washes out. Over alum it produces a bright, fast red; over iron it shifts to a fast purple-brown or near-black. The diagram below runs repeated washes on wool dyed in the exact same madder bath."
         },
         {
           "type": "interactive_diagram",
@@ -50,7 +50,7 @@
         },
         {
           "type": "text",
-          "text": "The mordant also decides the colour, which made it a design tool. Paint alum on one part of a cloth and iron on another, put the whole cloth in one madder bath, and it comes out red where the alum was, dark where the iron was, and the colour washes out of the rest. That is **mordant printing**, and it is the method behind India's painted and printed cottons, such as the chintz of lesson 12."
+          "text": "Because each metal shifts the hue, mordants doubled as a patterning tool. Brush thickened alum paste onto one section of cotton and iron paste onto another, drop the whole cloth into a single madder bath, and it emerges bright red where the alum sat, deep brown or black where the iron sat, and clean white everywhere else once washed. That technique, **mordant printing**, produced the vivid painted and printed Indian cottons (such as chintz) explored in lesson 12."
         }
       ]
     },
@@ -59,7 +59,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Indigo works the other way round. It does not dissolve in water at all, so it cannot simply soak in. The blue compound, indigotin, comes from the leaves of several plants: *Indigofera* in India, Africa and the Americas, woad in Europe, and Japanese indigo in East Asia. The leaves are steeped and fermented, and the blue settles out as a paste or is dried into cakes."
+          "text": "Indigo reverses the usual dyeing problem because its blue pigment, indigotin, is completely insoluble in water and cannot simply soak into fiber. Dyers extract indigotin from the fermented leaves of several unrelated plants: *Indigofera* in India, Africa, and the Americas, woad in Europe, and dyer's knotweed (Japanese indigo) in East Asia, collecting the blue sediment as a paste or drying it into hard cakes.[^woad]"
         },
         {
           "type": "diagram",
@@ -72,31 +72,31 @@
         },
         {
           "type": "text",
-          "text": "To dye with it, the dyer makes a **vat**: indigo in water that is strongly alkaline (with lime, wood ash or stale urine)[^urine] and stripped of oxygen, either by fermenting bran or plant matter in it or, today, by adding a chemical. In those conditions indigotin is **reduced**: it gains two hydrogen atoms and becomes a form that dissolves, pale yellow-green, sometimes called indigo white. Cloth dipped in the vat soaks it up. When the cloth is lifted out, the dye is **oxidised**: oxygen in the air removes those hydrogen atoms, the molecule returns to blue indigotin, and because that form cannot dissolve, it stays trapped among the fibres. In the open air this takes a minute or so; the figure speeds it up. The figure can also try plain water with indigo stirred in, to show what happens without reduction. The vat is alkaline, which protein fibres dislike (lesson 2), but a vat kept warm rather than hot, and not too strong, dyes wool and silk without much harm."
+          "text": "To get that insoluble pigment into cloth, a dyer prepares a **vat**: water made alkaline with lime, wood ash, or stale urine[^urine] and stripped of dissolved oxygen by fermenting bran and plant matter (or, in modern workshops, by adding a chemical reducing agent). Without oxygen, indigotin is **reduced**: it gains two hydrogen atoms and becomes a pale yellow-green form called leuco-indigo (indigo white) that dissolves smoothly in the alkaline bath, allowing submerged cloth to drink it in. The moment the fabric is lifted into the air, atmospheric oxygen **oxidizes** the dye back into insoluble blue indigotin, locking solid pigment particles right inside the fibers. In open air the color shifts from yellow-green to blue over about a minute, sped up in the diagram below, which also lets you test plain water to see what happens when indigo is left unreduced. Although strong hot alkali damages wool and silk (lesson 2), keeping an indigo vat warm and mildly alkaline dyes protein fibers safely."
         },
         {
           "type": "interactive_diagram",
           "id": "vat",
-          "caption": "Cotton dipped in an indigo vat and lifted into the air. Watch the colour as it hangs.",
+          "caption": "Cotton dipped in an indigo vat and lifted into the air. Watch the color as it hangs.",
           "task": "Dip the cloth four times in a reduced vat",
           "goal": "deep"
         },
         {
           "type": "text",
-          "text": "Each dip and airing adds a little more indigo, so deep blues take many dips. Indigo needs no mordant, works on cotton, linen, wool and silk alike, and holds well through washing, which is why it was the most widely used dye in the world for thousands of years. It does wear off: the indigo sits mostly in the outer layer of each yarn, so where cloth rubs, the undyed core shows through. That is why jeans fade white at the knees and the seams, which lesson 27 and branch lesson F2 return to."
+          "text": "Each brief dip and airing builds up another thin coat, so midnight blues require repeated immersions. Because indigo needs no mordant, works on cotton, linen, wool, and silk alike, and survives hard washing, it was the world's most widely used dye for millennia. It still wears down through friction: indigo coats mostly the outer ring of each spun yarn, so rubbing gradually scrapes away the dyed outer fibers and exposes the white core underneath, giving blue jeans their faded knees and seams (returned to in lesson 27 and branch lesson F2)."
         },
         {
           "type": "text",
-          "text": "Indigo also allows **resist dyeing**. Anything that stops the vat reaching part of the cloth leaves that part pale: wax in Javanese batik, rice paste in Japanese katazome, cassava paste in Yoruba adire, thread tied tightly round bunched cloth in tie-dye. Combined with mordant printing in madder, resist dyeing let Indian dyers put several fast colours on one cotton cloth, which European dyers learned to do only in the 18th century, by copying Indian methods."
+          "text": "Vat dyeing also pairs naturally with **resist dyeing**. Any barrier that blocks the vat liquid from reaching a section of cloth leaves that area pale: hot wax in Javanese batik, rice paste in Japanese katazome, cassava paste in Yoruba adire, or tightly bound thread in tie-dye. Combining resist dyeing in indigo with mordant printing in madder allowed Indian artisans to put multiple fast colors onto one piece of cotton, a multi-step craft European dyers only mastered in the late 17th and 18th centuries by imitating Indian workshops."
         }
       ]
     },
     {
-      "title": "Colour as wealth",
+      "title": "Color as wealth",
       "blocks": [
         {
           "type": "text",
-          "text": "Dyes and mordants were valuable trade goods for most of history. Alum was traded across the Mediterranean in bulk, indigo cakes travelled from India to Europe and East Africa, and the red dye cochineal, made from insects in Mexico, became one of Spanish America's most valuable exports after silver. A dye that was fast, bright and hard to make carried social meaning, because only the rich could afford it, and lesson 6 begins with the most expensive one of all. Lesson 20 follows the chemists who, from 1856, made synthetic versions of these dyes from coal tar and ended most of the trade."
+          "text": "For most of history, fast dyes and reliable mordants ranked among the world's prized trade commodities. Ships carried Mediterranean alum in bulk, dried indigo cakes moved from India to Europe and East Africa, and Mexican cochineal (harvested from tiny cactus-feeding insects) became one of Spanish America's richest exports behind silver.[^cochineal] Any bright, lasting color that was costly to produce immediately signaled wealth and status, leading directly into the most expensive dye of antiquity in lesson 6. That trade in natural dyes lasted until chemists, from 1856 on, began making synthetic colors from coal tar (lesson 20)."
         },
         {
           "type": "diagram",
@@ -109,7 +109,7 @@
         },
         {
           "type": "text",
-          "text": "**Try it.** Simmer the papery skins of a few brown onions in water for half an hour and strain the liquid. Take two pieces of white wool or cotton; dissolve a teaspoon of alum (sold for pickling) in hot water and soak one piece in it for an hour first. Dye both in the onion water, rinse, and wash them a few times. The alum piece stays a strong yellow-orange; the other fades."
+          "text": "**Try it.** Simmer the dry outer skins of several yellow or brown onions in water for thirty minutes, then strain the liquid. Dissolve a teaspoon of pickling alum in hot water and soak one swatch of white wool or cotton in it for an hour while leaving a second swatch untreated. Dye both pieces in the onion bath, rinse, and wash them several times with soap: the alum-mordanted cloth holds a rich golden orange while the unmordanted swatch fades noticeably."
         }
       ]
     },
@@ -127,31 +127,31 @@
                 "ask": "A dyer gets a pretty yellow from flower petals, but it is gone after three washes. What would most likely make it last?",
                 "choices": ["Mordanting the cloth with alum first", "Dyeing it for twice as long", "Washing it in hotter water", "Spinning the yarn with more twist"],
                 "answer": 0,
-                "why": "The dye has nothing to hold it. A mordant such as alum binds to fibre and dye both, so the colour stays."
+                "why": "Without a chemical bond holding the pigment to the fiber, wash water carries it back out. A mordant like alum bridges fiber and dye so the color stays fast."
               },
               {
                 "ask": "One cloth is painted with alum in some places and iron in others, then dipped in one madder bath. What comes out?",
                 "choices": ["Red where the alum was, dark brown where the iron was", "An even red all over, since one dye bath was used", "An even purple, as the two mordants mix in the bath", "Nothing lasts, because madder will not take a mordant"],
                 "answer": 0,
-                "why": "The mordant fixes the dye and sets its colour, so the pattern of mordants becomes the pattern of colours. This is mordant printing."
+                "why": "Each metal mordant locks madder's alizarin onto the fiber and shifts its hue, turning a painted mordant pattern into a multicolor print from a single bath."
               },
               {
                 "ask": "Cloth lifted out of an indigo vat is yellow-green, and turns blue over the next minute or so. What is happening?",
-                "choices": ["Air oxidises the dye back to insoluble blue in the fibre", "A yellow dye in the vat evaporates and leaves the blue", "The cloth is drying, and wet indigo always looks green", "Daylight bleaches out the yellow part of the dye"],
+                "choices": ["Air oxidizes the dye back to insoluble blue in the fiber", "A yellow dye in the vat evaporates and leaves the blue", "The cloth is drying, and wet indigo always looks green", "Daylight bleaches out the yellow part of the dye"],
                 "answer": 0,
-                "why": "In the vat, indigo is reduced to a soluble yellow-green form; in air it is oxidised back to blue, which cannot dissolve and so stays put."
+                "why": "Inside the oxygen-free alkaline vat, indigo is reduced to a soluble yellow-green form; once exposed to air, it oxidizes back into insoluble blue indigotin trapped inside the fiber."
               },
               {
                 "ask": "Why did ancient dyers find it much harder to get a fast red on linen than on wool?",
-                "choices": ["Cellulose has few places for dye to attach; protein has many", "Linen is naturally too dark for a red to show on it", "Red dyes weaken linen fibres until they break", "Linen was never dyed at all in the ancient world"],
+                "choices": ["Cellulose has few places for dye to attach; protein has many", "Linen is naturally too dark for a red to show on it", "Red dyes weaken linen fibers until they break", "Linen was never dyed at all in the ancient world"],
                 "answer": 0,
-                "why": "Protein fibres such as wool bond with many dyes; cellulose needs careful mordanting, which is why dyeing cotton well was a specialist skill."
+                "why": "Protein fibers like wool carry chemical groups that bond readily with dyes, whereas cellulose in linen and cotton requires careful tannin and metal mordanting."
               },
               {
                 "ask": "Why do jeans fade white where they rub, though indigo survives washing well?",
                 "choices": ["Indigo sits mostly in the outer layer of each yarn", "Indigo slowly dissolves in sweat where cloth touches skin", "Rubbing pulls the white weft through to the surface", "Rubbing turns indigo back into its yellow-green form"],
                 "answer": 0,
-                "why": "The dye locks in as solid particles near the surface of the yarn. Abrasion removes them along with fibre, revealing white beneath."
+                "why": "Indigo precipitates mostly around the outside of each warp yarn, so friction gradually wears off the dyed outer fibers and reveals the undyed white core."
               }
             ]
           }
@@ -159,22 +159,32 @@
       ]
     }
   ],
-  "summary": ["**A soluble dye washes out unless held.** Most plant colours fade for this reason, while a fast dye survives washing and light.", "**Mordants bind dye to fibre.** Alum and iron fix the colour and change its shade, so painting different mordants on one cloth gives several colours from one dye bath.", "**Indigo dyes only from a reducing vat.** In an alkaline, oxygen-free vat it turns yellow-green and soluble, then turns blue in the air and stays trapped in the fibre.", "**Resists keep dye off chosen areas.** Wax, paste or tied thread block the dye to make a pattern."],
+  "summary": ["**Soluble dyes wash out unless anchored.** Most plant colors are fugitive on their own, whereas fast dyes survive repeated washing and sunlight.", "**Mordants bridge dye and fiber.** Metal salts like alum and iron lock pigments into cloth and shift their shade, letting mordant printing create several colors from one dye bath.", "**Indigo requires a reducing alkaline vat.** Stripped of oxygen in alkaline water, indigotin turns soluble and yellow-green; lifted into air, it oxidizes back into insoluble blue trapped in the fiber.", "**Resist dyeing blocks the vat from chosen areas.** Wax, starch paste, or tightly tied thread shields patterns from the dye bath."],
   "footnotes": {
+    "huaca": {
+      "kind": "technical",
+      "title": "How ancient indigo is detected",
+      "text": "After 6,000 years, the blue stripes on the Huaca Prieta textiles were barely visible, and visual inspection alone cannot identify a dye's chemistry. Researchers dissolved microscopic thread samples and used liquid chromatography to detect trace indigotin molecules far too faint for the naked eye to confirm."
+    },
     "alum": {
       "kind": "digression",
       "title": "The pope's alum",
-      "text": "For centuries Europe bought most of its alum from mines in Anatolia. When large deposits were found at Tolfa, near Rome, in the 1460s, the papacy took the trade as a monopoly and used its income for, among other things, war against the Ottomans, whose alum it then tried to stop Christians buying."
+      "text": "For centuries Europe imported most of its alum from mines in Anatolia. After vast deposits of alunite were discovered at Tolfa near Rome in the 1460s, the papacy turned Tolfa alum into a monopoly, using its profits partly to fund wars against the Ottoman Empire while trying to forbid Christian merchants from buying Turkish alum."
+    },
+    "woad": {
+      "kind": "digression",
+      "title": "Woad and the \"devil's dye\"",
+      "text": "European woad (*Isatis tinctoria*) yields the same indigotin molecule as tropical *Indigofera*, but at a much lower concentration in the leaf. When rich Indian indigo cakes began reaching Europe by sea in the 16th century, threatened woad growers lobbied rulers in France and the German states to ban imported indigo as a \"devil's dye\" that supposedly rotted cloth, a protectionist battle that lasted more than a century."
     },
     "urine": {
       "kind": "technical",
       "title": "Stale urine",
-      "text": "Urine left to stand turns to ammonia, which is strongly alkaline, and its bacteria help remove oxygen, so for centuries it was a standard ingredient of the indigo vat in Europe and elsewhere. Dyers' neighbours complained."
+      "text": "Left to age, urine breaks down into ammonia, supplying a strong alkaline bath while its bacteria consume dissolved oxygen. That made stale urine a cheap, reliable indigo vat ingredient across Europe and beyond, though it rarely endeared dyers to their neighbors."
     },
-    "huaca": {
-      "kind": "technical",
-      "title": "How old indigo is found",
-      "text": "After 6,000 years the blue of the Huaca Prieta cloth was faint, and a colour seen by eye does not show which dye made it. The dye was confirmed by dissolving tiny samples and identifying indigotin with liquid chromatography, which can detect a dye in quantities far too small to see."
+    "cochineal": {
+      "kind": "digression",
+      "title": "Seventy thousand insects a pound",
+      "text": "Cochineal comes from tiny scale insects (*Dactylopius coccus*) farmed for centuries by Indigenous Zapotec and Mixtec growers on prickly pear cacti in southern Mexico. Producing a single pound of dried cochineal takes roughly 70,000 insects, yielding carminic acid, a stronger red than kermes, the Old World's insect dye. Spain guarded the live insects closely and kept its monopoly for more than two centuries."
     }
   }
 }
