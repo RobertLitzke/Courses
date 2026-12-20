@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.2",
+    "version": "0.3",
     "stage": "beta",
     "date": "2026-12-20",
-    "note": "Part I is written: lessons 2 to 6 on formations, gaps and the box, routes, defensive fronts and coverages, each with its own play board or live figure.",
+    "note": "Part II: lessons 7 to 12 (the flying wedge, kicking and scoring, the forward pass, the single wing, seven-man fronts, the pro game) and the first three lessons of Part III (the T and motion, the option, the umbrella and the 4-3)",
     "history": [
+      {
+        "version": "0.2",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Part I is written: lessons 2 to 6 on formations, gaps and the box, routes, defensive fronts and coverages, each with its own play board or live figure."
+      },
       {
         "version": "0.1",
         "stage": "beta",

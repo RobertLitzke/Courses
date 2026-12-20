@@ -1,0 +1,202 @@
+{
+ "id": "option",
+ "n": 14,
+ "title": "Why leave a defender unblocked on purpose?",
+ "teaches": "The split T, the option read, the veer and the wishbone's triple option",
+ "parts": [
+  {
+   "title": "One blocker short",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Don Faurot coached at the University of Missouri, a school that could rarely recruit linemen as big as its rivals'. Before the 1941 season he took the T formation and spread its linemen out, a yard or more between each, which stretched the defensive line along with it. Then he gave his quarterback a job no quarterback had been given before. On the key plays, one defender on the side of the play would not be blocked at all. The quarterback would run at him with the ball and decide, at the last moment, what to do with it."
+    },
+    {
+     "type": "text",
+     "text": "Faurot's **split T** solved a problem lesson 3 laid out. A run play has a count: blockers against the defenders who can get to the ball. The defense usually has one more, because the ball carrier cannot block, and the extra man is the one who makes the tackle. Faurot's answer was to stop trying to block that man. Instead the quarterback **read** him, watching what he did, and the ball went wherever he was not."
+    },
+    {
+     "type": "text",
+     "text": "Missouri's offense, small linemen and all, led the country in rushing in 1941. During the Second World War Faurot coached a navy preflight team, where two of his assistants were Jim Tatum and Bud Wilkinson. After the war Tatum took the split T to Oklahoma, and when he left after one season, Wilkinson took over."
+    }
+   ]
+  },
+  {
+   "title": "Give or keep",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The simplest option is the **dive option**, or give and keep. The quarterback takes the snap and puts the ball in the stomach of a back diving into the line, the **mesh**. The play-side tackle leaves the defender over him unblocked and runs past him to block a defender farther downfield. As the quarterback rides the ball forward with the dive back for a step, he watches that unblocked defender."
+    },
+    {
+     "type": "text",
+     "text": "If the defender stays outside, waiting for the quarterback, the quarterback lets go of the ball and the dive back has the gap the defender left. If the defender crashes inside to tackle the dive back, the quarterback pulls the ball back out and runs outside, into the space the defender just left. Either way the ball goes where the defender is not."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "The inside veer: the dive back to the right, the defensive tackle over the right tackle unblocked and ringed. You are the quarterback.",
+     "task": "Make the give-or-keep read, then run the other version",
+     "goal": "read",
+     "options": {
+      "play": "veer"
+     }
+    },
+    {
+     "type": "text",
+     "text": "The read happens in about half a second, with the ball in another player's stomach and a large man running at the quarterback. Option teams rehearse the mesh thousands of times so that the decision comes from the defender's first step, not from thought. A quarterback who hesitates fumbles, or hands the ball to a man about to be hit."
+    }
+   ]
+  },
+  {
+   "title": "Pitch or keep",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The other half of the option happens on the edge. The quarterback runs along the line toward the sideline, with a halfback trailing him about four yards outside and a yard behind, the **pitch relationship**. Nobody blocks the last defender on the line. If that defender comes for the quarterback, the quarterback pitches the ball backward to the halfback, who has the sideline ahead of him. If the defender widens to take the halfback, the quarterback keeps it and turns up inside him."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "The speed option: the end outside the tight end is unblocked and ringed. You are the quarterback.",
+     "task": "Make the pitch-or-keep read, then run the other version",
+     "goal": "read",
+     "options": {
+      "play": "speed-option"
+     }
+    },
+    {
+     "type": "text",
+     "text": "The pitch must go backward or sideways, never forward, because a forward toss behind the line is a forward pass and has its own rules. The trailing halfback stays behind the quarterback so that every pitch is a lateral, and a dropped one is a fumble the defense can recover. That risk is the price of the option: it puts the ball on the ground more often than a handoff does.[^lateral]"
+    }
+   ]
+  },
+  {
+   "title": "Three ways to go",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Bud Wilkinson's Oklahoma ran the split T and its options better than anyone, winning national championships in 1950, 1955 and 1956 and, from 1953 to 1957, **47 games in a row**, still the longest winning streak in major college football. Notre Dame ended it, 7 to 0, in November 1957.[^vessels]"
+    },
+    {
+     "type": "text",
+     "text": "In the mid-1960s Bill Yeoman at the University of Houston put both reads into one play. On his **veer**, the quarterback first read the defender at the dive for give or keep; if he kept, he ran on down the line at the next defender and read him for pitch or keep. Two defenders went unblocked, and the ball could end up with any of three players: the dive back, the quarterback or the pitch man. That is the **triple option**."
+    },
+    {
+     "type": "text",
+     "text": "In 1968 Emory Bellard, an assistant to Darrell Royal at Texas, put the triple option into a new backfield: the fullback directly behind the quarterback and two halfbacks behind him on either side, a shape like the wishbone of a chicken.[^wishbone] The **wishbone** let the fullback dive straight ahead every play while the halfbacks lined up as the pitch man and a lead blocker. Texas won thirty straight games with it, and Oklahoma and Alabama were winning national titles with it through the 1970s."
+    }
+   ]
+  },
+  {
+   "title": "Assignment football",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A defense facing the triple option cannot simply be more aggressive, because aggression is what the reads punish. It has to give every defender a single job. One man takes the dive, one takes the quarterback and one takes the pitch, on every play, and none of them leaves his job to chase the ball. Coaches call it **assignment football**. The option offense then shifts its blocking or its formation so that the defender assigned to the quarterback is blocked and someone else has to take him, and the reading starts again."
+    },
+    {
+     "type": "text",
+     "text": "The triple option faded at the top of the game because defenses got faster, so one linebacker could sometimes take the quarterback and still reach the pitch, and because it hits the quarterback on every play he keeps or pitches, which few teams could afford with a passer they needed for a whole season. The pros never adopted it, and by the 1990s most colleges had moved on, though the triple option survived at the service academies, where its discipline suits players smaller than their opponents."
+    },
+    {
+     "type": "text",
+     "text": "The reads did not disappear. In lesson 28 the option returns in the shotgun, with a quarterback reading an unblocked end exactly as Faurot's did, and in lesson 30 a quarterback reads a defender to choose between a handoff and a pass."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Five questions on the option.",
+     "task": "Answer all five",
+     "options": {
+      "items": [
+       {
+        "ask": "Why does an option play leave one defender unblocked?",
+        "choices": [
+         "The quarterback reads him and gives the ball where he is not, so the defense's extra man is taken out by a choice instead of a block",
+         "The offense has run out of blockers by rule",
+         "So the defender can be tackled by the running back",
+         "To draw a penalty"
+        ],
+        "answer": 0,
+        "why": "Reading the man the offense cannot block turns the defense's extra defender into the wrong guess. No rule limits blockers, backs carry the ball rather than tackle, and there is no penalty involved."
+       },
+       {
+        "ask": "On the dive read, the unblocked defender crashes down on the dive back. What should the quarterback do?",
+        "choices": [
+         "Pull the ball and keep it, running where the defender left",
+         "Give it to the dive back",
+         "Pitch it immediately",
+         "Throw a forward pass to the dive back"
+        ],
+        "answer": 0,
+        "why": "A crashing defender has left his spot, so the quarterback keeps. Giving puts the ball where the defender is, a pitch comes later on the edge, and the dive back is not running a route."
+       },
+       {
+        "ask": "Why must the pitch man stay a yard or more behind the quarterback?",
+        "choices": [
+         "So the pitch is a lateral, not a forward pass",
+         "So he can block for the quarterback",
+         "Because the rules require four backs",
+         "So the defense can see him"
+        ],
+        "answer": 0,
+        "why": "A pitch forward would be a forward pass; staying behind keeps it backward. He is the ball carrier on a pitch, not a blocker, and the defense can see him wherever he stands."
+       },
+       {
+        "ask": "What makes the triple option triple?",
+        "choices": [
+         "Two unblocked defenders are read in turn, so the ball can go to the dive back, the quarterback or the pitch man",
+         "Three quarterbacks",
+         "It is run on third down only",
+         "Three blockers pull"
+        ],
+        "answer": 0,
+        "why": "The first read is give or keep and the second pitch or keep, three possible ball carriers. It has one quarterback, is run on any down, and its point is reading rather than pulling."
+       },
+       {
+        "ask": "How does a defense play the triple option?",
+        "choices": [
+         "Give one defender the dive, one the quarterback and one the pitch, and have each stick to his job",
+         "Blitz every player",
+         "Drop everyone into coverage",
+         "Leave the pitch man alone"
+        ],
+        "answer": 0,
+        "why": "Assignment football keeps each option covered by its own defender. An all-out blitz is what the reads punish, dropping everyone leaves the runs open, and a free pitch man is a big gain."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Don Faurot's **split T** (Missouri, 1941) spread the line and left one defender unblocked; the quarterback **read** him and gave the ball where he was not, solving the run game's one-blocker-short problem.",
+  "On the dive read the quarterback gives if the defender stays wide and keeps if he crashes; on the edge he pitches if the defender takes him and keeps if he takes the **pitch** man.",
+  "Bud Wilkinson's Oklahoma won 47 straight with the split T; Bill Yeoman's veer and Emory Bellard's **wishbone** (1968) stacked two reads into the **triple option**.",
+  "Defenses answer with **assignment football**, one man each for dive, quarterback and pitch; the triple option faded with faster defenders and the hits on the quarterback, but its reads returned in the modern game."
+ ],
+ "footnotes": {
+  "lateral": {
+   "kind": "technical",
+   "title": "Lateral or pass",
+   "text": "A ball thrown toward the opponent's goal line is a forward pass; one thrown sideways or backward is a lateral, which any player can throw at any time and any player can catch. A lateral that hits the ground is a live ball, so the defense can recover it. Officials judge forward or backward by where the ball is released and where it is touched, not by which way the thrower faces."
+  },
+  "vessels": {
+   "kind": "digression",
+   "title": "Oklahoma's first Heisman",
+   "text": "Wilkinson's halfback Billy Vessels won the Heisman Trophy in 1952, the first Oklahoma player to win it. The split T suited backs like him: fast runners who could take a pitch at full speed and turn the corner before the defense's pursuit got there."
+  },
+  "wishbone": {
+   "kind": "digression",
+   "title": "Naming the wishbone",
+   "text": "Texas did not have a name for the formation at first. A Houston sportswriter, Mickey Herskowitz, said it looked like a pulley-bone, the wishbone of a chicken, and the name stuck."
+  }
+ }
+}

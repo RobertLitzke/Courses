@@ -13,7 +13,7 @@ const text = (attrs: Record<string, string | number>, words: string): SVGElement
   t.textContent = words;
   return t;
 };
-import { at, ballAt, walked, type Play, type PlayerDef, type PathEnd } from './play';
+import { at, ballAt, firstMoment, walked, type Play, type PlayerDef, type PathEnd } from './play';
 
 export interface BoardColors {
   offense: string;
@@ -142,14 +142,15 @@ export function drawBoard(into: SVGSVGElement, play: Play, t: number, c: BoardCo
   const pos = positions(play, t);
   const trails = svg('g', { class: 'pb-trails', fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
   const discs = svg('g', { class: 'pb-players' });
-  const diagram = t <= 0;
+  const t0 = firstMoment(play);
+  const diagram = t <= t0;
   // Who carries the ball on the diagram: the last offensive player to be handed it.
   const lastTo = play.ball[play.ball.length - 1]?.to;
   const carrierIds = new Set(lastTo ? [lastTo] : []);
   for (const p of play.players) {
     const def = p.side === 'defense';
     if (def && diagram) continue;
-    const pts = diagram ? p.path.filter((k) => k[2] >= 0).map((k) => [k[0], k[1]] as [number, number]) : walked(p.path, t);
+    const pts = diagram ? p.path.map((k) => [k[0], k[1]] as [number, number]) : walked(p.path, t);
     if (!diagram) pts[pts.length - 1] = pos.get(p.id)!;
     if (pts.length < 2) continue;
     const carries = carrierIds.has(p.id);
@@ -182,8 +183,11 @@ export function drawBoard(into: SVGSVGElement, play: Play, t: number, c: BoardCo
   }
   if (ball.air) discs.append(football(v.px(ball.air[0]), v.py(ball.air[1])));
   const parts: SVGElement[] = [field(play, v, c), trails, discs];
-  if (o.clock ?? t > 0) parts.push(text({ x: v.w - 8, y: v.h - 8, 'text-anchor': 'end', 'font-size': 11, fill: '#ffffff', 'fill-opacity': 0.85, 'font-family': 'Helvetica, Arial, sans-serif' }, `${t.toFixed(1)} s after the snap`));
+  if (o.clock ?? t > t0) parts.push(text({ x: v.w - 8, y: v.h - 8, 'text-anchor': 'end', 'font-size': 11, fill: '#ffffff', 'fill-opacity': 0.85, 'font-family': 'Helvetica, Arial, sans-serif' }, clockWords(play, t)));
   into.replaceChildren(...parts);
 }
+
+/** The clock's words: "0.6 s before the snap", "1.2 s after the kick". */
+export const clockWords = (play: Play, t: number): string => `${Math.abs(t).toFixed(1)} s ${t < 0 ? 'before' : 'after'} the ${play.start ?? 'snap'}`;
 
 const football = (x: number, y: number) => svg('ellipse', { cx: x, cy: y, rx: 4, ry: 2.6, fill: '#8a4b22', stroke: '#ffffff', 'stroke-width': 0.8, transform: `rotate(-35 ${x} ${y})` });

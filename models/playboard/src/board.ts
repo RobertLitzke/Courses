@@ -11,8 +11,8 @@
 
 import { el } from 'didactics/dom';
 import { choices, figure, frame, lock, lockIn, pills, player, slider, type FigureFactory, type Options, type Slider } from 'didactics/figure';
-import { drawBoard, viewOf, type BoardColors, type DrawOptions } from './draw';
-import { readAnswer, readWhy, withVariant, type Play } from './play';
+import { clockWords, drawBoard, viewOf, type BoardColors, type DrawOptions } from './draw';
+import { firstMoment, readAnswer, readWhy, withVariant, type Play } from './play';
 
 export interface BoardConfig {
   plays: Readonly<Record<string, Play>>;
@@ -126,12 +126,13 @@ export function boardFigure(config: BoardConfig): FigureFactory {
       f.controls.prepend(pickRow);
     };
 
+    const t0 = firstMoment(base);
     const time = slider('Time', {
-      min: 0,
+      min: t0,
       max: base.duration,
       step: 0.02,
-      value: 0,
-      show: (s) => (s <= 0 ? 'Before the snap' : `${beatAt(s)} · ${s.toFixed(1)} s`),
+      value: t0,
+      show: (s) => (s <= t0 ? `Before the ${base.start ?? 'snap'}` : `${beatAt(s)} · ${s < 0 ? clockWords(base, s) : `${s.toFixed(1)} s`}`),
       onInput: (s) => {
         if (read && !asking && reads[variantId()] === undefined && s > read.t) {
           ask();
@@ -149,14 +150,15 @@ export function boardFigure(config: BoardConfig): FigureFactory {
     time.input.setAttribute('list', listId);
     time.node.append(el('datalist', { id: listId }, play.beats.map((b) => el('option', { value: String(b.t), label: b.label }))));
 
-    const timing = { seconds: base.duration * SLOW.full };
+    const span = base.duration - t0;
+    const timing = { seconds: span * SLOW.full };
     const run = player(time, ctx, timing);
     const speed = el('button.btn.btn-ghost.btn-small.pb-speed', { type: 'button', 'aria-pressed': 'false' }, 'Half speed') as HTMLButtonElement;
     speed.addEventListener('click', () => {
       const half = speed.getAttribute('aria-pressed') !== 'true';
       speed.setAttribute('aria-pressed', String(half));
       speed.classList.toggle('on', half);
-      timing.seconds = base.duration * (half ? SLOW.half : SLOW.full);
+      timing.seconds = span * (half ? SLOW.half : SLOW.full);
       if (run.playing()) {
         run.pause();
         run.play();
@@ -174,14 +176,14 @@ export function boardFigure(config: BoardConfig): FigureFactory {
           pickRow?.remove();
           pickRow = null;
           run.pause();
-          time.set(0);
+          time.set(t0);
         },
       });
       sliders.push(which);
       f.controls.append(which.node);
     }
     f.controls.append(time.node, el('div.fig-row.pb-buttons', {}, run.node, speed));
-    render(0);
+    render(t0);
     return f.node;
   }, { options: problems });
 }

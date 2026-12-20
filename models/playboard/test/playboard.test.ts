@@ -69,4 +69,24 @@ describe('a play', () => {
     expect(make.options!({ play: 'nope' })).toEqual(['no play "nope"']);
     expect(make.options!({ play: 'dive', variant: 'c' })).toEqual(['dive has no variant "c"']);
   });
+
+  it('runs motion before the snap, from the scrubber\'s start', () => {
+    const motion: Play = { ...dive, motion: 1, players: dive.players.map((p) => (p.id === 'FL' ? { ...p, path: [[16, -2, -1], [12, -2, 0], [12, 8, 1.5]] as typeof p.path } : p)) };
+    expect(playProblems(motion)).toEqual([]);
+    expect(playProblems({ ...motion, motion: 0.5 }).join()).toMatch(/FL moves before/);
+    const make = boardFigure({ plays: { motion }, colors: { offense: '#00f', defense: '#f00', ball: '#ff0', key: '#0ff', turf: '#0a0', turf2: '#0b0', chalk: '#fff', los: '#00f', first: '#ff0', space: '#ff8' } });
+    const h = make({ save: emptyProgress('imperial'), closed: new AbortController().signal, score: () => {}, memo: { restored: false, keep: () => {} } }, 'watch', { play: 'motion', noRead: true });
+    const time = h.node.querySelector('input[type=range]:not(.fig-pills-input)') as HTMLInputElement;
+    expect(time.min).toBe('-1');
+    time.value = '-0.5';
+    time.dispatchEvent(new Event('input'));
+    expect(h.node.textContent).toMatch(/0.5 s before the snap/);
+  });
+
+  it('checks an old play by its own era\'s rules', () => {
+    const wedge: Play = { ...dive, era: 1892, variants: undefined, read: undefined, players: dive.players.map((p) => (p.id === 'RE' ? { ...p, path: [[5.4, -3, 0]] as typeof p.path } : p)) };
+    expect(playProblems(wedge)).toEqual([]);
+    const pass = { ...wedge, ball: [{ t: 0, to: 'QB', air: 0.1 }, { t: 0.6, to: 'FL', air: 0.8 }] };
+    expect(playProblems(pass).join()).toMatch(/before it was legal/);
+  });
 });

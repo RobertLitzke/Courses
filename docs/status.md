@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 48 | 0 | 0 | 6 |
-| [Xs and Os](#football) | 0.2 beta | 6 | 30 | 0 | 0 | 0 | 0 | 6 |
+| [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 9 | 9 | 0 | 6 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 48 to copy-edit |
-| Xs and Os | 0.2 beta | 2026-12-20 | no: 30 lessons to write |
+| Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 9 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
@@ -817,7 +817,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.2 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+`courses/football`, version 0.3 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -827,15 +827,15 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 4 | Why do receivers run past the first-down marker? (`routes`) |  | done |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
 | 5 | How does a defense wall off every gap? (`fronts`) |  | done |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
 | 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | done |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
-| 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | planned, listed as coming |  | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
-| 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | planned, listed as coming |  | How scoring values changed, the drop kick, and the punt as a weapon. |
-| 9 | Why was the first forward pass a gamble? (`pass`) |  | planned, listed as coming |  | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |
-| 10 | How did Carlisle beat the big schools? (`wing`) |  | planned, listed as coming |  | Pop Warner's single wing, Jim Thorpe, and deception in the backfield. |
-| 11 | How did defenses build a wall against the single wing? (`seven`) |  | planned, listed as coming |  | The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski. |
-| 12 | How did a college game become a professional league? (`pros`) |  | planned, listed as coming |  | Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban. |
-| 13 | How did the Bears win a championship 73 to 0? (`motion`) |  | planned, listed as coming |  | The modern T formation, the man in motion, and the quarterback at the center of the offense. |
-| 14 | Why leave a defender unblocked on purpose? (`option`) |  | planned, listed as coming |  | The split T, the option read, the veer and the wishbone's triple option. |
-| 15 | How did the Giants build the modern 4-3? (`fourthree`) |  | planned, listed as coming |  | Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker. |
+| 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
+| 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | How scoring values changed, the drop kick, and the punt as a weapon. |
+| 9 | Why was the first forward pass a gamble? (`pass`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |
+| 10 | How did Carlisle beat the big schools? (`wing`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Pop Warner's single wing, Jim Thorpe, and deception in the backfield. |
+| 11 | How did defenses build a wall against the single wing? (`seven`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski. |
+| 12 | How did a college game become a professional league? (`pros`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban. |
+| 13 | How did the Bears win a championship 73 to 0? (`motion`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The modern T formation, the man in motion, and the quarterback at the center of the offense. |
+| 14 | Why leave a defender unblocked on purpose? (`option`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The split T, the option read, the veer and the wishbone's triple option. |
+| 15 | How did the Giants build the modern 4-3? (`fourthree`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker. |
 | 16 | Why could everyone see the Packers sweep coming? (`sweep`) |  | planned, listed as coming |  | Lombardi's power sweep, running to daylight, and Jim Brown. |
 | 17 | Why is the 1958 championship called the greatest game? (`tv`) |  | planned, listed as coming |  | Unitas and Berry, television, the AFL's passing game and Super Bowl III. |
 | 18 | Why did kickers start kicking sideways? (`toe`) |  | planned, listed as coming |  | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |

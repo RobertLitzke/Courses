@@ -4,7 +4,7 @@
 // one of the two men at the ends of the line). Plays from before a rule
 // existed say so with `era`, and only the rules of that era are checked.
 
-import { at, spot, withVariant, readAnswer, type Play, type PlayerDef } from './play';
+import { at, firstMoment, spot, withVariant, readAnswer, type Play, type PlayerDef } from './play';
 
 /** How far behind the ball an offensive player may stand and still be "on the line", in yards. */
 export const ON_LINE = 1.3;
@@ -40,8 +40,13 @@ export function playProblems(play: Play, o: { players?: number } = {}): string[]
   }
   const off = play.players.filter((p) => p.side === 'offense');
   const line = off.filter(onLine);
-  if (line.length < 7) out.push(`${play.id}: only ${line.length} on the line`);
-  if (off.length - line.length > 4) out.push(`${play.id}: ${off.length - line.length} in the backfield`);
+  // Seven on the line (and so no more than four backs) has been the rule since 1910.
+  if (!play.era || play.era >= 1910) {
+    if (line.length < 7) out.push(`${play.id}: only ${line.length} on the line`);
+    if (off.length - line.length > 4) out.push(`${play.id}: ${off.length - line.length} in the backfield`);
+  }
+  const t0 = firstMoment(play);
+  for (const p of play.players) if (p.path.length && p.path[0][2] < t0) out.push(`${play.id}: ${p.id} moves before the play's motion starts`);
   for (const p of play.players) {
     const [, y] = spot(p);
     if (p.side === 'offense' && y > 0) out.push(`${play.id}: ${p.id} lines up past the ball`);
@@ -62,16 +67,17 @@ export function playProblems(play: Play, o: { players?: number } = {}): string[]
       const passer = p.players.find((x) => x.id === holder);
       const target = p.players.find((x) => x.id === m.to);
       const forward = passer && target && m.air && at(target.path, m.t + m.air)[1] > at(passer.path, m.t)[1];
-      if (forward && m.to && !ok.has(m.to) && target?.side === 'offense') out.push(`${play.id}${v ? ` (${v})` : ''}: a forward pass to ${m.to}, who is not eligible`);
+      if (forward && play.era && play.era < 1906) out.push(`${play.id}: a forward pass in ${play.era}, before it was legal`);
+      else if (forward && m.to && !ok.has(m.to) && target?.side === 'offense') out.push(`${play.id}${v ? ` (${v})` : ''}: a forward pass to ${m.to}, who is not eligible`);
       holder = m.to;
     }
     for (let i = 1; i < p.beats.length; i++) if (p.beats[i].t < p.beats[i - 1].t) out.push(`${play.id}: beats out of order`);
-    for (const b of p.beats) if (b.t < 0 || b.t > p.duration) out.push(`${play.id}: beat "${b.label}" outside the play`);
+    for (const b of p.beats) if (b.t < t0 || b.t > p.duration) out.push(`${play.id}: beat "${b.label}" outside the play`);
   }
   for (const v of play.variants ?? []) for (const id of Object.keys(v.players ?? {})) if (!ids.has(id)) out.push(`${play.id}: variant ${v.id} changes ${id}, who is not in the play`);
   if (play.read) {
     const r = play.read;
-    if (r.t <= 0 || r.t >= play.duration) out.push(`${play.id}: the read is not during the play`);
+    if (r.t <= t0 || r.t >= play.duration) out.push(`${play.id}: the read is not during the play`);
     for (const v of play.variants?.length ? play.variants.map((x) => x.id) : [undefined]) {
       const a = readAnswer(r, v);
       if (!(a >= 0 && a < r.options.length)) out.push(`${play.id}: the read's answer ${a} is not an option`);

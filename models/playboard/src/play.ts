@@ -97,7 +97,16 @@ export interface Play {
   view?: readonly [number, number, number, number];
   /** What the text box says once the play has run, when no variant says. */
   result?: string;
+  /** Seconds of motion before the snap: paths may start at t = -motion, and the scrubber starts there. */
+  motion?: number;
+  /** The year whose rules the play is checked against, for plays from before today's rules (a flying wedge, 1892). */
+  era?: number;
+  /** What starts the play, for the clock and the scrubber: "snap" (the default) or "kick". */
+  start?: 'snap' | 'kick';
 }
+
+/** When the scrubber starts: before any pre-snap motion. */
+export const firstMoment = (play: Play): number => -(play.motion ?? 0);
 
 /** The play as it runs with variant `v` (or as written, with none). */
 export function withVariant(play: Play, v?: string): Play {
