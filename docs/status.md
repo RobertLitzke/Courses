@@ -29,7 +29,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 4 | 9 | 0 | 5 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
+| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -63,7 +63,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 4 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
+| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -886,9 +886,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Photographing the Moon (`moon`) |  | awaiting Gemini review (queued 2026-12-01) |  | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
-| 2 | The Moon on the horizon (`horizon`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
-| 3 | Star trails and the turning Earth (`trails`) |  | awaiting Gemini review (queued 2026-12-01) |  | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
+| 1 | Photographing the Moon (`moon`) |  | done |  | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
+| 2 | The Moon on the horizon (`horizon`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
+| 3 | Star trails and the turning Earth (`trails`) |  | done |  | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
 | 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) |  | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
 
 ## From rock to soil <a id="rock-soil"></a>

@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**The challenge.** The full Moon is up over the trees, round and brilliant, and you zoom all the way to 2000 mm. The first frame is a white disc with nothing on it. You turn the exposure down until the disc turns grey, and what you get is a flat plate with darker smudges on it, like a coin worn smooth. A week earlier, when the Moon was half lit, a friend with the same camera got a picture full of craters, each with a black shadow beside it, strung along the edge between the lit half and the dark half. The camera and the lens were the same. The difference was where the Sun was."
+          "text": "**The challenge.** The full Moon is up over the trees, round and brilliant, and you zoom all the way to 2000 mm. The first frame is a white disk with nothing on it. You turn the exposure down until the disk turns gray, and what you get is a flat plate with darker smudges on it, like a coin worn smooth. A week earlier, when the Moon was half lit, a friend with the same camera got a picture full of craters, each with a black shadow beside it, strung along the edge between the lit half and the dark half. The camera and the lens were the same. The difference was where the Sun was."
         },
         {
           "type": "diagram",
@@ -31,7 +31,7 @@
         },
         {
           "type": "text",
-          "text": "In this lesson we will set the exposure for the Moon, find where on it the craters stand out, and use the same shadows to measure the height of a mountain on the Moon, as Galileo did late in 1609."
+          "text": "Where the Sun is decides three things: the exposure the Moon needs, where on it the craters stand out, and how the same shadows give the height of a mountain on the Moon, as Galileo found late in 1609."
         }
       ]
     },
@@ -40,7 +40,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The night around the Moon is dark, and the camera's meter sees mostly black. Left to itself it brightens the picture until the black is a dull grey, and the Moon, a small part of the frame, comes out as a white blob with no detail. The meter is wrong because the Moon is not a night subject. Its face is grey rock lit by the same unfiltered sunlight that falls on a beach at noon, and it needs a daylight exposure."
+          "text": "The night around the Moon is dark, and the camera's meter sees mostly black. Left to itself it brightens the picture until the black is a dull gray, and the Moon, a small part of the frame, comes out as a white blob with no detail. The meter is wrong because the Moon is not a night subject. Its face is gray rock lit by the same unfiltered sunlight that falls on a beach at noon, and it needs a daylight exposure.[^albedo]"
         },
         {
           "type": "text",
@@ -52,7 +52,7 @@
         },
         {
           "type": "text",
-          "text": "At these speeds the turning of the sky does not matter. The Earth's turning carries the Moon across the sky with the stars, at about 15 arcseconds a second (an arcsecond is a sixtieth of an arcminute, which is a sixtieth of a degree; the Moon's own motion round the Earth is about thirty times slower). At 2000 mm one pixel covers about 0.77 arcseconds, so the Moon drifts across about 20 pixels each second, and in 1/300 s it moves less than a tenth of a pixel. The camera's own shake matters a great deal: at 2000 mm the frame is only about one degree wide, and a light touch on the shutter button moves it by more than the Moon's width. Use a tripod, turn the stabiliser off (on a tripod it can add a wobble of its own), and fire the shutter with the 2 s self-timer so the tripod settles before the exposure.[^kit]"
+          "text": "At these speeds the turning of the sky does not matter. The Earth's turning carries the Moon across the sky with the stars, at about 15 arcseconds a second (an arcsecond is a sixtieth of an arcminute, which is a sixtieth of a degree; the Moon's own motion round the Earth is about thirty times slower). At 2000 mm one pixel covers about 0.77 arcseconds, so the Moon drifts across about 20 pixels each second, and in 1/300 s it moves less than a tenth of a pixel. The camera's own shake matters a great deal: at 2000 mm the frame is only about one degree wide, and a light touch on the shutter button moves it by more than the Moon's width. Use a tripod, turn the stabilizer off (on a tripod it can add a wobble of its own), and fire the shutter with the 2 s self-timer so the tripod settles before the exposure.[^kit]"
         },
         {
           "type": "text",
@@ -65,11 +65,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The line on the Moon between the lit half and the dark half is called the **terminator**. Standing on the Moon at the terminator, you would see the Sun on the horizon, rising or setting. Everything there throws a long shadow, as a fence post does at sunrise, and the walls of each crater, a few kilometres high, throw shadows tens of kilometres across its floor. A little way into the lit side the Sun is higher, the shadows are shorter, and the same craters are harder to pick out."
+          "text": "The line on the Moon between the lit half and the dark half is called the **terminator**. Standing on the Moon at the terminator, you would see the Sun on the horizon, rising or setting. Everything there throws a long shadow, as a fence post does at sunrise, and the walls of each crater, a few kilometers high, throw shadows tens of kilometers across its floor. A little way into the lit side the Sun is higher, the shadows are shorter, and the same craters are harder to pick out."
         },
         {
           "type": "text",
-          "text": "In *Two shadows* the length of a stick's shadow gave the Sun's angle at Alexandria. On the Moon it works the other way: the Sun's angle above a crater sets the length of its wall's shadow. As the Moon goes round the Earth, about once a month, the Sun rises slowly over each place on its face, and the terminator sweeps across the disc from right to left as the Moon waxes from new to full (seen from the northern hemisphere)."
+          "text": "In *Two shadows* the length of a stick's shadow gave the Sun's angle at Alexandria. On the Moon it works the other way: the Sun's angle above a crater sets the length of its wall's shadow. As the Moon goes round the Earth, about once a month, the Sun rises slowly over each place on its face, and the terminator sweeps across the disk from right to left as the Moon waxes from new to full (seen from the northern hemisphere)."
         },
         {
           "type": "interactive_diagram",
@@ -80,7 +80,7 @@
         },
         {
           "type": "text",
-          "text": "At full Moon the Sun is behind you, straight over your shoulder. Seen from the Moon, the Sun stands high over the middle of the face, and every shadow falls behind the thing that casts it, out of our sight. What is left is the difference in colour between the dark lava plains (the *maria*, or seas) and the paler highlands, which is why a full Moon looks like a flat map rather than a ball. It is also by far the brightest Moon, giving about ten times the light of a half Moon in total. Twice the lit area accounts for a factor of two. Most of the rest comes from shadows: at half Moon much of the lit ground lies in the shadow of its own hills, boulders and even dust grains, and at full Moon almost none does. The last factor, about 1.4, comes in the day or so around full.[^surge]"
+          "text": "At full Moon the Sun is behind you, straight over your shoulder. Seen from the Moon, the Sun stands high over the middle of the face, and every shadow falls behind the thing that casts it, out of our sight. What is left is the difference in color between the dark lava plains (the *maria*, or seas) and the paler highlands, which is why a full Moon looks like a flat map rather than a ball. It is also by far the brightest Moon, giving about ten times the light of a half Moon in total. Twice the lit area accounts for a factor of two. Most of the rest comes from shadows: at half Moon much of the lit ground lies in the shadow of its own hills, boulders and even dust grains, and at full Moon almost none does. The last factor, about 1.4, comes in the day or so around full.[^surge]"
         },
         {
           "type": "text",
@@ -97,7 +97,7 @@
         },
         {
           "type": "text",
-          "text": "He recognised the sight from the Earth. At dawn the Sun lights the tops of mountains while the valleys below are still dark, and the lit tops spread downwards as the Sun climbs. The points of light were peaks catching the sunrise. In *Sidereus Nuncius* (*The Starry Messenger*), published in March 1610, he went further and worked out how tall they were.[^harriot]"
+          "text": "He recognized the sight from the Earth. At dawn the Sun lights the tops of mountains while the valleys below are still dark, and the lit tops spread downwards as the Sun climbs. The points of light were peaks catching the sunrise. In *Sidereus Nuncius* (*The Starry Messenger*), published in March 1610, he went further and worked out how tall they were.[^harriot]"
         },
         {
           "type": "diagram",
@@ -110,7 +110,7 @@
         },
         {
           "type": "text",
-          "text": "The geometry is a right-angled triangle. The last ray of sunlight that grazes the Moon at the terminator just touches the surface there, at a right angle to the line from the Moon's centre (it is a tangent). A peak some way into the dark side catches that ray only if its top reaches up to it. The triangle's right angle is at the terminator. One short side is the Moon's radius, from the centre to the terminator; the other runs along the grazing ray, from the terminator to the peak's top; the long side runs from the Moon's centre to the peak's top, and is the radius plus the peak's height. Pythagoras's rule gives that long side, and so the height. For distances of a few hundred kilometres the height comes out very close to the distance squared divided by the Moon's diameter."
+          "text": "The geometry is a right-angled triangle. The last ray of sunlight that grazes the Moon at the terminator just touches the surface there, at a right angle to the line from the Moon's center (it is a tangent). A peak some way into the dark side catches that ray only if its top reaches up to it. The triangle's right angle is at the terminator. One short side is the Moon's radius, from the center to the terminator; the other runs along the grazing ray, from the terminator to the peak's top; the long side runs from the Moon's center to the peak's top, and is the radius plus the peak's height. Pythagoras's rule gives that long side, and so the height. For distances of a few hundred kilometers the height comes out very close to the distance squared divided by the Moon's diameter."
         },
         {
           "type": "interactive_diagram",
@@ -142,20 +142,20 @@
               {
                 "ask": "Why does the camera's meter overexpose the Moon when it is left on automatic?",
                 "choices": [
-                  "It averages the dark sky with the small sunlit disc",
+                  "It averages the dark sky with the small sunlit disk",
                   "The Moon's light is too faint for the meter to read",
                   "The long lens dims the light reaching the meter",
-                  "Moonlight is a colour the meter does not measure"
+                  "Moonlight is a color the meter does not measure"
                 ],
                 "answer": 0,
-                "why": "The frame is mostly black sky, so the meter brightens it toward grey. The Moon is a small patch of sunlit rock that needs a daylight exposure, about 1/300 s at f/6.5 and ISO 100 for a full Moon."
+                "why": "The frame is mostly black sky, so the meter brightens it toward gray. The Moon is a small patch of sunlit rock that needs a daylight exposure, about 1/300 s at f/6.5 and ISO 100 for a full Moon."
               },
               {
                 "ask": "Where on a half Moon do craters show the most relief in a photograph?",
                 "choices": [
                   "Along the line between the lit and dark halves",
                   "At the middle of the lit half",
-                  "Around the bright outer edge of the disc",
+                  "Around the bright outer edge of the disk",
                   "Evenly everywhere on the lit half"
                 ],
                 "answer": 0,
@@ -215,7 +215,7 @@
     "**The Moon needs a daylight exposure.** Its face is rock in full sunlight, so start near f/11 at 1 over the ISO for a full Moon, which is about 1/300 s at f/6.5 and ISO 100.",
     "**Craters show best along the terminator.** Where the Sun is low on the Moon's horizon crater walls throw long shadows, while at full Moon the shadows fall out of sight.",
     "**A lit peak in the dark gives its height.** The grazing sunlight is a tangent to the Moon, so the height is about the distance from the terminator squared, divided by the Moon's diameter.",
-    "**At 2000 mm the camera's shake matters most.** Use a tripod, turn the stabiliser off and fire with the self-timer; the sky's turning barely moves the Moon in 1/300 s."
+    "**At 2000 mm the camera's shake matters most.** Use a tripod, turn the stabilizer off and fire with the self-timer; the sky's turning barely moves the Moon in 1/300 s."
   ],
   "footnotes": {
     "looney": {
@@ -237,6 +237,11 @@
       "kind": "digression",
       "title": "Thomas Harriot was first",
       "text": "On 26 July 1609, four months before Galileo, the English mathematician Thomas Harriot drew the Moon through a six-power telescope. His sketch shows the terminator and a few dark patches, but he drew no shadows and made nothing of the ragged edge. Galileo had studied drawing in Florence and knew how light and shade show a solid shape. Harriot's drawing was not published, and Galileo's book went round Europe within months."
+    },
+    "albedo": {
+      "kind": "technical",
+      "title": "Why the Moon looks bright",
+      "text": "The Moon's surface reflects only about 12% of the sunlight that falls on it, about as much as worn asphalt. It looks bright at night because it sits against a black sky and is lit by full, unfiltered sunlight."
     }
   }
 }
