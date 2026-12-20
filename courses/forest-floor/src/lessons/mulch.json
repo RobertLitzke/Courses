@@ -4,10 +4,10 @@
   "title": "Do wood chips steal nitrogen?",
   "teaches": "Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back",
   "summary": [
-    "**Wood chips borrow nitrogen where they touch the soil.** On the surface they draw on the top centimetre or two, so seeds sown there go short while deeper roots barely notice.",
-    "**Fungi move nitrogen up into surface residue.** Their threads span the gap, carrying soil nitrogen up into straw or chips and the residue's carbon down into the soil.",
-    "**Residue gives nitrogen back below about 30 to 1.** Decomposers keep about a third of the carbon they digest as body, at 10 parts carbon to 1 of nitrogen, so richer food leaves them a surplus.",
-    "**Fast carbon decides how hard mulch borrows.** Sawdust, straw and green material dug in draw on the whole root zone; coarse chips left on top borrow slowly for years."
+    "**Wood chips borrow nitrogen only where they meet soil.** Left on the surface, they draw from the top centimeter or two, starving germinating seeds while deeper roots barely notice.",
+    "**Fungi bridge the gap between soil and mulch.** Hyphal networks carry soil nitrogen upward into straw or chips and move residue carbon downward into the soil.",
+    "**Residue releases nitrogen below roughly 30:1.** Decomposers retain about a third of digested carbon as body tissue near 10 parts carbon per 1 part nitrogen, so richer food yields a surplus.",
+    "**Available carbon controls how hard mulch borrows.** Fine sawdust, fresh straw, or green leaves dug in draw across the whole root zone; coarse chips left on top borrow slowly over years."
   ],
   "parts": [
     {
@@ -15,15 +15,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A tree crew drops a free load of fresh chips, and a gardener spreads them 5 cm deep over a whole bed: round an apple tree, and over a row where carrots have just been sown. By midsummer the apple tree looks as it always has. The carrots that came up through the chips are thin, slow and yellowish, the colour of a plant short of nitrogen. Same chips, same bed."
+          "text": "A tree crew drops off a free load of fresh wood chips, and a gardener spreads them 5 cm deep across an entire bed: around an established apple tree and right over a newly sown row of carrots. By midsummer the apple tree looks normal, while the carrots sprouting through the chips are thin, stunted, and pale yellow, showing classic nitrogen deficiency. Same chips, same bed."
         },
         {
           "type": "text",
-          "text": "Dirt's *Organic matter and compost* gave the rule: fresh wood dug into the soil robs crops of nitrogen, while wood left on top does not. The carrots show that \"does not\" needs a qualifier, and the rule itself raises a question. A pile of wood lying on the soil has no way to reach for anything. Something has to carry the nitrogen from the soil into the chips."
+          "text": "Dirt's *Organic matter and compost* gave the standard rule: fresh wood dug into soil robs crops of nitrogen, while wood left on top does not. Those yellow carrots show why \"does not\" needs a qualifier, and hint at a puzzle: wood chips lying on the surface have no way to reach into the soil, so something living has to move nitrogen upward into them."
         },
         {
           "type": "text",
-          "text": "Linda Chalker-Scott, a horticulturist at Washington State University's research centre in Puyallup, reviewed the studies of wood mulch in gardens and landscapes in 2007. She found the nitrogen shortage under surface chips real but shallow: it is confined to the soil right at the interface, the top centimetre or two, and trees and shrubs whose roots run deeper are not harmed. Seeds sown into that layer are. The rest of this lesson finds out why, and who does the borrowing."
+          "text": "In 2007, Washington State University horticulturist Linda Chalker-Scott reviewed garden and landscape mulch studies and found the nitrogen draw under surface chips real yet shallow. It stays concentrated right at the soil-mulch interface, roughly the top centimeter or two, sparing deeper-rooted trees and shrubs while stressing shallow seeds sown straight into that zone."
         }
       ]
     },
@@ -32,22 +32,22 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Every decomposer runs the same accounts. Take a fungus growing on wood. Of each 100 grams of carbon it digests, it breathes out about 65 grams as carbon dioxide to pay for its life, and builds the other 35 grams of carbon into new threads.[^cue] Those threads, like all living things, need nitrogen for their proteins and walls: about 1 gram for every 10 grams of carbon in a fungus.[^bodies] So those 35 grams of carbon in new fungus need about 3.5 grams of nitrogen."
+          "text": "Every decomposer balances the same elemental ledger. Take a fungus growing on wood: for every 100 grams of carbon it digests, it breathes out roughly 65 grams as carbon dioxide to power its metabolism and builds about 35 grams into new fungal threads.[^cue] Like all living tissue, those threads need nitrogen for proteins and cell walls, roughly 1 gram for every 10 grams of carbon.[^bodies] That means 35 grams of new fungal carbon require about 3.5 grams of nitrogen."
         },
         {
           "type": "text",
-          "text": "Now check what the food supplied. Wood holds about 1 gram of nitrogen for every 400 grams of carbon, so the 100 grams of wood carbon came with a quarter of a gram of nitrogen. The fungus is short by more than 3 grams, and it has to find them elsewhere: in the soil, as ammonium and nitrate, the same forms plant roots take up."
+          "text": "Now compare what the wood supplies. Wood averages roughly 1 gram of nitrogen per 400 grams of carbon, so 100 grams of wood carbon bring only 0.25 grams of nitrogen. The fungus runs more than 3 grams short and pulls the missing ammonium and nitrate from the surrounding soil, competing directly with plant roots."
         },
         {
           "type": "text",
-          "text": "Run the same ledger on food richer in nitrogen and the shortfall shrinks. At 35 grams of body for every 100 digested, and 10 grams of carbon to each gram of nitrogen in the body, the break-even food has about 30 parts carbon to 1 of nitrogen. Food with more carbon than that, such as wood, straw or autumn leaves, leaves the decomposer short, and it takes nitrogen from the soil. Food with less, such as grass clippings or a dead earthworm, gives it more nitrogen than it can use, and it lets the rest go. This is where Dirt's figure of 25 to 30 parts carbon to 1 of nitrogen for a compost heap comes from."
+          "text": "Run the same arithmetic on nitrogen-richer food and the deficit disappears. Keeping 35 grams of carbon per 100 digested at a 10:1 tissue ratio puts the break-even food near 30 parts carbon to 1 part nitrogen (the same ratio behind Dirt's 25:1 to 30:1 compost-heap target). Foods higher in carbon (wood, straw, autumn leaves) leave decomposers short, so they draw soil nitrogen; foods lower in carbon (grass clippings, dead earthworms) leave a surplus that gets released back to plants."
         },
         {
           "type": "key_ideas",
           "title": "Hold on to",
           "points": [
-            "A decomposer keeps about a third of the carbon it digests and needs about 1 part nitrogen for 10 of carbon in its body.",
-            "Food with more than about 30 parts carbon to 1 of nitrogen leaves it short, and it takes nitrogen from the soil."
+            "Decomposers typically retain roughly a third of digested carbon as body tissue, at about 10 parts carbon to 1 part nitrogen.",
+            "Food with more than about 30 parts carbon to 1 part nitrogen leaves microbes short, pulling nitrogen from the soil."
           ]
         }
       ]
@@ -57,11 +57,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A bacterium on a chip can use only what reaches it in the water film around it. A fungus is not limited that way. Fungi's *Eating from the outside* showed that a mycelium is one connected network, with food moving through it from where it is found to where it is needed. A fungus with one end in a wood chip and the other end in the soil can do both jobs at once."
+          "text": "A bacterium sitting on a wood chip can only absorb nutrients dissolved in the thin water film immediately around it. Fungi work differently: as Fungi's *Eating from the outside* explained, a mycelium forms a connected transport network capable of moving nutrients from where they are abundant to where they are scarce. One fungus can anchor threads inside a wood chip and simultaneously reach into the soil below."
         },
         {
           "type": "text",
-          "text": "In 2003 Serita Frey, Johan Six and Ted Elliott, at Colorado State University, laid wheat straw whose carbon was labelled with a rare, heavy isotope on soil whose nitrogen was labelled with another, and followed both.[^isotopes] Carbon from the straw turned up in the soil, built into new crumbs. Nitrogen from the soil turned up in the straw. When they suppressed the fungi, both flows fell by about half. Their earlier field work under no-till farming had found fungi dominating the crop residue left on the surface. Fungi were the carriers, moving nitrogen up into the residue and carbon down into the soil."
+          "text": "In 2003, Serita Frey, Johan Six, and Ted Elliott at Colorado State University tested that transport by placing wheat straw labeled with heavy carbon-13 onto soil labeled with heavy nitrogen-15.[^isotopes] Straw carbon moved down into soil crumbs, and soil nitrogen moved up into the straw; when they suppressed fungi, both transfers dropped by roughly half. Earlier field studies in no-till farming showed fungi dominating surface crop residue, confirming they act as two-way couriers moving nitrogen up into mulch and carbon down into soil."
         },
         {
           "type": "diagram",
@@ -70,7 +70,7 @@
         },
         {
           "type": "text",
-          "text": "That is how surface chips borrow. Most of the threads stay in the chips, and those that reach down go only a centimetre or two into the soil, so that is the layer the nitrogen comes from. Carrot seeds germinate in exactly that layer. An apple tree's feeding roots spread through the 30 cm below, where the chips' fungi barely reach.[^wine]"
+          "text": "That transport explains the carrots and the apple tree. Most fungal threads stay inside the chips, with feeder hyphae probing only a centimeter or two into the soil underneath, right where carrot seeds germinate. Meanwhile, an apple tree's feeding roots spread through the 30 cm below, well beneath the zone the mulch fungi tap.[^wine]"
         }
       ]
     },
@@ -79,21 +79,21 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The ledger also says when the chips pay back. Each year the fungi breathe out more of the chips' carbon, and the nitrogen they bring in stays, inside their own threads. The chips' ratio of carbon to nitrogen falls from 400 to 1 toward the break-even of about 30. Once it passes that point, the fungi digesting the remains find more nitrogen than they need and release the surplus. Mites and springtails grazing on the threads release some sooner, as the protozoa eating bacteria do in Dirt's *The living soil*."
+          "text": "The same ledger tells you when chips repay their debt. Each year fungi respire more of the wood's carbon into the air while keeping the nitrogen locked inside their threads. Gradually the chips' carbon-to-nitrogen ratio drops from 400:1 toward the 30:1 break-even point. Once it passes that mark, decomposers digesting the remnants run a nitrogen surplus and release it back into the soil. Mites and springtails grazing on fungal threads speed up part of that release, just as protozoa eating bacteria do in Dirt's *The living soil*."
         },
         {
           "type": "text",
-          "text": "How hard and how long the borrowing lasts depends less on the carbon in a mulch than on how fast its carbon can be eaten. Sawdust has a huge surface for its weight; straw and the green leaves mixed into arborist chips hold easy sugars; coarse, clean chips of trunk wood hold little that is quick to eat. Mixed into the soil, any of them rot faster than on the surface, and their fungi draw on the whole root zone. Before reading on, decide where a bed under fresh chips runs short."
+          "text": "How strongly mulch borrows depends on how fast microbes can eat its carbon. Sawdust exposes vast surface area; fresh straw and green leaves mixed into arborist chips carry easy sugars; coarse, clean heartwood chips break down far more slowly. Dug directly into soil, any of them rot faster and pull nitrogen from the whole root zone. Before reading on, decide where a bed under fresh chips runs short."
         },
         {
           "type": "interactive_diagram",
           "id": "borrow",
           "goal": "depth",
-          "caption": "A square metre of bed under 5 cm of mulch, on top or dug in. The lines show the nitrogen left for plants in the top 2 cm of soil and in the root zone, month by month. A model with typical rates."
+          "caption": "A square meter of bed under 5 cm of mulch, on top or dug in. The lines show the nitrogen left for plants in the top 2 cm of soil and in the root zone, month by month. A model with typical rates."
         },
         {
           "type": "text",
-          "text": "The model shows both of Dirt's rules and the carrots' exception. Dug in, every mulch takes nitrogen from the whole root zone, hardest in the first year, and pays it back in one and a half to five years. On top, the same mulch borrows from a thin layer only, for much longer, because chips on the surface dry out between rains and rot slowly. Wherever the mulch lies, the nitrogen the fungi borrow comes back once the wood has rotted past the break-even."
+          "text": "The simulation captures both of Dirt's rules alongside the carrot exception. Mixed in, every mulch draws nitrogen from the full root zone (hardest during year one) before paying it back over one and a half to five years. Left on the surface, the same mulch borrows from a shallow skin for much longer because chips dry out between rains and decay more slowly. Either way, borrowed nitrogen eventually returns once decay crosses break-even."
         }
       ]
     },
@@ -102,19 +102,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Fresh wood chips are a good mulch for trees, shrubs, perennial beds and paths, where the roots are deep and nothing is sown. They keep the soil moist, feed its fungi and break down into the residue lesson 1 described. Keep them on the surface; don't dig them in. Where seeds are to be sown, rake the chips back from a strip 10 to 15 cm wide and sow into the soil, or cover the strip with a few centimetres of finished compost, which is past the break-even and has nothing left to borrow."
+          "text": "Fresh wood chips make a good surface mulch for trees, shrubs, perennials, and paths where roots run deep and nothing is being seeded. They keep the soil moist, feed its fungi and break down into the residue of lesson 1. Keep them on top rather than digging them in. Where you want to sow seeds, rake chips back to leave a bare 10 to 15 cm strip, or top the strip with a few centimeters of finished compost that is already past break-even."
         },
         {
           "type": "text",
-          "text": "Old chips that have weathered for a year or more, and composted bark, have used up most of their fast carbon and borrow much less, though their ratio of carbon to nitrogen can still be well above 30. Sawdust and fresh straw are the mulches to watch: on a vegetable bed, a little extra nitrogen at sowing, such as a dressing of blood meal or a feed of grass clippings, covers what they take."
+          "text": "Chips weathered for a year or more and composted bark have burned off most of their fast sugars and borrow far less, even when their carbon-to-nitrogen ratio remains well above 30:1. Watch sawdust and fresh straw most closely: on vegetable beds, a light dressing of nitrogen at sowing (such as blood meal or fresh grass clippings) covers the short-term draw."
         },
         {
           "type": "key_ideas",
           "title": "Try it",
           "points": [
-            "Sow two short rows of radish in a mulched bed: one straight through the chips into the soil beneath, one in a strip where the chips are raked back. Compare the leaves after three weeks.",
-            "Pull back a patch of chips that have lain for a few months and look at the underside and the soil surface for white threads joining them.",
-            "Ask a tree crew for chips from mixed broadleaf trees with some leaves in them for paths and shrub beds, and keep a covered pile to age for a year before using it near vegetables."
+            "Sow two short rows of radishes in a mulched bed: one straight through chips into the soil below, and one in a bare strip with chips raked back. Compare leaf color and size after three weeks.",
+            "Lift a handful of chips that have sat on soil for several months and look for fine white fungal threads knitting the underside to the dirt.",
+            "Use mixed arborist chips (with some green leaves) on paths and shrub beds, and let a separate pile weather for a year before spreading it near vegetables."
           ]
         }
       ]
@@ -132,12 +132,12 @@
               {
                 "ask": "Fresh wood chips are spread over a bed with an apple tree and a newly sown row of carrots. Why do the carrots go yellow while the tree is fine?",
                 "choices": [
-                  "The chips borrow nitrogen only from the top centimetre or two, where seeds grow",
+                  "The chips borrow nitrogen only from the top centimeter or two, where seeds grow",
                   "Carrots are poisoned by resins that wash out of fresh wood into the soil",
                   "The chips shade and smother small carrots but not a tall, established tree"
                 ],
                 "answer": 0,
-                "why": "Fungi in surface chips draw nitrogen from the soil at the interface. Seeds germinate there; a tree's roots feed deeper."
+                "why": "Fungi in surface chips draw nitrogen from the soil-mulch interface. Shallow seeds germinate there, whereas apple tree roots feed much deeper."
               },
               {
                 "ask": "A fungus keeps about a third of the carbon it digests and needs about 1 part nitrogen for 10 of carbon in its body. Roughly what carbon-to-nitrogen ratio in its food leaves it neither short nor in surplus?",
@@ -147,17 +147,17 @@
                   "About 400 to 1"
                 ],
                 "answer": 0,
-                "why": "Thirty-five grams of body need 3.5 grams of nitrogen for each 100 grams of carbon digested, which food at about 30 to 1 supplies."
+                "why": "Thirty-five grams of new fungal carbon require 3.5 grams of nitrogen per 100 grams of digested carbon, matching food near 30:1."
               },
               {
-                "ask": "What did Frey, Six and Elliott find when they labelled straw carbon and soil nitrogen?",
+                "ask": "What did Frey, Six and Elliott find when they labeled straw carbon and soil nitrogen?",
                 "choices": [
                   "Fungi carried soil nitrogen up into the straw and straw carbon down into the soil",
                   "Bacteria in the straw fixed all the nitrogen it needed from the air",
                   "Nitrogen moved only downward, washed from the straw by rain"
                 ],
                 "answer": 0,
-                "why": "Both flows ran at once, and suppressing the fungi cut them by about half."
+                "why": "Both transfers happened simultaneously, and suppressing fungi cut each flow roughly in half."
               },
               {
                 "ask": "How do wood chips eventually give back the nitrogen they borrowed?",
@@ -167,7 +167,7 @@
                   "They give it back only once someone digs them into the soil below"
                 ],
                 "answer": 0,
-                "why": "As the carbon-to-nitrogen ratio falls past about 30 to 1, the decomposers release the surplus, and grazers of the fungi free some sooner."
+                "why": "As microbes respire carbon away, the ratio falls past roughly 30:1, leaving a nitrogen surplus that gets released; fungal grazers release some even earlier."
               },
               {
                 "ask": "Which would take the most nitrogen from a vegetable bed's root zone in the first year?",
@@ -177,7 +177,7 @@
                   "Finished compost spread on top"
                 ],
                 "answer": 0,
-                "why": "Sawdust has a large surface of fast carbon, and dug in, its fungi draw on the whole root zone. Finished compost is already past the break-even."
+                "why": "Fine sawdust offers huge surface area of fast carbon, and mixing it in lets fungi draw across the whole root zone. Finished compost is past break-even."
               }
             ]
           }
@@ -189,22 +189,22 @@
     "cue": {
       "kind": "technical",
       "title": "Carbon use efficiency",
-      "text": "The share of digested carbon a decomposer keeps as body is its carbon use efficiency. Measured values run from below a fifth to above a half, depending on the organism, the food and the temperature, and they are hard to measure for fungi in wood. A third is a common middle value; the break-even point of about 30 to 1 moves with it."
+      "text": "The fraction of digested carbon retained as microbial biomass is called carbon use efficiency. Measured values range from under 0.2 to over 0.5 depending on species, food quality, and temperature, and are difficult to pin down for wood-decay fungi. One third is a common midpoint, and the roughly 30:1 break-even shifts with it."
     },
     "bodies": {
       "kind": "technical",
       "title": "Fungi and bacteria",
-      "text": "Soil microbes as a whole average about 8 or 9 parts carbon to 1 of nitrogen. Measured fungi range from about 5 to 15, bacteria from about 4 to 6, so a fungus generally needs less nitrogen per gram of body. A fungus can also move nitrogen out of its older threads into its growing tips and reuse it, which suits a life on wood."
+      "text": "Soil microbes as a whole average roughly 8 or 9 parts carbon per part nitrogen. Fungi span about 5:1 to 15:1 while bacteria sit closer to 4:1 to 6:1, so fungi typically need less nitrogen per unit of body mass. Fungi can also shuttle nitrogen out of older hyphae into growing tips, an advantage on nitrogen-poor wood."
     },
     "isotopes": {
       "kind": "technical",
-      "title": "Labelled atoms",
-      "text": "Most carbon atoms are carbon-12 and most nitrogen atoms nitrogen-14; about 1 carbon atom in 90 is carbon-13, and about 1 nitrogen atom in 270 is nitrogen-15. Straw grown in air enriched in carbon-13, and fertiliser made with extra nitrogen-15, can be told apart from everything else in the experiment by weighing the atoms in a mass spectrometer. Neither is radioactive."
+      "title": "Labeled atoms",
+      "text": "Most carbon is carbon-12 and most nitrogen is nitrogen-14, while roughly 1 in 90 carbon atoms is carbon-13 and 1 in 270 nitrogen atoms is nitrogen-15. Growing straw in carbon-13-enriched air and using nitrogen-15-enriched fertilizer lets researchers track both elements cleanly with a mass spectrometer without any radioactivity."
     },
     "wine": {
       "kind": "digression",
       "title": "A mushroom for chip beds",
-      "text": "The wine cap, *Stropharia rugosoannulata*, is a white rot fungus sold as spawn for growing in beds of fresh hardwood chips or straw. Gardeners lay it between rows of vegetables or under shrubs; its threads spread through the chips, speed their rot, and bring up large burgundy-capped mushrooms in spring and autumn."
+      "text": "The wine cap (*Stropharia rugosoannulata*) is a white-rot fungus sold as spawn for fresh hardwood chips or straw. Spread between vegetable rows or beneath shrubs, its mycelium speeds chip decay while producing large burgundy-capped mushrooms in spring and autumn."
     }
   }
 }

@@ -5,15 +5,15 @@
   "teaches": "How feldspar turns into the clay minerals that hold a soil's water and nutrients",
   "parts": [
     {
-      "title": "White clay from grey granite",
+      "title": "White clay from gray granite",
       "blocks": [
         {
           "type": "text",
-          "text": "For centuries the only true porcelain in the world came from China, much of it from the kilns of Jingdezhen in Jiangxi province. European potters could imitate its shapes and blue painting but not its hard, white, translucent body. The secret was an ingredient: a pure white clay dug near the village of Gaoling, \"high ridge\", whose name Europeans turned into **kaolin**. Fired together with a crushed, partly weathered granite called china stone, kaolin melts just enough to bind into a glassy white body."
+          "text": "For centuries, true porcelain came only from China, much of it fired in the kilns of Jingdezhen in Jiangxi province. European potters copied its shapes and blue brushwork, yet failed to reproduce its hard, white, translucent body. The missing ingredient was a pure white clay mined near the village of Gaoling (\"high ridge\"), whose name Europeans adapted as **kaolin**. Fired alongside a crushed, partly weathered granite called china stone, kaolin vitrifies just enough to fuse into a glassy white body."
         },
         {
           "type": "text",
-          "text": "In Saxony, Johann Friedrich Böttger, building on experiments he had made with Ehrenfried Walther von Tschirnhaus, made true porcelain from a white Saxon clay in 1708, and the Meissen works opened in 1710. In England the search fell to William Cookworthy, a Quaker chemist from Plymouth. In about 1746 he found both ingredients in Cornwall, near Tregonning Hill and later around St Austell, and in 1768 he took out a patent for English porcelain. The Cornish deposits proved enormous. For two centuries St Austell's pits have been worked by washing the clay out of the hillside with jets of water, and the white spoil heaps of sand left behind are still a landmark called the Cornish Alps."
+          "text": "In Saxony, Johann Friedrich Böttger, building on earlier trials with Ehrenfried Walther von Tschirnhaus, finally produced true porcelain from local white clay in 1708, launching the Meissen factory in 1710. In England, Plymouth Quaker chemist William Cookworthy tracked down both raw materials in Cornwall around 1746 near Tregonning Hill and later around St Austell, patenting English porcelain in 1768. Cornwall's deposits proved enormous. For two centuries, miners around St Austell have washed kaolin straight out of rotted hillsides with high-pressure water jets, piling the leftover quartz sand into gleaming white spoil heaps nicknamed the Cornish Alps.[^kaolin-uses]"
         },
         {
           "type": "diagram",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "The clay pits are cut into granite, the same grey rock of quartz, feldspar and mica that lesson 1 followed into grus. In the pits the granite has gone soft and white to depths of more than 200 metres in places. Its quartz grains are still there, and so is some of the mica, but the feldspar has become a white powder. In this lesson we follow that change, from feldspar to clay, and see why it decides how much water and plant food a soil can hold."
+          "text": "Those open pits slice straight into granite, the same gray mix of quartz, feldspar, and mica that crumbled into grus in lesson 1. In parts of Cornwall, the granite has softened to chalky white rock more than 200 meters deep. Its quartz grains and much of its mica remain intact, while its feldspar has turned into fine white powder, the same chemical shift that governs how much water and plant food a garden soil can hold."
         }
       ]
     },
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The word clay has two meanings, and both matter here. In Dirt's *Inside a handful of soil*, clay is a **size**: any mineral grain smaller than 0.002 mm, measured in the jar test by how slowly it settles. To a mineralogist, clay is a family of **minerals**, the **clay minerals**, built of flat sheets of silicon, aluminium and oxygen stacked like the pages of a book. The two meanings overlap closely, because clay minerals grow as tiny flakes, so nearly all of them fall into the clay size class, and most of the clay-sized material in a soil is made of them."
+          "text": "Soil scientists use the word \"clay\" in two distinct ways. In Dirt's *Inside a handful of soil*, clay means a **particle size**: any mineral grain smaller than 0.002 mm, measured in the jar test by how slowly it settles. To a mineralogist, clay means a family of **clay minerals**, built from flat atomic sheets of silicon, aluminum, and oxygen stacked like pages in a book. The two overlap heavily because clay minerals grow as microscopic flakes that naturally fall into the clay size class, making up most of the finest fraction in ordinary soil."
         },
         {
           "type": "text",
-          "text": "The overlap is not complete. Rock ground very finely by a glacier, as in lesson 4, gives clay-sized grains of quartz and feldspar that are not clay minerals at all and hold little water or plant food. And two soils with the same share of clay-sized grains can behave very differently if their clay minerals differ, as the rest of this lesson shows. The texture triangle measures the size of the grains, but not which minerals they are."
+          "text": "Still, size and mineralogy are different things. Rock pulverized by a glacier (lesson 4) yields clay-sized dust of ordinary quartz and feldspar that behaves nothing like true clay minerals and holds little water or nutrients. Even two soils with identical clay percentages on the texture triangle can act completely differently if they contain different clay minerals."
         }
       ]
     },
@@ -48,19 +48,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Feldspar is a framework of silicon, aluminium and oxygen atoms with potassium, sodium or calcium held in the gaps. In lesson 1 we saw that acid water attacks it by **hydrolysis**. Hydrogen ions from the acid take the place of the potassium, sodium or calcium, which leave in solution, and much of the silicon leaves too, as dissolved silica. What remains, aluminium and the rest of the silicon with oxygen and water, rearranges itself into the flat sheets of a clay mineral. For potassium feldspar, the change reads: feldspar plus water plus carbonic acid gives **kaolinite**, the clay mineral of kaolin, plus dissolved potassium, silica and bicarbonate."
+          "text": "Feldspar is a three-dimensional framework of silicon, aluminum, and oxygen atoms with potassium, sodium, or calcium tucked inside its gaps. As lesson 1 showed, acidic water breaks it down through **hydrolysis**: hydrogen ions displace the potassium, sodium, or calcium into solution along with a large share of the silicon as dissolved silica. The remaining aluminum, silicon, oxygen, and water reassemble into flat clay sheets. For potassium feldspar, feldspar plus water and carbonic acid produces **kaolinite** (the main mineral in kaolin) plus dissolved potassium, silica, and bicarbonate."
         },
         {
           "type": "text",
-          "text": "Kaolinite itself contains almost no iron, so pure kaolinite is white. Granite's iron sits in its biotite, which rusts to yellow and brown, so a weathered granite is usually stained; in the Cornish pits the iron has been carried away in the water as well, which leaves the clay white. Washing the soft rock separates it: quartz and mica settle quickly as sand, and the fine kaolinite stays suspended long enough to be drawn off, as in Dirt's jar test."
+          "text": "Pure kaolinite contains virtually no iron, so it stays bright white. Most weathered granite turns yellow or brown because rusting biotite stains it, whereas water flowing through the Cornish pits flushed the iron away as well. Spraying the softened rock with water jets mimics Dirt's jar test on an industrial scale: heavy quartz and mica settle quickly as sand while tiny kaolinite flakes stay suspended long enough to be siphoned off."
         },
         {
           "type": "text",
-          "text": "How the Cornish granite itself rotted has been argued for more than a century. The older view was that hot water and steam, rising through the granite as it cooled about 280 million years ago, altered the feldspar from below. In 1977 Simon Sheppard measured the isotopes of oxygen and hydrogen in the kaolinite and found that they match ordinary rainwater, soaked into the ground and reacting at low temperature, long after the granite had cooled.[^isotopes] Most geologists now think hot fluids weakened and cracked the granite early, and that groundwater did most of the work of turning feldspar into kaolinite later. Either way the reaction was the same: feldspar losing its potassium and silica to water."
+          "text": "Geologists argued for over a century about what rotted Cornwall's granite so deeply. Older theories blamed scalding steam rising from deep inside the cooling granite roughly 280 million years ago. In 1977, Simon Sheppard analyzed oxygen and hydrogen isotopes locked inside Cornish kaolinite and found they matched cool rainwater percolating down from the surface long after the granite solidified.[^isotopes] Most geologists now think that early hot fluids fractured and weakened the rock, letting ordinary groundwater convert the feldspar into kaolinite much later. Under either pathway, the chemistry is identical: feldspar loses potassium and silica to water."
         },
         {
           "type": "text",
-          "text": "Kaolinite is not the only clay feldspar can become. If less water passes through, and less is carried away, more of the silica stays, along with calcium and with magnesium released from the rock's dark minerals, and they are built into the sheets, and the product is a **smectite**, a clay with a different structure. The mica in granite weathers more directly into a third clay mineral, **illite**, which keeps much of the mica's structure. Which clay forms depends on how much water flows through, on what the rock contained, on whether the ground drains, and on time."
+          "text": "Kaolinite forms when abundant drainage flushes silica and dissolved metals away. Where less water passes through, extra silica stays behind alongside calcium and magnesium released from dark minerals, building a different clay mineral called **smectite**. Meanwhile, mica in the granite weathers more directly into a third clay, **illite**, which preserves much of mica's original sheet structure. Rainfall, parent rock, drainage, and time determine which clay dominates a soil."
         }
       ]
     },
@@ -69,11 +69,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The surfaces of most clay minerals carry a negative electric charge. Positively charged ions in the soil water, such as calcium, magnesium, potassium and ammonium, are drawn to those surfaces and held there loosely. A root can take them by trading hydrogen ions for them, and rain cannot easily wash them away. Dirt's *Feeding plants: nutrients and pH* calls a soil's total of these holding sites its **cation exchange capacity**. Clay minerals supply many of those sites, which explains much of the difference between a soil that holds fertiliser and one that loses it to the first heavy rain."
+          "text": "Most clay mineral surfaces carry a negative electric charge. Positively charged nutrients dissolved in soil water (calcium, magnesium, potassium, and ammonium) cling loosely to those negative sites, resisting washout during rainstorms while remaining available to plant roots, which trade hydrogen ions to pry them free. Dirt's *Feeding plants: nutrients and pH* calls a soil's total supply of these sites its **cation exchange capacity**, and clay minerals provide a huge share of it."
         },
         {
           "type": "text",
-          "text": "The charge comes from how the sheets are built. A clay mineral is made of two kinds of layer. In one, each silicon atom sits inside four oxygen atoms, in a little pyramid called a **tetrahedron**; in the other, each aluminium atom sits inside six, in an **octahedron**. Kaolinite stacks one of each, a 1:1 clay, and the stacked layers are held tightly together by hydrogen bonds. Smectite and illite put an octahedral layer between two tetrahedral layers, a 2:1 clay."
+          "text": "That charge arises from the architecture of clay sheets. Clays stack two kinds of atomic layers: a **tetrahedral** sheet where each silicon atom sits inside four oxygens, and an **octahedral** sheet where each aluminum atom sits inside six oxygens or hydroxyls. Kaolinite pairs one of each into a 1:1 layer bound tightly to its neighbors by hydrogen bonds. Smectite and illite sandwich one octahedral sheet between two tetrahedral sheets, forming a 2:1 layer."
         },
         {
           "type": "diagram",
@@ -83,11 +83,11 @@
         },
         {
           "type": "text",
-          "text": "As a 2:1 clay grows, an aluminium atom sometimes takes the place of a silicon atom in a tetrahedral layer, or a magnesium atom the place of an aluminium atom in the octahedral layer. The swap leaves the sheet one positive charge short, so it carries a net negative charge, and positive ions gather on its surfaces and between its layers to balance it. In smectite the layers are loosely held, so water and ions can enter between them, which gives smectite an enormous internal surface and makes it swell when wet and shrink and crack when dry. In illite, potassium ions lock the layers together, so less of the surface is open. Kaolinite has hardly any swaps, and its small charge sits mostly on the broken edges of its flakes."
+          "text": "As a 2:1 clay crystallizes, lower-charged atoms occasionally substitute for higher-charged ones: an aluminum atom takes silicon's spot in a tetrahedral sheet, or a magnesium atom replaces aluminum in an octahedral sheet. Each swap leaves the sheet one positive charge short, giving the clay a permanent net negative charge balanced by positive nutrient ions clustering on its faces and between its layers. Because smectite's layers are only loosely held together, water and ions slip freely between them, creating vast internal surface area and making smectite swell when wet and shrink into wide cracks when dry.[^shrink-swell] In illite, potassium ions lock neighboring layers shut, leaving less space open. Kaolinite has almost no atomic swaps, so its modest charge sits mainly along the broken edges of its flakes."
         },
         {
           "type": "text",
-          "text": "Soil chemists measure the charge in centimoles of positive charge per kilogram, cmol(+)/kg. Kaolinite holds about 3 to 15, illite 10 to 40 and smectite 80 to 120. Humus, the dark, well-decomposed organic matter of Dirt's *Organic matter and compost*, holds 150 to 300, more than any clay mineral, which is one reason compost improves a sandy bed and a kaolinite clay alike.[^cec] A soil test that says 30 percent clay therefore cannot say on its own how much potassium the soil can hold. A smectite clay soil might hold ten times as much as a kaolinite one."
+          "text": "Soil chemists express cation exchange capacity in centimoles of positive charge per kilogram, cmol(+)/kg. Kaolinite holds roughly 3 to 15, illite 10 to 40, and smectite 80 to 120. Humus (the dark, well-rotted organic matter from Dirt's *Organic matter and compost*) holds 150 to 300, outperforming every clay mineral and explaining why compost boosts both sandy beds and heavy kaolinite clays.[^cec] A soil test that says 30 percent clay therefore cannot say on its own how much potassium the soil can hold. A smectite soil can hold ten times as much as a kaolinite soil with the same clay percentage."
         }
       ]
     },
@@ -96,11 +96,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Everything feldspar loses in weathering, the potassium, calcium, magnesium and sodium and the dissolved silica, is carried in the water that moves through the soil. Where rain is plentiful, that water drains down and out of the soil, carrying the dissolved ions away, a process called **leaching**. Where rain is scarce, the water soaks only part way down before plants draw it back up and the surface dries it out, so the dissolved ions stay in the soil, and calcium carbonate, **lime**, crystallises at the depth the water usually reaches."
+          "text": "Every element released during feldspar weathering (potassium, calcium, magnesium, sodium, and silica) travels in soil water. Under heavy rainfall, percolating water flushes those dissolved ions straight out of the root zone in a process called **leaching**. In dry climates, rainwater wets only the upper soil before roots and evaporation pull it back upward, leaving calcium carbonate (**lime**) behind as white crusts and nodules at the wetting front."
         },
         {
           "type": "text",
-          "text": "Hans Jenny, whose five factors appeared in lesson 1, measured this across the Great Plains in the 1930s. Going east from the dry west into wetter country, he found the layer of lime deeper and deeper in the soil, until beyond a certain rainfall it was gone altogether. Washington shows the same pattern in a few hours' drive. Yakima, in the rain shadow of the Cascades, gets about 200 mm of rain a year, and its soils have a layer of lime a few tens of centimetres down. Pullman, on the eastern Palouse, gets about 560 mm; Seattle about 950 mm, with no lime and acid soils; and the west side of the Olympic Mountains 3,000 mm or more. The figure follows a soil formed in similar silt along that line."
+          "text": "Hans Jenny, whose five soil-forming factors appeared in lesson 1, documented that rainfall gradient across the Great Plains in the 1930s, watching the lime layer sink deeper as annual rain rose until it vanished altogether. Washington shows the same pattern within a few hours' drive. Yakima, in the Cascades' rain shadow, gets roughly 200 mm of rain a year and carries a shallow lime layer tens of centimeters down; Pullman on the eastern Palouse gets about 560 mm; Seattle gets roughly 950 mm with lime-free acidic soils; and the western slopes of the Olympic Mountains exceed 3,000 mm. The model below traces a soil developed in similar silt along that moisture transect."
         },
         {
           "type": "interactive_diagram",
@@ -112,11 +112,11 @@
         },
         {
           "type": "text",
-          "text": "Where calcium and magnesium stay, the soil is near neutral or alkaline, and the silica and bases that remain favour smectite, especially on basalt and in poorly drained hollows. Where heavy rain leaches them out year after year, hydrogen and aluminium ions take their place on the clay, the soil turns acidic, and over long times the remaining clay becomes kaolinite. Rain alone does not set the clay mineral: a soil on basalt in a dry climate can become rich in smectite, while a granite soil in the same place may hold more illite and kaolinite. Northwest soils are also too young for most of this sequence, so in them the climate shows mostly in their pH and their lime."
+          "text": "Where calcium and magnesium remain in the soil, pH stays near neutral or alkaline, and retained silica and bases favor smectite, especially over basalt or in poorly drained basins. Where heavy rain leaches those bases out year after year, hydrogen and aluminum ions take over the exchange sites, soil turns acidic, and over long geological spans the clay shifts toward kaolinite. Parent rock still matters alongside rainfall (basalt in a dry climate leans toward smectite, while granite in the same climate often yields more illite and kaolinite), and young Pacific Northwest soils show climate most clearly through their pH and lime depth rather than fully mature clay shifts."
         },
         {
           "type": "text",
-          "text": "Taken to its far end, in places that are warm, wet and undisturbed for millions of years, leaching leaves little but kaolinite and oxides of iron and aluminium, and in the most extreme cases strips the silica from the kaolinite too. These soils, called **laterite**, are brick red and very poor in plant nutrients, and some are mined as **bauxite**, the ore of aluminium. That surprises people who know the lush rainforest that grows on them. In those forests nearly all the nutrients are held in the living trees and recycled quickly through the litter, which is why cleared rainforest soil can lose its fertility within a few years."
+          "text": "Pushed to its extreme in warm, wet landscapes left undisturbed for millions of years, intense leaching strips away virtually everything except kaolinite and oxides of iron and aluminum, and eventually strips silica out of kaolinite itself. Those brick-red, nutrient-poor tropical soils are called **laterite**, and the aluminum-rich crusts among them are mined as **bauxite**, the primary ore of aluminum. Lush rainforests thrive atop such poor ground because the ecosystem holds almost all of its nutrients inside living trees and recycles fallen leaves rapidly; once cleared for farming, exposed laterite soils can lose their fertility within a few seasons."
         }
       ]
     },
@@ -138,7 +138,7 @@
                   "The mica, which split into fine white flakes"
                 ],
                 "answer": 0,
-                "why": "Hydrolysis carried potassium and much of the silica out of the feldspar, and the rest rearranged into kaolinite. The quartz is still there as sand, washed out of the clay in the pits."
+                "why": "Hydrolysis stripped potassium and much of the silica out of the feldspar, leaving the rest to reassemble as kaolinite. Quartz survives as sand washed away in the pits."
               },
               {
                 "ask": "A soil test reports 30 percent clay. Why can't it say from that alone how much potassium the soil can hold?",
@@ -148,7 +148,7 @@
                   "Clay holds potassium only when the soil is frozen"
                 ],
                 "answer": 0,
-                "why": "Clay is a size class. Smectite holds about 80 to 120 cmol(+)/kg and kaolinite only 3 to 15, so two soils with the same clay content can hold very different amounts of plant food."
+                "why": "Texture tests measure grain size rather than mineralogy. Smectite holds 80 to 120 cmol(+)/kg while kaolinite holds only 3 to 15, so equal clay percentages can differ tenfold in nutrient capacity."
               },
               {
                 "ask": "Why do the surfaces of a smectite clay hold positive ions such as calcium and potassium?",
@@ -158,17 +158,17 @@
                   "The ions are trapped as the clay dries and cracks around them"
                 ],
                 "answer": 0,
-                "why": "When aluminium replaces silicon, or magnesium replaces aluminium, each swap leaves the sheet one positive charge short. Positive ions gather on the surfaces and between the layers to balance it."
+                "why": "Substituting aluminum for silicon or magnesium for aluminum leaves each sheet short of positive charge, creating a net negative surface that attracts positive nutrient ions."
               },
               {
-                "ask": "Near Yakima, with about 200 mm of rain a year, soils have a layer of lime a few tens of centimetres down. Near Seattle, with about 950 mm, they have none. Which explanation is best?",
+                "ask": "Near Yakima, with about 200 mm of rain a year, soils have a layer of lime a few tens of centimeters down. Near Seattle, with about 950 mm, they have none. Which explanation is best?",
                 "choices": [
                   "More rain drains right through the soil and leaches the calcium out",
                   "Seattle's soils formed on rocks that contain no calcium",
                   "Seattle's forests take up the calcium, while Yakima's grassland leaves it"
                 ],
                 "answer": 0,
-                "why": "In a dry climate water soaks part way down and dries back, leaving calcium carbonate where it stops. With enough rain the water drains out of the soil and carries the dissolved calcium away."
+                "why": "In dry Yakima, rain stalls partway down and evaporates, leaving calcium carbonate behind. In wet Seattle, percolating water drains completely through and leaches the calcium away."
               },
               {
                 "ask": "Old soils under tropical rainforests are often red and poor in nutrients. Which explanation is best?",
@@ -178,7 +178,7 @@
                   "Rainforest trees absorb all the iron, which turns the leaves red"
                 ],
                 "answer": 0,
-                "why": "Heavy rain over a very long time removes the bases and even silica, leaving clays and oxides that hold few nutrients. The forest survives by recycling nutrients quickly through its leaf litter."
+                "why": "Long-term tropical leaching strips away soluble bases and silica, leaving low-capacity clays and iron oxides; the forest stays lush by keeping nutrients locked in living biomass and rapid litter recycling."
               },
               {
                 "ask": "Which material in a garden soil holds the most positive ions per kilogram?",
@@ -188,7 +188,7 @@
                   "Kaolinite clay"
                 ],
                 "answer": 0,
-                "why": "Humus holds about 150 to 300 cmol(+)/kg, above smectite's 80 to 120 and far above kaolinite's 3 to 15, which is one reason compost helps both sandy and clay soils."
+                "why": "Humus holds roughly 150 to 300 cmol(+)/kg, exceeding smectite (80 to 120) and far exceeding kaolinite (3 to 15)."
               }
             ]
           }
@@ -197,22 +197,32 @@
     }
   ],
   "summary": [
-    "**Feldspar weathers into clay minerals.** Water and acid carry off its potassium, sodium or calcium and much silica, and the rest rearranges into flat sheets such as kaolinite.",
-    "**Clay is a size and a mineral family.** The jar test measures grains under 0.002 mm, but which clay minerals they are decides how much the soil holds.",
-    "**Charged clay sheets hold plant nutrients.** Swapped atoms leave smectite strongly negative and kaolinite barely so, and humus holds more positive ions than any clay.",
-    "**More rain leaches more from a soil.** Dry soils keep lime and calcium, wetter ones turn acidic, and very old tropical soils are left with kaolinite and iron oxides."
+    "**Feldspar weathers into clay minerals.** Water and acid carry off potassium, sodium, or calcium plus dissolved silica, letting the remaining aluminum and silicon rearrange into flat sheets such as kaolinite.",
+    "**Clay refers to both a particle size and a mineral family.** The jar test measures grains under 0.002 mm, while the specific clay minerals present determine how well the soil holds nutrients.",
+    "**Negatively charged sheets hold plant nutrients.** Atomic substitutions give smectite a strong negative charge and kaolinite a weak one, while humus holds more positive ions per kilogram than any clay.",
+    "**Rainfall drives leaching and soil chemistry.** Dry soils retain lime and base cations, wetter soils turn acidic, and ancient tropical soils weather down to kaolinite and iron and aluminum oxides."
   ],
   "journal": [],
   "footnotes": {
+    "kaolin-uses": {
+      "kind": "digression",
+      "title": "Where most kaolin goes today",
+      "text": "Porcelain made kaolin famous, but ceramics now take only part of the world's output. The largest single use is in the paper industry, which coats magazine and book pages with microscopic kaolin platelets to fill pores, brighten the page, and give glossy paper its smooth finish."
+    },
     "isotopes": {
       "kind": "technical",
       "title": "Reading water in a clay",
-      "text": "Oxygen and hydrogen each come in a light and a heavy isotope, and the proportions differ between rainwater, seawater and water released by magma. A mineral that grows from water keeps a record of those proportions, shifted by an amount that depends on temperature. Sheppard found that the Cornish kaolinite grew from water like local rainwater, at temperatures well below those of the granite's own fluids."
+      "text": "Oxygen and hydrogen each occur as light and heavy isotopes in ratios that differ between rainwater, seawater, and magmatic fluids. As a clay mineral grows, it locks in those ratios shifted by formation temperature. Sheppard showed that Cornish kaolinite grew from water matching local rainwater at low temperatures, long after the granite's hot magmatic fluids had cooled."
+    },
+    "shrink-swell": {
+      "kind": "technical",
+      "title": "Soils that crack foundations",
+      "text": "Smectite-rich soils, the most extreme of which are classed as vertisols, expand so strongly when soaked and shrink so sharply during droughts that they heave sidewalks, tilt utility poles, and crack house foundations, causing billions of dollars of damage a year in the United States. In dry summers, wide vertical fissures open deep enough for surface soil to fall in, slowly churning the soil over decades."
     },
     "cec": {
       "kind": "technical",
       "title": "The units",
-      "text": "One centimole of positive charge is enough to hold, for example, 0.39 grams of potassium or 0.2 grams of calcium. The older unit, milliequivalents per 100 grams, has the same value. A garden loam typically measures 10 to 25 cmol(+)/kg, a sandy soil low in humus less than 5."
+      "text": "One centimole of positive charge holds, for example, 0.39 grams of potassium or 0.20 grams of calcium (numerically identical to the older unit, milliequivalents per 100 grams). A fertile garden loam typically tests around 10 to 25 cmol(+)/kg, while a sandy soil low in humus falls below 5."
     }
   }
 }

@@ -23,17 +23,17 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 35 | 0 | 7 | 13 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
-| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
 | [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 15 | 9 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
-| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
-| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
-| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
+| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
+| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
+| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
 | [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
@@ -57,17 +57,17 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 35 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
-| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
 | Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 15 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
-| From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
-| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
-| Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| The rot under the forest | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
+| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
+| Building an oscillator | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
+| The rot under the forest | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
 | Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 
 ## Clouds <a id="clouds"></a>
@@ -695,9 +695,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Fibres from a stem (`flax`) |  | awaiting Gemini review (queued 2026-12-01) |  | The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches. |
-| 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) |  | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
-| 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
+| 1 | Fibers from a stem (`flax`) |  | done |  | The long fiber cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue around them, and why linen is strong and hardly stretches. |
+| 2 | A seed's hairs (`cotton`) |  | done |  | How a cotton fiber grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
+| 3 | One molecule, from linen to rayon (`cellulose`) |  | done |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
 | 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) |  | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
 
 ## Kitchen Theory <a id="cooking"></a>
@@ -897,9 +897,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | How rock rots (`rot`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
-| 2 | Clay made from feldspar (`clay`) |  | awaiting Gemini review (queued 2026-12-01) |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
-| 3 | Soil that blew in (`loess`) |  | awaiting Gemini review (queued 2026-12-01) |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
+| 1 | How rock rots (`rot`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
+| 2 | Clay made from feldspar (`clay`) |  | done |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
+| 3 | Soil that blew in (`loess`) |  | done |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
 | 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) |  | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
 
 ## Old weather in the rocks <a id="old-weather"></a>
@@ -908,9 +908,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Winds written in sand (`fossil-dunes`) |  | awaiting Gemini review (queued 2026-12-01) |  | Reading an ancient wind's direction from the slopes of fossil dunes. |
-| 2 | Rain shadows in stone (`shadow-stone`) |  | awaiting Gemini review (queued 2026-12-01) |  | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
-| 3 | Ice-age winds (`ice-winds`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Dust and loess from the ice ages, and what they say about ice-age winds. |
+| 1 | Winds written in sand (`fossil-dunes`) |  | done |  | Reading an ancient wind's direction from the slopes of fossil dunes. |
+| 2 | Rain shadows in stone (`shadow-stone`) |  | done |  | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
+| 3 | Ice-age winds (`ice-winds`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Dust and loess from the ice ages, and what they say about ice-age winds. |
 | 4 | Climate in a lake's mud (`lake-mud`) |  | awaiting Gemini review (queued 2026-12-01) |  | Layers of mud laid down year by year, and the wet and dry centuries they record. |
 
 ## Building an oscillator <a id="oscillator"></a>
@@ -919,9 +919,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | A capacitor that fills and empties (`timer`) |  | awaiting Gemini review (queued 2026-12-01) |  | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
-| 2 | Square, saw and their harmonics (`shapes`) |  | awaiting Gemini review (queued 2026-12-01) |  | Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries. |
-| 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-01) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
+| 1 | A capacitor that fills and empties (`timer`) |  | done |  | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
+| 2 | Square, saw and their harmonics (`shapes`) |  | done |  | Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries. |
+| 3 | A filter made of two parts (`filter`) |  | done |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
 | 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) |  | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
 ## The rot under the forest <a id="forest-floor"></a>
@@ -930,9 +930,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | What the rots leave behind (`two-rots`) |  | awaiting Gemini review (queued 2026-12-01) |  | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
-| 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
-| 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
+| 1 | What the rots leave behind (`two-rots`) |  | done |  | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
+| 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
+| 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
 | 4 | Where humus comes from (`humus`) |  | awaiting Gemini review (queued 2026-12-01) |  | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
 
 ## Testing a theory <a id="testing"></a>

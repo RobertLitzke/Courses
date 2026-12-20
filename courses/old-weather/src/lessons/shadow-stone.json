@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The John Day Fossil Beds lie in the hills of north-central Oregon, about 200 kilometres east of the Cascade crest. Today it is juniper and sagebrush country with around 300 millimetres of rain a year, much like the Columbia Basin in Clouds' *Local tricks*. The rocks tell a different story. In the Clarno Formation, about 44 million years old, the Clarno Nut Beds hold thousands of fossil nuts, fruits and seeds of trees whose relatives now grow in the tropics and subtropics, alongside palm fronds and leaves of avocado relatives. Higher in the pile, in younger rock, the plants change to temperate forest, then to open woodland, and by about 7 million years ago to grassland grazed by horses."
+          "text": "The John Day Fossil Beds sit in the hills of north-central Oregon, roughly 200 kilometers east of the Cascade crest. Today the landscape is juniper and sagebrush receiving about 300 millimeters of rain a year, much like the Columbia Basin described in Clouds' *Local tricks*. The bedrock records a far wetter past. Around 44 million years ago, the Clarno Nut Beds preserved thousands of fossil nuts, fruits, and seeds from tropical and subtropical trees alongside palm fronds and avocado relatives. Moving upward into younger strata, those forests thin into temperate woods, open woodland, and finally grassland grazed by horses around 7 million years ago."
         },
         {
           "type": "diagram",
@@ -74,7 +74,7 @@
         },
         {
           "type": "text",
-          "text": "The region dried out. Two suspects are available. The whole planet cooled and dried over this time, as ice sheets grew on Antarctica and later in the north. And the Cascades rose to the west, and a mountain range in the path of Pacific storms casts the rain shadow described in Clouds' *Local tricks*: air rains out as it climbs the windward slope and comes down warm and dry on the far side. In this lesson we will read the rocks for each suspect's fingerprints. The fossils show that the place dried; they do not show why."
+          "text": "The region dried out, and two causes compete. Over the same tens of millions of years, Earth as a whole cooled and dried as ice sheets expanded on Antarctica and later in the Northern Hemisphere. Meanwhile, the Cascade Range rose to the west, casting the rain shadow described in Clouds' *Local tricks*: air drops its moisture climbing the windward slope and descends warm and dry on the lee side. Fossils alone prove the drying happened; separating global cooling from mountain uplift takes chemical gauges inside the rocks."
         }
       ]
     },
@@ -83,11 +83,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Soils keep a record of rain that the fossils lack. When rain soaks into soil it dissolves a little calcium from the minerals near the surface and carries it down. Calcium carbonate dissolves in water only while the water holds plenty of carbon dioxide from the soil air; as the water dries out, the carbonate comes out of solution as a solid. In a dry climate the water never reaches far: it stops at some depth, and over the dry season it is drawn back up by roots and evaporation. The dissolved calcium is left behind as calcium carbonate, a white crust of grains and nodules called **caliche** by farmers in the American West. The wetter the climate, the deeper the water soaks before it stops, and the deeper the carbonate layer forms. In a climate wetter than about 900 to 1,000 millimetres a year, water drains right through and carries the calcium away, and the soil has no carbonate layer at all."
+          "text": "Soils preserve a direct hint of ancient rainfall. Rainwater soaking downward dissolves calcium from surface minerals while soil carbon dioxide keeps calcium carbonate in solution. In dry climates, that water stalls before draining away; roots and evaporation pull it back up during the dry season, precipitating a white horizon of carbonate grains and nodules known across the American West as **caliche**. Wetter climates drive water deeper before it stops, pushing the carbonate band lower. Above roughly 900 to 1,000 millimeters of annual rain, water flushes straight through and removes the carbonate entirely."
         },
         {
           "type": "text",
-          "text": "In 2005 the Oregon geologist Gregory Retallack fitted this relationship to hundreds of modern soils, measuring the depth to the carbonate layer against the rain each site receives. The scatter is real:[^royer] the fit is good to about 150 millimetres a year either way, the carbonate takes thousands of years to build, and a fossil soil has to be corrected for being squashed under the rock piled on top of it. Still, a soil whose carbonate sits 40 centimetres down formed with roughly 400 millimetres of rain a year, a semi-arid climate, and one with carbonate a metre down with about 650."
+          "text": "In 2005, Oregon geologist Gregory Retallack calibrated carbonate depth against annual rainfall across hundreds of modern soils. Scatter remains substantial:[^royer] estimates carry roughly ±150 millimeters of uncertainty, carbonate takes thousands of years to accumulate, and buried fossil soils must be corrected for compaction under overlying rock. As a rough guide, carbonate sitting 40 centimeters down corresponds to around 400 millimeters of annual rain (semi-arid), while carbonate a meter deep points to roughly 650 millimeters."
         },
         {
           "type": "interactive_diagram",
@@ -99,11 +99,11 @@
         },
         {
           "type": "text",
-          "text": "Fossil soils, or **paleosols**, are common at John Day, because ash from Cascade volcanoes kept falling, burying each land surface before the next soil formed on top. Retallack and his students, Erick Bestland and Nathan Sheldon among them, described hundreds of them. The oldest, in the Clarno, are deep red, clay-rich soils with no carbonate at all, like the soils of tropical forests today. Higher up, the soils become paler and thinner, and carbonate layers appear and rise toward the old surfaces. The biggest single change comes close to 34 million years ago, when the red forest soils give way to drier ones over a geologically short time.[^eot]"
+          "text": "John Day preserves hundreds of stacked fossil soils (**paleosols**) because repeated Cascade ashfalls buried each land surface before a new soil developed atop it. Retallack and his students, including Erick Bestland and Nathan Sheldon, mapped the shift upward through time: deep red, clay-rich, carbonate-free soils in the Clarno resembling modern tropical soils give way to paler, thinner soils with shallower carbonate bands. The sharpest jump lands near 34 million years ago.[^eot]"
         },
         {
           "type": "text",
-          "text": "That date is a clue. About 34 million years ago, at the boundary between the Eocene and Oligocene epochs, the whole Earth cooled by several degrees, and an ice sheet spread across Antarctica. Ocean sediments around the world record it. The first great drying at John Day happened at the same moment as a global event, so most of it belongs to the first suspect. That does not clear the mountains; it means their signature has to be looked for in something else."
+          "text": "That 34-million-year-old timing points straight to the Eocene-Oligocene boundary, when global temperatures plunged several degrees and Antarctica built a continental ice sheet recorded in ocean sediments worldwide. Because John Day's first major drying coincided with a planetary shift, global cooling likely drove most of it. Detecting the Cascades' own rain shadow requires a signal unique to mountains."
         }
       ]
     },
@@ -112,23 +112,23 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The mountain's fingerprint is in the water itself. Nearly all water molecules contain ordinary oxygen, oxygen-16, but about one in 500 carries **oxygen-18**, with two extra neutrons. That makes the molecule about 11 percent heavier, and heavier water is a little more reluctant to stay as vapour. Whenever vapour condenses into a cloud droplet, the heavy molecules go into the liquid slightly more readily than the light ones, about 1 percent more at cloud temperatures."
+          "text": "Water isotopes carry that mountain signature. Most water molecules contain standard oxygen-16, while roughly one in 500 carries **oxygen-18** with two extra neutrons, making the molecule about 11% heavier. Slightly more reluctant to stay vaporized, heavy water condenses into cloud droplets roughly 1% more readily than light water at cloud temperatures."
         },
         {
           "type": "text",
-          "text": "Think of a crowd leaving a train, with a few people carrying heavy suitcases who tend to get off at the first stop. As air climbs a mountain and rains out step by step, as in Clouds' *Local tricks*, each shower takes a share of the heavy water with it. The vapour that remains grows lighter at every step, and so does the rain made from it. By the time the air has crossed a two-kilometre range and lost half or more of its water, the rain and snow it brings to the lee are depleted in oxygen-18 by several parts per thousand compared with the first rain on the windward side. Geologists write this as δ18O, the difference in parts per thousand (per mil, ‰) from the ratio in sea water.[^delta] The same happens to the hydrogen isotope deuterium."
+          "text": "Picture passengers stepping off a train, with heavy-suitcase travelers tending to exit at the earliest stops. As moist air climbs a mountain range and showers repeatedly, each storm preferentially removes heavy oxygen-18, leaving the remaining vapor progressively lighter. Crossing a 2-kilometer range that wrings out half or more of the vapor leaves lee-side rain and snow depleted in oxygen-18 by several parts per thousand compared with windward rain. Geologists express that ratio as δ18O in parts per thousand (per mil, ‰) relative to seawater.[^delta] Hydrogen's heavy isotope, deuterium, behaves the same way."
         },
         {
           "type": "interactive_diagram",
           "id": "heavy-rain",
-          "caption": "Sea air climbing a range and raining out. The gauge shows the vapour left at the crest; the labels show the heavy oxygen in the rain on each side, in per mil against sea water.",
+          "caption": "Sea air climbing a range and raining out. The gauge shows the vapor left at the crest; the labels show the heavy oxygen in the rain on each side, in per mil against sea water.",
           "task": "Raise the range to 2,000 m and compare the rain on the two sides, then try a colder climate",
           "goal": "tall",
           "aspect_ratio": 1.74
         },
         {
           "type": "text",
-          "text": "A cooling climate also makes rain lighter, by roughly half a per mil for each degree at middle latitudes, because colder air has rained out more on its way from the tropics. A cooler planet alone could therefore lighten the rain at John Day. The test is the contrast between the two sides of the range at the same time. Global cooling lightens the rain on both sides together; a rising mountain lightens only the lee. Set the figure to a colder climate and the values on both sides fall, while the gap between them stays almost the same."
+          "text": "Global cooling also makes mid-latitude rain lighter (roughly half a per mil per degree), because colder air loses more vapor en route from the tropics. Separating cooling from uplift relies on comparing both sides of the range simultaneously: cooling lowers δ18O on both flanks together, whereas a rising mountain lowers it only on the lee side. Set the figure to a colder climate and the values on both sides fall, while the gap between them stays almost the same."
         }
       ]
     },
@@ -137,19 +137,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Rain from millions of years ago is long gone, but some of its oxygen and hydrogen stayed behind in solids that formed from it. Clay minerals that grow as volcanic ash weathers take oxygen from the local water. Soil carbonate does the same as it crystallises. The enamel of a grazing horse's teeth is built from the water it drank and the plants it ate. Volcanic glass slowly soaks up hydrogen from groundwater over the thousands of years after an eruption. Each of these is an imperfect gauge, with its own corrections for temperature and timing, but together they can be read on both sides of the Cascades and through time."
+          "text": "Ancient rain vanished long ago, yet minerals that formed from it locked in traces of its oxygen and hydrogen. Clays weathered from volcanic ash incorporate oxygen from local water, soil carbonate traps oxygen as it crystallizes, grazing horses record drinking-water and plant signatures in tooth enamel, and volcanic glass absorbs hydrogen from groundwater over thousands of years following an eruption. Each proxy carries temperature and timing caveats, yet combining them lets geologists compare windward and lee-side records across time."
         },
         {
           "type": "text",
-          "text": "Several groups have done this since 2000. Matthew Kohn and colleagues measured horse and other teeth from the John Day basin in 2002; Akinori Takeuchi and Peter Larson measured clays formed from weathered ash in eastern Washington in 2005; Daniel Bershaw and colleagues measured hydrogen in volcanic glass from central Oregon in 2019. They agree that the lee-side water has grown lighter as the Cascades grew, and that the Oregon Cascades were already a real barrier by the middle Miocene, about 15 million years ago. Exactly when the rain shadow began is still argued. Some lee-side records suggest drier, rain-shadow conditions in Oregon from about 30 to 20 million years ago, and the timing seems to differ from north to south along the range.[^contested]"
+          "text": "Several research teams assembled those records after 2000: Matthew Kohn and colleagues analyzed John Day mammal teeth in 2002; Akinori Takeuchi and Peter Larson measured ash-weathering clays in eastern Washington in 2005; Daniel Bershaw and colleagues tracked hydrogen in central Oregon volcanic glass in 2019. Together they show lee-side water growing steadily lighter as the Cascades rose, establishing a clear barrier across Oregon by the middle Miocene about 15 million years ago. The exact onset remains debated, with some lee-side indicators hinting at rain-shadow drying 30 to 20 million years ago and varying north to south along the range.[^contested]"
         },
         {
           "type": "text",
-          "text": "Put together, the drying of John Day came in steps with different causes. The first and biggest came with the global cooling of 34 million years ago and shows in the soils. The later steps, as forest gave way to open woodland and then grassland, came as the Cascades grew into a barrier, and those show in the oxygen and hydrogen of water kept in rock. The rain shadow that keeps eastern Washington dry, from Clouds' *Local tricks*, is a few tens of millions of years old."
-        },
-        {
-          "type": "text",
-          "text": "The reasoning could have failed. Had the windward side's old water grown lighter by the same amount as the lee side's, the mountain would have had nothing to do with it; had the soils dried with no global event at the same time, the first step would have needed another cause. Evidence that could have come out the other way is what makes the answer worth something."
+          "text": "Taken together, John Day dried in distinct stages: global cooling near 34 million years ago drove the sharp soil transition, while rising Cascades later pushed woodland into grassland by stripping moisture from Pacific storms, leaving behind the isotopic signature across the range. The rain shadow that keeps eastern Washington dry, from Clouds' *Local tricks*, is a few tens of millions of years old. The test could have failed: had windward water lightened just as much as lee-side water, or had soils dried without a matching global cooling event, the explanation would have fallen apart."
         }
       ]
     },
@@ -171,17 +167,17 @@
                   "Carbonate dissolves near the surface in warm climates and reforms at the depth where the soil is cold"
                 ],
                 "answer": 0,
-                "why": "Soaking water carries dissolved calcium down and leaves carbonate where it stops and dries. In very wet climates it drains right through and no carbonate stays."
+                "why": "Percolating water carries dissolved calcium downward and precipitates carbonate where it stalls and dries. In very wet climates it drains through entirely, leaving no carbonate layer."
               },
               {
                 "ask": "Why is the rain on the lee side of a tall range poorer in oxygen-18 than the first rain on the windward side?",
                 "choices": [
-                  "Heavy water condenses a little more readily, so each shower on the climb removes it from the remaining vapour",
+                  "Heavy water condenses a little more readily, so each shower on the climb removes it from the remaining vapor",
                   "The lee side is warmer, and warm rain is always lighter",
                   "Oxygen-18 freezes onto the snow on the crest and is stored in glaciers"
                 ],
                 "answer": 0,
-                "why": "Water molecules with oxygen-18 favour the liquid slightly. As the air rains out on the climb, the vapour that is left grows lighter, and so does the rain made from it on the far side."
+                "why": "Water molecules carrying oxygen-18 condense slightly more readily, so progressive showers climbing the windward slope deplete the remaining vapor before it crosses to the lee."
               },
               {
                 "ask": "Fossil water from the lee of a range grew 3‰ lighter over a few million years, while water from the windward side stayed the same. What does that point to?",
@@ -191,7 +187,7 @@
                   "The region drifted toward the equator"
                 ],
                 "answer": 0,
-                "why": "Global cooling lightens rain on both sides together. A change on the lee side alone is the signature of a growing mountain barrier."
+                "why": "Global cooling lowers δ18O on both sides of a range together. A drop confined to the lee side points to a growing mountain barrier."
               },
               {
                 "ask": "At John Day, deep red forest soils give way to drier soils close to 34 million years ago, the same time as a worldwide cooling. What is the best reading?",
@@ -201,7 +197,7 @@
                   "The soils were changed by later burial and say nothing about climate"
                 ],
                 "answer": 0,
-                "why": "A change at the same time as a global event, seen in ocean records worldwide, points first to that event. The mountain's share has to be shown separately, by the contrast across the range."
+                "why": "A regional shift coinciding with a global event recorded in ocean sediments points first to that global cooling; mountain uplift must be separated using across-range contrasts."
               },
               {
                 "ask": "Which of these does NOT keep a record of the oxygen or hydrogen in old rain?",
@@ -211,7 +207,7 @@
                   "The enamel of fossil horse teeth"
                 ],
                 "answer": 0,
-                "why": "Clays, soil carbonate, tooth enamel and volcanic glass all take oxygen or hydrogen from local water as they form. Cross-beds record the wind's direction, not the water."
+                "why": "Clays, soil carbonate, tooth enamel, and volcanic glass incorporate oxygen or hydrogen from local water as they form. Cross-beds record wind direction instead."
               }
             ]
           }
@@ -220,31 +216,31 @@
     }
   ],
   "summary": [
-    "**Soil carbonate sits deeper where more rain falls.** Water leaves calcium carbonate where it stops soaking in, so the depth of that layer in a fossil soil roughly gauges old rainfall, up to about 900 mm a year.",
-    "**Heavy water rains out first.** Molecules with oxygen-18 condense slightly more readily, so air crossing a range loses them and brings isotopically light rain to the lee.",
-    "**The contrast across a range separates mountain from climate.** Global cooling lightens rain on both sides, while a rising range lightens only the lee side's.",
-    "**Clays, carbonate, teeth and glass keep old rainwater's isotopes.** Each forms from local water and keeps its oxygen or hydrogen for millions of years."
+    "**Soil carbonate depth tracks rainfall.** Percolating water deposits calcium carbonate where it stalls, so its depth roughly gauges ancient rainfall up to about 900 mm a year.",
+    "**Heavy water rains out first.** Oxygen-18 condenses slightly more readily than oxygen-16, leaving lee-side rain isotopically lighter after air crosses a range.",
+    "**Across-range contrast separates mountains from climate.** Global cooling lowers δ18O on both flanks, while mountain uplift lowers it mainly on the lee side.",
+    "**Minerals and fossils preserve ancient rainwater isotopes.** Ash-derived clays, soil carbonate, tooth enamel, and volcanic glass lock in water signatures for millions of years."
   ],
   "footnotes": {
     "royer": {
       "kind": "digression",
       "title": "A gauge that was argued over",
-      "text": "In 1999 Dana Royer tested depth to carbonate against more than a thousand soil profiles from United States soil surveys and found almost no relationship; he warned against using it as a rain gauge. Much of the scatter came from soils that were eroded, sloping, poorly drained or formed in very different parent material. Retallack's 2005 fit uses soils chosen to avoid those, and works best as a rough gauge alongside other evidence."
+      "text": "In 1999 Dana Royer tested carbonate depth across more than a thousand U.S. soil-survey profiles and found almost no correlation, cautioning against relying on it as a rain gauge. Much of that scatter came from eroded, sloped, poorly drained, or dissimilar soils; Retallack's 2005 calibration filtered those out, making it a rough estimate best paired with other proxies."
     },
     "eot": {
       "kind": "digression",
       "title": "Soils as a record of 34 million years ago",
-      "text": "Retallack, Bestland and Sheldon dated the John Day soils by the ash beds between them and estimated rain from each soil's carbonate and chemistry. Their estimates fall from forest-like values in the late Eocene to much drier ones in the early Oligocene."
+      "text": "Retallack, Bestland, and Sheldon dated the John Day paleosols with interbedded volcanic ash and inferred precipitation from carbonate depth and soil chemistry, documenting a drop from forest-level rainfall in the late Eocene to markedly drier conditions in the early Oligocene."
     },
     "delta": {
       "kind": "technical",
       "title": "Per mil and δ18O",
-      "text": "δ18O is the oxygen-18 to oxygen-16 ratio of a sample, minus the ratio in standard sea water, divided by the sea-water ratio and multiplied by 1,000. Sea water is 0‰. Rain at the coast of Oregon is a few per mil below zero; snow in the interior of Antarctica reaches −50‰."
+      "text": "δ18O compares a sample's oxygen-18 to oxygen-16 ratio against standard seawater, scaled by 1,000. Seawater sits at 0‰, coastal Oregon rain measures a few per mil below zero, and interior Antarctic snow drops near −50‰."
     },
     "contested": {
       "kind": "digression",
       "title": "Why the dates are argued over",
-      "text": "Each gauge has its own catch. A horse may drink from a river fed by distant snowmelt, and volcanic glass takes up water for thousands of years after an eruption. Other ranges east of the Cascades rose over the same time and changed the water there too. The isotope shift from a two-kilometre range is larger than most climate shifts, but turning it into a height is still an estimate."
+      "text": "Every proxy has caveats: horses can drink snowmelt-fed rivers originating far away, volcanic glass hydrates gradually over millennia, and neighboring ranges east of the Cascades also rose over the same span. Even where a 2-kilometer range creates a clear isotopic shift, translating per mil precisely back into elevation remains an estimate."
     }
   }
 }

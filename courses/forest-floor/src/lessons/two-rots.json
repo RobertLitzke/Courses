@@ -4,10 +4,10 @@
   "title": "What the rots leave behind",
   "teaches": "Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long",
   "summary": [
-    "**Wood rots where it is wet and aired.** Fungi need wood wetter than about a quarter of its dry weight and air to breathe, so a buried post rots first at the soil line.",
-    "**Three kinds of fungi rot wood differently.** White rot takes all of it, brown rot leaves the lignin as brown cubes, and soft rot sac fungi work slowly in wood too wet or treated for the others.",
-    "**Brown-rot residue lasts because its fuel is gone.** A fungus breaking lignin needs sugars to pay for the work, and brown rot has already taken them, so the altered lignin stays for decades or longer.",
-    "**Rotted wood in soil is a sponge for roots.** In dry conifer forests it holds several times more water than mineral soil and carries a large share of the root fungi through summer."
+    "**Wood rots fastest where it is both wet and aerated.** Fungi need moisture above roughly a quarter of dry weight plus oxygen, so buried posts fail first right at the soil line.",
+    "**Three decay groups leave different residues.** White rot consumes all wood components, brown rot leaves altered lignin as brown cubes, and soft-rot sac fungi work slowly in wood too wet or heavily treated for the others.",
+    "**Brown-rot residue endures because its fuel is gone.** Breaking lignin demands energy from sugars, and brown rot has already removed those sugars, leaving altered lignin intact for decades or longer.",
+    "**Buried rotted wood acts as a water sponge.** In dry conifer forests, it holds several times more plant-available water than mineral soil and shelters root fungi through summer."
   ],
   "parts": [
     {
@@ -15,11 +15,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A wooden fence post, a stake or the corner post of a raised bed usually fails the same way. One spring it leans, and when it is pulled out it has rotted through in a band a hand's width either side of the soil line. The part a metre up in the rain is grey but sound. The part half a metre down is often sound too, especially in heavy or wet soil, and can come out of the ground looking almost new."
+          "text": "A wooden fence post, garden stake, or raised-bed corner usually fails in the same spot: one spring it leans, and pulling it up reveals a rotted band a hand's width above and below the soil line. A meter higher in the rain the wood stays gray but solid; half a meter down in heavy wet soil it often comes out looking almost fresh."
         },
         {
           "type": "text",
-          "text": "Fungi's *The gap in the coal* gave half the answer: wood drowned in a swamp barely rots, because a fungus breathes oxygen and waterlogged ground has almost none. The other half is familiar to anyone who keeps firewood: wood kept dry barely rots either, which is why a log propped off the ground lasts for decades. A fungus needs water and air at the same time. Before reading on, decide where along a post both are found."
+          "text": "Fungi's *The gap in the coal* gave half the explanation: waterlogged wood resists decay because fungi need oxygen to breathe. Everyday firewood stacking supplies the other half: dry wood resists decay too, letting off-the-ground logs last decades. Wood-decay fungi need water and air at the same time. Before reading on, decide where along a post both are found."
         },
         {
           "type": "interactive_diagram",
@@ -29,11 +29,11 @@
         },
         {
           "type": "text",
-          "text": "Wood-rotting fungi grow only when the wood holds more water than about a quarter to a third of its own dry weight, the **fibre saturation point**, where the cell walls are soaked and free water starts to fill the cells.[^fsp] Above the ground a post dries out between rains and spends most of the year below that line. Just above the soil it stays wet, because it wicks water up from the soil and rain splashes it. Below the ground the wood is always wet, but air reaches only as deep as the soil's pores let it. In loose sand that can be tens of centimetres; in wet clay a few centimetres. The band where the wood is both wet and aired starts at the soil line and runs down as far as the air goes, and that is where the post rots through."
+          "text": "Decay fungi only grow actively once wood holds more water than roughly a quarter to a third of its dry weight, the **fiber saturation point**, where cell walls are saturated and free water enters cell cavities.[^fsp] Above ground, a post dries out between storms and spends much of the year below that line. Just above the soil, wicking and rain splash keep it damp. Underground, wood stays wet continuously, while oxygen penetrates only as deep as open soil pores allow: tens of centimeters in loose sand, only a few centimeters in wet clay. That wet, aerated band starts at the soil line and runs down as far as the air goes, and it is where posts snap first."
         },
         {
           "type": "text",
-          "text": "Builders use the same rule. A post set on a metal bracket or a gravel footing, out of contact with the soil, lasts far longer than one sunk in earth, and the boards of a raised bed rot first along the bottom edge, where they touch the soil."
+          "text": "Builders apply the same physics by lifting posts onto metal brackets or gravel footings and keeping timber out of direct earth contact."
         }
       ]
     },
@@ -42,11 +42,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "*The gap in the coal* met two ways a fungus rots wood. **White rot** fungi break down all three parts of the wood, lignin included, and leave it pale and stringy. **Brown rot** fungi take the cellulose and hemicellulose and leave the lignin, so the wood darkens and cracks into cubes. Both groups are club fungi, the group of the mushrooms and brackets, and which one a piece of wood gets depends mostly on what tree it came from."
+          "text": "*The gap in the coal* introduced two major decay strategies. **White rot** fungi digest all three structural components of wood (cellulose, hemicellulose, and lignin), leaving pale, stringy fibers. **Brown rot** fungi extract cellulose and hemicellulose while leaving altered lignin behind, darkening the wood and cracking it into brittle cubes. Both groups are club fungi (basidiomycetes), and which one colonizes a log depends largely on the tree species."
         },
         {
           "type": "text",
-          "text": "Most wood-rotting club fungi are white rot fungi. In 1980 Robert Gilbertson of the University of Arizona counted the wood-rotting species of North America and found that only about 6 per cent cause brown rot. Those few, though, are mainly found on conifers, and on conifers they do much of the rotting. A fallen Douglas-fir, a pile of pine offcuts or an old pine fence board usually ends as brown cubes; a fallen alder, oak or birch usually ends as pale, wet fibre.[^why]"
+          "text": "White-rot species make up the vast majority of wood-decay club fungi: in 1980, Robert Gilbertson at the University of Arizona tallied North American wood-rotting fungi and found only about 6% cause brown rot. Yet that small minority dominates conifers, doing much of the decay on fallen Douglas-fir, pine offcuts, and pine fence boards, while broadleaf trees like alder, oak, and birch usually rot white and stringy.[^why]"
         },
         {
           "type": "diagram",
@@ -68,7 +68,7 @@
         },
         {
           "type": "text",
-          "text": "Wood that is soaked all the time brought a third kind to light. In the early 1950s John Savory, at the Forest Products Research Laboratory at Princes Risborough in England, studied the wooden slats inside industrial water-cooling towers, which were soaked every hour of every day and had been treated against rot. The surface of the slats turned soft and grey, and came away when scraped, yet no club fungus was in them. Savory found sac fungi instead, relatives of the moulds, which bore chains of tiny, pointed cavities inside the cell walls. In 1954 he named the damage **soft rot**. Soft rot fungi grow in wood too wet, or too heavily treated with preservative, for the club fungi. They work slowly, from the surface inward, and they are often what softens the outer skin of a pressure-treated post or bed board below the ground, since many soft rot fungi tolerate the copper in the preservative."
+          "text": "Constantly soaked wood revealed a third strategy. In the early 1950s, John Savory at the Forest Products Research Laboratory in Princes Risborough, England, examined preservative-treated wooden slats inside industrial water-cooling towers that stayed saturated around the clock. Their surfaces had turned soft and gray even though no club fungi were present. Instead, Savory found sac fungi (relatives of molds) carving chains of tiny pointed cavities directly inside cell walls, naming the condition **soft rot** in 1954. Soft-rot fungi tolerate wood too wet for club fungi, and many tolerate the copper-based preservatives that stop them, working slowly inward from the surface to soften buried pressure-treated posts and bed boards."
         },
         {
           "type": "diagram",
@@ -82,22 +82,22 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A log taken by white rot goes almost entirely. Its fungi breathe most of the carbon out as carbon dioxide and build the rest into their own threads. When the threads die, other microbes eat them, and what remains of the wood is a soft, bleached mass that crumbles into the soil within a few years. Lesson 4 follows what becomes of the fungal bodies."
+          "text": "White-rot logs mostly vanish into air and biomass: fungi respire most of the carbon as carbon dioxide, build the rest into threads, and leave bleached remnants that crumble into soil within a few years once other microbes consume the dead hyphae. Lesson 4 follows what happens to those fungal remains."
         },
         {
           "type": "text",
-          "text": "Brown rot leaves a different thing behind. When the fungus has taken the sugars, the cubes that remain are mostly lignin, changed by the same reactive chemistry that broke the cellulose: the brown rot fungus has stripped some small side groups from the lignin and added oxygen to it, so the residue is darker and more acid than fresh lignin. It is also poor food. It holds very little nitrogen, and almost none of the sugars that would feed an attacker."
+          "text": "Brown rot leaves something far more persistent. After extracting cellulose and hemicellulose, the remaining cubes consist mainly of chemically modified lignin: brown-rot chemistry strips small side groups and adds oxygen, making the residue darker, more acidic, low in nitrogen, and stripped of easy sugars."
         },
         {
           "type": "text",
-          "text": "That last point is why it lasts. Breaking lignin costs a white rot fungus more energy than the lignin gives back, so no fungus lives on lignin alone. White rot fungi attack lignin only while they also have cellulose or hemicellulose to eat, burning the sugars to pay for the work. In fresh wood the sugars and the lignin come together. In a brown-rot cube the sugars are already gone, so a white rot fungus that arrives later finds nothing to pay for the attack, and the cube is left almost untouched.[^cometabolism] In northern and mountain conifer forests these cubes pile up in the top of the soil. In the Oregon Cascades whole Douglas-fir logs take one to two centuries to rot away, and their brown residue stays in the soil for decades after, perhaps much longer; no one has yet dated it directly.[^lignin]"
+          "text": "That missing sugar explains why the cubes last. Breaking lignin costs a white-rot fungus more energy than lignin yields back, so fungi do not live on lignin alone; they burn cellulose or hemicellulose alongside it to pay the energy bill. Once brown rot has stripped those sugars out, arriving white-rot fungi have no fuel to attack the leftover cubes.[^cometabolism] Across northern and mountain conifer forests, those brown cubes build up in the upper soil. In the Oregon Cascades, whole Douglas-fir logs take one to two centuries to break down, and their brown residue can persist in soil for decades afterward or longer; no one has yet dated it directly.[^lignin]"
         },
         {
           "type": "key_ideas",
           "title": "Hold on to",
           "points": [
-            "White rot turns wood into carbon dioxide and fungal threads, and leaves little behind.",
-            "Brown rot leaves altered lignin, which no fungus can afford to attack once the sugars are gone."
+            "White rot converts wood largely into carbon dioxide and fungal threads, leaving little behind.",
+            "Brown rot leaves altered lignin that other fungi cannot afford to break down once the sugars are gone."
           ]
         }
       ]
@@ -107,19 +107,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the 1970s and 1980s three scientists of the US Forest Service, Alan Harvey, Martin Larsen and Martin Jurgensen, dug into the forest soils of western Montana and northern Idaho to find where the trees' root fungi lived. Dirt's *The living soil* met these partner fungi, which trade water and minerals for a plant's sugar. In conifer forests the main partners are **ectomycorrhizal** fungi, which wrap the tips of fine roots in a sheath of threads, and each sheathed tip is easy to count."
+          "text": "In the 1970s and 1980s, three US Forest Service researchers (Alan Harvey, Martin Larsen, and Martin Jurgensen) surveyed conifer forest soils in western Montana and northern Idaho to map where tree root fungi lived. Dirt's *The living soil* introduced these partners, which trade water and minerals for tree sugars. In conifer forests, the dominant partners are **ectomycorrhizal** fungi, wrapping fine root tips in visible sheaths that researchers can count directly."
         },
         {
           "type": "text",
-          "text": "In a mature conifer forest in western Montana, Harvey's group found about two thirds of the active root tips in the dark humus layer, about 5 per cent in the mineral soil below, and nearly 30 per cent in pieces of rotted wood buried in the top of the soil, mostly brown-rot residue. The wood made up only a small part of the soil, so the root tips were packed into it. They were most crowded there in the dry late summer."
+          "text": "In a mature western Montana conifer stand, Harvey's team found roughly two-thirds of active root tips in the dark humus layer, about 5% in mineral soil below, and nearly 30% packed inside buried rotted wood (mostly brown-rot residue), even though wood made up only a small fraction of soil volume. That concentration peaked during dry late summer."
         },
         {
           "type": "text",
-          "text": "The reason was water. Brown-rot residue soaks up water like a sponge and gives it up slowly. Harvey's group measured buried rotten wood in July holding more than its own dry weight in water, while the mineral soil around it held about a quarter of its weight, and later work in northern Idaho found several times more water available to roots per gram of rotted wood than per gram of soil.[^water] Through the dry summers of the Inland Northwest, the old cubes kept the root tips and their fungi alive. Larsen and Jurgensen also found bacteria in rotting wood that fix nitrogen from the air, a small but steady supply in wood that has almost none of its own."
+          "text": "Water drove the pattern. Brown-rot residue behaves like a slow-release sponge: in July, Harvey's group measured buried rotten wood holding over its own dry weight in water, versus roughly a quarter of its weight in surrounding mineral soil, and later Idaho studies measured several times more plant-available water per gram of rotted wood than soil.[^water] Through dry Inland Northwest summers, those old cubes kept roots and symbiotic fungi alive, Larsen and Jurgensen also found nitrogen-fixing bacteria in the rotting wood, adding a small but steady supply of nitrogen to wood that has almost none of its own."
         },
         {
           "type": "text",
-          "text": "Their findings changed forest practice in the region. Before them, logged sites were often cleared of every log and branch and burned hot. Their advice was to leave some large logs to rot, so that the soil kept its supply of rotted wood."
+          "text": "That work reshaped forestry across the region: instead of clearing every log and burning slash piles hot, managers began leaving large downed logs behind so forest soils kept a supply of rotted wood."
         }
       ]
     },
@@ -128,19 +128,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A garden runs on the same rules. Conifer wood, from pine and fir chips to the logs some gardeners bury under a raised bed, rots mostly brown and leaves a spongy, acid, nitrogen-poor residue that holds water for years. That residue is good for the roots and fungi of shrubs and trees nearby, which use its water, and poor as a seed bed, which needs nitrogen and fine crumbs. Gardeners who build beds over buried logs (hugelkultur) report that they need less watering; that is likely from what Harvey's group measured, but no one has tested it in gardens. Broadleaf wood rots mostly white and disappears more completely, leaving fungal remains and a little crumb. Neither is better; they do different jobs. Lesson 3 takes up what fresh wood does to the nitrogen around it while it rots."
+          "text": "Gardens follow the same decay rules. Conifer wood (from pine and fir chips to buried logs beneath raised beds) tends to rot brown, leaving a spongy, acidic, nitrogen-poor residue that retains water for years. It benefits nearby tree and shrub roots seeking moisture, though it makes a poor seedbed. Gardeners practicing hugelkultur (burying logs inside mounded beds) report needing less irrigation, consistent with Harvey's measurements, though no one has tested it in gardens. Broadleaf wood tends to rot white and disappears more completely into fungal remains and fine crumbs. Lesson 3 takes up what fresh wood does to the nitrogen around it while it rots."
         },
         {
           "type": "text",
-          "text": "For any wood meant to last, the rule is to keep it out of the band where it is both wet and aired. Set posts on brackets or gravel, keep the boards of a bed off the soil with a strip of stone or a liner along the bottom edge, and choose naturally rot-resistant heartwood, such as western red cedar, for wood that must touch the ground.[^cedar]"
+          "text": "When wood needs to last, keep it out of the wet, aerated soil-line band: set posts on metal brackets or gravel footings, separate bed boards from damp soil with stone or a liner, and choose naturally rot-resistant heartwood such as western red cedar for ground contact.[^cedar]"
         },
         {
           "type": "key_ideas",
           "title": "Try it",
           "points": [
-            "Break open two old logs or stumps, one conifer and one broadleaf. Look for pale, stringy or spongy wood (white rot) and dark wood cracked into cubes (brown rot). A dry brown cube crumbles to powder between the fingers.",
-            "Soak a brown cube and a piece of sound wood of the same size in water for an hour, and weigh or squeeze them. The cube takes up far more.",
-            "Pull an old stake or plant support out of a bed and find where it rotted. Compare it with the soil: in sandy soil the soft band runs deeper than in clay."
+            "Break open an old conifer log and an old broadleaf log. Compare pale, stringy wood (white rot) against dark cubes (brown rot) that crumble to powder between your fingers when dry.",
+            "Soak a brown-rot cube and a same-sized chunk of sound wood in water for an hour, then compare their weight or squeeze them to feel how much water the cube holds.",
+            "Pull an old stake out of a bed and note where decay is deepest; compare sandy soil against heavy clay."
           ]
         }
       ]
@@ -156,14 +156,14 @@
           "options": {
             "items": [
               {
-                "ask": "A wooden post in a garden rots through near the soil line but stays sound a metre up and deep in wet clay. What is the best explanation?",
+                "ask": "A wooden post in a garden rots through near the soil line but stays sound a meter up and deep in wet clay. What is the best explanation?",
                 "choices": [
                   "Near the soil line the wood is both wet enough for fungi and still supplied with air",
                   "Fungal spores that blow about land and grow only on wood at ground level",
                   "Chemicals dissolved in the topsoil eat away wood faster than rain or deep soil"
                 ],
                 "answer": 0,
-                "why": "Above ground the post dries between rains; deep in wet soil there is little air. Fungi need wet wood and oxygen together, which the band from the soil line down as far as the air reaches has. In sand that band runs deeper."
+                "why": "Above ground the post dries between storms; deep in wet clay oxygen runs low. Fungi need wet wood and oxygen together, which the band from the soil line down as far as the air reaches has. In sand that band runs deeper."
               },
               {
                 "ask": "A fallen Douglas-fir has turned dark brown and breaks into cubes. What is mostly left of its wood?",
@@ -173,7 +173,7 @@
                   "Fungal threads, which have replaced the wood"
                 ],
                 "answer": 0,
-                "why": "Brown rot fungi, common on conifers, take the cellulose and hemicellulose and leave the lignin, slightly changed, as brown cubes."
+                "why": "Brown-rot fungi remove cellulose and hemicellulose and leave slightly altered lignin behind as brittle brown cubes."
               },
               {
                 "ask": "Why does brown-rot residue last so long in soil?",
@@ -183,7 +183,7 @@
                   "It sinks deep into the soil, below where wood-rotting fungi can reach"
                 ],
                 "answer": 0,
-                "why": "Breaking lignin costs more energy than it returns. White rot fungi attack lignin only while they also eat cellulose, and brown rot has already removed it."
+                "why": "Breaking lignin costs more energy than it yields back; once brown rot removes cellulose and hemicellulose, later fungi lack the fuel needed to degrade lignin."
               },
               {
                 "ask": "What is soft rot?",
@@ -193,7 +193,7 @@
                   "Rot by bacteria in waterlogged wood that has no air left in it"
                 ],
                 "answer": 0,
-                "why": "John Savory named it in 1954 from soaked cooling-tower slats. Sac fungi bore cavities in the cell walls where the wood is too wet or too heavily preserved for club fungi."
+                "why": "John Savory named soft rot in 1954 from soaked cooling-tower slats: sac fungi carve cavities in cell walls under wet or preservative-heavy conditions that stop club fungi."
               },
               {
                 "ask": "In dry conifer forests of the Inland Northwest, why were so many root tips found in buried rotten wood?",
@@ -203,7 +203,7 @@
                   "Roots grow toward wood to rot it faster"
                 ],
                 "answer": 0,
-                "why": "Brown-rot residue soaks up and holds water. Harvey, Larsen and Jurgensen found it held more than its own weight in water in July, several times what the soil held."
+                "why": "Brown-rot residue retains water like a sponge; Harvey, Larsen, and Jurgensen measured it holding over its dry weight in water in July, far above surrounding mineral soil."
               }
             ]
           }
@@ -214,33 +214,33 @@
   "footnotes": {
     "fsp": {
       "kind": "technical",
-      "title": "The fibre saturation point",
-      "text": "Wood's moisture is given as the weight of water as a share of the wood's dry weight. Up to about 25 to 30 per cent, the water is held inside the cell walls; past that, the walls are full and water collects in the hollow cells. Rot fungi need a little free water in the cells, so between about 20 per cent and the fibre saturation point they grow slowly if at all, and wood kept below 20 per cent is safe from rot, which is why timber is dried before use and why roofs, gutters and paint matter."
+      "title": "The fiber saturation point",
+      "text": "Wood moisture is expressed as water weight relative to dry wood weight. Up to roughly 25% to 30%, water binds inside cell walls; beyond that point, free water enters hollow cell cavities. Rot fungi need free water to move enzymes and grow, so wood kept below about 20% moisture resists decay, explaining why framing lumber is kiln-dried and why roofs, gutters, and paint matter."
     },
     "why": {
       "kind": "digression",
       "title": "Why conifers get brown rot",
-      "text": "No one is sure. Conifer lignin is built from a slightly different mix of units than broadleaf lignin and is harder for white rot fungi to break, which may give the brown rot route an advantage there. Brown rot evolved several times, as *The gap in the coal* described, and most of those lineages ended up on conifers."
+      "text": "Researchers are still debating why. Conifer lignin uses a slightly different mix of chemical units than broadleaf lignin, making it tougher for white-rot enzymes and possibly giving brown-rot fungi an opening. As *The gap in the coal* noted, brown rot evolved independently several times, and most lineages specialized on conifers."
     },
     "cometabolism": {
       "kind": "technical",
       "title": "Paying for lignin",
-      "text": "Biochemists call this co-metabolism: a substance broken down only alongside another that supplies the energy. In laboratory cultures, white rot fungi given lignin as their only food barely break it, while the same fungi given a little sugar as well break it readily. The reactive chemistry that cracks lignin also costs the fungus enzymes and the hydrogen peroxide it makes to feed them."
+      "text": "Biochemists call this co-metabolism: degrading one compound only alongside another that pays the energy cost. In lab cultures, white-rot fungi fed lignin alone barely break it down, while adding simple sugars lets them attack it readily, funding both the enzymes and the hydrogen peroxide required for the reaction."
     },
     "water": {
       "kind": "technical",
       "title": "Measuring water in rotten wood",
-      "text": "Harvey's group in western Montana measured buried woody residue at about 120 per cent of its dry weight in water in July, against about 27 per cent for the mineral soil. Deborah Page-Dumroese later found that rotted wood in a northern Idaho Douglas-fir stand held about 5.5 times as much water available to roots, gram for gram, as the mineral soil beside it."
+      "text": "In western Montana, Harvey's team measured buried woody residue holding about 120% of its dry weight in water in July, compared with about 27% for nearby mineral soil. Later work by Deborah Page-Dumroese in northern Idaho Douglas-fir forests found rotted wood held roughly 5.5 times as much plant-available water per gram as adjacent mineral soil."
     },
     "cedar": {
       "kind": "digression",
       "title": "Heartwood that lasts",
-      "text": "Western red cedar heartwood carries thujaplicins and other compounds that poison wood-rotting fungi, which is why the Coast Salish could leave cedar planks and posts out for decades. The pale sapwood has none and rots like any other wood. The protection also fades as the compounds wash out, so an old cedar post in wet soil does rot in the end."
+      "text": "Western red cedar heartwood contains natural thujaplicins and related compounds that inhibit wood-decay fungi, letting Coast Salish builders leave cedar planks and posts outdoors for decades. Pale outer sapwood lacks those compounds and rots rapidly, and heartwood protection gradually fades as compounds leach away in wet soil."
     },
     "lignin": {
       "kind": "digression",
       "title": "Is lignin really tough?",
-      "text": "Lignin has long been taught as the part of a plant that lasts. Recent measurements of leaf litter, such as those by Tobias Klotzbücher and colleagues in 2011 and Steven Hall and colleagues in 2020, found lignin often vanishing about as fast as the rest of the litter, once fungi have cellulose to work alongside it. What makes brown-rot residue slow is less the lignin itself than the missing sugars."
+      "text": "Textbooks long treated lignin as the stubborn leftover of plant decay. Studies of leaf litter by Tobias Klotzbücher and colleagues (2011) and Steven Hall and colleagues (2020) found lignin often breaks down nearly as fast as the rest of the litter when fungi have cellulose beside it. Brown-rot cubes last because the sugars are gone more than because of the lignin itself."
     }
   }
 }
