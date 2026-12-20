@@ -33,7 +33,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
-| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
 | [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
@@ -67,7 +67,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
-| The rot under the forest | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| The rot under the forest | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
 | Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 
 ## Clouds <a id="clouds"></a>
@@ -930,9 +930,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | What the rots leave behind (`two-rots`) |  | awaiting Gemini review (queued 2026-12-01) |  | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
-| 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
-| 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
+| 1 | What the rots leave behind (`two-rots`) |  | done |  | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
+| 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
+| 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
 | 4 | Where humus comes from (`humus`) |  | awaiting Gemini review (queued 2026-12-01) |  | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
 
 ## Testing a theory <a id="testing"></a>
