@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On November 11, 1911, the football team from the Carlisle Indian Industrial School traveled to Cambridge, Massachusetts, to play Harvard, a national powerhouse whose roster was bigger, better fed, and drawn from some of the wealthiest families in America. Carlisle pulled off an 18 to 15 upset. Halfback Jim Thorpe kicked four field goals and is usually credited with all eighteen of Carlisle's points, playing on a badly injured leg. A year later Carlisle beat Army 27 to 6 at West Point, with Thorpe running through a defense that featured a sophomore cadet named Dwight Eisenhower.[^ike]"
+          "text": "On November 11, 1911, the football team from the Carlisle Indian Industrial School traveled to Cambridge, Massachusetts, to play Harvard, a national powerhouse whose roster was bigger, better fed, and drawn from some of the wealthiest families in America. Carlisle pulled off an 18 to 15 upset. Halfback Jim Thorpe, playing on a badly injured leg, kicked four field goals. A year later Carlisle beat Army 27 to 6 at West Point, with Thorpe running through a defense that featured a sophomore cadet named Dwight Eisenhower.[^ike]"
         },
         {
           "type": "text",
@@ -43,11 +43,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Warner's staple play was off-tackle power, aimed just outside the strong-side tackle. On the play below, the end and tackle join forces on a **double-team** to drive the defensive tackle out of the gap, while the blocking back seals the defensive end. Meanwhile, the weak-side guard pulls behind the line and leads through the opening right alongside the fullback. Against a seven-man defensive line with four defenders behind it, Carlisle put five blockers and a runner against just three defenders at the point of attack."
+          "text": "Warner's staple play was off-tackle power, aimed just outside the strong-side tackle. On the play below, the end and tackle join forces on a **double-team** to drive the defensive tackle out of the gap, while the blocking back takes the defensive end, driving him whichever way he chooses to go. Meanwhile, the weak-side guard pulls behind the line and leads through the opening right alongside the fullback. Against a seven-man defensive line with four defenders behind it, Carlisle put five blockers and a runner against just three defenders at the point of attack."
         },
         {
           "type": "text",
-          "text": "Even with that blocking wall, the tailback still had to read one key defender, just like the runner on the power play in lesson 3. If the defensive end fought outside, the alley opened inside him; if the end crashed hard inside to blow up the hole, the blocking back pinned him inward and the tailback bounced around the corner. Take the tailback's role below and key on the defensive end."
+          "text": "Even with that blocking wall, the tailback still had to read one key defender, just like the runner on the power play in lesson 3. If the end fought outside, the blocking back drove him wider and the hole opened inside him; if the end crashed hard inside to blow up the hole, the blocking back pinned him there and the tailback bounced around the corner. Take the tailback's role below and key on the defensive end."
         },
         {
           "type": "interactive_diagram",
@@ -117,48 +117,48 @@
                 "why": "The center snaps directly back to the tailback or fullback. The blocking back and wingback handle blocks and reverses, while taking snaps directly under center defines the T formation in lesson 13."
               },
               {
-                "ask": "What does an unbalanced line do?",
+                "ask": "Why did Warner line up both tackles on the same side of the center?",
                 "choices": [
-                  "Puts both tackles on one side of the center, giving the strong side extra blockers",
-                  "Leaves one end off the line",
-                  "Puts more players in the backfield than the rules allow",
-                  "Moves the center to one side"
+                  "To put extra blockers on the strong side, outnumbering the defense where the power play hit",
+                  "To leave the weak side open for reverses",
+                  "So the tailback could see over a shorter line",
+                  "Because the rules then required six linemen on one side"
                 ],
                 "answer": 0,
-                "why": "Shifting both tackles to the strong side puts four linemen there instead of three. Seven players still line up on the line of scrimmage, and the center remains the snapper."
+                "why": "The unbalanced line stacked four linemen, plus the backs, onto one side before the snap, so the play started with more blockers than defenders at the hole. Reverses used the weak side but were not the reason, the tailback's view had nothing to do with it, and no rule demanded it."
               },
               {
                 "ask": "On the off-tackle power, the defensive end crashes inside to plug the hole and the blocking back seals him there. Where should the tailback run?",
                 "choices": [
                   "Outside the blocking back's block, around the end",
-                  "Straight into the hole",
-                  "Back to the weak side",
-                  "He should punt"
+                  "Straight into the hole, behind the double team",
+                  "Cut back to the weak side, away from the blockers",
+                  "Pull up and throw to the wingback"
                 ],
                 "answer": 0,
-                "why": "Once the end crashes inside and gets sealed there, the outside edge is wide open. Running inside slams into the end, the weak side has no lead blockers, and the play is a called run."
+                "why": "Once the end crashes inside and is pinned there, the edge is open. The hole is now filled by the end, the weak side has no lead blockers, and a called run with an open edge is no time to throw."
               },
               {
                 "ask": "What is a spinner play?",
                 "choices": [
                   "The fullback spins with the ball and gives it, fakes it or keeps it, hiding who has it",
-                  "A pass thrown with a spiral",
-                  "A punt that spins sideways",
-                  "A defender spinning off a block"
+                  "The tailback fakes a pass and then runs the other way",
+                  "The wingback circles behind the line and takes a handoff on a reverse",
+                  "The blocking back turns to the sideline to start a sweep"
                 ],
                 "answer": 0,
-                "why": "A spinner uses the fullback's full turn with his back to the defense to conceal handoffs and fakes. It has nothing to do with passes, punts, or pass-rush moves."
+                "why": "A spinner uses the fullback's full turn with his back to the defense to conceal handoffs and fakes. A fake pass and run is a different misdirection, the wingback's handoff is a reverse, and the blocking back's job is blocking."
               },
               {
                 "ask": "Why did the single wing suit a player like Jim Thorpe?",
                 "choices": [
                   "The tailback ran, passed and kicked from the same spot, so a player who could do all three kept the defense guessing",
-                  "It used no blockers",
-                  "It was designed for passing only",
-                  "The tailback played only on defense"
+                  "Its unbalanced line suited a big, slow runner who needed blockers in front",
+                  "It used the tailback mainly as a blocker for the fullback",
+                  "It let a fast runner take the snap under center"
                 ],
                 "answer": 0,
-                "why": "Single-wing tailbacks were true triple threats who ran, passed, and punted from the same alignment, letting a versatile athlete like Thorpe keep defenses guessing on every snap."
+                "why": "Single-wing tailbacks were triple threats who ran, passed and punted from the same alignment, which let a versatile athlete like Thorpe keep defenses guessing. Thorpe was fast as well as strong, the tailback was the main ball carrier, and the single wing used a direct snap, not one under center."
               }
             ]
           }

@@ -1,253 +1,253 @@
 {
- "id": "motion",
- "n": 13,
- "title": "How did the Bears win a championship 73 to 0?",
- "teaches": "The modern T formation, the man in motion, and the quarterback at the center of the offense",
- "parts": [
-  {
-   "title": "Griffith Stadium, December 1940",
-   "blocks": [
+  "id": "motion",
+  "n": 13,
+  "title": "How did the Bears win a championship 73 to 0?",
+  "teaches": "The modern T formation, the man in motion, and the quarterback at the center of the offense",
+  "parts": [
     {
-     "type": "text",
-     "text": "Three weeks before the 1940 NFL championship game, Washington beat the Chicago Bears 7 to 3, and the Bears complained that they had been held on the last play. Washington's owner, George Preston Marshall, told reporters the Bears were crybabies and quitters. On 8 December the two teams met again for the title, in Washington."
-    },
-    {
-     "type": "text",
-     "text": "On the Bears' second play from scrimmage, fullback Bill Osmanski ran 68 yards for a touchdown. They led 28 to 0 at halftime and kept scoring, and ten different players crossed the goal line. By the usual account, so many balls had gone into the stands that late in the game the officials asked them to stop kicking extra points. The final score was 73 to 0, still the most lopsided game in NFL history.[^baugh]"
-    },
-    {
-     "type": "text",
-     "text": "The Bears had not simply played harder. They had spent the weeks before the game studying how Washington's defense reacted to their formation, and they ran an offense most of the league had never seen done well: the **modern T**."
-    }
-   ]
-  },
-  {
-   "title": "The modern T",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The T formation was older than the forward pass: a quarterback behind the center with three backs in a row behind him, making the shape of a T. Most teams had abandoned it for the single wing because a quarterback taking a short snap seemed to waste a back. Halas kept it at Chicago, and with Clark Shaughnessy, who was then turning Stanford's losing team into an unbeaten one with the same ideas, he rebuilt it.[^shaughnessy]"
-    },
-    {
-     "type": "text",
-     "text": "In the **modern T** the quarterback stands right behind the center and takes the ball from his hands, so the snap is instant and certain. He turns, and in the same motion hands the ball to a back, fakes it to one and hands it to another, or keeps it and drops back to throw. The backs are already moving when the ball is snapped, so a handoff reaches a runner at full speed one second after the snap, through a gap the line has only to hold open for a moment."
-    },
-    {
-     "type": "text",
-     "text": "The line split wider, the ends split out to give receivers room, and the speed of the backfield action made the fakes believable. A linebacker reading a single-wing backfield had seen five or six blockers going one way; against the T he saw a quarterback turning his back and two backs crossing, and he had a fraction of a second to guess who had the ball."
-    }
-   ]
-  },
-  {
-   "title": "The counter",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The Bears' best weapon was the **man in motion**. Before the snap one back turns and runs toward the sideline, parallel to the line of scrimmage, which the rules allow for one player at a time as long as he is not moving forward when the ball is snapped.[^shift] The defense has to adjust to him while he is still running, and the way it adjusts shows what it is playing."
-    },
-    {
-     "type": "text",
-     "text": "The board runs a **counter**, the play the motion and the fakes set up. The right halfback goes in motion to the right. At the snap the quarterback fakes to the left halfback running right, and the linebackers step after him. The ball goes to the fullback going left, the other way."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "A T-formation counter with a halfback in motion, against a 6-2. The scrubber starts before the snap, when the motion begins.",
-     "task": "Run the counter from the motion to the tackle",
-     "goal": "watch",
-     "options": {
-      "play": "t-counter"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Every part of the play pulls defenders away from the hole: the motion widens one, the fake draws two more, and the blocks seal the rest. Washington's defense in December 1940 adjusted to the Bears' motion the way it had three weeks earlier, and the Bears had counters ready for each adjustment."
-    }
-   ]
-  },
-  {
-   "title": "What motion tells",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Motion also makes the defense show its coverage before the snap. If one defender runs across the field with the man in motion, the defense is in **man** coverage: that defender has been assigned to him. If nobody follows him, but the deep defenders each slide a step toward his side, the defense is in **zone**, adjusting its areas to the new strength of the formation. The quarterback sees which and knows what coverage he will throw against."
-    },
-    {
-     "type": "text",
-     "text": "Stop the motion below at the read, and tell man from zone by who moves. Then switch the coverage and run it again."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "Who follows the man in motion? You are the quarterback; the scrubber stops in the middle of the motion.",
-     "task": "Read man or zone, then run the other coverage",
-     "goal": "read",
-     "options": {
-      "play": "motion-tells"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Defenses learned to disguise their answer by swapping assignments as motion crossed the formation, so that no one defender ran all the way across. Offenses answered with more motion, and the contest over what the motion reveals still goes on before nearly every modern snap (lesson 33)."
-    }
-   ]
-  },
-  {
-   "title": "The quarterback takes over",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The T changed who the most important player was. In the single wing the tailback ran, passed and kicked, and the quarterback was a blocker. In the T the quarterback touched the ball on every play: he handed off, faked, and threw. A good T quarterback had to be quick with his hands and his feet, read the defense, and pass well, and from the 1940s the position became the center of every offense."
-    },
-    {
-     "type": "text",
-     "text": "Sid Luckman, a single-wing tailback at Columbia whom Halas converted, was the first great one. He ran the Bears' T in four championship seasons in the 1940s, and in 1943 threw seven touchdown passes in one game. Within a decade of 1940 almost every college and pro team had switched to the T. The Pittsburgh Steelers, the last NFL team to run the single wing, gave it up after the 1952 season."
-    },
-    {
-     "type": "diagram",
-     "id": "tree",
-     "caption": "Where the main offensive formations came from. Later lessons fill in the rest.",
-     "options": {
-      "layout": "across",
-      "root": {
-       "label": "Rugby scrum",
-       "note": "before 1880",
-       "children": [
+      "title": "Griffith Stadium, December 1940",
+      "blocks": [
         {
-         "label": "Early T",
-         "note": "1880s to 1900s",
-         "children": [
-          {
-           "label": "Single wing",
-           "note": "Warner, about 1906",
-           "children": [
-            {
-             "label": "Double wing"
-            },
-            {
-             "label": "Shotgun",
-             "note": "direct snap again, 1960 on"
-            }
-           ]
-          },
-          {
-           "label": "Modern T",
-           "note": "Bears, 1940",
-           "children": [
-            {
-             "label": "Split T",
-             "note": "Faurot, 1941"
-            },
-            {
-             "label": "Pro set",
-             "note": "two backs, a flanker"
-            }
-           ]
-          }
-         ]
+          "type": "text",
+          "text": "Three weeks before the 1940 NFL championship game, Washington beat the Chicago Bears 7 to 3, and the Bears complained that they had been held on the last play. Washington's owner, George Preston Marshall, told reporters the Bears were crybabies and quitters. On 8 December the two teams met again for the title, in Washington."
+        },
+        {
+          "type": "text",
+          "text": "On the Bears' second play from scrimmage, fullback Bill Osmanski ran 68 yards for a touchdown. They led 28 to 0 at halftime and kept scoring, and ten different players crossed the goal line. By the usual account, so many balls had gone into the stands that late in the game the officials asked them to stop kicking extra points. The final score was 73 to 0, still the most lopsided game in NFL history.[^baugh]"
+        },
+        {
+          "type": "text",
+          "text": "The Bears had not simply played harder. They had spent the weeks before the game studying how Washington's defense reacted to their formation, and they ran an offense most of the league had never seen done well: the **modern T**."
         }
-       ]
-      }
-     }
+      ]
     },
     {
-     "type": "text",
-     "text": "The T also changed defenses. Its quick hits and its passing forced them to cover the whole field and react faster, and over the next fifteen years the 6-2 gave way to fronts with fewer men on the line and more behind it, which the next two lessons follow."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Five questions on the T and motion.",
-     "task": "Answer all five",
-     "options": {
-      "items": [
-       {
-        "ask": "What is the main advantage of the quarterback taking the snap directly from the center's hands?",
-        "choices": [
-         "The snap is instant, so handoffs reach backs already running at full speed",
-         "The quarterback can punt more easily",
-         "It puts more blockers at the point of attack",
-         "It lets the center go out for passes"
-        ],
-        "answer": 0,
-        "why": "A hand-to-hand snap starts every play at once and lets the backs hit fast. Punting suits a back standing deep, the single wing massed blockers, and the center, an interior lineman, may not catch a pass."
-       },
-       {
-        "ask": "What does the rule allow a man in motion to do before the snap?",
-        "choices": [
-         "Run parallel to the line or away from it, one player at a time",
-         "Run toward the line at full speed",
-         "Cross the line of scrimmage",
-         "Move with as many teammates as he likes"
-        ],
-        "answer": 0,
-        "why": "One player may be moving, sideways or backward, at the snap. Moving forward is illegal motion, crossing the line is offside, and only one player may be in motion."
-       },
-       {
-        "ask": "Why does a counter work?",
-        "choices": [
-         "Motion and fakes pull defenders one way, and the ball goes the other",
-         "It uses more blockers than any other run",
-         "It is a pass disguised as a run",
-         "The defense is not allowed to follow the fake"
-        ],
-        "answer": 0,
-        "why": "The counter gains by misdirection. It does not mass blockers, it is a run, and defenders may follow whoever they like."
-       },
-       {
-        "ask": "Before the snap a linebacker runs all the way across the field with the man in motion. What is the defense most likely playing?",
-        "choices": [
-         "Man coverage",
-         "Zone coverage",
-         "A blitz with nobody covering",
-         "A punt return"
-        ],
-        "answer": 0,
-        "why": "A defender following one receiver across the field is assigned to him, which is man coverage. In zone the deep defenders slide instead, a blitz would not chase a back across the field, and there is no punt."
-       },
-       {
-        "ask": "How did the T change the quarterback's role?",
-        "choices": [
-         "He touched the ball on every play, handing off, faking and passing, and became the center of the offense",
-         "He became a blocking back",
-         "He stopped passing",
-         "He moved five yards deep to take a direct snap"
-        ],
-        "answer": 0,
-        "why": "The T put the ball in the quarterback's hands on every snap. The blocking quarterback was the single wing's, he passed more, not less, and the deep direct snap is the single wing and the shotgun."
-       }
+      "title": "The modern T",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The T formation was older than the forward pass: a quarterback behind the center with three backs in a row behind him, making the shape of a T. Most teams had abandoned it for the single wing because a quarterback taking a short snap seemed to waste a back. Halas kept it at Chicago, and with Clark Shaughnessy, who was then turning Stanford's losing team into an unbeaten one with the same ideas, he rebuilt it.[^shaughnessy]"
+        },
+        {
+          "type": "text",
+          "text": "In the **modern T** the quarterback stands right behind the center and takes the ball from his hands, so the snap is instant and certain. He turns, and in the same motion hands the ball to a back, fakes it to one and hands it to another, or keeps it and drops back to throw. The backs are already moving when the ball is snapped, so a handoff reaches a runner at full speed one second after the snap, through a gap the line has only to hold open for a moment."
+        },
+        {
+          "type": "text",
+          "text": "The line split wider, the ends split out to give receivers room, and the speed of the backfield action made the fakes believable. A linebacker reading a single-wing backfield had seen five or six blockers going one way; against the T he saw a quarterback turning his back and two backs crossing, and he had a fraction of a second to guess who had the ball."
+        }
       ]
-     }
+    },
+    {
+      "title": "The counter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Bears' best weapon was the **man in motion**. Before the snap one back turns and runs toward the sideline, parallel to the line of scrimmage, which the rules allow for one player at a time as long as he is not moving forward when the ball is snapped.[^shift] The defense has to adjust to him while he is still running, and the way it adjusts shows what it is playing."
+        },
+        {
+          "type": "text",
+          "text": "The board runs a **counter**, the play the motion and the fakes set up. The right halfback goes in motion to the right. At the snap the quarterback fakes to the left halfback running right, and the linebackers step after him. The ball goes to the fullback going left, the other way."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "A T-formation counter with a halfback in motion, against a 6-2. The scrubber starts before the snap, when the motion begins.",
+          "task": "Run the counter from the motion to the tackle",
+          "goal": "watch",
+          "options": {
+            "play": "t-counter"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Every part of the play pulls defenders away from the hole: the motion widens one, the fake draws two more, and the blocks seal the rest. By the usual account Shaughnessy studied film of the November game, saw how Washington's linebackers shifted when a Bears back went in motion, and built the title-game plan around that shift: wherever they went, a counter was ready to go the other way."
+        }
+      ]
+    },
+    {
+      "title": "What motion tells",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Motion also makes the defense show its coverage before the snap, a use that became routine for quarterbacks in the decades after 1940. If one defender runs across the field with the man in motion, the defense is in **man** coverage: that defender has been assigned to him. If nobody follows him, but the deep defenders each slide a step toward his side, the defense is in **zone**, adjusting its areas to the new strength of the formation. The quarterback sees which and knows what coverage he will throw against."
+        },
+        {
+          "type": "text",
+          "text": "Stop the motion below at the read, and tell man from zone by who moves. Then switch the coverage and run it again."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Who follows the man in motion? You are the quarterback; the scrubber stops in the middle of the motion.",
+          "task": "Read man or zone, then run the other coverage",
+          "goal": "read",
+          "options": {
+            "play": "motion-tells"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Defenses learned to disguise their answer by swapping assignments as motion crossed the formation, so that no one defender ran all the way across. Offenses answered with more motion, and the contest over what the motion reveals still goes on before nearly every modern snap (lesson 33)."
+        }
+      ]
+    },
+    {
+      "title": "The quarterback takes over",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The T changed who the most important player was. In the single wing the tailback ran, passed and kicked, and the quarterback was a blocker. In the T the quarterback touched the ball on every play: he handed off, faked, and threw. A good T quarterback had to be quick with his hands and his feet, read the defense, and pass well, and from the 1940s the position became the center of every offense."
+        },
+        {
+          "type": "text",
+          "text": "Sid Luckman, a single-wing tailback at Columbia whom Halas converted, was the first great one. He ran the Bears' T in four championship seasons in the 1940s, and in 1943 threw seven touchdown passes in one game. Within a decade of 1940 almost every college and pro team had switched to the T. The Pittsburgh Steelers, the last NFL team to run the single wing, gave it up after the 1952 season."
+        },
+        {
+          "type": "diagram",
+          "id": "tree",
+          "caption": "Where the main offensive formations came from. Later lessons fill in the rest.",
+          "options": {
+            "layout": "across",
+            "root": {
+              "label": "Rugby scrum",
+              "note": "before 1880",
+              "children": [
+                {
+                  "label": "Early T",
+                  "note": "1880s to 1900s",
+                  "children": [
+                    {
+                      "label": "Single wing",
+                      "note": "Warner, about 1906",
+                      "children": [
+                        {
+                          "label": "Double wing"
+                        },
+                        {
+                          "label": "Shotgun",
+                          "note": "direct snap again, 1960 on"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Modern T",
+                      "note": "Bears, 1940",
+                      "children": [
+                        {
+                          "label": "Split T",
+                          "note": "Faurot, 1941"
+                        },
+                        {
+                          "label": "Pro set",
+                          "note": "two backs, a flanker"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "The T also changed defenses. Its quick hits and its passing forced them to cover the whole field and react faster, and over the next fifteen years the 6-2 gave way to fronts with fewer men on the line and more behind it, which the next two lessons follow."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the T and motion.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What is the main advantage of the quarterback taking the snap directly from the center's hands?",
+                "choices": [
+                  "The snap is instant, so handoffs reach backs already running at full speed",
+                  "The quarterback can punt more easily",
+                  "It puts more blockers at the point of attack",
+                  "It lets the center go out for passes"
+                ],
+                "answer": 0,
+                "why": "A hand-to-hand snap starts every play at once and lets the backs hit fast. Punting suits a back standing deep, the single wing massed blockers, and the center, an interior lineman, may not catch a pass."
+              },
+              {
+                "ask": "Why did the modern T make backfield fakes more convincing than the single wing's?",
+                "choices": [
+                  "The quarterback took the ball instantly and turned his back, so a fake and a real handoff looked alike for the split second a linebacker had to decide",
+                  "The T used more backs than the single wing",
+                  "The T's linemen held their blocks longer",
+                  "T quarterbacks were allowed to hide the ball under their jerseys"
+                ],
+                "answer": 0,
+                "why": "With the snap in his hands at once and the backs already moving, the quarterback could give, fake or keep in one motion, which left linebackers guessing. Both formations used four backs, the T's line held blocks only briefly by design, and hiding the ball in a jersey was an old Carlisle trick long since outlawed."
+              },
+              {
+                "ask": "A halfback goes in motion to the right, the quarterback fakes to a back running right, and both linebackers step right with the fake. Where is the counter's hole?",
+                "choices": [
+                  "On the left, where the linebackers just left",
+                  "On the right, behind the motion man",
+                  "Straight up the middle, over the center",
+                  "Wide on the right, outside the end"
+                ],
+                "answer": 0,
+                "why": "The counter sends the ball against the defense's movement, so the hole opens on the side the linebackers abandoned. The right side is where the motion and the fake pulled the defense, and the middle and right edge are where the defenders now stand."
+              },
+              {
+                "ask": "Before the snap a linebacker runs all the way across the field with the man in motion. What is the defense most likely playing?",
+                "choices": [
+                  "Man coverage",
+                  "Zone coverage",
+                  "A blitz with nobody covering",
+                  "A punt return"
+                ],
+                "answer": 0,
+                "why": "A defender following one receiver across the field is assigned to him, which is man coverage. In zone the deep defenders slide instead, a blitz would not chase a back across the field, and there is no punt."
+              },
+              {
+                "ask": "How did the T change the quarterback's role?",
+                "choices": [
+                  "He touched the ball on every play, handing off, faking and passing, and became the center of the offense",
+                  "He became a blocking back",
+                  "He stopped passing",
+                  "He moved five yards deep to take a direct snap"
+                ],
+                "answer": 0,
+                "why": "The T put the ball in the quarterback's hands on every snap. The blocking quarterback was the single wing's, he passed more, not less, and the deep direct snap is the single wing and the shotgun."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "The Bears beat Washington **73 to 0** in the 1940 NFL championship, three weeks after losing to them, with the modern T formation George Halas and Clark Shaughnessy had rebuilt.",
+    "In the **modern T** the quarterback takes the snap from the center's hands and hands off, fakes or throws at once, so plays hit fast anywhere along the line.",
+    "A **man in motion** moves parallel to the line before the snap; a counter uses motion and fakes to pull defenders away, and whoever follows the motion tells the quarterback man or zone.",
+    "The T made the **quarterback** the center of the offense; Sid Luckman was its first star, and within a dozen years nearly every team had dropped the single wing."
+  ],
+  "footnotes": {
+    "baugh": {
+      "kind": "digression",
+      "title": "73 to 7",
+      "text": "Early in the game, with the Bears ahead only 7 to 0, Washington's receiver Charlie Malone dropped what would have been a touchdown pass from Sammy Baugh. Asked afterward whether that catch would have changed the game, Baugh is supposed to have said yes: the score would have been 73 to 7."
+    },
+    "shaughnessy": {
+      "kind": "digression",
+      "title": "Shaughnessy's Stanford",
+      "text": "Clark Shaughnessy took over a Stanford team that had won one game in 1939, installed the T with a man in motion, and went unbeaten in 1940, winning the Rose Bowl on 1 January 1941. He had worked with Halas on the Bears' T for years before. The man in motion itself had been developed by Ralph Jones, the Bears' coach from 1930 to 1932."
+    },
+    "shift": {
+      "kind": "technical",
+      "title": "Shift and motion",
+      "text": "A shift is different: several players change position before the snap and then all of them must stop and hold still for a full second. Motion is one player still moving at the snap. Offenses use both together, shifting to change the formation and then sending one player in motion, so the defense has to adjust twice."
+    }
   }
- ],
- "summary": [
-  "The Bears beat Washington **73 to 0** in the 1940 NFL championship, three weeks after losing to them, with the modern T formation George Halas and Clark Shaughnessy had rebuilt.",
-  "In the **modern T** the quarterback takes the snap from the center's hands and hands off, fakes or throws at once, so plays hit fast anywhere along the line.",
-  "A **man in motion** moves parallel to the line before the snap; a counter uses motion and fakes to pull defenders away, and whoever follows the motion tells the quarterback man or zone.",
-  "The T made the **quarterback** the center of the offense; Sid Luckman was its first star, and within a dozen years nearly every team had dropped the single wing."
- ],
- "footnotes": {
-  "baugh": {
-   "kind": "digression",
-   "title": "73 to 7",
-   "text": "Early in the game, with the Bears ahead only 7 to 0, Washington's receiver Charlie Malone dropped what would have been a touchdown pass from Sammy Baugh. Asked afterward whether that catch would have changed the game, Baugh is supposed to have said yes: the score would have been 73 to 7."
-  },
-  "shaughnessy": {
-   "kind": "digression",
-   "title": "Shaughnessy's Stanford",
-   "text": "Clark Shaughnessy took over a Stanford team that had won one game in 1939, installed the T with a man in motion, and went unbeaten in 1940, winning the Rose Bowl on 1 January 1941. He had worked with Halas on the Bears' T for years before. The man in motion itself had been developed by Ralph Jones, the Bears' coach from 1930 to 1932."
-  },
-  "shift": {
-   "kind": "technical",
-   "title": "Shift and motion",
-   "text": "A shift is different: several players change position before the snap and then all of them must stop and hold still for a full second. Motion is one player still moving at the snap. Offenses use both together, shifting to change the formation and then sending one player in motion, so the defense has to adjust twice."
-  }
- }
 }

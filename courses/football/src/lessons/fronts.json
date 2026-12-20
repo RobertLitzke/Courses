@@ -5,15 +5,15 @@
   "teaches": "Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley",
   "parts": [
     {
-      "title": "Over, spill, Cover 3",
+      "title": "Thirty-five points in a quarter",
       "blocks": [
         {
           "type": "text",
-          "text": "A defensive coordinator's call sheet is a laminated card packed with short terms, strung together into calls like \"Over, spill, Cover 3.\"[^radio] The first word sets the **front** (where linemen and linebackers align), the second sets the **run fit** (how each defender reacts to a handoff), and the third sets the pass coverage behind them, coming up in the next lesson."
+          "text": "Washington's Timmy Smith started Super Bowl XXII, on January 31, 1988, as a rookie fifth-round pick making his first NFL start. Denver led 10 to 0 after the first quarter. In the second, Washington scored 35 points, and by the end Smith had run for 204 yards, still the Super Bowl record. Much of the damage came on one play, the counter trey: the backfield stepped one way, then the guard and tackle from the far side of the line pulled across the formation and led the runner back the other way. Denver's defenders knew the play was coming. Over and over, one of them filled the wrong gap or met the pullers on the wrong shoulder, and Smith ran through the space."
         },
         {
           "type": "text",
-          "text": "Viewers rarely spot run fits on television, yet coaches watch them first. A long touchdown run usually starts with one defender out of position: a single empty gap and a runner who hits it before help arrives."
+          "text": "Stopping a run is a team assignment, called before every snap. A defensive coordinator strings three short terms into a call such as \"Over, spill, Cover 3.\"[^radio] The first word sets the **front** (where linemen and linebackers align), the second the **run fit** (how each defender reacts to a handoff), and the third the pass coverage behind them, the subject of the next lesson."
         }
       ]
     },
@@ -84,15 +84,6 @@
       ]
     },
     {
-      "title": "Rush lanes",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "On a pass, the same defensive front shifts into a **pass rush**, turning gaps into lanes toward the quarterback. Each rusher guards a lane, and the ends keep **contain** outside the tackle box so the quarterback cannot escape around the edge. A tackle who loops around a blocker into a neighbor's lane might land a sack, or might vacate his own lane for a scramble.[^stunts] Once a quarterback breaks free through an open lane, coverage built for a two- or three-second drop falls apart."
-        }
-      ]
-    },
-    {
       "title": "Check",
       "blocks": [
         {
@@ -139,23 +130,23 @@
                 "ask": "A middle linebacker sees a guard pull toward the right side. What does that most likely tell him?",
                 "choices": [
                   "The play is going to the right",
-                  "It is a pass",
-                  "The play is going to the left",
-                  "The guard is ineligible"
+                  "It is a pass, and the guard is setting up to protect",
+                  "The play is going to the left, and the pull is a decoy",
+                  "It is a screen, and the guard is heading out to block for it"
                 ],
                 "answer": 0,
-                "why": "Pulling guards usually lead toward where the ball is headed. A guard stepping backward signals pass, and eligibility has nothing to do with run direction."
+                "why": "Pulling guards usually lead toward where the ball is headed. A guard setting up to pass block steps back rather than across, decoy pulls exist but are the exception, and screen blockers release downfield rather than along the line."
               },
               {
-                "ask": "Which best explains why one missed fit can turn a short run into a touchdown?",
+                "ask": "Which best explains why one missed fit can turn a short run into a long one?",
                 "choices": [
-                  "Each defender's job depends on the next one's; a single empty gap has no help behind it",
-                  "Missed tackles are always caused by the cornerback",
-                  "The officials stop the play if a gap is left open",
-                  "Runners are faster than every defender"
+                  "Each defender's job depends on the next one's, so a single empty gap has no help behind it",
+                  "The runner always finds the weakest tackler on the field",
+                  "A missed fit lets the offense add an extra blocker at the hole",
+                  "Linebackers cannot change direction once they commit to a gap"
                 ],
                 "answer": 0,
-                "why": "Force, spill and alley form a chain; lose one link and the runner breaks past the defense with only the deep safety left. That problem applies to any spot in the fit, and officials never whistle an open gap dead."
+                "why": "Force, spill and alley form a chain; lose one link and the runner gets past the front with only the deep safety left. Runners do not need to find a weak tackler when a gap is empty, the blockers stay the same, and linebackers can redirect, just not in time."
               }
             ]
           }
@@ -194,11 +185,6 @@
       "kind": "technical",
       "title": "Even and odd fronts",
       "text": "Coaches call a front odd when a nose tackle lines up over the center and even when the center is uncovered, with the linemen shaded off him. The 4-3 is the usual even front and the 3-4 the usual odd one."
-    },
-    "stunts": {
-      "kind": "technical",
-      "title": "Twists and stunts",
-      "text": "On passing downs, linemen often trade rush lanes after the snap to confuse pass blockers. In a common \"T/E twist,\" a defensive tackle crashes outside into the end's lane to pick the guard and tackle, clearing a path for the end to loop inside through the vacated gap."
     }
   }
 }

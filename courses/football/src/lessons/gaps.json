@@ -5,15 +5,15 @@
   "teaches": "Gaps and techniques, the box, and numbers, leverage and space in the run game",
   "parts": [
     {
-      "title": "A safety walks down",
+      "title": "Omaha",
       "blocks": [
         {
           "type": "text",
-          "text": "Watch a quarterback in the seconds before almost any NFL snap. Standing behind the center or five yards deep in the shotgun, he points at a linebacker and shouts a number or a name.[^mike] Then his eyes flick past the linebackers to the safeties. If one starts creeping down from ten or twelve yards deep to six or seven, the quarterback often pauses, calls out a new play, and resets the offense. The run called in the huddle has just turned into a pass."
+          "text": "In January 2014, in a playoff game against the San Diego Chargers, Peyton Manning stood behind his center before snap after snap, pointing at defenders and shouting \"Omaha!\" The broadcast microphones caught it so often that businesses in Omaha, Nebraska, pledged money to his charity for every time he said it.[^omaha] What the cameras showed less clearly was what Manning was doing between shouts. Denver often broke the huddle with two plays called, a run and a pass, and left Manning to pick one at the line. He pointed out the middle linebacker so his blockers knew whom to count from,[^mike] then looked past the linebackers to the safeties. If one crept down from twelve yards deep to six or seven, Manning usually changed the call, and the run became a pass."
         },
         {
           "type": "text",
-          "text": "He is doing quick arithmetic. A run play brings a fixed count of blockers, and the defense can stack more defenders near the ball than those blockers can handle. Both sides count off the same map of the line, drawn in gaps."
+          "text": "He was doing arithmetic. A run play brings a fixed number of blockers, and a defense can stack more players near the ball than those blockers can handle. Both sides count off the same map of the line, drawn in gaps."
         }
       ]
     },
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "A defensive lineman's starting alignment is called his **technique**, numbered outward from the center on each side.[^bryant] Even numbers sit head up on a blocker: 0 on the center, 2 on a guard, 4 on a tackle, 6 on the tight end. Odd numbers sit on a blocker's outside shoulder: 1 on the center's, 3 on the guard's, 5 on the tackle's, 9 on the tight end's. Inside shoulders add an \"i\" (such as 2i or 4i), with one classic odd exception: the tight end's inside shoulder is a 7. When a broadcaster calls a lineman a \"three-technique,\" he means a defensive tackle aligned on a guard's outside shoulder, staring into the B gap."
+          "text": "A defensive lineman's starting alignment is called his **technique**, numbered outward from the center on each side.[^bryant] Even numbers sit head up on a blocker: 0 on the center, 2 on a guard, 4 on a tackle, 6 on the tight end. Odd numbers sit on a blocker's outside shoulder: 1 on the center's, 3 on the guard's, 5 on the tackle's, 9 on the tight end's. Inside shoulders add an \"i\" (such as 2i or 4i), with one classic odd exception: the tight end's inside shoulder is a 7. When a broadcaster calls a lineman a \"three-technique,\" he means a defensive tackle aligned on a guard's outside shoulder, staring into the B gap. On a four-man line it became the glamour job, the spot where Warren Sapp played for Tampa Bay in the 1990s and Aaron Donald for the Rams, a single blocker's width from a clear run at the quarterback."
         },
         {
           "type": "diagram",
@@ -59,7 +59,7 @@
         },
         {
           "type": "text",
-          "text": "Seven in the box beats six blockers, though the defense pays for it elsewhere. Every extra defender near the ball leaves one fewer in pass coverage. Stack eight men in the box with no safety deep and every wide receiver faces single coverage with open grass behind him, inviting a throw. Before the snap, the quarterback can **check** out of a run into a pass whenever the count turns against him.[^light-box]"
+          "text": "Seven in the box beats six blockers, though the defense pays for it elsewhere. Every extra defender near the ball leaves one fewer in pass coverage. Stack eight men in the box with no safety deep and every wide receiver faces single coverage with open grass behind him, inviting a throw. Before the snap, the quarterback can **check** out of a run into a pass whenever the count turns against him, as Manning did."
         },
         {
           "type": "text",
@@ -99,11 +99,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Coaches boil down the run game, and plenty of passing concepts too, to three words: numbers, angles and grass. **Numbers** asks who has more bodies at the point of attack and who runs free. **Angles** asks which side of each defender a blocker reaches, determining whether the ball stays trapped inside or breaks outside. **Grass** asks how much turf each defender must protect and how far away his help starts."
+          "text": "Coaches boil down the run game, and plenty of passing concepts too, to three words: numbers, leverage and grass. **Numbers** asks who has more bodies at the point of attack and who runs free. **Leverage** asks which side of each defender a blocker reaches, determining whether the ball stays trapped inside or breaks outside. **Grass** asks how much turf each defender must protect and how far away his help starts."
         },
         {
           "type": "text",
-          "text": "Almost every scheme in this course answers those three questions from one side or the other. Outnumbered in the box, an offense can spread out and hunt for numbers in open space; short on numbers up front, a defense can drop an extra body near the ball and gamble with grass behind it.[^omaha]"
+          "text": "Outnumbered in the box, an offense can spread out and hunt for numbers in open space; short on numbers up front, a defense can drop an extra body near the ball and gamble with grass behind it.[^light-box]"
         }
       ]
     },
@@ -118,26 +118,26 @@
           "options": {
             "items": [
               {
-                "ask": "A defensive tackle lines up on the outside shoulder of the right guard. What technique is he?",
+                "ask": "A quarterback has a run called with six blockers. He counts seven defenders in the box, then sees a safety creep down to make eight, leaving one safety deep. What is his best move?",
                 "choices": [
-                  "A 3-technique, in the B gap",
-                  "A 2-technique, head up on the guard",
-                  "A 1-technique, in the A gap",
-                  "A 5-technique, outside the tackle"
+                  "Check to a pass, because the receivers outside now face single coverage",
+                  "Keep the run, because eight defenders crowd each other near the ball",
+                  "Check to a run to the other side, where the count is the same",
+                  "Call a timeout, because the defense has too many men near the line"
                 ],
                 "answer": 0,
-                "why": "Odd numbers mark outside shoulders, putting the guard's outside shoulder at 3, over the B gap. Head up on the guard is 2, the center's outside shoulder is 1, and the tackle's outside shoulder is 5."
+                "why": "Every defender added to the box comes out of coverage, so the count that dooms the run favors a throw. Crowding does not cancel numbers, flipping the run keeps the same shortage, and the defense may put as many men near the ball as it likes."
               },
               {
-                "ask": "An offense with five linemen and a tight end runs into seven defenders in the box. What is the problem?",
+                "ask": "An offense with five linemen and a tight end blocking runs into seven defenders in the box. What is the problem?",
                 "choices": [
                   "One defender has no blocker and can make the tackle",
-                  "The formation is illegal",
-                  "The tight end becomes ineligible",
-                  "Nothing: seven against six favors the offense"
+                  "The tight end has to choose between two defenders and blocks neither",
+                  "The running back has too few gaps to choose from",
+                  "Seven defenders leave no gap open on either side of the ball"
                 ],
                 "answer": 0,
-                "why": "Six blockers can handle six defenders, leaving the seventh free to pursue the runner. Formation legality and tight-end eligibility never depend on where the defense lines up."
+                "why": "Six blockers can handle six defenders, leaving the seventh free to pursue the runner. The tight end still takes one man, the gaps are all still there, and plenty of runs work against seven when the numbers come out even."
               },
               {
                 "ask": "Why does a defense pay a price for putting eight men in the box?",
@@ -154,12 +154,12 @@
                 "ask": "Which best explains why a quarterback who hands off leaves the offense a man short?",
                 "choices": [
                   "He neither blocks nor carries the ball, so the defense has one more player in the run than the offense",
-                  "He must stay behind the line of scrimmage for the whole play",
-                  "Quarterbacks are not allowed to block",
-                  "The rules require him to drop back after the handoff"
+                  "He has to stay out of the play to avoid being tackled after the handoff",
+                  "He blocks a linebacker, but too late to make any difference",
+                  "He takes a blocker with him when he drops back after the handoff"
                 ],
                 "answer": 0,
-                "why": "Once he hands off, the quarterback plays no role in blocking or carrying, giving the defense an extra body in the count. Rules allow him to block or run; on a simple handoff he does neither."
+                "why": "Once he hands off and watches, the quarterback plays no part in the run, giving the defense an extra body in the count. Nothing keeps him out, a late block would still count, and he takes no blocker away by dropping back."
               },
               {
                 "ask": "On power, the left guard pulls to the right side. What does that buy the offense?",
@@ -202,8 +202,8 @@
     },
     "omaha": {
       "kind": "digression",
-      "title": "Omaha",
-      "text": "Peyton Manning turned pre-snap noise into pop culture with the Denver Broncos. He yelled \"Omaha\" so often during the 2013 playoffs that several businesses in Omaha, Nebraska pledged money to his charity for every shout. Its meaning shifted week to week; keeping defenders guessing which words were real was half the point."
+      "title": "What Omaha meant",
+      "text": "Manning never explained the word, and its meaning changed from week to week and game to game; teammates said it sometimes meant the play was on and sometimes nothing at all. A dummy call works only if the defense cannot tell it from a real one, so Manning shouted plenty of words that meant nothing. Denver scored 606 points that season, an NFL record."
     },
     "gap-sound": {
       "kind": "technical",

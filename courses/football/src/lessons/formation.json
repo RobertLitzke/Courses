@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Each team fields eleven players. The defense can line up anywhere on its side, while the offense must put at least seven players on the line of scrimmage at the snap, leaving at most four behind it. A player counts as on the line if his helmet is level with the center's waist or closer to the ball; a **back** stands clearly behind that plane, typically at least a yard back. A quarterback taking the snap under center counts as a back, and so does one standing five yards deep in the **shotgun**.[^under-center-qb]"
+          "text": "The seven-player rule dates from 1910, when the rules committee was still trying to stamp out the mass plays that had killed players in the 1900s: with seven men pinned to the line, an offense could no longer stack a wedge in its backfield. The defense can line up anywhere on its side. A player counts as on the line if his helmet is level with the center's waist or closer to the ball; a **back** stands clearly behind that plane, typically at least a yard back. A quarterback taking the snap under center counts as a back, and so does one standing five yards deep in the **shotgun**.[^under-center-qb]"
         },
         {
           "type": "text",
-          "text": "Only some of the eleven may catch a forward pass. **Eligible receivers** are the backs and the two players at the outer ends of the line. The five players between them (center, two guards and two tackles) are ineligible: they may not catch an untouched forward pass, and on pass plays they cannot drift downfield before the ball is thrown (more than a yard past the line in the NFL, or three yards in college). To help officials track them at speed, those five wear numbers from 50 to 79 in both the NFL and college. Any player lining up in a role that disagrees with his number, as Vereen did, must report to the referee, who announces it to the defense.[^numbers]"
+          "text": "When the forward pass was legalized, the rule makers kept the big men out of it, and they still do: **eligible receivers** are the backs and the two players at the outer ends of the line. The five players between them (center, two guards and two tackles) are ineligible: they may not catch an untouched forward pass, and on pass plays they cannot drift downfield before the ball is thrown (more than a yard past the line in the NFL, or three yards in college). To help officials track them at speed, those five wear numbers from 50 to 79 in both the NFL and college. Any player lining up in a role that disagrees with his number, as Vereen did, must report to the referee, who announces it to the defense.[^numbers]"
         },
         {
           "type": "text",
@@ -50,15 +50,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Coaches have diagrammed plays with chalk on blackboards for more than a century, marking offense with Os and defense with Xs, giving us the shorthand \"Xs and Os.\"[^huddle] The board in this course draws [[offense|offense]] as blue discs and [[defense|defense]] as red ones, each stamped with its position."
+          "text": "Coaches have diagrammed plays with chalk on blackboards for more than a century, marking offense with Os and defense with Xs, giving us the shorthand \"Xs and Os.\"[^huddle] The board in this course draws [[offense|offense]] as blue discs and [[defense|defense]] as red ones, each stamped with a position letter. The linemen are C, LG, RG, LT and RT; the wide receivers are X, Z and H, and the tight end is Y. Those letters carry a good deal of history."
         },
         {
           "type": "text",
-          "text": "On offense, the five linemen are the center (C), who snaps the ball, flanked by the guards (LG, RG) and tackles (LT, RT). The **tight end** (Y) aligns on the line beside a tackle, blending blocking with pass-catching. Wide receivers take letters from their alignment: the split end (X) stands on the line, the flanker (Z) sets off it on the opposite side, and a slot receiver (H, sometimes F) sits between a wideout and the linemen. Behind the center stand the quarterback (QB) and running backs: a tailback or halfback who carries the ball and, in some sets, a fullback (FB) who leads the blocking."
+          "text": "For half a century every end stood on the line next to a tackle. They blocked on runs and went out for passes, Don Hutson among them, and nobody called them tight. The first to move out was a halfback: in 1949 Clark Shaughnessy, coaching the Los Angeles Rams, split Elroy \"Crazylegs\" Hirsch wide as a third end, and Hirsch caught 17 touchdown passes in 1951.[^hirsch] A receiver set wide and a step behind the line became the **flanker** (Z); the end who split out but stayed on the line became the **split end** (X). The end who stayed at home beside the tackle was now the **tight end** (Y), and for a decade he was mostly a blocker. Then in 1961 the Chicago Bears' rookie Mike Ditka caught 56 passes for 1,076 yards and 12 touchdowns, and the tight end became a receiver who could also block. The slot receiver (H, sometimes F) who lines up between a wideout and the line came later, with the spread offenses of the 1990s and 2000s."
         },
         {
           "type": "text",
-          "text": "On defense, the linemen are the ends (E) on the edges and the tackles (T) inside them. Behind them line up the linebackers, named by side: the Sam (S) on the strong side toward the tight end, the Mike (M) in the middle, and the Will (W) on the weak side. In the secondary sit cornerbacks (C, on the defensive side of the board), who usually track wide receivers, and two safeties starting deepest of all: the strong safety (drawn as $, common playbook shorthand) and the free safety (F)."
+          "text": "The defense's names describe where each player is responsible. The linemen are the ends (E) and tackles (T). The linebackers are named by side: the **Sam** (S) toward the tight end, the strong side; the **Mike** (M) in the middle; and the **Will** (W) on the weak side. Behind them stand the cornerbacks (C) and two safeties, the strong safety (drawn as $, a common playbook mark) and the free safety (F), who has no receiver of his own and roams where the ball goes."
         }
       ]
     },
@@ -97,15 +97,15 @@
           "options": {
             "items": [
               {
-                "ask": "An offense lines up with six players on the line of scrimmage and five behind it. What happens?",
+                "ask": "An offense lines up with six players on the line of scrimmage and five behind it. Why does the rule book forbid that?",
                 "choices": [
-                  "Illegal formation, a five-yard penalty",
-                  "Nothing, as long as eleven players are on the field",
-                  "The quarterback becomes ineligible",
-                  "The defense must take a player off the line"
+                  "Seven on the line, required since 1910, stops an offense from stacking extra blockers in its backfield the way the old mass plays did",
+                  "Six on the line leaves the quarterback with no center to snap him the ball",
+                  "With five backs, too many players would be eligible to catch a pass, and the defense could not cover them all",
+                  "The rule protects the defense's right to line up seven men across from the offense"
                 ],
                 "answer": 0,
-                "why": "At least seven players must stand on the line. Fielding eleven is required yet insufficient; a quarterback behind the line still counts as a back (and in shotgun remains eligible to catch), and defenses may align however they like."
+                "why": "The seven-man line was written in 1910 to end mass momentum plays built in the backfield. A center still snaps with six on the line, the eligibility rules would sort out the receivers, and the defense may line up however it likes."
               },
               {
                 "ask": "A tight end stands on the line with a receiver also on the line outside him. Can the tight end catch a forward pass?",
@@ -141,15 +141,15 @@
                 "why": "A third receiver demands a defender fast enough to match him, so a defensive back replaces a linebacker. Dime answers four receivers, and adding a lineman would leave a receiver open."
               },
               {
-                "ask": "A running back wearing number 34 plays a down as an ineligible player. Why must he tell the referee first?",
+                "ask": "An offense puts three receivers to the right, all of them standing on the line outside the tight end. Who on that side may catch a forward pass?",
                 "choices": [
-                  "The numbers 50 to 79 mark ineligible players, so the defense must be told when that does not hold",
-                  "Running backs may not play on the line",
-                  "Only players numbered 50 to 79 may block",
-                  "It makes him eligible to catch passes"
+                  "Only the outermost receiver, because the tight end and the two inside receivers are covered",
+                  "All three receivers, because they wear receivers' numbers",
+                  "The tight end and the outermost receiver, the two ends of that side",
+                  "Nobody on that side, because too many players are on the line"
                 ],
                 "answer": 0,
-                "why": "Jersey ranges let defenders identify eligible targets at a glance, so anyone aligning against his number must report. Running backs may block, and reporting here warns defenders he cannot catch a pass."
+                "why": "Only the player at the very end of the line is an end; everyone with a teammate on the line outside him is covered and may only block. Numbers do not override alignment, the tight end is covered too, and more than seven on the line is legal."
               }
             ]
           }
@@ -193,6 +193,11 @@
       "kind": "technical",
       "title": "Shifts and motion",
       "text": "Offenses may move players before the snap, with two limits. After a shift (when two or more players relocate), everyone must pause set for one full second. At the snap itself, only one player may be in motion, he must start behind the line, and, unlike in Canadian football, he cannot be running forward toward the line of scrimmage."
+    },
+    "hirsch": {
+      "kind": "digression",
+      "title": "Crazylegs",
+      "text": "Hirsch got his nickname at Wisconsin, where a sportswriter described his splay-legged running style during a long touchdown run against Great Lakes in 1942. His 1951 season, 66 catches for 1,495 yards and 17 touchdowns, set a single-season receiving yardage record that lasted a decade, and he later played himself in a Hollywood film, Crazylegs (1953)."
     }
   }
 }

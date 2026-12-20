@@ -5,15 +5,15 @@
   "teaches": "Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage",
   "parts": [
     {
-      "title": "Safeties first, then the corners",
+      "title": "Five interceptions",
       "blocks": [
         {
           "type": "text",
-          "text": "Once a quarterback finishes counting the box at the line, his eyes climb deeper. First come the safeties: two split wide twelve or more yards off the ball, or one patrolling the middle alone. Next come the cornerbacks: how far off the receivers they stand, which shoulder they shade, and where their hips and toes point. What he finds often prompts an adjustment, a quick signal to a receiver or an entirely new play, right before the snap."
+          "text": "Rich Gannon was the NFL's most valuable player in 2002, and his Oakland Raiders led the league in passing. In Super Bowl XXXVII, on January 26, 2003, he threw five interceptions against Tampa Bay, three of them returned for touchdowns, and Oakland lost 48 to 21. Tampa Bay's coach, Jon Gruden, had run the Raiders' offense until a year earlier, and his defenders said afterward that they recognized many of Oakland's calls at the line. Their coverage was no secret either. Tampa Bay played Cover 2 on most snaps, as it had all season, and Gannon had seen Cover 2 thousands of times."
         },
         {
           "type": "text",
-          "text": "He is reading the **shell**, the pre-snap shape of the deep defenders. It narrows down what coverage is coming and hints at where the defense will be stretched thin."
+          "text": "Knowing the coverage's name is not the same as seeing where it will be. A quarterback looking at the defense before the snap reads the **shell**, the shape of the deep defenders: two safeties split wide twelve or more yards off the ball, or one patrolling the middle alone. Then the cornerbacks: how far off the receivers they stand, which shoulder they shade, where their hips point. The shell narrows down the coverage and hints at where the defense will be thin, and a good defense uses that habit against him."
         }
       ]
     },
@@ -117,37 +117,37 @@
                 "why": "A man defender watches his receiver, not the passer, so nobody sees a scramble coming. Seams between areas are zone's weakness; man is often played with one deep safety or none, and every receiver who goes out gets a defender."
               },
               {
-                "ask": "In Cover 3, how many defenders play deep, and who are they usually?",
+                "ask": "Before the snap a quarterback sees two safeties deep. At the snap one sprints to the middle and the other comes down toward the line. What has the defense done?",
                 "choices": [
-                  "Three: both cornerbacks and the free safety",
-                  "Two: both safeties",
-                  "Four: both corners and both safeties",
-                  "One: the free safety"
+                  "Rotated from a two-high look into a one-high coverage such as Cover 3",
+                  "Switched from zone to man coverage on every receiver",
+                  "Shown Cover 2 and played Cover 4, with all four defensive backs deep",
+                  "Called a blitz with both safeties"
                 ],
                 "answer": 0,
-                "why": "Cover 3 splits the deep field into thirds for both cornerbacks and one deep safety. Two deep is Cover 2, four is Cover 4, and one is Cover 1."
+                "why": "Spinning one safety to the middle and dropping the other turns a two-high shell into a one-high coverage, the basic disguise. The rotation says nothing on its own about man coverage, Cover 4 keeps both safeties deep, and only one safety came forward, toward the line rather than the quarterback."
               },
               {
                 "ask": "Why does smash work well against Cover 2?",
                 "choices": [
                   "The hitch holds the corner in the flat, and the corner route lands over his head and under the safety",
-                  "Cover 2 has no deep defenders",
-                  "The smash concept uses five receivers",
-                  "Cover 2 corners play off and bail deep"
+                  "It sends more receivers deep than Cover 2 has deep defenders",
+                  "It attacks the deep middle between the two safeties",
+                  "It draws the linebackers inside so the hitch is open"
                 ],
                 "answer": 0,
-                "why": "Smash stretches the Cover 2 corner high and low: sit on the hitch and the corner route hits the sideline window behind him. Cover 2 keeps two safeties deep and typically plays its corners close to the line."
+                "why": "Smash stretches the Cover 2 corner high and low: sit on the hitch and the corner route hits the sideline window behind him. Outnumbering deep defenders is four verticals' idea, the deep middle is a different hole, and the linebackers are not the defenders smash reads."
               },
               {
                 "ask": "A cornerback lines up seven yards off his receiver, on the receiver's outside shoulder. What does that alignment suggest?",
                 "choices": [
                   "He has deep responsibility to the outside, as in Cover 3",
                   "He is about to jam the receiver at the line",
-                  "He is blitzing",
-                  "He has inside help from nobody and will play the slant"
+                  "He is playing man coverage with help over the top",
+                  "He will blitz off the edge at the snap"
                 ],
                 "answer": 0,
-                "why": "Playing off with outside leverage protects a deep third with no outside help over the top. Jamming requires press alignment, blitzers crowd closer to the line, and outside leverage gives up the inside slant."
+                "why": "Playing off with outside leverage protects a deep third with no help toward the sideline. Jamming needs press alignment, a man corner with deep help usually shades inside, and a blitzing corner creeps toward the line."
               }
             ]
           }
