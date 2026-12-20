@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.5 beta | 36 | 0 | 0 | 36 | 30 | 0 | 0 |
+| [Xs and Os](#football) | 0.5 beta | 42 | 0 | 0 | 42 | 36 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.5 beta | 2026-12-20 | no: 36 to copy-edit, 30 to fact-check |
+| Xs and Os | 0.5 beta | 2026-12-20 | no: 42 to copy-edit, 36 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -857,6 +857,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 34 | Why does the kickoff look so different now? (`kickoff`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Coverage lanes and return walls, how injuries and touchbacks emptied the kickoff, the 2024 kickoff from the XFL, onside kicks, and punt protection. |
 | 35 | Why do coaches go for it on fourth down now? (`fourth`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability late in games, and two-point tries. |
 | 36 | Can you call both sides of the ball? (`filmroom`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Reading a snap from personnel and formation to the front, the shell and the key, across six plays from the course: the sweep, the veer, the fire zone, Smash, the RPO and Quarters. |
+| P1 | Who could do everything on a football field? (`allrounders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Jim Thorpe, Ernie Nevers and Sammy Baugh: running, passing, kicking and defending in the years when players went both ways. |
+| P2 | What made the great runners hard to bring down? (`runners`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Steve Van Buren, Joe Perry, Hugh McElhenny, Ollie Matson and Lenny Moore: the backs who carried the NFL between Grange and Jim Brown. |
+| P3 | How did the first great receivers get open? (`receivers`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Don Hutson, Tom Fears, Elroy Hirsch and Raymond Berry: deception, volume, the deep ball and practiced moves. |
+| P4 | Who were the best players nobody watched? (`trenches`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Chuck Bednarik, the last sixty-minute man, Jim Parker and the pass block, and Forrest Gregg at right tackle. |
+| P5 | Who were the defenders offenses planned around? (`defenders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Gino Marchetti's pass rush, Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception. |
+| P6 | Who broke football's color line? (`pioneers`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Black players before and after the ban of 1934 to 1945: Follis, Pollard and Slater, Kenny Washington's long road to the Rams, and the fight over the quarterback position. |
 
 ## Clocks in living things <a id="clocks"></a>
 

@@ -1,0 +1,202 @@
+{
+ "id": "pioneers",
+ "n": 106,
+ "branch": "greats",
+ "needs": [
+  "pros"
+ ],
+ "title": "Who broke football's color line?",
+ "teaches": "Black players before and after the ban of 1934 to 1945: Follis, Pollard and Slater, Kenny Washington's long road to the Rams, and the fight over the quarterback position",
+ "parts": [
+  {
+   "title": "Fourth down at the 4",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "On December 9, 1939, 103,303 people filled the Los Angeles Coliseum to watch UCLA play USC with the Rose Bowl at stake. Late in the fourth quarter of a scoreless game, UCLA had fourth down at the USC 4. The Bruins argued in the huddle over whether to try a field goal, and then their halfback, **Kenny Washington**, rolled out and threw toward the corner of the end zone. A USC defender knocked the pass down, the game ended 0 to 0, and USC went to the Rose Bowl in its place."
+    },
+    {
+     "type": "text",
+     "text": "Four of UCLA's starters that day were Black: Washington, Woody Strode, Ray Bartlett and a junior named Jackie Robinson. Washington led the country in total offense that season, with 1,370 yards running and passing, and finished sixth in the Heisman voting. No NFL team drafted him. The league had had no Black players since 1933, and its owners denied there was any rule.[^bruins]"
+    }
+   ]
+  },
+  {
+   "title": "Before the ban",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Black players had been part of professional football from its town-team days. Charles Follis joined the Shelby Blues in Ohio in 1902 and signed a contract with them in 1904, the first Black professional football player on record. **Fritz Pollard**, the Brown halfback who in January 1916 became the first Black player in the Rose Bowl, led the Akron Pros to the first league title in 1920 and in 1921 became Akron's co-head coach, the first Black head coach in what became the NFL. Duke Slater, a tackle from Iowa, played ten seasons in the league, the last of them with the Chicago Cardinals in 1931, and was named to several all-league teams."
+    },
+    {
+     "type": "text",
+     "text": "Only a small number of Black players appeared in the league between 1920 and 1933, and after the 1933 season there were none. Pollard, whose own league career ended in 1926, organized all-Black teams that toured and played exhibitions, the Chicago Black Hawks in 1928 and then the Brown Bombers of Harlem through the 1930s, to show that the talent was there.[^pollard]"
+    },
+    {
+     "type": "diagram",
+     "id": "timeline",
+     "caption": "Black players in pro football, 1904 to 1969.",
+     "options": {
+      "events": [
+       {
+        "at": 1904,
+        "label": "Charles Follis paid by the Shelby Blues"
+       },
+       {
+        "at": 1920,
+        "label": "Pollard leads Akron to the first league title"
+       },
+       {
+        "at": 1921,
+        "label": "Pollard becomes co-head coach"
+       },
+       {
+        "at": 1934,
+        "to": 1945,
+        "label": "No Black players in the NFL"
+       },
+       {
+        "at": 1946,
+        "label": "Washington, Strode, Motley and Willis sign"
+       },
+       {
+        "at": 1953,
+        "label": "Willie Thrower plays quarterback for the Bears"
+       },
+       {
+        "at": 1962,
+        "label": "The Washington Redskins, the last all-white team, integrate"
+       },
+       {
+        "at": 1968,
+        "label": "Marlin Briscoe starts at quarterback for Denver"
+       }
+      ],
+      "spacing": "time"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Coliseum lease",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In 1940 George Halas wanted Washington for the Bears, but he could not get the league to let him sign a Black player. Washington spent the next six years with the Hollywood Bears of the Pacific Coast Professional Football League, its highest-paid player, while the NFL stayed white."
+    },
+    {
+     "type": "text",
+     "text": "What changed it was a stadium. When the Cleveland Rams moved to Los Angeles in 1946, they applied to play in the Coliseum, which belonged to the public. At a hearing in January 1946, Halley Harding, sports editor of the Los Angeles Tribune, a Black newspaper, told the Coliseum commission that a team barring Black players had no business in a public stadium, and he named Washington. The Rams signed him on March 21, 1946, and Strode on May 7."
+    },
+    {
+     "type": "text",
+     "text": "Washington was 27 and had surgery on both knees before his first season, his fifth knee operation. He still led the league in yards per carry in 1947, with a 92-yard touchdown that remains the Rams' longest run, and he retired after the 1948 season to a standing ovation from a crowd of about 80,000. Motley and Willis, signed that year by the Cleveland Browns of the rival All-America Football Conference, played longer and reached the Hall of Fame, but Washington was the first to sign.[^strode]"
+    }
+   ]
+  },
+  {
+   "title": "The quarterback question",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Integration came slowest at quarterback. Many coaches and scouts held that Black players lacked the judgment to run an offense, and Black college quarterbacks were routinely moved to other positions when they turned pro. On October 18, 1953, Halas pulled his starter, George Blanda, in a loss to the 49ers and sent in **Willie Thrower**, who had played on Michigan State's national championship team. Thrower completed 3 of 8 passes, played in one more game, and was released after the season."
+    },
+    {
+     "type": "text",
+     "text": "Fifteen years later Denver's **Marlin Briscoe**, a rookie drafted as a defensive back, took over at quarterback when the starter broke his collarbone. He started five games in 1968 and threw 14 touchdown passes, a Broncos rookie record until 2024. The next spring the coach told him he would not be the quarterback, and Briscoe asked for his release. Buffalo signed him as a receiver, and he caught passes for the rest of his career, including four touchdowns for the unbeaten 1972 Dolphins.[^briscoe]"
+    },
+    {
+     "type": "text",
+     "text": "The last all-white team, the Washington Redskins, signed Black players in 1962, after the Secretary of the Interior warned the owner that his team could not lease its new stadium, built on federal parkland, with an all-white roster. A stadium lease had opened the league in Los Angeles in 1946, and another closed the last gap. A Black quarterback did not start a Super Bowl until January 1988, when Doug Williams, playing for that same Washington team, threw four touchdown passes in one quarter of a 42 to 10 win."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the pioneers.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "What pushed the Los Angeles Rams to sign Black players in 1946?",
+        "choices": [
+         "Pressure over their lease of the public Coliseum",
+         "A ruling by the NFL commissioner after the war",
+         "A threatened boycott by the team's own players",
+         "A rule change for teams entering new cities"
+        ],
+        "answer": 0,
+        "why": "Halley Harding told the Coliseum commission that a segregated team had no place in a public stadium. The commissioner made no such ruling, there was no player boycott, and the league had no rule for relocated teams."
+       },
+       {
+        "ask": "Who was the first Black head coach in what became the NFL?",
+        "choices": [
+         "Fritz Pollard, co-head coach at Akron in 1921",
+         "Charles Follis, player-coach at Shelby in 1904",
+         "Duke Slater, coach of the Cardinals in 1931",
+         "Kenny Washington, coach of the Rams in 1948"
+        ],
+        "answer": 0,
+        "why": "Pollard coached Akron while still starring for it. Follis played before the league existed, Slater was a tackle and never coached in the league, and Washington retired as a player in 1948."
+       },
+       {
+        "ask": "Why was Kenny Washington's NFL career so short?",
+        "choices": [
+         "The ban kept him out until he was 27, with bad knees",
+         "He was released after a dispute with the Rams' coach",
+         "He left to play baseball for the Brooklyn Dodgers",
+         "He was injured in his first game and never recovered"
+        ],
+        "answer": 0,
+        "why": "By 1946 he had already had five knee operations, and he played three seasons, leading the league in yards per carry in 1947. There was no dispute with the coach, he did not leave for baseball as Jackie Robinson did, and he played through 1948."
+       },
+       {
+        "ask": "What happened to Marlin Briscoe after his 1968 season at quarterback?",
+        "choices": [
+         "Denver picked another starter, and Buffalo made him a receiver",
+         "He became Denver's starting quarterback for the next five years",
+         "Denver moved him back to defensive back, where he was drafted",
+         "He returned to Omaha to coach college football"
+        ],
+        "answer": 0,
+        "why": "Briscoe asked for his release when told he would not start, and Buffalo signed him as a receiver. He did not start for Denver again, did not go back to defense, and played on into the Dolphins' 1972 season rather than coaching."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Black players such as Charles Follis and Fritz Pollard were part of early pro football until the **color ban** of 1934 to 1945.",
+  "Kenny Washington, a UCLA star kept out of the NFL in his prime, was signed by the Rams in 1946 after pressure over the public Coliseum lease.",
+  "Quarterback integrated last, as Willie Thrower played briefly in 1953 and Marlin Briscoe's 14 touchdown passes in 1968 did not earn him the job.",
+  "A federal stadium lease also forced the last all-white team, the Washington Redskins, to integrate in 1962."
+ ],
+ "footnotes": {
+  "bruins": {
+   "kind": "digression",
+   "title": "Four sports",
+   "text": "Jackie Robinson lettered in four sports at UCLA: football, basketball, track and baseball, which was considered his weakest."
+  },
+  "pollard": {
+   "kind": "digression",
+   "title": "The Pollard Alliance",
+   "text": "Pollard entered the Pro Football Hall of Fame in 2005. The Fritz Pollard Alliance, founded in 2003 to push for minority hiring in the NFL, was formed the same year the league adopted the Rooney Rule, which requires teams to interview minority candidates for head coaching jobs."
+  },
+  "strode": {
+   "kind": "digression",
+   "title": "Woody Strode's second career",
+   "text": "Strode was 31 when the Rams signed him and played only one season. He became a film actor, best known as the gladiator who refuses to kill Kirk Douglas's character in Spartacus (1960) and for John Ford's Sergeant Rutledge and The Man Who Shot Liberty Valance."
+  },
+  "briscoe": {
+   "kind": "digression",
+   "title": "The Magician",
+   "text": "Briscoe had been a quarterback at Omaha, where his scrambling earned him the nickname the Magician. Denver drafted him in the fourteenth round as a defensive back, and he had asked for a tryout at quarterback as a condition of signing."
+  }
+ }
+}
