@@ -54,7 +54,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The modern field dimensions date to 1912: 100 yards from goal line to goal line, plus a 10-yard **end zone** beyond each for 120 yards total, and 53⅓ yards (160 feet) wide. Yard lines run across every five yards, numbered every ten from each goal line up to the 50 at midfield, so a team on its own 25 has 75 yards left to score. Two rows of short **hash marks** run down the middle. When a play finishes near a sideline, officials move the ball inward to the nearer hash mark, keeping every snap between the hashes.[^hashes]"
+          "text": "The early field was bigger. The rugby-style rules of 1876 laid it out 140 yards long and 70 wide, and in 1879 the colleges shrank it to 110 yards by 53⅓ (160 feet). There was no end zone. As in rugby, a team scored by carrying the ball over the opponent's goal line and touching it to the ground, which is where the word **touchdown** comes from."
+        },
+        {
+          "type": "text",
+          "text": "The width has stayed at 160 feet ever since. When the rules committee looked for ways to open up the game in 1906, some members wanted a much wider field. The story usually told is that Harvard's concrete stadium, opened in 1903, had no room for one, so the committee legalized the forward pass instead. The length reached its modern form in 1912: 100 yards between the goal lines, with a 10-yard **end zone** beyond each where a pass could be caught for a touchdown, 120 yards in all."
+        },
+        {
+          "type": "text",
+          "text": "Yard lines cross the field every five yards, numbered every ten from each goal line up to the 50 at midfield, so a team on its own 25 has 75 yards to go. Until 1933 a play that ended a step from the sideline restarted right there, with the offense jammed against the edge, and teams often spent a down just running the ball back toward the middle. The NFL's answer that year was the **hash marks**, two rows of short lines down the middle of the field: when a play ends outside them, the ball comes in to the nearer one. The league has pulled its hashes closer together over the years, and since 1972 they have lined up with the goalpost uprights.[^hashes]"
         },
         {
           "type": "diagram",
@@ -97,7 +105,9 @@
           "caption": "First and 10: a run off the right side from the I formation, against a 4-3 defense.",
           "task": "Run the play to the whistle",
           "goal": "watch",
-          "options": { "play": "first-down" }
+          "options": {
+            "play": "first-down"
+          }
         },
         {
           "type": "text",
