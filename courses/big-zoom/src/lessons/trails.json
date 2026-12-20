@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**The challenge.** The picture you want is a classic: the northern sky as a set of circles, hundreds of bright arcs all turning round one point, with a dark ridge below. You set the P950 on a tripod at 24 mm, point it north, and leave the shutter open as long as the camera allows. What comes back is a grey-black frame speckled with coloured noise, a few short white dashes, and an orange glow from the town along the bottom. The circles need two hours of exposure, and a small sensor cannot take two hours in one go."
+          "text": "**The challenge.** The picture you want is a classic: the northern sky as a set of circles, hundreds of bright arcs all turning round one point, with a dark ridge below. You set the P950 on a tripod at 24 mm, point it north, and leave the shutter open as long as the camera allows. What comes back is a gray-black frame speckled with colored noise, a few short white dashes, and an orange glow from the town along the bottom. The circles need two hours of exposure, and a small sensor cannot take two hours in one go."
         },
         {
           "type": "diagram",
@@ -22,7 +22,7 @@
         },
         {
           "type": "text",
-          "text": "In this lesson we will work out how far a star moves on the sensor during one exposure, which tells us both how to keep stars as points and how to build trails out of many short frames, and we will find the one star that hardly moves at all."
+          "text": "How far a star moves on the sensor during one exposure tells you both how to keep stars as points and how to build trails out of many short frames. One star hardly moves at all."
         }
       ]
     },
@@ -59,7 +59,7 @@
         },
         {
           "type": "text",
-          "text": "Night photographers have long used a rule of thumb, the **500 rule**: the longest exposure before stars trail, in seconds, is 500 divided by the focal length. It dates from film, when a trail had to be large to show in a print. On a 16-megapixel sensor, whose pixels are far smaller than the detail a print from film could show, it is too generous: at 24 mm it allows 21 seconds, which leaves a trail about five pixels long. A star still looks like a point if it moves no more than about two pixels, which at 24 mm takes about 8 seconds. At 2000 mm a star smears two pixels in a tenth of a second, which matters for Jupiter's moons in the next lesson.[^dec]"
+          "text": "Night photographers have long used a rule of thumb, the **500 rule**: the longest exposure before stars trail, in seconds, is 500 divided by the focal length. It dates from film, when a trail had to be large to show in a print. On a 16-megapixel sensor, whose pixels are far smaller than the detail a print from film could show, it is too generous: at 24 mm it allows 21 seconds, which leaves a trail about five pixels long. A star still looks like a point if it moves no more than about two pixels, which at 24 mm takes about 8 seconds. At 2000 mm a star smears two pixels in a tenth of a second, which matters for Jupiter's moons in the next lesson.[^dec][^npf]"
         }
       ]
     },
@@ -87,7 +87,7 @@
         },
         {
           "type": "text",
-          "text": "In practice: set 24 mm and focus manually at infinity, checking on a bright star or a distant light magnified on the screen, since autofocus cannot find a star. Use a sturdy tripod and turn the stabiliser off. Go where the sky is dark, away from town glow and with the town behind you. Two and a half hours on a cold night drains a battery fast, so start with a full one and keep a spare warm in a pocket. On a clear night the lens cools below the air, and moisture from the air condenses on it as dew, fogging the picture; a lens hood slows the cooling. Aircraft and satellites cross the frame as dotted or straight lines; you can remove them from the frames later, or keep them as part of the night."
+          "text": "In practice: set 24 mm and focus manually at infinity, checking on a bright star or a distant light magnified on the screen, since autofocus cannot find a star. Use a sturdy tripod and turn the stabilizer off. Go where the sky is dark, away from town glow and with the town behind you. Two and a half hours on a cold night drains a battery fast, so start with a full one and keep a spare warm in a pocket. On a clear night the lens cools below the air, and moisture from the air condenses on it as dew, fogging the picture; a lens hood slows the cooling. Aircraft and satellites cross the frame as dotted or straight lines; you can remove them from the frames later, or keep them as part of the night."
         }
       ]
     },
@@ -96,11 +96,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At the centre of the northern circles is **Polaris**, the pole star. It is not especially bright, but it lies less than a degree from the point in the sky that the Earth's axis points to, so it draws only a tiny circle of its own while every other star wheels round it. To find it, find the two stars that make the end of the Big Dipper's bowl farthest from the handle, and follow the line through them, out of the bowl's open top, for about five times the gap between them."
+          "text": "At the center of the northern circles is **Polaris**, the pole star. It is not especially bright, but it lies less than a degree from the point in the sky that the Earth's axis points to, so it draws only a tiny circle of its own while every other star wheels round it. To find it, find the two stars that make the end of the Big Dipper's bowl farthest from the handle, and follow the line through them, out of the bowl's open top, for about five times the gap between them."
         },
         {
           "type": "text",
-          "text": "Its height above your northern horizon is your latitude. The reasoning rests on the same two ideas as Eratosthenes's in *Two shadows*: light from a very distant source arrives in parallel rays, and angles on the ground match angles at the Earth's centre. Polaris is so far away that its light reaches every part of the Earth in parallel rays, all running parallel to the Earth's axis. Your horizon is the flat ground under your feet, at right angles to the line from the Earth's centre up through you. At the North Pole the horizon is at right angles to the axis, and Polaris is overhead. At the equator the horizon runs parallel to the axis, and Polaris sits on the horizon. In between, the tilt follows your latitude, the angle between you and the equator measured at the Earth's centre: your horizon is tilted to the axis by the same angle, so Polaris stands that many degrees up."
+          "text": "Its height above your northern horizon is your latitude. The reasoning rests on the same two ideas as Eratosthenes's in *Two shadows*: light from a very distant source arrives in parallel rays, and angles on the ground match angles at the Earth's center. Polaris is so far away that its light reaches every part of the Earth in parallel rays, all running parallel to the Earth's axis. Your horizon is the flat ground under your feet, at right angles to the line from the Earth's center up through you. At the North Pole the horizon is at right angles to the axis, and Polaris is overhead. At the equator the horizon runs parallel to the axis, and Polaris sits on the horizon. In between, the tilt follows your latitude, the angle between you and the equator measured at the Earth's center: your horizon is tilted to the axis by the same angle, so Polaris stands that many degrees up."
         },
         {
           "type": "diagram",
@@ -140,7 +140,7 @@
                   "Each pixel covers far less sky, so the same motion crosses more pixels",
                   "Stars move faster across a narrow field of view",
                   "The long end of the lens lets in less light",
-                  "The stabiliser works only at the wide end"
+                  "The stabilizer works only at the wide end"
                 ],
                 "answer": 0,
                 "why": "The sky turns at the same rate whatever the lens. At 2000 mm one pixel covers 0.77 arcseconds against 64 at 24 mm, so the star crosses about 80 times as many pixels in the same time."
@@ -226,6 +226,11 @@
       "kind": "digression",
       "title": "The pole star of the pyramids",
       "text": "The Earth's axis wobbles like a slowing top, tracing a circle about 47 degrees across in the northern sky every 26,000 years. Around 2700 BC, when the Great Pyramid was being built, the pole lay near the faint star Thuban in Draco. Polaris will be closest to the pole around the year 2100, and in about 12,000 years the bright star Vega will be near it."
+    },
+    "npf": {
+      "kind": "technical",
+      "title": "Beyond the 500 rule",
+      "text": "Newer rules, such as the NPF rule, work out the longest sharp exposure from the sensor's pixel size, the aperture and the star's declination, instead of from the grain of film."
     }
   }
 }

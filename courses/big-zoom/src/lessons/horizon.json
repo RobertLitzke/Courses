@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "The camera is right. In this lesson we will see why the rising Moon really is a little smaller, look at the old and unfinished argument about why it looks larger, and then find what the air does to a Moon near the horizon, and a change in the Moon's size over the month that the camera records and the eye misses."
+          "text": "The camera is right. The rising Moon really is a little smaller, and why it looks larger is an old argument that is still unfinished. The air also changes a Moon near the horizon, and the Moon's size changes over the month in a way the camera records and the eye misses."
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At 2000 mm each pixel of the P950's sensor covers about 0.77 arcseconds of sky, so the Moon, about 31 arcminutes across, spans about 2,400 pixels: a ruler with 2,400 marks. Measure the width, not the height, since the air near the horizon squashes the Moon from top to bottom, as we will see below."
+          "text": "At 2000 mm each pixel of the P950's sensor covers about 0.77 arcseconds of sky, so the Moon, about 31 arcminutes across, spans about 2,400 pixels: a ruler with 2,400 marks. Measure the width, not the height, since the air near the horizon squashes the Moon from top to bottom, as explained below."
         },
         {
           "type": "text",
-          "text": "The rising Moon is smaller because it is farther away. When the Moon is overhead you stand on the side of the Earth facing it, one Earth radius (6,400 km) closer to it than the Earth's centre is. When it is on the horizon you are off to one side, and you are about as far from it as the Earth's centre is. So the rising Moon is farther away by about one Earth radius, 1.7% of its distance, and 1.7% narrower than it would be overhead: about 40 pixels at 2000 mm. From Seattle the Moon never stands straight overhead; three hours after rising it is perhaps 30 degrees up, and the difference is under 1%, as in the challenge."
+          "text": "The rising Moon is smaller because it is farther away. When the Moon is overhead you stand on the side of the Earth facing it, one Earth radius (6,400 km) closer to it than the Earth's center is. When it is on the horizon you are off to one side, and you are about as far from it as the Earth's center is. So the rising Moon is farther away by about one Earth radius, 1.7% of its distance, and 1.7% narrower than it would be overhead: about 40 pixels at 2000 mm. From Seattle the Moon never stands straight overhead; three hours after rising it is perhaps 30 degrees up, and the difference is under 1%, as in the challenge."
         },
         {
           "type": "text",
@@ -54,7 +54,7 @@
         },
         {
           "type": "text",
-          "text": "In 1962 the psychologists Lloyd Kaufman and Irvin Rock tested it with an apparatus built round a sheet of half-silvered glass, through which an observer saw the real sky with a lit disc reflected into it, so that an artificial Moon seemed to hang either over the horizon or high up, and asked people to adjust a second Moon to match. With the land in view, the horizon Moon was judged about a third to a half larger than the high one. With the land hidden from view, so that the horizon Moon hung in an empty sky, the effect almost disappeared.[^tube] The ground in view is needed for the illusion. Why the brain uses it in this way is still argued over: some researchers hold that the horizon Moon looks larger and nearer at the same time, which the simple apparent distance account does not explain. The question remains open."
+          "text": "In 1962 the psychologists Lloyd Kaufman and Irvin Rock tested it with an apparatus built round a sheet of half-silvered glass, through which an observer saw the real sky with a lit disk reflected into it, so that an artificial Moon seemed to hang either over the horizon or high up, and asked people to adjust a second Moon to match. With the land in view, the horizon Moon was judged about a third to a half larger than the high one. With the land hidden from view, so that the horizon Moon hung in an empty sky, the effect almost disappeared.[^tube] The ground in view is needed for the illusion. Why the brain uses it in this way is still argued over: some researchers hold that the horizon Moon looks larger and nearer at the same time, which the simple apparent distance account does not explain. The question remains open."
         }
       ]
     },
@@ -72,13 +72,13 @@
         {
           "type": "interactive_diagram",
           "id": "squash",
-          "caption": "The Moon at different heights above a flat horizon, with the squash, dimming and colour that the air gives it",
+          "caption": "The Moon at different heights above a flat horizon, with the squash, dimming and color that the air gives it",
           "task": "Lower the Moon to within a degree of the horizon",
           "goal": "low"
         },
         {
           "type": "text",
-          "text": "For the photograph this means more exposure than the high Moon needs: a Moon 5 degrees up wants about two and a half stops more than a high full Moon's 1/300 s, around 1/60 s at f/6.5 and ISO 100, and one within a degree or two of the horizon five stops or more. Haze changes the figure from night to night, so check the histogram. The Moon also rises fast against the land in a long-lens frame, its own width in about two minutes, so take frames often. Look up the moonrise time and direction for your spot; a ridge or a line of trees hides the true horizon, and the Moon clears it a few minutes late.[^plan]"
+          "text": "For the photograph this means more exposure than the high Moon needs: a Moon 5 degrees up wants about two and a half stops more than a high full Moon's 1/300 s, around 1/60 s at f/6.5 and ISO 100, and one within a degree or two of the horizon five stops or more. Haze changes the figure from night to night, so check the histogram. The Moon also rises fast against the land in a long-lens frame, its own width in about two minutes, so take frames often. Look up the moonrise time and direction for your spot; a ridge or a line of trees hides the true horizon, and the Moon clears it a few minutes late.[^plan][^extinction]"
         }
       ]
     },
@@ -131,7 +131,7 @@
                 "ask": "In Kaufman and Rock's experiments, what made the horizon Moon look larger?",
                 "choices": [
                   "Seeing the ground stretching away toward it",
-                  "The redder colour of the light near the horizon",
+                  "The redder color of the light near the horizon",
                   "Moist air between the eye and the Moon",
                   "Looking straight ahead instead of upward"
                 ],
@@ -206,7 +206,12 @@
     "nolle": {
       "kind": "digression",
       "title": "Where the word came from",
-      "text": "The astrologer Richard Nolle coined \"supermoon\" in 1979, for a new or full Moon in the nearest tenth of its range of distances. Astronomers call it a perigee full Moon (or perigee syzygy), and point out that it raises the tides by a few centimetres more than usual and changes little else."
+      "text": "The astrologer Richard Nolle coined \"supermoon\" in 1979, for a new or full Moon in the nearest tenth of its range of distances. Astronomers call it a perigee full Moon (or perigee syzygy), and point out that it raises the tides by a few centimeters more than usual and changes little else."
+    },
+    "extinction": {
+      "kind": "technical",
+      "title": "Colored rims",
+      "text": "Near the horizon the air also spreads the colors of the Moon's light slightly, like a weak prism, so a tightly cropped frame at 2000 mm can show a faint bluish-green fringe on the upper rim and a reddish one on the lower rim."
     }
   }
 }
