@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { at, ballAt, withVariant, type Play } from '../src/play';
+import { track } from '../src/motion';
 import { eligible, playProblems } from '../src/rules';
 import { boardFigure } from '../src/board';
 import { emptyProgress } from 'didactics/progress';
@@ -28,11 +29,40 @@ const dive: Play = {
 
 describe('a play', () => {
   it('moves along its path and hands the ball on', () => {
-    expect(at(dive.players.find((p) => p.id === 'HB')!.path, 0.5)).toEqual([0.45, -3.5]);
+    const hb = dive.players.find((p) => p.id === 'HB')!.path;
+    expect(at(hb, 1)).toEqual([0.9, -1]);
+    const mid = at(hb, 0.5);
+    expect(mid[1]).toBeGreaterThan(-6);
+    expect(mid[1]).toBeLessThan(-1);
     expect(ballAt(dive, 0.05).air).toBeTruthy();
     expect(ballAt(dive, 0.3).holder).toBe('QB');
     expect(ballAt(dive, 1).holder).toBe('HB');
     expect(at(withVariant(dive, 'b').players.find((p) => p.id === 'HB')!.path, 2)).toEqual([5, 5]);
+  });
+
+  it('moves smoothly: no jump in speed at a key, a standstill at each end', () => {
+    const hb = dive.players.find((p) => p.id === 'HB')!.path;
+    const speed = (t: number) => { const a = at(hb, t - 0.005), b = at(hb, t + 0.005); return Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.01; };
+    expect(Math.abs(speed(0.99) - speed(1.01))).toBeLessThan(0.3);
+    expect(speed(0.006)).toBeLessThan(0.3);
+    expect(speed(1.994)).toBeLessThan(0.3);
+  });
+
+  it('keeps players moving after their paths end, chasing the runner', () => {
+    const run: Play = {
+      ...dive,
+      players: dive.players.map((p) => (p.id === 'D5' ? { ...p, path: [...p.path, [0, 2, 0.6]] as typeof p.path } : p)),
+    };
+    const moves = track(run);
+    // A free defender, done with his path at 0.6 s, chases the runner once he has the ball.
+    const d = (t: number) => moves.at('D5', t);
+    const hb = (t: number) => moves.at('HB', t);
+    const gap = (t: number) => Math.hypot(d(t)[0] - hb(t)[0], d(t)[1] - hb(t)[1]);
+    expect(d(2.5)).not.toEqual(d(0.6));
+    expect(gap(2.9)).toBeLessThan(1.6);
+    // Before the handoff there is no runner to chase, so a defender with no path holds his spot.
+    expect(moves.at('D0', 0.5)).toEqual(moves.at('D0', 0));
+    expect(moves.at('D0', 2.9)).not.toEqual(moves.at('D0', 0));
   });
 
   it('is legal, with the backs and the ends eligible', () => {
