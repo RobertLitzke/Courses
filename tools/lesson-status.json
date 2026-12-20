@@ -558,13 +558,16 @@
           "gemini": "done"
         },
         "routes": {
-          "student": "done"
+          "student": "done",
+          "gemini": "done"
         },
         "fronts": {
-          "student": "done"
+          "student": "done",
+          "gemini": "done"
         },
         "shells": {
-          "student": "done"
+          "student": "done",
+          "gemini": "done"
         }
       }
     }
