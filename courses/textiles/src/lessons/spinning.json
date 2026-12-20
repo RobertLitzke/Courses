@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The Viking Ship Museum in Roskilde, Denmark, builds full-size copies of the ships found sunk in the fjord nearby, and sails them. Its reconstructions raised a question nobody had needed to ask: how much work went into a sail. A large Viking ship carried a square sail of woven wool of around 100 square metres or more. The textile archaeologist Eva Andersson Strand worked it out from timed experiments in which spinners and weavers used copies of Viking Age tools. Her estimate was that spinning and weaving the cloth for a sail of about 120 square metres would take four women working ten-hour days a full year."
+          "text": "The Viking Ship Museum in Roskilde, Denmark, builds full-scale reconstructions of ships excavated from the nearby fjord and sails them at sea. Making those replicas work showed historians how much work went into the cloth. A large Viking warship carried a square wool sail covering roughly 100 to 120 square metres. Using timed trials with replica Viking Age tools, textile archaeologist Eva Andersson Strand estimated that spinning and weaving the fabric for a 120-square-metre sail took four women working ten-hour days an entire year."
         },
         {
           "type": "diagram",
@@ -22,7 +22,7 @@
         },
         {
           "type": "text",
-          "text": "Most of those hours went into spinning. In this lesson we look at how hand spinning works, do the arithmetic that explains why it took so long, and see who did it. The numbers matter for the rest of the course. Until the 18th century, cloth was the most labour-intensive thing most households made, and the slowest step in making it was turning fibre into yarn."
+          "text": "Spinning took most of those hours. Until the 18th century, textiles demanded more labour than almost anything else a household produced, and turning loose fibre into continuous yarn was by far the slowest step in the chain."
         }
       ]
     },
@@ -31,15 +31,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Lesson 1 showed what twist does. Spinning has a second operation, just as important: **drafting**, drawing the prepared fibres out thin before the twist reaches them. A carded roll of cotton or wool is a loose mass of fibres. The spinner pulls a few of them out of it with one hand, letting them slide past each other until the strand is the thickness she wants, while the twist runs up into it from below and locks the fibres where they are. Draft too little and the yarn is thick and lumpy; draft too much and it thins to nothing and breaks. Every spinning machine of the 18th century, in lesson 14, is a way of drafting and twisting without hands."
+          "text": "Lesson 1 showed how twist locks short fibres together into strong yarn. Hand spinning depends equally on a second movement called **drafting**: drawing fibres out to an even thickness just before twist enters them. Starting from a fluffy carded roll of wool or cotton, the spinner pinches and pulls a thin stream of fibres with one hand so they slide past one another to the desired diameter, while twist travels up from below to lock them in place. Pull out too few fibres and the strand snaps; let too many slip through and the yarn turns thick and lumpy. Every 18th-century spinning machine in lesson 14 was designed to automate this exact pairing of drafting and twisting."
         },
         {
           "type": "text",
-          "text": "The **spindle** supplies the twist. It is a stick, usually 20 to 30 cm long, with a weight called a **whorl** near one end. The spinner sets it spinning with a flick of the fingers or a roll along the thigh and lets it hang from the yarn (a drop spindle) or rest its tip in a bowl or on the ground (a supported spindle). The whorl works as a flywheel, keeping the spindle turning for several seconds. When a length of yarn has been drafted and twisted, the spinner winds it onto the spindle's shaft and starts again. A heavy whorl spins thick yarn; a light one spins fine yarn, and archaeologists use the weights of whorls found on a site to work out what kind of cloth was made there. Spinners in India made the finest cotton yarns in the world on small supported spindles turned in a dish."
+          "text": "Before the wheel, twist came from a hand **spindle**: a wooden or bone stick roughly 20 to 30 cm long, weighted near one end with a disc or bead called a **whorl**. The spinner twirls the shaft with fingers or a roll along the thigh, either letting it dangle from the forming thread (a drop spindle) or resting its tip in a small dish or on the floor (a supported spindle). Acting as a flywheel, the whorl keeps the shaft rotating for several seconds. Once an arm's length of yarn is spun, the spinner pauses, winds it onto the shaft, and starts another stretch. Heavy whorls supply the momentum needed for thick yarn, while light whorls spin rapidly enough for fine thread, letting archaeologists infer what fabrics an ancient settlement produced just by weighing its surviving whorls. Indian spinners produced the finest cotton thread in the world on tiny supported spindles spun in a dish."
         },
         {
           "type": "text",
-          "text": "A spindle is cheap, portable and silent, and it can be worked while walking, watching animals or minding children. Its disadvantage is speed. Each stretch of yarn has to be twisted, stopped and wound on by hand, and an experienced spinner makes somewhere around 30 to 100 metres of yarn an hour, depending on how fine it is."
+          "text": "A hand spindle is inexpensive, quiet, and portable enough to carry while walking, herding livestock, or watching children. Its drawback is output: stopping every few seconds to wind on finished yarn caps even a skilled spinner at roughly 30 to 100 metres per hour, depending on how fine the thread is."
         }
       ]
     },
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A woven cloth is two sets of yarn crossing each other. A square metre with 20 threads per centimetre each way contains 2,000 lengthwise threads a metre long and 2,000 crosswise threads a metre long: 4,000 metres of yarn. At 60 metres an hour, that is about 67 hours of spinning for one square metre, before anyone has woven anything. Weaving is faster per metre of yarn, because one pass of the shuttle lays down a whole width of thread. The figure makes the same estimate for three pieces of cloth."
+          "text": "Simple arithmetic shows why spinning dominated household labour. A single square metre of medium cloth woven with 20 threads per centimetre in both directions holds 2,000 lengthwise threads and 2,000 crosswise threads, each a metre long, totalling 4,000 metres of yarn. At 60 metres an hour, spinning that yarn takes about 67 hours before a single thread reaches the loom. Weaving consumes yarn far faster, since each pass of the shuttle lays down a full cloth-width at once. The chart below runs the same rough calculation for three familiar pieces of cloth."
         },
         {
           "type": "interactive_diagram",
@@ -59,7 +59,7 @@
         },
         {
           "type": "text",
-          "text": "Three things follow from this arithmetic. First, cloth was expensive: in most of the world before 1800, a set of clothes represented weeks or months of someone's labour, and clothes were mended, remade, handed down, pawned and stolen. Second, finer cloth cost far more, because doubling the threads per centimetre doubles the yarn, and fine yarn is also spun more slowly. Third, one weaver needed several spinners to keep a loom busy. The exact number depended on the cloth and the tools, but every estimate puts it well above one, and that imbalance is where lesson 14 begins."
+          "text": "Three historical realities follow straight from those numbers. First, cloth was valuable property: before 1800, a single outfit represented weeks or months of labour, so garments were routinely patched, remade, bequeathed in wills, pawned, and stolen. Second, fine cloth cost far more than coarse cloth, because doubling thread density doubles the required length of yarn while also slowing down the spinner. Third, keeping a single loom supplied took several full-time spinners, creating the chronic bottleneck where lesson 14 picks up."
         }
       ]
     },
@@ -68,7 +68,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The **spinning wheel** turns the spindle with a belt from a large hand-turned wheel, so the spindle runs continuously and fast. Where it was invented is disputed: China, India and the Islamic world all have claims. The first clear picture of one is in a manuscript painted in Baghdad in 1237, and wheels appear in Europe by about 1280. The early European wheel, later called the great wheel, still made yarn in two separate steps: the spinner drafted and twisted a length while turning the wheel, then changed the angle of the yarn and wound it on. In the late 15th century a device called the **flyer**, a U-shaped arm that turns around the bobbin and guides the yarn onto it as it twists, let the wheel twist and wind at the same time, and in the 16th century a **treadle**, a pedal that turns the wheel by foot, freed both of the spinner's hands for drafting."
+          "text": "The **spinning wheel** mounts the spindle horizontally and drives it with a belt from a large hand-cranked wheel, spinning it much faster than human fingers can. Historians still debate whether the device originated in China, India, or the Islamic world: the earliest unambiguous illustration comes from a 1237 Baghdad manuscript, followed by a Chinese painting around 1270 and European records by about 1280. Early European models, later called great wheels, still split spinning into two alternating motions: the spinner turned the wheel while drafting and twisting a stretch of yarn, then reversed slightly and changed angle to wind it onto the spindle. In the late 15th century, the **flyer** (a U-shaped arm rotating around a bobbin) allowed twisting and winding to happen simultaneously, and in the 16th century a foot **treadle** freed both hands to draft continuously."
         },
         {
           "type": "diagram",
@@ -81,7 +81,7 @@
         },
         {
           "type": "text",
-          "text": "The wheel was faster than the spindle, perhaps two or three times faster for ordinary yarn, but it did not replace it quickly. Wheels cost money and stood in one place. Early wheel-spun yarn was also thought weaker, and some European **guilds** (associations of craft workers that set the rules for a trade in a town) at first allowed it only for weft, the crosswise thread that is under less strain. Spindles stayed in use across Europe for centuries after the wheel arrived, and in parts of the Andes and South Asia they are still in use."
+          "text": "Although a wheel doubled or tripled a spinner's output on ordinary yarns, spindles did not vanish overnight. Wheels cost money and anchored the spinner to one room, whereas a spindle travelled everywhere. Early wheel-spun yarn was also judged softer and less even than spindle-spun thread, prompting European craft **guilds** (urban trade associations that regulated quality) to restrict wheel yarn to the crosswise weft rather than the heavily tensioned warp.[^speyer] Drop spindles remained common across Europe for centuries after wheels arrived, and spinners in parts of the Andes and South Asia still use them today."
         }
       ]
     },
@@ -90,15 +90,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In almost every society that has left records, spinning was women's work, and so was much of the weaving. Elizabeth Wayland Barber has pointed out why: spinning can be picked up and put down at any moment, is not dangerous, and can be done while looking after small children, which other essential work such as hunting or ploughing could not. English keeps traces of this. An unmarried woman came to be called a **spinster**, since spinning was the usual work of unmarried women in a household, and the mother's side of a family was the **distaff side**, after the stick that held the unspun fibre."
+          "text": "Across nearly every documented pre-industrial society, spinning fell primarily to women, along with much domestic weaving. Archaeologist Elizabeth Wayland Barber explained why: spinning is safe, interruptible at a second's notice, and easy to resume while tending young children, unlike hunting, felling timber, or ploughing. Everyday English still preserves that division of labour. An unmarried woman became a **spinster** because spinning was her expected household role, and a mother's lineage was called the **distaff side**, named for the staff that held unspun fibre."
         },
         {
           "type": "text",
-          "text": "Because spinning filled every free hour, it was almost invisible in accounts of the economy. It was done at home, between other tasks, often for no wage at all, and the yarn went into the family's own cloth or was sold in small amounts to a clothier. That invisibility matters later. When machines took over spinning in the 18th century, the first work to disappear was home spinning, which had been paid income for a great many women."
+          "text": "Because women spun in snatches between cooking, childcare, and farm chores, much of their output went uncounted in official economic records, either woven for household wear or sold in small bundles to local clothiers. Yet spinning also provided cash wages for a great many rural households, which meant that when 18th-century spinning machines arrived, home spinners were the first workers to lose their livelihood."
         },
         {
           "type": "text",
-          "text": "Yarn has a measure of fineness, called its **count**. In the English system for cotton, the count is the number of hanks (skeins of a fixed length, here 840 yards) that weigh one pound, so higher counts are finer. Other systems, such as tex, run the other way. Ordinary cloth uses counts of 10 to 40. Bengal's hand spinners made yarn far finer than that for the muslins of Dhaka, finer than any European spinner or machine could manage until the 1780s, which is part of the story of lesson 12.[^count]"
+          "text": "Spinners and merchants measure yarn fineness by its **count**. In the traditional English cotton system, the count is how many 840-yard hanks (skeins) it takes to weigh one pound, so higher numbers mean finer thread; modern metric systems like tex work in reverse. Everyday woven fabrics use counts between 10 and 40. Hand spinners in Bengal spun far finer yarn than that for the muslins of Dhaka, finer than any European hand spinner could make and unmatched by European machinery until the 1780s, a rivalry that drives lesson 12.[^count][^dhaka]"
         }
       ]
     },
@@ -116,31 +116,31 @@
                 "ask": "A spinner's yarn keeps coming out thick and lumpy in places. Which part of spinning is going wrong?",
                 "choices": ["Drafting: the fibres are not drawn out evenly before twisting", "Plying: two singles have not been twisted together yet", "The whorl: it is too light to keep the spindle turning", "Retting: the flax was not soaked long enough to loosen"],
                 "answer": 0,
-                "why": "Drafting sets the thickness. Where the spinner lets too many fibres through before the twist runs in, the yarn is thick, and the twist then fixes it that way."
+                "why": "Drafting controls yarn thickness. Wherever too many fibres slip through before twist arrives, the twist locks that lump permanently into the thread."
               },
               {
                 "ask": "An archaeologist finds many very light spindle whorls at a site. What does that suggest?",
                 "choices": ["Fine yarn was being spun there", "Thick rope was being made there", "Spinning wheels were in use there", "Only plied yarn was made there"],
                 "answer": 0,
-                "why": "A light whorl turns fast with little momentum and suits fine yarn; a heavy whorl keeps a thick yarn turning. Whorl weights are evidence of what was spun."
+                "why": "Light whorls spin fast without snapping delicate thread, making them suited to fine yarn, whereas heavy whorls provide the momentum needed for coarse yarn."
               },
               {
                 "ask": "A cloth of the same size and weave has twice as many threads per centimetre in each direction as another, so its yarn must be finer. Roughly how does the spinning compare?",
                 "choices": ["About twice the yarn, and more than twice the hours", "The same, since the cloth is the same size", "A quarter as much, since finer yarn is lighter", "Half the hours, because finer yarn weighs less"],
                 "answer": 0,
-                "why": "Yarn length rises in proportion to thread density, and finer yarn is also spun more slowly, so fine cloth cost far more spinning."
+                "why": "Doubling the threads per centimetre in both directions doubles the total length of yarn needed, and spinning finer thread also is spun more slowly."
               },
               {
                 "ask": "Why did one weaver need several spinners?",
                 "choices": ["One pass of the shuttle uses far more yarn than a spinner makes in that time", "Weavers worked much longer days than spinners, so needed more yarn", "Spinners also had to make the yarn for the loom's frame and cords", "Each weaver worked several looms at once, so needed several spinners"],
                 "answer": 0,
-                "why": "Weaving uses yarn much faster than hand spinning produces it, so before machines, several spinners fed every loom."
+                "why": "A loom consumes yarn much faster than a hand spinner can produce it, so several spinners were needed to keep a single weaver supplied."
               },
               {
                 "ask": "Why did spinning wheels not replace spindles quickly in Europe?",
                 "choices": ["Wheels cost money and stayed home, and early wheel yarn seemed weaker", "Wheels were banned by the Church as a tool of idleness", "Wheels could spin only cotton, which Europe did not grow", "Spindles were faster than wheels for every kind of yarn"],
                 "answer": 0,
-                "why": "The wheel was faster, but the spindle was cheap and portable, and some guilds at first allowed wheel-spun yarn only for weft."
+                "why": "Wheels were faster, yet spindles were cheap and portable, and early guilds often limited wheel-spun yarn to the weft because they distrusted its strength for warp."
               }
             ]
           }
@@ -148,12 +148,22 @@
       ]
     }
   ],
-  "summary": ["**Spinning is drafting plus twist.** The spinner draws fibres out thin, and twist locks them at that thickness.", "**Spinning took most of the hours in cloth.** A square metre of ordinary cloth holds thousands of metres of thread, so one weaver needed several hand spinners.", "**The spindle is cheap but slow.** A stick with a whorl as flywheel spins roughly 30 to 100 m of yarn an hour, and the faster wheel took centuries to replace it.", "**Spinning was women's work almost everywhere.** It fitted around childcare and other tasks, and it was mostly unpaid and unrecorded."],
+  "summary": ["**Spinning pairs drafting with twist.** The spinner draws fibres out to an even thickness, and twist locks them at that diameter.", "**Spinning consumed most of the labour in pre-industrial cloth.** One square metre of everyday fabric contains thousands of metres of thread, so several spinners had to supply every loom.", "**Hand spindles were portable but slow.** Weighted with a flywheel whorl, a spindle produces roughly 30 to 100 metres of yarn an hour, and the faster spinning wheel still took centuries to displace it.", "**Almost everywhere, spinning was women's work.** Easy to pick up and pause around childcare, it sustained households while remaining largely invisible in historical records."],
   "footnotes": {
+    "speyer": {
+      "kind": "digression",
+      "title": "Europe's earliest spinning wheel record",
+      "text": "The first documented mention of a spinning wheel in Europe is actually a restriction: around 1280, guild regulations in Speyer, Germany, permitted wheel-spun yarn in the weft while forbidding it in the warp. The likely reason is that early hand-turned wheels without flyers tended to produce uneven twist that snapped under loom tension."
+    },
     "count": {
       "kind": "technical",
       "title": "Why the count goes up as yarn gets finer",
-      "text": "The count fixes the weight and measures the length: a pound of count 20 cotton is 20 hanks, or 16,800 yards; a pound of count 100 is five times as long, so each yard weighs a fifth as much. Wool, linen and silk each have their own older systems, and modern yarn is often measured in tex, the weight in grams of 1,000 metres, where a higher number means a thicker yarn."
+      "text": "The English cotton count fixes the weight at one pound and measures the length: a pound of count 20 cotton holds 20 hanks (16,800 yards), while a pound of count 100 runs five times as long, meaning each yard weighs a fifth as much. Wool, linen, and silk each developed separate traditional counts, whereas modern industry often uses tex (grams per 1,000 metres), where larger numbers mean thicker yarn."
+    },
+    "dhaka": {
+      "kind": "digression",
+      "title": "Spinning Dhaka muslin at dawn",
+      "text": "Bengal's finest muslins relied on *phuti karpas*, a short-staple cotton grown along the banks of the Meghna and Shitalakshya rivers. Spinners worked mostly in the humid hours around dawn or over shallow bowls of water, because dry midday air caused the gossamer thread to snap, twisting it on slender bamboo spindles weighted with tiny clay whorls."
     }
   }
 }
