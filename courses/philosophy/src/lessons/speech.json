@@ -13,7 +13,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1859, a few months after the death of his wife, Harriet Taylor, with whom he had planned it,[^harriet] John Stuart Mill published *On Liberty*. Its second chapter is still the most quoted defence of free speech in English.[^voltaire] It contains a famous sentence: \"If all mankind minus one were of one opinion, and only one person were of the contrary opinion, mankind would be no more justified in silencing that one person, than he, if he had the power, would be justified in silencing mankind.\""
+          "text": "In February 1859, a few months after the death of his wife Harriet Taylor, who helped plan the book,[^harriet] John Stuart Mill published *On Liberty*. Its second chapter remains the most quoted defence of free speech in English.[^voltaire] One line stands out: \"If all mankind minus one were of one opinion, and only one person were of the contrary opinion, mankind would be no more justified in silencing that one person, than he, if he had the power, would be justified in silencing mankind.\""
         },
         {
           "type": "diagram",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "In lesson 17 we met Mill's harm principle: the only reason to interfere with someone's liberty against their will is to prevent harm to others. In this lesson we look at his argument for free speech, and then test it on three problems Mill did not face: recommendation feeds, trusting experts, and people whose words are not believed."
+          "text": "Lesson 17 introduced Mill's harm principle: interfering with someone's liberty against their will is justified only to prevent harm to others. His case for free speech also meets three modern problems he never faced: recommendation feeds, expert consensus and speakers whom audiences refuse to believe."
         }
       ]
     },
@@ -35,15 +35,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mill gave four reasons never to silence an opinion. First, it may be true. To silence it is to assume that you cannot be wrong, and history is full of confident majorities who were. Second, even if it is mostly false, it may contain part of the truth, which the accepted view lacks; truth on most questions, Mill thought, is found by combining partial views. Third, even if the accepted view is wholly true, people who never hear it challenged will hold it \"in the manner of a prejudice\", without knowing why. Fourth, the meaning of the view itself fades, until it becomes \"a dead dogma, not a living truth\"."
+          "text": "Mill gave four reasons against silencing any opinion. First, it may turn out true: suppressing it assumes infallibility, and history is full of confident majorities that were wrong. Second, even a mostly false view can carry a missing sliver of truth, since Mill thought complex truths emerge from combining partial perspectives. Third, even when the accepted view is wholly true, people who never hear it challenged hold it \"in the manner of a prejudice\", unable to explain why. Fourth, the doctrine gradually loses its force, hardening into \"a dead dogma, not a living truth\"."
         },
         {
           "type": "text",
-          "text": "The third reason is where this lesson's title comes from. \"He who knows only his own side of the case knows little of that.\" Mill said it is not enough to hear the other side from your own teachers, who will present it at its weakest. You must hear the arguments \"from persons who actually believe them; who defend them in earnest, and do their very utmost for them\"."
+          "text": "The title question grows out of that third reason. \"He who knows only his own side of the case knows little of that.\" Hearing opponents summarised by friendly teachers falls short, Mill insisted, since teachers serve up the weakest version. You need to hear arguments \"from persons who actually believe them; who defend them in earnest, and do their very utmost for them\"."
         },
         {
           "type": "text",
-          "text": "Mill did set a limit, and it is his harm principle. The opinion that corn dealers starve the poor, he said, may be printed in a newspaper. But it may justly be punished when shouted to an angry crowd gathered outside a corn dealer's house. The difference is not the opinion but the situation: in the second case, the words are a direct cause of harm."
+          "text": "Mill drew the boundary using his harm principle. Writing in a newspaper that corn dealers (grain merchants) starve the poor should stay legal.[^corn-laws] Shouting the same claim to an angry crowd gathered outside a corn dealer's house may justly be punished. What crosses the line is the setting: shouted at a furious mob, those words risk sparking immediate violence."
         },
         {
           "type": "interactive_diagram",
@@ -62,9 +62,9 @@
             ],
             "who": [
               "You chose Mill's answer.",
-              "You chose the answer of many of Mill's modern defenders, who add that time is limited and some questions are settled.",
-              "You chose the answer Mill wrote against, though he would agree some views are better answered than others.",
-              "Mill would say this is a good reason to hear the other side."
+              "You chose the reply many modern defenders of Mill give, pointing out that time is scarce and some questions are settled.",
+              "You chose the view Mill wrote against, though he granted some claims deserve sharper dismissal than others.",
+              "Mill would treat that hesitation as a good reason to listen closely."
             ]
           }
         }
@@ -75,15 +75,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mill pictured opinions meeting in public, in newspapers, pamphlets and meeting halls, where a person would come across views they did not hold. Many people now get their news through social media feeds chosen by software to keep them reading, which may show them mostly what they already agree with."
+          "text": "Mill imagined ideas clashing in newspapers, pamphlets and meeting halls where readers stumbled across rival views. Today many people encounter news through social media feeds tuned to keep them scrolling, often serving up opinions matching what they already believe."
         },
         {
           "type": "text",
-          "text": "The philosopher C. Thi Nguyen has drawn a useful distinction. In an **epistemic bubble**, you simply do not hear other voices: your friends and your feed all share your views. A bubble is easily burst, by showing people what they have missed. In an **echo chamber**, you do hear other voices, but you have been taught to distrust them: anyone outside is a liar, a dupe or paid. Hearing the other side does not help, and may make it worse, since each outside voice confirms that the outsiders are hostile. Mill's remedy works for bubbles. For echo chambers, Nguyen argued, what has to be repaired is trust."
+          "text": "The philosopher C. Thi Nguyen splits closed media worlds into two types. Inside an **epistemic bubble**, outside voices simply go unheard because your friends and feed share one outlook; exposing members to missing viewpoints can pop a bubble quickly. Inside an **echo chamber**, members *do* hear outside voices, yet are taught to distrust them as liars, dupes or paid shills. Forcing counter-arguments in can backfire, reinforcing the feeling that outsiders are hostile. Mill's cure handles bubbles well enough. Echo chambers, Nguyen argued, call for rebuilding trust first."
         },
         {
           "type": "text",
-          "text": "The evidence about feeds is mixed. Large studies, including experiments in which researchers changed what tens of thousands of users saw, have found that changing the feed had smaller effects on people's political views than many expected. People also choose what to read, and much polarisation predates social media."
+          "text": "Empirical evidence on social feeds remains mixed. Large field experiments altering what tens of thousands of users saw found smaller shifts in political attitudes than many commentators predicted. People also self-select what they read, and deep polarisation predated social media by decades."
         }
       ]
     },
@@ -92,7 +92,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mill's ideal reader hears all sides and judges for themselves. But on most questions, from vaccine safety to climate science, nobody can check the evidence personally. We have to trust experts. If a news programme gives a scientist and a lone dissenter equal time, it may suggest the experts are evenly split when they are not. In 2011 a review of the BBC's science coverage, led by the geneticist Steve Jones, criticised exactly this \"false balance\"."
+          "text": "Mill's reader weighs every argument personally. On specialised topics like vaccine safety or climate science, however, few laypeople can audit raw data themselves, leaving us reliant on experts. Giving a climate scientist and a lone sceptic equal airtime can make settled evidence look like a coin flip. A 2011 review of BBC science coverage, led by the geneticist Steve Jones, faulted exactly that habit of \"false balance\"."
         },
         {
           "type": "diagram",
@@ -129,11 +129,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mill's argument is about the right to speak. The British philosopher Miranda Fricker pointed out, in *Epistemic Injustice* (2007), that being allowed to speak is not the same as being heard. She described **testimonial injustice**: a speaker is given less credibility than they deserve because of a prejudice about who they are. Her examples are from fiction. In *To Kill a Mockingbird*, an all-white jury disbelieves Tom Robinson, a Black man, because of his race. In the film of *The Talented Mr Ripley*, a woman who rightly suspects Ripley of murder is dismissed with \"there's female intuition, and then there are facts\"."
+          "text": "Mill focused on the right to speak. In *Epistemic Injustice* (2007), British philosopher Miranda Fricker stressed how speaking freely falls short if audiences refuse to listen fairly. She named **testimonial injustice** as discounting a speaker's credibility because of prejudice against who they are. She draws on two well-known stories: in *To Kill a Mockingbird*, an all-white jury disbelieves Tom Robinson, a Black man, out of racial prejudice; in the film of *The Talented Mr Ripley*, a woman rightly suspecting Ripley of murder gets brushed off with \"there's female intuition, and then there are facts\"."
         },
         {
           "type": "text",
-          "text": "Fricker also described **hermeneutical injustice**: a group lacks the words to make sense of its own experience, because it has been shut out of the places where such words get made. Her example was sexual harassment. Before the term came into use in the mid-1970s,[^term] women who suffered it had no shared name for it, could not easily explain it to others, and were often told it was flirting or a joke. On this view, free speech requires both that no one is silenced and that people are heard fairly."
+          "text": "Fricker also identified **hermeneutical injustice**, where a group lacks shared vocabulary to name its own experience after being shut out of the rooms where terms take shape. Her classic case is sexual harassment. Before the phrase caught on in the mid-1970s,[^term] women facing it lacked a recognised label, struggled to explain what happened and often heard it waved away as flirting or a joke. Taken together, her account widens free speech beyond letting people talk, demanding that listeners take them seriously too."
         },
         {
           "type": "interactive_diagram",
@@ -152,9 +152,9 @@
             ],
             "who": [
               "You chose Mill's answer.",
-              "You chose a common compromise, which follows Mill's point that a view should be met by argument.",
-              "You chose the answer of critics who say that a platform is not a right, and that some speech harms the standing of others.",
-              "Universities themselves disagree, which is why the question keeps returning."
+              "You chose a common compromise, keeping Mill's emphasis on answering arguments with arguments.",
+              "You chose the position of critics who say holding a platform is a privilege rather than a right, and that some speech undermines others' standing.",
+              "Universities themselves remain split, keeping the issue alive."
             ]
           }
         }
@@ -165,7 +165,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mill's defence of free speech is still argued over, especially since the rise of social media. His harm principle is still the starting point of most debate, though many philosophers now count harms Mill did not, such as harm to people's standing as equals. Fricker's epistemic injustice has become one of the most cited ideas in recent philosophy, used in medicine, law and education. Nguyen's distinction between bubbles and echo chambers is widely used, and the evidence on how much feeds shape belief is still coming in."
+          "text": "Mill's case for free speech is still argued over, sharpened by social media and online moderation.[^marketplace] His harm principle remains the usual starting point, though many theorists now weigh harms Mill left out, including damage to people's equal civic standing. Fricker's epistemic injustice ranks among the most cited ideas in recent philosophy, applied across medicine, law and classrooms. Nguyen's split between bubbles and echo chambers is widely adopted, while researchers keep gathering evidence on how strongly algorithms actually shape belief."
         },
         {
           "type": "quiz",
@@ -194,7 +194,7 @@
                   "Free speech applies only to written opinions"
                 ],
                 "answer": 0,
-                "why": "The limit is the harm principle, not the content of the opinion."
+                "why": "Context triggers the harm principle, rather than the abstract content of the claim."
               },
               {
                 "ask": "How does Nguyen distinguish an echo chamber from an epistemic bubble?",
@@ -205,7 +205,7 @@
                   "There is no difference between them"
                 ],
                 "answer": 0,
-                "why": "Showing people other views bursts a bubble; an echo chamber needs trust repaired."
+                "why": "Outside views pop a bubble, whereas an echo chamber calls for rebuilding trust."
               },
               {
                 "ask": "What is testimonial injustice, in Fricker's sense?",
@@ -216,7 +216,7 @@
                   "Lacking the words to describe your experience"
                 ],
                 "answer": 0,
-                "why": "The last choice is hermeneutical injustice, her second kind."
+                "why": "Lacking shared vocabulary describes hermeneutical injustice, Fricker's second form."
               }
             ]
           }
@@ -225,26 +225,36 @@
     }
   ],
   "summary": [
-    "**Silencing a view assumes you cannot be wrong.** The silenced view may be true or partly true, Mill argued, and even a true view left unchallenged becomes dead dogma.",
-    "**Mill drew the limit at direct harm.** The opinion that corn dealers starve the poor may be printed, but not shouted at an angry crowd outside a corn dealer's house.",
-    "**Echo chambers need trust repaired.** Nguyen argued that a bubble bursts when people hear other voices, but an echo chamber has taught its members to distrust outside ones.",
-    "**Being allowed to speak is not being heard.** Fricker described testimonial injustice, which discounts a speaker through prejudice, and hermeneutical injustice, which leaves a group without words for its experience."
+    "**Silencing a view assumes infallibility.** A suppressed opinion may hold the truth or part of it, and Mill argued even true beliefs go stale as dead dogma without challenge.",
+    "**Mill drew the limit at direct harm.** Claiming corn dealers starve the poor belongs in print, whereas shouting it at a furious mob outside a dealer's house risks violence.",
+    "**Echo chambers call for rebuilding trust.** Nguyen argued that bubbles pop when outsiders break in, whereas echo chambers teach members to distrust outside voices.",
+    "**Speaking freely still falls short without being heard.** Fricker contrasted testimonial injustice (discounting speakers through prejudice) with hermeneutical injustice (lacking shared words for an experience)."
   ],
   "footnotes": {
     "harriet": {
       "kind": "digression",
       "title": "Harriet Taylor",
-      "text": "Mill dedicated On Liberty to her memory and called her the inspirer, and in part the author, of all that was best in his writings. Historians still argue over how much of the book was hers."
+      "text": "Mill dedicated *On Liberty* to her memory, calling her \"the inspirer, and in part the author, of all that is best in my writings\". Historians still debate exactly how large a share she wrote."
     },
     "term": {
       "kind": "technical",
       "title": "Naming harassment",
-      "text": "The term was used by a group of women at Cornell University in 1975, in support of Carmita Wood, a university employee who had resigned after unwanted advances from a professor and was refused unemployment benefit. Fricker uses the case as her main example."
+      "text": "Women organising at Cornell University popularised \"sexual harassment\" in spring 1975 while backing Carmita Wood, a university administrative assistant who had resigned after unwanted advances from a professor and been denied unemployment benefit. Fricker uses Wood's case as her central example."
     },
     "voltaire": {
       "kind": "technical",
       "title": "Not Voltaire",
-      "text": "The line \"I disapprove of what you say, but I will defend to the death your right to say it\" is often credited to Voltaire. It was written by Evelyn Beatrice Hall in 1906, in a book about him, as a summary of his attitude."
+      "text": "The famous line \"I disapprove of what you say, but I will defend to the death your right to say it\" is constantly attributed to Voltaire. It actually comes from Evelyn Beatrice Hall (writing as S. G. Tallentyre) in a 1906 biography summarising Voltaire's attitude."
+    },
+    "corn-laws": {
+      "kind": "digression",
+      "title": "Why \"corn dealers\"?",
+      "text": "In 19th-century British English, \"corn\" meant cereal grain broadly, especially wheat and oats. Grain prices had been an explosive political issue until Britain repealed the Corn Laws (import tariffs on grain) in 1846, thirteen years before *On Liberty*, so angry crowds attacking grain merchants felt vivid to Mill's readers."
+    },
+    "marketplace": {
+      "kind": "technical",
+      "title": "The marketplace of ideas",
+      "text": "Mill never used the phrase \"marketplace of ideas\". It grew out of American Supreme Court opinions echoing him: Justice Oliver Wendell Holmes Jr. defended \"free trade in ideas\" in 1919, and Justice Louis Brandeis wrote in 1927 that the remedy for bad speech is \"more speech, not enforced silence\"."
     }
   }
 }
