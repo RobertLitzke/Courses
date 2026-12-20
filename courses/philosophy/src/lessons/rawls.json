@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1928, in Baltimore, a seven-year-old boy called John Rawls fell ill with diphtheria. His younger brother Bobby, who was not allowed into the sick room, went in to keep him company, caught the disease and died. The next winter John had pneumonia, and passed it to another younger brother, Tommy, who also died. John lived, and developed a stammer that stayed with him for the rest of his life.[^brothers]"
+          "text": "In 1928, in Baltimore, seven-year-old John Rawls caught diphtheria. His younger brother Bobby, barred from the sickroom, slipped in to keep him company, caught the disease and died. The following winter John came down with pneumonia and passed it to another younger brother, Tommy, who also died. John survived with a lifelong stammer.[^brothers]"
         },
         {
           "type": "text",
-          "text": "Rawls served as an infantryman in the Pacific in the Second World War, in New Guinea, the Philippines and occupied Japan, where he saw Hiroshima weeks after the bomb. He came home having lost his Christian faith, and later became a professor of philosophy at Harvard. In 1971 he published *A Theory of Justice*, a long, slow book of about 600 pages that became the most discussed work of political philosophy of the 20th century. Its central question was how to share out the benefits and burdens of a society fairly, given that people are born into such different luck."
+          "text": "Rawls fought as an infantryman in the Pacific during the Second World War, serving in New Guinea, the Philippines and occupied Japan, where he saw Hiroshima weeks after the atomic bomb. He came home having lost his Christian faith and went on to teach philosophy at Harvard. In 1971 he published *A Theory of Justice*, a dense 600-page book that became the most discussed work of 20th-century political philosophy. Its core question: how should society share out its benefits and burdens fairly, given how heavily people's lives turn on birth and luck?"
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Hobbes, in lesson 11, imagined people agreeing to a government to escape the state of nature. Rawls kept the idea of an agreement but changed who makes it. He asked us to picture a meeting, which he called the **original position**, where people choose the basic rules of their society from behind a **veil of ignorance**. Behind the veil you know general facts about economics and human nature, but you do not know who you will be: your sex, race or class, whether you will be clever or slow, healthy or ill, what religion you will hold, or even what you will want from life."
+          "text": "In lesson 11, Hobbes imagined people agreeing on government to escape the state of nature. Rawls borrowed the contract idea while redesigning the bargainers. Picture an **original position** where people pick society's ground rules from behind a **veil of ignorance**. You know general facts about economics, psychology and human nature, yet nothing about who you personally will be: your sex, race or class, whether you turn out clever or slow, healthy or ill, religious or secular, or what goals you will care about."
         },
         {
           "type": "text",
-          "text": "The point of the veil is to make the choice fair. If you knew you would be rich, you would choose low taxes; if you knew you would be ill, you would choose free healthcare. Behind the veil nobody can rig the rules for their own position, because nobody knows their position. Whatever rules you would choose there, Rawls argued, are the just ones. The figure below gives you the choice, in a simplified form."
+          "text": "The veil forces fairness. If you knew you would be rich, you would favour low taxes; if you expected chronic illness, you would pick free healthcare. Stripped of that knowledge, nobody can tilt the rules towards their own position. Whatever rules emerge, Rawls argued, define justice. The simulation below lets you try a simplified version."
         },
         {
           "type": "interactive_diagram",
@@ -37,11 +37,11 @@
         },
         {
           "type": "text",
-          "text": "Rawls argued that people behind the veil would choose two principles. The first gives everyone the same basic liberties, such as freedom of speech, freedom of conscience and the right to vote, and these come before everything else. The second allows inequalities of wealth and power only on two conditions: the positions that pay more must be open to all under fair equality of opportunity, and the inequalities must work to the greatest benefit of the **least advantaged**. This second condition is the **difference principle**."
+          "text": "Rawls argued that people behind the veil would endorse two principles, ranked in strict order. First, everyone gets the same basic liberties (free speech, conscience, the right to vote), which cannot be traded away for extra wealth. Second, inequalities of income and power are permitted only if well-paid jobs stay open under fair equality of opportunity and if those inequalities bring the greatest benefit to the **least advantaged**. That final requirement is the **difference principle**."
         },
         {
           "type": "text",
-          "text": "The difference principle does not demand equality. If paying surgeons and engineers more leads to more growth, and the extra raises the incomes of the poorest above what they would get under strict equality, then the inequality is just. That is the society called Lifted floor in the figure. What it rules out is inequality that does nothing for the people at the bottom. Rawls also said nobody deserves their natural talents, any more than their parents' wealth: both are luck, and what we deserve is to be judged by rules that do not reward luck for its own sake."
+          "text": "The difference principle permits inequality. If paying surgeons and engineers more spurs growth that lifts the poorest households above strict equality, that gap is just (the society called Lifted floor above). What fails the test is inequality that leaves the bottom no better off. Rawls also argued that nobody deserves natural talent any more than inherited wealth: both arrive by luck, and fair rules avoid rewarding luck purely for its own sake."
         }
       ]
     },
@@ -50,11 +50,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Not everyone agreed that people behind the veil would look only at the worst-off. An economist, John Harsanyi, had used the same kind of thought experiment in 1953, nearly two decades before A Theory of Justice, and reached the opposite conclusion.[^harsanyi] If you do not know who you will be, he said, you should assume you have an equal chance of being anyone, and pick the society where your expected well-being, the average, is highest. That is utilitarianism, in lesson 17, derived from behind the veil. The figure treats income as well-being, and on that reckoning it picks Top-heavy; since money matters more to the poor, Harsanyi's own rule would lean further towards equality."
+          "text": "Critics questioned whether bargainers behind the veil would fixate solely on the worst-off. In 1953, eighteen years before *A Theory of Justice*, the economist John Harsanyi used a similar thought experiment and drew the opposite conclusion.[^harsanyi] With no way to know who you will be, he argued, treat every life as equally likely and choose the society with the highest average expected well-being. That produces utilitarianism (lesson 17) from behind the veil. Because the simulation treats income directly as well-being, its average rule picks Top-heavy; since an extra dollar matters more to the poor than to the rich, Harsanyi's own rule leans further towards equality."
         },
         {
           "type": "text",
-          "text": "Rawls answered that the choice behind the veil is not an ordinary bet. You choose once, for your whole life and your children's, and you cannot come back if it goes wrong. You also have no basis for assigning probabilities, since you do not know what sort of society you will be in. In those conditions, he argued, the rational rule is to make the worst outcome as good as possible, which decision theorists call **maximin**.[^rand] Harsanyi replied that nobody lives by maximin: anyone who would not cross a road because a car might hit them would never leave the house."
+          "text": "Rawls replied that choosing society's rules differs from placing an ordinary bet. You choose once, for your whole life and your children's, with no second try, and you lack any firm basis for assigning probabilities to which society you will face. Under those terms, he argued, rational choosers maximise the worst outcome, a rule decision theorists call **maximin**.[^rand] Harsanyi replied that nobody lives by maximin: anyone refusing to cross a street because a car could hit them would stay indoors forever."
         },
         {
           "type": "interactive_diagram",
@@ -73,15 +73,15 @@
             ],
             "who": [
               "You chose Rawls's rule.",
-              "You chose Harsanyi's rule, which is utilitarianism chosen behind the veil.",
-              "You chose what most groups chose when economists tested the veil in experiments in the 1980s.",
-              "Rawls and Harsanyi argued about it for twenty years without either moving."
+              "You chose Harsanyi's rule, deriving utilitarianism behind the veil.",
+              "You picked the rule most student groups chose when researchers tested the veil in 1980s experiments.",
+              "Rawls and Harsanyi debated the point for twenty years without either budging."
             ]
           }
         },
         {
           "type": "text",
-          "text": "When the economists Norman Frohlich and Joe Oppenheimer ran the choice as an experiment in the 1980s, with students who discussed it in groups and were then paid according to a randomly assigned income, very few groups chose Rawls's rule and very few chose Harsanyi's. Most chose to maximise the average with a floor that no one could fall below."
+          "text": "When the political scientists Norman Frohlich and Joe Oppenheimer tested this in lab experiments during the 1980s (letting groups debate the rules before paying them based on random income draws), very few picked pure Rawls and very few picked pure Harsanyi. Most chose the highest average protected by a firm income floor."
         }
       ]
     },
@@ -90,15 +90,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The most famous reply to Rawls came from a younger colleague in his own department. In *Anarchy, State, and Utopia* (1974), Robert Nozick argued that any rule which says what the final shares should look like, whether equality, the difference principle or anything else, is bound to be upset by free choices."
+          "text": "The best-known counterattack came from a younger colleague in Rawls's own department. In *Anarchy, State, and Utopia* (1974), Robert Nozick argued that free choices inevitably break any rule prescribing what final shares ought to look like, whether strict equality or the difference principle."
         },
         {
           "type": "text",
-          "text": "His example was the basketball player Wilt Chamberlain, then the best-known player in America. Suppose, Nozick said, that wealth is shared out exactly as your favourite principle requires. Chamberlain then signs a contract under which, at every home game, 25 cents from each ticket goes to him. A million people come to watch him in a season, happily dropping their quarters in a box with his name on it. At the end of the season he has 250,000 dollars, far more than anyone else, and your pattern is gone. But the starting shares were just, and everyone who paid chose freely, so the result cannot be unjust. To keep the pattern, Nozick said, the state would have to stop people from doing what they like with their own money, continually. \"Liberty upsets patterns.\""
+          "text": "His example was Wilt Chamberlain, then America's most famous basketball star. Suppose wealth starts out divided exactly as your favoured theory demands. Chamberlain signs a deal collecting 25 cents from every home ticket, dropped happily by fans into a box marked with his name. Over one season, a million spectators pay to watch him, handing him 250,000 dollars and upsetting your pattern. Yet the starting line was fair and every payment was voluntary, so how could the result be unjust? Preserving the pattern, Nozick warned, requires the state to police everyday spending continuously. \"Liberty upsets patterns.\""
         },
         {
           "type": "text",
-          "text": "For Nozick a distribution is just if it came about through just steps: things acquired fairly and passed on by free exchange or gift. He concluded that only a minimal state, protecting people against force, theft and fraud, could be justified, and that taxing earnings to fund welfare was \"on a par with forced labour\". Rawlsians replied that the background rules, of property, contract and tax, are themselves what is under discussion, and that Chamberlain's fans chose to pay knowing those rules."
+          "text": "In Nozick's view, a distribution is just whenever it grows out of fair steps: legitimately acquired holdings passed along by free trade or gift.[^entitlement] He concluded that only a minimal state guarding against force, theft and fraud is justified, calling taxation of earnings \"on a par with forced labour\". Rawlsians reply that the rules of property, contract and tax are themselves what the people behind the veil choose, and that Chamberlain's fans paid knowing those rules."
         },
         {
           "type": "interactive_diagram",
@@ -117,7 +117,7 @@
             "who": [
               "You chose Nozick's answer.",
               "You chose Rawls's answer.",
-              "Nozick himself said, 15 years later, that his view had been seriously inadequate."
+              "Fifteen years later, Nozick himself wrote that his view looked seriously inadequate."
             ]
           }
         }
@@ -128,11 +128,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Rawls is the reference point of political philosophy. Almost every theory of justice since 1971 has been set out as an agreement with him or a reply to him, and the veil of ignorance is used well beyond philosophy, in economics, law and debates about healthcare and climate policy. Few philosophers accept his whole theory, but nearly all accept the question as he framed it. Critics on the left, such as G. A. Cohen, argued that the difference principle allows too much inequality; others, such as Amartya Sen, argued that it looks at income and goods when it should look at what people can actually do and be."
+          "text": "Rawls sets the benchmark for modern political philosophy; Nozick himself wrote that political philosophers \"must either work within Rawls' theory or explain why not\". Outside philosophy, the veil of ignorance turns up across economics, law, healthcare ethics and climate debates. Few philosophers endorse every clause of Rawls's system, yet nearly all work inside his framing. From the left, critics such as G. A. Cohen charged that the difference principle tolerates too much inequality when talented people demand big pay incentives, while Amartya Sen argued that justice should measure what people can actually do and be rather than income alone.[^capabilities]"
         },
         {
           "type": "text",
-          "text": "Nozick is the main reply, and *Anarchy, State, and Utopia* is still the most cited defence of libertarianism by a philosopher. Nozick himself softened it, writing in 1989 that the view now seemed to him seriously inadequate, though in 2001 he said he was still a libertarian, if a less uncompromising one.[^nozick] Harsanyi's argument is respected history in philosophy and still argued over in economics, where he shared the Nobel Prize in 1994 for his work in game theory."
+          "text": "*Anarchy, State, and Utopia* remains philosophy's most cited defence of libertarianism. Nozick softened over time, calling the position \"seriously inadequate\" in 1989, though in 2001 he described himself as still broadly libertarian.[^nozick] Harsanyi's veil argument is respected history in philosophy and still argued over in economics; he shared the 1994 Nobel Prize in Economic Sciences for his game-theory work."
         },
         {
           "type": "quiz",
@@ -150,7 +150,7 @@
                   "Make sure the rules are chosen by experts rather than by ordinary people"
                 ],
                 "answer": 0,
-                "why": "Behind the veil nobody knows their class, talents, sex or religion, so nobody can rig the rules for themselves."
+                "why": "Behind the veil nobody knows their class, talents, sex or religion, preventing anyone from rigging rules in their own favour."
               },
               {
                 "ask": "What does the difference principle allow?",
@@ -161,7 +161,7 @@
                   "No inequality at all, beyond what free choice produces"
                 ],
                 "answer": 0,
-                "why": "It is not strict equality. Higher pay for some is just if it raises the position of the worst-off."
+                "why": "It permits pay gaps when they lift the worst-off higher than strict equality would."
               },
               {
                 "ask": "Why did Harsanyi think people behind the veil would choose the highest average?",
@@ -172,7 +172,7 @@
                   "Because maximin is impossible to calculate"
                 ],
                 "answer": 0,
-                "why": "That makes the veil an argument for utilitarianism. Rawls replied that one irreversible choice for a whole life is not an ordinary bet."
+                "why": "That derives utilitarianism from behind the veil; Rawls countered that one irreversible lifetime choice differs from a routine bet."
               },
               {
                 "ask": "What is Nozick's Wilt Chamberlain example meant to show?",
@@ -183,7 +183,7 @@
                   "Everyone should pay for entertainment in proportion to income"
                 ],
                 "answer": 0,
-                "why": "\"Liberty upsets patterns.\" Keeping a pattern would mean constant interference in what people do with their money."
+                "why": "\"Liberty upsets patterns.\" Preserving a fixed pattern would demand continuous interference in voluntary spending."
               },
               {
                 "ask": "Why did Rawls argue that maximin is the rational rule behind the veil?",
@@ -194,7 +194,7 @@
                   "It produces the highest average income"
                 ],
                 "answer": 0,
-                "why": "With stakes so high and no way to retry, he argued, you should make the worst outcome as good as it can be."
+                "why": "With massive stakes and no second try, he argued, choosers should protect the worst possible outcome."
               }
             ]
           }
@@ -203,31 +203,41 @@
     }
   ],
   "summary": [
-    "**A veil of ignorance makes rules fair.** Rules chosen without knowing your own position in society are fair to every position.",
-    "**Equal basic liberties come first.** Free speech, conscience and the vote are not traded for wealth.",
-    "**Inequality must help the worst-off.** Rawls's difference principle rules out inequality that does nothing for the bottom, partly because talents are luck, like inherited wealth.",
-    "**Nozick held that free exchange upsets fair patterns.** In his Wilt Chamberlain example, fans' free payments from a fair start produce inequality that seems just."
+    "**A veil of ignorance makes rules fair.** Choosing rules without knowing your place in society is fair to every position.",
+    "**Equal basic liberties come first.** Free speech, conscience and voting rights never trade away for money.",
+    "**Inequality must lift the worst-off.** Rawls's difference principle rules out gaps that do nothing for the bottom, since talents arrive by luck just like inherited wealth.",
+    "**Nozick argued free exchange breaks fixed patterns.** Voluntary payments to Wilt Chamberlain from a fair start create inequality that looks just."
   ],
   "footnotes": {
     "brothers": {
       "kind": "digression",
       "title": "The luck of it",
-      "text": "Rawls rarely spoke of his brothers' deaths. His biographers connect them, and the stammer, with his later view that where people end up depends heavily on luck they did nothing to earn."
+      "text": "Rawls rarely spoke of his brothers' deaths. Biographers link those losses, and his lifelong stammer, to his conviction that where people end up turns heavily on luck they never earned."
     },
     "harsanyi": {
       "kind": "digression",
       "title": "Off the train",
-      "text": "Harsanyi, a Hungarian Jew, was taken for forced labour in 1944. When his unit was being sent from Budapest towards the camps, he slipped away at the station and hid in a Jesuit monastery. He emigrated, first to Australia, where he worked in a factory while studying at night, then to the United States."
+      "text": "Conscripted into forced labour in Hungary in 1944 because of his Jewish heritage, Harsanyi escaped at a Budapest railway station as his unit faced deportation towards the camps, hiding in a Jesuit monastery. He emigrated first to Australia, working in a factory while studying at night, and later to the United States."
     },
     "nozick": {
       "kind": "technical",
       "title": "Nozick's second thoughts",
-      "text": "In The Examined Life (1989) Nozick wrote that the libertarian position he had once put forward now seemed to him seriously inadequate, partly because it gave too little weight to the things people do together through government. He never wrote a full replacement."
+      "text": "In The Examined Life (1989), Nozick called his earlier libertarian stance seriously inadequate, noting it left too little room for goals people pursue together through government. He never wrote a full replacement."
     },
     "rand": {
       "kind": "technical",
       "title": "Why maximin and not a coin toss",
-      "text": "Rawls gave a second reason, which he called the strains of commitment. Behind the veil you must choose rules you could keep to whatever happens. Someone who lands at the bottom of Top-heavy may not accept rules that put them there, and a society whose rules the losers cannot accept will not last."
+      "text": "Rawls added a second reason he called the strains of commitment. Behind the veil you must pick rules you could live by regardless of how the draw lands. Someone trapped at the bottom of Top-heavy may reject rules that put them there, leaving society unstable."
+    },
+    "entitlement": {
+      "kind": "technical",
+      "title": "Nozick's three principles",
+      "text": "Nozick built his entitlement theory on three rules: fair initial acquisition, fair transfer (voluntary trade or gift) and rectification of past injustice. The third carries great weight in the real world, where land and wealth have histories of conquest, theft and slavery, and Nozick allowed that correcting past injustice might justify more redistribution in the short run."
+    },
+    "capabilities": {
+      "kind": "technical",
+      "title": "The capabilities approach",
+      "text": "The economist Amartya Sen (and later the philosopher Martha Nussbaum) argued that income alone misleads: give the same salary to a healthy runner and a wheelchair user in a city lacking ramps, and their actual freedom differs sharply. Sen urged societies to judge justice by people's capabilities, meaning what they are genuinely free to do and be."
     }
   }
 }

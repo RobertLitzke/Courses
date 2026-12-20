@@ -20,7 +20,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 8 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 21 | 0 | 6 | 21 |
+| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 18 | 0 | 6 | 22 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -54,7 +54,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 8 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
-| Philosophy | 0.3 beta | 2026-11-28 | no: 21 to copy-edit, 6 awaiting photos |
+| Philosophy | 0.3 beta | 2026-11-28 | no: 18 to copy-edit, 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -598,9 +598,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 19 | Are you condemned to be free? (`sartre`) |  | done |  | Existence before essence, the student's dilemma, anguish, bad faith and the café waiter, and why existentialism is not nihilism. |
 | 20 | Is a woman born or made? (`beauvoir`) |  | done |  | The Second Sex, the Other, freedom in a situation, and Sor Juana and Wollstonecraft before her. |
 | 21 | Should we imagine Sisyphus happy? (`camus`) |  | done |  | The absurd, revolt, and the 1952 quarrel with Sartre. |
-| 22 | What rules would you pick before you knew who you'd be? (`rawls`) |  | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | The veil of ignorance, the difference principle, Harsanyi and Nozick. |
-| 23 | Would you ruin your clothes to save a drowning child? (`singer`) |  | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | Singer's drowning child, the trolley problem as Foot meant it, and effective altruism. |
-| 24 | What is it like to be a bat? (`bat`) |  | awaiting Gemini review (queued 2026-11-28) |  | Consciousness: Nagel's bat, the Chinese room, and whether a chatbot could feel pain. |
+| 22 | What rules would you pick before you knew who you'd be? (`rawls`) |  | awaiting photos/images (no photos chosen yet) |  | The veil of ignorance, the difference principle, Harsanyi and Nozick. |
+| 23 | Would you ruin your clothes to save a drowning child? (`singer`) |  | awaiting photos/images (no photos chosen yet) |  | Singer's drowning child, the trolley problem as Foot meant it, and effective altruism. |
+| 24 | What is it like to be a bat? (`bat`) |  | done |  | Consciousness: Nagel's bat, the Chinese room, and whether a chatbot could feel pain. |
 | 25 | What do philosophers do now? (`gadfly`) |  | awaiting Gemini review (queued 2026-11-28) |  | Philosophy today, what is still argued over and what was abandoned, and your verdicts read back. |
 | E1 | What happens if you stop forcing it? (`dao`) | Elsewhere | awaiting Gemini review (queued 2026-11-28) |  | Laozi and Zhuangzi on acting without strain, beside the Stoics. |
 | E2 | Who wrote the first rules for a fair debate? (`nyaya`) | Elsewhere | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | The Nyāya rules of argument and the Cārvāka sceptics of ancient India. |
