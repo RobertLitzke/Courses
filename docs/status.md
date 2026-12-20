@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-19. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-20. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 48 | 0 | 0 | 6 |
-| [Xs and Os](#football) | 0.1 beta | 1 | 35 | 0 | 0 | 1 | 0 | 0 |
+| [Xs and Os](#football) | 0.2 beta | 6 | 30 | 0 | 6 | 6 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 48 to copy-edit |
-| Xs and Os | 0.1 beta | 2026-12-19 | no: 35 lessons to write, 1 to fact-check |
+| Xs and Os | 0.2 beta | 2026-12-20 | no: 30 lessons to write, 6 to copy-edit, 6 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
@@ -817,16 +817,16 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.1 (beta, 2026-12-19). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+`courses/football`, version 0.2 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why does a team get four tries to go ten yards? (`downs`) |  | awaiting fact check |  | The field, downs and distance, scoring, and the line of scrimmage that split football from rugby. |
-| 2 | What makes a formation legal? (`formation`) |  | planned, listed as coming |  | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
-| 3 | Why does an offense count the defenders in the box? (`gaps`) |  | planned, listed as coming |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
-| 4 | Why do receivers run past the first-down marker? (`routes`) |  | planned, listed as coming |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
-| 5 | How does a defense wall off every gap? (`fronts`) |  | planned, listed as coming |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
-| 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | planned, listed as coming |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
+| 1 | Why does a team get four tries to go ten yards? (`downs`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The field, downs and distance, scoring, and the line of scrimmage that split football from rugby. |
+| 2 | What makes a formation legal? (`formation`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
+| 3 | Why does an offense count the defenders in the box? (`gaps`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
+| 4 | Why do receivers run past the first-down marker? (`routes`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
+| 5 | How does a defense wall off every gap? (`fronts`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
+| 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
 | 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | planned, listed as coming |  | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
 | 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | planned, listed as coming |  | How scoring values changed, the drop kick, and the punt as a weapon. |
 | 9 | Why was the first forward pass a gamble? (`pass`) |  | planned, listed as coming |  | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |

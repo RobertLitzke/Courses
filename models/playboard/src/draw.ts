@@ -126,6 +126,12 @@ export interface DrawOptions {
   space?: readonly (readonly [number, number, number, number])[];
   /** Show the seconds in a corner. Default true after the snap. */
   clock?: boolean;
+  /** Zone defenders' grass: each a polygon of [x, y] points in yards, washed in the defense's colour. */
+  zones?: readonly (readonly (readonly [number, number])[])[];
+  /** Man coverage: [defender id, offensive player id] pairs, joined by a dashed line in the defense's colour. */
+  links?: readonly (readonly [string, string])[];
+  /** Players to ring in chalk, such as the eligible receivers. */
+  ringed?: readonly string[];
 }
 
 /** Draw the play at time t into `into` (an SVG of the view's size), replacing what was there. */
@@ -154,6 +160,11 @@ export function drawBoard(into: SVGSVGElement, play: Play, t: number, c: BoardCo
     const end = reached ? cap(pts, endOf(p), v, color, width) : null;
     if (end) trails.append(end);
   }
+  for (const [a, b] of o.links ?? []) {
+    const pa = pos.get(a), pb = pos.get(b);
+    if (pa && pb) trails.append(svg('line', { x1: v.px(pa[0]), y1: v.py(pa[1]), x2: v.px(pb[0]), y2: v.py(pb[1]), stroke: c.defense, 'stroke-width': 1.6, 'stroke-dasharray': '4 3', 'stroke-opacity': 0.9 }));
+  }
+  for (const z of o.zones ?? []) trails.prepend(svg('polygon', { points: z.map(([x, y]) => `${v.px(x).toFixed(1)},${v.py(y).toFixed(1)}`).join(' '), fill: c.defense, 'fill-opacity': 0.2, stroke: c.defense, 'stroke-opacity': 0.8, 'stroke-width': 1.2 }));
   for (const [x, y, hw, hh] of o.space ?? []) trails.prepend(svg('ellipse', { cx: v.px(x), cy: v.py(y), rx: hw * K, ry: hh * K, fill: c.space, 'fill-opacity': 0.35, stroke: c.space, 'stroke-width': 1.5 }));
   for (const p of play.players) {
     const [x, y] = pos.get(p.id)!;
@@ -165,6 +176,7 @@ export function drawBoard(into: SVGSVGElement, play: Play, t: number, c: BoardCo
       svg('circle', { cx, cy, r: 9, fill: p.side === 'offense' ? c.offense : c.defense, stroke: ring, 'stroke-width': has || p.key ? 2.6 : 1 }),
       text({ x: cx, y: cy + 3.4, 'text-anchor': 'middle', 'font-size': p.label.length > 1 ? 8 : 9.5, 'font-weight': 700, fill: '#ffffff', 'font-family': 'Helvetica, Arial, sans-serif' }, p.label),
     );
+    if (o.ringed?.includes(p.id)) g.prepend(svg('circle', { cx, cy, r: 12.5, fill: 'none', stroke: c.chalk, 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }));
     discs.append(g);
     if (has && !diagram) discs.append(football(cx + 8, cy - 8));
   }

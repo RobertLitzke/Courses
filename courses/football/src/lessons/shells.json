@@ -1,0 +1,186 @@
+{
+  "id": "shells",
+  "n": 6,
+  "title": "What is Cover 2, and how does coverage hide space?",
+  "teaches": "Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage",
+  "parts": [
+    {
+      "title": "Safeties first, then the corners",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the line, after the count of the box, a quarterback's eyes go deeper. He looks for the safeties first: two of them, each twelve or more yards deep and well apart, or one alone in the middle of the field. Then his eyes drop to the cornerbacks, to how far off the receivers they stand, which shoulder they line up on, and where their feet point. Sometimes what he sees makes him change the play, a call to his receivers or a new play altogether, before the ball is snapped."
+        },
+        {
+          "type": "text",
+          "text": "He is reading the **shell**, the shape the deep defenders make before the snap, because it narrows down what the coverage can be, and with it the part of the field the defense is guarding thinly."
+        }
+      ]
+    },
+    {
+      "title": "Man and zone",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In **man** coverage each defender is given a receiver and goes wherever he goes. In **zone** coverage each defender is given an area of the field and covers whoever enters it, keeping his eyes on the quarterback. Man coverage is tight but blind: a defender chasing his receiver has his back to the ball and cannot see a quarterback running. Zone coverage sees the ball but leaves seams between the areas, and a receiver who settles in a seam is open."
+        },
+        {
+          "type": "text",
+          "text": "Coverages are named by number, and for the common ones the number is how many defenders play deep. **Cover 0** is man coverage with nobody deep, usually because the extra defenders are blitzing, rushing the quarterback along with the linemen. **Cover 1** is man coverage with the free safety alone deep in the middle as help. **Cover 2** splits the deep field into halves for two safeties, with five defenders underneath in zones and four rushing. **Cover 3** splits it into thirds, two cornerbacks and a safety, with four underneath. **Cover 4**, also called Quarters, puts four deep, the corners and both safeties, with three underneath.[^cover6]"
+        }
+      ]
+    },
+    {
+      "title": "One high or two high",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before the snap, the safeties sort those coverages into shells. A **one-high** shell has a single safety in the middle of the field, which points to Cover 1 or Cover 3. A **two-high** shell has two safeties splitting the field, which points to Cover 2 or Cover 4. A safety who walks down into the box to stop the run usually leaves one high, so when the quarterback counts the box he is reading the shell at the same moment."
+        },
+        {
+          "type": "text",
+          "text": "The shell is only a first clue, because defenses know it is being read. A two-high shell can rotate at the snap, one safety sprinting to the middle and the other coming down, so that the quarterback who saw Cover 2 throws into Cover 3. The quarterback's answer is to read the shell before the snap and confirm it after."
+        }
+      ]
+    },
+    {
+      "title": "What a cornerback gives away",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The corners tell the rest. A corner in **press** stands on the line, nose to nose with his receiver, ready to jam him; a corner **off** stands seven yards or more away. He also picks a shoulder. With **inside leverage** he lines up on the receiver's inside shoulder, taking away the slant and the middle of the field; with **outside leverage** he lines up outside, taking away the sideline."
+        },
+        {
+          "type": "text",
+          "text": "Each coverage asks its corners for a different stance, and that is what gives it away. A Cover 3 corner, responsible for the deep third on his side, plays off and outside, because nobody will help him over the top. A Cover 2 corner, with a safety behind him and the flat as his zone, often plays press or close with outside leverage, ready to jam the receiver and sit down in the flat. A man corner with a free safety in the middle often plays inside leverage and trusts the sideline to help him. None of these is a certainty, which is why the quarterback looks at both corners and both safeties."
+        },
+        {
+          "type": "text",
+          "text": "Press coverage could once last the length of the field. A defender was allowed to jam a receiver all the way down the field until a rule in 1978 limited contact to the first five yards past the line, a change aimed at defenses like the Pittsburgh Steelers'.[^blount]"
+        }
+      ]
+    },
+    {
+      "title": "Every coverage leaves grass",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Eleven defenders cannot cover a field 53 yards wide and as deep as a quarterback can throw. Each coverage decides which grass to give up, and pass plays are built to find it. Cover 3 is weak in the seams between its deep thirds and in the flats in front of its retreating corners, while Cover 2 gives up the deep middle between its safeties and the sideline hole between a corner sitting in the flat and the safety above him. Cover 4 crowds the deep field and leaves the short flats open. Man coverage leaves no hole, only matchups to win."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "coverage",
+          "caption": "Pick a coverage and a pass pattern. Red washes are zone defenders' areas, dashed red lines join man defenders to their receivers, and the yellow wash is where the pattern finds room.",
+          "task": "Try at least three coverages against the patterns",
+          "goal": "explore"
+        },
+        {
+          "type": "text",
+          "text": "**Smash** pairs a short hitch outside with a corner route from the slot, toward the sideline at about fifteen yards, and against Cover 2 it is the classic match: the hitch freezes the corner in the flat, and the corner route by the slot lands over his head and under the safety. **Four verticals** sends four receivers deep against Cover 3's three deep defenders, which leaves one of them uncovered. **Flood** puts three receivers on one side at three depths, deep, middle and short. Each pattern also has a coverage that stops it, so offenses pair concepts in one call, one side to beat each likely shell, and let the quarterback choose.[^robber]"
+        },
+        {
+          "type": "text",
+          "text": "A defense that keeps getting beaten in one hole changes the coverage, or fills the hole with a player the offense does not expect there. The most famous answer to Cover 2's open middle was to send the middle linebacker running deep into it at the snap, a coverage called the Tampa 2.[^tampa]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on coverages and shells.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Before the snap, the quarterback sees one safety deep in the middle of the field and the other walking down toward the box. Which coverages is the defense most likely in?",
+                "choices": [
+                  "Cover 1 or Cover 3",
+                  "Cover 2 or Cover 4",
+                  "Cover 0 only",
+                  "Any coverage: the safeties tell him nothing"
+                ],
+                "answer": 0,
+                "why": "One high safety is the shell of Cover 1 and Cover 3. Two-high shells mean Cover 2 or 4; Cover 0 has nobody deep; and the shell is a real clue, though a disguise can change it after the snap."
+              },
+              {
+                "ask": "What is the difference between man and zone coverage?",
+                "choices": [
+                  "Man defenders follow a receiver; zone defenders guard an area and cover whoever enters it",
+                  "Man coverage uses linebackers; zone coverage uses only defensive backs",
+                  "Zone coverage is only used near the goal line",
+                  "Man coverage always has two deep safeties"
+                ],
+                "answer": 0,
+                "why": "The difference is what each defender is assigned, a player or a piece of grass. Both use linebackers and backs, both are played everywhere, and man coverage is usually played with one safety deep or none."
+              },
+              {
+                "ask": "In Cover 3, how many defenders play deep, and who are they usually?",
+                "choices": [
+                  "Three: both cornerbacks and the free safety",
+                  "Two: both safeties",
+                  "Four: both corners and both safeties",
+                  "One: the free safety"
+                ],
+                "answer": 0,
+                "why": "Cover 3 splits the deep field into thirds for the two corners and a safety. Two deep is Cover 2, four is Cover 4, and one is Cover 1."
+              },
+              {
+                "ask": "Why does smash work well against Cover 2?",
+                "choices": [
+                  "The hitch holds the corner in the flat, and the corner route lands over his head and under the safety",
+                  "Cover 2 has no deep defenders",
+                  "The smash concept uses five receivers",
+                  "Cover 2 corners play off and bail deep"
+                ],
+                "answer": 0,
+                "why": "Smash puts two receivers on the Cover 2 corner high and low; he sits on the hitch and the corner route finds the sideline hole. Cover 2 has two deep safeties, and its corners play close, not off."
+              },
+              {
+                "ask": "A cornerback lines up seven yards off his receiver, on the receiver's outside shoulder. What does that alignment suggest?",
+                "choices": [
+                  "He has deep responsibility to the outside, as in Cover 3",
+                  "He is about to jam the receiver at the line",
+                  "He is blitzing",
+                  "He has inside help from nobody and will play the slant"
+                ],
+                "answer": 0,
+                "why": "Off and outside is how a corner protects a deep third with nobody over the top of him. A jam needs press alignment, a blitzer lines up closer to the line, and outside leverage concedes the slant rather than taking it away."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "In **man** coverage each defender follows one receiver; in **zone** each guards an area and watches the quarterback, which shows the ball but leaves seams between areas.",
+    "For the common coverages the number counts the deep defenders: Cover 0 none, Cover 1 one, Cover 2 halves, Cover 3 thirds and Cover 4 quarters.",
+    "The **shell** before the snap narrows the coverage down: one high safety suggests Cover 1 or 3 and two high suggests Cover 2 or 4, though defenses rotate to disguise it.",
+    "A corner's depth and **leverage** hint at his job, and every coverage concedes some grass, such as Cover 2's deep middle and sideline hole or Cover 3's seams and flats."
+  ],
+  "footnotes": {
+    "cover6": {
+      "kind": "technical",
+      "title": "Cover 6 and the exceptions",
+      "text": "The number is a name, not always a count. Cover 6 plays Quarters on one side of the field and Cover 2 on the other, and its name is the sum of the two. Teams also name variants by letter or word (Cover 3 Buzz, Cover 2 Man), and some staffs number coverages their own way, so a broadcaster's Cover 2 may not be what a team calls it."
+    },
+    "blount": {
+      "kind": "digression",
+      "title": "The Mel Blount rule",
+      "text": "The 1978 limit on contact is often called the Mel Blount rule, after the Steelers cornerback whose physical play down the field it was aimed at. Blount kept playing for six more seasons and reached the Hall of Fame. How the rule changed the passing game is the opening of Part IV."
+    },
+    "robber": {
+      "kind": "technical",
+      "title": "The robber",
+      "text": "In Cover 1 against four rushers, every receiver has a man on him and the free safety is deep, so one defender is left without an assignment. Often he becomes a robber, sitting in the short middle of the field to jump crossing routes and slants. A quarterback who reads man coverage and throws inside can throw straight to him."
+    },
+    "tampa": {
+      "kind": "digression",
+      "title": "Running into the hole",
+      "text": "The Tampa Bay Buccaneers of the late 1990s, under Tony Dungy and Monte Kiffin, made the middle linebacker's deep drop famous, with Hardy Nickerson and later Shelton Quarles in the middle. The idea goes back further, to the Steelers of the 1970s, which is why Steelers fans still argue that the coverage should not be named after Tampa."
+    }
+  }
+}

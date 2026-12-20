@@ -1,0 +1,194 @@
+{
+  "id": "fronts",
+  "n": 5,
+  "title": "How does a defense wall off every gap?",
+  "teaches": "Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley",
+  "parts": [
+    {
+      "title": "Over, spill, Cover 3",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A defensive coordinator's call sheet is a laminated card covered in short words, and each call he sends in is a few of them strung together: \"Over, spill, Cover 3.\"[^radio] The first word sets the **front**, where the linemen and linebackers stand. The second sets the **run fit**, what each of them does when the ball is handed off. The third sets the coverage behind them, the subject of the next lesson."
+        },
+        {
+          "type": "text",
+          "text": "The run fit is the part a television viewer rarely sees and a coach watches first. A long touchdown run usually starts with one defender out of place: a gap left with nobody in it, and a runner who found it before anyone could get across."
+        }
+      ]
+    },
+    {
+      "title": "One gap each, or two",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A formation with one tight end gives the runner seven gaps, lettered as in the last lesson: A, B, C and D on the tight end's side and A, B and C on the other. The simplest way to defend them is to give each of seven defenders one gap: four linemen and three linebackers. That is the 4-3, and its linemen play **one-gap**: each attacks the gap he is assigned, getting into it before the blocker can close it, and the linebackers behind them fill the gaps that are left."
+        },
+        {
+          "type": "text",
+          "text": "The alternative is to give a big lineman two gaps. A **two-gap** lineman lines up head up on a blocker, directly in front of him, locks his arms out to control him, reads where the ball goes, and then throws the blocker aside to take whichever side of him the runner chose. That asks for a strong, patient lineman, but it frees a defender: a 3-4 front puts three such linemen on the line, a nose tackle head up on the center and an end head up on each tackle, and stands four linebackers behind them to fill and chase.[^oklahoma]"
+        },
+        {
+          "type": "text",
+          "text": "Defenders also call a side of the formation its **strength**, usually the side with the tight end, where the offense has an extra blocker and more gaps.[^strength] The 4-3 slides its line to answer it. In the **Over** front the 3-technique tackle, on a guard's outside shoulder, lines up to the strong side; in the **Under** front he goes to the weak side, and the strong-side linebacker walks up onto the line outside the tight end."
+        },
+        {
+          "type": "diagram",
+          "id": "fronts",
+          "caption": "Three fronts against the same formation, tight end on the right. Yellow numbers are the linemen's techniques."
+        }
+      ]
+    },
+    {
+      "title": "Force, spill and the alley",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gaps near the ball are only half the job. A runner who cannot get through the line will try to get around it, so somebody has to keep him from reaching the sideline. That player is the **force** defender: usually a cornerback, safety or outside linebacker, he sets the edge from the outside in, staying outside the runner and turning him back toward his teammates."
+        },
+        {
+          "type": "text",
+          "text": "Inside the force, the defense chooses what to do with a play like power, where a pulling guard and a fullback arrive to open a door in the C gap. It can squeeze the door shut by taking the block on the outside shoulder and pushing it inward, keeping the ball inside where the linebackers are. Or it can **spill**: the end ducks under the kick-out block on its inside shoulder, a move called wrong-arming, and jams the hole closed.[^wrongarm] The runner has to bounce wider, away from his blockers, toward the sideline."
+        },
+        {
+          "type": "text",
+          "text": "A spill only works if someone is waiting there. Between the force defender on the outside and the pile on the inside is a lane called the **alley**, and a safety or linebacker has to fill it, coming downhill into the space as the runner bounces. "
+        }
+      ]
+    },
+    {
+      "title": "Reading the guards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Linebackers find the ball by watching offensive linemen, usually the guards, because linemen cannot fake their first steps the way a quarterback or a back can. A guard who fires straight ahead means a run at him; a guard who steps back means a pass; a guard who **pulls** runs along the line toward the place the play is going. The linebacker who reads those first steps gets a head start on the ball."
+        },
+        {
+          "type": "text",
+          "text": "Play the middle linebacker below against power. The defense has called a spill: the end will wrong-arm the kick-out, the corner has force, and the strong safety fills the alley. The play stops after the snap for your read. Afterward, switch the safety's choice and run it again."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Power against a spill front. You are the middle linebacker, ringed in white.",
+          "task": "Make the linebacker's read, then watch the safety miss his fit",
+          "goal": "read",
+          "options": {
+            "play": "run-fit"
+          }
+        },
+        {
+          "type": "text",
+          "text": "With every fit held, the run that was built for the C gap ends two yards past the line near the sideline, with three defenders on the runner. The busted version changes one player's path: the safety, seeing the pile, came straight down into a gap the end had already closed. Nobody was in the alley, the receiver had blocked the corner out of the way, and the only defender left was the free safety, coming across from the far side of the field. Ten of the eleven defenders did their jobs, and the run still went for a long gain."
+        }
+      ]
+    },
+    {
+      "title": "Rush lanes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a pass the same front turns into a **pass rush**, and the gaps become lanes. Each rusher owns a lane to the quarterback, and the ends keep **contain**, staying outside him so he cannot escape around the edge. A tackle who loops around his blocker into another lane may get a sack, or may leave his own lane empty for the quarterback to run through. A quarterback who escapes the pocket through an empty lane turns a covered pass play into a scramble the coverage was never built to stop."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on fronts and run fits.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What does a two-gap lineman do that a one-gap lineman does not?",
+                "choices": [
+                  "Controls the blocker head up and takes whichever side the runner picks",
+                  "Rushes through two gaps at once",
+                  "Lines up between two offensive linemen",
+                  "Drops into pass coverage"
+                ],
+                "answer": 0,
+                "why": "He reads the play while holding the blocker, then shoots to either side of him. A one-gap lineman attacks one assigned gap at the snap; neither drops into coverage as a rule."
+              },
+              {
+                "ask": "In a spill fit, what does the defensive end do against a kick-out block?",
+                "choices": [
+                  "Ducks under it on the inside, forcing the runner to bounce wider",
+                  "Takes it on the outside shoulder and squeezes the hole",
+                  "Drops back into coverage",
+                  "Waits for the runner in the hole"
+                ],
+                "answer": 0,
+                "why": "Spilling is wrong-arming the block from the inside, which closes the hole and sends the ball outside. Squeezing from the outside keeps the ball inside, which is the opposite choice."
+              },
+              {
+                "ask": "Who fills the alley in a spill defense?",
+                "choices": [
+                  "A safety or linebacker coming down between the force defender and the pile",
+                  "The defensive end who spilled the block",
+                  "The nose tackle",
+                  "The cornerback, from the outside in"
+                ],
+                "answer": 0,
+                "why": "The alley is the lane between the force player and the pile, and it needs a second-level defender coming downhill. The end is in the pile and the corner is the force on the outside."
+              },
+              {
+                "ask": "A middle linebacker sees a guard pull toward the right side. What does that most likely tell him?",
+                "choices": [
+                  "The play is going to the right",
+                  "It is a pass",
+                  "The play is going to the left",
+                  "The guard is ineligible"
+                ],
+                "answer": 0,
+                "why": "A pulling guard runs to where the ball is going. A guard who steps back signals a pass, and a guard's eligibility says nothing about where the run goes."
+              },
+              {
+                "ask": "Which best explains why one missed fit can turn a short run into a touchdown?",
+                "choices": [
+                  "Each defender's job depends on the next one's; a single empty gap has no help behind it",
+                  "Missed tackles are always caused by the cornerback",
+                  "The officials stop the play if a gap is left open",
+                  "Runners are faster than every defender"
+                ],
+                "answer": 0,
+                "why": "Force, spill and alley work as a chain, so when one link is missing the runner is past the defense with only the deep safety left. It is not tied to one position, and nothing in the rules stops the play."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A one-gap front gives each of seven defenders one gap to attack, while a **two-gap** lineman controls the blocker in front of him and takes either side, which frees an extra defender to chase the ball.",
+    "Fronts slide to the formation's **strength**: the 4-3 Over puts the 3-technique to the tight end's side and the Under puts him away from it.",
+    "Run defense is a chain of fits: the **force** defender turns the runner in, the end can **spill** a block to bounce him outside, and someone must fill the **alley** between them.",
+    "Linebackers read the guards, because a guard's first step shows run, pass or the direction of a pull before a back's fake can."
+  ],
+  "footnotes": {
+    "radio": {
+      "kind": "digression",
+      "title": "Getting the call in",
+      "text": "Since 2008 one NFL defender on the field, marked by a green dot on the back of his helmet, has had a radio receiver in it, and hears the coordinator's call directly until fifteen seconds remain on the play clock. Coaches calling plays hold the card over their mouths, because opponents watch for lip reading."
+    },
+    "oklahoma": {
+      "kind": "digression",
+      "title": "From the 5-2 to the 3-4",
+      "text": "The 3-4 grew out of the five-man front Bud Wilkinson's Oklahoma teams used in the late 1940s and 1950s, the Oklahoma 5-2. When the ends of that front stood up as linebackers, it became the 3-4. It reached the NFL in force in the 1970s."
+    },
+    "strength": {
+      "kind": "technical",
+      "title": "Calling the strength",
+      "text": "Not every defense calls the tight end's side strong. Some set the strength to the side with more receivers, some to the wide side of the field, and some let a linebacker call it each snap. An offense that moves a tight end across the formation before the snap is trying to make the defense shift and maybe get it wrong."
+    },
+    "wrongarm": {
+      "kind": "technical",
+      "title": "Wrong-arming",
+      "text": "Normally a defender takes on a blocker with his outside arm free, so he can keep containment. Wrong-arming means taking the block with the inside arm and shoulder, giving up the outside on purpose. It is wrong only by the old rule; in a spill defense it is the assignment."
+    }
+  }
+}

@@ -18,10 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.1",
+    "version": "0.2",
     "stage": "beta",
-    "date": "2026-12-19",
-    "note": "The course is planned: 36 lessons from the first college games to today's defenses, with branches on the great players before 1970, famous plays and Seattle. Lessons arrive over the coming weeks.",
-    "history": []
+    "date": "2026-12-20",
+    "note": "Part I is written: lessons 2 to 6 on formations, gaps and the box, routes, defensive fronts and coverages, each with its own play board or live figure.",
+    "history": [
+      {
+        "version": "0.1",
+        "stage": "beta",
+        "date": "2026-12-19",
+        "note": "The course is planned: 36 lessons from the first college games to today's defenses, with branches on the great players before 1970, famous plays and Seattle. Lessons arrive over the coming weeks."
+      }
+    ]
   }
 }

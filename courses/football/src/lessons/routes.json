@@ -1,0 +1,181 @@
+{
+  "id": "routes",
+  "n": 4,
+  "title": "Why do receivers run past the first-down marker?",
+  "teaches": "The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds",
+  "parts": [
+    {
+      "title": "One yard short",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Third and 7, and the broadcast draws its yellow line to gain across the field seven yards beyond the ball. The quarterback throws quickly to a receiver who has run five yards and turned around. He catches it cleanly, a defender who was waiting in front of him tackles him at once, and he goes down a yard short of the line. The chains come out, the officials measure, and the offense punts.[^chains]"
+        },
+        {
+          "type": "text",
+          "text": "The catch was clean and the throw on time, but the route ended short. On third down the defense knows exactly how far the offense needs to go, so its underneath defenders sit just short of the marker and drive forward on anything thrown in front of them. A route that breaks short of the line asks the receiver to gain the last yards after the catch with a defender already on him. Coaches tell receivers to run past the sticks, the poles that mark the line to gain: break beyond the line to gain, so the catch itself converts."
+        }
+      ]
+    },
+    {
+      "title": "Every route branches from one stem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A route starts with a **stem**, the run straight up the field that makes the defender respect a deep throw, and ends in a **break**, the cut that turns the receiver toward where the ball will be. Drawn from one receiver, the common routes fan out from a single stem like branches from a trunk, and coaches call the drawing the **route tree**."
+        },
+        {
+          "type": "diagram",
+          "id": "route-tree",
+          "caption": "A route tree for a receiver on the left. Odd numbers break toward the sideline and even numbers toward the middle; the 9 goes straight up the field."
+        },
+        {
+          "type": "text",
+          "text": "Many teams number the branches so that a whole pass play can be called as a string of digits, one per receiver.[^coryell] In the numbering shown here, odd numbers break toward the sideline and even ones toward the middle (the 9 just keeps going), and the higher numbers are mostly the deeper routes: a 2 is a slant that cuts inside after three steps, an 8 is a post that breaks toward the goalposts at twelve yards, and a 9 is a straight sprint up the field. The short ones are the 0, a hitch that stops at five yards and turns back, the 1, a flat route toward the sideline, and the 2. Teams number their trees differently, but nearly every tree has these ten routes on it."
+        }
+      ]
+    },
+    {
+      "title": "Feet and the break",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A pass is timed with the quarterback's feet. Taking the snap under center, he takes a **drop** of three, five or seven steps back; from the shotgun, where he already stands about five yards deep, he takes fewer.[^shotgun] A short route goes with a short drop and a deep one with a long drop, so that the quarterback plants his back foot as the receiver makes his break, and the ball can leave his hand before the receiver turns to look for it. Thrown on time, the ball arrives as the receiver comes out of his cut, while the defender is still reacting to it."
+        },
+        {
+          "type": "text",
+          "text": "Everything waits on the pass protection. On most pass plays the five linemen, often helped by a running back or tight end, hold back four rushers, and they cannot hold them for long. The NFL's tracking data puts the average time from snap to throw at about 2.7 to 2.9 seconds in the seasons from 2020 to 2025.[^tracking] A seven-step drop with a deep route uses most of that time, while a three-step drop and a quick slant need little more than half of it."
+        }
+      ]
+    },
+    {
+      "title": "One defender, two receivers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A good pass play puts two receivers where one defender has to choose between them, so the quarterback watches that one defender instead of searching among eleven. Each defender in a zone coverage guards an area of the field rather than a receiver, which is what makes him choose. A **stretch** makes one defender's area too big for him. A **high-low** stretch puts one receiver deep and one shallow in the same zone, so the defender cannot cover both depths. A **horizontal** stretch spreads two receivers across the field at the same depth, so he cannot cover both widths. Whichever receiver the defender leaves is the one who gets the ball."
+        },
+        {
+          "type": "text",
+          "text": "**Curl-flat** is the simplest high-low. On the right side the outside receiver, the flanker (Z), runs a curl, ten yards and back toward the quarterback, while the slot receiver (H) runs to the flat near the sideline. In the zone coverage shown, called Cover 3, the defender between them is the nickel back, the extra defensive back a defense brings on against three receivers, and he is responsible for the curl area and the flat at once. Play the quarterback below: the play stops at the moment of decision, and you pick the throw."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Curl-flat on third and 7. Watch the ringed nickel back. Switch his choice with the pills and run it again.",
+          "task": "Make the read, then see the other choice",
+          "goal": "read",
+          "options": {
+            "play": "curl-flat"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The quarterback only had to know which defender to watch, because whatever the nickel back did, one receiver was behind him or in front of him. Throwing to the receiver a defender leaves is called **reading** that defender, and it is the idea underneath nearly every modern passing play."
+        },
+        {
+          "type": "text",
+          "text": "On third and 7 the flat route is caught a yard or two past the line of scrimmage and must gain five more after the catch, while the curl is caught at ten, past the line to gain. A defense that sinks under the curl dares the offense to make the last yards the hard way. Defenses have other answers too, from rushing five so the read never gets made to coverages that pass receivers from one defender to the next."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on routes, timing and reads.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "On third and 7, why do coaches want receivers to break past the line to gain?",
+                "choices": [
+                  "So the catch itself converts, instead of relying on yards after it",
+                  "Because passes short of the line are illegal on third down",
+                  "So the quarterback has a longer throw to practice",
+                  "Because the line to gain is easier for the quarterback to see"
+                ],
+                "answer": 0,
+                "why": "Underneath defenders sit short of the marker and tackle what is thrown in front of them. Short passes are legal, and the quarterback's view has nothing to do with it; the depth is about converting."
+              },
+              {
+                "ask": "In the route tree shown, what does a 9 route do?",
+                "choices": [
+                  "Runs straight up the field",
+                  "Breaks toward the middle at twelve yards",
+                  "Breaks toward the sideline at three yards",
+                  "Stops and turns back to the quarterback"
+                ],
+                "answer": 0,
+                "why": "The 9 is the go route, a sprint straight up the field. The post (8) breaks in at twelve yards, the flat (1) goes out short, and the hitch (0) stops and turns back."
+              },
+              {
+                "ask": "Why does a quarterback take a deeper drop for a deeper route?",
+                "choices": [
+                  "So his back foot lands as the receiver breaks, and the ball leaves on time",
+                  "To give the linemen more room to block",
+                  "Because the rules require seven steps for passes beyond ten yards",
+                  "To make the throw longer and harder to intercept"
+                ],
+                "answer": 0,
+                "why": "The drop matches the route's depth so the throw is timed to the break. The rules say nothing about drops, and a longer throw is easier, not harder, to intercept."
+              },
+              {
+                "ask": "On curl-flat, the nickel back drops under the curl. Where should the quarterback throw?",
+                "choices": [
+                  "To the receiver in the flat",
+                  "To the curl, which is still open",
+                  "To the deepest receiver on the other side",
+                  "Nowhere: he should run"
+                ],
+                "answer": 0,
+                "why": "The one defender between the two routes took the curl, so the flat is open. The curl is now covered, and the play is built around that one read."
+              },
+              {
+                "ask": "What is a high-low stretch?",
+                "choices": [
+                  "Two receivers at different depths in one defender's zone",
+                  "Two receivers at the same depth on opposite sidelines",
+                  "A pass thrown high to a tall receiver",
+                  "A run that starts inside and bounces outside"
+                ],
+                "answer": 0,
+                "why": "High-low means one receiver deep and one shallow so a single defender cannot cover both. Receivers spread across the field at one depth make a horizontal stretch."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "On third down, routes break **past the line to gain**, because underneath defenders sit short of it and tackle anything caught in front of them.",
+    "A route is a **stem** up the field and a **break**, and the common routes form a numbered **route tree** that lets a whole pass play be called in a few digits.",
+    "Passes are timed to the quarterback's **drop**, so the ball leaves as the receiver breaks, and protection seldom holds much longer than three seconds.",
+    "A **stretch** puts two receivers on one defender, high and low or side by side, and the quarterback **reads** that defender and throws to the receiver he leaves."
+  ],
+  "footnotes": {
+    "chains": {
+      "kind": "technical",
+      "title": "The chains",
+      "text": "The line to gain is marked on the sideline by two poles joined by a chain exactly ten yards long, carried by a crew of officials called the chain gang. When a play ends close to the line, the officials bring the chains onto the field and stretch them out beside the ball. The yellow line on television is drawn by computer and has no official standing."
+    },
+    "coryell": {
+      "kind": "digression",
+      "title": "Calling a play in digits",
+      "text": "Don Coryell's San Diego Chargers of the late 1970s and early 80s made the numbered tree famous: a call such as \"896\" told three receivers, in order, to run a post, a go and a dig. Many teams still number routes this way, though some reverse odd and even, and many name their concepts instead."
+    },
+    "shotgun": {
+      "kind": "digression",
+      "title": "The shotgun",
+      "text": "The San Francisco 49ers' coach Red Hickey introduced the shotgun in 1960, putting his quarterback several yards behind the center so he could see the field at the snap. It faded within a few seasons, came back with Tom Landry's Dallas Cowboys in the 1970s, and today most NFL snaps are taken from it."
+    },
+    "tracking": {
+      "kind": "digression",
+      "title": "How the time is measured",
+      "text": "Since 2014 every NFL player has carried small radio chips in his shoulder pads, and receivers around the stadium fix each player's position about ten times a second. The league publishes the results as Next Gen Stats, which is how average time to throw, a receiver's separation from his defender or a runner's top speed can be given to the tenth."
+    }
+  }
+}

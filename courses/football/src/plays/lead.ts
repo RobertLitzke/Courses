@@ -46,5 +46,5 @@ export const firstDown: Play = {
     { t: 1.4, label: 'The hole', text: 'The fullback meets the middle linebacker in the hole. The tailback runs through it, past the line of scrimmage.' },
     { t: 2.3, label: 'Tackle', text: 'The weak-side linebacker and the strong safety close on him from both sides.' },
   ],
-  result: 'He goes down four yards past the line. The officials mark the ball where he fell, the yellow line stays where it was, and it is second and 6 from the 29.',
+  result: 'He goes down four yards past the line. The officials mark the ball where he fell, the yellow line stays where it was, and it is second and 6 from the offense\'s own 29.',
 };

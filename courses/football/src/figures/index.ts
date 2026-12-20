@@ -15,6 +15,11 @@ import { boardFigure } from 'playboard/board';
 import { PLAYS } from '../plays';
 import { fieldStill } from './field';
 import { downsFigure } from './downs';
+import { formationFigure, personnelFigure } from './formation';
+import { boxFigure, gapsStill } from './gaps';
+import { routeTreeStill } from './routes';
+import { frontsStill } from './fronts';
+import { coverageFigure } from './shells';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -24,4 +29,11 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   board: boardFigure({ plays: PLAYS, colors: COL }),
   field: fieldStill,
   downs: downsFigure,
+  formation: formationFigure,
+  personnel: personnelFigure,
+  gaps: gapsStill,
+  box: boxFigure,
+  'route-tree': routeTreeStill,
+  fronts: frontsStill,
+  coverage: coverageFigure,
 };
