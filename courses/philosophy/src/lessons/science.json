@@ -13,15 +13,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1919 Karl Popper was a 17-year-old in Vienna, interested in everything. Three theories were the talk of the city: Marx's theory of history, Freud's psychoanalysis, and the individual psychology of Alfred Adler, for whom Popper did volunteer social work with children. Their admirers were impressed by how much they explained. Whatever happened, the theory could account for it."
+          "text": "In 1919 Karl Popper was a 17-year-old in Vienna, curious about everything. Three theories dominated café talk: Marx's theory of history, Freud's psychoanalysis, and Alfred Adler's individual psychology (Popper volunteered briefly at one of Adler's child-guidance clinics). Admirers marvelled at their reach: whatever happened, each theory seemed to explain it effortlessly."
         },
         {
           "type": "text",
-          "text": "Popper once described a child's case to Adler, who analysed it at once in terms of his theory of inferiority feelings, without having seen the child. Popper asked how he could be so sure. \"Because of my thousandfold experience\", Adler said. \"And with this new case, I suppose,\" Popper replied, \"your experience has become thousand-and-one-fold.\""
+          "text": "Popper once brought Adler a child's case, and Adler instantly diagnosed it in terms of inferiority feelings without seeing the child. Asked how he could be so certain, Adler answered, \"Because of my thousandfold experience.\" Popper shot back, \"And with this new case, I suppose, your experience has become thousand-and-one-fold.\""
         },
         {
           "type": "text",
-          "text": "The same year, the British astronomer Arthur Eddington photographed stars near the Sun during a total eclipse to test Einstein's new theory of gravity, which predicted that the Sun's gravity would bend their light by a definite amount. If the stars had appeared in the wrong places, the theory would have been refuted. They appeared about where Einstein said.[^eclipse] Popper saw the difference. Einstein's theory had taken a risk, and survived. Adler's could not lose, and that, he decided, was not a strength but a weakness."
+          "text": "That same year, British astronomer Arthur Eddington photographed stars near the Sun during a May 1919 total eclipse to test Einstein's new theory of gravity, which predicted starlight would bend by a definite angle. Had the stars landed in the wrong spots, Einstein's theory would have failed; instead, they fell close to his forecast.[^eclipse] Popper spotted the contrast. Einstein's theory had taken a risk and survived, whereas Adler's theory could never lose, and Popper decided that invulnerability was a weakness rather than a strength."
         },
         {
           "type": "diagram",
@@ -39,11 +39,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Popper set out his answer in *The Logic of Scientific Discovery* (1934). It was also an answer to Hume's problem of induction from lesson 14. Hume had shown that no number of observations proves a general law. Seeing a thousand white swans does not prove that all swans are white, as Europeans found when Dutch sailors reached Western Australia in 1697 and saw black ones. But one black swan is enough to prove that not all swans are white. Proof and disproof are not symmetrical."
+          "text": "Popper laid out his answer in *The Logic of Scientific Discovery* (published in German in 1934, and in English in 1959), tackling Hume's problem of induction from lesson 14. Hume showed that no stack of observations can prove a universal law: seeing a thousand white swans proves nothing about the next swan, as Dutch sailors found in 1697 when they saw black swans in Western Australia. Yet a single black swan disproves \"all swans are white\". Proof and disproof are asymmetrical."
         },
         {
           "type": "text",
-          "text": "So, Popper said, science does not work by induction at all. Scientists make bold guesses, **conjectures**, and then try as hard as they can to refute them. A theory that survives many serious attempts at refutation is not proved; it is **corroborated**, and we are entitled to use it until it fails. What makes a theory scientific is that it is **falsifiable**: it says something definite enough about the world that some possible observation would show it false. A theory compatible with every possible observation tells us nothing."
+          "text": "Accordingly, Popper argued that science does not rely on induction at all. Scientists advance bold guesses, or **conjectures**, then hunt relentlessly for ways to refute them. Surviving serious attempts at refutation leaves a theory **corroborated** rather than proved, safe to use until a test breaks it. What marks a claim as scientific is **falsifiability**: it says something definite enough that a possible observation could prove it false. A theory compatible with every conceivable outcome tells us nothing."
         },
         {
           "type": "interactive_diagram",
@@ -113,8 +113,8 @@
             ],
             "who": [
               "You chose Popper's answer.",
-              "You chose the answer of many critics, who point to parts of cosmology and evolutionary history that are hard to test by observation.",
-              "Philosophers of science are divided on how strict the test should be."
+              "You chose the reply of critics who point to cosmology and deep evolutionary history, where direct tests are often scarce.",
+              "Philosophers of science still debate how strict the falsifiability bar should sit."
             ]
           }
         }
@@ -125,15 +125,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Popper's ideas formed partly in argument with a group of philosophers and scientists who met in Vienna in the 1920s and 1930s, the **Vienna Circle**, led by Moritz Schlick and including Rudolf Carnap and Otto Neurath. They admired science and wanted to clear philosophy of what they saw as nonsense. Their tool was the **verification principle**: a statement means something only if it is true by definition, as in mathematics and logic, or can be checked by observation. Everything else, including most of metaphysics, theology and ethics, was literally meaningless, not false but empty noise."
+          "text": "Popper sharpened his views arguing with the **Vienna Circle**, a group of philosophers and scientists meeting in Vienna during the 1920s and 1930s, led by Moritz Schlick alongside Rudolf Carnap and Otto Neurath. Keen to scrub philosophy clean of fuzzy speculation, they wielded the **verification principle**: a statement carries meaning only if it is true by definition (as in logic and maths) or checkable by observation. Everything else, including most metaphysics, theology and ethics, counted as meaningless noise, neither true nor false."
         },
         {
           "type": "text",
-          "text": "The principle had a famous flaw. It is not true by definition, and no observation could verify it. So, by its own test, it is meaningless. The movement's best-known English voice, A. J. Ayer, who made the ideas famous in *Language, Truth and Logic* (1936) at the age of 25, was asked in a 1978 television interview what its main defects had been. \"Well, I suppose the most important of the defects was that nearly all of it was false.\"[^schlick]"
+          "text": "Their principle carried a notorious flaw. Neither true by definition nor checkable by observation, it declared itself meaningless by its own rule. A. J. Ayer, who popularised the Circle's ideas in English with *Language, Truth and Logic* (1936) at age 25, put it briskly during a 1978 television interview when asked about its chief flaws: \"Well, I suppose the most important of the defects was that nearly all of it was false.\"[^schlick]"
         },
         {
           "type": "text",
-          "text": "Popper had never accepted verification as a test of meaning. Falsifiability, for him, was a test of what counts as science, not of what makes sense: metaphysics could be meaningful and even important, just not scientific.[^popper]"
+          "text": "Popper rejected verification as a test of meaning. Falsifiability drew a boundary between science and non-science rather than between sense and nonsense: metaphysics could still be meaningful and even fruitful, just outside science.[^popper]"
         }
       ]
     },
@@ -142,11 +142,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Falsification ran into trouble with the history of science. In the 1840s, the planet Uranus was not following the orbit Newton's laws predicted. On a strict reading of falsification, astronomers should have considered Newton refuted. Instead, the French mathematician Urbain Le Verrier assumed Newton was right and calculated where an unknown planet would have to be to pull Uranus off course. In September 1846, astronomers in Berlin pointed a telescope at the spot and found Neptune."
+          "text": "Strict falsification soon collided with scientific history. In the 1840s Uranus drifted off the path Newton's laws predicted. Read strictly, falsification would have scrapped Newton. Instead, French mathematician Urbain Le Verrier (working independently of John Couch Adams in England) kept Newton intact and calculated where an unseen planet would pull Uranus off course. In September 1846 astronomers in Berlin aimed a telescope at his coordinates and discovered Neptune."
         },
         {
           "type": "text",
-          "text": "Le Verrier tried the same thing with Mercury, whose orbit also did not quite fit, and predicted another planet, Vulcan, close to the Sun. Astronomers searched for it for decades and some claimed to have seen it, but it does not exist. Mercury's orbit was explained only in 1915, by Einstein's theory. The same move, defending a theory by adding an assumption, led to a great discovery once and to a dead end the next time."
+          "text": "Le Verrier tried the same trick on Mercury's stray orbit, predicting a hidden planet called Vulcan close to the Sun. Astronomers hunted for decades, and a few claimed sightings, yet Vulcan does not exist. Only Einstein's general relativity explained Mercury in 1915. Shielding a core theory with an extra assumption produced a triumph once and a blind alley the next time."
         },
         {
           "type": "interactive_diagram",
@@ -164,16 +164,16 @@
               "Not sure"
             ],
             "who": [
-              "You chose the strict falsificationist answer. In the 1840s it would have meant giving up Newton before Neptune was found.",
-              "You chose Le Verrier's answer, which found Neptune and then failed to find Vulcan.",
-              "You chose the answer most philosophers of science give now, following Kuhn and Lakatos.",
-              "This is the problem Popper's critics pressed hardest."
+              "You chose strict falsificationism. In the 1840s that would have tossed Newton aside before Neptune turned up.",
+              "You chose Le Verrier's tactic, which netted Neptune and struck out on Vulcan.",
+              "You chose the view most philosophers of science favour now, following Kuhn and Lakatos.",
+              "This is the objection Popper's critics pressed hardest."
             ]
           }
         },
         {
           "type": "text",
-          "text": "The French physicist Pierre Duhem had already noticed the problem in 1906: a prediction always depends on a theory together with other assumptions, about instruments, conditions and the rest, so a failed prediction shows only that something in the bundle is wrong, not which part. Popper accepted this, and said scientists must decide in advance which assumptions they will not rescue. His critics replied that real scientists do not and should not work that way."
+          "text": "French physicist Pierre Duhem had flagged the catch back in 1906: a prediction rests on a core theory bundled with background assumptions about instruments, conditions and extra forces, so a failed forecast proves only that *something* in the bundle went wrong.[^duhem-quine] Popper acknowledged Duhem's point, urging scientists to spell out beforehand which assumptions they would refuse to rescue. Critics replied that working scientists neither follow that rule nor should."
         }
       ]
     },
@@ -182,11 +182,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1962 the American physicist turned historian Thomas Kuhn published *The Structure of Scientific Revolutions*, which became one of the most cited books of the century. Kuhn said that most science is **normal science**: work within a **paradigm**, an accepted framework of theory, methods and model examples, such as Newtonian mechanics. Normal scientists do not try to refute their paradigm; they solve puzzles within it, and when a result does not fit, they look for a mistake or a missing factor, as Le Verrier did when he looked for an unseen planet rather than doubt Newton."
+          "text": "In 1962 American physicist turned historian Thomas Kuhn published *The Structure of Scientific Revolutions*, one of the century's most cited books. Most scientific work, Kuhn argued, is **normal science**: solving puzzles inside a **paradigm**, a shared framework of theories, tools and model problems such as Newtonian mechanics. Normal scientists leave the paradigm alone and hunt for errors or missing factors when data misbehave, just as Le Verrier hunted for an unseen planet rather than tossing Newton out.[^lakatos]"
         },
         {
           "type": "text",
-          "text": "Over time, results that will not fit, **anomalies**, pile up. When enough accumulate, the field enters a crisis, and eventually a new paradigm replaces the old one, as Einstein's physics replaced Newton's and Lavoisier's chemistry replaced the theory of phlogiston. Kuhn called this a **scientific revolution**, and compared it to a gestalt switch, in which a drawing that looked like a duck suddenly looks like a rabbit. He argued that rival paradigms are partly **incommensurable**: their words mean different things, so there is no neutral way to compare them, and scientists switch partly for reasons that are not strictly logical. His phrase \"paradigm shift\" escaped into management books and advertising, which Kuhn disliked."
+          "text": "Gradually, stubborn misfits called **anomalies** pile up. Enough anomalies trigger a crisis, until a rival paradigm replaces the old one, as Einstein replaced Newton and Antoine Lavoisier's oxygen chemistry replaced phlogiston. Kuhn called that upheaval a **scientific revolution**, likening it to a gestalt switch where a duck drawing suddenly flips into a rabbit. Rival paradigms are partly **incommensurable**, he argued: shared terms shift meanings across them, denying science a purely neutral yardstick and introducing non-logical factors into the switch. His phrase \"paradigm shift\" escaped into business books and adverts, much to Kuhn's irritation."
         }
       ]
     },
@@ -195,7 +195,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The verification principle is abandoned. Popper's falsifiability is respected history in philosophy of science, which no longer accepts it as a full account of how science works. Yet scientists still use it as a rule of thumb, and courts use it too: in the United States, the Supreme Court's Daubert ruling of 1993 lists testability among the marks of scientific evidence. Kuhn's picture of normal science and revolutions is still argued over; most philosophers accept that science has paradigms and revolutions, and reject the stronger claims about incommensurability. The question of how scientists should respond to failed predictions remains open, and is now studied with the tools of probability."
+          "text": "The verification principle is abandoned. Popper's falsifiability is respected history inside philosophy of science, since strict falsification struggles to describe how real science operates. Still, working researchers keep it handy as a rule of thumb, and the US Supreme Court's 1993 *Daubert* ruling lists testability among the criteria for scientific evidence. Kuhn's picture of normal science and revolutions is still argued over: most philosophers accept paradigms and periodic upheavals while rejecting his strongest claims about incommensurability. Meanwhile, how scientists should update beliefs after failed predictions remains an active debate, tackled today with probability theory."
         },
         {
           "type": "quiz",
@@ -213,7 +213,7 @@
                   "It explains every possible observation"
                 ],
                 "answer": 0,
-                "why": "A theory that explains everything, as Adler's seemed to, tells us nothing."
+                "why": "A theory compatible with every outcome, as Adler's appeared to be, rules nothing out."
               },
               {
                 "ask": "Why did the Vienna Circle's verification principle refute itself?",
@@ -224,7 +224,7 @@
                   "It was never published"
                 ],
                 "answer": 0,
-                "why": "Ayer later said nearly all of it was false."
+                "why": "Ayer later joked that nearly all of logical positivism turned out false."
               },
               {
                 "ask": "What does the discovery of Neptune show about falsification?",
@@ -235,7 +235,7 @@
                   "Telescopes cannot be trusted"
                 ],
                 "answer": 0,
-                "why": "The same move led to Neptune and to the non-existent Vulcan."
+                "why": "Adding an unseen planet discovered Neptune, yet struck out with Vulcan."
               },
               {
                 "ask": "What did Kuhn mean by normal science?",
@@ -246,7 +246,7 @@
                   "Science that has no theories at all"
                 ],
                 "answer": 0,
-                "why": "Revolutions come when anomalies pile up."
+                "why": "Revolutions arrive only once stubborn anomalies pile high enough to trigger a crisis."
               }
             ]
           }
@@ -255,26 +255,36 @@
     }
   ],
   "summary": [
-    "**Universal claims can be refuted, not proved.** No number of white swans proves all swans are white, but one black swan disproves it. This asymmetry was Popper's answer to Hume.",
-    "**A scientific theory must be falsifiable.** Popper saw science as bold conjecture and attempted refutation, while the Vienna Circle's rule that unverifiable statements are meaningless failed its own test.",
-    "**A failed prediction refutes a bundle of assumptions.** Uranus's stray orbit led to Neptune rather than refuting Newton, though the same move for Mercury predicted Vulcan, which does not exist.",
-    "**Normal science works within paradigms.** Kuhn argued that anomalies pile up until they force a revolution, and falsifiability survives as a rule of thumb."
+    "**Universal claims can be refuted more easily than proved.** A thousand white swans leave \"all swans are white\" unproved, whereas one black swan disproves it, giving Popper his answer to Hume.",
+    "**Scientific theories must be falsifiable.** Popper framed science as bold conjectures tested for failure; the Vienna Circle's stricter rule that unverifiable claims are meaningless refuted itself.",
+    "**Failed predictions test a bundle of assumptions.** Uranus's stray orbit led to Neptune without toppling Newton, though the same move on Mercury predicted Vulcan, which does not exist.",
+    "**Normal science works inside paradigms.** Kuhn argued that mounting anomalies force periodic revolutions, while falsifiability endures as a practical rule of thumb."
   ],
   "footnotes": {
     "eclipse": {
       "kind": "technical",
       "title": "How clean was 1919?",
-      "text": "The measurements were difficult, and one set of photographs, taken at Sobral in Brazil, gave results closer to Newton's prediction; the team set them aside for reasons they gave at the time. Later reanalysis has generally supported their choices, and many later tests have confirmed Einstein's figure."
+      "text": "The measurements were tricky, and one set of blurred photographs taken with the astrographic telescope at Sobral in Brazil leaned closer to Newton's prediction; the team discarded them on technical grounds explained in their report, while the other Sobral plates and Príncipe plates backed Einstein. Later reanalyses have largely upheld their call, and modern tests confirm Einstein's figure precisely."
     },
     "schlick": {
       "kind": "digression",
       "title": "The end of the Circle",
-      "text": "In 1936 Moritz Schlick was shot dead on the steps of the University of Vienna by a former student. By the time Austria was annexed by Germany in 1938, most members of the Circle, many of them Jewish or socialist, had emigrated or soon did, and the ideas spread to Britain and America."
+      "text": "In June 1936 a former student shot Moritz Schlick dead on the steps of the University of Vienna. By Austria's annexation to Germany in 1938, most Circle members (many Jewish or socialist) had emigrated or soon left, carrying their ideas to Britain and America."
     },
     "popper": {
       "kind": "digression",
       "title": "Popper and the Circle",
-      "text": "Popper was never a member of the Vienna Circle, though he knew several of its members, and his first book, *Logik der Forschung* (1934), appeared in a series the Circle edited. He later claimed responsibility for killing logical positivism."
+      "text": "Popper never joined the Vienna Circle, though he knew several members, and his German book *Logik der Forschung* (1934) appeared inside a series edited by the Circle. In his autobiography he later claimed credit for killing logical positivism."
+    },
+    "duhem-quine": {
+      "kind": "technical",
+      "title": "The Duhem–Quine thesis",
+      "text": "American philosopher W. V. O. Quine sharpened Duhem's point in 1951, arguing that claims face observation as a connected web rather than one sentence at a time. When an experiment surprises you, logic lets you adjust the core theory, question the instrument, or tweak an assumption, leaving the hardest judgement to scientific practice."
+    },
+    "lakatos": {
+      "kind": "technical",
+      "title": "Hard core and protective belt",
+      "text": "Imre Lakatos bridged Popper and Kuhn by picturing a scientific \"research programme\" with a protected **hard core** (like Newton's laws) wrapped in a **protective belt** of adjustable assumptions (like unseen planets). Programmes count as *progressive* when tweaks forecast surprising new facts (Neptune), and *degenerating* when they merely patch failures after the fact (Vulcan)."
     }
   }
 }

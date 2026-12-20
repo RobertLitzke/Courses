@@ -13,7 +13,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Around 1830 the German philosopher Arthur Schopenhauer wrote a short, sour handbook called *The Art of Being Right*. It was not about being right, he admitted, but about seeming to be: 38 tricks, which he called stratagems, for winning an argument whether or not you had the truth on your side. Exaggerate your opponent's claim until it is easy to attack. Get them to agree to several small points, then announce a conclusion that does not follow, as though it did. If you are losing, change the subject. And the last, stratagem 38, for when all else fails: become personal, insulting and rude.[^schopenhauer]"
+          "text": "Around 1830 the German philosopher Arthur Schopenhauer drafted a short, sour handbook called *The Art of Being Right*. As he admitted, it teaches how to *seem* right rather than be right: 38 tricks, or stratagems, for winning an argument regardless of the truth. Stretch your opponent's claim until it turns absurd. Win agreement on several small points, then announce a conclusion that fails to follow as though it did. If you start losing, change the subject. And stratagem 38, for when everything else fails: get personal, insulting and rude.[^schopenhauer]"
         },
         {
           "type": "diagram",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "Schopenhauer said the point was to let honest people recognise the tricks when they were used against them. He never published it; it appeared after his death. But his list overlaps with a much older one. In *Sophistical Refutations*, Aristotle set out thirteen ways an argument can look valid when it is not, which logicians have called **fallacies** ever since."
+          "text": "Schopenhauer claimed he wrote it to help honest readers spot dirty tricks when turned on them. Left unpublished until after his death, his list echoes a far older one. In *Sophistical Refutations*, Aristotle catalogued thirteen ways an argument can look valid while failing, errors logicians have called **fallacies** ever since.[^aristotle-13]"
         }
       ]
     },
@@ -35,19 +35,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A **straw man** attacks a weaker version of a view than the one its holder defends, as a fighter might knock over a figure of straw instead of a real opponent. \"You want lower speed limits near schools? So you think nobody should be allowed to drive.\""
+          "text": "A **straw man** attacks a weaker version of a view than its defender actually holds, like knocking over a straw dummy instead of a live opponent. \"You want lower speed limits near schools? So you think nobody should be allowed to drive.\""
         },
         {
           "type": "text",
-          "text": "An **ad hominem**, \"to the person\", attacks the person making an argument instead of the argument. \"Why listen to her views on tax? She's rich.\" Her wealth may give her a motive, but it does not make her argument any worse."
+          "text": "An **ad hominem** (\"to the person\") attacks the speaker instead of the claim. \"Why listen to her views on tax? She's rich.\" Her wealth might hint at a motive, yet it does nothing to refute her reasoning.[^tu-quoque]"
         },
         {
           "type": "text",
-          "text": "A **false dilemma** offers two options as if they were the only ones, when there are others. \"Either we ban cars from the city centre, or we accept that children will breathe polluted air.\""
+          "text": "A **false dilemma** presents two options as exhaustive when other choices exist. \"Either we ban cars from the city centre, or we accept children breathing polluted air.\""
         },
         {
           "type": "text",
-          "text": "**Begging the question** assumes the conclusion in the premises, so that the argument goes round in a circle. \"The scriptures are true, because they are the word of God, and we know they are the word of God because the scriptures say so.\" In everyday speech \"begs the question\" is often used to mean \"raises the question\"; in logic it means this circle.[^beg]"
+          "text": "**Begging the question** sneaks the conclusion into the premises, sending the argument round in a circle. \"The scriptures are true because they are the word of God, and we know they are the word of God because the scriptures say so.\" Everyday speech uses \"begs the question\" to mean \"raises the question\"; in logic it means this circle.[^beg]"
         },
         {
           "type": "interactive_diagram",
@@ -126,11 +126,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Many arguments that look like fallacies are not. An attack on the person is relevant when the argument depends on trusting the person: if a witness in a court case stands to gain if the accused is convicted, the court should know. A **slippery slope** argument, that one step will lead to worse ones, is a fallacy only when there is no reason to expect the slide; when there is evidence that one change tends to lead to another, it is a reasonable argument. And an **appeal to authority** is a fallacy when the authority is speaking outside their field, but trusting experts in their own field is how most of us know most things, as branch lesson P4, on free speech, discusses."
+          "text": "Plenty of moves that resemble fallacies turn out to be sound in context. Scrutinising a person makes sense when a claim hangs on trusting them: a court should certainly hear whether a witness profits if the accused is convicted. A **slippery slope** argument (warning that one step triggers worse ones) goes wrong only when there is no reason to expect the slide; backed by evidence that one shift tends to invite another, it carries real weight. Likewise, an **appeal to authority** misfires when an expert speaks outside their field, yet trusting qualified experts inside their field is how most of us know most things (see branch lesson P4, on free speech)."
         },
         {
           "type": "text",
-          "text": "This is why naming a fallacy rarely ends an argument. \"That's an ad hominem\" invites the reply \"but in this case the motive matters\", and then the two sides are arguing about something real. Philosophers sometimes call the habit of shouting fallacy names the **fallacy fallacy**: concluding that a claim is false because one argument for it was bad."
+          "text": "Naming a fallacy rarely settles a debate. \"That's an ad hominem\" invites \"but here the motive matters\", pulling both sides back into the substance. Philosophers label the opposite blunder the **fallacy fallacy**: assuming a claim must be false just because one argument supporting it failed."
         }
       ]
     },
@@ -139,15 +139,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The defence against most fallacies, especially the straw man, is the **principle of charity**: when interpreting what someone says, choose the reading that makes the most sense of it, the one on which they are most likely to be right. The philosopher Donald Davidson argued that some charity is unavoidable, since you cannot understand anyone at all unless you assume most of what they believe is true."
+          "text": "The best safeguard against fallacies, especially the straw man, is the **principle of charity**: interpret what someone says on the reading that makes the most sense, giving them the best shot at being right. Philosopher Donald Davidson argued that some charity is mandatory, because you cannot understand another speaker unless you assume most of their everyday beliefs are true."
         },
         {
           "type": "text",
-          "text": "A stronger version has become known online as **steelmanning**, the opposite of the straw man: before replying, build the strongest version of the other side's argument, stronger if you can than they put it themselves. The philosopher Daniel Dennett passed on a set of rules for doing it, which he credited to the game theorist Anatol Rapoport.[^rapoport] First, restate the other person's position so clearly and fairly that they say, \"Thanks, I wish I'd thought of putting it that way.\" Second, list any points of agreement. Third, mention anything you have learned from them. Only then, fourth, say a word of criticism."
+          "text": "A tougher version goes online by the name **steelmanning**, the mirror opposite of the straw man: before answering, build the strongest version of your opponent's case, clearer if you can than they phrased it themselves. Philosopher Daniel Dennett circulated four rules for doing it, adapted from game theorist Anatol Rapoport.[^rapoport] First, restate the other person's position so clearly and fairly that they say, \"Thanks, I wish I'd thought of putting it that way.\" Second, list any points of agreement. Third, mention anything you have learned from them. Only fourth, offer a word of criticism."
         },
         {
           "type": "text",
-          "text": "This is close to what Socrates did in lesson 1, at least on his better days, and what the Nyāya philosophers of ancient India, in branch lesson E2, called vāda: honest discussion aimed at the truth. It has a practical advantage too: people are much more likely to listen to criticism from someone who has shown they understand their view."
+          "text": "That resembles Socrates on his better days (lesson 1), and what India's Nyāya thinkers called *vāda* in branch lesson E2: honest inquiry aimed at truth. It pays off practically as well, since people tend to hear criticism far more readily once they see you actually understood their point."
         },
         {
           "type": "interactive_diagram",
@@ -167,8 +167,8 @@
             "who": [
               "You chose the answer the principle of charity recommends.",
               "You chose a cautious form of charity, which is how most people practise it.",
-              "Sometimes it is. The case for checking first is that people rarely hold views that seem foolish to themselves.",
-              "Socrates claimed to be unsure about most things, so you are in his company."
+              "Sometimes it is. Checking first still helps, since people rarely hold views that look foolish to themselves.",
+              "Socrates claimed to be unsure about most things, so you are in good company."
             ]
           }
         }
@@ -179,7 +179,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The study of fallacies is respected history in formal logic, which since the late 19th century has worked with precise symbols rather than lists of errors. It is still argued over in **informal logic** and argumentation theory, the study of arguments as people actually make them in speech and writing, rather than in symbols. Researchers in these fields have shown that most of the traditional fallacies are reasonable in some contexts and faulty in others. Charity is a working principle in philosophy, law and the study of language, and steelmanning is widely recommended, though it is hard to do well."
+          "text": "Cataloguing fallacies is respected history inside formal logic, which since the late 19th century has relied on symbolic proofs rather than lists of blunders. The topic is still argued over in **informal logic** and argumentation theory, fields studying real-life spoken and written debate. Scholars there have shown that many traditional fallacies work soundly in some settings and fail in others. Charity operates as a standard working habit across philosophy, law and linguistics; steelmanning gets praised widely, though practising it well stays hard."
         },
         {
           "type": "quiz",
@@ -197,7 +197,7 @@
                   "Arguing from a premise that already contains the conclusion"
                 ],
                 "answer": 0,
-                "why": "It is easier to knock over a figure of straw than a real opponent."
+                "why": "A straw dummy falls over far more easily than a real opponent."
               },
               {
                 "ask": "When is an attack on the person NOT a fallacy?",
@@ -208,7 +208,7 @@
                   "When the person has not given any evidence of their own"
                 ],
                 "answer": 0,
-                "why": "A motive matters for testimony. It does not by itself show an argument is unsound."
+                "why": "Bias and motive matter when evaluating testimony, even though they cannot by themselves refute an argument."
               },
               {
                 "ask": "What does begging the question mean in logic?",
@@ -219,7 +219,7 @@
                   "Refusing to answer a question"
                 ],
                 "answer": 0,
-                "why": "The argument goes round in a circle."
+                "why": "The premises already contain the conclusion, trapping the reasoning in a circle."
               },
               {
                 "ask": "What is the first of Rapoport's rules, as Dennett passed them on?",
@@ -230,7 +230,7 @@
                   "Ask the other person to restate your own position before you reply"
                 ],
                 "answer": 0,
-                "why": "Criticism comes last, after agreement and what you have learned."
+                "why": "Criticism waits until last, after listing points of agreement and anything you learned."
               }
             ]
           }
@@ -239,26 +239,36 @@
     }
   ],
   "summary": [
-    "**A fallacy looks valid but is not.** Straw man, ad hominem, false dilemma and begging the question are four of the most common.",
-    "**Many apparent fallacies are reasonable in context.** A speaker's motive can matter, and some slippery slopes really are slippery.",
-    "**Naming a fallacy does not refute a claim.** A bad argument can still have a true conclusion, and treating the conclusion as false is the fallacy fallacy.",
-    "**Read opponents charitably before replying.** Charity reads others in the way that makes most sense of them, and steelmanning builds the strongest version of their case."
+    "**A fallacy looks valid while failing.** Straw man, ad hominem, false dilemma and begging the question rank among the most common.",
+    "**Context decides whether an apparent fallacy actually fails.** A speaker's motive counts in testimony, and some slippery slopes rest on real evidence.",
+    "**Spotting a fallacy never refutes a claim.** A flawed argument can still land on a true conclusion; assuming it is false commits the fallacy fallacy.",
+    "**Read opponents charitably before replying.** Charity favours the most sensible reading of a view, and steelmanning builds its strongest case."
   ],
   "footnotes": {
     "schopenhauer": {
       "kind": "digression",
       "title": "A quarrelsome man",
-      "text": "Schopenhauer was famous for his temper. In 1821 he forcibly pushed a seamstress, Caroline Marquet, out of the entrance to his Berlin lodgings after she refused to stop talking loudly there, and a court later made him pay her a pension until she died in 1842."
+      "text": "Schopenhauer was notorious for his temper. In 1821 he shoved a seamstress, Caroline Marquet, out of the doorway of his Berlin lodgings after she refused to stop chatting loudly there; a court ordered him to pay her a pension until she died in 1842."
     },
     "beg": {
       "kind": "technical",
       "title": "Why \"beg\"?",
-      "text": "The phrase translates the medieval Latin petitio principii, \"asking for the starting point\", from Aristotle's Greek. In a formal debate, it meant asking your opponent to grant you the very thing in dispute."
+      "text": "The phrase translates medieval Latin *petitio principii* (\"asking for the starting point\"), itself drawn from Aristotle's Greek. In formal disputation, it meant asking an opponent to grant the very point under dispute."
     },
     "rapoport": {
       "kind": "digression",
       "title": "Anatol Rapoport",
-      "text": "Rapoport (1911–2007) was a Russian-born mathematical psychologist and former concert pianist who studied how adversaries can cooperate instead of fighting. Dennett drew these four rules from Rapoport's 1960 book *Fights, Games, and Debates*."
+      "text": "Rapoport (1911 to 2007) was a Russian-born mathematical psychologist and former concert pianist who studied how rivals can cooperate instead of fighting. Dennett credited the rules to him; Rapoport's 1960 book *Fights, Games, and Debates* urged debaters to state the other side's position fairly before answering it."
+    },
+    "aristotle-13": {
+      "kind": "technical",
+      "title": "Aristotle's thirteen fallacies",
+      "text": "Aristotle sorted his thirteen errors into two groups: six rooted in language (such as equivocation, switching a word's meaning mid-argument) and seven outside language (including begging the question and taking a mere coincidence for a cause). Most modern fallacy lists still descend from that catalogue."
+    },
+    "tu-quoque": {
+      "kind": "technical",
+      "title": "Hypocrisy and arguments",
+      "text": "A common cousin of ad hominem is *tu quoque* (\"you too\"), dismissing a claim because the speaker fails to practise it. A heavy smoker warning a friend that smoking ruins lungs may be hypocritical, yet the argument stays just as true."
     }
   }
 }

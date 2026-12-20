@@ -13,11 +13,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Achilles, the fastest runner in Greek legend, races a tortoise. Being a sporting hero, he gives it a head start of 100 metres. Say Achilles runs 10 metres a second and the tortoise 1 metre a second, ten times slower. By the time he reaches the tortoise's starting point, it has moved on 10 metres. By the time he covers those 10 metres, it has moved 1 metre further. When he covers that metre, it is 10 centimetres ahead, and so on. Each time Achilles reaches where the tortoise was, it has moved a little further. There are infinitely many such stages, and he must complete every one of them to catch up. So, the argument concludes, he never does."
+          "text": "Achilles, the fastest runner in Greek legend, races a tortoise and generously gives it a 100-metre head start. Say Achilles runs at 10 metres a second and the tortoise at 1 metre a second, ten times slower. When Achilles reaches the tortoise's starting line, it has crept 10 metres ahead. Once he covers those 10 metres, it is 1 metre ahead; cover that metre, and it stands 10 centimetres further on, repeating endlessly. Whenever Achilles arrives where the tortoise just was, the tortoise has edged forward again. Finishing infinitely many stages to catch up seems impossible, so, the argument claims, Achilles never catches it."
         },
         {
           "type": "text",
-          "text": "The argument is one of about forty paradoxes credited to **Zeno of Elea**, a Greek philosopher of the 5th century BC, of which about nine survive, mostly in Aristotle's summaries. Plato describes Zeno visiting Athens with his teacher Parmenides when Socrates was a young man.[^visit] Parmenides had argued that change and motion are illusions and that reality is one, unchanging whole. Zeno's paradoxes were meant to defend him by showing that the common-sense belief in motion leads to absurdities.[^diogenes]"
+          "text": "That puzzle is one of about forty paradoxes credited to **Zeno of Elea**, a Greek philosopher of the 5th century BC; roughly nine survive, mostly preserved in Aristotle's summaries. Plato depicts Zeno visiting Athens with his teacher Parmenides when Socrates was young.[^visit] Parmenides held that change and motion are illusions and reality forms one unchanging whole. Zeno built his paradoxes to back Parmenides, aiming to show that common-sense belief in motion breeds absurdities.[^diogenes]"
         },
         {
           "type": "diagram",
@@ -35,15 +35,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The **dichotomy**, \"cutting in two\", is a simpler version of the race. To walk to a door, you must first walk halfway. Before that, you must walk a quarter of the way, and before that an eighth, and so on without end. Since there is no first step in this series, you can never start."
+          "text": "The **dichotomy** (\"cutting in two\") simplifies the race. To reach a door, you must first walk halfway. Before covering half, you must cover a quarter, and before that an eighth, with no end in sight. Lacking a first step, you can never get started."
         },
         {
           "type": "text",
-          "text": "The **arrow** is different. At any single instant, a flying arrow occupies a space exactly its own size, and in that instant it does not move, since an instant has no duration in which to move. But the arrow's flight is made of instants. If it is still at every instant, when does it move?"
+          "text": "The **arrow** takes another angle. At any single instant, a flying arrow occupies a space exactly its own size and sits motionless, because an instant contains no duration to move in. Yet the arrow's flight consists of instants. If it is still at every instant, when does it move?"
         },
         {
           "type": "text",
-          "text": "A fourth, the **stadium**, about rows of objects passing each other, survives only in a garbled form, and few modern readers find it as strong as the others."
+          "text": "A fourth paradox, the **stadium**, imagines rows of objects moving past one another; it survives only in compressed, garbled form, and few modern readers rate it alongside the first three."
         },
         {
           "type": "diagram",
@@ -80,11 +80,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The usual answer is that the third premise is false. An infinite number of stages can add up to a finite distance and a finite time, because the stages get smaller fast enough. Half plus a quarter plus an eighth, and so on for ever, adds up to exactly one. In the race, if Achilles runs at 10 metres a second, the stages take 10 seconds, 1 second, a tenth of a second, a hundredth, and so on, which together come to 11.1 recurring seconds. At that moment, about 111 metres from his start, Achilles draws level, and after it he is ahead."
+          "text": "The standard reply rejects Zeno's third premise. Infinitely many stages can add up to a finite distance and finite time whenever they shrink quickly enough. A half plus a quarter plus an eighth, carried on without end, equals exactly one. In our race, Achilles' stages take 10 seconds, then 1 second, then a tenth, a hundredth and so on, summing to 11.1 recurring seconds. At that instant, roughly 111 metres from the start, Achilles draws level; past it, he leads."
         },
         {
           "type": "text",
-          "text": "The Greeks had the beginnings of this idea; Archimedes summed a series of this kind in the 3rd century BC to find the area of a segment of a parabola. But it was made rigorous only in the 19th century, when mathematicians such as Augustin-Louis Cauchy defined what it means for an infinite sum to have a value, using the idea of a **limit**: the sum is the number the partial totals get as close to as you like. The same idea gives an answer to the arrow. In **calculus**, the mathematics of continuous change worked out by Newton and Leibniz in the 17th century, an object's speed at an instant is defined as a limit of average speeds over shorter and shorter intervals, so a moving arrow can have a speed at an instant without moving during it."
+          "text": "Greek maths glimpsed part of this: Archimedes summed a shrinking series in the 3rd century BC to measure a parabola segment. Still, infinite sums became fully rigorous only in the 19th century, when mathematicians like Augustin-Louis Cauchy defined them via a **limit**, the value partial totals approach as closely as you please. The same concept settles the arrow mathematically. In **calculus**, developed independently by Newton and Leibniz in the 17th century and grounded in limits later, instantaneous speed is defined as the limit of average speeds across shrinking intervals, letting an arrow possess speed *at* an instant without travelling *during* it."
         },
         {
           "type": "interactive_diagram",
@@ -102,8 +102,8 @@
             ],
             "who": [
               "You chose the usual answer among mathematicians.",
-              "You chose the answer of philosophers who think the paradoxes raise questions about completing infinitely many tasks that the sum does not touch.",
-              "The next part gives a reason some philosophers think the sums leave something out."
+              "You chose the reply of philosophers who think completing infinitely many steps raises puzzles untouched by the sum itself.",
+              "The next part explains why some philosophers think infinite sums leave a question open."
             ]
           }
         }
@@ -114,11 +114,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Some philosophers think the sums answer only half the question. They tell us at what time Achilles draws level, if he does. They do not obviously tell us how anything can *do* infinitely many things, one after another, in a finite time. In 1954 the British philosopher James Thomson made this vivid with a lamp."
+          "text": "Some philosophers view the sums as only half an answer. They calculate *when* Achilles draws level, assuming he runs past; they leave unclear how anything *completes* infinitely many separate acts inside a finite stretch of time. In 1954 British philosopher James Thomson dramatised that worry with a lamp."
         },
         {
           "type": "text",
-          "text": "A lamp is switched on. After one minute it is switched off. After a further half minute it is switched on again, after a further quarter minute off, and so on, each interval half the last. At the end of two minutes, the switch has been pressed infinitely many times. Is the lamp on or off?"
+          "text": "Start with a lamp switched on. After one minute, flip it off. After half a minute more, flip it back on; after a quarter minute, off again, halving every wait. When two minutes elapse, the switch has been flipped infinitely many times. Does the lamp end up on or off?"
         },
         {
           "type": "interactive_diagram",
@@ -136,16 +136,16 @@
               "Not sure"
             ],
             "who": [
-              "Every \"off\" is followed by an \"on\", so it cannot be that the last move was \"off\". But every \"on\" is followed by an \"off\" too.",
-              "Every \"on\" is followed by an \"off\". But every \"off\" is followed by an \"on\" too.",
-              "You chose the answer most philosophers give. The story says what the lamp does at every moment before two minutes are up, and nothing about the moment itself.",
-              "Thomson concluded that a task like this cannot be done at all."
+              "Every \"off\" gets followed by an \"on\", ruling out \"off\" as the final flip. Yet every \"on\" gets followed by an \"off\" too.",
+              "Every \"on\" gets followed by an \"off\". Yet every \"off\" gets followed by an \"on\" too.",
+              "You chose the answer most philosophers give. The story specifies every moment before two minutes arrive, saying nothing about two minutes itself.",
+              "Thomson concluded that such a task cannot be done at all."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Thomson concluded that such **supertasks**, infinitely many actions in a finite time, are impossible. Others replied that the lamp shows only that the description is incomplete, not that the task cannot be done; and that Achilles, unlike the lamp, does not perform separate acts at each stage, but simply runs. Whether space and time are really infinitely divisible, as the mathematics assumes, is now partly a question for physics, which has not settled it."
+          "text": "Thomson argued that such **supertasks** (infinitely many actions in finite time) are impossible. Critics answered that his thought experiment exposes an incomplete story rather than an impossible feat,[^benacerraf] and pointed out that Achilles just runs smoothly instead of performing separate clicks at every marker. Whether real space and time divide infinitely, as the maths assumes, sits partly inside physics, which has not settled the issue.[^planck]"
         }
       ]
     },
@@ -154,7 +154,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Zeno's paradoxes in their original use, as proofs that motion is impossible, are abandoned. As puzzles they are still argued over, about supertasks, about whether space and time are continuous, divisible without end, or made of tiny smallest units, and about what a mathematical model tells us about the physical world. They were also, for 2,000 years, one of the main reasons mathematicians kept working on the infinite, until Cauchy, Georg Cantor and others gave it a precise theory.[^cantor]"
+          "text": "Zeno's original target, proving motion impossible, is abandoned. As puzzles, though, his paradoxes are still argued over in debates about supertasks, whether space and time are continuous or granular, and how closely mathematical models mirror physical reality. For 2,000 years they also pushed mathematicians to tame the infinite, culminating in rigorous work by Cauchy, Georg Cantor and others.[^cantor]"
         },
         {
           "type": "quiz",
@@ -172,7 +172,7 @@
                   "To show that the senses are a reliable guide to motion"
                 ],
                 "answer": 0,
-                "why": "They aimed to show that the common-sense belief in motion leads to absurdities."
+                "why": "They aimed to expose absurdities inside everyday beliefs about motion."
               },
               {
                 "ask": "How does the mathematics of limits answer the Achilles paradox?",
@@ -183,7 +183,7 @@
                   "It shows that the tortoise must stop moving at some point"
                 ],
                 "answer": 0,
-                "why": "In the example, 10 + 1 + 0.1 + … seconds comes to 11.1 recurring seconds."
+                "why": "Here 10 + 1 + 0.1 + … seconds sums to 11.1 recurring seconds."
               },
               {
                 "ask": "What is the arrow paradox?",
@@ -194,7 +194,7 @@
                   "An arrow can never hit a moving target"
                 ],
                 "answer": 0,
-                "why": "Calculus answers by defining speed at an instant as a limit."
+                "why": "Calculus answers by defining instantaneous speed as a limit over shrinking intervals."
               },
               {
                 "ask": "What did Thomson conclude from his lamp?",
@@ -205,7 +205,7 @@
                   "That infinite sums are always larger than any finite number"
                 ],
                 "answer": 0,
-                "why": "Thomson concluded supertasks are impossible; others reply that the story is simply incomplete."
+                "why": "Thomson rejected supertasks as impossible; critics answer that his scenario leaves the final moment unspecified."
               }
             ]
           }
@@ -214,26 +214,36 @@
     }
   ],
   "summary": [
-    "**Zeno argued that motion is impossible.** Achilles must reach infinitely many points where the tortoise was, so, defending Parmenides, Zeno said he never catches it.",
-    "**The dichotomy and the arrow attack motion differently.** One divides any distance without end, and the other finds the arrow still at each instant.",
-    "**Infinite sums can be finite.** Infinitely many shrinking steps add up to a finite distance and time, and limits, made rigorous in the 19th century, also define speed at an instant.",
-    "**Supertasks are still argued over.** Thomson's lamp asks whether infinitely many acts can be completed."
+    "**Zeno argued that motion is impossible.** Defending Parmenides, he claimed Achilles can never finish the infinitely many steps required to catch the tortoise.",
+    "**The dichotomy and the arrow attack motion differently.** One halves any distance endlessly; the other finds the arrow motionless at every instant.",
+    "**Infinite sums can stay finite.** Shrinking intervals add up to a finite distance and time, and 19th-century limits also give meaning to speed at an instant.",
+    "**Supertasks are still argued over.** Thomson's lamp asks whether infinitely many distinct acts can ever be completed."
   ],
   "footnotes": {
     "visit": {
       "kind": "technical",
       "title": "Did they meet?",
-      "text": "Plato's dialogue Parmenides describes the visit, with Zeno about 40 and Socrates very young, around 450 BC. Many scholars think the meeting may be Plato's invention, though the dates make it possible."
+      "text": "Plato's dialogue *Parmenides* sets the visit around 450 BC, with Zeno near 40 and Socrates very young. Dates allow it, though many scholars suspect Plato invented the meeting."
     },
     "cantor": {
       "kind": "digression",
       "title": "Bigger infinities",
-      "text": "In the 1870s Georg Cantor showed that some infinite collections are larger than others: there are more points on a line than there are whole numbers, though both are infinite. The question of whether a line is made of points, which Zeno had raised, became part of his work."
+      "text": "In the 1870s Georg Cantor proved that some infinities exceed others: a line holds strictly more points than there are whole numbers, even though both sets are infinite. Cantor's work took up Zeno's old question of how a line can be made of points."
     },
     "diogenes": {
       "kind": "digression",
       "title": "Walking out on the argument",
-      "text": "A century after Zeno, the philosopher Diogenes the Cynic is said to have answered a speaker who denied that motion exists simply by standing up and walking around. Philosophers ever since have pointed out that this misses the point: Zeno never doubted that things appear to move, only that we can give a coherent account of how they do."
+      "text": "A century after Zeno, Diogenes the Cynic supposedly answered a lecture denying motion by standing up and pacing around. Philosophers since point out he missed the target: Zeno never doubted things *look* like they move, only whether we can explain motion without contradiction."
+    },
+    "benacerraf": {
+      "kind": "technical",
+      "title": "Benacerraf's reply",
+      "text": "In 1962 philosopher Paul Benacerraf pointed out that Thomson's rule determines the lamp's state for every time strictly before two minutes, saying nothing about two minutes itself. Adding \"at two minutes, the lamp is off\" makes the story consistent, much as a mathematical series converges to a limit without that limit needing to be its \"final\" term."
+    },
+    "planck": {
+      "kind": "technical",
+      "title": "Smallest possible lengths?",
+      "text": "Some theories of quantum gravity hint at the Planck length (roughly 1.6 × 10⁻³⁵ metres) and Planck time as limits where smooth classical space and time break down. Physicists still have no confirmed evidence that space and time actually come in indivisible chunks rather than remaining continuous."
     }
   }
 }
