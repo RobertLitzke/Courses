@@ -65,7 +65,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Through 1932 the NFL followed the college rule book. In 1933 the owners broke away to write their own rules, aiming directly for more scoring and fewer scoreless ties. Passers were now allowed to throw from anywhere behind the line of scrimmage instead of dropping five yards back, making run-action fakes far deadlier. **Hash marks** were painted ten yards inside each sideline so plays ending out of bounds or near the edge would restart closer to the middle, giving offenses room to attack both sides of the field. The league also moved the goalposts from the back of the end zone up to the goal line, shortening field goals by ten yards."
+          "text": "The push for new rules came out of the season before. The 1932 season ended with the Bears and the Portsmouth Spartans tied at the top, and the extra game to settle the title was moved indoors by a blizzard, onto an 80-yard field squeezed inside Chicago Stadium. Because the field ran almost to the walls, the officials agreed to bring every play that ended near the edge ten yards back in, and to put the goalposts on the goal line. The Bears won 9 to 0 on a touchdown pass from Bronko Nagurski that Portsmouth swore was thrown from less than five yards behind the line, as the rules then required.[^indoor12]"
+        },
+        {
+          "type": "text",
+          "text": "The game drew a crowd and a pile of newspaper stories, and that winter the owners, led by George Halas of the Bears and George Preston Marshall of the Boston Redskins, broke away from the college rule book and wrote their own, aiming at more scoring. The improvised indoor rules became permanent. **Hash marks** went in ten yards from each sideline so that no play started against the edge, the goalposts moved up to the goal line, which shortened every field goal by ten yards, and a passer could now throw from anywhere behind the line, which made run-action fakes far more dangerous."
         },
         {
           "type": "text",
@@ -136,7 +140,7 @@
         },
         {
           "type": "text",
-          "text": "The color line finally cracked in 1946. Relocating from Cleveland to the publicly owned Los Angeles Memorial Coliseum, the Rams faced local pressure to integrate and signed former UCLA stars Kenny Washington and Woody Strode. That same year, the Cleveland Browns of the rival All-America Football Conference signed Marion Motley and Bill Willis.[^aafc] Lesson 15 picks up the Browns' story, and the branch on football's greats before 1970 profiles Pollard, Washington, Strode, Motley, and Willis in full."
+          "text": "The color line finally cracked in 1946. Relocating from Cleveland to the publicly owned Los Angeles Memorial Coliseum, the Rams faced local pressure to integrate and signed former UCLA stars Kenny Washington and Woody Strode. That same year, the Cleveland Browns of the rival All-America Football Conference signed Marion Motley and Bill Willis.[^aafc] The branch on football's greats before 1970 profiles Pollard, Washington, Strode, Motley, and Willis in full."
         }
       ]
     },
@@ -162,26 +166,26 @@
                 "why": "Allegheny's 1892 expense ledger is the earliest surviving proof of a player being paid. The league began in 1920, Heffelfinger's deal covered one game, and college football was amateur."
               },
               {
-                "ask": "Where was the league that became the NFL founded?",
+                "ask": "Why did the NFL's owners write their own rule book in 1933 instead of following the colleges?",
                 "choices": [
-                  "In a car showroom in Canton, Ohio, in 1920",
-                  "At the White House in 1905",
-                  "In New York's Polo Grounds in 1925",
-                  "At Yale in 1892"
+                  "They wanted more scoring and a bigger show than the college rules allowed, and the 1932 indoor playoff showed what a few changes could do",
+                  "The colleges had banned professional players from using their rules",
+                  "The colleges had just outlawed the forward pass",
+                  "A court ruled that the NFL could not copy college rules"
                 ],
                 "answer": 0,
-                "why": "Team representatives formed the APFA inside Ralph Hay's Hupmobile showroom in Canton in September 1920. The White House meeting addressed college rules, the Polo Grounds hosted Grange's tour, and Heffelfinger played college ball at Yale."
+                "why": "The pros were selling a spectacle and wanted points, and the improvised rules of the 1932 indoor game pointed the way. The colleges banned no one from their rule book, the pass was legal in both games, and no court was involved."
               },
               {
                 "ask": "What did Red Grange's 1925 tour show?",
                 "choices": [
                   "That a famous player could fill big stadiums for the professional game",
-                  "That the forward pass was legal",
-                  "That college football was dying",
-                  "That the NFL needed hash marks"
+                  "That pro teams could sign college players before they graduated",
+                  "That professional teams could beat the best college teams",
+                  "That the league needed a draft to share out college stars"
                 ],
                 "answer": 0,
-                "why": "Grange drew tens of thousands of fans, including about 70,000 in New York. The forward pass had been legal since 1906, college football remained more popular for decades, and hash marks arrived in 1933 to open up field space."
+                "why": "Grange drew tens of thousands of fans, including about 70,000 in New York. Signing undergraduates was what drew the colleges' anger, no college team was on the schedule, and the draft came a decade later for other reasons."
               },
               {
                 "ask": "Why did the NFL add hash marks in 1933?",
@@ -198,12 +202,12 @@
                 "ask": "What happened to Black players in the NFL between 1934 and 1945?",
                 "choices": [
                   "None played, under an unwritten ban the owners denied",
-                  "They were limited to two per team",
-                  "They played only in the championship game",
-                  "They were moved to the college game by rule"
+                  "They were limited by a written quota of two per team",
+                  "They played only for teams outside the big cities",
+                  "They were barred by a rule the league adopted in 1933"
                 ],
                 "answer": 0,
-                "why": "No NFL franchise signed a Black player during those twelve seasons despite the absence of any written rule. There was no roster quota, special championship role, or college reassignment rule."
+                "why": "No NFL franchise signed a Black player during those twelve seasons, though no written rule existed and the owners denied there was a ban. There was no quota, no geographic pattern, and nothing in the 1933 rule book about race."
               }
             ]
           }
@@ -247,6 +251,11 @@
       "kind": "digression",
       "title": "The rival league that forced the pace",
       "text": "The All-America Football Conference operated from 1946 to 1949 as a rival to the NFL. Paul Brown's Cleveland Browns won all four AAFC titles with Marion Motley and Bill Willis starring from day one, then joined the NFL in 1950 and won its championship in their first season."
+    },
+    "indoor12": {
+      "kind": "digression",
+      "title": "A circus floor",
+      "text": "Chicago Stadium had hosted a circus the week before, and the dirt and animal bedding left on the floor made the footing soft and smelly. The field was not only short but narrow, with the stands close on both sides, which is why the officials agreed to move the ball in from the edge after every play."
     }
   }
 }

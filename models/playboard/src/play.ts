@@ -91,6 +91,10 @@ export interface Play {
   read?: Read;
   /** The line to gain, in yards beyond the line of scrimmage: the yellow line. */
   toGain?: number;
+  /** The goal line the offense attacks, in yards beyond the line of scrimmage, when it is in view: drawn thick, with the end zone beyond it. */
+  goal?: number;
+  /** The offense's own goal line, in yards (negative), when it is in view: for a kick return run back the other way. */
+  ownGoal?: number;
   /** Where the ball sits across the field: on the left or right hash, or the middle. Default the middle. */
   hash?: 'left' | 'middle' | 'right';
   /** The part of the field to draw, in yards: x from, x to, y from, y to. Default [-16, 16, -8, 14]. */

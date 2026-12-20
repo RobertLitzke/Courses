@@ -1,0 +1,165 @@
+{
+ "id": "tampa",
+ "n": 27,
+ "title": "Why did a middle linebacker run 20 yards downfield?",
+ "teaches": "Cover 2's open middle, the Tampa 2 and its four-man rush, and attacking the corner with Smash",
+ "parts": [
+  {
+   "title": "Rain in Miami",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Super Bowl XLI, on February 4, 2007, was the first played in the rain, and it rained from the opening kickoff to the end. Fourteen seconds in, Chicago's Devin Hester returned that kickoff 92 yards for a touchdown.[^hester] Indianapolis came back behind Peyton Manning, who was voted the game's most valuable player, and won 29 to 17, with the cornerback Kelvin Hayden returning an interception 56 yards for the last touchdown."
+    },
+    {
+     "type": "text",
+     "text": "The two head coaches, Tony Dungy of the Colts and Lovie Smith of the Bears, were the first Black head coaches to reach a Super Bowl, and Dungy became the first to win one. They were also teacher and pupil. Smith had coached linebackers for Dungy at Tampa Bay from 1996 to 2000, and both teams played the same defense, the one Dungy and his coordinator Monte Kiffin had made famous there: the Tampa 2. Asked about it that week, Dungy said, \"My philosophy is really out of the 1975 Pittsburgh Steelers playbook.\""
+    }
+   ]
+  },
+  {
+   "title": "The hole in Cover 2",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Dungy had played safety for the Steelers in 1977 and 1978 and coached their defense under Chuck Noll from 1984 to 1988.[^dungy] Pittsburgh's Cover 2 split the deep field between two safeties, each guarding a half, with the cornerbacks jamming receivers and playing the flats. Its weakness was the seam between the two safeties, straight down the middle of the field: a tight end or slot receiver running up the middle split them, and neither could reach him without leaving his own half."
+    },
+    {
+     "type": "text",
+     "text": "Noll's middle linebacker, Jack Lambert, was fast enough to help. On passing downs he often turned and ran down the middle, under the throw to the seam, which is why Dungy traced his defense to Pittsburgh. What Dungy and Kiffin did in Tampa was build a whole defense around that run."
+    }
+   ]
+  },
+  {
+   "title": "Speed over size",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In the Tampa 2, the middle linebacker's first job on a pass is to sprint straight back, often to fifteen or twenty yards, and cover the hole between the safeties. That turns the two-deep shell into something close to three deep, with four defenders still underneath. It asks a linebacker to play the run at the snap and then cover a receiver down the field, so Tampa Bay chose linebackers for speed rather than size, among them the weakside linebacker Derrick Brooks, who was eventually elected to the Hall of Fame."
+    },
+    {
+     "type": "text",
+     "text": "Up front, the Tampa 2 rushed four and almost never blitzed. Its key lineman was the under tackle, lined up on the outside shoulder of a guard, where he could get upfield into the backfield. In Tampa that was Warren Sapp, quick enough that a guard could not block him alone. Every defender was taught to sprint to the ball on every play, and the drills for it ran every day. The Buccaneers led the league in fewest yards allowed in 2002 and won Super Bowl XXXVII, after Dungy had been fired and replaced by Jon Gruden. Dungy's Colts and Smith's Bears met in Miami in February 2007."
+    }
+   ]
+  },
+  {
+   "title": "Smash",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Offenses beat the Tampa 2 where every Cover 2 is thin: along the sideline, between a cornerback sitting in the flat and a safety who has to cover half the field from the middle.[^sideline] Smash puts two receivers into that space at different depths, a hitch at five or six yards and a corner route behind it breaking toward the sideline at about twelve. The cornerback can sit on the hitch or sink under the corner route, not both, so the quarterback watches him alone and throws to the one he leaves."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "Smash on the right against the Tampa 2. Watch the middle linebacker run down the middle, then read the ringed cornerback. Run it with the corner squatting on the hitch, then sinking.",
+     "task": "Read the cornerback and throw, then run the other variant",
+     "goal": "read",
+     "options": {
+      "play": "smash"
+     }
+    },
+    {
+     "type": "text",
+     "text": "The Tampa 2's linebacker running down the middle takes away the seam but does nothing for the sideline, and the safety on that side starts too far inside to reach the corner route in time unless he cheats wide, which reopens the middle. Teams also attacked the defense by running the ball at its lighter linebackers and by putting a fast tight end in the seam, where the middle linebacker had to run with him."
+    }
+   ]
+  },
+  {
+   "title": "After the Tampa 2",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "By 2006 the Bills, Vikings, Chiefs and Lions had joined the Colts and Bears in running a version of the Tampa 2. By the early 2010s most had moved on. Spread formations with three and four receivers put a slot receiver in the seam on every play, and asking a linebacker to cover one twenty yards downfield, play after play, was too much. Quarterbacks who could run found a four-man rush easy to escape when everyone else had dropped into coverage."
+    },
+    {
+     "type": "text",
+     "text": "Some defenses played a single safety deep in the middle, with the coverage underneath him matching receivers' routes instead of holding fixed zones, as Seattle did. Others kept two deep safeties but used them to disguise the coverage and played lighter fronts. Part V begins with the change that pushed defenses both ways, the quarterback becoming a runner again."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the Tampa 2.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "What weakness of Cover 2 was the Tampa 2 built to cover?",
+        "choices": [
+         "The seam between the two deep safeties, down the middle of the field",
+         "The flat in front of each cornerback",
+         "The line of scrimmage on running plays",
+         "The backfield behind the quarterback"
+        ],
+        "answer": 0,
+        "why": "Two safeties each guarding a half leave the middle between them. The cornerbacks already play the flats, the front handles the run, and nothing is gained behind the quarterback."
+       },
+       {
+        "ask": "Why did Tampa 2 teams choose fast, lighter linebackers?",
+        "choices": [
+         "The middle linebacker had to run fifteen to twenty yards downfield to cover the middle",
+         "Bigger linebackers could not learn the zone drops",
+         "Their linebackers had to rush the passer on every down",
+         "They blitzed a linebacker on nearly every play"
+        ],
+        "answer": 0,
+        "why": "Covering the deep middle takes speed. Size has nothing to do with learning a drop, the defense rarely blitzed, and its four linemen did the rushing."
+       },
+       {
+        "ask": "In Smash against Cover 2, what decides where the quarterback throws?",
+        "choices": [
+         "What the cornerback on that side does, sitting on the hitch or sinking under the corner route",
+         "Which receiver lined up closer to the ball",
+         "Where the middle linebacker lined up before the snap",
+         "Whether the defense has three or four linemen"
+        ],
+        "answer": 0,
+        "why": "The corner cannot cover both routes, so his choice is the read. The receivers' spots are set by the play, the linebacker is running the middle, and the number of linemen does not change the corner's dilemma."
+       },
+       {
+        "ask": "Why did most teams move away from the Tampa 2 by the early 2010s?",
+        "choices": [
+         "Spread offenses put slot receivers in the seam on every play, which a linebacker could not cover all game",
+         "The NFL banned two-deep coverage",
+         "Offenses stopped throwing to tight ends",
+         "Quarterbacks learned to read Cover 2 before the snap"
+        ],
+        "answer": 0,
+        "why": "Covering a fast slot receiver twenty yards deep was too much for a linebacker play after play. Two-deep coverage is legal and common, tight ends were thrown to more than ever, and reading the shell before the snap was nothing new."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Cover 2 leaves a hole between its two deep safeties, and the **Tampa 2**, from Tony Dungy and Monte Kiffin's Buccaneers, sends the middle linebacker sprinting down the middle to cover it.",
+  "It rushes four with a quick under tackle such as Warren Sapp, chooses linebackers for speed, and teaches every defender to run to the ball.",
+  "**Smash** attacks any Cover 2 along the sideline with a hitch and a corner route, and the quarterback reads the cornerback, who can't cover both.",
+  "Dungy's Colts beat his former assistant Lovie Smith's Bears in Super Bowl XLI, and spread offenses soon pushed defenses toward a single deep safety or match coverages."
+ ],
+ "footnotes": {
+  "hester": {
+   "kind": "digression",
+   "title": "Fourteen seconds",
+   "text": "Hester's return was the first time a Super Bowl's opening kickoff was returned for a touchdown. He had scored six touchdowns on returns that season and was so dangerous that, later in the game, the Colts kicked short and away from him on purpose."
+  },
+  "dungy": {
+   "kind": "digression",
+   "title": "Player and coach",
+   "text": "Dungy had been a quarterback at the University of Minnesota, went undrafted, and made the Steelers as a defensive back in 1977. He earned a Super Bowl ring as a player with the Steelers after the 1978 season and another as head coach of the Colts, one of the few men to win as both."
+  },
+  "sideline": {
+   "kind": "technical",
+   "title": "The far side of the half",
+   "text": "NFL hash marks are only about six yards apart, so a Cover 2 safety lined up over a hash starts more than twenty yards from the sideline he is responsible for. A ball thrown toward the sideline fifteen to eighteen yards downfield lands at the point of his half he reaches last, which is why coaches aim the corner route there."
+  }
+ }
+}

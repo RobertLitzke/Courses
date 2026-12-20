@@ -1,0 +1,197 @@
+{
+ "id": "tv",
+ "n": 17,
+ "title": "Why is the 1958 championship called the greatest game?",
+ "teaches": "Unitas and Berry, television, the AFL's passing game and Super Bowl III",
+ "parts": [
+  {
+   "title": "Seven seconds",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "On December 28, 1958, the Baltimore Colts trailed the New York Giants 17 to 14 at Yankee Stadium with under two minutes to play in the NFL Championship Game. The Colts had the ball on their own 14. Johnny Unitas threw two incomplete passes, then found Lenny Moore for 11 yards on third down. He then threw to Raymond Berry three times in a row: 25 yards to midfield, 15 to the Giants' 35, and 22 more along the sideline to the 13."
+    },
+    {
+     "type": "text",
+     "text": "Steve Myhra kicked the tying field goal with seven seconds left. No NFL championship had ever been tied at the end of regulation, and some of the players later said they did not know what came next until the officials called the captains out for a coin toss. The Giants went three plays and punted. Unitas then drove the Colts 80 yards in 13 plays, calling every one himself, and Alan Ameche ran the last yard. Colts 23, Giants 17, in the first sudden-death overtime in a championship game.[^cable]"
+    },
+    {
+     "type": "text",
+     "text": "An estimated 45 million people watched on NBC. The game was not the best played the NFL had seen, with fumbles on both sides, but a late comeback and the first overtime in a title game were played out in front of the largest audience football had ever had. It is still called the greatest game ever played because of when it happened as much as how: it is the usual marker for the moment pro football became a television sport."
+    }
+   ]
+  },
+  {
+   "title": "Unitas and Berry",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Neither man was a star when he started. The Pittsburgh Steelers had drafted Unitas in the ninth round in 1955 and cut him in training camp; he spent that fall playing semipro football on Pittsburgh's sandlots and working construction. The Colts gave him a tryout in 1956 as their third quarterback. Berry was a twentieth-round draft pick who wore contact lenses on the field and a brace for his back, and who made himself into the best receiver of his time by practice."
+    },
+    {
+     "type": "text",
+     "text": "The two of them stayed after practice, day after day, running every route until Unitas knew where Berry would be at each step. That is what made the tying drive possible. On a timed route the ball is thrown before the receiver makes his cut. The quarterback reads the defense during his drop, and as his last step lands he lets the ball go at the spot where the receiver will turn, so that ball and receiver arrive together and the defender has no time to react. Berry caught 12 passes for 178 yards that afternoon."
+    },
+    {
+     "type": "text",
+     "text": "The play-by-play of 1958 records yards, not routes, so the board below shows the kind of pass Unitas threw Berry, a deep out to the sideline, rather than a snap from that drive. Two defenders decide whether it is open, and the quarterback has to read them during his drop."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "A timed out to Berry on the left. Two ringed defenders decide whether it is open: the corner over the top and the weak-side linebacker underneath.",
+     "task": "Read the two ringed defenders and throw, then run the other version",
+     "goal": "read",
+     "options": {
+      "play": "two-minute"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Late in a half the out is the favorite throw of a two-minute offense, and defenses know it, which is why the linebacker in the second version widens under it. Unitas called his own plays in the huddle, as quarterbacks of his day did, and a quarterback who could read that linebacker and go to the open man without a word from the sideline was worth a great deal with the clock running.[^call]"
+    }
+   ]
+  },
+  {
+   "title": "The television game",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In 1958 each NFL team sold its own television rights, and the big-city teams made far more than the small ones. Pete Rozelle, commissioner from 1960, wanted to sell the whole league's games as one package and share the money equally, so that Green Bay could keep up with New York. A federal judge ruled in 1961 that a pooled deal broke antitrust law. Rozelle went to Congress, which passed the Sports Broadcasting Act that September to allow it."
+    },
+    {
+     "type": "text",
+     "text": "In 1962 CBS paid the NFL about $4.65 million a year to show every regular-season game, divided evenly among the teams. Shared television money became the base of the league's finances, and it let a small-market team like Green Bay pay and keep players as New York could."
+    }
+   ]
+  },
+  {
+   "title": "The other league",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In 1959 Lamar Hunt, a young Texas oil heir, tried to buy an NFL team and was turned away, so he started his own league. The **American Football League** began play in 1960 with eight teams and a television contract with ABC whose money was shared equally among them, the first such plan in pro football. The AFL put players' names on the backs of their jerseys and allowed the two-point conversion, which the NFL would not adopt until 1994."
+    },
+    {
+     "type": "text",
+     "text": "The AFL also threw the ball more, and deeper. Sid Gillman, coaching the Chargers in Los Angeles and then San Diego, built a passing game around stretching the field vertically, with receivers running deep routes at different depths so that each safety had more than one man to worry about. His best receiver, **Lance Alworth**,[^alworth] whom teammates called Bambi for his baby face and his running, had seven straight seasons of over 1,000 yards. In 1965 he averaged 23.2 yards a catch.[^gillman]"
+    },
+    {
+     "type": "text",
+     "text": "The two leagues fought over players for six years, bidding up rookie salaries, until the NFL's Giants signed a kicker, Pete Gogolak, away from the AFL's Buffalo Bills in 1966. The AFL owners began signing NFL players in return, and within weeks the leagues agreed to merge: a common draft from 1967, a championship game between them at the end of each season, and one league from 1970. The championship game was soon called the Super Bowl."
+    }
+   ]
+  },
+  {
+   "title": "The guarantee",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The NFL's Green Bay Packers won the first two Super Bowls easily, and most people assumed the AFL was a minor league. Before Super Bowl III, in January 1969, the NFL's Baltimore Colts were favored by about 18 points over the AFL's New York Jets. Three days before the game, at the Miami Touchdown Club, the Jets' quarterback Joe Namath answered a heckler: \"We're gonna win the game. I guarantee it.\""
+    },
+    {
+     "type": "text",
+     "text": "The Jets won 16 to 7. Namath threw no touchdown passes; he completed 17 of 28 for 206 yards and spent the day handing the ball to Matt Snell, who ran for 121 yards, most of them to the left side, away from the Colts' best defenders. Baltimore's Earl Morrall threw three interceptions, and Unitas, back from an elbow injury, came in late in the third quarter. One year later the AFL's Kansas City Chiefs beat the Minnesota Vikings 23 to 7 in Super Bowl IV, and the two leagues went into the 1970 merger level at two Super Bowls each."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Five questions on the 1958 championship and the AFL.",
+     "task": "Answer all five",
+     "options": {
+      "items": [
+       {
+        "ask": "What made the Colts' tying drive in 1958 work against the clock?",
+        "choices": [
+         "Timed throws to Berry, released before he made his cut",
+         "Long runs by Alan Ameche that the Giants could not stop",
+         "Sideline passes caught by Lenny Moore on every down",
+         "Plays sent in from the bench by the head coach"
+        ],
+        "answer": 0,
+        "why": "The timing Unitas and Berry built after practice beat the defense to the spot. Ameche scored in overtime, not on the tying drive, Moore caught one pass, and Unitas called his own plays."
+       },
+       {
+        "ask": "On a deep out to the sideline, why might the tight end hooking over the middle come open?",
+        "choices": [
+         "The linebacker who would cover the middle widened under the out",
+         "The corner jammed Berry and fell down",
+         "The safeties both blitzed the quarterback",
+         "The tight end lined up as a running back"
+        ],
+        "answer": 0,
+        "why": "Widening under the out left the hook over the middle empty. The corner stayed on his feet and deep, the safeties stayed back, and the tight end lined up on the line."
+       },
+       {
+        "ask": "Why did Pete Rozelle need an act of Congress in 1961?",
+        "choices": [
+         "A judge had ruled that a pooled league television deal broke antitrust law",
+         "Each team's own television deal had been ruled illegal",
+         "The AFL had sued to block the NFL from television",
+         "The networks wanted a law setting the price of the games"
+        ],
+        "answer": 0,
+        "why": "The Sports Broadcasting Act allowed the pooled deal. Teams had been selling their own rights legally, the AFL's fight was over players, and the act set no price."
+       },
+       {
+        "ask": "What did Sid Gillman's passing game do to safeties?",
+        "choices": [
+         "Gave each safety more than one deep receiver to worry about",
+         "Drew them up close with short throws, then ran behind them",
+         "Kept them deep with fakes while the backs ran the ball",
+         "Forced them to cover the backs coming out of the backfield"
+        ],
+        "answer": 0,
+        "why": "Gillman sent receivers deep at different depths to overload the deep defenders. The other three describe ways of attacking safeties that were not the heart of his vertical game."
+       },
+       {
+        "ask": "How did the Jets mostly beat the Colts in Super Bowl III?",
+        "choices": [
+         "Matt Snell ran for 121 yards, and Namath threw no touchdown passes",
+         "Namath threw three touchdown passes to Don Maynard",
+         "The Jets' defense intercepted Unitas three times",
+         "Jim Turner kicked five field goals"
+        ],
+        "answer": 0,
+        "why": "Snell's running carried the Jets, and Namath threw no touchdowns. The three interceptions were Morrall's, not Unitas's, and the Jets scored a touchdown and three field goals."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "The 1958 title game, won by the Colts in the first sudden-death overtime, drew an estimated 45 million viewers and is often named as the start of pro football on television.",
+  "Unitas and Berry built **timed routes** after practice: the ball is thrown before the receiver breaks, so ball and receiver arrive together.",
+  "The Sports Broadcasting Act of 1961 let Rozelle sell the league's television rights as one package, and the **AFL** of 1960 shared its television money from the start.",
+  "Gillman's vertical passing gave the AFL its style, and Namath's Jets beat the Colts in Super Bowl III, three years after the leagues agreed to merge."
+ ],
+ "footnotes": {
+  "alworth": {
+   "kind": "digression",
+   "title": "The first from the AFL",
+   "text": "In 1978 Alworth became the first player from the AFL elected to the Pro Football Hall of Fame. He had been drafted by both leagues in 1962, by the NFL's San Francisco 49ers and the AFL's Oakland Raiders, whose rights the Chargers obtained in a trade, and he chose the Chargers, the kind of signing that drove up rookie pay until the merger."
+  },
+  "cable": {
+   "kind": "digression",
+   "title": "The man on the field",
+   "text": "With the Colts near the Giants' goal line in overtime, NBC's national picture went dead when a cable came loose. A man ran onto the field, the game stopped while police chased him, and by the time play resumed the picture was back. Stories have long said he was an NBC employee sent out to stall; the network never confirmed it."
+  },
+  "call": {
+   "kind": "technical",
+   "title": "Who calls the plays",
+   "text": "In the 1950s and 1960s most quarterbacks called their own plays, as Unitas did. Paul Brown's messenger guards were the exception that became the rule: by the 1970s most coaches sent in the calls, and since 1994 they have spoken to the quarterback through a radio in his helmet."
+  },
+  "gillman": {
+   "kind": "digression",
+   "title": "The film collector",
+   "text": "Gillman was one of the first coaches to study film obsessively. As a young man he worked as an usher in a movie theater in Minneapolis, and he cut the football newsreels out of the reels to study them at home. He is in the Hall of Fame as a coach."
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "id": "immaculate",
+ "n": 201,
+ "branch": "plays",
+ "needs": [
+  "westcoast"
+ ],
+ "title": "What really happened on the Immaculate Reception?",
+ "teaches": "Pittsburgh against Oakland, December 23, 1972: the scramble, the collision, the rule on deflected passes, and a call made by telephone",
+ "parts": [
+  {
+   "title": "Twenty-two seconds at Three Rivers",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Art Rooney had owned the Pittsburgh Steelers for forty seasons without winning a playoff game. On December 23, 1972, with his team trailing the Oakland Raiders 7 to 6 in the divisional round, he left his box at Three Rivers Stadium and took the elevator down so he could be in the locker room to console his players. The Steelers had fourth and 10 at their own 40, 22 seconds left and no timeouts. Rooney was still in the elevator when the next play ended.[^rooney]"
+    },
+    {
+     "type": "text",
+     "text": "Chuck Noll called 66 Circle Option, a pass meant for the rookie receiver Barry Pearson, a few yards past the first-down line. Terry Bradshaw, in his third season, took the snap, and Oakland's rush flushed him out of the pocket almost at once."
+    }
+   ]
+  },
+  {
+   "title": "The play",
+   "blocks": [
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "The Immaculate Reception, reconstructed from the broadcast. Fuqua and Tatum meet at the Oakland 35; Harris trails the play.",
+     "task": "Run it, then scrub back to the moment the ball arrives and watch who touches it.",
+     "goal": "read",
+     "options": {
+      "play": "immaculate"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Bradshaw escaped to his right, drifted back to his own 29 and with Pearson covered threw over the middle toward the halfback, John \"Frenchy\" Fuqua, near the Oakland 35. The Raiders' safety Jack Tatum arrived at the same instant as the ball. The ball shot backward, toward Pittsburgh's end of the field, and Franco Harris, the rookie fullback who had stayed in to block and then wandered downfield in case Bradshaw needed him, scooped it off his shoetops at about the Oakland 44. He ran down the left sideline, stiff-armed the cornerback Jimmy Warren and scored with five seconds left.[^harris]"
+    }
+   ]
+  },
+  {
+   "title": "The rule on touching",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The question was who had touched the ball before Harris did. Under the rule of 1972, sometimes called the double-touch rule, once an offensive player touched a forward pass, no other offensive player could catch it unless a defender had touched it in between. If the ball had bounced off Fuqua alone, Harris's catch was illegal and the game was over. If it had touched Tatum, the catch was legal."
+    },
+    {
+     "type": "text",
+     "text": "Referee Fred Swearingen gathered his crew, then walked to a telephone in the baseball dugout and called Art McNally, the league's supervisor of officials, who was in the press box. By McNally's account, Swearingen told him two officials said opposing players had touched the ball, and McNally answered that it was a touchdown. No rule allowed officials to use television replays, and McNally said he never saw one before the call. Swearingen signaled the score."
+    },
+    {
+     "type": "text",
+     "text": "Fuqua has joked for decades that he knows and will never tell. Tatum said he hit Fuqua but never touched the ball. Films from several angles have been studied for fifty years without settling it.[^films]"
+    }
+   ]
+  },
+  {
+   "title": "After the play",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Pittsburgh won 13 to 7, its first playoff victory, and lost the AFC championship a week later to Miami, who finished 17 and 0. The Steelers then won four Super Bowls in six seasons, and Pittsburgh dates its dynasty from the play. Sharon Levosky, a Pittsburgh woman, phoned the name Immaculate Reception to the broadcaster Myron Cope that night, passing on a phrase a friend had used after the game, and Cope used it on the air."
+    },
+    {
+     "type": "text",
+     "text": "In 1978 the NFL dropped the double-touch rule, so the same catch would be legal today whoever touched the ball. Raiders fans still call it the Immaculate Deception.[^deception]"
+    },
+    {
+     "type": "diagram",
+     "id": "timeline",
+     "caption": "The Immaculate Reception and what followed.",
+     "options": {
+      "events": [
+       {
+        "at": 1972,
+        "label": "The Immaculate Reception, Pittsburgh's first playoff win"
+       },
+       {
+        "at": 1975,
+        "label": "First of four Super Bowl titles in six seasons"
+       },
+       {
+        "at": 1978,
+        "label": "The touching rule is dropped"
+       },
+       {
+        "at": 1986,
+        "label": "The league first uses instant replay"
+       }
+      ],
+      "spacing": "time"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the Immaculate Reception.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "In the 1972 playoff game, why did it matter whether Jack Tatum touched Bradshaw's pass?",
+        "choices": [
+         "Harris could legally catch it only if a defender touched it after Fuqua",
+         "A defender's touch made the pass incomplete on the spot",
+         "Tatum's touch would have counted as an interception",
+         "A defender's touch stopped the clock for a replay"
+        ],
+        "answer": 0,
+        "why": "The double-touch rule barred a second offensive player from catching a pass the first had touched unless a defender touched it in between. A defender's touch did not end the play, make it an interception or stop the clock."
+       },
+       {
+        "ask": "How did referee Fred Swearingen confirm the Immaculate Reception touchdown?",
+        "choices": [
+         "He phoned the league's supervisor of officials from the dugout",
+         "He watched the television replay on a sideline monitor",
+         "He asked the umpire and the back judge to vote",
+         "He waited while the league office reviewed the film"
+        ],
+        "answer": 0,
+        "why": "Swearingen called Art McNally in the press box. Replay was not used until 1986, there is no vote among officials, and the call was made before the teams left the field."
+       },
+       {
+        "ask": "Where was Franco Harris when Bradshaw's pass came back to him?",
+        "choices": [
+         "Behind the play, near the Oakland 44",
+         "Beside Fuqua, as a second receiver",
+         "Deep down the left sideline",
+         "At the line, still blocking"
+        ],
+        "answer": 0,
+        "why": "Harris had stayed in to block and then drifted downfield behind the play. He was not running a route beside Fuqua or down the sideline, and he had left his block by then."
+       },
+       {
+        "ask": "What happened to the double-touch rule after 1972?",
+        "choices": [
+         "The NFL dropped it in 1978, so the catch would now be legal",
+         "It was tightened so no deflected pass may be caught",
+         "It survives only for the last two minutes of a half",
+         "It was replaced by a replay review of every deflection"
+        ],
+        "answer": 0,
+        "why": "Since 1978 any eligible player may catch a pass after it touches a teammate. The rule was dropped, not tightened or narrowed, and replay can check a touch but did not replace the rule."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Trailing Oakland 7 to 6 with 22 seconds left, Bradshaw threw to Fuqua, the ball bounced off the collision with Tatum, and Franco Harris caught it and scored.",
+  "Under the **double-touch rule** of 1972, Harris's catch was legal only if Tatum, a defender, had touched the ball after Fuqua.",
+  "Referee Fred Swearingen confirmed the touchdown by telephone with Art McNally, without replay, and the films have not settled who touched the ball.",
+  "The NFL dropped the double-touch rule in 1978, and Pittsburgh dates its run of four Super Bowls in six seasons from the play."
+ ],
+ "footnotes": {
+  "rooney": {
+   "kind": "digression",
+   "title": "The owner in the elevator",
+   "text": "Rooney founded the team in 1933 as the Pittsburgh Pirates, and before 1972 it had reached the postseason once, losing a tiebreaker playoff to Philadelphia in 1947."
+  },
+  "films": {
+   "kind": "technical",
+   "title": "What the films show",
+   "text": "NFL Films and broadcasters have run the play frame by frame for decades, and both sides point to the ball's sharp change of direction as proof. No surviving angle shows the moment of contact clearly."
+  },
+  "deception": {
+   "kind": "digression",
+   "title": "The other side",
+   "text": "John Madden, Oakland's coach, insisted for decades that the officials could not have known what happened. The Raiders and Steelers met in the playoffs in each of the next four seasons, among the fiercest rivalries of the 1970s."
+  },
+  "harris": {
+   "kind": "digression",
+   "title": "A statue in the airport",
+   "text": "A life-size statue of Harris making the catch stands in Pittsburgh International Airport. Harris died on December 20, 2022, three days before the play's fiftieth anniversary and four days before the Steelers retired his number 32."
+  }
+ }
+}

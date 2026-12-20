@@ -1,0 +1,203 @@
+{
+ "id": "runners",
+ "n": 102,
+ "branch": "greats",
+ "needs": [
+  "pros"
+ ],
+ "title": "What made the great runners hard to bring down?",
+ "teaches": "Steve Van Buren, Joe Perry, Hugh McElhenny, Ollie Matson and Lenny Moore: the backs who carried the NFL between Grange and Jim Brown",
+ "parts": [
+  {
+   "title": "Seven blocks through the snow",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Steve Van Buren woke on the morning of December 19, 1948, looked out at the snow covering Drexel Hill, outside Philadelphia, and went back to bed. The Eagles were due to play the Chicago Cardinals for the NFL championship that afternoon, and he assumed no one would play football in a blizzard. About an hour later he decided to go in case he was wrong. His car was buried, so he rode public transit into the city and walked the last seven blocks to Shibe Park, the Athletics' ballpark, through deep snow."
+    },
+    {
+     "type": "text",
+     "text": "The game went on. Players from both teams helped the grounds crew drag the tarp off the field, the kickoff came half an hour late, and the yard lines disappeared under four inches of snow. Early in the fourth quarter the Cardinals fumbled deep in their own end, and Van Buren scored from five yards out. It was the only touchdown of the day, and the Eagles won 7 to 0.[^blizzard]"
+    }
+   ]
+  },
+  {
+   "title": "Power and speed in one back",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Van Buren had been a blocking back at LSU until his senior year, when wartime shortages left LSU short of backs, moved him to tailback, and he led the country in scoring. With the Eagles he led the NFL in rushing four times. In 1947 and 1949 he gained more than 1,000 yards in seasons of twelve games, and no one before him had done it twice. A year after the blizzard, in driving rain at the Los Angeles Coliseum, he carried 31 times for 196 yards in the mud, and the Eagles beat the Rams 14 to 0 for their second straight title."
+    },
+    {
+     "type": "text",
+     "text": "At 6 feet and 200 pounds he ran through arm tackles up the middle and had the speed to turn the corner, and the Eagles' T formation gave him the ball going downhill on quick handoffs. When he retired in 1951 he held the NFL's career rushing record, 5,860 yards."
+    }
+   ]
+  },
+  {
+   "title": "The Million Dollar Backfield",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In 1948 the San Francisco 49ers, then in the All-America Football Conference, signed Joe Perry, a fullback they had seen playing for a navy base team. At one of his first practices he came out of his stance so fast that quarterback Frankie Albert could not get the ball to him, and Albert told him he was like a jet. **Joe \"the Jet\" Perry** was the 49ers' first Black player, and he said later that he could not remember a season when he didn't hear a racial slur. In 1953 and 1954 he gained 1,018 and 1,049 yards, the first player to reach 1,000 in consecutive seasons, and in 1958 he passed Van Buren for the NFL career record.[^jet]"
+    },
+    {
+     "type": "text",
+     "text": "By 1954 Perry shared the backfield with quarterback Y. A. Tittle, fullback John Henry Johnson and halfback **Hugh McElhenny**, who had come from the University of Washington in 1952. McElhenny averaged 7.0 yards a carry as a rookie, the best rate in the league; a college opponent said he saw tacklers out of the corner of his eye and cut away before they arrived. After McElhenny's 96-yard punt return against the Bears in his fourth game, Albert started calling the rookie the King. The 49ers ran for 2,498 yards that season, 5.7 a carry. The team's publicist named the group the Million Dollar Backfield, though their salaries together came nowhere near that. All four are in the Hall of Fame, the only full-house backfield, with all four backs lined up behind the quarterback, of which that is true.[^king]"
+    }
+   ]
+  },
+  {
+   "title": "Nine players for one",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "**Ollie Matson** won a bronze medal in the 400 meters and a silver in the 4 × 400 relay at the 1952 Olympics, then joined the Chicago Cardinals. The Cardinals used him at halfback, split him out as a receiver and sent him back to return kicks, and the Rams later played him in the defensive backfield for a season. On February 28, 1959, Pete Rozelle, then the Los Angeles Rams' general manager, traded eight players and a draft choice for him, a deal remembered as nine for one."
+    },
+    {
+     "type": "text",
+     "text": "The Rams won 11 games, lost 39 and tied 2 in Matson's four seasons there, and he never played on a title team. But when he retired in 1966, only Jim Brown had more all-purpose yards, the total of rushing, receiving and return yards. Matson's was 12,799.[^rozelle]"
+    },
+    {
+     "type": "diagram",
+     "id": "scale",
+     "caption": "Four holders of the NFL career rushing record and their career totals. Perry held it from 1958 until Brown passed him in 1963.",
+     "options": {
+      "title": "NFL career rushing yards",
+      "unit": "yards",
+      "items": [
+       {
+        "label": "Clarke Hinkle, Packers, 1932 to 1941",
+        "value": 3860,
+        "color": "steel"
+       },
+       {
+        "label": "Steve Van Buren, 1944 to 1951",
+        "value": 5860,
+        "color": "offense",
+        "bold": true
+       },
+       {
+        "label": "Joe Perry, 1950 to 1963 in the NFL",
+        "value": 8378,
+        "color": "offense",
+        "bold": true
+       },
+       {
+        "label": "Jim Brown, 1957 to 1965",
+        "value": 12312,
+        "color": "steel"
+       }
+      ],
+      "note": "NFL games only; Perry's total with his AAFC seasons is 9,723. Source: Pro Football Reference"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Halfback or flanker",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Baltimore's **Lenny Moore** made a back's range a weekly problem for defenses. The Colts' coach, Weeb Ewbank, lined him up in the backfield on some snaps and wide as a flanker on others, so a defense could not tell from the huddle whether he would run or go out for a pass. Moore wrapped white tape around his high-top shoes, which made them look like spats, the cloth covers once worn over shoes, and Spats became his name. From 1963 into 1965 he scored a touchdown in 18 straight games he played, a record that LaDainian Tomlinson tied in 2005.[^spats]"
+    },
+    {
+     "type": "text",
+     "text": "Jim Brown and Gale Sayers, who came next, overshadowed them, but the backs before them had already set the patterns: a big back fast enough to turn the corner, a back who could catch and return kicks, and a back who moved between the backfield and the flank."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the great runners.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "Why did Steve Van Buren nearly miss the 1948 NFL championship game?",
+        "choices": [
+         "He assumed the blizzard would cancel it and went back to bed",
+         "He was hurt in the last game of the regular season",
+         "His train from Louisiana was stuck in the snow",
+         "The Eagles had benched him for missing a practice"
+        ],
+        "answer": 0,
+        "why": "He saw the snow, decided no one would play, and went back to sleep before changing his mind. He was healthy, lived just outside Philadelphia, and started the game."
+       },
+       {
+        "ask": "What did Joe Perry do first in 1953 and 1954?",
+        "choices": [
+         "Gain 1,000 rushing yards in two straight seasons",
+         "Lead the NFL in rushing touchdowns two years running",
+         "Score a touchdown in 18 straight games",
+         "Rush for 200 yards in a championship game"
+        ],
+        "answer": 0,
+        "why": "Perry gained 1,018 and 1,049 yards. Van Buren's two 1,000-yard seasons were not consecutive; the 18-game streak was Lenny Moore's; and no title-game 200-yard run belongs to Perry."
+       },
+       {
+        "ask": "Why were the Rams willing to trade eight players and a draft pick for Ollie Matson in 1959?",
+        "choices": [
+         "He could run, catch passes and return kicks",
+         "He had led the NFL in rushing for three seasons",
+         "He was the only Olympic sprinter in the league",
+         "The Cardinals were selling players to pay their debts"
+        ],
+        "answer": 0,
+        "why": "Matson's value was his range; only Jim Brown retired with more all-purpose yards. He never led the league in rushing, his Olympic medals were in the 400 meters and relay, and the trade was a football decision by the Rams' Pete Rozelle."
+       },
+       {
+        "ask": "What made Lenny Moore hard for a defense to plan for?",
+        "choices": [
+         "He lined up at halfback on some snaps and flanker on others",
+         "He threw passes on halfback options in most games",
+         "He was the Colts' main punt and kick returner",
+         "He called the offensive plays at the line"
+        ],
+        "answer": 0,
+        "why": "Moving between the backfield and the flank kept a defense guessing whether he would run or catch. He was not a regular passer, kick returns were not what made him hard to plan for, and he did not call plays."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Steve Van Buren combined a fullback's power with speed, won titles in snow and rain, and retired in 1951 with the NFL career rushing record.",
+  "Joe Perry was the first back with 1,000 yards in consecutive seasons, and with Hugh McElhenny anchored the 49ers' **Million Dollar Backfield**.",
+  "Only Jim Brown retired with more **all-purpose yards** than Ollie Matson, whose running, receiving and returning were worth nine players to the Rams.",
+  "Lenny Moore moved between halfback and flanker, so a defense had to find him before each snap to know whether he would run or catch."
+ ],
+ "footnotes": {
+  "blizzard": {
+   "kind": "digression",
+   "title": "The first title game on television",
+   "text": "The 1948 championship was the first NFL title game televised, on ABC, with Red Grange as one of the announcers. Commissioner Bert Bell thought about postponing it, but players on both teams wanted to play."
+  },
+  "jet": {
+   "kind": "digression",
+   "title": "Two leagues' worth of yards",
+   "text": "Perry's first two seasons came in the AAFC, which the NFL does not count in its official records, so his NFL total is 8,378 and his full professional total 9,723. He was also the first Black player named most valuable player by United Press, for 1954."
+  },
+  "king": {
+   "kind": "digression",
+   "title": "A Husky in San Francisco",
+   "text": "At Washington, McElhenny gained 296 yards against Washington State in 1950, a school record, and returned a punt 100 yards against USC in 1951. His first carry as a pro was a 40-yard touchdown on a play drawn up for him before he had learned the playbook."
+  },
+  "rozelle": {
+   "kind": "digression",
+   "title": "From the Rams to the league office",
+   "text": "Rozelle was 33 and still the Rams' general manager when the owners chose him as NFL commissioner in January 1960. He had run the Rams since 1957, and the trade was the biggest of his time there."
+  },
+  "spats": {
+   "kind": "technical",
+   "title": "Halfback and flanker",
+   "text": "A flanker is a back who lines up outside, a yard off the line of scrimmage, rather than in the backfield. Because he is still a back, he can go in motion before the snap, and a team with a back who can play both spots can change formation without changing personnel."
+  }
+ }
+}

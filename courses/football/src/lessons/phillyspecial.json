@@ -1,0 +1,152 @@
+{
+ "id": "phillyspecial",
+ "n": 205,
+ "branch": "plays",
+ "needs": [
+  "westcoast"
+ ],
+ "title": "Why would a quarterback catch a pass in the Super Bowl?",
+ "teaches": "The Philly Special in Super Bowl LII: a backup quarterback, a fourth-down call, a trick play borrowed from other teams, and why it worked on that snap",
+ "parts": [
+  {
+   "title": "Philly Philly",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Thirty-eight seconds before halftime of Super Bowl LII, on February 4, 2018, in Minneapolis, the Philadelphia Eagles led the New England Patriots 15 to 12 and faced fourth and goal at the 1. Doug Pederson called a timeout. On the sideline, his quarterback, Nick Foles, walked up to him and asked, in words a microphone caught, \"You want Philly Philly?\" After a moment Pederson said, \"Yeah, let's do it.\" The play went into the books as the Philly Special."
+    },
+    {
+     "type": "text",
+     "text": "Foles was not supposed to be there. Carson Wentz, the starter and a candidate for most valuable player, had torn a knee ligament in December, and Foles, who had thought about retiring two years earlier, had taken over. The Eagles were underdogs in every playoff game they played that winter. A field goal would have made it 18 to 12. Pederson had gone for it on fourth down more than almost any coach in the league that season, and his analysts' charts favored going for it that close to the goal line.[^fourth]"
+    }
+   ]
+  },
+  {
+   "title": "The play",
+   "blocks": [
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "The Philly Special, reconstructed. Foles walks up from the shotgun to stand beside the right tackle; the snap goes to the running back.",
+     "task": "Run it, and watch the ringed end on Foles's side.",
+     "goal": "read",
+     "options": {
+      "play": "philly-special"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Foles started in the shotgun, then walked toward the right side of the line, calling out to his linemen as though changing the protection. The center, Jason Kelce, snapped the ball straight to the running back, Corey Clement, who ran left. Tight end Trey Burton, who had gone in motion across the formation, came back the other way, and Clement tossed him the ball. Burton had been a quarterback in high school. Foles, left alone beside the right tackle, slipped into the end zone, and Burton lofted the ball to him. Jake Elliott's extra point made it 22 to 12."
+    }
+   ]
+  },
+  {
+   "title": "The uncovered quarterback",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A defense on the goal line counts the eligible receivers and assigns someone to each, and the quarterback is rarely on that list. Before the snap Foles looked like the quarterback, then like a blocker. When the ball went to Clement and then to Burton, every defender reacted to the run going left and then the reverse coming right. The end on Foles's side crashed inside toward the ball, and no one went with Foles."
+    },
+    {
+     "type": "text",
+     "text": "For the play to work, the snap had to go to a back who could pitch, the man throwing had to be able to throw, and the quarterback had to be a legal receiver. A quarterback who takes the snap under center is not eligible, but one in the shotgun or set as a back is, so Foles stayed legal while he moved from the shotgun to the tackle's side; the walk-up was disguise.[^eligible]"
+    }
+   ]
+  },
+  {
+   "title": "Borrowed from other teams",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The Eagles' coaches had built the play from film of other teams. Clemson had run a version against Georgia Tech in 2012, and the Chicago Bears had run one in 2016 against the Vikings, in the same stadium where the Super Bowl was played. The Patriots themselves had run a similar throw to their quarterback in 2015, against the Eagles."
+    },
+    {
+     "type": "text",
+     "text": "Earlier in the same half, New England had tried its own trick: Danny Amendola threw to Tom Brady, wide open down the sideline, and the ball went off Brady's fingertips. The Patriots then went for it on fourth down and failed. Both teams called a pass to their quarterback before halftime, and only Philadelphia's was caught. Philadelphia won 41 to 33 for its first Super Bowl title, and Foles, named most valuable player, became the first player to throw and catch a touchdown pass in the same Super Bowl.[^statue]"
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the Philly Special.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "Why was Nick Foles a legal receiver on the Philly Special?",
+        "choices": [
+         "He did not take the snap under center",
+         "Quarterbacks may catch passes inside the 5",
+         "Burton's pass to him went backward",
+         "He reported to the referee as eligible"
+        ],
+        "answer": 0,
+        "why": "A quarterback who does not take the snap under center is eligible like any back. There is no goal-line exception, Burton's pass went forward, and reporting is for players wearing ineligible numbers."
+       },
+       {
+        "ask": "Why did no Patriot cover Foles on the Philly Special?",
+        "choices": [
+         "The defense chased the run and reverse, and the end crashed inside",
+         "The Patriots were in a blitz that sent both safeties",
+         "Foles had lined up as an ineligible lineman",
+         "The Patriots' zone left the right side of the end zone empty"
+        ],
+        "answer": 0,
+        "why": "Foles looked like the quarterback and then a blocker, and the defenders followed the ball. No double-safety blitz is part of it, Foles was a back, not a lineman, and a goal-line defense does not leave a corner of the end zone open by design."
+       },
+       {
+        "ask": "What trick did the Patriots try earlier in the same half?",
+        "choices": [
+         "A pass to Tom Brady that went off his fingertips",
+         "A fake punt that went for a first down",
+         "A direct snap to their running back",
+         "An onside kick to open the second quarter"
+        ],
+        "answer": 0,
+        "why": "Amendola threw to Brady, open down the sideline, and the ball was dropped. New England tried no fake punt, direct snap or onside kick in that half."
+       },
+       {
+        "ask": "Where did the Eagles' coaches find the Philly Special?",
+        "choices": [
+         "In film of Clemson, the Bears and the Patriots",
+         "In a playbook from the 1920s single wing",
+         "In a play Foles had run in his first NFL season",
+         "In a play the Patriots had used in the playoffs"
+        ],
+        "answer": 0,
+        "why": "Versions had run at Clemson in 2012, for New England against the Eagles in 2015 and for Chicago in 2016. The play's roots are recent college and NFL film, not the single wing, Foles's rookie year or a Patriots playoff game."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Facing fourth and goal at the 1 before halftime of Super Bowl LII, the Eagles went for it instead of kicking, as they often did that season.",
+  "The snap went to Corey Clement, who tossed to Trey Burton on a reverse, and Burton threw to Nick Foles in the end zone.",
+  "A quarterback who does not take the snap under center is an **eligible receiver**, and the Patriots, chasing the ball, left Foles uncovered.",
+  "The Eagles won 41 to 33, and Foles became the first player to throw and catch a touchdown pass in the same Super Bowl."
+ ],
+ "footnotes": {
+  "fourth": {
+   "kind": "digression",
+   "title": "Going for it",
+   "text": "Pederson's staff included analysts who prepared fourth-down charts for each game, and the Eagles went for it 26 times in the 2017 regular season. In the Super Bowl they also converted a fourth and 1 on the winning drive in the fourth quarter."
+  },
+  "eligible": {
+   "kind": "technical",
+   "title": "Who may catch a forward pass",
+   "text": "The eligible receivers are the two players at the ends of the line and every player in the backfield, except a player who takes the snap directly from under center. A shotgun quarterback is technically eligible too, and teams have occasionally thrown to him, but defenses rarely need to account for it."
+  },
+  "statue": {
+   "kind": "digression",
+   "title": "The statue",
+   "text": "A statue of Foles and Pederson in conversation on the sideline, titled Philly Philly, stands outside Lincoln Financial Field. Foles finished the game with 373 passing yards and three touchdown passes, and caught one."
+  }
+ }
+}

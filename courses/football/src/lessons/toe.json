@@ -1,0 +1,268 @@
+{
+ "id": "toe",
+ "n": 18,
+ "title": "Why did kickers start kicking sideways?",
+ "teaches": "Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda",
+ "parts": [
+  {
+   "title": "Sixty-three yards",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The longest field goal the NFL had seen came from a kicker with half a foot. With two seconds left in New Orleans on November 8, 1970, the Saints trailed the Detroit Lions 17 to 16, the line of scrimmage at their own 45. Coach J. D. Roberts sent in Tom Dempsey. The holder, Joe Scarpati, set the ball down at the Saints' 37, which with the goalposts then standing on the goal line made it a 63-yard kick; the record was 56. Dempsey kicked it straight on, and the ball barely cleared the crossbar. The Saints won 19 to 17."
+    },
+    {
+     "type": "text",
+     "text": "Dempsey had been born without toes on his right foot and without fingers on his right hand. He kicked in a custom shoe with a flat, squared-off front, and after the kick some opponents complained that it gave him an unfair edge. Studies of it since have found that it did not. His record stood for 43 years, until Matt Prater kicked a 64-yarder in the thin air of Denver in 2013.[^dempseyrule]"
+    },
+    {
+     "type": "text",
+     "text": "Dempsey kicked the way NFL kickers had for decades, approaching the ball in a straight line and striking it with the toe of his shoe. Within fifteen years almost nobody in the league kicked that way."
+    }
+   ]
+  },
+  {
+   "title": "The Toe",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The straight-on kicker's model was Lou Groza of the Cleveland Browns, nicknamed \"the Toe\" by a sportswriter. Groza was also an offensive tackle, a regular on the line from 1948, and kicking was a job for a lineman or a back who happened to be good at it; a team could not spare a roster place for a man who only kicked.[^agajanian] In the 1950 championship game he kicked a 16-yard field goal with 28 seconds left to beat the Rams 30 to 28."
+    },
+    {
+     "type": "text",
+     "text": "Groza treated the kick as a craft. He kicked with the hard toe of a square-toed shoe, aiming at the middle of the ball, and early on he laid a strip of tape on the ground to line up his approach until the league banned kicking aids. He played until 1967, the last of the original 1946 Browns. Before Groza, a field goal from beyond 40 yards was a gamble; he made long kicks routine enough that coaches began to count on them."
+    },
+    {
+     "type": "text",
+     "text": "A straight-on kick strikes the ball with a small, hard surface, the toe, driven by a leg swinging straight forward from the hip. It is accurate when struck perfectly, but a toe that hits the ball a little high or low sends it badly off line, and a straight swing gives the foot less speed at the ball than a curved one."
+    }
+   ]
+  },
+  {
+   "title": "Soccer style",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In 1956 the Gogolak family fled Hungary after the failed uprising against Soviet rule and settled in Ogdensburg, New York. Pete Gogolak had grown up playing soccer, and when he went out for the high school team he kicked a football the only way he knew, approaching from the side and striking it with the instep, the top of his foot along the laces. He kicked that way at Cornell, and in 1964 the AFL's Buffalo Bills signed him: the first soccer-style kicker in pro football. His brother Charlie followed him to the NFL two years later."
+    },
+    {
+     "type": "text",
+     "text": "Swinging around from the side, the leg travels a curved path and builds more speed by the time it meets the ball, much as a golfer's arms do, and the hip turning into the kick adds more. The instep is a broader, flatter surface than the toe, so a slight mishit still sends the ball close to straight. The soccer-style kick gave more distance and more margin for error at once."
+    },
+    {
+     "type": "text",
+     "text": "Kickers from soccer countries followed: Jan Stenerud from Norway, who had come to Montana State on a ski-jumping scholarship; Garo Yepremian from Cyprus; the Austrian Toni Fritsch. Stenerud became the first player elected to the Hall of Fame purely as a kicker. Mark Moseley of Washington, the league's last full-time straight-on kicker, made 20 of 21 field goals in 1982 and was voted the league's most valuable player, and when he retired in 1986 the old style went with him.[^gogolak]"
+    }
+   ]
+  },
+  {
+   "title": "Field goal accuracy",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The change shows in the league's numbers. Before you look, guess what share of field goal attempts NFL kickers made in 1967."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "scale-guess",
+     "caption": "League-wide field goal accuracy in 1967 and in 2013. Source: Pro Football Hall of Fame.",
+     "goal": "guess",
+     "task": "Guess the 1967 figure first",
+     "options": {
+      "title": "NFL field goals made",
+      "unit": "%",
+      "items": [
+       {
+        "label": "1967",
+        "value": 51,
+        "color": "steel"
+       },
+       {
+        "label": "2013",
+        "value": 86.5,
+        "color": "offense"
+       }
+      ],
+      "guess": {
+       "item": 0,
+       "ask": "What share of field goal attempts were good in 1967?",
+       "options": [
+        51,
+        68,
+        79
+       ]
+      }
+     }
+    },
+    {
+     "type": "text",
+     "text": "About half of all attempts were good in 1967. By 2013 kickers made 86.5 percent, the best season the league had recorded. The gain was largest from long range. From 50 yards and beyond, about one attempt in eight was good in the 1960s; by the 2010s more than half were."
+    },
+    {
+     "type": "diagram",
+     "id": "scale",
+     "caption": "Field goals made from 50 yards or more, by decade.",
+     "options": {
+      "title": "Made from 50+ yards",
+      "unit": "%",
+      "items": [
+       {
+        "label": "1960s",
+        "value": 13.1,
+        "color": "steel"
+       },
+       {
+        "label": "1970s",
+        "value": 21.6,
+        "color": "steel"
+       },
+       {
+        "label": "1980s",
+        "value": 35.6,
+        "color": "steel"
+       },
+       {
+        "label": "1990s",
+        "value": 47.8,
+        "color": "steel"
+       },
+       {
+        "label": "2000s",
+        "value": 50.3,
+        "color": "steel"
+       },
+       {
+        "label": "2010 to 2018",
+        "value": 55.9,
+        "color": "offense",
+        "bold": true
+       }
+      ],
+      "note": "Source: Pro Football Hall of Fame"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Accuracy changed coaching. A team that reached the opponent's 25 in 1965 faced a kick of about 32 yards that its kicker might well miss. By the 1990s kickers made the large majority of kicks from that range, and an offense's job late in a close game became getting into its kicker's range."
+    }
+   ]
+  },
+  {
+   "title": "Moving the goalposts",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "By the early 1970s the league worried that kicking had become too easy. Offenses that stalled inside the 30 settled for three points, and touchdowns were scarcer than the league wanted. The NFL had put its goalposts on the goal line in 1933, to encourage field goals in a low-scoring game; now it wanted fewer."
+    },
+    {
+     "type": "text",
+     "text": "In 1974 the league moved the goalposts back to the end line, at the back of the end zone, adding ten yards to every kick. A missed field goal from beyond the 20 now gave the other team the ball at the line of scrimmage rather than at its own 20, making a long miss expensive. Field goal attempts dropped, and touchdowns made up a larger share of scoring. The same package moved the kickoff from the 40-yard line to the 35, so that fewer kicks would sail into the end zone and more would be returned.[^posts]"
+    },
+    {
+     "type": "text",
+     "text": "Kickers caught up with the longer posts as the soccer style took over. In 2015 the league made extra points harder too, snapping them from the 15-yard line rather than the 2, a 33-yard kick that is missed far more often than the old one was."
+    }
+   ]
+  },
+  {
+   "title": "Blanda",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "No one kicked longer than George Blanda. He came into the NFL as a quarterback and kicker with the Bears in 1949, starred at quarterback for the AFL's Houston Oilers in the 1960s, and finished as the Oakland Raiders' kicker and backup quarterback. In 1970, at 43, he came off the bench in five straight games to win or tie them with late touchdown passes or field goals."
+    },
+    {
+     "type": "text",
+     "text": "Blanda retired in 1976, a month before his 49th birthday, after 26 seasons with one year out, and he held the record for career points when he left. He began as a quarterback who also kicked and ended as a kicker who sometimes played quarterback."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on kicking.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "Why does a soccer-style kick go farther and straighter than a straight-on kick?",
+        "choices": [
+         "A curved swing builds speed, and the broad instep forgives a mishit",
+         "The kicker strikes the ball with the hard toe of a special shoe",
+         "The kicker approaches straight on, so the leg stays on line",
+         "The ball is struck lower, so it carries on a flatter path"
+        ],
+        "answer": 0,
+        "why": "The curved swing and the instep give distance and margin. Striking with the toe and approaching straight on describe the old style, and a lower strike is not what separates them."
+       },
+       {
+        "ask": "What did moving the goalposts to the end line in 1974 do?",
+        "choices": [
+         "Added ten yards to every kick, so teams tried fewer field goals",
+         "Shortened every kick by ten yards, so teams tried more of them",
+         "Moved extra points back to the 15-yard line",
+         "Narrowed the uprights so long kicks were harder"
+        ],
+        "answer": 0,
+        "why": "The posts went back ten yards and attempts dropped. Moving to the end line lengthens kicks, extra points moved back only in 2015, and the 1974 change was the posts' position, not their width."
+       },
+       {
+        "ask": "Why did a missed long field goal become more costly in 1974?",
+        "choices": [
+         "The other team took over at the line of scrimmage, not at its own 20",
+         "The other team took over at the spot where the ball landed",
+         "The kicking team kept the ball but lost a down",
+         "The other team got the ball at midfield"
+        ],
+        "answer": 0,
+        "why": "A miss from midfield now gave the opponent the ball there. The other three were not the rule; a miss beyond the 20 went over at the line of scrimmage."
+       },
+       {
+        "ask": "Why were early NFL kickers usually linemen or backs who also kicked?",
+        "choices": [
+         "A team could not spare a roster place for a man who only kicked",
+         "The rules required the kicker to play another position too",
+         "Straight-on kicking needed a lineman's strength",
+         "Coaches did not believe field goals could win games"
+        ],
+        "answer": 0,
+        "why": "Small rosters made kicking a second job, as with Groza at tackle. No rule required it, Dempsey and others kicked straight-on without being linemen, and Groza's 1950 kick showed coaches what a field goal could win."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Straight-on kickers like Lou Groza struck the ball with the toe; Tom Dempsey's straight-on 63-yarder of 1970 stood as the record for 43 years.",
+  "Pete Gogolak brought the **soccer-style** kick to pro football in 1964, and its curved swing and broad instep gave more distance and more margin for error.",
+  "League accuracy rose from about half of all attempts in 1967 to 86.5 percent in 2013; from 50 yards and beyond, from one in eight to more than half.",
+  "In 1974 the NFL moved the goalposts to the end line and gave the other team the ball at the line of scrimmage after a long miss, so field goals became rarer."
+ ],
+ "footnotes": {
+  "agajanian": {
+   "kind": "digression",
+   "title": "The Toeless Wonder",
+   "text": "One of the first players to make a career of nothing but kicking was Ben Agajanian, who played for many pro teams between 1945 and 1964. He had lost four toes of his right foot in an accident with a freight elevator while in college, and he kicked in a shoe with a squared-off front, a quarter of a century before Dempsey."
+  },
+  "dempseyrule": {
+   "kind": "digression",
+   "title": "The Dempsey rule",
+   "text": "In 1977 the NFL ruled that a shoe worn on an artificial or deformed kicking foot must have a kicking surface like an ordinary kicking shoe's. It is still informally called the Tom Dempsey rule, though Dempsey himself was nearing the end of his career by then."
+  },
+  "gogolak": {
+   "kind": "digression",
+   "title": "The kicker who started a merger",
+   "text": "In 1966 Pete Gogolak played out his contract with Buffalo and signed with the NFL's New York Giants, the first player to jump from one league to the other that way. The AFL answered by going after NFL quarterbacks, and within weeks the two leagues agreed to merge."
+  },
+  "posts": {
+   "kind": "technical",
+   "title": "Where the posts stand",
+   "text": "College football moved its goalposts to the end line in 1927, to protect players running into them near the goal line. The NFL's 1933 move to the goal line went the other way, and pro and college posts stood in different places until 1974. Padded single-stem posts, offset behind the end line, came in from 1966."
+  }
+ }
+}

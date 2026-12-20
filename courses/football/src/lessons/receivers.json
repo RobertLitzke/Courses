@@ -1,0 +1,213 @@
+{
+ "id": "receivers",
+ "n": 103,
+ "branch": "greats",
+ "needs": [
+  "pros"
+ ],
+ "title": "How did the first great receivers get open?",
+ "teaches": "Don Hutson, Tom Fears, Elroy Hirsch and Raymond Berry: deception, volume, the deep ball and practiced moves",
+ "parts": [
+  {
+   "title": "Twenty-nine points in a quarter",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In the second quarter of a game against the Detroit Lions on October 7, 1945, Green Bay's **Don Hutson** caught four touchdown passes and kicked five extra points. That made 29 points in fifteen minutes, which is still the NFL record for one player in a quarter. The Packers won 57 to 21."
+    },
+    {
+     "type": "text",
+     "text": "Hutson was in his eleventh and last season, ten years after his first NFL catch had gone 83 yards for a touchdown. By then defenses had tried double and triple coverage and a defender assigned to follow him wherever he went. He still led the league in catches in eight of those eleven years. In 1942 he caught 74 passes for 1,211 yards and 17 touchdowns, the first receiver to gain 1,000 yards in a season.[^hutson]"
+    }
+   ]
+  },
+  {
+   "title": "Changing speeds",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Hutson had sprinter's speed, but so did some of the backs who covered him, and his edge was making a defender believe something false. He ran at three-quarter speed until the defender settled into his backpedal, then accelerated past him, and he leaned one way and broke the other. Several routes receivers still run are credited to him, among them the one now called the chair, a short out that turns upfield after the defender jumps it."
+    },
+    {
+     "type": "text",
+     "text": "Like most players of his era he also played defense, intercepting 30 passes as a safety in his last six seasons, and he was the Packers' place kicker. His 99 career touchdown catches stood as the record until 1989, when Steve Largent passed it."
+    }
+   ]
+  },
+  {
+   "title": "Eighteen catches",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The Los Angeles Rams of the early 1950s built their offense on the pass. Clark Shaughnessy, who had brought the modern T formation to Stanford, coached them in 1948 and 1949, and they had two quarterbacks who would both reach the Hall of Fame, Bob Waterfield and Norm Van Brocklin, and two ends who would too. **Tom Fears**, born in Guadalajara to a Mexican mother and an American father, ran short and medium routes with precise cuts. On December 3, 1950, his twenty-eighth birthday, he caught 18 passes against the Packers for 189 yards, a single-game record that lasted half a century. He caught 84 that season, breaking his own record of 77 from the year before."
+    },
+    {
+     "type": "diagram",
+     "id": "scale",
+     "caption": "The NFL record for catches in one game: Fears's 18 stood for fifty years before two later receivers passed it.",
+     "options": {
+      "title": "Catches in one game",
+      "unit": "catches",
+      "items": [
+       {
+        "label": "Tom Fears, 1950",
+        "value": 18,
+        "color": "offense",
+        "bold": true
+       },
+       {
+        "label": "Terrell Owens, 2000",
+        "value": 20,
+        "color": "steel"
+       },
+       {
+        "label": "Brandon Marshall, 2009",
+        "value": 21,
+        "color": "steel"
+       }
+      ],
+      "note": "Source: Pro Football Reference"
+     }
+    },
+    {
+     "type": "text",
+     "text": "The other end was **Elroy \"Crazylegs\" Hirsch**, the halfback Shaughnessy had moved out to the flank.[^flank] Hirsch had fractured his skull in 1948, and after a second head injury the Rams had a light helmet made for him from a plastic used in fighter planes. In 1951 he caught 66 passes for 1,495 yards and 17 touchdowns, an NFL yardage record at the time, and his touchdowns averaged 51 yards. Fears worked the short and middle routes and Hirsch went deep, and a defense that shifted its safeties toward one of them left the other with a single defender.[^crazylegs]"
+    }
+   ]
+  },
+  {
+   "title": "Eighty-eight moves",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Baltimore drafted **Raymond Berry** in the twentieth round in 1954. He ran the 40-yard dash in about 4.8 seconds, slow for a receiver, and he wore contact lenses and a back brace. He said he had 88 moves for getting open, and he practiced each of them every week, along with catches made off balance, falling down and with a defender's arm across his hands. He squeezed Silly Putty to strengthen his grip and studied film of the defensive backs he would face that week."
+    },
+    {
+     "type": "text",
+     "text": "When he retired in 1967 he held the NFL career records for catches, 631, and receiving yards. He and Johnny Unitas had turned the route into something a receiver and quarterback rehearsed together until it ran on a count.[^berry]"
+    },
+    {
+     "type": "diagram",
+     "id": "timeline",
+     "caption": "Receiving records before 1970.",
+     "options": {
+      "events": [
+       {
+        "at": 1935,
+        "label": "Hutson's first catch, an 83-yard touchdown"
+       },
+       {
+        "at": 1942,
+        "label": "Hutson's 1,211 yards, the first 1,000-yard season"
+       },
+       {
+        "at": 1945,
+        "label": "Hutson's 29 points in a quarter"
+       },
+       {
+        "at": 1950,
+        "label": "Fears catches 18 passes in a game and 84 in the season"
+       },
+       {
+        "at": 1951,
+        "label": "Hirsch gains 1,495 yards"
+       },
+       {
+        "at": 1967,
+        "label": "Berry retires with 631 catches"
+       }
+      ],
+      "spacing": "time"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the first great receivers.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "What did Don Hutson rely on most to get open against defenders as fast as he was?",
+        "choices": [
+         "Changes of speed and direction that sold a false route",
+         "Pushing off defenders at the top of his routes",
+         "Lining up in the backfield and going in motion",
+         "Running his routes deeper than anyone else"
+        ],
+        "answer": 0,
+        "why": "Hutson ran at part speed and then accelerated, or leaned one way and broke the other. Pushing off drew penalties then as now, he lined up at end, and depth alone does not beat a defender as fast as you."
+       },
+       {
+        "ask": "What NFL record did Tom Fears set on December 3, 1950?",
+        "choices": [
+         "18 catches in one game",
+         "84 catches in a season, still the record",
+         "1,495 receiving yards in a season",
+         "17 touchdown catches in a season"
+        ],
+        "answer": 0,
+        "why": "Fears caught 18 passes against Green Bay, a record until 2000. His 84 catches that year were a record at the time but have long since been passed, the 1,495 yards were Hirsch's in 1951, and 17 touchdowns was Hutson's mark from 1942."
+       },
+       {
+        "ask": "Why did the Rams' pairing of Fears and Hirsch strain a defense?",
+        "choices": [
+         "Shifting safeties toward one left the other with a single defender",
+         "Both lined up in the backfield, so neither could be jammed",
+         "The Rams used a different quarterback for each receiver",
+         "Both ran deep routes on nearly every passing play"
+        ],
+        "answer": 0,
+        "why": "Fears worked short and Hirsch deep, so help for one came from the other. Both lined up wide, both quarterbacks threw to both, and the pairing worked because their routes differed."
+       },
+       {
+        "ask": "What made Raymond Berry a great receiver despite modest speed?",
+        "choices": [
+         "He drilled dozens of moves and catches every week",
+         "He was the tallest receiver in the league",
+         "He lined up at tight end to face slower linebackers",
+         "He was the only receiver Unitas threw to on third down"
+        ],
+        "answer": 0,
+        "why": "Berry practiced 88 moves and every kind of catch and timed his routes with Unitas. He was of ordinary height, lined up as an end split from the line, and Unitas had other targets, Lenny Moore among them."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Don Hutson beat defenders with changes of speed and direction, set the first 1,000-yard season in 1942, and scored 29 points in one quarter in 1945.",
+  "The early-1950s Rams paired Tom Fears's short routes, including an 18-catch game, with Elroy Hirsch's deep speed, good for 1,495 yards in 1951.",
+  "Raymond Berry, a twentieth-round pick who ran the 40 in about 4.8 seconds, drilled 88 moves and retired in 1967 with the career records for catches and yards.",
+  "Berry and Johnny Unitas made the **pass route** something receiver and quarterback rehearsed until it ran on a count."
+ ],
+ "footnotes": {
+  "hutson": {
+   "kind": "digression",
+   "title": "Signed twice",
+   "text": "When Hutson left Alabama in 1935 he signed contracts with both the Packers and the Brooklyn Dodgers of the NFL. Commissioner Joe Carr ruled that the contract postmarked earlier counted, and Green Bay's had been mailed 17 minutes before Brooklyn's."
+  },
+  "crazylegs": {
+   "kind": "digression",
+   "title": "Playing himself",
+   "text": "Hirsch starred as himself in the 1953 film Crazylegs, about his years at Wausau High School, Wisconsin and Michigan. He played a prison inmate in Unchained (1955), the film that introduced Unchained Melody, and later became athletic director at Wisconsin."
+  },
+  "berry": {
+   "kind": "digression",
+   "title": "Coaching the Patriots",
+   "text": "Berry became head coach of the New England Patriots in 1984 and took them to Super Bowl XX after the 1985 season, where the Chicago Bears and their 46 defense beat them 46 to 10."
+  },
+  "flank": {
+   "kind": "technical",
+   "title": "End, flanker and split end",
+   "text": "In the T formation of the 1940s both ends lined up beside the tackles. Splitting one end wide made him a split end, still on the line; moving a halfback out to the flank, a yard off the line, made him a flanker. The two positions became today's X and Z receivers."
+  }
+ }
+}

@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 5 | 9 | 0 | 4 |
+| [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 5 to copy-edit, 9 to fact-check |
+| Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -817,46 +817,62 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.3 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+`courses/football`, version 0.6 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why does a team get four tries to go ten yards? (`downs`) |  | awaiting Gemini review (queued 2026-12-20) |  | The field, downs and distance, scoring, and the line of scrimmage that split football from rugby. |
-| 2 | What makes a formation legal? (`formation`) |  | done |  | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
-| 3 | Why does an offense count the defenders in the box? (`gaps`) |  | done |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
-| 4 | Why do receivers run past the first-down marker? (`routes`) |  | done |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
-| 5 | How does a defense wall off every gap? (`fronts`) |  | done |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
+| 2 | What makes a formation legal? (`formation`) |  | awaiting Gemini review (queued 2026-12-20) |  | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
+| 3 | Why does an offense count the defenders in the box? (`gaps`) |  | awaiting Gemini review (queued 2026-12-20) |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
+| 4 | Why do receivers run past the first-down marker? (`routes`) |  | awaiting Gemini review (queued 2026-12-20) |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
+| 5 | How does a defense wall off every gap? (`fronts`) |  | awaiting Gemini review (queued 2026-12-20) |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
 | 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | awaiting Gemini review (queued 2026-12-20) |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
-| 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | awaiting fact check |  | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
-| 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | awaiting fact check |  | How scoring values changed, the drop kick, and the punt as a weapon. |
-| 9 | Why was the first forward pass a gamble? (`pass`) |  | awaiting fact check |  | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |
-| 10 | How did Carlisle beat the big schools? (`wing`) |  | awaiting fact check |  | Pop Warner's single wing, Jim Thorpe, and deception in the backfield. |
-| 11 | How did defenses build a wall against the single wing? (`seven`) |  | awaiting fact check |  | The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski. |
-| 12 | How did a college game become a professional league? (`pros`) |  | awaiting fact check |  | Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban. |
+| 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
+| 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | How scoring values changed, the drop kick, and the punt as a weapon. |
+| 9 | Why was the first forward pass a gamble? (`pass`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |
+| 10 | How did Carlisle beat the big schools? (`wing`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Pop Warner's single wing, Jim Thorpe, and deception in the backfield. |
+| 11 | How did defenses build a wall against the single wing? (`seven`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski. |
+| 12 | How did a college game become a professional league? (`pros`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban. |
 | 13 | How did the Bears win a championship 73 to 0? (`motion`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The modern T formation, the man in motion, and the quarterback at the center of the offense. |
 | 14 | Why leave a defender unblocked on purpose? (`option`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The split T, the option read, the veer and the wishbone's triple option. |
 | 15 | How did the Giants build the modern 4-3? (`fourthree`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker. |
-| 16 | Why could everyone see the Packers sweep coming? (`sweep`) |  | planned, listed as coming |  | Lombardi's power sweep, running to daylight, and Jim Brown. |
-| 17 | Why is the 1958 championship called the greatest game? (`tv`) |  | planned, listed as coming |  | Unitas and Berry, television, the AFL's passing game and Super Bowl III. |
-| 18 | Why did kickers start kicking sideways? (`toe`) |  | planned, listed as coming |  | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
-| 19 | How did 1970s defenses choke the game down? (`seventies`) |  | planned, listed as coming |  | Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back. |
-| 20 | Why did teams take a lineman off the field? (`threefour`) |  | planned, listed as coming |  | The 3-4 front, the nose tackle, and the disguised fourth rusher. |
-| 21 | What changed when defenders could no longer hit receivers? (`rules78`) |  | planned, listed as coming |  | The 1978 contact and blocking rules, narrower hash marks, and the passing boom in the numbers. |
-| 22 | Why did San Diego number its routes? (`coryell`) |  | planned, listed as coming |  | Air Coryell, the numbered route tree, vertical stretches and the receiving tight end. |
-| 23 | How can a short pass replace a run? (`westcoast`) |  | planned, listed as coming |  | Bill Walsh's West Coast offense, progressions, scripted plays, and The Catch. |
-| 24 | How did Lawrence Taylor and the 46 break pass protection? (`rush`) |  | planned, listed as coming |  | The edge rusher and the left tackle, the 46 front, stunts, and the hot receiver. |
-| 25 | Why would a defensive lineman drop into coverage? (`zoneblitz`) |  | planned, listed as coming |  | LeBeau's zone blitz: five rushers, three deep, three under, and simulated pressure. |
-| 26 | What if the receivers choose their routes after the snap? (`shoot`) |  | planned, listed as coming |  | The run and shoot, the Air Raid, option routes, Mesh and Four Verticals. |
-| 27 | Why did a middle linebacker run 20 yards downfield? (`tampa`) |  | planned, listed as coming |  | Cover 2's weak middle, the Tampa 2, and the Smash concept. |
-| 28 | Why did the option come back in the shotgun? (`read`) |  | planned, listed as coming |  | The zone read, the spread emptying the box, and the scrape exchange. |
-| 29 | How does a run play work without a fixed hole? (`zone`) |  | planned, listed as coming |  | Zone blocking, the wide zone and its cutback, play action and pre-snap motion. |
-| 30 | How can one play be a run and a pass? (`rpo`) |  | planned, listed as coming |  | The run-pass option, the conflict defender, and the downfield blocking rule. |
-| 31 | How did defenses stop choosing between man and zone? (`match`) |  | planned, listed as coming |  | Pattern-match coverage: Cover 3 match and Quarters. |
-| 32 | Why are modern defenses inviting teams to run? (`fangio`) |  | planned, listed as coming |  | Two-high shells, the nickel as base, light boxes, Tite fronts and creepers. |
-| 33 | What happens in the forty seconds before the snap? (`chess`) |  | planned, listed as coming |  | Audibles, hard counts, disguise and rotation, the helmet radio, and the week's game plan. |
-| 34 | Why does the kickoff look so different now? (`kickoff`) |  | planned, listed as coming |  | Coverage lanes and returns, onside kicks, punt protection, fakes and the 2024 kickoff. |
-| 35 | Why do coaches go for it on fourth down now? (`fourth`) |  | planned, listed as coming |  | Expected points, win probability, and the choice between going for it, kicking and punting. |
-| 36 | Can you call both sides of the ball? (`filmroom`) |  | planned, listed as coming |  | Six real snaps to read from the quarterback's seat and the coordinator's booth. |
+| 16 | Why could everyone see the Packers sweep coming? (`sweep`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Lombardi's power sweep, running to daylight, Jim Brown and Gale Sayers, and the I formation. |
+| 17 | Why is the 1958 championship called the greatest game? (`tv`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Unitas and Berry, television, the AFL's passing game and Super Bowl III. |
+| 18 | Why did kickers start kicking sideways? (`toe`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
+| 19 | How did 1970s defenses choke the game down? (`seventies`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back. |
+| 20 | Why did teams take a lineman off the field? (`threefour`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 3-4 front, the nose tackle, and the disguised fourth rusher. |
+| 21 | What changed when defenders had to let receivers run? (`rules78`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 1978 contact and blocking rules, narrower hash marks, and the passing boom in the numbers. |
+| 22 | Why did the Chargers call their passes by number? (`coryell`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Air Coryell, the numbered route tree, vertical stretches and the receiving tight end. |
+| 23 | How did short passes become a running game? (`westcoast`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Bill Walsh's West Coast offense: short timed throws, reads tied to the drop, yards after the catch and the scripted start. |
+| 24 | How did Lawrence Taylor and the 46 break pass protection? (`rush`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The edge rusher and the left tackle, Buddy Ryan's 46 front, counting rushers, and the hot receiver. |
+| 25 | Why would a defensive lineman drop into coverage? (`zoneblitz`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Dick LeBeau's zone blitz: five rushers, three deep and three under, the lineman in the hot lane, and simulated pressure. |
+| 26 | What if the receivers choose their routes after the snap? (`shoot`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The run and shoot, option routes read by receiver and quarterback together, and the Air Raid's Mesh and Four Verticals. |
+| 27 | Why did a middle linebacker run 20 yards downfield? (`tampa`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Cover 2's open middle, the Tampa 2 and its four-man rush, and attacking the corner with Smash. |
+| 28 | Why did the option come back in the shotgun? (`read`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The zone read: the unblocked backside end, the quarterback as the extra blocker, spread formations emptying the box, and the scrape exchange. |
+| 29 | How does a run play work without a fixed hole? (`zone`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Zone blocking against gap blocking, the wide zone's aiming point and one cut, play-action bootlegs, and pre-snap motion. |
+| 30 | How can one play be a run and a pass? (`rpo`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The run-pass option: the conflict defender, reading him after the snap, and the downfield blocking rule that limits it. |
+| 31 | How did defenses stop choosing between man and zone? (`match`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Pattern-match coverage: numbering receivers, Cover 3 match, Quarters and its safeties' read, and Cover 6 against trips. |
+| 32 | Why are modern defenses inviting teams to run? (`fangio`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The two-high shell and the light box: giving up short runs to stop long passes, nickel as the base defense, the Tite front, creepers and the rotation after the snap. |
+| 33 | What happens in the forty seconds before the snap? (`chess`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Who calls the play and how it reaches the field, from messenger guards to helmet radios; audibles, hard counts and disguise at the line; tendencies, self-scouting and stolen signals. |
+| 34 | Why does the kickoff look so different now? (`kickoff`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Coverage lanes and return walls, how injuries and touchbacks emptied the kickoff, the 2024 kickoff from the XFL, onside kicks, and punt protection. |
+| 35 | Why do coaches go for it on fourth down now? (`fourth`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability late in games, and two-point tries. |
+| 36 | Can you call both sides of the ball? (`filmroom`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Reading a snap from personnel and formation to the front, the shell and the key, across six plays from the course: the sweep, the veer, the fire zone, Smash, the RPO and Quarters. |
+| P1 | Who could do everything on a football field? (`allrounders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Jim Thorpe, Ernie Nevers and Sammy Baugh: running, passing, kicking and defending in the years when players went both ways. |
+| P2 | What made the great runners hard to bring down? (`runners`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Steve Van Buren, Joe Perry, Hugh McElhenny, Ollie Matson and Lenny Moore: the backs who carried the NFL between Grange and Jim Brown. |
+| P3 | How did the first great receivers get open? (`receivers`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Don Hutson, Tom Fears, Elroy Hirsch and Raymond Berry: deception, volume, the deep ball and practiced moves. |
+| P4 | Who were the best players nobody watched? (`trenches`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Chuck Bednarik, the last sixty-minute man, Jim Parker and the pass block, and Forrest Gregg at right tackle. |
+| P5 | Who were the defenders offenses planned around? (`defenders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Gino Marchetti's pass rush, Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception. |
+| P6 | Who broke football's color line? (`pioneers`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Black players before and after the ban of 1934 to 1945: Follis, Pollard and Slater, Kenny Washington's long road to the Rams, and the fight over the quarterback position. |
+| G1 | What really happened on the Immaculate Reception? (`immaculate`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Pittsburgh against Oakland, December 23, 1972: the scramble, the collision, the rule on deflected passes, and a call made by telephone. |
+| G2 | How did a fumble change the rule book? (`holyroller`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Holy Roller of September 1978, the officials' ruling, the fumble rule of 1979, and the Miracle at the Meadowlands that made the kneel-down routine. |
+| G3 | Was the Music City Miracle a lateral? (`musiccity`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Tennessee against Buffalo, January 8, 2000: the Home Run Throwback, the rule on backward passes, and the replay review that let it stand. |
+| G4 | How did the Helmet Catch happen? (`helmet`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Manning to Tyree in Super Bowl XLII: an 18 and 0 team, a broken pocket, a special-teams receiver, and the drive that ended a perfect season. |
+| G5 | Why would a quarterback catch a pass in the Super Bowl? (`phillyspecial`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Philly Special in Super Bowl LII: a backup quarterback, a fourth-down call, a trick play borrowed from other teams, and why it worked on that snap. |
+| G6 | How did a last-second pass go all the way? (`minneapolis`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Minneapolis Miracle, January 14, 2018: what each side needed with ten seconds left, the sideline throw, and the missed tackle that decided it. |
+| L1 | How did the Legion of Boom play Cover 3? (`legion`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Pete Carroll's Seattle defense of 2011 to 2018: one deep safety, tall corners with the step-kick press, and the seam alert that answered Four Verticals. |
+| L2 | Why did a run make the ground shake? (`beastquake`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Marshawn Lynch's 67-yard run against New Orleans on January 8, 2011: 17 Power, nine missed tackles, the seismometer across the street, and the crowd noise that shapes visiting offenses. |
+| L3 | Why throw from the 1-yard line? (`xlix`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Second and goal in Super Bowl XLIX, February 1, 2015, from both sides: Seattle's clock and personnel reasoning, the stacked receivers, Browner's jam and Butler's break. |
+| L4 | How did Washington win a national title? (`donjames`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Don James's Washington Huskies, from Kent State to the 1991 title: an organized program, Jim Lambright's 46 front and Steve Emtman, a split championship and a resignation in protest. |
 
 ## Clocks in living things <a id="clocks"></a>
 

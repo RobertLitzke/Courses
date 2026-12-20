@@ -1,0 +1,199 @@
+{
+ "id": "defenders",
+ "n": 105,
+ "branch": "greats",
+ "needs": [
+  "pros"
+ ],
+ "title": "Who were the defenders offenses planned around?",
+ "teaches": "Gino Marchetti's pass rush, Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception",
+ "parts": [
+  {
+   "title": "A foot short",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Late in the fourth quarter of the 1958 championship game at Yankee Stadium, the Giants led the Colts 17 to 14 and faced third and 4 near midfield. A first down would let them run out the clock. Frank Gifford took the handoff and ran right, and Baltimore's defensive end **Gino Marchetti** fought off his blocker and dragged Gifford down. The officials spotted the ball a foot short of the first down, and the Giants punted. Unitas then drove the Colts to the tying field goal and won the game in overtime."
+    },
+    {
+     "type": "text",
+     "text": "Marchetti had fractured his ankle on the tackle. He refused to leave and watched the Colts' tying drive from the sideline, and he was carried to the locker room only as overtime began. Eleven years later, for the league's fiftieth anniversary, he was named the best defensive end of its first half-century.[^bulge]"
+    }
+   ]
+  },
+  {
+   "title": "Running into a tree trunk",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Marchetti was 6 feet 4 and about 245 pounds, and Don Shula, his coach in Baltimore from 1963, credited him with beating blockers by technique rather than by bull rushes straight into them. Bobby Layne said being sacked by him was like running into a tree trunk in the dark. Marchetti also played the run, which is how he came to make the tackle on Gifford."
+    },
+    {
+     "type": "text",
+     "text": "Sacks were not an official statistic until 1982, so the numbers that would show what Marchetti did are lost. What survives is what opponents said about him and the extra blockers they sent his way, which left other Colts linemen one on one."
+    }
+   ]
+  },
+  {
+   "title": "Wildcat",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Defensive backs of the 1950s covered and tackled, and they rarely rushed the passer. By 1961 Chuck Drulis, the St. Louis Cardinals' defensive coordinator, was sending his second-year safety **Larry Wilson** across the line of scrimmage on passing downs. The call was named Wildcat, and the name stuck to Wilson. A safety blitzing from depth was hard for a line to pick up, because the blockers had already counted the defenders near the line before the snap and assigned someone to each."
+    },
+    {
+     "type": "text",
+     "text": "Other teams copied the blitz, and it worked best with a safety who could also cover, as Wilson could. He intercepted 52 passes in his career, ten of them in 1966, when he had at least one in seven straight games; among the Hall of Fame defensive backs of the era, only a few, Emlen Tunnell and Night Train Lane among them, had more. In one game he played with casts on both hands for broken wrists and still intercepted a pass.[^wildcat]"
+    },
+    {
+     "type": "diagram",
+     "id": "scale",
+     "caption": "Career interceptions of five Hall of Fame defensive backs whose careers began before 1970.",
+     "options": {
+      "title": "Career interceptions",
+      "unit": "interceptions",
+      "items": [
+       {
+        "label": "Emlen Tunnell",
+        "value": 79,
+        "color": "defense"
+       },
+       {
+        "label": "Night Train Lane",
+        "value": 68,
+        "color": "defense"
+       },
+       {
+        "label": "Dick LeBeau",
+        "value": 62,
+        "color": "defense"
+       },
+       {
+        "label": "Larry Wilson",
+        "value": 52,
+        "color": "defense",
+        "bold": true
+       },
+       {
+        "label": "Willie Wood",
+        "value": 48,
+        "color": "defense",
+        "bold": true
+       }
+      ],
+      "note": "Source: Pro Football Hall of Fame"
+     }
+    }
+   ]
+  },
+  {
+   "title": "In the middle",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The Bears drafted **Dick Butkus** third overall in 1965, one pick before Gale Sayers. He played middle linebacker for nine seasons, the position Sam Huff and Bill George had made the center of the 4-3, and he played it with a ferocity opponents still describe. Deacon Jones said Butkus tried to put a ballcarrier in the cemetery, not the hospital, and the Lions' tight end Charlie Sanders said Butkus poked him in the eyes through the face mask."
+    },
+    {
+     "type": "text",
+     "text": "Butkus tackled to strip the ball, and he recovered 27 fumbles, a career record when he retired, along with 22 interceptions. The Bears around him won only 48 games in his nine seasons and went 1 and 13 in 1969, and a knee he had hurt in high school gave out in 1973. He retired at 31 and entered the Hall of Fame in 1979, his first year of eligibility.[^bite]"
+    }
+   ]
+  },
+  {
+   "title": "Wood's interception in Super Bowl I",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "**Willie Wood** had been the first Black quarterback in the Pacific Coast Conference, at USC, and no NFL team drafted him in 1960. He wrote to Vince Lombardi asking for a tryout, and Green Bay made him a safety. In Super Bowl I, on January 15, 1967, the Packers led Kansas City only 14 to 10 at halftime. On a third down early in the third quarter Green Bay's linebackers blitzed, and Len Dawson threw a hurried pass that Wood intercepted and returned 50 yards to the 5.[^dawson] Green Bay scored on the next play and won 35 to 10."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the defenders.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "Why could Gino Marchetti stop Frank Gifford on third and 4 in the 1958 title game?",
+        "choices": [
+         "He played the run as well as he rushed the passer",
+         "The Colts had moved him to linebacker for the drive",
+         "Gifford ran toward the side Marchetti was blitzing from",
+         "The Giants left him unblocked to double-team a tackle"
+        ],
+        "answer": 0,
+        "why": "Marchetti fought off his blocker and made the tackle because he was a complete end, not only a rusher. He stayed at end, the lesson describes no blitz, and he was blocked on the play."
+       },
+       {
+        "ask": "What made Larry Wilson's safety blitz hard to block?",
+        "choices": [
+         "He came from deep, outside the line's pre-snap count",
+         "He lined up as a fifth defensive lineman",
+         "Safeties could not legally be blocked by linemen",
+         "He always blitzed from the same side"
+        ],
+        "answer": 0,
+        "why": "Blockers had already assigned the defenders near the line, and a safety coming from depth was not among them. He lined up deep, any defender may be blocked, and a blitz from one side every time would have been easy to pick up."
+       },
+       {
+        "ask": "What NFL career record did Dick Butkus hold when he retired?",
+        "choices": [
+         "Most fumbles recovered, 27",
+         "Most interceptions by a linebacker, 22",
+         "Most consecutive games started, 188",
+         "Most Pro Bowls by a middle linebacker"
+        ],
+        "answer": 0,
+        "why": "Butkus stripped the ball as he tackled and recovered 27 fumbles. His 22 interceptions were not a record, 188 straight games was Forrest Gregg's streak, and the lesson makes no Pro Bowl claim."
+       },
+       {
+        "ask": "What did Willie Wood's interception do in Super Bowl I?",
+        "choices": [
+         "Set up a touchdown that broke open a 14 to 10 game",
+         "Ended a Chiefs drive inside the Packers' 5",
+         "Returned the second-half kickoff for a touchdown",
+         "Came on a fake field goal by Kansas City"
+        ],
+        "answer": 0,
+        "why": "Wood's 50-yard return to the Kansas City 5 set up Elijah Pitts's touchdown and a 21 to 10 lead. He intercepted near midfield, not at his own goal line, and it was a pass on third down, not a kickoff or a fake kick."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Gino Marchetti rushed the passer with technique and still played the run, which is how he stopped Gifford short in the 1958 championship.",
+  "Larry Wilson made the **safety blitz** work for the Cardinals from about 1961, coming from depth after the offensive line had made its count.",
+  "Dick Butkus played middle linebacker hard enough to strip the ball, and he retired with the record of 27 fumble recoveries.",
+  "Willie Wood, an undrafted safety, intercepted Len Dawson in the third quarter of Super Bowl I and set up the touchdown that broke the game open."
+ ],
+ "footnotes": {
+  "bulge": {
+   "kind": "digression",
+   "title": "From the Siegfried Line",
+   "text": "Marchetti enlisted at 17 in 1944 and fought as a machine gunner with the 69th Infantry Division in Europe, reaching the front near the end of the Battle of the Bulge. He entered the Hall of Fame in 1972, his first year of eligibility."
+  },
+  "wildcat": {
+   "kind": "technical",
+   "title": "Who invented it",
+   "text": "Accounts differ on the safety blitz's beginnings. Some credit Drulis with drawing up the Wildcat before Wilson arrived, and one says he tried it in 1960 with another safety, Jerry Norton. Wilson was the player who made it famous."
+  },
+  "bite": {
+   "kind": "digression",
+   "title": "The award with his name",
+   "text": "The Butkus Award, given to the best linebacker in high school, college and the pros, began in 1985. Butkus went to court in 2007 over the rights to his name on it, and since then his family's foundation has presented it."
+  },
+  "dawson": {
+   "kind": "technical",
+   "title": "The blitz behind the interception",
+   "text": "Green Bay's defense relied mostly on its four linemen to rush, so the blitz on that third down was a change of plan. Linebackers Dave Robinson and Lee Roy Caffey came through the line, and Dawson's pass toward tight end Fred Arbanas came out weak and wobbling. Wood was dragged down at the 5 by Mike Garrett, and Elijah Pitts ran it in to make it 21 to 10."
+  }
+ }
+}

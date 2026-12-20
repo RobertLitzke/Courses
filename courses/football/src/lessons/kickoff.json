@@ -1,0 +1,209 @@
+{
+ "id": "kickoff",
+ "n": 34,
+ "title": "Why does the kickoff look so different now?",
+ "teaches": "Coverage lanes and return walls, how injuries and touchbacks emptied the kickoff, the 2024 kickoff from the XFL, onside kicks, and punt protection",
+ "parts": [
+  {
+   "title": "Ten men standing still",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "On August 1, 2024, in the Hall of Fame Game at Canton, Ohio, Chicago's Cairo Santos kicked off to the Houston Texans, and ten of his teammates did not run. They stood at Houston's 40-yard line, and nine Houston blockers stood five to ten yards in front of them. Everyone but the kicker waited, and only when the ball came down, into Steven Sims's hands at the 5, did anyone move. Sims ran it back to the 26. Storms ended the game early, Chicago won 21 to 17, and the NFL's new kickoff had had its first test."
+    },
+    {
+     "type": "text",
+     "text": "It looked unlike any kickoff the NFL had used, and the league had changed it because the old kickoff was close to disappearing. In 2023 fewer than one kickoff in four was returned. The rest were touchbacks or fair catches, and the play that opens every half had become mostly a kneel in the end zone."
+    }
+   ]
+  },
+  {
+   "title": "Forty yards of running start",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A traditional kickoff lined up the kicking team across the field at the ball, its own 30 or 35 depending on the era, with ten players running at full speed by the time it was kicked. Each had a lane, numbered from the kicker out: L1 to L5 on the left, R1 to R5 on the right. They ran straight downfield and held their lanes, so the returner could not find an empty one, and the widest stayed outside the returner, a job called **contain**, so he could not run around them. The receiving team set a wall or a wedge of blockers in front of the returner, and the two groups met forty yards downfield at combined speeds higher than on almost any other play."
+    },
+    {
+     "type": "text",
+     "text": "The league's injury studies found that those collisions caused concussions at a higher rate than any other play. The NFL banned wedges of three or more blockers in 2009, and in 2011 it moved the kickoff from the 30 back to the 35, where it had been from 1974 to 1993, so that more kicks would carry into the end zone. Touchbacks nearly tripled. In 2016 a touchback was moved out to the 25 to reward taking one, in 2018 the coverage lost its running start, and in 2023 a fair catch inside the 25 was given the ball at the 25 as well."
+    },
+    {
+     "type": "diagram",
+     "id": "scale",
+     "caption": "Kickoffs returned, as a share of all kickoffs, NFL regular seasons.",
+     "options": {
+      "title": "Kickoffs returned",
+      "unit": "%",
+      "items": [
+       {
+        "label": "2010",
+        "value": 81,
+        "color": "steel"
+       },
+       {
+        "label": "2011",
+        "value": 54,
+        "color": "steel"
+       },
+       {
+        "label": "2016",
+        "value": 40,
+        "color": "steel"
+       },
+       {
+        "label": "2023",
+        "value": 22,
+        "color": "steel",
+        "bold": true
+       },
+       {
+        "label": "2024",
+        "value": 33,
+        "color": "offense"
+       },
+       {
+        "label": "2025",
+        "value": 76,
+        "color": "offense",
+        "bold": true
+       }
+      ],
+      "note": "Onside kicks left out. Source: nflverse play-by-play."
+     }
+    }
+   ]
+  },
+  {
+   "title": "The kickoff from the XFL",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The XFL, a spring league relaunched in 2020, had tried a different idea. Instead of limiting the coverage's speed, it kept the two teams close together and still until the ball came down, so that the first contact came at the speed of a running play, not a forty-yard sprint. The NFL adopted a version for 2024. The kicker kicks from his own 35, his ten teammates stand at the receiving team's 40, at least nine receivers stand between their own 30 and 35, and one or two returners wait deep in the landing zone, between their own 20 and the goal line. In 2024 a kick that carried into the end zone was a touchback at the 30, and one that landed short of the 20 gave the receivers the ball at the 40."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "The kickoff as played since 2025. The blue line is the receiving team's 40, where the coverage stands; the yellow line is the 35, where a touchback now puts the ball. Run it with every coverage man in his lane, then with the ringed one leaving his.",
+     "task": "Run both versions",
+     "goal": "compare",
+     "options": {
+      "play": "kickoff"
+     }
+    },
+    {
+     "type": "text",
+     "text": "The lanes still matter. Each coverage man takes on the blocker in front of him and keeps his place across the field, and the return looks for the one who drifts toward the ball. What changed is how fast everyone is going when they meet. In 2024 kickers still sent many kicks deep for touchbacks, so in 2025 the league moved the touchback to the 35 and made the format permanent. Kickers began dropping the ball inside the 20, and three kicks in four were returned, nearly as many as in 2010.[^xfl]"
+    }
+   ]
+  },
+  {
+   "title": "Onside kicks",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A kickoff is a free kick, and once it has gone ten yards either team may recover it. The **onside kick** depends on that: the kicker bounces the ball along the turf, often with one high hop, for ten yards or more, and his teammates try to get there first. The 2018 rules, which lined the coverage up still and spread evenly across the field, made that much harder, and successful onside kicks became rare."
+    },
+    {
+     "type": "text",
+     "text": "For onside kicks the 2024 rules kept the traditional lineup, with the coverage at the kicker's line and no running start, but a team now has to declare one before the kick, so the receiving team knows it is coming. Through 2024 a team could try one only in the fourth quarter; since 2025 it can try one at any time when it is behind. A surprise onside kick, once a weapon early in a game, is gone.[^saints]"
+    }
+   ]
+  },
+  {
+   "title": "Protecting the punter",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The punt changed more slowly. For decades teams punted from a tight formation, linemen shoulder to shoulder and two up backs close behind them, the punter about 15 yards deep. In the 2000s most teams moved to the **shield punt**: a spread-out line, three blockers standing side by side about five yards in front of the punter as a wall, and two **gunners** split out wide.[^tasker] In the NFL only the players at the ends of the line, the gunners, may run downfield before the ball is kicked; the rest have to block until it is. The gunners get downfield first, and the receiving team puts one or two players on each gunner to slow him down."
+    },
+    {
+     "type": "text",
+     "text": "The shield trades a little protection for faster coverage, since the blockers can release as soon as the ball leaves the punter's foot. Punters also aim now. The old coffin-corner kick, aimed out of bounds just short of the goal line, has largely given way to high punts that land inside the 10 with backspin or a rugby-style end-over-end bounce that stops short of the end zone, while gunners wait to down the ball. The same formation gives a team its fakes: the up back can take a direct snap, and the punter can run or throw when the receiving team turns to block."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the kicking game.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "Why did the NFL move the kickoff to the 35 in 2011?",
+        "choices": [
+         "To send more kicks into the end zone and cut high-speed collisions",
+         "To give returners more room to build up speed",
+         "To make onside kicks easier to recover",
+         "To keep the ball away from the best returners"
+        ],
+        "answer": 0,
+        "why": "More touchbacks meant fewer collisions. Returners got less room, not more, onside kicks were not the aim, and avoiding a returner was a kicker's choice, not the rule's purpose."
+       },
+       {
+        "ask": "What most changed in the 2024 kickoff?",
+        "choices": [
+         "Both teams start five to ten yards apart and wait for the ball to land",
+         "The kicker must land the ball inside the 20 or lose a down",
+         "Returners must fair catch every kick in the end zone",
+         "The coverage starts at the kicker's line with a running start"
+        ],
+        "answer": 0,
+        "why": "Starting close and still keeps the first contact slow. A short kick gives the receivers the ball at the 40 rather than costing a down, fair catches are not allowed, and the running start is exactly what the rule removed."
+       },
+       {
+        "ask": "What does a coverage man on a kickoff most need to do?",
+        "choices": [
+         "Stay in his lane so the returner finds no seam",
+         "Run straight at the ball wherever it goes",
+         "Drive his blocker back toward the returner",
+         "Hang back to protect against a long return"
+        ],
+        "answer": 0,
+        "why": "A man who leaves his lane opens a seam beside it. Chasing the ball is what opens it, driving the blocker back takes him off his lane, and hanging back is the kicker's job."
+       },
+       {
+        "ask": "On a shield punt, why may the gunners run downfield before the kick?",
+        "choices": [
+         "They line up at the ends of the line, the only players allowed to leave early",
+         "They are the only players allowed to touch the punted ball",
+         "They line up beside the punter as his last protection",
+         "They are eligible receivers on every punt formation"
+        ],
+        "answer": 0,
+        "why": "Only the end men may release before the kick in the NFL. Any punting player may down the ball once it has been touched or come to rest, the shield stands in front of the punter, and eligibility to catch a pass is a separate rule."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "The traditional kickoff produced some of the game's fastest collisions, and the NFL's answers from 2009 to 2023 turned most kickoffs into touchbacks.",
+  "Coverage men run in **lanes** with contain on the outside, and a return looks for the man who leaves his.",
+  "The 2024 kickoff, borrowed from the XFL, starts both teams close together and still until the ball lands, and with the touchback at the 35 in 2025, three kickoffs in four were returned.",
+  "Onside kicks must now be declared, and the **shield punt** with two **gunners** replaced the tight punt formation."
+ ],
+ "footnotes": {
+  "tasker": {
+   "kind": "digression",
+   "title": "Special teamers",
+   "text": "Some players have built careers on kickoffs and punts alone. Steve Tasker, a Buffalo receiver who rarely caught a pass, made seven Pro Bowls as a gunner and kick coverage man in the 1980s and 1990s, and Matthew Slater did the same for New England through 2023, with ten Pro Bowls."
+  },
+  "xfl": {
+   "kind": "technical",
+   "title": "The landing zone",
+   "text": "The landing zone runs from the receiving team's 20 to the goal line. A kick that lands in it must be returned or downed in the field. One that goes into the end zone in the air is a touchback, while one that lands in the zone and then rolls into the end zone can be downed there for the ball at the 20, so kickers aim for the zone and returners have to field it."
+  },
+  "saints": {
+   "kind": "digression",
+   "title": "Ambush",
+   "text": "The best-known surprise onside kick came in Super Bowl XLIV, on February 7, 2010. The New Orleans Saints, trailing Indianapolis 10 to 6, opened the second half with one, recovered it, and scored a touchdown on the drive; they won 31 to 17."
+  }
+ }
+}

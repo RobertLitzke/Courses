@@ -1,270 +1,266 @@
 {
- "id": "wedge",
- "n": 7,
- "title": "Why did a president call football's leaders to the White House?",
- "teaches": "The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906",
- "parts": [
-  {
-   "title": "A kickoff in Springfield",
-   "blocks": [
+  "id": "wedge",
+  "n": 7,
+  "title": "Why did a president call football's leaders to the White House?",
+  "teaches": "The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906",
+  "parts": [
     {
-     "type": "text",
-     "text": "On November 19, 1892, at Hampden Park in Springfield, Massachusetts, Harvard and Yale came out for the second half with the score 0 to 0. Harvard had the kickoff. Rather than spreading across midfield, ten Harvard players jogged twenty yards back and split into two five-man groups near opposite sidelines, leaving only captain Bernie Trafford standing over the ball."
-    },
-    {
-     "type": "text",
-     "text": "On Trafford's signal, both groups sprinted forward and angled inward, converging into a V aimed straight at Yale's front line. Just as they reached midfield, Trafford tapped the ball a few inches with his foot (all the 1892 rules required for a kickoff), picked it up, and pitched it back to halfback Charlie Brewer, who tucked in behind the point of the V. The **flying wedge** hit Yale at full speed.[^deland]"
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The flying wedge, Harvard against Yale, 1892. Harvard is in blue, Yale in red; the runner is ringed in gold once he has the ball.",
-     "task": "Run the wedge from its start to the pile",
-     "goal": "watch",
-     "options": {
-      "play": "flying-wedge"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Harvard gained roughly twenty yards before Yale dragged Brewer down, and Yale still won the game 6 to 0. Even in defeat, Lorin Deland's invention caught the eye of every coach in the country, because it showed how much harder a moving pack of blockers hits than defenders standing still. By the next fall, teams across college football were running wedges of their own, leading into the most dangerous decade in the sport's history."
-    }
-   ]
-  },
-  {
-   "title": "From rugby to scrimmage",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "In 1892, football was a college sport barely twenty years old in any recognizable form. The famous 1869 game between Rutgers and Princeton resembled soccer more than modern football: twenty-five players a side kicked and batted a round ball, with no running while carrying it. Harvard turned toward rugby after playing Montreal's McGill University under rugby rules in May 1874, and by the late 1870s the rest of the Northeastern colleges had followed suit.[^camp]"
-    },
-    {
-     "type": "text",
-     "text": "Walter Camp, a Yale player who guided the rules committee for decades, reshaped rugby into a distinct American game. In 1880 he replaced the chaotic rugby scrum with a **scrimmage**, giving one team clear possession to put the ball in play by snapping it backward.[^scrum] Because a team with guaranteed possession could stall indefinitely, he added downs in 1882: five yards to gain in three tries. Guaranteed possession and short-yardage downs turned football into a game of choreographed plays, and the most reliable way to gain two yards at a time was to pile as much human weight as possible onto one spot."
-    },
-    {
-     "type": "text",
-     "text": "No major professional league existed yet. College players were the game's stars, big college matchups packed grandstands and filled newspaper columns, and a small committee from Eastern universities wrote the rules everyone else played by. College football remained the bigger draw well into the 1920s."
-    }
-   ]
-  },
-  {
-   "title": "Mass and momentum",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "A **mass play** concentrates several blockers ahead of the ball carrier against one narrow gap in the defense; a **momentum play** gets those blockers moving at full speed before contact. The flying wedge combined both. Because momentum equals mass times velocity, nine 170-pound players sprinting at five or six yards a second arrived with far more force than two or three defenders planted flat-footed or barely a step into their charge."
-    },
-    {
-     "type": "text",
-     "text": "Defenses answered with tactics of their own, sending one player diving headlong into the front blockers' knees to trip up the wedge while teammates piled on top. Protective gear was minimal: padded moleskin pants, occasionally a thin leather head harness, and often bare heads.[^helmets] Collisions routinely ended in concussions, fractured skulls, broken necks, and internal bleeding."
-    },
-    {
-     "type": "text",
-     "text": "In 1894 the rules committee banned momentum wedges on kickoffs by requiring the kick to travel at least ten yards and capping how many players could be in motion before the play started. Coaches simply moved mass plays to the line of scrimmage. In Penn's \"guards back\" formation, two big linemen dropped into the backfield to lead a tight wedge from a standing start onto a single defender. Blockers linked arms into a wall, and teammates legally pushed the runner from behind or hauled him forward by his belt and leather handles sewn onto his pants."
-    }
-   ]
-  },
-  {
-   "title": "The season of 1905",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "By the early 1900s, university presidents, newspaper editors, and ministers were calling for football to be abolished. They attacked both the violence on the field and widespread cheating, including hired ringers posing as students and coaches drilling players to punch or twist ankles inside piles. The **1905** season gave critics hard numbers to point to: the *Chicago Tribune*, tracking fatalities across high schools, town clubs, and colleges, counted 18 or 19 deaths, depending on the tally, and well over a hundred serious injuries in a single fall."
-    },
-    {
-     "type": "text",
-     "text": "President Theodore Roosevelt loved football's toughness and wanted the sport saved through reform rather than outlawed.[^ted] On October 9, 1905, he summoned representatives from Harvard, Yale, and Princeton (including Walter Camp) to the White House. The six men signed a public pledge to enforce the letter and spirit of the rules against rough play, yet games stayed just as brutal once they left Washington."
-    },
-    {
-     "type": "text",
-     "text": "On November 25, Union College halfback Harold Moore took a blow to the head during a game against New York University and died hours later of a brain hemorrhage. NYU chancellor Henry MacCracken called a meeting of colleges to decide whether to overhaul football or ban it outright.[^ban] After an initial gathering in early December, sixty-two schools convened in New York on December 28, 1905, and founded the **Intercollegiate Athletic Association of the United States**, renamed the National Collegiate Athletic Association (NCAA) in 1910.[^ncaa]"
-    }
-   ]
-  },
-  {
-   "title": "The rules of 1906",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The new association's rules committee joined forces with Camp's old committee to rewrite the game for 1906, producing the biggest overhaul since the invention of scrimmage. First downs now required **ten yards in three downs** instead of five, making two-yard mass plunges too slow to keep possession. A **neutral zone** the length of the ball separated the two lines before the snap so linemen could no longer start plays shoulder-to-shoulder. Offenses had to keep at least six players on the line, limiting how many blockers could drop back into a wedge. Games shrank from seventy minutes to sixty, and the **forward pass** became legal under cautious limits that lesson 9 explores."
-    },
-    {
-     "type": "text",
-     "text": "Fatalities dropped after 1906, though a grim 1909 season that included the deaths of players at West Point and the University of Virginia forced another round of reforms in 1910. The committee mandated seven men on the offensive line (still the rule today) and outlawed both interlocked blocking and pushing or pulling the ball carrier. Two years later, in 1912, football added **four downs** to make ten yards, shortened the field to 100 yards with ten-yard end zones, and raised touchdowns to six points, locking in the basic framework still played today."
-    },
-    {
-     "type": "diagram",
-     "id": "timeline",
-     "caption": "How the rules evolved from the first college match to the modern framework.",
-     "options": {
-      "spacing": "time",
-      "events": [
-       {
-        "at": 1869,
-        "label": "Rutgers and Princeton play the first college match, with a round ball",
-        "when": "Nov 1869"
-       },
-       {
-        "at": 1874,
-        "label": "Harvard plays McGill under rugby rules",
-        "when": "May 1874"
-       },
-       {
-        "at": 1880,
-        "label": "Camp's scrimmage: one team keeps the ball and snaps it"
-       },
-       {
-        "at": 1882,
-        "label": "Downs: five yards in three tries"
-       },
-       {
-        "at": 1892,
-        "label": "The flying wedge, Harvard against Yale",
-        "when": "Nov 1892"
-       },
-       {
-        "at": 1894,
-        "label": "Momentum plays on the kickoff banned"
-       },
-       {
-        "at": 1905,
-        "label": "White House meeting; the IAAUS is founded",
-        "when": "Oct and Dec 1905"
-       },
-       {
-        "at": 1906,
-        "label": "Ten yards in three downs, the neutral zone, the forward pass"
-       },
-       {
-        "at": 1910,
-        "label": "Seven on the line; no pushing or pulling the runner"
-       },
-       {
-        "at": 1912,
-        "label": "Four downs, a 100-yard field, touchdown worth six"
-       }
+      "title": "A kickoff in Springfield",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On November 19, 1892, at Hampden Park in Springfield, Massachusetts, Harvard and Yale came out for the second half with the score 0 to 0. Harvard had the kickoff. Rather than spreading across midfield, ten Harvard players jogged twenty yards back and split into two five-man groups near opposite sidelines, leaving only captain Bernie Trafford standing over the ball."
+        },
+        {
+          "type": "text",
+          "text": "On Trafford's signal, both groups sprinted forward and angled inward, converging into a V aimed straight at Yale's front line. Just as they reached midfield, Trafford tapped the ball a few inches with his foot (all the 1892 rules required for a kickoff), picked it up, and pitched it back to halfback Charlie Brewer, who tucked in behind the point of the V. The **flying wedge** hit Yale at full speed.[^deland]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The flying wedge, Harvard against Yale, 1892. Harvard is in blue, Yale in red; the runner is ringed in gold once he has the ball.",
+          "task": "Run the wedge from its start to the pile",
+          "goal": "watch",
+          "options": {
+            "play": "flying-wedge"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Harvard gained roughly twenty yards before Yale dragged Brewer down, and Yale still won the game 6 to 0. Even in defeat, Lorin Deland's invention caught the eye of every coach in the country, because it showed how much harder a moving pack of blockers hits than defenders standing still. By the next fall, teams across college football were running wedges of their own, leading into the most dangerous decade in the sport's history."
+        }
       ]
-     }
     },
     {
-     "type": "text",
-     "text": "Together, those changes broke the old incentive to pack eleven players into a single collision point. Needing ten yards made short-yardage pileups unprofitable, and the threat of a forward pass forced defenses to spread across the whole field."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Five questions on the wedge and the reforms.",
-     "task": "Answer all five",
-     "options": {
-      "items": [
-       {
-        "ask": "Why did the flying wedge hit so much harder than an ordinary run?",
-        "choices": [
-         "Its blockers were already at full speed when they reached defenders who were barely moving",
-         "It used heavier players than other plays",
-         "The runner carried the ball in both hands",
-         "It was run only on the last play of a half"
-        ],
-        "answer": 0,
-        "why": "Momentum is mass times velocity, so blockers charging at full sprint overwhelmed defenders starting from a standstill. Harvard's players were no heavier than usual, how the runner held the ball made no difference, and the play opened the second half."
-       },
-       {
-        "ask": "What did Walter Camp's scrimmage of 1880 replace?",
-        "choices": [
-         "The rugby scrum, where neither side had the ball until it was heeled out",
-         "The forward pass",
-         "The flying wedge",
-         "The neutral zone"
-        ],
-        "answer": 0,
-        "why": "The scrimmage gave one team clear possession to snap the ball. The forward pass and neutral zone arrived in 1906, and the flying wedge debuted in 1892."
-       },
-       {
-        "ask": "What happened after the White House meeting of October 1905?",
-        "choices": [
-         "The season went on, more players died, and in December the colleges founded the body that became the NCAA",
-         "Roosevelt banned football for a year",
-         "The colleges adopted the forward pass the same week",
-         "Harvard, Yale and Princeton left football"
-        ],
-        "answer": 0,
-        "why": "The White House meeting produced a pledge but no rule changes; Harold Moore's death in November prompted the December convention that founded the IAAUS. Roosevelt banned nothing, the pass arrived in 1906, and all three colleges kept playing."
-       },
-       {
-        "ask": "Why did doubling the distance to ten yards in three downs work against mass plays?",
-        "choices": [
-         "A play that gained two yards at a time could no longer keep the ball",
-         "It made the field longer",
-         "It banned the snap",
-         "It gave the defense a fourth down"
-        ],
-        "answer": 0,
-        "why": "Three two-yard pushes used to earn five yards and a new first down, but they fell well short of ten. The field was shortened in 1912, the snap stayed, and downs belong to the offense."
-       },
-       {
-        "ask": "Which rule, first required in 1910, is still in the rule book today?",
-        "choices": [
-         "Seven players on the offensive line at the snap",
-         "Six players on the offensive line",
-         "The ball must travel ten yards on a kickoff",
-         "A touchdown is worth five points"
-        ],
-        "answer": 0,
-        "why": "Seven men on the line took effect in 1910 and remains required. Six was the 1906 minimum, the ten-yard kickoff rule dates to 1894, and touchdowns became worth six points in 1912."
-       }
+      "title": "A game of set plays",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1892 football in any recognizable form was barely twenty years old, a college game with no professional league, whose rules were written by a small committee from the Eastern universities.[^camp] Walter Camp's scrimmage and downs had already turned rugby's loose scrums into a string of set plays, each starting from a snap, and a team needing five yards in three tries found the surest way to get them was to pile as much weight as possible onto one spot in the defensive line."
+        }
       ]
-     }
+    },
+    {
+      "title": "Mass and momentum",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A **mass play** concentrates several blockers ahead of the ball carrier against one narrow gap in the defense; a **momentum play** gets those blockers moving at full speed before contact. The flying wedge combined both. Because momentum equals mass times velocity, nine 170-pound players sprinting at five or six yards a second arrived with far more force than two or three defenders planted flat-footed or barely a step into their charge."
+        },
+        {
+          "type": "text",
+          "text": "Defenses answered with tactics of their own, sending one player diving headlong into the front blockers' knees to trip up the wedge while teammates piled on top. Protective gear was minimal: padded moleskin pants, occasionally a thin leather head harness, and often bare heads.[^helmets] Collisions routinely ended in concussions, fractured skulls, broken necks, and internal bleeding."
+        },
+        {
+          "type": "text",
+          "text": "In 1894 the rules committee banned momentum wedges on kickoffs by requiring the kick to travel at least ten yards and capping how many players could be in motion before the play started. Coaches simply moved mass plays to the line of scrimmage. In Penn's \"guards back\" formation, two big linemen dropped into the backfield to lead a tight wedge from a standing start onto a single defender. Blockers linked arms into a wall, and teammates legally pushed the runner from behind or hauled him forward by his belt and leather handles sewn onto his pants."
+        }
+      ]
+    },
+    {
+      "title": "The season of 1905",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "By the early 1900s, university presidents, newspaper editors, and ministers were calling for football to be abolished. They attacked both the violence on the field and widespread cheating, including hired ringers posing as students and coaches drilling players to punch or twist ankles inside piles. The **1905** season gave critics hard numbers to point to: the *Chicago Tribune*, tracking fatalities across high schools, town clubs, and colleges, counted 18 or 19 deaths, depending on the tally, and well over a hundred serious injuries in a single fall."
+        },
+        {
+          "type": "text",
+          "text": "President Theodore Roosevelt loved football's toughness and wanted the sport saved through reform rather than outlawed.[^ted] On October 9, 1905, he summoned representatives from Harvard, Yale, and Princeton (including Walter Camp) to the White House. The six men signed a public pledge to enforce the letter and spirit of the rules against rough play, yet games stayed just as brutal once they left Washington."
+        },
+        {
+          "type": "text",
+          "text": "On November 25, Union College halfback Harold Moore took a blow to the head during a game against New York University and died hours later of a brain hemorrhage. NYU chancellor Henry MacCracken called a meeting of colleges to decide whether to overhaul football or ban it outright.[^ban] After an initial gathering in early December, sixty-two schools convened in New York on December 28, 1905, and founded the **Intercollegiate Athletic Association of the United States**, renamed the National Collegiate Athletic Association (NCAA) in 1910.[^ncaa]"
+        }
+      ]
+    },
+    {
+      "title": "The rules of 1906",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The man Roosevelt trusted in the rule meetings that winter was Harvard's young coach, Bill Reid, and Reid had a problem of his own: Harvard's president, Charles Eliot, wanted the game abolished, and Harvard would play in 1906 only under rules its overseers could accept. Not every college waited for the result. Columbia dropped football after the 1905 season, Northwestern suspended it, and on the West Coast California and Stanford switched their Big Game to rugby.[^ban]"
+        },
+        {
+          "type": "text",
+          "text": "The new association's committee and Camp's old one met jointly and produced the biggest overhaul since scrimmage. A first down now took **ten yards in three downs** instead of five, so two-yard mass plunges could no longer keep the ball. A **neutral zone** the length of the ball separated the two lines before the snap, so linemen no longer started a play shoulder to shoulder. Games shrank from seventy minutes to sixty. And the **forward pass** became legal, an idea John Heisman, then coaching at Georgia Tech, had been urging on Camp for years; Heisman later said he got it from watching a desperate, illegal throw win a game for North Carolina against Georgia in 1895.[^heisman] The committee hedged the pass with so many limits that few coaches dared use it at first."
+        },
+        {
+          "type": "text",
+          "text": "Fatalities dropped after 1906, though a grim 1909 season that included the deaths of players at West Point and the University of Virginia forced another round of reforms in 1910. The committee mandated seven men on the offensive line (still the rule today) and outlawed both interlocked blocking and pushing or pulling the ball carrier. Two years later, in 1912, football added **four downs** to make ten yards, set 100 yards between the goal lines with ten-yard end zones beyond them, and raised touchdowns to six points, locking in the basic framework still played today."
+        },
+        {
+          "type": "diagram",
+          "id": "timeline",
+          "caption": "How the rules evolved from the first college match to the modern framework.",
+          "options": {
+            "spacing": "time",
+            "events": [
+              {
+                "at": 1869,
+                "label": "Rutgers and Princeton play the first college match, with a round ball",
+                "when": "Nov 1869"
+              },
+              {
+                "at": 1874,
+                "label": "Harvard plays McGill under rugby rules",
+                "when": "May 1874"
+              },
+              {
+                "at": 1880,
+                "label": "Camp's scrimmage: one team keeps the ball and snaps it"
+              },
+              {
+                "at": 1882,
+                "label": "Downs: five yards in three tries"
+              },
+              {
+                "at": 1892,
+                "label": "The flying wedge, Harvard against Yale",
+                "when": "Nov 1892"
+              },
+              {
+                "at": 1894,
+                "label": "Momentum plays on the kickoff banned"
+              },
+              {
+                "at": 1905,
+                "label": "White House meeting; the IAAUS is founded",
+                "when": "Oct and Dec 1905"
+              },
+              {
+                "at": 1906,
+                "label": "Ten yards in three downs, the neutral zone, the forward pass"
+              },
+              {
+                "at": 1910,
+                "label": "Seven on the line; no pushing or pulling the runner"
+              },
+              {
+                "at": 1912,
+                "label": "Four downs, a 100-yard field, touchdown worth six"
+              }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Together, those changes broke the old incentive to pack eleven players into a single collision point. Needing ten yards made short-yardage pileups unprofitable, and the threat of a forward pass forced defenses to spread across the whole field."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the wedge and the reforms.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did the flying wedge hit so much harder than an ordinary run?",
+                "choices": [
+                  "Its blockers were already at full speed when they reached defenders who were barely moving",
+                  "It used heavier players than other plays",
+                  "The runner carried the ball in both hands",
+                  "It was run only on the last play of a half"
+                ],
+                "answer": 0,
+                "why": "Momentum is mass times velocity, so blockers charging at full sprint overwhelmed defenders starting from a standstill. Harvard's players were no heavier than usual, how the runner held the ball made no difference, and the play opened the second half."
+              },
+              {
+                "ask": "The 1894 rules banned momentum wedges on the kickoff. Why did mass play carry on anyway?",
+                "choices": [
+                  "Coaches moved it to the line of scrimmage, pulling linemen into the backfield to lead tight wedges from a standstill",
+                  "The ban applied only to college games, so club teams kept running the wedge",
+                  "Referees rarely enforced the ban in big games",
+                  "Offenses used the forward pass to set up their wedges"
+                ],
+                "answer": 0,
+                "why": "The ban covered only plays where blockers got moving before the kick, so formations like Penn's guards back brought the mass to the scrimmage line instead. The rule bound everyone, officials did enforce it, and the forward pass did not exist until 1906."
+              },
+              {
+                "ask": "What happened after the White House meeting of October 1905?",
+                "choices": [
+                  "The season went on, more players died, and in December the colleges founded the body that became the NCAA",
+                  "Roosevelt banned football for a year",
+                  "The colleges adopted the forward pass the same week",
+                  "Harvard, Yale and Princeton left football"
+                ],
+                "answer": 0,
+                "why": "The White House meeting produced a pledge but no rule changes; Harold Moore's death in November prompted the December convention that founded the IAAUS. Roosevelt banned nothing, the pass arrived in 1906, and all three colleges kept playing."
+              },
+              {
+                "ask": "Why did doubling the distance to ten yards in three downs work against mass plays?",
+                "choices": [
+                  "A play that gained two yards at a time could no longer keep the ball",
+                  "It made the field longer",
+                  "It banned the snap",
+                  "It gave the defense a fourth down"
+                ],
+                "answer": 0,
+                "why": "Three two-yard pushes used to earn five yards and a new first down, but they fell well short of ten. The field stayed the same size until 1912, the snap stayed, and the offense, not the defense, gets the downs."
+              },
+              {
+                "ask": "In the first seasons after 1906, few teams threw many forward passes. Why did legalizing the pass still help open up the game?",
+                "choices": [
+                  "Defenses had to keep players back to guard against a throw, so they could no longer pack everyone near the line",
+                  "Each incomplete pass gave the offense a free extra down",
+                  "Passing plays were exempt from the ten-yard rule",
+                  "The pass replaced the kickoff as the way to start each half"
+                ],
+                "answer": 0,
+                "why": "The threat alone pulled defenders away from the line, which made mass plunges harder to stop and spread the game across the field. Incompletions cost the offense, the ten yards applied to every play, and kickoffs stayed."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "American football evolved out of college rugby. Walter Camp's **scrimmage** (1880) and downs (1882) gave one team scripted possession, rewarding plays that stacked weight onto one point of the line.",
+    "**Momentum plays** like Harvard's 1892 flying wedge sent sprinting blockers into standing defenders; banned on kickoffs in 1894, mass play moved to the scrimmage line with locked arms and teammates pushing or pulling the runner.",
+    "After the football deaths of 1905, Theodore Roosevelt hosted Harvard, Yale, and Princeton at the White House in October, and sixty-two colleges founded the **IAAUS** (later the NCAA) in December.",
+    "Reforms in 1906 (ten yards in three downs, the **neutral zone**, the forward pass), 1910 (seven on the line, no pushing or pulling), and 1912 (four downs, a 100-yard field, six-point touchdowns) opened the game into its modern shape."
+  ],
+  "footnotes": {
+    "deland": {
+      "kind": "digression",
+      "title": "The strategist who never played",
+      "text": "Lorin Deland was a Boston advertising man and avid chess player who had never played a down of football. Treating the game like a chessboard, he borrowed Napoleon's tactic of massing superior force against a single weak point in an enemy line. Harvard brought him on as an adviser, and the flying wedge was his breakout design."
+    },
+    "camp": {
+      "kind": "digression",
+      "title": "Walter Camp's All-America teams",
+      "text": "Alongside decades on the rules committee that earned him the nickname \"the father of American football,\" Camp helped select the first All-America team in 1889 with sportswriter Caspar Whitney and kept picking them until his death in 1925. Yale guard Pudge Heffelfinger made that inaugural squad, and in 1892 he became football's first known paid professional."
+    },
+    "helmets": {
+      "kind": "technical",
+      "title": "When helmets became mandatory",
+      "text": "Soft leather helmets grew common during the 1910s and 1920s, yet players could still go bareheaded for decades. College football made helmets mandatory in 1939, followed by the NFL in 1943. Hard plastic shells spread in the 1940s, and face masks became common in the 1950s."
+    },
+    "ted": {
+      "kind": "digression",
+      "title": "The president's son",
+      "text": "Roosevelt's eldest son, Theodore Jr., played for Harvard's freshman squad in the fall of 1905 and suffered a broken nose in the freshman game against Yale. Newspapers ran the story nationwide just weeks after his father's White House summit."
+    },
+    "ban": {
+      "kind": "digression",
+      "title": "Schools that dropped football",
+      "text": "Columbia did not field a team again until 1915. California's rugby years ran through 1914 and Stanford's until 1918, and in between the two schools played each other in front of large crowds and sent players to the American rugby team that won Olympic gold in 1920 and 1924."
+    },
+    "ncaa": {
+      "kind": "technical",
+      "title": "Two rules committees",
+      "text": "Camp's older committee, dominated by Eastern universities, stayed outside the new association at first. The two committees met jointly in January 1906 to draft that fall's reforms, and the IAAUS (formally constituted in March 1906) gradually grew into college sports' national governing body."
+    },
+    "heisman": {
+      "kind": "digression",
+      "title": "Heisman's trophy",
+      "text": "Heisman coached at eight colleges over 36 seasons, including the 222 to 0 rout of Cumberland in 1916, the most lopsided score in college football. After his death in 1936 the Downtown Athletic Club of New York, where he had been athletic director, named its award for the best college player after him."
+    }
   }
- ],
- "summary": [
-  "American football evolved out of college rugby. Walter Camp's **scrimmage** (1880) and downs (1882) gave one team scripted possession, rewarding plays that stacked weight onto one point of the line.",
-  "**Momentum plays** like Harvard's 1892 flying wedge sent sprinting blockers into standing defenders; banned on kickoffs in 1894, mass play moved to the scrimmage line with locked arms and teammates pushing or pulling the runner.",
-  "After the football deaths of 1905, Theodore Roosevelt hosted Harvard, Yale, and Princeton at the White House in October, and sixty-two colleges founded the **IAAUS** (later the NCAA) in December.",
-  "Reforms in 1906 (ten yards in three downs, the **neutral zone**, the forward pass), 1910 (seven on the line, no pushing or pulling), and 1912 (four downs, a 100-yard field, six-point touchdowns) opened the game into its modern shape."
- ],
- "footnotes": {
-  "deland": {
-   "kind": "digression",
-   "title": "The strategist who never played",
-   "text": "Lorin Deland was a Boston advertising man and avid chess player who had never played a down of football. Treating the game like a chessboard, he borrowed Napoleon's tactic of massing superior force against a single weak point in an enemy line. Harvard brought him on as an adviser, and the flying wedge was his breakout design."
-  },
-  "camp": {
-   "kind": "digression",
-   "title": "Walter Camp's All-America teams",
-   "text": "Alongside decades on the rules committee that earned him the nickname \"the father of American football,\" Camp helped select the first All-America team in 1889 with sportswriter Caspar Whitney and kept picking them until his death in 1925. Yale guard Pudge Heffelfinger made that inaugural squad, and he returns in lesson 12 as football's first paid professional."
-  },
-  "scrum": {
-   "kind": "technical",
-   "title": "Scrum versus scrimmage",
-   "text": "In a rugby scrum, both forward packs locked shoulders over a loose ball and shoved until someone hooked it backward with a heel, so neither team knew who would come away with it. Camp's 1880 rule handed the ball to one side for a clean snap (while trimming teams from fifteen players to eleven), making scripted plays possible."
-  },
-  "helmets": {
-   "kind": "technical",
-   "title": "When helmets became mandatory",
-   "text": "Soft leather helmets grew common during the 1910s and 1920s, yet players could still go bareheaded for decades. College football made helmets mandatory in 1939, followed by the NFL in 1943. Hard plastic shells spread in the 1940s, and face masks became common in the 1950s."
-  },
-  "ted": {
-   "kind": "digression",
-   "title": "The president's son",
-   "text": "Roosevelt's eldest son, Theodore Jr., played for Harvard's freshman squad in the fall of 1905 and suffered a broken nose in the freshman game against Yale. Newspapers ran the story nationwide just weeks after his father's White House summit."
-  },
-  "ban": {
-   "kind": "digression",
-   "title": "Schools that dropped football",
-   "text": "Threats to abolish football were serious. Columbia dropped the sport after the 1905 season and did not field a team again until 1915, Northwestern suspended it, and Stanford and California switched their Big Game to rugby from 1906 through 1914."
-  },
-  "ncaa": {
-   "kind": "technical",
-   "title": "Two rules committees",
-   "text": "Camp's older committee, dominated by Eastern universities, stayed outside the new association at first. The two committees met jointly in January 1906 to draft that fall's reforms, and the IAAUS (formally constituted in March 1906) gradually grew into college sports' national governing body."
-  }
- }
 }

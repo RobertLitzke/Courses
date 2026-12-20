@@ -4,6 +4,7 @@ import { at, ballAt, withVariant, type Play } from '../src/play';
 import { track } from '../src/motion';
 import { eligible, playProblems } from '../src/rules';
 import { boardFigure } from '../src/board';
+import { drawBoard } from '../src/draw';
 import { emptyProgress } from 'didactics/progress';
 
 globalThis.IntersectionObserver ??= class { observe() {} disconnect() {} } as unknown as typeof IntersectionObserver;
@@ -92,6 +93,20 @@ describe('a play', () => {
     expect(kept).toEqual({ reads: { b: 1 } });
     expect(node.querySelector('.fig-verdict.right')).toBeTruthy();
     expect(time.disabled).toBe(false);
+  });
+
+  it('draws the goal line and end zone when the goal is in view', () => {
+    const colors = { offense: '#00f', defense: '#f00', ball: '#ff0', key: '#0ff', turf: '#0a0', turf2: '#0b0', chalk: '#fff', los: '#00f', first: '#ff0', space: '#ff8' };
+    const plain = document.createElementNS('http://www.w3.org/2000/svg', 'svg') as SVGSVGElement;
+    drawBoard(plain, dive, 0, colors);
+    expect(plain.querySelector('.pb-goal')).toBeNull();
+    const near = document.createElementNS('http://www.w3.org/2000/svg', 'svg') as SVGSVGElement;
+    drawBoard(near, { ...dive, goal: 6 }, 0, colors);
+    expect(near.querySelector('.pb-goal')).toBeTruthy();
+    expect(near.querySelector('.pb-endzone')).toBeTruthy();
+    const back = document.createElementNS('http://www.w3.org/2000/svg', 'svg') as SVGSVGElement;
+    drawBoard(back, { ...dive, ownGoal: -5 }, 0, colors);
+    expect(back.querySelector('.pb-goal')).toBeTruthy();
   });
 
   it('names a play that exists', () => {

@@ -18,11 +18,29 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.3",
+    "version": "0.6",
     "stage": "beta",
     "date": "2026-12-20",
-    "note": "Part II: lessons 7 to 12 (the flying wedge, kicking and scoring, the forward pass, the single wing, seven-man fronts, the pro game) and the first three lessons of Part III (the T and motion, the option, the umbrella and the 4-3)",
+    "note": "Three branches: greats before 1970, six great plays redrawn on the board, and Seattle (the Legion of Boom, the Beast Quake, Super Bowl XLIX and Don James's Huskies).",
     "history": [
+      {
+        "version": "0.5",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Part V and the closing lesson: the zone read, wide zone, RPOs, match coverage, two-high defenses, the battle before the snap, the new kickoff, fourth-down math and a film-room review. New plays and charts drawn from NFL play-by-play."
+      },
+      {
+        "version": "0.4",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Part IV written: lessons 21 to 27, from the 1978 rules to the Tampa 2, with five new plays"
+      },
+      {
+        "version": "0.3",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Part II: lessons 7 to 12 (the flying wedge, kicking and scoring, the forward pass, the single wing, seven-man fronts, the pro game) and the first three lessons of Part III (the T and motion, the option, the umbrella and the 4-3)"
+      },
       {
         "version": "0.2",
         "stage": "beta",

@@ -1,0 +1,178 @@
+{
+ "id": "rush",
+ "n": 24,
+ "title": "How did Lawrence Taylor and the 46 break pass protection?",
+ "teaches": "The edge rusher and the left tackle, Buddy Ryan's 46 front, counting rushers, and the hot receiver",
+ "parts": [
+  {
+   "title": "Monday night at RFK",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "On Monday night, November 18, 1985, Washington's quarterback Joe Theismann handed off to John Riggins, who turned and pitched the ball back to him for a flea-flicker. The New York Giants did not fall for it. Lawrence Taylor reached Theismann before he could throw, and as Taylor brought him down, Theismann's right leg broke. Taylor got up at once and waved frantically to the Washington sideline for help. Theismann, 36, never played again.[^theismann]"
+    },
+    {
+     "type": "text",
+     "text": "A national television audience watched the replay, and the play is remembered mostly for the injury. What coaches took from it, and from the hundreds of sacks around it, was a problem of numbers and angles. Taylor was faster than the men assigned to block him, and he came from the side a right-handed quarterback could not see. The 1980s were the decade when pass protection had to be rebuilt around rushers like him."
+    }
+   ]
+  },
+  {
+   "title": "The blind side",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The Giants took Taylor second in the 1981 draft. Bill Parcells, then the defensive coordinator, used him as a 3-4 outside linebacker, by then the key position in that front, and Bill Belichick kept him there when he took over the defense. At 6 foot 3 and about 240 pounds he ran like a running back, and the Giants mostly let him do what he did best, which was come off the edge at the quarterback."
+    },
+    {
+     "type": "text",
+     "text": "Protection schemes of the 1970s expected a tight end or a back to handle the outside linebacker. Taylor beat them easily. A right-handed quarterback sets up with his left shoulder toward his target, so a rusher coming from his left is behind his line of sight. Washington's coach, Joe Gibbs, said he needed a special plan for Taylor every week. He used two tight ends and developed the H-back, a tight end who lined up off the line and could be moved to whichever side Taylor was on. Bill Walsh had a guard block him. Teams began to want a left tackle who could stay with a man like Taylor by himself, and to pay for one.[^blind]"
+    },
+    {
+     "type": "text",
+     "text": "Taylor's best season was 1986, when he had 20.5 sacks and became only the second defensive player voted the league's most valuable player. The Giants won the Super Bowl that season.[^mvp]"
+    }
+   ]
+  },
+  {
+   "title": "The 46",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In Chicago, Buddy Ryan, the Bears' defensive coordinator, attacked protection from the inside. His 46 defense, named for the jersey number of the safety Doug Plank, who first played its key role, lined up a defender over the center and over each guard. No interior lineman was free to help a teammate or to slide toward a blitz, because each one had a man in front of him. Both outside linebackers stood on the line on the tight end's side, and the strong safety came up four yards off the ball as an eighth man near the line.[^plank]"
+    },
+    {
+     "type": "text",
+     "text": "From there Ryan could rush five, six, seven or eight and the offense could not tell which before the snap. Protection works by numbers: five linemen and whatever backs and tight ends stay in, against however many rush. The 46 nearly always threatened more rushers than an offense could block, and when it brought them, the back or tight end the quarterback was counting on to pick up a blitzer already had a man of his own."
+    },
+    {
+     "type": "text",
+     "text": "The 1985 Bears went 15 and 1 and gave up 198 points, the fewest in the league. In the playoffs they shut out the Giants 21 to 0 and the Rams 24 to 0, then beat New England 46 to 10 in Super Bowl XX. Their players carried Ryan off the field on their shoulders next to the head coach, Mike Ditka, who had played for the Bears himself."
+    }
+   ]
+  },
+  {
+   "title": "Count the rushers",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "When a defense rushes more men than an offense can block, someone is unblocked, and the quarterback has to throw before he arrives. The ball goes to a hot receiver, one whose route turns short and quick into the space the blitzer left. The best versions are sight adjustments, read by the quarterback and the receiver at the same moment, with no signal between them. If the safety comes, the split end on his side turns his route into a slant behind him, and the quarterback, seeing the same safety, throws it."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "Third and 8 against the 46, with six blockers: five linemen and the fullback. Watch the ringed strong safety. Run it once with him dropping and once with him blitzing.",
+     "task": "Count the rushers and make the throw, then run the other rush",
+     "goal": "read",
+     "options": {
+      "play": "hot-route"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Offenses learned the count fast. A play that held the ball for a seven-step drop against seven rushers was a sack; a play with a hot answer was a completion behind the blitz, often for a big gain, because the defenders who might have tackled the receiver were rushing. Blitzing became a bet that the quarterback and receiver would not see it in time."
+    }
+   ]
+  },
+  {
+   "title": "How Miami beat it",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The Bears' only loss of 1985 came on a Monday night, December 2, in Miami, with their quarterback Jim McMahon out injured. Dan Marino threw so quickly that the rush rarely reached him, and his receivers, Mark Clayton and Mark Duper, beat Chicago's cornerbacks one against one, which is the coverage a defense with eight men near the line has left. The Dolphins won 38 to 24, the most points the Bears allowed all season."
+    },
+    {
+     "type": "text",
+     "text": "Teams followed Miami's lead. Three and four wide receivers pulled defenders out of the box, quick drops and timed throws beat the rush, and receivers practiced their hot adjustments every week. Ryan left to coach the Eagles in 1986, and the 46 never again dominated as it had in Chicago. A blitzing defense needed a way to send five without leaving the hot throw open, and the answer came from a cornerback turned coordinator in Cincinnati."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the pass rush of the 1980s.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "Why did Lawrence Taylor change what teams wanted in a left tackle?",
+        "choices": [
+         "A right-handed quarterback can't see a rusher from his left, and Taylor was too fast for a back or tight end to block",
+         "The rules began to forbid backs from blocking linebackers",
+         "Taylor lined up over the right tackle, the weaker blocker",
+         "Left tackles had to pull on every running play"
+        ],
+        "answer": 0,
+        "why": "A rusher from the blind side needs a blocker who can match him alone. Backs may block anyone, Taylor rushed from the quarterback's blind left side, and pulling had nothing to do with him."
+       },
+       {
+        "ask": "What did the 46 defense do to an offense's center and guards?",
+        "choices": [
+         "Put a defender over each of them, so none could help a teammate or slide to a blitz",
+         "Left them uncovered so the linebackers could fill the gaps",
+         "Moved them back off the line of scrimmage",
+         "Made them responsible for covering the tight end"
+        ],
+        "answer": 0,
+        "why": "With a man over each, the interior linemen were all occupied. Leaving them uncovered would have freed them to help, the defense cannot move offensive players, and linemen do not cover anyone."
+       },
+       {
+        "ask": "When a defense rushes one more man than an offense can block, what does a hot receiver do?",
+        "choices": [
+         "Turns his route short into the space the blitzer left, for a throw before the rusher arrives",
+         "Stays in to block the extra rusher",
+         "Runs his route deeper to clear space for others",
+         "Stops at the line to wave to the quarterback"
+        ],
+        "answer": 0,
+        "why": "The hot route answers the blitz with a quick throw behind it. Staying in is the back's or tight end's job in protection, a deeper route takes longer than the quarterback has, and a wave would only tell the defense."
+       },
+       {
+        "ask": "How did Miami beat the 1985 Bears?",
+        "choices": [
+         "Dan Marino's quick release beat the rush, and his receivers beat the cornerbacks one against one",
+         "The Dolphins ran the ball on nearly every play",
+         "Miami's offensive line blocked eight rushers on every snap",
+         "The Bears played without their defensive starters"
+        ],
+        "answer": 0,
+        "why": "Quick throws and one-on-one wins were the answer to eight men near the line. Miami won through the air, no line blocks eight, and Chicago's defense played; it was quarterback Jim McMahon who was out."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Lawrence Taylor came off the edge faster than a back or tight end could block him, from the side a right-handed quarterback can't see, and made the **left tackle** a premium position.",
+  "Buddy Ryan's **46** put a defender over the center and both guards, so none could help or slide, and threatened more rushers than an offense could block.",
+  "Against an extra rusher, a **hot receiver** turns his route short into the space the blitzer left, often by a sight adjustment both he and the quarterback read.",
+  "Miami beat the 1985 Bears with quick throws and wide receivers winning one against one, and spread formations followed."
+ ],
+ "footnotes": {
+  "theismann": {
+   "kind": "digression",
+   "title": "After the leg",
+   "text": "Theismann has said he never blamed Taylor, and the two appeared together often in later years. Theismann went on to a long career as a broadcaster."
+  },
+  "blind": {
+   "kind": "digression",
+   "title": "The Blind Side",
+   "text": "Michael Lewis built his 2006 book The Blind Side around the Theismann play and the rise in left tackles' pay that followed in the 1990s, interleaved with the story of Michael Oher, a left tackle then in high school. The book became the 2009 film."
+  },
+  "mvp": {
+   "kind": "digression",
+   "title": "A defensive MVP",
+   "text": "Only two defensive players have won the Associated Press award as the NFL's most valuable player: the Vikings' defensive tackle Alan Page in 1971 and Taylor in 1986. Sacks have been an official statistic only since 1982, so Taylor's 9.5 as a rookie in 1981 are counted unofficially."
+  },
+  "plank": {
+   "kind": "technical",
+   "title": "Plank's number",
+   "text": "Doug Plank, a hard-hitting strong safety, played for Chicago from 1975 to 1982, and Ryan built the front around a safety who played like a linebacker. By 1985 the role belonged to Dave Duerson, who wore 22, but the name stayed."
+  }
+ }
+}

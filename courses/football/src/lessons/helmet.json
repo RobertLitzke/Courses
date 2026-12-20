@@ -1,0 +1,180 @@
+{
+ "id": "helmet",
+ "n": 204,
+ "branch": "plays",
+ "needs": [
+  "westcoast"
+ ],
+ "title": "How did the Helmet Catch happen?",
+ "teaches": "Manning to Tyree in Super Bowl XLII: an 18 and 0 team, a broken pocket, a special-teams receiver, and the drive that ended a perfect season",
+ "parts": [
+  {
+   "title": "Eighteen and oh",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The New England Patriots came to Super Bowl XLII, in Glendale, Arizona, on February 3, 2008, with eighteen wins and no losses. Tom Brady had thrown 50 touchdown passes, a record, and Randy Moss had caught 23 of them, also a record. They were favored by 12 points over the New York Giants, a wild-card team they had beaten in the last week of the regular season. In the Super Bowl era only the 1972 Miami Dolphins had won every game of a season, playoffs included, and some of them made a point of toasting with champagne each year when the last unbeaten team lost.[^dolphins]"
+    },
+    {
+     "type": "text",
+     "text": "The Giants' pass rush kept the game low-scoring. With 2:42 left, Brady threw a 6-yard touchdown to Moss, and New England led 14 to 10. Eli Manning, in his fourth season as a starter and often criticized in the New York papers, took over at his own 17."
+    }
+   ]
+  },
+  {
+   "title": "Third and 5",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "On fourth and 1, Brandon Jacobs pushed for 2 yards to keep the drive going. Two plays later Manning threw high and behind his receiver, and cornerback Asante Samuel leaped for an interception that would have finished the game; the ball went off his hands. That left third and 5 at the Giants' 44 with 1:15 to play. The call was 62 Sail Y Union, and one of the receivers was David Tyree, who had made the team for his special-teams play and had caught four passes all season. He had also caught the Giants' first touchdown pass of the night, a 5-yard throw early in the fourth quarter."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "The Helmet Catch, reconstructed from the broadcast. Tyree's route is drawn as he ran it; the other routes are approximate.",
+     "task": "Run it and watch the pocket, then the ringed safety on Tyree.",
+     "goal": "read",
+     "options": {
+      "play": "helmet"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The escape and the catch",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "New England's rush collapsed the pocket. Jarvis Green had Manning by the shoulder and Richard Seymour had the back of his jersey, and for a moment it looked like a sack. Manning twisted out, backed away to about his own 34, set his feet and threw high down the middle, and Mike Vrabel knocked him down a moment later."
+    },
+    {
+     "type": "text",
+     "text": "Tyree had run down the middle with the safety Rodney Harrison on him. He jumped, got his hands on the ball, and as Harrison swung at it Tyree pressed it against the crown of his helmet with his right hand and held it there as they fell together at the New England 24. The gain was 32 yards. The officials ruled a catch, and with the clock now under a minute the Giants hurried to the line.[^helmet]"
+    }
+   ]
+  },
+  {
+   "title": "Thirty-five seconds",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Three plays later Steve Smith converted a third and 11. On the next snap Plaxico Burress faked a slant against cornerback Ellis Hobbs, turned up the field and caught a 13-yard touchdown with 35 seconds left. New England's last possession produced nothing, and the Giants won 17 to 14."
+    },
+    {
+     "type": "text",
+     "text": "Tyree never caught another pass in a regular-season or playoff game. He was hurt in training camp that summer, missed the season, played ten games without a catch in 2009 and retired. Manning, named the game's most valuable player, won a second Super Bowl four years later against Brady once more, on another late drive that turned on one long catch.[^manning]"
+    },
+    {
+     "type": "diagram",
+     "id": "scale",
+     "caption": "Points scored per game, 2007 Patriots against the Super Bowl XLII result.",
+     "options": {
+      "title": "Points per game",
+      "unit": "points",
+      "items": [
+       {
+        "label": "Patriots, 2007 regular season",
+        "value": 36.8,
+        "color": "steel"
+       },
+       {
+        "label": "Patriots in Super Bowl XLII",
+        "value": 14,
+        "color": "offense",
+        "bold": true
+       },
+       {
+        "label": "Giants in Super Bowl XLII",
+        "value": 17,
+        "color": "defense"
+       }
+      ],
+      "note": "Source: Pro Football Reference"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the Helmet Catch.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "What was New England playing for in Super Bowl XLII?",
+        "choices": [
+         "A 19 and 0 season, the first perfect record with that many wins",
+         "Its first Super Bowl title after four losses in the game",
+         "The first Super Bowl of Tom Brady's career",
+         "Revenge for a loss to the Giants in the regular season"
+        ],
+        "answer": 0,
+        "why": "New England was 18 and 0. It had already won three Super Bowls with Brady, so it was neither its first title nor his first appearance, and it had beaten the Giants in the regular season, not lost to them."
+       },
+       {
+        "ask": "How did the Giants' last drive survive the play before the Helmet Catch?",
+        "choices": [
+         "Asante Samuel could not hold a high throw that would have been an interception",
+         "A roughing-the-passer penalty gave the Giants an automatic first down",
+         "Brandon Jacobs broke a run for a first down on third and short",
+         "The Patriots called a timeout just before a Giants fumble"
+        ],
+        "answer": 0,
+        "why": "Samuel leaped for a game-ending interception and the ball came off his hands, leaving third and 5. There was no penalty on that play, Jacobs's conversion came earlier on fourth and 1, and there was no fumble."
+       },
+       {
+        "ask": "Who was David Tyree in the 2007 Giants' offense?",
+        "choices": [
+         "A special-teams player with four catches all season",
+         "The Giants' leading receiver that season",
+         "A blocking tight end who rarely ran routes",
+         "A rookie playing in his first NFL season"
+        ],
+        "answer": 0,
+        "why": "Tyree made the team for special teams and had four regular-season catches, so he was a depth receiver, not the leading receiver, a tight end or a rookie."
+       },
+       {
+        "ask": "What did Tyree do as Rodney Harrison swiped at the ball?",
+        "choices": [
+         "Pinned it against his helmet with one hand as they fell",
+         "Tipped it to himself and caught it on the way down",
+         "Caught it cleanly before Harrison reached him",
+         "Batted it to Plaxico Burress for the catch"
+        ],
+        "answer": 0,
+        "why": "Tyree trapped the ball against the crown of his helmet and held it to the ground. He did not tip it to himself, Harrison was on him at the catch, and Burress caught the touchdown later in the drive."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "New England came to Super Bowl XLII 18 and 0 and favored by 12 points, one win from the first 19 and 0 season.",
+  "On third and 5 with 1:15 left, Eli Manning escaped linemen holding his shoulder and jersey and threw deep down the middle.",
+  "David Tyree, a special-teams player with four catches all season, pinned the ball to his helmet against Rodney Harrison for 32 yards.",
+  "Plaxico Burress caught the winning touchdown with 35 seconds left, and the Giants won 17 to 14, ending New England's unbeaten season."
+ ],
+ "footnotes": {
+  "dolphins": {
+   "kind": "digression",
+   "title": "The champagne",
+   "text": "Mercury Morris was the most visible of the 1972 Dolphins who celebrated each season when the last unbeaten team lost. Their 17 and 0 season, with a 14-game regular schedule, remains the only perfect one in the Super Bowl era."
+  },
+  "helmet": {
+   "kind": "technical",
+   "title": "Was it a catch?",
+   "text": "Under the rules of 2007, a receiver going to the ground had to keep control of the ball through the fall. Tyree's hand and helmet held the ball off the turf as he and Harrison came down, and it never came loose. The rule on catches going to the ground has been rewritten several times since."
+  },
+  "manning": {
+   "kind": "digression",
+   "title": "Four years later",
+   "text": "In Super Bowl XLVI, in February 2012, Manning led a late drive against Brady's Patriots again, opened by a 38-yard sideline catch by Mario Manningham, and the Giants won 21 to 17."
+  }
+ }
+}

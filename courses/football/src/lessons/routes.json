@@ -5,15 +5,15 @@
   "teaches": "The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds",
   "parts": [
     {
-      "title": "One yard short",
+      "title": "Fourth and 26",
       "blocks": [
         {
           "type": "text",
-          "text": "On third and 7, the broadcast lays its yellow line to gain across the grass seven yards ahead of the ball. The quarterback fires quickly to a receiver who stops at five yards and turns back. The receiver makes a clean catch, a waiting defender drops him immediately, and the spot comes up a yard short. Officials bring out the chains, measure, and the offense trots out the punter.[^chains]"
+          "text": "With a little over a minute left in a playoff game in Philadelphia on January 11, 2004, the Eagles trailed the Green Bay Packers 17 to 14 and faced fourth down with 26 yards to go from their own 25. Green Bay knew exactly where the line to gain was and dropped its defenders deep to guard it. Donovan McNabb threw over the middle to Freddie Mitchell, who had run straight up the field and cut inside past the marker, between the defenders sitting in front of it and the safety behind them. Mitchell caught the ball 28 yards downfield and came down just beyond the line. The Eagles kicked a tying field goal and won in overtime.[^fourth26]"
         },
         {
           "type": "text",
-          "text": "The throw hit its mark on time, yet the route ended too shallow. On third down, defenses know the exact line the offense needs, so underneath defenders park just short of it and rally forward on anything caught in front of them. Breaking short forces the receiver to earn the missing yardage after the catch against a defender already closing in.[^yards-after-catch] Coaches drum a simpler rule into receivers: run past the sticks, the poles marking the line to gain, so the catch alone converts."
+          "text": "Coaches call what Mitchell did running past the sticks. On third and fourth down the defense knows the line the offense needs, so its underneath defenders park just short of it and rally forward on anything caught in front of them. A receiver who breaks short has to earn the missing yards after the catch against a defender already closing in.[^yards-after-catch] A receiver who breaks past the line converts with the catch alone, and the defense can only take that away by giving up something underneath."
         }
       ]
     },
@@ -31,7 +31,7 @@
         },
         {
           "type": "text",
-          "text": "Many offenses number the branches so an entire pass play compresses into a string of digits, one per receiver.[^coryell] In the tree shown above, odd numbers break toward the sideline and even numbers break inside (with 9 continuing straight), while higher digits generally push deeper. On the short end sit the 0 (a hitch stopping at five yards), the 1 (a quick flat toward the sideline) and the 2 (a slant cutting inside after three steps). Up top sit the 8 (a post angling toward the goalposts at twelve yards) and the 9 (a vertical sprint upfield). Exact numbering varies by team, yet nearly every tree contains these ten patterns."
+          "text": "Many offenses number the branches so an entire pass play compresses into a string of digits, one per receiver, a habit that spread from Don Coryell's San Diego Chargers of the late 1970s.[^coryell] In the tree shown above, odd numbers break toward the sideline and even numbers break inside (with 9 continuing straight), while higher digits generally push deeper. On the short end sit the 0 (a hitch stopping at five yards), the 1 (a quick flat toward the sideline) and the 2 (a slant cutting inside after three steps). Up top sit the 8 (a post angling toward the goalposts at twelve yards) and the 9 (a vertical sprint upfield). Exact numbering varies by team, yet nearly every tree contains these ten patterns. Mitchell's route was a dig, a deep in-cut that most trees number 6."
         }
       ]
     },
@@ -93,23 +93,23 @@
                 "ask": "On third and 7, why do coaches want receivers to break past the line to gain?",
                 "choices": [
                   "So the catch itself converts, instead of relying on yards after it",
-                  "Because passes short of the line are illegal on third down",
-                  "So the quarterback has a longer throw to practice",
-                  "Because the line to gain is easier for the quarterback to see"
+                  "Because a pass caught short of the line is easier to intercept",
+                  "So the receiver is running away from the deep safety",
+                  "Because short routes take longer for the quarterback to throw"
                 ],
                 "answer": 0,
-                "why": "Underneath defenders sit short of the sticks and tackle catches made in front of them. Short passes stay legal, and quarterback sightlines are irrelevant; route depth secures the first down."
+                "why": "Underneath defenders sit short of the sticks and tackle anything caught in front of them. Short throws are not more likely to be intercepted, a deeper route runs toward the safety rather than away, and short routes are the quickest to throw."
               },
               {
-                "ask": "In the route tree shown, what does a 9 route do?",
+                "ask": "Against a defense sitting deep to guard the line to gain on fourth and long, where does a well-designed route try to catch the ball?",
                 "choices": [
-                  "Runs straight up the field",
-                  "Breaks toward the middle at twelve yards",
-                  "Breaks toward the sideline at three yards",
-                  "Stops and turns back to the quarterback"
+                  "Just past the marker, in the window between the underneath defenders and the deep safety",
+                  "As deep as possible, behind the safety",
+                  "Short of the marker, where the receiver can run after the catch",
+                  "Near the sideline, so the clock stops"
                 ],
                 "answer": 0,
-                "why": "The 9 is the go route, a straight sprint upfield. The post (8) breaks inside at twelve yards, the flat (1) swings out short, and the hitch (0) stops and faces the quarterback."
+                "why": "The defense's soft spot is the strip just beyond the line it is guarding, in front of the deep help. A throw behind the safety is the hardest and least likely completion, a catch short of the marker meets defenders closing in, and the sideline does nothing for the distance."
               },
               {
                 "ask": "Why does a quarterback take a deeper drop for a deeper route?",
@@ -137,12 +137,12 @@
                 "ask": "What is a high-low stretch?",
                 "choices": [
                   "Two receivers at different depths in one defender's zone",
-                  "Two receivers at the same depth on opposite sidelines",
-                  "A pass thrown high to a tall receiver",
-                  "A run that starts inside and bounces outside"
+                  "Two receivers at the same depth on opposite sides of one defender",
+                  "A deep route that pulls the safety away from a run",
+                  "A pair of routes that cross each other at the same depth"
                 ],
                 "answer": 0,
-                "why": "High-low places one route deep and one shallow inside the same zone so one defender cannot cover both. Equal-depth routes stretched across the width of the field form a horizontal stretch."
+                "why": "High-low places one route deep and one shallow inside the same zone so one defender cannot cover both. Receivers side by side at one depth make a horizontal stretch, clearing a safety is a different idea, and crossing routes are a rub against man coverage."
               }
             ]
           }
@@ -157,11 +157,6 @@
     "A **stretch** puts two receivers against one zone defender (high and low, or side by side), letting the quarterback **read** his choice and throw where he is absent."
   ],
   "footnotes": {
-    "chains": {
-      "kind": "technical",
-      "title": "The chains",
-      "text": "Officials track the line to gain on the sideline using two poles linked by an exact ten-yard chain, carried by the chain gang. Close spots bring the chains onto the field to measure beside the ball. Television's yellow line is computer-generated and carries no official authority."
-    },
     "coryell": {
       "kind": "digression",
       "title": "Calling a play in digits",
@@ -186,6 +181,11 @@
       "kind": "technical",
       "title": "Yards after catch (YAC)",
       "text": "Stat sheets split passing yards into air yards (distance the ball travels past the line) and yards after catch, known as YAC. Quick short routes like flats, slants and screens accept low air yards in exchange for room to run, whereas third-down sticks routes aim to win the needed distance in the air."
+    },
+    "fourth26": {
+      "kind": "digression",
+      "title": "Fourth and 26",
+      "text": "Green Bay had blitzed on the play and still had defenders deep, yet nobody sat in the window just past the marker. The Packers fired their defensive coordinator, Ed Donatell, a few days after the loss. In Philadelphia the play is simply called \"4th and 26.\""
     }
   }
 }
