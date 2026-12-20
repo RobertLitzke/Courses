@@ -13,7 +13,8 @@ const text = (attrs: Record<string, string | number>, words: string): SVGElement
   t.textContent = words;
   return t;
 };
-import { at, ballAt, firstMoment, walked, type Play, type PlayerDef, type PathEnd } from './play';
+import { ballAt, endOf, firstMoment, type Play, type PathEnd } from './play';
+import { track } from './motion';
 
 export interface BoardColors {
   offense: string;
@@ -39,8 +40,6 @@ export const K = 12;
 export const HASH = 3.08;
 /** Half the field's width: 160 ft. */
 export const HALF_WIDTH = 26.67;
-/** Closest two players' discs may sit while blocking, in yards. */
-const ENGAGED = 1.6;
 
 export const DEFAULT_VIEW: readonly [number, number, number, number] = [-16, 16, -8, 14];
 
@@ -56,7 +55,6 @@ export function viewOf(play: Play): View {
   return { w: (x1 - x0) * K, h: (y1 - y0) * K, px: (x) => (x - x0) * K, py: (y) => (y1 - y) * K };
 }
 
-const endOf = (p: PlayerDef): PathEnd => p.end ?? (p.side === 'defense' ? 'none' : /^(LT|LG|C|RG|RT)$/.test(p.id) ? 'block' : 'arrow');
 
 /** The field: stripes, yard lines, hash marks, sidelines in view, the line of scrimmage and the line to gain. */
 function field(play: Play, v: View, c: BoardColors): SVGElement {
@@ -98,27 +96,10 @@ function cap(pts: [number, number][], kind: PathEnd, v: View, color: string, wid
 
 const line = (pts: [number, number][], v: View) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${v.px(x).toFixed(1)} ${v.py(y).toFixed(1)}`).join(' ');
 
-/** Where each player is drawn at t: blockers kept a disc's width off the defenders they meet, so neither hides the other. */
+/** Where each player is drawn at t: on his path, or past its end as the play plays on (see motion.ts). */
 export function positions(play: Play, t: number): Map<string, [number, number]> {
-  const out = new Map<string, [number, number]>();
-  const defense = play.players.filter((p) => p.side === 'defense');
-  for (const p of defense) out.set(p.id, at(p.path, t));
-  for (const p of play.players) {
-    if (p.side === 'defense') continue;
-    let [x, y] = at(p.path, t);
-    if (t > 0) {
-      for (const d of defense) {
-        const [dx, dy] = out.get(d.id)!;
-        const vx = x - dx, vy = y - dy, len = Math.hypot(vx, vy);
-        if (len < ENGAGED && len > 0.01) {
-          x = dx + (vx * ENGAGED) / len;
-          y = dy + (vy * ENGAGED) / len;
-        }
-      }
-    }
-    out.set(p.id, [x, y]);
-  }
-  return out;
+  const moves = track(play);
+  return new Map(play.players.map((p) => [p.id, moves.at(p.id, t)]));
 }
 
 export interface DrawOptions {
@@ -150,8 +131,7 @@ export function drawBoard(into: SVGSVGElement, play: Play, t: number, c: BoardCo
   for (const p of play.players) {
     const def = p.side === 'defense';
     if (def && diagram) continue;
-    const pts = diagram ? p.path.map((k) => [k[0], k[1]] as [number, number]) : walked(p.path, t);
-    if (!diagram) pts[pts.length - 1] = pos.get(p.id)!;
+    const pts = diagram ? p.path.map((k) => [k[0], k[1]] as [number, number]) : track(play).trail(p.id, t);
     if (pts.length < 2) continue;
     const carries = carrierIds.has(p.id);
     const color = carries ? c.ball : def ? (p.key ? c.key : c.defense) : c.chalk;

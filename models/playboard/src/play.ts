@@ -105,6 +105,9 @@ export interface Play {
   start?: 'snap' | 'kick';
 }
 
+/** How a player's path ends on the diagram, with the defaults filled in. */
+export const endOf = (p: PlayerDef): PathEnd => p.end ?? (p.side === 'defense' ? 'none' : /^(LT|LG|C|RG|RT)$/.test(p.id) ? 'block' : 'arrow');
+
 /** When the scrubber starts: before any pre-snap motion. */
 export const firstMoment = (play: Play): number => -(play.motion ?? 0);
 
@@ -121,33 +124,60 @@ export function withVariant(play: Play, v?: string): Play {
   };
 }
 
-/** Where a path is at time t: before its first key it stands there, after its last it stays. */
+/**
+ * Where a path is at time t: before its first key it stands there, after its
+ * last it stays. Between keys the player moves on a smooth curve through
+ * them (a cubic Hermite spline timed by the keys), starting from a standstill
+ * at the first key and slowing to a stop at the last, so speed and direction
+ * change gradually instead of jumping at each key.
+ */
 export function at(path: readonly Key[], t: number): [number, number] {
   if (t <= path[0][2]) return [path[0][0], path[0][1]];
-  for (let i = 1; i < path.length; i++) {
-    const [ax, ay, at0] = path[i - 1];
-    const [bx, by, bt] = path[i];
-    if (t <= bt) {
-      const f = bt === at0 ? 1 : (t - at0) / (bt - at0);
-      return [ax + (bx - ax) * f, ay + (by - ay) * f];
-    }
+  const n = path.length;
+  for (let i = 1; i < n; i++) {
+    const a = path[i - 1], b = path[i];
+    if (t > b[2]) continue;
+    const h = b[2] - a[2];
+    if (h <= 0) return [b[0], b[1]];
+    const [ma, mb] = [velocity(path, i - 1), velocity(path, i)];
+    const u = (t - a[2]) / h, u2 = u * u, u3 = u2 * u;
+    const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+    return [
+      h00 * a[0] + h10 * h * ma[0] + h01 * b[0] + h11 * h * mb[0],
+      h00 * a[1] + h10 * h * ma[1] + h01 * b[1] + h11 * h * mb[1],
+    ];
   }
-  const l = path[path.length - 1];
+  const l = path[n - 1];
   return [l[0], l[1]];
 }
 
-/** The path walked up to time t, ending where the player is at t. */
+/** The velocity (yards a second) a path passes through key i with: zero at the ends and at a standstill, else a blend of the two legs, never faster than the faster leg. */
+function velocity(path: readonly Key[], i: number): [number, number] {
+  if (i === 0 || i === path.length - 1) return [0, 0];
+  const [p, k, q] = [path[i - 1], path[i], path[i + 1]];
+  const h1 = k[2] - p[2], h2 = q[2] - k[2];
+  if (h1 <= 0 || h2 <= 0) return [0, 0];
+  const v1 = [(k[0] - p[0]) / h1, (k[1] - p[1]) / h1], v2 = [(q[0] - k[0]) / h2, (q[1] - k[1]) / h2];
+  const s1 = Math.hypot(v1[0], v1[1]), s2 = Math.hypot(v2[0], v2[1]);
+  if (s1 < 1e-6 || s2 < 1e-6) return [0, 0];
+  // Weighted by the other leg's time, as for a curve timed by its keys.
+  let vx = (v1[0] * h2 + v2[0] * h1) / (h1 + h2), vy = (v1[1] * h2 + v2[1] * h1) / (h1 + h2);
+  const top = Math.max(s1, s2), s = Math.hypot(vx, vy);
+  if (s > top) [vx, vy] = [(vx * top) / s, (vy * top) / s];
+  return [vx, vy];
+}
+
+/** The path walked up to time t, along the curve, ending where the player is at t. */
 export function walked(path: readonly Key[], t: number): [number, number][] {
-  const out: [number, number][] = [];
-  for (const k of path) {
-    if (k[2] <= t) out.push([k[0], k[1]]);
-    else {
-      out.push(at(path, t));
-      break;
-    }
-  }
+  const out: [number, number][] = [[path[0][0], path[0][1]]];
+  const end = Math.min(t, path[path.length - 1][2]);
+  for (let s = path[0][2] + STEP; s < end; s += STEP) out.push(at(path, s));
+  if (end > path[0][2]) out.push(at(path, end));
   return out;
 }
+
+/** Seconds between the points of a drawn trail. */
+const STEP = 0.05;
 
 /** Where the line-up is: each player's spot at the snap. */
 export const spot = (p: PlayerDef): [number, number] => at(p.path, 0);

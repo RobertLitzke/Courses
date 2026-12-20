@@ -106,15 +106,15 @@
                 "why": "One high safety marks the shell for Cover 1 and Cover 3. Two-high looks suggest Cover 2 or 4, Cover 0 drops no safety deep, and the safeties are a real clue even though defenses sometimes disguise a rotation."
               },
               {
-                "ask": "What is the difference between man and zone coverage?",
+                "ask": "Man coverage sticks tighter to receivers than zone. What does it give up in return?",
                 "choices": [
-                  "Man defenders follow a receiver; zone defenders guard an area and cover whoever enters it",
-                  "Man coverage uses linebackers; zone coverage uses only defensive backs",
-                  "Zone coverage is only used near the goal line",
-                  "Man coverage always has two deep safeties"
+                  "Defenders turn their backs to the ball chasing their men, so a quarterback who scrambles can run past them",
+                  "It leaves seams between areas where a receiver can sit down open",
+                  "It needs two deep safeties on every play",
+                  "It cannot be played against more than three receivers"
                 ],
                 "answer": 0,
-                "why": "The distinction is what each defender guards: a specific player or a patch of grass. Both use linebackers and defensive backs everywhere on the field, and man usually carries one deep safety or none."
+                "why": "A man defender watches his receiver, not the passer, so nobody sees a scramble coming. Seams between areas are zone's weakness; man is often played with one deep safety or none, and every receiver who goes out gets a defender."
               },
               {
                 "ask": "In Cover 3, how many defenders play deep, and who are they usually?",

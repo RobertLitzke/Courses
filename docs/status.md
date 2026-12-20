@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 4 | 9 | 0 | 5 |
+| [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 5 | 9 | 0 | 4 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 4 to copy-edit, 9 to fact-check |
+| Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 5 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -826,7 +826,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | Why does an offense count the defenders in the box? (`gaps`) |  | done |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
 | 4 | Why do receivers run past the first-down marker? (`routes`) |  | done |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
 | 5 | How does a defense wall off every gap? (`fronts`) |  | done |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
-| 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | done |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
+| 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | awaiting Gemini review (queued 2026-12-20) |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
 | 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | awaiting fact check |  | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
 | 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | awaiting fact check |  | How scoring values changed, the drop kick, and the punt as a weapon. |
 | 9 | Why was the first forward pass a gamble? (`pass`) |  | awaiting fact check |  | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |

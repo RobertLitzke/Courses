@@ -121,7 +121,7 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Five questions on downs, the field and scoring.",
+          "caption": "Five questions on how the downs, the field and the scoring took shape.",
           "task": "Answer all five",
           "options": {
             "items": [
@@ -137,15 +137,15 @@
                 "why": "Camp's 1880 line of scrimmage gave one team clear possession at every restart, and until downs arrived in 1882 a team holding the ball had no reason to give it up. Kicking was legal, the game played to the end, and scores were recorded before 1883 by counting goals and touchdowns rather than points."
               },
               {
-                "ask": "A team has the ball \"second and 6\". What does that mean?",
+                "ask": "In 1906 the rules committee wanted to open up the game. Why, as the story is usually told, did it legalize the forward pass instead of widening the field?",
                 "choices": [
-                  "It is on its second down and needs 6 more yards for a first down",
-                  "It has gained 6 yards on its second play of the game",
-                  "It is 6 yards from the end zone on second down",
-                  "It has 6 seconds to run its second play"
+                  "Harvard's concrete stadium, opened in 1903, had no room for a wider field",
+                  "A wider field would have needed more than eleven players a side",
+                  "Walter Camp refused to change the field he had laid out in 1880",
+                  "The end zones added that year already used up the extra space"
                 ],
                 "answer": 0,
-                "why": "Down and distance names the current down and the yards still needed to reach the line to gain. It says nothing about distance to the end zone, game clock or total yards gained."
+                "why": "The field has been 160 feet wide since 1879, and Harvard's new stadium was built close around it. Team size had nothing to do with it, Camp himself favored a wider field, and end zones did not arrive until 1912."
               },
               {
                 "ask": "In 1906 the distance went up to 10 yards in three downs. Why did offenses of the time find that so hard?",
@@ -159,26 +159,26 @@
                 "why": "With runs only, ten yards in three tries succeeded fewer than one time in three; adding a fourth down in 1912 restored the balance. The field did not grow, the ball was spotted where each play ended, and nothing required a third-down punt."
               },
               {
-                "ask": "A team trails by 8 points and scores a touchdown. What does it need on the try to tie the game?",
+                "ask": "With today's mix of runs and passes, offenses convert ten yards in four downs most of the time. Why do teams still usually punt on fourth down far from the end zone?",
                 "choices": [
-                  "A run or pass into the end zone for 2 points",
-                  "A kick through the goalposts for 1 point",
-                  "A field goal for 3 points",
-                  "Nothing more: the touchdown ties it"
+                  "A failed fourth down hands the opponent the ball where the play ended, so a punt trades the ball for field position instead",
+                  "The rules only allow a team to go for it on fourth down inside the opponent's half",
+                  "A punt keeps possession if the kicking team recovers it",
+                  "Fourth-down plays are limited to runs"
                 ],
                 "answer": 0,
-                "why": "The touchdown cuts the deficit to 2, and only the two-point try closes that gap. A kick scores 1, field goals are not allowed on a try, and 6 points fall short of 8."
+                "why": "Punting gives up the ball on purpose but pushes the opponent deep into its own half, while a stop on fourth down leaves the ball right there. Any team may go for it anywhere, the kicking team gets a punt back only if a receiver touches it and loses it, and any play can be run on fourth down."
               },
               {
-                "ask": "What does the yellow line on a television broadcast show?",
+                "ask": "In 1884 a touchdown and the kick after it were together worth 6 points, and a field goal 5. What did that do to how teams played near the goal line?",
                 "choices": [
-                  "How far the offense must reach for a first down",
-                  "Where the ball was snapped on this play",
-                  "The middle of the field",
-                  "How far a field goal can be kicked from"
+                  "A kick could earn nearly as much as a converted touchdown without crossing the goal line, so kickers outscored runners",
+                  "Teams stopped kicking, since a touchdown was always worth more",
+                  "Touchdowns counted only if the kick after them was good",
+                  "Every field goal attempt that missed gave the kicking team the ball back"
                 ],
                 "answer": 0,
-                "why": "The yellow line marks the line to gain, matching the officials' ten-yard chain. The blue line marks the line of scrimmage where the ball is snapped, and neither line is painted on the grass."
+                "why": "Five points for one kick against six for a touchdown and its kick made the field goal the efficient choice, and kickers kept that edge until field goals fell to 3 in 1909 and touchdowns rose to 6 in 1912. A touchdown always counted on its own, and a missed kick did not return the ball."
               }
             ]
           }
