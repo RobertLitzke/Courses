@@ -22,7 +22,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 35 | 0 | 7 | 13 |
-| [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
+| [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 2 | 0 | 2 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
@@ -56,7 +56,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 35 to copy-edit, 7 awaiting photos |
-| Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
+| Light in the sky | 0.1 beta | 2026-12-01 | no: 2 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
@@ -683,9 +683,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why is the sky blue? (`blue`) |  | awaiting Gemini review (queued 2026-12-01) |  | Scattering by air molecules, why blue scatters most, why the sky is not violet, and why clouds and haze are white. |
-| 2 | Red sunsets and the green flash (`sunset`) |  | awaiting Gemini review (queued 2026-12-01) |  | The long path through the air at sunset, clouds lit after the Sun has gone, refraction near the horizon and mirages, the green flash, and why an eclipsed Moon turns red. |
-| 3 | Why is a rainbow always opposite the Sun? (`rainbow`) |  | awaiting Gemini review (queued 2026-12-01) |  | Light turned back inside raindrops, why the bow is a 42° circle round the point opposite the Sun, the second bow and the dark band between, and why there are no rainbows at noon in summer. |
+| 1 | Why is the sky blue? (`blue`) |  | done |  | Scattering by air molecules, why blue scatters most, why the sky is not violet, and why clouds and haze are white. |
+| 2 | Red sunsets and the green flash (`sunset`) |  | done |  | The long path through the air at sunset, clouds lit after the Sun has gone, refraction near the horizon and mirages, the green flash, and why an eclipsed Moon turns red. |
+| 3 | Why is a rainbow always opposite the Sun? (`rainbow`) |  | done |  | Light turned back inside raindrops, why the bow is a 42° circle around the point opposite the Sun, the second bow and the dark band between, and why there are no rainbows at noon in summer. |
 | 4 | Halos, sundogs and arcs (`halos`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon. |
 | 5 | Why stars twinkle and planets don’t (`twinkle`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (no photos chosen yet) | How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground. |
 

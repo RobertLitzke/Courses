@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Watch the Sun set over a flat horizon, the sea if you can. Ten minutes before it goes it has turned from white to yellow and then orange, and it is dim enough to glance at. In the last few minutes it is red, and visibly squashed, wider than it is tall. When its lower edge touches the horizon, the whole Sun is in fact already below it. Light from a Sun that is already below the horizon is reaching you along a bent path."
+          "text": "Watch the Sun sink toward a flat ocean horizon. Ten minutes before it vanishes, its glare shifts from white to yellow and deep orange, dimming enough to glance at briefly. In its final minutes it turns fiery red and flattens noticeably wider than it is tall. By the moment its bottom edge appears to kiss the water, the entire physical Sun has already slipped beneath the horizon, still visible only because Earth's atmosphere bends its rays around the curve."
         },
         {
           "type": "text",
-          "text": "In this lesson we explain both halves of that sight. The colour comes from the scattering of lesson 1, seen from the other end. Instead of the blue light scattered out of the Sun's beam, we now look along the beam itself, at what the scattering has left in it. The shape, the early sunrise and late sunset, and the brief green flash at the end, come from the air bending light, acting as a weak prism."
+          "text": "Both halves of a sunset trace back to air acting on sunlight. The color is lesson 1's molecular scattering viewed head-on: looking directly along the beam shows what remains after blue light has been stripped out. The squashed shape, extra minutes of daylight, and fleeting green rim at the final instant come from atmospheric refraction turning the air into a gentle prism."
         }
       ]
     },
@@ -22,27 +22,27 @@
       "blocks": [
         {
           "type": "text",
-          "text": "With the Sun straight overhead, its light crosses the least air it can: as much air as a layer eight kilometres thick would hold if it were all as dense as at sea level. Call that one **air mass**. As the Sun sinks the path tilts and lengthens: two air masses with the Sun 30° up, about ten at 5°, and close to thirty-eight on the horizon, where the light skims for hundreds of kilometres through the densest air near the ground."
+          "text": "With the Sun straight overhead, its rays slice through the shortest possible vertical column of air, equivalent to roughly an 8-kilometer layer at sea-level density, defined as one **air mass**. As the Sun drops lower, its slant path lengthens rapidly: 2 air masses at 30° altitude, roughly 10 at 5°, and nearly 38 right at the horizon, where rays skim hundreds of kilometers through the densest lower atmosphere."
         },
         {
           "type": "text",
-          "text": "At every step, the air scatters a share of each colour out of the beam, and by Rayleigh's rule the share is about six times larger for blue than for red. Over one air mass that barely matters: the noon Sun loses about a fifth of its blue and a twenty-fifth of its red, and still looks white. The losses multiply along the path, though, so over thirty-eight air masses almost all the blue has gone, a few hundredths of a percent left, while about a quarter of the red survives.[^airmass] What reaches you is red because the blue has been taken out of it."
+          "text": "Every air mass scatters a fixed fraction of each color out of the beam, stripping roughly six times more blue than red under Rayleigh's rule. Across a single overhead air mass, losing a fifth of the blue and a twenty-fifth of the red leaves the noon Sun white. Over 38 air masses, those fractional losses multiply dramatically: barely two hundredths of a percent of the blue survives while roughly a quarter of the red makes it through, leaving the low Sun blazing red.[^airmass]"
         },
         {
           "type": "interactive_diagram",
           "id": "path",
-          "caption": "Sunlight crossing the air to you at a chosen Sun height (the air's thickness greatly exaggerated). The bars show how much of each colour gets through, and the disc the Sun's colour.",
+          "caption": "Sunlight crossing the air to you at a chosen Sun height (the air's thickness greatly exaggerated). The bars show how much of each color gets through, and the disk the Sun's color.",
           "task": "Bring the Sun down to the horizon",
           "goal": "horizon",
           "aspect_ratio": 1.3
         },
         {
           "type": "text",
-          "text": "The blue scattered out of the setting Sun's beam is not lost. It is the blue sky somewhere further along the beam's path, hundreds of kilometres toward the Sun from you, over people for whom it is still afternoon. This is why the sky overhead can stay blue while the Sun on the horizon is red: overhead you see light scattered out of beams that crossed little air; at the horizon you see a beam that crossed a lot."
+          "text": "All that blue light removed from your sunset beam is still lighting the sky hundreds of kilometers west of you, where afternoon is still underway. That explains how the zenith above your head can remain deep blue even while the horizon Sun burns red: overhead you see skylight scattered out of short-path beams, whereas toward the horizon you stare straight into a depleted long-path beam."
         },
         {
           "type": "text",
-          "text": "Fine particles add to the reddening. They scatter blue more than red too, though less steeply than molecules, so smoke, dust and volcanic haze deepen and spread the colours. After Krakatoa erupted in August 1883, its sulphate haze circled the globe, and that November the sunsets in the eastern United States were so red that people in Poughkeepsie and New Haven took the glow in the west for a great fire and called out the fire engines. The Pinatubo eruption of 1991 gave two years of deep purple twilights. Wildfire smoke thick enough can redden the Sun at midday: on 9 September 2020 the sky over San Francisco stayed orange all day."
+          "text": "Fine aerosols amplify the show. Smoke, dust, and volcanic sulfate particles also scatter blue somewhat more than red, deepening and spreading twilight colors. After Krakatoa erupted in August 1883, global stratospheric haze painted skies over Poughkeepsie, New York, and New Haven, Connecticut, so crimson that November that residents mistook the western twilight for a great fire and summoned fire engines.[^scream] Mount Pinatubo's 1991 eruption likewise brought two years of vivid purple twilights, and dense wildfire smoke can turn midday orange, as it did over San Francisco on September 9, 2020."
         }
       ]
     },
@@ -51,28 +51,28 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The Sun sets for you when the Earth turns your patch of ground into its shadow. It sets later for anything higher up. A cloud a few kilometres overhead still has the Sun in view after you have lost it, lit from below by light that has crossed the whole sunset path, deep orange and red. As the Earth turns, the edge of its shadow climbs up through the sky: Clouds' three floors go grey in turn, low cloud first, then middle cloud, and the high cirrus last."
+          "text": "Sunset arrives at ground level when Earth's rotation swings your patch of land into the planet's shadow, yet clouds kilometers overhead still keep the Sun in view. Illuminated from below by deep red light that has already traversed a full sunset path, high clouds flare after ground light fades. As Earth keeps turning, its shadow climbs steadily through Clouds' three floors, turning low clouds gray first, mid-level clouds next, and lofty cirrus last."
         },
         {
           "type": "interactive_diagram",
           "id": "afterglow",
           "caption": "Clouds on the three floors over you after sunset: the Earth's shadow rises through them as the Sun sinks below the horizon.",
-          "task": "Play the twilight until the cirrus goes grey",
+          "task": "Play the twilight until the cirrus goes gray",
           "goal": "dark",
           "aspect_ratio": 1.4
         },
         {
           "type": "text",
-          "text": "Ten minutes after sunset, with the Sun about 1.7° below the horizon, the edge of the shadow straight overhead is only about 3 kilometres up, so stratocumulus has gone grey. By about twenty minutes it is near 11 kilometres and the last cirrus fades. That makes the afterglow a rough height gauge for clouds you can see from the ground."
+          "text": "Ten minutes after sunset at Seattle's latitude (with the Sun about 1.7° below the horizon), Earth's shadow overhead climbs to roughly 3 kilometers, so low stratocumulus has gone gray. Around twenty minutes after sunset, the shadow reaches roughly 11 kilometers and even the highest cirrus turns gray, turning sunset afterglow into a rough visual altimeter for clouds."
         },
         {
           "type": "text",
-          "text": "Look the other way, east at sunset, and the shadow is visible. Just above the eastern horizon lies a band of dark blue-grey, the **Earth's shadow** cast on its own air, and above it a band of pink, called the **Belt of Venus**: air still in sunlight, lit by the reddened beam and scattering it back toward you. Above the belt, the sky overhead stays a deep blue for a while after sunset.[^chappuis]"
+          "text": "Turn around to face east at sunset and you can watch **Earth's shadow** rise directly onto the atmosphere as a dusky blue-gray band hugging the eastern horizon. Perched right above it glows a rosy pink arch called the **Belt of Venus**, made of sunlit upper air scattering reddened sunset rays back toward you, while the zenith overhead holds a rich twilight blue.[^chappuis]"
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "The Earth's shadow, dark blue-grey above the horizon, with the pink Belt of Venus above it, over San Francisco and the Golden Gate Bridge.",
+          "caption": "The Earth's shadow, dark blue-gray above the horizon, with the pink Belt of Venus above it, over San Francisco and the Golden Gate Bridge.",
           "options": {
             "photo": "belt-of-venus",
             "aspect": 1.8
@@ -80,7 +80,7 @@
         },
         {
           "type": "text",
-          "text": "Clouds' *Tomorrow's weather written high up* used this colouring as a forecast. Weather in the middle latitudes travels from west to east, and a red sunrise means the low Sun in a still-clear eastern sky is lighting from below a deck of high cloud already arriving from the west."
+          "text": "Clouds' *Tomorrow's weather written high up* turned that geometry into a weather cue: because mid-latitude storms march west to east, a fiery red sunrise means clear eastern skies are letting low sunlight strike the underside of high cloud already advancing from the west."
         }
       ]
     },
@@ -89,19 +89,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Light travels slightly more slowly in air than in empty space, and more slowly in dense air than in thin. Where the air's density changes along a ray's path, the ray bends toward the denser air, the same refraction as in Astronomy's prism, only far weaker: air's refractive index is 1.0003 at sea level, against 1.5 for glass. Because the air thins with height, a ray from a low Sun crossing it at a slant bends gently downward, following the curve of the Earth a little. The Sun, the Moon and stars all appear higher than they really are."
+          "text": "Light slows down slightly inside air compared with empty space, and slows a touch more inside dense surface air than thin upper air. Whenever a slanted light ray crosses from thinner into denser air, it bends gently downward, obeying the same refraction as Astronomy's glass prism on a far subtler scale (sea-level air has a refractive index of 1.0003 versus roughly 1.5 for glass). That gentle downward curve lets rays follow Earth's curvature slightly, lifting the apparent positions of the Sun, Moon, and stars."
         },
         {
           "type": "text",
-          "text": "The lift is tiny high in the sky, but it grows near the horizon, where the ray runs through the most air at the shallowest slant. It reaches about 0.57° on the horizon, a little more than the Sun's own width of 0.53°. So when the Sun's lower edge seems to touch the horizon, its upper edge is in fact already below it, and at Seattle's latitude the day is lengthened by three to five minutes at each end."
+          "text": "Negligible overhead, atmospheric lift steepens dramatically near the horizon, reaching roughly 0.57° (about 34 arcminutes) at the horizon, slightly wider than the Sun's 0.53° angular diameter. When the setting Sun's bottom rim appears to rest on a flat sea, its top rim has already sunk below the true horizon, stretching daylight at Seattle's latitude by three to five minutes at both dawn and dusk."
         },
         {
           "type": "text",
-          "text": "The lift falls off quickly with height in that last half degree: the Sun's bottom edge is raised about 0.57°, its top edge, half a degree higher, only about 0.49°. The bottom edge is lifted about 0.08° more than the top, so it closes up toward it, and the disc looks squashed by about a sixth of its height. When layers of air near the ground are unusually warm or cold, the squashing becomes uneven, and the setting Sun can be stepped or cut into slices like a stack of coins."
+          "text": "Because refraction drops off sharply across that lowest half-degree, the Sun's bottom rim lifts roughly 0.57° while its top rim half a degree higher lifts only about 0.49°. Raising the bottom about 0.08° more than the top visibly squashes the disk by roughly a sixth of its height. When sharp layers of warm and cold air stack near the surface, uneven refraction notches or slices the setting Sun into flat coins."
         },
         {
           "type": "text",
-          "text": "The same bending makes **mirages**. On a hot road the air just above the tarmac is hotter and thinner than the air above it, so a ray heading down toward the road bends back up: you see a patch of sky on the road ahead that looks like water. Over cold sea in calm weather the layering is the other way round, cold dense air under warm, and rays bend down more than usual, lifting distant ships and coastlines above the horizon or stretching them into towers.[^fata]"
+          "text": "The same density bending produces **mirages**. Sun-baked asphalt heats a thin cushion of less-dense air right above the road, bending downward-aimed skylight back up to your eyes so a patch of sky shimmers like pooled water on the pavement. Over chilly calm seas, the layering flips (cold dense air trapped beneath warmer air), bending rays downward more sharply than usual to loom distant ships and islands above the horizon or stretch them into vertical towers.[^fata]"
         }
       ]
     },
@@ -110,23 +110,23 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Air, like glass, bends violet and blue a little more than red. So near the horizon the air lifts the blue image of the Sun slightly more than the green, and the green slightly more than the red. The setting Sun is really a stack of coloured discs, each one slightly above the next. The offsets are measured in arcseconds (a degree is 3,600 arcseconds, and the Sun is about 1,900 across): at the horizon the green disc sits about 14 arcseconds above the red, and the blue about 17 arcseconds above the green. Together that is about 1.5% of the Sun's width, far too small to see while the whole disc is up, where the colours overlap and add back to the Sun's colour."
+          "text": "Just like glass, air refracts short blue and green wavelengths slightly more strongly than long red ones. Near the horizon, the atmosphere effectively lifts the Sun's green image about 14 arcseconds above its red image, and its blue image another 17 arcseconds above the green (a degree equals 3,600 arcseconds, and the Sun spans about 1,900). Together those offsets amount to barely 1.5% of the solar diameter, far too small to see while the bright overlapping disk sits above the horizon."
         },
         {
           "type": "text",
-          "text": "At the very end, the last sliver of Sun is the top edge of the highest discs, the red disc having gone first. At Seattle's latitude the Sun sinks about 10 arcseconds every second, so the top of the green disc outlasts the red by a second or two. The blue disc is higher still, but the long sunset path has scattered nearly all its light away (the same reddening that makes the Sun red), so what is left at the top edge is green: the **[[green flash]]**."
+          "text": "At the final second of sunset, however, the red disk vanishes first, leaving only the topmost rims of the higher-lifted colors peeking above the horizon. At Seattle's latitude the Sun drops roughly 10 arcseconds per second, letting the green rim linger a second or two past the red. Although the blue image sits even higher, 38 air masses of Rayleigh scattering have wiped out nearly all its blue light, leaving a brief emerald glint at the top edge: the **[[green flash]]**."
         },
         {
           "type": "interactive_diagram",
           "id": "flash",
-          "caption": "The top of the setting Sun in its last seconds, with the coloured images pulled apart about a dozen times wider than they really are, and time running at the true rate.",
+          "caption": "The top of the setting Sun in its last seconds, with the colored images pulled apart about a dozen times wider than they really are, and time running at the true rate.",
           "task": "Play the last seconds with the blue scattered out",
           "goal": "green",
           "aspect_ratio": 1.4
         },
         {
           "type": "text",
-          "text": "With ordinary air the flash is a thin green rim lasting about a second, easy to miss. It is real, not an afterimage of the bright Sun: it has been photographed many times. The bright, long flashes need a mirage layer near the horizon, which magnifies the top of the Sun and can stretch the green into a separate strip or flash lasting several seconds. In exceptionally clean air, as on high mountains, enough blue gets through for the flash to be blue. Jules Verne made it the subject of a novel, *Le Rayon vert* (1882), whose heroine refuses to marry until she has seen it."
+          "text": "In normal air, the green flash is a slender emerald rim lasting barely a second and easy to overlook, yet cameras confirm it is an authentic optical effect rather than a retinal afterimage. Vivid, detached flashes lasting several seconds occur when a thin mirage layer near the sea magnifies the Sun's upper rim. From exceptionally clear high-altitude peaks, enough blue light occasionally survives to produce a rare blue flash. Jules Verne popularized the sight in his 1882 novel *Le Rayon vert* (*The Green Ray*), whose heroine refuses to marry until she witnesses one."
         },
         {
           "type": "diagram",
@@ -141,8 +141,8 @@
           "type": "key_ideas",
           "title": "Looking for it safely",
           "points": [
-            "Never look at the Sun through binoculars, a telescope or a camera's viewfinder before it has fully set: even a low Sun can burn the eye through optics.",
-            "Don't stare at the Sun while much of it is up. Look with the naked eye only in the last moments, when all but a thin red sliver has gone below a sea or distant flat horizon."
+            "Never look at the Sun through binoculars, a telescope, or an optical camera viewfinder before it has fully set; magnified low sunlight can still burn your retina.",
+            "Avoid staring at the Sun while much of the disk remains up. Glance with the naked eye only during the final seconds, when only a thin red sliver remains above a flat ocean or distant horizon."
           ]
         }
       ]
@@ -152,7 +152,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In a total eclipse of the Moon, the Earth passes between the Sun and the Moon, and the Moon moves into the Earth's shadow. It does not vanish. It turns a dull copper red, because the Earth's air bends sunlight around the planet into the shadow. Seen from the Moon, the Earth would be a black disc ringed by a thin red line: every sunrise and sunset on Earth at the same moment. The light that makes the ring has crossed the long sunset path twice, once going down into the air at the Earth's edge and once climbing out of it again, so it has lost its blue and kept its red."
+          "text": "During a total lunar eclipse, Earth slips directly between the Sun and the Moon, yet the eclipsed Moon glows a dusky copper red instead of vanishing into darkness. Earth's atmosphere bends grazing sunlight inward into our planet's shadow cone. Viewed from the lunar surface, Earth would look like a black disk haloed by a glowing crimson ring: every sunrise and sunset on Earth shining simultaneously. Because those bent rays pass through the long horizon path twice (diving into Earth's limb and climbing back out into space), molecular scattering strips away their blue and leaves copper red."
         },
         {
           "type": "diagram",
@@ -162,7 +162,7 @@
         },
         {
           "type": "text",
-          "text": "How bright and red the eclipsed Moon looks depends on how clear the world's air is. After the Pinatubo eruption, the eclipse of December 1992 was one of the darkest of the century, with the Moon almost invisible to the naked eye: the volcanic haze had blocked the light that would normally have reached it."
+          "text": "Global air clarity governs how bright that red glow looks. Following Mount Pinatubo's massive 1991 eruption, stratospheric sulfate haze blocked so much refracted sunlight that the December 1992 total lunar eclipse became one of the darkest of the twentieth century, leaving the Moon nearly invisible to the naked eye.[^danjon]"
         }
       ]
     },
@@ -184,7 +184,7 @@
                   "Air near the ground absorbs blue light and gives it back as red"
                 ],
                 "answer": 0,
-                "why": "Each stretch of air scatters blue out of the beam about six times more than red. Over a path near 38 air masses, a quarter of the red survives and almost none of the blue."
+                "why": "Every air mass scatters roughly six times more blue than red. Over nearly 38 air masses at the horizon, about a quarter of the red survives while virtually all blue is scattered away."
               },
               {
                 "ask": "The Sun on the horizon is deep red, yet the sky overhead is still blue. Which explanation is best?",
@@ -194,37 +194,37 @@
                   "Red light cannot reach the upper air, so it stays near the horizon"
                 ],
                 "answer": 0,
-                "why": "Scattered light is blue and the beam it is taken from reddens. Which you see depends on whether you look at light scattered toward you or at the beam itself."
+                "why": "Rayleigh scattering redirects blue light sideways while reddening the direct beam that continues forward; which color you see depends on whether you view scattered light or the depleted beam."
               },
               {
-                "ask": "Fifteen minutes after sunset, low stratocumulus is grey but high cirrus still glows red. Why?",
+                "ask": "Fifteen minutes after sunset, low stratocumulus is gray but high cirrus still glows red. Why?",
                 "choices": [
                   "The edge of the Earth's shadow rises through the sky as the Sun sinks, and the higher cloud is still in sunlight",
                   "Cirrus is made of ice, which glows red when it is cold",
-                  "Cirrus is further west, closer to where the Sun went down"
+                  "Cirrus is farther west, closer to where the Sun went down"
                 ],
                 "answer": 0,
-                "why": "With the Sun 2.5° below the horizon, the shadow overhead reaches about 6 kilometres. Cloud above that is still lit, by reddened light from the sunset path."
+                "why": "With the Sun about 2.5° below the horizon, Earth's shadow overhead climbs to roughly 6 kilometers, leaving higher cirrus clouds still bathed in reddened sunlight."
               },
               {
                 "ask": "When the setting Sun's lower edge appears to touch a flat horizon, where is the Sun really?",
                 "choices": [
                   "Entirely below the horizon: refraction lifts it about 0.57°, more than its own width",
-                  "Exactly where it appears: refraction only changes its colour",
+                  "Exactly where it appears: refraction only changes its color",
                   "Still about a Sun's width above the horizon"
                 ],
                 "answer": 0,
-                "why": "The air bends light from the low Sun downward around the Earth's curve, raising its image about 0.57° on the horizon, more than the Sun's 0.53° width."
+                "why": "Atmospheric refraction bends low sunlight around Earth's curve, lifting the horizon image by about 0.57°, exceeding the Sun's 0.53° angular width."
               },
               {
                 "ask": "Why is the last sliver of the setting Sun green, and not blue?",
                 "choices": [
                   "Refraction lifts the blue image highest, but the long path scatters away nearly all the blue, leaving green on top",
-                  "Green light is the only colour that can cross the horizon",
+                  "Green light is the only color that can cross the horizon",
                   "The eye goes green after looking at the red Sun, so the flash is an afterimage"
                 ],
                 "answer": 0,
-                "why": "Air bends shorter waves more, so the images stack red, green and blue upward and the top edges set last. The blue image is so dimmed by scattering that the green one shows."
+                "why": "Atmospheric dispersion stacks solar images upward from red to green to blue, yet horizon scattering dims the blue image so heavily that green dominates the final sliver."
               },
               {
                 "ask": "In a total eclipse of the Moon, why does the Moon turn red instead of disappearing?",
@@ -234,7 +234,7 @@
                   "Sunlight reflected from the Earth's oceans lights it red"
                 ],
                 "answer": 0,
-                "why": "The Earth's air acts as a ring of weak prisms around the planet, bending light into the shadow. That light crosses the sunset path twice and arrives red."
+                "why": "Earth's atmosphere refracts sunlight into our shadow cone along a double sunset path, stripping out blue light and casting a copper-red glow onto the Moon."
               }
             ]
           }
@@ -243,26 +243,36 @@
     }
   ],
   "summary": [
-    "**The setting Sun is red because blue is scattered out.** Its light crosses about 38 times as much air as at noon, leaving a quarter of the red and almost none of the blue.",
-    "**The Earth's shadow climbs through the sky after sunset.** Low clouds go grey first and high cirrus last, about twenty minutes after sunset, lit from below by red light until then.",
-    "**Air bends light from the low Sun, lifting its image.** Refraction lifts the horizon Sun about 0.57°, more than its width, and squashes it; the same bending over hot roads and cold seas makes mirages.",
-    "**The green flash is the top of the Sun's green image.** Air lifts blue and green images slightly above the red, and scattering removes the blue, so the last second of sunset is green."
+    "**Sunsets turn red because long paths strip away blue light.** Horizon sunlight traverses roughly 38 air masses, leaving about a quarter of the red and virtually none of the blue.",
+    "**Earth's shadow climbs through the cloud layers after sunset.** Low clouds dim to gray first while high cirrus stays lit by reddened sunlight for roughly twenty minutes.",
+    "**Atmospheric refraction lifts and flattens the low Sun.** Bending lifts a horizon Sun roughly 0.57° (more than its width) and squashes it vertically, while sharp thermal layers create road and sea mirages.",
+    "**The green flash is the top of the refracted green solar disk.** Air lifts blue and green images slightly above red, and horizon scattering removes the blue, leaving green for the final second."
   ],
   "footnotes": {
+    "airmass": {
+      "kind": "technical",
+      "title": "Multiplying losses",
+      "text": "In clean air, each air mass transmits roughly 80% of blue light (450 nm) and 96.4% of red light (700 nm). Across 38 air masses those fractions compound: 0.80³⁸ ≈ 0.0002 (0.02%), whereas 0.964³⁸ ≈ 0.25 (25%). On a hypothetical flat Earth, air mass would equal 1 / sin(altitude), which climbs to infinity at 0°; Earth's curvature caps the horizon path near 38."
+    },
+    "scream": {
+      "kind": "digression",
+      "title": "Krakatoa's sky in art",
+      "text": "Krakatoa's high-altitude sulfate haze circled Earth for months, producing eerie blood-red twilights across Europe and North America through late 1883 and 1884. Some astronomers have argued that the sky in Edvard Munch's *The Scream* (1893), which he described in his diary as turning \"blood red\" during an evening walk in Kristiania (now Oslo), records those volcanic sunsets; others read it as nacreous clouds or simply as expression."
+    },
     "chappuis": {
       "kind": "technical",
       "title": "Why the twilight sky stays blue",
-      "text": "After sunset the light overhead has crossed a long slant path through the ozone layer, 20 to 30 kilometres up. Ozone absorbs a little orange and red light (its Chappuis bands), and over that path it takes out enough to keep the zenith a deep blue rather than a grey. Without ozone, the twilight sky overhead would be greyish."
+      "text": "After sunset, sunlight reaching the overhead air has grazed a long slant path through the ozone layer 20 to 30 kilometers up. Weak ozone absorption in orange and red (the Chappuis bands) strips out enough warm wavelengths to keep the twilight zenith deep blue instead of dull gray."
     },
     "fata": {
       "kind": "digression",
       "title": "Fata Morgana",
-      "text": "When several warm and cold layers lie over cold water, a superior mirage can stack and stretch distant objects into towers and walls that change shape by the minute. Sicilian sailors in the Strait of Messina named it after the enchantress Morgan le Fay, who was said to raise castles in the air to lure them."
+      "text": "When alternating warm and cold air layers form over chilly water, a complex superior mirage can stretch distant ships, cliffs, or icebergs into shimmering stacked towers and castles that morph by the minute. Sicilian sailors in the Strait of Messina named the mirage after the Arthurian sorceress Morgan le Fay."
     },
-    "airmass": {
+    "danjon": {
       "kind": "technical",
-      "title": "Multiplying losses",
-      "text": "Each air mass lets through the same fraction of each colour: about 80% of blue at 450 nm and 96.4% of red at 700 nm in clean air. Over 38 air masses those fractions multiply 38 times: 0.80 to the 38th power is about 0.0002, while 0.964 to the 38th is about 0.25. (For a flat Earth the path would be one over the sine of the Sun's height, 11.5 air masses at 5° and endless on the horizon; the Earth's curve shortens it near the horizon.)"
+      "title": "Grading an eclipse's darkness",
+      "text": "Astronomers score total lunar eclipses on the five-step Danjon scale, from L = 4 (bright copper-orange with a bluish rim) down to L = 0 (very dark, almost invisible at mid-eclipse). Major tropical volcanic eruptions inject reflective sulfate aerosols into the stratosphere that dim refracted sunlight, pushing post-Pinatubo eclipses like December 1992 down to about L = 0."
     }
   }
 }
