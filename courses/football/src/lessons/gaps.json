@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Watch the quarterback in the seconds before almost any NFL snap. He stands behind the center, or five yards back in the shotgun, and points at a linebacker while shouting a number or a name.[^mike] Then his eyes go past the linebackers to the safeties. If one of them starts walking forward from ten or twelve yards deep to six or seven, the quarterback often stops, shouts something new, and the whole offense resets. The run that was called in the huddle has just become a pass."
+          "text": "Watch a quarterback in the seconds before almost any NFL snap. Standing behind the center or five yards deep in the shotgun, he points at a linebacker and shouts a number or a name.[^mike] Then his eyes flick past the linebackers to the safeties. If one starts creeping down from ten or twelve yards deep to six or seven, the quarterback often pauses, calls out a new play, and resets the offense. The run called in the huddle has just turned into a pass."
         },
         {
           "type": "text",
-          "text": "He is counting. A run play has a fixed number of blockers, and the defense can put more men near the ball than the offense can block. Both sides count with the same map of the line, drawn in gaps."
+          "text": "He is doing quick arithmetic. A run play brings a fixed count of blockers, and the defense can stack more defenders near the ball than those blockers can handle. Both sides count off the same map of the line, drawn in gaps."
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A **gap** is the space between two offensive blockers, the door a runner goes through. Gaps are lettered outward from the ball on each side. The A gap is between the center and a guard, the B gap between a guard and a tackle, the C gap between a tackle and the tight end, and the D gap outside the tight end. A formation with one tight end has seven gaps, three on the open side and four on his side."
+          "text": "A **gap** is the doorway between two offensive blockers where a runner can hit. Gaps are lettered outward from the ball on both sides: A sits between center and guard, B between guard and tackle, C between tackle and tight end, and D outside the tight end. With one tight end, the line forms seven gaps: three on the open side (A, B and C outside the tackle) and four on the tight end's side."
         },
         {
           "type": "text",
-          "text": "A defensive lineman's alignment is called his **technique**, numbered from the center outward on each side.[^bryant] Even numbers sit head up on a blocker: 0 on the center, 2 on a guard, 4 on a tackle, 6 on the tight end. Odd numbers sit on a blocker's outside shoulder: 1 on the center's, 3 on the guard's, 5 on the tackle's, 9 on the tight end's. Inside shoulders get an i, a 2i or a 4i, and the one odd exception is the tight end's inside shoulder, called a 7. When a broadcaster calls a player a three-technique, he means a defensive tackle who lines up on a guard's outside shoulder, in the B gap."
+          "text": "A defensive lineman's starting alignment is called his **technique**, numbered outward from the center on each side.[^bryant] Even numbers sit head up on a blocker: 0 on the center, 2 on a guard, 4 on a tackle, 6 on the tight end. Odd numbers sit on a blocker's outside shoulder: 1 on the center's, 3 on the guard's, 5 on the tackle's, 9 on the tight end's. Inside shoulders add an \"i\" (such as 2i or 4i), with one classic odd exception: the tight end's inside shoulder is a 7. When a broadcaster calls a lineman a \"three-technique,\" he means a defensive tackle aligned on a guard's outside shoulder, staring into the B gap."
         },
         {
           "type": "diagram",
@@ -35,7 +35,7 @@
         },
         {
           "type": "text",
-          "text": "The numbers say which gap a lineman is guarding before he moves. A 3-technique guards the B gap; a 1-technique guards the A gap; a head-up 4 may be asked to guard both sides of the tackle, which comes up again with defensive fronts."
+          "text": "Those numbers tell you which gap a defender guards before the ball moves: a 3-technique controls the B gap, a 1-technique controls the A gap, and a head-up 4-technique may have to guard either side of the tackle, a tactic covered later with defensive fronts.[^gap-sound]"
         }
       ]
     },
@@ -44,11 +44,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The **box** is the area near the ball, roughly from just outside one tight end to the same spot on the other side, and up to about seven yards deep. Defenders inside it can reach a run before it gets going; defenders outside it, the cornerbacks on the receivers and the safeties far back, arrive late."
+          "text": "The **box** is the rectangle right around the ball, roughly from just outside one tight end to the matching spot on the other side, and about five to seven yards deep. Defenders inside it can crash down on a run before it develops; defenders outside it, like cornerbacks wide on receivers and safeties parked deep, arrive much later."
         },
         {
           "type": "text",
-          "text": "Count the blockers too. In 11 personnel, the five linemen and the tight end can block, six in all. The receivers are out wide, the running back has the ball, and the quarterback hands it off and stays where he is. So the offense can block six men in the box, and a seventh defender is free to make the tackle. The figure below starts with six in the box. Guess first where the count tips over."
+          "text": "Now count blockers. In 11 personnel, five linemen and one tight end can block, six in all. The three receivers sit out wide, the running back carries the ball, and the quarterback hands it off and stays put. That lets the offense block six men in the box, leaving a seventh defender unblocked to tackle the runner. The board below starts with six in the box; guess where the math flips before adding the safeties."
         },
         {
           "type": "interactive_diagram",
@@ -59,11 +59,11 @@
         },
         {
           "type": "text",
-          "text": "Seven in the box is one more than six blockers can handle, and the defense pays for it elsewhere. Every defender in the box is one fewer in coverage. With eight in the box and nobody deep, each receiver has one man on him and no safety behind, which is exactly when a quarterback wants to throw. Before the snap the quarterback can **check**, changing the call at the line, from a run into a pass when the count goes against him."
+          "text": "Seven in the box beats six blockers, though the defense pays for it elsewhere. Every extra defender near the ball leaves one fewer in pass coverage. Stack eight men in the box with no safety deep and every wide receiver faces single coverage with open grass behind him, inviting a throw. Before the snap, the quarterback can **check** out of a run into a pass whenever the count turns against him.[^light-box]"
         },
         {
           "type": "text",
-          "text": "The handoff is the root of the problem: a quarterback who hands off and watches takes one offensive player out of the run game, so the offense is always a man short. Offenses have found several ways to get that man back. The option, in which the quarterback reads a defender and keeps the ball if that defender takes the runner, is one, and it returns in the second half of the course."
+          "text": "The plain handoff causes that shortage: a quarterback who hands off and watches pulls one offensive player out of the run game, leaving his team a man down. Coaches have found several ways to put him back into the count. The option, where the quarterback reads an unblocked defender and keeps the ball himself if the defender chases the runner, returns later in the course."
         }
       ]
     },
@@ -72,11 +72,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Blockers do not simply shove the man in front of them. In a **down block** a lineman steps inside and blocks the defender next to him, from the side, where the defender is weakest. A **double team** puts two blockers on one defender until one of them can slip off to a linebacker. A **pulling** lineman leaves his spot at the snap and runs along behind the line to block somewhere else, arriving from an angle the defender did not see coming. Each of these trades a straight-on push for leverage, or angles: getting a body between the defender and the place the ball is going."
+          "text": "Good run blocking rarely means just shoving the defender straight across from you. On a **down block**, a lineman steps inside (away from the sideline) to seal the adjacent defender from the side, where he has less balance. A **double team** puts two blockers on one lineman to shove him backward before one peels off onto a linebacker. A **pulling** lineman quits his starting spot at the snap and runs behind the line to hit a defender from an unexpected side angle. Each trades a straight-ahead push for **leverage**, placing a blocker's body between a defender and where the ball wants to go."
         },
         {
           "type": "text",
-          "text": "**Power**, from the I formation, uses all three.[^iform] The right guard and right tackle double-team the defensive tackle, and the tight end blocks the linebacker over him. The center blocks back, to his left, to fill the hole the left guard leaves when he pulls to the right and leads up through the hole, and the fullback kicks the end outward, blocking him toward the sideline. Seven blockers make a door in the C gap. Run it below against seven in the box, then against eight."
+          "text": "**Power**, run from the I formation, blends all three.[^iform] The right guard and right tackle double-team the defensive tackle, while the tight end blocks the linebacker over him. The center blocks back to his left, plugging the spot the left guard vacates as he pulls right and climbs through the hole, and the fullback kicks the defensive end outward toward the sideline. Seven blockers carve a doorway in the C gap. Run it below against seven defenders in the box, then switch to eight."
         },
         {
           "type": "interactive_diagram",
@@ -90,7 +90,7 @@
         },
         {
           "type": "text",
-          "text": "Against seven, every defender near the ball has a blocker and the tailback is past the line before anyone touches him. With eight, the strong safety has walked down before the snap to a spot no blocker is assigned to, and he arrives in the hole as the tailback does."
+          "text": "Against seven, every defender in the box has a blocker on him and the tailback clears the line untouched. Against eight, the strong safety who crept down before the snap belongs to nobody, hitting the hole right alongside the tailback."
         }
       ]
     },
@@ -99,11 +99,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Coaches sum up the run game, and much of the passing game, as numbers, angles and grass. **Numbers** asks who has more players at the point of attack and who is left unblocked. **Angles** asks which side of each defender the blocker gets to, and whether the defender turns the ball back inside or lets it spill outside. **Grass** asks how much space each defender has to cover, and how far away his help is."
+          "text": "Coaches boil down the run game, and plenty of passing concepts too, to three words: numbers, angles and grass. **Numbers** asks who has more bodies at the point of attack and who runs free. **Angles** asks which side of each defender a blocker reaches, determining whether the ball stays trapped inside or breaks outside. **Grass** asks how much turf each defender must protect and how far away his help starts."
         },
         {
           "type": "text",
-          "text": "Every scheme in this course is an answer to those questions from one side or the other. An offense that cannot win the numbers in the box can spread out and win them in space, while a defense that cannot match the numbers sends an extra man and gives up grass behind him.[^omaha]"
+          "text": "Almost every scheme in this course answers those three questions from one side or the other. Outnumbered in the box, an offense can spread out and hunt for numbers in open space; short on numbers up front, a defense can drop an extra body near the ball and gamble with grass behind it.[^omaha]"
         }
       ]
     },
@@ -126,7 +126,7 @@
                   "A 5-technique, outside the tackle"
                 ],
                 "answer": 0,
-                "why": "Odd numbers are outside shoulders, and the guard's outside shoulder is a 3, guarding the B gap. Head up on the guard is 2, the center's shoulder is 1, and the tackle's outside shoulder is 5."
+                "why": "Odd numbers mark outside shoulders, putting the guard's outside shoulder at 3, over the B gap. Head up on the guard is 2, the center's outside shoulder is 1, and the tackle's outside shoulder is 5."
               },
               {
                 "ask": "An offense with five linemen and a tight end runs into seven defenders in the box. What is the problem?",
@@ -137,7 +137,7 @@
                   "Nothing: seven against six favors the offense"
                 ],
                 "answer": 0,
-                "why": "Six blockers can account for six defenders, so the seventh is free. The formation and the tight end's eligibility do not change with the defense's alignment."
+                "why": "Six blockers can handle six defenders, leaving the seventh free to pursue the runner. Formation legality and tight-end eligibility never depend on where the defense lines up."
               },
               {
                 "ask": "Why does a defense pay a price for putting eight men in the box?",
@@ -148,7 +148,7 @@
                   "Eight in the box leaves no one to cover the running back"
                 ],
                 "answer": 0,
-                "why": "Every man in the box is one fewer in coverage, so receivers face single coverage with no deep help. The defense may line up as it likes and need not rush them all."
+                "why": "Every man added to the box comes out of pass coverage, often leaving wideouts one-on-one without deep help. Defenses face no cap on box defenders and do not have to blitz them all."
               },
               {
                 "ask": "Which best explains why a quarterback who hands off leaves the offense a man short?",
@@ -159,7 +159,7 @@
                   "The rules require him to drop back after the handoff"
                 ],
                 "answer": 0,
-                "why": "After the handoff he takes no part in the run, so the defense has one more player than the offense has blockers and runners. He is allowed to block or run; on a plain handoff he does neither."
+                "why": "Once he hands off, the quarterback plays no role in blocking or carrying, giving the defense an extra body in the count. Rules allow him to block or run; on a simple handoff he does neither."
               },
               {
                 "ask": "On power, the left guard pulls to the right side. What does that buy the offense?",
@@ -170,7 +170,7 @@
                   "A way to fool the officials"
                 ],
                 "answer": 0,
-                "why": "A puller moves his blocking to the point of attack and hits the defender from the side. It does not change who may catch a pass or how many stand on the line."
+                "why": "Pulling brings an extra blocker directly to the point of attack from a flank angle. It leaves line counts and pass eligibility unchanged."
               }
             ]
           }
@@ -179,31 +179,41 @@
     }
   ],
   "summary": [
-    "Gaps are lettered from the ball outward on each side, A between center and guard, then B, C and D, while a defensive lineman's alignment is his **technique**: even numbers head up on a blocker, odd numbers on his outside shoulder.",
-    "Count **the box**: when the defense has more men near the ball than the offense has blockers, one goes free and the run is outnumbered.",
-    "A quarterback who only hands off leaves the run game a man short, which is why so many schemes try to make him a threat again.",
-    "Blockers win with **leverage** (angles), getting a body between a defender and the ball, by blocking down, double teaming or pulling across the formation."
+    "Gaps are lettered outward from the ball on each side (A between center and guard, then B, C and D), while defensive linemen align by **technique**: even numbers head up on a blocker, odd numbers on an outside shoulder.",
+    "Count **the box**: whenever the defense places more men near the ball than the offense has blockers, an unblocked defender stays free.",
+    "A quarterback who only hands off leaves the run game a man short, pushing coaches toward schemes that make him a threat again.",
+    "Blockers manufacture **leverage** (angles) by placing a body between defender and ball using down blocks, double teams and pulls across the formation."
   ],
   "footnotes": {
     "mike": {
       "kind": "technical",
       "title": "Pointing at the Mike",
-      "text": "The quarterback or center names one linebacker as the Mike, the reference point for the protection or the run blocking. Every blocker then counts from that man, so the whole line agrees on who blocks whom even when the defense lines up in an unusual way. The defender named need not be the team's actual middle linebacker."
+      "text": "Before the snap, the quarterback or center designates one linebacker as the \"Mike,\" setting a reference point for pass protection or run blocking. Every blocker counts outward from that target so the line stays coordinated even against exotic fronts. The player called Mike does not have to be the team's actual middle linebacker."
     },
     "bryant": {
       "kind": "digression",
       "title": "Who numbered the techniques",
-      "text": "The system is usually credited to Paul \"Bear\" Bryant, the Alabama coach, and spread as his assistants moved to other staffs. Numbering still varies: some staffs swap the 6 and the 7, or number the techniques differently away from the tight end, so a lineman moving to a new team learns its numbers first."
+      "text": "The system is usually credited to longtime Alabama coach Paul \"Bear\" Bryant, spreading across football as his assistants took jobs elsewhere. Numbering still varies slightly from staff to staff (some swap 6 and 7, or adjust away from the tight end), so newly signed linemen learn their playbook's codes first."
     },
     "iform": {
       "kind": "digression",
       "title": "The I formation",
-      "text": "The quarterback, fullback and tailback stand one behind another, like the letter I. The formation is usually credited to Tom Nugent at the Virginia Military Institute in the early 1950s, and it carried college football's great tailbacks through the 1960s and 70s, with the tailback seven yards deep where he could see the hole open before he chose it."
+      "text": "The quarterback, fullback and tailback align straight behind each other like the letter I. Usually credited to Tom Nugent at Virginia Military Institute around 1950, it powered college football's signature tailbacks through the 1960s and 1970s, letting a back stationed seven yards deep watch lanes open before cutting."
     },
     "omaha": {
       "kind": "digression",
       "title": "Omaha",
-      "text": "Peyton Manning made the pre-snap count famous with the Denver Broncos. He shouted \"Omaha\" so often in the 2013 playoffs that businesses in Omaha, Nebraska, pledged money to his charity for every time he said it. The word's meaning changed from week to week; part of the point of the noise was that defenses could not tell which calls were real."
+      "text": "Peyton Manning turned pre-snap noise into pop culture with the Denver Broncos. He yelled \"Omaha\" so often during the 2013 playoffs that several businesses in Omaha, Nebraska pledged money to his charity for every shout. Its meaning shifted week to week; keeping defenders guessing which words were real was half the point."
+    },
+    "gap-sound": {
+      "kind": "technical",
+      "title": "Being gap sound",
+      "text": "Defenses use the same gap map to stop the run. Usually every box defender gets assigned one gap (or, in \"two-gap\" fronts, holds a blocker head up and guards both sides of him). Coaches call a defense \"gap sound\" when every gap from sideline to sideline has a defender responsible for closing it."
+    },
+    "light-box": {
+      "kind": "technical",
+      "title": "Running into a light box",
+      "text": "Modern spread offenses invert the heavy I-formation formula. Rather than packing extra blockers near the ball, they split three or four wide receivers across the field to pull defenders out of the box, leaving a \"light box\" of five or six defenders where five linemen can run straight ahead on favorable numbers."
     }
   }
 }

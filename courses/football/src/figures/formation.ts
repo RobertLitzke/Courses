@@ -43,8 +43,8 @@ export function formationPlayers(s: FormationState): PlayerDef[] {
       const [x, y] = s[m.id] ? m.on : m.off;
       return off(m.id, m.id, x, y);
     }),
-    off('QB', 'QB', 0, -2.4),
-    off('RB', 'RB', 0, -6.5),
+    off('QB', 'QB', 0, -5),
+    off('RB', 'RB', 1.6, -5),
   ];
 }
 

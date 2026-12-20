@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In January 2015, in the third quarter of a playoff game in Foxborough, Massachusetts, the New England Patriots broke the huddle with four offensive linemen instead of five. Their running back, Shane Vereen, told the referee he was ineligible and jogged out wide, where a receiver would stand. Tight end Michael Hoomanawanui took the spot at the end of the line where a tackle normally lines up. The referee announced over the stadium speakers that Vereen was ineligible, and the Baltimore Ravens' defenders had a few seconds to work out what that meant: the man split out like a receiver could not catch a pass, and the big man standing at tackle could."
+          "text": "In January 2015, during the third quarter of a playoff game in Foxborough, Massachusetts, the New England Patriots broke the huddle with four regular offensive linemen instead of five. Running back Shane Vereen informed the referee he was ineligible and trotted out wide into a receiver's spot. Tight end Michael Hoomanawanui slid into the open end spot on the line where a tackle might sit. The referee announced over the stadium speakers that Vereen was ineligible, leaving Baltimore Ravens defenders seconds to sort out the math: the player split out like a receiver could not catch a pass, while the big man next to the line could."
         },
         {
           "type": "text",
-          "text": "The Patriots ran the trick on three plays. Ravens coach John Harbaugh ran onto the field to protest and was flagged for unsportsmanlike conduct, New England won 35 to 31, and afterward Tom Brady suggested the Ravens study the rulebook. Every one of those formations was legal at the time, and the league changed the rule that spring.[^vereen] Apart from that one change, the rulebook still does not care what a player is called or where he usually plays: it counts who stands on the line of scrimmage, who stands behind it, and which of them are at the ends."
+          "text": "New England pulled the trick on three plays. Ravens coach John Harbaugh stormed onto the field to protest and drew an unsportsmanlike conduct flag; the Patriots won 35 to 31, and afterward Tom Brady suggested Baltimore study the rulebook. Every alignment was legal that afternoon, though the NFL closed the loophole that spring.[^vereen] Even after that tweak, the rulebook pays little attention to a player's label or usual job. It cares about who stands on the line of scrimmage, who stands behind it, and who anchors each end."
         }
       ]
     },
@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Each side has eleven players. The defense may line up however it likes, but the offense must have at least seven players on the line of scrimmage when the ball is snapped, which leaves at most four behind it. A player counts as on the line when his helmet is level with the center's waist or closer to the ball; a **back** stands clearly behind that, usually at least a yard. The quarterback taking the snap with his hands under the center is a back, and so is a quarterback standing five yards deep in the **shotgun**."
+          "text": "Each team fields eleven players. The defense can line up anywhere on its side, while the offense must put at least seven players on the line of scrimmage at the snap, leaving at most four behind it. A player counts as on the line if his helmet is level with the center's waist or closer to the ball; a **back** stands clearly behind that plane, typically at least a yard back. A quarterback taking the snap under center counts as a back, and so does one standing five yards deep in the **shotgun**.[^under-center-qb]"
         },
         {
           "type": "text",
-          "text": "Only some of the eleven may catch a forward pass. The **eligible receivers** are every back and the two players at the ends of the line. The five in the middle, the center, two guards and two tackles, are ineligible: they may not catch a forward pass, and on a pass play they may not wander more than a yard downfield before the ball is thrown. To help the officials keep track, players in those five spots wear numbers from 50 to 79 in both the NFL and college. A player who lines up in a role his number does not match, as Vereen did, must tell the referee, who announces it to the defense.[^numbers]"
+          "text": "Only some of the eleven may catch a forward pass. **Eligible receivers** are the backs and the two players at the outer ends of the line. The five players between them (center, two guards and two tackles) are ineligible: they may not catch an untouched forward pass, and on pass plays they cannot drift downfield before the ball is thrown (more than a yard past the line in the NFL, or three yards in college). To help officials track them at speed, those five wear numbers from 50 to 79 in both the NFL and college. Any player lining up in a role that disagrees with his number, as Vereen did, must report to the referee, who announces it to the defense.[^numbers]"
         },
         {
           "type": "text",
-          "text": "The ends of the line are what make the rule subtle. A receiver standing on the line with a teammate on the line outside him is **covered**: he is no longer an end, so he may block but not catch a pass. So when a formation has a receiver split wide on each side, one of them usually stands on the line, as the end that makes seven, and the other a step back as a back, which keeps the tight end on the far side of the line uncovered and eligible. The figure below lets you move four players on and off the line; ringed players may catch a pass."
+          "text": "The ends of the line are what make the rule subtle. Any receiver standing on the line with a teammate also on the line outside him is **covered**: he is no longer an end, so he may block but cannot catch a pass. That is why, when receivers split wide on both sides, one stands on the line (forming an end of the seven) and the other steps slightly back as a back, leaving the tight end on the far side uncovered and eligible. The diagram below lets you shift four players on and off the line; dashed rings mark who may catch a pass."
         },
         {
           "type": "interactive_diagram",
@@ -41,7 +41,7 @@
         },
         {
           "type": "text",
-          "text": "Taking a receiver off the line leaves six on it, and the formation is illegal before the play starts: a five-yard penalty. Putting the slot on the line outside the tight end keeps the count legal but takes the tight end out of the passing game, which a defense can see the moment the offense lines up. "
+          "text": "Pulling a receiver off the line drops the count to six, triggering a five-yard illegal formation penalty before the play even unfolds. Pushing the slot onto the line outside the tight end keeps seven legal, yet removes the tight end from the passing game, something sharp defenders spot immediately before the snap.[^shift-motion]"
         }
       ]
     },
@@ -50,15 +50,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Football diagrams have been drawn with chalk on blackboards for over a century: an O for each offensive player and an X for each defender, which is where the shorthand Xs and Os comes from.[^huddle] The board in this course draws [[offense|offense]] as blue discs and [[defense|defense]] as red ones, each lettered with its position."
+          "text": "Coaches have diagrammed plays with chalk on blackboards for more than a century, marking offense with Os and defense with Xs, giving us the shorthand \"Xs and Os.\"[^huddle] The board in this course draws [[offense|offense]] as blue discs and [[defense|defense]] as red ones, each stamped with its position."
         },
         {
           "type": "text",
-          "text": "On offense, the five linemen are the center (C), who snaps the ball, the guards (LG, RG) on either side of him and the tackles (LT, RT) outside them. The **tight end** (Y) lines up on the line next to a tackle: he is a blocker who can also catch. The wide receivers are lettered by where they stand. The split end (X) stays on the line, the flanker (Z) stands off it on the other side, and a slot receiver (H, sometimes F) lines up between a wide receiver and the line. Behind the center are the quarterback (QB) and the running backs: a tailback or halfback who carries the ball and, in some formations, a fullback (FB) who blocks for him."
+          "text": "On offense, the five linemen are the center (C), who snaps the ball, flanked by the guards (LG, RG) and tackles (LT, RT). The **tight end** (Y) aligns on the line beside a tackle, blending blocking with pass-catching. Wide receivers take letters from their alignment: the split end (X) stands on the line, the flanker (Z) sets off it on the opposite side, and a slot receiver (H, sometimes F) sits between a wideout and the linemen. Behind the center stand the quarterback (QB) and running backs: a tailback or halfback who carries the ball and, in some sets, a fullback (FB) who leads the blocking."
         },
         {
           "type": "text",
-          "text": "On defense, the linemen are the ends (E), on the outside, and the tackles (T) inside them. Behind them stand the linebackers, named by side: the Sam (S) to the strong side, where the tight end is, the Mike (M) in the middle and the Will (W) to the weak side. The defensive backs are the cornerbacks (C, on the defense's side of the board), who usually cover the wide receivers, and two safeties, the strong safety (drawn as $, a common playbook shorthand) and the free safety (F), who start deepest of all."
+          "text": "On defense, the linemen are the ends (E) on the edges and the tackles (T) inside them. Behind them line up the linebackers, named by side: the Sam (S) on the strong side toward the tight end, the Mike (M) in the middle, and the Will (W) on the weak side. In the secondary sit cornerbacks (C, on the defensive side of the board), who usually track wide receivers, and two safeties starting deepest of all: the strong safety (drawn as $, common playbook shorthand) and the free safety (F)."
         }
       ]
     },
@@ -67,11 +67,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Coaches name an offense's **personnel** with two digits: the number of running backs, then the number of tight ends. An offense has five **skill players** besides the quarterback and the five linemen, so the rest are wide receivers. So 21 personnel is two backs, one tight end and two receivers, the old pro set with a fullback, while 11 personnel is one back, one tight end and three receivers, the NFL's most common grouping in recent seasons, though teams differ widely."
+          "text": "Coaches label offensive **personnel** with two digits: running backs first, tight ends second. Outside the quarterback and five linemen sit five **skill players**, so whichever slots remain belong to wide receivers. That makes 21 personnel two backs, one tight end and two receivers (the classic pro set with a fullback), while 11 personnel is one back, one tight end and three receivers, the NFL's busiest grouping in recent seasons, though styles vary by team."
         },
         {
           "type": "text",
-          "text": "The defense answers with a **package**. Against bigger groups it keeps its base defense, here the 4-3 with four linemen and three linebackers. Against three receivers it goes to **nickel**, taking off a linebacker for a fifth defensive back who can run with a slot receiver.[^nickel] Against four receivers it goes to **dime**, with a sixth defensive back in place of a second linebacker. In the NFL, when the offense sends in substitutes, the officials hold the snap until the defense has had a chance to answer with its own, so the matching happens between every play."
+          "text": "Defenses answer with a matching **package**. Against heavier groups they stay in base defense, drawn here as a 4-3 with four linemen and three linebackers. Against three receivers they usually shift to **nickel**, swapping a linebacker for a fifth defensive back who can mirror a slot receiver.[^nickel] Against four receivers comes **dime**, adding a sixth defensive back for a second linebacker. When the offense substitutes in the NFL, officials briefly hold the snap so the defense can swap personnel to match."
         },
         {
           "type": "interactive_diagram",
@@ -82,7 +82,7 @@
         },
         {
           "type": "text",
-          "text": "Each choice is a trade. A defense in nickel is quicker in coverage but lighter against the run, so an offense that shows three receivers and then runs the ball is aiming at that trade. The next lesson counts what that trade is worth against the run."
+          "text": "Every match carries a trade-off. A nickel defense runs faster in pass coverage yet weighs less against the run, so an offense sending out three receivers and handing off aims straight at that trade-off. The next lesson puts numbers on what that advantage buys on the ground."
         }
       ]
     },
@@ -105,7 +105,7 @@
                   "The defense must take a player off the line"
                 ],
                 "answer": 0,
-                "why": "At least seven must be on the line. Eleven on the field is required but not enough; the quarterback stays eligible as a back; the defense may line up as it likes."
+                "why": "At least seven players must stand on the line. Fielding eleven is required yet insufficient; a quarterback behind the line still counts as a back (and in shotgun remains eligible to catch), and defenses may align however they like."
               },
               {
                 "ask": "A tight end stands on the line with a receiver also on the line outside him. Can the tight end catch a forward pass?",
@@ -116,7 +116,7 @@
                   "Only behind the line of scrimmage"
                 ],
                 "answer": 0,
-                "why": "Eligibility goes by where a player stands at the snap: only the two end men on the line and the backs may catch. His position name and number do not change that, and standing on the line is what got him covered."
+                "why": "Eligibility depends on snap alignment: only backs and the two end players on the line may catch an untouched forward pass. Position labels and jersey numbers do not override standing covered on the line."
               },
               {
                 "ask": "What does 12 personnel mean?",
@@ -127,7 +127,7 @@
                   "One receiver and two backs"
                 ],
                 "answer": 0,
-                "why": "The first digit counts running backs, the second tight ends, and the rest of the five skill players are wide receivers, here two of them."
+                "why": "The first digit counts running backs, the second tight ends, and any leftover spots among the five skill players belong to wide receivers, here two of them."
               },
               {
                 "ask": "The offense sends three wide receivers onto the field. What does the defense usually do?",
@@ -138,7 +138,7 @@
                   "Goes to dime, with six defensive backs"
                 ],
                 "answer": 0,
-                "why": "A third receiver needs a defender quick enough to cover him, so a defensive back comes on for a linebacker. Dime is the answer to four receivers, and adding a lineman would leave a receiver uncovered."
+                "why": "A third receiver demands a defender fast enough to match him, so a defensive back replaces a linebacker. Dime answers four receivers, and adding a lineman would leave a receiver open."
               },
               {
                 "ask": "A running back wearing number 34 plays a down as an ineligible player. Why must he tell the referee first?",
@@ -149,7 +149,7 @@
                   "It makes him eligible to catch passes"
                 ],
                 "answer": 0,
-                "why": "The numbers let defenders see at a glance who may catch a pass, so anyone lining up against his number must report. Running backs may block, and here reporting tells the defense he will not catch a pass; it does not make him eligible."
+                "why": "Jersey ranges let defenders identify eligible targets at a glance, so anyone aligning against his number must report. Running backs may block, and reporting here warns defenders he cannot catch a pass."
               }
             ]
           }
@@ -158,31 +158,41 @@
     }
   ],
   "summary": [
-    "An offense needs at least **seven players on the line of scrimmage** at the snap, and so no more than four backs behind it; six on the line is an illegal formation.",
-    "The **eligible receivers** are the backs and the two players at the ends of the line. A receiver with a teammate on the line outside him is covered and may only block, while the interior linemen wear 50 to 79 and never catch a forward pass.",
-    "**Personnel** is named by two digits, running backs then tight ends, so 11 means one back, one tight end and three wide receivers.",
-    "Defenses match personnel with **packages**: the base front against backs and tight ends, nickel (five defensive backs) against three receivers and dime (six) against four."
+    "An offense needs at least **seven players on the line of scrimmage** at the snap, leaving no more than four backs behind it; six on the line draws an illegal formation flag.",
+    "**Eligible receivers** are the backs and the two outer ends of the line. A receiver with a teammate on the line outside him is covered and limited to blocking, while interior linemen wear 50 to 79 and may not catch an untouched forward pass.",
+    "**Personnel** uses two digits, running backs then tight ends, so 11 means one back, one tight end and three wide receivers.",
+    "Defenses answer personnel with **packages**: base front against heavier groups, nickel (five defensive backs) against three receivers, and dime (six) against four."
   ],
   "footnotes": {
     "vereen": {
       "kind": "digression",
       "title": "The rule it changed",
-      "text": "Two months later the NFL's owners voted to stop it. Since 2015 a player wearing an eligible number who reports as ineligible must line up inside the tackle box, between where the two tackles would normally stand, so he can no longer pose as a wide receiver. Breaking the rule is a five-yard penalty. The Ravens proposed the change."
+      "text": "Two months later NFL owners voted to close the gap. Following protests from the Ravens, any player wearing an eligible number who reports as ineligible must now line up inside the tackle box (between the normal tackle spots), preventing him from lining up like a receiver. Breaking the rule draws a five-yard penalty."
     },
     "numbers": {
       "kind": "technical",
       "title": "The numbers",
-      "text": "The NFL has assigned number ranges by position since 1973. The ranges for backs and receivers have been loosened since 2021, and since 2023 a skill player may even wear 0, but an offensive lineman still wears 50 to 79. College football makes the same split: 50 to 79 are ineligible numbers."
+      "text": "The NFL introduced position-based jersey ranges in 1973. Rules for backs, receivers, linebackers and defensive backs loosened in 2021, and since 2023 non-linemen may even wear 0, yet offensive linemen remain restricted to 50 through 79. College football uses the same core split: numbers 50 to 79 are ineligible."
     },
     "huddle": {
       "kind": "digression",
       "title": "The huddle",
-      "text": "The story goes that the huddle began at Gallaudet, the college for deaf students in Washington, D.C., in the 1890s. Its quarterback, Paul Hubbard, gathered his players in a tight circle so the opponents could not read his signing. Whether or not Gallaudet was first, by the 1920s most teams called plays the same way, and every formation starts when the huddle breaks."
+      "text": "Football lore credits the huddle to Gallaudet, the college for deaf students in Washington, D.C., in the 1890s. Quarterback Paul Hubbard gathered teammates in a tight circle so opponents could not read his hand signals. Whether or not Gallaudet started it, by the 1920s huddles were standard across the sport."
     },
     "nickel": {
       "kind": "digression",
       "title": "Nickel and dime",
-      "text": "The fifth defensive back is the nickel (five cents) and the sixth the dime. The package is usually credited to Jerry Williams, a Philadelphia Eagles assistant, who used it in 1960, the year the Eagles beat Vince Lombardi's Green Bay Packers for the NFL title; the name is credited to George Allen, then a Chicago Bears assistant."
+      "text": "The fifth defensive back is the nickel (five cents) and the sixth the dime. The alignment is usually credited to Philadelphia Eagles assistant Jerry Williams in 1960, the year the Eagles beat Vince Lombardi's Green Bay Packers for the NFL title, while the \"nickel\" nickname is usually credited to George Allen in the 1960s."
+    },
+    "under-center-qb": {
+      "kind": "technical",
+      "title": "The under-center quirk",
+      "text": "In the NFL, a quarterback who takes the snap with his hands under the center counts as a back for the seven-on-the-line rule, yet he is not an eligible receiver. A quarterback in the shotgun is eligible like any other back, which is why trick plays that throw back to the quarterback start from the shotgun or with someone else taking the snap."
+    },
+    "shift-motion": {
+      "kind": "technical",
+      "title": "Shifts and motion",
+      "text": "Offenses may move players before the snap, with two limits. After a shift (when two or more players relocate), everyone must pause set for one full second. At the snap itself, only one player may be in motion, he must start behind the line, and, unlike in Canadian football, he cannot be running forward toward the line of scrimmage."
     }
   }
 }
