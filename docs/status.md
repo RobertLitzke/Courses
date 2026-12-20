@@ -30,7 +30,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
-| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
+| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
@@ -64,7 +64,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
-| From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
+| From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | The rot under the forest | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
@@ -897,9 +897,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | How rock rots (`rot`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
-| 2 | Clay made from feldspar (`clay`) |  | awaiting Gemini review (queued 2026-12-01) |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
-| 3 | Soil that blew in (`loess`) |  | awaiting Gemini review (queued 2026-12-01) |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
+| 1 | How rock rots (`rot`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
+| 2 | Clay made from feldspar (`clay`) |  | done |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
+| 3 | Soil that blew in (`loess`) |  | done |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
 | 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) |  | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
 
 ## Old weather in the rocks <a id="old-weather"></a>
