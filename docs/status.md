@@ -27,7 +27,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
 | [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
-| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
+| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -61,7 +61,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
 | Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
-| Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
+| Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -880,9 +880,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
-| 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | Reading the year and season of a tree’s death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
-| 3 | Trees the ice ran over (`overridden`) |  | awaiting Gemini review (queued 2026-12-01) |  | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
+| 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
+| 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Reading the year and season of a tree's death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
+| 3 | Trees the ice ran over (`overridden`) |  | done |  | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
 | 4 | When a living clock is wrong (`wrong-clock`) |  | awaiting Gemini review (queued 2026-12-01) |  | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
 
 ## Shores that move <a id="shores"></a>
