@@ -1,242 +1,252 @@
 {
- "id": "pros",
- "n": 12,
- "title": "How did a college game become a professional league?",
- "teaches": "Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban",
- "parts": [
-  {
-   "title": "Five hundred dollars",
-   "blocks": [
+  "id": "pros",
+  "n": 12,
+  "title": "How did a college game become a professional league?",
+  "teaches": "Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban",
+  "parts": [
     {
-     "type": "text",
-     "text": "On 12 November 1892, a week before Harvard's flying wedge, the Allegheny Athletic Association played its rival, the Pittsburgh Athletic Club, in front of a big crowd and heavy betting. Allegheny had brought in William \"Pudge\" Heffelfinger, Yale's three-time All-American guard, and it paid him $500 for the game, at a time when a factory worker might earn that in a year. Heffelfinger picked up a fumble and ran it in for the only touchdown, and Allegheny won 4 to 0."
-    },
-    {
-     "type": "text",
-     "text": "Paying a player was against the rules of amateur sport, and the club kept it quiet. Its expense sheet for the game, which survives at the Pro Football Hall of Fame, is the first record of anyone being paid to play football, and it makes Heffelfinger the first professional. Within a few years clubs in western Pennsylvania and Ohio were paying several players, and then whole teams.[^latrobe]"
-    }
-   ]
-  },
-  {
-   "title": "Town teams",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "For its first thirty years professional football was a game of industrial towns. Teams like the Canton Bulldogs, the Massillon Tigers and the Akron Pros in Ohio played each other and anyone else willing to travel, paying former college stars and local men by the game. Rosters changed from week to week, players jumped to whichever team paid most, and a college player sometimes played under a false name on Sunday to keep his eligibility on Saturday."
-    },
-    {
-     "type": "text",
-     "text": "Pro football had none of the college game's prestige. College football filled stadiums of seventy thousand, carried the loyalty of alumni and was covered in every newspaper; the pros played on town fields and baseball grounds before a few thousand. Jim Thorpe gave the Ohio game its first real star when he joined Canton in 1915, and the crowds he drew showed what a famous name could do."
-    }
-   ]
-  },
-  {
-   "title": "A meeting in a car showroom",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "On 17 September 1920, representatives of a group of teams met in the Hupmobile car showroom of Ralph Hay, owner of the Canton Bulldogs, and formed the **American Professional Football Association**. They set a membership fee, agreed not to sign each other's players, and elected Thorpe, still playing for Canton, as president, for the publicity his name brought. In 1922 the association renamed itself the **National Football League**.[^fee]"
-    },
-    {
-     "type": "text",
-     "text": "The early league was fragile. Teams joined and folded every season, schedules were loose, and the champion was decided by a vote of the owners. Some of its franchises still exist: the Decatur Staleys, a team sponsored by a starch company, moved to Chicago under their player-coach George Halas and became the Bears in 1922, and the Chicago Cardinals of 1920 are today's Arizona Cardinals. Most of the rest, from the Rock Island Independents to the Duluth Eskimos, are names in old standings."
-    }
-   ]
-  },
-  {
-   "title": "Grange",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Harold \"Red\" Grange made the pros worth watching. At the University of Illinois he was the most famous athlete in the country after a game against Michigan in October 1924 in which he scored four touchdowns in the first twelve minutes. In November 1925, days after his last college game, he signed with the Bears, through a promoter named C. C. Pyle who negotiated a share of the gate."
-    },
-    {
-     "type": "text",
-     "text": "Grange played his first pro game on Thanksgiving Day 1925 in front of about 36,000 people at the Bears' home park, and over the next two months two tours took the Bears to Philadelphia, New York, Florida and California. About 70,000 came to the Polo Grounds to see him play the New York Giants, and the gate money saved a franchise that had been losing money. College coaches and newspapers complained that the pros were luring students away, but the tour proved that the professional game could fill a stadium.[^nevers]"
-    },
-    {
-     "type": "text",
-     "text": "The best college players did not all follow at once. Through the 1920s and early 1930s many stars went straight into coaching or business, and the pro game kept its rough reputation. What changed it, more than any single star, was a set of rule changes the league made for itself."
-    }
-   ]
-  },
-  {
-   "title": "The rules of 1933",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Until 1933 the NFL played by the college rule book. That year it began writing its own, with the aim of more scoring and fewer ties. A forward pass could now be thrown from anywhere behind the line of scrimmage, instead of from at least five yards back, so a passer could fake a run and throw. **Hash marks** were added ten yards in from each sideline, and a play that ended closer to the sideline started next from the hash mark, so offenses no longer began plays jammed against the sideline with half the field unusable. The goal posts moved up from the back of the end zone to the goal line, making field goals shorter and more common."
-    },
-    {
-     "type": "text",
-     "text": "The league also split into two divisions, East and West, whose winners met in a **championship game**. The first, in December 1933, was a 23 to 21 Bears win over the Giants with six lead changes. A slimmer ball for passing followed in 1934. Each change was a choice to open the game up, the first time the professionals had shaped football to their own taste rather than following the colleges."
-    },
-    {
-     "type": "diagram",
-     "id": "timeline",
-     "caption": "From the first paid player to the end of the color ban.",
-     "options": {
-      "spacing": "time",
-      "events": [
-       {
-        "at": 1892,
-        "label": "Heffelfinger paid $500 to play one game",
-        "when": "Nov 1892"
-       },
-       {
-        "at": 1915,
-        "label": "Jim Thorpe joins the Canton Bulldogs"
-       },
-       {
-        "at": 1920,
-        "label": "The APFA is founded in Canton, Thorpe as president",
-        "when": "Sep 1920"
-       },
-       {
-        "at": 1921,
-        "label": "Fritz Pollard co-coaches the Akron Pros"
-       },
-       {
-        "at": 1922,
-        "label": "The league renames itself the NFL"
-       },
-       {
-        "at": 1925,
-        "label": "Red Grange joins the Bears and tours",
-        "when": "Nov 1925"
-       },
-       {
-        "at": 1933,
-        "label": "Its own rules: passes from anywhere behind the line, hash marks, a title game"
-       },
-       {
-        "at": 1934,
-        "to": 1945,
-        "label": "No Black players in the league"
-       },
-       {
-        "at": 1946,
-        "label": "Washington, Strode, Motley and Willis sign"
-       }
+      "title": "Five hundred dollars",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On November 12, 1892, one week before Harvard unveiled the flying wedge, the Allegheny Athletic Association faced its crosstown rival, the Pittsburgh Athletic Club, before a packed crowd and heavy gambling. To win the game, Allegheny hired William \"Pudge\" Heffelfinger, Yale's three-time All-American guard, paying him $500 for a single afternoon at a time when a factory worker earned roughly that much in a year. Heffelfinger scooped up a fumble and ran it back for the game's only touchdown, giving Allegheny a 4 to 0 victory under the four-point touchdown rule of the era."
+        },
+        {
+          "type": "text",
+          "text": "Because paying athletes violated amateur rules, Allegheny hid the deal. Its game expense ledger, now preserved at the Pro Football Hall of Fame, is the earliest surviving proof of a football player being paid, earning Heffelfinger recognition as the sport's first professional. Within a few seasons, clubs across western Pennsylvania and Ohio were paying star ringers, and soon whole rosters.[^latrobe]"
+        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "title": "Pollard and the color ban",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Black players were part of football from its early years, at northern colleges and on the Ohio town teams. Fritz Pollard was an All-American halfback at Brown and the first Black player to appear in the Rose Bowl, in January 1916. He starred for the Akron Pros when they won the first APFA title in 1920, and in 1921 became the league's first Black head coach, sharing the job with a white teammate. A handful of other Black players appeared in the league in the 1920s, among them Paul Robeson, later famous as a singer and actor."
     },
     {
-     "type": "text",
-     "text": "After the 1933 season no NFL team signed a Black player until 1946, and no written rule said why. Owners denied that any agreement existed, but the effect was the same as a rule. Washington's owner, George Preston Marshall, was the most open about wanting a segregated league, and his team was the last to integrate, in 1962.[^marshall]"
-    },
-    {
-     "type": "text",
-     "text": "The ban broke in 1946, when the Los Angeles Rams, moving into the city-owned Coliseum, came under pressure to sign Black players and brought in Kenny Washington and Woody Strode. The same year the new All-America Football Conference's Cleveland Browns signed Marion Motley and Bill Willis. Lesson 15 follows them, and the branch on football's greats before 1970 tells the full stories of Pollard, Washington, Strode, Motley and Willis."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Five questions on the early pro game.",
-     "task": "Answer all five",
-     "options": {
-      "items": [
-       {
-        "ask": "Why is Pudge Heffelfinger called the first professional football player?",
-        "choices": [
-         "A surviving expense sheet shows the Allegheny Athletic Association paid him $500 for one game in 1892",
-         "He founded the NFL",
-         "He was the first player to sign a season contract",
-         "He was the first player paid by a college"
-        ],
-        "answer": 0,
-        "why": "The 1892 expense sheet is the first record of a paid player. The league came in 1920, his was a one-game payment, and colleges were amateur."
-       },
-       {
-        "ask": "Where was the league that became the NFL founded?",
-        "choices": [
-         "In a car showroom in Canton, Ohio, in 1920",
-         "At the White House in 1905",
-         "In New York's Polo Grounds in 1925",
-         "At Yale in 1892"
-        ],
-        "answer": 0,
-        "why": "The APFA was founded in Ralph Hay's Hupmobile showroom in September 1920. The White House meeting was about college football, the Polo Grounds hosted Grange's tour, and Yale was where Heffelfinger played in college."
-       },
-       {
-        "ask": "What did Red Grange's 1925 tour show?",
-        "choices": [
-         "That a famous player could fill big stadiums for the professional game",
-         "That the forward pass was legal",
-         "That college football was dying",
-         "That the NFL needed hash marks"
-        ],
-        "answer": 0,
-        "why": "Grange drew crowds of tens of thousands, including about 70,000 in New York. The pass had been legal since 1906, college football stayed the bigger game for years, and hash marks came in 1933 for other reasons."
-       },
-       {
-        "ask": "Why did the NFL add hash marks in 1933?",
-        "choices": [
-         "So plays no longer started next to the sideline with half the field useless",
-         "To mark where the passer had to stand",
-         "To show the first-down distance",
-         "To separate the two divisions"
-        ],
-        "answer": 0,
-        "why": "A play that ended near the sideline used to start there; the hash marks moved it in. The passer rule was dropped the same year, the first-down line is a separate marker, and divisions have nothing to do with the field."
-       },
-       {
-        "ask": "What happened to Black players in the NFL between 1934 and 1945?",
-        "choices": [
-         "None played, under an unwritten ban the owners denied",
-         "They were limited to two per team",
-         "They played only in the championship game",
-         "They were moved to the college game by rule"
-        ],
-        "answer": 0,
-        "why": "No team signed a Black player in those years, though no written rule said so. There was no quota, no special role, and no rule about colleges."
-       }
+      "title": "Town teams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For its first three decades, pro football belonged to industrial towns. Clubs such as the Canton Bulldogs, Massillon Tigers, and Akron Pros in Ohio played one another and any traveling opponent they could schedule, paying ex-collegians and local factory hands by the game. Rosters shifted week to week as players jumped to whichever town offered a bigger payday, and college players sometimes slipped into Sunday lineups under fake names to protect their Saturday amateur status."
+        },
+        {
+          "type": "text",
+          "text": "Next to college football, the pros looked small-time. Major universities packed seventy-thousand-seat stadiums, commanded fierce alumni loyalty, and dominated newspaper sports pages, while pro teams played in local parks and minor-league ballfields before a few thousand fans. When Olympic hero Jim Thorpe joined the Canton Bulldogs in 1915, the crowds he pulled in gave owners their first glimpse of what real star power could draw."
+        }
       ]
-     }
+    },
+    {
+      "title": "A meeting in a car showroom",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On September 17, 1920, team representatives gathered in Canton inside the Hupmobile car showroom owned by Bulldogs manager Ralph Hay to bring order to the chaos. They founded the **American Professional Football Association**, agreed to stop poaching one another's players, set a franchise fee, and named Thorpe (still playing for Canton) as president to lend the upstart league instant name recognition. In June 1922 the association changed its name to the **National Football League**.[^fee]"
+        },
+        {
+          "type": "text",
+          "text": "Those early seasons were shaky. Franchises appeared and folded almost every year, schedules were uneven, and championships were settled by winning percentage or, in disputed seasons like 1920, by an owners' vote. Two charter teams survive today: the Decatur Staleys, backed by a starch manufacturer, moved to Chicago under player-coach George Halas and became the Bears in 1922, while the 1920 Chicago Cardinals are now the Arizona Cardinals. Nearly all of their original rivals, from the Rock Island Independents to the Duluth Eskimos, vanished into old record books."
+        }
+      ]
+    },
+    {
+      "title": "Grange",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The player who put the NFL on the front page was Harold \"Red\" Grange. At the University of Illinois, Grange became the country's biggest sports celebrity after scoring four touchdowns in the first twelve minutes against Michigan in October 1924 (and adding a fifth later in the game). In November 1925, days after his final college game, he signed with the Chicago Bears through promoter C. C. Pyle, who cut a deal for a hefty share of the gate receipts."
+        },
+        {
+          "type": "text",
+          "text": "Grange made his pro debut on Thanksgiving Day 1925 before roughly 36,000 fans at the Bears' home ballpark, then embarked on two grueling barnstorming tours that carried Chicago to Philadelphia, New York, Florida, and California. Around 70,000 spectators packed New York's Polo Grounds to watch him face the Giants, bringing in enough cash to save a struggling franchise. College coaches and columnists blasted the pros for tempting undergraduates away from school, yet Grange's tours proved pro football could fill major stadiums.[^nevers]"
+        },
+        {
+          "type": "text",
+          "text": "Even after Grange's tour, many top college seniors still headed into coaching or business instead of the rough-and-tumble pro circuit. Turning the NFL into a consistent spectacle took more than a famous running back; it took rewriting the rules of the game itself.[^draft]"
+        }
+      ]
+    },
+    {
+      "title": "The rules of 1933",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Through 1932 the NFL followed the college rule book. In 1933 the owners broke away to write their own rules, aiming directly for more scoring and fewer scoreless ties. Passers were now allowed to throw from anywhere behind the line of scrimmage instead of dropping five yards back, making run-action fakes far deadlier. **Hash marks** were painted ten yards inside each sideline so plays ending out of bounds or near the edge would restart closer to the middle, giving offenses room to attack both sides of the field. The league also moved the goalposts from the back of the end zone up to the goal line, shortening field goals by ten yards."
+        },
+        {
+          "type": "text",
+          "text": "That same year the NFL divided into Eastern and Western divisions and staged its first scheduled **championship game** between the winners. On December 17, 1933, the Bears beat the Giants 23 to 21 in a game with six lead changes. A slimmer, easier-to-grip football arrived in 1934. Together, these changes marked the first time pro football tailored the rules to its own fast, passing-friendly style instead of copying the colleges."
+        },
+        {
+          "type": "diagram",
+          "id": "timeline",
+          "caption": "From the first paid player to the end of the color ban.",
+          "options": {
+            "spacing": "time",
+            "events": [
+              {
+                "at": 1892,
+                "label": "Heffelfinger paid $500 to play one game",
+                "when": "Nov 1892"
+              },
+              {
+                "at": 1915,
+                "label": "Jim Thorpe joins the Canton Bulldogs"
+              },
+              {
+                "at": 1920,
+                "label": "The APFA is founded in Canton, Thorpe as president",
+                "when": "Sep 1920"
+              },
+              {
+                "at": 1921,
+                "label": "Fritz Pollard co-coaches the Akron Pros"
+              },
+              {
+                "at": 1922,
+                "label": "The league renames itself the NFL"
+              },
+              {
+                "at": 1925,
+                "label": "Red Grange joins the Bears and tours",
+                "when": "Nov 1925"
+              },
+              {
+                "at": 1933,
+                "label": "Its own rules: passes from anywhere behind the line, hash marks, a title game"
+              },
+              {
+                "at": 1934,
+                "to": 1945,
+                "label": "No Black players in the league"
+              },
+              {
+                "at": 1946,
+                "label": "Washington, Strode, Motley and Willis sign"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pollard and the color ban",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Black players competed in football from its early decades, both at northern colleges and on Ohio's pro town teams. Fritz Pollard earned All-America honors at Brown, became the first Black player in the Rose Bowl in January 1916, and powered the Akron Pros to the inaugural APFA title in 1920. In 1921 he became the league's first Black head coach, sharing coaching duties with white teammate Elgie Tobin. A handful of other Black athletes played in the NFL in the 1920s, including Paul Robeson, who went on to international fame as a singer and actor."
+        },
+        {
+          "type": "text",
+          "text": "After the 1933 season, however, Black players disappeared from NFL rosters for twelve straight years. No written rule ever appeared in the league bylaws, and owners insisted no ban existed, yet not a single franchise signed a Black player from 1934 through 1945. Washington's longtime owner, George Preston Marshall, was the most vocal defender of segregation, keeping his team all-white until 1962.[^marshall]"
+        },
+        {
+          "type": "text",
+          "text": "The color line finally cracked in 1946. Relocating from Cleveland to the publicly owned Los Angeles Memorial Coliseum, the Rams faced local pressure to integrate and signed former UCLA stars Kenny Washington and Woody Strode. That same year, the Cleveland Browns of the rival All-America Football Conference signed Marion Motley and Bill Willis.[^aafc] Lesson 15 picks up the Browns' story, and the branch on football's greats before 1970 profiles Pollard, Washington, Strode, Motley, and Willis in full."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the early pro game.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why is Pudge Heffelfinger called the first professional football player?",
+                "choices": [
+                  "A surviving expense sheet shows the Allegheny Athletic Association paid him $500 for one game in 1892",
+                  "He founded the NFL",
+                  "He was the first player to sign a season contract",
+                  "He was the first player paid by a college"
+                ],
+                "answer": 0,
+                "why": "Allegheny's 1892 expense ledger is the earliest surviving proof of a player being paid. The league began in 1920, Heffelfinger's deal covered one game, and college football was amateur."
+              },
+              {
+                "ask": "Where was the league that became the NFL founded?",
+                "choices": [
+                  "In a car showroom in Canton, Ohio, in 1920",
+                  "At the White House in 1905",
+                  "In New York's Polo Grounds in 1925",
+                  "At Yale in 1892"
+                ],
+                "answer": 0,
+                "why": "Team representatives formed the APFA inside Ralph Hay's Hupmobile showroom in Canton in September 1920. The White House meeting addressed college rules, the Polo Grounds hosted Grange's tour, and Heffelfinger played college ball at Yale."
+              },
+              {
+                "ask": "What did Red Grange's 1925 tour show?",
+                "choices": [
+                  "That a famous player could fill big stadiums for the professional game",
+                  "That the forward pass was legal",
+                  "That college football was dying",
+                  "That the NFL needed hash marks"
+                ],
+                "answer": 0,
+                "why": "Grange drew tens of thousands of fans, including about 70,000 in New York. The forward pass had been legal since 1906, college football remained more popular for decades, and hash marks arrived in 1933 to open up field space."
+              },
+              {
+                "ask": "Why did the NFL add hash marks in 1933?",
+                "choices": [
+                  "So plays no longer started next to the sideline with half the field useless",
+                  "To mark where the passer had to stand",
+                  "To show the first-down distance",
+                  "To separate the two divisions"
+                ],
+                "answer": 0,
+                "why": "Previously, any play ending near the sideline started right back on that spot; hash marks brought the ball ten yards inbounds. The five-yard passer restriction was dropped the same year, first-down markers are separate, and divisions have nothing to do with field markings."
+              },
+              {
+                "ask": "What happened to Black players in the NFL between 1934 and 1945?",
+                "choices": [
+                  "None played, under an unwritten ban the owners denied",
+                  "They were limited to two per team",
+                  "They played only in the championship game",
+                  "They were moved to the college game by rule"
+                ],
+                "answer": 0,
+                "why": "No NFL franchise signed a Black player during those twelve seasons despite the absence of any written rule. There was no roster quota, special championship role, or college reassignment rule."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Pro football began with secret payments to stars like Pudge Heffelfinger ($500 in 1892) and took root in Ohio and Pennsylvania mill towns, long overshadowed by college football's crowds and prestige.",
+    "Founders met in a Canton car showroom in 1920 to launch the **APFA** (renamed the **NFL** in 1922) with Jim Thorpe as president, and Red Grange's 1925 Bears tour proved pro games could pack major stadiums.",
+    "In 1933 the NFL wrote its own rule book to boost scoring: passes from anywhere behind the line, **hash marks**, goalposts on the goal line, and a championship game between division winners.",
+    "Black pioneers like Fritz Pollard played in the early league before an unwritten **color ban** shut Black players out from 1934 to 1945, ending in 1946 when Washington, Strode, Motley, and Willis signed."
+  ],
+  "footnotes": {
+    "latrobe": {
+      "kind": "digression",
+      "title": "The first openly paid player",
+      "text": "Heffelfinger's $500 payment stayed secret at the time. The first player known to accept pay openly was John Brallier, a teenage quarterback who took $10 and expenses to play for Latrobe, Pennsylvania, in 1895. Latrobe claimed to be the birthplace of pro football for decades until Allegheny's 1892 ledger turned up."
+    },
+    "fee": {
+      "kind": "technical",
+      "title": "The hundred-dollar franchise",
+      "text": "The owners set the original franchise fee at $100, though later recollections suggest nobody actually paid it. Record-keeping was so loose that football historians still debate exactly which clubs counted as official league members in 1920."
+    },
+    "nevers": {
+      "kind": "digression",
+      "title": "Forty points in one game",
+      "text": "The early NFL's other huge box-office attraction was Ernie Nevers, Pop Warner's Stanford fullback. Playing for the Chicago Cardinals against the Bears on Thanksgiving Day 1929, Nevers scored every point in a 40 to 6 win (six touchdowns and four extra points), an NFL single-game scoring record that still stands."
+    },
+    "draft": {
+      "kind": "technical",
+      "title": "The first NFL Draft",
+      "text": "To keep wealthy teams from monopolizing top college stars like Grange, Philadelphia Eagles owner Bert Bell proposed a reverse-order college draft. The first NFL Draft took place in February 1936, letting the worst teams pick first, though the very first player selected, Chicago halfback Jay Berwanger, turned down pro football for a business career."
+    },
+    "marshall": {
+      "kind": "technical",
+      "title": "Washington's late integration",
+      "text": "Marshall budged only under federal pressure. Washington's new stadium sat on federal park land, and in 1961 Interior Secretary Stewart Udall warned Marshall that the team could not lease it with an all-white roster. In 1962 Washington traded the rights to top draft pick Ernie Davis to Cleveland for Black halfback Bobby Mitchell, who became a Hall of Fame receiver."
+    },
+    "aafc": {
+      "kind": "digression",
+      "title": "The rival league that forced the pace",
+      "text": "The All-America Football Conference operated from 1946 to 1949 as a rival to the NFL. Paul Brown's Cleveland Browns won all four AAFC titles with Marion Motley and Bill Willis starring from day one, then joined the NFL in 1950 and won its championship in their first season."
+    }
   }
- ],
- "summary": [
-  "Professional football began with paid stars like Pudge Heffelfinger ($500 in 1892) and grew on the town teams of Ohio and Pennsylvania, far behind the college game in crowds and prestige.",
-  "The **APFA**, founded in a Canton car showroom in 1920 with Jim Thorpe as president, became the **NFL** in 1922; Red Grange's 1925 tour showed a star could fill pro stadiums.",
-  "In 1933 the NFL wrote its own rules to open the game: passes from anywhere behind the line, **hash marks**, goal posts on the goal line, and a championship game.",
-  "Black players like Fritz Pollard played in the early league, then none from 1934 to 1945 under an unwritten **color ban**, broken in 1946 by Washington, Strode, Motley and Willis."
- ],
- "footnotes": {
-  "latrobe": {
-   "kind": "digression",
-   "title": "The first openly paid player",
-   "text": "Heffelfinger's payment was secret. The first player known to have been paid openly was John Brallier, a teenage quarterback who took $10 and expenses to play for Latrobe, Pennsylvania, in 1895. For years Latrobe claimed to be the birthplace of pro football on the strength of it, until the Allegheny expense sheet surfaced."
-  },
-  "fee": {
-   "kind": "technical",
-   "title": "The hundred-dollar franchise",
-   "text": "The membership fee for a team was set at $100. Accounts of the meeting say that nobody actually paid it, and the league's early records are thin enough that historians still argue over exactly which teams were members in 1920."
-  },
-  "nevers": {
-   "kind": "digression",
-   "title": "Forty points",
-   "text": "The early league's other great drawing card was Ernie Nevers, Warner's fullback from Stanford. Playing for the Chicago Cardinals against the Bears on Thanksgiving Day 1929, he scored all of his team's points in a 40 to 6 win: six touchdowns and four extra points. No NFL player has scored more in one game."
-  },
-  "marshall": {
-   "kind": "technical",
-   "title": "Washington's late integration",
-   "text": "Marshall integrated only when the federal government forced him. Washington's new stadium was built on federal land, and in 1961 the Kennedy administration told him he could not use it with an all-white team. In 1962 Washington traded for Bobby Mitchell, a Black halfback, who became a Hall of Fame receiver."
-  }
- }
 }
