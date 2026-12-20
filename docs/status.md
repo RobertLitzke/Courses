@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.4 beta | 27 | 9 | 0 | 27 | 21 | 0 | 0 |
+| [Xs and Os](#football) | 0.5 beta | 36 | 0 | 0 | 36 | 30 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.4 beta | 2026-12-20 | no: 9 lessons to write, 27 to copy-edit, 21 to fact-check |
+| Xs and Os | 0.5 beta | 2026-12-20 | no: 36 to copy-edit, 30 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -817,7 +817,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.4 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+`courses/football`, version 0.5 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -848,15 +848,15 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 25 | Why would a defensive lineman drop into coverage? (`zoneblitz`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Dick LeBeau's zone blitz: five rushers, three deep and three under, the lineman in the hot lane, and simulated pressure. |
 | 26 | What if the receivers choose their routes after the snap? (`shoot`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The run and shoot, option routes read by receiver and quarterback together, and the Air Raid's Mesh and Four Verticals. |
 | 27 | Why did a middle linebacker run 20 yards downfield? (`tampa`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Cover 2's open middle, the Tampa 2 and its four-man rush, and attacking the corner with Smash. |
-| 28 | Why did the option come back in the shotgun? (`read`) |  | planned, listed as coming |  | The zone read, the spread emptying the box, and the scrape exchange. |
-| 29 | How does a run play work without a fixed hole? (`zone`) |  | planned, listed as coming |  | Zone blocking, the wide zone and its cutback, play action and pre-snap motion. |
-| 30 | How can one play be a run and a pass? (`rpo`) |  | planned, listed as coming |  | The run-pass option, the conflict defender, and the downfield blocking rule. |
-| 31 | How did defenses stop choosing between man and zone? (`match`) |  | planned, listed as coming |  | Pattern-match coverage: Cover 3 match and Quarters. |
-| 32 | Why are modern defenses inviting teams to run? (`fangio`) |  | planned, listed as coming |  | Two-high shells, the nickel as base, light boxes, Tite fronts and creepers. |
-| 33 | What happens in the forty seconds before the snap? (`chess`) |  | planned, listed as coming |  | Audibles, hard counts, disguise and rotation, the helmet radio, and the week's game plan. |
-| 34 | Why does the kickoff look so different now? (`kickoff`) |  | planned, listed as coming |  | Coverage lanes and returns, onside kicks, punt protection, fakes and the 2024 kickoff. |
-| 35 | Why do coaches go for it on fourth down now? (`fourth`) |  | planned, listed as coming |  | Expected points, win probability, and the choice between going for it, kicking and punting. |
-| 36 | Can you call both sides of the ball? (`filmroom`) |  | planned, listed as coming |  | Six real snaps to read from the quarterback's seat and the coordinator's booth. |
+| 28 | Why did the option come back in the shotgun? (`read`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The zone read: the unblocked backside end, the quarterback as the extra blocker, spread formations emptying the box, and the scrape exchange. |
+| 29 | How does a run play work without a fixed hole? (`zone`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Zone blocking against gap blocking, the wide zone's aiming point and one cut, play-action bootlegs, and pre-snap motion. |
+| 30 | How can one play be a run and a pass? (`rpo`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The run-pass option: the conflict defender, reading him after the snap, and the downfield blocking rule that limits it. |
+| 31 | How did defenses stop choosing between man and zone? (`match`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Pattern-match coverage: numbering receivers, Cover 3 match, Quarters and its safeties' read, and Cover 6 against trips. |
+| 32 | Why are modern defenses inviting teams to run? (`fangio`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The two-high shell and the light box: giving up short runs to stop long passes, nickel as the base defense, the Tite front, creepers and the rotation after the snap. |
+| 33 | What happens in the forty seconds before the snap? (`chess`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Who calls the play and how it reaches the field, from messenger guards to helmet radios; audibles, hard counts and disguise at the line; tendencies, self-scouting and stolen signals. |
+| 34 | Why does the kickoff look so different now? (`kickoff`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Coverage lanes and return walls, how injuries and touchbacks emptied the kickoff, the 2024 kickoff from the XFL, onside kicks, and punt protection. |
+| 35 | Why do coaches go for it on fourth down now? (`fourth`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability late in games, and two-point tries. |
+| 36 | Can you call both sides of the ball? (`filmroom`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Reading a snap from personnel and formation to the front, the shell and the key, across six plays from the course: the sweep, the veer, the fire zone, Smash, the RPO and Quarters. |
 
 ## Clocks in living things <a id="clocks"></a>
 

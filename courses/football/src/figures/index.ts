@@ -21,6 +21,7 @@ import { routeTreeStill } from './routes';
 import { frontsStill } from './fronts';
 import { coverageFigure } from './shells';
 import { passRulesFigure, scoringFigure } from './rulebook';
+import { fourthFigure } from './fourth';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -39,4 +40,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   coverage: coverageFigure,
   scoring: scoringFigure,
   'pass-rules': passRulesFigure,
+  fourth: fourthFigure,
 };

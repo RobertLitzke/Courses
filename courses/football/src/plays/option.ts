@@ -76,7 +76,7 @@ export const veer: Play = {
         LBL: { path: [[-2.2, 4, 0], [-1.0, 3.6, 0.6], [2.0, 5.6, 1.4], [5.0, 8.6, 2.3]] },
       },
       ball: [SNAP],
-      result: 'The tackle crashed down on the dive back, so the quarterback pulled the ball out and ran where the tackle had been. The tight end had the end, the tackle had climbed to the safety, and the quarterback was eight yards up the field before anyone reached him.',
+      result: 'The tackle crashed down on the dive back, so the quarterback pulled the ball out and ran where the tackle had been. The tight end had the end, the offensive tackle had climbed to the safety, and the quarterback was eight yards up the field before anyone reached him.',
     },
   ],
   beats: [

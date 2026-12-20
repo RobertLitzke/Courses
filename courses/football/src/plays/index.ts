@@ -20,7 +20,13 @@ import { hotRoute } from './hot';
 import { fireZone } from './firezone';
 import { choiceRoute } from './choice';
 import { smash } from './smash';
+import { zoneRead } from './zoneread';
+import { wideZone } from './widezone';
+import { rpo } from './rpo';
+import { quarters } from './quarters';
+import { rotation } from './rotation';
+import { kickoff } from './kickoff';
 
 export const PLAYS: Readonly<Record<string, Play>> = Object.fromEntries(
-  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher, release, seamDig, sprintOption, hotRoute, fireZone, choiceRoute, smash].map((p) => [p.id, p]),
+  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher, release, seamDig, sprintOption, hotRoute, fireZone, choiceRoute, smash, zoneRead, wideZone, rpo, quarters, rotation, kickoff].map((p) => [p.id, p]),
 );
