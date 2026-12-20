@@ -9,11 +9,11 @@
    "blocks": [
     {
      "type": "text",
-     "text": "In November 1898, at Northwestern, Wisconsin's fullback Pat O'Dea dropped the ball, let it touch the ground, and kicked it as it rose. It went through the goal posts from 62 yards out, one of the longest field goals ever kicked. In the same game he punted a ball 116 yards on the longer field of the time.[^odea]"
+     "text": "On Thanksgiving Day in 1898, playing in a snowstorm at Northwestern, Wisconsin fullback Pat O'Dea dropped the ball, let it touch the grass, and kicked it as it rose. The kick went through the uprights from 62 yards out, one of the longest field goals in football history. Aided by the wind and a long roll on the 110-yard field of the era, he was also credited with a 116-yard punt in the same game.[^odea]"
     },
     {
      "type": "text",
-     "text": "O'Dea was famous because kicking was the most valuable skill in the game. In his day a field goal counted **five points** and a touchdown, until that season, only four. A team that could kick from midfield could score without ever reaching the end zone, and a team that could punt sixty yards could keep its opponent pinned at the far end of the field all afternoon."
+     "text": "O'Dea drew huge crowds because kicking was still the most valuable skill on the field. Through 1897 a field goal counted **five points** and a touchdown only four, and in 1898 the two were tied at five apiece. A team with a strong kicker could score from midfield without getting close to the goal line, and a strong punter could keep an opponent pinned deep in its own end all afternoon.[^goalposts]"
     }
    ]
   },
@@ -22,26 +22,26 @@
    "blocks": [
     {
      "type": "text",
-     "text": "Football's scoring grew out of rugby's, where carrying the ball over the goal line earned only the right to try a kick at goal, which was what counted. The first American rules worked the same way. A **touchdown** was a step toward the real score, and for its first few years the game was won by counting goals."
+     "text": "Football inherited its scoring from rugby, where carrying the ball across the goal line earned only a chance to kick at goal. Early American rules worked the same way: a **touchdown** set up the kick that actually decided the match, and for the first several seasons games were won by counting kicked goals.[^touchdown]"
     },
     {
      "type": "text",
-     "text": "Walter Camp's committee gave points to each way of scoring in 1883, and the kicks were worth the most: a field goal 5, the goal after a touchdown 4, the touchdown itself 2, a safety 1. The next year the touchdown went up to 4 and the goal after it down to 2, which still left a field goal worth more than a touchdown that was not converted. The goal after was no formality. The kick was taken from out in front of where the runner had crossed the line, so a touchdown scored near the sideline left a hard angle or a long kick."
+     "text": "Walter Camp's rules committee assigned point values in 1883, putting the heaviest weight on kicking: 5 points for a field goal, 4 for the goal kicked after a touchdown, 2 for the touchdown itself, and 1 for a safety. A year later the committee raised the touchdown to 4 points, raised the safety to 2, and cut the goal after a touchdown to 2. Even then, a field goal beat an unconverted touchdown. That conversion kick was hard to make, because it had to be taken straight out from the spot where the runner crossed the goal line. Scoring near the sideline left a sharp angle or a very long try."
     },
     {
      "type": "text",
-     "text": "Over the next thirty years the committee moved the values steadily toward the touchdown. It rose to 5 in 1898, with the goal after cut to a single point. The field goal dropped to 4 in 1904 and to 3 in 1909, and in 1912 the touchdown became worth 6. Each change made the same choice look different to a coach with the ball inside the opponent's 30: kick now and take what the leg can get, or keep the ball and try to carry it in."
+     "text": "Over the next three decades the committee shifted points steadily toward the touchdown. In 1898 a touchdown rose to 5 points and the extra-point kick fell to 1. Field goals dropped to 4 points in 1904 and to 3 in 1909, and in 1912 touchdowns went up to 6. Every adjustment changed the math for a coach facing a late down inside the opponent's 30: take the kick now, or keep pushing for the goal line."
     },
     {
      "type": "interactive_diagram",
      "id": "scoring",
-     "caption": "Kick now, or keep the ball and go for a touchdown? Pick a year's scoring values, then set the chances. The bars give the points each choice is worth on average.",
+     "caption": "Kick now, or keep the ball and go for a touchdown? Pick a year's scoring values, then set the odds. The bars show the average points each choice is worth.",
      "task": "Find a setting where kicking is right and one where going for it is right",
      "goal": "flip"
     },
     {
      "type": "text",
-     "text": "The arithmetic is simple: a choice is worth its points times its chance of coming off. With the 1884 values and an even chance either way, the kick is worth 2.5 points and the touchdown try about 2.7 if the goal after is made two times in three, which is a coin toss. Under the 1912 values the same chances give 1.5 points for the kick and 3.3 for the touchdown, and the field goal becomes what it is now, the thing a team settles for."
+     "text": "You can compare the two options by multiplying each score by its chance of succeeding. Suppose a coach gives both plays a 50% chance and expects the extra-point kick to succeed two-thirds of the time. Under the 1884 rules, the field goal averages 2.5 points and the touchdown try about 2.7, nearly a toss-up. Under the 1912 rules, the same odds give 1.5 points for the kick and 3.3 for the touchdown. Once a touchdown paid double a field goal, teams stopped treating field goals as a primary way to score."
     }
    ]
   },
@@ -50,11 +50,11 @@
    "blocks": [
     {
      "type": "text",
-     "text": "Early kickers kicked the ball off the ground with a **place kick** or a **drop kick**. A place kick needs a teammate to hold the ball upright on the turf, or a mound of dirt to set it on, while the kicker swings through it. A drop kick needs nobody: the kicker drops the ball point down, it touches the grass, and he kicks it on the half-volley as it starts to bounce up. A good drop kicker could take the snap standing in his usual spot in the backfield and kick for goal without the defense knowing it was coming, or kick on the run when a play broke down."
+     "text": "Early kickers scored off the ground using either a **place kick** or a **drop kick**. A place kick from scrimmage requires a teammate to hold the ball upright on the turf while the kicker swings through it (on early kickoffs, players sometimes heaped up a small mound of dirt instead). A drop kick needs no holder: the kicker drops the ball point-first and strikes it on the half-volley the instant it rebounds off the grass. Because the kicker could take the snap from his regular spot in the backfield, he could drop-kick without tipping off the defense, or even kick on the move if a play broke down."
     },
     {
      "type": "text",
-     "text": "The drop kick suited the fat ball of the early game, which landed and bounced predictably. It lost its place in the 1930s, when the ball was slimmed down to make it easier to throw. The pointier ends bounced unevenly, the half-volley became a gamble, and kickers switched to the place kick with a holder, which is how every field goal is kicked today.[^flutie] Dutch Clark of the Detroit Lions, a quarterback who ran, passed and kicked, was among the last players to drop-kick field goals in the NFL in the 1930s."
+     "text": "The drop kick worked well with the plump, rounded ball of early football, which bounced reliably off the turf. It fell out of favor in the 1930s after the ball was slimmed down to make forward passing easier. The sharper points kicked off at erratic angles on the bounce, turning the half-volley into a gamble, so kickers moved to the held place kick used today.[^flutie] Detroit Lions quarterback Dutch Clark, who ran, passed, and kicked, was one of the last NFL regulars to score with drop-kicked field goals in the 1930s."
     }
    ]
   },
@@ -63,19 +63,19 @@
    "blocks": [
     {
      "type": "text",
-     "text": "Before the forward pass, and for years after it while passing stayed risky, an offense rarely drove the length of the field. A long drive needed one first down after another, and every play was a chance to fumble. Coaches thought about the game as a struggle for **field position**: the team that played most of the game in its opponent's half would get the turnovers, short fields and kicks that decided it."
+     "text": "Before the forward pass, and for years afterward while passing remained risky, sustained drives down the length of the field were rare. Stringing together first downs meant risking a fumble on every carry. Coaches therefore treated the game as a contest for **field position**, trying to force the opponent to run plays backed up near its own goal line, where a single turnover or short punt handed over easy points."
     },
     {
      "type": "text",
-     "text": "That made the punt an attacking play, not a surrender. Teams punted on third down, or second, or even first, when deep in their own territory, rather than risk a fumble near their own goal. A punt that turned the field over sixty yards was worth more than a few hard yards of running. The best punters placed the ball out of bounds near the corner to pin the receiving team, and the best defenses waited for a mistake in that corner."
+     "text": "In that environment, punting was an offensive tactic. Teams routinely punted on third down, second down, or even first down when deep in their own territory rather than gamble on a fumble near their own goal line. Flipping the field by sixty yards was often worth far more than grinding out three yards on a run. Skilled punters angled kicks out of bounds near the corner to pin the receiving team deep and let their defense force a mistake."
     },
     {
      "type": "text",
-     "text": "The sharpest version was the **quick kick**. The single wing, coming in lesson 10, put its tailback five yards behind the center, already at punting depth. On second or third down the snap went to him as on a running play and he punted at once, over a defense that had no one back to field it. The ball rolled on behind the safety, and a quick kick could gain fifty or sixty yards of field position on a down the defense had been playing as a run.[^quick]"
+     "text": "The trickiest version of this tactic was the **quick kick**. The single wing (covered in lesson 10) stationed the tailback five yards behind the center, already at punting depth. On second or third down, he could take a normal snap and boot the ball immediately while the defense was packed near the line expecting a run. With no returner back to catch it, the ball rolled past the safety and could swing field position by fifty or sixty yards on a single play.[^quick]"
     },
     {
      "type": "text",
-     "text": "All of this still happens in the modern game, scaled down. Coaches still trade a possession for field position when they punt on fourth down, and lesson 35 weighs that choice with modern data. The difference is that the values of 1912 made the touchdown the clear prize, and the passing rules covered in the next lesson gave offenses a way to drive the field to get it."
+     "text": "Modern teams still trade possession for field position on fourth down, a decision lesson 35 examines with modern data. After 1912, though, the incentives flipped: a six-point touchdown gave offenses a strong reason to keep the ball, and the passing rules in the next lesson gave them a practical way to move it down the field."
     }
    ]
   },
@@ -90,7 +90,7 @@
      "options": {
       "items": [
        {
-        "ask": "Under the scoring of 1884, what was a field goal worth compared with a touchdown?",
+        "ask": "Under the scoring rules of 1884, how did a field goal compare with a touchdown?",
         "choices": [
          "Five points against four for a touchdown, or six with the goal after",
          "Three points against six",
@@ -98,7 +98,7 @@
          "Nothing; only touchdowns counted"
         ],
         "answer": 0,
-        "why": "From 1884 a field goal counted 5 and a touchdown 4, with 2 more for the goal after. Three against six are the values of 1912 onward, the two were level only from 1898 to 1903, and the field goal always counted."
+        "why": "Starting in 1884, a field goal counted 5 and a touchdown 4, with 2 more for the goal after. Three against six took effect in 1912, the two were equal only from 1898 to 1903, and field goals have always counted."
        },
        {
         "ask": "A coach thinks a field goal from here has a 50% chance and keeping the ball has a 50% chance of a touchdown. Which choice gains most from the 1912 values?",
@@ -109,7 +109,7 @@
          "A safety"
         ],
         "answer": 0,
-        "why": "At even odds the touchdown try is worth more than 3 points (3.5 if the goal after is always made), the kick 1.5. The kick was worth more only before 1898, the values set the whole comparison, and a safety scores for the other side."
+        "why": "At 50% odds, the touchdown try averages more than 3 points (3.5 if the extra point is automatic), while the kick averages 1.5. Field goals outscored touchdowns only before 1898, the point values drive the entire comparison, and a safety scores for the other side."
        },
        {
         "ask": "What is the difference between a drop kick and a place kick?",
@@ -120,7 +120,7 @@
          "A drop kick is worth more points"
         ],
         "answer": 0,
-        "why": "The drop kick is struck on the half-volley after the ball touches the turf. A punt is kicked before the ball touches the ground, place kicks are used for field goals too, and both score the same."
+        "why": "A drop kick is struck on the half-volley right after the ball hits the turf. A punt is kicked before the ball touches the ground, place kicks are used for field goals as well as kickoffs, and both score the same number of points."
        },
        {
         "ask": "Why did the drop kick fade in the 1930s?",
@@ -131,7 +131,7 @@
          "Kickers started using kicking tees in games"
         ],
         "answer": 0,
-        "why": "The narrower ball of the 1930s helped passers and hurt drop kickers. The drop kick was never banned, field goals kept counting, and kickers still kick field goals off a holder rather than a tee."
+        "why": "The narrower ball of the 1930s helped passers but bounced erratically on a drop kick. Drop kicks are still legal, field goals still count, and field goals from scrimmage are kicked off a holder rather than a tee."
        },
        {
         "ask": "What made the quick kick work?",
@@ -142,7 +142,7 @@
          "The defense had to let the ball bounce"
         ],
         "answer": 0,
-        "why": "A single-wing tailback stood five yards deep, so a punt on second or third down caught the defense with nobody back. It was a real punt, not a fake, and its point was surprise on an early down."
+        "why": "A single-wing tailback lined up five yards deep, so punting on second or third down caught the defense with nobody deep to field the kick. It was a genuine punt meant to surprise the defense on an early down."
        }
       ]
      }
@@ -151,26 +151,36 @@
   }
  ],
  "summary": [
-  "Football's scoring came from rugby, where crossing the goal line earned a kick; in the first point values (1883) the **field goal** counted 5 and the touchdown only 2, and from 1884 to 1897 a field goal was still worth more than an unconverted touchdown.",
-  "The values moved toward the touchdown: 5 in 1898, the field goal down to 4 in 1904 and 3 in 1909, and the touchdown up to 6 in 1912. A choice is worth its points times its chance, so each change shifted when to kick.",
-  "The **drop kick**, struck as the ball bounced, needed no holder and could come from any formation; the slimmer ball of the 1930s made it unreliable, and the place kick took over.",
-  "With long drives rare, games turned on **field position**: teams punted on early downs, and the single wing's quick kick punted over a defense with nobody back."
+  "Football's scoring grew out of rugby, where crossing the goal line earned a kick. In 1883's first point table, a **field goal** counted 5 and a touchdown only 2; from 1884 through 1897, a field goal still beat an unconverted touchdown.",
+  "Point values shifted toward touchdowns over time: touchdowns rose to 5 in 1898, field goals fell to 4 in 1904 and 3 in 1909, and touchdowns reached 6 in 1912. Because expected value equals points times odds, every change pushed coaches toward going for touchdowns.",
+  "The **drop kick**, struck right off the bounce, needed no holder and could be hit from a normal offensive alignment. Once the ball was slimmed down for passing in the 1930s, its erratic bounce pushed kickers to the held place kick.",
+  "When long drives were rare, games hinged on **field position**: teams punted on early downs, and single-wing tailbacks used the quick kick to punt over defenses that had no returner back."
  ],
  "footnotes": {
   "odea": {
    "kind": "digression",
-   "title": "Kangaroo Kicker",
-   "text": "Pat O'Dea grew up in Melbourne playing Australian rules football, where long kicking is the game's main skill, and came to Wisconsin in the 1890s. Newspapers called him the Kangaroo Kicker. Before 1912 the field was 110 yards long between the goal lines, which is how a punt could travel 116 yards."
+   "title": "The Kangaroo Kicker",
+   "text": "Pat O'Dea grew up in Melbourne playing Australian rules football, where long kicking dominates the game, before joining his brother at Wisconsin in 1896. Newspapers dubbed him the Kangaroo Kicker. Before 1912, fields measured 110 yards between goal lines, and with a strong wind and roll from deep in his own end, a punt could cover more than the length of the field."
+  },
+  "goalposts": {
+   "kind": "technical",
+   "title": "Goalposts on the goal line",
+   "text": "Early goalposts stood directly on the goal line, ten yards closer to the kicker than they sit today. College football moved them to the back of the end zone in 1927; the NFL followed suit, moved them back to the goal line in 1933 to encourage scoring, and finally returned them to the end line in 1974."
+  },
+  "touchdown": {
+   "kind": "technical",
+   "title": "Why it is called a touchdown",
+   "text": "In rugby, a player must press the ball to the ground behind the goal line to score a \"try\" (originally a try at kicking a goal). Early American rules kept that requirement to touch the ball down to the turf. Football eventually let a runner score simply by crossing the plane of the goal line, while keeping the old name."
   },
   "flutie": {
    "kind": "digression",
-   "title": "The last drop kick",
-   "text": "The drop kick was never banned, only abandoned. On 1 January 2006, Doug Flutie of the New England Patriots drop-kicked an extra point against Miami, the first successful drop kick in an NFL game since the 1941 championship game, and the last one so far."
+   "title": "The last drop-kick score",
+   "text": "Drop kicks remain legal in the NFL, just rare. On January 1, 2006, Patriots quarterback Doug Flutie drop-kicked an extra point against Miami. It was the first successful drop kick for points in an NFL game since the Bears' Ray McLean made one in the 1941 championship game, and it is still the most recent."
   },
   "quick": {
    "kind": "technical",
-   "title": "The quick kick's decline",
-   "text": "The quick kick needs a punter standing deep on a normal down. When the T formation (lesson 13) put the quarterback right behind the center to take the snap, nobody stood at punting depth, and the play faded with the single wing. Quarterbacks lined up five yards deep in today's shotgun formation still punt now and then on third down, the same idea with a modern formation."
+   "title": "Why the quick kick faded",
+   "text": "A quick kick works when a punter is already lined up deep on an ordinary down. When the T formation (lesson 13) put the quarterback directly under center, nobody stood at punting depth, and the play vanished alongside the single wing. Today a quarterback lined up five yards deep in the shotgun still punts now and then on third down, for the same surprise."
   }
  }
 }

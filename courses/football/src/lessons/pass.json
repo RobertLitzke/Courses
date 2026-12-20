@@ -9,15 +9,15 @@
    "blocks": [
     {
      "type": "text",
-     "text": "In September 1906 Saint Louis University played Carroll College in Waukesha, Wisconsin, in one of the first games under the new rules. Saint Louis's coach, Eddie Cochems, had spent the summer having his players practice throwing the ball overhand, and early in the game his halfback, Bradbury Robinson, tried a forward pass. It fell to the ground. Under the rules of 1906 an incomplete pass that nobody touched gave the ball to the defense, and Carroll took over."
+     "text": "In September 1906, Saint Louis University traveled to Waukesha, Wisconsin, to play Carroll College under football's brand-new rules. Saint Louis coach Eddie Cochems had spent the summer drilling his players on throwing the ball overhand. Early in the game, halfback Bradbury Robinson threw a forward pass that hit the turf. Under the 1906 rule book, an untouched incomplete pass went straight to the defense, so Carroll took over."
     },
     {
      "type": "text",
-     "text": "Later in the game Robinson threw again, to Jack Schneider, for a touchdown of about twenty yards. Saint Louis won 22 to 0, and it is usually credited with the first legal forward pass in college football, though other teams claim the honor too.[^first] What matters more is what Cochems had seen: a ball thrown overhand with a spiral could travel thirty or forty yards, and almost no defense of 1906 was set up to stop it."
+     "text": "Later in the same game, Robinson threw again and hit Jack Schneider for a touchdown of about twenty yards. Saint Louis won 22 to 0, and Robinson's throw was long celebrated as the first legal forward pass in college football, though some historians now give that distinction to Bates College, whose pass may have come a few days earlier.[^first] Even so, Cochems had demonstrated that an overhand spiral could travel thirty or forty yards downfield against defenses that had no plan to cover it."
     },
     {
      "type": "text",
-     "text": "It took another twenty-five years before most coaches agreed with him. The rules made every pass a risk, the ball was built for kicking, not throwing, and coaches raised on mass play distrusted anything that could be lost with one bad throw."
+     "text": "Most coaches still took another twenty-five years to build offenses around passing. The early rules attached harsh penalties to missed throws, the fat leather ball was awkward to grip, and coaches raised on ground-and-pound football hated risking possession on a single throw."
     }
    ]
   },
@@ -26,22 +26,22 @@
    "blocks": [
     {
      "type": "text",
-     "text": "The rules committee legalized the forward pass to open the game up, but it was wary of its own invention. Only one forward pass was allowed per down, and it had to be thrown from behind the line of scrimmage. It could not cross the line within five yards of the center, so fields were chalked lengthwise every five yards as well as across, a grid that gave the **gridiron** a checkerboard look for a few seasons. A pass that crossed the goal line and fell incomplete was a touchback, giving the ball to the defense. And a pass that nobody touched was a turnover."
+     "text": "When the rules committee legalized the forward pass in 1906 to open up the field, it wrapped the new play in strict limits. An offense got only one forward pass per down, thrown from behind the line of scrimmage. The ball could not cross the line within five yards on either side of the center, so groundskeepers chalked five-yard stripes lengthwise as well as across the field, turning the **gridiron** into a checkerboard for four seasons. Any pass that crossed the goal line and fell incomplete became a touchback for the defense, and an incomplete pass that nobody touched was a turnover at the spot of the throw.[^liveball]"
     },
     {
      "type": "text",
-     "text": "A turnover for every incompletion is a steep price. A coach of 1906 who threw on third down and missed lost the ball where the pass was thrown, the same as a fumble. Most teams therefore threw only as a surprise or as a last resort. In 1907 the cost of an incompletion was cut from the ball to fifteen yards, and over the next twenty-five years the rules were loosened a little at a time, with one step back in between."
+     "text": "Losing the ball on a missed pass made throwing feel as dangerous as fumbling, so most coaches used passes only as a trick play or out of desperation. In 1907 the committee reduced the penalty for an untouched incompletion from a turnover to fifteen yards, starting a slow, uneven loosening of the rules over the next quarter century."
     },
     {
      "type": "interactive_diagram",
      "id": "pass-rules",
-     "caption": "Where a forward pass could go, by the college rules of each year. Red is forbidden; grey past the goal line is where an incomplete pass was a touchback. The center is the blue disc on the line.",
+     "caption": "Where a forward pass could go under each year's college rules. Red areas are off-limits; grey past the goal line marks where an incomplete pass became a touchback. The blue disc on the line is the center.",
      "task": "Step through at least four years",
      "goal": "explore"
     },
     {
      "type": "text",
-     "text": "The 1910 rules removed the middle strip but required the passer to stand at least five yards behind the line and kept the ball within twenty yards past it. An incomplete pass now cost only the down, with the ball brought back to the spot of the pass, and from 1911 to where the play began. In 1912 the twenty-yard limit went, a ten-yard **end zone** was added beyond each goal line, and a pass caught in it was a touchdown. For the first time a team could throw the ball to score from long range."
+     "text": "The 1910 rules erased the forbidden middle strip, but added two fresh hurdles: the passer had to stand at least five yards behind the line of scrimmage, and the throw could travel no more than twenty yards past it. An incomplete pass now cost only the down, though in 1910 the ball went back to the spot where it was thrown (an automatic five-yard loss) until 1911 returned it to the line of scrimmage. In 1912 the twenty-yard ceiling disappeared and ten-yard **end zones** were added behind each goal line, finally allowing a team to throw a long pass directly into the end zone for a touchdown."
     }
    ]
   },
@@ -50,15 +50,15 @@
    "blocks": [
     {
      "type": "text",
-     "text": "In the summer of 1913 two Notre Dame players worked as lifeguards at Cedar Point, a resort on Lake Erie in Ohio, and spent their free hours on the beach practicing passes. Gus Dorais was the quarterback and Knute Rockne the end, and they worked on throwing to a receiver who was still running, not one standing still waiting for the ball."
+     "text": "During the summer of 1913, two Notre Dame teammates took lifeguard jobs at Cedar Point, a Lake Erie resort in Ohio, and spent their off-hours throwing on the beach. Quarterback Gus Dorais and end Knute Rockne practiced leading a receiver in full stride instead of making him stop and wait for the ball."
     },
     {
      "type": "text",
-     "text": "On 1 November 1913 Notre Dame, then a small Midwestern school, played Army at West Point. Army expected a running game. Dorais completed most of his passes, more than a dozen, for well over 200 yards, many of them to Rockne, and Notre Dame won 35 to 13. Teams in the Midwest had been throwing for years, but this was a big eastern opponent and a game the newspapers covered closely, and the result put the pass in front of the whole country.[^rockne]"
+     "text": "On November 1, 1913, Notre Dame (then a little-known Midwestern program) visited Army at West Point. Army braced for a running attack. Dorais instead completed more than a dozen passes for well over 200 yards, repeatedly hitting Rockne in stride as Notre Dame won 35 to 13. Midwestern colleges had been throwing for years, yet beating an Eastern powerhouse in front of New York sportswriters gave the forward pass national attention overnight.[^rockne]"
     },
     {
      "type": "text",
-     "text": "The pass still did not take over. Through the 1920s football's stars were runners, its offense was the single wing, and most teams threw a handful of times a game. In 1926 the colleges even added a 5-yard penalty for each incomplete pass after the first in a series of downs, and it stayed until 1934."
+     "text": "Running still dominated the next decade. Throughout the 1920s, the single wing ruled college and pro fields, runners remained the sport's biggest stars, and most teams threw only a handful of times per game. In 1926 college rules even stepped backward, tacking a five-yard penalty onto every incomplete pass after the first one in a series of downs. That penalty stayed on the books until 1934."
     }
    ]
   },
@@ -67,11 +67,11 @@
    "blocks": [
     {
      "type": "text",
-     "text": "The early ball was built for kicking: plump and rounded, closer to a rugby ball. Many passers simply shoved it with both hands or threw it end over end. The 1912 rules set its size for the first time, and its middle shrank over the following years. The NFL's ball of 1934 was the big step, about an inch and a half smaller around the middle than the ball of 1912, close to the one in use now. A thinner ball fits in the hand, so a passer can grip it on the laces and throw it as a tight **spiral**.[^spiral]"
+     "text": "Part of the problem was the ball itself. Early footballs were wide and rounded for kicking, close in shape to a rugby ball, so many passers pushed them with two hands or tossed them end over end. The 1912 rule book standardized the ball's measurements for the first time, and manufacturers gradually trimmed its girth over the next twenty years. The decisive shift came in 1934, when the NFL adopted a ball roughly an inch and a half slimmer around the middle than the 1912 version, nearly identical to a modern football. Because a quarterback could finally wrap his fingers around the laces, throwing a tight **spiral** became routine.[^spiral]"
     },
     {
      "type": "text",
-     "text": "In 1933 the NFL also dropped the rule that a passer had to stand five yards behind the line; a pass could now be thrown from anywhere behind it. A quarterback could fake a run, step up and throw. Those two changes, a ball made to be thrown and a passer free to throw it from anywhere behind the line, set up the first great passers and receivers."
+     "text": "A year earlier, in 1933, the NFL had also scrapped the rule forcing passers to stand five yards behind the line, permitting a throw from anywhere behind it. Now a quarterback could fake a handoff, step forward, and throw in one motion. Together, the slimmer ball and the freed-up passer opened the door for the league's first true passing stars."
     }
    ]
   },
@@ -80,15 +80,15 @@
    "blocks": [
     {
      "type": "text",
-     "text": "Sammy Baugh came to the Washington Redskins from Texas Christian in 1937 and won the league championship as a rookie, throwing the ball more and more accurately than anyone had before. In 1943 he led the NFL in passing, in punting average and in interceptions, the last as a defensive back. Players of his era played both ways, and he was good at everything the game asked."
+     "text": "Sammy Baugh arrived in Washington from TCU in 1937 and led the Redskins to the NFL title as a rookie, throwing far more often and far more accurately than his peers. In 1943 he led the NFL in passing, in punting average (45.9 yards), and in interceptions (11) while playing defensive back. Playing both ways was standard in the 1940s, and Baugh excelled at every phase of the game."
     },
     {
      "type": "text",
-     "text": "Don Hutson, an end from Alabama, joined the Green Bay Packers in 1935 and caught an 83-yard touchdown pass on the first play from scrimmage of his second game, against the Bears. Over eleven seasons he led the league in touchdown catches nine times and retired with 99, a record that stood until 1989. In 1942 he caught 74 passes for 1,211 yards and 17 touchdowns, numbers no other receiver of the time came near.[^hutson]"
+     "text": "Two years before Baugh entered the league, the Green Bay Packers signed end Don Hutson out of Alabama. On Green Bay's first play from scrimmage against the Bears in his second game of 1935, Hutson caught an 83-yard touchdown pass for his very first NFL reception. Over eleven seasons he led the league in touchdown catches nine times and retired with 99, a mark that stood until 1989. In 1942 alone he caught 74 passes for 1,211 yards and 17 touchdowns, far ahead of any other receiver in the league.[^hutson]"
     },
     {
      "type": "text",
-     "text": "Hutson was fast, but what made him so hard to cover was how he ran. He changed speed in the middle of a route, faked one way and broke the other, and ran patterns planned with his quarterback to get to a spot at a set moment. Those patterns were the ancestors of the route tree in lesson 4. By the end of the 1930s offenses were being built around the pass."
+     "text": "Hutson had track speed, yet his biggest advantage was precision. He varied his pace mid-route, sold hard fakes before cutting, and timed his breaks with his quarterback so the ball arrived the instant he separated from coverage. Those rehearsed patterns were the direct ancestors of the route tree in lesson 4, and by the late 1930s offenses were finally being designed around the pass."
     }
    ]
   },
@@ -111,7 +111,7 @@
          "The pass was replayed"
         ],
         "answer": 0,
-        "why": "In 1906 an untouched incompletion was a turnover. The fifteen-yard penalty came in 1907, and losing only the down came in 1910."
+        "why": "In 1906 an untouched incompletion was an automatic turnover. The fifteen-yard penalty arrived in 1907, and losing only the down came in 1910."
        },
        {
         "ask": "Why were fields chalked lengthwise as well as across in 1906?",
@@ -122,7 +122,7 @@
          "To mark the end zones"
         ],
         "answer": 0,
-        "why": "The lengthwise lines let officials see whether a pass crossed the line at least five yards from the center. Runners went anywhere, hash marks came later, and end zones arrived in 1912."
+        "why": "The lengthwise stripes helped officials see whether a pass crossed the line at least five yards from the center. Runners could go anywhere, hash marks came later, and end zones arrived in 1912."
        },
        {
         "ask": "What did the 1912 rules add that made long passes worth throwing?",
@@ -133,7 +133,7 @@
          "A penalty for each incomplete pass"
         ],
         "answer": 0,
-        "why": "1912 removed the twenty-yard ceiling and added the end zone. The slimmer ball and passing from anywhere behind the line came in the NFL in 1934 and 1933, and the 1926 incompletion penalty made passing riskier."
+        "why": "The 1912 rules dropped the twenty-yard distance limit and created ten-yard end zones. The NFL adopted the slimmer ball in 1934 and passing from anywhere behind the line in 1933, while the 1926 incompletion penalty discouraged passing."
        },
        {
         "ask": "How does a thinner ball help a passer?",
@@ -144,7 +144,7 @@
          "It is harder for defenders to see"
         ],
         "answer": 0,
-        "why": "A ball the hand can wrap around can be spun into a spiral, which flies straight and is easier to catch. The ball got no heavier, the thinner ball hurt drop kicking, and visibility had nothing to do with it."
+        "why": "A slimmer ball lets the passer grip the laces and spin it into a tight spiral, which cuts cleanly through the air and is easier to catch. Weight did not increase, drop kicks actually got harder, and visibility was unchanged."
        },
        {
         "ask": "What set Don Hutson apart from earlier receivers?",
@@ -155,7 +155,7 @@
          "He caught passes thrown underhand"
         ],
         "answer": 0,
-        "why": "Hutson's routes and timing made him nearly impossible to cover and foreshadowed the route tree. Ends had caught passes since 1906, he also played safety, and his passers threw overhand."
+        "why": "Hutson's planned routes, fakes, and timing with his quarterback laid the groundwork for the modern route tree. Ends had caught passes since 1906, he played safety on defense as well, and his quarterbacks threw overhand."
        }
       ]
      }
@@ -164,31 +164,36 @@
   }
  ],
  "summary": [
-  "The forward pass became legal in 1906 with heavy limits: one per down, not across the line near the center, a touchback if incomplete past the goal line, and a **turnover** for an incomplete pass nobody touched.",
-  "The rules loosened step by step: a fifteen-yard penalty in 1907, only a lost down in 1910, the **end zone** and no distance limit in 1912, and in the NFL passes from anywhere behind the line in 1933, with one step back, a penalty for repeated incompletions, from 1926 to 1934.",
-  "Dorais and Rockne's passing in Notre Dame's 35 to 13 win at Army in 1913 put the pass before the whole country, but most teams stayed run-first through the 1920s.",
-  "The NFL's slimmer ball of 1934 made the **spiral** easy to throw, and Sammy Baugh and Don Hutson turned the pass into a weapon offenses were built around."
+  "The forward pass became legal in 1906 under tight restrictions: one per down, none crossing the line within five yards of center, a touchback if incomplete past the goal line, and a **turnover** for an untouched incompletion.",
+  "Those curbs loosened over decades: a fifteen-yard penalty in 1907, a lost down in 1910, ten-yard **end zones** with no distance cap in 1912, and passing from anywhere behind the line in the 1933 NFL. College football took one temporary step back from 1926 to 1933 by penalizing repeated incompletions five yards.",
+  "Gus Dorais and Knute Rockne's passing in Notre Dame's 35 to 13 upset of Army in 1913 put the pass in national headlines, though most teams stayed run-first through the 1920s.",
+  "The NFL's slimmer 1934 ball made the tight **spiral** practical, and stars like Sammy Baugh and Don Hutson turned passing into the centerpiece of an offense."
  ],
  "footnotes": {
   "first": {
    "kind": "technical",
-   "title": "Who threw first",
-   "text": "The date of the Saint Louis game is given differently in different sources, and Bates College, in Maine, has a claim of its own: its quarterback completed a pass in a game on 22 September 1906. Teams had also tried illegal forward passes for years before 1906, sometimes on purpose, which is partly why the rules committee was ready to legalize them."
+   "title": "Who threw first?",
+   "text": "Most football histories dated the Saint Louis and Carroll game to 5 September 1906; some later research puts it on 25 September, three days after Stephen Cobb of Bates College, in Maine, completed a forward pass on 22 September. Teams had also sneaked in illegal forward throws before 1906, which helped push the committee to legalize them."
+  },
+  "liveball": {
+   "kind": "technical",
+   "title": "Tipped passes were live fumbles",
+   "text": "In the first years of the pass, an incomplete pass that nobody touched brought a turnover or a fifteen-yard penalty. If a receiver or defender merely tipped the ball before it hit the grass, however, it stayed live like a fumble and set off a scramble for it, until later rules made every incomplete pass a dead ball."
   },
   "rockne": {
    "kind": "digression",
    "title": "Rockne the coach",
-   "text": "Rockne became Notre Dame's head coach in 1918 and made it the most famous program in the country, with the Four Horsemen backfield of 1924 and a record of 105 wins, 12 losses and 5 ties before he died in a plane crash in 1931. Dorais went into coaching too, at Gonzaga and the University of Detroit, and later with the Detroit Lions."
+   "text": "Knute Rockne took over as Notre Dame's head coach in 1918 and built the most famous program in college football, highlighted by the Four Horsemen backfield of 1924. He finished with 105 wins, 12 losses and 5 ties before dying in a plane crash in 1931. Dorais also coached, leading Gonzaga, the University of Detroit, and later the NFL's Detroit Lions."
   },
   "spiral": {
    "kind": "technical",
-   "title": "The spiral and its spin",
-   "text": "A ball spinning fast about its long axis behaves like a gyroscope: its spin resists being tipped, so it keeps pointing along its path instead of tumbling. A wobbling throw loses speed to the air and is harder to catch. The spin also lets the nose follow the ball's curving path downward, which is why a well-thrown long pass turns its point down as it falls."
+   "title": "Why a spiral flies straight",
+   "text": "Spinning a football rapidly around its long axis makes it act like a gyroscope: its angular momentum resists tumbling end over end, cutting air drag and giving the receiver a steady target. Aerodynamic torque on the spinning nose also nudges the point downward along the arc of the throw, which is why a well-thrown deep ball tilts nose-down as it drops."
   },
   "hutson": {
    "kind": "digression",
-   "title": "Hutson on defense and in the kicking game",
-   "text": "Like everyone in his era Hutson played both ways. As a safety he intercepted 30 passes in his career, leading the league in 1940, and he also kicked extra points and field goals for the Packers. He retired after the 1945 season holding most of the league's receiving records."
+   "title": "Hutson on defense and special teams",
+   "text": "Like nearly every player of his era, Hutson played both ways. At safety he grabbed 30 interceptions over his final six seasons alone (the NFL did not officially record interceptions before 1940), tying for the league lead with 6 in 1940. He also kicked extra points and field goals for Green Bay before retiring after the 1945 season with most of the league's receiving records."
   }
  }
 }
