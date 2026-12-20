@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.5 beta | 48 | 0 | 0 | 48 | 42 | 0 | 0 |
+| [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.5 beta | 2026-12-20 | no: 48 to copy-edit, 42 to fact-check |
+| Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -817,7 +817,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.5 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+`courses/football`, version 0.6 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -869,6 +869,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | G4 | How did the Helmet Catch happen? (`helmet`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Manning to Tyree in Super Bowl XLII: an 18 and 0 team, a broken pocket, a special-teams receiver, and the drive that ended a perfect season. |
 | G5 | Why would a quarterback catch a pass in the Super Bowl? (`phillyspecial`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Philly Special in Super Bowl LII: a backup quarterback, a fourth-down call, a trick play borrowed from other teams, and why it worked on that snap. |
 | G6 | How did a last-second pass go all the way? (`minneapolis`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Minneapolis Miracle, January 14, 2018: what each side needed with ten seconds left, the sideline throw, and the missed tackle that decided it. |
+| L1 | How did the Legion of Boom play Cover 3? (`legion`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Pete Carroll's Seattle defense of 2011 to 2018: one deep safety, tall corners with the step-kick press, and the seam alert that answered Four Verticals. |
+| L2 | Why did a run make the ground shake? (`beastquake`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Marshawn Lynch's 67-yard run against New Orleans on January 8, 2011: 17 Power, nine missed tackles, the seismometer across the street, and the crowd noise that shapes visiting offenses. |
+| L3 | Why throw from the 1-yard line? (`xlix`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Second and goal in Super Bowl XLIX, February 1, 2015, from both sides: Seattle's clock and personnel reasoning, the stacked receivers, Browner's jam and Butler's break. |
+| L4 | How did Washington win a national title? (`donjames`) | Seattle | awaiting Gemini review (queued 2026-12-20) | Fact check | Don James's Washington Huskies, from Kent State to the 1991 title: an organized program, Jim Lambright's 46 front and Steve Emtman, a split championship and a resignation in protest. |
 
 ## Clocks in living things <a id="clocks"></a>
 

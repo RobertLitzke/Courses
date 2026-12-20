@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.5",
+    "version": "0.6",
     "stage": "beta",
     "date": "2026-12-20",
-    "note": "Part V and the closing lesson: the zone read, wide zone, RPOs, match coverage, two-high defenses, the battle before the snap, the new kickoff, fourth-down math and a film-room review. New plays and charts drawn from NFL play-by-play.",
+    "note": "Three branches: greats before 1970, six great plays redrawn on the board, and Seattle (the Legion of Boom, the Beast Quake, Super Bowl XLIX and Don James's Huskies).",
     "history": [
+      {
+        "version": "0.5",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Part V and the closing lesson: the zone read, wide zone, RPOs, match coverage, two-high defenses, the battle before the snap, the new kickoff, fourth-down math and a film-room review. New plays and charts drawn from NFL play-by-play."
+      },
       {
         "version": "0.4",
         "stage": "beta",

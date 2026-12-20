@@ -1,0 +1,169 @@
+{
+ "id": "xlix",
+ "n": 303,
+ "branch": "seattle",
+ "needs": [
+  "match"
+ ],
+ "title": "Why throw from the 1-yard line?",
+ "teaches": "Second and goal in Super Bowl XLIX, February 1, 2015, from both sides: Seattle's clock and personnel reasoning, the stacked receivers, Browner's jam and Butler's break",
+ "parts": [
+  {
+   "title": "A catch on his back",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Seattle came to Super Bowl XLIX, in Glendale, Arizona, on February 1, 2015, as the defending champion, and led the New England Patriots 24 to 14 going into the fourth quarter. No team had ever won a Super Bowl after trailing by more than a touchdown in the fourth quarter. Tom Brady threw two fourth-quarter touchdown passes, the second to Julian Edelman with 2:02 left, and New England led 28 to 24.[^comeback]"
+    },
+    {
+     "type": "text",
+     "text": "Russell Wilson moved Seattle past midfield with a 31-yard pass to Lynch and an 11-yarder to Ricardo Lockette, a receiver. Then he threw deep down the right sideline to Jermaine Kearse. A Patriots cornerback, Malcolm Butler, an undrafted rookie from the University of West Alabama, got a hand to the ball and knocked it away, and Kearse, lying on his back, juggled it off his knee and his hands and caught it at the New England 5. He got up, and Butler pushed him out of bounds there. On the next play Marshawn Lynch ran four yards to the 1, where linebacker Dont'a Hightower brought him down. The clock kept running, and New England did not call a timeout."
+    }
+   ]
+  },
+  {
+   "title": "Twenty-six seconds, one timeout",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Seattle let the clock run to 26 seconds before its next snap, on second and goal, with one timeout left. That was enough time for three plays only if one of them stopped the clock. A run stopped short of the goal line keeps the clock running, so Seattle would have had to spend its timeout to stop it, and a second stuffed run would leave fourth down with the clock running and perhaps no time to line up. An incomplete pass stops the clock without a timeout."
+    },
+    {
+     "type": "text",
+     "text": "Pete Carroll's other reason was the personnel. Seattle had sent in three wide receivers, and New England answered with its goal-line defense. \"They sent in goal-line, it's not the right matchup for us to run the football,\" Carroll said after the game, \"so on second down we throw the ball really to kind of waste the play. If we score, we do, if we don't, then we'll run it in on third and fourth down.\""
+    },
+    {
+     "type": "text",
+     "text": "Passing from the 1 was less risky than it looked afterward. ESPN counted Wilson's throw as the 109th pass from the 1-yard line in the NFL that season and the first intercepted. Running had its own record; Lynch had scored on one of his five carries from the 1 that year, although the Patriots had allowed touchdowns on five of six runs from their own 1. Critics, starting with the NBC broadcast, objected less to the clock plan than to a pass call with Lynch, Seattle's best runner, standing in the backfield.[^collinsworth]"
+    }
+   ]
+  },
+  {
+   "title": "The stack",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Seattle lined up in the shotgun with Kearse and Ricardo Lockette **stacked** on the right, Kearse on the line and Lockette a step behind him. A stack is most useful against man coverage. The defenders over the two receivers have to sort out who takes whom at the snap, and the front receiver can release into the path of the defender covering the back one. Contact within a yard of the line of scrimmage is legal; a deliberate pick farther downfield before the ball is thrown is offensive pass interference. Lockette was to slant inside behind Kearse, and Wilson was to throw on his first step."
+    },
+    {
+     "type": "text",
+     "text": "New England's coaches had seen the three receivers come into Seattle's huddle and sent Butler on for a linebacker. Lined up over the stack were Brandon Browner, who had played for Seattle's champions the season before, and Butler behind him. At the snap Browner jammed Kearse at the line and held him there, so Kearse never reached Butler. Butler drove on the slant as Wilson threw, reached the spot at the same moment as Lockette and took the ball away, falling to the turf with it with about 20 seconds left.[^browner]"
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "Second and goal at the 1, reconstructed. Kearse and Lockette are stacked on the right; the ringed cornerback is Malcolm Butler. Run it, then run the play as Seattle drew it up.",
+     "task": "Make Butler's read, then compare the two pills",
+     "goal": "read",
+     "options": {
+      "play": "xlix"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Butler had seen it before. The Patriots' scout team ran Seattle's goal-line plays in practice before the game, and on that one Butler had given ground and been beaten. Bill Belichick told him, \"Malcolm, you've gotta be on that.\" After the game Butler said, \"From preparation, I remembered the formation they were in ... I just beat him to the route and made the play.\"[^practice]"
+    }
+   ]
+  },
+  {
+   "title": "After the interception",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Even then New England was backed up at its own 1 and needed room to kneel, and Seattle's Michael Bennett jumped offside, moving the ball to the 6. Brady knelt, a fight broke out, and Bruce Irvin became the first player ejected from a Super Bowl. Brady knelt again, and New England won 28 to 24. Brady was named the game's most valuable player for the third time."
+    },
+    {
+     "type": "text",
+     "text": "Darrell Bevell, Seattle's offensive coordinator, said Lockette could have fought harder for the ball. Carroll took the blame himself and later called it \"the worst result of a call ever.\" Butler became a starter the next season, and three years later, in Super Bowl LII against the Eagles, Belichick kept him on the sideline for every defensive snap and called it a coach's decision."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on second and goal in Super Bowl XLIX.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "At the 1 with 26 seconds and one timeout, why might a trailing team pass on second down?",
+        "choices": [
+         "An incompletion stops the clock without a timeout",
+         "A pass scores more often than a run from the 1",
+         "The rules require a pass with under a minute left",
+         "A pass lets the clock run out on the defense"
+        ],
+        "answer": 0,
+        "why": "A run stopped short would cost the timeout, while an incomplete pass stops the clock for free and leaves two runs. Runs score from the 1 at least as often, no rule requires a pass, and the trailing team needs time, not less of it."
+       },
+       {
+        "ask": "What is a stack formation designed to do against man coverage?",
+        "choices": [
+         "Let the front receiver screen the back receiver's defender",
+         "Hide the tight end from the linebackers before the snap",
+         "Give the quarterback a spare receiver behind the first",
+         "Draw two defenders onto a single receiver"
+        ],
+        "answer": 0,
+        "why": "The two defenders must sort out their men at the snap, and the front receiver can legally get in the way of the defender on the back one. It does not hide a tight end, provide a backup catcher or create a double team."
+       },
+       {
+        "ask": "In Super Bowl XLIX, why didn't Kearse's route free Lockette at the goal line?",
+        "choices": [
+         "Browner jammed Kearse at the line and held him there",
+         "Kearse lined up on the wrong side of Lockette",
+         "Lockette ran his slant too deep, behind the screen",
+         "Wilson threw before Kearse had started his route"
+        ],
+        "answer": 0,
+        "why": "Pinned at the line, Kearse never got into Butler's path. He lined up where the play put him, the slant was short, and Wilson threw on his first step as designed."
+       },
+       {
+        "ask": "How had Malcolm Butler prepared for Seattle's goal-line pass in Super Bowl XLIX?",
+        "choices": [
+         "He had been beaten on it in practice by the scout team",
+         "He hadn't; the formation was new to him and he guessed",
+         "He had played against Kearse and Lockette in college",
+         "Belichick drew it up for him during a timeout"
+        ],
+        "answer": 0,
+        "why": "Beaten in practice, he said he remembered the formation, so he was not guessing. Kearse played at Washington and Lockette at Fort Valley State, not against West Alabama, and New England called no timeout."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Trailing by four with 26 seconds and one timeout at the 1, Seattle threw on second down because an incompletion stops the clock.",
+  "Pete Carroll saw New England's goal-line defense against his three receivers as a poor matchup for a run.",
+  "Kearse and Lockette lined up **stacked** so Kearse could screen Butler, but Brandon Browner jammed Kearse at the line of scrimmage.",
+  "Malcolm Butler, an undrafted rookie who had been beaten on the play in practice, broke on the slant and intercepted it at the goal line."
+ ],
+ "footnotes": {
+  "collinsworth": {
+   "kind": "digression",
+   "title": "On the broadcast",
+   "text": "Cris Collinsworth, analyzing the game for NBC, said, \"I cannot believe the call.\" Carroll defended the reasoning in later interviews, including one with Richard Sherman on Sherman's podcast."
+  },
+  "browner": {
+   "kind": "digression",
+   "title": "Browner's side",
+   "text": "Browner had been one of Seattle's original Legion of Boom corners, signed out of the Canadian Football League in 2011. He signed with New England as a free agent in 2014."
+  },
+  "practice": {
+   "kind": "technical",
+   "title": "The scout team",
+   "text": "Each week a team's backups run the next opponent's plays against its starting defense, copied from film onto cards. Belichick's staff had included Seattle's goal-line passes."
+  },
+  "comeback": {
+   "kind": "digression",
+   "title": "The comeback",
+   "text": "Brady completed 37 of 50 passes for 328 yards and four touchdowns, with two interceptions. The 37 completions were a Super Bowl record."
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "id": "legion",
+ "n": 301,
+ "branch": "seattle",
+ "needs": [
+  "match"
+ ],
+ "title": "How did the Legion of Boom play Cover 3?",
+ "teaches": "Pete Carroll's Seattle defense of 2011 to 2018: one deep safety, tall corners with the step-kick press, and the seam alert that answered Four Verticals",
+ "parts": [
+  {
+   "title": "Thirty seconds in the NFC title game",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "On January 19, 2014, the San Francisco 49ers trailed the Seattle Seahawks 23 to 17 in the NFC Championship Game, in Seattle, and had the ball at the Seattle 18 with 30 seconds left. Colin Kaepernick slipped away from defensive end Cliff Avril and threw for Michael Crabtree in the right corner of the end zone. Richard Sherman, Seattle's left cornerback, had run with Crabtree step for step. He leaped, got his left hand on the ball and tipped it up, and linebacker Malcolm Smith caught it.[^tip]"
+    },
+    {
+     "type": "text",
+     "text": "Kaepernick had thrown at a cornerback whom offenses had been throwing away from all season. Sherman led the NFL with eight interceptions in 2013. Seattle's secondary had a name by then, given in August 2012, when the strong safety, Kam Chancellor, asked listeners of a Seattle sports-radio show to suggest one: the **Legion of Boom**.[^name]"
+    }
+   ]
+  },
+  {
+   "title": "Fewest points, fewest yards",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The 2013 Seahawks allowed the fewest points in the NFL (231), the fewest yards (4,378) and took the ball away more often than any other team (39 times), the first defense to lead the league in all three since the 1985 Chicago Bears. Two weeks after the Tip they played the Denver Broncos in Super Bowl XLVIII. Peyton Manning had thrown 55 touchdown passes that season and Denver had scored 606 points, both NFL records. Seattle won 43 to 8, and Malcolm Smith was the game's most valuable player."
+    },
+    {
+     "type": "text",
+     "text": "Unlike Chicago's 46, which overwhelmed offenses with blitzes, Seattle mostly rushed four. Pete Carroll, the head coach, played Cover 3 on most early downs, with two corners and a safety each guarding a deep third of the field and four defenders underneath, and opponents knew it was coming."
+    }
+   ]
+  },
+  {
+   "title": "One safety and long corners",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Carroll learned defense as a 25-year-old graduate assistant at Arkansas in 1977, under the defensive coordinator Monte Kiffin, who later ran the Tampa 2 for Tony Dungy's Buccaneers. \"He taught me everything I know about defense,\" Carroll said. Kiffin's Tampa 2 kept two safeties deep. Carroll preferred one, the **middle of the field closed**, because it let the other safety play near the line as an eighth defender against the run, and it left his corners alone on the outside, where he wanted his best players."
+    },
+    {
+     "type": "text",
+     "text": "He went looking for unusual corners. Sherman, 6 feet 3, had played wide receiver at Stanford before switching to cornerback, and Seattle took him in the fifth round of the 2011 draft.[^sherman] Brandon Browner, 6 feet 4, came from the Calgary Stampeders of the Canadian Football League. Chancellor, the strong safety, was 6 feet 3 and about 230 pounds, a fifth-round pick in 2010 who played near the line like a linebacker. Behind them all was Earl Thomas, the first-round pick that same year, a free safety fast enough to cover the deep middle by himself and still reach either sideline."
+    }
+   ]
+  },
+  {
+   "title": "Step and kick",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A Cover 3 corner is responsible for the deep third of the field on his side, so the usual way to play it is to start seven or eight yards off the receiver and backpedal at the snap. Seattle's corners lined up close and used a press technique, the **step-kick**, that Carroll had first seen around 1981 from Willie Brown, the Hall of Fame cornerback who coached the Raiders' defensive backs.[^brown]"
+    },
+    {
+     "type": "text",
+     "text": "At the snap the corner takes a short, patient step with his outside foot and waits for the receiver to come within reach. Then he kicks his back foot out to keep his position, square, eyes on the receiver's numbers, and punches the receiver's chest with both hands. Seattle's coaches put it as \"step for patience, kick for position.\" The contact has to happen within five yards of the line of scrimmage, the limit the rules have set since 1978. The corner then turns and runs with the receiver from on top of him, between the receiver and the deep ball. A receiver jammed and rerouted at the line arrives late, which ruins the timing that quick passing games depend on."
+    }
+   ]
+  },
+  {
+   "title": "The seam alert",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Cover 3 has a well-known weakness. Four Verticals sends two receivers deep down the sidelines and two up the seams, the lanes between the hash marks and the numbers. The corners take the outside routes, but the one deep safety in the middle cannot cover both seams, which is why Four Verticals is the standard call against Cover 3."
+    },
+    {
+     "type": "text",
+     "text": "Seattle answered with a call its coaches named a **seam alert**. When a formation put two receivers on each side, the strong safety, down at linebacker depth, no longer dropped to a spot. If the inside receiver on his side ran up the seam, whether a slot receiver or a tight end, he went with him man to man, and the free safety shifted toward the other seam, so each of the four deep routes had a defender running with it. It was the match idea of Nick Saban's Cover 3 applied to the down safety, and Chancellor's size let him run with tight ends and still hit like a linebacker."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "Seattle's Cover 3 against Four Verticals. The ringed strong safety, Kam Chancellor, has a seam alert; Earl Thomas is alone in the deep middle. Then run it as plain Cover 3.",
+     "task": "Make the strong safety's read, then compare the two pills",
+     "goal": "read",
+     "options": {
+      "play": "legion"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Seattle tree",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Carroll's coordinators took the defense with them when they left. Gus Bradley became head coach of the Jacksonville Jaguars in 2013, Dan Quinn of the Atlanta Falcons in 2015, and Robert Saleh, a Seattle assistant, ran it as the 49ers' coordinator from 2017. By the end of the decade the one-high Cover 3 with match rules was one of the most common defenses in the league, often with Seattle's step-kick taught to the corners."
+    },
+    {
+     "type": "text",
+     "text": "The group itself came apart. Chancellor hurt his neck in 2017 and never played again. Seattle released Sherman after that season, and he signed with San Francisco. Thomas broke his leg in September 2018 and left for Baltimore the next spring. Seattle had led the league in fewest points allowed four years in a row, from 2012 to 2015, and that run ended with the group."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on Seattle's Cover 3.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "What made Seattle's 2013 defense unusual among the league's great defenses?",
+        "choices": [
+         "It rushed four and played Cover 3 on early downs",
+         "It blitzed on most downs, like the 1985 Bears",
+         "It played two deep safeties on almost every snap",
+         "It changed coverages on nearly every snap"
+        ],
+        "answer": 0,
+        "why": "Seattle beat offenses that knew which coverage was coming. The 46 was the blitzing defense, Seattle kept one safety deep rather than two, and it relied on one coverage more than on disguise."
+       },
+       {
+        "ask": "In the step-kick press, why does the corner take a short step and wait before contact?",
+        "choices": [
+         "To let the receiver come within reach before he punches",
+         "To stay off the receiver until five yards have passed",
+         "To give a safety time to rotate over the top",
+         "To show the quarterback a soft zone before the snap"
+        ],
+        "answer": 0,
+        "why": "The patient step lets the receiver come to him, and the kick keeps his position for the punch. Contact must come inside five yards, not after; no safety rotates over him, since the corner has the deep third himself; and the alignment is pressed, not soft."
+       },
+       {
+        "ask": "Why does Four Verticals trouble a plain Cover 3?",
+        "choices": [
+         "One deep safety cannot cover both seam routes",
+         "The corners cannot cover receivers along the sideline",
+         "Cover 3 has no defender in the deep middle",
+         "Four receivers leave too few blockers to protect the quarterback"
+        ],
+        "answer": 0,
+        "why": "Two seams against one middle safety leaves one open. The corners have the sideline routes, Cover 3 does have a deep middle defender, and protection is a separate problem."
+       },
+       {
+        "ask": "With a seam alert called, what does Seattle's strong safety do when the tight end runs up the seam?",
+        "choices": [
+         "Carries him up the seam man to man",
+         "Drops to his curl-flat spot and lets him go",
+         "Blitzes the quarterback to force a quick throw",
+         "Moves to the deep middle in place of the free safety"
+        ],
+        "answer": 0,
+        "why": "The down safety takes the second seam so the free safety has only one. Sinking to a spot is plain Cover 3, a blitz would leave the seam empty, and the free safety stays deep himself."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Seattle's 2013 defense led the NFL in points, yards and takeaways, and beat Denver's record-setting offense 43 to 8 in Super Bowl XLVIII.",
+  "Pete Carroll played Cover 3 with one deep safety on most downs and chose tall corners and a fast free safety to fit it.",
+  "The **step-kick** press has the corner step, wait for the receiver to commit, then kick back and jam him within five yards.",
+  "A **seam alert** sent the strong safety up the seam with the inside receiver on his side, which answered Four Verticals."
+ ],
+ "footnotes": {
+  "tip": {
+   "kind": "digression",
+   "title": "After the tip",
+   "text": "Sherman offered Crabtree a handshake, Crabtree shoved his face mask away, and Sherman drew a penalty for a choke sign. Minutes later, still on the field, he gave Fox's Erin Andrews a shouted interview. He later called his behavior immature and said he regretted it."
+  },
+  "name": {
+   "kind": "digression",
+   "title": "The name",
+   "text": "Fans answering on Twitter suggested Legion of Boom because the secondary brought the boom, its hard hits. It plays on the Legion of Doom, a team of villains in DC Comics cartoons."
+  },
+  "sherman": {
+   "kind": "digression",
+   "title": "From receiver to corner",
+   "text": "Sherman led Stanford in receiving as a freshman in 2006 and switched to cornerback for his last two seasons. A receiver's sense of routes helped him read where a throw was going, and Seattle drafted him 154th overall."
+  },
+  "brown": {
+   "kind": "digression",
+   "title": "Willie Brown",
+   "text": "Brown, an undrafted cornerback, played press coverage for the Broncos and Raiders from 1963 to 1978 and returned an interception 75 yards for a touchdown in Super Bowl XI. He entered the Hall of Fame in 1984 and coached Oakland's defensive backs in the years Carroll watched him."
+  }
+ }
+}

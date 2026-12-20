@@ -32,7 +32,10 @@ import { musicCity } from './musiccity';
 import { helmet } from './helmet';
 import { phillySpecial } from './phillyspecial';
 import { minneapolis } from './minneapolis';
+import { legion } from './legion';
+import { beastQuake } from './beastquake';
+import { xlix } from './xlix';
 
 export const PLAYS: Readonly<Record<string, Play>> = Object.fromEntries(
-  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher, release, seamDig, sprintOption, hotRoute, fireZone, choiceRoute, smash, zoneRead, wideZone, rpo, quarters, rotation, kickoff, immaculate, holyRoller, musicCity, helmet, phillySpecial, minneapolis].map((p) => [p.id, p]),
+  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher, release, seamDig, sprintOption, hotRoute, fireZone, choiceRoute, smash, zoneRead, wideZone, rpo, quarters, rotation, kickoff, immaculate, holyRoller, musicCity, helmet, phillySpecial, minneapolis, legion, beastQuake, xlix].map((p) => [p.id, p]),
 );
