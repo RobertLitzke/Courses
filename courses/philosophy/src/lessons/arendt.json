@@ -13,7 +13,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In May 1960, Israeli agents seized a man on a quiet street in a suburb of Buenos Aires, where he had lived for ten years as Ricardo Klement, a worker at a car factory. He was Adolf Eichmann, the SS officer who had organised the transport of millions of Jews from across Europe to the ghettos and death camps of the Holocaust. He was flown secretly to Israel. His trial opened in Jerusalem in April 1961, and he sat through it in a booth of bulletproof glass."
+          "text": "In May 1960, Israeli agents seized a man on a quiet street in a suburb of Buenos Aires, where he had lived for nearly ten years as Ricardo Klement, working at a Mercedes-Benz plant. He was Adolf Eichmann, the SS officer who had organised the transport of millions of Jews from across Europe to the ghettos and death camps of the Holocaust. Flown secretly to Israel, he stood trial in Jerusalem in April 1961, seated inside a booth of bulletproof glass."
         },
         {
           "type": "diagram",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "Among the reporters was Hannah Arendt, a German Jewish philosopher who had studied under Martin Heidegger[^scholem] and fled the Nazis herself. She had been arrested by the Gestapo in 1933, escaped to France, been held in an internment camp there in 1940, escaped again, and reached New York in 1941. Her book *The Origins of Totalitarianism* (1951) had made her famous. She went to Jerusalem for *The New Yorker*. There, the prosecution set out to show the court a monster."
+          "text": "Among the reporters sat Hannah Arendt, a German Jewish philosopher who had studied under Martin Heidegger[^scholem] and fled the Nazis herself. Arrested and released by the Gestapo in 1933 after eight days, she fled to France, was interned there in 1940, got away during the German invasion, and reached New York in 1941. Her book *The Origins of Totalitarianism* (1951) had made her famous. Reporting for *The New Yorker*, she watched prosecutors set out to put a monster on display."
         }
       ]
     },
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "What she saw was a middle-aged official who spoke in bureaucratic clichés, corrected small details of dates and departments, and insisted that he had had nothing against Jews personally. He had done his job, he said, and done it well; he had followed orders and the law. \"Officialese is my only language\", he told the court. According to Arendt, half a dozen psychiatrists had certified him as normal. He even claimed to have lived according to Kant's categorical imperative, from lesson 15, which he took to mean doing your duty as the law commands."
+          "text": "What Arendt saw instead was a middle-aged bureaucrat who spoke in stock phrases, fussed over dates and department names, and insisted he held nothing against Jews personally. He claimed he had only done his job well, obeying orders and the law. \"Officialese is my only language\", he told the court. According to Arendt, half a dozen psychiatrists declared him normal. He even insisted he had lived by Kant's categorical imperative (lesson 15), reading it as doing one's duty under the law.[^kant-eichmann]"
         },
         {
           "type": "text",
-          "text": "In her book *Eichmann in Jerusalem: A Report on the Banality of Evil* (1963), Arendt concluded that the trouble with Eichmann was precisely that so many were like him, \"neither perverted nor sadistic\" but \"terribly and terrifyingly normal\". She did not mean that what he had done was banal, or that he was innocent. She meant that great evil did not require a demonic character. It could be carried out by an ambitious, unremarkable man whose main failing was what she called **thoughtlessness**: an inability, or refusal, to think about what he was doing from the standpoint of anyone else, especially his victims."
+          "text": "In *Eichmann in Jerusalem: A Report on the Banality of Evil* (1963), Arendt wrote that the trouble with Eichmann was precisely that so many men resembled him, \"neither perverted nor sadistic\" and yet \"terribly and terrifyingly normal\". Far from excusing him or calling the Holocaust trivial, she was arguing that monstrous crimes require no demonic villain. An ambitious, unremarkable clerk can carry them out through what she called **thoughtlessness**: failing, or refusing, to picture what his actions meant from anyone else's standpoint, especially his victims'."
         },
         {
           "type": "interactive_diagram",
@@ -58,9 +58,9 @@
             ],
             "who": [
               "You chose the answer suggested by Arendt and by Milgram's experiments in the next part.",
-              "You chose a hopeful answer. Historians stress that people under the Nazis made real choices and some refused, though in the units they studied most did not.",
+              "You chose a hopeful answer. Historians stress that people under the Nazis made real choices and some refused, though in the units studied most went along.",
               "You chose the view Arendt wrote against.",
-              "The evidence in the next part has been argued over for 60 years."
+              "The evidence in the next part has been argued over for more than 60 years."
             ]
           }
         }
@@ -71,11 +71,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In August 1961, four months after the trial opened, a psychologist at Yale, Stanley Milgram, began a series of experiments that seemed to bear Arendt out. Volunteers were told they were taking part in a study of learning. Each was instructed to give electric shocks to a \"learner\" in the next room whenever he answered wrongly, raising the voltage each time, up to a switch marked 450 volts. The learner was an actor and received no shocks, but the volunteers did not know that. As the voltage rose he cried out, begged to stop, and then fell silent. When volunteers hesitated, a man in a grey lab coat told them calmly to continue."
+          "text": "In August 1961, four months after Eichmann's trial began, Yale psychologist Stanley Milgram started a series of experiments that seemed to back Arendt up. Told they were helping with a study of memory and learning, volunteers were instructed to deliver electric shocks to a \"learner\" in the next room for each wrong answer, stepping up the voltage to a switch marked 450 volts. The learner was an actor receiving no shocks (in the best-known versions, his protests ran off a tape), though volunteers believed they were real. As the dial climbed, he cried out, begged to stop and eventually fell silent. Whenever a volunteer hesitated, a man in a grey technician's coat calmly urged them to keep going."
         },
         {
           "type": "text",
-          "text": "Milgram described the experiment to psychiatrists and asked them to predict the result, and they expected only a tiny fraction to go to the end. In the best-known version, 26 of 40, nearly two thirds, went all the way to 450 volts. Milgram wrote that ordinary people, simply doing their jobs and without any particular hostility, can become agents in a terrible destructive process.[^milgram]"
+          "text": "When Milgram outlined the setup to psychiatrists beforehand, they predicted only a tiny fraction would push all the way. In the best-known version, 26 of 40 volunteers (nearly two thirds) went all the way to 450 volts. Ordinary people just doing their jobs, Milgram wrote, with no personal hostility, can become agents in a terrible destructive process.[^milgram]"
         }
       ]
     },
@@ -84,15 +84,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Arendt's book caused an uproar, mostly over a few pages about the Jewish councils that the Nazis forced to help organise deportations, which many readers took as blaming the victims. Her old friend, the scholar Gershom Scholem, wrote to accuse her of having no love for the Jewish people. She replied that she had never loved any people or collective, only persons. The controversy cost her many friends."
+          "text": "Arendt's book sparked an uproar, centred on a few pages about the Jewish councils the Nazis forced to help administer deportations, which many took as blaming the victims. Her old friend, the scholar Gershom Scholem, accused her in a letter of having no love for the Jewish people. She answered that she had never loved any people or collective, only persons. The row cost her many friendships."
         },
         {
           "type": "text",
-          "text": "Later historians raised a different objection. Tapes and notes from interviews Eichmann gave to a Dutch Nazi journalist in Argentina in the 1950s, studied in full only decades later, show a committed antisemite who boasted of his work and said he regretted that not all the Jews had been killed. The philosopher Bettina Stangneth argued in 2011 that the grey bureaucrat in the glass booth was a performance put on to save his life, and that Arendt, who did not know the tapes in full, was taken in.[^tapes]"
+          "text": "Later historians pressed a separate objection. Tapes and notes from 1950s interviews Eichmann gave a Dutch Nazi journalist in Argentina, examined in full decades afterwards, show a committed antisemite who boasted of his record and regretted leaving Jews alive. In 2011 the German philosopher Bettina Stangneth argued that the grey clerk inside the glass booth was partly an act staged to save his life, and that Arendt, lacking the full transcripts, fell for it.[^tapes]"
         },
         {
           "type": "text",
-          "text": "Even if Eichmann himself was not banal, the idea may still be true of many others, the clerks, railway officials and police who did their part of the work without strong feelings either way. Nor did Arendt's idea soften her own verdict on Eichmann. The book ends with what she thought the judges should have said to him: since he had supported and carried out a policy of not wanting to share the earth with the Jewish people and others, \"we find that no one, that is, no member of the human race, can be expected to want to share the earth with you. This is the reason, and the only reason, you must hang.\" Obeying orders was no excuse in her view, because \"in politics obedience and support are the same\"."
+          "text": "Even if Eichmann himself was more fanatical than Arendt thought, the banality thesis may still fit thousands of others: clerks, railway officials and police who kept the machinery running without strong hatred either way. Arendt herself showed no leniency towards Eichmann. Her book closes with the judgement she thought the court should have delivered: because he supported and carried out a policy of not wanting to share the earth with the Jewish people and others, \"we find that no one, that is, no member of the human race, can be expected to want to share the earth with you. This is the reason, and the only reason, you must hang.\" Following orders excused nothing in her view, because \"in politics obedience and support are the same\"."
         },
         {
           "type": "interactive_diagram",
@@ -111,9 +111,9 @@
             ],
             "who": [
               "You chose Arendt's answer: \"in politics obedience and support are the same\".",
-              "You chose the answer most courts give, which treats orders as reducing guilt but not removing it.",
+              "You chose the answer most courts take, treating superior orders as reducing guilt without erasing it.",
               "You chose Eichmann's defence. The Nuremberg principles of 1950 rejected it.",
-              "Many judges have struggled with exactly this question."
+              "Judges have wrestled with exactly this question for decades."
             ]
           }
         }
@@ -124,7 +124,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The banality of evil is still argued over, by historians, philosophers and psychologists. Most historians now think Eichmann himself was more fanatical than Arendt saw, but the broader claim, that ordinary people in ordinary jobs carried out most of the Holocaust, is supported by later research, such as Christopher Browning's study of a police battalion of middle-aged Hamburg men who shot tens of thousands of Jews in Poland. Milgram's experiments are still discussed, though later re-examination of his records found that many volunteers doubted the shocks were real, and that the experimenter's orders were less scripted than Milgram reported. Arendt's other books, on totalitarianism and on what she called the human condition, are widely read in political philosophy."
+          "text": "The banality of evil is still argued over across history, philosophy and psychology. Most historians now judge Eichmann himself to have been more ideological than Arendt saw, while backing her wider point that ordinary people in routine jobs carried out much of the Holocaust, as shown in Christopher Browning's study of middle-aged Hamburg policemen who shot tens of thousands of Jews in Poland.[^browning] Milgram's studies remain influential too, though archival work later revealed that many volunteers doubted the shocks were real and that experimenters strayed past Milgram's scripted prompts. Arendt's other works, on totalitarianism and on what she called the human condition, remain staples of political philosophy."
         },
         {
           "type": "quiz",
@@ -142,7 +142,7 @@
                   "Only bureaucrats are capable of evil"
                 ],
                 "answer": 0,
-                "why": "She meant that the doer was ordinary, not that the deeds were."
+                "why": "She meant the doer can be ordinary, while the deeds remain horrific."
               },
               {
                 "ask": "What did Arendt mean by Eichmann's thoughtlessness?",
@@ -153,7 +153,7 @@
                   "His refusal to answer the court's questions"
                 ],
                 "answer": 0,
-                "why": "He spoke in clichés and saw his work only as a job well done."
+                "why": "He hid behind clichés and treated mass deportation as a routine job done well."
               },
               {
                 "ask": "What did Milgram's best-known experiment find?",
@@ -164,7 +164,7 @@
                   "Most volunteers refused to take part at all"
                 ],
                 "answer": 0,
-                "why": "Psychiatrists had predicted a tiny fraction would go to the end."
+                "why": "Psychiatrists surveyed beforehand had predicted only a tiny fraction would go all the way."
               },
               {
                 "ask": "What did later historians find about Eichmann himself?",
@@ -175,7 +175,7 @@
                   "He was found mentally ill by the court"
                 ],
                 "answer": 0,
-                "why": "Stangneth argued in 2011 that his manner at the trial was partly an act. Not every historian agrees."
+                "why": "Stangneth argued in 2011 that his bland courtroom manner was partly an act, though historians continue to debate how much."
               }
             ]
           }
@@ -184,26 +184,36 @@
     }
   ],
   "summary": [
-    "**Great evil needs no demonic character.** Arendt found Eichmann terrifyingly normal, and the banality of evil means ordinary doers, not ordinary deeds, with thoughtlessness at the root.",
-    "**Ordinary people often obey harmful orders.** In Milgram's experiments nearly two thirds of volunteers went on to 450 volts, though later study found that many doubted the shocks were real.",
-    "**Eichmann was probably more fanatical than Arendt saw.** His interviews in Argentina show a committed antisemite, but later research supports her broader claim that ordinary people carried out most of the Holocaust.",
-    "**In politics, obedience counts as support.** Arendt held that following orders is no defence, because in politics obeying a policy and supporting it are the same."
+    "**Great evil needs no demonic character.** Arendt found Eichmann terrifyingly normal: the banality of evil describes ordinary doers committing terrible deeds through thoughtlessness.",
+    "**Ordinary people often obey harmful orders.** In Milgram's best-known setup, nearly two thirds of volunteers pushed to 450 volts, though later archival study found many doubted the shocks were real.",
+    "**Eichmann was probably more fanatical than Arendt saw.** His Argentine interviews show a committed antisemite, yet later research still backs her wider claim that ordinary people carried out much of the Holocaust.",
+    "**In politics, obedience counts as support.** Arendt rejected following orders as a defence, holding that obeying a policy amounts to supporting it."
   ],
   "footnotes": {
     "milgram": {
       "kind": "technical",
       "title": "Did Milgram know about Eichmann?",
-      "text": "Milgram, the son of Jewish immigrants, said he had the Holocaust in mind from the start, and in his 1974 book Obedience to Authority he quoted Arendt's idea of the banality of evil with approval."
+      "text": "Milgram, the son of Jewish immigrants, said he kept the Holocaust in mind from the outset, and in *Obedience to Authority* (1974) he cited Arendt's banality of evil approvingly."
     },
     "tapes": {
       "kind": "technical",
       "title": "The Sassen interviews",
-      "text": "In 1957 Eichmann recorded long conversations with Willem Sassen, a Dutch former SS member in Buenos Aires. Parts reached the prosecution in 1961, but the court admitted only a little of them, and the full material was examined only from the late 1990s."
+      "text": "In 1957 Eichmann recorded long talks in Buenos Aires with Willem Sassen, a Dutch former SS member and journalist. Excerpts reached the prosecution in 1961 (and parts had appeared in *Life* magazine in late 1960), though the court admitted little of them; scholars examined the full archive only from the late 1990s."
     },
     "scholem": {
       "kind": "digression",
       "title": "Heidegger's student",
-      "text": "As a student in the 1920s, Arendt had a love affair with her teacher Martin Heidegger, who later joined the Nazi party. She renewed their friendship after the war, which her critics have never forgiven."
+      "text": "As a student in the 1920s, Arendt had an affair with her teacher Martin Heidegger, who later joined the Nazi Party. She resumed their friendship after the war, a choice many of her critics found hard to understand."
+    },
+    "kant-eichmann": {
+      "kind": "technical",
+      "title": "Eichmann's Kant",
+      "text": "Kant asked whether anyone could rationally will their maxim as a universal law. Under questioning, Eichmann admitted dropping that test once the Final Solution began, switching instead to a Nazi rewrite coined by Hans Frank: act in such a way that the Führer, if he knew your action, would approve it."
+    },
+    "browning": {
+      "kind": "digression",
+      "title": "Ordinary Men",
+      "text": "In *Ordinary Men* (1992), Christopher Browning studied Reserve Police Battalion 101 in Poland. Told by their commander, Major Wilhelm Trapp, that anyone unable to shoot civilians could step aside, only about a dozen of nearly 500 men did. Historian Daniel Goldhagen countered in 1996 that deeply rooted German antisemitism, rather than peer pressure, drove them."
     }
   }
 }
