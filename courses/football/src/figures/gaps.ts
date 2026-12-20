@@ -60,7 +60,7 @@ const offense = (): PlayerDef[] => [
   off('H', 'H', 9.5, -2.2),
   off('Z', 'Z', 14, -2.2),
   off('QB', 'QB', 0, -5),
-  off('RB', 'RB', 1.6, -5, [[0.2, -2.6, 0.5], [-0.6, 1.5, 1.0], [-0.8, 5.5, 1.6]]),
+  off('RB', 'RB', 2.2, -5, [[0.2, -2.6, 0.5], [-0.6, 1.5, 1.0], [-0.8, 5.5, 1.6]]),
 ].map((p) => (['LT', 'LG', 'C', 'RG', 'RT', 'Y'].includes(p.id) ? { ...p, end: 'block' as const } : p));
 
 /** The defense with `box` men in the box (6, 7 or 8): the safeties walk down one at a time. */

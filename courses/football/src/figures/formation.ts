@@ -24,10 +24,10 @@ const VIEW = [-16, 16, -8, 3] as const;
 
 /** The four players the builder moves: where each stands on the line and off it. */
 const MOVERS = [
-  { id: 'X', on: [-14, -1], off: [-14, -2.2] },
-  { id: 'Y', on: [5.4, -1], off: [6.3, -2.2] },
-  { id: 'H', on: [9.5, -1], off: [9.5, -2.2] },
-  { id: 'Z', on: [14, -1], off: [14, -2.2] },
+  { id: 'X', name: 'split end', on: [-14, -1], off: [-14, -2.2] },
+  { id: 'Y', name: 'tight end', on: [5.4, -1], off: [6.3, -2.2] },
+  { id: 'H', name: 'slot', on: [9.5, -1], off: [9.5, -2.2] },
+  { id: 'Z', name: 'flanker', on: [14, -1], off: [14, -2.2] },
 ] as const;
 
 export interface FormationState {
@@ -44,7 +44,7 @@ export function formationPlayers(s: FormationState): PlayerDef[] {
       return off(m.id, m.id, x, y);
     }),
     off('QB', 'QB', 0, -5),
-    off('RB', 'RB', 1.6, -5),
+    off('RB', 'RB', 2.2, -5),
   ];
 }
 
@@ -58,14 +58,20 @@ export function judge(s: FormationState): { line: number; backs: number; eligibl
   return { line, backs: 11 - line, eligible: players.filter((p) => el2.has(p.id)).map((p) => p.id), covered, legal: line >= 7 };
 }
 
+/** A mover's letter with his position: "Y (tight end)". */
+const named = (id: string) => {
+  const m = MOVERS.find((x) => x.id === id);
+  return m ? `${id} (${m.name})` : id;
+};
+
 const names = (ids: string[]) => (ids.length <= 1 ? ids.join('') : `${ids.slice(0, -1).join(', ')} and ${ids[ids.length - 1]}`);
 
 export function sayFormation(s: FormationState): string {
   const j = judge(s);
   const head = `${j.line} on the line, ${j.backs} behind it.`;
   if (!j.legal) return `${head} Illegal formation: the rules need at least seven on the line, so this is a five-yard penalty before the play starts.`;
-  const cover = j.covered.length ? ` ${names(j.covered)} ${j.covered.length > 1 ? 'are' : 'is'} covered: with a teammate on the line outside, ${j.covered.length > 1 ? 'they' : 'he'} may block but not catch a forward pass.` : '';
-  return `${head} Legal. Eligible to catch a pass (ringed): ${names(j.eligible.filter((id) => id !== 'QB' && id !== 'RB'))}, the quarterback and the running back.${cover}`;
+  const cover = j.covered.length ? ` ${names(j.covered.map(named))} ${j.covered.length > 1 ? 'are' : 'is'} covered: with a teammate on the line outside, ${j.covered.length > 1 ? 'they' : 'he'} may block but not catch a forward pass.` : '';
+  return `${head} Legal. Eligible to catch a pass (ringed): ${names(j.eligible.filter((id) => id !== 'QB' && id !== 'RB').map(named))}, the quarterback and the running back.${cover}`;
 }
 
 export const formationFigure = figure(['rules'], (_ctx, t) => {
@@ -83,7 +89,7 @@ export const formationFigure = figure(['rules'], (_ctx, t) => {
     drawBoard(f.svg, lineup('formation', formationPlayers(s), VIEW), 0, COL, { ringed: j.eligible, clock: false });
     f.readout.textContent = sayFormation(s);
     for (const { id, b } of buttons) {
-      b.textContent = `${id}: ${s[id] ? 'on the line' : 'off the line'}`;
+      b.textContent = `${named(id)}: ${s[id] ? 'on' : 'off'} the line`;
       b.setAttribute('aria-pressed', String(s[id]));
     }
     if (!j.legal) seen.add('illegal');
@@ -123,13 +129,13 @@ export const PERSONNEL = [
   },
   {
     name: '11',
-    offense: () => [off('X', 'X', -14, -1), ...LINE(), off('Y', 'Y', 5.4, -1), off('H', 'H', 9.5, -2.2), off('Z', 'Z', 14, -2.2), off('QB', 'QB', 0, -5), off('RB', 'RB', 1.6, -5)],
+    offense: () => [off('X', 'X', -14, -1), ...LINE(), off('Y', 'Y', 5.4, -1), off('H', 'H', 9.5, -2.2), off('Z', 'Z', 14, -2.2), off('QB', 'QB', 0, -5), off('RB', 'RB', 2.2, -5)],
     defense: () => [def('LE', 'E', -5, 1), def('DT1', 'T', -1.5, 1), def('DT2', 'T', 2.2, 1), def('RE', 'E', 6.6, 1), def('W', 'W', -2.5, 4.5), def('M', 'M', 2, 4.5), def('N', 'N', 9.5, 5), def('CL', 'C', -14, 7), def('CR', 'C', 14, 7), def('SS', '$', 6, 11), def('FS', 'F', -6, 12)],
     say: '11 personnel: one running back, one tight end, three wide receivers, the NFL\'s most common grouping. The defense answers with nickel: a fifth defensive back (N) replaces a linebacker so a defender as quick as the slot receiver can line up over him.',
   },
   {
     name: '10',
-    offense: () => [off('X', 'X', -14, -1), ...LINE(), off('Z', 'Z', 14, -1), off('H', 'H', -9.5, -2.2), off('F', 'F', 9.5, -2.2), off('QB', 'QB', 0, -5), off('RB', 'RB', 1.6, -5)],
+    offense: () => [off('X', 'X', -14, -1), ...LINE(), off('Z', 'Z', 14, -1), off('H', 'H', -9.5, -2.2), off('F', 'F', 9.5, -2.2), off('QB', 'QB', 0, -5), off('RB', 'RB', 2.2, -5)],
     defense: () => [def('LE', 'E', -5, 1), def('DT1', 'T', -1.5, 1), def('DT2', 'T', 2.2, 1), def('RE', 'E', 5, 1), def('M', 'M', 0, 4.5), def('D', 'D', -9.5, 5), def('N', 'N', 9.5, 5), def('CL', 'C', -14, 7), def('CR', 'C', 14, 7), def('SS', '$', 6, 12), def('FS', 'F', -6, 12)],
     say: '10 personnel: one running back, no tight end, four wide receivers. The defense goes to dime: a sixth defensive back (D) takes a second linebacker\'s place, leaving one linebacker in the middle.',
   },
