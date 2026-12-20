@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**The sound.** The 555 from the last lesson has two waves in it, not one. The output on pin 3 is the one we listened to. The capacitor's own voltage, going up and down between 3 V and 6 V, is the other. Both repeat at the same rate, so both play the same note, but they do not sound alike. Switch between them below."
+          "text": "**The sound.** The 555 circuit from lesson 1 actually produces two different waveforms at the same time. Pin 3 carries the square output we listened to earlier, while the timing capacitor itself rises and falls smoothly between 3 V and 6 V. Both repeat at the exact same frequency and play the same musical note, yet their tone colors differ dramatically. Switch between them below."
         },
         {
           "type": "interactive_diagram",
@@ -18,7 +18,7 @@
         },
         {
           "type": "text",
-          "text": "The output is hollow, like the square in Synthesizers' *The clarinet and the flute*, and its spectrum is the square's recipe: strong odd harmonics, the even ones nearly missing. The capacitor's voltage is softer and closer to a flute. Its rounded triangle has the odd harmonics too, but they fade fast, and by the fifth there is very little left."
+          "text": "Pin 3 has the hollow bite of the square wave from Synthesizers' *The clarinet and the flute*, with strong odd harmonics and nearly silent even ones. The capacitor's rounded triangle sounds softer and closer to a flute: it also contains mostly odd harmonics, yet they drop off steeply, leaving almost nothing above the fifth harmonic."
         }
       ]
     },
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Pin 3 is high while the capacitor fills, through R1 and R2, and low while it drains, through R2 alone. So the output is high for a share of each cycle set by the two resistors, its **pulse width**:"
+          "text": "Pin 3 stays high while the capacitor charges through R1 and R2 together, and goes low while it drains through R2 alone. That ratio sets the fraction of each cycle the output spends high, called its **pulse width** (or duty cycle):"
         },
         {
           "type": "text",
@@ -35,7 +35,7 @@
         },
         {
           "type": "text",
-          "text": "With R1 at 1 kΩ and R2 at 32.3 kΩ the width is 51 per cent, close enough to a square that the even harmonics almost vanish. Move the share towards R1 and the output spends more of each cycle high and less low. The low part thins, and the pulse gets the nasal, reedy edge from *The clarinet and the flute*. In the figure, R2 goes down by half of whatever R1 goes up, so that R1 + 2 × R2 stays the same and the note stays on 220 Hz. Only the shape changes."
+          "text": "With R1 at 1 kΩ and R2 at 32.3 kΩ, the pulse width is 51 percent, close enough to a 50 percent square wave that even harmonics practically vanish. Shifting more resistance onto R1 lengthens the high time and narrows the low dip, adding the nasal, reedy bite from *The clarinet and the flute*. In the interactive circuit below, R2 automatically drops by half of whatever R1 increases so R1 + 2 × R2 stays fixed at 65.6 kΩ, holding the pitch steady at 220 Hz while you reshape the waveform.[^pwm]"
         },
         {
           "type": "interactive_diagram",
@@ -46,7 +46,7 @@
         },
         {
           "type": "text",
-          "text": "With R1 equal to R2 the output is high for two thirds of each cycle and low for one third. As *The clarinet and the flute* showed, a pulse whose short part is 1/n of the cycle has no nth harmonic, and here the short part is the low one, a third of the cycle, so the 3rd, 6th and 9th harmonics are gone. In this circuit the width can never go below 50 per cent, because filling always passes through more resistance than draining. A diode across R2 lifts that limit.[^diode]"
+          "text": "When R1 equals R2, the output stays high for two-thirds of each cycle and low for one-third. As *The clarinet and the flute* showed, any pulse whose narrow half lasts 1/n of the cycle cancels every nth harmonic: here the low dip takes one-third of the cycle, wiping out the 3rd, 6th, and 9th harmonics. Because charging always passes through more resistance than discharging in this basic wiring, the pulse width can never drop below 50 percent unless you add a diode across R2.[^diode]"
         }
       ]
     },
@@ -55,7 +55,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Watch the amber wave as the share moves. With R1 small, filling and draining take nearly the same time, and the capacitor goes up and down a rounded triangle. With R1 large, filling is slow and draining is quick: the voltage climbs for most of the cycle and then drops. That is a **ramp**, the shape of a saw wave."
+          "text": "Watch the amber capacitor wave as you shift resistance toward R1. With R1 small, charging and discharging take nearly equal time, tracing a rounded triangle. With R1 large, charging slows down while discharging stays fast: the voltage climbs steadily through most of the cycle and then drops sharply, forming a **ramp** close to a sawtooth wave."
         },
         {
           "type": "interactive_diagram",
@@ -66,11 +66,11 @@
         },
         {
           "type": "text",
-          "text": "A perfect saw has every harmonic, each one as strong as 1/n of the first. The 555's ramp comes close at the bottom of its spectrum but runs out of top: it has every harmonic, but above a point the higher ones fall away faster than a saw's. The reason is the drop. A true saw falls back in no time at all, and an instant jump is what feeds a wave's highest harmonics. The 555's capacitor takes 0.69 × R2 × C to drain, a short slope instead of a jump, and harmonics with periods shorter than that slope get little from it. The curve of the climb, which bends because it is a piece of an RC curve, matters much less; it mostly shifts the first few harmonics."
+          "text": "An ideal sawtooth carries every harmonic at amplitude 1/n of the fundamental. The 555's capacitor ramp matches that recipe across the lower harmonics, then loses brightness near the top. Its finite reset time explains why: an ideal sawtooth drops back vertically in zero time, feeding energy into arbitrarily high harmonics, whereas the 555's capacitor takes 0.69 × R2 × C to drain through R2. Harmonics whose cycles are shorter than that falling slope receive very little energy.[^slew] The slight exponential bend in the rising side matters far less, nudging mostly the lowest few harmonics."
         },
         {
           "type": "text",
-          "text": "The capacitor's voltage can't drive a speaker by itself. The speaker's 8 Ω across a 100 nF capacitor would drain it in under a microsecond and stop the oscillator. It has to go to an amplifier whose input takes very little current, such as a small LM386 board or a pair of powered computer speakers.[^buffer] The figures play every wave at the same loudness, as if the amplifier's volume were turned to match, so a change of shape is not heard as a change of level."
+          "text": "Unlike pin 3, the timing capacitor cannot drive an 8 Ω speaker directly: wiring 8 Ω across a 100 nF capacitor would drain it in less than a microsecond and stall the oscillator. Tapping the capacitor requires an amplifier with a high-impedance input that draws minimal current, such as a small LM386 amplifier board or powered computer speakers.[^buffer] The simulations here normalize loudness automatically so you hear pure timbre changes rather than volume swings."
         },
         {
           "type": "diagram",
@@ -84,15 +84,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A capacitor filling through a resistor slows down as it fills, because the voltage pushing current through the resistor shrinks. Fill it instead from a **constant current**, the same current whatever the capacitor's voltage, and its voltage rises in a straight line: a capacitor holding charge Q has a voltage Q / C, and a steady current adds charge at a steady rate."
+          "text": "A capacitor charging through a plain resistor slows down as it fills because the voltage left across the resistor shrinks. Feeding the capacitor from a **constant current** fixes that curve: since capacitor voltage equals charge divided by capacitance (Q / C), adding charge at a steady rate makes voltage climb in a perfectly straight line."
         },
         {
           "type": "text",
-          "text": "A transistor can supply that current. *A small current steering a big one* mentioned the in-between region where a transistor is neither fully on nor fully off; there its collector current is set by its base and hardly depends on the voltage across it. Many analogue synth oscillators are built this way: a transistor's steady current fills a capacitor in a straight line, and a comparator and a switch, like the 555's, empty it the moment it reaches a set level. The result is a clean, fast-dropping ramp, a true saw."
+          "text": "A single transistor can deliver that constant current. *A small current steering a big one* mentioned the in-between region where a transistor is neither fully on nor fully off; there its collector current is governed by its base and barely changes as collector voltage rises. Many analog synthesizer oscillators use this exact arrangement: a constant-current transistor charges a capacitor linearly, and a fast comparator-and-switch pair resets it to zero the instant it hits a threshold, yielding a razor-sharp sawtooth."
         },
         {
           "type": "text",
-          "text": "The other shapes are made from the ramp. Compare it with a steady voltage, using one more comparator, and the comparator's output is a pulse: high while the ramp is above the voltage and low while it is below. Raise the voltage and the pulse narrows, so the pulse width becomes a knob, or something lesson 4 can turn with a voltage. Other oscillators fill and empty the capacitor with equal currents and start from a triangle instead.[^cores]"
+          "text": "From that clean ramp, extra comparators derive the other classic synth shapes. Comparing the ramp against an adjustable DC voltage yields a pulse wave that sits high while the ramp exceeds the reference and low while it falls below. Turning the reference voltage smoothly narrows or widens the pulse, giving synths a dedicated pulse-width knob that lesson 4's control voltages can sweep. Other synth designs charge and discharge the capacitor with equal opposite currents to start from a triangle core instead.[^cores]"
         }
       ]
     },
@@ -101,7 +101,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The sound below is one of this circuit's two waves, at one share of R1 and R2. Play it, then play yours. First decide which wave it is: does it have the hollow, nasal colour of a pulse or the softer one of the capacitor? Then move the share until the two sound alike."
+          "text": "The target sound below comes from one of this circuit's two taps at a specific balance of R1 and R2. Compare it against your live circuit: listen first for whether it has the hollow, reedy edge of pin 3's pulse or the gentler tone of the capacitor, then adjust the balance until both match."
         },
         {
           "type": "interactive_diagram",
@@ -137,7 +137,7 @@
                   "One third"
                 ],
                 "answer": 0,
-                "why": "The width is (R1 + R2) / (R1 + 2 R2) = 20 / 30, so the output is high two thirds of the time."
+                "why": "Pulse width equals (R1 + R2) / (R1 + 2 × R2) = 20 / 30, so the output spends two-thirds of every cycle high."
               },
               {
                 "ask": "A pulse wave is high for two thirds of each cycle. Which harmonics does it leave out?",
@@ -147,7 +147,7 @@
                   "None; it has every harmonic"
                 ],
                 "answer": 0,
-                "why": "A pulse whose short part is 1/n of the cycle has no nth harmonic or multiples of it; here n is 3."
+                "why": "Whenever a pulse's narrower part occupies 1/n of the cycle, every nth harmonic drops to zero; here n = 3."
               },
               {
                 "ask": "Why can't the plain 555 astable circuit make an output that is high for less than half of each cycle?",
@@ -157,7 +157,7 @@
                   "Pin 3 cannot swing all the way to the supply voltage"
                 ],
                 "answer": 0,
-                "why": "The output is high while the capacitor fills, and filling passes through more resistance than draining."
+                "why": "Pin 3 stays high during charging, and charging through R1 + R2 always takes longer than discharging through R2 alone."
               },
               {
                 "ask": "Why does the ramp on a 555's timing capacitor have weaker top harmonics than a perfect saw?",
@@ -167,17 +167,17 @@
                   "It only swings between a third and two thirds of the supply"
                 ],
                 "answer": 0,
-                "why": "An instant jump feeds the highest harmonics; a sloped drop starves the harmonics whose periods are shorter than the slope."
+                "why": "High harmonics draw their energy from a near-instant vertical reset; a sloped fall starves harmonics whose periods are shorter than the fall time."
               },
               {
-                "ask": "How do many analogue synth oscillators make a straight ramp?",
+                "ask": "How do many analog synth oscillators make a straight ramp?",
                 "choices": [
                   "A transistor fills a capacitor with a constant current, and a switch empties it at a set level",
                   "A resistor fills a capacitor, and a filter straightens the curve",
                   "A diode in series with the resistor straightens the RC curve"
                 ],
                 "answer": 0,
-                "why": "A constant current adds charge at a steady rate, so the voltage climbs in a straight line until the reset."
+                "why": "Charging a capacitor with a constant current adds charge linearly, making voltage rise in a straight line until the reset switch discharges it."
               }
             ]
           }
@@ -186,26 +186,36 @@
     }
   ],
   "summary": [
-    "**A 555 offers a pulse and a ramp.** Pin 3 gives a pulse and the timing capacitor a rounded triangle or a ramp, both at the same pitch.",
-    "**R1 and R2 set the pulse width.** The output is high for (R1 + R2) / (R1 + 2 × R2) of each cycle, so without a diode it never drops below half.",
-    "**A slow drop dulls a ramp's top harmonics.** The quicker the capacitor drains compared with the whole cycle, the closer the ramp comes to a bright saw.",
-    "**Synth oscillators fill a capacitor from a steady current.** A constant current makes the voltage climb in a straight line, and a quick reset turns that into a clean saw."
+    "**A 555 produces a pulse and a ramp at once.** Pin 3 outputs a pulse wave while the timing capacitor traces a rounded triangle or ramp at the exact same pitch.",
+    "**R1 and R2 set the pulse width.** The output stays high for (R1 + R2) / (R1 + 2 × R2) of each cycle, staying above 50 percent unless a diode bypasses R2.",
+    "**A sloped reset softens a ramp's top harmonics.** The faster the capacitor drains relative to the full cycle, the closer its spectrum comes to a bright sawtooth.",
+    "**Analog synths charge capacitors with constant current.** Steady current yields a straight ramp, and a fast reset turns it into a clean sawtooth from which comparators can slice variable-width pulses."
   ],
   "footnotes": {
+    "pwm": {
+      "kind": "digression",
+      "title": "Pulse-width modulation",
+      "text": "When a slow oscillator sweeps a pulse wave's width continuously back and forth, different groups of harmonics fade in and out while the pitch stays fixed. Synthesizer players call this **pulse-width modulation** (PWM), a common way to make a single analog oscillator sound fuller and more animated."
+    },
     "diode": {
       "kind": "technical",
       "title": "The diode trick",
-      "text": "Put a diode across R2, pointing towards the capacitor. While filling, current takes the diode instead of R2, so filling goes through R1 alone (plus the diode's drop of about 0.7 V, which slows it a little). Draining still goes through R2, since the diode blocks current the other way. Now R1 sets the high part and R2 the low part, and either can be the shorter."
+      "text": "Wire a diode in parallel with R2, pointing toward the capacitor (cathode to pins 2 and 6). During charging, current bypasses R2 through the diode so R1 alone sets the high time (slightly slowed by the diode's ~0.7 V drop). During discharging, the diode blocks current so R2 sets the low time, letting pulse width sweep below 50 percent."
+    },
+    "slew": {
+      "kind": "technical",
+      "title": "How fast is a synth reset?",
+      "text": "Even real analog synthesizer sawtooths never reset in literally zero time: a discharge transistor typically empties the timing capacitor in a few microseconds. At 220 Hz, a 5-microsecond fall lasts roughly a thousandth of a cycle, leaving harmonics strong far past the 20 kHz limit of human hearing."
     },
     "buffer": {
       "kind": "technical",
       "title": "Listening without loading",
-      "text": "Anything that draws current from the timing capacitor changes the timing. A transistor wired as an emitter follower (Circuitry's *Turning it up*) copies the capacitor's voltage while drawing a hundred times less current than the load it feeds. Chip amplifiers such as the LM386 have an input resistance of about 50 kΩ, enough for a quick test but not nothing."
+      "text": "Any load that pulls current from the timing capacitor alters the oscillator's pitch and shape. An emitter-follower buffer (Circuitry's *Turning it up*) copies the capacitor's voltage while drawing roughly a hundred times less current than the stage it drives. An LM386 chip amp offers about 50 kΩ of input resistance, high enough for a quick bench test, though it still loads the capacitor and shifts the timing."
     },
     "cores": {
       "kind": "digression",
       "title": "Ramp cores and triangle cores",
-      "text": "Moog's oscillators and many later ones charge a capacitor with a constant current and reset it quickly: a ramp core. Others reverse the current at each level instead, so the capacitor goes up and down at the same rate: a triangle core. The ICL8038 function generator chip of the 1970s worked this way, and Buchla's oscillators often started from a triangle or a sine and folded it to add harmonics."
+      "text": "Moog oscillators and many East Coast designs use a **ramp core**: charging a capacitor with constant current and snapping it back to zero. **Triangle cores** reverse the constant current at each threshold instead, ramping up and down symmetrically; the 1970s Intersil ICL8038 function generator worked this way, and Don Buchla's West Coast oscillators commonly started from a triangle or sine wave and ran it through wavefolders to build rich harmonics."
     }
   }
 }

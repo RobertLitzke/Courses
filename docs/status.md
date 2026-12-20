@@ -32,7 +32,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
-| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
 | [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 
@@ -66,7 +66,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
-| Building an oscillator | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| Building an oscillator | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | The rot under the forest | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
 | Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 
@@ -919,9 +919,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | A capacitor that fills and empties (`timer`) |  | awaiting Gemini review (queued 2026-12-01) |  | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
-| 2 | Square, saw and their harmonics (`shapes`) |  | awaiting Gemini review (queued 2026-12-01) |  | Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries. |
-| 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-01) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
+| 1 | A capacitor that fills and empties (`timer`) |  | done |  | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
+| 2 | Square, saw and their harmonics (`shapes`) |  | done |  | Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries. |
+| 3 | A filter made of two parts (`filter`) |  | done |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
 | 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) |  | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
 ## The rot under the forest <a id="forest-floor"></a>
