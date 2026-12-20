@@ -28,7 +28,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
 | [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 5 | 9 | 0 | 4 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
-| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -62,7 +62,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
 | Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 5 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
-| Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -875,9 +875,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why the bands sit where they do (`bands`) |  | awaiting Gemini review (queued 2026-12-01) |  | The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level. |
-| 2 | A shore lifted overnight (`lifted`) |  | awaiting Gemini review (queued 2026-12-01) |  | What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not. |
-| 3 | A marsh that sank (`sunk`) |  | awaiting Gemini review (queued 2026-12-01) |  | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
+| 1 | Why the bands sit where they do (`bands`) |  | done |  | The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level. |
+| 2 | A shore lifted overnight (`lifted`) |  | done |  | What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not. |
+| 3 | A marsh that sank (`sunk`) |  | done |  | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
 | 4 | A shore that will move again (`next`) |  | awaiting Gemini review (queued 2026-12-01) |  | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
 
 ## The sky at 2000 mm <a id="big-zoom"></a>
