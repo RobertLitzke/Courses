@@ -13,7 +13,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Take a heap of sand, 10,000 grains. Take away one grain. It is still a heap: one grain cannot make the difference between a heap and not a heap. Take away another, and the same is true. But keep going, one grain at a time, and you eventually have a single grain, or none, which is certainly not a heap. Somewhere along the way, it stopped being one. Where?"
+          "text": "Start with a heap of sand, 10,000 grains. Remove one grain, and it stays a heap: a single grain cannot turn a heap into a non-heap. Remove another, and the same holds. Keep pulling grains away one by one, though, and you end up with a single grain (or none), which is plainly no heap. Somewhere along the way it stopped being one. Where?"
         },
         {
           "type": "diagram",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "The puzzle is credited to **Eubulides of Miletus**, a Greek philosopher of the 4th century BC and a rival of Aristotle. Eubulides is also credited with the liar paradox (a man says he is lying: is what he says true or false?). It is called the **sorites**, from the Greek *sōros*, a heap. Eubulides told a version about baldness too: pulling out one hair never makes a man bald, yet pull them one at a time and he ends up bald.[^eubulides]"
+          "text": "The puzzle is credited to **Eubulides of Miletus**, a 4th-century BC Greek philosopher and rival of Aristotle, who is also credited with the liar paradox (a man declares he is lying: true or false?). Logicians call the heap puzzle the **sorites**, from the Greek *sōros* (heap). Eubulides offered a baldness version too: plucking one hair turns nobody bald, yet plucking them one at a time leaves a bald head.[^eubulides]"
         },
         {
           "type": "diagram",
@@ -59,11 +59,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The problem is not about sand. It arises for any **vague** word: a word that has clear cases, clear non-cases, and borderline cases in between, with no sharp boundary. Tall, bald, rich, old, red, child, crowd and heap are all vague. Most of the words we use are vague, and they work perfectly well in ordinary life. The trouble starts when a law or a rule needs a line."
+          "text": "The puzzle reaches well past sand. It hits every **vague** word: terms with clear cases, clear non-cases and borderline cases between them, lacking any sharp boundary. Tall, bald, rich, old, red, child, crowd and heap all work this way. Most everyday words are vague and serve us smoothly until a rule or statute demands a hard line."
         },
         {
           "type": "text",
-          "text": "The law usually draws one by decision. A person becomes an adult for voting at 18, not because anything changes on the birthday, but because some line is needed. A driver in England is over the limit at 80 milligrams of alcohol per 100 millilitres of blood, though a driver at 79 is barely safer than one at 81. These lines are useful precisely because they are sharp, and arbitrary for the same reason. The philosophical question is whether the words themselves, before any law, have sharp lines."
+          "text": "Law solves the trouble by stipulation. In Britain you gain the vote at 18, even though nothing transforms overnight on that birthday; the law simply needs a fixed line. In England and Wales the drink-driving limit is 80 milligrams of alcohol per 100 millilitres of blood, though someone at 79 is barely safer than someone at 81. Sharp legal lines work precisely because they are sharp, and feel arbitrary for the same reason. Philosophy asks whether vague words carry hidden sharp lines before any law steps in."
         },
         {
           "type": "interactive_diagram",
@@ -79,15 +79,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Degrees of truth.** Some philosophers say truth comes in degrees, like tallness. \"10,000 grains is a heap\" is fully true, \"one grain is a heap\" is fully false, and in between the truth slides smoothly down. The second premise of the paradox is then nearly true for each step but not quite, and thousands of tiny losses add up to the whole. The mathematics comes from the **fuzzy logic** of the engineer Lotfi Zadeh, introduced in 1965[^fuzzy] and now used in washing machines and camera autofocus. Critics object that it gives exact numbers, such as \"true to degree 0.62\", to things that are not exact either."
+          "text": "**Degrees of truth.** One camp holds that truth itself comes in degrees, like tallness. \"10,000 grains is a heap\" is fully true, \"one grain is a heap\" is fully false, and between them truth slides steadily downwards. Each application of the second premise sits almost at full truth, yet thousands of tiny drops pile up into a falsehood. The maths draws on **fuzzy logic**, introduced by engineer Lotfi Zadeh in 1965[^fuzzy] and used inside washing machines and camera autofocus. Critics complain it assigns crisp numbers, like \"true to degree 0.62\", to concepts that are fuzzy through and through."
         },
         {
           "type": "text",
-          "text": "**Supervaluation.** Others, following Kit Fine in 1975, say a vague word could be made sharp in many acceptable ways: draw the line at 50 grains, or 60, or 100. A sentence is true if it is true on every acceptable way of drawing the line, false if false on all of them, and borderline otherwise. \"75 grains is a heap\" is borderline. But \"there is a last heap\" comes out true, since it holds on every way of drawing the line, even though there is no particular number of which it is true. Critics find that strange."
+          "text": "**Supervaluation.** Following Kit Fine in 1975, another camp says a vague word allows many acceptable ways to draw a sharp line: 50 grains, 60, or 100. A statement counts as true if it holds under every acceptable line, false if it fails under all of them, and borderline otherwise. That leaves \"75 grains is a heap\" borderline, yet makes \"there is a last heap\" come out true, because *every* sharp line picks some last heap, even though no particular number qualifies.[^excluded-middle] Critics find that verdict peculiar."
         },
         {
           "type": "text",
-          "text": "**Epistemicism.** The boldest answer, defended by Timothy Williamson in 1994, is that there really is a sharp line. Somewhere there is a number of grains that makes a heap, while one fewer does not. We cannot know where it is, because our use of the word does not settle it in a way we can detect; but it is there. This keeps ordinary logic intact, at the cost of a fact that nobody could ever discover."
+          "text": "**Epistemicism.** The boldest reply, defended by Timothy Williamson in 1994, insists that a sharp line really exists. Some exact grain count forms a heap while one fewer does not. We simply cannot know which number it is, because everyday usage never reveals the boundary clearly enough to spot.[^margin-for-error] Epistemicism keeps classical logic intact at the steep price of an unknowable fact."
         },
         {
           "type": "interactive_diagram",
@@ -106,15 +106,15 @@
             ],
             "who": [
               "You chose Williamson's epistemicism.",
-              "You chose the answer of degree theorists.",
-              "You chose an answer some philosophers give, who think there is no fact here to find. Supervaluation is subtler: it says \"some grain makes the difference\" is true, though no particular grain does.",
-              "Philosophers who work on vagueness are divided too."
+              "You chose the degree-theorist answer.",
+              "You chose a reply held by philosophers who deny there is a hidden fact here. Supervaluationism sits closer to the middle: \"some grain makes the difference\" comes out true, though no specific grain does.",
+              "Specialists working on vagueness remain split too."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Each answer faces a further problem, called **higher-order vagueness**: the boundary between clear heaps and borderline heaps seems just as vague as the boundary between heaps and non-heaps."
+          "text": "Every approach that accepts borderline cases also runs into **higher-order vagueness**: the border between clear heaps and borderline heaps looks every bit as fuzzy as the border between heaps and non-heaps."
         }
       ]
     },
@@ -123,7 +123,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The sorites is still argued over, and there is no agreed answer. All three theories have serious defenders. The puzzle matters outside philosophy wherever a gradual change has to meet a sharp rule: for example, in debates over when a fetus becomes a person, where each day of development is a tiny change and yet the law needs a line. Arguments of the form \"one more cannot make a difference\" are sorites arguments, and recognising them is useful whichever theory is right."
+          "text": "The sorites paradox is still argued over, with all three camps keeping serious defenders and no consensus in sight. It matters outside philosophy wherever gradual shifts collide with sharp rules, such as debates over when a fetus becomes a person, where each day brings a tiny change while law demands a cutoff. Whenever someone claims \"one more cannot make a difference\", you are looking at a sorites argument, and spotting the pattern helps regardless of which theory you favour."
         },
         {
           "type": "quiz",
@@ -141,7 +141,7 @@
                   "Its meaning has changed over the centuries"
                 ],
                 "answer": 0,
-                "why": "Tall, bald, heap, red and child are all vague."
+                "why": "Tall, bald, heap, red and child all behave this way."
               },
               {
                 "ask": "What does epistemicism say about the heap?",
@@ -152,7 +152,7 @@
                   "The word heap is meaningless, so no sentence using it is true"
                 ],
                 "answer": 0,
-                "why": "Williamson defended it in 1994. It keeps ordinary logic at the cost of an unknowable fact."
+                "why": "Defended by Williamson in 1994, it preserves ordinary logic by accepting an unknowable sharp boundary."
               },
               {
                 "ask": "How does the degrees-of-truth theory answer the paradox?",
@@ -163,7 +163,7 @@
                   "It says only legal definitions can settle the question"
                 ],
                 "answer": 0,
-                "why": "Its mathematics is Zadeh's fuzzy logic."
+                "why": "Its mathematical tool is Zadeh's fuzzy logic."
               },
               {
                 "ask": "What is higher-order vagueness?",
@@ -174,7 +174,7 @@
                   "Vague words can be made precise by adding more vague words"
                 ],
                 "answer": 0,
-                "why": "Every theory that admits borderline cases has to face it."
+                "why": "Any theory allowing borderline cases has to account for this second blurry edge."
               }
             ]
           }
@@ -183,20 +183,30 @@
     }
   ],
   "summary": [
-    "**One grain never seems to unmake a heap.** Yet removing grains one at a time ends at a single grain, which is not a heap.",
-    "**Vague words have borderline cases, not sharp lines.** Tall, bald, rich and child work this way, and laws draw sharp lines by decision, useful and arbitrary for the same reason.",
-    "**Three theories offer answers to vagueness.** Degrees of truth, supervaluation over every acceptable line, and Williamson's epistemicism, which posits a sharp line nobody can know, all have serious defenders."
+    "**One grain seems unable to unmake a heap.** Removing grains one by one still ends at a single grain, which is plainly no heap.",
+    "**Vague words carry borderline cases instead of sharp edges.** Terms like tall, bald, rich and child work smoothly in ordinary life, while laws draw sharp lines by decision, useful and arbitrary for the same reason.",
+    "**Three theories remain live contenders.** Degrees of truth, supervaluation across acceptable lines, and Williamson's epistemicism (an unknowable sharp cutoff) all keep serious defenders."
   ],
   "footnotes": {
     "eubulides": {
       "kind": "digression",
       "title": "Eubulides' other puzzles",
-      "text": "Diogenes Laertius, writing about six centuries later, credits Eubulides with seven puzzles, among them the liar, the heap, the bald man, the hooded man and the horned man (*Lives* 2.108), though some may have come from others in his circle. In the **hooded man**, you know your father, and you do not know the man in front of you whose head is covered. But the hooded man is your father, so you seem both to know and not to know him. The trick is that knowing who someone is differs from recognising them under one disguise or description, a puzzle Gottlob Frege took up again in 1892 with the morning star and the evening star, which are both Venus. In the **horned man**, what you have not lost, you still have. You have not lost any horns, so you have horns. The first premise sounds safe because it is true of your keys, but it quietly assumes you had the thing in the first place. Not everyone was amused. A comic poet quoted by Diogenes mocked Eubulides for asking about horns, and the Roman Stoic Seneca cited the horned man as the kind of word game a philosopher should not waste time on (*Letters* 49)."
+      "text": "Diogenes Laertius, writing roughly six centuries later, credits Eubulides with seven puzzles, including the liar, the heap, the bald man, the hooded man and the horned man (*Lives* 2.108), though some may have originated inside his circle. In the **hooded man**, you know your father, fail to recognise the hooded stranger standing opposite you, and yet the stranger *is* your father. Knowing someone differs from recognising them under a disguise, a distinction Gottlob Frege revisited in 1892 with the morning star and evening star (both Venus). In the **horned man**, whatever you have not lost you still have; you have not lost horns, so you must have horns, sneaking in the assumption you owned horns to begin with. Seneca later waved the horned man away as pointless wordplay (*Letters* 49)."
     },
     "fuzzy": {
       "kind": "technical",
       "title": "Fuzzy logic in machines",
-      "text": "Fuzzy controllers let machines respond smoothly to vague inputs such as \"quite dirty\" or \"a bit dark\". Sendai's subway in Japan, opened in 1987, used one to control braking and acceleration."
+      "text": "Fuzzy controllers let hardware respond smoothly to gradual inputs like \"fairly dirty\" or \"slightly dark\". Opened in July 1987, Japan's Sendai subway became a showcase example, using fuzzy logic to control acceleration and braking."
+    },
+    "excluded-middle": {
+      "kind": "technical",
+      "title": "Supertruth and either/or",
+      "text": "Supervaluationism produces another quirk: \"Either 75 grains is a heap or 75 grains is not a heap\" comes out fully true, because every sharp cutoff settles it one way or the other, even though neither half is true on its own."
+    },
+    "margin-for-error": {
+      "kind": "technical",
+      "title": "Why the cutoff stays hidden",
+      "text": "Williamson backs epistemicism with a margin-for-error principle: if 75 grains forms a heap while 74 does not, our rough judgement cannot distinguish adjacent piles. Even if someone guessed 75 correctly, they could never *know* it, because 74 would look identical."
     }
   }
 }
