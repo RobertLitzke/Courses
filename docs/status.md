@@ -21,11 +21,11 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
-| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 38 | 0 | 7 | 10 |
+| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 35 | 0 | 7 | 13 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 45 | 0 | 0 | 9 |
+| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
 | [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 4 | 9 | 0 | 5 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -55,11 +55,11 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
-| Fabric & Form | 0.3 beta | 2026-11-28 | no: 38 to copy-edit, 7 awaiting photos |
+| Fabric & Form | 0.3 beta | 2026-11-28 | no: 35 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 45 to copy-edit |
+| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
 | Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 4 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -630,10 +630,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 2 | Why does wool itch and silk shine? (`fibres`) |  | done |  | Flax, wool, cotton and silk; plant against animal fibre; staple length, crimp and scales; preparing fibre; how each was domesticated. |
 | 3 | How long did it take to spin a sail? (`spinning`) |  | done |  | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
 | 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | done |  | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
-| 5 | Why does colour wash out? (`dye`) |  | awaiting Gemini review (queued 2026-11-27) |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
-| 6 | Why was purple reserved for emperors? (`purple`) |  | awaiting Gemini review (queued 2026-11-27) |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
+| 5 | Why does color wash out? (`dye`) |  | done |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
+| 6 | Why was purple reserved for emperors? (`purple`) |  | done |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
 | 7 | How long did China keep silk to itself? (`silk`) |  | done |  | Sericulture; silk as Han and Tang currency and tribute; why the secret and the single road are myths; Sogdian merchants; land and sea routes. |
-| 8 | How did Han weavers store a pattern? (`pattern`) |  | awaiting Gemini review (queued 2026-11-27) |  | Pattern shafts as physical stored instructions; the Laoguanshan pattern looms; figured silk; drawlooms and the drawboy. |
+| 8 | How did Han weavers store a pattern? (`pattern`) |  | done |  | Pattern shafts as physical stored instructions; the Laoguanshan pattern looms; figured silk; drawlooms and the drawboy. |
 | 9 | Why are so many cloth words Arabic and Persian? (`words`) |  | awaiting Gemini review (queued 2026-11-27) |  | Cotton's spread across the Islamic world and the Mediterranean; tiraz workshops; Damascus, Mosul, Fustat and Bursa; Turkey red. |
 | 10 | How did sheep pay for a war? (`wool`) |  | awaiting Gemini review (queued 2026-11-27) |  | The medieval wool trade from England to Flanders and Florence; export duties and Edward III's wool scheme; the Calais staple; guilds; fulling mills and the debate over a medieval industrial revolution. |
 | 11 | How did the Inca run an empire on cloth? (`inca`) |  | awaiting Gemini review (queued 2026-11-27) |  | Cloth as Inca state wealth; fine cumbi and everyday awasqa; labour tribute and qullqa storehouses; ritual burning and military reward; the khipu; Paracas and Wari before the Inca; Spanish obrajes and cochineal. |
@@ -769,9 +769,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | Why does labradorite flash blue? (`labradorite`) |  | done |  | Colour from structure rather than from atoms: labradorite's thin layers, moonstone's sheen and opal's stacked spheres; and anorthosite, the rock of plagioclase, on Earth and on the Moon. |
 | 8 | How can a rock be woven into cloth? (`fibre`) |  | done |  | The silica tetrahedron and the structures it builds, why each breaks as it does, the dark minerals by shape, garnet and tourmaline, and asbestos with its dust warning. |
 | 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | done |  | Quartz too fine to see: flint, chert, chalcedony, agate and jasper, their waxy lustre, shell fracture and glowing edges, why they knap well, where they form, and petrified wood. |
-| 10 | How does a hollow rock fill with crystals? (`geode`) |  | awaiting Gemini review (queued 2026-12-08) |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
-| 11 | Why is copper named after an island? (`copper`) |  | awaiting Gemini review (queued 2026-12-08) |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
-| 12 | Where did Stonehenge's stones come from? (`texture`) |  | awaiting Gemini review (queued 2026-12-08) |  | Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from. |
+| 10 | How does a hollow rock fill with crystals? (`geode`) |  | done |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
+| 11 | Why is copper named after an island? (`copper`) |  | done |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
+| 12 | Where did Stonehenge's stones come from? (`texture`) |  | done |  | Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from. |
 | 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | awaiting Gemini review (queued 2026-12-08) |  | Coarse igneous rocks: crystal size from cooling, colour from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer. |
 | 14 | Why did pumice float across an ocean? (`lava`) |  | awaiting Gemini review (queued 2026-12-08) |  | Fine-grained and glassy volcanic rocks named honestly at group level, gas bubbles and why pumice floats, scoria, amygdules, tuff, obsidian traced to its volcano, and the magnet on basalt. |
 | 15 | Why did city sidewalks come from one kind of stone? (`sandstone`) |  | awaiting Gemini review (queued 2026-12-08) |  | Sedimentary rocks by grain size (the Wentworth scale) and feel, sorting and rounding, sand's journey from greywacke and arkose to quartz sandstone, why some sandstones split into flagstones, shale and argillite, and conglomerate against breccia. |
