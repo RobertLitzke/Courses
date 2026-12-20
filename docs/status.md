@@ -20,7 +20,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 8 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 24 | 0 | 6 | 18 |
+| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 21 | 0 | 6 | 21 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -54,7 +54,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 8 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
-| Philosophy | 0.3 beta | 2026-11-28 | no: 24 to copy-edit, 6 awaiting photos |
+| Philosophy | 0.3 beta | 2026-11-28 | no: 21 to copy-edit, 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -595,9 +595,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 16 | Would you obey God if he told you to kill your son? (`leap`) |  | done |  | Faith without proof: Pascal's wager and the many-gods objection, Kierkegaard's Abraham, the knight of faith, and anxiety. |
 | 17 | Is it better to be Socrates dissatisfied than a pig satisfied? (`mill`) |  | done |  | Bentham's utilitarianism, Mill's higher pleasures, the harm principle, and Nozick's experience machine. |
 | 18 | Who killed God? (`nietzsche`) |  | done |  | The death of God, nihilism, master and slave morality, eternal recurrence, the Übermensch, and how his sister's editing let the Nazis claim him. |
-| 19 | Are you condemned to be free? (`sartre`) |  | awaiting Gemini review (queued 2026-11-28) |  | Existence before essence, the student's dilemma, anguish, bad faith and the café waiter, and why existentialism is not nihilism. |
-| 20 | Is a woman born or made? (`beauvoir`) |  | awaiting Gemini review (queued 2026-11-28) |  | The Second Sex, the Other, freedom in a situation, and Sor Juana and Wollstonecraft before her. |
-| 21 | Should we imagine Sisyphus happy? (`camus`) |  | awaiting Gemini review (queued 2026-11-28) |  | The absurd, revolt, and the 1952 quarrel with Sartre. |
+| 19 | Are you condemned to be free? (`sartre`) |  | done |  | Existence before essence, the student's dilemma, anguish, bad faith and the café waiter, and why existentialism is not nihilism. |
+| 20 | Is a woman born or made? (`beauvoir`) |  | done |  | The Second Sex, the Other, freedom in a situation, and Sor Juana and Wollstonecraft before her. |
+| 21 | Should we imagine Sisyphus happy? (`camus`) |  | done |  | The absurd, revolt, and the 1952 quarrel with Sartre. |
 | 22 | What rules would you pick before you knew who you'd be? (`rawls`) |  | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | The veil of ignorance, the difference principle, Harsanyi and Nozick. |
 | 23 | Would you ruin your clothes to save a drowning child? (`singer`) |  | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | Singer's drowning child, the trolley problem as Foot meant it, and effective altruism. |
 | 24 | What is it like to be a bat? (`bat`) |  | awaiting Gemini review (queued 2026-11-28) |  | Consciousness: Nagel's bat, the Chinese room, and whether a chatbot could feel pain. |
