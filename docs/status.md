@@ -23,7 +23,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 35 | 0 | 7 | 13 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
-| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
 | [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 5 | 9 | 0 | 4 |
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 35 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
-| Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
 | Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 5 to copy-edit, 9 to fact-check |
@@ -695,9 +695,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Fibres from a stem (`flax`) |  | awaiting Gemini review (queued 2026-12-01) |  | The long fibre cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue round them, and why linen is strong and hardly stretches. |
-| 2 | A seed's hairs (`cotton`) |  | awaiting Gemini review (queued 2026-12-01) |  | How a cotton fibre grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
-| 3 | One molecule, from linen to rayon (`cellulose`) |  | awaiting Gemini review (queued 2026-12-01) |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
+| 1 | Fibers from a stem (`flax`) |  | done |  | The long fiber cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue around them, and why linen is strong and hardly stretches. |
+| 2 | A seed's hairs (`cotton`) |  | done |  | How a cotton fiber grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
+| 3 | One molecule, from linen to rayon (`cellulose`) |  | done |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
 | 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) |  | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
 
 ## Kitchen Theory <a id="cooking"></a>
