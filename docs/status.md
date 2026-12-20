@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 48 | 0 | 0 | 6 |
-| [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 3 | 9 | 0 | 6 |
+| [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 4 | 9 | 0 | 5 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 48 to copy-edit |
-| Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 3 to copy-edit, 9 to fact-check |
+| Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 4 to copy-edit, 9 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 1 awaiting photos |
@@ -821,7 +821,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why does a team get four tries to go ten yards? (`downs`) |  | done |  | The field, downs and distance, scoring, and the line of scrimmage that split football from rugby. |
+| 1 | Why does a team get four tries to go ten yards? (`downs`) |  | awaiting Gemini review (queued 2026-12-20) |  | The field, downs and distance, scoring, and the line of scrimmage that split football from rugby. |
 | 2 | What makes a formation legal? (`formation`) |  | done |  | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
 | 3 | Why does an offense count the defenders in the box? (`gaps`) |  | done |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
 | 4 | Why do receivers run past the first-down marker? (`routes`) |  | done |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |

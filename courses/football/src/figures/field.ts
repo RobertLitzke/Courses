@@ -13,7 +13,7 @@ import { COL } from './kit';
 const S = 4.4;
 const PAD = 18;
 const W = 120 * S + PAD * 2;
-const H = 53.33 * S + PAD * 2 + 26;
+const H = 53.33 * S + PAD * 2 + 26 + 16;
 const x = (yd: number) => PAD + (yd + 10) * S; // yd from the left goal line; end zones are -10 to 0 and 100 to 110
 const y = (yd: number) => PAD + 26 + yd * S; // yd across from the top sideline
 /** NFL hash marks: 70 ft 9 in in from each sideline. */
@@ -51,7 +51,7 @@ export function fieldStill(): { node: HTMLElement } {
     label(x(35), PAD + 14, 'line to gain', { size: 'small', fill: COL.ink, bold: true }),
     line(x(25) - 2, PAD + 18, x(25), y(0), COL.ink, 1),
     line(x(35) + 2, PAD + 18, x(35), y(0), COL.ink, 1),
-    label(x(-10), PAD + 14, '← 120 yards, goal line to goal line 100 →', { size: 'small', soft: true }),
+    label(x(50), y(53.33) + 16, '100 yards between the goal lines, 120 from end line to end line', { anchor: 'middle', size: 'small', soft: true }),
   );
   s.svg.append(...parts);
   return { node: s.node };
