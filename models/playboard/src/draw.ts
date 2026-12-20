@@ -78,6 +78,21 @@ function field(play: Play, v: View, c: BoardColors): SVGElement {
     const out = sx < mid ? [0, v.px(sx) - 2] : [v.px(sx) + 2, v.w];
     g.append(svg('rect', { x: out[0], y: 0, width: Math.max(0, out[1] - out[0]), height: v.h, fill: '#2a2f2a', 'fill-opacity': 0.55 }));
   }
+  if (play.goal !== undefined && play.goal < y1) {
+    // The end zone: plain turf (no yard lines or hash marks), a wash, the goal line and the end line.
+    const top = Math.min(y1, play.goal + 10);
+    g.append(svg('rect', { class: 'pb-endzone', x: 0, y: v.py(top), width: v.w, height: v.py(play.goal) - v.py(top), fill: c.turf }));
+    g.append(svg('rect', { x: 0, y: v.py(top), width: v.w, height: v.py(play.goal) - v.py(top), fill: c.chalk, 'fill-opacity': 0.08 }));
+    g.append(svg('line', { class: 'pb-goal', x1: 0, x2: v.w, y1: v.py(play.goal), y2: v.py(play.goal), stroke: c.chalk, 'stroke-width': 4 }));
+    if (play.goal + 10 < y1) g.append(svg('line', { x1: 0, x2: v.w, y1: v.py(play.goal + 10), y2: v.py(play.goal + 10), stroke: c.chalk, 'stroke-width': 2.5 }));
+  }
+  if (play.ownGoal !== undefined && play.ownGoal > y0) {
+    const bottom = Math.max(y0, play.ownGoal - 10);
+    g.append(svg('rect', { class: 'pb-endzone', x: 0, y: v.py(play.ownGoal), width: v.w, height: v.py(bottom) - v.py(play.ownGoal), fill: c.turf }));
+    g.append(svg('rect', { x: 0, y: v.py(play.ownGoal), width: v.w, height: v.py(bottom) - v.py(play.ownGoal), fill: c.chalk, 'fill-opacity': 0.08 }));
+    g.append(svg('line', { class: 'pb-goal', x1: 0, x2: v.w, y1: v.py(play.ownGoal), y2: v.py(play.ownGoal), stroke: c.chalk, 'stroke-width': 4 }));
+    if (play.ownGoal - 10 > y0) g.append(svg('line', { x1: 0, x2: v.w, y1: v.py(play.ownGoal - 10), y2: v.py(play.ownGoal - 10), stroke: c.chalk, 'stroke-width': 2.5 }));
+  }
   g.append(svg('line', { x1: 0, x2: v.w, y1: v.py(0), y2: v.py(0), stroke: c.los, 'stroke-width': 2.5 }));
   if (play.toGain && play.toGain < y1) g.append(svg('line', { x1: 0, x2: v.w, y1: v.py(play.toGain), y2: v.py(play.toGain), stroke: c.first, 'stroke-width': 2.5 }));
   return g;

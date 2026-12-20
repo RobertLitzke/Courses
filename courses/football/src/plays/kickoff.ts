@@ -57,6 +57,7 @@ export const kickoff: Play = {
   motion: 1.0,
   duration: 7.8,
   toGain: 5,
+  goal: 40,
   view: [-27, 27, -32, 42],
   variantLabel: 'The coverage',
   players: [

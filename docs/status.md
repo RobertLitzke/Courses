@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.5 beta | 42 | 0 | 0 | 42 | 36 | 0 | 0 |
+| [Xs and Os](#football) | 0.5 beta | 48 | 0 | 0 | 48 | 42 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.5 beta | 2026-12-20 | no: 42 to copy-edit, 36 to fact-check |
+| Xs and Os | 0.5 beta | 2026-12-20 | no: 48 to copy-edit, 42 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -863,6 +863,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | P4 | Who were the best players nobody watched? (`trenches`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Chuck Bednarik, the last sixty-minute man, Jim Parker and the pass block, and Forrest Gregg at right tackle. |
 | P5 | Who were the defenders offenses planned around? (`defenders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Gino Marchetti's pass rush, Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception. |
 | P6 | Who broke football's color line? (`pioneers`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Black players before and after the ban of 1934 to 1945: Follis, Pollard and Slater, Kenny Washington's long road to the Rams, and the fight over the quarterback position. |
+| G1 | What really happened on the Immaculate Reception? (`immaculate`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Pittsburgh against Oakland, December 23, 1972: the scramble, the collision, the rule on deflected passes, and a call made by telephone. |
+| G2 | How did a fumble change the rule book? (`holyroller`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Holy Roller of September 1978, the officials' ruling, the fumble rule of 1979, and the Miracle at the Meadowlands that made the kneel-down routine. |
+| G3 | Was the Music City Miracle a lateral? (`musiccity`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Tennessee against Buffalo, January 8, 2000: the Home Run Throwback, the rule on backward passes, and the replay review that let it stand. |
+| G4 | How did the Helmet Catch happen? (`helmet`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Manning to Tyree in Super Bowl XLII: an 18 and 0 team, a broken pocket, a special-teams receiver, and the drive that ended a perfect season. |
+| G5 | Why would a quarterback catch a pass in the Super Bowl? (`phillyspecial`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Philly Special in Super Bowl LII: a backup quarterback, a fourth-down call, a trick play borrowed from other teams, and why it worked on that snap. |
+| G6 | How did a last-second pass go all the way? (`minneapolis`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Minneapolis Miracle, January 14, 2018: what each side needed with ten seconds left, the sideline throw, and the missed tackle that decided it. |
 
 ## Clocks in living things <a id="clocks"></a>
 
