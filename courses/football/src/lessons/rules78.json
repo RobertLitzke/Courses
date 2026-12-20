@@ -1,0 +1,226 @@
+{
+ "id": "rules78",
+ "n": 21,
+ "title": "What changed when defenders had to let receivers run?",
+ "teaches": "The 1978 contact and blocking rules, narrower hash marks, and the passing boom in the numbers",
+ "parts": [
+  {
+   "title": "The Blount rule",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "In 1975 Pittsburgh's Mel Blount intercepted 11 passes and was named the league's defensive player of the year. He was 6 feet 3, fast enough to run with any receiver, and he played the way the rules then allowed: he jammed the receiver at the line and hit him again downfield, steering him toward the sideline. Receivers covered by Blount had trouble getting open all afternoon, and the Steelers won the Super Bowl after the 1974 and 1975 seasons."
+    },
+    {
+     "type": "text",
+     "text": "Three years later the NFL changed the rule, and it has carried Blount's name ever since. From 1978 a defender could make contact with a receiver only within five yards of the line of scrimmage. Past that, any contact before the ball was thrown was a foul.[^illegal] The jam that had broken the timing of so many passing games was now legal only in a five-yard strip."
+    }
+   ]
+  },
+  {
+   "title": "Rules aimed at the defense",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The league did not change the game in one step. In 1972 it moved the hash marks in toward the middle of the field, to 70 feet 9 inches from each sideline, the same width apart as the goalposts.[^hash] Before that, a ball spotted on a hash mark left a short side of the field barely 20 yards wide, a sideline that worked as an extra defender. With the hashes narrowed, the offense had room to run and throw to both sides of the field on every snap."
+    },
+    {
+     "type": "text",
+     "text": "The contact rules tightened in stages. In 1974 a defender was limited to one hit on a receiver once he was three yards downfield. In 1977 he was allowed one hit in all. In 1978 came the five-yard limit. The same 1978 package let offensive linemen extend their arms and open their hands when pass blocking, where before they had to keep their hands close to the chest, so pass rushers lost some of the advantage Deacon Jones's generation had enjoyed."
+    },
+    {
+     "type": "text",
+     "text": "The reason was scoring. In 1977 teams scored 17.2 points a game, the lowest since 1942, and the owners believed that a game of field goals and three-yard runs would not hold its television audience. The competition committee set out to make passing easier, and every one of these changes pointed the same way.[^committee]"
+    }
+   ]
+  },
+  {
+   "title": "The five-yard strip",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The board shows the difference on one route. A corner presses the flanker at the line, with one safety deep in the middle of the field, and the flanker runs straight down the sideline. Play it under the old rules and the new."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "board",
+     "caption": "A pressed flanker on a go route. The ringed corner may jam him at the snap; what happens after five yards depends on the year.",
+     "task": "Decide where to throw before 1978, then after",
+     "goal": "read",
+     "options": {
+      "play": "release"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Under the old rules the corner never had to let go. He could jam the flanker at the line, run with him, and hit him again at ten yards, steering him toward the sideline so that the ball had nowhere to land. After 1978 the corner still got his jam, but from five yards on he had to run with the receiver hands off, and a fast receiver who got clean off the line was a step ahead of him. A single deep safety cannot be on both sidelines at once, and offenses began throwing deep against single coverage."
+    }
+   ]
+  },
+  {
+   "title": "The numbers",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The change shows in the league's passing numbers. Pass attempts rose and so did completions, and teams that had averaged 142 passing yards a game in 1977 averaged over 200 four years later."
+    },
+    {
+     "type": "diagram",
+     "id": "scale",
+     "caption": "NFL passing yards per team per game, before and after the 1978 rules.",
+     "options": {
+      "title": "Passing yards per team game",
+      "unit": "yards",
+      "items": [
+       {
+        "label": "1974",
+        "value": 153.2,
+        "color": "steel"
+       },
+       {
+        "label": "1976",
+        "value": 152.0,
+        "color": "steel"
+       },
+       {
+        "label": "1977",
+        "value": 141.9,
+        "color": "steel"
+       },
+       {
+        "label": "1978",
+        "value": 158.8,
+        "color": "offense"
+       },
+       {
+        "label": "1979",
+        "value": 180.4,
+        "color": "offense"
+       },
+       {
+        "label": "1980",
+        "value": 196.0,
+        "color": "offense"
+       },
+       {
+        "label": "1981",
+        "value": 204.4,
+        "color": "offense",
+        "bold": true
+       }
+      ],
+      "note": "Source: Pro Football Reference"
+     }
+    },
+    {
+     "type": "text",
+     "text": "Scoring followed, from 17.2 points a team in 1977 to 20.5 in 1980. Completion rates rose from about 51 percent to 56. In 1979 San Diego's Dan Fouts threw for 4,082 yards, the first quarterback to pass 4,000 since Joe Namath in 1967. Between Namath and Fouts nobody had reached 4,000; through the 1980s someone reached it almost every season."
+    },
+    {
+     "type": "text",
+     "text": "The 1978 season also grew from fourteen games to sixteen, so season totals after 1978 are not directly comparable with those before. Per-game averages, as in the chart, are."
+    }
+   ]
+  },
+  {
+   "title": "Who it helped first",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The first team to profit was the one whose corners had prompted the rule. In Super Bowl XIII, in January 1979, Pittsburgh beat Dallas 35 to 31.[^smith] Terry Bradshaw, who had been a run-first team's quarterback through the Steelers' first two titles, threw for 318 yards and four touchdowns, both Super Bowl records then, and his receivers Lynn Swann and John Stallworth each gained more than 100 yards receiving."
+    },
+    {
+     "type": "text",
+     "text": "The coaches who built the next decade's offenses took the new rules as a starting point. Don Coryell's Chargers stretched the field deep (lesson 22), Bill Walsh's 49ers spread it sideways with short timed throws (lesson 23), and defenses spent the 1980s looking for new ways to reach the quarterback (lesson 24). Each of them was built to use the new rules."
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "blocks": [
+    {
+     "type": "quiz",
+     "id": "check",
+     "caption": "Four questions on the rules of 1978.",
+     "task": "Answer all four",
+     "options": {
+      "items": [
+       {
+        "ask": "Under the 1978 rule, where could a defender make contact with a receiver?",
+        "choices": [
+         "Only within five yards of the line of scrimmage, before the ball was thrown",
+         "Anywhere on the field, but only once per play",
+         "Only behind the line of scrimmage",
+         "Anywhere, as long as the ball had not been snapped"
+        ],
+        "answer": 0,
+        "why": "The five-yard strip is the Blount rule. One hit anywhere was the 1977 rule, contact behind the line is not where receivers are jammed, and nobody is covering a receiver before the snap."
+       },
+       {
+        "ask": "Why did narrowing the hash marks in 1972 help offenses?",
+        "choices": [
+         "It removed the short side of the field, so plays could go either way with room",
+         "It made every field goal attempt straight on",
+         "It moved the ball closer to the end zone",
+         "It gave the offense an extra yard on every first down"
+        ],
+        "answer": 0,
+        "why": "With the hashes near the middle, neither side was a cramped 20 yards. It changed nothing about distance or downs, and kicks from a hash still come at an angle."
+       },
+       {
+        "ask": "In the board's go route, why can the flanker get open after 1978 when he could not before?",
+        "choices": [
+         "The corner must stop touching him five yards downfield, so speed beats him",
+         "The corner has to line up at least five yards off him",
+         "Defenses were limited to one deep safety",
+         "Receivers were allowed to push off"
+        ],
+        "answer": 0,
+        "why": "The corner can still press and jam at the line, but must let go at five yards. He is not required to line up off the receiver, defenses could still play two safeties, and offensive pass interference stayed a foul."
+       },
+       {
+        "ask": "What change in pass blocking came with the 1978 rules?",
+        "choices": [
+         "Linemen could extend their arms and open their hands",
+         "Linemen could block below the waist on passing plays",
+         "Linemen could move downfield before the pass",
+         "Running backs had to stay in to block"
+        ],
+        "answer": 0,
+        "why": "Extended arms and open hands let blockers hold off rushers. Low blocks, linemen downfield and backs' assignments were not part of the 1978 change."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "From 1978 a defender could contact a receiver only within five yards of the line, the **Mel Blount rule**, ending the jam that broke passing timing all the way downfield.",
+  "The same year offensive linemen could extend their arms and open their hands in pass protection, and in 1972 the **hash marks** had been narrowed to goalpost width.",
+  "Passing yards per team game rose from 142 in 1977 to 204 in 1981, and scoring from 17.2 to 20.5 points a team by 1980.",
+  "Pittsburgh, whose corners inspired the rule, won Super Bowl XIII on Bradshaw's 318 passing yards."
+ ],
+ "footnotes": {
+  "hash": {
+   "kind": "technical",
+   "title": "Three sets of hash marks",
+   "text": "The hash marks still differ by level. In the NFL they are 70 feet 9 inches from each sideline and only about six yards apart. College hash marks are 60 feet from each sideline and high school hash marks a third of the way across the field, so a ball spotted on a high school hash leaves a short side of under eighteen yards."
+  },
+  "smith": {
+   "kind": "digression",
+   "title": "The drop",
+   "text": "Dallas's best chance in Super Bowl XIII came in the third quarter, trailing 21 to 14, when the veteran tight end Jackie Smith, wide open in the end zone, dropped a low throw from Roger Staubach. Dallas kicked a field goal instead. Smith, who had caught 480 passes for St. Louis before joining Dallas for his last season, was elected to the Hall of Fame in 1994."
+  },
+  "committee": {
+   "kind": "technical",
+   "title": "The competition committee",
+   "text": "The NFL's competition committee, a small group of owners, general managers and coaches, studies the game each winter and proposes rule changes, which the owners then vote on at their spring meeting. Tex Schramm, president of the Dallas Cowboys, chaired it for more than twenty years, and Paul Brown sat on it through the 1970s."
+  },
+  "illegal": {
+   "kind": "technical",
+   "title": "Illegal contact",
+   "text": "Contact past five yards before the ball is thrown is now called illegal contact, a five-yard penalty and an automatic first down, separate from pass interference, which applies once the ball is in the air. The league has periodically told officials to enforce it more strictly, notably in 2004 after the Patriots' corners manhandled Indianapolis receivers in the AFC title game."
+  }
+ }
+}

@@ -13,7 +13,14 @@ import { packersSweep } from './sweep';
 import { twoMinute } from './twominute';
 import { steelCover2 } from './cover2';
 import { fourthRusher } from './threefour';
+import { release } from './release';
+import { seamDig } from './seamdig';
+import { sprintOption } from './sprintoption';
+import { hotRoute } from './hot';
+import { fireZone } from './firezone';
+import { choiceRoute } from './choice';
+import { smash } from './smash';
 
 export const PLAYS: Readonly<Record<string, Play>> = Object.fromEntries(
-  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher].map((p) => [p.id, p]),
+  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher, release, seamDig, sprintOption, hotRoute, fireZone, choiceRoute, smash].map((p) => [p.id, p]),
 );

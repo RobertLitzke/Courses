@@ -47,7 +47,7 @@
     },
     {
      "type": "text",
-     "text": "Houston's nose tackle was **Curley Culp**, a former NCAA heavyweight wrestling champion at Arizona State whom the Oilers got from Kansas City in 1974. Culp was so quick and so strong off the snap that offenses double-teamed and sometimes triple-teamed him, and in 1975 he was named the league's defensive player of the year. Every blocker spent on him was one fewer for the linebackers behind him."
+     "text": "Houston's nose tackle was **Curley Culp**,[^culp] a former NCAA heavyweight wrestling champion at Arizona State whom the Oilers got from Kansas City in 1974. Culp was so quick and so strong off the snap that offenses double-teamed and sometimes triple-teamed him, and in 1975 he was named the league's defensive player of the year. Every blocker spent on him was one fewer for the linebackers behind him."
     }
    ]
   },
@@ -83,7 +83,7 @@
    "blocks": [
     {
      "type": "text",
-     "text": "The 3-4 needed a new kind of player. Its outside linebacker had to rush like a defensive end on one down and cover like a linebacker on the next, and teams began drafting fast, rangy players for the job. Houston's Robert Brazile, the league's defensive rookie of the year in 1975, was among the first to show what speed at the position could do."
+     "text": "The 3-4 needed a new kind of player. Its outside linebacker had to rush like a defensive end on one down and cover like a linebacker on the next, and teams began drafting fast, rangy players for the job. Houston's Robert Brazile, the league's defensive rookie of the year in 1975,[^doom] was among the first to show what speed at the position could do."
     },
     {
      "type": "text",
@@ -158,6 +158,16 @@
   "Bum Phillips's Oilers and Chuck Fairbanks's Patriots made the 3-4 a base defense in the mid-1970s, and it made the pass-rushing outside linebacker a prized position."
  ],
  "footnotes": {
+  "doom": {
+   "kind": "digression",
+   "title": "Dr. Doom",
+   "text": "Brazile's teammates called him Dr. Doom. He played in seven straight Pro Bowls and did not miss a game in ten seasons, and he was elected to the Hall of Fame in 2018, more than thirty years after he retired."
+  },
+  "culp": {
+   "kind": "digression",
+   "title": "A trade for a first pick",
+   "text": "Kansas City sent Culp to Houston in 1974 in a trade for John Matuszak, whom the Oilers had made the first pick of the 1973 draft. Matuszak later won two Super Bowls with the Raiders and became an actor. Culp was elected to the Hall of Fame in 2013."
+  },
   "bum": {
    "kind": "digression",
    "title": "Bum Phillips",

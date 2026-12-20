@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.3 beta | 20 | 16 | 0 | 20 | 14 | 0 | 0 |
+| [Xs and Os](#football) | 0.4 beta | 27 | 9 | 0 | 27 | 21 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.3 beta | 2026-12-20 | no: 16 lessons to write, 20 to copy-edit, 14 to fact-check |
+| Xs and Os | 0.4 beta | 2026-12-20 | no: 9 lessons to write, 27 to copy-edit, 21 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -817,7 +817,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.3 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+`courses/football`, version 0.4 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -841,13 +841,13 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 18 | Why did kickers start kicking sideways? (`toe`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
 | 19 | How did 1970s defenses choke the game down? (`seventies`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back. |
 | 20 | Why did teams take a lineman off the field? (`threefour`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 3-4 front, the nose tackle, and the disguised fourth rusher. |
-| 21 | What changed when defenders could no longer hit receivers? (`rules78`) |  | planned, listed as coming |  | The 1978 contact and blocking rules, narrower hash marks, and the passing boom in the numbers. |
-| 22 | Why did San Diego number its routes? (`coryell`) |  | planned, listed as coming |  | Air Coryell, the numbered route tree, vertical stretches and the receiving tight end. |
-| 23 | How can a short pass replace a run? (`westcoast`) |  | planned, listed as coming |  | Bill Walsh's West Coast offense, progressions, scripted plays, and The Catch. |
-| 24 | How did Lawrence Taylor and the 46 break pass protection? (`rush`) |  | planned, listed as coming |  | The edge rusher and the left tackle, the 46 front, stunts, and the hot receiver. |
-| 25 | Why would a defensive lineman drop into coverage? (`zoneblitz`) |  | planned, listed as coming |  | LeBeau's zone blitz: five rushers, three deep, three under, and simulated pressure. |
-| 26 | What if the receivers choose their routes after the snap? (`shoot`) |  | planned, listed as coming |  | The run and shoot, the Air Raid, option routes, Mesh and Four Verticals. |
-| 27 | Why did a middle linebacker run 20 yards downfield? (`tampa`) |  | planned, listed as coming |  | Cover 2's weak middle, the Tampa 2, and the Smash concept. |
+| 21 | What changed when defenders had to let receivers run? (`rules78`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 1978 contact and blocking rules, narrower hash marks, and the passing boom in the numbers. |
+| 22 | Why did the Chargers call their passes by number? (`coryell`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Air Coryell, the numbered route tree, vertical stretches and the receiving tight end. |
+| 23 | How did short passes become a running game? (`westcoast`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Bill Walsh's West Coast offense: short timed throws, reads tied to the drop, yards after the catch and the scripted start. |
+| 24 | How did Lawrence Taylor and the 46 break pass protection? (`rush`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The edge rusher and the left tackle, Buddy Ryan's 46 front, counting rushers, and the hot receiver. |
+| 25 | Why would a defensive lineman drop into coverage? (`zoneblitz`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Dick LeBeau's zone blitz: five rushers, three deep and three under, the lineman in the hot lane, and simulated pressure. |
+| 26 | What if the receivers choose their routes after the snap? (`shoot`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The run and shoot, option routes read by receiver and quarterback together, and the Air Raid's Mesh and Four Verticals. |
+| 27 | Why did a middle linebacker run 20 yards downfield? (`tampa`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Cover 2's open middle, the Tampa 2 and its four-man rush, and attacking the corner with Smash. |
 | 28 | Why did the option come back in the shotgun? (`read`) |  | planned, listed as coming |  | The zone read, the spread emptying the box, and the scrape exchange. |
 | 29 | How does a run play work without a fixed hole? (`zone`) |  | planned, listed as coming |  | Zone blocking, the wide zone and its cutback, play action and pre-snap motion. |
 | 30 | How can one play be a run and a pass? (`rpo`) |  | planned, listed as coming |  | The run-pass option, the conflict defender, and the downfield blocking rule. |

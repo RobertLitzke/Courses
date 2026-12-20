@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.3",
+    "version": "0.4",
     "stage": "beta",
     "date": "2026-12-20",
-    "note": "Part II: lessons 7 to 12 (the flying wedge, kicking and scoring, the forward pass, the single wing, seven-man fronts, the pro game) and the first three lessons of Part III (the T and motion, the option, the umbrella and the 4-3)",
+    "note": "Part IV written: lessons 21 to 27, from the 1978 rules to the Tampa 2, with five new plays",
     "history": [
+      {
+        "version": "0.3",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Part II: lessons 7 to 12 (the flying wedge, kicking and scoring, the forward pass, the single wing, seven-man fronts, the pro game) and the first three lessons of Part III (the T and motion, the option, the umbrella and the 4-3)"
+      },
       {
         "version": "0.2",
         "stage": "beta",

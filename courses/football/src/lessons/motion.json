@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Three weeks before the 1940 NFL championship game, Washington beat the Chicago Bears 7 to 3, and the Bears complained that they had been held on the last play. Washington's owner, George Preston Marshall, told reporters the Bears were crybabies and quitters. On 8 December the two teams met again for the title, in Washington."
+          "text": "Three weeks before the 1940 NFL championship game, Washington beat the Chicago Bears 7 to 3, and the Bears complained that they had been held on the last play. Washington's owner, George Preston Marshall, told reporters the Bears were crybabies and quitters. On December 8 the two teams met again for the title, in Washington."
         },
         {
           "type": "text",
@@ -101,7 +101,7 @@
         },
         {
           "type": "text",
-          "text": "Sid Luckman, a single-wing tailback at Columbia whom Halas converted, was the first great one. He ran the Bears' T in four championship seasons in the 1940s, and in 1943 threw seven touchdown passes in one game. Within a decade of 1940 almost every college and pro team had switched to the T. The Pittsburgh Steelers, the last NFL team to run the single wing, gave it up after the 1952 season."
+          "text": "Sid Luckman, a single-wing tailback at Columbia whom Halas converted, was the first great one. He ran the Bears' T in four championship seasons in the 1940s, and in 1943 threw seven touchdown passes in one game.[^luckman] Within a decade of 1940 almost every college and pro team had switched to the T. The Pittsburgh Steelers, the last NFL team to run the single wing, gave it up after the 1952 season."
         },
         {
           "type": "diagram",
@@ -242,12 +242,17 @@
     "shaughnessy": {
       "kind": "digression",
       "title": "Shaughnessy's Stanford",
-      "text": "Clark Shaughnessy took over a Stanford team that had won one game in 1939, installed the T with a man in motion, and went unbeaten in 1940, winning the Rose Bowl on 1 January 1941. He had worked with Halas on the Bears' T for years before. The man in motion itself had been developed by Ralph Jones, the Bears' coach from 1930 to 1932."
+      "text": "Clark Shaughnessy took over a Stanford team that had won one game in 1939, installed the T with a man in motion, and went unbeaten in 1940, winning the Rose Bowl on January 1, 1941. He had worked with Halas on the Bears' T for years before. The man in motion itself had been developed by Ralph Jones, the Bears' coach from 1930 to 1932."
     },
     "shift": {
       "kind": "technical",
       "title": "Shift and motion",
       "text": "A shift is different: several players change position before the snap and then all of them must stop and hold still for a full second. Motion is one player still moving at the snap. Offenses use both together, shifting to change the formation and then sending one player in motion, so the defense has to adjust twice."
+    },
+    "luckman": {
+      "kind": "digression",
+      "title": "Sid Luckman Day",
+      "text": "Luckman threw his seven touchdown passes on November 14, 1943, at the Polo Grounds, on a day New York fans had organized to honor him, a Brooklyn native. Seven in a game is still the NFL record, tied several times since and never beaten."
     }
   }
 }
