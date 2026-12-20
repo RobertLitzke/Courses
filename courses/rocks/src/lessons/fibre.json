@@ -9,15 +9,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Pliny the Elder, writing in Rome in the first century AD, described a cloth that could not burn. It was so rare and costly that kings were cremated in it to keep their ashes apart from the wood, and a napkin of it, soiled at a feast, was cleaned by throwing it into the fire. People said the fibre came from the salamander, a creature supposed to live in flames, and for a thousand years \"salamander's wool\" was sold to the credulous at high prices."
+          "text": "In the first century AD, the Roman writer Pliny the Elder described a rare, costly cloth that fire could not destroy. Kings were wrapped in it for cremation so their ashes stayed separate from the wood, and soiled banquet napkins were tossed straight into the hearth and pulled out bright white. Pliny guessed the threads came from a drought-hardened desert flax growing in India. Later medieval lore spun an even wilder tale, attributing the fireproof fibres to the fur of the salamander, a mythical lizard thought to live unharmed in flames, and merchants sold \"salamander's wool\" to credulous buyers for centuries."
         },
         {
           "type": "text",
-          "text": "Around 1300 Marco Polo set the story straight in the account of his travels. In a mountain province on the way to China, a Turkish companion who had run the mines there told him how the stuff was dug out of the ground: a vein of rock that, crushed and washed, came apart into soft fibres like wool, which were spun and woven. \"The salamander is no beast,\" he wrote. The fibre was a mineral, now called **asbestos**, from the Greek for unquenchable."
+          "text": "Around 1300, Marco Polo punctured the myth in the account of his travels. Passing through a mountain province on the way to China, he learned the truth from a Turkish companion named Curficar who oversaw the local mines: workers dug veins of rock out of the earth, crushed and washed the stone until it separated into soft wool-like threads, and spun those threads into cloth. \"The salamander is no beast,\" Polo wrote. Those fibres were **asbestos**, a mineral name borrowed from the Greek word for \"inextinguishable\"."
         },
         {
           "type": "text",
-          "text": "That is strange enough to need explaining. Quartz breaks into shell-shaped fragments, mica into sheets, feldspar into blocks. How can a mineral grow as threads fine enough to spin?"
+          "text": "Every rock-forming mineral breaks according to its internal architecture: quartz shatters into curved shells, mica peels into flat leaves, and feldspar splits into boxy blocks. Growing as flexible threads fine enough to spin requires a very specific atomic layout."
         }
       ]
     },
@@ -26,11 +26,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Almost every mineral in ordinary rock is a **silicate**, built on one unit: a silicon atom with four oxygen atoms around it, at the corners of a small pyramid with a triangular base called a tetrahedron. The silicon–oxygen bonds inside it are among the strongest in rock. Each oxygen has a bond to spare, so tetrahedra can join by sharing corners, and how they join decides almost everything about the mineral."
+          "text": "Nearly every common rock-forming mineral is a **silicate**, built from a single geometric unit: one silicon atom surrounded by four oxygen atoms at the corners of a triangular pyramid called a silica tetrahedron. The bonds inside each tetrahedron are among the strongest in rock. Because each corner oxygen can still form another bond, neighbouring tetrahedra can link up by sharing corners, and the pattern of those links controls how the mineral grows and splits."
         },
         {
           "type": "text",
-          "text": "They can stand alone, held to one another only through metal atoms such as iron and magnesium between them. They can share two corners each and link into long single chains, or into double chains, two single chains side by side. They can share three corners and spread into flat sheets. Or they can share all four and build a framework that runs in every direction. Where the tetrahedra link into chains or sheets, the weaker bonds to metal atoms between them line up into planes, and the mineral splits along those. Where tetrahedra stand alone, the weaker bonds are scattered evenly in every direction, so no plane is weaker than another and there is no cleavage."
+          "text": "Tetrahedra can sit isolated from one another, bridged only by metal atoms such as iron or magnesium. They can share two corners each to form long single chains, or pair up side by side into double chains. They can share three corners to spread into flat sheets, or share all four corners to lock into a rigid three-dimensional framework. Whenever tetrahedra link into chains or sheets, the weaker metal bonds between them line up into flat planes, creating clean cleavage directions. When tetrahedra stand alone, those weaker metal bonds point evenly in all directions, leaving no preferred weak plane and no cleavage."
         },
         {
           "type": "interactive_diagram",
@@ -41,7 +41,7 @@
         },
         {
           "type": "text",
-          "text": "Chains explain the threads. A chain is strong along its length and weakly held to the chains beside it, so a crystal built of chains tends to grow long and split lengthwise. Most of the time it grows as ordinary stubby or needle-shaped crystals. In a few places, where rock was stretched while hot water seeped through it, the chains of an amphibole grew into masses of crystals so thin and long that they part into flexible fibres. Chrysotile, the commonest asbestos, is different: a sheet mineral of the serpentine group whose sheets curl into hollow tubes, which lie side by side and come apart into fibres. Neither burns, for the reason no rock does: burning is combining with oxygen, and every silicon in a silicate is already bonded to oxygen."
+          "text": "Those chains explain rock that spins like wool. A chain of tetrahedra is tough lengthwise and weakly bonded sideways, so chain silicates naturally grow elongated and split into splinters. Usually they form ordinary stubby or needle-shaped crystals, yet in rare spots where hot fluids seeped through stretched rock, double-chain amphiboles grew into dense mats of hair-thin crystals that separate into pliable fibres. Chrysotile, the most common commercial asbestos, takes a different route: it is a serpentine sheet mineral whose atomic layers slightly mismatch in size, forcing each sheet to curl into a microscopic hollow tube that bundles together into silky threads. Both forms resist fire for the same reason any silicate rock does: burning means combining with oxygen, and every silicon atom in a silicate is already tightly bonded to oxygen."
         }
       ]
     },
@@ -50,11 +50,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the 20th century asbestos was mined by the million tonnes a year and put into brake linings, roofing, pipe lagging, fireproof suits and insulation in almost every building. The fibres that made it useful made it deadly. Breathed in, the finest fibres lodge deep in the lungs, where the body cannot clear them. In 1924 a 33-year-old textile worker in Rochdale, England, Nellie Kershaw, died of scarred lungs after years spinning asbestos yarn; hers was the first death written up as asbestosis. By the 1960s doctors had tied asbestos to lung cancer and to mesothelioma, a cancer of the lining of the chest that can appear forty years after exposure. Many countries, more than seventy, have since banned it.[^chrysotile]"
+          "text": "During the twentieth century, mines pulled millions of tonnes of asbestos out of the ground every year for brake linings, roof shingles, pipe insulation, fireproof suits, and building materials. Its microscopic durability also made its dust lethal. Once inhaled, needle-fine fibres lodge deep in lung tissue where the body cannot dissolve or expel them. In March 1924, 33-year-old textile worker Nellie Kershaw died in Rochdale, England, with severely scarred lungs after years of spinning asbestos yarn; her case became the first formally documented death from asbestosis. By the 1960s, medical studies had linked asbestos firmly to lung cancer and mesothelioma, an aggressive cancer of the chest lining that can emerge forty years after exposure. More than seventy countries have since banned it.[^chrysotile]"
         },
         {
           "type": "text",
-          "text": "For anyone handling stones this means one plain rule: leave fibrous minerals alone. Don't break, scrape, sand or saw any rock with loose silky, hair-like or splintery fibres in it, and don't carry such pieces home. Serpentinite, a greasy green rock that later lessons meet, and some dark amphibole rocks can carry asbestos veins. Nephrite, one of the two jades, is made of amphibole fibres too, but they are matted so tightly that none come loose, and polished jade is safe to handle."
+          "text": "For rock collectors, that history leaves one straightforward rule: leave fibrous minerals undisturbed. Never hammer, scrape, sand, or saw any stone showing loose silky, hair-like, or splintery veins, and leave those specimens in the field. Serpentinite (a waxy green rock appearing in later lessons) and certain dark amphibole rocks can host asbestos veins. Nephrite jade is also built of amphibole fibres, though they are felted together so tightly that loose dust cannot shed from polished stone, making finished jade safe to handle.[^nephrite]"
         }
       ]
     },
@@ -63,22 +63,22 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The structures give a practical key to the dark minerals in rocks, which are hard to tell apart by colour because almost all of them are black or dark green. Look instead at shape and at the angle between their cleavage flashes. There is no need to measure: under a lens a broken end that is nearly square and one that is a flattened diamond look quite different."
+          "text": "Silicate structure also gives you a practical field key to dark minerals, which look much alike in colour because almost all of them are black or deep green. Check crystal shape and the angle between cleavage flashes instead. You do not need a protractor: under a hand lens, a nearly square broken end looks immediately different from a flattened diamond.[^cleavage-angle]"
         },
         {
           "type": "key_ideas",
           "title": "Dark minerals in a rock",
           "points": [
-            "**Hornblende** (an amphibole, double chains): black or very dark green, in long prisms; cleavages meet at about 56° and 124°, so a broken end is diamond-shaped.",
-            "**Augite** (a pyroxene, single chains): dark green to black, in short stubby crystals; cleavages meet near 90°, so a broken end is nearly square.",
-            "**Biotite** (a mica, sheets): black, peels into thin bendy flakes with a fingernail.",
-            "**Olivine** (single tetrahedra): bottle green and glassy, in rounded grains with no cleavage, often in basalt; the gem is called peridot.",
-            "**Garnet** (single tetrahedra): dark red to brown, in round twelve-sided crystals with no cleavage, about as hard as quartz; scattered through schist like currants in a cake."
+            "**Hornblende** (an amphibole, double chains): black or very dark green in elongated prisms; cleavages meet at about 56° and 124°, giving broken ends a diamond cross-section.",
+            "**Augite** (a pyroxene, single chains): dark green to black in short, stubby crystals; cleavages meet near 90°, giving broken ends a nearly square cross-section.",
+            "**Biotite** (a mica, sheets): shiny black flakes that peel into thin, springy sheets with a fingernail.",
+            "**Olivine** (isolated tetrahedra): olive- to bottle-green glassy grains with no cleavage, common in basalt; gem-quality olivine is peridot.",
+            "**Garnet** (isolated tetrahedra): deep red to reddish-brown rounded twelve-sided crystals with no cleavage, roughly as hard as quartz, often embedded in schist like raisins in a loaf."
           ]
         },
         {
           "type": "text",
-          "text": "The single-tetrahedron minerals, held equally in every direction through their metal atoms, grow as round, many-sided grains and break unevenly. That is why garnet is so hard to cleave and so useful as an abrasive, and why it was among the first stones cut as gems; rows of red garnet set in gold are a mark of Anglo-Saxon jewellery.[^sutton] **Tourmaline**, built differently again with its tetrahedra in rings, also lacks a good cleavage: long black prisms with fine grooves running their length and a rounded triangular section, common in coarse granite, with pink and green varieties sold as gems."
+          "text": "Because isolated-tetrahedron minerals bond evenly in every direction through metal atoms, they grow into blocky or rounded crystals that fracture unevenly instead of cleaving. Its hardness and sharp, uneven fracture make garnet a good abrasive, and it was one of the earliest stones cut as gems; rows of flat-cut red garnets inlaid in gold are a hallmark of Anglo-Saxon metalwork.[^sutton] **Tourmaline**, built with its tetrahedra linked into six-sided rings, also lacks strong cleavage: look for long black prisms with fine lengthwise grooves and a rounded triangular cross-section in coarse granite, alongside the pink and green varieties cut as gems."
         }
       ]
     },
@@ -87,7 +87,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most of these stones are dark. Scratch, flash and the lens will do more here than colour."
+          "text": "Colour will barely help you with these dark stones. Lean on the scratch test, cleavage flashes, and the hand lens instead."
         },
         {
           "type": "interactive_diagram",
@@ -140,7 +140,7 @@
                   "It has no silicon, only metal atoms"
                 ],
                 "answer": 0,
-                "why": "Chains split lengthwise. Grown long and thin, an amphibole parts into flexible fibres."
+                "why": "Chain silicates split lengthwise along weak bonds between chains; when crystals grow long and thin, they separate into flexible fibres."
               },
               {
                 "ask": "A black mineral in a rock breaks with two cleavages meeting at about 56° and 124°. What is it?",
@@ -151,7 +151,7 @@
                   "Garnet"
                 ],
                 "answer": 0,
-                "why": "Hornblende's double chains give cleavages at 56° and 124°; augite's are near 90°, biotite has one, garnet none."
+                "why": "Hornblende's double chains produce cleavages at 56° and 124°. Augite cleaves near 90°, biotite has one flat cleavage, and garnet has none."
               },
               {
                 "ask": "Why do garnet and olivine have no cleavage?",
@@ -162,7 +162,7 @@
                   "Their tetrahedra share all four corners in a framework"
                 ],
                 "answer": 0,
-                "why": "With no chains or sheets there is no direction of weakness, so they break unevenly."
+                "why": "Without chains or sheets lining up weak bonds into flat planes, cracks cannot follow a single cleavage direction, so both minerals fracture unevenly."
               },
               {
                 "ask": "You find a rock with silky, hair-like fibres in a vein. What should you do?",
@@ -173,7 +173,7 @@
                   "Rub it on a streak plate"
                 ],
                 "answer": 0,
-                "why": "Asbestos fibres are dangerous only when they come loose and are breathed in, so the safe rule is not to disturb fibrous rock at all."
+                "why": "Asbestos becomes hazardous when loose fibres enter the air and are inhaled, so the safest habit is never to disturb fibrous rock."
               },
               {
                 "ask": "From an earlier tray: a grey stone, plain until turned, flashes blue on one face. What is it?",
@@ -184,7 +184,7 @@
                   "Quartz"
                 ],
                 "answer": 0,
-                "why": "Labradorite's flash comes from thin layers and shows at one tilt. Opal flashes in small patches of many colours."
+                "why": "Labradorite flashes across a broad face at one tilt because of internal feldspar layers. Opal flashes small shifting patches of many colours."
               }
             ]
           }
@@ -193,21 +193,31 @@
     }
   ],
   "summary": [
-    "Silicates are built of silicon–oxygen tetrahedra, and whether those stand alone or join into chains, sheets or frameworks decides how the mineral breaks.",
-    "Chain silicates split lengthwise, and grown long and thin, chains and curled sheets become asbestos fibres; **leave fibrous rock alone**, since loose fibres breathed in cause lung disease and cancer.",
-    "Among the dark minerals, hornblende's cleavages meet at about 56° and 124°, augite's near 90°, biotite peels, and olivine and garnet have no cleavage.",
-    "Garnet's round twelve-sided crystals and tourmaline's grooved black prisms are named at a glance by their shapes."
+    "Silicate minerals are built from silicon–oxygen tetrahedra, and whether those units sit isolated or link into chains, sheets, or frameworks dictates how the mineral breaks.",
+    "Chain silicates split lengthwise, and when amphibole chains or curled serpentine sheets grow hair-thin they form asbestos fibres; **leave fibrous rock alone**, because inhaled fibres cause lung scarring and cancer.",
+    "Among dark rock-forming minerals, hornblende cleaves at about 56° and 124°, augite cleaves near 90°, biotite peels in sheets, and olivine and garnet have no cleavage.",
+    "Garnet's rounded twelve-sided crystals and tourmaline's grooved triangular black prisms make both easy to recognise by shape alone."
   ],
   "footnotes": {
     "chrysotile": {
       "kind": "technical",
-      "title": "Not all asbestos is alike",
-      "text": "\"Asbestos\" is a trade name for six fibrous minerals: chrysotile, a serpentine, and five amphiboles, among them crocidolite (blue asbestos) and amosite (brown). The amphibole fibres are straight, stiff and long-lasting in the lungs, and are the more dangerous; chrysotile's curly fibres dissolve faster but are still a cause of cancer, and no form of asbestos is considered safe."
+      "title": "Six minerals under one trade name",
+      "text": "\"Asbestos\" is a commercial name covering six regulated fibrous minerals: chrysotile (a serpentine) and five amphiboles, including crocidolite (blue asbestos) and amosite (brown asbestos). Straight, needle-like amphibole fibres persist longest in lung tissue and carry the highest risk, while curly chrysotile fibres clear faster yet still cause cancer; no form of asbestos has a safe exposure level."
+    },
+    "nephrite": {
+      "kind": "technical",
+      "title": "Why nephrite is so tough",
+      "text": "Jade actually refers to two distinct silicate minerals: jadeite (a dense pyroxene) and nephrite (a tightly matted amphibole). Although nephrite is slightly softer than quartz on the scratch scale, its microscopic actinolite–tremolite fibres interlock in every direction like felt, absorbing shock so well that Stone Age craftspeople carved axe heads from it that resisted shattering."
+    },
+    "cleavage-angle": {
+      "kind": "technical",
+      "title": "Why double chains make diamond angles",
+      "text": "A single pyroxene chain is roughly as wide as it is thick, so the weak gaps between stacked chains meet nearly at right angles (about 87° and 93°). Pairing two chains side by side in an amphibole creates a ribbon roughly twice as wide as it is thick, tilting the weak slip planes between ribbons into steep diamonds of 56° and 124°."
     },
     "sutton": {
       "kind": "digression",
       "title": "Garnets at Sutton Hoo",
-      "text": "The gold shoulder clasps, purse lid and sword fittings from the ship burial at Sutton Hoo in Suffolk, of the early 600s, are inlaid with more than four thousand cut garnets between them, each sliced to fit its cell over a sheet of patterned gold foil that glitters through it. Chemical study of similar garnets suggests many came from India and Sri Lanka."
+      "text": "The gold shoulder clasps, purse lid, and sword fittings recovered from the early seventh-century ship burial at Sutton Hoo in Suffolk contain more than four thousand individually cut garnets, each fitted into a tiny gold cell backed by stamped gold foil that glints through the stone. Trace-element analyses show that many of these early Anglo-Saxon garnets travelled all the way from India and Sri Lanka."
     }
   }
 }

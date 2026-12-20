@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the 1770s Moravian missionaries settled among the Inuit on the coast of Labrador, in what is now northern Canada, and sent home specimens from the hills around their mission at Nain. One of them was a dull grey stone with a dark glassy shine, which looked like nothing much until it was turned in the hand. At one angle a whole face of it lit up peacock blue, sometimes green or gold, as bright as a butterfly's wing; a few degrees further, and it was grey again. By the 1780s the stone was in European collections and on its way to jewellers, under the name **labradorite**."
+          "text": "In the 1770s Moravian missionaries settled on the coast of Labrador in northern Canada and sent rock samples back to Europe from Paul's Island near their mission at Nain.[^aurora] One specimen looked like an unremarkable dull grey stone with a dark glassy sheen until you tilted it in the light. At just the right angle, an entire flat face blazed peacock blue, green, or gold like a tropical butterfly wing; turn it a few degrees farther and the colour vanished back to grey. By the 1780s the stone had reached European mineral cabinets and jewellers under the name **labradorite**."
         },
         {
           "type": "text",
-          "text": "Labradorite turned out to be a plagioclase feldspar, the same kind of mineral that makes the white grains in a granite. Plagioclase is not blue. Nor is the blue a stain, because grinding labradorite to powder gives a plain white powder. And no pigment changes colour as you tilt it. Whatever makes the flash is not a colouring atom like chromium in ruby."
+          "text": "Chemically, labradorite is ordinary plagioclase feldspar, the same family as the plain white grains inside granite. Grinding a flashing piece of labradorite into powder leaves plain white dust, proving no blue pigment or colouring trace element like ruby's chromium is involved, and ordinary pigments never switch on and off as you tilt a rock."
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The answer is the same as for a soap bubble or a film of oil on a wet road. When light meets a stack of thin transparent layers, a little reflects at each boundary. The light reflected one repeat deeper crosses that repeat twice, so it travels a little further than the light reflected just above it, and for one wavelength that extra distance is exactly a whole wavelength, so the two waves line up crest to crest and reinforce each other. Other wavelengths come out of step and partly cancel. The layer sends back one colour strongly and the rest weakly, and which colour depends on how thick the layer is: thicker layers favour longer waves, towards the red end of the spectrum."
+          "text": "The flash works by the same light-wave interference that colours a soap bubble or a thin film of oil on wet pavement. Whenever light enters a stack of microscopic transparent layers, a fraction reflects off each boundary. Light bouncing back from one repeat deeper travels a tiny extra distance down and back; for one specific wavelength, that extra trip equals a whole wavelength, so the returning waves line up crest-to-crest and amplify each other while other wavelengths fall out of step and cancel. The spacing sets the hue: wider repeats reinforce longer wavelengths towards the green, gold, and orange end of the spectrum."
         },
         {
           "type": "text",
-          "text": "Labradorite's plagioclase is a mix of sodium and calcium versions that stay mixed when the crystal is hot. As it cooled very slowly deep underground, the mixture separated into alternating layers of two slightly different plagioclases, each a hundred nanometres or so thick, a few hundred times thinner than a hair. Those layers are stacked by the thousand, all parallel, and act together like a pile of soap films. Because the reflection goes out only along the layers' mirror direction, the flash appears at one tilt and vanishes at others."
+          "text": "Labradorite's plagioclase starts out as a hot, uniform blend of sodium-rich and calcium-rich feldspar. As the rock cools very slowly deep underground, that blend separates into thousands of parallel alternating layers of two slightly different plagioclases, each roughly 50 to 200 nanometres thick (several hundred times thinner than a human hair). Stacked together like a deck of soap films, those layers bounce one bright wavelength straight out along their mirror angle, which is why the flash flares up at one tilt and disappears at every other."
         },
         {
           "type": "interactive_diagram",
@@ -37,7 +37,7 @@
         },
         {
           "type": "text",
-          "text": "Layers that repeat about every 150 nm send back blue, the commonest labradorite colour; slightly wider spacings give green, gold and orange, and a single stone often shows patches of several because the layers vary from place to place. The Finnish variety sold as spectrolite has layers that run through every colour.[^spectrolite] Colour made this way, by the size and spacing of structures rather than by what absorbs light, is called **structural colour**, and labradorite's own kind of it has its own name, **labradorescence**."
+          "text": "Repeats spaced around 150 nanometres send back blue, labradorite's most common flash; slightly wider spacings shift the reflection through green, gold, and orange, and a single crystal often displays several patches as layer thickness varies slightly from spot to spot. Finland's prized variety, spectrolite, spans the entire visible spectrum against a dark base.[^spectrolite] Colour produced by microscopic geometry instead of light-absorbing atoms is called **structural colour**,[^structural] and feldspar's version has its own name, **labradorescence**."
         }
       ]
     },
@@ -46,15 +46,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Moonstone** is the same trick in another feldspar. It is potassium feldspar in which, on slow cooling, sodium-rich layers separated out, thinner than in labradorite and of mixed thickness. No single colour wins, so instead of a strong flash they scatter a soft white or bluish glow that seems to float just under the surface and glides across the stone as it moves. Jewellers cut moonstone as a smooth dome to show it off."
+          "text": "**Moonstone** relies on the same unmixing inside a different feldspar. As potassium feldspar cools slowly, thin sodium-rich layers separate out at finer, less uniform spacings than in labradorite. Because no single wavelength dominates sharply, the layers scatter a soft silvery-white or pale blue sheen that appears to float just beneath the surface and glide across the gem as it turns, which is why jewellers polish moonstone into smooth rounded domes."
         },
         {
           "type": "text",
-          "text": "**Opal** is not a crystal at all. It is silica, the stuff of quartz, with water in it, and it has no regular pattern of atoms, so it is a mineraloid like obsidian. Common opal is milky and plain. Precious opal flashes small patches of every colour, and for a century no one could see why. In 1964 the Australian physicist J. V. Sanders put precious opal under an electron microscope and found it was made of tiny silica spheres, all the same size, a few hundred nanometres across, stacked in rows like oranges on a market stall. The regular rows split white light into colours, as the grooves on a compact disc do, and each patch of colour is a block of rows facing one way. Common opal has the same spheres, but jumbled or of mixed sizes.[^opal]"
+          "text": "**Opal** has no crystal lattice at all: it is amorphous silica holding trapped water, making it a mineraloid like obsidian. Common opal looks milky and plain, whereas precious opal flashes shifting patches of vivid colour that puzzled scientists for over a century. In 1964, Australian physicist J. V. Sanders examined precious opal with an electron microscope and discovered stacks of microscopic silica spheres, all the same diameter (roughly 150 to 350 nanometres across), packed in neat geometric rows like oranges in a market crate. Those ordered rows diffract white light into pure spectral colours much like the tiny tracks on a compact disc, with each flashing patch marking one uniform block of spheres. Common opal is built of silica spheres too, only jumbled or mismatched in size so they scatter plain white light.[^opal]"
         },
         {
           "type": "text",
-          "text": "Opal is soft for a gem (about 6), and because it holds water it can crack if it dries out or is heated. A stone sold as \"opal\" with a perfectly even play of colour in a regular snakeskin pattern is often a laboratory opal, made of the same spheres grown on purpose."
+          "text": "Opal sits around 5.5 to 6.5 on the hardness scale, soft for everyday jewellery, and losing its internal water through drying or heat can make it craze and crack. An \"opal\" displaying an eerily uniform snakeskin grid of colour patches is often lab-grown, assembled deliberately from uniform silica spheres."
         }
       ]
     },
@@ -63,11 +63,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Labradorite comes from **anorthosite**, a coarse rock made almost entirely of plagioclase, usually grey, sometimes nearly white or dark blue-grey. Anorthosite is unusual on Earth. Large bodies of it, more than a billion years old, make whole ranges of hills in a few of the oldest parts of the continents, and their big plagioclase crystals, sometimes as long as a hand, show labradorescence when a broken face catches the light. An anorthosite boulder is easy to name: one mineral, coarse and blocky, flashing on its cleavage faces."
+          "text": "Labradorite's host rock is **anorthosite**, a coarse igneous rock made almost entirely of plagioclase feldspar, typically grey, dark blue-grey, or pale white. Massive bodies of anorthosite are rare on Earth, concentrated in ancient continental shields over a billion years old where they form entire ranges of hills and contain hand-sized plagioclase crystals that flash blue on fresh breaks. In the field, an anorthosite boulder stands out as a single coarse, blocky mineral flashing across flat cleavage faces."
         },
         {
           "type": "text",
-          "text": "Anorthosite is far commoner on the Moon. The pale highlands that make up most of the Moon's face are anorthosite, formed as plagioclase crystals floated to the top of an ocean of molten rock that covered the young Moon. In 1971 the Apollo 15 astronauts David Scott and James Irwin picked up a white fist-sized lump of it that became known as the Genesis Rock, about 4 billion years old, whose story is told in a Geology branch."
+          "text": "On the Moon, anorthosite is everywhere. The bright lunar highlands that cover most of the Moon's surface consist of anorthosite formed when buoyant plagioclase crystals floated to the top of a global magma ocean early in lunar history. In 1971, Apollo 15 astronauts David Scott and James Irwin picked up a fist-sized white chunk of lunar anorthosite nicknamed the Genesis Rock, about 4 billion years old, whose story appears in a Geology branch."
         }
       ]
     },
@@ -76,7 +76,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Several stones in this tray show nothing special until they are turned in the light. The flash test now does double duty: it shows cleavage, and it shows structural colour."
+          "text": "Several stones in this tray look plain until you tilt them in the light. The flash test now pulls double duty, revealing both flat cleavage faces and structural colour."
         },
         {
           "type": "interactive_diagram",
@@ -124,10 +124,10 @@
                   "The colour comes from its structure, not from a colouring atom",
                   "The blue atoms evaporate when the stone is ground",
                   "Labradorite is only blue on its weathered surface",
-                  "The powder is too fine for the eye to see its colour"
+                  "The powder is too fine for the eye to see its color"
                 ],
                 "answer": 0,
-                "why": "A colouring atom would colour the powder too, as hematite's iron colours its streak. Grinding destroys the layers that make the flash."
+                "why": "A pigment or colouring trace element still tints the powder, the way iron gives hematite a red streak. Grinding destroys the stacked layers responsible for the flash."
               },
               {
                 "ask": "Thicker layers inside labradorite make its flash...",
@@ -138,7 +138,7 @@
                   "Disappear at every tilt"
                 ],
                 "answer": 0,
-                "why": "Thicker layers reinforce longer wavelengths, so blue gives way to green, gold and orange."
+                "why": "Wider layer spacings reinforce longer wavelengths of light, shifting the reflected flash from blue towards green, gold, and orange."
               },
               {
                 "ask": "What makes the colours in precious opal?",
@@ -149,7 +149,7 @@
                   "Water droplets that act as tiny prisms"
                 ],
                 "answer": 0,
-                "why": "Sanders saw in 1964 that precious opal is built of same-sized silica spheres in regular rows, which split light into colours."
+                "why": "J. V. Sanders showed with an electron microscope in 1964 that precious opal is packed with uniform silica spheres in orderly rows that diffract white light into colours."
               },
               {
                 "ask": "A coarse grey boulder is made of one mineral in blocky crystals, and a broken face flashes blue. What is it?",
@@ -160,7 +160,7 @@
                   "Quartzite"
                 ],
                 "answer": 0,
-                "why": "Anorthosite is almost all plagioclase, and its big crystals can show labradorescence. Granite has quartz, two feldspars and dark flecks."
+                "why": "Anorthosite is composed almost entirely of plagioclase, whose large crystals often display labradorescence. Granite mixes quartz, two feldspars, and dark minerals."
               },
               {
                 "ask": "From an earlier tray: a pale rock of interlocking grains is chalky on the outside; wet, it shows pink blocks that flash, glassy grey grains and black flakes. What is it?",
@@ -171,7 +171,7 @@
                   "Pink quartz"
                 ],
                 "answer": 0,
-                "why": "Pink flashing feldspar, glassy quartz and black mica fitted together are granite's three minerals."
+                "why": "Interlocking pink feldspar blocks, glassy grey quartz, and black mica flakes are the signature trio of granite."
               }
             ]
           }
@@ -180,21 +180,31 @@
     }
   ],
   "summary": [
-    "Some minerals and gems get their colour from **structure** rather than from absorbing atoms, so the colour changes with angle and vanishes when the stone is ground to powder.",
-    "Labradorite's flash comes from stacked layers of two plagioclases, repeating every 150 to 300 nanometres, which reinforce one colour set by the layer thickness.",
-    "Moonstone's floating glow comes from finer layers in potassium feldspar, and precious opal's colours from rows of equal silica spheres.",
-    "**Anorthosite**, a rock almost entirely of plagioclase, holds labradorite on Earth and makes up the pale highlands of the Moon."
+    "Certain minerals produce **structural colour** through microscopic spacing rather than light-absorbing atoms, so the colour shifts with viewing angle and disappears when the stone is crushed to powder.",
+    "Labradorite's flash comes from stacked layers of two slightly different plagioclases repeating every 150 to 300 nanometres, reinforcing one colour determined by the layer spacing.",
+    "Moonstone's floating glow comes from finer separated layers in potassium feldspar, while precious opal's rainbow patches come from orderly rows of uniform silica spheres.",
+    "**Anorthosite**, a coarse rock built almost entirely of plagioclase, hosts labradorite on Earth and forms the bright highlands of the Moon."
   ],
   "footnotes": {
+    "aurora": {
+      "kind": "digression",
+      "title": "Frozen northern lights",
+      "text": "Long before European missionaries sent specimens from Nain, Labrador's Inuit knew the flashing coastal rocks well. In a story often told about the stone and credited to Inuit tradition, the aurora borealis was once trapped inside the stones along the shore until a warrior struck them with his spear, freeing most of the lights into the night sky while leaving shimmering streaks locked forever in the rock."
+    },
     "spectrolite": {
       "kind": "digression",
       "title": "Spectrolite",
-      "text": "Spectrolite is labradorite from Ylämaa in south-east Finland, found in the 1940s when stone was being quarried for anti-tank defences during the Second World War. Its dark ground and full range of colours made it a jeweller's stone, and the name is a trade name for labradorite from there."
+      "text": "Spectrolite is a trade name for vividly iridescent labradorite from Ylämaa in south-east Finland. It came to light in 1940 when fortification crews quarrying rock for World War II anti-tank defences along the Salpa Line broke open dark boulders flashing across the entire rainbow; the Finnish geologist Aarne Laitakari named it."
+    },
+    "structural": {
+      "kind": "technical",
+      "title": "Structural colour in living things",
+      "text": "Living organisms exploit the same light-wave interference. The electric blue of morpho butterfly wings, the iridescent greens of peacock feathers, and the metallic sheen of jewel beetles all come from microscopic ridges and stacked layers spaced a few hundred nanometres apart, which is why museum butterflies stay brilliantly blue long after ordinary pigments fade."
     },
     "opal": {
       "kind": "technical",
       "title": "Why a spacing of a few hundred nanometres",
-      "text": "To split visible light, a repeating structure must be comparable in size to the wavelengths of light, 400 to 700 nm in air, once two things are counted: light crossing a layer goes there and back, and it travels about one and a half times slower in silica or feldspar. That is why layers and spheres of only 150 to 300 nm do the job. Spheres much smaller send back only violet or nothing visible; much larger and the colours crowd together into white."
+      "text": "To reinforce visible light (wavelengths of 400 to 700 nm in air), a repeating structure must match that scale once two factors are included: reflected light makes a round trip across each layer, and light travels roughly one and a half times slower inside silica or feldspar than in air. Together those factors shrink the needed spacing to roughly 150 to 300 nm; much smaller spheres scatter only violet or ultraviolet light, while much larger ones overlap all colours back into white."
     }
   }
 }
