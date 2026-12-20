@@ -9,7 +9,11 @@ import { motionTells, tCounter } from './tform';
 import { umbrella } from './umbrella';
 import { flyingWedge } from './wedge';
 import { singleWing, sixTwo } from './wing';
+import { packersSweep } from './sweep';
+import { twoMinute } from './twominute';
+import { steelCover2 } from './cover2';
+import { fourthRusher } from './threefour';
 
 export const PLAYS: Readonly<Record<string, Play>> = Object.fromEntries(
-  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella].map((p) => [p.id, p]),
+  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher].map((p) => [p.id, p]),
 );

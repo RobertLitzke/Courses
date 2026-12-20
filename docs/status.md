@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.3 beta | 15 | 21 | 0 | 15 | 9 | 0 | 0 |
+| [Xs and Os](#football) | 0.3 beta | 20 | 16 | 0 | 20 | 14 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.3 beta | 2026-12-20 | no: 21 lessons to write, 15 to copy-edit, 9 to fact-check |
+| Xs and Os | 0.3 beta | 2026-12-20 | no: 16 lessons to write, 20 to copy-edit, 14 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -836,11 +836,11 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 13 | How did the Bears win a championship 73 to 0? (`motion`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The modern T formation, the man in motion, and the quarterback at the center of the offense. |
 | 14 | Why leave a defender unblocked on purpose? (`option`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The split T, the option read, the veer and the wishbone's triple option. |
 | 15 | How did the Giants build the modern 4-3? (`fourthree`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker. |
-| 16 | Why could everyone see the Packers sweep coming? (`sweep`) |  | planned, listed as coming |  | Lombardi's power sweep, running to daylight, and Jim Brown. |
-| 17 | Why is the 1958 championship called the greatest game? (`tv`) |  | planned, listed as coming |  | Unitas and Berry, television, the AFL's passing game and Super Bowl III. |
-| 18 | Why did kickers start kicking sideways? (`toe`) |  | planned, listed as coming |  | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
-| 19 | How did 1970s defenses choke the game down? (`seventies`) |  | planned, listed as coming |  | Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back. |
-| 20 | Why did teams take a lineman off the field? (`threefour`) |  | planned, listed as coming |  | The 3-4 front, the nose tackle, and the disguised fourth rusher. |
+| 16 | Why could everyone see the Packers sweep coming? (`sweep`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Lombardi's power sweep, running to daylight, Jim Brown and Gale Sayers, and the I formation. |
+| 17 | Why is the 1958 championship called the greatest game? (`tv`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Unitas and Berry, television, the AFL's passing game and Super Bowl III. |
+| 18 | Why did kickers start kicking sideways? (`toe`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
+| 19 | How did 1970s defenses choke the game down? (`seventies`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back. |
+| 20 | Why did teams take a lineman off the field? (`threefour`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 3-4 front, the nose tackle, and the disguised fourth rusher. |
 | 21 | What changed when defenders could no longer hit receivers? (`rules78`) |  | planned, listed as coming |  | The 1978 contact and blocking rules, narrower hash marks, and the passing boom in the numbers. |
 | 22 | Why did San Diego number its routes? (`coryell`) |  | planned, listed as coming |  | Air Coryell, the numbered route tree, vertical stretches and the receiving tight end. |
 | 23 | How can a short pass replace a run? (`westcoast`) |  | planned, listed as coming |  | Bill Walsh's West Coast offense, progressions, scripted plays, and The Catch. |
