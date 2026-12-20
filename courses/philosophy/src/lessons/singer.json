@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1971 the Pakistani army began a campaign of killing in East Pakistan, which became Bangladesh by the end of the year. About nine million refugees crossed into India, and by the autumn they were dying of hunger, cholera and exposure in camps around Calcutta. The British government gave about 15 million pounds in aid, while it had already put more than 275 million into developing the supersonic airliner Concorde."
+          "text": "In 1971 the Pakistani army began a campaign of killing in East Pakistan, which broke away as Bangladesh by year's end. Roughly nine million refugees poured into India, and by autumn people were dying of hunger, cholera and exposure in camps around Calcutta. Britain gave about 15 million pounds in aid, having already spent more than 275 million pounds developing the supersonic airliner Concorde."
         },
         {
           "type": "text",
-          "text": "In November a 25-year-old Australian philosopher at Oxford, Peter Singer, wrote a paper about it. \"Famine, Affluence, and Morality\" came out in 1972 in the first volume of a new journal, *Philosophy and Public Affairs*. It is fifteen pages long, uses one example, and has been argued over ever since.[^concert]"
+          "text": "That November a 25-year-old Australian philosopher at Oxford, Peter Singer, wrote \"Famine, Affluence, and Morality\", published in 1972 in the first volume of *Philosophy and Public Affairs*. Fifteen pages long, it turns on one famous thought experiment and has provoked arguments ever since.[^concert]"
         }
       ]
     },
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Singer's example is this. You are walking past a shallow pond and see a small child drowning in it. You could wade in and pull the child out. Your clothes would get muddy, and that is all. Almost everyone agrees you must do it, and that walking on to keep your clothes clean would be monstrous."
+          "text": "Imagine walking past a shallow pond and spotting a small child drowning. You can wade in and pull the child out; your clothes will get muddy, and that is all. Almost everyone agrees you must wade in, and walking past to keep your clothes clean would be monstrous."
         },
         {
           "type": "interactive_diagram",
@@ -40,16 +40,16 @@
               "Not sure"
             ],
             "who": [
-              "You chose the answer nearly everyone gives, and the one Singer builds on.",
-              "Singer would say almost nobody else thinks so in this case, which is the point of using it.",
-              "Very few people give this answer.",
-              "Few people are unsure about this one; the next question is harder."
+              "You gave the answer nearly everyone picks, and the starting point for Singer's argument.",
+              "Singer pointed out that almost nobody views saving a drowning child as optional generosity.",
+              "Very few people pick this answer.",
+              "Most people feel certain about the pond; the next question is harder."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Singer then pointed out that the same reasoning applies to the refugees in Bengal, and to anyone dying of poverty now. Aid agencies can save a child's life for a sum many people in rich countries spend in a year on things they could do without. Distance does not seem to change the duty: a child 10,000 kilometres away is as much a person as one ten metres away. Nor does the number of other people who could help: if ten other adults were standing round the pond doing nothing, you would still have to wade in."
+          "text": "The same logic, Singer argued, reaches the refugees in Bengal and anyone dying of poverty today. Aid agencies save a child's life for a sum many residents of rich countries spend every year on non-essentials. Distance alters no moral duty: a child 10,000 kilometres away matters as much as one ten metres in front of you. Neither does the crowd standing around: if ten other adults watch the pond and stay dry, you still owe the rescue."
         },
         {
           "type": "diagram",
@@ -99,15 +99,15 @@
             ],
             "who": [
               "You chose Singer's answer.",
-              "You chose the view of most philosophers who resist Singer, who look for something about nearness or certainty that makes the pond special.",
-              "You chose the view Singer wrote the paper against. He would ask what makes the overseas child different from the one in the pond.",
-              "Many philosophers are unsure too, which is why the paper is still argued over."
+              "You joined most philosophers resisting Singer, who hunt for a moral difference tied to proximity or certainty.",
+              "You chose the common view Singer attacked. He would ask what makes the distant child count for less than the one beside you.",
+              "Many philosophers hesitate here too, keeping the debate alive."
             ]
           }
         },
         {
           "type": "text",
-          "text": "Singer drew the conclusion plainly. The line between duty and charity is in the wrong place: giving to famine relief is not a kind act that deserves praise, but something we are wrong not to do. In the paper's strong form, we should give until giving more would cost us something as important as what it prevents, which would leave most of us close to the level of the people we help. He also gave a moderate form, asking only that we give up what is of no moral importance, and noted that even this would change how most people live."
+          "text": "Singer drew the conclusion plainly. Our culture places the line between duty and charity in the wrong spot: giving to famine relief belongs to moral duty, and refusing is wrong rather than merely stingy. In its strong version, the rule requires giving until the next pound would cost you something of comparable moral importance, which would bring most donors close to subsistence level.[^demandingness] Singer also offered a moderate version: give up anything carrying no real moral significance, and noted that even that lighter demand would overhaul ordinary life in wealthy nations."
         }
       ]
     },
@@ -116,11 +116,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A few years before Singer's paper, the Oxford philosopher Philippa Foot had used a different example to ask when it is acceptable to cause one death to prevent several. In a 1967 paper about abortion she imagined the driver of a runaway tram that can only be steered from one narrow track to another. Five workmen are on the track ahead, one on the other. Most people think the driver should steer and kill the one. Yet a judge who could stop a riot that would kill five people only by framing and executing one innocent man should not do it. Foot's question was why the cases differ, since both trade one life for five.[^foot]"
+          "text": "Five years before Singer's essay, the Oxford philosopher Philippa Foot invented a separate puzzle asking when causing one death is acceptable to prevent several. In a 1967 paper on abortion, she pictured the driver of a runaway tram steered onto one of two narrow tracks: five workmen stand ahead on the main line, one on the spur. Most people agree the driver should turn and kill the one. Yet a judge who could halt a riot that would kill five people only by framing and executing one innocent man should refuse. Foot asked why the two cases split when both trade one life for five.[^foot]"
         },
         {
           "type": "text",
-          "text": "The American philosopher Judith Jarvis Thomson named it the **trolley problem** in 1976, using the American word for a tram, and in that paper and one of 1985 added the cases most people now know. In one, you are not the driver but a bystander next to a switch. In another, you are on a footbridge over the track, next to a large man, and the only way to stop the trolley is to push him off into its path."
+          "text": "The American philosopher Judith Jarvis Thomson named this the **trolley problem** in 1976, using the American word for a tram, and across that paper and a 1985 follow-up introduced the variations most people know today. In one, a bystander stands beside a track switch rather than driving the tram. In another, a bystander stands on a footbridge above the tracks beside a large man, and pushing him into the trolley's path is the only way to stop it."
         },
         {
           "type": "interactive_diagram",
@@ -137,9 +137,9 @@
               "Not sure"
             ],
             "who": [
-              "You chose the most common answer, among philosophers and among everyone else. In large online studies about eight or nine people in ten say yes.",
-              "You chose the minority answer. Some philosophers hold that you may not turn a threat onto someone who was safe.",
-              "Many people find even this case harder than it first looks."
+              "You picked the majority answer among philosophers and the public alike. In large online surveys, roughly eight or nine in ten people say yes.",
+              "You picked the minority view; some philosophers hold you may never redirect a threat onto someone who was safe.",
+              "Even the switch case feels trickier on closer inspection."
             ],
             "poll": {
               "shares": [
@@ -166,9 +166,9 @@
               "Not sure"
             ],
             "who": [
-              "You chose the same answer as for the switch, as a strict utilitarian would. In large online studies between one person in ten and one in two says yes, far fewer than for the switch.",
-              "You chose the most common answer. Most people who would pull the switch will not push.",
-              "The footbridge is where many people stop being sure."
+              "You matched your switch answer, just as a strict utilitarian would. Online studies show anywhere from one in ten to half saying yes, well below the switch.",
+              "You picked the common answer; most people who flip the switch refuse to push.",
+              "The footbridge is where confidence usually breaks down."
             ],
             "poll": {
               "shares": [
@@ -195,19 +195,19 @@
               "Not sure"
             ],
             "who": [
-              "You chose the answer almost nobody gives. Utilitarians who accept it usually point to the harm done if hospitals could not be trusted.",
-              "You chose the answer almost everyone gives.",
-              "Few people are unsure here, which is why the case is useful."
+              "Almost nobody gives this answer; utilitarians who reject it usually warn of the fear and distrust if hospitals killed visitors.",
+              "You chose the overwhelming majority answer.",
+              "Nearly everyone agrees here, which makes the case a sharp test."
             ]
           }
         },
         {
           "type": "text",
-          "text": "The numbers are the same in all three cases: one dies, five live. Most people say yes to the switch, no to the footbridge, and no to the surgeon. Foot's own answer was that there is a difference between doing harm and allowing it, and that a duty not to harm weighs more than a duty to help. Others appeal to the **doctrine of double effect**, an idea going back to Aquinas: it can be acceptable to cause a death as a side effect of saving others, as at the switch, but not to use a person's death as the means, as on the footbridge, where the man's body is what stops the trolley. Thomson argued that neither account works for every variation, and in 2008 changed her mind about the bystander, deciding that he may not turn the trolley after all."
+          "text": "The arithmetic stays identical across all three cases: one dies, five live. Yet most people say yes to the switch, no to the footbridge and no to the surgeon. Foot traced the gap to doing harm versus allowing it, holding that the duty not to harm outranks the duty to rescue. Others cite the **doctrine of double effect**, traced back to Aquinas: causing a death as a side effect of saving five (as at the switch) can be allowed, whereas using a person's death as the means (stopping the train with the man's body on the footbridge) crosses a line. Thomson argued neither rule covers every twist, and in 2008 reversed herself on the bystander, concluding he may not pull the switch after all."
         },
         {
           "type": "text",
-          "text": "Since the 1990s psychologists have studied the cases too. Joshua Greene and colleagues scanned people's brains as they answered, and found that personal cases such as the footbridge drew more on areas linked with emotion. Greene argued that the refusal to push is an emotional reaction rather than a reasoned principle, and so less trustworthy. His critics replied that a reaction being emotional does not make it wrong."
+          "text": "Psychologists began studying the trolley cases in the 1990s. In 2001 Joshua Greene and colleagues scanned volunteers' brains while they answered, reporting heavier activity in emotion-linked regions during personal dilemmas like the footbridge. Greene suggested the refusal to push reflects an automatic gut reaction rather than a reasoned rule, making it less trustworthy. Critics replied that calling a judgement emotional gives no reason to dismiss it."
         }
       ]
     },
@@ -216,15 +216,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Singer kept pressing his argument for 50 years, and his ideas, with those of the Oxford philosophers Toby Ord and William MacAskill, became the basis of a movement called **effective altruism** around 2009. Its members pledge to give a share of their income, often a tenth, and ask which charities do the most good per pound, using evidence from trials. Charity evaluators estimate that a few thousand pounds, given to the most effective health programmes such as bed nets against malaria, saves a child's life on average."
+          "text": "Singer pressed his pond argument for fifty years. Around 2009 his ideas, with those of the Oxford philosophers Toby Ord and William MacAskill, became the basis of a movement called **effective altruism**. Members pledge a slice of their income (often a tenth) and rely on trial evidence to pick charities doing the most good per pound. Evaluators estimate that a few thousand pounds directed to top health programmes, such as insecticide-treated malaria nets, saves a child's life on average."
         },
         {
           "type": "text",
-          "text": "The movement grew quickly and attracted criticism from several sides. Some critics said it favours what can be measured, such as nets and deworming pills, over political change that might do more. Others objected to its later turn towards preventing future risks such as dangerous artificial intelligence, which is hard to measure at all. In 2022 the cryptocurrency exchange FTX, whose founder Sam Bankman-Fried had presented himself as an effective altruist earning money to give it away, collapsed, and in 2023 he was convicted of fraud. Supporters said one fraudster did not refute the argument from the pond; critics said a movement that tells people to maximise good outcomes had made it too easy to excuse almost anything along the way."
+          "text": "As the movement expanded, criticism piled up from several directions. Some argued it favours easily measured fixes, like bed nets and deworming pills, over harder political reform. Others questioned its later shift towards distant, speculative threats such as dangerous artificial intelligence.[^longtermism] In November 2022 the cryptocurrency exchange FTX collapsed, and in November 2023 its founder, Sam Bankman-Fried (who had marketed himself as an effective altruist earning money to give away), was convicted of fraud. Defenders argued one fraudster leaves the pond argument intact; critics said an ethos built around maximising outcomes makes it too easy to excuse cutting corners."
         },
         {
           "type": "text",
-          "text": "Singer's other long campaign was for animals. In *Animal Liberation* (1975) he argued, as Bentham had in lesson 17, that the question is not whether animals can reason but whether they can suffer, and that giving their suffering less weight just because they belong to another species is a prejudice like racism, which he called **speciesism**.[^species] The book is often credited with starting the modern animal rights movement, though Singer, as a utilitarian, does not base his case on rights."
+          "text": "Singer ran a second long campaign on behalf of animals. In *Animal Liberation* (1975) he echoed Bentham (lesson 17): what counts is whether animals can suffer, rather than whether they reason. Discounting animal suffering purely because of species, Singer argued, mirrors racism, a prejudice he popularised as **speciesism**.[^species] The book helped launch modern animal rights activism, even though Singer, as a utilitarian, builds his case on suffering rather than rights."
         }
       ]
     },
@@ -233,11 +233,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The drowning child is still argued over and is one of the most taught examples in ethics. Most philosophers accept that people in rich countries should give more than they do; fewer accept Singer's strong form. Effective altruism and its critics are an active debate, inside and outside universities. So is animal ethics: in the 2020 PhilPapers Survey over four in ten philosophers said that eating animals in ordinary circumstances is wrong, a view far less common in the general population."
+          "text": "The drowning child is still argued over and remains a staple of introductory ethics. Most philosophers grant that people in wealthy countries should donate far more than they do, while fewer accept Singer's strong demand. Effective altruism and its critics stay active both inside universities and out. Animal ethics is argued over too: in the 2020 PhilPapers Survey, over four in ten philosophers called eating animals in ordinary circumstances wrong, far above the share in the wider public."
         },
         {
           "type": "text",
-          "text": "The trolley cases are still argued over, now in experimental psychology and in the design of self-driving cars as well as in philosophy, though Foot and Thomson meant them as tools for testing principles, not as problems that come up on railways. Most philosophers would switch, and few would push. Singer's argument has also met criticism from people in the countries it concerns, who object to being cast only as people to be rescued.[^rescue]"
+          "text": "Trolley dilemmas are still argued over as well, spilling into experimental psychology and debates over self-driving cars, even though Foot and Thomson invented them to probe moral principles rather than railway safety. Most philosophers still switch and decline to push. Meanwhile, commentators in aid-receiving nations fault Singer's framing for casting them purely as victims waiting for rescue.[^rescue]"
         },
         {
           "type": "quiz",
@@ -255,7 +255,7 @@
                   "Giving to charity is admirable but never required"
                 ],
                 "answer": 0,
-                "why": "Distance and the number of other possible helpers do not, he argued, change the duty."
+                "why": "He argued that neither distance nor the presence of other bystanders changes the duty."
               },
               {
                 "ask": "Which principle is the centre of Singer's 1972 argument?",
@@ -266,7 +266,7 @@
                   "Duties to family and friends come before any duty to strangers"
                 ],
                 "answer": 0,
-                "why": "He thought the principle hard to deny, and the conclusion hard to live with."
+                "why": "He thought the principle hard to deny, and the conclusion uncomfortable to live with."
               },
               {
                 "ask": "What was Philippa Foot's question when she introduced the runaway tram in 1967?",
@@ -277,7 +277,7 @@
                   "Whether five lives are always worth more than one"
                 ],
                 "answer": 0,
-                "why": "Both cases trade one life for five, yet most people treat them differently."
+                "why": "Both dilemmas trade one life for five, yet most people judge them differently."
               },
               {
                 "ask": "What does the doctrine of double effect say about the footbridge case?",
@@ -288,7 +288,7 @@
                   "It is wrong to act in any case where someone will die"
                 ],
                 "answer": 0,
-                "why": "At the switch the death is a side effect; on the footbridge the man's body is what stops the trolley."
+                "why": "At the switch the death arrives as a side effect; on the footbridge the man's body is what halts the trolley."
               },
               {
                 "ask": "What is effective altruism?",
@@ -299,7 +299,7 @@
                   "A theory that all good acts are secretly selfish"
                 ],
                 "answer": 0,
-                "why": "It grew around 2009 out of Singer's argument and the work of Ord and MacAskill."
+                "why": "It grew around 2009 from Singer's argument alongside the work of Ord and MacAskill."
               }
             ]
           }
@@ -308,31 +308,41 @@
     }
   ],
   "summary": [
-    "**Prevent harm when it costs nothing comparable.** Singer argued that distance and other bystanders do not change the duty to save a drowning child, so failing to give to famine relief is wrong.",
-    "**Equal numbers can carry different verdicts.** Trading one life for five, most would switch a tram, few would push a man, and almost none would let a surgeon kill a patient.",
-    "**A death used as a means seems worse.** Doing versus allowing and the doctrine of double effect try to explain why it seems worse than a death caused as a side effect.",
-    "**Effective altruism grew from Singer's argument.** It asks people to give a share and to give where evidence says it does most good."
+    "**Prevent harm when it costs nothing comparable.** Singer argued that distance and bystanders leave the drowning-child duty intact, making failure to aid famine relief wrong.",
+    "**Equal headcounts trigger different verdicts.** Faced with one life against five, most pull a switch, few push a man, and almost nobody lets a surgeon kill a visitor.",
+    "**Using a death as a means feels worse.** Doing versus allowing and the doctrine of double effect aim to explain why it feels worse than an unintended side effect.",
+    "**Effective altruism built on Singer's argument.** It urges donors to pledge a share of income and steer it where evidence shows the biggest payoff."
   ],
   "footnotes": {
     "concert": {
       "kind": "digression",
       "title": "The concert",
-      "text": "The same crisis prompted the Concert for Bangladesh, organised by George Harrison and Ravi Shankar at Madison Square Garden in August 1971, the first big charity rock concert."
+      "text": "The same crisis prompted the Concert for Bangladesh, organised by George Harrison and Ravi Shankar at Madison Square Garden in August 1971, the first major charity benefit concert."
     },
     "foot": {
       "kind": "technical",
       "title": "Why Foot invented the tram",
-      "text": "Foot's paper was about abortion. Catholic teaching used the doctrine of double effect to allow some operations that kill a fetus as a side effect, such as removing a cancerous womb, while forbidding others. The tram was a way of testing that doctrine on a case with no religious or political charge."
+      "text": "Foot's 1967 paper examined abortion. Catholic teaching invoked the doctrine of double effect to permit procedures that kill a fetus as a side effect, like removing a cancerous womb, while banning others. The tram tested that doctrine without religious or political heat."
     },
     "species": {
       "kind": "technical",
       "title": "Who coined speciesism",
-      "text": "The word was coined by the British psychologist Richard Ryder in a leaflet of 1970. Singer took it up and made it widely known."
+      "text": "The British psychologist Richard Ryder coined \"speciesism\" in a 1970 leaflet. Singer adopted it in Animal Liberation and pushed it into wide use."
     },
     "rescue": {
       "kind": "technical",
       "title": "The rescued",
-      "text": "Some economists, such as Angus Deaton, have argued that aid from outside can weaken the link between governments and the people they serve, so that more giving is not always better. Singer has replied that health programmes such as vaccines and bed nets are least open to this objection."
+      "text": "Economists including Angus Deaton argue that heavy outside aid can weaken governments' accountability to citizens, meaning extra donations do not automatically help. Singer answers that targeted health interventions like vaccines and malaria nets dodge most of that problem."
+    },
+    "demandingness": {
+      "kind": "technical",
+      "title": "The demandingness objection",
+      "text": "Critics such as Bernard Williams and Susan Wolf argued that a morality asking us to give up personal passions, hobbies and loyalties whenever a stranger needs help leaves little room for a human life. In her 1982 essay \"Moral Saints\", Wolf suggested that a moral saint, someone who always did the most good they could, would be admirable yet lead a life \"strangely barren\"."
+    },
+    "longtermism": {
+      "kind": "technical",
+      "title": "Longtermism",
+      "text": "Ord and MacAskill helped steer part of effective altruism towards longtermism: the claim that because vast numbers of people could exist in future centuries, protecting humanity's long-term future from extinction risks (engineered pandemics or runaway AI) ranks among our top moral priorities. Critics argue that multiplying speculative odds by huge hypothetical populations pulls money away from concrete suffering today."
     }
   }
 }

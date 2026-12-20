@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At his trial in 399 BC, after the jury had found him guilty, Socrates was asked to propose a penalty, as Athenian law allowed. The prosecution had asked for death. A defendant was expected to suggest something milder that the jury might accept, such as exile or a large fine. Socrates proposed instead that he be given free meals for life in the Prytaneum, the town hall, an honour Athens gave to winners at the Olympic Games. He had done the city more good than any athlete, he said: they made Athenians feel happy, and he made them actually happy. Then, at his friends' urging, he offered a fine of thirty minae, which they would guarantee. The jury voted for death by a larger margin than had found him guilty.[^fine]"
+          "text": "After an Athenian jury found Socrates guilty in 399 BC, the law allowed him to propose his own penalty against the prosecution's demand for death. Defendants normally suggested something milder the jury might accept, like exile or a heavy fine. Instead, Socrates proposed free meals for life at the Prytaneum, the civic hall, an honour Athens reserved for Olympic champions.[^prytaneum] Athletes made Athenians seem happy, he argued, while he made them truly happy. At his friends' urging, he then offered a small fine of one mina, raised to thirty minae with his friends standing as guarantors. The jury voted for death by a larger margin than it had for guilt.[^fine]"
         },
         {
           "type": "text",
-          "text": "In lesson 1 we met him as the gadfly, his own word for himself: an insect sent to sting a large, lazy horse, Athens, into waking up. In this last lesson we will look at what philosophers do now, which of the ideas in this course are still argued over and which have been left behind, and what your own verdicts show."
+          "text": "In lesson 1 he called himself the gadfly, sent to sting the large, sluggish horse of Athens awake. Twenty-four centuries later, philosophers still do some of that stinging, in more places than Socrates could have imagined."
         }
       ]
     },
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most philosophers today teach in universities, as Plato did when he founded the Academy around 387 BC. But the subject has spread into some unexpected places."
+          "text": "Most philosophers still teach at universities, as Plato did when he founded the Academy around 387 BC, but the field has spread into some unexpected places."
         },
         {
           "type": "diagram",
@@ -35,19 +35,19 @@
         },
         {
           "type": "text",
-          "text": "**Hospitals.** Most large hospitals in the United States and many in Britain and Europe have a clinical ethics committee, or an ethicist on call, to help with cases where doctors, patients and families disagree. A typical case: an elderly patient is unconscious after a stroke, the doctors think further treatment will only prolong dying, and the family insists that everything be done. The ethicist does not decide. Their job is to set out what each side's view rests on, such as the patient's own past wishes, what counts as a benefit, and who has the right to decide, so that the people involved can reach a decision they can defend. Lesson 15's respect for persons and lesson 17's weighing of outcomes meet here every week."
+          "text": "**Hospitals.** Large hospitals across the United States, and many in Britain and Europe, run clinical ethics committees or keep an ethicist on call for cases where doctors, patients and families clash.[^clinical-ethics] Picture an elderly patient left unconscious after a stroke: doctors believe more treatment only prolongs dying, while the family pushes to try everything. The ethicist makes no final call. Their job is to lay out what each side's view rests on (the patient's past wishes, what counts as benefit, who holds authority to decide) so everyone can reach a defensible choice. Lesson 15's respect for persons and lesson 17's weighing of outcomes meet here weekly."
         },
         {
           "type": "text",
-          "text": "**Laboratories that build artificial intelligence.** Several AI companies employ philosophers to work on how their systems should behave, what values they should follow when instructions conflict, and the questions of lesson 24 about whether such systems could have experiences. The old questions about what a person is, what understanding is and what makes an action right turn out to need answers in software."
+          "text": "**Laboratories that build artificial intelligence.** Several AI companies employ philosophers to think through how software should behave, which values take priority when instructions collide, and lesson 24's question of whether machines could ever feel. Old questions about personhood, understanding and right action have landed inside software design."
         },
         {
           "type": "text",
-          "text": "**Experiments.** Since about 2000, some philosophers have run surveys and experiments on how ordinary people answer philosophical questions, a movement called **experimental philosophy**. Its best-known result came from Joshua Knobe in 2003. He told people about a company chairman who starts a new programme knowing it will harm the environment, and says he does not care, he only wants profit. Asked whether the chairman harmed the environment intentionally, 82 per cent said yes. When the story was changed so that the programme would *help* the environment, and the chairman still did not care, only 23 per cent said he helped it intentionally. Whether we call a side effect intentional seems to depend on whether it was good or bad, which is not what most theories of intention predicted.[^knobe]"
+          "text": "**Experiments.** Since around 2000, a movement called **experimental philosophy** has used surveys and experiments to test how ordinary people answer philosophical questions. Its best-known result came from Joshua Knobe in 2003. He described a company chairman approving a new programme solely for profit, shrugging off the fact that it would harm the environment. Asked whether the chairman harmed the environment intentionally, 82 per cent said yes. When the story changed so the programme *helped* the environment and the chairman still cared nothing about it, only 23 per cent called the help intentional. Calling a side effect intentional appears to hinge on whether it is good or bad, which most traditional theories of intention did not predict.[^knobe]"
         },
         {
           "type": "text",
-          "text": "**Surveys of philosophers themselves.** The numbers you have seen after many of your verdicts come from the PhilPapers Survey, run by David Bourget and David Chalmers in 2009 and again in 2020, when nearly 1,800 professional philosophers answered about 100 questions. It is the nearest thing philosophy has to a census of opinion, and it shows how few questions are settled: on most, no answer had the support of two thirds of philosophers."
+          "text": "**Surveys of philosophers themselves.** Many poll numbers you saw beside your verdicts come from the PhilPapers Survey, run by David Bourget and David Chalmers in 2009 and again in 2020, when nearly 1,800 professional philosophers answered roughly 100 questions. It is the closest thing philosophy has to a census, and it underlines how little is settled: on most questions, no single view won two thirds of the vote."
         }
       ]
     },
@@ -56,7 +56,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most lessons in this course ended with where their ideas stand now. Ideas in philosophy fall roughly into three kinds. Some are **still argued over**: philosophers defend and attack them in journals today. Some are **respected history**: they are taught because they shaped later thought, but almost nobody now holds them in their original form. And some are **abandoned**: rejected as false, or as resting on false science or prejudice."
+          "text": "Most lessons wrapped up by noting where their ideas stand today. Broadly, philosophical ideas sort into three kinds. **Still argued over** means philosophers actively defend and attack them in journals right now. **Respected history** means they shaped later thought and remain widely taught, though almost nobody holds them in their original form. **Abandoned** means they were rejected as false, or as resting on bad science or prejudice."
         },
         {
           "type": "interactive_diagram",
@@ -146,7 +146,7 @@
         },
         {
           "type": "text",
-          "text": "The sorting has a pattern. Ideas about the physical world, such as the world of fire or the pineal gland, were abandoned once science took over their questions. Physics, biology and psychology were all once part of philosophy, and left it when they found methods that settled their questions. What remains in philosophy is, almost by definition, the set of questions nobody has found such a method for. That is one reason philosophy seems to make little progress: its successes leave and become other subjects.[^progress]"
+          "text": "The sorting follows a clear pattern. Claims about the physical world, like the Stoic cycle of fire or the pineal gland, were abandoned once science took over those questions. Physics, biology and psychology all began inside philosophy, breaking away once they found methods capable of settling their disputes. What stays inside philosophy tends to be the questions nobody has yet built such a method to settle. That explains part of why philosophy looks slow to progress: its clearest successes move out and become other fields.[^progress]"
         }
       ]
     },
@@ -155,7 +155,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Over the course you have been asked for your verdict before each argument. Below is what your answers show. The pairs that pull against each other are not marks against you. Professional philosophers hold some of the same pairs, and the tension between two answers you find hard to give up is where most of the arguments in this course came from. Socrates would say this is the useful part: finding out which of your beliefs do not fit together is the first step to having better ones."
+          "text": "Throughout the course you gave your verdict before seeing the arguments. Below sits what those choices add up to. Pairs that pull against each other are nothing to worry about: professional philosophers hold some of the same tensions, and colliding convictions you hesitate to drop are where most arguments in this course started. Socrates would treat that as the useful part: spotting which of your beliefs do not fit together is the first step to having better ones."
         },
         {
           "type": "diagram",
@@ -164,7 +164,7 @@
         },
         {
           "type": "text",
-          "text": "If you have skipped lessons, or answered quickly, the Verdicts page lets you go back and answer again. You can also clear all your answers there and take the course a second time."
+          "text": "If you skipped lessons or clicked through quickly, the Verdicts page lets you revise any answer. You can also wipe them clean there and run through the course again."
         }
       ]
     },
@@ -173,11 +173,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Philosophy is taught in more universities to more students than at any time in its history, though philosophy departments in Britain and the United States have been cut in some places since the 2010s as universities move money towards subjects that lead to jobs. Its methods have spread: ethicists sit on hospital committees and government advisory boards, philosophers of mind work with neuroscientists, and logicians' work is the basis of computer science."
+          "text": "Philosophy is taught in more universities and to more students than ever before, even though departments in Britain and the United States have faced cuts since the 2010s as funding shifts towards more vocational subjects. Its tools keep travelling: ethicists sit on hospital committees and government advisory boards, philosophers of mind collaborate with neuroscientists, and logic laid the foundation for computing."
         },
         {
           "type": "text",
-          "text": "The course's subtitle asked what Plato's gig was. His job, as far as we can reconstruct it, was the one this course has tried to do in a small way: to take Socrates' questions, write them down so that people who never met him could argue with them, and set up a place where that could go on after he died. Plato's Academy lasted about 300 years, until the Roman siege of Athens in 86 BC. The questions it argued about are still in the PhilPapers Survey.[^academy]"
+          "text": "The course's subtitle asked what Plato's gig was. As far as we can reconstruct it, his job looked much like what this course tried on a small scale: taking Socrates' questions, writing them down so strangers could keep arguing with them, and building a place where those arguments could outlive him. Plato's Academy endured roughly 300 years, until the Roman siege of Athens in 86 BC. Its questions are still sitting in the PhilPapers Survey.[^academy]"
         },
         {
           "type": "interactive_diagram",
@@ -195,10 +195,10 @@
               "Not sure"
             ],
             "who": [
-              "You chose Socrates' answer. He chose death over giving it up.",
-              "You chose the answer of most of his critics since, who point to happy, kind people who never asked these questions.",
-              "You chose a common modern answer: examination suits some people, and others live well without it.",
-              "Socrates would say that being unsure is a good start."
+              "You chose Socrates' answer. He took death over giving it up.",
+              "You joined most critics since, who point to happy, kind people who never chase these questions.",
+              "You picked a common modern reply: examination suits some temperaments, while others live well without it.",
+              "Socrates would call hesitation a solid start."
             ]
           }
         },
@@ -218,7 +218,7 @@
                   "A fine large enough to ruin him"
                 ],
                 "answer": 0,
-                "why": "He said he had done the city more good than any athlete. The jury then voted for death by a larger margin."
+                "why": "He argued he had done Athens more good than any athlete; the jury then voted for death by a wider margin."
               },
               {
                 "ask": "What does a clinical ethicist in a hospital usually do?",
@@ -229,7 +229,7 @@
                   "Teaches medical students the history of philosophy"
                 ],
                 "answer": 0,
-                "why": "The ethicist helps the patient, family and doctors reason it through; they do not decide."
+                "why": "Clinical ethicists help patients, families and doctors work through tough choices; they do not decide for them."
               },
               {
                 "ask": "What did Knobe's chairman experiment find?",
@@ -240,7 +240,7 @@
                   "People blame companies more than individuals"
                 ],
                 "answer": 0,
-                "why": "82 per cent said the harm was intentional; 23 per cent said the help was."
+                "why": "82 per cent judged the harm intentional, compared with 23 per cent for the help."
               },
               {
                 "ask": "Which of these ideas from the course is now abandoned rather than still argued over?",
@@ -251,7 +251,7 @@
                   "The hard problem of consciousness"
                 ],
                 "answer": 0,
-                "why": "Behaviourism could not explain pain that does not show in behaviour. The others are all still debated."
+                "why": "Behaviourism failed to account for pain hidden from view; the other three remain live debates."
               },
               {
                 "ask": "Why does philosophy seem to make little progress, according to one common explanation?",
@@ -262,7 +262,7 @@
                   "Most philosophy is written in languages few people read"
                 ],
                 "answer": 0,
-                "why": "Physics, biology and psychology all began in philosophy and left it."
+                "why": "Physics, biology and psychology all grew out of philosophy and departed once their methods matured."
               }
             ]
           }
@@ -271,31 +271,41 @@
     }
   ],
   "summary": [
-    "**Philosophers now work beyond universities.** Clinical ethicists help people in hospitals reason through hard cases, and others work in AI laboratories and run experiments.",
-    "**Experimental philosophy tests ordinary intuitions.** Knobe found that people judge a harmful side effect intentional far more often than a helpful one.",
-    "**Little in philosophy is settled.** On most questions in the PhilPapers Survey, no answer had the support of two thirds of philosophers.",
-    "**Philosophy's successes tend to leave it.** Physics, biology and psychology all began as philosophy, and its ideas about the physical world were mostly abandoned when science took over."
+    "**Philosophers work well beyond universities.** Clinical ethicists help hospitals think through hard cases, while others advise AI labs and run experiments.",
+    "**Experimental philosophy tests everyday intuitions.** Knobe found people call a harmful side effect intentional far more readily than a helpful one.",
+    "**Very little in philosophy is settled.** On most PhilPapers Survey items, no single answer reached two thirds support.",
+    "**Philosophy's successes tend to leave it.** Physics, biology and psychology started inside philosophy, and ideas about the physical world dropped away once science took over."
   ],
   "footnotes": {
     "fine": {
       "kind": "technical",
       "title": "The two votes",
-      "text": "Plato's Apology gives the first vote as about 280 to 220 for guilty. Ancient sources say more jurors voted for death than had voted for guilt, which means some who thought him innocent were provoked by his proposal into voting for the death penalty."
+      "text": "Plato's Apology reports that switching 30 votes would have acquitted Socrates, pointing to roughly 280 to 220 for guilty on a jury of around 500. A much later biographer, Diogenes Laertius, reports that 80 more jurors voted for death than for guilt, suggesting his bold counter-penalty provoked even some who thought him innocent."
     },
     "knobe": {
       "kind": "technical",
       "title": "The Knobe effect",
-      "text": "The result has been repeated in many languages and countries, and with young children. Philosophers still argue over whether it shows that moral judgement is built into our idea of intention, or that people's judgements of intention are biased by blame."
+      "text": "The asymmetry has shown up across many languages, cultures and even among young children. Philosophers still dispute whether moral judgement sits inside our very concept of intention or whether anger and blame simply skew how we apply it."
     },
     "progress": {
       "kind": "digression",
       "title": "Is there progress?",
-      "text": "Chalmers, in a 2015 paper, argued that philosophy has made progress, but much less than the sciences, in the sense that philosophers have not converged on answers to the big questions. Others reply that philosophy's progress is in finding which answers are possible and what each costs, rather than in agreement."
+      "text": "In a 2015 paper, David Chalmers argued that philosophy has progressed, though far less than science, because philosophers rarely converge on shared answers to big questions. Others reply that philosophical progress consists of mapping which answers exist and what price each carries, rather than consensus."
     },
     "academy": {
       "kind": "digression",
       "title": "The end of the Academy",
-      "text": "Plato's Academy as an institution ended when the Roman general Sulla's army destroyed its grove during the siege of Athens in 86 BC. A Neoplatonist school in Athens claimed its name until AD 529, when the emperor Justinian stopped pagans from teaching."
+      "text": "Plato's Academy ended as an institution in 86 BC when the Roman general Sulla felled its grove for siege engines during the siege of Athens. Centuries later, a Neoplatonist school there revived the name until AD 529, when Emperor Justinian barred non-Christians from teaching philosophy in Athens."
+    },
+    "prytaneum": {
+      "kind": "digression",
+      "title": "Inside the Prytaneum",
+      "text": "The Prytaneum housed Athens's sacred eternal hearth, the symbolic heart of the city. Dining there at public expense was reserved for visiting ambassadors, military heroes, descendants of tyrants' assassins and Olympic victors, so Socrates was asking to be honoured as one of the city's greatest benefactors."
+    },
+    "clinical-ethics": {
+      "kind": "technical",
+      "title": "How hospital ethics committees began",
+      "text": "Modern hospital ethics grew out of real crises over scarce care and end-of-life rules. In 1962 a Seattle panel famously nicknamed the \"God committee\" had to decide which kidney patients received scarce dialysis machines, and in 1976 the New Jersey Supreme Court's ruling in the Karen Ann Quinlan right-to-die case urged hospitals to establish ethics committees to handle hard withdrawals of life support."
     }
   }
 }
