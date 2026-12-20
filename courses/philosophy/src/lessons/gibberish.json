@@ -13,11 +13,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In July 1929 Martin Heidegger, then the most celebrated philosopher in Germany, gave his inaugural lecture as professor at the University of Freiburg. Its title was \"What Is Metaphysics?\" It was about nothing, in a precise sense: the nothing that we meet, Heidegger said, in the mood of anxiety, when everything we care about slips away and we are left facing the bare fact that there is something at all. In the middle of the lecture comes the sentence *Das Nichts selbst nichtet*: \"The nothing itself nothings.\""
+          "text": "In July 1929 Martin Heidegger, already Germany's most talked-about philosopher, delivered his inaugural lecture as a professor at the University of Freiburg under the title \"What Is Metaphysics?\" His subject was \"the nothing\" as we encounter it in deep anxiety, when ordinary attachments fall away and we feel the raw strangeness that anything exists at all. Midway through the lecture appears his most infamous sentence, *Das Nichts selbst nichtet*: \"The nothing itself nothings.\""
         },
         {
           "type": "text",
-          "text": "Three years later, Rudolf Carnap of the Vienna Circle, from the science branch lesson, published a paper called \"The Elimination of Metaphysics Through Logical Analysis of Language\". His main example was Heidegger's lecture. \"Nothing\" in ordinary language, Carnap explained, is not a name for a thing. \"There is nothing outside\" means \"there is not anything outside\", not \"there is a something, called Nothing, outside\". Heidegger had turned the word into a noun, then a verb, and produced sentences that broke the rules of logic while looking like sentences. They were not false, Carnap said, but meaningless, mere \"pseudo-statements\".[^davos]"
+          "text": "Three years later, in 1932, Rudolf Carnap of the Vienna Circle (met earlier in the science branch) published \"The Elimination of Metaphysics Through Logical Analysis of Language\", using Heidegger's lecture as his prime exhibit. In ordinary grammar, Carnap pointed out, \"nothing\" is a quantifier, never the name of an object. \"There is nothing outside\" simply means \"there is not anything outside\", rather than \"an entity called Nothing is standing outside\". By turning \"nothing\" into a noun and inventing a verb from it, Heidegger had built strings of words that looked grammatical while breaking basic rules of logic. In Carnap's verdict, such sentences lacked truth or falsehood altogether; they were meaningless \"pseudo-statements\".[^davos]"
         },
         {
           "type": "interactive_diagram",
@@ -47,11 +47,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This clash is often taken as the moment philosophy split in two. Through the 20th century, most philosophers in Britain, America, Scandinavia and Australia worked in the **analytic** tradition, which descends from Frege, Russell, Moore, the early Wittgenstein and the Vienna Circle. It prizes clarity, logic and argument in small steps, often borrows the methods of mathematics and science, and tends to break big questions into small, precise ones."
+          "text": "Historians often treat Carnap's attack on Heidegger as the breaking point that split Western philosophy into two camps. Across the 20th century, most departments in Britain, the United States, Scandinavia, and Australia aligned with the **analytic** tradition, tracing their roots to Gottlob Frege, Bertrand Russell, G. E. Moore, the early Wittgenstein, and the Vienna Circle. Analytic philosophers prize precision, explicit arguments broken into small steps, and methods borrowed from logic, mathematics, and the sciences."
         },
         {
           "type": "text",
-          "text": "Most philosophers in France and Germany worked in what English speakers called the **continental** tradition. It descends from Husserl's phenomenology, the careful description of experience as it is lived, through Heidegger, Sartre and Beauvoir, to later French thinkers such as Michel Foucault and Jacques Derrida. It tends to start from human experience, history and culture rather than logic, reads earlier philosophers closely, and is often written in a deliberately difficult style, on the view that ordinary language carries hidden assumptions that need to be broken."
+          "text": "Meanwhile, most philosophers in France and Germany worked in what English speakers called the **continental** tradition. Running from Edmund Husserl's phenomenology[^phenomenology] through Heidegger, Sartre, and Beauvoir to later French thinkers like Michel Foucault and Jacques Derrida, continental philosophy typically begins with lived human experience, history, and culture. It leans heavily on close readings of past thinkers and often adopts unconventional prose, on the premise that everyday language smuggles in assumptions that need to be disrupted."
         },
         {
           "type": "interactive_diagram",
@@ -117,7 +117,7 @@
         },
         {
           "type": "text",
-          "text": "The labels are odd, as the philosopher Bernard Williams pointed out: it is like dividing cars into Japanese and front-wheel drive, since one label is about a method and the other about a place. Some of the founders of analytic philosophy, such as Frege and the Vienna Circle, were continental Europeans."
+          "text": "Even the names are mismatched. As the British philosopher Bernard Williams joked, dividing philosophy into \"analytic\" and \"continental\" is like sorting cars into \"front-wheel drive\" and \"Japanese\": one label names a style of work and the other names a continent. Several founders of analytic philosophy, including Frege and the entire Vienna Circle, came from continental Europe."
         }
       ]
     },
@@ -126,19 +126,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Heidegger's main book, *Being and Time* (1927), asks what it means for anything to be. He started from the one being that can ask the question, the human being, which he called **Dasein**, ordinary German for \"existence\", literally \"being there\". He used odd words on purpose. Words such as \"subject\", \"mind\" and \"consciousness\" came with Descartes's picture of a mind looking out at a world of objects, and Heidegger thought that picture was wrong from the start."
+          "text": "Heidegger's major work, *Being and Time* (1927), asks what it means for anything to exist. He began with the one creature capable of raising that question: the human being, which he called **Dasein**, an ordinary German word for \"existence\" whose literal roots mean \"being there\". He avoided standard labels like \"mind\", \"subject\", or \"consciousness\" deliberately, because they carried Descartes's picture of a solitary observer peering out at a world of separate objects, a picture Heidegger wanted to overturn."
         },
         {
           "type": "text",
-          "text": "His best-known example is a hammer. When you are hammering well, you do not notice the hammer as an object with a weight and shape. You are absorbed in the work, and the hammer is part of your activity; it is **ready-to-hand**. Only when it breaks, or is too heavy, does it become an object you look at and think about, **present-at-hand**. Heidegger's point was that our basic relation to the world is practical involvement, not detached observation; science's way of seeing things as objects with properties is a later, special attitude."
+          "text": "His clearest illustration is a hammer. While you are driving nails smoothly, you rarely think about the hammer's weight, shape, or chemical makeup. Absorbed in the task, you treat the tool as an extension of your work; Heidegger calls this **ready-to-hand**. Only when the head flies off, or the handle feels too heavy, do you pause and inspect the hammer as an isolated object with measurable traits, or **present-at-hand**. In Heidegger's view, practical engagement comes first in human life, and the detached scientific gaze that catalogues objects and properties is a specialised stance we adopt later."
         },
         {
           "type": "text",
-          "text": "We find ourselves **thrown** into a world we did not choose, with a language, a history and a body. Most of the time we live as \"one\" lives, which Heidegger called *das Man*, \"the They\": \"we take pleasure and enjoy ourselves as they take pleasure; we read, see and judge about literature and art as they see and judge\". Facing our own death, which no one else can die for us, can pull us out of this and make us own our lives, which Heidegger called **authenticity**. Sartre's bad faith, in lesson 19, owes a great deal to this."
+          "text": "We also find ourselves **thrown** into a language, body, and historical moment we never chose. Most days we drift along doing what \"one\" does, which Heidegger called *das Man* (\"the They\"): \"we take pleasure and enjoy ourselves as they take pleasure; we read, see, and judge about literature and art as they see and judge.\" Confronting our own mortality, the one thing nobody else can undergo in our place, can jolt us out of autopilot and force us to take ownership of our choices, a stance Heidegger called **authenticity**. Sartre's concept of bad faith in lesson 19 drew heavily on these pages."
         },
         {
           "type": "text",
-          "text": "Put that way, much of it is clear, and some of it is close to ideas in the analytic tradition, such as the later Wittgenstein's language games. The difficulty lies in the ideas, the invented vocabulary, the German, and a style that Heidegger and his followers thought the subject required. Critics reply that difficulty often hides confusion, and that a clear idea can be said clearly."
+          "text": "Translated into everyday examples, many of Heidegger's core points are straightforward, and some resemble ideas inside analytic philosophy, such as the later Wittgenstein's focus on practical use. The friction comes from the dense ideas, coined vocabulary, German wordplay, and a conviction among Heidegger and his followers that unfamiliar concepts require unfamiliar language. Sceptics counter that opaque prose too often masks muddled thinking, and that a well-formed idea can usually be stated plainly.[^jargon]"
         },
         {
           "type": "interactive_diagram",
@@ -170,11 +170,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "For much of the century the two sides rarely met. Departments hired from one tradition, journals published one or the other, and each side's students were taught to think the other was not doing proper philosophy. Analytic philosophers tended to see continental writing as obscure; continental philosophers tended to see analytic work as narrow, technical and blind to history."
+          "text": "For much of the 20th century, the two camps operated like separate professions. University departments hired almost exclusively from one side, journals published one style, and graduate students learned to dismiss the other side as unserious. Analytic philosophers complained that continental prose was pretentious and murky, while continental philosophers dismissed analytic papers as narrow, hyper-technical, and blind to history."
         },
         {
           "type": "text",
-          "text": "Politics made it worse. Heidegger joined the Nazi party in 1933, became rector of Freiburg University, and gave speeches in support of the regime; he never clearly apologised after the war. His private notebooks, published from 2014, contain antisemitic passages. For many analytic philosophers, this confirmed their distrust. In 1992 Cambridge University held a vote on whether to give Derrida an honorary degree after a group of philosophers from both sides of the Atlantic protested that his work did not meet accepted standards of clarity and rigour; the degree was granted, 336 votes to 204.[^sokal]"
+          "text": "Political history deepened the rift. Heidegger joined the Nazi party in 1933, served as rector of the University of Freiburg, and delivered speeches praising the regime, yet never offered a clear apology after the war; his private notebooks, published starting in 2014, also contain antisemitic passages. For many analytic critics, his record confirmed their suspicion of obscurantist philosophy. Tensions flared again in 1992 when Cambridge University proposed an honorary degree for Jacques Derrida and an international group of philosophers protested that his writing fell short of accepted standards of clarity and rigour. Cambridge held a formal vote and granted the degree, 336 to 204.[^sokal]"
         }
       ]
     },
@@ -183,7 +183,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The split is still argued over, but it has narrowed. Many younger philosophers read across it, and topics such as embodiment, emotion, feminism and the philosophy of mind draw on both. Analytic philosophers now write books on Heidegger and Hegel, and phenomenology is used in cognitive science, in work on how the mind is shaped by the body and its activity. Heidegger is read and taught in both traditions, while his politics remain a reason many refuse to read him. Few philosophers now hold, in its strong form, Carnap's verdict on Heidegger or the idea that unclear writing is always empty."
+          "text": "Although old rivalries still surface, the wall between the two traditions has lowered considerably. Younger philosophers frequently read across both canons, and areas such as feminist philosophy, emotion, embodiment, and philosophy of mind borrow freely from each side. Analytic scholars write full-length studies of Heidegger and Hegel, while cognitive scientists draw on phenomenology to study how bodily action shapes perception. Heidegger remains widely taught despite the continuing controversy over his Nazi past, and few philosophers today defend Carnap's wholesale dismissal of metaphysics or assume that difficult prose automatically means empty thought."
         },
         {
           "type": "quiz",
@@ -201,7 +201,7 @@
                   "It contradicts Heidegger's earlier work"
                 ],
                 "answer": 0,
-                "why": "\"There is nothing outside\" means there is not anything outside, not that a Nothing is there."
+                "why": "\"There is nothing outside\" means there is not anything outside, rather than that an object called Nothing is standing there."
               },
               {
                 "ask": "Which of these is typical of the analytic tradition?",
@@ -212,7 +212,7 @@
                   "Writing in a deliberately difficult style to break ordinary assumptions"
                 ],
                 "answer": 0,
-                "why": "The other three are more typical of continental philosophy."
+                "why": "The other three habits belong mainly to continental philosophy."
               },
               {
                 "ask": "What did Heidegger mean by the hammer being ready-to-hand?",
@@ -223,7 +223,7 @@
                   "The hammer belongs to whoever is using it"
                 ],
                 "answer": 0,
-                "why": "It becomes an object to look at, present-at-hand, only when it breaks, goes missing or is too heavy."
+                "why": "A tool shifts into an object you scrutinise (present-at-hand) only when it breaks, goes missing, or gets in the way."
               },
               {
                 "ask": "What did Bernard Williams mean by comparing the analytic and continental labels to Japanese and front-wheel-drive cars?",
@@ -234,7 +234,7 @@
                   "Both traditions began in Japan"
                 ],
                 "answer": 0,
-                "why": "Several founders of analytic philosophy were continental Europeans."
+                "why": "Several founders of analytic philosophy, including Frege and the Vienna Circle, were continental Europeans."
               }
             ]
           }
@@ -243,21 +243,31 @@
     }
   ],
   "summary": [
-    "**Analytic philosophy prizes clarity, logic and small steps.** Its founders include Frege, Russell and the Vienna Circle.",
-    "**Continental philosophy starts from lived experience.** It works through history and culture, in a line that runs from Husserl and Heidegger to Sartre, Foucault and Derrida.",
-    "**The labels mix a method with a place.** Bernard Williams compared the split to dividing cars into Japanese and front-wheel drive.",
-    "**Heidegger held that we act before we observe.** A hammer in use is ready-to-hand, part of the work, and becomes an object to look at only when it breaks."
+    "**Analytic philosophy prizes clarity, logic, and small steps.** Its roots lie with Frege, Russell, Moore, the early Wittgenstein, and the Vienna Circle.",
+    "**Continental philosophy begins from lived experience and history.** Its lineage runs from Husserl and Heidegger through Sartre and Beauvoir to Foucault and Derrida.",
+    "**The labels mix a style with a geography.** Bernard Williams compared the split to classifying cars as front-wheel drive or Japanese.",
+    "**Heidegger argued that practical action comes before detached observation.** A working hammer is ready-to-hand as part of your activity, and becomes an object to stare at only when something goes wrong."
   ],
   "footnotes": {
     "davos": {
       "kind": "digression",
       "title": "Davos, 1929",
-      "text": "Earlier in 1929, Carnap had been in the audience at Davos in Switzerland for a famous debate between Heidegger and the neo-Kantian Ernst Cassirer, which many present took as a contest between an old and a new philosophy. Heidegger, younger and in ski clothes, was thought by most to have won."
+      "text": "Earlier in spring 1929, Carnap sat in the audience at Davos, Switzerland, for a famous public debate between Heidegger and the older neo-Kantian philosopher Ernst Cassirer. Many onlookers saw it as a clash between an established humanism and a brash new style of thought, with Heidegger cultivating a rustic, outdoorsy image in his ski clothes around the resort and striking most attendees as the sharper debater."
+    },
+    "phenomenology": {
+      "kind": "technical",
+      "title": "What phenomenology studies",
+      "text": "Edmund Husserl launched phenomenology around 1900 with the slogan \"back to the things themselves\". Instead of starting from textbook theories about brains or atoms, phenomenology sets those assumptions aside to describe carefully how sights, time, tools, and moods actually appear in first-person conscious experience."
+    },
+    "jargon": {
+      "kind": "digression",
+      "title": "Difficulty on both sides",
+      "text": "Analytic philosophy has plenty of readability problems of its own. Although its founders aimed for plain prose, modern analytic journal articles are often packed with formal logic, specialised terminology, and intricate distinctions that baffle outsiders just as thoroughly as dense continental books."
     },
     "sokal": {
       "kind": "digression",
       "title": "The Sokal hoax",
-      "text": "In 1996 the physicist Alan Sokal had a deliberately nonsensical paper, full of fashionable jargon, accepted by the cultural studies journal Social Text. He revealed the hoax on publication. It was aimed at postmodern writing about science, not at continental philosophy as a whole, but it was widely read as a verdict on both."
+      "text": "In 1996 the physicist Alan Sokal submitted a deliberately nonsensical parody paper loaded with trendy jargon to the cultural studies journal *Social Text*, which published it. Sokal revealed the prank immediately afterward. Though his target was sloppy postmodern commentary on physics rather than continental philosophy as a whole, critics cited the episode widely in debates over academic jargon."
     }
   }
 }

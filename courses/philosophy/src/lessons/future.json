@@ -13,11 +13,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1984 the Oxford philosopher Derek Parfit published *Reasons and Persons*, a long book that many philosophers rank among the most important of the century. Part of it is about people who do not yet exist. Parfit began with a simple case. A 14-year-old girl decides to have a child. If she waited several years, she would have a child with a better start in life. We would usually say she is doing something wrong, and that the wrong is done to her child."
+          "text": "In 1984 the Oxford philosopher Derek Parfit published *Reasons and Persons*, a dense book that many philosophers rank among the most important of the 20th century. A major section deals with people who do not exist yet. Parfit opened with a straightforward case: a 14-year-old girl chooses to have a child now, even though waiting several years would let her give a child a much better start in life. Most of us would say she is making a bad choice, and that the person she wrongs is her child."
         },
         {
           "type": "text",
-          "text": "But the child she would have later would be a different child, from a different egg and sperm. The child she actually has would not exist at all if she waited. Suppose the child's life, though harder, is well worth living. Then the child is not worse off than they would otherwise have been, since otherwise they would not have existed. It is hard to say whom the girl has harmed. Parfit called this the **non-identity problem**: when a choice affects who will exist, the people who result cannot complain that they were made worse off by it."
+          "text": "Look closer, though, and that explanation falls apart. A child conceived years later would come from a different egg and sperm, making them a completely different person. If the girl had waited, the child she actually had would never have existed at all. Suppose that child's life, while harder than it might have been for a later child, is still clearly worth living. Then the child was never made worse off than they would otherwise have been, because the only alternative for them was nonexistence. Parfit named this puzzle the **non-identity problem**: whenever a choice changes who will come into existence, the resulting people cannot claim the choice harmed them."
         }
       ]
     },
@@ -26,19 +26,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Parfit then made it a question about whole societies. Suppose a country must choose between two policies: conserving its resources, or using them up quickly. Using them up would make life a little better for the next two centuries and much worse after that. But a choice of policy on this scale changes who meets whom and when children are conceived. After a few generations, entirely different people would exist under each policy."
+          "text": "Parfit scaled the same puzzle up to whole societies. Imagine a country choosing between two long-term energy policies: conserving its resources, or burning through them rapidly. Depletion raises living standards slightly for the next two centuries, then leaves people much worse off for centuries after that. Because a sweeping policy reshapes jobs, travel, and daily routines, it alters who meets whom and when couples conceive children. Within a few generations, completely different people will be alive under the two policies.[^origin]"
         },
         {
           "type": "diagram",
           "id": "argument",
-          "caption": "Parfit's depletion case. Each step seems true, and the conclusion seems false.",
+          "caption": "Parfit's depletion case. Each step looks plausible on its own, yet the conclusion feels hard to accept.",
           "options": {
             "steps": [
               {
                 "text": "An act is wrong only if it makes some person worse off than they would otherwise have been."
               },
               {
-                "text": "The people living in three centuries under depletion would not exist under conservation."
+                "text": "The people living three centuries from now under depletion would never have existed under conservation."
               },
               {
                 "text": "Their lives, though worse than lives under conservation, are still worth living."
@@ -82,7 +82,7 @@
         },
         {
           "type": "text",
-          "text": "Parfit's own view was that the first premise is false. Some acts are wrong because they make the world worse, even when they are worse for nobody. This matters directly for climate policy: the large decisions countries take on energy over this century will change who exists in the next."
+          "text": "Parfit rejected the first premise, arguing that an act can be wrong simply because it leaves the world worse than it could have been, even when no identifiable individual is made worse off. That point carries straight into climate policy, since major decisions about energy and emissions over the coming decades will inevitably change who gets born in future centuries."
         }
       ]
     },
@@ -91,11 +91,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "If what matters is how good the world is, we have to compare worlds with different numbers of people. One simple answer, the **total view**, adds up all the wellbeing in each. Parfit showed that this leads somewhere troubling. Take a world of ten billion people, all with excellent lives. Now consider a world of vastly more people, each with a life only just worth living, \"muzak and potatoes\", in Parfit's phrase, meaning bland background music and plain food. If there are enough of them, the total wellbeing is greater. So, on the total view, the second world is better."
+          "text": "Once you judge policies by how good the resulting world is overall, you have to compare worlds with different population sizes. The simplest method, called the **total view**, adds up the well-being of everyone alive. Parfit showed that this straightforward addition leads to an unsettling result. Start with a world of ten billion people, all living wonderful lives. Now imagine a vastly more crowded world whose inhabitants have lives only barely worth living (what Parfit later called lives of \"muzak and potatoes\", meaning bland background music and plain food). Make the second population large enough and its sum of well-being beats the first, forcing the total view to rank the crowded, dreary world higher."
         },
         {
           "type": "text",
-          "text": "Parfit called this the **repugnant conclusion**, and spent decades looking for a theory that avoided it while keeping other things he believed. Other views, such as counting the average rather than the total, avoid it but lead to conclusions that seem even worse: on the average view, adding a person whose life is very good makes the world worse if their life is less good than the average. Later philosophers, notably Gustaf Arrhenius, proved that no theory can satisfy all of a short list of plausible conditions at once."
+          "text": "Parfit called this the **repugnant conclusion** and spent decades searching for a moral theory that avoided it without producing other absurdities. Switching from total well-being to average well-being avoids the crowded world, yet creates its own trap: on the average view, bringing a happy person into existence makes the world worse whenever their life falls slightly below the current average. Later philosophers, especially Gustaf Arrhenius, proved formally that no population theory can satisfy a small set of seemingly obvious moral principles all at the same time."
         },
         {
           "type": "interactive_diagram",
@@ -105,7 +105,7 @@
           "goal": "answer",
           "options": {
             "key": "repugnant",
-            "ask": "Which world is better: ten billion people with excellent lives, or a vastly larger number with lives only just worth living, enough that the total wellbeing is greater?",
+            "ask": "Which world is better: ten billion people with excellent lives, or a vastly larger number with lives only just worth living, enough that the total well-being is greater?",
             "choices": [
               "The ten billion with excellent lives",
               "The vastly larger population",
@@ -113,16 +113,16 @@
               "Not sure"
             ],
             "who": [
-              "You chose the answer most people give, and Parfit's intuition. The task is finding a theory that delivers it without other absurd results.",
-              "You chose the answer of the total view. In 2021, 29 philosophers signed a paper arguing that this answer should not be ruled out.",
-              "You chose the answer of some philosophers who hold that such worlds cannot be ranked.",
-              "Parfit was unsure too, and kept working on it."
+              "You chose the answer most people give, and Parfit's intuition. The challenge is finding a theory that delivers it without other absurd results.",
+              "You chose the answer of the total view. In 2021, 29 philosophers and economists co-authored a paper arguing that this answer should not automatically rule a theory out.",
+              "You chose the answer of philosophers who hold that such worlds cannot be ranked against each other.",
+              "Parfit was unsure too, and kept working on it for decades."
             ]
           }
         },
         {
           "type": "text",
-          "text": "In 2021 a group of 29 philosophers published a short paper arguing that avoiding the repugnant conclusion should no longer be treated as a test every theory must pass, since theories that avoid it have troubling results of their own. Others replied that the conclusion is a reason to doubt the whole approach of adding up wellbeing."
+          "text": "In 2021, 29 philosophers and economists co-authored a short paper arguing that avoiding the repugnant conclusion should no longer serve as a pass-fail test for moral theories, because every alternative runs into ugly paradoxes of its own. Critics countered that the repugnant conclusion is a strong sign we should rethink the entire habit of summing well-being like numbers on a ledger."
         }
       ]
     },
@@ -131,11 +131,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The puzzles have practical weight. Economists compare costs now with benefits later by **discounting**: valuing future benefits less, year by year. Part of this is reasonable, since people in the future may be richer. But a discount rate also says how much the wellbeing of future people counts at all, and over centuries small differences in the rate make enormous differences. In 2006 the British government's Stern Review on climate change argued that it is unethical to count future people's wellbeing less merely because it is later, and recommended strong action; economists using higher rates, such as William Nordhaus, recommended slower action."
+          "text": "These puzzles shape real budgets and laws. When economists weigh costs today against benefits decades from now, they apply **discounting**, valuing future gains at a lower rate each year. Part of discounting makes practical sense if future generations are likely to be wealthier than we are. Yet a discount rate also embeds an ethical choice about whether a future person's well-being counts less purely because it happens later, and over centuries tiny shifts in the rate change policy drastically.[^discount] In 2006, the British government's Stern Review on climate change argued that counting future welfare less just for being later is unethical, and called for rapid emissions cuts; economists using higher market-based rates, such as William Nordhaus, favoured slower action."
         },
         {
           "type": "text",
-          "text": "Some philosophers, following Parfit and the effective altruists of the Singer lesson, have gone further. If future people count as much as present ones, and humanity might last for millions of years, then by far the most people who will ever live are in the future, and the most important thing we can do is to reduce the risk of events that would end humanity or ruin its prospects. This view, called **longtermism**, was set out for a general audience in William MacAskill's *What We Owe the Future* (2022). Critics argue that it lets speculative far-future benefits outweigh real suffering now, and that we know too little about the far future to act on such calculations."
+          "text": "Other thinkers, building on Parfit and the effective altruism discussed in the Singer lesson, have pushed the argument further. If future people count equally with people alive today, and humanity could survive for millions of years, then the overwhelming majority of humans who will ever live belong to the future. From that premise follows **longtermism**, the view popularised in William MacAskill's *What We Owe the Future* (2022) that safeguarding humanity's long-run survival and trajectory is one of the highest moral priorities of our time. Critics reply that we know far too little about what will happen centuries from now to steer our efforts reliably, and that longtermism risks diverting attention from urgent suffering today."
         }
       ]
     },
@@ -144,7 +144,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The non-identity problem and the repugnant conclusion are still argued over, and **population ethics**, the field Parfit largely founded, is one of the most active in moral philosophy. Duties to future generations are widely accepted in principle,[^seventh] and written into some countries' laws, such as Wales's Well-being of Future Generations Act of 2015, but how to weigh them against present needs is unsettled. Longtermism is argued over inside and outside philosophy. Parfit himself died in 2017, having spent his last years on a three-volume work, *On What Matters*, arguing that the main moral theories, properly understood, agree.[^parfit]"
+          "text": "The non-identity problem and the repugnant conclusion remain live debates, and **population ethics** (the subfield Parfit largely created) is among the most active areas in moral philosophy. Broad duties to future generations enjoy wide support in principle,[^seventh] and some governments have written them into law, including Wales's Well-being of Future Generations Act of 2015, even as people disagree sharply on how to balance future claims against present needs. Longtermism draws spirited debate both inside universities and in public policy. Parfit died in 2017 after devoting his final years to the three-volume *On What Matters*, in which he argued that the major moral traditions converge when stated carefully.[^parfit]"
         },
         {
           "type": "quiz",
@@ -162,7 +162,7 @@
                   "Identical twins have different moral claims"
                 ],
                 "answer": 0,
-                "why": "The child born later would be a different child, so the actual child is not made worse off."
+                "why": "A child born after a different choice would be a different person, so the actual child was not made worse off."
               },
               {
                 "ask": "Why does Parfit's depletion case matter for climate policy?",
@@ -173,7 +173,7 @@
                   "Future people can vote on present policies"
                 ],
                 "answer": 0,
-                "why": "Parfit concluded that some acts are wrong without being worse for anyone in particular."
+                "why": "Parfit concluded that a policy can be wrong by making the world worse overall, even when it makes no specific individual worse off."
               },
               {
                 "ask": "What is the repugnant conclusion?",
@@ -184,7 +184,7 @@
                   "The average happiness of the world can never rise"
                 ],
                 "answer": 0,
-                "why": "Parfit called it repugnant and looked for decades for a theory that avoids it."
+                "why": "Adding enough lives with tiny positive value can outweigh any finite number of wonderful lives under the total view."
               },
               {
                 "ask": "What is longtermism?",
@@ -195,7 +195,7 @@
                   "The view that governments should never change their policies"
                 ],
                 "answer": 0,
-                "why": "MacAskill set it out in 2022; critics say it lets speculation outweigh present suffering."
+                "why": "MacAskill popularised longtermism in 2022; critics argue that far-future predictions are too uncertain to outweigh urgent present needs."
               }
             ]
           }
@@ -204,21 +204,31 @@
     }
   ],
   "summary": [
-    "**A different choice means a different child.** On the non-identity problem, the child born after one choice would not exist after another, so that child is not made worse off.",
-    "**Some wrongs wrong no one in particular.** Depleting resources seems wrong though it makes no future person worse off. Parfit concluded that such acts are wrong because they make the world worse.",
-    "**Adding up wellbeing yields the repugnant conclusion.** A vast population with lives barely worth living beats a happy one, and no theory of population meets every plausible condition.",
-    "**Longtermism makes the far future the top priority.** How much future people count depends on the discount rate, and critics say we know too little about the far future to act on it."
+    "**A different choice produces a different child.** Under the non-identity problem, a child born because of one choice would never have existed under another, so that child was not made worse off.",
+    "**Some wrongs have no specific victim.** Resource depletion looks clearly wrong even if no future individual is harmed by it, leading Parfit to argue that acts can be wrong simply by making the world worse overall.",
+    "**Summing well-being produces the repugnant conclusion.** A vast population with lives barely worth living can outscore a smaller, flourishing one, and impossibility theorems show that no population theory satisfies every plausible requirement at once.",
+    "**How much the future counts drives real policy.** Discount rates shape climate economics, while longtermism treats protecting humanity's distant future as a top moral priority."
   ],
   "footnotes": {
+    "origin": {
+      "kind": "technical",
+      "title": "Why timing changes who exists",
+      "text": "Parfit relied on what he called the Time-Dependence Claim: each person develops from a particular egg and sperm, so if your parents had conceived a child even a month earlier or later, a different individual would have been born. Because national energy or economic policies alter jobs, commutes, and social life, those tiny shifts ripple outward until, a few generations later, virtually nobody alive is the same person who would have existed under another policy."
+    },
+    "discount": {
+      "kind": "technical",
+      "title": "Compounding over centuries",
+      "text": "Economists separate discounting into two parts: expecting future people to be richer (so an extra pound helps them less), and pure time preference (counting future well-being less simply because it occurs later). Compounding makes small differences huge: at a 1.5% annual discount rate, a benefit 200 years from now is worth about 5% of its present value; at 3%, it drops to 0.27%."
+    },
     "seventh": {
       "kind": "technical",
       "title": "The seventh generation",
-      "text": "A principle that leaders should consider the effect of their decisions on the seventh generation to come is often attributed to the Haudenosaunee (Iroquois) Great Law of Peace. Historians note that the wording common today is mostly modern, though concern for descendants is part of the tradition."
+      "text": "The principle that leaders should weigh how their decisions affect the seventh generation to come is often linked to the Haudenosaunee (Iroquois) Great Law of Peace. Historians note that the familiar modern phrasing developed more recently, though stewardship for distant descendants is rooted in the tradition."
     },
     "parfit": {
       "kind": "digression",
       "title": "Parfit at work",
-      "text": "Parfit was famous for working almost without stopping, wearing the same clothes each day to save time on choosing. His one other passion was photography: for years he travelled to Venice and St Petersburg to take the same kinds of architectural photographs, often waiting days for the right light."
+      "text": "Parfit worked almost relentlessly, wearing the same outfit every day so he never wasted time choosing clothes. His main break from philosophy was architectural photography: for years he travelled to Venice and St Petersburg to photograph familiar buildings, sometimes waiting days for the exact light he wanted."
     }
   }
 }

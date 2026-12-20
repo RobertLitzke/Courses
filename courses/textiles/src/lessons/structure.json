@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Put the macro setting of a phone camera, or a magnifying glass, against the leg of a pair of jeans and then against a cotton T-shirt. Both are cotton, often from the same fields and spun on the same kind of machine. Under magnification they look like two different materials. The denim is a grid: blue threads running down the leg, white threads running across, the blue ones crossing over three white ones at a time in steps that make diagonal lines. The T-shirt has no grid at all. It is made of columns of small V shapes, each a loop of yarn pulled through the loop below it."
+          "text": "Hold a phone's macro lens or a magnifying glass up to the leg of a pair of jeans, then do the same to a cotton T-shirt. Both garments can be spun from the exact same cotton fields on the same factory machines, yet close up they look like completely different substances. Denim forms a crisp grid: blue threads running down the leg cross over three white crosswise threads at a time, stepping sideways each row to create diagonal ribs. The T-shirt has no grid at all; instead, it consists of neat vertical columns of tiny V shapes, each a loop of yarn pulled through the loop underneath it."
         },
         {
           "type": "text",
-          "text": "That difference in **structure**, the third of the four layers in lesson 1, is why one holds its shape and the other stretches. In this lesson we look at how a loom builds a woven cloth, why three common weaves look and behave so differently, and what knitting does instead."
+          "text": "That contrast in **structure** (the third of lesson 1's four textile layers) explains why denim holds a crisp shape while jersey stretches comfortably over your shoulders. How threads interlace on a loom versus how a single thread loops in knitting governs how almost every fabric drapes, stretches, and wears."
         }
       ]
     },
@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A woven cloth has two sets of threads at right angles. The **warp** runs the length of the cloth and is fixed to the loom first, stretched under tension between two beams. The **weft** is passed across it, one row at a time, over some warp threads and under others. Each crossing of the weft is called a **pick**. Every loom in history, from a backstrap loom tied to a weaver's waist to an air-jet loom in a factory, repeats the same three moves: open a gap between the warp threads, pass the weft through it, and press the new row firmly against the cloth already made."
+          "text": "Woven cloth locks two perpendicular sets of yarn together. The **warp** runs lengthwise and is mounted on the loom first, pulled taut between two beams. The **weft** travels back and forth across the warp one row at a time, ducking over some threads and under others; each crosswise pass is called a **pick**. Every loom ever built, from a backstrap loom anchored to a weaver's waist to a modern factory air-jet loom, repeats the same three-step cycle: separate the warp threads to open a gap, pass the weft through, and press the new row snugly against the finished cloth."
         },
         {
           "type": "text",
-          "text": "The gap is the **shed**. Lifting warp threads one by one would be impossibly slow, so each warp thread passes through a loop or an eye in a **heddle**, and the heddles are mounted on bars called **shafts**. Lifting a shaft lifts every warp thread on it at once. On a four-shaft loom, warp threads 1, 5, 9 and so on are threaded on shaft 1, threads 2, 6 and 10 on shaft 2, and so on. After each pick a comb-like **reed**, through which all the warp threads pass, beats the weft into place."
+          "text": "That opening is called the **shed**. Picking up individual warp threads by hand would take forever, so weavers thread each warp yarn through an eye or loop called a **heddle**, mounted in groups on movable frames called **shafts**. Raising one shaft lifts every warp thread assigned to it simultaneously. On a four-shaft loom, warp threads 1, 5, and 9 might sit on shaft 1, threads 2, 6, and 10 on shaft 2, and so on. After each pick, a comb-like frame called a **reed** swings forward to beat the fresh weft tightly into place."
         },
         {
           "type": "text",
-          "text": "Warp and weft need different yarn. The warp hangs under tension for the whole time the cloth is on the loom, rubbed by the heddles and reed at every pick, so it has to be strong and smooth: it is spun with more twist, and often stiffened with a starch paste called **size**.[^size] The weft is under little strain and can be soft and loosely twisted. This difference becomes important in lesson 14, because the first English cotton yarns were too weak for warp."
+          "text": "Because warp and weft face different stresses on the loom, they need different yarns. Warp threads stay stretched tight for days or weeks while heddles and reed scrape past them on every pick, so spinners give warp yarn extra twist for strength and often coat it with a starch paste called **size** to smooth down stray fibres.[^size] Weft yarn endures far less tension and can be softer and more loosely twisted. That gap becomes crucial in lesson 14, when Britain's first mechanical cotton yarns turned out too weak to serve as warp."
         }
       ]
     },
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Which shafts rise for each pick decides the weave. In the figure, choose the first pick's lift by tapping the shafts, then choose how the lift changes from each pick to the next: repeat the same lift, shift the lifted threads one place right or left, or swap the lifted and lowered threads. The cloth builds from the bottom of the drawing upward, one pick per row."
+          "text": "Which shafts rise on each pick determines the weave. In the diagram below, tap the shafts to set the first pick's lift, then choose how the lift shifts on each following row: repeat the same lift, step the lifted threads one position right or left, or invert the lifted and lowered threads. The fabric grows upward from the bottom of the drawing, one pick per row."
         },
         {
           "type": "interactive_diagram",
@@ -50,11 +50,11 @@
         },
         {
           "type": "text",
-          "text": "**Plain weave** takes every thread over one and under one, and on the next pick the threads that went over go under, and the other way round. It has the most crossings possible, so it is firm and hard-wearing and does not slip, but it is also stiff. Calico, muslin, canvas and shirting are plain weaves. **Twill** takes each thread over two or more and shifts the pattern one thread along each pick, so the floats line up into diagonal lines. Each thread crosses less often, so it bends less, and the threads can pack closer together and slide slightly against each other, so a twill is thicker, drapes better and hides dirt. Denim is a 3/1 twill: each warp thread goes over three weft threads and under one, so the face is mostly blue warp and the back mostly white weft. Gabardine, tweed and chino are twills too."
+          "text": "**Plain weave** sends each thread over one and under one, reversing the pattern on the next pick. Packing the maximum possible intersections into a given area makes plain weave sturdy, tight, and resistant to unravelling, though somewhat stiff; calico, muslin, canvas, and crisp shirting all use it. **Twill** carries each thread over two or more crosswise yarns before tucking under, shifting the pattern one thread over on each pick so the exposed segments (floats) align into diagonal ridges. Because threads bend less often, more of them pack into the fabric and slide slightly past one another, giving twills extra weight, softer drape, and better resistance to showing stains. Classic denim is a 3/1 twill, where each indigo warp thread floats over three white weft threads and dips under one, leaving the front mostly blue and the inside mostly white. Gabardine, tweed, and chino are twills as well."
         },
         {
           "type": "text",
-          "text": "**Satin** carries the idea further: each warp thread floats over four or more weft threads, and the crossings are scattered so they never line up. The face is almost all long floating threads, which reflect light evenly and give satin its gloss. The price is that floats snag. A true satin cannot be woven on four shafts, because scattering the crossings needs at least five. This is the general limit of a shaft loom: the number of shafts sets how complicated a repeat can be. Four shafts give plain weave, twills and simple patterns. A pattern that repeats only every few hundred threads, such as a flower or a dragon, needs some other way of choosing which threads to lift, and lesson 8 is about how Chinese weavers solved that 2,000 years ago."
+          "text": "**Satin** extends those floats even further: each warp thread passes over four or more weft threads, and the tie-down points are scattered so they never line up into a diagonal. With long unbroken yarn segments dominating the surface, light reflects evenly across the cloth to create satin's characteristic gloss, at the cost of snagging easily on rough edges. You cannot weave a true satin on four shafts, because scattering the intersections without forming a diagonal requires at least five. That illustrates the built-in limit of shaft looms: shaft count caps how intricate a repeating pattern can be. Four shafts produce plain weave, twills, and small geometric checks, whereas a large pictorial motif like a flower or dragon requires an entirely different way of choosing which threads to lift, and lesson 8 shows how Chinese weavers solved that 2,000 years ago."
         }
       ]
     },
@@ -63,12 +63,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Knitted cloth has no warp and weft. It is a single yarn formed into rows of loops, each loop pulled through a loop of the row before. The rows across are called **courses** and the columns of loops are called **wales**. The plain knit of a T-shirt is called **jersey**, after the Channel Island where knitted fishermen's sweaters were made.[^jersey]"
+          "text": "Knitted fabric dispenses with warp and weft altogether. Instead, a single continuous yarn forms horizontal rows of interlocking loops (**courses**) stacked into vertical columns (**wales**). The simple knit used in T-shirts is called **jersey**, named after the Channel Island famous for its knitted fishermen's sweaters.[^jersey]"
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "A patterned sock from the 12th or 13th century, in the Metropolitan Museum of Art.",
+          "caption": "A patterned cotton sock from 12th- or 13th-century Egypt, in the Metropolitan Museum of Art.",
           "options": {
             "photo": "egyptian-sock",
             "aspect": 1
@@ -83,15 +83,15 @@
         },
         {
           "type": "text",
-          "text": "A knit stretches because the loops change shape, not because the yarn does. Pulled across, each loop bends wider and shorter; let go, the bent yarn springs back, as long as it is springy enough. A woven cloth has almost nothing to give in the direction of its threads, because the threads already run straight. That is why jeans keep their shape and why tailored jackets, shirts and sheets are woven, while underwear, socks, T-shirts and sportswear are knitted. Woven cloth does stretch along the diagonal, called the **bias**, where the square grid can shear into diamonds, and dressmakers cut on the bias when they want a woven cloth to cling."
+          "text": "Knits stretch because the geometry of their loops deforms, even when the yarn itself barely elongates. Tug a knit sideways and each loop flattens wider and shorter; release it and the yarn's natural springiness pulls the loops back into shape. Woven cloth barely yields along its warp or weft because those threads already run straight, which is why jeans, dress shirts, tailored jackets, and bedsheets are woven while socks, underwear, T-shirts, and activewear are knitted. Woven cloth does stretch along its 45-degree diagonal, known as the **bias**, where the square grid shears into diamonds; dressmakers cut woven panels on the bias when they want a garment to skim and cling to curves.[^bias]"
         },
         {
           "type": "text",
-          "text": "Knitting came late. Looped fabrics made with a single needle, a technique called nålebinding,[^nalbinding] are thousands of years old, but true knitting with two or more needles appears in the surviving record only around the 11th century, in cotton socks from Egypt with patterns worked in blue and white. By the 16th century knitted stockings were a large industry in Europe, and the first knitting machine was built in England, traditionally dated to 1589. Machine knitting is fast, and from the 20th century cheap knitted cotton made the T-shirt one of the most common garments in the world."
+          "text": "True knitting is surprisingly young compared with weaving. Single-needle looping, known as nålebinding,[^nalbinding] dates back thousands of years, whereas two-needle knitting enters the archaeological record only around the 11th century in finely patterned blue-and-white cotton socks excavated in Egypt. By the 16th century, hand-knitted stockings supported a booming European trade, and in 1589, by tradition, the English clergyman William Lee built the first mechanical knitting frame.[^lee] Machine knitting is far faster than knitting by hand, and by the 20th century inexpensive machine-knitted cotton jersey had turned the T-shirt into one of the most common garments in the world."
         },
         {
           "type": "text",
-          "text": "**Try it.** Look at your own clothes with a phone's macro mode or a magnifier. A plain grid is a plain weave; diagonal lines mean a twill (check the inside of a pair of jeans, which is mostly white weft); columns of small V shapes mean a jersey knit. A towel's loops standing up from a woven base are pile, covered in branch lesson M4."
+          "text": "**Try it.** Inspect your own clothes using a phone's macro mode or a magnifying glass. A tidy checkerboard is plain weave; angled ribs point to twill (flip a pair of jeans inside out to see the mostly white weft); vertical columns of tiny V shapes reveal jersey knit. Upright loops projecting out of a woven base, as on a bath towel, form pile fabric, covered in branch lesson M4."
         }
       ]
     },
@@ -109,31 +109,31 @@
                 "ask": "A weaver lifts the same warp threads for every pick. What comes off the loom?",
                 "choices": ["No cloth: the weft never interlaces", "A very firm plain weave", "A twill with steep diagonals", "A satin with long floats"],
                 "answer": 0,
-                "why": "Cloth holds together only because the weft goes over and under different warp threads on different picks. If the lift never changes, nothing interlaces."
+                "why": "Woven cloth holds together only because the weft alternates over and under different warp threads from pick to pick. If the shed never changes, the threads never lock together."
               },
               {
                 "ask": "Why is warp yarn usually spun with more twist than weft, and often starched?",
                 "choices": ["It is held under tension and rubbed at every pick", "It shows on the face, so it must be shinier", "It is put on the loom first and has to hold the weft", "Starch and twist help the warp take dye evenly"],
                 "answer": 0,
-                "why": "The warp hangs under strain on the loom for days or weeks and is chafed by heddles and reed, so it has to be strong and smooth; the weft is under little load."
+                "why": "Warp threads stay stretched tight on the loom for days or weeks and rub constantly against the heddles and reed, requiring extra strength and smoothness."
               },
               {
                 "ask": "The back of a pair of jeans is mostly white. Why?",
                 "choices": ["In 3/1 twill the blue warp floats on the face", "The denim is bleached white on the inside", "The inside is a separate layer of white cloth", "Indigo stays only on the side exposed to air"],
                 "answer": 0,
-                "why": "Denim is warp-faced: three warp floats for every one weft float on the face, and the reverse on the back."
+                "why": "Denim is a warp-faced 3/1 twill: blue warp threads float over three white weft threads on the outside, leaving the white weft dominant on the inside."
               },
               {
                 "ask": "A weaver with a four-shaft loom wants a satin. What is the problem?",
                 "choices": ["Satin's scattered crossings need at least five shafts", "Satin can only be woven from silk, not other fibres", "Satin needs a weft much stronger than its warp", "A four-shaft loom can only weave plain weave"],
                 "answer": 0,
-                "why": "In a satin each crossing must be kept apart from its neighbours so no diagonal forms, which needs at least five shafts. Four shafts can make plain weave and twills."
+                "why": "To keep satin's tie-down points from lining up into diagonal twill lines, a loom needs at least five shafts. Four shafts can weave plain weave and twills."
               },
               {
                 "ask": "A knitted sleeve stretches a long way when pulled across, then springs back. Where does the stretch come from?",
                 "choices": ["The loops bend wider and shorter, then spring back", "The fibres themselves stretch by half their length", "The threads slide through each other and back again", "Knits are woven very loosely, so the threads shift"],
                 "answer": 0,
-                "why": "In a knit the yarn's path changes shape. Stretch yarns such as elastane (also sold as spandex or Lycra) add more, but even plain cotton jersey stretches because of its loops."
+                "why": "Knitted stretch comes from loop geometry rather than elastic fibre stretch. Elastane (spandex or Lycra) adds extra recovery, yet plain cotton jersey stretches simply because its loops change shape."
               }
             ]
           }
@@ -141,22 +141,32 @@
       ]
     }
   ],
-  "summary": ["**Weaving crosses weft through a stretched warp.** Shafts lift chosen warp threads to open a shed for each pick, the weft passes through, and the reed beats it in.", "**Plain, twill and satin differ in their floats.** Over one under one is firm, stepped floats give a twill its diagonal, and scattered long floats make satin shine.", "**Shafts limit patterns.** Four shafts give plain weave and twills, satin needs five, and large figures need another method.", "**Knits stretch because loops bend.** One yarn in rows of loops, called courses, and columns, called wales, gives and recovers."],
+  "summary": ["**Weaving locks weft across a tensioned warp.** Loom shafts raise selected warp threads to open a shed for each pick, the weft crosses through, and the reed beats it tight.", "**Plain, twill, and satin vary how far threads float.** Over-one under-one makes crisp plain weave, stepped floats create twill's diagonal ribs, and staggered long floats give satin its smooth gloss.", "**Shaft count limits pattern complexity.** Four shafts yield plain weave and twills, satin requires at least five, and elaborate pictorial motifs demand a different lifting system.", "**Knits stretch because their loops deform.** Built from a single yarn looped into horizontal courses and vertical wales, knitted cloth flexes under tension and springs back."],
   "footnotes": {
+    "size": {
+      "kind": "technical",
+      "title": "Why warp is sized",
+      "text": "Size, a paste made from starch or plant gum, glues loose fibre ends flat against the yarn so warp threads glide through heddles and reed without fraying. Finishers normally wash it out afterwards, though leaving some in gives unwashed calico and raw denim their crisp stiffness."
+    },
     "jersey": {
       "kind": "digression",
       "title": "Jersey and guernsey",
-      "text": "Both Channel Islands gave their names to knitted fishermen's sweaters. Jersey came to mean the fine plain knit itself, and guernsey, in Britain and Australia, a thick knitted sweater."
+      "text": "Both Channel Islands lent their names to knitted fishermen's sweaters. Jersey came to denote lightweight plain-knit fabric itself, while in Britain and Australia a guernsey still refers to a sturdy knitted sweater."
+    },
+    "bias": {
+      "kind": "digression",
+      "title": "Cutting on the bias",
+      "text": "In 1920s Paris, designer Madeleine Vionnet made the bias cut famous by orienting woven silk panels at 45 degrees to the body. Because the square thread grid could shear diagonally like a wooden lattice, her gowns draped fluidly over curves without corsets or elastic."
     },
     "nalbinding": {
       "kind": "technical",
       "title": "Nålebinding",
-      "text": "Nålebinding builds a fabric of loops with one short needle and short lengths of yarn, each loop passed through earlier ones. It looks like knitting but is made differently: a pulled thread does not unravel it. Socks made this way survive from Roman Egypt."
+      "text": "Nålebinding builds looped cloth using a single flat needle and short lengths of yarn passed through earlier loops. Unlike true knitting, a snagged thread will not unravel the fabric. Complete socks made with nålebinding survive from Roman Egypt."
     },
-    "size": {
-      "kind": "technical",
-      "title": "Why warp is sized",
-      "text": "Size, a paste of starch or gum, glues stray fibre ends down onto the yarn so the warp slides through heddles and reed without fraying. It is usually washed out of the finished cloth; where some is left in, as in new jeans and calico, the cloth feels stiff until washed."
+    "lee": {
+      "kind": "digression",
+      "title": "Queen Elizabeth and the stocking frame",
+      "text": "When William Lee demonstrated his knitting frame to Queen Elizabeth I, she refused to grant him a patent, reportedly fearing the machine would throw thousands of poor hand knitters out of work. Lee built an improved frame fine enough to knit silk stockings, but found no patron under Elizabeth or her successor James I, and eventually took his machines to France. Branch lesson K4 tells the rest."
     }
   }
 }

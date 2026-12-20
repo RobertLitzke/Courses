@@ -20,8 +20,8 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 8 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.3 beta | 42 | 0 | 0 | 3 | 0 | 6 | 35 |
-| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 41 | 0 | 7 | 7 |
+| [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
+| [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 38 | 0 | 7 | 10 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 5 | 0 | 2 | 0 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
@@ -54,8 +54,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 8 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
-| Philosophy | 0.3 beta | 2026-11-28 | no: 3 to copy-edit, 6 awaiting photos |
-| Fabric & Form | 0.3 beta | 2026-11-28 | no: 41 to copy-edit, 7 awaiting photos |
+| Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
+| Fabric & Form | 0.3 beta | 2026-11-28 | no: 38 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 5 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
@@ -573,7 +573,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Philosophy <a id="philosophy"></a>
 
-`courses/philosophy`, version 0.3 (beta, 2026-11-28). Philosophy: What was Plato's Gig? Outline v3 (27 Nov 2026) in project files philosophy/outline.md. All 25 trunk lessons and 17 branch lessons written 27 Nov 2026, with student read-throughs and a full fact check (PhilPapers 2020 shares verified). Photos for lessons 1 to 4 are parked in tools/pending-photos.json; lessons 5 on have none picked yet.
+`courses/philosophy`, version 0.4 (beta, 2026-12-20). Philosophy: What was Plato's Gig? Outline v3 (27 Nov 2026) in project files philosophy/outline.md. All 25 trunk lessons and 17 branch lessons written 27 Nov 2026, with student read-throughs and a full fact check (PhilPapers 2020 shares verified). Photos for lessons 1 to 4 are parked in tools/pending-photos.json; lessons 5 on have none picked yet.
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -616,9 +616,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | K3 | When does a heap stop being a heap? (`heap`) | Tools and puzzles | done |  | The sorites paradox and vague words. |
 | K4 | The three pages that broke knowledge (`gettier`) | Tools and puzzles | awaiting photos/images (no photos chosen yet) |  | Justified true belief and Gettier's 1963 counterexamples. |
 | K5 | How does science know it's wrong? (`science`) | Tools and puzzles | done |  | Popper's falsification, the Vienna Circle, and Kuhn's paradigm shifts. |
-| K6 | Can you have a private language? (`wittgenstein`) | Tools and puzzles | awaiting Gemini review (queued 2026-11-28) |  | Wittgenstein, language games and the beetle in the box. |
-| K7 | Why does some philosophy sound like gibberish? (`gibberish`) | Tools and puzzles | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | The analytic and continental split, and Heidegger in plain words. |
-| K8 | What do we owe people who don't exist yet? (`future`) | Tools and puzzles | awaiting Gemini review (queued 2026-11-28) | Photos (no photos chosen yet) | Parfit's non-identity problem and duties to future generations. |
+| K6 | Can you have a private language? (`wittgenstein`) | Tools and puzzles | done |  | Wittgenstein, language games and the beetle in the box. |
+| K7 | Why does some philosophy sound like gibberish? (`gibberish`) | Tools and puzzles | awaiting photos/images (no photos chosen yet) |  | The analytic and continental split, and Heidegger in plain words. |
+| K8 | What do we owe people who don't exist yet? (`future`) | Tools and puzzles | awaiting photos/images (no photos chosen yet) |  | Parfit's non-identity problem and duties to future generations. |
 
 ## Fabric & Form <a id="textiles"></a>
 
@@ -627,9 +627,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why did Neanderthals make string? (`string`) |  | done |  | The four layers of any cloth (fibre, yarn, structure, finish), why twist holds fibres together, S and Z twist, and plying. |
-| 2 | Why does wool itch and silk shine? (`fibres`) |  | awaiting Gemini review (queued 2026-11-27) |  | Flax, wool, cotton and silk; plant against animal fibre; staple length, crimp and scales; preparing fibre; how each was domesticated. |
-| 3 | How long did it take to spin a sail? (`spinning`) |  | awaiting Gemini review (queued 2026-11-27) |  | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
-| 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | awaiting Gemini review (queued 2026-11-27) |  | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
+| 2 | Why does wool itch and silk shine? (`fibres`) |  | done |  | Flax, wool, cotton and silk; plant against animal fibre; staple length, crimp and scales; preparing fibre; how each was domesticated. |
+| 3 | How long did it take to spin a sail? (`spinning`) |  | done |  | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
+| 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | done |  | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
 | 5 | Why does colour wash out? (`dye`) |  | awaiting Gemini review (queued 2026-11-27) |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
 | 6 | Why was purple reserved for emperors? (`purple`) |  | awaiting Gemini review (queued 2026-11-27) |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
 | 7 | How long did China keep silk to itself? (`silk`) |  | done |  | Sericulture; silk as Han and Tang currency and tribute; why the secret and the single road are myths; Sogdian merchants; land and sea routes. |
