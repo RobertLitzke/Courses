@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "In **zone** blocking the linemen do not have a man. At the snap they all move the same way together, and each blocks whoever comes into his area, with two linemen often taking one defender together until one of them can climb to a linebacker. Nobody knows in advance where the hole will be. The back runs toward an aiming point and finds it as the defense reacts, which means a slanting or stunting defender is easier to handle: he moves into someone's zone and gets blocked there."
+          "text": "In **zone** blocking the linemen do not have a man. At the snap they all move the same way together, and each blocks whoever comes into his area, with two linemen often taking one defender together until one of them can climb to a linebacker. Nobody knows in advance where the hole will be. The back runs toward an aiming point and finds it as the defense reacts, which means a defender who slants or loops around a teammate is easier to handle: he moves into someone's zone and gets blocked there."
         }
       ]
     },
@@ -39,7 +39,7 @@
         },
         {
           "type": "text",
-          "text": "Opponents hated the cut blocks and called them dirty; they were legal, though the league later banned the high-low double team known as the chop block.[^cut] What they did was give the back a whole side of the field to cut back into."
+          "text": "Opponents hated the cut blocks and called them dirty; they were legal, though the league later banned the high-low double team known as the chop block.[^cut] The cuts left the back a whole side of the field to cut back into."
         }
       ]
     },
@@ -71,7 +71,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A run this good makes linebackers and safeties step toward it at the first sign. Shanahan built his passing game on that step. On a bootleg the quarterback fakes the wide zone handoff exactly as he does on the run, then turns the other way and rolls out, often with no blocker in front of him, a naked bootleg. A tight end runs across the field behind the linebackers who bit on the fake, and a receiver comes across deeper. The quarterback, on the move and outside the rush, throws to whichever is open or runs."
+          "text": "Against a run this good, linebackers and safeties step toward it at the first sign. Shanahan built his passing game on that step. On a bootleg the quarterback fakes the wide zone handoff exactly as he does on the run, then turns the other way and rolls out, often with no blocker in front of him, a naked bootleg. A tight end runs across the field behind the linebackers who bit on the fake, and a receiver comes across deeper. The quarterback, on the move and outside the rush, throws to whichever is open or runs."
         },
         {
           "type": "text",
@@ -88,7 +88,7 @@
         },
         {
           "type": "text",
-          "text": "Their offenses spread through the league, and defenses answered with fronts built to squeeze the wide zone from the inside."
+          "text": "Their assistants became head coaches around the league, among them Matt LaFleur in Green Bay and Mike McDaniel in Miami, and took the system with them."
         }
       ]
     },
@@ -108,10 +108,10 @@
                   "Linemen block whoever enters their area instead of an assigned man",
                   "Linemen pull across the formation on every play",
                   "Only the center and guards block the defensive line",
-                  "Blockers hand off defenders to the next lineman before the snap"
+                  "Each lineman blocks whoever lines up across from him"
                 ],
                 "answer": 0,
-                "why": "Zone blocking assigns areas, not men. Pulling across belongs to gap plays, every lineman blocks in both systems, and blockers can't exchange defenders before anyone has moved."
+                "why": "Zone blocking assigns areas, not men. Pulling across belongs to gap plays, every lineman blocks in both systems, and a zone blocker takes whoever comes into his area, not whoever lined up across from him."
               },
               {
                 "ask": "On the wide zone, when does the back cut back?",
@@ -127,24 +127,24 @@
               {
                 "ask": "Why did Alex Gibbs's linemen cut defenders on the backside?",
                 "choices": [
-                  "To keep them from chasing the back after a cutback",
+                  "To stop them chasing the back from behind",
                   "To draw holding calls against the defense",
                   "To stop the backside end from rushing the passer",
                   "To keep the biggest defenders away from the ball"
                 ],
                 "answer": 0,
-                "why": "Cut blocks cleared the backside for the cutback. They drew no holding calls, the play was a run, not a pass, and size had nothing to do with which defenders were cut."
+                "why": "Cut blocks cleared the backside for the cutback. They were not aimed at penalties, the play was a run rather than a pass, and the defenders cut were the ones on the backside, whatever their size."
               },
               {
                 "ask": "Why does a naked bootleg work off the wide zone?",
                 "choices": [
                   "Defenders step toward the run fake before the quarterback turns",
-                  "A rolling quarterback may pass from beyond the line",
-                  "Linebackers must stay in their zones on play action",
-                  "The offense may send a sixth receiver on a bootleg"
+                  "A blocker leads the quarterback around the end",
+                  "Linebackers drop into coverage before the snap",
+                  "The receivers block for the quarterback's run"
                 ],
                 "answer": 0,
-                "why": "The identical start draws the defense toward the run. No rule allows a pass from beyond the line, linebackers may go where they like, and the offense still has five eligible receivers."
+                "why": "The identical start draws the defense toward the run. A naked bootleg has no blocker in front of the quarterback, the linebackers step toward the fake rather than dropping, and the receivers run routes rather than block."
               }
             ]
           }
@@ -153,9 +153,9 @@
     }
   ],
   "summary": [
-    "In **zone blocking** the linemen move together and block whoever enters their area, so the hole forms where the defense lets it rather than where the play was drawn.",
-    "Alex Gibbs and Mike Shanahan built Denver's line from light, quick players who cut backside defenders, and late-round backs such as Terrell Davis ran for 1,000-yard seasons behind it.",
-    "On the **wide zone** the back runs at an aiming point outside the tackle and makes one cut: outside if the edge is reached, back inside if the defense flows hard.",
+    "In **zone blocking** the linemen move together and block whoever enters their area, so the hole forms where the defense lets it.",
+    "Alex Gibbs and Mike Shanahan built Denver's line from light, quick players who cut backside defenders, and late-round backs ran for 1,000-yard seasons behind it.",
+    "On the **wide zone** the back runs at an aiming point and makes one cut, bouncing outside if the edge is reached and cutting back if the defense flows.",
     "Kyle Shanahan and Sean McVay built offenses on the wide zone, with bootlegs that start like the run and motion before the snap."
   ],
   "footnotes": {

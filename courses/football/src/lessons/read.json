@@ -2,14 +2,14 @@
   "id": "read",
   "n": 32,
   "title": "Why did the option come back in the shotgun?",
-  "teaches": "The zone read: the unblocked backside end, the quarterback as the extra blocker, spread formations emptying the box, and the scrape exchange",
+  "teaches": "The zone read and the unblocked end, the quarterback as the extra blocker, spread formations, the scrape exchange, and the run-pass option's conflict defender and its one-yard rule",
   "parts": [
     {
       "title": "Fourth and 5",
       "blocks": [
         {
           "type": "text",
-          "text": "Texas trailed USC 38 to 33 with 19 seconds left in the Rose Bowl on January 4, 2006, the national championship game, and faced fourth and 5 at the USC 9. Vince Young took the snap in the shotgun, looked for a receiver, found them covered, and ran for the right corner of the end zone, where nobody caught him. He ran in the two-point conversion too, and Texas won 41 to 38."
+          "text": "Texas trailed USC 38 to 33 with 19 seconds left in the Rose Bowl on January 4, 2006, the national championship game, and faced fourth and 5 at the USC 9. Vince Young took the snap in the shotgun, looked for a receiver, found his receivers covered, and ran for the right corner of the end zone, where nobody caught him. He ran in the two-point conversion too, and Texas won 41 to 38."
         },
         {
           "type": "text",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A running play is a count: blockers against the defenders who can reach the ball. In a normal handoff the quarterback gives the ball away and watches, so the defense always has a man nobody blocks. The zone read puts the quarterback back in the count. The line zone-blocks one way and leaves the end on the other side, the backside, unblocked. The quarterback holds the ball in the running back's stomach and watches that end. If the end stays outside, the back gets the ball; if the end chases the back, the quarterback keeps it and runs where the end was."
+          "text": "A running play is a count: blockers against the defenders who can reach the ball. In a normal handoff the quarterback gives the ball away and watches, so the defense always has a man nobody blocks. In the zone read the quarterback is back in the count. The line zone-blocks one way and leaves the end on the other side, the backside, unblocked. The quarterback holds the ball in the running back's stomach and watches that end. If the end stays outside, the back gets the ball; if the end chases the back, the quarterback keeps it and runs where the end was."
         },
         {
           "type": "text",
@@ -39,7 +39,7 @@
         },
         {
           "type": "text",
-          "text": "The defense can bring a safety down into the box to get the extra man back. Then the receivers outside face one-on-one coverage with nobody deep, the trade that cost the 1985 Bears their only loss, to Dan Marino's Miami Dolphins, so on every snap the defense has to choose which to give up."
+          "text": "The defense can bring a safety down into the box to get the extra man back. Then the receivers outside face one-on-one coverage with nobody deep, so on every snap the defense gives up one or the other."
         },
         {
           "type": "interactive_diagram",
@@ -67,15 +67,55 @@
       ]
     },
     {
+      "title": "One defender with two jobs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every defense gives some players two jobs. The clearest case is the defender lined up between the box and a slot receiver, often the nickel back or an outside linebacker, a spot coaches call the apex. Against a run he has to fill a gap near the line; against a pass he has to cover the slot's quick route or the flat. He cannot do both on the same play. He is a **conflict defender**, the same name coaches give the end Faurot's option left unblocked, and the **run-pass option**, or RPO, is built to make him choose."
+        },
+        {
+          "type": "text",
+          "text": "The line blocks a run, usually inside zone. The quarterback puts the ball in the back's stomach as on a zone read, but instead of reading an unblocked end he watches the conflict defender. If the defender steps toward the line to stop the run, the quarterback pulls the ball and throws behind him, to the slot on a slant, a bubble or a quick out. If the defender stays with the slot, the back gets the ball and the box is one defender short."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Inside zone to the right with a slant by the slot. The quarterback reads the ringed nickel back. Run it with the nickel playing the run, then staying wide.",
+          "task": "Read the nickel and choose, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "rpo"
+          }
+        }
+      ]
+    },
+    {
+      "title": "A yard downfield",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A running play has the linemen charging forward, and a pass has a rule about that. When a forward pass is thrown beyond the line of scrimmage, the offense's linemen, who are not eligible to catch it, may be no more than one yard downfield in the NFL, three in college.[^ncaa] On an RPO the linemen fire out to run-block, so the quarterback has very little time before they pass the limit and the throw draws a five-yard penalty for an ineligible man downfield."
+        },
+        {
+          "type": "text",
+          "text": "NFL RPOs therefore throw quickly and short: slants, bubbles, hitches and glances[^presnap] that leave the quarterback's hand well under a second after the snap, sometimes before the linemen have taken two steps. Colleges, with three yards, could pair the run with deeper throws, such as a post behind a safety who came up for the run, and college offenses leaned on RPOs more than NFL teams could. Many RPOs also have a decision before the snap: if the defense has too few men outside for the receivers there, the quarterback throws the quick pass at once, and if it has too few in the box, he hands off."
+        }
+      ]
+    },
+    {
       "title": "The NFL tries it",
       "blocks": [
         {
           "type": "text",
-          "text": "Professional coaches had long refused to run their quarterbacks on purpose, because a quarterback hit ten times a game does not last a season. That changed in 2012, when three young quarterbacks ran the read option in the NFL: Robert Griffin III in Washington, Russell Wilson in Seattle, and Colin Kaepernick in San Francisco, who had run Chris Ault's Pistol offense at Nevada.[^pistol] In a playoff game against Green Bay in January 2013, Kaepernick ran for 181 yards, then the most ever by a quarterback in an NFL game."
+          "text": "Professional coaches had long refused to run their quarterbacks on purpose, because a quarterback who is hit on every run does not last a season. That changed in 2012, when three young quarterbacks ran the read option in the NFL: Robert Griffin III in Washington, Russell Wilson in Seattle, and Colin Kaepernick in San Francisco, who had run Chris Ault's Pistol offense at Nevada.[^pistol] In a playoff game against Green Bay in January 2013, Kaepernick ran for 181 yards, then the most ever by a quarterback in an NFL game."
         },
         {
           "type": "text",
-          "text": "The same month Griffin, already hurt, played on a bad knee in a playoff game against Seattle and was hurt worse, and the risk of running a quarterback became plain to every coach.[^griffin] Defenses learned the scrape exchange and hit the quarterback on every read, keep or not. The read option settled into a smaller part of NFL offenses, used most by teams whose quarterbacks were built to run: Lamar Jackson was voted most valuable player in 2019 after running for 1,206 yards, then the most ever by a quarterback in a season.[^lamar]"
+          "text": "The same month Griffin, already hurt, played on a bad knee in a playoff game against Seattle and was hurt worse, and the risk of running a quarterback became plain to every coach.[^griffin] Defenses learned the scrape exchange and hit the quarterback on every read, keep or not. The read option settled into a smaller part of NFL offenses, used most by teams whose quarterbacks were built to run, such as Lamar Jackson's Baltimore Ravens.[^lamar]"
+        },
+        {
+          "type": "text",
+          "text": "The RPO, which asked less of the quarterback's legs, spread further. NFL teams took it up in the mid-2010s, especially Andy Reid's Kansas City Chiefs and the coaches who had worked under him. Doug Pederson, Reid's former offensive coordinator, built Philadelphia's offense around it, and in February 2018 the Eagles won the Super Bowl with their backup quarterback, Nick Foles, throwing many of its quick passes. Defenses answered by keeping a safety close enough to help the conflict defender, so that he could play the run with someone behind him, and by hiding which defender had which job until the snap."
         }
       ]
     },
@@ -92,13 +132,13 @@
               {
                 "ask": "In the zone read, why does the offense leave the backside end unblocked?",
                 "choices": [
-                  "The quarterback reads him, and his threat to keep the ball holds him",
-                  "The tackle assigned to him is needed to block inside",
-                  "Blocking him from the shotgun draws a holding penalty",
-                  "He is the fastest defender and can't be blocked cleanly"
+                  "The quarterback reads him instead",
+                  "The tackle is needed to block inside",
+                  "Blocking him from the shotgun is holding",
+                  "He is too fast to block cleanly"
                 ],
                 "answer": 0,
-                "why": "Reading the end turns the quarterback into an extra blocker. The tackle could block him if the play wanted, no rule makes blocking him a penalty, and his speed is the reason he is read, not a reason he can't be blocked."
+                "why": "Reading the end turns the quarterback into an extra blocker. The tackle is free to block him if the play wanted, blocking him is no penalty, and he is left alone by design rather than because he can't be blocked."
               },
               {
                 "ask": "The unblocked end chases the running back down the line. What does the quarterback do?",
@@ -112,26 +152,37 @@
                 "why": "The end has left his spot, so the quarterback takes it. Handing off runs the back into the end, the read is give or keep with no throw, and a quarterback who blocks gives up the point of the play."
               },
               {
-                "ask": "How do spread formations help the zone read?",
-                "choices": [
-                  "Wide receivers pull defenders out of the box",
-                  "They give the quarterback more time to pass",
-                  "They let the quarterback take the snap under center",
-                  "They slow down the defense's pass rush"
-                ],
-                "answer": 0,
-                "why": "Every wide receiver takes a defender with him or is left uncovered, so fewer defenders stay near the line. Time to pass and the pass rush are about passing plays, and the zone read is run from the shotgun."
-              },
-              {
                 "ask": "What is the scrape exchange?",
                 "choices": [
-                  "The end crashes on the back while a linebacker loops outside to the quarterback",
-                  "The end drops into coverage while a linebacker blitzes through the middle",
-                  "The safety and the end trade places after the snap to confuse the read",
-                  "The defensive tackles switch sides so the end can be blocked"
+                  "The end crashes on the back and a linebacker loops outside",
+                  "The end drops into coverage and a linebacker blitzes inside",
+                  "The safety and the end trade places after the snap",
+                  "The defensive tackles switch sides so the end is blocked"
                 ],
                 "answer": 0,
-                "why": "The end tells the quarterback to keep and the linebacker is waiting for him. A dropping end belongs to the zone blitz, a safety trading with the end is not the exchange, and moving the tackles doesn't change the read."
+                "why": "The end tells the quarterback to keep and the linebacker is waiting for him. A dropping end, a safety trading places and tackles switching sides are other tactics, and none of them gives the quarterback a false read."
+              },
+              {
+                "ask": "On an RPO, the conflict defender steps toward the line to stop the run. What does the quarterback do?",
+                "choices": [
+                  "Pulls the ball and throws behind him",
+                  "Hands off, since the line is blocking a run",
+                  "Keeps the ball and runs around the end",
+                  "Throws deep to the far side of the field"
+                ],
+                "answer": 0,
+                "why": "He has left his pass job, so the ball goes there. Handing off runs into him, the play has no keep read, and a deep throw takes longer than the linemen's blocks allow."
+              },
+              {
+                "ask": "Why do NFL RPOs use quick, short throws?",
+                "choices": [
+                  "Linemen may be no more than a yard downfield",
+                  "Passes on running plays may travel only ten yards",
+                  "Receivers on RPOs must stay inside the numbers",
+                  "Officials stop the play once the line crosses"
+                ],
+                "answer": 0,
+                "why": "The one-yard limit leaves little time once the line fires out. The rule limits the linemen, not the length of the pass, the receivers' routes or when the play ends."
               }
             ]
           }
@@ -140,10 +191,10 @@
     }
   ],
   "summary": [
-    "The **zone read** leaves the backside end unblocked and has the quarterback read him, handing off if the end stays outside and keeping if he chases the back.",
-    "The quarterback's threat to run holds the end in place, so the offense gains a blocker that an ordinary handoff gives away.",
-    "Spread formations pull defenders out of the box, and the defense has to choose between stopping the run and covering the receivers.",
-    "Defenses countered with the **scrape exchange**, and in the NFL the read option stayed with quarterbacks built to run, from Kaepernick to Lamar Jackson."
+    "The **zone read** leaves the backside end unblocked; the quarterback hands off if the end stays outside and keeps the ball if he chases the back.",
+    "Spread formations pull defenders out of the box, and defenses answered the read with the **scrape exchange**, the end and a linebacker trading jobs.",
+    "An **RPO** reads a defender with both a run gap and a pass job, the conflict defender, and throws behind him if he plays the run.",
+    "NFL linemen may be no more than a yard downfield when a pass is thrown, college linemen three, so NFL RPOs throw quickly and short."
   ],
   "footnotes": {
     "tebow": {
@@ -164,7 +215,17 @@
     "lamar": {
       "kind": "digression",
       "title": "Lamar Jackson",
-      "text": "Jackson was the second unanimous choice as the NFL's most valuable player, after Tom Brady in 2010. He was also the league's leader in touchdown passes that season, with 36, so the defenses he faced could not simply put an extra man in the box to stop his runs."
+      "text": "Jackson was voted the NFL's most valuable player in 2019, the second unanimous choice after Tom Brady in 2010, after running for 1,206 yards, then the most ever by a quarterback in a season. He also led the league with 36 touchdown passes, so the defenses he faced could not put an extra man in the box to stop his runs."
+    },
+    "ncaa": {
+      "kind": "technical",
+      "title": "Three yards in college",
+      "text": "College football's three-yard limit for linemen downfield is older than the RPO. In 2015 the NCAA's rules committee proposed cutting it to one yard, as in the NFL, but the proposal was tabled, and the limit has stayed at three."
+    },
+    "presnap": {
+      "kind": "technical",
+      "title": "The quick throws",
+      "text": "A slant breaks inward at an angle after two or three steps. A bubble is a slot receiver drifting back and outside to catch a pass behind the line, with blockers in front of him. A hitch runs five yards and turns back to the quarterback, and a glance is a short post thrown on a line into the space behind a linebacker. Each leaves the hand in under a second."
     }
   }
 }

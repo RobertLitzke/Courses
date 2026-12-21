@@ -2,7 +2,7 @@
   "id": "chess",
   "n": 34,
   "title": "What happens in the forty seconds before the snap?",
-  "teaches": "Who calls the play and how it reaches the field, from messenger guards to helmet radios; audibles, hard counts and disguise at the line; tendencies, self-scouting and stolen signals",
+  "teaches": "Helmet radios and audibles, the Patriots' eligibility trick of 2015, the open grass in every coverage, disguise from a two-high shell, and tendencies and stolen signals",
   "parts": [
     {
       "title": "Cab calls on Michigan Avenue",
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "title": "Who calls the play",
+      "title": "Calls from the sideline",
       "blocks": [
         {
           "type": "text",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "In 1994 the NFL put a radio receiver in one offensive player's helmet, the quarterback's. The offensive coordinator talks to him from the sideline or the booth until the play clock reaches 15 seconds, when the radio cuts off. The quarterback gives the call in the huddle, the offense breaks, and he has the rest of the clock to change it. Defenses got the same radio in 2008, worn by one defender, usually the middle linebacker, whose helmet carries a green dot so officials can tell which one it is.[^vote] College football kept relying on signs and signal boards until 2024."
+          "text": "In 1994 the NFL put a radio receiver in one offensive player's helmet, the quarterback's. The offensive coordinator talks to him from the sideline or the booth until the play clock reaches 15 seconds, when the radio cuts off. The quarterback gives the call in the huddle, the offense breaks, and he has the rest of the clock to change it. Defenses got the same radio in 2008, worn by one defender, usually the middle linebacker, whose helmet carries a green dot so officials can tell which one it is. College football kept relying on signs and signal boards until 2024."
         },
         {
           "type": "diagram",
@@ -36,7 +36,7 @@
             "events": [
               {
                 "at": 1946,
-                "to": 1956,
+                "to": 1962,
                 "label": "Paul Brown's messenger guards"
               },
               {
@@ -79,11 +79,67 @@
         },
         {
           "type": "text",
-          "text": "The quarterback has tools to make the defense show itself. Motion moves a receiver and watches who follows. A **hard count**, a snap count shouted with a sudden change in rhythm, can draw a lineman offside for a free play, and even when no one jumps, linebackers creeping toward a blitz may twitch and give it away. Dummy calls, words that mean nothing, are shouted for the defense to hear. The quarterback has until the play clock runs out, 40 seconds from the end of the last play in the NFL, and many snap the ball with only a second or two left so the defense has the least time to adjust."
+          "text": "The quarterback has tools to make the defense show itself. He can send a receiver in motion and watch who follows. A **hard count**, a snap count shouted with a sudden change in rhythm, can draw a lineman offside, which gives the offense a free play, since it keeps any gain and can decline the penalty, and even when no one jumps, linebackers creeping toward a blitz may twitch and give it away. Dummy calls, words that mean nothing, are shouted for the defense to hear. The quarterback has until the play clock runs out, 40 seconds from the end of the last play in the NFL, and many snap the ball with only a second or two left so the defense has the least time to adjust."
+        }
+      ]
+    },
+    {
+      "title": "Four linemen in Foxborough",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Early in the third quarter of a playoff game in Foxborough, Massachusetts, on January 10, 2015, the New England Patriots trailed the Baltimore Ravens by 14 points and lined up with only four offensive linemen. Their running back, Shane Vereen, reported to the referee as ineligible and split out wide, where a receiver would stand. A tight end, Michael Hoomanawanui, lined up at the end of the line in a tackle's spot, where he was an eligible receiver. The referee announced the ineligible player's number, and the Ravens had what was left of the play clock to work out that the man split wide could not catch a pass and the big man on the line could."
         },
         {
           "type": "text",
-          "text": "The defense plays the same game in reverse. It shows two safeties and rotates to one at the snap. Linebackers stand in the A gaps as if to blitz and drop out at the snap, while a safety creeps toward the line and backs out as the quarterback looks at him. Ed Reed in Baltimore and Troy Polamalu in Pittsburgh were known for moving around before the snap, so that quarterbacks could not tell where they would be when it came. The green-dot linebacker can change the call too, to a coverage or a front that fits the formation the offense has shown."
+          "text": "New England used the formation, in a couple of versions, on three plays of an 80-yard touchdown drive. Baltimore's coach, John Harbaugh, ran onto the field to protest that his defense had no time to identify the eligible receivers and drew an unsportsmanlike conduct penalty. The Patriots won 35 to 31, and Tom Brady said afterward, \"Maybe those guys gotta study the rule book and figure it out.\" Every alignment had been legal. Eligibility depended on where a player lined up, his number and what he reported, not on his position or his usual job, and Bill Belichick had used that to make the defense count again at the line.[^vereen]"
+        }
+      ]
+    },
+    {
+      "title": "Every zone leaves grass",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Defenses have their own reason to hide. Every zone coverage leaves some part of the field open, and a quarterback who knows the coverage before the snap knows where to throw. Cover 3 leaves the seams between its three deep defenders and the flats in front of its corners. Cover 2 leaves the deep middle and the sideline behind the cornerback. Quarters puts four defenders deep and leaves the flats thin, and man coverage leaves no open grass but turns every route into a race. Smash, Four Verticals and the flood each attack one of those holes, and many play calls pair two of them, one to each side, so the quarterback has an answer for whichever coverage he sees."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "coverage",
+          "caption": "Pick a coverage and a pass pattern. Red washes are zone defenders' areas, dashed red lines join man defenders to their receivers, and the yellow wash is where the pattern finds room.",
+          "task": "Try at least three coverages against the patterns",
+          "goal": "explore"
+        },
+        {
+          "type": "text",
+          "text": "So the defense shows one coverage and plays another. Linebackers stand in the gaps beside the center as if to blitz and drop out at the snap, while a safety creeps toward the line and backs out as the quarterback looks at him. Ed Reed in Baltimore and Troy Polamalu in Pittsburgh were known for moving around before the snap, so that quarterbacks could not tell where they would be when it came. The green-dot linebacker can change the call too, to a coverage or a front that fits the formation the offense has shown."
+        }
+      ]
+    },
+    {
+      "title": "Two high, then one",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vic Fangio, who had coached NFL defenses since the 1980s, built a widely copied defense of the late 2010s on that kind of disguise. His safeties stood two deep before the snap on nearly every down, a **two-high shell**, and the defense decided only at the snap whether to stay in Cover 2 or Quarters or spin one safety to the middle for Cover 3.[^mofo] The quarterback's first read before the snap is the number of deep safeties, so a defense that always shows two makes him read again after it."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The same look, two coverages. Both safeties stand deep before the snap. Run it with them staying in Quarters, then rotating to Cover 3.",
+          "task": "Make the quarterback's read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "rotation"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The rotation has a cost. While a safety is running to his new spot, the area he left is empty for a beat, and quarterbacks who read the spin early throw into it. Defenses that rotate drill the timing until the safety arrives as the receiver does, and they vary which safety spins and when."
+        },
+        {
+          "type": "text",
+          "text": "Two deep safeties also leave six, sometimes five, defenders near the line, a **light box**, and offenses could run against it for four or five yards at a time. Fangio accepted those yards, because long completions decided more games than short runs, and an offense that has to drive the length of the field in small gains has many chances to make a mistake. In 2024 the Philadelphia Eagles hired him to coordinate a defense that had ranked 26th in the league in yards allowed, and it finished first. In Super Bowl LIX, on February 9, 2025, the Eagles sacked Patrick Mahomes six times without a single blitz and beat Kansas City 40 to 22."
         }
       ]
     },
@@ -149,7 +205,7 @@
         },
         {
           "type": "text",
-          "text": "First and ten is a coin flip, and that is the down offenses work hardest to keep unpredictable. By third and medium, nearly everything is a pass, and the defense can call a pass rush and a coverage without much fear of the run. Teams also scout themselves, looking for the habits an opponent will find: a running back who lines up deeper on runs, a guard whose stance changes when he pulls, a formation that has only ever been used for one play. When they find one, they break it, running the opposite play from the same look."
+          "text": "First and ten is a coin flip, and that is the down offenses work hardest to keep unpredictable. By third and 4 or more, nearly everything is a pass, and the defense can call a pass rush and a coverage without much fear of the run. Teams also scout themselves, looking for the habits an opponent will find: a running back who lines up deeper on runs, a guard whose stance changes when he pulls, a formation that has only ever been used for one play. When they find one, they break it, running the opposite play from the same look."
         }
       ]
     },
@@ -185,29 +241,40 @@
                   "When the ball is snapped"
                 ],
                 "answer": 0,
-                "why": "The cutoff at 15 seconds leaves the rest of the clock to the quarterback at the line, so he, not the coordinator, makes the last change. Breaking the huddle or the center's grip don't end it, and talking through the snap would let the coordinator call audibles."
+                "why": "The radio cuts off at 15 seconds, leaving the rest of the clock to the quarterback at the line, so he, not the coordinator, makes the last change. It does not wait for the huddle to break, the center to touch the ball or the snap."
               },
               {
                 "ask": "What is a hard count for?",
                 "choices": [
-                  "Drawing a defender offside or making a blitzer show himself",
-                  "Snapping before the defense can change its players",
-                  "Telling the receivers which route to run",
+                  "Drawing a defender offside",
+                  "Snapping before the defense can substitute",
+                  "Telling the receivers their routes",
                   "Making the officials reset the play clock"
                 ],
                 "answer": 0,
-                "why": "A sudden change in the snap count tests the defense's discipline. Hurrying to stop substitution is a different tactic, routes are set in the huddle or by signal, and the play clock resets only on certain stoppages."
+                "why": "A sudden change in the snap count tests the defense's discipline, and a blitzer who twitches gives himself away. Hurrying the snap, calling routes and the play clock have nothing to do with the count's rhythm."
               },
               {
-                "ask": "Why do teams scout themselves?",
+                "ask": "Why did the Patriots' four-linemen formation of January 2015 confuse the Ravens?",
                 "choices": [
-                  "To find and break habits an opponent could read",
-                  "To learn what the opponent will call on third down",
-                  "To measure which positions get the most snaps",
-                  "To check that their plays meet the rules"
+                  "The wide back was ineligible, the tight end on the line eligible",
+                  "The Patriots kept twelve players on the field until the snap",
+                  "The quarterback lined up wide and took a lateral to throw",
+                  "The referee never announced which player was ineligible"
                 ],
                 "answer": 0,
-                "why": "Self-scouting looks for tendencies before the opponent does. The opponent's calls come from scouting the opponent, snap counts are a separate record, and legality is not the point."
+                "why": "Eligibility goes with where a player lines up, his number and what he reports, not his position. The Patriots had eleven players, Brady took the snaps, and the referee did announce the ineligible player; the Ravens' complaint was that they had too little time to sort it out."
+              },
+              {
+                "ask": "Why is a rotation from two high safeties to one hard for a quarterback?",
+                "choices": [
+                  "The same look can become Quarters or Cover 3",
+                  "The safeties stand too deep to see from the shotgun",
+                  "A rotating safety may cross the line before the snap",
+                  "Both safeties blitz, so he has no time to read them"
+                ],
+                "answer": 0,
+                "why": "Disguise moves the decision past the snap. The safeties are in plain view, no defender may cross the line before the snap, and a rotation keeps a safety deep rather than sending both."
               },
               {
                 "ask": "What did the NFL punish the Patriots for in 2007?",
@@ -218,7 +285,7 @@
                   "Sending in plays with substitutes every down"
                 ],
                 "answer": 0,
-                "why": "Recording signals is what the rules forbid. Reading signs you can see is allowed, the radio was not the issue, and messengers have always been legal."
+                "why": "Recording signals is what the rules forbid. Reading signs you can see from your own bench is allowed, and neither the radio nor messengers were the issue."
               }
             ]
           }
@@ -227,9 +294,9 @@
     }
   ],
   "summary": [
-    "A helmet radio for Paul Brown's quarterback was banned within weeks in 1956; the NFL allowed one for quarterbacks in 1994 and for one defender in 2008.",
-    "At the line the quarterback reads the defense and can change the play with an **audible**, while motion, **hard counts** and dummy calls try to draw out the defense's plan.",
-    "Defenses disguise their coverage and pressure until the snap, rotating safeties and showing blitzes they don't bring.",
+    "Paul Brown's helmet radio was banned within weeks in 1956; NFL quarterbacks got one in 1994, one defender in 2008, and college players in 2024.",
+    "At the line the quarterback can change the play with an **audible**, or use motion and **hard counts** to make the defense show itself.",
+    "Every zone leaves some grass open, so defenses disguise their coverage; from a **two-high shell** they can stay deep or rotate a safety after the snap.",
     "Teams study an opponent's **tendencies** by down, distance and formation, and scout themselves to break their own."
   ],
   "footnotes": {
@@ -237,11 +304,6 @@
       "kind": "digression",
       "title": "The helmet",
       "text": "The Federal Communications Commission had given Brown a call number for the transmitter. Ratterman's helmet, with its receiver, is in the Pro Football Hall of Fame. Three weeks after the Giants game a knee injury ended his career."
-    },
-    "vote": {
-      "kind": "technical",
-      "title": "One vote",
-      "text": "Owners had voted down a radio for the defense more than once before 2008, and it passed that spring by a single vote. Teams may put the green dot on two helmets, but only one of those players may be on the field at a time, so the backup has a radio too."
     },
     "spygate": {
       "kind": "digression",
@@ -257,6 +319,16 @@
       "kind": "technical",
       "title": "Kill calls",
       "text": "In a two-play call the quarterback gives both plays in the huddle. At the line he says the code word, often 'kill', to switch to the second, or says nothing to keep the first. Because both plays are known in advance, no one has to learn a new assignment at the line."
+    },
+    "vereen": {
+      "kind": "technical",
+      "title": "The rule it changed",
+      "text": "Two months later the NFL's owners closed the gap. A player wearing an eligible number who reports as ineligible must now line up inside the tackle box, between where the tackles normally stand, so he can no longer pose as a receiver. The opposite trick is still legal: near the goal line a tackle can report as eligible, line up at the end of the line, and slip out for a pass."
+    },
+    "mofo": {
+      "kind": "technical",
+      "title": "Open and closed",
+      "text": "Coaches shorten the two pictures to MOFO and MOFC, middle of the field open and closed. A quarterback's first read before the snap is often just that: one safety or two. A defense that shows one picture and plays the other is disguising, and a safety who moves to a new spot after the snap is rotating."
     }
   }
 }

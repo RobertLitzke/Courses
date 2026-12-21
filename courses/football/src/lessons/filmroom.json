@@ -2,14 +2,14 @@
   "id": "filmroom",
   "n": 36,
   "title": "Can you call both sides of the ball?",
-  "teaches": "Reading a snap from personnel and formation to the front, the shell and the key, across six plays from the course: the sweep, the veer, the fire zone, Smash, the RPO and Quarters",
+  "teaches": "Reading a snap from personnel and formation to the front, the shell and the key, across six plays: single-wing power, the Packers sweep, the RPO, the fire zone, Smash and Quarters",
   "parts": [
     {
       "title": "All twenty-two",
       "blocks": [
         {
           "type": "text",
-          "text": "In 2012 the NFL began selling fans the film its coaches watch. Broadcast cameras follow the ball, so a television viewer sees the quarterback and the nearest few players and almost never the safeties.[^allgame] The coaches' film is shot from high above each end zone and from the sideline, wide enough to show all 22 players on every snap, and it is what teams have graded players and planned games from for decades. Writers and fans who bought it started explaining games the way coaches did, and many of the plays in this course are drawn from that kind of film.[^brown]"
+          "text": "In 2012 the NFL began selling fans the film its coaches watch. Broadcast cameras follow the ball, so a television viewer sees the quarterback and the nearest few players and almost never the safeties.[^allgame] The coaches' film is shot from high above each end zone and from the sideline, wide enough to show all 22 players on every snap, and it is what teams have graded players and planned games from for decades. Writers and fans who bought it started explaining games the way coaches did.[^brown]"
         },
         {
           "type": "text",
@@ -22,6 +22,20 @@
       "blocks": [
         {
           "type": "text",
+          "text": "Pop Warner's Carlisle, early 1910s: single-wing power off tackle. An unbalanced line, a direct snap five yards back to the tailback, and two blockers on the defensive tackle over the hole. Before the snap, the question is where the hole is and who has the end. After it, the tailback watches what the end does with the blocking back aimed at him."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Single-wing power off tackle. You are the tailback: watch the ringed end and the blocking back.",
+          "task": "Make the read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "single-wing"
+          }
+        },
+        {
+          "type": "text",
           "text": "Green Bay, 1962: Vince Lombardi's power sweep. Two backs, a tight end and a flanker against a 4-3. Before the snap, the question is which way the sweep is going and who blocks the outside linebacker. After the snap, the halfback reads one block and runs where it opens a hole."
         },
         {
@@ -32,20 +46,6 @@
           "goal": "read",
           "options": {
             "play": "packers-sweep"
-          }
-        },
-        {
-          "type": "text",
-          "text": "The veer, 1970s. The split backs and the quarterback under center tell the defense the option is coming. The question is which defender is left unblocked on purpose, and what he does. The quarterback has very little time to decide whether to give the ball to the dive back or keep it."
-        },
-        {
-          "type": "interactive_diagram",
-          "id": "board",
-          "caption": "The inside veer. You are the quarterback: read the ringed tackle.",
-          "task": "Make the read, then run the other variant",
-          "goal": "read",
-          "options": {
-            "play": "veer"
           }
         },
         {
@@ -69,7 +69,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A fire zone, 1990s. The defense shows a blitz from the left. Count: how many rush, and who is dropping that you didn't expect? The quick throw to the slot, the hot route, works only if the defender who should cover the slot is rushing instead."
+          "text": "A fire zone, 1990s. The defense shows a blitz from the left. Count how many rush, and find the player who drops when you expected him to rush. The quick throw to the slot, the hot route, works only if the defender who should cover the slot is rushing instead."
         },
         {
           "type": "interactive_diagram",
@@ -116,7 +116,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Looked at together, the six snaps show the course's pattern. On offense, each concept attacks one defender who has to choose: Lombardi's sweep read a linebacker's leverage, the veer left a lineman unblocked and read him, Smash put a corner between two routes, and the RPO put a nickel back between the run and the slant.[^sweep] On defense, each answer gives that defender help or changes who he is. The zone blitz put a defensive end in coverage where the quarterback expected a rusher, and Quarters put a safety behind the nickel so that he no longer had to choose alone."
+          "text": "Looked at together, the six snaps show one pattern. On offense, each concept attacks one defender who has to choose: the single wing's tailback read how the end took on the blocking back, Lombardi's sweep read a linebacker's leverage, Smash put a corner between two routes, and the RPO put a nickel back between the run and the slant.[^sweep] On defense, each answer gives that defender help or changes his job. The zone blitz put a defensive end in coverage where the quarterback expected a rusher, and Quarters put a safety behind the nickel so that he no longer had to choose alone."
         },
         {
           "type": "diagram",
@@ -134,7 +134,7 @@
                   "children": [
                     {
                       "label": "Single wing",
-                      "note": "Warner, about 1906",
+                      "note": "Warner, early 1910s",
                       "children": [
                         {
                           "label": "Shotgun",
@@ -142,11 +142,11 @@
                           "children": [
                             {
                               "label": "Run and shoot",
-                              "note": "Davis, Jones, 1970s to 1990s"
+                              "note": "Mouse Davis, June Jones, 1970s to 1990s"
                             },
                             {
                               "label": "Air Raid",
-                              "note": "Mumme and Leach, 1990s"
+                              "note": "Hal Mumme, Mike Leach, 1990s"
                             },
                             {
                               "label": "Zone read",
@@ -206,7 +206,7 @@
         },
         {
           "type": "text",
-          "text": "Offenses keep returning to old ideas in new formations: the option came back in the shotgun, and the motion of the 1940 Bears came back as the motion of the 2020s Rams and 49ers. Defenses keep returning too: the two deep backs of the Giants' umbrella defense of 1950 became Cover 2 and then the two-high shell, and the zone blitz's dropping lineman became the creeper. Rule changes decided which of those ideas worked in each era.[^rules]"
+          "text": "Offenses keep returning to old ideas in new formations: the option came back in the shotgun, and the motion of the 1940 Bears came back as the motion of the Rams and 49ers of the late 2010s. Defenses keep returning too: the two deep backs of the Giants' umbrella defense of 1950 became Cover 2 and then the two-high shell, and the zone blitz's dropping lineman became the creeper.[^rules]"
         }
       ]
     },
@@ -223,13 +223,13 @@
               {
                 "ask": "Before the snap, a quarterback sees two safeties deep and six defenders in the box against his five linemen and a tight end. What does that tell him?",
                 "choices": [
-                  "The defense is guarding the deep pass and has left the run a blocker for every defender",
-                  "The defense is in Cover 1 with a safety ready to come down into the box",
-                  "The defense has put eight in the box and left the receivers one on one",
-                  "The defense is playing man coverage and will bring both safeties on a blitz"
+                  "It is guarding the deep pass and has a light box",
+                  "It is in Cover 1 with a safety ready to come down",
+                  "It has eight in the box and receivers one on one",
+                  "It is in man coverage and will blitz both safeties"
                 ],
                 "answer": 0,
-                "why": "Two high with six in the box is a light box. Cover 1 shows one deep safety, eight in the box would need a safety down, and a double safety blitz would leave nobody deep."
+                "why": "Two high with six in the box is a light box, with a blocker for every box defender. Cover 1 shows one deep safety, eight in the box would need a safety down, and a double safety blitz would leave nobody deep."
               },
               {
                 "ask": "On a zone read, which defender does the quarterback read?",
@@ -240,29 +240,29 @@
                   "The cornerback across from the slot receiver"
                 ],
                 "answer": 0,
-                "why": "The zone read reads the unblocked end. The linebacker is blocked or flows with the play, and the deep defenders and corners have nothing to do with the give."
+                "why": "The zone read reads the unblocked end. The linebacker, the deep safety and the corner are not the man left unblocked, so the give doesn't depend on them."
               },
               {
-                "ask": "What makes a defender a conflict defender?",
+                "ask": "On an RPO the line blocks inside zone while the slot runs a slant. The nickel back steps up to fill a gap. What has he left open?",
                 "choices": [
-                  "He has two jobs on the same play",
-                  "He lines up over the center",
-                  "He is the deepest player on the field",
-                  "He calls the defense's signals"
+                  "The slant behind him",
+                  "The deep middle",
+                  "The backside end's gap",
+                  "The quarterback's keep"
                 ],
                 "answer": 0,
-                "why": "Conflict means two responsibilities at once, such as a run gap and a pass job. Alignment over the center, depth and calling signals don't give a player two jobs."
+                "why": "The nickel had both the run gap and the slot's quick route, and stepping up leaves the slant open. The deep middle belongs to the safeties, the backside end is the zone read's man, and the RPO's second choice is a throw, not a keep."
               },
               {
-                "ask": "A Quarters safety sees the slot receiver block. What does he do?",
+                "ask": "A Quarters safety sees the slot receiver run a short out. What does he do?",
                 "choices": [
+                  "Helps the corner on the outside receiver",
+                  "Carries the slot toward the sideline",
                   "Comes down to fill against the run",
-                  "Carries the slot up the seam",
-                  "Doubles the outside receiver with the corner",
                   "Drops to the deep middle"
                 ],
                 "answer": 0,
-                "why": "A blocking #2 means a run, so the safety fills. Carrying the seam is for a vertical release, doubling the outside receiver is for a short one, and dropping to the middle leaves the run fit short."
+                "why": "A short #2 belongs to the defender underneath, which frees the safety to double #1 with the corner. Carrying the slot is for a deep release, filling is for a block, and Quarters gives no one the deep middle alone."
               },
               {
                 "ask": "Why does Smash beat Cover 2?",
@@ -273,7 +273,7 @@
                   "The corner may not touch the hitch receiver past five yards"
                 ],
                 "answer": 0,
-                "why": "The flat corner is caught between a short route in front of him and a deep one behind. The safeties are deep, the Tampa 2 linebacker does run with the tight end, and the five-yard rule limits jams, not covering a receiver."
+                "why": "The flat corner is caught between a short route in front of him and a deep one behind. The safeties stand deep, the middle linebacker's run down the middle doesn't help the corner, and no rule stops a corner from covering the hitch."
               }
             ]
           }
@@ -283,8 +283,8 @@
   ],
   "summary": [
     "A snap is read in order: personnel, formation, front and deep safeties before it, the defender the play reads at it, and the conflict after it.",
-    "Many offensive concepts attack one defender who has to choose, and the **conflict defender** links the option, Smash and the RPO.",
-    "Many defensive answers give that defender help or change who he is, as the zone blitz, Quarters and the rotation from two deep safeties do.",
+    "The single wing, the sweep, Smash and the RPO each put one **conflict defender** in a spot where either choice leaves something open.",
+    "The zone blitz, Quarters and the two-high rotation answer by helping that defender or changing his job.",
     "Old ideas return in new forms, the option in the shotgun and the umbrella defense's two deep backs in the two-high shell."
   ],
   "footnotes": {
@@ -296,12 +296,12 @@
     "rules": {
       "kind": "technical",
       "title": "Rules as strategy",
-      "text": "The examples run through the course: 1906's forward pass, 1910's seven on the line, 1933's pass from anywhere behind the line, 1978's contact rules, the downfield-blocking limit that shapes the RPO, the kickoff of 2024. Each changed which plays worked, and coaches spent the following years finding out how."
+      "text": "Rule changes ran under every one of these snaps: 1906's forward pass, 1910's seven on the line, 1933's pass from anywhere behind the line, 1978's contact rules, the downfield-blocking limit that shapes the RPO, the kickoff of 2024. Each changed which plays worked, and coaches spent the following years finding out how."
     },
     "sweep": {
       "kind": "digression",
       "title": "The same question in 1962 and 2017",
-      "text": "Lombardi's halfback read whether the tight end had the linebacker inside or outside and ran the other way. The RPO's quarterback reads whether the nickel back has come inside or stayed out and throws or hands off the other way. Fifty-five years apart, both plays ask one defender which way he went."
+      "text": "Lombardi's halfback read whether the tight end had the linebacker inside or outside and ran the other way. The RPO's quarterback reads whether the nickel back has come inside or stayed out, and throws behind him if he came in or hands off if he stayed out. Fifty-five years apart, both reads turn on one defender's position."
     },
     "allgame": {
       "kind": "technical",

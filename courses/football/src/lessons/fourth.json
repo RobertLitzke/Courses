@@ -2,14 +2,14 @@
   "id": "fourth",
   "n": 35,
   "title": "Why do coaches go for it on fourth down now?",
-  "teaches": "Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability late in games, and two-point tries",
+  "teaches": "Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability, two-point tries, and the 2024 kickoff",
   "parts": [
     {
       "title": "Fourth and 2 at Indianapolis",
       "blocks": [
         {
           "type": "text",
-          "text": "On November 15, 2009, the New England Patriots led the unbeaten Indianapolis Colts 34 to 28 with 2:08 left. They faced fourth and 2 at their own 28. Almost any other coach would have punted, and Bill Belichick kept his offense on the field. Tom Brady threw a short pass to Kevin Faulk, who caught it near the first-down marker and was pushed back. The officials spotted the ball inches short of the 30. Peyton Manning needed four plays to score, throwing the winning touchdown to Reggie Wayne with 13 seconds left, and Indianapolis won 35 to 34."
+          "text": "On November 15, 2009, the New England Patriots led the unbeaten Indianapolis Colts 34 to 28 with 2:08 left. They faced fourth and 2 at their own 28. Most coaches would have punted, and Bill Belichick kept his offense on the field. Tom Brady threw a short pass to Kevin Faulk, who caught it near the first-down marker and was pushed back. The officials spotted the ball inches short of the 30. Peyton Manning needed four plays to score, throwing the winning touchdown to Reggie Wayne with 13 seconds left, and Indianapolis won 35 to 34."
         },
         {
           "type": "text",
@@ -22,16 +22,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Virgil Carter, the Cincinnati Bengals quarterback for whom Bill Walsh built his short passing game, was studying for an MBA at Northwestern University while he played. With his professor Robert Machol he recorded 8,373 plays from the first 56 games of the 1969 NFL season, play by play, and asked a question nobody had measured: what is it worth to have the ball at a given spot on the field?[^carter]"
+          "text": "Virgil Carter, the Cincinnati Bengals quarterback for whom Bill Walsh built his short passing game, was studying for an MBA at Northwestern University while he played. With his professor Robert Machol he recorded 8,373 plays from the first 56 games of the 1969 NFL season and measured something nobody had: what it is worth to have the ball at a given spot on the field.[^carter]"
         },
         {
           "type": "text",
-          "text": "Their answer, published in the journal Operations Research in 1971, was **expected points**: the average net points of the next score, for whichever team scores it, from first and ten at each yard line. A first down near your own goal line was worth about minus 1.2 points, because the opponent was more likely to score next. A first down near the opponent's goal line was worth about 6. Every play could then be measured by how much it moved that number. Carter and Machol used it to question one habit at once: kicking a field goal on fourth and goal from close in, when a run would score often enough to be worth more."
+          "text": "Their answer, published in the journal Operations Research in 1971, was **expected points**: the average net points of the next score, for whichever team scores it, from first and ten at each yard line. A first down near your own goal line was worth about minus 1.2 points, because the opponent was more likely to score next. A first down near the opponent's goal line was worth about 6. Every play could then be measured by how much it moved that number. Carter and Machol used it to question one habit, kicking a field goal on fourth and goal from close in, when a run would score often enough to be worth more."
         }
       ]
     },
     {
-      "title": "Three choices",
+      "title": "Go, kick or punt",
       "blocks": [
         {
           "type": "text",
@@ -125,7 +125,82 @@
         },
         {
           "type": "text",
-          "text": "That leaves the choice to the score. Coaches now carry charts that say when to go for two, based on the margin after the touchdown; a team that scores to pull within 2 late in a game, for example, goes for two to tie. Some go for two when trailing by 14 and score a touchdown, on the reasoning that learning early whether they need one more score is worth more than the extra point."
+          "text": "That leaves the choice to the score. Coaches now carry charts that say when to go for two, based on the margin after the touchdown; a team that scores to pull within 2 late in a game, for example, goes for two to tie. A team that trails by 14 and scores a touchdown may go for two at once, on the reasoning that learning early whether they need one more score is worth more than the extra point."
+        }
+      ]
+    },
+    {
+      "title": "Ten men standing still",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rules change the arithmetic, and in the 2020s no play changed more than the kickoff. On August 1, 2024, in the Hall of Fame Game at Canton, Ohio, Chicago's Cairo Santos kicked off to the Houston Texans, and ten of his teammates did not run. They stood at Houston's 40-yard line with nine Houston blockers five to ten yards in front of them, and nobody moved until the ball came down, into Steven Sims's hands at the 5."
+        },
+        {
+          "type": "text",
+          "text": "The league had changed the play because it was close to disappearing. A traditional kickoff sent ten coverage men running in lanes from the kicker's line, and they met the return's blockers forty yards downfield at speeds higher than on almost any other play; the league's injury studies found more concussions there than anywhere else. The NFL banned wedges of three or more blockers in 2009 and moved the kickoff from the 30 to the 35 in 2011, so that more kicks carried into the end zone. Later rules put touchbacks at the 25 and took away the coverage's running start, and by 2023 fewer than one kickoff in four was returned."
+        },
+        {
+          "type": "diagram",
+          "id": "scale",
+          "caption": "Kickoffs returned, as a share of all kickoffs, NFL regular seasons.",
+          "options": {
+            "title": "Kickoffs returned",
+            "unit": "%",
+            "items": [
+              {
+                "label": "2010",
+                "value": 81,
+                "color": "steel"
+              },
+              {
+                "label": "2011",
+                "value": 54,
+                "color": "steel"
+              },
+              {
+                "label": "2016",
+                "value": 40,
+                "color": "steel"
+              },
+              {
+                "label": "2023",
+                "value": 22,
+                "color": "steel",
+                "bold": true
+              },
+              {
+                "label": "2024",
+                "value": 33,
+                "color": "offense"
+              },
+              {
+                "label": "2025",
+                "value": 76,
+                "color": "offense",
+                "bold": true
+              }
+            ],
+            "note": "Onside kicks left out. Source: nflverse play-by-play."
+          }
+        },
+        {
+          "type": "text",
+          "text": "The XFL, a spring league relaunched in 2020, had tried a different idea: keep the two teams close together and still until the ball comes down, so that the first contact comes at the speed of a running play. The NFL adopted a version for 2024. The kicker kicks from his own 35, his ten teammates stand at the receiving team's 40, at least nine receivers stand between their own 30 and 35, and one or two returners wait deep in the landing zone, between the 20 and the goal line. A kick that falls short of the zone gives the receivers the ball at their 40.[^xfl]"
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The kickoff as played since 2025. The blue line is the receiving team's 40, where the coverage stands; the yellow line is the 35, where a touchback now puts the ball. Run it with every coverage man in his lane, then with the ringed one leaving his.",
+          "task": "Run both versions",
+          "goal": "compare",
+          "options": {
+            "play": "kickoff"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Kickers in 2024 still sent many kicks deep for touchbacks at the 30, so for 2025 the league moved the touchback to the 35 and made the format permanent. Kickers began dropping the ball inside the 20, and three kicks in four were returned, nearly as many as in 2010. The onside kick kept the old lineup, but a team now has to declare one before the kick and may try one only when it is behind, so an onside kick can no longer be a surprise.[^saints]"
         }
       ]
     },
@@ -153,35 +228,46 @@
               {
                 "ask": "Why is going for it on fourth and 1 near midfield usually worth more than punting?",
                 "choices": [
-                  "A first down there is worth more than the field position a punt gains",
+                  "A first down there is worth more than a punt's field position",
                   "A punt from midfield usually goes out of bounds at the 20",
                   "A failed fourth down there gives the opponent no advantage",
                   "Teams convert fourth and 1 nine times in ten"
                 ],
                 "answer": 0,
-                "why": "Teams convert about seven times in ten, and keeping the ball is worth more than the yards a punt gains. Punts from midfield often land inside the 20, a failure hands the opponent good field position, and nine in ten overstates the odds."
+                "why": "Teams convert about seven times in ten, and keeping the ball is worth more than the yards a punt gains. A punt does not reliably pin the opponent at the 20, a failure hands the opponent good field position, and nine in ten overstates the odds."
               },
               {
                 "ask": "What does win probability add to expected points?",
                 "choices": [
                   "The score and the time left",
                   "The weather and the wind",
-                  "The kicker's range and the wind",
+                  "The kicker's range and the field surface",
                   "The yards gained on the last drive"
                 ],
                 "answer": 0,
-                "why": "Win probability is measured by score and clock as well as field position. Weather, wind and a kicker's range matter to a single call but are not what the model adds, and the last drive's yards don't enter it."
+                "why": "Win probability is measured by score and clock as well as field position. Weather, a kicker's range and the field matter to a single call but are not what the model adds, and the last drive's yards don't enter it."
               },
               {
                 "ask": "Why do NFL teams go for two more often since 2015?",
                 "choices": [
-                  "The extra-point kick moved back, so it is missed more and two points from the 2 are worth about the same",
-                  "The two-point try moved to the 1-yard line, so it is converted far more often than before",
-                  "Kickers were limited to a set number of extra-point attempts in each game",
-                  "The two-point conversion became worth three points when the try is run in"
+                  "The kick moved back, so one point and two are worth about the same",
+                  "The two-point try moved to the 1, so it succeeds far more often",
+                  "Kickers were limited to a set number of tries in each game",
+                  "A two-point try run in became worth three points"
                 ],
                 "answer": 0,
-                "why": "A 33-yard kick made the two choices close in value. The two-point try is still snapped from the 2, there is no limit on kicks, and a conversion is worth two however it is scored."
+                "why": "A 33-yard kick made the two choices close in value. The two-point try is still snapped from the 2, nothing limits how many tries a team kicks, and a two-point try is worth two however it is scored."
+              },
+              {
+                "ask": "What most changed in the 2024 kickoff?",
+                "choices": [
+                  "Both teams start close together and wait for the ball to land",
+                  "The kicker must land the ball inside the 20 or lose a down",
+                  "Returners must fair catch every kick in the end zone",
+                  "The coverage starts at the kicker's line with a running start"
+                ],
+                "answer": 0,
+                "why": "Starting close and still keeps the first contact slow. A short kick costs field position rather than a down, a returner may still down a kick that rolls into the end zone, and the running start had already been taken away before 2024."
               }
             ]
           }
@@ -192,8 +278,8 @@
   "summary": [
     "Virgil Carter and Robert Machol published **expected points** in 1971, from 1969 play-by-play: the value of first and ten at each spot on the field.",
     "Expected points price the three fourth-down choices, and going for it on short yardage beats punting across most of the field.",
-    "Late in games **win probability**, which adds the score and the clock, decides the call; Belichick went for it in 2009 because a conversion would have kept the ball away from Peyton Manning.",
-    "In close games, NFL teams going for it on fourth and 1 or 2 near midfield went from about one try in five in 2000 to three in four by 2025."
+    "Late in games **win probability**, which adds the score and the clock, decides the call, as it did for Belichick on fourth and 2 in 2009.",
+    "The NFL's 2024 kickoff, borrowed from the XFL, lines both teams up close and still, and by 2025 three kickoffs in four were returned."
   ],
   "footnotes": {
     "carter": {
@@ -215,6 +301,16 @@
       "kind": "digression",
       "title": "Fourth and inches",
       "text": "The broadcast term for an attempt on fourth and less than a yard is fourth and inches, and the quarterback sneak is the usual play. In the 2020s the Eagles made a version with players pushing the quarterback from behind so reliable that it became known as the tush push, and owners debated banning it."
+    },
+    "xfl": {
+      "kind": "technical",
+      "title": "The landing zone",
+      "text": "The landing zone runs from the receiving team's 20 to the goal line. A kick that lands in it must be returned or downed in the field. One that goes into the end zone in the air is a touchback, while one that lands in the zone and then rolls into the end zone can be downed there for the ball at the 20, so kickers aim for the zone and returners have to field it."
+    },
+    "saints": {
+      "kind": "digression",
+      "title": "Ambush",
+      "text": "The best-known surprise onside kick came in Super Bowl XLIV, on February 7, 2010. The New Orleans Saints, trailing Indianapolis 10 to 6, opened the second half with one, recovered it, and scored a touchdown on the drive; they won 31 to 17."
     }
   }
 }

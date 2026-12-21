@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Alabama and LSU met twice in the 2011 season. In November LSU won 9 to 6 in overtime. On January 9, 2012, they played again for the national championship in New Orleans, and Alabama won 21 to 0. LSU's offense crossed midfield once, late in the fourth quarter. Alabama's defense that season allowed 8.2 points a game and led the country in yards allowed against both the run and the pass.[^twice]"
+          "text": "Alabama and LSU met twice in the 2011 season. In November LSU won 9 to 6 in overtime.[^twice] On January 9, 2012, they played again for the national championship in New Orleans, and Alabama won 21 to 0. LSU's offense crossed midfield once, late in the fourth quarter. Alabama's defense that season allowed 8.2 points a game and led the country in yards allowed against both the run and the pass.[^shelley]"
         },
         {
           "type": "text",
@@ -62,7 +62,7 @@
         },
         {
           "type": "text",
-          "text": "That last read is why Quarters spread so fast in the years of the RPO. The nickel back an RPO reads has two jobs, but in Quarters he has a safety eight yards behind him who is already reading the play. If the slot blocks, the safety is in the run fit; if the slot releases, the safety takes him. Teams use the same two-deep shell to play Cover 2, Quarters or a rotation to one deep safety, and the offense often can't tell which until the routes develop."
+          "text": "That last read is why Quarters spread so fast in the years of the RPO. The nickel back an RPO reads has two jobs, but in Quarters he has a safety eight yards behind him who is already reading the play. If the slot blocks, the safety is in the run fit; if the slot runs deep, the safety takes him. Teams use the same two-deep shell to play Cover 2, Quarters or a rotation to one deep safety, and the offense often can't tell which until the routes develop."
         }
       ]
     },
@@ -71,11 +71,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Offenses answered by unbalancing their formations. Three receivers to one side, trips, give #3 a route that no Quarters rule handles cleanly. Defenses answered with **Cover 6**, which plays Quarters to one half of the field and Cover 2 to the other, a quarter-quarter-half. The trips side gets the match rules of Quarters; the side with a single receiver gets a cornerback in the flat and a safety over the top."
-        },
-        {
-          "type": "text",
-          "text": "By the late 2010s many defenses could play several of these from one look before the snap, and the coordinator's call could change with the formation the offense showed."
+          "text": "Offenses answered by unbalancing their formations. Three receivers to one side, trips, put three receivers against Quarters rules written for two, and #3 often had no defender assigned to him. Defenses answered with **Cover 6**, which plays Quarters to one half of the field and Cover 2 to the other, a quarter-quarter-half, in which two defenders split one deep half into quarters, and one safety takes the other half alone. The trips side gets the match rules of Quarters; the side with a single receiver gets a cornerback in the flat and a safety over the top."
         }
       ]
     },
@@ -98,15 +94,15 @@
                   "Zones were too slow to adjust to motion before the snap"
                 ],
                 "answer": 0,
-                "why": "Overloading a zone, as Four Verticals and floods do, beats defenders who stand on landmarks. Zone defenders may jam within five yards, a spot-drop zone has a deep middle defender, and adjusting to motion was never its main problem."
+                "why": "Overloading a zone, as Four Verticals and floods do, beats defenders who stand on landmarks. Spot-drop zones could jam receivers, they kept a defender in the deep middle, and motion before the snap was not what beat them."
               },
               {
                 "ask": "In match coverage, how are receivers numbered?",
                 "choices": [
-                  "From the sideline in on each side: the widest is #1",
-                  "From the quarterback outward on each side",
-                  "By position, with the tight end always #3",
-                  "By the order they line up from left to right"
+                  "From the sideline in, widest first",
+                  "From the quarterback outward",
+                  "By position, tight end always #3",
+                  "Left to right across the formation"
                 ],
                 "answer": 0,
                 "why": "Counting from the outside lets one rule cover any formation. Counting from the quarterback reverses it, positions change with every formation, and left to right ignores the two sides."
@@ -114,9 +110,9 @@
               {
                 "ask": "A Quarters safety sees #2 on his side release straight up the field. What does he do?",
                 "choices": [
-                  "Carries him man to man up the seam",
+                  "Covers him man to man",
                   "Comes up to stop the run",
-                  "Doubles the outside receiver with the corner",
+                  "Doubles the outside receiver",
                   "Drops to the middle of the field"
                 ],
                 "answer": 0,
@@ -125,10 +121,10 @@
               {
                 "ask": "What is Cover 6?",
                 "choices": [
-                  "Quarters to one half of the field and Cover 2 to the other",
+                  "Quarters on one half, Cover 2 on the other",
                   "Cover 2 on both halves with a six-man rush",
-                  "Man coverage on six receivers with one safety deep",
-                  "Cover 3 with the safeties rolled to the strong side"
+                  "Man coverage on six receivers, one safety deep",
+                  "Cover 3 with both safeties rolled strong"
                 ],
                 "answer": 0,
                 "why": "Quarter-quarter-half splits the field to handle trips. It has no six-man rush, isn't a man coverage, and has two safeties deep, not a rolled Cover 3."
@@ -141,8 +137,8 @@
   ],
   "summary": [
     "Spot-drop zones lost to offenses that overloaded one zone, and man coverage lost to crossing routes and running quarterbacks.",
-    "**Pattern matching** starts every defender in a zone, numbers receivers from the sideline in, and turns zone defenders into man defenders as the routes declare.",
-    "In **Quarters** each safety reads #2: he carries #2 deep, doubles #1 if #2 goes short, or fills against the run if #2 blocks.",
+    "In **pattern matching** every defender starts in a zone, and turns to man coverage on the receiver who comes into it once the routes declare themselves.",
+    "A **Quarters** safety reads #2 on his side. A deep release is his man, a short one frees him to double #1, and a block sends him into the run fit.",
     "Nick Saban's teams made match coverage a model other defenses copied, and **Cover 6** split the field to handle trips formations."
   ],
   "footnotes": {
@@ -160,6 +156,11 @@
       "kind": "technical",
       "title": "When #3 moves",
       "text": "Motion changes the count. A slot who goes in motion from one side to the other becomes #2 or #3 on the far side, and every defender's job changes as he crosses. Defenses teach a call for each motion, and offenses use motion partly to make defenders change jobs while the ball is being snapped."
+    },
+    "shelley": {
+      "kind": "digression",
+      "title": "Five field goals",
+      "text": "Alabama's first 15 points in the rematch came from Jeremy Shelley, who kicked five field goals, tying the record for a bowl game, and had another blocked. Its only touchdown, a run by Trent Richardson, came late in the fourth quarter."
     }
   }
 }
