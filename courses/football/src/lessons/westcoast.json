@@ -9,11 +9,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On January 10, 1982, the same afternoon the Chargers froze in Cincinnati, the San Francisco 49ers faced third and 3 at the Dallas 6-yard line with 58 seconds left in the NFC championship game. Dallas led 27 to 21. Joe Montana took the snap and ran to his right with Ed \"Too Tall\" Jones, a 6-foot-9 defensive end, closing on him. Near the sideline, off his back foot, he threw high toward the back of the end zone, where Dwight Clark jumped and caught the ball with his fingertips. Ray Wersching's extra point won it, 28 to 27.[^saw]"
+          "text": "On January 10, 1982, the San Francisco 49ers faced third and 3 at the Dallas 6-yard line with 58 seconds left in the NFC championship game. Dallas led 27 to 21. Joe Montana took the snap and ran to his right with Ed \"Too Tall\" Jones, a 6-foot-9 defensive end, closing on him. Near the sideline, off his back foot, he threw high toward the back of the end zone, where Dwight Clark jumped and caught the ball with his fingertips. Ray Wersching's extra point won it, 28 to 27.[^saw]"
         },
         {
           "type": "text",
-          "text": "Two seasons earlier the 49ers had gone 2 and 14. Their quarterback had been a third-round draft pick and their receiver a tenth-round one.[^clark] The play that sent them to their first Super Bowl looked like a scramble but was a called pass, run from the 49ers' playbook as drawn, with Clark as the second choice. It came from an offense Bill Walsh had begun to build a dozen years before, in Cincinnati, for a quarterback who could not throw deep."
+          "text": "In 1979 the 49ers had gone 2 and 14. Their quarterback had been a third-round draft pick and their receiver a tenth-round one.[^clark] The play that sent them to their first Super Bowl looked like a scramble but was a called pass, run from the 49ers' playbook as drawn, with Clark as the second choice. It came from an offense Bill Walsh had begun to build a dozen years before, in Cincinnati, for a quarterback who could not throw deep."
         }
       ]
     },
@@ -75,7 +75,7 @@
         },
         {
           "type": "text",
-          "text": "A defense facing a script could not see a pattern in the first quarter, because the order had nothing to do with down and distance. Walsh had learned the habit of planning from Brown, who sent plays in from the sideline with messenger guards, but the scripted opening was his own. Nearly every NFL team uses one now, and the number of plays on the card has grown on some teams to twenty or more."
+          "text": "A defense facing a script could not see a pattern in the first quarter, because the order had nothing to do with down and distance. Walsh had learned the habit of planning from Brown, who sent plays in from the sideline with messenger guards, but the scripted opening was his own. Nearly every NFL team scripts its opening plays now."
         }
       ]
     },
@@ -84,7 +84,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Walsh never liked the name. \"West Coast offense\" had first meant the deep passing of Gillman and Coryell in San Diego. It may have stuck to the 49ers after Bill Parcells's Giants beat them in the 1985 playoffs; by another account a reporter attached a 1993 Bernie Kosar remark about the Coryell offense to Walsh instead. Either way, by the mid-1990s it meant Walsh's system.[^name]"
+          "text": "Walsh never liked the name. \"West Coast offense\" had first meant the deep passing of Gillman and Coryell in San Diego. How the name moved to Walsh's short passing is disputed, but by the mid-1990s it meant his system.[^name]"
         },
         {
           "type": "text",
@@ -111,14 +111,14 @@
                   "The Bengals' receivers were too slow to run deep"
                 ],
                 "answer": 0,
-                "why": "The offense was designed for Carter's arm. No rule limited pass length, Brown ran the ball plenty, and the receivers were not the problem."
+                "why": "The offense was designed for Carter's arm. No rule limited pass length, the problem was the quarterback's arm rather than the play calling, and the receivers were not the problem."
               },
               {
                 "ask": "In Walsh's offense, what set the moment for each read in the progression?",
                 "choices": [
-                  "The step of the quarterback's drop it was matched to",
+                  "The step of the drop it was matched to",
                   "A signal from the sideline after the snap",
-                  "The position of the referee",
+                  "Where the referee stood at the snap",
                   "Whichever receiver the quarterback liked best"
                 ],
                 "answer": 0,
@@ -127,10 +127,10 @@
               {
                 "ask": "What did Walsh's scripted opening give the 49ers besides plays rehearsed all week?",
                 "choices": [
-                  "A look at how that week's defense answered each formation",
+                  "How that week's defense answered each look",
                   "Extra timeouts in the first quarter",
-                  "The right to see the defense's signals",
-                  "A guarantee of scoring on the first drive"
+                  "The right to hear the defense's signals",
+                  "A guaranteed score on the first drive"
                 ],
                 "answer": 0,
                 "why": "The script was a set of probes, and Walsh planned the rest of the game from the answers. It brought no extra timeouts, no access to the defense's calls, and no guaranteed points."
@@ -138,10 +138,10 @@
               {
                 "ask": "On The Catch, why did Montana keep the ball after his first read was covered?",
                 "choices": [
-                  "The play's second read, Clark, was coached to come open late across the back of the end zone",
+                  "Clark, the second read, came open late behind",
                   "He was looking for a defensive penalty",
                   "He planned to run the ball in himself",
-                  "He was waiting for a blocker to pick up Too Tall Jones"
+                  "He was waiting for a blocker on Too Tall Jones"
                 ],
                 "answer": 0,
                 "why": "Clark was the designed second option, coming back toward the side Montana ran to. Montana was throwing, not hoping for a flag or trying to outrun Too Tall Jones to the goal line, and nobody was coming to block Jones."
@@ -153,10 +153,10 @@
     }
   ],
   "summary": [
-    "Bill Walsh built the **West Coast offense** in Cincinnati for Virgil Carter's weak arm: short, timed throws to the sides that gained yards as reliably as runs.",
-    "Each read in a **progression** was matched to a step of the quarterback's drop, with a back underneath as the last outlet, and yards after the catch counted as much as the completion itself.",
+    "Bill Walsh built the **West Coast offense** in Cincinnati for Virgil Carter's weak arm, with short, timed throws that gained yards like runs.",
+    "Each read in a **progression** was matched to a step of the quarterback's drop, with a back underneath as the last outlet.",
     "The Catch in January 1982 was a called pass, Sprint Right Option, in which Dwight Clark was the second read behind Freddie Solomon.",
-    "Walsh **scripted** his first fifteen or so plays to probe the defense, won three Super Bowls, and passed the system to coaches from Seifert and Holmgren to Andy Reid."
+    "Walsh **scripted** his first fifteen or so plays to probe each defense, won three Super Bowls, and passed the system to a generation of coaches."
   ],
   "footnotes": {
     "saw": {

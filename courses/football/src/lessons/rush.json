@@ -70,12 +70,12 @@
         },
         {
           "type": "text",
-          "text": "Offenses learned the count fast. A play that held the ball for a seven-step drop against seven rushers was a sack; a play with a hot answer was a completion behind the blitz, often for a big gain, because the defenders who might have tackled the receiver were rushing. Blitzing became a bet that the quarterback and receiver would not see it in time."
+          "text": "Offenses learned the count fast. A seven-step drop against seven rushers usually ended in a sack; a play with a hot answer was a completion behind the blitz, often for a big gain, because the defenders who might have tackled the receiver were rushing."
         }
       ]
     },
     {
-      "title": "How Miami beat it",
+      "title": "Quick throws against the 46",
       "blocks": [
         {
           "type": "text",
@@ -83,7 +83,7 @@
         },
         {
           "type": "text",
-          "text": "Teams followed Miami's lead. Three and four wide receivers pulled defenders out of the box, quick drops and timed throws beat the rush, and receivers practiced their hot adjustments every week. Ryan left to coach the Eagles in 1986, and the 46 never again dominated as it had in Chicago. A blitzing defense needed a way to send five without leaving the hot throw open, and the answer came from a cornerback turned coordinator in Cincinnati."
+          "text": "Teams followed Miami's lead. Formations with three and four wide receivers pulled defenders out of the box, and quick drops and timed throws got the ball out before the rush arrived. Ryan left to coach the Eagles in 1986, and the 46 never again dominated as it had in Chicago."
         }
       ]
     },
@@ -100,46 +100,46 @@
               {
                 "ask": "Why did Lawrence Taylor change what teams wanted in a left tackle?",
                 "choices": [
-                  "A right-handed quarterback can't see a rusher from his left, and Taylor was too fast for a back or tight end to block",
+                  "Taylor came from the blind side, too fast for a back",
                   "The rules began to forbid backs from blocking linebackers",
                   "Taylor lined up over the right tackle, the weaker blocker",
                   "Left tackles had to pull on every running play"
                 ],
                 "answer": 0,
-                "why": "A rusher from the blind side needs a blocker who can match him alone. Backs may block anyone, Taylor rushed from the quarterback's blind left side, and pulling had nothing to do with him."
+                "why": "A rusher from the blind side needs a blocker who can match him alone, and a back or tight end could not. No rule stopped backs from blocking him, he rushed from the quarterback's left rather than over the right tackle, and pulling had nothing to do with him."
               },
               {
                 "ask": "What did the 46 defense do to an offense's center and guards?",
                 "choices": [
-                  "Put a defender over each of them, so none could help a teammate or slide to a blitz",
-                  "Left them uncovered so the linebackers could fill the gaps",
+                  "Put a man over each, so none could help or slide",
+                  "Left them uncovered so linebackers could fill gaps",
                   "Moved them back off the line of scrimmage",
                   "Made them responsible for covering the tight end"
                 ],
                 "answer": 0,
-                "why": "With a man over each, the interior linemen were all occupied. Leaving them uncovered would have freed them to help, the defense cannot move offensive players, and linemen do not cover anyone."
+                "why": "With a man over each, the interior linemen were all occupied. Leaving them uncovered would have freed them to help, a defense cannot move offensive players, and linemen do not cover receivers."
               },
               {
                 "ask": "When a defense rushes one more man than an offense can block, what does a hot receiver do?",
                 "choices": [
-                  "Turns his route short into the space the blitzer left, for a throw before the rusher arrives",
+                  "Cuts short into the blitzer's space for a quick throw",
                   "Stays in to block the extra rusher",
                   "Runs his route deeper to clear space for others",
-                  "Stops at the line to wave to the quarterback"
+                  "Stops at the line and waves to the quarterback"
                 ],
                 "answer": 0,
-                "why": "The hot route answers the blitz with a quick throw behind it. Staying in is the back's or tight end's job in protection, a deeper route takes longer than the quarterback has, and a wave would only tell the defense."
+                "why": "The hot route answers the blitz with a quick throw into the space the blitzer left. Staying in to block leaves the extra rusher's space empty of receivers, a deeper route takes longer than the quarterback has, and the adjustment is read by both players, not signaled."
               },
               {
                 "ask": "How did Miami beat the 1985 Bears?",
                 "choices": [
-                  "Dan Marino's quick release beat the rush, and his receivers beat the cornerbacks one against one",
+                  "Marino threw quickly and his receivers won one on one",
                   "The Dolphins ran the ball on nearly every play",
-                  "Miami's offensive line blocked eight rushers on every snap",
+                  "Miami's line blocked eight rushers on every snap",
                   "The Bears played without their defensive starters"
                 ],
                 "answer": 0,
-                "why": "Quick throws and one-on-one wins were the answer to eight men near the line. Miami won through the air, no line blocks eight, and Chicago's defense played; it was quarterback Jim McMahon who was out."
+                "why": "Quick throws and one-on-one wins beat eight men near the line. Miami won through the air rather than on the ground, no line blocked all eight, and Chicago's defense played; it was quarterback Jim McMahon who was out."
               }
             ]
           }
@@ -148,9 +148,9 @@
     }
   ],
   "summary": [
-    "Lawrence Taylor came off the edge faster than a back or tight end could block him, from the side a right-handed quarterback can't see, and made the **left tackle** a premium position.",
-    "Buddy Ryan's **46** put a defender over the center and both guards, so none could help or slide, and threatened more rushers than an offense could block.",
-    "Against an extra rusher, a **hot receiver** turns his route short into the space the blitzer left, often by a sight adjustment both he and the quarterback read.",
+    "Lawrence Taylor came off the quarterback's blind side faster than a back could block him, and made the **left tackle** a premium position.",
+    "Buddy Ryan's **46** put a defender over the center and both guards, so none could help, and threatened more rushers than an offense could block.",
+    "Against an extra rusher, a **hot receiver** cuts his route short into the space the blitzer left, a read he and the quarterback share.",
     "Miami beat the 1985 Bears with quick throws and wide receivers winning one against one, and spread formations followed."
   ],
   "footnotes": {

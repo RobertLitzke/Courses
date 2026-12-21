@@ -17,7 +17,7 @@
         },
         {
           "type": "text",
-          "text": "From the quarterback's side of the ball, Matheson standing at the end of the line was a problem. He might rush, as an end would, or he might drop into coverage, as a linebacker would, and nothing about how he stood said which. The 3-4 defense was built on that uncertainty."
+          "text": "From the quarterback's side of the ball, Matheson standing at the end of the line was a problem. He might rush, as an end would, or he might drop into coverage, as a linebacker would, and nothing about how he stood said which."
         }
       ]
     },
@@ -30,7 +30,7 @@
         },
         {
           "type": "text",
-          "text": "The 3-4 was not new. College teams had played a five-man line with two linebackers since Bud Wilkinson's Oklahoma teams of the 1950s, and a 5-2 with its two ends standing up is the same alignment as a 3-4. What changed in the 1970s was the job of those two outside men. Bum Phillips, coaching the Houston Oilers, and Chuck Fairbanks, with the New England Patriots, made the 3-4 their base defense from the mid-1970s, and by the early 1980s it was common across the league.[^bum]"
+          "text": "The 3-4 was not new. College teams had played a five-man line with two linebackers since Bud Wilkinson's Oklahoma teams of the 1950s, and that five-man line with its two ends standing up is the same alignment as a 3-4. What changed in the 1970s was the job of those two outside men. Bum Phillips, coaching the Houston Oilers, and Chuck Fairbanks, with the New England Patriots, made the 3-4 their base defense from the mid-1970s, and by the early 1980s it was common across the league.[^bum]"
         },
         {
           "type": "text",
@@ -47,7 +47,7 @@
         },
         {
           "type": "text",
-          "text": "Houston's nose tackle was **Curley Culp**,[^culp] a former NCAA heavyweight wrestling champion at Arizona State whom the Oilers got from Kansas City in 1974. Culp was so quick and so strong off the snap that offenses double-teamed and sometimes triple-teamed him, and in 1975 he was named the league's defensive player of the year. Every blocker spent on him was one fewer for the linebackers behind him."
+          "text": "Houston's nose tackle was **Curley Culp**,[^culp] a former NCAA heavyweight wrestling champion at Arizona State whom the Oilers got from Kansas City in 1974. Culp was so quick and so strong off the snap that offenses double-teamed and sometimes triple-teamed him, and in 1975 the Newspaper Enterprise Association named him its defensive player of the year."
         }
       ]
     },
@@ -56,11 +56,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The 3-4's main advantage shows on passing downs, and it answers the question of why a team would take a lineman off the field. A 4-3 usually rushes its four linemen, and an offense can set its protection around them: five linemen for four rushers, with a back to help. A 3-4 also usually rushes four, its three linemen and one outside linebacker. But before the snap both outside linebackers look the same, and either one might come. Trading the fourth lineman for a linebacker who can stand up and go either way is what buys that doubt."
+          "text": "The 3-4's main advantage shows on passing downs. A 4-3 usually rushes its four linemen, and an offense can set its protection around them: five linemen for four rushers, with a back to help. A 3-4 also usually rushes four, its three linemen and one outside linebacker. But before the snap both outside linebackers look the same, and either one might come. Trading the fourth lineman for a linebacker who can stand up and go either way is what buys that doubt."
         },
         {
           "type": "text",
-          "text": "The offense's answer is a rule. The tackles take the ends, the center takes the nose tackle, the guards watch the inside linebackers, and the running back takes the fourth rusher, whichever side he comes from. That means the back has to see, in the first half second after the snap, which linebacker is coming and which is dropping. Play the snap twice."
+          "text": "The offense's answer is a rule. The tackles take the ends, the center takes the nose tackle, the guards watch the inside linebackers, and the running back takes the fourth rusher, whichever side he comes from. That means the back has to see, in the first half second after the snap, which linebacker is coming and which is dropping."
         },
         {
           "type": "interactive_diagram",
@@ -74,7 +74,7 @@
         },
         {
           "type": "text",
-          "text": "A back who reads it right meets the rusher, and the quarterback has time. A back who guesses wrong blocks nobody, and the quarterback is hit from his blind side. The linebacker who dropped is not wasted either. He is in the flat, where a quick throw to the back or tight end would have gone."
+          "text": "A back who reads it right meets the rusher, and the quarterback has time. A back who guesses wrong blocks nobody, and the quarterback is hit by a man nobody blocked. The linebacker who dropped is not wasted either. He sits in the flat, the spot where a quarterback under pressure would throw a quick pass to the back or tight end."
         }
       ]
     },
@@ -87,7 +87,7 @@
         },
         {
           "type": "text",
-          "text": "By the end of the decade the 4-3 and the 3-4 split the league between them, and the outside linebacker who could rush the passer had become the most valued position in a 3-4. The greatest of them was Lawrence Taylor."
+          "text": "By the end of the decade the 4-3 and the 3-4 split the league between them, and the outside linebacker who could rush the passer had become the most valued position in a 3-4."
         }
       ]
     },
@@ -104,19 +104,19 @@
               {
                 "ask": "On passing downs, why was Bob Matheson hard for an offense to read?",
                 "choices": [
-                  "Standing at the end of the line, he could rush or drop into coverage",
+                  "From his stance he could rush or drop into coverage",
                   "He lined up as a fifth defensive back and blitzed",
                   "He switched sides of the formation after the snap",
-                  "He lined up over the center and two-gapped"
+                  "He lined up over the center and played two gaps"
                 ],
                 "answer": 0,
-                "why": "From the same stance he could rush like an end or drop like a linebacker. He was a linebacker, not a defensive back, he did not switch sides, and the nose tackle is the man over the center."
+                "why": "From the same stance he could rush like an end or drop like a linebacker. He was a linebacker, not a defensive back, he did not switch sides after the snap, and the nose tackle is the man over the center."
               },
               {
                 "ask": "What does a two-gapping nose tackle do?",
                 "choices": [
-                  "Controls the center so he can fill the gap on either side",
-                  "Shoots through the gap on one side of the center at the snap",
+                  "Controls the center to fill the gap on either side",
+                  "Shoots through one gap beside the center at the snap",
                   "Lines up over a tackle and holds the edge",
                   "Drops into the middle zone on passing downs"
                 ],
@@ -126,24 +126,24 @@
               {
                 "ask": "In a 3-4 that rushes four, whose job is the fourth rusher in a basic protection?",
                 "choices": [
-                  "The running back's, whichever side the rusher comes from",
+                  "The running back's, on whichever side he comes",
                   "The center's, after he helps on the nose tackle",
                   "The tight end's, on whichever side he lines up",
-                  "The guard's on the side the rusher comes from"
+                  "The guard's, on the side the rusher comes from"
                 ],
                 "answer": 0,
-                "why": "The back reads the outside linebackers and takes the one who comes. The center has the nose tackle, a tight end covers only his own side, and the guards are watching the inside linebackers."
+                "why": "In the basic rule the back takes the fourth rusher, from either side. The center has the nose tackle, the guards watch the inside linebackers, and the tight end is not part of that rule."
               },
               {
                 "ask": "Why was a strong nose tackle the key to a 3-4 run defense?",
                 "choices": [
-                  "Holding his ground kept the center and guards off the linebackers",
+                  "He kept the center and guards off the linebackers",
                   "He was the defender who most often made the tackle",
-                  "He lined up deepest and caught runners who broke through",
+                  "He lined up deepest and caught runners who broke free",
                   "He covered the tight end when the offense passed"
                 ],
                 "answer": 0,
-                "why": "Every blocker spent on the nose tackle was one fewer for the linebackers. The linebackers usually made the tackles, the safeties are the deep men, and the nose tackle does not cover receivers."
+                "why": "A nose tackle who holds his ground keeps the center and guards from reaching the linebackers, who are then free to make the play. He lines up on the ball, not deep, and his job is the blockers in front of him, not a receiver."
               }
             ]
           }
@@ -152,10 +152,10 @@
     }
   ],
   "summary": [
-    "Miami's **53** defense of 1972 stood Bob Matheson up as a fourth linebacker on passing downs, a player who might rush or drop from the same stance.",
-    "The **3-4** lines up three linemen and four linebackers; its **nose tackle** over the center plays **two-gap**, holding blockers so the linebackers can run free.",
+    "Miami's **53** defense of 1972 stood Bob Matheson up on passing downs, a player who might rush or drop from the same stance.",
+    "The **3-4** lines up three linemen and four linebackers, and its **nose tackle** plays **two-gap**, holding blockers so the linebackers run free.",
     "A 3-4 usually rushes four, but either outside linebacker may be the fourth, so the running back must read which one is coming.",
-    "Bum Phillips's Oilers and Chuck Fairbanks's Patriots made the 3-4 a base defense in the mid-1970s, and it made the pass-rushing outside linebacker a prized position."
+    "Bum Phillips's Oilers and Chuck Fairbanks's Patriots made the 3-4 a base defense in the mid-1970s and made the rushing outside linebacker prized."
   ],
   "footnotes": {
     "doom": {

@@ -2,18 +2,22 @@
   "id": "tampa",
   "n": 30,
   "title": "Why did a middle linebacker run 20 yards downfield?",
-  "teaches": "Cover 2's open middle, the Tampa 2 and its four-man rush, and attacking the corner with Smash",
+  "teaches": "Belichick's Super Bowl XXV plan, Cover 2's open middle, the Tampa 2 and its four-man rush, and attacking the corner with Smash",
   "parts": [
     {
-      "title": "Rain in Miami",
+      "title": "Let Thomas run",
       "blocks": [
         {
           "type": "text",
-          "text": "Super Bowl XLI, on February 4, 2007, was the first played in the rain, and it rained from the opening kickoff to the end. Fourteen seconds in, Chicago's Devin Hester returned that kickoff 92 yards for a touchdown.[^hester] Indianapolis came back behind Peyton Manning, who was voted the game's most valuable player, and won 29 to 17, with the cornerback Kelvin Hayden returning an interception 56 yards for the last touchdown."
+          "text": "Before Super Bowl XXV, on January 27, 1991, the Buffalo Bills had the most feared offense in football. Jim Kelly ran it without a huddle, calling plays at the line of scrimmage so the defense could not substitute, and his receivers had piled up points all season. The New York Giants' defensive coordinator, Bill Belichick, told his players they would win if Buffalo's running back, Thurman Thomas, ran for more than 100 yards."
         },
         {
           "type": "text",
-          "text": "The two head coaches, Tony Dungy of the Colts and Lovie Smith of the Bears, were the first Black head coaches to reach a Super Bowl, and Dungy became the first to win one. They were also teacher and pupil. Smith had coached linebackers for Dungy at Tampa Bay from 1996 to 2000, and both teams played the same defense, the one Dungy and his coordinator Monte Kiffin had made famous there: the Tampa 2. Asked about it that week, Dungy said, \"My philosophy is really out of the 1975 Pittsburgh Steelers playbook.\""
+          "text": "The Giants played with extra defensive backs who hit the Bills' receivers at the line, and they conceded the run. Thomas ran 15 times for 135 yards. Kelly's passing game never found its rhythm, and the Giants' own offense held the ball for 40 minutes and 33 seconds. New York won 20 to 19 when Scott Norwood's 47-yard field goal went wide right with eight seconds left.[^plan]"
+        },
+        {
+          "type": "text",
+          "text": "Belichick's plan was built for one offense, but the trade inside it lasted: give up yards on the ground to keep the deep passes from beating you. Tampa Bay's defense of the late 1990s made a similar trade on every down, starting from the Steelers' Cover 2."
         }
       ]
     },
@@ -22,11 +26,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Dungy had played safety for the Steelers in 1977 and 1978 and coached their defense under Chuck Noll from 1984 to 1988.[^dungy] Pittsburgh's Cover 2 split the deep field between two safeties, each guarding a half, with the cornerbacks jamming receivers and playing the flats. Its weakness was the seam between the two safeties, straight down the middle of the field: a tight end or slot receiver running up the middle split them, and neither could reach him without leaving his own half."
+          "text": "Tony Dungy, who became Tampa Bay's head coach in 1996, had played safety for the Steelers in 1977 and 1978 and coached their defense under Chuck Noll from 1984 to 1988.[^dungy] Pittsburgh's Cover 2 split the deep field between two safeties, each guarding a half, with the cornerbacks jamming receivers and playing the flats. Its weakness was the deep middle between the two safeties: a tight end or slot receiver running up the middle split them, and neither could reach him without leaving his own half."
         },
         {
           "type": "text",
-          "text": "Noll's middle linebacker, Jack Lambert, was fast enough to help. On passing downs he often turned and ran down the middle, under the throw to the seam, which is why Dungy traced his defense to Pittsburgh. What Dungy and Kiffin did in Tampa was build a whole defense around that run."
+          "text": "Noll's middle linebacker, Jack Lambert, was fast enough to help. On passing downs he often turned and ran down the middle, under a throw down the middle. Dungy and his defensive coordinator, Monte Kiffin, built a whole defense around that run. \"My philosophy is really out of the 1975 Pittsburgh Steelers playbook,\" Dungy said in 2007."
         }
       ]
     },
@@ -35,11 +39,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the Tampa 2, the middle linebacker's first job on a pass is to sprint straight back, often to fifteen or twenty yards, and cover the hole between the safeties. That turns the two-deep shell into something close to three deep, with four defenders still underneath. It asks a linebacker to play the run at the snap and then cover a receiver down the field, so Tampa Bay chose linebackers for speed rather than size, among them the weakside linebacker Derrick Brooks, who was eventually elected to the Hall of Fame."
+          "text": "In the Tampa 2, the middle linebacker's first job on a pass is to sprint straight back, often to fifteen or twenty yards, and cover the hole between the safeties. That turns the two-deep shell into something close to three deep, with four defenders still underneath. It asks a linebacker to play the run at the snap and then cover a receiver down the field, so Tampa Bay chose linebackers for speed rather than size, among them Derrick Brooks, who played on the weak side, away from the tight end, and was eventually elected to the Hall of Fame."
         },
         {
           "type": "text",
-          "text": "Up front, the Tampa 2 rushed four and almost never blitzed. Its key lineman was the under tackle, lined up on the outside shoulder of a guard, where he could get upfield into the backfield. In Tampa that was Warren Sapp, quick enough that a guard could not block him alone. Every defender was taught to sprint to the ball on every play, and the drills for it ran every day. The Buccaneers led the league in fewest yards allowed in 2002 and won Super Bowl XXXVII, after Dungy had been fired and replaced by Jon Gruden. Dungy's Colts and Smith's Bears met in Miami in February 2007."
+          "text": "Up front, the Tampa 2 rushed four and almost never blitzed. Its key lineman was the under tackle, lined up on the outside shoulder of a guard, where he could get upfield into the backfield. In Tampa that was Warren Sapp, quick enough that a guard could not block him alone. Every defender was taught to sprint to the ball on every play, and the drills for it ran every day. The Buccaneers led the league in fewest yards allowed in 2002 and won Super Bowl XXXVII, after Dungy had been fired and replaced by Jon Gruden."
         }
       ]
     },
@@ -62,20 +66,28 @@
         },
         {
           "type": "text",
-          "text": "The Tampa 2's linebacker running down the middle takes away the seam but does nothing for the sideline, and the safety on that side starts too far inside to reach the corner route in time unless he cheats wide, which reopens the middle. Teams also attacked the defense by running the ball at its lighter linebackers and by putting a fast tight end in the seam, where the middle linebacker had to run with him."
+          "text": "The Tampa 2's linebacker running down the middle takes away the deep middle but does nothing for the sideline, and the safety on that side starts too far inside to reach the corner route in time unless he cheats wide, which reopens the middle. Teams also attacked the defense by running the ball at its lighter linebackers and by putting a fast tight end in the seam, where the middle linebacker had to run with him."
         }
       ]
     },
     {
-      "title": "After the Tampa 2",
+      "title": "Rain in Miami",
       "blocks": [
+        {
+          "type": "text",
+          "text": "Super Bowl XLI, on February 4, 2007, was the first played in the rain, and it rained from the opening kickoff to the end. Fourteen seconds in, Chicago's Devin Hester returned that kickoff 92 yards for a touchdown.[^hester] Indianapolis came back behind Peyton Manning, who was voted the game's most valuable player, and won 29 to 17, with the cornerback Kelvin Hayden returning an interception 56 yards for the last touchdown."
+        },
+        {
+          "type": "text",
+          "text": "The two head coaches, Tony Dungy of the Colts and Lovie Smith of the Bears, were the first Black head coaches to reach a Super Bowl, and Dungy became the first to win one. They were also teacher and pupil. Smith had coached linebackers for Dungy at Tampa Bay from 1996 to 2000, and both teams played the same defense, the Tampa 2 that Dungy and Kiffin had built there."
+        },
         {
           "type": "text",
           "text": "By 2006 the Bills, Vikings, Chiefs and Lions had joined the Colts and Bears in running a version of the Tampa 2. By the early 2010s most had moved on. Spread formations with three and four receivers put a slot receiver in the seam on every play, and asking a linebacker to cover one twenty yards downfield, play after play, was too much. Quarterbacks who could run found a four-man rush easy to escape when everyone else had dropped into coverage."
         },
         {
           "type": "text",
-          "text": "Some defenses played a single safety deep in the middle, with the coverage underneath him matching receivers' routes instead of holding fixed zones, as Seattle did. Others kept two deep safeties but used them to disguise the coverage and played lighter fronts. Part V begins with the change that pushed defenses both ways, the quarterback becoming a runner again."
+          "text": "Some defenses played a single safety deep in the middle, with the coverage underneath him matching receivers' routes instead of holding fixed zones, as Seattle did. Others kept two deep safeties but used them to disguise the coverage and played lighter fronts."
         }
       ]
     },
@@ -85,14 +97,25 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Four questions on the Tampa 2.",
-          "task": "Answer all four",
+          "caption": "Five questions on the Tampa 2.",
+          "task": "Answer all five",
           "options": {
             "items": [
               {
+                "ask": "What did Belichick's Giants give the Bills in Super Bowl XXV?",
+                "choices": [
+                  "Thurman Thomas's runs, to slow Kelly's passing",
+                  "Short passes, to keep Thomas from running",
+                  "Long field goals, by defending the goal line",
+                  "Kick returns, by kicking deep on every kickoff"
+                ],
+                "answer": 0,
+                "why": "Belichick told his players they would win if Thomas ran for 100 yards, and the Giants crowded the receivers with extra defensive backs instead. They did not sell out against the run, and the plan was about the Bills' passing, not field goals or kick returns."
+              },
+              {
                 "ask": "What weakness of Cover 2 was the Tampa 2 built to cover?",
                 "choices": [
-                  "The seam between the two deep safeties, down the middle of the field",
+                  "The deep middle between the two safeties",
                   "The flat in front of each cornerback",
                   "The line of scrimmage on running plays",
                   "The backfield behind the quarterback"
@@ -103,18 +126,18 @@
               {
                 "ask": "Why did Tampa 2 teams choose fast, lighter linebackers?",
                 "choices": [
-                  "The middle linebacker had to run fifteen to twenty yards downfield to cover the middle",
+                  "The middle linebacker had to run deep down the middle",
                   "Bigger linebackers could not learn the zone drops",
-                  "Their linebackers had to rush the passer on every down",
-                  "They blitzed a linebacker on nearly every play"
+                  "Their linebackers rushed the passer on every down",
+                  "Their linebackers had to line up on the line of scrimmage"
                 ],
                 "answer": 0,
-                "why": "Covering the deep middle takes speed. Size has nothing to do with learning a drop, the defense rarely blitzed, and its four linemen did the rushing."
+                "why": "Covering the deep middle takes speed. Size has nothing to do with learning a drop, the four linemen did the rushing, and the linebackers lined up off the ball to start their drops."
               },
               {
                 "ask": "In Smash against Cover 2, what decides where the quarterback throws?",
                 "choices": [
-                  "What the cornerback on that side does, sitting on the hitch or sinking under the corner route",
+                  "Whether the cornerback sits on the hitch or sinks",
                   "Which receiver lined up closer to the ball",
                   "Where the middle linebacker lined up before the snap",
                   "Whether the defense has three or four linemen"
@@ -125,13 +148,13 @@
               {
                 "ask": "Why did most teams move away from the Tampa 2 by the early 2010s?",
                 "choices": [
-                  "Spread offenses put slot receivers in the seam on every play, which a linebacker could not cover all game",
+                  "Spread offenses put a slot receiver in the seam every play",
                   "The NFL banned two-deep coverage",
                   "Offenses stopped throwing to tight ends",
                   "Quarterbacks learned to read Cover 2 before the snap"
                 ],
                 "answer": 0,
-                "why": "Covering a fast slot receiver twenty yards deep was too much for a linebacker play after play. Two-deep coverage is legal and common, tight ends were thrown to more than ever, and reading the shell before the snap was nothing new."
+                "why": "Covering a fast slot receiver twenty yards deep was too much for a linebacker play after play. The lesson's defenses still played two deep, the problem was speed in the middle rather than tight ends, and reading the shell before the snap did not change who had to run with the slot."
               }
             ]
           }
@@ -140,10 +163,10 @@
     }
   ],
   "summary": [
-    "Cover 2 leaves a hole between its two deep safeties, and the **Tampa 2**, from Tony Dungy and Monte Kiffin's Buccaneers, sends the middle linebacker sprinting down the middle to cover it.",
-    "It rushes four with a quick under tackle such as Warren Sapp, chooses linebackers for speed, and teaches every defender to run to the ball.",
-    "**Smash** attacks any Cover 2 along the sideline with a hitch and a corner route, and the quarterback reads the cornerback, who can't cover both.",
-    "Dungy's Colts beat his former assistant Lovie Smith's Bears in Super Bowl XLI, and spread offenses soon pushed defenses toward a single deep safety or match coverages."
+    "Belichick's Giants won Super Bowl XXV by conceding Thurman Thomas's runs and crowding Buffalo's receivers with extra defensive backs.",
+    "The **Tampa 2** sends its middle linebacker sprinting down the middle to close the hole between Cover 2's two deep safeties.",
+    "It rushes four with a quick under tackle like Warren Sapp and picks its linebackers for speed rather than size.",
+    "**Smash** pairs a hitch with a corner route along the sideline, and the quarterback throws to whichever one the cornerback leaves."
   ],
   "footnotes": {
     "hester": {
@@ -159,7 +182,12 @@
     "sideline": {
       "kind": "technical",
       "title": "The far side of the half",
-      "text": "NFL hash marks are only about six yards apart, so a Cover 2 safety lined up over a hash starts more than twenty yards from the sideline he is responsible for. A ball thrown toward the sideline fifteen to eighteen yards downfield lands at the point of his half he reaches last, which is why coaches aim the corner route there."
+      "text": "NFL hash marks are only about six yards apart, so a Cover 2 safety lined up over a hash starts more than twenty yards from the sideline he is responsible for. A corner route that breaks at about twelve yards is caught fifteen to eighteen yards downfield near the sideline, at the point of his half he reaches last."
+    },
+    "plan": {
+      "kind": "digression",
+      "title": "Wide right",
+      "text": "Belichick's defensive game plan for the game is in the Pro Football Hall of Fame. Norwood's kick missed by less than a yard. The Bills reached the next three Super Bowls as well and lost all of them, the only team to lose four in a row."
     }
   }
 }

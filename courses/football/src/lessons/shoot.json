@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "Darrel \"Mouse\" Davis carried it to Portland State in the 1970s, where his quarterbacks set college passing records, then to the USFL, where in 1984 his Houston Gamblers, coached by Jack Pardee, ran it with Jim Kelly at quarterback. Pardee brought it to the Oilers in 1990, Davis took it to the Detroit Lions, who paired it with Barry Sanders, and June Jones ran it in Atlanta. The Bills' own no-huddle K-Gun, which beat Houston that January afternoon, was built for the quarterback who had run Davis's offense in the USFL."
+          "text": "Darrel \"Mouse\" Davis carried it to Portland State in the 1970s, where his quarterbacks set college passing records, then to the USFL, where in 1984 the Houston Gamblers, with Davis coordinating the offense for the head coach Jack Pardee, ran it with Jim Kelly at quarterback. Pardee brought it to the Oilers in 1990, Davis took it to the Detroit Lions, who paired it with Barry Sanders, and June Jones ran it in Atlanta. The Bills' own no-huddle K-Gun, which beat Houston that January afternoon, was built for the quarterback who had run Davis's offense in the USFL."
         }
       ]
     },
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A run and shoot formation had four wide receivers and one back, with no tight end, and a receiver went in motion on many plays. It used only a few pass plays, each with several possible routes for every receiver. Each receiver had a route with choices in it, and he chose after the snap by what the defense did: against a defender playing man coverage he ran away from the defender's leverage, and against zone he found the hole between defenders and stopped in it. An outside receiver whose cornerback played off ran a hitch; one whose cornerback pressed went deep."
+          "text": "A run and shoot formation had four wide receivers and one back, with no tight end, and a receiver went in motion on many plays. It used only a few pass plays, and each receiver's route had choices in it. He chose after the snap by what the defense did: against a defender playing man coverage he ran away from the defender's leverage, the side the defender had lined up to protect, and against zone he found the hole between defenders and stopped in it. An outside receiver whose cornerback played off ran a hitch; one whose cornerback pressed went deep."
         },
         {
           "type": "interactive_diagram",
@@ -54,11 +54,11 @@
       ]
     },
     {
-      "title": "Why it left the NFL",
+      "title": "The limits of the run and shoot",
       "blocks": [
         {
           "type": "text",
-          "text": "The run and shoot put up yards. Moon threw for 4,689 yards in 1990 and, one yard more, 4,690 in 1991, and the Oilers made the playoffs seven years in a row. But with no tight end and only one back, it had trouble running on short yardage near the goal line, and its quarterbacks took hits from rushers its receivers were not there to block. Critics called it the chuck and duck.[^ryan] Houston, Detroit and Atlanta had all moved away from it by 1997."
+          "text": "The run and shoot put up yards. Moon threw for 4,689 yards in 1990 and, one yard more, 4,690 in 1991, and the Oilers made the playoffs seven years in a row. But with no tight end and only one back, it had trouble running on short yardage near the goal line, and its quarterbacks took hits from rushers its receivers were not there to block. Buddy Ryan called it the chuck and duck.[^ryan] Houston, Detroit and Atlanta had all moved away from it by 1997."
         },
         {
           "type": "text",
@@ -79,7 +79,7 @@
         },
         {
           "type": "text",
-          "text": "Leach's Texas Tech teams led the country in passing in several seasons. Kliff Kingsbury, his first quarterback there, later coached Texas Tech himself, and his quarterback Patrick Mahomes won three Super Bowls in five seasons with Kansas City, where Andy Reid's West Coast offense ran Air Raid plays."
+          "text": "Leach's Texas Tech teams led the country in passing in several seasons. Kliff Kingsbury, Leach's first quarterback there, later coached Texas Tech himself, and Kingsbury's quarterback, Patrick Mahomes, won three Super Bowls in five seasons with Kansas City, where Andy Reid's West Coast offense ran Air Raid plays."
         }
       ]
     },
@@ -96,13 +96,13 @@
               {
                 "ask": "What set the run and shoot apart from earlier passing offenses?",
                 "choices": [
-                  "Receivers chose their routes after the snap by the coverage, and the quarterback had to read the same thing",
+                  "Receivers picked routes after the snap by coverage",
                   "It allowed five receivers to go in motion at once",
-                  "It threw only to running backs",
-                  "Its quarterback called the routes at the line by hand signals to each receiver"
+                  "It threw almost all its passes to running backs",
+                  "The quarterback signaled each route at the line"
                 ],
                 "answer": 0,
-                "why": "The choice came after the snap, made by receiver and quarterback separately. Only one man may be in motion at the snap, the offense threw mostly to wide receivers, and the point was that no signal was needed."
+                "why": "The choice came after the snap, made by receiver and quarterback separately. Motion was not what set it apart, the offense threw mostly to wide receivers, and the point was that no signal was needed."
               },
               {
                 "ask": "A receiver on an option route has a defender in man coverage lined up a yard inside him. Where does he go?",
@@ -124,18 +124,18 @@
                   "The offense had no receivers on one side of the field"
                 ],
                 "answer": 0,
-                "why": "When their reads disagreed, the ball went to an empty spot where a defender often waited. No rule sets a time to throw, receivers wear numbers like everyone else, and four receivers spread to both sides."
+                "why": "When their reads disagreed, the ball went to an empty spot where a defender often waited. The mistake came from the two reads, not from a time limit, unreadable numbers or an empty side of the field, since four receivers spread to both sides."
               },
               {
                 "ask": "How does Mesh trouble a defense?",
                 "choices": [
-                  "Two shallow crossers pass so close that a man defender runs into traffic and zone defenders must hand them off at full speed",
+                  "Two shallow crossers rub defenders in traffic",
                   "It sends four receivers deep against two safeties",
-                  "It uses the tight end as an extra blocker",
-                  "It has the quarterback run after a fake handoff"
+                  "It keeps the tight end in as an extra blocker",
+                  "The quarterback runs after a fake handoff"
                 ],
                 "answer": 0,
-                "why": "The crossers' near-collision is the point. Four deep receivers is Four Verticals, and neither a blocking tight end nor a run fake is what makes Mesh work."
+                "why": "The crossers pass so close that a man defender runs into traffic and zone defenders must hand them off at full speed. Four deep receivers is Four Verticals, and neither a blocking tight end nor a run fake is what makes Mesh work."
               }
             ]
           }
@@ -144,9 +144,9 @@
     }
   ],
   "summary": [
-    "The **run and shoot**, from Tiger Ellison's Ohio high school teams through Mouse Davis to Houston and Detroit, spread four receivers and let them choose routes after the snap.",
-    "On an **option route** a receiver breaks away from a man defender's leverage or sits in a zone's hole, and the quarterback has to read the same thing.",
-    "It gained many yards but struggled near the goal line and on short yardage, and Buffalo came back from 35 to 3 against it in 1993.",
+    "The **run and shoot**, from Tiger Ellison's Ohio high school teams to Houston and Detroit, spread four receivers who chose routes after the snap.",
+    "On an **option route** a receiver breaks away from a man defender's leverage or sits in a zone's hole, and the quarterback reads the same.",
+    "It piled up yards but struggled near the goal line and on short yardage, and Buffalo came back from 35 to 3 against Houston in 1993.",
     "Hal Mumme and Mike Leach's **Air Raid** spread its pieces through college and the NFL, with plays such as **Mesh** and **Four Verticals**."
   ],
   "footnotes": {

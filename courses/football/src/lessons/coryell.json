@@ -1,23 +1,46 @@
 {
   "id": "coryell",
   "n": 25,
-  "title": "Why did the Chargers call their passes by number?",
-  "teaches": "Air Coryell, the numbered route tree, vertical stretches and the receiving tight end",
+  "title": "1978 opens the sky",
+  "teaches": "The five-yard contact rule of 1978 and the rules that came with it, the passing boom that followed, Air Coryell's numbered passing game and vertical stretch, and Kellen Winslow",
   "parts": [
     {
-      "title": "The Epic in Miami",
+      "title": "The last straw",
       "blocks": [
         {
           "type": "text",
-          "text": "The San Diego Chargers led the Miami Dolphins 24 to 0 after the first quarter of their playoff game on January 2, 1982, in the Orange Bowl. Miami came back, cutting the lead to 24 to 17 with a hook-and-lateral just before halftime[^hook] and going ahead in the fourth quarter, and San Diego tied it at 38 in the last minute. At the end of regulation the Dolphins lined up for a 43-yard field goal to win. San Diego's tight end, Kellen Winslow, got a hand on it."
+          "text": "In 1975 Pittsburgh's Mel Blount intercepted 11 passes and was named the league's defensive player of the year. He was 6 feet 3 and fast enough to run with any receiver, and he played the way the rules then allowed. He hit the receiver at the line, ran with him, and hit him again downfield, steering him toward the sideline before the ball was thrown."
         },
         {
           "type": "text",
-          "text": "The game went on for nearly fourteen minutes of overtime, in 76 degrees and 80 percent humidity, before Rolf Benirschke kicked the Chargers to a 41 to 38 win. Dan Fouts had thrown for 433 yards. Winslow had caught 13 passes, a playoff record, while being treated for cramps, dehydration, a pinched nerve in his shoulder and a split lip, and a photograph of two teammates helping him off the field became famous.[^freezer]"
+          "text": "In October 1977, in a game against Cincinnati in Pittsburgh, the Bengals' tight end Bob Trumpy ran into the flat, and Blount, coming up for the ball, hit him and broke his jaw. A play later Blount was jamming the Bengals' best receiver, Isaac Curtis, at the line again. Blount has said he thinks that hit was the last straw. The Bengals' founder, Paul Brown, sat on the league's competition committee, the owners and coaches who propose the rules each winter, and he backed the change that came the next spring. It was sometimes called the Isaac Curtis rule, after the Bengals receiver, but the name that stuck was Blount's."
+        }
+      ]
+    },
+    {
+      "title": "Five yards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The **Mel Blount rule** of 1978 let a defender touch a receiver only within five yards of the line of scrimmage. Past that, any contact before the ball was thrown was a foul.[^illegal] The jam that had broken the timing of so many passing games was now legal only in a five-yard strip."
         },
         {
           "type": "text",
-          "text": "The Chargers had passed for more yards than any team in the league in each of the previous three seasons, with an offense that sent receivers deep on almost every play and used a 6-foot-5, 250-pound tight end as its main target. Their coach, Don Coryell, had built it out of a passing system that a quarterback could call with three digits."
+          "text": "The league had been moving that way for several years. In 1972 it narrowed the hash marks to the width of the goalposts, so that a ball spotted on a hash no longer left a cramped short side of the field barely 20 yards wide.[^hash] In 1974 a defender was limited to one hit at the line and one more downfield, and in 1977 to a single hit. The 1978 package also let offensive linemen extend their arms and open their hands when pass blocking, where before they had to keep their hands close to the chest. The reason was scoring. Scoring had fallen to its lowest level since 1942, and the league worried that a game of field goals and three-yard runs would not hold its television audience."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "A pressed flanker on a go route. The ringed corner may jam him at the snap; what happens after five yards depends on the year.",
+          "task": "Decide where to throw before 1978, then after",
+          "goal": "read",
+          "options": {
+            "play": "release"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Before 1977 the corner could hit him at the line and again downfield. After 1978 he still got his jam, but from five yards on he had to run with the receiver hands off, and a fast receiver who got clean off the line was a step ahead of him. A single deep safety cannot be on both sidelines at once, and offenses began throwing deep against single coverage."
         }
       ]
     },
@@ -26,11 +49,59 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Coryell had coached twelve seasons at San Diego State before he came to the NFL,[^aztecs] first with the St. Louis Cardinals, whom he took to two division titles, and from 1978 with the Chargers. His offense grew from the vertical passing that Sid Gillman had run in San Diego in the 1960s, with more motion and more options for each receiver. Its first read on most pass plays was deep."
+          "text": "The passing numbers rose at once. Teams that had averaged 142 passing yards a game in 1977 averaged over 200 four years later."
+        },
+        {
+          "type": "diagram",
+          "id": "scale",
+          "caption": "NFL passing yards per team per game, before and after the 1978 rules.",
+          "options": {
+            "title": "Passing yards per team game",
+            "unit": "yards",
+            "items": [
+              {
+                "label": "1974",
+                "value": 153.2,
+                "color": "steel"
+              },
+              {
+                "label": "1976",
+                "value": 152.0,
+                "color": "steel"
+              },
+              {
+                "label": "1977",
+                "value": 141.9,
+                "color": "steel"
+              },
+              {
+                "label": "1978",
+                "value": 158.8,
+                "color": "offense"
+              },
+              {
+                "label": "1979",
+                "value": 180.4,
+                "color": "offense"
+              },
+              {
+                "label": "1980",
+                "value": 196.0,
+                "color": "offense"
+              },
+              {
+                "label": "1981",
+                "value": 204.4,
+                "color": "offense",
+                "bold": true
+              }
+            ],
+            "note": "Source: Pro Football Reference"
+          }
         },
         {
           "type": "text",
-          "text": "Fouts threw on timing, to a spot, before the receiver made his cut, as Unitas had to Berry. Each receiver had two or three versions of his route and chose among them by the coverage he saw, and pre-snap motion helped the quarterback tell man from zone: a defender who followed a man in motion across the formation was in man coverage. In 1979 the Chargers ran more passing plays than running plays, then a rarity, and they led the league in passing yards every season from 1978 to 1983."
+          "text": "The team that rose furthest was the San Diego Chargers. Don Coryell had coached twelve seasons at San Diego State[^aztecs] and five with the St. Louis Cardinals before San Diego hired him early in the 1978 season, and his offense grew out of the deep passing Sid Gillman had run for the same franchise in the 1960s. Its first read on most pass plays was deep. Dan Fouts threw on timing, to a spot, before the receiver made his cut, and each receiver had two or three versions of his route to choose from by the coverage he saw. In 1979 Fouts threw for 4,082 yards, the first quarterback to pass 4,000 since Joe Namath in 1967, and the Chargers led the league in passing yards every season from 1978 to 1983."
         }
       ]
     },
@@ -39,11 +110,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The numbered route tree gives each route a digit, odd numbers breaking to the sideline, even ones to the middle, 9 straight up the field. Coryell's teams made the numbers the language of the passing game. A call of three digits gave a route to each of three receivers in a fixed order, so the quarterback could say one short number in the huddle and every receiver knew his job."
+          "text": "Coryell's teams made the numbered route tree the language of the passing game. Each route had a digit, odd numbers breaking to the sideline and even ones to the middle, 9 straight up the field, and a call of three digits gave a route to each of three receivers in a fixed order. The quarterback said one short number in the huddle and every receiver knew his job."
         },
         {
           "type": "text",
-          "text": "A system of digits has hundreds of combinations, all built from routes the receivers already knew, so a coach could invent a new pass play on Tuesday and run it on Sunday without anyone learning anything new. The same numbers worked for any receiver in any position, so the offense could move its best receiver around the formation without new terms. And a no-huddle offense late in a half could call plays at the line with a word and a number.[^numbers]"
+          "text": "A system of digits has hundreds of combinations, all built from routes the receivers already knew, so a coach could invent a new pass play on Tuesday and run it on Sunday without anyone learning anything new. The same numbers worked for any receiver in any position, so the offense could move its best receiver around the formation without new terms.[^numbers]"
         }
       ]
     },
@@ -52,7 +123,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Coryell's favorite way to beat two deep safeties was to put two receivers in one safety's half of the field, at different depths. The tight end ran straight up the seam, the space between the outside receiver and the middle of the field; the flanker ran a dig, a deep in-cut at about sixteen yards. The safety on that side could take one of them, not both, and the quarterback threw to whichever he left."
+          "text": "Coryell's favorite way to beat two deep safeties was to put two receivers in one safety's half of the field, at different depths. The tight end ran straight up the seam, the space between the outside receiver and the middle of the field, and the flanker ran a dig, a deep in-cut at about sixteen yards. The safety on that side could take one of them, not both. Coaches call it a **vertical stretch**, the high-low read of the 1951 Rams carried deeper down the field."
         },
         {
           "type": "interactive_diagram",
@@ -66,7 +137,7 @@
         },
         {
           "type": "text",
-          "text": "The underneath linebackers were too shallow to reach the dig, and the safety above them had to decide, as the routes came toward him, whether to stay deep or come up. Whatever he decided, Fouts threw the other way. Offenses still use the same high and low pairing at every depth of the field."
+          "text": "The underneath linebackers were too shallow to reach the dig, and the safety above them had to decide, as the routes came toward him, whether to stay deep or come up. Fouts threw to the receiver he did not take."
         }
       ]
     },
@@ -75,24 +146,24 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Tight ends before Winslow were blockers first who caught short passes over the middle, like Mike Ditka of the 1960s Bears. The Chargers drafted Winslow 13th overall in 1979 and used him as a receiver who happened to be big enough to block. He lined up in the slot, split wide, or went in motion, and wherever he went he made the defense choose: a linebacker was too slow to cover him, a cornerback too small to handle him."
-        },
-        {
-          "type": "text",
-          "text": "He led the NFL in catches in 1980 and 1981, with 89 and 88. In a November 1981 game at Oakland he caught five touchdown passes, tying the league record for a game. Jon Gruden later called him the league's first joker, a player the defense could not match with any of its usual personnel. Every receiving tight end since, from Shannon Sharpe and Tony Gonzalez to Travis Kelce, plays the position Winslow made."
+          "text": "Tight ends before Kellen Winslow were blockers first who caught short passes over the middle, like Mike Ditka of the 1960s Bears. The Chargers drafted Winslow 13th overall in 1979 and used him as a receiver who happened to be big enough to block. At 6 feet 5 and 250 pounds he lined up in the slot, split wide or went in motion, and wherever he went the defense had to choose between a linebacker too slow to cover him and a cornerback too small to handle him. He led the NFL in catches in 1980 and 1981, with 89 and 88, and in a November 1981 game at Oakland he caught five touchdown passes, tying the league record for a game."
         }
       ]
     },
     {
-      "title": "The family tree",
+      "title": "The Epic in Miami",
       "blocks": [
         {
           "type": "text",
-          "text": "Coryell never reached a Super Bowl. His Chargers lost two AFC championship games, and his defenses were rarely good enough to match his offense. But his assistants spread his system through the league. Joe Gibbs, his offensive coordinator, won three Super Bowls as head coach in Washington pairing Coryell's passing game with a power running game behind John Riggins. Ernie Zampese, his long-time assistant, taught it to Norv Turner, who ran it for Dallas's Super Bowl teams of the early 1990s, and to Mike Martz, whose St. Louis Rams won Super Bowl XXXIV with it."
+          "text": "The Chargers led the Miami Dolphins 24 to 0 after the first quarter of their playoff game on January 2, 1982, in the Orange Bowl. Miami came back to trail 24 to 17 at halftime, scoring the last touchdown on a hook-and-lateral as the half ended,[^hook] went ahead in the fourth quarter, and San Diego tied it at 38 in the last minute. At the end of regulation the Dolphins lined up for a 43-yard field goal to win, and Winslow got a hand on it."
         },
         {
           "type": "text",
-          "text": "Coryell was elected to the Hall of Fame in 2023, more than a decade after his death, and the numbered route tree, the receiving tight end and the deep vertical stretch are all still in use."
+          "text": "The game went on for nearly fourteen minutes of overtime, in 76 degrees and 80 percent humidity, before Rolf Benirschke kicked the Chargers to a 41 to 38 win. Fouts threw for 433 yards. Winslow caught 13 passes, a playoff record, while being treated for cramps, dehydration, a pinched nerve in his shoulder and a split lip, and a photograph of two teammates helping him off the field became famous.[^freezer]"
+        },
+        {
+          "type": "text",
+          "text": "Coryell never reached a Super Bowl, and his defenses were rarely good enough to match his offense. His assistants carried the system on. Joe Gibbs won three Super Bowls in Washington pairing Coryell's passing game with a power running game, and Ernie Zampese taught it to Norv Turner, who ran it for Dallas's champions of the early 1990s, and to Mike Martz, whose St. Louis Rams won Super Bowl XXXIV with it. Coryell was elected to the Hall of Fame in 2023, more than a decade after his death."
         }
       ]
     },
@@ -102,36 +173,47 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Four questions on Air Coryell.",
-          "task": "Answer all four",
+          "caption": "Five questions on 1978 and Air Coryell.",
+          "task": "Answer all five",
           "options": {
             "items": [
               {
+                "ask": "Under the 1978 rule, where could a defender make contact with a receiver?",
+                "choices": [
+                  "Within five yards of the line, before the throw",
+                  "Anywhere on the field, but only once a play",
+                  "Only behind the line of scrimmage",
+                  "Anywhere, as long as the ball was not yet snapped"
+                ],
+                "answer": 0,
+                "why": "The five-yard strip is the Blount rule. One hit anywhere was the 1977 rule, the limit was measured downfield from the line rather than behind it, and nobody covers a receiver before the snap."
+              },
+              {
+                "ask": "Why did narrowing the hash marks in 1972 help offenses?",
+                "choices": [
+                  "It took away the cramped short side of the field",
+                  "It made every field goal attempt straight on",
+                  "It moved the ball closer to the end zone",
+                  "It gave the offense an extra yard on first down"
+                ],
+                "answer": 0,
+                "why": "With the hashes near the middle, neither side of the field was a cramped 20 yards. The change moved the ball across the field, not toward the goal line, and it changed neither the yards to gain nor the angle of every kick."
+              },
+              {
                 "ask": "What did a three-digit pass call do in the Coryell system?",
                 "choices": [
-                  "Gave a route to each of three receivers, in a fixed order, by number",
-                  "Told the line which defender each man should block",
+                  "Gave each of three receivers his route by number",
+                  "Told each lineman which defender to block",
                   "Named the defense's coverage for the quarterback",
                   "Set the snap count for the play"
                 ],
                 "answer": 0,
-                "why": "Each digit was a route for one receiver. Protection, the defense's coverage and the snap count were all communicated separately."
-              },
-              {
-                "ask": "Why could Coryell's staff add a new pass play during the week without new teaching?",
-                "choices": [
-                  "Every combination of digits was built from routes the receivers already knew",
-                  "The league limited each team to a set list of plays",
-                  "The quarterback made up the routes at the line",
-                  "Coryell had a staff of twenty to write them"
-                ],
-                "answer": 0,
-                "why": "New combinations of known routes needed no new learning. The league sets no list of plays, the quarterback called rather than invented routes, and the size of the staff had nothing to do with it."
+                "why": "Each digit was a route for one receiver. Protection, the defense's coverage and the snap count were communicated separately."
               },
               {
                 "ask": "Against two deep safeties, why does a seam route paired with a deep dig work?",
                 "choices": [
-                  "Both routes are in one safety's half, at different depths, and he can only cover one",
+                  "Both are in one safety's half, at different depths",
                   "The linebackers are not allowed to drop deep",
                   "The dig is always thrown before the seam",
                   "The safeties must stay on the hash marks"
@@ -142,13 +224,13 @@
               {
                 "ask": "Why was Kellen Winslow so hard to cover?",
                 "choices": [
-                  "A linebacker was too slow for him and a cornerback too small",
-                  "He blocked so well that defenses ignored him as a receiver",
+                  "Linebackers were too slow for him, cornerbacks too small",
+                  "He blocked so well that defenses forgot him as a receiver",
                   "He was the fastest player on the Chargers",
                   "Defenses were not allowed to double-team a tight end"
                 ],
                 "answer": 0,
-                "why": "His size and speed beat both of the defense's usual answers. He was not the fastest Charger, defenses can double-team anyone they like, and he was the receiver they feared most."
+                "why": "His size and speed beat both of the defense's usual answers. Defenses feared him as a receiver, not a blocker, he was not the fastest Charger, and defenses can double-team anyone they like."
               }
             ]
           }
@@ -157,21 +239,21 @@
     }
   ],
   "summary": [
-    "Don Coryell's Chargers led the league in passing yards every year from 1978 to 1983, throwing deep first and on timing to a spot.",
-    "Their **numbered route tree** gave each receiver a digit, so one short call set every route and new plays could be built from routes everyone knew.",
-    "A **vertical stretch** puts two receivers at different depths in one safety's zone, such as a seam and a deep dig, so whatever he takes, the other is open.",
-    "Kellen Winslow made the tight end a receiver too fast for linebackers and too big for corners, and Coryell's assistants carried the system to Washington, Dallas and St. Louis."
+    "From 1978 a defender could touch a receiver only within five yards of the line, the **Mel Blount rule**, and blockers could open their hands.",
+    "Passing yards per team game rose from 142 in 1977 to 204 in 1981, and Dan Fouts became the first 4,000-yard passer since Namath.",
+    "Don Coryell's **numbered route tree** set every receiver's route with one short call, and new plays came from routes everyone knew.",
+    "A **vertical stretch** puts two receivers at different depths in one safety's zone, and Kellen Winslow made the tight end a receiver."
   ],
   "footnotes": {
-    "freezer": {
-      "kind": "digression",
-      "title": "The Freezer Bowl",
-      "text": "Eight days after the Miami game the Chargers played the AFC championship in Cincinnati, where the air temperature was 9 degrees below zero and the wind chill, as it was then calculated, was 59 below. Coryell's passing game could do little in the wind, and the Bengals won 27 to 7. It was the coldest game in NFL history by wind chill."
+    "illegal": {
+      "kind": "technical",
+      "title": "Illegal contact",
+      "text": "Contact past five yards before the ball is thrown is now called illegal contact, a five-yard penalty and an automatic first down, separate from pass interference, which applies once the ball is in the air. The league has periodically told officials to enforce it more strictly, notably in 2004 after the Patriots' corners manhandled Indianapolis receivers in the AFC title game."
     },
-    "hook": {
-      "kind": "digression",
-      "title": "The hook-and-lateral",
-      "text": "With seconds left in the first half, Miami's backup quarterback Don Strock threw to Duriel Harris on a short hook at about the San Diego 25. As the defense closed on Harris, he pitched the ball to Tony Nathan, running past him at full speed, and Nathan went the rest of the way untouched."
+    "hash": {
+      "kind": "technical",
+      "title": "Three sets of hash marks",
+      "text": "The hash marks still differ by level. In the NFL they are 70 feet 9 inches from each sideline and only about six yards apart. College hash marks are 60 feet from each sideline and high school hash marks a third of the way across the field, so a ball spotted on a high school hash leaves a short side of under eighteen yards."
     },
     "aztecs": {
       "kind": "digression",
@@ -181,7 +263,17 @@
     "numbers": {
       "kind": "technical",
       "title": "How the numbers are read",
-      "text": "Systems differ from team to team. In the usual Coryell form the three digits go to the X, Y and Z receivers in that order, and any back or second tight end gets his route by name after the number. Teams descended from Walsh's West Coast offense instead name whole route combinations with words, which is why play calls from those teams sound longer."
+      "text": "Systems differ from team to team. In the usual Coryell form the three digits go to the X, Y and Z receivers in that order, and any back or second tight end gets his route by name after the number. Teams descended from Bill Walsh's 49ers instead name whole route combinations with words, which is why play calls from those teams sound longer."
+    },
+    "hook": {
+      "kind": "digression",
+      "title": "The hook-and-lateral",
+      "text": "With seconds left in the first half, Miami's backup quarterback Don Strock threw to Duriel Harris on a short hook at about the San Diego 25. As the defense closed on Harris, he pitched the ball to Tony Nathan, running past him at full speed, and Nathan went the rest of the way untouched."
+    },
+    "freezer": {
+      "kind": "digression",
+      "title": "The Freezer Bowl",
+      "text": "Eight days after the Miami game the Chargers played the AFC championship in Cincinnati, where the air temperature was 9 degrees below zero and the wind chill, as it was then calculated, was 59 below. Coryell's passing game could do little in the wind, and the Bengals won 27 to 7. It was the coldest game in NFL history by wind chill."
     }
   }
 }
