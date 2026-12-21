@@ -1,0 +1,190 @@
+{
+  "id": "platoons",
+  "n": 10,
+  "title": "The war and the end of the sixty-minute man",
+  "teaches": "Why players once played both ways, Fritz Crisler's platoons against Army in 1945, the NFL's wartime free substitution, the college rollback of 1953, and the personnel groups that specialists made possible",
+  "parts": [
+    {
+      "title": "Freshmen against Army",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On October 13, 1945, Michigan played Army at Yankee Stadium before 62,878 people. Army was ranked first in the country and had the two best backs in college football, Doc Blanchard and Glenn Davis.[^inside] Michigan's coach, **Fritz Crisler**, had a roster thinned by the war and filled with freshmen, who were eligible only because of wartime rules. He later asked himself how his \"poor, spindly-legged freshmen\" were going to stand up against the West Pointers all afternoon."
+        },
+        {
+          "type": "text",
+          "text": "Crisler split his squad so that none of them had to. Eight players played only offense, eight played only defense, and three played both, and the two groups changed places whenever the ball changed hands. Michigan lost 28 to 7, and Crisler said afterward that the score should have been much worse. Army's coach, Earl Blaik, had watched it work and platooned his own team from then on."
+        }
+      ]
+    },
+    {
+      "title": "Eleven men for sixty minutes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Until then nearly every player had played the whole game. Substitution rules were strict: in college, through the 1930s, a player taken out could come back only once a quarter, and in the early years one taken out in the second half was gone for the day. A coach could rest a tired man, but he could not swap in a specialist for each down. The tackle who blocked on offense made tackles on defense, and the tailback who threw the passes covered them at safety and often punted as well."
+        },
+        {
+          "type": "text",
+          "text": "A coach therefore chose the eleven players who did the most things well, and a fine passer who could not tackle, or a huge lineman who could not run for sixty minutes, often sat on the bench. Plays were built for men who would be tired by the fourth quarter."
+        }
+      ]
+    },
+    {
+      "title": "The war opens the bench",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With hundreds of pros in the services, the NFL adopted free substitution on April 7, 1943, so a coach could send anyone in at any time.[^helmets] Colleges had loosened their limits too, which is what let Crisler platoon in 1945. When the soldiers came home, the NFL pulled back, allowing only three substitutes at a time from 1946, then brought free substitution back for 1949 and made it permanent in 1950."
+        },
+        {
+          "type": "text",
+          "text": "The colleges went the other way. Two-platoon football needed twice the players, and about fifty small schools had dropped the sport, which the NCAA blamed on the cost. In January 1953 its rules committee ended free substitution, and the man who chaired the meeting was Crisler, by then Michigan's athletic director.[^rollback] College players went back to playing both ways until the rule was repealed after the 1964 season."
+        },
+        {
+          "type": "diagram",
+          "id": "timeline",
+          "caption": "Substitution rules in college and pro football, 1941 to 1965.",
+          "options": {
+            "events": [
+              {
+                "at": 1941,
+                "label": "Colleges loosen substitution"
+              },
+              {
+                "at": 1943,
+                "label": "NFL adopts free substitution for the war"
+              },
+              {
+                "at": 1945,
+                "label": "Crisler platoons against Army"
+              },
+              {
+                "at": 1946,
+                "label": "NFL limits substitutes to three at a time"
+              },
+              {
+                "at": 1949,
+                "label": "NFL brings back free substitution"
+              },
+              {
+                "at": 1950,
+                "label": "NFL makes free substitution permanent"
+              },
+              {
+                "at": 1953,
+                "to": 1964,
+                "label": "Colleges end free substitution"
+              },
+              {
+                "at": 1965,
+                "label": "Colleges allow free substitution again"
+              }
+            ],
+            "spacing": "time"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Specialists",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Free substitution let coaches build players for one job. Offensive linemen grew heavier because they no longer had to chase anyone, and defensive backs no longer needed to block or carry the ball. Quarterbacks stopped playing safety. Kickers could be chosen for their legs alone, though the best of the early ones still played other positions. Coaching staffs grew too, with assistants who worked only with the offense or only with the defense."
+        },
+        {
+          "type": "text",
+          "text": "The same freedom lets a modern coach change players by situation, not just by possession. Offenses name their groups with two digits, the first counting running backs and the second tight ends, so **11 personnel** is one back and one tight end, with three wide receivers, and **21 personnel** is two backs and one tight end. When an offense sends in an extra receiver, the defense often answers with an extra defensive back, a fifth back, the nickel, and a sixth, the dime.[^nickel] Defensive coaches now watch which players run onto the field before they call their own."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the end of the sixty-minute man.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Fritz Crisler split his Michigan team into two units against Army in 1945?",
+                "choices": [
+                  "His thin wartime roster could not stand up to Army for a whole game",
+                  "A new NCAA rule required separate offensive and defensive teams",
+                  "Army's coach had agreed beforehand to use two units as well",
+                  "His freshmen were not eligible to play on the defensive side"
+                ],
+                "answer": 0,
+                "why": "Crisler's young squad was outmanned, so he rested each group while the other played. No rule required two units, Blaik adopted the idea only afterward, and freshmen were eligible on both sides under wartime rules."
+              },
+              {
+                "ask": "Why did the NFL adopt free substitution in April 1943?",
+                "choices": [
+                  "The war had taken so many players that teams were short of men",
+                  "Owners wanted to sell more tickets to see specialist kickers",
+                  "College teams had already banned players from going both ways",
+                  "Television networks wanted breaks in play for advertising"
+                ],
+                "answer": 0,
+                "why": "With hundreds of pros in the services, rosters were thin and coaches needed every player. Specialists came later, colleges were loosening their own limits, not banning two-way play, and television was not yet a factor."
+              },
+              {
+                "ask": "What did the NCAA do in 1953, under Crisler's chairmanship?",
+                "choices": [
+                  "It banned free substitution, sending college players back to both ways",
+                  "It made two-platoon football compulsory for every college team",
+                  "It allowed unlimited substitution between every play of a game",
+                  "It capped the number of players on a college roster"
+                ],
+                "answer": 0,
+                "why": "Citing the cost of two squads, the committee ended free substitution until after the 1964 season. It did not require platoons, it restricted rather than expanded substitution, and it set no cap on rosters."
+              },
+              {
+                "ask": "An offense sends in one running back, two tight ends and two wide receivers. What personnel group is it?",
+                "choices": [
+                  "12 personnel",
+                  "21 personnel",
+                  "11 personnel",
+                  "22 personnel"
+                ],
+                "answer": 0,
+                "why": "The first digit counts running backs and the second tight ends, so one back and two tight ends is 12. Twenty-one is two backs and one tight end, 11 is one of each, and 22 is two of each."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Strict substitution rules once kept nearly every player on the field for both offense and defense, so coaches chose men who could do everything.",
+    "Fritz Crisler's Michigan used separate offensive and defensive units against Army in 1945, and the NFL made **free substitution** permanent in 1950.",
+    "Colleges ended free substitution from 1953 to 1964 over its cost, with Crisler himself chairing the committee that did it.",
+    "Free substitution made specialists, and today offenses name their **personnel groups** by counting running backs and tight ends."
+  ],
+  "footnotes": {
+    "inside": {
+      "kind": "digression",
+      "title": "Mr. Inside and Mr. Outside",
+      "text": "Blanchard, a fullback who ran through tacklers, and Davis, a halfback who ran around them, were known as Mr. Inside and Mr. Outside. Blanchard won the Heisman Trophy in 1945 and Davis in 1946, and Army went unbeaten in all three of their seasons together."
+    },
+    "helmets": {
+      "kind": "digression",
+      "title": "Helmets at last",
+      "text": "At the same meeting in 1943 the NFL made helmets compulsory for the first time. A few players had gone without one into the late 1930s, among them the Bears' Bill Hewitt, the last to play bareheaded."
+    },
+    "rollback": {
+      "kind": "technical",
+      "title": "The 1953 rule",
+      "text": "Under the new rule a player taken out in the first or third quarter could not return until the next quarter, and one taken out before the last four minutes of the second or fourth quarter could not return until those last four minutes. Only one substitute could come in between plays."
+    },
+    "nickel": {
+      "kind": "technical",
+      "title": "Nickel and dime",
+      "text": "By the 1960s a standard pro defense had four defensive backs. A fifth made five, so coaches called him the nickel back, after the five-cent coin, and a sixth back made the package a dime."
+    }
+  }
+}

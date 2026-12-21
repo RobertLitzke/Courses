@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
-| [Xs and Os](#football) | 0.6 beta | 43 | 7 | 0 | 42 | 41 | 0 | 1 |
+| [Xs and Os](#football) | 0.6 beta | 45 | 5 | 0 | 44 | 44 | 0 | 1 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
-| Xs and Os | 0.6 beta | 2026-12-20 | no: 7 lessons to write, 42 to copy-edit, 41 to fact-check |
+| Xs and Os | 0.6 beta | 2026-12-20 | no: 5 lessons to write, 44 to copy-edit, 44 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -827,12 +827,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 4 | The ball under the jersey (`wing`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Carlisle and Pop Warner, the single wing's direct snap and unbalanced line, counting blockers against defenders at the hole, deception in the backfield, and Jim Thorpe's afternoon at Harvard in 1911. |
 | 5 | Seven Blocks of Granite (`seven`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Fordham and Pittsburgh's scoreless ties, the 7-diamond, the 6-2 and the 5-3, and how each front answered the single wing and opened a new weakness. |
 | 6 | Football on a circus floor (`pros`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Pudge Heffelfinger and the first paid players, the Ohio town teams and the 1920 meeting in Canton, Red Grange's tour, the indoor playoff of 1932, and the NFL's own rules of 1933. |
-| 7 | Why do receivers run past the first-down marker? (`routes`) |  | awaiting Gemini review (queued 2026-12-20) |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
-| 8 | Sammy Baugh and the deep field (`baugh`) |  | planned, listed as coming |  | Washington's 1937 title, why safeties retreated, and early man and zone coverage. |
-| 9 | How did the Bears win a championship 73 to 0? (`motion`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The modern T formation, the man in motion, and the quarterback at the center of the offense. |
-| 10 | The war and the end of the sixty-minute man (`platoons`) |  | planned, listed as coming |  | Wartime substitution rules, Michigan's platoons against Army in 1945, the 1953 college rollback, and personnel groups. |
-| 11 | Who broke football's color line? (`pioneers`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Black players before and after the ban of 1934 to 1945: Follis, Pollard and Slater, Kenny Washington's long road to the Rams, and the fight over the quarterback position. |
-| 12 | Why leave a defender unblocked on purpose? (`option`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The split T, the option read, the veer and the wishbone's triple option. |
+| 7 | Don Hutson and the sharp cut (`routes`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Don Hutson's change of pace and sharp cuts, the stem and the break, the route tree that later coaches numbered, and how one receiver bent defenses around him. |
+| 8 | Sammy Baugh and the deep field (`baugh`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Washington's 1937 championship, why a tailback who could throw long pushed defenses deeper, man and zone coverage and how a passer tells them apart, and Baugh's season as the league's best passer, punter and interceptor. |
+| 9 | 73 to 0 (`motion`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | The modern T formation, the man in motion, and the quarterback at the center of the offense. |
+| 10 | The war and the end of the sixty-minute man (`platoons`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Why players once played both ways, Fritz Crisler's platoons against Army in 1945, the NFL's wartime free substitution, the college rollback of 1953, and the personnel groups that specialists made possible. |
+| 11 | Four players in 1946 (`pioneers`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | How a stadium lease ended the NFL's ban, Paul Brown's Cleveland Browns of the AAFC with Marion Motley and Bill Willis, the draw play, and the slower fight over the quarterback position. |
+| 12 | Leave him unblocked (`option`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Don Faurot's split T at Missouri in 1941, why spreading the line and leaving one defender unblocked solves the running game's count, the pitch-or-keep read on the conflict defender, and how the split T reached Oklahoma. |
 | 13 | The ambush in Philadelphia (`umbrella`) |  | planned, listed as coming |  | The Browns' first NFL game in 1950, Steve Owen's Umbrella defense, and four deep defenders. |
 | 14 | How did the Giants build the modern 4-3? (`fourthree`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker. |
 | 15 | The 1951 Rams (`rams`) |  | planned, listed as coming |  | Waterfield and Van Brocklin, Elroy Hirsch at flanker, and stretching one defender with two receivers. |

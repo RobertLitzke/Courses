@@ -1,0 +1,172 @@
+{
+  "id": "baugh",
+  "n": 8,
+  "title": "Sammy Baugh and the deep field",
+  "teaches": "Washington's 1937 championship, why a tailback who could throw long pushed defenses deeper, man and zone coverage and how a passer tells them apart, and Baugh's season as the league's best passer, punter and interceptor",
+  "parts": [
+    {
+      "title": "A frozen field in Chicago",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The NFL championship game of December 12, 1937, was played at Wrigley Field in Chicago at 24°F. The field had been torn up the week before and then frozen solid, and Sammy Baugh, Washington's rookie tailback, called it the worst he ever played on. Both teams had basketball shoes on hand in case the cleats would not grip.[^sneakers] Fewer than sixteen thousand came out in the cold. Washington had moved from Boston that year,[^boston] and its owner, George Preston Marshall, had signed a passer from Texas Christian for about $8,000, a large salary for the time."
+        },
+        {
+          "type": "text",
+          "text": "Washington's first touchdown came on a run by Cliff Battles, and the Bears led 14 to 7 at halftime. In the second half Baugh threw touchdown passes of 55 and 78 yards to his end Wayne Millner and 35 yards to his halfback Ed Justice, and with the extra points Washington won 28 to 21. Baugh completed 18 of 33 passes for 335 yards that afternoon."
+        }
+      ]
+    },
+    {
+      "title": "A deeper defense",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The changes of 1933 and 1934 had made Baugh possible. A passer could throw from anywhere behind the line, and the slimmer ball let a strong arm send it fifty yards in the air with some accuracy. As a rookie Baugh completed 81 passes, then a league record, throwing from the single-wing tailback's spot five yards behind the center."
+        },
+        {
+          "type": "text",
+          "text": "A defense facing him had to change its arithmetic. The 6-2 of the 1930s kept two halfbacks and a safety deep, and against most tailbacks those three could stand fairly close and still come up quickly to stop runs. Against a passer who could hit a receiver forty yards away, they had to stand deeper and stay back longer before they committed, which gave the running game more room underneath them."
+        }
+      ]
+    },
+    {
+      "title": "Following a man or guarding a spot",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Defensive backs had two ways to cover passes, both old by Baugh's time. In **zone** coverage each defender guarded an area of the field and took whoever came into it, watching the passer as he did. Coaches were describing a \"zone system\" by about 1920.[^casey] In **man** coverage each defender was assigned a receiver and followed him wherever he went, a habit that grew up in the 1920s as offenses sent several receivers into the same area."
+        },
+        {
+          "type": "text",
+          "text": "Each has a weakness the other does not. A man defender stays close to his receiver, but he runs with his back to the ball and is only as good as his speed against that one man. If the receiver outruns him or drags him across the field, no other defender is responsible for that receiver. A zone defender keeps his eyes on the passer, but zones have edges, and a receiver who settles between two of them, or arrives in one just as its defender leaves to chase another, can be open even when nobody has been beaten."
+        },
+        {
+          "type": "text",
+          "text": "A passer who knows which coverage he faces knows where to throw. The surest tell is a single defender. When a receiver crosses the field, a man defender crosses with him; a zone defender lets him go and stays in his area. Here Washington's end cuts across the middle while the wingback runs to the corner behind him. Watch the ringed halfback."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Washington's single wing against man and zone, late 1930s, in general terms. The end runs across the middle and the wingback to the corner; the halfback over the end is ringed in white.",
+          "task": "Make the read against both coverages",
+          "goal": "read",
+          "options": {
+            "play": "man-zone"
+          }
+        }
+      ]
+    },
+    {
+      "title": "First in passing, punting and interceptions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Baugh did more than throw. Like every player of his era he stayed on the field for defense, at safety, and he punted. In 1943, with wartime rosters thinned, he led the NFL in passing, in punting with an average of 45.9 yards, and in interceptions on defense with 11, a combination nobody has matched since. In one game that season, a 42 to 20 win over Detroit, he threw four touchdown passes and intercepted four.[^punts]"
+        },
+        {
+          "type": "text",
+          "text": "In the mid-1940s Washington gave up the single wing for the T formation, and Baugh became a T quarterback, taking the snap from under the center and dropping back to throw. In 1945 he completed 70.3 percent of his passes, a figure no NFL passer topped until 1982. He played until 1952. By then defenses kept at least four men deep as a matter of course, and the deep threat he had brought to the league was something every offense was expected to have."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on Baugh and the coverages he faced.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did a tailback like Baugh make defensive backs play deeper?",
+                "choices": [
+                  "He could hit receivers far downfield, so they guarded more depth",
+                  "The 1933 rules required defensive backs to line up ten yards off the ball",
+                  "His receivers lined up much wider than earlier teams' ends did",
+                  "He ran so rarely that the defense could ignore the run entirely"
+                ],
+                "answer": 0,
+                "why": "A long, accurate thrower made the deep field dangerous, so defensive backs gave up depth and came up later against runs. No rule set their depth, width was not the issue, and Baugh's teams still ran the ball."
+              },
+              {
+                "ask": "What is the main weakness of man coverage?",
+                "choices": [
+                  "He runs with his back to the ball and can be beaten one on one",
+                  "Defenders watch the passer and lose track of receivers crossing between areas",
+                  "It leaves open seams where two areas of the field meet",
+                  "It can be played only by linemen and linebackers, not backs"
+                ],
+                "answer": 0,
+                "why": "A man defender chases one receiver, so speed or a sharp cut leaves him beaten with nobody else responsible. Watching the passer and seams between areas are weaknesses of zone, and defensive backs play man as much as anyone."
+              },
+              {
+                "ask": "A receiver crosses the field and the defender over him stays where he is. What does that tell the passer?",
+                "choices": [
+                  "The defense is probably playing zone",
+                  "The defense is probably playing man",
+                  "The defender has been blocked by another receiver",
+                  "The officials have whistled the play dead"
+                ],
+                "answer": 0,
+                "why": "A man defender goes with his receiver; a zone defender lets him go and stays in his area. Nothing about it suggests a block or a whistle."
+              },
+              {
+                "ask": "On the board against man coverage, why does the wingback come open on the corner route?",
+                "choices": [
+                  "A linebacker is covering him and cannot keep up deep",
+                  "The halfback over the end is covering both receivers",
+                  "The safety has dropped into the corner and left him",
+                  "The wingback started so wide that nobody lined up on him"
+                ],
+                "answer": 0,
+                "why": "In man, a linebacker took the wingback and could not run with him downfield, while the halfback and safety were busy with the end. The halfback followed only the end, the safety came to the middle rather than the corner, and a linebacker was lined up on the wingback."
+              },
+              {
+                "ask": "What did Baugh do in 1943 that no player has matched since?",
+                "choices": [
+                  "He led the NFL in passing, punting and interceptions in the same season",
+                  "He threw for more than 300 yards in every game of the season",
+                  "He played every minute of every game at three positions",
+                  "He scored a touchdown passing, running and kicking in one game"
+                ],
+                "answer": 0,
+                "why": "Baugh finished first in a passing category, a kicking category and a defensive one in one year. He did not throw for 300 yards every week, did not play every minute, and the passing, running and kicking touchdown game is not his."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A tailback with a long, accurate arm, throwing the slimmer ball from anywhere behind the line, forced defensive backs to play deeper and commit later.",
+    "In **zone** coverage defenders guard areas and watch the passer; in **man** coverage each follows one receiver, closer but with his back to the ball.",
+    "A passer reads the coverage from a single defender: a man defender crosses with his receiver, and a zone defender stays in his area.",
+    "Sammy Baugh's 1943 season, first in the league in passing, punting and interceptions, showed what a two-way game asked of one player."
+  ],
+  "footnotes": {
+    "sneakers": {
+      "kind": "digression",
+      "title": "The Sneakers Game",
+      "text": "Teams kept basketball shoes for frozen fields because of the 1934 championship game at the Polo Grounds. The Giants, trailing the Bears 13 to 3 late in the game on an icy field, changed into sneakers borrowed from Manhattan College and scored 27 points in the fourth quarter to win 30 to 13."
+    },
+    "boston": {
+      "kind": "digression",
+      "title": "From Boston to Washington",
+      "text": "Marshall's team had played in Boston as the Braves and then the Redskins, before small crowds. In 1936, angry at the city's newspapers and fans, he moved its home championship game to New York, and before the 1937 season he moved the team itself to Washington."
+    },
+    "casey": {
+      "kind": "technical",
+      "title": "An old idea",
+      "text": "In 1920 Eddie Casey, a former Harvard star then coaching at Mount Union, wrote that \"in the middle of the field, the best defense against the pass is the so-called zone system,\" and that defenders should switch to covering men near their own goal line."
+    },
+    "punts": {
+      "kind": "digression",
+      "title": "Fifty-one yards a punt, 1940",
+      "text": "Baugh averaged 51.4 yards a punt in 1940, an NFL record that stood until Ryan Stonehouse of Tennessee beat it in 2022. Like other single-wing tailbacks he often quick-kicked on third down from his usual spot, catching the defense with nobody back to field the ball."
+    }
+  }
+}

@@ -1,28 +1,63 @@
 {
   "id": "routes",
   "n": 7,
-  "title": "Why do receivers run past the first-down marker?",
-  "teaches": "The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds",
+  "title": "Don Hutson and the sharp cut",
+  "teaches": "Don Hutson's change of pace and sharp cuts, the stem and the break, the route tree that later coaches numbered, and how one receiver bent defenses around him",
   "parts": [
     {
-      "title": "Fourth and 26",
+      "title": "First play at City Stadium",
       "blocks": [
         {
           "type": "text",
-          "text": "With a little over a minute left in a playoff game in Philadelphia on January 11, 2004, the Eagles trailed the Green Bay Packers 17 to 14 and faced fourth down with 26 yards to go from their own 25. Green Bay knew exactly where the line to gain was and dropped its defenders deep to guard it. Donovan McNabb threw over the middle to Freddie Mitchell, who had run straight up the field and cut inside past the marker, between the defenders sitting in front of it and the safety behind them. Mitchell caught the ball 28 yards downfield and came down just beyond the line. The Eagles kicked a tying field goal and won in overtime.[^fourth26]"
+          "text": "On September 22, 1935, the Chicago Bears came to Green Bay for the second game of the Packers' season. On the first play from scrimmage, with the ball on the Packers' 17-yard line, the tailback Arnie Herber took the snap and threw as far as he could down the left side. The Bears' halfback, Beattie Feathers, judged the ball out of reach and eased up.[^feathers] The Packers' rookie left end, Don Hutson, ran under the ball without breaking stride and went the rest of the way for an 83-yard touchdown, the only score in a 7 to 0 win. It was his first catch in the NFL."
         },
         {
           "type": "text",
-          "text": "Coaches call what Mitchell did running past the sticks. On third and fourth down the defense knows the line the offense needs, so its underneath defenders park just short of it and rally forward on anything caught in front of them. A receiver who breaks short has to earn the missing yards after the catch against a defender already closing in.[^yards-after-catch] A receiver who breaks past the line converts with the catch alone, and the defense can only take that away by giving up something underneath."
+          "text": "Hutson had come from Alabama, which had won the Rose Bowl that January. The end on the other side of Alabama's line was a farm boy from Arkansas named Paul Bryant.[^bryant] He was thin, about 180 pounds, and at Alabama he had run the 100-yard dash in under ten seconds. But some of the backs who covered him in the NFL were nearly as fast, and speed alone was not what beat Feathers."
         }
       ]
     },
     {
-      "title": "Every route branches from one stem",
+      "title": "Three-quarter speed",
       "blocks": [
         {
           "type": "text",
-          "text": "A route opens with a **stem**, charging straight upfield to make the defender fear a deep throw, and finishes with a **break**, the sharp cut toward where the ball will arrive. Drawn from one starting spot, standard routes fan off that shared stem like branches from a trunk, giving coaches the **route tree**."
+          "text": "A defensive back of the 1930s covering an end deep played him by sight. He backpedaled as the receiver came at him, watched how fast he was coming, and turned to run only when he had to, keeping himself between the receiver and the goal line. Hutson made that judgment hard. He often left the line at what looked like full effort but was nearer three-quarter speed, and when the defender settled into his backpedal, sure of the gap between them, Hutson accelerated past him. His coach, Curly Lambeau, said he would feint one way, go the other, and then reach up for the ball \"like a dancer.\""
+        },
+        {
+          "type": "text",
+          "text": "The accounts of Hutson's first catch do not say exactly how he ran it, so the board runs it two ways. In the first he sprints from the snap. In the second he uses the change of pace. Watch the ringed halfback in each."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Herber to Hutson, September 22, 1935, drawn in general terms from the accounts. Hutson is the left end; the Bears' halfback on his side, Beattie Feathers, is ringed in white.",
+          "task": "Run Hutson both ways",
+          "goal": "compare",
+          "options": {
+            "play": "hutson"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A halfback who sees a sprinter coming turns and runs with him at once and stays ahead of him in depth. A halfback who sees a receiver jogging stops to read the play, and by the time he turns to run, Hutson is already accelerating past him."
+        }
+      ]
+    },
+    {
+      "title": "The stem and the break",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every pass route Hutson ran had the same two parts, and routes today still do. The **stem** is the run straight up the field from the line, which makes the defender fear the deep throw and keeps him backing up. The **break** is the cut, the moment the receiver changes direction toward the spot where the ball will arrive. A quick, sharp break gains the receiver a step, because the defender cannot react until he sees it."
+        },
+        {
+          "type": "text",
+          "text": "Hutson's breaks were what defenders remembered. He would run at the defender's outside as if heading for the sideline and then cut inside, or angle across the field and turn upfield after the defender committed. A pass thrown on time met him just after the cut, while the defender was still recovering from the wrong guess."
+        },
+        {
+          "type": "text",
+          "text": "Draw all the common breaks from one starting spot and they fan out from a shared stem like branches from a trunk. Coaches call the drawing the **route tree**."
         },
         {
           "type": "diagram",
@@ -31,51 +66,46 @@
         },
         {
           "type": "text",
-          "text": "Many offenses number the branches so an entire pass play compresses into a string of digits, one per receiver, a habit that spread from Don Coryell's San Diego Chargers of the late 1970s.[^coryell] In the tree shown above, odd numbers break toward the sideline and even numbers break inside (with 9 continuing straight), while higher digits generally push deeper. On the short end sit the 0 (a hitch stopping at five yards), the 1 (a quick flat toward the sideline) and the 2 (a slant cutting inside after three steps). Up top sit the 8 (a post angling toward the goalposts at twelve yards) and the 9 (a vertical sprint upfield). Exact numbering varies by team, yet nearly every tree contains these ten patterns. Mitchell's route was a dig, a deep in-cut that most trees number 6."
+          "text": "Hutson never ran a numbered tree. Numbering the branches came later, from coaches such as Sid Gillman in the 1950s and Don Coryell in the 1970s, who used it to call a whole pass play as a string of digits, one for each receiver.[^digits] The shortest branches are the hitch, a stop at five yards, the quick out to the flat and the slant inside. In most trees the higher numbers run deeper: the post angles toward the goalposts at twelve yards or so, and the 9, or go, is a sprint straight up the field like the one Hutson ran past Feathers."
         }
       ]
     },
     {
-      "title": "Feet and the break",
+      "title": "A receiver nobody could cover alone",
       "blocks": [
         {
           "type": "text",
-          "text": "Timing runs through the quarterback's footwork. Under center, he takes a **drop** of three, five or seven steps; from the shotgun, already five yards deep, he takes fewer.[^shotgun] Short routes pair with short drops and deep routes with long ones, timed so his back foot plants right as the receiver cuts and the ball leaves his hand before the receiver even looks back.[^anticipation] Thrown on rhythm, the pass meets the receiver coming out of the break while the defender is still reacting."
+          "text": "By the early 1940s defenses put two and sometimes three men on Hutson, and some teams assigned a defender to follow him wherever he lined up. That left fewer defenders for everyone else, and Hutson still got open. In 1942, throwing mostly to Hutson, the tailback Cecil Isbell led the league in passing, and Hutson caught 74 passes for 1,211 yards and 17 touchdowns. No player had gained 1,000 yards receiving in a season before, and the next-best receiver that year caught 27 passes."
         },
         {
-          "type": "text",
-          "text": "All of that waits on pass protection. On most throws, five linemen (often aided by a running back or tight end) wall off four rushers, and that wall holds only briefly. NFL tracking data places the league-average time from snap to throw around 2.7 to 2.9 seconds across the 2020 to 2025 seasons.[^tracking] A seven-step drop behind a deep developing route burns nearly every tick of that clock; a three-step drop hitting a quick slant needs roughly half as long."
-        }
-      ]
-    },
-    {
-      "title": "One defender, two receivers",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Well-designed pass plays pit two receivers against a single defender, letting the quarterback read one man rather than scanning eleven. In zone coverage, each defender guards a patch of grass rather than shadowing one receiver, which creates the trap. A **stretch** makes that patch too big to defend. A **high-low** stretch stacks one receiver deep and another shallow in the same zone, forcing the defender to pick a depth; a **horizontal** stretch splits two receivers wide at the same depth, forcing him to pick a side. Whichever man he leaves gets the throw."
-        },
-        {
-          "type": "text",
-          "text": "**Curl-flat** is the simplest high-low read. On the right, the outside receiver (Z) runs a ten-yard curl back toward the quarterback, while the slot receiver (H) slides into the flat near the sideline. Against Cover 3 zone, the ringed nickel back sits between them, responsible for both the curl zone and the flat. Step into the quarterback's shoes below: action freezes at the read point so you can pick the open throw."
-        },
-        {
-          "type": "interactive_diagram",
-          "id": "board",
-          "caption": "Curl-flat on third and 7. Watch the ringed nickel back. Switch his choice with the pills and run it again.",
-          "task": "Make the read, then see the other choice",
-          "goal": "read",
+          "type": "diagram",
+          "id": "scale",
+          "caption": "Passes caught in the 1942 NFL season.",
           "options": {
-            "play": "curl-flat"
+            "title": "Catches, 1942",
+            "unit": "catches",
+            "items": [
+              {
+                "label": "Don Hutson, Green Bay",
+                "value": 74,
+                "color": "offense",
+                "bold": true
+              },
+              {
+                "label": "The next-best receiver",
+                "value": 27,
+                "color": "steel"
+              }
+            ]
           }
         },
         {
           "type": "text",
-          "text": "Only one defender mattered: whichever route the nickel back chased, the other opened behind or underneath him. Throwing away from that defender's move is called **reading** him, the engine behind most modern passing games."
+          "text": "He led the league in catches eight times in eleven seasons, and he was voted the NFL's most valuable player in 1941 and 1942. Like everyone of his era he also played defense, as a safety, and he kicked extra points."
         },
         {
           "type": "text",
-          "text": "On third and 7, the flat route catches the ball a yard or two past the line and still needs five more after contact, whereas the curl catches it at ten, clear of the marker. Dropping under the curl dares the offense to win those yards in space. Defenses counter in plenty of ways, from rushing a fifth man to blow up the clock to playing coverages that pass receivers cleanly from one defender to the next."
+          "text": "On October 7, 1945, in his last season, Hutson caught four touchdown passes and kicked five extra points against the Detroit Lions, all in the second quarter. His 29 points in one quarter are still the NFL record, and the Packers won 57 to 21. He retired that winter with 99 touchdown catches, a record that stood for more than forty years.[^signed]"
         }
       ]
     },
@@ -85,64 +115,64 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Five questions on routes, timing and reads.",
+          "caption": "Five questions on Hutson and the routes he ran.",
           "task": "Answer all five",
           "options": {
             "items": [
               {
-                "ask": "On third and 7, why do coaches want receivers to break past the line to gain?",
+                "ask": "On Hutson's first NFL catch, why did the change of pace beat a defender as fast as he was?",
                 "choices": [
-                  "So the catch itself converts, instead of relying on yards after it",
-                  "Because a pass caught short of the line is easier to intercept",
-                  "So the receiver is running away from the deep safety",
-                  "Because short routes take longer for the quarterback to throw"
+                  "The halfback stopped to read the play, and Hutson sped past him",
+                  "Hutson pushed off as he went by, which officials of the day allowed",
+                  "The halfback was covering another receiver and left Hutson alone",
+                  "Hutson lined up in the backfield, where the halfback could not see him"
                 ],
                 "answer": 0,
-                "why": "Underneath defenders sit short of the sticks and tackle anything caught in front of them. Short throws are not more likely to be intercepted, a deeper route runs toward the safety rather than away, and short routes are the quickest to throw."
+                "why": "Running at three-quarter speed persuaded the halfback to stop and read, and from a stop he could not turn and catch a man accelerating past. Pushing off drew penalties then as now, Feathers was on Hutson, and Hutson lined up at end."
               },
               {
-                "ask": "Against a defense sitting deep to guard the line to gain on fourth and long, where does a well-designed route try to catch the ball?",
+                "ask": "What is the difference between a route's stem and its break?",
                 "choices": [
-                  "Just past the marker, in the window between the underneath defenders and the deep safety",
-                  "As deep as possible, behind the safety",
-                  "Short of the marker, where the receiver can run after the catch",
-                  "Near the sideline, so the clock stops"
+                  "The stem is the run up the field; the break is the cut toward the ball",
+                  "The stem is the cut toward the ball; the break is the run after the catch",
+                  "The stem is the receiver's stance; the break is his first step",
+                  "The stem is the throw; the break is the catch"
                 ],
                 "answer": 0,
-                "why": "The defense's soft spot is the strip just beyond the line it is guarding, in front of the deep help. A throw behind the safety is the hardest and least likely completion, a catch short of the marker meets defenders closing in, and the sideline does nothing for the distance."
+                "why": "The stem drives the defender back and the break turns toward where the ball will arrive. The run after the catch, the stance and the throw are other things."
               },
               {
-                "ask": "Why does a quarterback take a deeper drop for a deeper route?",
+                "ask": "What does a quick, sharp break gain a receiver?",
                 "choices": [
-                  "So his back foot lands as the receiver breaks, and the ball leaves on time",
-                  "To give the linemen more room to block",
-                  "Because the rules require seven steps for passes beyond ten yards",
-                  "To make the throw longer and harder to intercept"
+                  "A step, because the defender can react only after he sees the cut",
+                  "A free release, because defenders may not touch a receiver who cuts",
+                  "A longer throw, because the passer can lead him into open space",
+                  "Extra yards after the catch, because he is already running upfield"
                 ],
                 "answer": 0,
-                "why": "Drop depth syncs the quarterback's plant foot to the receiver's cut. Rules set no drop requirement, and longer hang time makes passes easier to intercept."
+                "why": "The receiver knows where he is going and the defender does not, so a quick cut leaves the defender a step behind. Defenders could still play a receiver after a cut, a break shortens the throw rather than lengthening it, and the cut turns the receiver across the field, not upfield."
               },
               {
-                "ask": "On curl-flat, the nickel back drops under the curl. Where should the quarterback throw?",
+                "ask": "Who numbered the route tree, so that a pass play could be called as a string of digits?",
                 "choices": [
-                  "To the receiver in the flat",
-                  "To the curl, which is still open",
-                  "To the deepest receiver on the other side",
-                  "Nowhere: he should run"
+                  "Later coaches, such as Sid Gillman and Don Coryell",
+                  "Don Hutson, who drew it up at Alabama",
+                  "Curly Lambeau, for Hutson's first season in Green Bay",
+                  "Walter Camp, along with the downs and the line of scrimmage"
                 ],
                 "answer": 0,
-                "why": "The nickel back gave up the flat to sit under the curl, so the ball goes to the uncovered flat route."
+                "why": "Numbered trees came from later coaches, Gillman in the 1950s and Coryell in the 1970s among them. Hutson made the routes famous but did not number them, Lambeau is not credited with it, and Camp's work ended decades before."
               },
               {
-                "ask": "What is a high-low stretch?",
+                "ask": "Defenses of the 1940s put two or three men on Hutson. Why did that still hurt them?",
                 "choices": [
-                  "Two receivers at different depths in one defender's zone",
-                  "Two receivers at the same depth on opposite sides of one defender",
-                  "A deep route that pulls the safety away from a run",
-                  "A pair of routes that cross each other at the same depth"
+                  "Extra men on Hutson left fewer to cover the Packers' other receivers",
+                  "Double coverage was against the rules and drew penalties",
+                  "The extra defenders were linemen who could not run with him downfield",
+                  "It made Hutson give up catching and kick instead"
                 ],
                 "answer": 0,
-                "why": "High-low places one route deep and one shallow inside the same zone so one defender cannot cover both. Receivers side by side at one depth make a horizontal stretch, clearing a safety is a different idea, and crossing routes are a rub against man coverage."
+                "why": "Every defender sent to Hutson was one fewer on someone else. Double coverage was legal, the extra men were defensive backs, and Hutson kept catching passes."
               }
             ]
           }
@@ -151,41 +181,31 @@
     }
   ],
   "summary": [
-    "On third down, routes break **past the line to gain**, since underneath defenders sit short of the marker to tackle shallow catches immediately.",
-    "Every route pairs a vertical **stem** with a **break**, organized into a numbered **route tree** that packs whole pass plays into a few digits.",
-    "Drops sync the quarterback's footwork to the break so the ball leaves before defenders recover, inside a protection window that rarely stretches much past three seconds.",
-    "A **stretch** puts two receivers against one zone defender (high and low, or side by side), letting the quarterback **read** his choice and throw where he is absent."
+    "Don Hutson beat fast defenders with a **change of pace**, jogging until they settled and then accelerating past them.",
+    "Every route is a **stem** up the field followed by a **break** toward the ball, and the sharper the break, the bigger the step it gains.",
+    "The common breaks drawn from one stem make the **route tree**, which coaches such as Gillman and Coryell later numbered to call plays in digits.",
+    "A receiver who draws two defenders leaves the defense a man short elsewhere on the field."
   ],
   "footnotes": {
-    "coryell": {
+    "feathers": {
       "kind": "digression",
-      "title": "Calling a play in digits",
-      "text": "Don Coryell's San Diego Chargers of the late 1970s and early 1980s popularized the numbered route tree: a call like \"896\" assigned three receivers, in order, a post, a go and a dig. Many teams still use digits (some numbered 1 to 9, others swapping odd and even), while others call concepts by name."
+      "title": "The first 1,000-yard runner",
+      "text": "Feathers was no slow defender. A year earlier, as a rookie halfback for the Bears in 1934, he had become the first NFL player to run for 1,000 yards in a season, though injuries cut short his career soon after."
     },
-    "shotgun": {
+    "bryant": {
       "kind": "digression",
-      "title": "The shotgun",
-      "text": "San Francisco 49ers coach Red Hickey introduced the modern shotgun in 1960, setting his quarterback several yards behind the center for an instant view of the defense. It vanished for a while, returned with Tom Landry's Dallas Cowboys in the mid-1970s, and now accounts for most NFL snaps."
+      "title": "The other end",
+      "text": "Paul Bryant, nicknamed \"Bear\" after wrestling a bear at a carnival as a teenager, was the Alabama end opposite Hutson. He became the most successful college coach of his time, winning six national titles at Alabama between 1961 and 1979."
     },
-    "tracking": {
-      "kind": "digression",
-      "title": "How the time is measured",
-      "text": "Since 2014 every NFL player has carried tiny radio tags in his shoulder pads while stadium receivers log each position roughly ten times per second. The league publishes those readings as Next Gen Stats, measuring time to throw, receiver separation and top speed down to the tenth."
-    },
-    "anticipation": {
+    "digits": {
       "kind": "technical",
-      "title": "Throwing with anticipation",
-      "text": "Because defensive backs close fast in the NFL, waiting until a receiver looks wide open often gets the throw knocked down or picked off. Quarterbacks throw \"with anticipation,\" releasing the ball toward a spot on the grass before the receiver plants his foot to turn, trusting timing and route spacing to bring both together."
+      "title": "A play in three digits",
+      "text": "With a numbered tree, a call such as \"896\" told three receivers, in order, to run a post, a go and a dig, a deep cut across the middle. Teams number their trees differently, some swapping odd and even, and many name their pass concepts instead."
     },
-    "yards-after-catch": {
-      "kind": "technical",
-      "title": "Yards after catch (YAC)",
-      "text": "Stat sheets split passing yards into air yards (distance the ball travels past the line) and yards after catch, known as YAC. Quick short routes like flats, slants and screens accept low air yards in exchange for room to run, whereas third-down sticks routes aim to win the needed distance in the air."
-    },
-    "fourth26": {
+    "signed": {
       "kind": "digression",
-      "title": "Fourth and 26",
-      "text": "Green Bay had blitzed on the play and still had defenders deep, yet nobody sat in the window just past the marker. The Packers fired their defensive coordinator, Ed Donatell, a few days after the loss. In Philadelphia the play is simply called \"4th and 26.\""
+      "title": "Signed twice",
+      "text": "When Hutson left Alabama in 1935 he signed contracts with both the Packers and the NFL's Brooklyn Dodgers. The league president, Joe Carr, ruled that the contract postmarked first counted, and Green Bay's had been mailed 17 minutes before Brooklyn's."
     }
   }
 }
