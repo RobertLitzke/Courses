@@ -399,9 +399,9 @@ html { overflow-x: clip; }
 
 
 /* A book's bridges hang under it on a wide screen, each naming the course at its other end. */
-.book:has(.hang) .cover { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: inset 8px 0 0 var(--spine, rgba(0, 0, 0, 0.28)); }
+.book:has(.hang) .cover { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: inset 8px 0 0 var(--spine, rgba(0, 0, 0, 0.28)), 3px 3px 0 #2a1a10; }
 .hang {
-  list-style: none; margin: 0; padding: 0; overflow: hidden;
+  position: relative; list-style: none; margin: 0; padding: 0; overflow: hidden;
   border: 2px solid #2a1a10; border-top: 0; border-radius: 0 0 14px 10px;
   background: color-mix(in oklab, var(--bg, #2a2420) 78%, #000); box-shadow: inset 8px 0 0 var(--spine, rgba(0, 0, 0, 0.28)), 3px 3px 0 #2a1a10;
 }
