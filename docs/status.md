@@ -17,7 +17,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
 | [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 24 | 0 |
-| [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 8 | 0 |
+| [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 6 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
@@ -51,7 +51,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
 | Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check, 24 awaiting photos |
-| Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 8 awaiting photos |
+| Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 6 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
@@ -487,17 +487,17 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | What a wave knows about the wind (`waves`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Waves carry energy, not water; fetch and duration, chop and swell, wave speed in deep and shallow water, and waves against a current. |
 | 8 | Two tides a day (`tides`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why the Moon raises two bulges, the Sun's share, and spring and neap tides. |
 | 9 | Why one low tide is lower (`inequality`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | The Moon's tilt, the tide as a sum of regular waves, Kelvin's tide-predicting machine, and why summer's lowest tides come in daylight. |
-| 10 | Why Olympia's tide is nearly twice Port Townsend's (`olympia`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | The tide as a long wave, its speed in shallow water, a basin that resonates, king tides and rising sea level. |
+| 10 | Why Olympia's tide is nearly twice Port Townsend's (`olympia`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | The tide as a long wave, its speed in shallow water, a basin that resonates, king tides and rising sea level. |
 | 11 | Why Deception Pass runs at eight knots (`narrows`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Currents driven by a difference in level, and why slack water comes after high water. |
 | 12 | Why the Sound stays cold in July (`estuary`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Salt and density, the two-layer exchange over the sills, renewal at neap tides, upwelling, and the salt wedge at a river mouth. |
-| 13 | Why Hood Canal runs out of breath (`hoodcanal`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | A fjord's slow flushing, and how new ocean water lifts the old water to the surface. |
+| 13 | Why Hood Canal runs out of breath (`hoodcanal`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | A fjord's slow flushing, and how new ocean water lifts the old water to the surface. |
 | 14 | Where the beach comes from (`beach`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Feeder bluffs, longshore drift and spits, what a bulkhead does, and the Elwha's sand returning. |
-| 101 | The hill that drained a reservoir (`cedar`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Where Seattle's water comes from, and the Masonry Dam's leak through glacial gravel in 1918. |
+| 101 | The hill that drained a reservoir (`cedar`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check | Where Seattle's water comes from, and the Masonry Dam's leak through glacial gravel in 1918. |
 | 102 | The summer Lake Washington fell (`lowering`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | The 1916 lowering, the vanished Black River, and the locks that keep the salt out. |
 | 103 | Straightening the Duwamish (`duwamish`) | seattle | awaiting Gemini review (queued 2026-11-28) | Fact check | How a meandering estuary became a waterway, and the rivers that were moved away from it. |
 | C1 | The falls that went under (`celilo`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check | The Columbia turned into a stair of reservoirs, and Celilo Falls drowned in 1957. |
 | C2 | The town behind the embankment (`vanport`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Vanport, 1948: levees, a snowmelt flood and a regulated river. |
-| C3 | The bar at the mouth (`bar`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Where the Columbia meets the Pacific swell, and why the bar is one of the most dangerous in the world. |
+| C3 | The bar at the mouth (`bar`) | The Columbia | awaiting Gemini review (queued 2026-11-28) | Fact check | Where the Columbia meets the Pacific swell, and why the bar is one of the most dangerous in the world. |
 | F1 | Reading a tide table and a current table (`tables`) | In the field | awaiting Gemini review (queued 2026-11-28) | Fact check | Planning a beach walk at a minus tide and a crossing at slack water. |
 | F2 | Measuring a creek (`gauge`) | In the field | awaiting Gemini review (queued 2026-11-28) | Fact check | An orange, a stopwatch and a USGS gauge page: discharge measured by hand. |
 

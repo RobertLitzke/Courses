@@ -188,6 +188,15 @@
           "text": "Just after midnight on 23 December 1918, the side of the moraine at the head of Boxley Creek gave way. Water stored in the gravel, and water from the reservoir behind it, poured out down the creek, carving a deep notch into the hillside as it went, and the flood reached Edgewick. Histories of the burst record a town lost but no lives lost. The city faced years of claims for the damage."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Boxley Creek in 1924, looking down the channel the 1918 burst cut through the moraine.",
+          "options": {
+            "photo": "boxley-burst",
+            "aspect": 1.22
+          }
+        },
+        {
           "type": "key_ideas",
           "title": "A common mistake",
           "points": [

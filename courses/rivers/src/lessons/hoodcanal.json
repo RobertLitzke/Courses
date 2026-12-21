@@ -45,6 +45,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Hood Canal photographed from the International Space Station in November 2007: a long, narrow fjord between the Olympics and the Kitsap Peninsula.",
+          "options": {
+            "photo": "hood-canal-aerial",
+            "aspect": 1.46
+          }
+        },
+        {
+          "type": "diagram",
           "id": "map",
           "caption": "Hood Canal, from its mouth at the top to the Great Bend and Lynch Cove at the bottom. The dashed line marks the sill near the entrance.",
           "options": {

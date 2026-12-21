@@ -283,6 +283,15 @@
           "text": "The Seattle tide gauge has been measuring the water on the waterfront since 1899, one of the longest records on the Pacific coast. Averaged over the tides and over each year, its sea level has risen about 2 mm a year, about 20 cm (8 inches) a century. A gauge measures the sea against the land it stands on, so if the land sinks the gauge shows more rise, and if it rises, less. Around the world the rise has sped up, from under 2 mm a year through most of the twentieth century to more than 3 mm a year since the 1990s, as warming water expands and land ice melts. Washington's 2018 sea level projections put Seattle's rise by 2100, under continued high emissions, at roughly half a metre to a metre."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The instrument box of NOAA's tide station on the Seattle waterfront, station 9447130, whose record runs from 1898.",
+          "options": {
+            "photo": "seattle-tide-gauge",
+            "aspect": 1.5
+          }
+        },
+        {
           "type": "text",
           "text": "A small rise matters more than its size suggests, because the tide rides on top of it. What floods a street is the highest water, reached only on the few days a year when the king tides and the weather line up. Raise the sea a little and the same height is reached more often, with less help from the Moon and the weather, until an ordinary day's high tide gets there. Today, in the model below, an ordinary day's higher high water sits about 40 cm (15 inches) below the king tides."
         },

@@ -622,5 +622,53 @@
     "license": "PD",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISS-34_Internal_waves_off_Northern_Trinidad.jpg",
     "source": "Wikimedia Commons"
+  },
+  {
+    "id": "hood-canal-aerial",
+    "kind": "photo",
+    "about": "Hood Canal photographed from the ISS, November 2007",
+    "file": "photos/hood-canal-aerial.webp",
+    "width": 1024,
+    "height": 700,
+    "author": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Space Center",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISS016-E-37017_-_View_of_Washington.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "columbia-bar-breakers",
+    "kind": "photo",
+    "about": "Coast Guard motor lifeboat in breakers at the Columbia River bar, 2011",
+    "file": "photos/columbia-bar-breakers.webp",
+    "width": 1024,
+    "height": 686,
+    "author": "Coast Guard",
+    "license": "PD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Surfing_(6830229764).jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "seattle-tide-gauge",
+    "kind": "photo",
+    "about": "The instrument box of NOAA tide station 9447130 on the Seattle waterfront",
+    "file": "photos/seattle-tide-gauge.webp",
+    "width": 640,
+    "height": 427,
+    "author": "NOAA Center for Operational Oceanographic Products and Services",
+    "license": "PD",
+    "sourceUrl": "https://tidesandcurrents.noaa.gov/stationphotos.html?id=9447130",
+    "source": "NOAA Tides and Currents"
+  },
+  {
+    "id": "boxley-burst",
+    "kind": "photo",
+    "about": "Looking down Boxley Creek from the railway tracks, 3 June 1924",
+    "file": "photos/boxley-burst.webp",
+    "width": 700,
+    "height": 576,
+    "author": "George Chew, Seattle Water Department",
+    "license": "PD",
+    "sourceUrl": "https://archives.seattle.gov/digital-collections/index.php/Detail/objects/89500",
+    "source": "Seattle Municipal Archives (#49970)"
   }
 ]
