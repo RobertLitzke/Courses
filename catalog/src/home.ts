@@ -5,12 +5,16 @@
 // and a word on installing. A returning reader gets their desk instead: the
 // lesson they were last in (from the `seen` time Didactics keeps in each
 // lesson's resume), another course under way, and the review cards waiting.
-// The bridges sit on a last shelf; the map and the full listing are at #map
-// (page.ts).
+// Each bridge hangs under both its courses' books, and on a phone sits on the
+// shelf as a card of its own in its two courses' colours; the map and the full
+// listing are at #map (page.ts). Shelves of one course each are put together,
+// so no row holds a single book.
 //
-// Under the desk, the reader's progress: each course begun, how many of its
-// lessons are done, and the lesson to open next in it, with the days in a row
-// a lesson was finished. Courses not begun are left out.
+// Beside the shelves on a wide screen, below the desk on a phone: the reader's
+// progress (lessons finished, days in a row, a calendar of the last weeks, and
+// each course begun with its lessons as a row of ticks), then every course
+// and bridge as icons, each course's icon in a ring that fills as its lessons
+// are done.
 //
 // Each book has a ribbon to keep it among the reader's favourites, and above the
 // shelves a filter shows all the books, only the favourites, or only those
@@ -97,6 +101,53 @@ const effortTag = (p: Place) =>
 /** The parts of a lesson as a row of ticks: those before done, the open one marked. */
 function partTicks(of: number, at: number): HTMLElement {
   return el('span.ticks', { 'aria-hidden': 'true' }, Array.from({ length: of }, (_, i) => el(`i${i < at ? '.d' : i === at ? '.n' : ''}`)));
+}
+
+/** A course's name for under its icon: the title before any colon, or its first word when that is still long. */
+export function shortTitle(title: string): string {
+  const t = title.split(':')[0].trim();
+  return t.length <= 12 ? t : t.split(/\s+/)[0];
+}
+
+/** A course's icon in a ring that fills as its lessons are done; no ring before it is begun. */
+function ringIcon(c: CatalogEntry, done: number, begun: boolean): HTMLElement {
+  const f = c.lessonCount ? Math.min(1, done / c.lessonCount) : 0;
+  const r = 26;
+  const round = 2 * Math.PI * r;
+  const marks: SVGElement[] = begun ? [svg('circle', { class: 'ring-track', cx: 28, cy: 28, r })] : [];
+  if (f > 0) marks.push(svg('circle', { class: 'ring-done', cx: 28, cy: 28, r, 'stroke-dasharray': `${(round * f).toFixed(1)} ${round.toFixed(1)}`, transform: 'rotate(-90 28 28)' }));
+  return el('span.ring', {}, svg('svg', { viewBox: '0 0 56 56', 'aria-hidden': 'true' }, ...marks), icon(c));
+}
+
+/** A course's trunk lessons as a row of ticks: those done filled, the one open ringed. */
+function lessonTicks(c: CatalogEntry, save: Save | null, open?: string): HTMLElement {
+  const done = (id: string) => save?.lessons?.[id]?.done === true;
+  return el('span.trail', { 'aria-hidden': 'true' }, c.lessonList.filter((l) => l.n < 100).map((l) => el(`i${done(l.id) ? '.d' : l.id === open ? '.n' : ''}`)));
+}
+
+/** Lessons finished on each day, from every course's save. */
+function finishesByDay(courses: readonly CatalogEntry[], read: Read): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const c of courses) for (const d of finishDays(readSave(c, read)?.lessons)) out.set(d.slice(0, 10), (out.get(d.slice(0, 10)) ?? 0) + 1);
+  return out;
+}
+
+const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** The last `weeks` weeks as a grid, a column a week from Monday, each day shaded by the lessons finished on it. */
+export function finishCalendar(byDay: ReadonlyMap<string, number>, today: string, weeks = 8): HTMLElement {
+  const monday = addDays(today, -((new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7) - (weeks - 1) * 7);
+  let days = 0;
+  const cols = Array.from({ length: weeks }, (_, w) =>
+    el('span', {}, Array.from({ length: 7 }, (_, d) => {
+      const day = addDays(monday, w * 7 + d);
+      if (day > today) return el('i.later');
+      const n = byDay.get(day) ?? 0;
+      if (n) days++;
+      return el(`i${n ? `.n${Math.min(3, n)}` : ''}`, { title: n ? `${day}: ${lessonsLine(n)}` : day });
+    })),
+  );
+  return el('span.calendar', { role: 'img', 'aria-label': `Lessons finished on ${days} of the last ${weeks * 7} days` }, cols);
 }
 
 function ago(ms: number, now: number): string {
@@ -198,7 +249,7 @@ export function daysInARow(courses: readonly CatalogEntry[], read: Read, today: 
 /** How many rows show before "Show all". */
 const OVERVIEW_ROWS = 4;
 
-function standingRow(s: Standing): HTMLElement {
+function standingRow(s: Standing, read: Read): HTMLElement {
   const c = s.course;
   const p = s.place;
   return el(
@@ -209,7 +260,7 @@ function standingRow(s: Standing): HTMLElement {
       'div.ov-text',
       {},
       el('p.ov-title', {}, el('a', { href: `./${c.folder}/` }, c.title), el('span.ov-count', {}, `${s.done} of ${lessonsLine(s.total)}`)),
-      el('span.ov-bar', { role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(s.total), 'aria-valuenow': String(s.done), 'aria-label': `${c.title}: ${s.done} of ${lessonsLine(s.total)} done` }, el('i', { style: { width: `${s.total ? (s.done / s.total) * 100 : 0}%` } })),
+      el('span.ov-bar', { role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(s.total), 'aria-valuenow': String(s.done), 'aria-label': `${c.title}: ${s.done} of ${lessonsLine(s.total)} done` }, lessonTicks(c, readSave(c, read), p?.part === null ? undefined : p?.lesson.id)),
       el(
         'p.ov-next',
         {},
@@ -222,12 +273,12 @@ function standingRow(s: Standing): HTMLElement {
 }
 
 /** The progress overview: every course begun, with its lessons done and the one to open next. Null before anything is begun. */
-export function progressOverview(courses: readonly CatalogEntry[], read: Read, now: number): HTMLElement | null {
+export function progressOverview(courses: readonly CatalogEntry[], read: Read, now: number, name: (c: CatalogEntry) => string = (c) => shortTitle(c.title)): HTMLElement | null {
   const all = standings(courses, read);
   if (!all.length) return null;
   const finished = all.reduce((n, s) => n + s.done, 0);
   const days = daysInARow(courses, read, localDay(now));
-  const rows = all.map(standingRow);
+  const rows = all.map((s) => standingRow(s, read));
   const more = all.length - OVERVIEW_ROWS;
   for (const r of rows.slice(OVERVIEW_ROWS)) r.hidden = true;
   const toggle = more > 0
@@ -251,8 +302,37 @@ export function progressOverview(courses: readonly CatalogEntry[], read: Read, n
     'section.overview',
     { 'aria-label': 'Your progress' },
     el('div.overview-head', {}, el('h2', {}, 'Your progress'), el('p', {}, facts.flatMap((f, i) => (i ? [' · ', el('span', {}, f)] : [el('span', {}, f)])))),
+    // A wide screen: the calendar and a ring for each course. A phone: a row for each course, its lessons as ticks.
+    el('div.overview-cal', {}, finishCalendar(finishesByDay(courses, read), localDay(now)), el('p', {}, 'Lessons finished, the last 8 weeks')),
+    el('ol.overview-rings', {}, all.map((s) => el('li', {}, el('a', { href: `./${s.course.folder}/`, title: s.course.title }, ringIcon(s.course, s.done, true), el('b', {}, name(s.course)), el('span', {}, s.done >= s.total ? '✓ Finished' : `${s.done} of ${s.total}`))))),
     el('ol.overview-list', {}, rows),
     toggle,
+  );
+}
+
+/** Every course and bridge as an icon, to see them all at once; each course's icon ringed by how far the reader is in it. */
+export function atlas(courses: readonly CatalogEntry[], map: CatalogMap, read: Read): HTMLElement {
+  const byFolder = new Map(courses.map((c) => [c.folder, c]));
+  const shelved = (map.shelves ?? []).flatMap((s) => s.courses).flatMap((f) => (byFolder.has(f) ? [byFolder.get(f)!] : []));
+  const bridgeFolders = new Set(map.bridges.flatMap((b) => (b.folder ? [b.folder] : [])));
+  const list = shelved.length ? shelved : courses.filter((c) => !bridgeFolders.has(c.folder));
+  const bridges = map.bridges.filter((b) => b.between.every((f) => byFolder.has(f)));
+  return el(
+    'section.atlas',
+    { 'aria-label': 'All courses' },
+    el('h2', {}, 'All courses'),
+    el('div.atlas-grid', {}, list.map((c) => {
+      const { done, going } = progress(c, read);
+      return el('a.atlas-i', { href: `./${c.folder}/`, title: c.title }, ringIcon(c, done, done > 0 || going), el('span', {}, shortTitle(c.title)));
+    })),
+    bridges.length ? el('p.caps', {}, 'Bridges') : null,
+    bridges.length
+      ? el('div.atlas-grid', {}, bridges.map((b) => {
+          const [a, z] = b.between.map((f) => byFolder.get(f)!);
+          const own = b.folder ? byFolder.get(b.folder) : undefined;
+          return el('a.atlas-i', { href: own ? `./${own.folder}/` : `#bridge-${b.id}`, title: `${b.title}: ${a.title} and ${z.title}${own ? '' : ', being written'}` }, splitIcon(a, z, !own), el('span', {}, b.short ?? shortTitle(b.title)));
+        }))
+      : null,
   );
 }
 
@@ -288,7 +368,7 @@ export function favorites(read: Read): Set<string> {
 /** The ribbon that marks a favourite, as a bookmark hangs from the top of a book. */
 const ribbonIcon = () => svg('svg', { viewBox: '0 0 22 40', 'aria-hidden': 'true' }, svg('path', { d: 'M1.5 0V38L11 31L20.5 38V0' }));
 
-function cover(c: CatalogEntry, read: Read, fav: boolean, onMark: (on: boolean) => void): HTMLElement {
+function cover(c: CatalogEntry, read: Read, fav: boolean, onMark: (on: boolean) => void, hang: HTMLElement | null = null): HTMLElement {
   const { done } = progress(c, read);
   const t = c.theme;
   const first = c.lessonList[0];
@@ -326,25 +406,73 @@ function cover(c: CatalogEntry, read: Read, fav: boolean, onMark: (on: boolean) 
         all && done
           ? el('span', {}, '✓ Finished')
           : going
-            ? [el('span', {}, el('b.going', {}, 'Under way'), ` · ${done} of ${lessonsLine(c.lessonCount)}`), el('span.bar', {}, el('i', { style: { width: `${Math.min(1, done / c.lessonCount) * 100}%` } }))]
+            ? [el('span', {}, el('b.going', {}, 'Under way'), ` · ${done} of ${lessonsLine(c.lessonCount)}`), lessonTicks(c, readSave(c, read))]
             : [first ? el('span.begins', {}, `Begins: “${first.title}”`) : null, el('span', {}, lessonsLine(c.lessonCount))],
       ),
     ),
+    hang,
     ribbon,
   );
-  if (t) book.setAttribute('style', `--a:${t.accent};--t:${t.text}`);
+  if (t) book.setAttribute('style', `--bg:${t.bg};--a:${t.accent};--t:${t.text}`);
   return book;
 }
 
-function bridgeCover(b: Bridge, byFolder: ReadonlyMap<string, CatalogEntry>, read: Read): HTMLElement {
+/** A bridge in its two courses' colours, cut corner to corner as its icon is: a card of its own on a phone's shelf. */
+function bridgeCard(b: Bridge, byFolder: ReadonlyMap<string, CatalogEntry>, read: Read): HTMLElement {
   const [a, z] = b.between.map((f) => byFolder.get(f)!);
   const own = b.folder ? byFolder.get(b.folder) : undefined;
   return el(
-    own ? 'a.cover.bridge' : 'a.cover.bridge.coming',
-    { href: own ? `./${own.folder}/` : `#bridge-${b.id}`, title: b.promise, 'data-going': String(own ? underWay(own, read) : false) },
+    own ? 'a.bridge-card' : 'a.bridge-card.coming',
+    {
+      href: own ? `./${own.folder}/` : `#bridge-${b.id}`,
+      title: b.promise,
+      'data-going': String(own ? underWay(own, read) : false),
+      style: `--ga:${a.theme?.bg ?? '#3a2a20'};--gz:${z.theme?.bg ?? '#3a2a20'};--ka:${a.theme?.accent ?? '#e0a458'}`,
+    },
     splitIcon(a, z, !own),
-    el('span.bridge-text', {}, el('b', {}, b.title), el('span.cover-foot', {}, own ? `${a.title} + ${z.title}` : `${a.title} + ${z.title} · being written`)),
+    el('span.bridge-text', {}, el('span.kicker', {}, own ? 'Bridge' : 'Bridge · being written'), el('b', {}, b.title), el('span.between', {}, `${shortTitle(a.title)} + ${shortTitle(z.title)}${own ? ` · ${lessonsLine(own.lessonCount)}` : ''}`)),
   );
+}
+
+/** The bridges from a course, hung under its book on a wide screen: each names the course at its other end. */
+function hangers(c: CatalogEntry, bridges: readonly Bridge[], byFolder: ReadonlyMap<string, CatalogEntry>): HTMLElement | null {
+  const mine = bridges.filter((b) => b.between.includes(c.folder));
+  if (!mine.length) return null;
+  return el('ul.hang', { 'aria-label': `Bridges from ${c.title}` }, mine.map((b) => {
+    const [a, z] = b.between.map((f) => byFolder.get(f)!);
+    const other = a === c ? z : a;
+    const own = b.folder ? byFolder.get(b.folder) : undefined;
+    return el('li', {}, el('a', { href: own ? `./${own.folder}/` : `#bridge-${b.id}`, title: b.promise }, splitIcon(a, z, !own), el('b', {}, b.title), el('span', {}, `with ${shortTitle(other.title)}${own ? '' : ' · being written'}`)));
+  }));
+}
+
+/** The shelves to show: a run of shelves with one course each is put together as one, so no row holds a lone book. */
+export function shelvesToShow(shelves: readonly { title: string; note?: string; courses: string[] }[]): { title: string; note?: string; courses: string[] }[] {
+  const out: { title: string; note?: string; courses: string[] }[] = [];
+  let run: typeof out = [];
+  const flush = () => {
+    if (run.length === 1) out.push(run[0]);
+    if (run.length > 1) {
+      const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+      const titles = run.map((s, i) => (i ? lower(s.title) : s.title));
+      const notes = run.flatMap((s) => (s.note ? [s.note] : []));
+      out.push({
+        title: `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]}`,
+        note: notes.length ? notes.map((n, i) => (i ? lower(n) : n)).join('; ') : undefined,
+        courses: run.flatMap((s) => s.courses),
+      });
+    }
+    run = [];
+  };
+  for (const s of shelves) {
+    if (s.courses.length === 1) run.push(s);
+    else {
+      flush();
+      out.push(s);
+    }
+  }
+  flush();
+  return out;
 }
 
 export interface HomeOptions {
@@ -362,8 +490,14 @@ export function homePage(courses: readonly CatalogEntry[], read: Read, map: Cata
   const byFolder = new Map(courses.map((c) => [c.folder, c]));
   const bridgeFolders = new Set(map.bridges.flatMap((b) => (b.folder ? [b.folder] : [])));
   const shelves = map.shelves?.length
-    ? map.shelves.map((s) => ({ ...s, courses: s.courses.flatMap((f) => (byFolder.has(f) ? [byFolder.get(f)!] : [])) }))
+    ? shelvesToShow(map.shelves).map((s) => ({ ...s, courses: s.courses.flatMap((f) => (byFolder.has(f) ? [byFolder.get(f)!] : [])) }))
     : [{ title: 'Courses', note: undefined, courses: courses.filter((c) => !bridgeFolders.has(c.folder)) }];
+  const bridges = map.bridges.filter((b) => b.between.every((f) => byFolder.has(f)));
+  // A bridge's card sits on the shelf of its first course, or of its second if the first has none.
+  const shelfOf = (b: Bridge) => {
+    const i = shelves.findIndex((s) => s.courses.some((c) => c.folder === b.between[0]));
+    return i >= 0 ? i : shelves.findIndex((s) => s.courses.some((c) => c.folder === b.between[1]));
+  };
   const due = dueEverywhere(courses, read);
   const back = begun(courses, read);
   const where = places(courses, read);
@@ -389,28 +523,25 @@ export function homePage(courses: readonly CatalogEntry[], read: Read, map: Cata
   const filterBar = el('div.shelf-filter', { role: 'group', 'aria-label': 'Show' }, buttons);
   const empty = el('p.shelf-empty', { hidden: true, role: 'status' });
   const save = () => write(FAVORITES_KEY, JSON.stringify([...favs].sort()));
-  const shelfEls = shelves.map((s) =>
-    el(
+  const shelfEls = shelves.map((s, i) => {
+    const row: HTMLElement[] = s.courses.map((c) => cover(c, read, favs.has(c.folder), (on) => {
+      if (on) favs.add(c.folder);
+      else favs.delete(c.folder);
+      save();
+      recount();
+    }, hangers(c, bridges, byFolder)));
+    row.push(...bridges.filter((b) => shelfOf(b) === i).map((b) => bridgeCard(b, byFolder, read)));
+    // On a phone the shelf is two books across, a course under way across both; an odd one out is widened so the rows end level.
+    for (const r of row) if (r.dataset.going === 'true' && r.classList.contains('book')) r.classList.add('wide');
+    const single = row.filter((r) => !r.classList.contains('wide'));
+    if (single.length % 2) single[single.length - 1].classList.add('wide');
+    return el(
       'section.shelf',
       { 'aria-label': s.title },
       el('div.shelf-head', {}, el('h2', {}, s.title), s.note ? el('p', {}, s.note) : null),
-      el('div.shelf-row', {}, s.courses.map((c) => cover(c, read, favs.has(c.folder), (on) => {
-        if (on) favs.add(c.folder);
-        else favs.delete(c.folder);
-        save();
-        recount();
-      }))),
-    ),
-  );
-  const bridgeShelf = map.bridges.length
-    ? el(
-        'section.shelf.bridges',
-        { 'aria-label': 'Bridges' },
-        el('div.shelf-head', {}, el('h2', {}, 'Bridges'), el('p', {}, 'Short courses where two shelves meet')),
-        el('div.shelf-row', {}, map.bridges.filter((b) => b.between.every((f) => byFolder.has(f))).map((b) => bridgeCover(b, byFolder, read))),
-        el('p.shelf-more', {}, el('a', { href: '#map' }, 'See them all on the map →')),
-      )
-    : null;
+      el('div.shelf-row', {}, row),
+    );
+  });
   const books = () => shelfEls.flatMap((s) => [...s.querySelectorAll<HTMLElement>('.book')]);
   const recount = () => {
     counts.get('favorites')!.textContent = String(books().filter((b) => favs.has(b.dataset.folder!)).length);
@@ -427,15 +558,10 @@ export function homePage(courses: readonly CatalogEntry[], read: Read, map: Cata
         b.hidden = !shows(b);
         some ||= !b.hidden;
       }
+      for (const b of s.querySelectorAll<HTMLElement>('.bridge-card')) b.hidden = filter === 'favorites' || !shows(b);
+      some ||= [...s.querySelectorAll<HTMLElement>('.bridge-card')].some((b) => !b.hidden);
       s.hidden = !some;
       any ||= some;
-    }
-    if (bridgeShelf) {
-      const bs = [...bridgeShelf.querySelectorAll<HTMLElement>('.cover')];
-      for (const b of bs) b.hidden = filter === 'favorites' || !shows(b);
-      bridgeShelf.hidden = filter !== 'all' && bs.every((b) => b.hidden);
-      bridgeShelf.querySelector<HTMLElement>('.shelf-more')!.hidden = filter !== 'all';
-      any ||= !bridgeShelf.hidden;
     }
     empty.hidden = any;
     empty.textContent = filter === 'favorites' ? 'No favorites yet. Tap the ribbon on a course to keep it here.' : 'No course is under way yet. A course shows here once you start a lesson in it.';
@@ -454,11 +580,12 @@ export function homePage(courses: readonly CatalogEntry[], read: Read, map: Cata
       el('nav.home-tools', { 'aria-label': 'Other pages' }, el('a.btn.ghost', { href: '#map' }, 'Map'), el('a.btn.ghost', { href: '#review' }, due ? `Review · ${due}` : 'Review'), el('a.btn.ghost', { href: '#settings' }, 'Settings')),
     ),
     desk,
-    progressOverview(courses, read, now),
-    filterBar,
-    empty,
-    shelfEls,
-    bridgeShelf,
+    el(
+      'div.home-cols',
+      {},
+      el('div.home-main', {}, filterBar, empty, shelfEls),
+      el('aside.home-rail', { 'aria-label': 'Your progress and every course' }, progressOverview(courses, read, now, (c) => map.bridges.find((b) => b.folder === c.folder)?.short ?? shortTitle(c.title)), atlas(courses, map, read)),
+    ),
     el(
       'footer.colophon',
       {},

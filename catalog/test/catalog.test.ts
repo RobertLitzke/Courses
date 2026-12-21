@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { bridgeProblems, type BridgeSite } from 'didactics/bridges';
 import { readEncyclopedia } from 'didactics/vite';
 import { infoProblems, mapProblems, readCatalog, readMap, type CatalogEntry, type CatalogMap } from '../registry';
-import { begun, daysInARow, homePage, places, progressOverview, standings, underWay } from '../src/home';
+import { atlas, begun, daysInARow, finishCalendar, homePage, places, progressOverview, shelvesToShow, shortTitle, standings, underWay } from '../src/home';
 import { mapPage as catalogPage, regionBox, standing } from '../src/page';
 
 const courses = resolve(__dirname, '../../courses');
@@ -185,9 +185,48 @@ describe('the shelves', () => {
     const page = homePage([entry(), electronics], () => null, map, { pick: () => 0, installed: true });
     expect(page.querySelector('.welcome a.btn')!.getAttribute('href')).toBe('./electronics/#/lesson/volts');
     expect(page.querySelector('.desk')).toBeNull();
-    expect([...page.querySelectorAll('.shelf:not(.bridges) .cover b')].map((b) => b.textContent)).toEqual(['Electronics', 'Soil']);
+    expect([...page.querySelectorAll('.shelf .cover b')].map((b) => b.textContent)).toEqual(['Electronics', 'Soil']);
     expect(page.querySelector('.cover .begins')!.textContent).toBe('Begins: “Volts”');
-    expect(page.querySelector('.bridges .cover')!.getAttribute('href')).toBe('#bridge-mud');
+    // No shelf of bridges: each hangs under both its books, and has a card of its own on the shelf of its first course.
+    expect(page.querySelector('.bridges')).toBeNull();
+    expect([...page.querySelectorAll('.book .hang li')].map((li) => li.textContent)).toEqual(['Muddy circuitswith Soil · being written', 'Muddy circuitswith Electronics · being written']);
+    const card = page.querySelector('.shelf-row > .bridge-card.coming')!;
+    expect(card.getAttribute('href')).toBe('#bridge-mud');
+    expect(card.textContent).toMatch(/Muddy circuits.*Soil \+ Electronics/);
+    // The rows end level on a phone: two books and a bridge, so one of them is widened.
+    expect(page.querySelectorAll('.shelf-row > .wide').length).toBe(1);
+    // Every course and bridge as an icon, beside the shelves.
+    expect([...page.querySelectorAll('.home-rail .atlas-i')].map((a) => a.textContent)).toEqual(['Electronics', 'Soil', 'Muddy']);
+  });
+
+  it('puts a run of one-course shelves together as one shelf', () => {
+    const merged = shelvesToShow([
+      { title: 'Sky', courses: ['a', 'b'] },
+      { title: 'Money', note: 'Making savings last', courses: ['c'] },
+      { title: 'Ideas', note: 'Arguing', courses: ['d'] },
+      { title: 'Games', courses: ['e'] },
+    ]);
+    expect(merged).toEqual([
+      { title: 'Sky', courses: ['a', 'b'] },
+      { title: 'Money, ideas and games', note: 'Making savings last; arguing', courses: ['c', 'd', 'e'] },
+    ]);
+    expect(shelvesToShow([{ title: 'Sky', courses: ['a', 'b'] }, { title: 'Money', courses: ['c'] }]).map((s) => s.title)).toEqual(['Sky', 'Money']);
+    expect(['Photography: Out of Auto', 'Rivers and the Salish Sea', 'Synthesizers'].map(shortTitle)).toEqual(['Photography', 'Rivers', 'Synthesizers']);
+  });
+
+  it('rings each course\'s icon by its lessons done, and shades a calendar by the lessons finished each day', () => {
+    const read = saves({ 'soil.save': { lessons: { grit: { done: true, finishedAt: '2026-12-16' } } } });
+    const box = atlas([entry(), electronics], map, read);
+    const rings = [...box.querySelectorAll('.ring')];
+    expect(rings.map((r) => r.querySelectorAll('circle').length)).toEqual([0, 2]);
+    expect(rings[1].querySelector('.ring-done')!.getAttribute('stroke-dasharray')).toMatch(/^40\.8 163\.4$/);
+    // Wednesday 16 December: eight weeks from Monday 26 October, the days after today left blank.
+    const cal = finishCalendar(new Map([['2026-12-16', 1], ['2026-12-14', 4]]), '2026-12-16');
+    const cols = [...cal.children];
+    expect(cols.length).toBe(8);
+    expect(cols[0].firstElementChild!.getAttribute('title')).toBe('2026-10-26');
+    expect([...cols[7].children].map((i) => i.className)).toEqual(['n3', '', 'n1', 'later', 'later', 'later', 'later']);
+    expect(cal.getAttribute('aria-label')).toBe('Lessons finished on 2 of the last 56 days');
   });
 
   it('offers the install hint until the reader says not now, and not once installed', () => {
@@ -236,7 +275,7 @@ describe('the shelves', () => {
     pick('favorites');
     expect(shown()).toEqual([]);
     expect(page.querySelector<HTMLElement>('.shelf-empty')!.hidden).toBe(false);
-    expect(page.querySelector<HTMLElement>('.bridges')!.hidden).toBe(true);
+    expect(page.querySelector<HTMLElement>('.bridge-card')!.hidden).toBe(true);
 
     pick('all');
     const star = page.querySelector<HTMLButtonElement>('.book[data-folder="soil"] .fav')!;
@@ -272,8 +311,11 @@ describe('the shelves', () => {
 
     const page = homePage(list, read, map, { now: new Date(2026, 11, 13, 9).getTime() });
     const box = page.querySelector('.overview')!;
-    // Under the desk, above the shelves; a course not begun is not in it.
-    expect(page.querySelector('.desk + .overview + .shelf-filter')).not.toBeNull();
+    // Under the desk, beside the shelves, above every course's icon; a course not begun is not in it.
+    expect(page.querySelector('.desk + .home-cols > .home-rail > .overview + .atlas')).not.toBeNull();
+    expect(page.querySelector('.home-main > .shelf-filter')).not.toBeNull();
+    expect(box.querySelectorAll('.overview-rings li').length).toBe(3);
+    expect(box.querySelector('.calendar')).not.toBeNull();
     expect(box.querySelector('.overview-head p')!.textContent).toBe('3 courses started · 3 lessons finished · 3 days in a row');
     const rows = [...box.querySelectorAll('.ov')];
     expect(rows.map((r) => r.querySelector('.ov-title a')!.textContent)).toEqual(['Electronics', 'Soil', 'Fungi']);

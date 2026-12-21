@@ -281,26 +281,66 @@ html { overflow-x: clip; }
 .cards-stack i:nth-child(2) { transform: rotate(5deg) translate(3px, 0); }
 .cards-stack i:nth-child(3) { background: #f3e7d2; color: var(--head); font: 900 1.15rem/46px var(--serif); text-align: center; }
 
-/* The progress overview (home.ts progressOverview): each course begun, its lessons done in the tree's teal, and the lesson to open next. */
-.overview { margin-top: 26px; }
-.overview-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-bottom: 8px; }
-.overview-head h2 { margin: 0; font-size: 1.4rem; font-variation-settings: 'SOFT' 100; }
-.overview-head p { margin: 0; font: 0.85rem/1.5 var(--sans); color: var(--soft); }
+/* Beside the shelves on a wide screen (home.ts): the reader's progress, then every course and bridge as icons. */
+.home-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 32px; align-items: start; }
+.home-rail { position: sticky; top: 16px; display: grid; gap: 16px; margin-top: 26px; }
+.home-rail > section { padding: 16px 16px 18px; background: var(--card); border: 1.5px solid var(--rule); border-radius: 14px; }
+.home-rail h2 { margin: 0; font-size: 1.2rem; font-variation-settings: 'SOFT' 100; }
+@media (max-width: 960px) {
+  .home-cols { display: flex; flex-direction: column; }
+  .home-rail { position: static; order: -1; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+
+/* A course's icon in a ring that fills, in the tree's teal (Done), as its lessons are done. */
+.ring { position: relative; display: block; width: 100%; max-width: 52px; aspect-ratio: 1; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring circle { fill: none; stroke-width: 3.5; }
+.ring-track { stroke: var(--rule); }
+.ring-done { stroke: var(--head); stroke-linecap: round; }
+.home .ring .ico { position: absolute; inset: 13%; width: 74%; height: 74%; border-radius: 24%; }
+/* A course's trunk lessons as ticks: done in teal, the open one ringed. On a cover, in the course's accent. */
+.trail { display: flex; flex-wrap: wrap; gap: 2px; }
+.trail i { width: 7px; height: 10px; border-radius: 2px; background: var(--pill); }
+.trail i.d { background: var(--head); }
+.trail i.n { background: transparent; box-shadow: inset 0 0 0 1.5px var(--head); }
+.cover .trail i { background: rgba(255, 255, 255, 0.16); }
+.cover .trail i.d { background: var(--a, #e0a458); }
+.cover .trail i.n { background: transparent; box-shadow: inset 0 0 0 1.5px var(--a, #e0a458); }
+
+/* The progress overview (home.ts progressOverview). */
+.overview-head p { margin: 4px 0 0; font: 0.85rem/1.5 var(--sans); color: var(--soft); }
 .overview-head p span { white-space: nowrap; }
-.overview-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.overview-cal { margin-top: 12px; }
+.overview-cal p { margin: 6px 0 0; font: 0.75rem var(--sans); color: var(--soft); }
+.calendar { display: flex; gap: 4px; }
+.calendar > span { display: grid; gap: 4px; }
+.calendar i { display: block; width: 22px; height: 22px; border-radius: 4px; background: var(--pill); }
+.calendar i.later { background: transparent; }
+.calendar i.n1 { background: color-mix(in oklab, var(--head) 40%, var(--pill)); }
+.calendar i.n2 { background: color-mix(in oklab, var(--head) 70%, var(--pill)); }
+.calendar i.n3 { background: var(--head); }
+.overview-rings { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 6px; }
+.overview-rings a { display: grid; justify-items: center; gap: 2px; text-decoration: none; color: var(--soft); font: 0.75rem/1.25 var(--sans); text-align: center; }
+.overview-rings .ring { max-width: 58px; }
+.overview-rings b { color: var(--ink); font-weight: 600; font-size: 0.8rem; }
+.overview-list { list-style: none; margin: 8px 0 0; padding: 0; display: none; }
 .ov { display: flex; gap: 12px; align-items: center; min-width: 0; padding: 10px 0; border-top: 1px solid var(--rule); }
 .ov .ico { width: 40px; height: 40px; border-radius: 10px; flex: none; }
 .ov-text { min-width: 0; flex: 1; }
 .ov-title { display: flex; align-items: baseline; gap: 8px; margin: 0; line-height: 1.25; }
 .ov-title a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: none; font-weight: 600; }
 .ov-count { flex: none; font: 0.8rem var(--sans); color: var(--soft); font-variant-numeric: tabular-nums; }
-.ov-bar { display: block; height: 5px; margin: 5px 0 4px; border-radius: 3px; background: var(--pill); overflow: hidden; }
-.ov-bar i { display: block; height: 100%; background: var(--head); }
-.ov-next { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 0.82rem/1.35 var(--sans); color: var(--soft); }
-.ov-more { margin-top: 6px; padding: 4px 0; border: 0; background: none; font: 0.88rem var(--sans); color: var(--link); text-decoration: underline; cursor: pointer; }
-@media (max-width: 720px) {
-  .overview-list { grid-template-columns: 1fr; }
-}
+.ov-bar { display: block; margin: 5px 0 4px; }
+.ov-next { margin: 0; font: 0.82rem/1.35 var(--sans); color: var(--soft); }
+.ov-more { display: none; margin-top: 6px; padding: 4px 0; border: 0; background: none; font: 0.88rem var(--sans); color: var(--link); text-decoration: underline; cursor: pointer; }
+
+/* Every course and bridge as an icon (home.ts atlas). */
+.atlas h2 { margin-bottom: 12px; }
+.atlas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; }
+.atlas .caps { margin: 14px 0 8px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--soft); }
+.atlas-i { display: grid; justify-items: center; align-content: start; gap: 3px; min-width: 0; text-decoration: none; color: var(--ink); font: 0.68rem/1.15 var(--sans); text-align: center; }
+.atlas-i .split { --s: 38px; margin: 6px 0 3px; }
+.atlas-i:hover span { text-decoration: underline; }
 
 /* The shelves. Each book's cover is in its course's own colours (course.json theme). */
 .shelf { margin-top: 30px; }
@@ -308,30 +348,27 @@ html { overflow-x: clip; }
 .shelf-head h2 { margin: 0; font-size: 1.4rem; font-variation-settings: 'SOFT' 100; }
 .shelf-head p { margin: 0; font-style: italic; font-size: 0.95rem; color: var(--soft); }
 .shelf-row {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start;
   padding-bottom: 14px; border-bottom: 10px solid #8a5a3a; box-shadow: 0 12px 0 -4px #6b432b;
 }
 .cover {
-  position: relative; display: flex; flex-direction: column; min-height: 230px; overflow: hidden;
-  padding: 18px 16px 14px 24px; border: 2px solid #2a1a10; border-radius: 10px 14px 14px 10px;
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 16px; align-items: start; overflow: hidden;
+  padding: 16px 40px 14px 24px; border: 2px solid #2a1a10; border-radius: 10px 14px 14px 10px;
   background: var(--bg, #2a2420); color: var(--t, #f1e7d4); text-decoration: none;
   box-shadow: inset 8px 0 0 var(--spine, rgba(0, 0, 0, 0.28)), 3px 3px 0 #2a1a10;
   transition: transform 0.15s;
 }
-.cover.bridge:hover { transform: translateY(-4px); }
 .book { position: relative; display: grid; transition: transform 0.15s; }
 .book:hover { transform: translateY(-4px); }
 .cover:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-.cover .ico { width: 78px; height: 78px; border-radius: 14px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
-.cover-text { display: flex; flex-direction: column; margin-top: 14px; }
-.cover-text b { font: 700 1.35rem/1.1 var(--d, var(--serif)); }
+.cover .ico { grid-row: span 2; width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
+.cover-text { display: flex; flex-direction: column; }
+.cover-text b { font: 700 1.25rem/1.1 var(--d, var(--serif)); }
 .cover-text i { margin-top: 3px; font-size: 0.92rem; opacity: 0.8; }
 /* A course's subtitle and Beta tag in its accent: with the cover and the spine, its two or three colours. */
 .book .cover-text i { color: color-mix(in oklab, var(--a, currentColor) 55%, var(--t, #f1e7d4)); opacity: 1; }
-.cover-foot { display: grid; gap: 6px; margin-top: auto; padding-top: 14px; font: 0.8rem/1.3 var(--sans); }
+.cover-foot { display: grid; gap: 6px; padding-top: 8px; font: 0.8rem/1.3 var(--sans); }
 .cover .begins { font: italic 0.88rem/1.3 var(--serif); opacity: 0.85; }
-.cover .bar { display: block; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
-.cover .bar i { display: block; height: 100%; background: var(--a, #e0a458); }
 .cover .going { font-weight: 700; color: var(--a, #e0a458); }
 
 /* The ribbon on each book marks a favourite: an outline until the reader taps
@@ -361,35 +398,68 @@ html { overflow-x: clip; }
 .shelf-empty { margin: 20px 0 0; font-style: italic; color: var(--soft); }
 
 
-.bridges .shelf-row { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.cover.bridge { min-height: 140px; padding: 14px; background: #2f7f78; color: #f7efdf; }
-.bridge-text { display: flex; flex-direction: column; flex: 1; }
-.cover.bridge b { margin-top: 10px; font: 700 1.05rem/1.2 var(--serif); }
-.cover.coming { background: repeating-linear-gradient(135deg, #efe2c9 0 10px, #eadbbf 10px 20px); color: var(--soft); border-style: dashed; box-shadow: none; }
-.cover.coming b { color: var(--ink); }
-.cover.bridge .split { --s: 46px; }
-.shelf-more { margin: 12px 0 0; font: 0.9rem var(--sans); }
+/* A book's bridges hang under it on a wide screen, each naming the course at its other end. */
+.book:has(.hang) .cover { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: inset 8px 0 0 var(--spine, rgba(0, 0, 0, 0.28)); }
+.hang {
+  list-style: none; margin: 0; padding: 0; overflow: hidden;
+  border: 2px solid #2a1a10; border-top: 0; border-radius: 0 0 14px 10px;
+  background: color-mix(in oklab, var(--bg, #2a2420) 78%, #000); box-shadow: inset 8px 0 0 var(--spine, rgba(0, 0, 0, 0.28)), 3px 3px 0 #2a1a10;
+}
+.hang li + li { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hang a { display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 20px; color: var(--t, #f1e7d4); text-decoration: none; font: 0.76rem/1.25 var(--sans); }
+.hang a:hover b { text-decoration: underline; }
+.hang .split { --s: 26px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); }
+.hang .split::after { background: linear-gradient(to bottom right, transparent calc(50% - 1px), #2a1a10 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+.hang b { font: 600 0.9rem/1.2 var(--serif); }
+.hang span { opacity: 0.7; }
+/* A bridge's own card, in its two courses' colours: on a phone's shelf only. */
+.bridge-card {
+  position: relative; display: none; flex-direction: column; gap: 10px; min-height: 150px; padding: 12px; overflow: hidden;
+  border: 2px solid #2a1a10; border-radius: 14px; color: #f7efdf; text-decoration: none;
+  background: linear-gradient(135deg, var(--ga) 0 50%, var(--gz) 50% 100%); box-shadow: 3px 3px 0 #2a1a10;
+}
+.bridge-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.4)); }
+.bridge-card > * { position: relative; }
+.bridge-card .split { --s: 40px; }
+.bridge-text { display: flex; flex-direction: column; gap: 2px; margin-top: auto; }
+.bridge-card .kicker { font: 700 0.66rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ka); }
+.bridge-card b { font: 700 1rem/1.15 var(--serif); }
+.bridge-card .between { font: 0.78rem/1.3 var(--sans); opacity: 0.85; }
+.bridge-card.coming { background: repeating-linear-gradient(135deg, #efe2c9 0 10px, #eadbbf 10px 20px); color: var(--soft); border-style: dashed; box-shadow: none; }
+.bridge-card.coming::before { display: none; }
+.bridge-card.coming b { color: var(--ink); }
+.bridge-card.coming .kicker { color: var(--soft); }
 .home .colophon { margin-top: 40px; }
 
 /* A phone: the desk stacks, and the books lie down, one to a row, so nothing scrolls sideways. */
 @media (max-width: 720px) {
   .desk { grid-template-columns: 1fr; gap: 10px; }
-  .shelf-row { grid-template-columns: 1fr; gap: 10px; }
-  .cover { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; min-height: 0; padding: 12px 14px 12px 20px; }
-  .book:hover, .cover.bridge:hover { transform: none; }
-  .book .cover-text { padding-right: 30px; }
+  /* The shelf two books across, a course under way across both, each book standing up; bridges on the shelf as cards. */
+  .shelf-row { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 10px; align-items: stretch; }
+  .shelf-row > .wide { grid-column: span 2; }
+  .book { display: flex; }
+  .book > .cover { flex: 1; }
+  .cover { display: flex; flex-direction: column; min-height: 170px; padding: 12px 12px 12px 18px; gap: 0; }
+  .book:hover { transform: none; }
+  .book .cover-text { margin-top: 10px; padding-right: 0; }
   .fav { right: 6px; width: 36px; height: 44px; }
   .fav svg { width: 16px; height: 32px; }
-  .cover .ico { grid-row: span 2; width: 58px; height: 58px; }
-  .cover-text { margin-top: 0; }
-  .cover-text b { font-size: 1.15rem; }
-  .cover-foot { margin-top: 2px; padding-top: 0; }
+  .cover .ico { width: 48px; height: 48px; border-radius: 11px; }
+  .wide .cover .ico { width: 58px; height: 58px; }
+  .cover-text b { font-size: 1.08rem; }
+  .wide .cover-text b { font-size: 1.3rem; }
+  .cover-foot { margin-top: auto; padding-top: 10px; }
   .cover .begins { display: none; }
-  .cover .bar { max-width: 160px; }
-  .bridges .shelf-row { grid-template-columns: 1fr; gap: 8px; }
-  .cover.bridge { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 0; padding: 10px 12px; }
-  .cover.bridge b { margin-top: 0; font-size: 1rem; }
-  .cover.bridge .cover-foot { padding-top: 2px; }
+  .hang { display: none; }
+  .book:has(.hang) .cover { border-radius: 10px 14px 14px 10px; box-shadow: inset 8px 0 0 var(--spine, rgba(0, 0, 0, 0.28)), 3px 3px 0 #2a1a10; }
+  .bridge-card { display: flex; }
+  /* One card to continue on a phone; the other course under way is in the progress list. */
+  .desk-also { display: none !important; }
+  .overview-cal, .overview-rings { display: none; }
+  .overview-list { display: block; }
+  .ov-more { display: inline-block; }
+  .home-rail { grid-template-columns: 1fr; }
+  .atlas-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 2px; }
   .welcome { grid-template-columns: 1fr; padding: 16px; gap: 10px; }
   .welcome-mark { display: none; }
   .home-head h1 { font-size: 2.1rem; }

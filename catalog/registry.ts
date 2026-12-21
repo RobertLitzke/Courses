@@ -161,6 +161,8 @@ export interface Bridge {
   between: [string, string];
   /** A sentence on what it covers. */
   promise: string;
+  /** A word or two for under its icon and on a course's map. */
+  short?: string;
   /** Its own course's folder, once written; until then it is in preparation. */
   folder?: string;
   /** Where its card sits along the line, from the first course (0) to the second (1). */
