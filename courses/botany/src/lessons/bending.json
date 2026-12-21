@@ -8,6 +8,7 @@
       "title": "The Darwins' seedlings",
       "blocks": [
         {"type": "text", "text": "Any plant on a windowsill leans toward the window. Turn the pot round and within a day or two it leans back. In the late 1870s, at his house at Down in Kent, Charles Darwin and his son Francis set out to find how. They grew seedlings of canary grass, the bird-seed grass, in a darkened room lit by one lamp on one side. A grass seedling first comes up as a single pale sheath called a **coleoptile**, a hollow spike a few centimetres tall with the leaves still folded inside it, and it bends toward light within an hour or two."},
+        {"type": "diagram", "id": "photo", "caption": "Oak seedlings in a tray, their shoots leaning toward the light.", "options": {"photo": "oak-seedlings-light", "aspect": 1.5}},
         {"type": "text", "text": "Watching closely, the Darwins saw something odd. The bend was not at the tip. The tip stayed straight and was simply tilted over by the curve, which was lower down, in the part that was growing fastest. Yet when they covered just the top few millimetres of the seedling, the very tip, it no longer bent at all. Saying a plant bends because it wants the light names a result, not a cause. The Darwins wanted to know what happens inside the stalk."}
       ]
     },

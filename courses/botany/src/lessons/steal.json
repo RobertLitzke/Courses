@@ -10,6 +10,7 @@
       "title": "A few days to find a host",
       "blocks": [
         {"type": "text", "text": "Dodder looks like a tangle of orange string thrown over a hedge or a field of clover. It has no leaves to speak of and almost no chlorophyll. Its seedling comes up from the soil as a thin yellow thread with a root that withers within days, and it has about a week of food stored in its seed. In that time it must find another plant, wrap itself around it and break in. If it doesn't, it dies."},
+        {"type": "diagram", "id": "photo", "caption": "Dodder's pale yellow threads wound over another plant, with clusters of its own small white flowers.", "options": {"photo": "dodder", "aspect": 1.33}},
         {"type": "text", "text": "Like most growing shoots, the dodder seedling's tip sweeps slowly round in circles as it grows, a habit Darwin measured in climbing plants.[^circumnutation] But a dodder doesn't wander at random. In 2006 Justin Runyon, Mark Mescher and Consuelo De Moraes at Penn State set dodder seedlings between a tomato and a wheat plant, and most grew towards the tomato. They still did when the tomato was hidden in a box so that only its air could reach them, and they grew towards a rubber stopper that had been soaked in a scent extracted from tomatoes. The seedlings were following a smell."}
       ]
     },

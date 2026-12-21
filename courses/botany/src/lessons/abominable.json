@@ -31,6 +31,7 @@
       "title": "Amborella",
       "blocks": [
         {"type": "text", "text": "The DNA trees answered another question: which living flowering plant is on the branch that split off first from all the rest? In 1999 several teams, comparing different genes, found the same answer. It is *Amborella trichopoda*, a straggly shrub with small cream flowers that grows only in the damp mountain forests of New Caledonia, an island in the South Pacific. It is the only species on its branch."},
+        {"type": "diagram", "id": "photo", "caption": "*Amborella trichopoda*, a shrub of New Caledonia, growing at the University of California Botanical Garden.", "options": {"photo": "amborella", "aspect": 1.31}},
         {"type": "text", "text": "Amborella is not the ancestor of the other flowering plants. It has been evolving for as long as they have. But its line split off first, so a feature it shares with conifers and ferns was probably present in the first flowering plants too, and lost later on the other branches. Its wood has no wide water pipes, only the narrow cells of conifers and ferns, which suggests the earliest flowering plants had none either. Its flowers are separate too: each plant is usually either male or female. The water lilies split off next, then a few small groups, then the magnolias and their relatives. Nearly everything else falls into two great branches, the monocots and the eudicots."}
       ]
     },

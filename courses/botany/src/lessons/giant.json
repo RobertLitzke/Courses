@@ -10,6 +10,7 @@
       "title": "One plant, 47,000 trunks",
       "blocks": [
         {"type": "text", "text": "On a mountainside in central Utah, near Fish Lake, grows a grove of quaking aspen covering about 43 hectares, the size of sixty football pitches. It has about 47,000 trunks, white-barked and up to about 25 metres tall, and every one of them is part of a single plant, joined underground by one root system and carrying the same genes. It has a name, Pando, Latin for \"I spread\", and its weight has been estimated at about 6,000 tonnes, which would make it the heaviest living thing known.[^pando-name]"},
+        {"type": "diagram", "id": "photo", "caption": "Part of Pando in autumn: thousands of trunks, all one plant.", "options": {"photo": "pando", "aspect": 1.51}},
         {"type": "text", "text": "From the 1960s the forester Burton Barnes mapped aspen clones across the West by eye, from features every trunk in a clone shares: the shape of the leaves, the colour of the bark, and above all the day in autumn when the leaves turn. Look at an aspen-covered hillside in late September and it is a patchwork, one patch gold, the next still green: each patch is one clone. In 2008 a genetic study confirmed that Pando's trunks share one set of genes."}
       ]
     },

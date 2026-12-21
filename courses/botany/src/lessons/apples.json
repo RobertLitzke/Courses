@@ -39,7 +39,8 @@
       "title": "Washington's apples",
       "blocks": [
         {"type": "text", "text": "Washington grows most of the fresh apples sold in the United States, in irrigated valleys east of the Cascades around Wenatchee, Yakima and the Okanogan, where dry sunny summers mean few fungal diseases and cold nights colour the fruit. For most of the twentieth century its main apple was Red Delicious. It has since given way to newer varieties, including Cosmic Crisp, bred at Washington State University from a 1997 cross of Enterprise and Honeycrisp: one of thousands of seedlings tested, and the rare good one, now grafted onto millions of trees."},
-        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."}
+        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."},
+        {"type": "diagram", "id": "photo", "caption": "A wild apple, *Malus sieversii*, picked in the Tarbagatai mountains of Kazakhstan.", "options": {"photo": "wild-apple", "aspect": 1.35}}
       ]
     },
     {

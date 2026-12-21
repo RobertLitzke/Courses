@@ -11,6 +11,7 @@
         {"type": "text", "text": "A few years later his follower Evangelista Torricelli found the real reason.[^torricelli] A suction pump doesn't pull water up. It removes the air from the top of the pipe, and the weight of the atmosphere pressing on the water outside pushes the water up into the empty space. The atmosphere can push hard enough to hold up a column of water about ten metres tall, and that is the limit: suck as hard as you like, and above ten metres you get nothing but a near-vacuum."},
         {"type": "diagram", "id": "pump", "caption": "A suction pump can lift water about ten metres; a coast redwood lifts it more than a hundred.", "aspect_ratio": 1.6},
         {"type": "text", "text": "Yet the tallest living tree, a coast redwood in northern California named Hyperion, is about 116 metres tall, and water climbs from its roots to its highest needles every day. The tallest Douglas fir, in Oregon, is nearly 100 metres. A tree has no pump at all. How does water get to the top?"},
+        {"type": "diagram", "id": "photo", "caption": "Coast redwoods in Redwood National Park, northern California, the forest that holds the tallest trees on Earth.", "options": {"photo": "coast-redwoods", "aspect": 1.5}},
         {"type": "key_ideas", "title": "Hold on to", "points": ["A suction pump only lowers the pressure above the water; the air pushes it up, and can push it only about ten metres.", "Trees lift water more than a hundred metres with no pump."]}
       ]
     },

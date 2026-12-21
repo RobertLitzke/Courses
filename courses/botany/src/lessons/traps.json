@@ -10,7 +10,8 @@
       "title": "One of the most wonderful plants",
       "blocks": [
         {"type": "text", "text": "In 1875 Charles Darwin published a book on plants that eat animals. Of the Venus flytrap he wrote that, from the rapidity and force of its movements, it is one of the most wonderful plants in the world. Each of its leaves ends in a pair of lobes hinged like a book, edged with stiff teeth and lined with a few short trigger hairs. An insect walks in after the sweet nectar on the rim; the lobes slam shut in about a tenth of a second, the teeth interlock like bars, and over the next week the leaf digests it."},
-        {"type": "text", "text": "Plants have no nerves and no muscles, yet the flytrap senses a touch, decides whether it is food, and moves faster than most animals blink."}
+        {"type": "text", "text": "Plants have no nerves and no muscles, yet the flytrap senses a touch, decides whether it is food, and moves faster than most animals blink."},
+        {"type": "diagram", "id": "photo", "caption": "A young Venus flytrap trap, open, with the short trigger hairs on the inside of each lobe.", "options": {"photo": "flytrap", "aspect": 1}}
       ]
     },
     {

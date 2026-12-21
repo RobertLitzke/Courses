@@ -8,6 +8,7 @@
       "title": "A white plant in the dark",
       "blocks": [
         {"type": "text", "text": "Walk into an old conifer forest in midsummer, somewhere deep enough that hardly any light reaches the floor, and you may find a plant that looks as if it has been left in a cellar. Ghost pipe comes up in clumps of waxy white stems, each bent over at the top into a single nodding flower. Its cousin pinesap is the same idea in pale yellow or pink. Neither has a trace of green anywhere: no leaves to speak of, only a few scales on the stem, and no chlorophyll at all."},
+        {"type": "diagram", "id": "photo", "caption": "Ghost pipe, *Monotropa uniflora*: white all over, with no green at all.", "options": {"photo": "ghost-pipe", "aspect": 0.67}},
         {"type": "text", "text": "By the first eight lessons, such a plant should starve. A plant builds itself from sugar it makes out of carbon dioxide and water using the energy of light, and chlorophyll is what catches the light. Ghost pipe has none and grows in the darkest places in the forest. Yet it flowers and sets seed, and stems, flowers and seeds are built from sugar, so it is getting sugar from somewhere. It is not eating insects, it does not twine round other plants, and if you dig it up its roots are a short, matted ball buried in the litter. Nineteenth-century botanists assumed it lived on rotting leaves, as many mushrooms do. The real answer began with a commission to farm truffles and ended, in 1960, with sugar made radioactive so it could be followed through a forest."}
       ]
     },

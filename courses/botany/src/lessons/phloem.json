@@ -26,6 +26,7 @@
       "title": "Aphids as syringes",
       "blocks": [
         {"type": "text", "text": "Phloem is hard to study, because the tubes are tiny and they seal themselves within seconds when cut.[^phloem-plug] In 1953 two entomologists at Cambridge, John Kennedy and Tom Mittler, found a way in. Aphids feed on phloem sap, pushing a needle-like mouthpart, the stylet, into a single sieve tube. Kennedy and Mittler let aphids settle on a willow stem, put them to sleep with carbon dioxide, and cut their bodies away from their stylets with a fine blade."},
+        {"type": "diagram", "id": "photo", "caption": "Aphids on a rose stem, each with its mouthparts pushed into the phloem.", "options": {"photo": "aphids-stem", "aspect": 1.5}},
         {"type": "text", "text": "The stylets stayed in place, and sap kept welling out of them, drop after drop, for hours and sometimes days. The aphid hadn't been sucking at all. The sap was under pressure inside the tube, and was being pushed out.[^honeydew] Collected and analysed, it was a strong solution of sugar, mostly sucrose, ordinary table sugar, with amino acids and other substances: a tree's food on the move."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Kennedy and Mittler (1953) cut feeding aphids away from their stylets; phloem sap kept flowing out under pressure.", "Phloem sap is a strong sugar solution under positive pressure."]}
       ]

@@ -8,6 +8,7 @@
       "title": "Heyne's sour leaves",
       "blocks": [
         {"type": "text", "text": "In 1815 the Linnean Society of London published a short letter from Benjamin Heyne, a botanist working for the East India Company in southern India.[^heyne] He had noticed something odd about a succulent plant in his garden, the one now called *Bryophyllum* or air plant, with thick, fleshy leaves. Chewed early in the morning, its leaves were as sour as sorrel. At noon they tasted of nothing much. By evening they were faintly bitter."},
+        {"type": "diagram", "id": "photo", "caption": "*Bryophyllum*, now *Kalanchoe pinnata*, the plant whose leaves Heyne found sour in the morning, here in flower.", "options": {"photo": "bryophyllum", "aspect": 0.67}},
         {"type": "text", "text": "Nobody could explain it, and for more than a century it stayed a curiosity. The leaves were filling up with acid overnight and emptying by day, over and over. Heyne had noticed, with his tongue, the trace of a different way of photosynthesising, which plants of deserts and dry places use to save water."},
         {"type": "text", "text": "To see why a plant would bother, we need to go back to rubisco, the enzyme from lesson 4 that catches carbon dioxide, and to the water trade from lesson 7."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Heyne (1815): the leaves of a succulent were sour in the morning and bland by noon.", "The leaves fill with acid overnight and use it up by day."]}

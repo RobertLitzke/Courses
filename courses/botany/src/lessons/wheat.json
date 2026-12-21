@@ -10,6 +10,7 @@
       "title": "Wheat without watering",
       "blocks": [
         {"type": "text", "text": "Drive east from the Cascades across Washington and the land dries out: sagebrush, then, past the Columbia, wheat to the horizon. On the rolling hills of the Palouse, near the Idaho border, farmers grow some of the highest wheat yields in the world without any irrigation, on 45 to 60 centimetres of rain a year, about half of what falls on Seattle. Farther west, around Ritzville, wheat is grown on under 30 centimetres, close to the limit for any crop without watering."},
+        {"type": "diagram", "id": "photo", "caption": "The Palouse from Steptoe Butte: rolling hills of loess, planted to wheat.", "options": {"photo": "palouse", "aspect": 1.52}},
         {"type": "text", "text": "The hills are the first part of the answer. They are drifts of **loess**, fine wind-blown silt, piled tens of metres deep after the ice ages.[^palouse-loess] Loess holds water like a sponge, and it takes rain in rather than shedding it. Before farmers came it carried a prairie of bunchgrasses; Ecology's lesson on the prairie under the wheat tells what became of it. The rest of the answer is in when the wheat grows, how tall it stands, and what farmers do with the years they don't plant."}
       ]
     },

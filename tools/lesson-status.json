@@ -132,7 +132,21 @@
       "student": "done",
       "facts": "pending",
       "expectsPhotos": true,
-      "note": "Lessons 1-10 had a Haiku student read-through (3 Nov); 11-21 and all branches (K, C, O) were written 4 Nov with one read-through each. No photos or encyclopedia links yet."
+      "note": "Lessons 1-10 had a Haiku student read-through (3 Nov); 11-21 and all branches (K, C, O) were written 4 Nov with one read-through each. No photos or encyclopedia links yet.",
+      "lessons": {
+        "key": {
+          "noPhotos": true
+        },
+        "peas": {
+          "images": "wanted: root nodules on a pea or bean root, clearly visible; the Commons candidates were blurred or showed only hands and soil"
+        },
+        "menu": {
+          "images": "wanted: a cabbage white caterpillar on a cabbage-family leaf; the Commons candidates were on plastic or too small to see"
+        },
+        "foolish": {
+          "images": "wanted: rice with bakanae (foolish seedling disease), the tall pale seedlings standing above the rest; nothing clear on Commons"
+        }
+      }
     },
     "synthesizers": {
       "student": "done",

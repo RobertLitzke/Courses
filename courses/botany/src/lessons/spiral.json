@@ -8,6 +8,7 @@
       "title": "Counting spirals",
       "blocks": [
         {"type": "text", "text": "Pick up a pine cone and look at it from the bottom, where it was attached to the branch. Its scales are not in rings. They run in spirals out from the stalk, and there are two sets of them, one winding clockwise and the other anticlockwise, crossing each other. Count each set. On many cones you get 8 one way and 13 the other. On others, 5 and 8. On a big sunflower head the seeds run in spirals too, 34 one way and 55 the other, or on a giant one 55 and 89. The same thing turns up in pineapples, the florets of a cauliflower, the leaf rosettes of succulents and the bumps on a round cactus."},
+        {"type": "diagram", "id": "photo", "caption": "A pine cone seen end on. Its scales line up in spirals running both ways round.", "options": {"photo": "pine-cone-spirals", "aspect": 1}},
         {"type": "text", "text": "Each pair is two numbers next to each other in the series 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, in which each number is the sum of the two before it. It is named after Leonardo of Pisa, called Fibonacci, who used it in 1202 in a puzzle about breeding rabbits. A cone with 8 and 11 spirals, or 7 and 12, is very rare.[^lucas] A pine has no way of counting its scales, so the numbers must come out of the way it grows."}
       ]
     },
