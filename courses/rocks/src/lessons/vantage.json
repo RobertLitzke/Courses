@@ -2,18 +2,18 @@
   "id": "vantage",
   "n": 203,
   "title": "How did a forest end up under lava?",
-  "teaches": "The petrified logs at Vantage and Washington's state gem; the Columbia River basalts and how to read a flow in a road cut; and how to recognise petrified wood in the hand",
+  "teaches": "The petrified logs at Vantage and Washington's state gem; the Columbia River basalts and reading a lava flow in a road cut; and telling petrified wood from look-alikes in the hand",
   "parts": [
     {
       "title": "Logs in a road cut",
       "blocks": [
         {
           "type": "text",
-          "text": "Around 1927, crews building a highway down to the Columbia River at Vantage, in the dry sagebrush country of central Washington, kept turning up logs of stone. George Beck, who taught science at the state teachers' college in Ellensburg, came to look, and found that many of the hills held them: trunks of trees, some several metres long, with bark, knots and growth rings, all turned to stone, lying in old lake beds between the dark cliffs of basalt."
+          "text": "In the late 1920s and early 1930s, crews cutting a highway down to the Columbia River at Vantage, in the dry sagebrush country of central Washington, kept uncovering stone logs. George Beck, who taught science at the teachers' college in Ellensburg, came out to investigate and found the surrounding hills full of them: tree trunks several metres long, complete with bark, knots and growth rings, turned solid stone inside ancient lake beds sandwiched between dark cliffs of basalt."
         },
         {
           "type": "text",
-          "text": "Beck spent years digging and identifying the wood from thin slices under the microscope. He found dozens of kinds of tree, perhaps 50: swamp trees, and also elm, maple, sweetgum, walnut, Douglas fir and spruce, and a few logs of **ginkgo**, a tree that now grows wild almost nowhere.[^beck] The land around Vantage gets only about 20 cm of rain a year now; the trees needed a wet, warm climate. In the mid-1930s the state made the site a park, the Ginkgo Petrified Forest State Park, and workers of the Civilian Conservation Corps excavated logs and built a trailside museum, with an interpretive centre above the river finished in 1938. In 1975 the legislature made **petrified wood** Washington's state gem."
+          "text": "Beck spent years excavating specimens and slicing them paper-thin for the microscope. He identified dozens of kinds of trees, around 50 in all, including swamp cypress, elm, maple, sweetgum, walnut, Douglas fir, spruce and a few rare logs of **ginkgo**, a tree that survives wild almost nowhere today.[^beck] Vantage now receives only about 20 cm of rain a year, yet those trees belonged to a warm, wet forest. In the mid-1930s Washington set the site aside as Ginkgo Petrified Forest State Park; Civilian Conservation Corps crews uncovered logs along a trail and finished an interpretive centre overlooking the river in 1938. In 1975 the state legislature named **petrified wood** Washington's official state gem."
         },
         {
           "type": "diagram",
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "The logs are about 15.5 million years old. To see how they came to lie inside lava, it helps to know what the cliffs around them are."
+          "text": "Those petrified logs are roughly 15.5 million years old, preserved by the same dark basalt cliffs that now tower over the river."
         }
       ]
     },
@@ -35,20 +35,20 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The cliffs along the Columbia are part of the **Columbia River basalts**, one of the largest outpourings of lava on Earth. Between about 17 and 6 million years ago, runny basalt poured out of long cracks in the ground in eastern Oregon, Washington and Idaho, not from cones. Most of it erupted in less than a million years near the start. Single flows covered tens of thousands of square kilometres and ran hundreds of kilometres, some all the way down the ancestral Columbia valley to the Pacific coast. Together they cover more than 200,000 square kilometres, in places more than 3 km thick,[^volume] and the coulees of central Washington, dry canyons cut by the floods at the end of the ice age, are carved through them."
+          "text": "The cliffs flanking the Columbia belong to the **Columbia River basalts**, a vast flood-basalt province. Between about 17 and 6 million years ago, fluid basalt poured from long fissures across eastern Oregon, Washington and Idaho rather than from volcanic cones, with most of the lava erupting in less than a million years near the start. Individual flows blanketed tens of thousands of square kilometres and raced hundreds of kilometres, some following the ancestral Columbia valley all the way to the Pacific coast. Together they cover more than 200,000 square kilometres and stack more than 3 km thick in places.[^volume] Central Washington's coulees, dry canyons carved by megafloods at the end of the last ice age, cut straight through these stacked flows."
         },
         {
           "type": "text",
-          "text": "Between eruptions, often thousands of years apart, the surface of the last flow weathered, soils formed, lakes and swamps filled the low ground, and forests grew. The trees at Vantage grew in or around such a lake. When they fell or were washed in, the logs sank into the mud and volcanic ash on its floor, and water rich in dissolved silica from the ash soaked through them. Then the next flow arrived. Where the lava ran into the lake it cooled into rounded **pillows** and rubble of volcanic glass, sealing the sediment and the logs beneath it. Over long ages the silica filled the cells of the wood and replaced their walls, as the Geology course's lesson on petrified wood explains, so that the stone keeps the rings and even the cells."
+          "text": "Between eruptions, often thousands of years apart, the top of the previous flow weathered into soil, lakes and swamps pooled in low spots, and lush forests took root. The Vantage trees grew in and around one such lake. Fallen trunks sank into wet mud and volcanic ash on the lake floor, soaking up water rich in dissolved silica from the ash. When the next basalt flow poured into the lake, the water kept the sodden logs from burning, quenching the lava into rounded **pillows** and glassy rubble that sealed the lake bed beneath it. Over long ages, silica filled the wood's cells and replaced their walls, preserving rings and cellular structure in stone. The Geology course's petrified-wood lesson describes the process."
         },
         {
           "type": "diagram",
           "id": "flow",
-          "caption": "One basalt flow in a road cut, as along the Columbia at Vantage; the logs lie in the lake beds at the bottom. Typical proportions, not one particular flow."
+          "caption": "A single basalt flow in a road cut along the Columbia at Vantage, with petrified logs in the lake beds at its base. Typical proportions, not one specific outcrop."
         },
         {
           "type": "text",
-          "text": "A single flow, seen in a road cut, has a pattern worth learning. At the base, where the lava met water or wet ground, there may be pillows and yellow-brown altered glass. Above that, the **colonnade**: thick, regular columns, often a metre or more across, which formed as the lava cooled slowly from below and cracked as it shrank. Above it, the **entablature**: thinner, wavy, irregular columns, which probably formed where water flooded the top of the flow and cooled it fast. At the top, a layer full of gas bubbles, often reddened by weathering before the next flow covered it. The Geology course's lesson on basalt explains why lava cracks into columns."
+          "text": "Exposed in a road cut, a single Columbia River basalt flow follows a recognisable layout. At the bottom, where lava hit water or soggy ground, you may spot pillows and yellow-brown altered glass. Above that rises the **colonnade**: thick, regular vertical columns, often a metre or more wide, cracked by slow cooling and shrinkage from the base upward. Next comes the **entablature**: narrower, wavy, irregular columns that probably formed where water flooded across the flow top and chilled it rapidly. Capping the flow is a vesicular, bubble-pitted crust, often weathered rusty red before the next eruption buried it. (The Geology course's basalt lesson explains the physics behind columnar jointing.)"
         }
       ]
     },
@@ -57,11 +57,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Petrified wood turns up in gravels and fields across central Washington, washed out of the lake beds between flows. In the hand it is heavy for wood and hard: most is chalcedony, which scratches window glass, though wood turned to opal is a little softer; it breaks with the curved fracture of the lesson on flint. Its colours are those of agate and jasper, brown, grey, cream, red and black. The clue that it was wood is the grain: on a broken or wet end the growth rings show as fine curved lines, and along the side the long fibres of the wood, sometimes with bark or a knot."
+          "text": "Petrified wood washes out of those interflow lake beds into gravels and fields across central Washington. In the hand it feels unexpectedly heavy for wood and quite hard: most consists of chalcedony, which easily scratches window glass, though opalised wood is slightly softer, and it breaks with the smooth curved fracture from the flint lesson. Its colours mirror agate and jasper: brown, grey, cream, red and black. Grain gives its origin away: wet or freshly broken ends reveal curved growth rings, while the sides show long wood fibres and occasionally bark or a knot."
         },
         {
           "type": "text",
-          "text": "Banded jasper and agate are often mistaken for it: they can look grainy, but their bands are smooth and wavy and show no rings or fibres under the lens. Old wood that is merely hard and dark is mistaken for it too, and fails the scratch test, since real wood cannot scratch glass. Collecting is forbidden inside the state park, and the rules on other land are in the last lesson of this branch."
+          "text": "Banded jasper and agate are the usual look-alikes, yet under a lens their smooth, wavy bands lack wood rings or fibrous grain. Dark, weathered driftwood can fool the eye too, until it fails the scratch test, since no real wood scratches glass. Collecting is strictly off-limits inside the state park; the final lesson of this branch covers collecting rules elsewhere."
         }
       ]
     },
@@ -70,7 +70,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This tray is gravel from central Washington: basalts of several kinds, petrified wood and the silica stones that look like it. Wet each stone and look for rings and fibres, and try to scratch glass with each stone that might be silica."
+          "text": "This tray holds central Washington gravel: several kinds of basalt, petrified wood and similar silica stones. Wet each piece to check for growth rings and wood fibres, and test any glassy-looking candidate against glass."
         },
         {
           "type": "diagram",
@@ -138,7 +138,7 @@
                   "Water carried them under the basalt from the coast"
                 ],
                 "answer": 0,
-                "why": "Lakes and forests filled the low ground between eruptions; the logs were buried in the lake beds and the lava sealed them, while silica from the ash slowly replaced the wood."
+                "why": "Lakes and forests filled low ground between eruptions; waterlogged logs sank into lake mud and ash, the next basalt flow sealed them without burning them, and silica slowly replaced the wood."
               },
               {
                 "ask": "Where did the Columbia River basalts come from?",
@@ -149,7 +149,7 @@
                   "The sea floor, pushed up onto land"
                 ],
                 "answer": 0,
-                "why": "They erupted from long cracks in eastern Oregon, Washington and Idaho, and single flows spread hundreds of kilometres."
+                "why": "Runny basalt erupted from long fissures in eastern Oregon, Washington and Idaho, with single flows travelling hundreds of kilometres."
               },
               {
                 "ask": "In a road cut through a basalt flow, thick regular columns lie below thinner, wavy ones. What are the two layers?",
@@ -160,7 +160,7 @@
                   "Lake beds and ash"
                 ],
                 "answer": 0,
-                "why": "The slowly cooled colonnade cracks into thick, regular columns; the entablature, probably cooled fast by water from above, into thin, irregular ones."
+                "why": "Slow cooling at the base cracks the colonnade into thick, regular columns; faster cooling from water flooding the top fractures the entablature into thinner, irregular ones."
               },
               {
                 "ask": "A brown, heavy stone from a field near the Columbia scratches glass and shows fine curved lines and long fibres when wet. What is it?",
@@ -171,7 +171,7 @@
                   "Basalt"
                 ],
                 "answer": 0,
-                "why": "Rings and fibres show it was wood, and scratching glass shows it is silica. Jasper's bands have no fibres, and driftwood does not scratch glass."
+                "why": "Growth rings and fibres show it was wood, and scratching glass proves it is silica. Jasper's bands lack wood fibres, and driftwood cannot scratch glass."
               },
               {
                 "ask": "From an earlier tray: a stone glows orange when a torch shines through its thin edge, and its bands are smooth and wavy. What is it?",
@@ -191,21 +191,21 @@
     }
   ],
   "summary": [
-    "The Columbia River basalts poured from long cracks between about 17 and 6 million years ago, in flows that covered tens of thousands of square kilometres each.",
-    "Between eruptions, lakes and forests filled the low ground; at Vantage, logs buried in lake mud and ash were sealed by the next flow and replaced by silica.",
-    "A basalt flow in a road cut shows pillows where it met water, a colonnade of thick columns, an entablature of thin wavy ones, and a bubbly top.",
-    "Petrified wood is usually hard enough to scratch glass and shows growth rings and fibres; collecting is forbidden in the state park."
+    "Between about 17 and 6 million years ago, the Columbia River basalts erupted from long fissures in vast flows covering tens of thousands of square kilometres each.",
+    "During quiet intervals, lakes and forests grew between flows; at Vantage, waterlogged logs buried in lake mud and ash were sealed by incoming lava and replaced by silica.",
+    "A single basalt flow in a road cut typically shows pillows at wet bases, a thick-columned colonnade, a wavy thin-columned entablature and a bubbly flow top.",
+    "Petrified wood usually scratches glass and shows growth rings and wood fibres; collecting is prohibited inside the state park."
   ],
   "footnotes": {
     "beck": {
       "kind": "digression",
       "title": "The ginkgo",
-      "text": "The ginkgo or maidenhair tree is the last living species of a group of trees that was widespread for more than 200 million years. Wild stands survive only in a few places in China, but it is planted in cities worldwide, and its fan-shaped leaves are easy to recognise. Beck's find of ginkgo wood among the logs gave the park its name."
+      "text": "The ginkgo, or maidenhair tree, is the sole surviving species of a plant group widespread for more than 200 million years. Tiny wild stands linger in parts of China, though its unmistakable fan-shaped leaves now line city streets worldwide. Beck's discovery of fossil ginkgo wood among the Vantage logs gave the state park its name."
     },
     "volume": {
       "kind": "technical",
       "title": "How much lava",
-      "text": "Estimates of the total volume of the Columbia River basalts are around 200,000 cubic kilometres, enough to cover the whole of Washington State about 1 km deep. Most of it, the Grande Ronde basalts, erupted in a few hundred thousand years around 16 million years ago. Floods of lava on this scale are called large igneous provinces, and several in Earth's past came at the same time as mass extinctions."
+      "text": "The Columbia River basalts total roughly 200,000 cubic kilometres, enough lava to bury all of Washington State about a kilometre deep. Most of that volume, the Grande Ronde basalts, erupted within a few hundred thousand years around 16 million years ago. Vast lava provinces on this scale are called large igneous provinces, and even larger ones in Earth's past coincided with mass extinctions."
     }
   }
 }
