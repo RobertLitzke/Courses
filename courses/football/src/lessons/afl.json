@@ -1,0 +1,200 @@
+{
+  "id": "afl",
+  "n": 20,
+  "title": "The other league",
+  "teaches": "Lamar Hunt's American Football League and its shared television money, Sid Gillman's film study and deep passing game, Lance Alworth, Al Davis in Oakland, and the 1966 merger",
+  "parts": [
+    {
+      "title": "Fifty-one to ten",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On January 5, 1964, the San Diego Chargers played the Boston Patriots for the championship of the American Football League at Balboa Stadium, an old concrete bowl in downtown San Diego, in front of 30,127 people. Boston's defense was built on the blitz, sometimes sending eight men at the quarterback. San Diego's coach, Sid Gillman, had written a three-page game plan for it. Its main device was a man in motion before the snap, usually the halfback Paul Lowe, to drag Boston's linebackers out of position before the blitz began."
+        },
+        {
+          "type": "text",
+          "text": "On San Diego's second series the quarterback, Tobin Rote, pitched to the fullback, Keith Lincoln, who ran 67 yards for a touchdown. Lowe ran 58 yards for another before the first quarter was over. In the third quarter Rote threw 48 yards to Lance Alworth for a touchdown. Lincoln finished with 206 yards on 13 carries and seven catches for 123 more, and he threw a 20-yard pass as well. The Chargers won 51 to 10, and the NFL champion Chicago Bears had won their own title a week earlier by 14 to 10. Nobody could know how the two champions compared, because the two leagues did not play each other."
+        }
+      ]
+    },
+    {
+      "title": "The Foolish Club",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The AFL existed because the NFL had turned away a 26-year-old named Lamar Hunt, the son of a Texas oil billionaire. In 1959 Hunt tried to buy the Chicago Cardinals and move them to Dallas, and when the Cardinals' owners refused he asked the league for an expansion team, and it said no to that as well. In August 1959 he and other men the NFL had rejected founded their own league. Its eight owners called themselves the Foolish Club."
+        },
+        {
+          "type": "text",
+          "text": "The AFL began play in 1960 with teams in Boston, Buffalo, New York, Houston, Dallas, Denver, Oakland and Los Angeles,[^texans] the Chargers' first home before they moved to San Diego in 1961. Its most important move came before a game was played. On June 9, 1960, it signed a five-year contract with ABC worth about $2.1 million a year for the whole league, divided equally among the eight teams. It was the first cooperative television plan in pro football, and it kept the weakest AFL teams alive through lean early years; the NFL could not do the same until Congress changed the law for it a year later."
+        },
+        {
+          "type": "text",
+          "text": "The new league needed viewers who did not yet know its players, and it worked for them. ABC put cameras on the field instead of only high above midfield, and the league stitched players' names on the backs of their jerseys, which the NFL would not do until 1970. The AFL also adopted the two-point conversion that colleges had used since 1958, so a touchdown could be followed by a run or pass from the 2-yard line for two points instead of a kick for one.[^twopoint] And it threw the ball far more than the older league did, in large part because of the Chargers' coach."
+        }
+      ]
+    },
+    {
+      "title": "The film collector",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sid Gillman grew up in Minneapolis, where his family owned movie theaters. Working as an usher, he cut the football clips out of the newsreels, took them home and ran them on a projector he had bought, over and over. He was probably the first football coach to study game film this way, and film stayed at the center of his coaching for the rest of his career.[^gillman]"
+        },
+        {
+          "type": "text",
+          "text": "He came to the AFL after five seasons with the NFL's Los Angeles Rams, who reached the 1955 championship game under him and lost it to Cleveland 38 to 14. The Rams fired him after the 1959 team lost its last eight games, and the Chargers hired him for their first season. His teams won the AFL's Western Division in five of its first six years."
+        },
+        {
+          "type": "text",
+          "text": "Gillman's passing game started from the size of the field. A defense had to cover all of it, deep as well as wide, and a receiver running a deep route forced the deep defenders to respect him whether or not the ball came his way. Al Davis, who coached under Gillman in San Diego, put it this way: \"It had been thought of as vertical, the length of the field, but Sid also thought of it as horizontal.\""
+        }
+      ]
+    },
+    {
+      "title": "Two routes, one safety",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most defenses of the early 1960s covered receivers man for man underneath and kept a single free safety deep in the middle, free to help wherever the ball went. Gillman's answer was to send receivers deep on both sides of that safety, a tight end up the seam on one side and Alworth on a post from the other, with the flanker running up the sideline to keep his cornerback there. Against a team that blitzed, he kept both backs in to block, so the quarterback had time for a seven-step drop and a long throw."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Gillman's Chargers against man coverage with one free safety, ringed: the flanker goes up the left sideline, the tight end up the seam and Alworth, the split end, on a post from the right. You are the quarterback.",
+          "task": "Read the free safety, then run the other version",
+          "goal": "read",
+          "options": {
+            "play": "gillman-deep"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The free safety cannot stay in the middle and help on both deep routes at once. Whichever receiver he drifts toward, the other is left with a single defender running behind him, and a fast receiver with a step on a man trailing him is very hard to stop. The quarterback does not have to beat the safety, only watch which way he leans. A defense that answers by playing two safeties deep has one fewer defender near the line, which helps the running game, as Lincoln and Lowe had shown against Boston."
+        }
+      ]
+    },
+    {
+      "title": "Bambi",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The receiver the play was built for was Lance Alworth, who had been a halfback at the University of Arkansas. Both leagues drafted him in 1962. The San Francisco 49ers took him eighth overall in the NFL draft, and the AFL's Oakland Raiders traded his rights to the Chargers, who signed him with Davis doing the recruiting.[^alworth] His teammates called him Bambi, for his young face and the way he ran."
+        },
+        {
+          "type": "text",
+          "text": "Alworth had seven straight seasons of more than 1,000 receiving yards, from 1963 through 1969; the previous record for such a streak was three. In 1965 he caught 69 passes for 1,602 yards, 23.2 yards a catch, with 14 touchdowns. Defenses that put two men on him left the rest of Gillman's receivers in single coverage, which was the point of the design."
+        }
+      ]
+    },
+    {
+      "title": "Davis and the merger",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In January 1963 the Raiders hired Davis, then 33, as head coach and general manager. Oakland had lost its first 13 games of 1962. Davis brought Gillman's deep passing game north, and in 1963 the Raiders went 10 and 4, nine more wins than the year before, and he was named the AFL's coach of the year. The long pass became the Raiders' trademark, and they won the Western Division three years running from 1967."
+        },
+        {
+          "type": "text",
+          "text": "By then the two leagues were bidding against each other for every good college player, and rookie salaries had risen sharply. In April 1966 the AFL owners made Davis their commissioner to win that war. The leagues had an unwritten rule against signing each other's veterans, and in May the NFL's New York Giants broke it by signing Pete Gogolak, a kicker who had played out his option with the AFL's Buffalo Bills. Davis answered by going after the NFL's quarterbacks, such as the Rams' Roman Gabriel and the 49ers' John Brodie, with large offers."
+        },
+        {
+          "type": "text",
+          "text": "While Davis was fighting, Hunt was negotiating in secret with Tex Schramm of the Dallas Cowboys. On June 8, 1966, the leagues announced a merger: a common draft from 1967, a championship game between the two league champions at the end of the 1966 season, and a single league from 1970. Hunt jokingly suggested calling the championship game the Super Bowl, after a bouncing ball his children played with, and the name stuck.[^superbowl] The NFL's Green Bay Packers won the first two, 35 to 10 and 33 to 14, and the scores made the AFL look like a lesser league."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the AFL.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "What did the AFL's 1960 contract with ABC do for its weaker teams?",
+                "choices": [
+                  "It split the money equally among all eight teams",
+                  "It gave the most to the teams in the smallest cities",
+                  "It paid each team for its own games that were shown",
+                  "It let each team sell its own games to local stations"
+                ],
+                "answer": 0,
+                "why": "The league sold its games as one package and divided the money evenly, the first such plan in pro football. Paying extra to small cities or per game shown was not the deal, and selling games one team at a time is what the plan replaced."
+              },
+              {
+                "ask": "In Gillman's deep pass against a single free safety, whom does the quarterback watch?",
+                "choices": [
+                  "The free safety, and which deep route he leans to",
+                  "The middle linebacker, to see whether he blitzes",
+                  "The cornerback on Alworth, to see if he presses",
+                  "The blind-side end, to see whether he rushes"
+                ],
+                "answer": 0,
+                "why": "The safety cannot help on both deep routes, so the throw goes to the one he leaves. The backs stay in to handle any blitz, and the cornerback and end do not decide which deep route is open."
+              },
+              {
+                "ask": "Why did a fast receiver like Alworth help the rest of Gillman's receivers?",
+                "choices": [
+                  "Defenses that doubled him left others one on one",
+                  "He blocked for the others after their catches",
+                  "He drew penalties that set up field goals",
+                  "He took snaps when the quarterback was hurt"
+                ],
+                "answer": 0,
+                "why": "Two defenders on Alworth meant single coverage elsewhere. He was a receiver and not a blocker, a passer or a man playing for penalties."
+              },
+              {
+                "ask": "What set off the end of the war between the leagues in 1966?",
+                "choices": [
+                  "The Giants signed Buffalo's kicker, Pete Gogolak",
+                  "A federal court ruled two leagues broke antitrust law",
+                  "The AFL champion beat the NFL's in an exhibition",
+                  "ABC dropped the AFL, which could no longer pay players"
+                ],
+                "answer": 0,
+                "why": "Gogolak had played out his option with Buffalo, and his signing broke the rule against taking each other's players; within weeks the leagues agreed to merge. The champions had never met, no court ruled against two leagues, and ABC did not drop the AFL."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Lamar Hunt founded the **AFL** after the NFL turned him away, and its 1960 ABC contract shared television money equally among its eight teams.",
+    "**Sid Gillman** studied film before nearly anyone and built a passing game that sent receivers deep across the whole width of the field.",
+    "Against one free safety, deep routes on both sides of him let the quarterback throw to whichever one the safety does not help on.",
+    "After the Giants signed Buffalo's kicker and Al Davis went after NFL quarterbacks, the leagues agreed in June 1966 to merge."
+  ],
+  "footnotes": {
+    "twopoint": {
+      "kind": "technical",
+      "title": "The two-point conversion",
+      "text": "The NCAA adopted the two-point conversion in 1958. The AFL used it in all ten of its seasons, but the NFL left it out of the merged league and did not adopt it until 1994."
+    },
+    "gillman": {
+      "kind": "digression",
+      "title": "The coach in the Hall of Fame",
+      "text": "Gillman was elected to the Pro Football Hall of Fame in 1983 as a coach. Late in his career he worked as an offensive consultant, and in Philadelphia in the late 1970s he taught Ron Jaworski and Harold Carmichael a deep corner route he called \"meet me at the corner.\""
+    },
+    "alworth": {
+      "kind": "digression",
+      "title": "The first from the AFL",
+      "text": "In 1978 Alworth became the first player whose career was mainly in the AFL to be elected to the Pro Football Hall of Fame. The Chargers gave the Raiders three players, Bo Roberson, Hunter Enis and Gene Selawski, for the rights to sign him."
+    },
+    "superbowl": {
+      "kind": "digression",
+      "title": "A toy and a name",
+      "text": "Hunt wrote to Pete Rozelle on July 25, 1966: \"I have kiddingly called it the 'Super Bowl,' which obviously can be improved upon.\" The owners chose \"AFL-NFL World Championship Game\" instead, but newspapers used Hunt's name, and it became official with the third game, in January 1969. Hunt later said it probably came from the Super Ball, a high-bouncing rubber ball his children had."
+    },
+    "texans": {
+      "kind": "digression",
+      "title": "Two teams in Dallas",
+      "text": "The NFL answered the AFL by putting a new team, the Cowboys, in Dallas in 1960, Hunt's own city. Hunt's Dallas Texans won the 1962 AFL title, beating Houston 20 to 17 in the second overtime, the longest pro championship game to that point, and then he moved them to Kansas City, where they became the Chiefs."
+    }
+  }
+}

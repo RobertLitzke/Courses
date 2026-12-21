@@ -1,0 +1,157 @@
+{
+  "id": "rams",
+  "n": 15,
+  "title": "Two quarterbacks and three ends",
+  "teaches": "The Los Angeles Rams of 1950 and 1951: Van Brocklin's 554 yards, Elroy Hirsch moved out wide as the flanker, two receivers stretching one defender, and the 1951 title won on a 73-yard pass",
+  "parts": [
+    {
+      "title": "554 yards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On September 28, 1951, the Los Angeles Rams opened their season against the New York Yanks at the Coliseum. Their regular quarterback, Bob Waterfield, was hurt, so Norm Van Brocklin, the man he had been fighting for the job, started instead.[^jane] Van Brocklin completed 27 of 41 passes for 554 yards and five touchdowns, four of them to Elroy Hirsch, and the Rams won 54 to 14. Nobody has thrown for more yards in an NFL game since."
+        },
+        {
+          "type": "text",
+          "text": "It was not a fluke of one afternoon. The Rams had scored 466 points in twelve games the season before, an average of 38.8 a game that no NFL team has matched, and they did it with a passing game built around two ends and a halfback who had been moved out to the sideline."
+        }
+      ]
+    },
+    {
+      "title": "Three ends",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Clark Shaughnessy, who had rebuilt the T with the Bears, coached the Rams in 1948 and 1949. In 1949 he took Hirsch, a halfback from the Chicago Rockets of the AAFC who had fractured his skull in 1948, and lined him up wide of the formation instead of in the backfield. With Tom Fears at one end, a second end on the line and Hirsch outside as a **flanker**, the Rams effectively had three ends and only two backs behind the quarterback.[^crazylegs]"
+        },
+        {
+          "type": "text",
+          "text": "Three receivers who started near the sideline spread a defense across the whole field. Fears led the league with 84 catches in 1950, and on December 3 of that year he caught 18 passes against Green Bay, a single-game record for half a century.[^owens] The two-back, three-receiver shape the Rams used is the ancestor of the pro set that most NFL teams lined up in through the 1960s and 1970s."
+        }
+      ]
+    },
+    {
+      "title": "Two receivers, one defender",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With receivers spread wide, a quarterback could send two of them into the area of a single defender, one deep and one underneath. The halfback covering that side could not guard both. If he stayed deep with the first receiver, the second was open in front of him; if he came up to stop the short throw, the deep man ran past him. Coaches call it a **high-low** read, and the quarterback makes it by watching that one defender instead of the receivers."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The Rams' three ends against a five-man line, 1951, drawn in general terms. Hirsch runs deep and the tight end runs an out underneath him; the halfback over Hirsch is ringed.",
+          "task": "Make the throw, then run the other version",
+          "goal": "read",
+          "options": {
+            "play": "rams-stretch"
+          }
+        },
+        {
+          "type": "text",
+          "text": "In 1951 Hirsch caught 66 passes for 1,495 yards and 17 touchdowns, and the 17 touchdown catches tied the record Don Hutson had set in 1942. He averaged 22.7 yards a catch, many of them on long throws over a defender who had come up to take someone else."
+        }
+      ]
+    },
+    {
+      "title": "The title on one throw",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Rams carried both of their quarterbacks all season, alternating them by game and sometimes by quarter. They met the Browns again for the championship on December 23, 1951, at the Coliseum before 59,475 people, a year after losing to Cleveland 30 to 28 in the title game. The Rams led 14 to 10 after three quarters and 17 to 10 after a Waterfield field goal, and then Cleveland tied it at 17 with a short touchdown run."
+        },
+        {
+          "type": "text",
+          "text": "Later in the fourth quarter, with Van Brocklin in the game, Fears ran past the Browns' defensive backs, Cliff Lewis and Tommy James, near midfield. Van Brocklin threw long, Fears caught it in stride, and he ran the rest of the way for a 73-yard touchdown. The Rams won 24 to 17. It was their last championship in Los Angeles until Super Bowl LVI, in February 2022.[^dutchman]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the 1950 and 1951 Rams.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Norm Van Brocklin start the game in which he threw for 554 yards?",
+                "choices": [
+                  "Bob Waterfield, the regular starter, was hurt",
+                  "Waterfield had been suspended for the opener",
+                  "The Rams always started the younger man at home",
+                  "Waterfield had retired after the season before"
+                ],
+                "answer": 0,
+                "why": "Waterfield's injury gave Van Brocklin the start. Waterfield was hurt, not suspended or retired, and nothing in the Rams' choice depended on the game being at home."
+              },
+              {
+                "ask": "What did Clark Shaughnessy do with Elroy Hirsch in 1949?",
+                "choices": [
+                  "Moved him from halfback out wide to flanker",
+                  "Moved him to quarterback to share Waterfield's job",
+                  "Made him a full-time safety in a four-deep defense",
+                  "Used him only as a kicker after his skull fracture"
+                ],
+                "answer": 0,
+                "why": "Shaughnessy moved Hirsch from the backfield to the outside, giving the Rams three ends. He did not play quarterback, safety or kicker for the Rams; he was their deep receiver."
+              },
+              {
+                "ask": "A halfback must cover one receiver running deep and another running an out underneath. He comes up for the out. Where should the ball go?",
+                "choices": [
+                  "Deep, to the receiver running past him",
+                  "To the out, before the halfback gets there",
+                  "To the fullback who stayed in to block",
+                  "Out of bounds, since both are covered"
+                ],
+                "answer": 0,
+                "why": "A defender who comes up for the short route has left the deep man alone. The out now has the halfback on it, the fullback is blocking, and the deep receiver is open, not covered."
+              },
+              {
+                "ask": "How did the Rams win the 1951 championship game?",
+                "choices": [
+                  "On a long pass from Van Brocklin to Fears",
+                  "On a Waterfield field goal as time ran out",
+                  "On a fumble returned for a Rams touchdown",
+                  "On Hirsch's fourth touchdown catch of the day"
+                ],
+                "answer": 0,
+                "why": "With the score tied at 17, Fears caught Van Brocklin's long pass near midfield and ran in for a 73-yard touchdown. The winning points came from that pass, not a field goal, a fumble return or a catch by Hirsch."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Norm Van Brocklin threw for 554 yards in 1951, still the NFL record, for a Rams team that had averaged 38.8 points a game in 1950.",
+    "Clark Shaughnessy moved Elroy Hirsch from halfback to **flanker**, giving the Rams three ends and spreading defenses across the field.",
+    "A **high-low** read sends two receivers at one defender and throws to whichever one he leaves.",
+    "Van Brocklin's 73-yard pass to Tom Fears beat Cleveland 24 to 17 for the 1951 title."
+  ],
+  "footnotes": {
+    "jane": {
+      "kind": "digression",
+      "title": "The quarterback and the film star",
+      "text": "Waterfield was married to the actress Jane Russell, and he also kicked for the Rams. He had been the league's most valuable player as a rookie in 1945, when the team still played in Cleveland."
+    },
+    "crazylegs": {
+      "kind": "digression",
+      "title": "Crazylegs",
+      "text": "Hirsch got his nickname at Wisconsin from a wobbling running style that made tacklers miss. After the skull fracture he wore a specially padded helmet, and in 1953 he played himself in a film about his life, Crazylegs."
+    },
+    "owens": {
+      "kind": "digression",
+      "title": "Fifty years",
+      "text": "Fears's 18 catches stood as the NFL record for one game until December 17, 2000, when Terrell Owens of the 49ers caught 20 against the Bears."
+    },
+    "dutchman": {
+      "kind": "digression",
+      "title": "The Dutchman's last title",
+      "text": "Van Brocklin, called the Dutchman, was traded to the Philadelphia Eagles in 1958. In his last season as a player he led them to the 1960 NFL title, a 17 to 13 win over Lombardi's Packers, the only playoff loss of Lombardi's career. A few weeks later he became the first coach of the Minnesota Vikings."
+    }
+  }
+}

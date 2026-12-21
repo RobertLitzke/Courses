@@ -41,7 +41,11 @@ import { hutson } from './hutson';
 import { baughRead } from './baugh';
 import { brownsDraw } from './draw';
 import { splitT } from './splitt';
+import { huffKeys } from './huff';
+import { ramsStretch } from './rams';
+import { gillmanDeep } from './gillman';
+import { namathCheck } from './namath';
 
 export const PLAYS: Readonly<Record<string, Play>> = Object.fromEntries(
-  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher, release, seamDig, sprintOption, hotRoute, fireZone, choiceRoute, smash, zoneRead, wideZone, rpo, quarters, rotation, kickoff, immaculate, holyRoller, musicCity, helmet, phillySpecial, minneapolis, legion, beastQuake, xlix, guardsBack, dorais, hutson, baughRead, brownsDraw, splitT].map((p) => [p.id, p]),
+  [firstDown, powerBox, runFit, curlFlat, flyingWedge, singleWing, sixTwo, tCounter, motionTells, veer, speedOption, umbrella, packersSweep, twoMinute, steelCover2, fourthRusher, release, seamDig, sprintOption, hotRoute, fireZone, choiceRoute, smash, zoneRead, wideZone, rpo, quarters, rotation, kickoff, immaculate, holyRoller, musicCity, helmet, phillySpecial, minneapolis, legion, beastQuake, xlix, guardsBack, dorais, hutson, baughRead, brownsDraw, splitT, huffKeys, ramsStretch, gillmanDeep, namathCheck].map((p) => [p.id, p]),
 );

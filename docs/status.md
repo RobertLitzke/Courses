@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
-| [Xs and Os](#football) | 0.6 beta | 45 | 5 | 0 | 44 | 44 | 0 | 1 |
+| [Xs and Os](#football) | 0.6 beta | 50 | 0 | 0 | 50 | 50 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
-| Xs and Os | 0.6 beta | 2026-12-20 | no: 5 lessons to write, 44 to copy-edit, 44 to fact-check |
+| Xs and Os | 0.6 beta | 2026-12-20 | no: 50 to copy-edit, 50 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -833,16 +833,16 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 10 | The war and the end of the sixty-minute man (`platoons`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Why players once played both ways, Fritz Crisler's platoons against Army in 1945, the NFL's wartime free substitution, the college rollback of 1953, and the personnel groups that specialists made possible. |
 | 11 | Four players in 1946 (`pioneers`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | How a stadium lease ended the NFL's ban, Paul Brown's Cleveland Browns of the AAFC with Marion Motley and Bill Willis, the draw play, and the slower fight over the quarterback position. |
 | 12 | Leave him unblocked (`option`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Don Faurot's split T at Missouri in 1941, why spreading the line and leaving one defender unblocked solves the running game's count, the pitch-or-keep read on the conflict defender, and how the split T reached Oklahoma. |
-| 13 | The ambush in Philadelphia (`umbrella`) |  | planned, listed as coming |  | The Browns' first NFL game in 1950, Steve Owen's Umbrella defense, and four deep defenders. |
-| 14 | How did the Giants build the modern 4-3? (`fourthree`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker. |
-| 15 | The 1951 Rams (`rams`) |  | planned, listed as coming |  | Waterfield and Van Brocklin, Elroy Hirsch at flanker, and stretching one defender with two receivers. |
-| 16 | Why is the 1958 championship called the greatest game? (`tv`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Unitas and Berry, television, the AFL's passing game and Super Bowl III. |
-| 17 | Why does an offense count the defenders in the box? (`gaps`) |  | done |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
-| 18 | Why could everyone see the Packers sweep coming? (`sweep`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Lombardi's power sweep, running to daylight, Jim Brown and Gale Sayers, and the I formation. |
-| 19 | The I and the Wishbone (`wishbone`) |  | planned, listed as coming |  | The I formation at VMI and USC, Emory Bellard's Wishbone at Texas in 1968, and the triple option. |
-| 20 | The other league (`afl`) |  | planned, listed as coming |  | The AFL, Sid Gillman's vertical passing, Al Davis and Lance Alworth. |
-| 21 | Super Bowl III (`namath`) |  | planned, listed as coming |  | Namath's guarantee, Matt Snell behind Winston Hill, audibles against the blitz, and the Colts' misses. |
-| 22 | Why did kickers start kicking sideways? (`toe`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
+| 13 | The Giants' umbrella (`umbrella`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | How Steve Owen's Giants shut out the Browns in 1950, the umbrella defense that dropped its ends into the flats, four deep defenders and the coverage names that come from them, and the ballhawks of the 1950s. |
+| 14 | Landry, Huff and the 4-3 (`fourthree`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | How Tom Landry turned the umbrella into the 4-3, gap letters and technique numbers, Sam Huff reading his keys as the first star middle linebacker, and the Giants' defense against Jim Brown in 1958. |
+| 15 | Two quarterbacks and three ends (`rams`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | The Los Angeles Rams of 1950 and 1951: Van Brocklin's 554 yards, Elroy Hirsch moved out wide as the flanker, two receivers stretching one defender, and the 1951 title won on a 73-yard pass. |
+| 16 | The Greatest Game (`tv`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | The 1958 championship in order: Marchetti's tackle on Gifford, Unitas and Berry and the timed throws of the tying drive, the first sudden-death overtime, and how television money changed the league. |
+| 17 | Jim Brown against eight in the box (`gaps`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Jim Brown's nine seasons, why defenses brought an eighth man near the ball, counting the box, down blocks, double teams and pulls, and the run fits that gang-tackled a great runner. |
+| 18 | Why could everyone see the Packers sweep coming? (`sweep`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Lombardi's power sweep and the eight-hour clinic, two pulling guards and the tight end's option block, running to daylight, and Gale Sayers. |
+| 19 | The I and the Wishbone (`wishbone`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | The I formation's deep tailback, the give-or-keep read and the veer's triple option, Emory Bellard's wishbone at Texas in 1968, and assignment football as the defense's answer. |
+| 20 | The other league (`afl`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Lamar Hunt's American Football League and its shared television money, Sid Gillman's film study and deep passing game, Lance Alworth, Al Davis in Oakland, and the 1966 merger. |
+| 21 | Super Bowl III (`namath`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Joe Namath's guarantee, calling plays at the line against the Colts' blitzes and rotating zone, Matt Snell running behind Winston Hill, and the Colts' missed chances. |
+| 22 | Why did kickers start kicking sideways? (`toe`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Straight-on and soccer-style kicking, the goalposts' move in 1974, and Groza, Gogolak and Blanda. |
 | 23 | How did 1970s defenses choke the game down? (`seventies`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back. |
 | 24 | Why did teams take a lineman off the field? (`threefour`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 3-4 front, the nose tackle, and the disguised fourth rusher. |
 | 25 | Why did the Chargers call their passes by number? (`coryell`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Air Coryell, the numbered route tree, vertical stretches and the receiving tight end. |

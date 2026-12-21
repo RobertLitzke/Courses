@@ -96,6 +96,13 @@
         {
           "type": "text",
           "text": "The same freedom lets a modern coach change players by situation, not just by possession. Offenses name their groups with two digits, the first counting running backs and the second tight ends, so **11 personnel** is one back and one tight end, with three wide receivers, and **21 personnel** is two backs and one tight end. When an offense sends in an extra receiver, the defense often answers with an extra defensive back, a fifth back, the nickel, and a sixth, the dime.[^nickel] Defensive coaches now watch which players run onto the field before they call their own."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "personnel",
+          "caption": "Pick an offensive personnel group and see the defensive package that usually meets it today.",
+          "task": "Look at three personnel groups",
+          "goal": "pick"
         }
       ]
     },

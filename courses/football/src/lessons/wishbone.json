@@ -1,0 +1,174 @@
+{
+  "id": "wishbone",
+  "n": 19,
+  "title": "The I and the Wishbone",
+  "teaches": "The I formation's deep tailback, the give-or-keep read and the veer's triple option, Emory Bellard's wishbone at Texas in 1968, and assignment football as the defense's answer",
+  "parts": [
+    {
+      "title": "Fourth and three in Fayetteville",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On December 6, 1969, the two best teams in college football met in the rain at Razorback Stadium in Fayetteville, Arkansas. Texas was first in the polls and Arkansas second, President Richard Nixon was in the stands, and it was the hundredth season of the college game. Arkansas led 14 to 0 going into the fourth quarter."
+        },
+        {
+          "type": "text",
+          "text": "On the first play of the fourth, Texas's quarterback, James Street, scrambled 42 yards for a touchdown and then ran in a two-point conversion himself. With under five minutes left, Texas faced fourth and 3 at its own 43. The coach, Darrell Royal, called a pass, and Street threw deep to Randy Peschel, who caught it over his shoulder between two defenders at the Arkansas 13. Two plays later Jim Bertelsen scored, the extra point made it 15 to 14, and Texas won the national championship. Its offense averaged more than 44 points a game that season, from a backfield Texas had first used only the season before."
+        }
+      ]
+    },
+    {
+      "title": "The deep tailback",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "College offenses of the 1960s had been looking for ways to give a runner time to read. Tom Nugent at Virginia Military Institute is usually credited with the **I formation**, around 1950: the fullback directly behind the quarterback and the tailback behind him, six or seven yards deep. From there the tailback stands up and sees the whole defense before the handoff, and he can go either way with equal ease.[^nugent]"
+        },
+        {
+          "type": "text",
+          "text": "John McKay's USC made the I famous. It won the 1962 national championship with it, and two of McKay's tailbacks won the Heisman Trophy in the I, Mike Garrett in 1965 and O. J. Simpson in 1968. The I gave the ball to one great back again and again. Texas went the other way, toward a backfield in which the defense could not know who would get the ball."
+        }
+      ]
+    },
+    {
+      "title": "Give or keep",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Faurot's option had read one man on the edge. In the mid-1960s Bill Yeoman at the University of Houston added a second read inside it. On the **veer**, the quarterback takes the snap and puts the ball in the stomach of a back diving into the line, the **mesh**. The tackle on that side leaves the defender over him unblocked and runs past him to block someone farther downfield. As the quarterback rides the ball forward with the dive back for a step, he watches that unblocked defender."
+        },
+        {
+          "type": "text",
+          "text": "If the defender stays outside, waiting for the quarterback, the quarterback lets go of the ball and the dive back has the gap. If the defender crashes inside to tackle the dive back, the quarterback pulls the ball out and runs outside, into the space the defender left."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The inside veer: the dive back goes right, and the defensive tackle over the right tackle, ringed, is left unblocked. You are the quarterback.",
+          "task": "Make the give-or-keep read, then run the other version",
+          "goal": "read",
+          "options": {
+            "play": "veer"
+          }
+        },
+        {
+          "type": "text",
+          "text": "If the quarterback keeps, he runs on down the line at the next defender and reads him for pitch or keep, as Faurot's quarterbacks did. Two defenders go unblocked, and the ball can end up with any of three players, the dive back, the quarterback or the pitch man. That is the **triple option**. The read happens in about half a second, with the ball in another player's stomach and a large man running at the quarterback, so option teams rehearsed the mesh until the decision came from the defender's first step, not from thought."
+        }
+      ]
+    },
+    {
+      "title": "Bellard's wishbone",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Texas opened the 1968 season with a tie against Houston and a loss to Texas Tech. Royal's assistant Emory Bellard had spent the summer building a new backfield for the triple option: the fullback directly behind the quarterback, close enough to dive into the line on every play, and two halfbacks behind and to each side of him, one to be the pitch man and the other to lead the way. Drawn on paper it looked like the wishbone of a chicken.[^wishbone] Royal put Street in at quarterback during the Tech game, and Texas did not lose again until the Cotton Bowl of January 1, 1971, thirty straight wins."
+        },
+        {
+          "type": "text",
+          "text": "The wishbone spread fast. Oklahoma ran it to national titles in 1974 and 1975, and Alabama's Bear Bryant, after two ordinary seasons, studied it with Royal and switched to it in 1971;[^bryant] his teams won three national championships in the decade with it."
+        }
+      ]
+    },
+    {
+      "title": "Assignment football",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A defense facing the triple option cannot just be more aggressive, because aggression is what the reads punish. It has to give every defender a single job: one man takes the dive, one takes the quarterback and one takes the pitch, on every play, and none of them leaves his job to chase the ball. Coaches call it **assignment football**. The offense then shifts its blocking or its formation so that the defender assigned to the quarterback is blocked, and someone else has to take him."
+        },
+        {
+          "type": "text",
+          "text": "The triple option faded at the top of the game because defenses got faster, so one linebacker could sometimes take the quarterback and still reach the pitch, and because it hits the quarterback on nearly every play, which few teams could afford with a passer they needed all season. The pros never adopted it. It survived at the service academies, where its discipline suits players smaller than their opponents,[^flexbone] and the read itself came back decades later from the shotgun."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the I and the wishbone.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "What did the I formation give a tailback?",
+                "choices": [
+                  "Depth to see the defense, and an even start to either side",
+                  "A shorter run to the line, so he reached the hole sooner",
+                  "A lead blocker who pulled from the line on every play",
+                  "A start beside the quarterback, ready to take a pitch"
+                ],
+                "answer": 0,
+                "why": "Six or seven yards deep, the tailback reads the defense and can go either way. Depth makes his run longer, not shorter, the fullback in front of him is a back, not a pulling lineman, and backs side by side are a different formation."
+              },
+              {
+                "ask": "On the veer's first read, the unblocked tackle crashes down on the dive back. What should the quarterback do?",
+                "choices": [
+                  "Pull the ball and keep it, running where the tackle left",
+                  "Give it to the dive back, who has the hole he was promised",
+                  "Pitch it at once to the trailing halfback",
+                  "Throw a forward pass to the dive back in the flat"
+                ],
+                "answer": 0,
+                "why": "A crashing defender has left his spot, so the quarterback keeps. Giving puts the ball into the tackle's arms, the pitch comes later on the edge, and the dive back is running into the line, not a route."
+              },
+              {
+                "ask": "What makes the triple option triple?",
+                "choices": [
+                  "Two defenders are read, so three players may get the ball",
+                  "Three running backs line up behind the quarterback",
+                  "The quarterback may pitch, hand off or throw on every snap",
+                  "Three offensive linemen leave their men unblocked at once"
+                ],
+                "answer": 0,
+                "why": "The dive read and the pitch read together give three possible carriers. The wishbone happens to have three backs, but the veer runs the same plays with two backs behind the quarterback; the pass is not part of it; and only two defenders are left unblocked."
+              },
+              {
+                "ask": "How does a defense play assignment football against the triple option?",
+                "choices": [
+                  "It gives one man the dive, one the quarterback, one the pitch",
+                  "It sends every defender at the quarterback before he reads",
+                  "It drops eight men into coverage and dares the offense to run",
+                  "It shifts its whole line toward the side of the halfbacks"
+                ],
+                "answer": 0,
+                "why": "Each defender keeps a single job and does not chase the ball. Sending everyone at the quarterback is the aggression the reads punish, dropping eight gives up the run, and shifting the line does not cover all three carriers."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "The **I formation** set the tailback deep enough to read the defense and go either way, and USC won Heisman Trophies with it.",
+    "Bill Yeoman's **veer** read one defender for give or keep and the next for pitch or keep, making the **triple option**.",
+    "Emory Bellard's **wishbone** put three backs behind the quarterback, and Texas won thirty straight games and the 1969 title with it.",
+    "Defenses answered with **assignment football**, one defender each for the dive, the quarterback and the pitch."
+  ],
+  "footnotes": {
+    "nugent": {
+      "kind": "technical",
+      "title": "Who invented the I",
+      "text": "The I formation's origins are disputed. Formations with the backs stacked behind the quarterback were tried around 1900 at Northwestern and in the 1910s by Bob Zuppke at Illinois. Nugent's VMI teams of 1950 were the first to build a whole offense on it, and his later Maryland teams spread it further."
+    },
+    "wishbone": {
+      "kind": "digression",
+      "title": "Naming the wishbone",
+      "text": "Texas did not have a name for the formation at first. A Houston sportswriter, Mickey Herskowitz, said it looked like a pulley-bone, the wishbone of a chicken, and the name stuck."
+    },
+    "flexbone": {
+      "kind": "technical",
+      "title": "The flexbone",
+      "text": "The academies and a few other schools run the triple option from the flexbone, which moves the wishbone's two halfbacks up beside the ends of the line as slotbacks. From there they can go in motion to become the pitch man, block, or run routes. Paul Johnson won two Division I-AA national titles with it at Georgia Southern before taking it to Navy and Georgia Tech."
+    },
+    "bryant": {
+      "kind": "digression",
+      "title": "Bryant's switch",
+      "text": "Bryant's Alabama had gone 6 and 5 in 1969 and 6, 5 and 1 in 1970. He spent part of the 1971 off-season in Austin learning the wishbone from Royal and installed it in secret before the season opener, a 17 to 10 win at USC."
+    }
+  }
+}

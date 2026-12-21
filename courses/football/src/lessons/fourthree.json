@@ -1,110 +1,82 @@
 {
   "id": "fourthree",
   "n": 14,
-  "title": "How did the Giants build the modern 4-3?",
-  "teaches": "Paul Brown's passing, reintegration in 1946, the umbrella defense and the middle linebacker",
+  "title": "Landry, Huff and the 4-3",
+  "teaches": "How Tom Landry turned the umbrella into the 4-3, gap letters and technique numbers, Sam Huff reading his keys as the first star middle linebacker, and the Giants' defense against Jim Brown in 1958",
   "parts": [
     {
-      "title": "The team from the other league",
+      "title": "Eight yards",
       "blocks": [
         {
           "type": "text",
-          "text": "In September 1950 the Cleveland Browns played their first NFL game, in Philadelphia, against the league champion Eagles. The Browns came from the All-America Football Conference, a rival league that had folded after four seasons, all four of which the Browns had won. NFL people thought of the AAFC as a minor league. Cleveland won 35 to 10, with quarterback Otto Graham throwing for three touchdowns, and went on to win the NFL title in its first season too."
+          "text": "On December 14, 1958, the Cleveland Browns came to Yankee Stadium needing only a tie to win their conference. On their first play from scrimmage their fullback, Jim Brown, ran 65 yards for a touchdown. The Giants fought back to 10 to 10, and with about two minutes left, in falling snow, Pat Summerall kicked a 49-yard field goal to win it 13 to 10 and force a playoff."
         },
         {
           "type": "text",
-          "text": "Two weeks after the Eagles game the New York Giants came to Cleveland and won 6 to 0, the first time the Browns had ever been shut out. Their coach, Steve Owen, had spent the off-season studying film of the Browns' passing game, and he had a new defense ready. That defense, the umbrella, was the forerunner of the 4-3."
+          "text": "The playoff was a week later on the same field, before 61,254 people. Brown had led the league with 1,527 yards that season, and the Giants' plan was to make sure that wherever he went, their middle linebacker, Sam Huff, went too. Brown carried seven times for 8 yards. Charlie Conerly ran 10 yards for a touchdown, Summerall kicked a field goal, and the Giants won 10 to 0. Cleveland did not score a point."
         }
       ]
     },
     {
-      "title": "Paul Brown's offense",
+      "title": "From the umbrella to the 4-3",
       "blocks": [
         {
           "type": "text",
-          "text": "The Browns were built by their coach, Paul Brown, who ran a pro team the way no one had before. He hired full-time assistant coaches, gave players thick playbooks and tested them on the contents, studied film of opponents frame by frame, and called the plays himself from the sideline by sending in **messenger guards**, alternating two guards with the next call. His teams were drilled to run every route to a precise depth and timing, a passing game of planned spots rather than improvisation."
+          "text": "The defense came from the umbrella. Tom Landry, the umbrella's left halfback, became a player-coach in 1954 and the Giants' full-time defensive coach in 1956, on a staff that also had Vince Lombardi running the offense. Landry[^engineer] took the shape the umbrella made after the snap and made it the alignment before it: four linemen, three linebackers, two cornerbacks and two safeties. The ends of the old six-man line stood up off the line as outside linebackers, and a single linebacker stood in the middle behind the four linemen. That is the **4-3**."
         },
         {
           "type": "text",
-          "text": "Otto Graham ran it. In his ten seasons as the Browns' quarterback, four in the AAFC and six in the NFL, the team played in its league's championship game every year and won seven of them, a record no other quarterback has matched. His ends, Dante Lavelli and Mac Speedie, ran Brown's timed routes, and his halfback Dub Jones went out as a receiver from the backfield."
-        },
-        {
-          "type": "text",
-          "text": "And the Browns had **Marion Motley**. A 238-pound fullback, he ran the draw, a play designed to let a big back hit a defense that was rushing the passer, and the trap, where a guard pulls to block a defensive lineman who has been let across the line. On passing plays he stayed back and blocked, and few pass rushers could get past him. A fullback who could protect Graham let Brown send four receivers out on every pass.[^draw]"
+          "text": "Landry's front four, Andy Robustelli, Dick Modzelewski, Rosey Grier[^grier] and Jim Katcavage, had a different job from the rushers of the 1940s. Each was responsible for a gap, a space between two blockers, and each had to hold it and keep blockers off the linebackers behind him. The man they protected most was Huff, a rookie from West Virginia in 1956 who took over the middle when the starter was hurt early that season."
         }
       ]
     },
     {
-      "title": "1946",
+      "title": "Gaps and techniques",
       "blocks": [
         {
           "type": "text",
-          "text": "Motley and Willis were two of the four Black players who broke professional football's color ban in 1946, the year before Jackie Robinson joined the Brooklyn Dodgers. Paul Brown had coached both before, Motley at a navy training station during the war and Willis at Ohio State, and he signed them because they were the players he wanted. Both are in the Hall of Fame."
+          "text": "Coaches name the gaps along the offensive line by letter, counting out from the ball. The **A gap** is between the center and a guard, the **B gap** between the guard and the tackle, the **C gap** outside the tackle and the **D gap** outside the tight end. A defense has to put a man in every gap a runner might use, on both sides of the center, and Landry's 4-3 did it with four linemen and three linebackers."
         },
         {
           "type": "text",
-          "text": "Opponents stepped on their hands in the pile and swung at them after the whistle, and on road trips they were sometimes barred from the team hotel. In 1946 the Browns had to leave both men at home for a game in Miami, where state law banned Black and white players from the same field. Integration came slowly after that; it took until 1962 for every NFL team to have a Black player."
+          "text": "Where a defensive lineman lines up is called by a **technique** number. In the common modern system, even numbers are head up on a blocker and most odd numbers a shade to his outside, so a 3 technique is on the guard's outside shoulder and a 5 technique on the tackle's. The numbering came later than Landry, and staffs vary it, but it follows his idea of tying every alignment to a gap."
+        },
+        {
+          "type": "diagram",
+          "id": "gaps",
+          "caption": "The gaps, in yellow, on both sides of the line, and on the right the technique numbers where a defensive lineman can line up."
         }
       ]
     },
     {
-      "title": "The umbrella",
+      "title": "Reading the guards",
       "blocks": [
         {
           "type": "text",
-          "text": "Owen's answer to the Browns began from a familiar shape, six men on the line, a linebacker and four backs: two halfbacks wide and two safeties deep. In the usual way of playing it, the two defensive ends rushed the passer with the four linemen in the middle. In Owen's **umbrella**, the ends lined up on the line as usual and, at the snap, turned and ran back into coverage, to the flats on each side. The four men in the middle rushed. The linebacker watched Motley."
-        },
-        {
-          "type": "text",
-          "text": "At the snap the defense became four rushers, three underneath defenders and four deep, the four backs opening wide like the ribs of an umbrella. Short passes into the flats, which a six-man rush left open, now had a defender standing in them. Graham completed no passes in the first half of that 6 to 0 game. Play the quarterback below against both versions of the end's job."
+          "text": "Landry built his defense on **keys**. Each defender was told which offensive player to watch at the snap and what each movement meant. Huff's keys were the two guards in front of him. A guard who pulled was running to where the ball was going, so Huff went with him; guards who stepped back to protect the quarterback meant a pass, so Huff dropped to the middle of the field. Against the Browns he added Brown himself: wherever the fullback went, Huff went."
         },
         {
           "type": "interactive_diagram",
           "id": "board",
-          "caption": "A Browns pass against the six-man line. The ringed end either rushes or drops to the flat at the snap. You are the quarterback.",
-          "task": "Read the end and pick a receiver, then run the other version",
+          "caption": "Sam Huff against the Browns, late 1950s, drawn in general terms. Huff, ringed, watches the two guards. You are Huff.",
+          "task": "Read the guards, then run the other version",
           "goal": "read",
           "options": {
-            "play": "umbrella"
+            "play": "huff-keys"
           }
         },
         {
           "type": "text",
-          "text": "The Browns adjusted. They beat the Giants in a playoff that December and won the championship, and Brown's passing kept winning through the 1950s. But the umbrella had shown that a defense could take two men off the rush and still pressure the passer, and that the space underneath could be covered by players dropping from the line."
+          "text": "With four linemen keeping blockers off him, the **middle linebacker** became the defense's most important player, the one who called the signals and made the tackles.[^middle] Huff was on the cover of Time in 1959, and in 1960 CBS put a microphone in his shoulder pads for a television special.[^huff] By the early 1960s nearly every NFL team played a 4-3, and it stayed the league's base defense for decades."
         }
       ]
     },
     {
-      "title": "Landry's 4-3",
+      "title": "Two assistants",
       "blocks": [
         {
           "type": "text",
-          "text": "One of the halfbacks in Owen's umbrella was a young player named Tom Landry, who also helped run the defense. By the mid-1950s Landry was the Giants' defensive coach, and he made the umbrella's shape after the snap the starting alignment: four linemen, three linebackers, two cornerbacks and two safeties. The ends of the old six-man line became the outside linebackers, standing up off the line, and the umbrella's lone linebacker became the man in the middle of three. That is the **4-3**."
-        },
-        {
-          "type": "text",
-          "text": "The man in the middle was **Sam Huff**, a rookie in 1956. Huff's job was to read the offense's guards and backs at the snap and go wherever the ball went, inside against the run or back into the middle zone against the pass. With four linemen keeping blockers off him, the **middle linebacker** became the defense's most important player, the one who called the signals and made the tackles, the defensive equivalent of the T quarterback.[^middle] The Giants won the 1956 championship, beating the Bears 47 to 7, and their defense became the most famous in football.[^huff]"
-        },
-        {
-          "type": "text",
-          "text": "Landry built his 4-3 on reading keys, not guessing, the same idea every linebacker still uses. Each defender watched one offensive player and reacted to what he did. The four-man rush kept enough men in coverage to stop the passing game the Browns had built, and the three linebackers could still fill against the run. By the early 1960s nearly every NFL team played a 4-3, and it remained the base defense of the league for decades."
-        }
-      ]
-    },
-    {
-      "title": "The ballhawks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "With four men deep on every down, the defensive back became a star. **Emlen Tunnell**, the umbrella's safety, was the Giants' first Black player, in 1948, and he retired in 1961 holding the career record for interceptions, with 79. In 1967 he became the first Black player elected to the Pro Football Hall of Fame."
-        },
-        {
-          "type": "text",
-          "text": "**Dick \"Night Train\" Lane** made the Los Angeles Rams in 1952 as a walk-on with no college football to speak of, and intercepted 14 passes in his twelve-game rookie season. No one has intercepted more in a season since, even with longer schedules. He played cornerback with a ferocity that pushed the league to restrict how defenders could tackle around the head.[^lane]"
-        },
-        {
-          "type": "text",
-          "text": "The defenses of this lesson are recognizably modern: four rushers, three linebackers, four defensive backs, coverage zones underneath and deep. Over the next twenty years offenses learned to attack them with sweeps, timing routes and the vertical passing game of the American Football League, a rival league from 1960, and defenses answered with the fronts and coverages of the 1970s."
+          "text": "The Giants won the 1956 championship 47 to 7 over the Bears and reached the title game again in 1958, 1959, 1961, 1962 and 1963. Their two famous assistants did not stay. Lombardi left for Green Bay in 1959, and Landry left after that season to coach a new team in Dallas. Their teams met for the NFL championship in 1966 and again in 1967."
         }
       ]
     },
@@ -114,64 +86,53 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Five questions on the Browns and the 4-3.",
-          "task": "Answer all five",
+          "caption": "Four questions on Landry's 4-3.",
+          "task": "Answer all four",
           "options": {
             "items": [
               {
-                "ask": "What did the Giants' umbrella defense do differently at the snap?",
+                "ask": "How did Landry's 4-3 relate to Owen's umbrella?",
                 "choices": [
-                  "The two defensive ends dropped from the line into the flats, so four rushed, three covered underneath and four played deep",
-                  "All six linemen rushed",
-                  "Both safeties blitzed",
-                  "The linebacker lined up on the line"
+                  "It set up before the snap in the umbrella's later shape",
+                  "It added a seventh lineman to stop the run on early downs",
+                  "It replaced the middle linebacker with a third safety",
+                  "It moved both of its safeties up to the line to blitz"
                 ],
                 "answer": 0,
-                "why": "Dropping the ends turned a six-man line into a four-man rush with seven in coverage. Six rushing was the old way, safeties stayed deep, and the linebacker watched Motley."
+                "why": "The umbrella dropped its ends at the snap into four rushers, three underneath and four deep, and Landry lined up in that shape from the start. The 4-3 has four linemen, not seven, keeps a middle linebacker rather than a third safety, and plays its safeties deep."
               },
               {
-                "ask": "Against the umbrella, why was the halfback in the flat no longer open?",
+                "ask": "Which gap lies between the offensive guard and the tackle?",
                 "choices": [
-                  "The defensive end who used to rush now dropped straight into the flat",
-                  "A safety came down from deep to cover the flat",
-                  "The linebacker moved out to the flat before the snap",
-                  "The cornerback on that side pressed the halfback at the line"
+                  "The B gap",
+                  "The A gap",
+                  "The C gap",
+                  "The D gap"
                 ],
                 "answer": 0,
-                "why": "The end's drop put a defender in the flat at the snap. The umbrella kept both safeties deep, its linebacker stayed in the middle watching Motley, and the halfbacks played off, not pressed."
+                "why": "Gaps are lettered from the center outward: A between center and guard, B between guard and tackle, C outside the tackle and D outside the tight end."
               },
               {
-                "ask": "How did Landry's 4-3 grow out of the umbrella?",
+                "ask": "At the snap Huff sees a guard pull along the line toward the sideline. What does it tell him?",
                 "choices": [
-                  "It lined up before the snap in the shape the umbrella took after it: four linemen, three linebackers, four backs",
-                  "It added a seventh lineman",
-                  "It removed the middle linebacker",
-                  "It moved the safeties to the line"
+                  "The ball is likely going the way the guard runs",
+                  "The quarterback is about to drop back and throw",
+                  "The play will be a run straight up the middle",
+                  "The guard has missed his block and the play is broken"
                 ],
                 "answer": 0,
-                "why": "The 4-3 is the umbrella's post-snap shape as a starting alignment. It has four linemen, not seven, its middle linebacker is its heart, and its safeties play deep."
+                "why": "A pulling guard runs ahead of the ball carrier, so Huff goes with him. Guards who step back show a pass, a guard who leaves the middle is not leading a run there, and a pull is part of the play, not a missed block."
               },
               {
-                "ask": "Why was a fullback like Marion Motley so valuable to Paul Brown's passing game?",
+                "ask": "What happened to Jim Brown in the Giants' 10 to 0 playoff win in December 1958?",
                 "choices": [
-                  "He could stay in and block pass rushers, letting four receivers go out",
-                  "He was fast enough to run deep routes from the backfield",
-                  "He could take direct snaps and throw",
-                  "He drew the linebacker inside on every pass by faking a run"
+                  "He carried seven times for 8 yards",
+                  "He ran 65 yards for the only touchdown",
+                  "He fumbled twice inside his own 20",
+                  "He left hurt on the opening kickoff"
                 ],
                 "answer": 0,
-                "why": "A fullback who stops rushers frees the receivers to run their routes. Motley's value was power, not deep speed; Graham took the snaps and threw; and his job on passes was protection rather than a fake."
-              },
-              {
-                "ask": "Why was the 4-3's middle linebacker called the defensive equivalent of the T quarterback?",
-                "choices": [
-                  "He read the offense at the snap, called the defense's signals and went wherever the ball went",
-                  "He lined up directly behind the center, as the T quarterback did",
-                  "He was the only defender allowed to call timeouts",
-                  "He took the ball away more often than any other defender"
-                ],
-                "answer": 0,
-                "why": "With four linemen keeping blockers off him, the Mike was free to read and react, and he ran the defense the way the quarterback ran the offense. Where he stood was a coincidence of the drawing, timeouts were not his job, and the ballhawks in the secondary made most interceptions."
+                "why": "The Giants keyed on Brown and held him to 8 yards on seven carries. His 65-yard touchdown came a week earlier in the regular season, and the Giants won 10 to 0 by stopping him, not through his fumbles or an injury."
               }
             ]
           }
@@ -180,31 +141,31 @@
     }
   ],
   "summary": [
-    "Paul Brown's Cleveland Browns won all four AAFC titles and the 1950 NFL title with organized timed passing, film study, **messenger guards**, Otto Graham at quarterback and Marion Motley protecting him.",
-    "In 1946 Kenny Washington and Woody Strode (Rams) and Marion Motley and Bill Willis (Browns) broke pro football's **color ban**, a year before baseball's.",
-    "Steve Owen's **umbrella** of 1950 dropped the two ends of a six-man line into the flats at the snap, rushing four, covering three underneath and four deep; it shut out the Browns 6 to 0.",
-    "Tom Landry made that shape the starting alignment, the **4-3**, with Sam Huff as a **middle linebacker** reading keys; it became football's base defense for decades."
+    "Tom Landry made the umbrella's after-the-snap shape the starting alignment: the **4-3**, with four linemen, three linebackers and four defensive backs.",
+    "Gaps are lettered out from the center, A to D, and **technique** numbers name where a lineman lines up.",
+    "Sam Huff read his **keys**, the two guards and Jim Brown, and made the middle linebacker the defense's star.",
+    "The Giants held Brown to 8 yards in the 1958 playoff, and their assistants Landry and Lombardi went on to Dallas and Green Bay."
   ],
   "footnotes": {
-    "draw": {
-      "kind": "technical",
-      "title": "The draw play",
-      "text": "On a draw the offensive line sets up as if to pass, inviting the defensive linemen to rush upfield, and the quarterback drops back and hands the ball to a back, who runs through the gaps the rushers have left. It works best against a defense that is rushing hard, which is why it suited Motley against defenses chasing Graham."
-    },
     "middle": {
       "kind": "digression",
       "title": "Who invented the middle linebacker",
-      "text": "The Bears' Bill George is often credited with inventing the position in 1954. He was a middle guard on a five-man line who started dropping back off the line to cover short passes, and the Bears made it his job. Several teams arrived at the same idea in the same few years, and the Giants were the ones who built a system around it."
+      "text": "The Bears' Bill George is often credited with the position. A middle guard on a five-man line, he began in 1954 to drop back off the line to cover short passes, and the Bears made it his job. Several teams arrived at the same idea in the same few years, and the Giants were the ones who built a system around it."
     },
     "huff": {
       "kind": "digression",
       "title": "Wired for sound",
-      "text": "In 1960 CBS put a radio microphone in Sam Huff's shoulder pads for a documentary, The Violent World of Sam Huff, so that viewers heard the hits and the shouting on the field for the first time. It made a middle linebacker a television star."
+      "text": "The Violent World of Sam Huff, narrated by Walter Cronkite, let viewers hear the hits and the shouting on the field for the first time."
     },
-    "lane": {
+    "grier": {
       "kind": "digression",
-      "title": "Night Train",
-      "text": "Lane got his nickname as a Rams rookie from a record, Buddy Morrow's Night Train, that teammate Tom Fears kept playing. His high tackles around the neck became known as Night Train necktie tackles, and the league later banned grabbing the face mask and tackling by the neck."
+      "title": "Rosey Grier",
+      "text": "Rosey Grier was traded to the Rams in 1963 and played on their Fearsome Foursome line. In 1968 he was guarding Robert F. Kennedy at the Ambassador Hotel and helped wrestle the gun away from Kennedy's assassin."
+    },
+    "engineer": {
+      "kind": "digression",
+      "title": "The engineer",
+      "text": "Landry flew 30 combat missions as a B-17 co-pilot over Europe in World War II, then played at the University of Texas. He earned a degree in industrial engineering at the University of Houston in 1952, during his playing years with the Giants."
     }
   }
 }

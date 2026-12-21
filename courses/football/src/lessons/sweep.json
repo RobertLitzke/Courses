@@ -2,14 +2,14 @@
   "id": "sweep",
   "n": 18,
   "title": "Why could everyone see the Packers sweep coming?",
-  "teaches": "Lombardi's power sweep, running to daylight, Jim Brown and Gale Sayers, and the I formation",
+  "teaches": "Lombardi's power sweep and the eight-hour clinic, two pulling guards and the tight end's option block, running to daylight, and Gale Sayers",
   "parts": [
     {
       "title": "Eight hours on one play",
       "blocks": [
         {
           "type": "text",
-          "text": "In June 1963 Vince Lombardi spoke at a coaching clinic in Reno, Nevada. His Green Bay Packers had won the last two NFL championships, and the coaches in the room expected to hear about his whole offense. Lombardi talked about one play, the Packers sweep. He showed film of it, drew every defense he had seen it run against, explained how each blocker adjusted to each one, and took questions. He talked for eight hours."
+          "text": "In June 1963 Vince Lombardi spoke at a coaching clinic in Reno, Nevada. He had run the Giants' offense from 1954 to 1958, and the Green Bay Packers, whom he had coached since 1959, had won the last two NFL championships. The coaches in the room expected to hear about his whole offense. Lombardi talked about one play, the Packers sweep. He drew every defense he had seen it run against and explained how each blocker adjusted to each one. He talked for eight hours."
         },
         {
           "type": "text",
@@ -17,7 +17,7 @@
         },
         {
           "type": "text",
-          "text": "Every team in the league knew the sweep was coming. Lombardi called it his \"No. 1 play\" and ran it every week, and opponents drilled against it all week before playing Green Bay. Knowing the play did not stop it, because the Packers had practiced an answer to every defense they might see, and those eight hours were the answers."
+          "text": "Every team in the league knew the sweep was coming. Lombardi called it his \"No. 1 play\" and ran it every week, and opponents drilled against it all week before playing Green Bay. Knowing the play did not stop it, because the Packers had practiced an answer to every defense they might see."
         }
       ]
     },
@@ -30,11 +30,11 @@
         },
         {
           "type": "text",
-          "text": "The fullback, **Jim Taylor**, blocked the defensive end, the center cut off the middle linebacker, and the tight end took the strong-side linebacker, the one lined up on the tight end's side. The ball went to the halfback, **Paul Hornung**, who ran wide behind his two guards. Hornung could also throw. From the same start the Packers ran a halfback pass, Hornung pulling up to throw over a cornerback who had come up hard for the sweep."
+          "text": "The fullback, **Jim Taylor**, blocked the defensive end, the center cut off the middle linebacker, and the tight end took the strong-side linebacker, the one lined up on the tight end's side. The ball went to the halfback, **Paul Hornung**, who ran wide behind his two guards.[^hornung] Hornung could also throw. From the same start the Packers ran a halfback pass, Hornung pulling up to throw over a cornerback who had come up hard for the sweep."
         },
         {
           "type": "text",
-          "text": "The play depended on the tight end's block. He was not asked to push his man any particular way. He took the linebacker in whichever direction the linebacker chose to go, and the halfback ran to the other side. The linebacker has two choices, to fight outside to keep the edge or to squeeze inside to close the gap next to the tight end. Play the sweep against each."
+          "text": "The key block was the tight end's. He was not asked to push his man any particular way. He took the linebacker in whichever direction the linebacker chose to go, and the halfback ran to the other side. The linebacker had two choices, to fight outside to keep the edge or to squeeze inside to close the gap next to the tight end. Play the sweep against each."
         },
         {
           "type": "interactive_diagram",
@@ -70,78 +70,15 @@
       ]
     },
     {
-      "title": "Jim Brown",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Not every great running team of the decade needed two pulling guards. The best runner of the 1960s played in Cleveland. **Jim Brown** joined the Browns in 1957 and led the NFL in rushing in eight of his nine seasons, missing only 1962. In 1963 he ran for 1,863 yards, at 6.4 yards a carry, in a fourteen-game season. The next best runner in the league that year, Green Bay's Jim Taylor, had 1,018."
-        },
-        {
-          "type": "diagram",
-          "id": "scale",
-          "caption": "Jim Brown's 1963 against the rest of the league's leading rushers.",
-          "options": {
-            "title": "NFL rushing yards, 1963",
-            "unit": "yards",
-            "items": [
-              {
-                "label": "Jim Brown, Cleveland",
-                "value": 1863,
-                "color": "offense",
-                "bold": true
-              },
-              {
-                "label": "Jim Taylor, Green Bay",
-                "value": 1018,
-                "color": "steel"
-              },
-              {
-                "label": "Timmy Brown, Philadelphia",
-                "value": 841,
-                "color": "steel"
-              },
-              {
-                "label": "John Henry Johnson, Pittsburgh",
-                "value": 773,
-                "color": "steel"
-              }
-            ],
-            "note": "Source: Pro Football Reference"
-          }
-        },
-        {
-          "type": "text",
-          "text": "Brown was 6 feet 2 and about 230 pounds, as big as many linemen of his day, and faster than most defensive backs. Defenses assigned a linebacker to follow him on every snap and brought a safety down near the line, and he still gained yards after the first man reached him. He averaged 5.2 yards a carry over his career, still the record for a running back with that many carries, and he never missed a game.[^lacrosse]"
-        },
-        {
-          "type": "text",
-          "text": "In July 1966, at 30, while filming *The Dirty Dozen* in England and late for training camp, he retired. Owner Art Modell had threatened to fine him for every day he missed. Brown announced that he was done at the height of his career, and he never played again."
-        }
-      ]
-    },
-    {
       "title": "Six in the mud",
       "blocks": [
         {
           "type": "text",
-          "text": "Gale Sayers, who joined the Bears in 1965, ran to daylight better than anyone. On December 12 of his rookie season, on a muddy Wrigley Field, **Gale Sayers** scored six touchdowns against the San Francisco 49ers: an 80-yard catch, runs of 21, 7, 50 and 1 yards, and an 85-yard punt return. The Bears won 61 to 20, and the six touchdowns tied the NFL record for a game."
+          "text": "**Gale Sayers**, who joined the Bears in 1965, was a daylight runner fast enough to cut back across the field without slowing down. On December 12 of his rookie season, on a muddy Wrigley Field, he scored six touchdowns against the San Francisco 49ers: an 80-yard catch, runs of 21, 7, 50 and 1 yards, and an 85-yard punt return. The Bears won 61 to 20, and the six touchdowns tied the NFL record for a game."
         },
         {
           "type": "text",
           "text": "Sayers scored 22 touchdowns that season, a rookie record that still stands. Where Brown ran through tacklers, Sayers made them miss, turning back against the grain at full speed when the pursuit ran past the play. Knee injuries ended his career after seven seasons, and he remains the youngest player ever elected to the Hall of Fame."
-        }
-      ]
-    },
-    {
-      "title": "The I formation",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "The college game found its own way to give a runner time to read. Tom Nugent, coaching at Virginia Military Institute in 1950, is usually credited with the **I formation**: the fullback directly behind the quarterback and the tailback directly behind him, six or seven yards deep.[^nugent] From that depth the tailback stands up and sees the whole defense before he takes the handoff, and he can go either way with equal ease."
-        },
-        {
-          "type": "text",
-          "text": "John McKay's USC teams made the I famous, winning the 1962 national championship with it, and his tailback Mike Garrett won the Heisman Trophy in 1965. One of McKay's assistants in 1960 was Don Coryell, who had used the I at small colleges before, and later changed the passing game as a coach in the NFL. By the end of the decade the I and the pro set, with its two backs side by side, were the two standard backfields at every level."
         }
       ]
     },
@@ -151,17 +88,17 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Five questions on the sweep and the runners of the 1960s.",
-          "task": "Answer all five",
+          "caption": "Four questions on the sweep and the runners of the 1960s.",
+          "task": "Answer all four",
           "options": {
             "items": [
               {
                 "ask": "On the Packers sweep, what decided whether the halfback cut inside or ran wide?",
                 "choices": [
-                  "Which way the strong-side linebacker fought the tight end's block",
-                  "The version of the sweep the quarterback called in the huddle",
-                  "Whether the fullback's block knocked the defensive end down",
-                  "Which of the two guards reached the corner first"
+                  "How the linebacker fought the tight end's block",
+                  "The version of the sweep called in the huddle",
+                  "Whether the fullback knocked the end down",
+                  "Which guard reached the corner first"
                 ],
                 "answer": 0,
                 "why": "The tight end took the linebacker whichever way he went, and the back ran to the other side. The huddle call was the same for both, the fullback only had to keep the end busy, and the guards led whichever lane the back chose."
@@ -175,7 +112,7 @@
                   "Lombardi changed its blocking from week to week"
                 ],
                 "answer": 0,
-                "why": "The play turned the defense's choice against it. Green Bay ran it every week, it never pretended to be a pass, and its blocking rules stayed the same so that every man knew each adjustment."
+                "why": "The play turned the defense's choice against it. Green Bay ran it every week, so defenses saw plenty of it; the halfback pass from the same start was a separate play, not a disguise; and the blocking rules stayed the same so that every man knew each adjustment."
               },
               {
                 "ask": "What did \"running to daylight\" change about a running back's job?",
@@ -186,29 +123,18 @@
                   "He followed the fullback wherever he went"
                 ],
                 "answer": 0,
-                "why": "The back read the blocks and chose the opening. Hitting the called hole whether or not it was open was the older way, the sweep often went inside the tight end, and the fullback was blocking the end, not leading."
+                "why": "The back read the blocks and chose the opening. Hitting the called hole whether or not it was open was the older way, a back running to daylight could cut inside the tight end as well as wide, and the fullback was blocking the end, not leading."
               },
               {
-                "ask": "Which fact best shows how far ahead of his league Jim Brown was in 1963?",
+                "ask": "How did Gale Sayers beat tacklers, compared with Jim Brown?",
                 "choices": [
-                  "He ran for 1,863 yards when the next best runner had 1,018",
-                  "He led the league in rushing that season",
-                  "He never missed a game in his career",
-                  "He averaged more than four yards a carry"
+                  "He made them miss, cutting back against pursuit",
+                  "He ran through them, carrying several at a time",
+                  "He waited behind blockers until defenders tired",
+                  "He ran only wide, where nobody could reach him"
                 ],
                 "answer": 0,
-                "why": "Brown nearly doubled the second-best total. Leading the league says only that he was first, never missing a game shows durability, and four yards a carry was about the ordinary rate for the league's top runners; he averaged 6.4."
-              },
-              {
-                "ask": "What did the I formation give a tailback?",
-                "choices": [
-                  "Depth to see the defense first, and the same start to either side",
-                  "A shorter run to the line, so he hit the hole sooner",
-                  "A lead blocker who pulled from the line on every play",
-                  "A start beside the quarterback, ready to take a pitch"
-                ],
-                "answer": 0,
-                "why": "Six or seven yards deep, the tailback reads the defense and can go either way. Depth makes his run to the line longer, not shorter, the fullback in front of him is a back, not a pulling lineman, and backs side by side are the pro set."
+                "why": "Sayers cut back against the grain at full speed when the pursuit overran the play. Running through tacklers was Brown's way, waiting for defenders to tire is not how he played, and his six touchdowns came on inside runs, long runs, a catch and a punt return, not only wide."
               }
             ]
           }
@@ -218,9 +144,9 @@
   ],
   "summary": [
     "Lombardi's **Packers sweep** pulled both guards ahead of the halfback, and Green Bay ran it every week.",
-    "The tight end took the linebacker whichever way he fought, and the back ran the other way, so knowing the play was coming did not stop it.",
-    "**Running to daylight** meant reading the blocks and finding the opening rather than hitting a numbered hole, an idea later built into zone blocking.",
-    "Jim Brown led the NFL in rushing in eight of his nine seasons, and the college **I formation** set the tailback deep enough to read the defense."
+    "The tight end took the linebacker whichever way he fought and the back ran the other way, so knowing the play did not stop it.",
+    "**Running to daylight** meant reading the blocks and taking the opening instead of a numbered hole, an idea zone blocking later built on.",
+    "Gale Sayers, a rookie in 1965, scored six touchdowns in one muddy game by cutting back against the pursuit."
   ],
   "footnotes": {
     "madden": {
@@ -238,15 +164,10 @@
       "title": "The Ice Bowl",
       "text": "Kramer's most famous block was not on the sweep. In the NFL Championship Game of December 31, 1967, at 13 degrees below zero at kickoff in Green Bay, Bart Starr scored the winning touchdown on a quarterback sneak with about 13 seconds left, behind Kramer and center Ken Bowman's double team on Dallas tackle Jethro Pugh."
     },
-    "lacrosse": {
+    "hornung": {
       "kind": "digression",
-      "title": "Lacrosse",
-      "text": "At Syracuse, Brown was also an All-American lacrosse player; as a senior in 1957 he scored 43 goals in ten games for an undefeated team. He is in the lacrosse Hall of Fame as well as the Pro Football Hall of Fame."
-    },
-    "nugent": {
-      "kind": "technical",
-      "title": "Who invented the I",
-      "text": "The I formation's origins are disputed. Formations with the backs stacked behind the quarterback were tried around 1900 at Northwestern and in the 1910s by Bob Zuppke at Illinois. Nugent's VMI teams of 1950 were the first to build a whole offense on it, and his later Maryland teams spread it further."
+      "title": "The Golden Boy",
+      "text": "Hornung won the Heisman Trophy at Notre Dame in 1956 and also kicked for the Packers. In 1960 he scored 176 points in twelve games, a record that stood until 2006. He missed the whole 1963 season, suspended with Detroit's Alex Karras for betting on NFL games."
     }
   }
 }

@@ -1,0 +1,183 @@
+{
+  "id": "namath",
+  "n": 21,
+  "title": "Super Bowl III",
+  "teaches": "Joe Namath's guarantee, calling plays at the line against the Colts' blitzes and rotating zone, Matt Snell running behind Winston Hill, and the Colts' missed chances",
+  "parts": [
+    {
+      "title": "I guarantee it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three days before Super Bowl III, on Thursday, January 9, 1969, the New York Jets' quarterback Joe Namath went to receive an award at the Miami Touchdown Club. A Baltimore Colts fan in the crowd kept shouting that the Colts would win easily, and Namath answered him from the lectern: \"We're gonna win the game. I guarantee it.\""
+        },
+        {
+          "type": "text",
+          "text": "The record said otherwise. The NFL's Green Bay Packers had won the first two games between the leagues' champions, 35 to 10 and 33 to 14, and the Colts looked stronger than either Packers team. They had gone 13 and 1, allowed 144 points, which tied the league record for a 14-game season, and beaten Cleveland 34 to 0 for the NFL title. Their quarterback, Earl Morrall, had been the league's most valuable player while standing in for Johnny Unitas, who had hurt his elbow in the preseason. The bookmakers made Baltimore a favorite by about 18 points."
+        }
+      ]
+    },
+    {
+      "title": "The $427,000 quarterback",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Namath was the AFL's most famous player before he had thrown a pass in it. He had played for Bear Bryant at Alabama, and in January 1965 the Jets' owner, Sonny Werblin, signed him for $427,000, the largest contract in pro football and a headline for the bidding war between the leagues.[^contract] His knees had already been operated on, and he played his whole career in a brace. In 1967 he became the first pro quarterback to pass for 4,000 yards in a season, with 4,007 in 14 games."
+        },
+        {
+          "type": "text",
+          "text": "His coach knew the Colts better than anyone in Miami. Weeb Ewbank had coached Baltimore to the NFL titles of 1958 and 1959, with Unitas at quarterback, and the Colts had fired him after the 1962 season. The Jets hired him in 1963. They reached the Super Bowl by beating the Oakland Raiders 27 to 23 for the AFL title on December 29, 1968, a few weeks after losing to the same team in a game that NBC had stopped showing before it ended.[^heidi]"
+        }
+      ]
+    },
+    {
+      "title": "Calling it at the line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quarterbacks of the time called the plays themselves, and Namath went further than most. In the huddle he often gave only the formation and the snap count. At the line he looked at the Colts' alignment and called the play aloud in code, choosing from a few that suited what he saw. A play changed at the line is an **audible**, and Namath's plan for the Colts depended on them."
+        },
+        {
+          "type": "text",
+          "text": "The Colts' defense was famous for its blitzes, and Ewbank said before the game that the Jets wanted them: \"Joe reads the blitz real well.\" A blitzing linebacker or safety leaves a part of the field uncovered, and a quarterback who sees him coming can throw there before he arrives. Baltimore's coverage behind the blitzes was a zone that rotated its strength toward the Jets' fastest receiver, Don Maynard, on the right side. \"They had a strong rotation toward Don,\" the Jets' other wide receiver, George Sauer, said afterward. That left Sauer on the left against a single cornerback, Lenny Lyles, and it thinned the defense on the Jets' left, where they meant to run."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "A check at the line, drawn in general terms from the Jets' plan: Sauer split wide on the left, Winston Hill at left tackle, two backs. Before the snap the Colts show where their strength is going. You are Namath.",
+          "task": "Make the call at the line, then run the other version",
+          "goal": "read",
+          "options": {
+            "play": "namath-check"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Both versions turn on the same count. When the defense moves its strength toward Maynard and the tight end, the left side has fewer defenders than the Jets have blockers, so the run goes there. When a linebacker and a safety come up on the left, the run there meets too many men, but the safety who came down has left Lyles alone on Sauer, so the ball goes to Sauer."
+        }
+      ]
+    },
+    {
+      "title": "Left, behind Hill",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Jets ran to their left, at the right side of the Colts' line, from the start. Matt Snell, the fullback, carried four straight times for 26 yards on an early drive, most of them off left tackle, where Winston Hill was blocking Ordell Braase, Baltimore's 36-year-old defensive end. In the second quarter Snell scored from four yards out behind Hill's block, and the Jets led 7 to 0. He finished with 121 yards on 30 carries, then a Super Bowl record."
+        },
+        {
+          "type": "text",
+          "text": "Once the Colts crowded toward the run, Namath threw into the gaps of their zone. Sauer caught eight passes for 133 yards, most of them on Lyles. Namath completed 17 of 28 for 206 yards, threw no touchdown passes and did not throw at all in the fourth quarter, because the Jets were ahead and running the clock. Jim Turner kicked field goals of 32, 30 and 9 yards, and the Jets led 16 to 0."
+        }
+      ]
+    },
+    {
+      "title": "The Colts' misses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Baltimore had its chances. Lou Michaels missed field goals of 27 and 46 yards in the first half. Morrall threw three interceptions before halftime, the first off a tipped pass in the end zone. On the last play of the half the Colts ran a flea-flicker: Morrall handed to Tom Matte, who ran right and pitched the ball back to him. The wide receiver Jimmy Orr was alone near the goal line, waving his arms, but Morrall did not see him and threw over the middle to the fullback Jerry Hill, and the Jets' Jim Hudson intercepted.[^orr]"
+        },
+        {
+          "type": "text",
+          "text": "Don Shula sent Unitas in late in the third quarter. His arm was not what it had been, and the Colts did not score until Hill ran in from the 1 with 3:19 left. The Jets won 16 to 7, and Namath, voted the game's most valuable player, ran off the field holding one finger in the air."
+        }
+      ]
+    },
+    {
+      "title": "Two each",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One upset might have been a fluke. A year later, on January 11, 1970, the AFL's Kansas City Chiefs, Lamar Hunt's team, beat the Minnesota Vikings 23 to 7 in Super Bowl IV, and the two leagues went into the merger level at two Super Bowls each. When the merged league formed its two conferences that year, three old NFL teams, the Colts, the Browns and the Steelers, moved to the American Football Conference with the ten AFL teams, so that each conference had thirteen.[^ewbank]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on Super Bowl III.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "What is an audible?",
+                "choices": [
+                  "A play the quarterback changes at the line",
+                  "A play radioed into the quarterback's helmet",
+                  "A sideline signal that tells the defense to blitz",
+                  "A changed snap count to draw the defense offside"
+                ],
+                "answer": 0,
+                "why": "An audible is a new play called at the line, as Namath did. Helmet radios came decades later, a blitz call belongs to the defense, and a changed snap count does not change the play."
+              },
+              {
+                "ask": "The Colts rotate their coverage toward Maynard on the right. What does that leave the Jets on the left?",
+                "choices": [
+                  "Sauer against one cornerback, and fewer defenders against the run",
+                  "Maynard against two defenders, which leaves Sauer double-covered",
+                  "A free safety waiting deep behind Sauer on every play",
+                  "An extra linebacker over Hill, so runs to the left are blocked"
+                ],
+                "answer": 0,
+                "why": "Strength moved toward Maynard leaves Lyles alone on Sauer and thins the left side, where Snell ran. Maynard's side gets the extra help, not Sauer's, and no deep safety or extra linebacker is left on the left."
+              },
+              {
+                "ask": "Why did Ewbank say the Jets wanted the Colts to blitz?",
+                "choices": [
+                  "Namath read blitzes and threw where the blitzer left",
+                  "A blitz always opened the outside run for his backs",
+                  "The Colts' blitzers drew penalties that moved the Jets",
+                  "Blitzing tired the Colts' defense before the last quarter"
+                ],
+                "answer": 0,
+                "why": "A blitzer leaves part of the field uncovered, and a quarterback who sees him coming throws there. A blitz does not always open the outside run, and Ewbank's reason had nothing to do with penalties or fatigue."
+              },
+              {
+                "ask": "What happened on the Colts' flea-flicker at the end of the first half?",
+                "choices": [
+                  "Morrall missed an open Orr and was intercepted",
+                  "Matte threw a touchdown pass that was called back",
+                  "Morrall found Orr near the goal line, but he dropped it",
+                  "The Jets read the pitch and threw Matte for a loss"
+                ],
+                "answer": 0,
+                "why": "Orr was alone and waving near the goal line, but Morrall threw to Jerry Hill and Jim Hudson intercepted. Matte did not throw, Orr never got the ball, and the pitch back to Morrall worked."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Joe Namath guaranteed a win over Colts favored by about 18 points, and the Jets won Super Bowl III 16 to 7.",
+    "Namath changed plays with **audibles** at the line, reading where the Colts' blitzes and rotating zone left them thin.",
+    "Matt Snell ran for 121 yards behind left tackle Winston Hill, and George Sauer caught eight passes against a cornerback left alone.",
+    "Missed field goals and three first-half interceptions, one on a flea-flicker with Jimmy Orr open, cost the Colts."
+  ],
+  "footnotes": {
+    "contract": {
+      "kind": "digression",
+      "title": "Drafted twice",
+      "text": "Both leagues drafted Namath in late 1964: the NFL's St. Louis Cardinals and the AFL's Jets, who took him first overall. Werblin had run the television division of MCA, the talent agency, and managed entertainers for decades before he bought into the Jets; he wanted a star. The size of the contract made NFL owners take the AFL seriously as a rival for players."
+    },
+    "heidi": {
+      "kind": "digression",
+      "title": "The Heidi Game",
+      "text": "On November 17, 1968, the Jets led the Raiders 32 to 29 in Oakland with 65 seconds left when NBC switched its East Coast broadcast at 7 p.m. to the film *Heidi*, as scheduled. The Raiders scored two touchdowns in nine seconds to win 43 to 32, and viewers who had missed it flooded NBC's switchboard. Networks have shown games to the end ever since."
+    },
+    "orr": {
+      "kind": "technical",
+      "title": "The flea-flicker",
+      "text": "A flea-flicker looks like a run until the runner pitches the ball back to the quarterback, who throws deep while the defensive backs are still coming up to stop the run."
+    },
+    "ewbank": {
+      "kind": "digression",
+      "title": "Both leagues",
+      "text": "Ewbank is the only coach to win championships in both the NFL and the AFL, with the Colts in 1958 and 1959 and with the Jets in 1968. The three NFL teams that moved to the new AFC in 1970 were paid by the other NFL owners to switch, a reported $3 million each, spread over several years."
+    }
+  }
+}

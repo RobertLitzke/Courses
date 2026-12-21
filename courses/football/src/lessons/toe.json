@@ -9,15 +9,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The longest field goal the NFL had seen came from a kicker with half a foot. With two seconds left in New Orleans on November 8, 1970, the Saints trailed the Detroit Lions 17 to 16, the line of scrimmage at their own 45. Coach J. D. Roberts sent in Tom Dempsey. The holder, Joe Scarpati, set the ball down at the Saints' 37, which with the goalposts then standing on the goal line made it a 63-yard kick; the record was 56. Dempsey kicked it straight on, and the ball barely cleared the crossbar. The Saints won 19 to 17."
+          "text": "The longest field goal the NFL had seen came from a kicker born without the front of his kicking foot. With two seconds left in New Orleans on November 8, 1970, the Saints trailed the Detroit Lions 17 to 16, the line of scrimmage at their own 45. Coach J. D. Roberts sent in Tom Dempsey. The holder, Joe Scarpati, knelt eight yards behind the line and set the ball down at the Saints' 37, which with the goalposts then standing on the goal line made it a 63-yard kick; the record was 56. Dempsey kicked it straight on, and the ball barely cleared the crossbar. The Saints won 19 to 17."
         },
         {
           "type": "text",
-          "text": "Dempsey had been born without toes on his right foot and without fingers on his right hand. He kicked in a custom shoe with a flat, squared-off front, and after the kick some opponents complained that it gave him an unfair edge. Studies of it since have found that it did not. His record stood for 43 years, until Matt Prater kicked a 64-yarder in the thin air of Denver in 2013.[^dempseyrule]"
+          "text": "Dempsey had no toes on his right foot and no fingers on his right hand. He kicked in a custom shoe with a flat, squared-off front, and after the kick some opponents complained that it gave him an unfair edge. His record stood for 43 years, until Matt Prater kicked a 64-yarder in the thin air of Denver in 2013.[^dempseyrule]"
         },
         {
           "type": "text",
-          "text": "Dempsey kicked the way NFL kickers had for decades, approaching the ball in a straight line and striking it with the toe of his shoe. Within fifteen years almost nobody in the league kicked that way."
+          "text": "Dempsey kicked the way NFL kickers had for decades, approaching the ball in a straight line and striking it with the toe of his shoe. By the mid-1980s almost nobody in the league kicked that way."
         }
       ]
     },
@@ -143,7 +143,7 @@
         },
         {
           "type": "text",
-          "text": "Accuracy changed coaching. A team that reached the opponent's 25 in 1965 faced a kick of about 32 yards that its kicker might well miss. By the 1990s kickers made the large majority of kicks from that range, and an offense's job late in a close game became getting into its kicker's range."
+          "text": "Accuracy changed coaching. A team that reached the opponent's 25 in 1965 faced a kick of about 32 yards that its kicker might well miss. By the 1990s kickers made the large majority of kicks of that length, and an offense's job late in a close game became getting into its kicker's range."
         }
       ]
     },
@@ -173,7 +173,7 @@
         },
         {
           "type": "text",
-          "text": "Blanda retired in 1976, a month before his 49th birthday, after 26 seasons with one year out, and he held the record for career points when he left. He began as a quarterback who also kicked and ended as a kicker who sometimes played quarterback."
+          "text": "Blanda retired in 1976, a month before his 49th birthday, after 26 seasons with one year out, and he held the record for career points when he left."
         }
       ]
     },
@@ -190,10 +190,10 @@
               {
                 "ask": "Why does a soccer-style kick go farther and straighter than a straight-on kick?",
                 "choices": [
-                  "A curved swing builds speed, and the broad instep forgives a mishit",
-                  "The kicker strikes the ball with the hard toe of a special shoe",
-                  "The kicker approaches straight on, so the leg stays on line",
-                  "The ball is struck lower, so it carries on a flatter path"
+                  "A curved swing adds speed and the instep forgives",
+                  "The kicker strikes it with the hard toe of a special shoe",
+                  "The kicker comes straight on, so the leg stays on line",
+                  "The ball is struck lower and carries on a flatter path"
                 ],
                 "answer": 0,
                 "why": "The curved swing and the instep give distance and margin. Striking with the toe and approaching straight on describe the old style, and a lower strike is not what separates them."
@@ -201,10 +201,10 @@
               {
                 "ask": "What did moving the goalposts to the end line in 1974 do?",
                 "choices": [
-                  "Added ten yards to every kick, so teams tried fewer field goals",
-                  "Shortened every kick by ten yards, so teams tried more of them",
+                  "Added ten yards to every kick, so fewer were tried",
+                  "Took ten yards off every kick, so more were tried",
                   "Moved extra points back to the 15-yard line",
-                  "Narrowed the uprights so long kicks were harder"
+                  "Narrowed the uprights so long kicks got harder"
                 ],
                 "answer": 0,
                 "why": "The posts went back ten yards and attempts dropped. Moving to the end line lengthens kicks, extra points moved back only in 2015, and the 1974 change was the posts' position, not their width."
@@ -212,24 +212,24 @@
               {
                 "ask": "Why did a missed long field goal become more costly in 1974?",
                 "choices": [
-                  "The other team took over at the line of scrimmage, not at its own 20",
-                  "The other team took over at the spot where the ball landed",
+                  "The other team took over at the line of scrimmage",
+                  "The other team took over where the ball landed",
                   "The kicking team kept the ball but lost a down",
-                  "The other team got the ball at midfield"
+                  "The other team took over at its own 40"
                 ],
                 "answer": 0,
-                "why": "A miss from midfield now gave the opponent the ball there. The other three were not the rule; a miss beyond the 20 went over at the line of scrimmage."
+                "why": "After 1974 a miss from beyond the 20 gave the opponent the ball at the line of scrimmage instead of at its own 20. The ball did not go over where it landed or at the 40, and the kicking team never kept it."
               },
               {
                 "ask": "Why were early NFL kickers usually linemen or backs who also kicked?",
                 "choices": [
-                  "A team could not spare a roster place for a man who only kicked",
-                  "The rules required the kicker to play another position too",
+                  "A team could not spare a roster place for a kicker",
+                  "The rules required the kicker to play another position",
                   "Straight-on kicking needed a lineman's strength",
                   "Coaches did not believe field goals could win games"
                 ],
                 "answer": 0,
-                "why": "Small rosters made kicking a second job, as with Groza at tackle. No rule required it, Dempsey and others kicked straight-on without being linemen, and Groza's 1950 kick showed coaches what a field goal could win."
+                "why": "Small rosters made kicking a second job, as with Groza at tackle. No rule required it, the straight-on kick took technique more than a lineman's size, and Groza's 1950 kick showed coaches what a field goal could win."
               }
             ]
           }
@@ -238,10 +238,10 @@
     }
   ],
   "summary": [
-    "Straight-on kickers like Lou Groza struck the ball with the toe; Tom Dempsey's straight-on 63-yarder of 1970 stood as the record for 43 years.",
+    "Straight-on kickers like Lou Groza struck the ball with the toe, and Tom Dempsey's straight-on 63-yarder of 1970 stood for 43 years.",
     "Pete Gogolak brought the **soccer-style** kick to pro football in 1964, and its curved swing and broad instep gave more distance and more margin for error.",
-    "League accuracy rose from about half of all attempts in 1967 to 86.5 percent in 2013; from 50 yards and beyond, from one in eight to more than half.",
-    "In 1974 the NFL moved the goalposts to the end line and gave the other team the ball at the line of scrimmage after a long miss, so field goals became rarer."
+    "League accuracy rose from about half of all attempts in 1967 to 86.5 percent in 2013, with the biggest gains from long range.",
+    "Moving the goalposts to the end line in 1974, and giving the ball back at the spot of a long miss, made field goals rarer."
   ],
   "footnotes": {
     "agajanian": {
