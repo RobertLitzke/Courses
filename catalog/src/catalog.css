@@ -291,10 +291,11 @@ html { overflow-x: clip; }
   .home-rail { position: static; order: -1; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 }
 
-/* A course's icon in a ring that fills, in the tree's teal (Done), as its lessons are done. */
+/* A course's icon in a ring that fills, in the tree's teal (Done), as its lessons are done. The ring is a
+   rounded square whose corners (rx 15 of 56) are concentric with the icon's (24% of 74%). */
 .ring { position: relative; display: block; width: 100%; max-width: 52px; aspect-ratio: 1; }
 .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ring circle { fill: none; stroke-width: 3.5; }
+.ring path { fill: none; stroke-width: 3.5; }
 .ring-track { stroke: var(--rule); }
 .ring-done { stroke: var(--head); stroke-linecap: round; }
 .home .ring .ico { position: absolute; inset: 13%; width: 74%; height: 74%; border-radius: 24%; }

@@ -34,7 +34,7 @@
     "bats": { "sheet": "more-course-icons-2", "box": [111, 317, 483, 483], "to": "courses/bats" },
     "rivers": { "sheet": "more-course-icons-2", "box": [676, 317, 483, 483], "to": "courses/rivers" },
     "cooking": { "file": "sources/cooking.png", "to": "courses/cooking", "note": "Rob, 2026-12-07: a painted pot on a green tile, for Kitchen Theory" },
-    "rocks": { "file": "sources/rocks.png", "to": "courses/rocks", "note": "Rob, 2026-12-07: red crystals on a black tile, for Rocks & Minerals" },
+    "rocks": { "file": "sources/rocks.png", "box": [16, 16, 250, 250], "to": "courses/rocks", "note": "Rob, 2026-12-07: red crystals on a black tile, for Rocks & Minerals; the box crops the cream paper round the tile (2026-12-21)" },
     "football": { "sheet": "football-sheet", "box": [105, 378, 757, 757], "to": "courses/football", "note": "Rob, 2026-12-19: The Spiral, for Xs and Os" },
     "forest-floor": { "file": "sources/forest-floor.png", "to": "courses/forest-floor", "note": "Bridge, 2026-12-01: the Dirt and Fungi icons split corner to corner, as the catalog draws a bridge (catalog/src/split.ts)" },
     "salish-sea": { "sheet": "more-course-icons", "box": [990, 289, 548, 548] },

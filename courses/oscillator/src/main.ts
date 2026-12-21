@@ -5,6 +5,7 @@ import { defineCourse } from 'didactics/app';
 import encyclopedia from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
 import { SITE_URL } from './asset';
+import { makeBanner } from './banner';
 import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
@@ -18,6 +19,7 @@ defineCourse({
   title: 'Building an oscillator',
   subtitle: 'Circuitry meets Synthesizers',
   mark: el('img', { src: 'icons/icon.svg', alt: '' }),
+  hero: makeBanner,
   site: SITE_URL,
   lessons: LESSONS,
   branches: BRANCHES,

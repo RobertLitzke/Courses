@@ -5,6 +5,8 @@
 
 :root {
   --bg: #3e2033; /* keep in sync with theme_color in vite.config.ts and index.html */
+  --hero-text: #f8eedc; /* the title over the home page's banner (banner.ts), and its hard shadow */
+  --hero-shadow: #1e0e18;
   --bg-2: #4f3445;
   --panel: #f3eee2;
   --panel-2: #e0d8c6;

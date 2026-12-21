@@ -5,6 +5,7 @@ import { defineCourse } from 'didactics/app';
 import encyclopedia from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
 import { SITE_URL } from './asset';
+import { makeBanner } from './banner';
 import { RULES_YEAR } from './engine/rules';
 import { FIGURES } from './figures';
 import { prose } from './figures/kit';
@@ -24,6 +25,7 @@ defineCourse({
   title: 'Money That Lasts',
   subtitle: 'Saving, spending and paying less tax',
   mark: el('img', { src: 'icons/icon.svg', alt: '' }),
+  hero: makeBanner,
   site: SITE_URL,
   lessons: LESSONS,
   branches: BRANCHES,

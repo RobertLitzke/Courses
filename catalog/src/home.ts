@@ -109,13 +109,14 @@ export function shortTitle(title: string): string {
   return t.length <= 12 ? t : t.split(/\s+/)[0];
 }
 
+/** The ring round an icon: a rounded square concentric with the icon's own corners (catalog.css `.ring .ico`), from the top middle clockwise. */
+const RING = 'M28 2 H39 A15 15 0 0 1 54 17 V39 A15 15 0 0 1 39 54 H17 A15 15 0 0 1 2 39 V17 A15 15 0 0 1 17 2 Z';
+
 /** A course's icon in a ring that fills as its lessons are done; no ring before it is begun. */
 function ringIcon(c: CatalogEntry, done: number, begun: boolean): HTMLElement {
   const f = c.lessonCount ? Math.min(1, done / c.lessonCount) : 0;
-  const r = 26;
-  const round = 2 * Math.PI * r;
-  const marks: SVGElement[] = begun ? [svg('circle', { class: 'ring-track', cx: 28, cy: 28, r })] : [];
-  if (f > 0) marks.push(svg('circle', { class: 'ring-done', cx: 28, cy: 28, r, 'stroke-dasharray': `${(round * f).toFixed(1)} ${round.toFixed(1)}`, transform: 'rotate(-90 28 28)' }));
+  const marks: SVGElement[] = begun ? [svg('path', { class: 'ring-track', d: RING })] : [];
+  if (f > 0) marks.push(svg('path', { class: 'ring-done', d: RING, pathLength: 100, 'stroke-dasharray': `${(100 * f).toFixed(1)} 100` }));
   return el('span.ring', {}, svg('svg', { viewBox: '0 0 56 56', 'aria-hidden': 'true' }, ...marks), icon(c));
 }
 

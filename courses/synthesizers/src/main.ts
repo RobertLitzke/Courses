@@ -7,6 +7,7 @@ import { el } from 'didactics/dom';
 import type { View } from 'didactics/router';
 import encyclopedia from 'virtual:didactics/encyclopedia';
 import { SITE_URL } from './asset';
+import { makeBanner } from './banner';
 import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { arcadeView } from './game/views/arcade';
@@ -33,6 +34,7 @@ defineCourse({
   title: 'Synthesizers',
   subtitle: 'How a sound is built',
   mark: el('img', { src: 'icons/icon.svg', alt: '' }),
+  hero: makeBanner,
   site: SITE_URL,
   lessons: LESSONS,
   branches: BRANCHES,

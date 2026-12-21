@@ -218,8 +218,8 @@ describe('the shelves', () => {
     const read = saves({ 'soil.save': { lessons: { grit: { done: true, finishedAt: '2026-12-16' } } } });
     const box = atlas([entry(), electronics], map, read);
     const rings = [...box.querySelectorAll('.ring')];
-    expect(rings.map((r) => r.querySelectorAll('circle').length)).toEqual([0, 2]);
-    expect(rings[1].querySelector('.ring-done')!.getAttribute('stroke-dasharray')).toMatch(/^40\.8 163\.4$/);
+    expect(rings.map((r) => r.querySelectorAll('path').length)).toEqual([0, 2]);
+    expect(rings[1].querySelector('.ring-done')!.getAttribute('stroke-dasharray')).toBe('25.0 100');
     // Wednesday 16 December: eight weeks from Monday 26 October, the days after today left blank.
     const cal = finishCalendar(new Map([['2026-12-16', 1], ['2026-12-14', 4]]), '2026-12-16');
     const cols = [...cal.children];

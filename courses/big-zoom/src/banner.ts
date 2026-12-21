@@ -36,9 +36,9 @@ export function makeBanner(): SVGSVGElement {
   }
   const pole = `<circle cx="${px}" cy="${py}" r="4" fill="${C.trail}"/>`;
   // The Moon at first quarter: lit on the right.
-  const mx = 1150;
-  const my = 190;
-  const mr = 96;
+  const mx = 1300;
+  const my = 250;
+  const mr = 72;
   const moon = `<circle cx="${mx}" cy="${my}" r="${mr}" fill="${C.shade}"/>
     <path d="M${mx} ${my - mr} A${mr} ${mr} 0 0 1 ${mx} ${my + mr} A${mr * 0.12} ${mr} 0 0 1 ${mx} ${my - mr}Z" fill="${C.moon}"/>
     ${[[18, -40, 10], [30, 22, 14], [8, 60, 8], [50, -10, 7]].map(([dx, dy, r]) => `<circle cx="${mx + dx}" cy="${my + dy}" r="${r}" fill="none" stroke="${C.shade}" stroke-opacity="0.5" stroke-width="2"/>`).join('')}`;
