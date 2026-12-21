@@ -20,9 +20,9 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 6 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 2 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
+| [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 1 | 41 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 32 | 0 | 4 | 18 |
-| [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 2 | 0 | 2 | 3 |
+| [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
@@ -54,9 +54,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 6 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 2 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
-| Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
+| Philosophy | 0.4 beta | 2026-12-20 | no: 1 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 32 to copy-edit, 4 awaiting photos |
-| Light in the sky | 0.1 beta | 2026-12-01 | no: 2 to copy-edit, 2 awaiting photos |
+| Light in the sky | 0.1 beta | 2026-12-01 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
@@ -598,12 +598,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 19 | Are you condemned to be free? (`sartre`) |  | done |  | Existence before essence, the student's dilemma, anguish, bad faith and the café waiter, and why existentialism is not nihilism. |
 | 20 | Is a woman born or made? (`beauvoir`) |  | done |  | The Second Sex, the Other, freedom in a situation, and Sor Juana and Wollstonecraft before her. |
 | 21 | Should we imagine Sisyphus happy? (`camus`) |  | done |  | The absurd, revolt, and the 1952 quarrel with Sartre. |
-| 22 | What rules would you pick before you knew who you'd be? (`rawls`) |  | awaiting photos/images (no photos chosen yet) |  | The veil of ignorance, the difference principle, Harsanyi and Nozick. |
-| 23 | Would you ruin your clothes to save a drowning child? (`singer`) |  | awaiting photos/images (no photos chosen yet) |  | Singer's drowning child, the trolley problem as Foot meant it, and effective altruism. |
+| 22 | What rules would you pick before you knew who you'd be? (`rawls`) |  | done |  | The veil of ignorance, the difference principle, Harsanyi and Nozick. |
+| 23 | Would you ruin your clothes to save a drowning child? (`singer`) |  | done |  | Singer's drowning child, the trolley problem as Foot meant it, and effective altruism. |
 | 24 | What is it like to be a bat? (`bat`) |  | done |  | Consciousness: Nagel's bat, the Chinese room, and whether a chatbot could feel pain. |
 | 25 | What do philosophers do now? (`gadfly`) |  | done |  | Philosophy today, what is still argued over and what was abandoned, and your verdicts read back. |
 | E1 | What happens if you stop forcing it? (`dao`) | Elsewhere | done |  | Laozi and Zhuangzi on acting without strain, beside the Stoics. |
-| E2 | Who wrote the first rules for a fair debate? (`nyaya`) | Elsewhere | awaiting photos/images (no photos chosen yet) |  | The Nyāya rules of argument and the Cārvāka sceptics of ancient India. |
+| E2 | Who wrote the first rules for a fair debate? (`nyaya`) | Elsewhere | done |  | The Nyāya rules of argument and the Cārvāka sceptics of ancient India. |
 | E3 | How do you keep your footing on slippery earth? (`nahua`) | Elsewhere | done |  | The Nahua (Aztec) sages on a world always in motion, and how we know what they said. |
 | E4 | Are you a person through other people? (`ubuntu`) | Elsewhere | done |  | Ubuntu ethics and its use in South Africa's Truth and Reconciliation Commission. |
 | P1 | Is it better to be feared than loved? (`machiavelli`) | Power | done |  | The Prince, read in its setting. |
@@ -614,11 +614,11 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | K1 | How to lose an argument (`fallacies`) | Tools and puzzles | done |  | Common fallacies, charity and steelmanning. |
 | K2 | Can Achilles catch the tortoise? (`zeno`) | Tools and puzzles | done |  | Zeno's paradoxes and what infinite sums settle. |
 | K3 | When does a heap stop being a heap? (`heap`) | Tools and puzzles | done |  | The sorites paradox and vague words. |
-| K4 | The three pages that broke knowledge (`gettier`) | Tools and puzzles | awaiting photos/images (no photos chosen yet) |  | Justified true belief and Gettier's 1963 counterexamples. |
+| K4 | The three pages that broke knowledge (`gettier`) | Tools and puzzles | done |  | Justified true belief and Gettier's 1963 counterexamples. |
 | K5 | How does science know it's wrong? (`science`) | Tools and puzzles | done |  | Popper's falsification, the Vienna Circle, and Kuhn's paradigm shifts. |
 | K6 | Can you have a private language? (`wittgenstein`) | Tools and puzzles | done |  | Wittgenstein, language games and the beetle in the box. |
-| K7 | Why does some philosophy sound like gibberish? (`gibberish`) | Tools and puzzles | awaiting photos/images (no photos chosen yet) |  | The analytic and continental split, and Heidegger in plain words. |
-| K8 | What do we owe people who don't exist yet? (`future`) | Tools and puzzles | awaiting photos/images (no photos chosen yet) |  | Parfit's non-identity problem and duties to future generations. |
+| K7 | Why does some philosophy sound like gibberish? (`gibberish`) | Tools and puzzles | awaiting photos/images (no usable photo: Commons has only small crops (about 350 px) of Willy Pragher's 1960 Heidegger photos) |  | The analytic and continental split, and Heidegger in plain words. |
+| K8 | What do we owe people who don't exist yet? (`future`) | Tools and puzzles | done |  | Parfit's non-identity problem and duties to future generations. |
 
 ## Fabric & Form <a id="textiles"></a>
 
@@ -687,7 +687,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 2 | Red sunsets and the green flash (`sunset`) |  | done |  | The long path through the air at sunset, clouds lit after the Sun has gone, refraction near the horizon and mirages, the green flash, and why an eclipsed Moon turns red. |
 | 3 | Why is a rainbow always opposite the Sun? (`rainbow`) |  | done |  | Light turned back inside raindrops, why the bow is a 42° circle around the point opposite the Sun, the second bow and the dark band between, and why there are no rainbows at noon in summer. |
 | 4 | Halos, sundogs and arcs (`halos`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (1 photo parked in pending-photos.json) | How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon. |
-| 5 | Why stars twinkle and planets don’t (`twinkle`) |  | awaiting Gemini review (queued 2026-12-01) | Photos (no photos chosen yet) | How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground. |
+| 5 | Why stars twinkle and planets don’t (`twinkle`) |  | awaiting Gemini review (queued 2026-12-01) |  | How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground. |
 
 ## Plants into cloth <a id="plants-cloth"></a>
 

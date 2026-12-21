@@ -16,6 +16,12 @@
           "text": "Suppose you are losing an argument in public. One easy exit is remembering, suddenly, that you have somewhere urgent to be. An Indian handbook of debate, the *Nyāya Sūtra*, compiled roughly 2,000 years ago, has a name for this move: *vikṣepa*, evasion, breaking off a debate on the pretext of other business. It is one of 22 \"points of defeat\" listed in the book, blunders that lose you the debate on the spot regardless of who is right. Others include shifting your thesis under attack, contradicting yourself, saying too little, saying too much, repeating yourself, speaking unintelligibly, failing to grasp the objection, and falling silent with no reply."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The first ten sūtras of the Nyāya Sūtra, in a printed Sanskrit edition. The first lists the sixteen topics the work covers, debate among them.",
+          "options": {"photo": "nyaya-sutras-text", "aspect": 1.34}
+        },
+        {
           "type": "text",
           "text": "Ancient India cultivated a long tradition of public debate. Rival Hindu, Buddhist and Jain thinkers argued before kings and crowds, sometimes for days, with steep stakes: losers might be expected to become the winner's pupil or convert.[^debate] The **Nyāya** school, whose name roughly means \"method\" or \"rule\", set out to keep debates fair and define what makes an argument sound. Tradition credits its founding text to a sage called Akṣapāda Gautama;[^aksapada] exact dates remain uncertain, though it reached its present shape in the early centuries AD, drawing commentaries for well over a thousand years."
         }

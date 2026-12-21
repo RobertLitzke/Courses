@@ -103,6 +103,12 @@
           "text": "**Isaac Newton** saw the problem in 1704, in his *Opticks*. Telescopes, he wrote, cannot be made to show stars sharply, because 'the Air through which we look upon the Stars, is in a perpetual Tremor'. 'The only Remedy is a most serene and quiet Air, such as may perhaps be found on the tops of the highest Mountains above the grosser Clouds.' Modern observatories followed his advice: the great telescopes stand on Mauna Kea in Hawaii, 4,200 metres up, and on the mountains of Chile's Atacama desert, above much of the turbulent air. The Hubble Space Telescope, launched in 1990, went above all of it; today large ground telescopes also measure the air's distortion hundreds of times a second and bend a thin mirror to undo it, a technique called **adaptive optics**, which is the subject of Astronomy's lessons on telescopes."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A laser from one of the Very Large Telescopes on Cerro Paranal, in Chile's Atacama desert, makes an artificial star high in the air, so the telescope can measure the turbulence and bend its mirror to undo it.",
+          "options": {"photo": "vlt-laser-guide-star", "aspect": 1.1}
+        },
+        {
           "type": "text",
           "text": "For the naked eye, twinkling is a guide. On a night when even high stars flicker hard, the upper air is turbulent and a telescope will show a blurred, boiling image; on a night when the stars burn steadily, the seeing is good.[^seeing]"
         }

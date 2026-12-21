@@ -12,6 +12,12 @@
           "text": "In 1928, in Baltimore, seven-year-old John Rawls caught diphtheria. His younger brother Bobby, barred from the sickroom, slipped in to keep him company, caught the disease and died. The following winter John came down with pneumonia and passed it to another younger brother, Tommy, who also died. John survived with a lifelong stammer.[^brothers]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "John Rawls in 1971, the year *A Theory of Justice* came out.",
+          "options": {"photo": "rawls-1971", "aspect": 0.72}
+        },
+        {
           "type": "text",
           "text": "Rawls fought as an infantryman in the Pacific during the Second World War, serving in New Guinea, the Philippines and occupied Japan, where he saw Hiroshima weeks after the atomic bomb. He came home having lost his Christian faith and went on to teach philosophy at Harvard. In 1971 he published *A Theory of Justice*, a dense 600-page book that became the most discussed work of 20th-century political philosophy. Its core question: how should society share out its benefits and burdens fairly, given how heavily people's lives turn on birth and luck?"
         }
