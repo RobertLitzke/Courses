@@ -2,14 +2,14 @@
   "id": "granite",
   "n": 13,
   "title": "How did Egypt quarry granite with stone tools?",
-  "teaches": "Coarse igneous rocks: crystal size from cooling, colour from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer",
+  "teaches": "Coarse igneous rocks: crystal size from cooling, color from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer",
   "parts": [
     {
       "title": "The unfinished obelisk",
       "blocks": [
         {
           "type": "text",
-          "text": "In a quarry at Aswan, in the south of Egypt, an obelisk lies on its back in the bedrock, still attached along its underside. Had it been finished it would have stood 42 m tall and weighed well over a thousand tonnes, the largest obelisk ever attempted. The workers had cut a deep trench around it when cracks opened across the stone, and it was abandoned where it lay, probably in the 15th century BC."
+          "text": "Inside an ancient quarry at Aswan in southern Egypt, a giant obelisk lies flat on its back, still fused to the bedrock along its underside. Finished, it would have stood nearly 42 meters tall and weighed roughly 1,100 to 1,200 metric tons, about a third taller than any obelisk Egypt ever erected. Quarry workers had already carved deep trenches around its flanks (probably under Queen Hatshepsut in the 15th century BC) when cracks opened across the granite and forced them to abandon it in place."
         },
         {
           "type": "diagram",
@@ -22,11 +22,11 @@
         },
         {
           "type": "text",
-          "text": "It is made of granite, one of the hardest building stones, and the Egyptians who cut it had no iron tools. When the archaeologist Reginald Engelbach cleared the site in the 1920s he found their equipment scattered in the trench: hard, dark, rounded stones the size of a melon. The workers had pounded the granite with them, crushing it to dust a few millimetres at a time, and the trench walls still bear the curved marks of the blows. The pounding stones were a different rock, **dolerite**, brought to the quarry from elsewhere."
+          "text": "Granite ranks among the hardest building stones, yet the Egyptians who carved this monument had no iron or steel chisels. When archaeologist Reginald Engelbach cleared the trench in 1922, he found their tools scattered across the floor: dark, dense, melon-sized cobbles of **dolerite** hauled in from elsewhere. Workers had hammered those cobbles straight into the bedrock, pulverizing the granite a few millimeters at a time and leaving scalloped scoop marks across the trench walls.[^aswan]"
         },
         {
           "type": "text",
-          "text": "That is odd at first sight. Granite contains quartz, at 7 on the Mohs scale, while dolerite's minerals are only about 6. A softer stone was wearing away a harder one. The explanation lies in how each rock's crystals grew."
+          "text": "On the Mohs scratch scale, that seems backward: granite is packed with quartz (hardness 7), while dolerite's minerals sit around 6. A scratch-softer rock beat a harder one because of how their crystals formed as molten rock cooled."
         }
       ]
     },
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Granite and dolerite are both **igneous** rocks: they crystallised from molten rock, or **magma**, as it cooled. What decides the size of their crystals is how long the cooling took. In a melt that cools quickly, crystals start growing at many points at once and run into one another while still small. In a melt that cools slowly, deep underground and wrapped in hot rock, only a few crystals start, and each has time to grow large. If the melt erupts partway through, the crystals already grown are frozen into a fine-grained ground, giving large crystals scattered through it: a **porphyry**.[^purple]"
+          "text": "Both granite and dolerite are **igneous** rocks, crystallized from molten **magma**. Cooling rate controls crystal size. When magma chills fast, crystals start forming at countless points simultaneously and collide while still tiny. Deep underground, insulated by kilometers of warm bedrock, magma cools slowly enough that fewer crystals nucleate and each grows large. When slowly cooling magma suddenly erupts or shoots into cooler shallow rock, the large crystals already grown freeze inside a fine-grained background, creating a speckled two-stage rock called **porphyry**.[^purple]"
         },
         {
           "type": "interactive_diagram",
@@ -46,16 +46,16 @@
         },
         {
           "type": "text",
-          "text": "Granite cooled over many thousands of years, kilometres down, so its crystals are several millimetres across and easy to see. Dolerite cooled faster, in sheets of magma metres to tens of metres thick squeezed into cracks, so its crystals are about a millimetre across, packed tightly in every direction. That difference is what the Egyptians used. When a pounding stone hits granite, the large crystals and the weak boundaries between them crack, and grains break loose. Dolerite's tiny interlocked crystals spread the shock and do not come apart, so it is **tougher**, in the sense of the lesson on hardness: it resists breaking, though it is not harder. The pounders slowly wore down too, but the granite wore faster."
+          "text": "Aswan's granite cooled over many thousands of years kilometers underground, growing crystals several millimeters across. Dolerite (known as diabase in North America) cooled far faster inside thin magma sheets squeezed into rock fractures, locking millimeter-wide crystals tightly together in every direction. When a dolerite pounder slams into granite, shock fractures the granite's large crystals and weak grain boundaries, popping loose sand-sized chips. Inside the dolerite cobble, tiny tightly interlocked crystals absorb and scatter the impact. Dolerite is **tougher** than granite (resisting fracture under blows, as in the hardness lesson), so although the pounders gradually wore down too, the granite wore away faster."
         }
       ]
     },
     {
-      "title": "Naming by size and colour",
+      "title": "Naming by size and color",
       "blocks": [
         {
           "type": "text",
-          "text": "The igneous rocks are named on a grid of two clues. Crystal size says where the melt cooled: coarse-grained rocks cooled deep down, fine-grained ones at or near the surface. Colour says what the melt was made of, and can be judged by eye from the **share of dark minerals**: black mica, hornblende, pyroxene (such as augite) and olivine, against pale quartz and feldspar. Pale melts are rich in silica, the silicon and oxygen of quartz; dark ones are rich in iron and magnesium."
+          "text": "Geologists classify igneous rocks on a two-axis grid of crystal size and composition. Crystal size indicates cooling depth (coarse underground, fine at or near the surface). Overall color reflects magma chemistry and can be gauged by eye from the **share of dark minerals**: black biotite, hornblende, pyroxene (such as augite), and olivine contrasted against pale quartz and feldspar. Pale rocks come from silica-rich magmas, whereas dark rocks come from magmas rich in iron and magnesium."
         },
         {
           "type": "diagram",
@@ -66,16 +66,16 @@
           "type": "key_ideas",
           "title": "The coarse igneous rocks",
           "points": [
-            "**Granite**: under a fifth dark minerals; glassy grey quartz, pink or white feldspar, and flecks of black mica.",
-            "**Granodiorite** and **tonalite**: like granite but greyer, with mostly white feldspar and more dark minerals; much of what is called granite in mountain ranges is one of these.",
-            "**Diorite**: about a fifth to a half dark, white and black in roughly equal speckles, like salt and pepper, with little or no quartz.",
-            "**Gabbro**: about half or more dark, dark grey to black, with grey feldspar; **dolerite** is the same mix with crystals about a millimetre across, from magma that cooled in thin sheets.",
-            "**Anorthosite**: almost all pale feldspar, sometimes flashing blue, as in the lesson on labradorite."
+            "**Granite**: under a fifth dark minerals; glassy gray quartz, pink or white feldspar, and flecks of black mica.",
+            "**Granodiorite** and **tonalite**: grayer cousins of granite with mostly white feldspar and a higher share of dark minerals; much of the \"granite\" in mountain ranges like the Sierra Nevada is granodiorite.",
+            "**Diorite**: roughly a fifth to half dark minerals mixed evenly with white feldspar like salt and pepper, with little or no quartz.",
+            "**Gabbro**: half or more dark minerals with dark gray feldspar; **dolerite** shares the same composition with millimeter-scale crystals cooled in thin sheets.",
+            "**Anorthosite**: almost pure pale plagioclase feldspar, occasionally flashing blue as in the lesson on labradorite."
           ]
         },
         {
           "type": "text",
-          "text": "The boundaries are gradual, so an honest name is often a pair. A pale rock with white feldspar and a little pink may be \"granite or granodiorite\", and that is a perfectly good answer. Telling them apart exactly needs a thin slice under a microscope."
+          "text": "Because igneous compositions grade smoothly into one another, a field geologist often gives an honest pair such as \"granite or granodiorite\" for a pale rock with mostly white feldspar and a hint of pink. Splitting borderline samples definitively requires examining a thin section under a microscope."
         }
       ]
     },
@@ -84,11 +84,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The last part of a granite magma to crystallise is a melt rich in water, and in the elements that did not fit into the common minerals. Water lets atoms move freely, so crystals grow very large from it, in veins and pockets called **pegmatite**. In pegmatite, feldspar and quartz crystals can be the size of a fist or a body, and a mine in South Dakota yielded crystals of the lithium mineral spodumene nearly 13 m long. Pegmatites are also where many rock-shop gems come from: black and coloured tourmaline, beryl as blue aquamarine, topaz, garnet, and the mica sheets once used as window panes.[^pegmatite]"
+          "text": "The very last liquid left inside a solidifying granite magma chamber concentrates water along with rare elements that could not fit into ordinary feldspar or quartz. Because dissolved water lets atoms diffuse rapidly, crystals in these late veins and pockets (called **pegmatite**) grow enormous. Pegmatite quartz and feldspar crystals routinely reach fist or torso size, and South Dakota's Etta Mine yielded single crystals of the lithium mineral spodumene nearly 13 meters long. Pegmatites also supply many mineral-shop gems, including black and colored tourmaline, aquamarine beryl, topaz, garnet, and broad sheets of mica once cut for stove windows.[^pegmatite]"
         },
         {
           "type": "text",
-          "text": "Polished \"granite\" in kitchens and on shop fronts is a trade name for almost any hard, polishable stone that is not marble. Much of it is gneiss, a metamorphic rock whose minerals were squeezed into bands and swirls that true granite never has. \"Black granite\" is usually gabbro or dolerite. And a grey stone with large crystals flashing blue, popular for counters, is an igneous rock from Norway called larvikite, whose feldspar flashes like labradorite."
+          "text": "In showrooms and on building facades, \"granite\" is a broad commercial label covering almost any hard, polishable silicate stone. Many \"granite\" countertops are actually gneiss, a metamorphic rock whose minerals were squeezed into swirling bands that true granite lacks. Commercial \"black granite\" is typically gabbro or dolerite, while the popular dark gray countertop stone glittering with broad blue flashes is **larvikite**, an igneous rock quarried in southern Norway.[^larvikite]"
         }
       ]
     },
@@ -97,7 +97,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Wet each stone and judge the share of dark minerals by eye. Then look at the pale minerals with the lens: quartz is glassy and breaks with no flash, feldspar flashes from its cleavage, and pink feldspar points to granite rather than granodiorite."
+          "text": "Wet each stone and estimate its share of dark minerals first. Then inspect the pale grains under the lens: quartz looks glassy and breaks without flashing, feldspar flashes cleanly off flat cleavage faces, and abundant pink feldspar steers you toward granite over granodiorite."
         },
         {
           "type": "interactive_diagram",
@@ -151,7 +151,7 @@
                   "The pounders were coated with sand"
                 ],
                 "answer": 0,
-                "why": "Hardness resists scratching; toughness resists breaking. Fine, interlocked crystals spread a blow, and coarse ones split along their boundaries."
+                "why": "Hardness measures scratch resistance, while toughness measures fracture resistance. Dolerite's fine interlocked crystals absorb shock, whereas granite's coarse crystals split along grain boundaries."
               },
               {
                 "ask": "A rock has large crystals scattered in a very fine-grained ground. How did it cool?",
@@ -162,7 +162,7 @@
                   "It did not cool; it was cemented"
                 ],
                 "answer": 0,
-                "why": "That two-speed texture is a porphyry: the large crystals grew deep down and the rest froze fast at the surface."
+                "why": "This two-stage texture defines a porphyry: large crystals grew during slow underground cooling before rapid surface cooling froze the rest."
               },
               {
                 "ask": "A coarse-grained rock is speckled black and white in about equal amounts, with little or no quartz. What is it?",
@@ -173,7 +173,7 @@
                   "Basalt"
                 ],
                 "answer": 0,
-                "why": "The salt-and-pepper look is diorite. Granite is mostly pale with quartz, gabbro mostly dark, and basalt is fine-grained."
+                "why": "Equal black-and-white speckling with little quartz is classic salt-and-pepper diorite. Granite is paler with clear quartz, gabbro is much darker, and basalt is fine-grained."
               },
               {
                 "ask": "A polished kitchen counter sold as granite shows long bands and swirls. What is it most likely to be?",
@@ -184,7 +184,7 @@
                   "Pegmatite"
                 ],
                 "answer": 0,
-                "why": "Granite has no bands. Banding and swirls mark gneiss, a metamorphic rock often sold under the trade name granite."
+                "why": "True granite has unaligned interlocking crystals; swirling bands indicate metamorphic gneiss marketed under the trade name granite."
               },
               {
                 "ask": "From an earlier tray: a rock splits easily along a face that glitters with flat, shiny flakes all lying the same way. Which family is it in?",
@@ -195,7 +195,7 @@
                   "It is not a rock but a single crystal"
                 ],
                 "answer": 0,
-                "why": "Aligned flakes of mica mark a metamorphic rock, here a schist."
+                "why": "Parallel sheets of glittering mica are the signature of metamorphic schist."
               }
             ]
           }
@@ -204,21 +204,31 @@
     }
   ],
   "summary": [
-    "Crystal size tells how a melt cooled: slowly and deep for coarse crystals, fast at the surface for fine ones, and in two stages for a porphyry.",
-    "Within the igneous rocks the share of dark minerals is the main clue to the name, from pale granite through salt-and-pepper diorite to dark gabbro, and an honest name is often a pair such as \"granite or granodiorite\".",
-    "Pegmatite grows giant crystals from the last, water-rich part of a granite melt, and supplies many rock-shop gems.",
-    "Fine, interlocked crystals make a rock tough, which is why dolerite pounders could wear down harder granite."
+    "Crystal size records how magma cooled: slow underground cooling builds coarse crystals, rapid surface cooling makes fine grains, and two-stage cooling creates porphyry.",
+    "Within igneous rocks, the share of dark minerals guides the name from pale granite through salt-and-pepper diorite to dark gabbro, and field geologists often give an honest pair such as \"granite or granodiorite.\"",
+    "Pegmatite grows giant crystals and rare gemstones from the final water-rich fluid left in a crystallizing granite chamber.",
+    "Tightly interlocked fine crystals give dolerite superior toughness, allowing ancient Egyptian workers to pound away harder but coarser granite."
   ],
   "footnotes": {
+    "aswan": {
+      "kind": "digression",
+      "title": "Testing the ancient pounders",
+      "text": "Engelbach and later experimenters tried pounding Aswan granite with dolerite balls and removed only a few millimeters an hour, so cutting the trenches around the obelisk would have kept a large crew pounding side by side for many months."
+    },
     "purple": {
       "kind": "digression",
       "title": "Born in the purple",
-      "text": "The original porphyry, from the Greek for purple, is a dark red-purple rock with scattered pale feldspar crystals, quarried at one mountain in Egypt's Eastern Desert for the Roman emperors, who reserved it for their statues, columns and tombs. In Constantinople the empresses gave birth in a palace room walled with it, and a child born to a reigning emperor was called *porphyrogennetos*, born in the purple."
+      "text": "The original **porphyry** (from the Greek word for purple) is a deep red-purple volcanic rock speckled with pale feldspar crystals, quarried at a single remote peak in Egypt's Eastern Desert for Roman emperors, who reserved it for imperial statues, columns, and sarcophagi. Byzantine empresses gave birth in a palace chamber lined with this stone, giving a child born to a reigning emperor the title *porphyrogennetos* (\"born in the purple\")."
     },
     "pegmatite": {
       "kind": "technical",
       "title": "Why water grows giant crystals",
-      "text": "A crystal grows only as fast as atoms can reach it. In a thick, sticky silica melt they diffuse slowly, so many small crystals start near one another. Water thins the melt enormously and carries dissolved atoms quickly to the few crystals already growing, while lowering the temperature at which the melt freezes, so growth goes on longer. Elements left over from the main minerals, such as lithium, beryllium, boron and fluorine, concentrate in this last fluid, and they build the rarer minerals: spodumene, beryl, tourmaline and topaz."
+      "text": "A crystal grows only as fast as atoms can reach its faces. Inside thick, viscous silica magma, atoms move sluggishly, triggering many tiny competing crystals. Dissolved water dramatically lowers viscosity, ferries atoms rapidly to a few growing crystals, and lowers the freezing temperature so growth continues longer. Incompatible leftover elements (lithium, beryllium, boron, and fluorine) concentrate in that final fluid to build spodumene, beryl, tourmaline, and topaz."
+    },
+    "larvikite": {
+      "kind": "technical",
+      "title": "Larvikite's blue flash",
+      "text": "Named after the coastal town of Larvik in southern Norway, larvikite contains almost no quartz, making it a monzonite rather than a true granite. Its silvery-blue glint comes from the same microscopic alternating feldspar layers responsible for structural color in labradorite and moonstone (see the lesson on labradorite)."
     }
   }
 }

@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-20. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-21. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 2 | 0 | 2 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
+| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
 | [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 2 to copy-edit, 2 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
+| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
 | Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
@@ -772,9 +772,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 10 | How does a hollow rock fill with crystals? (`geode`) |  | done |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
 | 11 | Why is copper named after an island? (`copper`) |  | done |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
 | 12 | Where did Stonehenge's stones come from? (`texture`) |  | done |  | Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from. |
-| 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | awaiting Gemini review (queued 2026-12-08) |  | Coarse igneous rocks: crystal size from cooling, colour from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer. |
-| 14 | Why did pumice float across an ocean? (`lava`) |  | awaiting Gemini review (queued 2026-12-08) |  | Fine-grained and glassy volcanic rocks named honestly at group level, gas bubbles and why pumice floats, scoria, amygdules, tuff, obsidian traced to its volcano, and the magnet on basalt. |
-| 15 | Why did city sidewalks come from one kind of stone? (`sandstone`) |  | awaiting Gemini review (queued 2026-12-08) |  | Sedimentary rocks by grain size (the Wentworth scale) and feel, sorting and rounding, sand's journey from greywacke and arkose to quartz sandstone, why some sandstones split into flagstones, shale and argillite, and conglomerate against breccia. |
+| 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | done |  | Coarse igneous rocks: crystal size from cooling, color from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer. |
+| 14 | Why did pumice float across an ocean? (`lava`) |  | done |  | Fine-grained and glassy volcanic rocks named honestly at group level, gas bubbles and why pumice floats, scoria, amygdules, tuff, obsidian traced to its volcano, and the magnet on basalt. |
+| 15 | Why did city sidewalks come from one kind of stone? (`sandstone`) |  | done |  | Sedimentary rocks by grain size (the Wentworth scale) and feel, sorting and rounding, sand's journey from graywacke and arkose to quartz sandstone, why some sandstones split into flagstones, shale and argillite, and conglomerate against breccia. |
 | 16 | Why did one limestone refuse to fizz? (`limestone`) |  | awaiting Gemini review (queued 2026-12-08) |  | The fizz test with vinegar, limestone in its forms (fossil limestone, chalk, coquina, travertine, stromatolites), dolomite and dolostone, caves, fluorite and its glow, and coal and salt in brief. |
 | 17 | How did slate roof the world? (`slate`) |  | awaiting Gemini review (queued 2026-12-08) |  | Foliation and how squeezing makes it; slate, phyllite, schist and gneiss told apart by sheen and grain; slate against shale; what colours slate; schists named by their minerals; gneiss against granite; and garnet as an abrasive. |
 | 18 | Why did Michelangelo go to Carrara? (`marble`) |  | awaiting Gemini review (queued 2026-12-08) |  | Metamorphic rocks without foliation: marble, quartzite (which breaks through its grains), hornfels, greenstone and serpentinite; why sculptors want marble; and the trade names that mix them up. |
