@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "When the forward pass was legalized, the rule makers kept the big men out of it, and they still do: **eligible receivers** are the backs and the two players at the outer ends of the line. The five players between them (center, two guards and two tackles) are ineligible: they may not catch an untouched forward pass, and on pass plays they cannot drift downfield before the ball is thrown (more than a yard past the line in the NFL, or three yards in college). To help officials track them at speed, those five wear numbers from 50 to 79 in both the NFL and college. Any player lining up in a role that disagrees with his number, as Vereen did, must report to the referee, who announces it to the defense.[^numbers]"
+          "text": "When the forward pass was legalized, the rule makers kept the big men out of it, and they still do: **eligible receivers** are the backs and the two players at the outer ends of the line. The five players between them (center, two guards and two tackles) are ineligible: they may not catch an untouched forward pass, and on pass plays they cannot drift downfield before the ball is thrown (more than a yard past the line in the NFL, or three yards in college). To help officials track them at speed, those five wear numbers from 50 to 79 in both the NFL and college. Any player lining up in a role that disagrees with his number, as Vereen did, must report to the referee, who announces it to the defense.[^numbers][^tackle-eligible]"
         },
         {
           "type": "text",
@@ -164,6 +164,11 @@
     "Defenses answer personnel with **packages**: base front against heavier groups, nickel (five defensive backs) against three receivers, and dime (six) against four."
   ],
   "footnotes": {
+    "tackle-eligible": {
+      "kind": "technical",
+      "title": "The tackle-eligible play",
+      "text": "The same rule works the other way near the goal line: a lineman wearing a number in the 60s or 70s reports to the referee as eligible and lines up at the end of the line, uncovered. Once the referee has announced him, he can slip out into the flat and catch a touchdown pass."
+    },
     "vereen": {
       "kind": "digression",
       "title": "The rule it changed",

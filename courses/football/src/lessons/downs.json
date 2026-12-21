@@ -71,7 +71,7 @@
         },
         {
           "type": "text",
-          "text": "Broadcasts draw the two lines that matter on every snap. The blue [[line of scrimmage|los]] runs through the ball; the yellow [[line to gain|first]] sits ten yards ahead, or wherever the current set of downs ends.[^yellow] Neither line is painted on the turf. On the sideline, officials track the same ten yards with two poles linked by a chain, carrying it onto the field whenever a play ends too close to call by eye."
+          "text": "Broadcasts draw the two lines that matter on every snap. The blue [[line of scrimmage|los]] runs through the ball; the yellow [[line to gain|first]] sits ten yards ahead, or wherever the current set of downs ends.[^yellow] Neither line is painted on the turf. On the sideline, officials track the same ten yards with two poles linked by a chain, carrying it onto the field whenever a play ends too close to call by eye.[^chain]"
         }
       ]
     },
@@ -80,7 +80,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A **touchdown**, worth 6 points, comes from carrying the ball into the opponent's end zone or catching a pass inside it. Scoring earns one extra play, the **try**: a kick through the goalposts for 1 point, or a run or pass into the end zone from close range for 2.[^two] A **field goal**, kicked through the goalposts during normal play, is worth 3 points. A **safety** gives 2 points to the defense when the offense is tackled with the ball in its own end zone."
+          "text": "A **touchdown**, worth 6 points, comes from carrying the ball into the opponent's end zone or catching a pass inside it. Scoring earns one extra play, the **try**: a kick through the goalposts for 1 point, or a run or pass into the end zone from close range for 2.[^two] A **field goal**, kicked through the goalposts during normal play, is worth 3 points. A **safety** gives 2 points to the defense when the offense is tackled with the ball in its own end zone.[^safety]"
         },
         {
           "type": "text",
@@ -193,6 +193,16 @@
     "A touchdown is worth 6 points and a try 1 or 2 more, a field goal 3, and a safety 2 for the defense."
   ],
   "footnotes": {
+    "chain": {
+      "kind": "technical",
+      "title": "How the chain crew keeps its spot",
+      "text": "Before the chain is carried out to measure, a crew member clips a marker onto the link that sits over the nearest five-yard line. On the field, lining that clip up with the same five-yard line puts the front pole back where the line to gain was."
+    },
+    "safety": {
+      "kind": "technical",
+      "title": "Why a safety costs more than 2 points",
+      "text": "After a safety the team that gave it up must also kick the ball away, with a free kick from its own 20-yard line. Losing both the points and the field position makes a safety worth about as much to the defense as a field goal, or a little more."
+    },
     "polo": {
       "kind": "digression",
       "title": "Polo at the Polo Grounds",
