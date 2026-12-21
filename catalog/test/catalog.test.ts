@@ -319,7 +319,8 @@ describe('the shelves', () => {
     expect(box.querySelector('.overview-head p')!.textContent).toBe('3 courses started · 3 lessons finished · 3 days in a row');
     const rows = [...box.querySelectorAll('.ov')];
     expect(rows.map((r) => r.querySelector('.ov-title a')!.textContent)).toEqual(['Electronics', 'Soil', 'Fungi']);
-    expect(rows[0].querySelector('.ov-next')!.textContent).toBe('Continue: Volts, part 2 of 6');
+    expect(rows[0].querySelector('.ov-next')!.textContent).toBe('Voltspart 2 of 6');
+    expect(rows[1].querySelector('.ov-part')!.textContent).toBe('start');
     expect(rows[1].querySelector('.ov-count')!.textContent).toBe('2 of 4 lessons');
     expect(rows[1].querySelector('.ov-next a')!.getAttribute('href')).toBe('./soil/#/lesson/worms');
     expect(rows[1].querySelector('.ov-bar')!.getAttribute('aria-valuenow')).toBe('2');

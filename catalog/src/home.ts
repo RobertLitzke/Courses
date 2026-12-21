@@ -264,8 +264,9 @@ function standingRow(s: Standing, read: Read): HTMLElement {
       el(
         'p.ov-next',
         {},
+        // One line: the lesson to open, cut short if long, and where in it the reader is.
         p
-          ? [p.part === null ? 'Next: ' : 'Continue: ', el('a', { href: lessonHref(c, p.lesson) }, p.lesson.title), p.part === null ? '' : `, part ${p.part + 1} of ${p.lesson.parts}`]
+          ? [el('a', { href: lessonHref(c, p.lesson), title: p.lesson.title }, p.lesson.title), el('span.ov-part', {}, p.part === null ? 'start' : `part ${p.part + 1} of ${p.lesson.parts}`)]
           : '✓ Finished',
       ),
     ),
