@@ -2,19 +2,19 @@
   "id": "stone-walk",
   "n": 206,
   "title": "What is the Capitol in Olympia made of?",
-  "teaches": "Washington's three building sandstones, Wilkeson, Tenino and Chuckanut, and Index granite; how Seattle rebuilt in stone and brick after the fire of 1889; and how to name the stones of a city street, from local sandstone to imported marble, limestone and terra cotta",
+  "teaches": "Washington's three main building sandstones (Wilkeson, Tenino and Chuckanut) and Index granodiorite; Seattle's brick-and-stone rebuilding after the 1889 fire; and identifying downtown building stones from local sandstone to imported marble, limestone and terra cotta",
   "parts": [
     {
       "title": "A capitol of local stone",
       "blocks": [
         {
           "type": "text",
-          "text": "The Legislative Building in Olympia, the domed capitol of Washington State, finished in 1928 after six years of building, is one of the tallest masonry domes in the world, rising 287 feet, about 87 m, above the ground. Its outside is entirely of one stone: a fine, even, pale grey-buff **sandstone** from the quarries at Wilkeson, in the foothills east of Tacoma. Inside, the builders went shopping: grey marble from Alaska lines the main corridors, and the chambers of the Senate and House and the reception room are panelled in marbles from Germany, France and Italy."
+          "text": "Completed in 1928 after six years of construction, Washington's Legislative Building in Olympia carries one of the tallest masonry domes in the world, rising 287 feet (about 87 m) above the ground. Its entire exterior is clad in a single local stone: fine, even, pale grey-buff **sandstone** quarried at Wilkeson in the foothills east of Tacoma. Inside, the builders looked far beyond Washington: grey marble from Alaska lines the main corridors, while imported marbles from Germany, France and Italy panel the Senate, House and State Reception Room."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "The Legislative Building in Olympia in 1927, its walls and dome of Wilkeson sandstone.",
+          "caption": "The Legislative Building in Olympia in 1927, its walls and dome built of Wilkeson sandstone.",
           "options": {
             "photo": "capitol-1927",
             "aspect": 0.8
@@ -22,7 +22,7 @@
         },
         {
           "type": "text",
-          "text": "Wilkeson stone is one of three sandstones that built much of western Washington between the 1880s and the 1930s. **Tenino** sandstone came from quarries 12 miles, about 20 km, south-east of Olympia, and went into Olympia's old capitol, into Seattle buildings and as far as San Francisco. **Chuckanut** sandstone came from quarries on the shore south of Bellingham. All three are mostly sands laid down by rivers about 40 to 50 million years ago, when this coast was low, warm and swampy, and the Chuckanut beds still hold fossil leaves of palm trees from that climate.[^palms]"
+          "text": "Wilkeson stone is one of three sandstones that built much of western Washington between the 1880s and the 1930s. **Tenino** sandstone came from quarries 12 miles (about 20 km) south-east of Olympia, supplying Olympia's old capitol, early Seattle landmarks and buildings as far away as San Francisco. **Chuckanut** sandstone was quarried along the shore south of Bellingham. All three formed from sand laid down by rivers and coastal deltas roughly 40 to 50 million years ago, when this coast was low, warm and swampy; Chuckanut beds still preserve fossil palm fronds from that subtropical climate.[^palms]"
         }
       ]
     },
@@ -31,11 +31,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On 6 June 1889 a glue pot boiled over in a cabinet shop in Seattle, and the Great Seattle Fire that it started burned the whole business district, some 25 blocks of wooden buildings. The city rebuilt within a few years, and this time required brick and stone for the new buildings downtown. Pioneer Square, the district rebuilt after the fire, is still mostly red brick trimmed with local sandstone, with bases and steps of granite."
+          "text": "On 6 June 1889 a glue pot boiling over in a Seattle cabinet shop sparked the Great Seattle Fire, wiping out the wooden business district across some 25 blocks. Determined not to lose downtown again, the city required brick and stone for the rapid rebuilding that followed. Pioneer Square still shows the result: red brick trimmed with local sandstone, anchored on granite bases and steps."
         },
         {
           "type": "text",
-          "text": "The granite was mostly from **Index**, in the Cascades north-east of Seattle: a speckled grey **granodiorite**, the same kind of rock as the Canadian cobbles on the beaches, cut into steps, building bases and paving.[^granite] The sandstone came from Tenino, Wilkeson and Chuckanut. Sandstone fell out of favour in the early twentieth century, as steel frames, concrete and cheaper cladding took over, and as the local stones showed that some beds weathered badly. Tenino stone comes in two colours, a blue-grey from deep in the quarry and a buff where iron in it had oxidised near the surface, and buyers disliked how unevenly it changed colour on a building."
+          "text": "Most of that \"granite\" came from **Index** in the Cascades north-east of Seattle, a speckled grey **granodiorite** closely related to the Canadian cobbles on Puget Sound beaches, cut into steps, building plinths and kerbstones.[^granite] Sandstone came from Tenino, Wilkeson and Chuckanut, though it gradually fell out of favour early in the twentieth century as steel frames, concrete and cheaper cladding took over and certain sandstone beds weathered poorly. Tenino stone came in two shades, blue-grey from deep in the quarry and buff where iron had oxidised closer to the surface, and buyers disliked how unevenly it changed colour on a building."
         }
       ]
     },
@@ -44,18 +44,18 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Any older downtown is a rock collection, as the lesson on gravestones showed for a cemetery. The stones of a street can be named from the pavement with the tests of the whole course, without scratching anything: texture by eye and lens, colour wet and dry after rain, and how each has weathered."
+          "text": "Like the cemeteries in the gravestones lesson, any older downtown doubles as a rock collection. You can identify the stones right from the pavement without scratching a thing: check texture with your eyes and a hand lens, compare wet and dry colours after rain, and notice how cleanly each block has weathered."
         },
         {
           "type": "key_ideas",
           "title": "What a downtown street is made of",
           "points": [
-            "**Local sandstone**: grains you can see with the lens, often with bedding lines or cross-beds; edges and carvings rounded or flaking where the cement has weathered.",
-            "**Granite and granodiorite**: interlocking crystals of feldspar, quartz and black minerals; steps, bases and kerbs, barely worn after a century.",
-            "**Polished black \"granite\"**: on shopfronts, often gabbro or another dark rock; the stone trade calls any hard, polishable crystalline rock granite.",
-            "**Limestone**: pale, even and fine, sometimes with fossil fragments; much of it imported from Indiana. It is the stone that fizzes, but leave the vinegar at home on buildings.",
-            "**Marble**: white or veined, sparkling with calcite crystals, dulled and roughened by rain on outside walls; mostly in lobbies and interiors.",
-            "**Terra cotta**: not stone at all, but moulded, fired and glazed clay, cream, white or coloured, often imitating carved stone; many of Seattle's early skyscrapers are clad in it. Look for joints in a regular grid and chips that show orange or buff clay under the glaze."
+            "**Local sandstone**: sand grains visible under a lens, often showing bedding lines or sloping cross-beds; edges and carvings soften or flake where the cement weathers.",
+            "**Granite and granodiorite**: interlocking crystals of feldspar, quartz and dark minerals; used for steps, bases and kerbs, and barely worn after a century.",
+            "**Polished black \"granite\"**: on shopfronts, often gabbro or another dark crystalline rock.",
+            "**Limestone**: pale, even and fine-grained, occasionally showing tiny fossil shells; much of it was imported from Indiana. It fizzes in acid, though vinegar belongs at home rather than on a building.",
+            "**Marble**: white or veined, sparkling with calcite crystals, roughened and dulled by rain outdoors and therefore kept mostly in lobbies and interiors.",
+            "**Terra cotta**: moulded, fired and glazed clay, cream, white or brightly coloured, shaped to imitate carved stone and cladding many of Seattle's early skyscrapers. Watch for blocks laid in a crisp grid and chipped corners exposing orange or buff clay beneath the glaze."
           ]
         }
       ]
@@ -65,12 +65,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This tray holds samples from building fronts and pavements. On a real building, use only your eyes and the lens; in the tray, every test is allowed."
+          "text": "This tray collects samples from downtown facades and pavements. On real buildings, stick strictly to your eyes and hand lens; in this tray, every test is open."
         },
         {
           "type": "diagram",
           "id": "home-test",
-          "caption": "After rain, the true colours of a building stone show.",
+          "caption": "Rain brings out the true colours and textures of a building stone.",
           "options": {
             "tests": [
               1
@@ -143,7 +143,7 @@
                   "Terra cotta"
                 ],
                 "answer": 0,
-                "why": "Visible sand grains and cross-beds mark a sandstone; marble and granite are interlocking crystals, and terra cotta is moulded clay."
+                "why": "Visible sand grains and cross-beds identify sandstone; marble and granite consist of interlocking crystals, and terra cotta is moulded clay."
               },
               {
                 "ask": "A cream-coloured facade has carvings in a regular grid of blocks, and a chipped corner shows orange clay under a shiny surface. What is it?",
@@ -154,7 +154,7 @@
                   "Sandstone"
                 ],
                 "answer": 0,
-                "why": "A glaze over fired clay, in moulded blocks, is terra cotta, made to imitate carved stone."
+                "why": "Glazed clay moulded into uniform blocks is terra cotta, widely used to imitate carved stone."
               },
               {
                 "ask": "Why did Seattle rebuild its business district in brick and stone after 1889?",
@@ -165,7 +165,7 @@
                   "Stone was cheaper than wood"
                 ],
                 "answer": 0,
-                "why": "The Great Seattle Fire of 6 June 1889 destroyed the wooden business district."
+                "why": "The Great Seattle Fire of 6 June 1889 destroyed the wooden business district, prompting strict brick-and-stone building rules."
               },
               {
                 "ask": "From an earlier tray: a grey, speckled kerbstone has interlocking crystals of white feldspar, grey quartz and black minerals, and has barely worn in a century. What is it?",
@@ -176,7 +176,7 @@
                   "Slate"
                 ],
                 "answer": 0,
-                "why": "Interlocking crystals with quartz and black minerals mark a granitic rock such as Index granodiorite; basalt is fine-grained and sandstone shows cemented grains."
+                "why": "Interlocking crystals of quartz, feldspar and dark minerals point to a granitic rock like Index granodiorite; basalt is fine-grained and sandstone has cemented grains."
               }
             ]
           }
@@ -185,20 +185,20 @@
     }
   ],
   "summary": [
-    "Three local sandstones, Wilkeson, Tenino and Chuckanut, and Index granodiorite built much of western Washington between the 1880s and the 1930s; the Capitol is faced with Wilkeson stone.",
-    "After the fire of 1889, Seattle's business district was rebuilt in brick and stone, which still shows in Pioneer Square.",
-    "A downtown street can be named from the pavement: sandstone shows grains and beds, granite interlocking crystals, marble sparkling calcite, and terra cotta glazed clay in moulded blocks."
+    "Three local sandstones, Wilkeson, Tenino and Chuckanut, together with Index granodiorite built much of western Washington between the 1880s and the 1930s, including the Wilkeson-clad Capitol in Olympia.",
+    "After the Great Seattle Fire of 1889, Seattle rebuilt its downtown in brick and stone, still visible across Pioneer Square.",
+    "You can read a downtown street from the pavement: sandstone shows sand grains and bedding, granite interlocking crystals, marble sparkling calcite, and terra cotta glazed clay in regular moulded blocks."
   ],
   "footnotes": {
-    "granite": {
-      "kind": "technical",
-      "title": "Granite in the stone trade",
-      "text": "Quarries and stone sellers use \"granite\" for any hard, crystalline stone that takes a polish: true granite, but also granodiorite, gneiss, gabbro and anorthosite, sold as black or blue granite. \"Marble\" in the trade likewise covers any polishable stone made of calcite, including some limestones. Geologists' names are narrower, so a kitchen worktop sold as granite is often something else."
-    },
     "palms": {
       "kind": "digression",
       "title": "Palms near Bellingham",
-      "text": "The Chuckanut Formation, thousands of metres of sandstone, shale and conglomerate around Bellingham, holds fossil palm fronds, ferns and the footprints of birds and early mammals from about 50 million years ago, when the climate of the region was subtropical. Slabs of it show up in Bellingham's sea walls and gardens as well as in its buildings."
+      "text": "The Chuckanut Formation, thousands of metres of sandstone, shale and conglomerate around Bellingham, preserves fossil palm fronds, ferns, and tracks of birds and early mammals from roughly 50 million years ago, when western Washington had a subtropical climate. Slabs of it turn up in Bellingham sea walls and garden paths as well as older buildings."
+    },
+    "granite": {
+      "kind": "technical",
+      "title": "Granite in the stone trade",
+      "text": "Quarries and stone dealers use \"granite\" loosely for almost any hard crystalline rock that takes a polish: true granite, granodiorite, gneiss, gabbro and anorthosite (often sold as black or blue granite). Trade \"marble\" similarly covers any polishable calcite rock, including some limestones. Geologists use narrower definitions, so a kitchen worktop sold as granite is often something else."
     }
   }
 }
