@@ -11,7 +11,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Geology](#geology) | 1.2 released | 47 | 0 | 0 | 1 | 0 | 1 | 45 |
 | [Circuitry](#electronics) | 0.2 beta | 14 | 0 | 0 | 14 | 14 | 0 | 0 |
 | [Photography: Out of Auto](#photography) | 0.2 beta | 12 | 0 | 0 | 12 | 12 | 4 | 0 |
-| [Astronomy](#astronomy) | 0.3 beta | 25 | 43 | 0 | 25 | 25 | 0 | 0 |
+| [Astronomy](#astronomy) | 0.3 beta | 25 | 43 | 0 | 0 | 25 | 0 | 0 |
 | [Ecology](#ecology) | 0.3 beta | 37 | 0 | 0 | 37 | 37 | 3 | 0 |
 | [Botany](#botany) | 0.3 beta | 33 | 0 | 0 | 33 | 33 | 3 | 0 |
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
@@ -45,7 +45,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Geology | 1.2 released | 2026-11-28 | released; still to do: 1 to copy-edit, 1 awaiting photos |
 | Circuitry | 0.2 beta | 2026-11-28 | no: 14 to copy-edit, 14 to fact-check |
 | Photography: Out of Auto | 0.2 beta | 2026-11-28 | no: 12 to copy-edit, 12 to fact-check, 4 awaiting photos |
-| Astronomy | 0.3 beta | 2026-11-28 | no: 43 lessons to write, 25 to copy-edit, 25 to fact-check |
+| Astronomy | 0.3 beta | 2026-11-28 | no: 43 lessons to write, 25 to fact-check |
 | Ecology | 0.3 beta | 2026-11-28 | no: 37 to copy-edit, 37 to fact-check, 3 awaiting photos |
 | Botany | 0.3 beta | 2026-11-28 | no: 33 to copy-edit, 33 to fact-check, 3 awaiting photos |
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
@@ -211,31 +211,31 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Two shadows (`shadows`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a shadow measured the Earth, and how an angle measured the distance to the Sun. |
-| 2 | Planets that loop backwards (`loops`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why planets sometimes run backwards across the sky, and why their orbits are ellipses. |
-| 3 | The falling Moon (`falling`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why the Moon goes round the Earth instead of falling down, and why orbits are ellipses. |
-| 4 | A planet found with a pen (`neptune`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How small errors in Uranus's orbit revealed Neptune, and why the same trick failed for Mercury. |
-| 5 | How far are the stars? (`parallax`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why the stars should shift as the Earth moves, why nobody could see it, and how Bessel finally did. |
-| 6 | What the stars are made of (`spectra`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How dark lines in sunlight revealed the elements in the Sun, and found one that wasn't known on Earth. *Outline v2 adds the Doppler shift here (not written yet).* |
-| 7 | Why are there no green stars? (`colour`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a star's colour gives its temperature, and why no star looks green. |
-| 8 | A schoolteacher's number puzzle (`ladder`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why each kind of atom gives out and soaks up only certain colours: Balmer's pattern, Bohr's ladder, and the electron as a wave. |
-| 9 | Mostly hydrogen (`hydrogen`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How stars were sorted into classes, and why the classes are temperatures, not ingredients. |
-| 10 | Giants and dwarfs (`hr`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How plotting brightness against colour sorted the stars, and showed that some are giants and some are no bigger than the Earth. *Outline v2 adds binary stars here (not written yet).* |
-| 11 | What makes the Sun shine? (`sunshine`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why burning and shrinking can't power the Sun for long enough, and how fusing hydrogen into helium does. |
-| 12 | Clusters as clocks (`clusters`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a star's mass decides how long it lives, what happens when its core runs out of hydrogen, and how a cluster of stars tells its own age. |
-| 13 | Muons that live too long (`muons`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why light's speed is the same for everyone, why that makes moving clocks run slow, and how muons raining down a mountain prove it. |
-| 14 | The Sun bends starlight (`bending`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How gravity slows time, why that makes things fall and bends light, and how Mercury, an eclipse and the satellites in your phone test it. |
-| 15 | Stars that shouldn't exist (`dead-stars`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What holds up a dead star that has no fuel left, why a heavier white dwarf is smaller, and why no white dwarf can weigh more than about 1.4 Suns. |
-| 16 | Little green men (`pulsars`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a graduate student found a clock in the sky, how she and her colleagues ruled out aliens, and why it had to be a spinning star made of neutrons. |
-| 17 | Star stuff (`star-stuff`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How stars build the elements, why fusion stops at iron, how heavy stars explode, and where the carbon, calcium and gold around you were made. |
-| 18 | Dark stars (`dark-stars`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why enough mass in a small enough space traps light, what a black hole's horizon is and isn't, and how one was found. |
-| 19 | Island universes (`island`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How we found we are not at the centre of our galaxy, how the 1920 debate about the spiral nebulae was settled, and how a pulsing star measures distances to other galaxies. |
-| 20 | Everything is running away (`running`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How the redshifts of galaxies showed the universe is expanding, why that doesn't put us at the centre, and how the expansion gives the universe an age. |
-| 21 | Brighter than a galaxy (`quasars`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a faint blue 'star' turned out to outshine whole galaxies, why the engine must be a giant black hole, and how one was found at the centre of our own galaxy. |
-| 22 | Why is the night sky dark? (`dark-night`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why the darkness of night means the universe had a beginning, how the Big Bang beat the Steady State, and how the afterglow of the hot young universe was found. |
-| 23 | Unseen mass or a wrong law? (`missing-mass`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why galaxies and clusters seem to hold far more mass than we can see, the case for dark matter against a change in the law of gravity, and why the answer is still open. |
-| 24 | The speeding universe (`speeding`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How exploding white dwarfs showed the expansion of the universe is speeding up, what dark energy is (and isn't known to be), and how it settled the puzzle of stars older than the universe. |
-| 25 | Did time have a beginning? (`beginning`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What Einstein's theory says about the first moment, why it predicts its own failure there, and what is well tested about the Big Bang and what isn't. |
+| 1 | Two shadows (`shadows`) |  | awaiting fact check |  | How a shadow measured the Earth, and how an angle measured the distance to the Sun. |
+| 2 | Planets that loop backwards (`loops`) |  | awaiting fact check |  | Why planets sometimes run backwards across the sky, and why their orbits are ellipses. |
+| 3 | The falling Moon (`falling`) |  | awaiting fact check |  | Why the Moon goes round the Earth instead of falling down, and why orbits are ellipses. |
+| 4 | A planet found with a pen (`neptune`) |  | awaiting fact check |  | How small errors in Uranus's orbit revealed Neptune, and why the same trick failed for Mercury. |
+| 5 | How far are the stars? (`parallax`) |  | awaiting fact check |  | Why the stars should shift as the Earth moves, why nobody could see it, and how Bessel finally did. |
+| 6 | What the stars are made of (`spectra`) |  | awaiting fact check |  | How dark lines in sunlight revealed the elements in the Sun, and found one that wasn't known on Earth. *Outline v2 adds the Doppler shift here (not written yet).* |
+| 7 | Why are there no green stars? (`colour`) |  | awaiting fact check |  | How a star's colour gives its temperature, and why no star looks green. |
+| 8 | A schoolteacher's number puzzle (`ladder`) |  | awaiting fact check |  | Why each kind of atom gives out and soaks up only certain colours: Balmer's pattern, Bohr's ladder, and the electron as a wave. |
+| 9 | Mostly hydrogen (`hydrogen`) |  | awaiting fact check |  | How stars were sorted into classes, and why the classes are temperatures, not ingredients. |
+| 10 | Giants and dwarfs (`hr`) |  | awaiting fact check |  | How plotting brightness against colour sorted the stars, and showed that some are giants and some are no bigger than the Earth. *Outline v2 adds binary stars here (not written yet).* |
+| 11 | What makes the Sun shine? (`sunshine`) |  | awaiting fact check |  | Why burning and shrinking can't power the Sun for long enough, and how fusing hydrogen into helium does. |
+| 12 | Clusters as clocks (`clusters`) |  | awaiting fact check |  | How a star's mass decides how long it lives, what happens when its core runs out of hydrogen, and how a cluster of stars tells its own age. |
+| 13 | Muons that live too long (`muons`) |  | awaiting fact check |  | Why light's speed is the same for everyone, why that makes moving clocks run slow, and how muons raining down a mountain prove it. |
+| 14 | The Sun bends starlight (`bending`) |  | awaiting fact check |  | How gravity slows time, why that makes things fall and bends light, and how Mercury, an eclipse and the satellites in your phone test it. |
+| 15 | Stars that shouldn't exist (`dead-stars`) |  | awaiting fact check |  | What holds up a dead star that has no fuel left, why a heavier white dwarf is smaller, and why no white dwarf can weigh more than about 1.4 Suns. |
+| 16 | Little green men (`pulsars`) |  | awaiting fact check |  | How a graduate student found a clock in the sky, how she and her colleagues ruled out aliens, and why it had to be a spinning star made of neutrons. |
+| 17 | Star stuff (`star-stuff`) |  | awaiting fact check |  | How stars build the elements, why fusion stops at iron, how heavy stars explode, and where the carbon, calcium and gold around you were made. |
+| 18 | Dark stars (`dark-stars`) |  | awaiting fact check |  | Why enough mass in a small enough space traps light, what a black hole's horizon is and isn't, and how one was found. |
+| 19 | Island universes (`island`) |  | awaiting fact check |  | How we found we are not at the centre of our galaxy, how the 1920 debate about the spiral nebulae was settled, and how a pulsing star measures distances to other galaxies. |
+| 20 | Everything is running away (`running`) |  | awaiting fact check |  | How the redshifts of galaxies showed the universe is expanding, why that doesn't put us at the centre, and how the expansion gives the universe an age. |
+| 21 | Brighter than a galaxy (`quasars`) |  | awaiting fact check |  | How a faint blue 'star' turned out to outshine whole galaxies, why the engine must be a giant black hole, and how one was found at the centre of our own galaxy. |
+| 22 | Why is the night sky dark? (`dark-night`) |  | awaiting fact check |  | Why the darkness of night means the universe had a beginning, how the Big Bang beat the Steady State, and how the afterglow of the hot young universe was found. |
+| 23 | Unseen mass or a wrong law? (`missing-mass`) |  | awaiting fact check |  | Why galaxies and clusters seem to hold far more mass than we can see, the case for dark matter against a change in the law of gravity, and why the answer is still open. |
+| 24 | The speeding universe (`speeding`) |  | awaiting fact check |  | How exploding white dwarfs showed the expansion of the universe is speeding up, what dark energy is (and isn't known to be), and how it settled the puzzle of stars older than the universe. |
+| 25 | Did time have a beginning? (`beginning`) |  | awaiting fact check |  | What Einstein's theory says about the first moment, why it predicts its own failure there, and what is well tested about the Big Bang and what isn't. |
 | N1 | Why is summer hot? (`december`) | The sky from home | planned, listed as coming |  | Tilt, not distance: the seasons, and Seattle’s dark Decembers. |
 | N2 | The changing Moon (`phases`) | The sky from home | planned, listed as coming |  | Phases, and why eclipses don’t come every month. |
 | N3 | The Sun over the Olympics (`sun-path`) | The sky from home | planned, listed as coming |  | The Sun’s path through the year at 48° N. |
