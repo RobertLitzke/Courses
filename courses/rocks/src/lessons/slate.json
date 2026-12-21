@@ -2,22 +2,22 @@
   "id": "slate",
   "n": 17,
   "title": "How did slate roof the world?",
-  "teaches": "Foliation and how squeezing makes it; slate, phyllite, schist and gneiss told apart by sheen and grain; slate against shale; what colours slate; schists named by their minerals; gneiss against granite; and garnet as an abrasive",
+  "teaches": "Foliation and how tectonic squeezing creates it; telling slate, phyllite, schist and gneiss apart by sheen and grain size; slate versus shale; what colours slate; schists named for their minerals; gneiss versus granite; and garnet as an industrial abrasive",
   "parts": [
     {
       "title": "The mountain of roofs",
       "blocks": [
         {
           "type": "text",
-          "text": "In the mountains of north-west Wales, whole hillsides have been cut away in giant steps. In the late 1800s the slate quarries here employed more than 15,000 men and sent out about half a million tonnes of roofing slate a year, by rail to every British city and by ship from their own harbours to Europe, North America and Australia. The largest, Penrhyn, is a pit more than a kilometre long. A large share of the roofs of the industrial world were Welsh, and in 2021 the quarry landscape became a World Heritage Site.[^ladies]"
+          "text": "Across the mountains of north-west Wales, whole hillsides have been terraced into giant steps. In the late 1800s the Welsh slate quarries employed more than 15,000 men and turned out roughly half a million tonnes of roofing slate a year, shipped by rail to British cities and by sea from quarry harbours to Europe, North America and Australia. Penrhyn, the largest pit, is more than a kilometre long. Welsh slate roofed much of the industrial world, and in 2021 the quarry landscape became a UNESCO World Heritage Site.[^ladies]"
         },
         {
           "type": "text",
-          "text": "The work turned on one skill. A splitter sat with a block of slate between his knees, set a broad chisel against its edge and tapped it with a mallet, and the block opened cleanly into two flat sheets. He split each again and again until the slates were only a few millimetres thick, smooth on both faces and as large as the block allowed. No other common rock does this so well. Sandstone flags split into slabs a few centimetres thick, and only along layers where mica happened to settle; slate can be split almost anywhere into thin sheets, and the splits often cut straight across the layers in which the mud was laid down."
+          "text": "A skilled splitter sat with a slate block gripped between his knees, rested a broad chisel against its edge and tapped with a mallet, parting the stone into two flat sheets. Repeating the splits turned one block into tiles only a few millimetres thick, smooth on both faces and broad enough for roofing. No other common rock splits that thinly or reliably. Flagstone sandstones part into slabs several centimetres thick only along mica-rich bedding planes, whereas slate splits almost anywhere, often straight across the original layers of sea-floor mud."
         },
         {
           "type": "text",
-          "text": "Slate began as mud on a sea floor, like shale. Something happened to it afterwards that gave it a new direction to split in, one that has nothing to do with how the mud settled."
+          "text": "Slate starts out as sea-floor mud just like shale, yet deep burial and tectonic squeezing stamp a brand-new splitting direction into the rock, unrelated to how the mud originally settled."
         }
       ]
     },
@@ -26,18 +26,18 @@
       "blocks": [
         {
           "type": "text",
-          "text": "When the plates of the Earth's surface collide, the rocks between them are squeezed, buried and heated, sometimes for millions of years. They do not melt; they stay solid while their minerals slowly recrystallise into new ones that are stable in the new conditions. Rock changed in this way is **metamorphic**, the third rock family after igneous and sedimentary, recognised in the lesson on Stonehenge by its aligned flakes or bands. A squeeze from one direction has a particular effect on flat minerals such as clay and mica."
+          "text": "Where tectonic plates collide, rocks caught between them are buried, heated and compressed for millions of years. They remain solid rather than melting, while their minerals slowly recrystallise into new forms stable under intense heat and pressure. Rock transformed this way is **metamorphic**, the third rock family alongside igneous and sedimentary, flagged in the Stonehenge lesson by aligned flakes or bands. Compression from one direction has a dramatic effect on flat, platy minerals such as clay and mica."
         },
         {
           "type": "interactive_diagram",
           "id": "squeeze",
-          "caption": "A block of layered mud squeezed from the sides and heated. The drawing shows the idea; it is not a model of the strain.",
+          "caption": "A block of layered mud compressed from the sides and heated. A schematic illustrating the principle, not a full strain model.",
           "task": "Make slate, then gneiss",
           "goal": "grade"
         },
         {
           "type": "text",
-          "text": "The flakes turn, and new ones grow, so that they lie at right angles to the squeeze, where they are not pressed edge on. All those flakes lying the same way give the rock a direction to split, called **foliation**, from the Latin for leaf. In slate, the flakes are far too small to see, but there are millions of them, all parallel, so the rock parts along them like the pages of a book. Because the direction was set by the squeeze, it can lie at any angle to the original beds, and in many slates the old layers show as faint stripes crossing the split face."
+          "text": "Existing flakes rotate, and new ones grow, perpendicular to the squeeze so they are not crushed edge-on. Millions of aligned flakes create a preferred splitting plane called **foliation**, from the Latin for leaf. In slate the individual flakes are microscopic, yet their alignment lets the rock part cleanly like pages in a book. Because tectonic pressure sets that plane, foliation can cut original sedimentary beds at any angle, which is why faint stripes of old mud layers often cross a split slate face."
         }
       ]
     },
@@ -46,29 +46,29 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Under a continuing squeeze, the more heat, the larger the new minerals grow, and the foliated rocks form a series named by how coarse they are. In the figure, the heat slider takes the squeezed mud from slate to gneiss."
+          "text": "As temperature rises under continued compression, new crystals grow steadily coarser, producing a graded sequence of foliated rocks. Turning up the heat slider in the diagram above steps squeezed mud all the way from slate to gneiss."
         },
         {
           "type": "key_ideas",
           "title": "Foliated rocks, from least to most changed",
           "points": [
             "**Slate**: dull, very fine-grained, splitting into thin, flat, hard sheets that ring when tapped.",
-            "**Phyllite**: like slate, but its split faces have a silky sheen from mica too fine to see as separate flakes, and are often wavy.",
-            "**Schist**: mica flakes large enough to see, all lying one way, so the rock glitters on one face; often with other minerals grown in it, such as garnet.",
-            "**Gneiss**: coarse-grained, its light and dark minerals separated into bands, often folded and swirling."
+            "**Phyllite**: similar to slate, but with wavy split faces showing a silky sheen from mica crystals still too fine to distinguish individually.",
+            "**Schist**: visible mica flakes aligned in one plane so the rock glitters when turned in the light, often studded with larger crystals such as garnet.",
+            "**Gneiss**: coarse-grained, with light and dark minerals segregated into alternating bands that are frequently folded or swirled."
           ]
         },
         {
           "type": "text",
-          "text": "Slate and shale are easily confused, since both are fine, dark and layered. Shale is soft, crumbles at the edges, splits only along its beds into short flakes, and often softens in water; slate is hard, splits into large clean sheets, and rings when tapped. Slate's colour comes from small amounts of other minerals. Grey and blue-black slates owe their colour to fine carbon and dark minerals, purple and red ones to the iron oxide hematite, and green ones to chlorite, which holds its iron in a less oxidised form."
+          "text": "Slate and shale are easy to mix up because both are dark, fine-grained and layered. Shale is soft, crumbles at the edges, splits only along its sedimentary beds into small flakes and often softens in water; slate is hard, cleaves into broad sheets and rings sharply when tapped. Trace minerals give slate its hues: fine carbon and dark minerals produce grey and blue-black, oxidised iron (hematite) yields purple and red, and chlorite, which holds its iron in a less oxidised form, makes green."
         },
         {
           "type": "text",
-          "text": "A schist takes a further name from the minerals that stand out in it: **mica schist**, **garnet schist** with its dark red crystals, **greenschist**, green with chlorite and epidote, and **blueschist**, coloured by a blue amphibole (a double-chain silicate, like hornblende) that forms only where rock is carried deep quickly while still cool, off the usual ladder of heat, in the sinking edge of an ocean plate. Geologists use the minerals that appear in a schist to judge how hot and how deep it was.[^barrow]"
+          "text": "Schists take further names from their standout minerals: **mica schist**, **garnet schist** dotted with dark red crystals, **greenschist** tinted by chlorite and epidote, and **blueschist**, coloured by a blue amphibole (a double-chain silicate related to hornblende) that forms only where sinking oceanic crust is driven deep while still relatively cool, off the usual heat ladder. Geologists read those index minerals to reconstruct how hot and deep a rock was buried.[^barrow]"
         },
         {
           "type": "text",
-          "text": "Gneiss is often mistaken for granite, and it is sold under that name in kitchens. The test is direction: granite's crystals are scattered evenly with no alignment, while gneiss is striped or swirled, and its dark minerals line up. Where garnet grows so abundantly that it makes up much of the rock, the rock is mined for the garnet. Crushed, its hard, sharp-edged grains make sandpaper and the grit used in sandblasting and for cutting metal and stone with high-pressure water jets."
+          "text": "Gneiss is frequently mistaken for granite and routinely sold as granite for kitchen counters. Alignment settles the difference: granite's crystals scatter randomly, whereas gneiss gathers its dark minerals into stripes or swirls. Where garnet grows densely enough to dominate a rock, it is mined as an industrial abrasive: crushed into hard, sharp-edged grit, garnet coats sandpaper and powers sandblasters and high-pressure water jets that slice metal and stone."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "For each stone, ask first whether it has a direction: does it split, glitter on one face, or show bands? Then judge how coarse the grains are, from slate's invisible ones to gneiss's large crystals."
+          "text": "Start each stone by checking for direction: does it cleave cleanly, glitter along one face, or show bands? Then gauge crystal size, from slate's invisible grains up to gneiss's coarse bands."
         },
         {
           "type": "interactive_diagram",
@@ -133,7 +133,7 @@
                   "It cooled from a melt in sheets"
                 ],
                 "answer": 0,
-                "why": "The splitting direction was set by the squeeze during metamorphism, not by how the mud was laid down."
+                "why": "Tectonic compression during metamorphism aligned the flat minerals perpendicular to the squeeze, independent of how the mud originally settled."
               },
               {
                 "ask": "A fine, dark, layered rock is soft, crumbles at its edges and splits into short flakes along its beds. What is it?",
@@ -144,7 +144,7 @@
                   "Basalt"
                 ],
                 "answer": 0,
-                "why": "Slate is hard, splits into large sheets and rings when tapped. Shale is the soft, unsqueezed mud rock."
+                "why": "Slate is hard, cleaves into broad sheets and rings when tapped; shale is soft, un-metamorphosed mud rock."
               },
               {
                 "ask": "A rock glitters on one face with mica flakes large enough to see, all lying one way, and has dark red crystals in it. What is it?",
@@ -155,7 +155,7 @@
                   "Phyllite"
                 ],
                 "answer": 0,
-                "why": "Visible, aligned mica makes a schist, and the red crystals are garnet. Phyllite's mica is too fine to see."
+                "why": "Aligned, visible mica flakes define a schist, and the dark red crystals are garnet. Phyllite's mica is too fine to see individually."
               },
               {
                 "ask": "A polished counter sold as granite has its dark minerals lined up in wavy stripes. What is it really?",
@@ -166,7 +166,7 @@
                   "Basalt"
                 ],
                 "answer": 0,
-                "why": "Granite's crystals have no direction. Stripes and swirls mark gneiss."
+                "why": "Granite's crystals are randomly scattered with no alignment; stripes and swirls identify gneiss."
               },
               {
                 "ask": "From an earlier tray: a grey rock is scratched by steel and its powder bubbles at once in vinegar. What is it most likely to be?",
@@ -186,20 +186,20 @@
     }
   ],
   "summary": [
-    "Squeezed and heated without melting, rock recrystallises, and its flat minerals grow at right angles to the squeeze, giving **foliation**, a direction to split or glitter.",
-    "With more heat the foliated rocks coarsen from dull slate through silky phyllite and glittering schist to banded gneiss.",
-    "Slate is hard, rings and splits into large sheets, often across its beds, while shale is soft and splits along them; gneiss differs from granite by its bands."
+    "Squeezed and heated without melting, rock recrystallises with its flat minerals aligned perpendicular to the squeeze, creating **foliation**, a plane of splitting or glitter.",
+    "Rising heat coarsens foliated rocks in sequence: dull slate, silky phyllite, glittering schist and banded gneiss.",
+    "Slate is hard, rings when tapped and splits into broad sheets (often across old beds), whereas shale is soft and splits only along its beds; banding separates gneiss from granite."
   ],
   "footnotes": {
     "ladies": {
       "kind": "digression",
       "title": "Duchesses and countesses",
-      "text": "Roofing slates were sold by size, and the Welsh sizes were given the names of noble ladies: a Duchess was 24 by 12 inches, a Countess 20 by 10, a Lady 16 by 8, with Queens and Empresses larger still. The names are said to have been coined in the 1700s by a general with a share in the Penrhyn estate, and they are still used by roofers."
+      "text": "Welsh roofing slates were graded by size using noble titles: a Duchess measured 24 by 12 inches, a Countess 20 by 10 and a Lady 16 by 8, with Queens and Empresses larger still. Tradition credits the names to General Hugh Warburton, who held a share in the Penrhyn estate in the 1700s, and roofers still use them today."
     },
     "barrow": {
       "kind": "technical",
       "title": "Mapping the heat",
-      "text": "From the 1890s the geologist George Barrow, and others after him, mapped schists in the Scottish Highlands by the minerals that appear in them, one after another, as the rocks were heated more: chlorite, then biotite, garnet, and minerals of hotter rock beyond. Lines on a map where each first appears trace how hot the rocks became, and the Geology course follows his zones."
+      "text": "Starting in the 1890s, the British geologist George Barrow mapped schists across the Scottish Highlands by tracking the order in which index minerals first appeared as burial temperature rose: chlorite, then biotite, garnet, and hotter-grade minerals beyond. Contour lines marking each mineral's first appearance map ancient heat across whole mountain belts, a story followed in the Geology course."
     }
   }
 }
