@@ -32,12 +32,13 @@ const HOW_TO =
   'Plain, direct prose in American spelling: no dashes as punctuation, no dramatic colons, no "exact same", ' +
   'no aphorisms or showy verbs, keep hedges as they are, and invent no facts.';
 
-const SUMMARY = /^( *)"summary": \[\n[\s\S]*?\n\1\]/m;
+const SUMMARY = /^( *)"summary": \[\r?\n[\s\S]*?\r?\n\1\]/m;
 
 if (command === 'export') {
   if (!arg) fail('Name a course folder, such as: node tools/summaries.mjs export geology');
   const dir = path.join(root, 'courses', arg);
-  const lessonsDir = path.join(dir, 'src/lessons');
+  const lessonsDir = ['src/lessons', 'src/data/lessons'].map((d) => path.join(dir, d)).find((d) => fs.existsSync(d));
+  if (!lessonsDir) fail(`No lessons folder in courses/${arg}.`);
   const queue = JSON.parse(fs.readFileSync(path.join(dir, 'tools/review-queue.json'), 'utf8'));
   const wanted = flag('--all')
     ? null
@@ -80,8 +81,9 @@ if (command === 'export') {
     const m = text.match(SUMMARY);
     if (!m) fail(`${rel}: no "summary" list found.`);
     const pad = m[1];
-    const body = entry.summary.map((s) => `${pad}  ${JSON.stringify(s)}`).join(',\n');
-    const next = text.replace(SUMMARY, `${pad}"summary": [\n${body}\n${pad}]`);
+    const nl = m[0].includes('\r\n') ? '\r\n' : '\n';
+    const body = entry.summary.map((s) => `${pad}  ${JSON.stringify(s)}`).join(',' + nl);
+    const next = text.replace(SUMMARY, () => `${pad}"summary": [${nl}${body}${nl}${pad}]`);
     JSON.parse(next);
     if (next !== text) {
       fs.writeFileSync(file, next);
