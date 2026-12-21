@@ -18,7 +18,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
 | [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 24 | 0 |
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 6 | 0 |
-| [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 4 | 0 |
+| [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 3 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 32 | 0 | 4 | 18 |
@@ -52,7 +52,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
 | Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check, 24 awaiting photos |
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 6 awaiting photos |
-| Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 4 awaiting photos |
+| Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 3 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 32 to copy-edit, 4 awaiting photos |
@@ -515,7 +515,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 6 | The moth that hears the bat (`moths`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Moth ears with two cells, turning away and diving, tiger moths that click back and jam, and the bats that answer with whispers. |
 | 7 | The winter fat budget (`winter`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Torpor, how two grams of fat last a little brown bat the winter, why each waking costs so much, and how white-nose syndrome starves bats. |
 | 8 | Long lives, slow births (`lives`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why bats live several times longer than mammals their size, one pup a year and slow recovery, and what bats and viruses really show. |
-| 9 | Blood, nectar and fruit (`diets`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Why vampire bats feed hungry roost-mates, how bats live on blood, nectar, fruit, fish and meat, and what nectar and fruit bats do for plants. |
+| 9 | Blood, nectar and fruit (`diets`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why vampire bats feed hungry roost-mates, how bats live on blood, nectar, fruit, fish and meat, and what nectar and fruit bats do for plants. |
 | 10 | The way home (`home`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How Egyptian fruit bats find home from places they have never been, big brown bats' compass set by the sunset, and migrating tree bats and wind turbines. |
 | L1 | Hearing the unhearable (`heterodyne`) | Listening in | awaiting Gemini review (queued 2026-11-28) | Fact check | How a heterodyne detector mixes a bat's call down into hearing, how to tune one, and how to build one on a breadboard. |
 | L2 | Reading a sonogram (`sonograms`) | Listening in | awaiting Gemini review (queued 2026-11-28) | Fact check | Frequency division and time expansion, the parts of a sonogram, and telling Washington's bats apart by the shape and pitch of their calls. |
