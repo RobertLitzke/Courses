@@ -2,22 +2,22 @@
   "id": "chladni",
   "n": 101,
   "title": "How did a shower of stones convince the scientists?",
-  "teaches": "Chladni's argument and the L'Aigle fall of 1803; stony, iron and stony-iron meteorites; fusion crust, thumbprints, metal flecks and chondrules; and the Widmanstätten pattern",
+  "teaches": "Chladni's argument and the 1803 L'Aigle fall; stony, iron and stony-iron meteorites; fusion crust, thumbprints, metal flecks and chondrules; and the Widmanstätten pattern",
   "parts": [
     {
       "title": "Stones that could not fall",
       "blocks": [
         {
           "type": "text",
-          "text": "At the end of the eighteenth century, most scientists in Europe were sure that stones do not fall from the sky. Farmers and villagers told stories of fireballs, thunder in a clear sky and hot stones in the fields, and some churches kept such a stone on a chain. To the learned, these were tales of the same kind as frogs raining from the clouds. A stone found after a storm was most likely an ordinary rock struck by lightning, and there was no place in the sky for stones to come from."
+          "text": "At the end of the eighteenth century, most European scientists were convinced that stones could not fall from the sky. Farmers and villagers reported fireballs, thunder out of a clear sky and stones landing in fields, and a few churches kept such a stone on a chain. Learned scholars dismissed these accounts alongside stories of raining frogs. A strange rock found after a storm, they reasoned, was simply an ordinary stone struck by lightning; the empty sky had nowhere for rocks to come from."
         },
         {
           "type": "text",
-          "text": "In 1794 a German physicist, Ernst Chladni, published a short book arguing the opposite. He had gathered every account of a fall he could find, and he had studied a mass of metal weighing about 700 kg that the naturalist Peter Simon Pallas had seen in Siberia, with clear green crystals of olivine set in it. No furnace could have made it, and no rock on Earth looked like it. Chladni argued that it, and the stones that witnesses had seen fall, were lumps of matter from space, lit up as they plunged through the air. Most reviewers laughed at the book.[^chladni]"
+          "text": "In 1794 the German physicist Ernst Chladni published a short book arguing otherwise. He gathered every report of falling stones he could track down and examined a 700 kg lump of metal that the naturalist Peter Simon Pallas had seen in Siberia, studded with clear green crystals of olivine. No furnace could have forged it, and no terrestrial rock resembled it. Chladni proposed that this mass, along with the stones witnesses had seen drop, was solid matter from space, heated to incandescence as it plunged through the atmosphere. Most reviewers mocked the book.[^chladni]"
         },
         {
           "type": "text",
-          "text": "Within months, new falls supported him. Two months after the book appeared, a shower of stones fell near Siena in Italy, in front of many witnesses. In 1795 a stone of about 25 kg landed about 10 m from a farm labourer at Wold Cottage in Yorkshire. In 1802 the English chemist Edward Howard, working with the mineralogist Jacques-Louis de Bournon, analysed stones from several of these falls and found that each was strikingly like the others, and that the grains of metal in them all held several percent of **nickel**. Metal with that much nickel almost never forms in rocks on Earth."
+          "text": "Within months, fresh falls began backing him up. Just two months after his book appeared, a shower of stones fell near Siena in Italy before crowds of onlookers. In 1795 a 25 kg stone thudded into the ground about 10 m from a farm labourer at Wold Cottage in Yorkshire. Then in 1802 the English chemist Edward Howard and the mineralogist Jacques-Louis de Bournon analysed samples from several of these falls. All of them looked remarkably alike, and every stone contained metallic grains with several percent of **nickel**, and metal with that much nickel almost never forms in rocks on Earth."
         }
       ]
     },
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the early afternoon of 26 April 1803, people across a wide area of Normandy, in northern France, saw a fireball streak across a clear sky. Near the town of L'Aigle it burst with a roar that lasted several minutes, and stones rained down, more than 3,000 of them, from the size of a pea to a few kilograms each, thudding into fields and lanes."
+          "text": "Early in the afternoon of 26 April 1803, people across Normandy in northern France watched a bright fireball cross a clear sky. Near the town of L'Aigle it exploded with a roar lasting several minutes, raining more than 3,000 stones, from pea-sized pebbles to chunks of about 9 kg, onto fields and country lanes."
         },
         {
           "type": "diagram",
@@ -39,18 +39,18 @@
         },
         {
           "type": "text",
-          "text": "The French Academy of Sciences sent a young physicist, Jean-Baptiste Biot, to investigate. Biot went from village to village, interviewing farmers, townspeople and officials, and collecting stones. He found that the witnesses, who had never met, told the same story. He found that every stone had the same thin black crust and the same grey interior, unlike any rock of the district, and like the stones Howard had analysed. And he marked on a map where each stone had been picked up: they lay in an ellipse about 10 km long and 4 km wide, the pattern that pieces of one object breaking up in flight would make."
+          "text": "The French Academy of Sciences sent a young physicist, Jean-Baptiste Biot, to investigate. Travelling from village to village, Biot interviewed farmers, townspeople and local officials, and gathered specimens. Witnesses who had never met told matching stories, and every stone shared the same thin black skin and grey interior, matching nothing in the local geology, yet closely resembling the stones Howard had analysed. When Biot plotted every recovery spot on a map, the stones traced an ellipse roughly 10 km long and 4 km wide, just the scatter expected from a single body breaking apart in mid-air."
         },
         {
           "type": "interactive_diagram",
           "id": "strewn",
-          "caption": "Stones from one fireball, sorted by the air as they fall. The landing distances are a rule of thumb for a fall the size of L'Aigle's, not a model of the air.",
+          "caption": "Stones from a single fireball, sorted by air drag as they fall. Landing distances follow a rule of thumb for a fall the size of L'Aigle's rather than a full aerodynamic model.",
           "task": "Find the biggest stones",
           "goal": "big"
         },
         {
           "type": "text",
-          "text": "Biot's report, read to the Academy in July 1803, settled the question. The stones could not be local rocks struck by lightning or thrown up by a volcano, because there was no volcano and the stones matched nothing nearby, and witnesses who had never met were unlikely to make the same mistake. Within a few years, the scientists who had laughed at Chladni were collecting meteorites. The area where the stones of one fall come down is now called a **strewn field**, and searchers still use its shape to hunt for the biggest pieces."
+          "text": "Biot's report, read to the Academy in July 1803, closed the debate. No volcano stood nearby, local rock looked nothing like the specimens, and independent witnesses across miles of countryside could scarcely invent the same event. Within a few years, the very scientists who had ridiculed Chladni were eager to collect meteorites. The oval footprint where a shower lands is now called a **strewn field**, and hunters still read its shape to locate the largest fragments."
         }
       ]
     },
@@ -59,19 +59,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Meteorites are pieces of asteroids, and a few of the Moon and Mars, that survive the fall to the ground. They come in three kinds. **Stony meteorites** are mostly silicate minerals such as olivine and pyroxene, with flecks of iron-nickel metal scattered through them; the L'Aigle stones are stony, and so are more than nine falls in ten. **Iron meteorites** are almost solid iron-nickel metal. **Stony-iron meteorites** are a mixture, like the Pallas iron with its olivine crystals in metal. Irons make up only a few percent of the falls people see, but they are a large share of the meteorites found by chance, because they resist weathering far longer than stony ones and look unlike any ordinary rock.[^finds]"
+          "text": "Meteorites are fragments of asteroids, plus rare pieces knocked off the Moon and Mars, that survive the plunge to the ground. They fall into three broad groups. **Stony meteorites** are built mainly of silicate minerals such as olivine and pyroxene flecked with iron-nickel metal; like the L'Aigle stones, they account for more than nine out of ten witnessed *falls*. **Iron meteorites** are almost solid iron-nickel metal, and **stony-iron meteorites** mix the two, like the Pallas mass with its olivine crystals locked in metal. Irons make up only a few percent of witnessed falls, yet they are a large share of the meteorites found by chance, because solid metal resists weathering far longer than stony rock and looks unlike any ordinary rock.[^finds]"
         },
         {
           "type": "text",
-          "text": "Every meteorite that falls has a **fusion crust**. In the few seconds of its fall through the air the outer surface melts, and the melt is blown off and replaced until the stone slows down; the last film freezes into a black skin, usually less than a millimetre thick, while the inside stays cold from space. Fresh crust is black and matt or slightly glossy, and turns rusty brown after some years on the ground. Many meteorites also carry shallow hollows like thumbprints pressed into clay, where the air wore the surface away unevenly; their technical name is **regmaglypts**."
+          "text": "Every freshly fallen meteorite wears a **fusion crust**. During the brief seconds of atmospheric entry, the air compressed ahead of the stone heats and melts its outer surface; airflow strips the melt away until the rock slows down, freezing the final film into a dark skin usually under a millimetre thick while the interior stays cold from space. Fresh crust is black and matt or slightly glossy, weathering to rusty brown after years on the ground. Many meteorites also carry shallow, thumbprint-like scoops called **regmaglypts**, carved where hot air ablated the surface unevenly."
         },
         {
           "type": "text",
-          "text": "Inside, a sawn stony meteorite shows bright specks of metal that shine like steel against grey stone. Most also show **chondrules**, round grains about a millimetre across, which were droplets of melted rock in the cloud of dust and gas that became the Solar System, 4.56 billion years ago. A stony meteorite with chondrules is a **chondrite**; the L'Aigle stones are chondrites, and chondrites are among the oldest rocks ever dated."
+          "text": "Slice open a stony meteorite and bright specks of metal gleam like steel against grey stone. Most also contain **chondrules**: round grains about a millimetre across that formed as molten rock droplets in the dust-and-gas cloud of the early Solar System, 4.56 billion years ago. A stony meteorite packed with chondrules is a **chondrite**. The L'Aigle stones are chondrites, placing them among the oldest solid rocks ever dated."
         },
         {
           "type": "text",
-          "text": "In 1804 William Thomson, an English mineralogist living in Naples, dipped a polished slice of an iron meteorite in nitric acid to clean it, and a pattern of crossing bands appeared, because the acid ate into parts of the metal faster than others. Count Alois von Beckh Widmanstätten in Vienna found the same pattern independently in 1808, and it carries his name. The **Widmanstätten pattern** is made of plates of two iron-nickel alloys that grew out of one another as the metal cooled. They grow only if the metal cools extremely slowly, over millions of years, as it did deep in the core of an asteroid. Iron that cools in a furnace or a lava flow in days or years never shows bands this coarse, so an etched Widmanstätten pattern is proof that a piece of metal came from space.[^widman]"
+          "text": "In 1804 William Thomson, an English mineralogist living in Naples, dipped a polished slice of iron meteorite in nitric acid to clean it and revealed a geometric mesh of crossing bands, etched out because the acid dissolved parts of the metal faster than others. Count Alois von Beckh Widmanstätten in Vienna noticed the same effect independently in 1808, and the pattern took his name. A **Widmanstätten pattern** forms from interlocking plates of two iron-nickel alloys that separate only when metal cools extremely slowly, over millions of years inside an asteroid's core. Metal cooled over days or years in a furnace or lava flow never grows bands this coarse, so an etched Widmanstätten pattern is proof of an origin in space.[^widman]"
         },
         {
           "type": "diagram",
@@ -94,7 +94,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This tray holds drawn stones like those people bring to museums as possible meteorites, with two real ones among them. Heft and the magnet do much of the work: a stony meteorite is heavier than an ordinary rock of its size and pulls on a magnet because of its metal, and an iron is far heavier still. A pull alone is only a hint, since many basalts and gabbros pull too. Magnetite and hematite are heavy as well, so check the streak."
+          "text": "This tray mimics the box of stones people bring to museums hoping they have found a meteorite, with two genuine ones hidden inside. Heft and a magnet do most of the initial sorting: stony meteorites feel heavier than ordinary rocks of equal size and tug on a magnet thanks to their metal, while irons feel heavier still. A magnetic pull alone proves little, since many basalts and gabbros pull too, and dense iron minerals like magnetite and hematite are heavy as well, so always check the streak."
         },
         {
           "type": "diagram",
@@ -110,7 +110,7 @@
         {
           "type": "interactive_diagram",
           "id": "tray",
-          "caption": "Stones brought in as possible meteorites, and two real ones.",
+          "caption": "Rocks brought in as possible meteorites, including two real ones.",
           "task": "Name three stones right",
           "goal": "name",
           "options": {
@@ -159,7 +159,7 @@
                   "The Siena fall, because it happened in front of the Academy's members"
                 ],
                 "answer": 0,
-                "why": "Biot combined independent witnesses, the stones themselves and the map of where they lay. Chladni's book had been laughed at, and Howard's analysis was strong evidence but did not convince everyone alone."
+                "why": "Biot combined independent eyewitness accounts, rock samples matching no local geology and a map of the strewn field. Chladni's book had been mocked, and Howard's chemistry alone hadn't convinced every sceptic."
               },
               {
                 "ask": "A meteorite shower falls along an ellipse. Where should a searcher look for the biggest stones?",
@@ -170,7 +170,7 @@
                   "Anywhere: sizes are mixed evenly"
                 ],
                 "answer": 0,
-                "why": "Big stones keep their speed through the air longest and carry furthest; the smallest land nearest the break-up."
+                "why": "Larger stones keep their momentum through the air longer and travel furthest; small fragments drop out closer to the break-up."
               },
               {
                 "ask": "What is the thin black skin on a freshly fallen meteorite?",
@@ -181,7 +181,7 @@
                   "A coating of iron picked up in space"
                 ],
                 "answer": 0,
-                "why": "The surface melts during the fall and the last film freezes into a fusion crust usually less than a millimetre thick. Desert varnish takes centuries to form and is found on ordinary rocks too."
+                "why": "The outer surface melts during atmospheric entry and freezes into a fusion crust usually less than a millimetre thick. Desert varnish forms over centuries on ordinary Earth rocks too."
               },
               {
                 "ask": "Why does an etched Widmanstätten pattern prove that a piece of iron came from space?",
@@ -192,7 +192,7 @@
                   "It shows the shape of the fireball"
                 ],
                 "answer": 0,
-                "why": "Iron cooled in a furnace or lava cools in days or years, far too fast for the plates to grow."
+                "why": "Iron cooling in a furnace or lava solidifies over days or years, far too quickly for coarse interlocking plates to grow."
               },
               {
                 "ask": "From an earlier tray: a heavy, metallic grey mineral breaks into neat cubes and leaves a lead-grey streak. What is it?",
@@ -212,26 +212,26 @@
     }
   ],
   "summary": [
-    "Witnesses who had never met, stones matching each other but no local rock, and an ellipse of fallen stones at L'Aigle in 1803 proved that stones fall from space.",
-    "Meteorites are **stony** (silicate minerals with metal flecks), **iron** (almost solid iron-nickel) or **stony-iron**, a mixture of the two.",
-    "A fresh meteorite has a thin black fusion crust and often thumbprint hollows, and most stony ones show bright metal flecks and round chondrules inside.",
-    "An etched Widmanstätten pattern shows that a metal came from space, because its crossing plates grow only during millions of years of cooling."
+    "Independent witnesses, stones matching no local rock and an elliptical strewn field at L'Aigle in 1803 convinced scientists that rocks fall from space.",
+    "Meteorites come in three main types: **stony** (silicates flecked with metal), **iron** (nearly solid iron-nickel) and **stony-iron** mixtures.",
+    "A fresh meteorite carries a thin black fusion crust and often thumbprint hollows; inside, most stony meteorites show bright metal specks and round chondrules.",
+    "An etched Widmanstätten pattern proves an iron came from space, because its crossing alloy plates grow only over millions of years of cooling."
   ],
   "footnotes": {
     "chladni": {
       "kind": "digression",
       "title": "Chladni's other discovery",
-      "text": "Chladni is better known for sound than for meteorites. He scattered sand on a metal plate and drew a violin bow along its edge; the plate rang, and the sand jumped away from the parts that vibrated and gathered along the still lines between them, making patterns now called Chladni figures. He toured Europe demonstrating them, which paid for travels on which he also collected meteorites and more accounts of falls."
+      "text": "Chladni is even better known for acoustics than for meteorites. By sprinkling sand on a metal plate and drawing a violin bow along its edge, he made the sand bounce off vibrating zones and gather along still lines, forming geometric patterns now called Chladni figures. Demonstrating them on tours across Europe helped fund his travels to collect meteorites and eyewitness accounts of falls."
+    },
+    "widman": {
+      "kind": "technical",
+      "title": "How slowly the plates grow",
+      "text": "Iron meteorites consist mainly of two alloys: kamacite (about 5 to 7 percent nickel) and taenite (20 percent or more). Above roughly 700 to 900 °C the metal is entirely taenite; as it cools, kamacite plates grow along the crystal faces of an octahedron, creating bands that cross in several directions. Typical cooling rates run from a few degrees to a few thousand degrees per million years. Genuine iron meteorites with very low or very high nickel lack the pattern, so its absence alone does not rule out a meteorite."
     },
     "finds": {
       "kind": "technical",
       "title": "Falls and finds",
       "text": "Meteorite collectors count a **fall** (a meteorite seen coming down and then picked up) separately from a **find** (one picked up later with no record of its fall). Among falls, roughly 94 in 100 are stony, about 4 are irons and about 1 is a stony-iron; since a fall is simply whatever came down and was seen, these shares are close to what arrives from space. Finds are biased: in a damp climate a stony meteorite crumbles into something like an ordinary rock within a few thousand years, while irons last far longer and stand out, so irons make up most of the weight of meteorites ever found."
-    },
-    "widman": {
-      "kind": "technical",
-      "title": "How slowly the plates grow",
-      "text": "Iron meteorites are mostly two alloys: kamacite, with about 5 to 7 percent nickel, and taenite, with 20 percent or more. Above about 700 to 900 °C the metal is all taenite; as it cools, plates of kamacite grow out along the faces of an octahedron, which is why the bands cross in several directions, three on many slices. Estimates of the cooling rate needed run from a few degrees to a few thousand degrees per million years. Meteorites with very little nickel, or a lot, show no pattern even though they are genuine, so a missing pattern proves nothing."
     }
   }
 }

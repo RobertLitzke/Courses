@@ -2,18 +2,18 @@
   "id": "twin-sisters",
   "n": 204,
   "title": "Why is a mountain near Bellingham made of olivine?",
-  "teaches": "The Twin Sisters dunite, a slab of the Earth's mantle on the surface; why olivine weathers orange; serpentinite as mantle rock that met water; and how to recognise both in the Nooksack's gravel",
+  "teaches": "The Twin Sisters dunite, a slab of Earth's mantle exposed at the surface; why olivine rusts orange; serpentinite as mantle rock altered by water; and recognising both in Nooksack River gravel",
   "parts": [
     {
       "title": "The orange mountain",
       "blocks": [
         {
           "type": "text",
-          "text": "South of Mount Baker, east of Bellingham, a jagged ridge called the Twin Sisters stands out from the forested Cascade foothills by its colour. Its cliffs and scree are a rusty orange, unlike the grey rock of the peaks around it. Climbers know the rock as rough and grippy, and anyone who breaks a piece open finds that the orange is only a skin: inside, the rock is a glassy green, glittering with grains of one mineral."
+          "text": "South-west of Mount Baker and east of Bellingham, a jagged ridge called the Twin Sisters stands out sharply against the forested Cascade foothills. Its cliffs and scree glow rusty orange beside the grey rock of neighbouring peaks. Climbers prize the rock for its rough, grippy surface, and anyone who cracks a loose fragment discovers that the orange is only a thin skin over glassy green stone glittering with a single mineral."
         },
         {
           "type": "text",
-          "text": "The mineral is **olivine**, the green silicate of the lesson on asbestos cloth, and the rock, almost nothing but olivine, is **dunite**. The whole range, a body about 16 km long and 5 km wide, is made of it, with small black grains of chromite, an oxide of chromium and iron, scattered through. Olivine is the main mineral of the Earth's **mantle**, the hot rock beneath the crust. Here the mantle normally lies under more than 30 km of crust, yet the Twin Sisters are a piece of the mantle standing above the forest, and one of the largest bodies of fresh dunite known."
+          "text": "That mineral is **olivine**, the green silicate from the asbestos-cloth lesson, and rock made almost entirely of olivine is **dunite**. The entire ridge, a mass roughly 16 km long and 5 km wide, consists of dunite flecked with tiny black grains of chromite, an oxide of chromium and iron. Olivine is the dominant mineral of Earth's **mantle**, the hot rock beneath the crust. Beneath the North Cascades the mantle normally sits more than 30 km down, making the Twin Sisters an exposed slice of mantle rising above the trees and one of the largest bodies of fresh dunite known."
         }
       ]
     },
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The upper mantle is mostly **peridotite**, a rock of olivine with some pyroxene. Under a spreading ridge in the ocean, where the sea floor pulls apart, peridotite rises and partly melts; the melt, which is basalt, rises to make new ocean crust, and what stays behind is richer in olivine. Dunite forms where nearly everything but olivine has gone. The ocean floor of the lesson on copper, with its pillow lavas and its gabbro, sits on top of rock like this."
+          "text": "The upper mantle consists mostly of **peridotite**, a mix of olivine and pyroxene. Beneath an ocean spreading ridge, where the sea floor pulls apart, hot peridotite rises and partly melts. That melt rises as basalt to build new oceanic crust, leaving behind rock even richer in olivine; dunite forms where almost everything except olivine has melted out. The ocean-floor sequence from the copper lesson, pillow lavas over gabbro, rests directly on mantle rock like this."
         },
         {
           "type": "text",
-          "text": "The Twin Sisters dunite probably formed in that way, under an ocean floor, more than 150 million years ago. As the oceanic plate moved towards North America and was pushed under it, slices of ocean floor and the mantle beneath were scraped off and stacked against the edge of the continent, as at Deception Pass, where the Geology course finds pillow basalt, ribbon chert and serpentinite on the cliffs. Later faulting and uplift raised the slab, and erosion stripped away what covered it."
+          "text": "The Twin Sisters dunite likely formed beneath an ancient ocean floor more than 150 million years ago. As the oceanic plate converged on North America and dove underneath, slices of sea floor and upper mantle were scraped off and stacked against the continental margin, much like the pillow basalt, ribbon chert and serpentinite exposed at Deception Pass in the Geology course. Later faulting and uplift shoved the slab skyward, and erosion stripped away the overlying rock."
         }
       ]
     },
@@ -35,16 +35,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Olivine is a mineral made deep and hot, and it is out of place at the surface. Rain, air and the acids of soil attack it faster than almost any other common mineral.[^weathering] The iron in it combines with oxygen and turns to rust-coloured iron oxides, so every exposed surface of dunite grows an orange **weathering rind**, thicker the longer it has lain in the open. Cobbles in the Nooksack River, which flows around the range, show the same thing: orange outside, and green and fresh inside when cracked."
+          "text": "Formed under intense heat and pressure, olivine breaks down quickly once exposed at the surface. Rain, air and soil acids weather it faster than almost any other common mineral.[^weathering] Its iron reacts with oxygen to form rust-coloured oxides, wrapping every exposed face of dunite in an orange **weathering rind** that thickens with age. Cobbles washed down the Nooksack River around the range show the same contrast: rusty orange outside, fresh glassy green inside."
         },
         {
           "type": "diagram",
           "id": "dunite",
-          "caption": "A dunite cobble broken open, and serpentinite, the rock olivine becomes when water gets into it. Drawn, not to scale."
+          "caption": "A split dunite cobble beside serpentinite, the rock olivine forms when altered by hot water. Drawn, not to scale."
         },
         {
           "type": "text",
-          "text": "Water deep underground changes olivine in another way. Warm water seeping into peridotite or dunite turns the olivine into **serpentine**, a soft green mineral, and also forms fine grains of magnetite. The rock is then **serpentinite**, the slippery green rock of the lesson on Carrara. Most slices of mantle that reach the surface have turned largely to serpentinite on the way, which is why the Twin Sisters, still mostly fresh olivine, are unusual. Because of its magnetite, serpentinite often pulls on a magnet, while fresh dunite usually pulls only weakly. Serpentinite is common in the North Cascades, and some of it holds fibrous asbestos minerals, so it is not a stone to saw, sand or grind indoors.[^asbestos]"
+          "text": "Warm water circulating underground transforms olivine differently, converting peridotite or dunite into soft green **serpentine** minerals along with fine grains of magnetite. The resulting rock is **serpentinite**, the slick green stone from the Carrara lesson. Most mantle slabs turn largely to serpentinite during their journey to the surface, which is why the Twin Sisters, still mostly fresh olivine, are so rare. Thanks to its magnetite, serpentinite often tugs strongly on a magnet, whereas fresh dunite pulls weakly if at all. Serpentinite is widespread across the North Cascades, and because some varieties contain fibrous asbestos, never saw, sand or grind it dry or indoors.[^asbestos]"
         }
       ]
     },
@@ -53,7 +53,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Olivine is useful. It melts only at about 1,800 °C, and it holds no free quartz, whose dust damages the lungs, so crushed olivine makes a heat-resistant sand for casting metal and for lining furnaces. The Twin Sisters have been quarried for olivine for decades, and Washington is a leading source of it in the United States. Gem olivine, clear and green, is **peridot**, but the Twin Sisters grains are small and cracked, and no gems come from them."
+          "text": "Fresh olivine is also an industrial workhorse. It melts only around 1,800 °C and contains no free quartz whose dust scars the lungs, making crushed olivine valuable as foundry sand for metal casting and as a heat-resistant lining for furnaces. Quarries on the Twin Sisters have supplied industrial olivine for decades, keeping Washington a leading US producer. Clear, gem-quality olivine is **peridot**, though the Twin Sisters crystals are too small and fractured to cut as gems."
         }
       ]
     },
@@ -62,7 +62,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This tray holds stones from a river below the Twin Sisters: olivine rock with its rind, serpentinite, and the greenstones, gabbros and basalts of old ocean floor. Wet each stone, look at a broken face with the lens, and try the magnet."
+          "text": "This tray holds river gravel from below the Twin Sisters: weathered olivine rock, serpentinite, and the greenstones, gabbros and basalts of ancient sea floor. Wet each stone, inspect a broken corner under the lens, and test it with the magnet."
         },
         {
           "type": "diagram",
@@ -129,7 +129,7 @@
                   "In the crust, from olivine sand cemented together"
                 ],
                 "answer": 0,
-                "why": "Dunite is mantle rock from which nearly everything but olivine has melted away; it was scraped onto the continent with slices of ocean floor and later raised."
+                "why": "Dunite is mantle rock stripped of nearly everything except olivine; it was scraped onto the continent with slices of ocean floor and later uplifted."
               },
               {
                 "ask": "Why is the Twin Sisters' rock orange outside and green inside?",
@@ -151,7 +151,7 @@
                   "Jade"
                 ],
                 "answer": 0,
-                "why": "Serpentinite is waxy and slick, and the magnetite made when olivine meets water pulls on a magnet. Fresh dunite is glassy green, greenstone is dull and tough, and jade is far harder."
+                "why": "Serpentinite feels waxy and slick, and magnetite formed during alteration pulls on a magnet. Fresh dunite is glassy green, greenstone is dull and tough, and jade is far harder."
               },
               {
                 "ask": "Why is crushed olivine used as casting sand instead of ordinary quartz sand?",
@@ -162,7 +162,7 @@
                   "It is cheaper to import"
                 ],
                 "answer": 0,
-                "why": "Olivine melts only at very high temperature and makes no silica dust."
+                "why": "Olivine withstands very high temperatures and produces no free quartz dust."
               },
               {
                 "ask": "From an earlier tray: a pale green, very soft stone feels soapy and can be scratched with a fingernail. What is it?",
@@ -182,20 +182,20 @@
     }
   ],
   "summary": [
-    "The Twin Sisters are a slab of the mantle, made of dunite, a rock almost entirely of green olivine, scraped onto the edge of the continent with old ocean floor.",
-    "Olivine weathers fast at the surface, so dunite grows an orange rind over fresh green olivine.",
-    "Water deep underground turns olivine into serpentinite, a waxy green rock with magnetite that often pulls on a magnet; **don't saw, sand or grind serpentinite indoors**, since some holds asbestos."
+    "The Twin Sisters are an exposed slab of Earth's mantle made of dunite, almost pure green olivine, scraped onto the continent alongside ancient sea floor.",
+    "Because olivine weathers rapidly at the surface, dunite develops a rusty orange rind over fresh glassy green interior rock.",
+    "Hot water underground alters olivine into waxy green serpentinite laced with magnetic magnetite; **don't saw, sand or grind serpentinite dry or indoors**, as some contains asbestos."
   ],
   "footnotes": {
-    "asbestos": {
-      "kind": "technical",
-      "title": "Which serpentine is fibrous",
-      "text": "Serpentine comes in three forms with the same chemistry: antigorite and lizardite, which make platy or massive rock, and chrysotile, which grows as fine, flexible fibres. Chrysotile is the commonest kind of asbestos, and its fibres, breathed in as dust, cause lung disease decades later. A solid piece of serpentinite is safe to hold; the risk is in the dust from cutting or grinding it."
-    },
     "weathering": {
       "kind": "digression",
       "title": "Olivine and the air",
-      "text": "When olivine weathers it takes carbon dioxide out of the air and locks it into carbonate minerals and dissolved bicarbonate that rivers carry to the sea. Over millions of years this kind of weathering helps set the amount of carbon dioxide in the atmosphere. Some researchers have proposed spreading crushed olivine on beaches and fields to speed the process up; how much it could help is still being measured."
+      "text": "As olivine weathers, it pulls carbon dioxide out of the air and locks it into carbonate minerals and dissolved bicarbonate carried to the sea by rivers. Over millions of years, silicate weathering like this helps regulate atmospheric carbon dioxide. Some researchers have proposed spreading crushed olivine on beaches and farmland to speed the reaction up, though how well it works at scale is still being tested."
+    },
+    "asbestos": {
+      "kind": "technical",
+      "title": "Which serpentine is fibrous",
+      "text": "Serpentine occurs in three closely related forms: antigorite and lizardite, which build platy or massive rock, and chrysotile, which grows as fine, flexible fibres. Chrysotile is the commonest type of asbestos, and inhaling its dust can cause severe lung disease decades later. Handling a solid piece of serpentinite is safe; the danger comes from airborne dust created by cutting or grinding."
     }
   }
 }
