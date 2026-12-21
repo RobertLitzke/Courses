@@ -610,5 +610,29 @@
     "license": "PD",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lesser_long-nosed_bat_(Leptonycteris_yerbabuenae)_(4d8f2c9e-6085-41eb-b8a0-1ee1b27cdfb1).jpg",
     "source": "Wikimedia Commons"
+  },
+  {
+    "id": "white-nose-wing-damage",
+    "kind": "photo",
+    "about": "Wing of a dead tri-colored bat under 385 nm UV light, white-nose lesions fluorescing",
+    "file": "photos/white-nose-wing-damage.webp",
+    "width": 1024,
+    "height": 712,
+    "author": "USGS National Wildlife Health Center",
+    "license": "PD",
+    "sourceUrl": "https://www.usgs.gov/media/images/uv-light-showing-white-nose-syndrome-bats-wing",
+    "source": "U.S. Geological Survey"
+  },
+  {
+    "id": "washington-wns-bat",
+    "kind": "photo",
+    "about": "Researchers examine a Myotis bat's wing for white-nose syndrome in Washington",
+    "file": "photos/washington-wns-bat.webp",
+    "width": 1024,
+    "height": 768,
+    "author": "National Park Service",
+    "license": "PD",
+    "sourceUrl": "https://www.usgs.gov/media/images/examining-a-bats-wing-white-nose-syndrome-washington",
+    "source": "U.S. Geological Survey"
   }
 ]

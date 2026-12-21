@@ -82,6 +82,15 @@
           "text": "Granite locks together three primary minerals: glassy gray **quartz**, pink or white **feldspar**, and shiny black **biotite** mica. As Geology's *Fossils in the schist* noted from Samuel Goldich's weathering sequence, minerals decay in roughly the reverse order they crystallize from magma. Inside granite, biotite fails first: oxidizing iron and entering water swell its thin flakes, wedging against neighboring crystals. Feldspar goes next, softening along edges and cleavage planes into clay, while quartz stays nearly untouched."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Granite weathered in place to grus: the rock falls apart into a gravel of its own crystals (the knife is 2 cm wide).",
+          "options": {
+            "photo": "grus",
+            "aspect": 1.33
+          }
+        },
+        {
           "type": "text",
           "text": "Because granite crystals hold together purely by interlocking like puzzle pieces, swelling biotite and softening feldspar break that grip, releasing a gritty sand of quartz and half-weathered feldspar called **grus** (sold by landscapers as decomposed granite). In road cuts through humid granite hills, you can sometimes push a shovel straight into rock whose original crystal pattern and veins look untouched, because it rotted in place without moving: geologists call this **saprolite**.[^saprolite]"
         },

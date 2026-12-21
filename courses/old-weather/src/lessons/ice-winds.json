@@ -73,6 +73,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "A fresh road cut through loess in southeast Nebraska: wind-blown silt firm enough to stand in near-vertical walls.",
+          "options": {
+            "photo": "loess-section",
+            "aspect": 1.5
+          }
+        },
+        {
+          "type": "diagram",
           "id": "road-cut",
           "caption": "A schematic Palouse road cut: loess from cold, dusty times, with soils that formed in warmer ones. The real sequence holds dozens of pairs."
         },

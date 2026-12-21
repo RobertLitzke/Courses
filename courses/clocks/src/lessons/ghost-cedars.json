@@ -12,6 +12,15 @@
           "text": "Along the Copalis River, a few kilometers inland from Washington's Pacific coast, stands of bare, silver-gray trunks rise out of a tidal marsh. They are western red cedars that have been dead for roughly three centuries.[^heartwood-rot] Because red cedar cannot tolerate salt water around its roots, those trees must have grown on dry forest ground above the tides before something dropped the land into the sea and killed the entire grove. In the late 1980s, U.S. Geological Survey geologist Brian Atwater traced matching buried forest soils and dead trees across southwest Washington's estuaries, arguing that a massive Cascadia subduction-zone earthquake had suddenly dropped the coast (a story told from the geology side in *The orphan tsunami*)."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The ghost forest on the Copalis River, Washington: western red cedars killed when the coast dropped in the earthquake of January 1700.",
+          "options": {
+            "photo": "copalis-ghost-forest",
+            "aspect": 1.71
+          }
+        },
+        {
           "type": "text",
           "text": "If a single earthquake dropped the coast, every tree in the ghost forest should have died together. Radiocarbon dating on the drowned trunks and buried marsh grasses could not confirm that: it could only narrow the deaths to a forty-year window between roughly 1680 and 1720.[^plateau] Tree rings offered exact-year precision, provided scientists could locate wood whose very last ring had survived."
         }

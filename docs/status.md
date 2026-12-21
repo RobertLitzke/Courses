@@ -18,7 +18,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
 | [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 24 | 0 |
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 6 | 0 |
-| [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 3 | 0 |
+| [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 2 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 32 | 0 | 4 | 18 |
@@ -27,11 +27,11 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
 | [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
-| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 2 | 2 |
+| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
-| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
-| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
-| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
+| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
+| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
+| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 2 | 2 |
 | [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -52,7 +52,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
 | Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check, 24 awaiting photos |
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 6 awaiting photos |
-| Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 3 awaiting photos |
+| Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 2 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 32 to copy-edit, 4 awaiting photos |
@@ -61,11 +61,11 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
 | Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
-| Clocks in living things | 0.1 beta | 2026-12-01 | no: 2 awaiting photos |
+| Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
-| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
-| From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
-| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
+| The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
+| From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
+| Old weather in the rocks | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Building an oscillator | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The rot under the forest | 0.1 beta | 2026-12-01 | no: 2 awaiting photos |
 | Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
@@ -513,7 +513,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 4 | The feeding buzz (`buzz`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Why a bat calls faster as it closes on prey (it waits for each echo), the buzz at 200 calls a second, and brain cells that read distance from delay. |
 | 5 | Twenty million voices (`crowds`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | The Doppler shift and how horseshoe bats lower their call to keep the echo in their sharpest hearing, and how bats in a crowd avoid jamming each other, or jam on purpose. |
 | 6 | The moth that hears the bat (`moths`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Moth ears with two cells, turning away and diving, tiger moths that click back and jam, and the bats that answer with whispers. |
-| 7 | The winter fat budget (`winter`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (2 photos parked in pending-photos.json) | Torpor, how two grams of fat last a little brown bat the winter, why each waking costs so much, and how white-nose syndrome starves bats. |
+| 7 | The winter fat budget (`winter`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Torpor, how two grams of fat last a little brown bat the winter, why each waking costs so much, and how white-nose syndrome starves bats. |
 | 8 | Long lives, slow births (`lives`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why bats live several times longer than mammals their size, one pup a year and slow recovery, and what bats and viruses really show. |
 | 9 | Blood, nectar and fruit (`diets`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why vampire bats feed hungry roost-mates, how bats live on blood, nectar, fruit, fish and meat, and what nectar and fruit bats do for plants. |
 | 10 | The way home (`home`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How Egyptian fruit bats find home from places they have never been, big brown bats' compass set by the sunset, and migrating tree bats and wind turbines. |
@@ -881,7 +881,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
-| 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Reading the year and season of a tree's death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
+| 2 | The cedars that died in one winter (`ghost-cedars`) |  | done |  | Reading the year and season of a tree's death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
 | 3 | Trees the ice ran over (`overridden`) |  | done |  | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
 | 4 | When a living clock is wrong (`wrong-clock`) |  | done |  | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
 
@@ -903,7 +903,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Photographing the Moon (`moon`) |  | done |  | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
-| 2 | The Moon on the horizon (`horizon`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
+| 2 | The Moon on the horizon (`horizon`) |  | done |  | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
 | 3 | Star trails and the turning Earth (`trails`) |  | done |  | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
 | 4 | Four moons in the viewfinder (`jupiter`) |  | done |  | Finding Jupiter and its moons as Galileo did, exposing for the disk and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
 
@@ -913,7 +913,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | How rock rots (`rot`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
+| 1 | How rock rots (`rot`) |  | done |  | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
 | 2 | Clay made from feldspar (`clay`) |  | done |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
 | 3 | Soil that blew in (`loess`) |  | done |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
 | 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) |  | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
@@ -926,7 +926,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | --- | --- | --- | --- | --- | --- |
 | 1 | Winds written in sand (`fossil-dunes`) |  | done |  | Reading an ancient wind's direction from the slopes of fossil dunes. |
 | 2 | Rain shadows in stone (`shadow-stone`) |  | done |  | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
-| 3 | Ice-age winds (`ice-winds`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Dust and loess from the ice ages, and what they say about ice-age winds. |
+| 3 | Ice-age winds (`ice-winds`) |  | done |  | Dust and loess from the ice ages, and what they say about ice-age winds. |
 | 4 | Climate in a lake's mud (`lake-mud`) |  | done |  | Layers of mud laid down year by year, and the wet and dry centuries they record. |
 
 ## Building an oscillator <a id="oscillator"></a>

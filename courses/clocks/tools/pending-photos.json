@@ -1,32 +1,17 @@
 [
- {
-  "lesson": "fault-trees",
-  "part": "The trees at Wrightwood",
-  "after": "In the 1980s Gordon Jacoby and Paul Sheppard, tree-ring scientists at Columbia University'",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The San Andreas Fault runs along the foot of the San Gabriel Mountains near Wrightwood, California, as a line of valleys and notches.",
-   "options": {
-    "photo": "san-andreas-wrightwood",
-    "aspect": 1.5
-   }
-  },
-  "search": "USGS or Wikimedia Commons: San Andreas Fault near Wrightwood or Lone Pine Canyon, aerial or ground view (USGS photos are public domain); if a free photo of the Lone Pine Canyon tree exists, prefer it with a caption change"
- },
- {
-  "lesson": "ghost-cedars",
-  "part": "Forty years too wide",
-  "after": "Along the Copalis River, a few kilometres inland from the Pacific coast of Washington, a s",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The ghost forest on the Copalis River, Washington: western red cedars killed when the coast dropped in the earthquake of January 1700.",
-   "options": {
-    "photo": "copalis-ghost-forest",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, 'Copalis ghost forest' (USGS photos by Brian Atwater are public domain; also Category:Ghost forests)"
- }
+  {
+    "lesson": "fault-trees",
+    "part": "The trees at Wrightwood",
+    "after": "In the 1980s Gordon Jacoby and Paul Sheppard, tree-ring scientists at Columbia University'",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "The San Andreas Fault runs along the foot of the San Gabriel Mountains near Wrightwood, California, as a line of valleys and notches.",
+      "options": {
+        "photo": "san-andreas-wrightwood",
+        "aspect": 1.5
+      }
+    },
+    "search": "USGS or Wikimedia Commons: San Andreas Fault near Wrightwood or Lone Pine Canyon, aerial or ground view (USGS photos are public domain); if a free photo of the Lone Pine Canyon tree exists, prefer it with a caption change Dec 2026: usgs.gov search for Wrightwood lists only papers and data releases; Commons has nothing showing the fault there."
+  }
 ]

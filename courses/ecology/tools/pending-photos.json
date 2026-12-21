@@ -1,47 +1,47 @@
 [
- {
-  "lesson": "hubbard",
-  "part": "A valley with a weir",
-  "after": "In 1963 two young ecologists, Gene Likens of Dartmouth College and F. Herbert Bo",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "One of Hubbard Brook's weirs: the stream is ponded behind a concrete wall and leaves through a V-shaped notch, where its depth gives the flow.",
-   "options": {
-    "photo": "hubbard-brook-weir",
-    "aspect": 1.5
-   }
+  {
+    "lesson": "hubbard",
+    "part": "A valley with a weir",
+    "after": "In 1963 two young ecologists, Gene Likens of Dartmouth College and F. Herbert Bo",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "One of Hubbard Brook's weirs: the stream is ponded behind a concrete wall and leaves through a V-shaped notch, where its depth gives the flow.",
+      "options": {
+        "photo": "hubbard-brook-weir",
+        "aspect": 1.5
+      }
+    },
+    "search": "Nothing of a weir on Commons (searched Nov 2026: category Hubbard Brook Experimental Forest has only Mariel Carr's 2015 forest, lab and Likens shots). Try the USFS Northern Research Station or hubbardbrook.org for a public domain or CC weir photo, or use File:Hubbard Brook Experimental Forest 2015 Mariel Carr.JPG with a new caption. Dec 2026: Openverse has nothing; USFS is not an approved source."
   },
-  "search": "Nothing of a weir on Commons (searched Nov 2026: category Hubbard Brook Experimental Forest has only Mariel Carr's 2015 forest, lab and Likens shots). Try the USFS Northern Research Station or hubbardbrook.org for a public domain or CC weir photo, or use File:Hubbard Brook Experimental Forest 2015 Mariel Carr.JPG with a new caption."
- },
- {
-  "lesson": "curtain",
-  "part": "A curtain and a photograph",
-  "after": "By late summer the north-east basin was a bright, opaque green. The south-west b",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Lake 226 in 1973. The basin that got phosphorus as well as carbon and nitrogen (bottom) is green with algae; the other is not.",
-   "options": {
-    "photo": "lake-226",
-    "aspect": 1.2
-   }
+  {
+    "lesson": "curtain",
+    "part": "A curtain and a photograph",
+    "after": "By late summer the north-east basin was a bright, opaque green. The south-west b",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "Lake 226 in 1973. The basin that got phosphorus as well as carbon and nitrogen (bottom) is green with algae; the other is not.",
+      "options": {
+        "photo": "lake-226",
+        "aspect": 1.2
+      }
+    },
+    "search": "No free copy found on Commons (searched Nov 2026). The 1973 aerial is Fisheries and Oceans Canada's; ask IISD-ELA or redraw it as a figure, else drop the block."
   },
-  "search": "No free copy found on Commons (searched Nov 2026). The 1973 aerial is Fisheries and Oceans Canada's; ask IISD-ELA or redraw it as a figure, else drop the block."
- },
- {
-  "lesson": "half",
-  "part": "Squares in the forest",
-  "after": "In the 1970s cattle ranches were being cut out of the Amazon rainforest north of",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A forest fragment north of Manaus, left standing in cleared pasture: one of the squares of Lovejoy's experiment.",
-   "options": {
-    "photo": "bdffp-fragment",
-    "aspect": 1.5
-   }
-  },
-  "search": "Nothing on Commons for BDFFP or a Manaus forest fragment (searched Nov 2026). Try Flickr CC (search \"BDFFP\" or \"forest fragment Manaus\"), or drop the block."
- }
+  {
+    "lesson": "half",
+    "part": "Squares in the forest",
+    "after": "In the 1970s cattle ranches were being cut out of the Amazon rainforest north of",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "A forest fragment north of Manaus, left standing in cleared pasture: one of the squares of Lovejoy's experiment.",
+      "options": {
+        "photo": "bdffp-fragment",
+        "aspect": 1.5
+      }
+    },
+    "search": "Nothing on Commons for BDFFP or a Manaus forest fragment (searched Nov 2026). Try Flickr CC (search \"BDFFP\" or \"forest fragment Manaus\"), or drop the block. Dec 2026: Openverse finds nothing for BDFFP or forest fragment Manaus."
+  }
 ]
