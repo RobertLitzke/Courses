@@ -14,6 +14,7 @@
       "title": "A morel and a mushroom",
       "blocks": [
         {"type": "text", "text": "A morel is a cap on a stalk, honeycombed with pits, that comes up in spring under trees and on burned ground. A button mushroom is a cap on a stalk too, with gills underneath. Put them side by side and they look like two versions of one design. A yeast is a single round cell, invisible to the eye. Yet the morel and the yeast are close relatives, and the morel and the button mushroom are not."},
+        {"type": "diagram", "id": "photo", "caption": "Yellow morels, with the honeycomb of pits on their caps.", "options": {"photo": "morel", "aspect": 1.32}},
         {"type": "text", "text": "The way to see it is to look not at the shape of the fungus but at the cell that makes its spores after mating. That cell comes in a few kinds, and each kind marks a great branch of the fungal family tree."}
       ]
     },

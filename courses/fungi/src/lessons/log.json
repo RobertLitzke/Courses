@@ -91,6 +91,12 @@
           "text": "A rotting log is one of the richest places in a forest. Beetles, flies, mites, woodlice, salamanders, mosses, liverworts and lichens live on and in it, and birds feed on what they find there. In European forests, roughly a fifth to a quarter of all forest species need dead wood at some stage of their lives. Many of them depend on a particular stage of rot, and so on the sequence of fungi that makes that stage."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Fallen logs on a damp forest floor, under moss, with oyster mushrooms fruiting along them.",
+          "options": {"photo": "mossy-log", "aspect": 1.49}
+        },
+        {
           "type": "text",
           "text": "This course began with a ring of mushrooms on a lawn, a fungus moving outward because it had eaten the dead matter behind it. A log is the same story at the scale of a forest. Fungi return the carbon a tree took from the air to the atmosphere, turn fallen wood into soil, and keep the floor of a forest full of life."
         }

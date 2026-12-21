@@ -27,6 +27,12 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "A mushroom cut apart next to its spore print: a ring of dark spores left on the paper by the gills overnight.",
+          "options": {"photo": "spore-print-agaricus", "aspect": 1.33}
+        },
+        {
+          "type": "diagram",
           "id": "prints",
           "caption": "Spore prints in four colours: gills print as lines, pores as dots. White spores show only on dark paper."
         }

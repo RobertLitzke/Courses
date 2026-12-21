@@ -15,6 +15,7 @@
       "blocks": [
         {"type": "text", "text": "Not every fungus makes threads. A **yeast** is a fungus that lives as separate single cells, each about five thousandths of a millimetre across. Yeasts live on the skins of fruit, in flower nectar, on leaves, in soil and in the guts of insects. The most famous, *Saccharomyces cerevisiae*, Greek and Latin for sugar fungus of beer, is the yeast of bread, beer and wine. It is a sac fungus, a cousin of the morel."},
         {"type": "text", "text": "It grows by **budding**. A small bulge appears on the side of the cell, swells, receives a copy of the nucleus and pinches off as a new cell. Each budding leaves a ring-shaped scar on the mother cell, and a cell can bud only twenty or thirty times before it stops."},
+        {"type": "diagram", "id": "photo", "caption": "Baker's yeast under a scanning electron microscope. The round marks on the cells are scars, each left where a bud broke away. The bar is 5 thousandths of a millimetre.", "options": {"photo": "yeast-sem", "aspect": 1.55}},
         {"type": "diagram", "id": "budding", "caption": "A yeast cell budding. Each bud leaves a scar, so the scars on a cell count its daughters."}
       ]
     },

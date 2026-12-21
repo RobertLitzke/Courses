@@ -14,6 +14,7 @@
       "title": "Mushrooms under the birches",
       "blocks": [
         {"type": "text", "text": "Walk through a birch wood in autumn and the fly agarics, red with white flecks, come up under the birches, and under pines and spruces, but not in the open meadow beside them. Under the beeches there are other mushrooms again. Some fungi seem tied to particular kinds of tree, as if they needed them."},
+        {"type": "diagram", "id": "photo", "caption": "A fly agaric: red cap, white flecks, white stem with a ring.", "options": {"photo": "fly-agaric", "aspect": 1.49}},
         {"type": "text", "text": "Many of them do, though most partner more than one kind of tree. Each of those mushrooms is the fruit of a mycelium wrapped round the tree's fine roots. In the 1880s the German botanist Albert Bernhard Frank, asked by the Prussian government to find out how to grow truffles, found the roots of every oak, beech and pine he dug sheathed in fungus, and in 1885 called the pairing a **mycorrhiza**, Greek for fungus-root.[^frank] It turned out to be the rule rather than the exception. About nine in ten land plant species form mycorrhizas, from grasses and wheat to the tallest trees. There are several kinds, of which this lesson follows the two commonest; heathers and orchids have kinds of their own."}
       ]
     },

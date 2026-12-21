@@ -24,6 +24,12 @@
         {
           "type": "text",
           "text": "Ecologists went in as soon as it was safe, because here was a rare chance: ground with no plants, no seeds and no living soil, where they could watch life come back from the start. Seeds blew in within the first year. Most of the seedlings that sprouted from them died."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Pumice Plain in the summer of 1980: bare grey ground, with a researchers' marker post and a helicopter.",
+          "options": {"photo": "pumice-plain-1980", "aspect": 1.52}
         }
       ]
     },

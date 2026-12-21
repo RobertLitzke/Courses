@@ -82,6 +82,12 @@
           "text": "The lichens that came back were not quite the old ones. In the 1990s, ecologists noticed that bright orange and yellow lichens, such as the common orange wall lichen, were spreading fast on city trees and on twigs in farmland. These lichens thrive on nitrogen, and the air was now carrying a great deal of it, as nitrogen oxides from traffic and ammonia from livestock and fertiliser. Some of the most sensitive lichens of clean air are harmed by the same nitrogen, so they remain rare."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The common orange lichen, *Xanthoria parietina*, on bark. It thrives where the air carries nitrogen.",
+          "options": {"photo": "orange-lichen-bark", "aspect": 1.33}
+        },
+        {
           "type": "text",
           "text": "So lichens are now used to map nitrogen in much the way they once mapped sulphur. The rule Nylander stated still holds, with a new pollutant: what grows on a tree tells you what has been in the air around it."
         }

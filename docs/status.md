@@ -16,7 +16,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Botany](#botany) | 0.3 beta | 33 | 0 | 0 | 33 | 33 | 33 | 0 |
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
-| [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 24 | 0 |
+| [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 0 | 0 |
 | [Rivers and the Salish Sea](#rivers) | 0.3 beta | 22 | 0 | 0 | 22 | 22 | 6 | 0 |
 | [Bats](#bats) | 0.3 beta | 15 | 0 | 0 | 15 | 15 | 2 | 0 |
 | [Systems at Scale](#systems) | 0.3 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
@@ -50,7 +50,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Botany | 0.3 beta | 2026-11-28 | no: 33 to copy-edit, 33 to fact-check, 33 awaiting photos |
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
-| Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check, 24 awaiting photos |
+| Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check |
 | Rivers and the Salish Sea | 0.3 beta | 2026-11-28 | no: 22 to copy-edit, 22 to fact-check, 6 awaiting photos |
 | Bats | 0.3 beta | 2026-11-28 | no: 15 to copy-edit, 15 to fact-check, 2 awaiting photos |
 | Systems at Scale | 0.3 beta | 2026-11-28 | no: 10 to read through, 41 to copy-edit |
@@ -446,31 +446,31 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The ring in the meadow (`rings`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | A mushroom is only the fruit of a hidden net of threads; a fairy ring is one fungus spreading outward for centuries. |
-| 2 | Closer to us than to plants (`kingdom`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Why fungi are a kingdom of their own: chitin walls, digestion outside the body, and DNA that puts them beside animals. |
-| 3 | Eating from the outside (`tips`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How a hypha grows at its tip, digests food outside itself, and how a mycelium searches and moves food. |
-| 4 | Seven trillion spores (`spores`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How fungi spread by spores, how gills launch them, and why most land close while a few cross oceans. |
-| 5 | Twenty thousand sexes (`sexes`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Mating types, fused threads and the two-nucleus stage of a mushroom's life. |
-| 6 | Sacs and clubs (`groups`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | The main groups of fungi told apart by how they make spores. |
-| 7 | The yeast that wastes its sugar (`yeast`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Single-celled fungi, fermentation, and why yeast makes alcohol even with oxygen. |
-| 8 | The gap in the coal (`rot`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How fungi rot wood, white rot and brown rot, and whether the late arrival of lignin-breaking fungi explains the age of coal. |
-| 9 | Do trees share through fungi? (`network`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | The two kinds of root fungi and what the evidence shows about carbon passing between trees. |
-| 10 | A lichen is two (or three) (`lichens`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | A fungus farming algae, and how drying out and waking lets lichens live on bare rock. |
-| 11 | The spoiled plate (`mould`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Why moulds make antibiotics, how penicillin was found and made into a medicine, and what fungi's other chemicals do. |
-| 12 | Foxfire (`glow`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Fungi that glow in the dark: how the light is made, and the experiment that asked what it is for. |
-| 13 | Fungi that hunt (`hunters`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Fungi that trap worms in soil and take over insects, and what happens when such a fungus reaches animals with no defence. |
-| 14 | How big is one fungus? (`individual`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | What counts as one fungus, and how genetic markers revealed single fungi covering whole forests. |
-| 15 | The trunk with no tree (`prototaxites`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Prototaxites, an eight-metre fossil from the first land ecosystems, and how its identity has been argued from clues for over 165 years. |
-| 16 | A log's afterlife (`log`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How a fallen tree is taken apart by a succession of fungi over decades, and what the log gives the forest on the way. |
-| L1 | The lichens that left the city (`bark`) | More lichens | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How lichens vanished from smoky cities, how they were used to map sulphur in the air, and how they came back once the smoke ended. |
-| L2 | Dating a moraine by its lichens (`lichenometry`) | More lichens | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How the slow, steady growth of crust lichens is used to date rock laid bare by retreating glaciers. |
-| L3 | Gardens in the canopy (`canopy`) | More lichens | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | The nitrogen-fixing lichens high in old Douglas-firs, what they add to the forest, and why young forests lack them. |
-| N1 | The autumn flush (`flush`) | Northwest fungi | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Why Northwest mushrooms come up after the first soaking autumn rain and stop with hard frost, and how fruiting seasons are shifting. |
-| N2 | Gophers on the pumice (`pumice`) | Northwest fungi | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How root fungi came back to the bare pumice of Mount St Helens after 1980, carried by gophers, wind and elk, and why plants waited for them. |
-| N3 | The squirrel, the truffle and the owl (`truffles`) | Northwest fungi | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Underground truffles, the flying squirrels that dig them up and spread their spores, and the owls that eat the squirrels. |
-| M1 | A spore print and a microscope (`spore-print`) | Looking closely | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How mycologists examine a fungus: spore prints, gills and spores under the microscope, and why they measure many spores. |
+| 1 | The ring in the meadow (`rings`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | A mushroom is only the fruit of a hidden net of threads; a fairy ring is one fungus spreading outward for centuries. |
+| 2 | Closer to us than to plants (`kingdom`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why fungi are a kingdom of their own: chitin walls, digestion outside the body, and DNA that puts them beside animals. |
+| 3 | Eating from the outside (`tips`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a hypha grows at its tip, digests food outside itself, and how a mycelium searches and moves food. |
+| 4 | Seven trillion spores (`spores`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How fungi spread by spores, how gills launch them, and why most land close while a few cross oceans. |
+| 5 | Twenty thousand sexes (`sexes`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Mating types, fused threads and the two-nucleus stage of a mushroom's life. |
+| 6 | Sacs and clubs (`groups`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | The main groups of fungi told apart by how they make spores. |
+| 7 | The yeast that wastes its sugar (`yeast`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Single-celled fungi, fermentation, and why yeast makes alcohol even with oxygen. |
+| 8 | The gap in the coal (`rot`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How fungi rot wood, white rot and brown rot, and whether the late arrival of lignin-breaking fungi explains the age of coal. |
+| 9 | Do trees share through fungi? (`network`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | The two kinds of root fungi and what the evidence shows about carbon passing between trees. |
+| 10 | A lichen is two (or three) (`lichens`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | A fungus farming algae, and how drying out and waking lets lichens live on bare rock. |
+| 11 | The spoiled plate (`mould`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why moulds make antibiotics, how penicillin was found and made into a medicine, and what fungi's other chemicals do. |
+| 12 | Foxfire (`glow`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Fungi that glow in the dark: how the light is made, and the experiment that asked what it is for. |
+| 13 | Fungi that hunt (`hunters`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Fungi that trap worms in soil and take over insects, and what happens when such a fungus reaches animals with no defence. |
+| 14 | How big is one fungus? (`individual`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What counts as one fungus, and how genetic markers revealed single fungi covering whole forests. |
+| 15 | The trunk with no tree (`prototaxites`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Prototaxites, an eight-metre fossil from the first land ecosystems, and how its identity has been argued from clues for over 165 years. |
+| 16 | A log's afterlife (`log`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a fallen tree is taken apart by a succession of fungi over decades, and what the log gives the forest on the way. |
+| L1 | The lichens that left the city (`bark`) | More lichens | awaiting Gemini review (queued 2026-11-28) | Fact check | How lichens vanished from smoky cities, how they were used to map sulphur in the air, and how they came back once the smoke ended. |
+| L2 | Dating a moraine by its lichens (`lichenometry`) | More lichens | awaiting Gemini review (queued 2026-11-28) | Fact check | How the slow, steady growth of crust lichens is used to date rock laid bare by retreating glaciers. |
+| L3 | Gardens in the canopy (`canopy`) | More lichens | awaiting Gemini review (queued 2026-11-28) | Fact check | The nitrogen-fixing lichens high in old Douglas-firs, what they add to the forest, and why young forests lack them. |
+| N1 | The autumn flush (`flush`) | Northwest fungi | awaiting Gemini review (queued 2026-11-28) | Fact check | Why Northwest mushrooms come up after the first soaking autumn rain and stop with hard frost, and how fruiting seasons are shifting. |
+| N2 | Gophers on the pumice (`pumice`) | Northwest fungi | awaiting Gemini review (queued 2026-11-28) | Fact check | How root fungi came back to the bare pumice of Mount St Helens after 1980, carried by gophers, wind and elk, and why plants waited for them. |
+| N3 | The squirrel, the truffle and the owl (`truffles`) | Northwest fungi | awaiting Gemini review (queued 2026-11-28) | Fact check | Underground truffles, the flying squirrels that dig them up and spread their spores, and the owls that eat the squirrels. |
+| M1 | A spore print and a microscope (`spore-print`) | Looking closely | awaiting Gemini review (queued 2026-11-28) | Fact check | How mycologists examine a fungus: spore prints, gills and spores under the microscope, and why they measure many spores. |
 | M2 | Names written in DNA (`barcode`) | Looking closely | awaiting Gemini review (queued 2026-11-28) | Fact check | Naming fungi by a short DNA barcode, and how sequencing soil found whole groups of fungi that no one had seen. |
-| M3 | How many kinds of fungi? (`how-many`) | Looking closely | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | About 150,000 kinds named against 2 to 4 million estimated, how that estimate is made, and where the unnamed fungi are. |
+| M3 | How many kinds of fungi? (`how-many`) | Looking closely | awaiting Gemini review (queued 2026-11-28) | Fact check | About 150,000 kinds named against 2 to 4 million estimated, how that estimate is made, and where the unnamed fungi are. |
 
 ## Rivers and the Salish Sea <a id="rivers"></a>
 
