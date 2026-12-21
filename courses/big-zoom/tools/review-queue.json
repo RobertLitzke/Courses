@@ -1,4 +1,7 @@
 [
-  { "lesson": "jupiter", "added": "2026-12-01", "what": "first draft of the whole lesson", "notes": ["Keep the two steps of weighing Jupiter as two separate paragraphs."] },
-  { "description": true, "added": "2026-12-01", "what": "the course's first catalog description" }
+  {
+    "description": true,
+    "added": "2026-12-01",
+    "what": "the course's first catalog description"
+  }
 ]

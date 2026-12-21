@@ -27,13 +27,13 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
 | [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
-| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
+| [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 2 | 2 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
-| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
+| [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
-| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 2 | 1 |
+| [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 2 | 2 |
 | [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
@@ -61,13 +61,13 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
 | Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
-| Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
+| Clocks in living things | 0.1 beta | 2026-12-01 | no: 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
-| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
+| The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
 | Building an oscillator | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
-| The rot under the forest | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 2 awaiting photos |
+| The rot under the forest | 0.1 beta | 2026-12-01 | no: 2 awaiting photos |
 | Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 
 ## Clouds <a id="clouds"></a>
@@ -883,7 +883,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | The trees on the San Andreas (`fault-trees`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | How a tree that survives an earthquake records it, and how trees on the fault at Wrightwood dated an earthquake to the winter of 1812. |
 | 2 | The cedars that died in one winter (`ghost-cedars`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Reading the year and season of a tree's death from its last ring, and how drowned cedars date the 1700 Cascadia earthquake. |
 | 3 | Trees the ice ran over (`overridden`) |  | done |  | Dating glacier advances from the trees the ice killed, and retreats from the oldest trees on the moraines it left. |
-| 4 | When a living clock is wrong (`wrong-clock`) |  | awaiting Gemini review (queued 2026-12-01) |  | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
+| 4 | When a living clock is wrong (`wrong-clock`) |  | done |  | Missing rings, lost outer wood, the wait before seedlings, lichens above the trees, and how a date is checked against other clocks. |
 
 ## Shores that move <a id="shores"></a>
 
@@ -905,7 +905,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Photographing the Moon (`moon`) |  | done |  | Exposing for a sunlit Moon, the terminator where craters show best, Galileo’s mountains, and why a full Moon looks flat. |
 | 2 | The Moon on the horizon (`horizon`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Why the rising Moon looks huge to the eye but not to the camera, what the air does to a low Moon, and the change in size a camera can measure. |
 | 3 | Star trails and the turning Earth (`trails`) |  | done |  | How far a star's image moves in one exposure, why stars streak in long ones, stacking short frames into trails, and the pole star that stays still. |
-| 4 | Four moons in the viewfinder (`jupiter`) |  | awaiting Gemini review (queued 2026-12-01) |  | Finding Jupiter and its moons as Galileo did, exposing for the disc and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
+| 4 | Four moons in the viewfinder (`jupiter`) |  | done |  | Finding Jupiter and its moons as Galileo did, exposing for the disk and for the moons, seeing them move from night to night, and weighing Jupiter by them. |
 
 ## From rock to soil <a id="rock-soil"></a>
 
@@ -949,7 +949,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | What the rots leave behind (`two-rots`) |  | done |  | Which rot a piece of wood gets, what white, brown and soft rot each leave in the soil, and why brown-rot residue lasts so long. |
 | 2 | The fungus that cooks for the mushroom (`heap`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Which fungi work at each stage of a compost heap, why none can live in its hottest core, and how turning and heat change who does the work. |
 | 3 | Do wood chips steal nitrogen? (`mulch`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Why fresh wood mulch can starve plants beside it, how fungi pull nitrogen up into the chips, and how they pay it back. |
-| 4 | Where humus comes from (`humus`) |  | awaiting Gemini review (queued 2026-12-01) |  | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
+| 4 | Where humus comes from (`humus`) |  | done |  | What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients. |
 
 ## Testing a theory <a id="testing"></a>
 
