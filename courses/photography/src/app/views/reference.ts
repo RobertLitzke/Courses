@@ -17,7 +17,7 @@ export const referenceView = kitReferenceView<ReturnType<typeof store.get>, Pict
   prose: (t) => prose(t),
   figures: FIGURES,
   lessons: LESSONS,
-  blurb: 'What the lessons teach, to look up in the field.',
+  blurb: 'A field-ready crib sheet covering everything from the lessons.',
   blocks: { picture: (b) => picture(b.subject, Math.random, b.caption) },
   glossary: {
     entries: mergeGlossary(glossaryFromFile(glossary as GlossaryFile), glossaryFromLessons(LESSONS)),

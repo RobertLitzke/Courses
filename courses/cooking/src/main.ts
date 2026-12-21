@@ -25,8 +25,8 @@ defineCourse({
   branches: BRANCHES,
   hero: makeBanner,
   welcome: el('div', {},
-    el('p', {}, 'Lessons 1 to 7 are about taste: what salt, acid, fat, umami, chilli and aroma each do, and how to tell which one a dish is missing. Lessons 8 to 16 are about heat, 17 to 24 about texture, and 25 to 29 about fitting cooking into a week and cooking without a recipe.'),
-    el('p', {}, 'Each lesson gives one or two rules that work on dishes it never mentions, asks you to predict a result before it explains it, and ends with a recipe in grams and cups. Some have a short test to try in your own kitchen.')),
+    el('p', {}, 'Start with flavor in Lessons 1 to 7: what salt, acid, fat, umami, chili, and aroma each pull off, and how to taste a dish and tell what is missing. Lessons 8 to 16 take on heat, 17 to 24 dig into texture, and 25 to 29 bring everything together into weeknight cooking and working without a recipe.'),
+    el('p', {}, 'Rather than handing you one-off tricks, each lesson teaches one or two principles that carry over to dishes never mentioned here. You make a prediction before getting the explanation, try the occasional quick kitchen test, and wrap up with a recipe measured in both grams and cups.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 29": the trunk's whole plan.

@@ -24,8 +24,8 @@ defineCourse({
   lessons: LESSONS,
   branches: BRANCHES,
   welcome: el('div', {},
-    el('p', {}, 'A mushroom is the fruit of something you rarely see: a net of threads finer than a hair, running through soil, leaf litter and wood. Each lesson opens on a real puzzle, a ring of dark grass in a meadow, a spoiled plate in a London laboratory, a fossil trunk eight metres tall, and follows the evidence to what fungi are doing. The trunk is fungi anywhere. Branches go on to lichens, to fungi of the Pacific Northwest, and to how mycologists look at a fungus.'),
-    el('p', {}, 'This course is about how fungi live. It gives no advice on eating any wild fungus. Several lessons lean on Botany and Ecology, and say so where they do; each also stands alone.')),
+    el('p', {}, 'The mushroom you spot above ground is just the fruit of something mostly hidden: a net of threads finer than a hair spreading through soil, leaf litter, and wood. From a ring of dark grass in a meadow to a spoiled dish in a London lab and a fossil trunk eight meters tall, these lessons follow the clues to what fungi are actually up to. The main sequence covers fungi everywhere, with detours into lichens, Pacific Northwest species, and how mycologists inspect a specimen.'),
+    el('p', {}, 'This course is about how fungi live and gives no advice on eating wild mushrooms. Several lessons cross paths with Botany and Ecology (and say so where they do), though every lesson can be read on its own.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 16": the trunk's whole plan.

@@ -24,8 +24,8 @@ defineCourse({
   lessons: LESSONS,
   branches: BRANCHES,
   welcome: el('div', {},
-    el('p', {}, 'Rain lands on the Cascades and the Olympics, gathers into creeks and rivers, sinks into gravel, fills lakes and pours into a fjord full of salt water that rises and falls twice a day. Each lesson opens on something you can see from a bank, a bridge or a ferry in western Washington, a river running brown in November, a lake that fell three metres in 1916, a pass where the water runs faster than a person can swim, and follows the physics to why.'),
-    el('p', {}, 'The trunk goes from the rain to the beach. Branches go on to the Columbia, to the waterworks of Seattle, and out into the field with a tide table. This course is about the water itself; what lives in it is for another course. Where Clouds, Geology or Astronomy already explain something, the lesson says so and points there.')),
+    el('p', {}, 'Rain lands on the Cascades and the Olympics, gathers into creeks and rivers, sinks into gravel, fills lakes, and empties into a saltwater fjord that rises and falls twice a day. Every lesson starts with something you can actually spot from a bank, bridge, or ferry in western Washington: a river running brown in November, a lake that dropped three meters in 1916, or a narrow pass where the current outruns any swimmer. From there, you work out the physics behind it.'),
+    el('p', {}, 'Follow the water from mountain rain down to the beach on the main path, then branch out to the Columbia, Seattle’s waterworks, or heading into the field with a tide table. The focus stays on the water itself rather than what lives in it, with pointers to Clouds, Geology, and Astronomy whenever they already cover the backstory.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 12": the trunk's whole plan.

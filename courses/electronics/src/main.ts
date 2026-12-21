@@ -57,7 +57,7 @@ defineCourse({
   encyclopedia: { data: encyclopedia, course: 'electronics', terms: glossaryFromFile(glossary as GlossaryFile) },
   quiz: {
     deck: DECK,
-    blurb: 'Flash cards on the ideas in the lessons. Cards you get right come back after longer and longer gaps; cards you miss come back soon.',
+    blurb: 'Quick recall cards covering the circuit concepts from the lessons. Cards you nail space out over longer stretches, while the ones that trip you up circle right back.',
   },
   settings: {
     about: el('p', {}, el('a', { href: '#/credits' }, 'Credits'), ': type and sources.'),

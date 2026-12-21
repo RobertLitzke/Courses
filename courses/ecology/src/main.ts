@@ -24,8 +24,8 @@ defineCourse({
   lessons: LESSONS,
   branches: BRANCHES,
   welcome: el('div', {},
-    el('p', {}, 'Each lesson starts from a puzzle that someone faced in the field: a count that made no sense, an island of starving reindeer, a predator taken away to see what would happen. The trunk is ecology anywhere. Branches take it further, to ants and to people, and to the tide pools, volcano, dry country and rivers of the Pacific Northwest.'),
-    el('p', {}, 'Ecology and Botany lean on each other. Read together, a good order is Ecology 1 to 5, Botany 1 to 4, Ecology 6 to 9, Botany 5 to 11, then Ecology 10 onwards. Either course also stands alone.')),
+    el('p', {}, 'Field counts that refuse to add up, an island of starving reindeer, a single predator removed to see what collapses next: each lesson starts from a result that broke a neat prediction. The core lessons unpack the rules governing ecosystems anywhere, while side tracks explore ants, human ecosystems, and the tide pools, volcano, dry country, and rivers of the Pacific Northwest.'),
+    el('p', {}, 'Ecology and Botany reinforce each other closely. For a combined pass, read Ecology 1 to 5, Botany 1 to 4, Ecology 6 to 9, Botany 5 to 11, then Ecology 10 onward, or simply take either course solo.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 19": the trunk's whole plan.

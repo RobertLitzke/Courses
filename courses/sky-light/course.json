@@ -1,9 +1,9 @@
 {
   "title": "Light in the sky",
-  "subtitle": "A bridge between Clouds and Astronomy",
+  "subtitle": "Blue skies, sun halos, rainbows, and twinkling stars",
   "department": "Earth Sciences",
   "order": 17,
-  "summary": "Why is the sky blue and not violet, and why does the setting Sun turn red and flatten? Five lessons take what Clouds taught about ice crystals and the floors of the sky, and what Astronomy taught about colour and the spectrum, and use them on the light you see by looking up: the blue of the sky, red sunsets and the green flash, halos, sundogs and arcs, rainbows, and stars that twinkle while planets shine steadily. Figures let you switch scattering on and off, set the Sun's height and watch arcs appear and vanish, trace rays through a raindrop, and look at a star and a planet through moving air.",
+  "summary": "Why is the daytime sky blue instead of violet, and why does a setting Sun flatten and turn red? Across five lessons pairing Clouds (ice crystals and the layers of the sky) with Astronomy (color and spectra), you unpack the light playing overhead: blue skies, red sunsets and the green flash, halos, sundogs and arcs, rainbows, and why stars twinkle while planets hold steady. Interactive figures let you toggle scattering on and off, raise or lower the Sun to make arcs appear and fade, trace rays through a raindrop, and watch a star and planet through shifting air.",
   "lessons": "src/lessons",
   "icon": "public/icons/icon.svg",
   "save": "sky-light.save",
