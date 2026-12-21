@@ -58,7 +58,7 @@ export const homeView: View = (root, nav) => {
           'div.letter',
           {},
           save.name ? el('p', {}, `Welcome back, ${save.name}.`) : null,
-          el('p', {}, `${LESSONS.length} short lessons on the ground your plants grow in: what it is made of, how it holds water and air, what lives in it, and how to feed it and build it up year on year. Each one has drawings to play with and a few questions at the end.`),
+          el('p', {}, `Good soil is a lot more than crushed rock. Across ${LESSONS.length} short lessons, you look closely at what the ground under your plants is made of, how it holds water and air, what lives inside it, and how to feed and build it up year after year. Each lesson comes with drawings to play with and a few questions at the end.`),
         ),
         releaseSlip(course.release as CourseRelease),
         nextUp ? el('a.btn.btn-big', { href: `#/lesson/${nextUp.id}` }, leftPartWay(nextUp) ? `Continue lesson ${nextUp.n}: ${nextUp.title}` : save.lessons[nextUp.id] || nextUp.n > 1 ? `Lesson ${nextUp.n}: ${nextUp.title}` : 'Start the first lesson') : null,

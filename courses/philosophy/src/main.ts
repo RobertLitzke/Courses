@@ -26,8 +26,8 @@ defineCourse({
   branches: BRANCHES,
   hero: makeBanner,
   welcome: el('div', {},
-    el('p', {}, 'In 399 BC Athens put Socrates to death for asking questions. The lessons follow the questions he started, in the order people asked them, from Plato\'s cave to whether a chatbot could feel pain. Each lesson opens on a real scene, and branches go outside Europe, into politics, and into the puzzles and tools of the trade.'),
-    el('p', {}, 'Along the way you give verdicts: short multiple-choice questions, such as whether you would use an invisibility ring, answered before the argument comes. Your answer is saved, and often you then see how professional philosophers answered in a 2020 survey. The Verdicts page in the menu lists every answer, lets you change any of them, and points out pairs that contradict each other.')),
+    el('p', {}, 'Athens executed Socrates in 399 BC for refusing to stop asking questions. This course traces the debates he kicked off in roughly the order people wrestled with them, moving from Plato’s cave to whether a chatbot could feel pain. Real historical scenes anchor the lessons, while branches explore traditions outside Europe, political philosophy, and the classic puzzles and tools of the trade.'),
+    el('p', {}, 'Before you read an argument, you often render a Verdict: a quick multiple-choice call, like whether you would use a ring of invisibility. Your choices are saved and stacked up against a 2020 survey of professional philosophers. Anytime you want, open the Verdicts page in the menu to review your answers, change your mind, and spot pairs that contradict each other.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 25": the trunk's whole plan.

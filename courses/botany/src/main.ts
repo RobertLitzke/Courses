@@ -22,8 +22,8 @@ defineCourse({
   lessons: LESSONS,
   branches: BRANCHES,
   welcome: el('div', {},
-    el('p', {}, 'Each lesson opens on an old experiment: a willow grown in a tub for five years, a candle in a jar with a sprig of mint, a ring of bark cut from a trunk. From there it follows the evidence to what plants are actually doing, which is stranger than it looks. The trunk is plants anywhere. Branches go on to naming and keying plants, to crops and breeding, and to the oddest plants there are.'),
-    el('p', {}, 'Botany and Ecology lean on each other. Read together, a good order is Ecology 1 to 5, Botany 1 to 4, Ecology 6 to 9, Botany 5 to 11, then Ecology 10 onwards. Either course also stands alone.')),
+    el('p', {}, 'Plant a willow in a weighed tub of soil for five years. Put a lit candle under a glass jar with a sprig of mint. Cut a ring of bark off a trunk and wait. Classic experiments like these drive the course, following simple observations down to what plants are actually doing, which turns out to be far weirder than it looks. The main line covers plant biology anywhere; extra branches get into identifying and keying species, crop breeding, and some of the oddest plants on Earth.'),
+    el('p', {}, 'Botany pairs closely with Ecology. To weave them together, try Ecology 1 to 5, Botany 1 to 4, Ecology 6 to 9, Botany 5 to 11, and then Ecology 10 onward. Either course also works cleanly on its own.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 21": the trunk's whole plan.

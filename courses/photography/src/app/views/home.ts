@@ -58,7 +58,7 @@ export const homeView: View = (root, nav) => {
           'div.letter',
           {},
           save.name ? el('p', {}, `Welcome back, ${save.name}.`) : null,
-          el('p', {}, `${LESSONS.length} short lessons on what a camera is deciding for you and how to take each decision back: light and exposure, what stays sharp, movement, grain, reach, focus and colour. Written for nature photography with a long zoom, with figures that work on real photographs rather than diagrams of them.`),
+          el('p', {}, `Auto mode makes half a dozen quiet bets every time you press the shutter. These ${LESSONS.length} short lessons hand those decisions back to you, covering light and exposure, what stays sharp, motion, grain, reach, focus, and color. Written for nature photography with a long zoom, the figures work directly on real photographs instead of stylized diagrams.`),
         ),
         releaseSlip(course.release as CourseRelease),
         nextUp ? el('a.btn.btn-big', { href: `#/lesson/${nextUp.id}` }, leftPartWay(nextUp) ? `Continue lesson ${nextUp.n}: ${nextUp.title}` : save.lessons[nextUp.id] || nextUp.n > 1 ? `Lesson ${nextUp.n}: ${nextUp.title}` : 'Start the first lesson') : null,

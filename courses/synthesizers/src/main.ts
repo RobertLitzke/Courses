@@ -37,8 +37,8 @@ defineCourse({
   lessons: LESSONS,
   branches: BRANCHES,
   welcome: el('div', {},
-    el('p', {}, 'A synthesizer builds a sound from a few simple parts: something that wobbles, something that takes away, something that shapes each note in time. Each lesson opens on a puzzle from the history of sound (why a clarinet and a flute differ on the same note, how a throat makes vowels, why a bell with its start cut off sounds like a flute) and works it out on a live synth you play as you read. Headphones help.'),
-    el('p', {}, 'Beside the lessons are the ', el('a', { href: '#/lab' }, 'Synth lab'), ', the whole synth to play with a keyboard, and ', el('a', { href: '#/ear' }, 'PatchMatch'), ', a game of matching a sound by ear in as few turns of the knobs as you can.')),
+    el('p', {}, 'At heart, a synthesizer builds sound from a few simple pieces: something that vibrates, something that carves frequencies away, and something that shapes each note in time. As you read, you test classic mysteries of acoustics on a live built-in synth: why a clarinet and a flute differ on the same note, how a throat forms vowels, and why a bell with its start cut off suddenly sounds like a flute. Headphones help.'),
+    el('p', {}, 'Outside the lessons, you also get the ', el('a', { href: '#/lab' }, 'Synth lab'), ', a full synth to play with a keyboard, and ', el('a', { href: '#/ear' }, 'PatchMatch'), ', an ear-training game where you match a target sound in as few turns of the knobs as you can.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 17": the trunk's whole plan.
