@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 0 | 0 | 1 | 4 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 36 | 0 | 0 | 18 |
+| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 33 | 0 | 0 | 21 |
 | [Xs and Os](#football) | 0.6 beta | 50 | 0 | 0 | 50 | 50 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 36 to copy-edit |
+| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 33 to copy-edit |
 | Xs and Os | 0.6 beta | 2026-12-20 | no: 50 to copy-edit, 50 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -781,9 +781,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 19 | How did a trail of garnets lead to diamonds? (`cobbles`) |  | done |  | Why gravel holds stones from far away; glaciers and rivers as carriers and sorters; erratics, boulder trains and indicator minerals pointing back to their source; reading a cobble bed; and human-made impostors. |
 | 20 | How did flame-grown rubies fool the jewellers? (`fake`) |  | done |  | Synthetic, imitation and treated stones; flame-grown ruby and how curved growth lines give it away; telling diamond from cubic zirconia and moissanite using heft, a thermal tester and doubled edges; treatments from heated amethyst to dyed howlite; and what gives a stone value. |
 | 21 | Why do old marble gravestones blur? (`graves`) |  | done |  | How building stones weather and why (marble dissolving faster in smoky air, sandstone flaking, granite and slate enduring); reading a cemetery as a dated rock collection from the path; the final tray; and writing a specimen label. |
-| 101 | How did a shower of stones convince the scientists? (`chladni`) |  | awaiting Gemini review (queued 2026-12-08) |  | Chladni's argument and the L'Aigle fall of 1803; stony, iron and stony-iron meteorites; fusion crust, thumbprints, metal flecks and chondrules; and the Widmanstätten pattern. |
-| 102 | Meteorite or meteorwrong? (`meteorwrong`) |  | awaiting Gemini review (queued 2026-12-08) |  | How a meteorite hunter checks a candidate: heft, the magnet, streak and a look inside; the usual impostors (slag, iron concretions, magnetite and basalt); moissanite, a mineral first found in a meteorite crater; and what to do with a stone that might be from space. |
-| 201 | Why are there Canadian stones on Seattle beaches? (`canadian-stones`) |  | awaiting Gemini review (queued 2026-12-08) |  | How the Puget lobe of the ice sheet carried stones from British Columbia into the Puget Lowland; Four Mile Rock, Wedgwood Rock and Big Rock; where the other stones on a Puget Sound beach come from; and how to sort a beach by source. |
+| 101 | How did a shower of stones convince the scientists? (`chladni`) |  | done |  | Chladni's argument and the 1803 L'Aigle fall; stony, iron and stony-iron meteorites; fusion crust, thumbprints, metal flecks and chondrules; and the Widmanstätten pattern. |
+| 102 | Meteorite or meteorwrong? (`meteorwrong`) |  | done |  | How meteorite hunters screen candidates using heft, a magnet, streak and a filed window; the common impostors (slag, iron concretions, magnetite and basalt); moissanite, first found in a meteorite crater; and how to handle a suspected meteorite. |
+| 201 | Why are there Canadian stones on Seattle beaches? (`canadian-stones`) |  | done |  | How the Puget lobe of the ice sheet hauled stones from British Columbia into the Puget Lowland; Four Mile Rock, Wedgwood Rock and Coupeville's Big Rock; where Puget Sound beach cobbles come from; and how to sort a beach handful by source. |
 | 202 | What are the Cascade volcanoes made of? (`cascades`) |  | awaiting Gemini review (queued 2026-12-08) |  | The ash of Mount St. Helens in 1980; andesite and dacite as the Cascades' main rocks, with basalt from smaller vents; pumice and tuff; and how to tell a lahar deposit from glacial till. |
 | 203 | How did a forest end up under lava? (`vantage`) |  | awaiting Gemini review (queued 2026-12-08) |  | The petrified logs at Vantage and Washington's state gem; the Columbia River basalts and how to read a flow in a road cut; and how to recognise petrified wood in the hand. |
 | 204 | Why is a mountain near Bellingham made of olivine? (`twin-sisters`) |  | awaiting Gemini review (queued 2026-12-08) |  | The Twin Sisters dunite, a slab of the Earth's mantle on the surface; why olivine weathers orange; serpentinite as mantle rock that met water; and how to recognise both in the Nooksack's gravel. |
