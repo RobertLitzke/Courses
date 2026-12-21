@@ -28,13 +28,13 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
 | [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
-| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
+| [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
-| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
+| [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 2 | 2 |
-| [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 3 | 0 | 0 | 1 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
 
@@ -62,13 +62,13 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
 | Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
-| Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
+| Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
-| From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
+| From rock to soil | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Old weather in the rocks | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Building an oscillator | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The rot under the forest | 0.1 beta | 2026-12-01 | no: 2 awaiting photos |
-| Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
+| Testing a theory | 0.1 beta | 2026-12-01 | no: 3 to copy-edit |
 
 ## Clouds <a id="clouds"></a>
 
@@ -894,7 +894,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Why the bands sit where they do (`bands`) |  | done |  | The upper and lower edges of barnacles, mussels and kelp, and why they make a ruler for sea level. |
 | 2 | A shore lifted overnight (`lifted`) |  | done |  | What happens to the life of a shore raised by an earthquake, and why a small lift heals in a few years and a large one does not. |
 | 3 | A marsh that sank (`sunk`) |  | done |  | Salt water over a drowned meadow: how a sunken marsh turns to tideflat and builds back up. |
-| 4 | A shore that will move again (`next`) |  | awaiting Gemini review (queued 2026-12-01) |  | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
+| 4 | A shore that will move again (`next`) |  | done |  | What Washington's outer coast should expect from the next Cascadia earthquake, read from the last one. |
 
 ## The sky at 2000 mm <a id="big-zoom"></a>
 
@@ -916,7 +916,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | How rock rots (`rot`) |  | done |  | Weathering by water, ice, roots and acid, and why granite crumbles to sand. |
 | 2 | Clay made from feldspar (`clay`) |  | done |  | How feldspar turns into the clay minerals that hold a soil's water and nutrients. |
 | 3 | Soil that blew in (`loess`) |  | done |  | Wind-blown loess from the ice-age floods and glaciers, and the deep silt of the Palouse. |
-| 4 | What the glaciers left (`till`) |  | awaiting Gemini review (queued 2026-12-01) |  | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
+| 4 | What the glaciers left (`till`) |  | done |  | Glacial till and outwash in Puget Sound gardens: hardpan, gravel and why some beds drain too fast. |
 
 ## Old weather in the rocks <a id="old-weather"></a>
 
@@ -960,7 +960,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | A planet found and a planet that wasn't (`vulcan`) |  | awaiting Gemini review (queued 2026-12-01) |  | Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else. |
 | 2 | A prediction that could have failed (`eclipse`) |  | awaiting Gemini review (queued 2026-12-01) |  | Popper's risky prediction, what the 1919 plates had to show and how the result was scored, and why an explained Mercury counted as much as a predicted eclipse. |
 | 3 | Saving a theory (`saving`) |  | awaiting Gemini review (queued 2026-12-01) |  | Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one. |
-| 4 | Unseen mass, again (`dark`) |  | awaiting Gemini review (queued 2026-12-01) |  | Dark matter and modified gravity scored as rival research programmes, the predictions each made before the data, and the tests that could settle it. |
+| 4 | Unseen mass, again (`dark`) |  | done |  | Dark matter and modified gravity scored as rival research programs, the predictions each made before the data, and the tests that could settle it. |
 
 ## Encyclopedia
 
