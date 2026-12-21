@@ -1,197 +1,197 @@
 {
- "id": "seventies",
- "n": 19,
- "title": "How did 1970s defenses choke the game down?",
- "teaches": "Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back",
- "parts": [
-  {
-   "title": "A hundred and twenty-nine points",
-   "blocks": [
+  "id": "seventies",
+  "n": 23,
+  "title": "How did 1970s defenses choke the game down?",
+  "teaches": "Landry's Flex, the Steel Curtain's Cover 2, Deacon Jones and the pass rush, and the nickel back",
+  "parts": [
     {
-     "type": "text",
-     "text": "In 1977 the Atlanta Falcons gave up 129 points in fourteen games, about nine a game. No NFL defense has allowed fewer in a season since. Their coordinator, Jerry Glanville, blitzed linebackers and safeties from every angle in a scheme the Atlanta papers called the Grits Blitz.[^grits] Half of the Falcons' opponents scored seven points or fewer. Atlanta still finished 7 and 7, because its own offense could barely score either."
-    },
-    {
-     "type": "text",
-     "text": "Across the league, NFL teams averaged 17.2 points a game in 1977, the lowest since 1942, in the middle of the Second World War. A decade of defensive coaching had caught up with the offenses of the 1960s. Most of it came from a front that held every gap, a coverage that broke the timing of the passing game, and a faster pass rush."
-    }
-   ]
-  },
-  {
-   "title": "The Flex",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Tom Landry, who had built the Giants' 4-3 in the 1950s, became the Dallas Cowboys' first head coach in 1960, and he spent his early years losing to Lombardi's Packers. Running to daylight beat an ordinary 4-3 because its linemen charged upfield, and when a blocker drove one of them out of his gap the back ran through the space he left. In 1964 Landry installed an answer he called the **Flex**."
-    },
-    {
-     "type": "text",
-     "text": "In the Flex, two of the four linemen lined up a yard or more off the ball instead of on it, staggered so the front looked uneven. Each defender was responsible for one gap and was forbidden to leave it. A lineman off the ball had a moment to read his key, the movement of the blockers in front of him, before he moved, so a pulling guard told him where the play was going before he had committed to a gap. The middle linebacker, with every gap filled in front of him, was free to run to the ball."
-    },
-    {
-     "type": "text",
-     "text": "The Flex was hard to learn and passive by design: linemen who read before they move do not rush the passer well. But with Bob Lilly at defensive tackle it left no empty gap for a back to find, and the Cowboys' defense, nicknamed Doomsday, played in five Super Bowls in the 1970s.[^flex]"
-    }
-   ]
-  },
-  {
-   "title": "The sack",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "A second threat to the quarterback came off the edge. **Deacon Jones**, a fourteenth-round draft pick of the Los Angeles Rams in 1961, played defensive end with a speed nobody at the position had shown before. With Merlin Olsen, Rosey Grier and Lamar Lundy he made up the Fearsome Foursome, the most famous line of the 1960s. Jones gave the act of tackling a quarterback behind the line its name: a **sack**."
-    },
-    {
-     "type": "text",
-     "text": "Jones's weapon was the head slap, a swing of his open hand at the side of the blocker's helmet as he went past him. It left the tackle dazed for a moment, long enough for Jones to get around him. The league banned it in 1977, and the rule is still informally named after him. Sacks did not become an official statistic until 1982, so Jones has none on the books; the Rams credit him with 173.5 from game film.[^sacks]"
-    },
-    {
-     "type": "text",
-     "text": "Jones changed the job of the defensive end. Through the 1950s an end's first duty was to hold the outside against the run and keep the quarterback from escaping the pocket. By the 1970s the best ends were rushers first, attacking the quarterback on every passing down, and offenses had to find ways to block them."
-    }
-   ]
-  },
-  {
-   "title": "Cover 2 and the jam",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "In Pittsburgh, Bud Carson built the coverage. He had begun developing **Cover 2** as head coach at Georgia Tech, and he brought it to the Steelers as secondary coach in 1972 and coordinator from 1973. Two safeties split the deep field into halves. The corners, instead of running with receivers downfield, played near the line and took the flats, and the three linebackers dropped into the middle zones underneath."
-    },
-    {
-     "type": "text",
-     "text": "The key was the corners' hands. The rules of the time let a defender hit a receiver more than once anywhere before the ball was thrown, and the Steelers' corners, above all the 6-foot-3 **Mel Blount**, hit receivers at the line and kept hitting them. A receiver jammed at the snap started his route late and often in the wrong direction, steered inside toward the linebackers. Passes thrown before the receiver's cut missed when he was not where the quarterback expected him. On some snaps the corners played off instead, so the quarterback could not count on either."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "A play-action corner route against Cover 2. The ringed corner either plays off the flanker or jams him at the line. You are the quarterback.",
-     "task": "Read the corner and decide where to throw, then run the other version",
-     "goal": "read",
-     "options": {
-      "play": "steel-cover-2"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Ahead of the linebackers was the Steel Curtain line. Joe Greene often lined up at an angle toward the gap between center and guard, so one blocker had to take him alone.[^stunt] In 1976, during a nine-game winning streak, the Pittsburgh defense gave up 28 points in total. The Steelers won four Super Bowls in six seasons, from 1974 to 1979."
-    }
-   ]
-  },
-  {
-   "title": "The fifth defensive back",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Passing downs got their own defense in the same years. In the 1960 championship game Jerry Williams, the Philadelphia Eagles' defensive coach, took a linebacker off the field and put in a fifth defensive back, a faster man to cover the extra receiver, and the Eagles beat Lombardi's Packers 17 to 13. George Allen, then a Bears assistant, borrowed the idea and gave it its name, the **nickel**, five defensive backs."
-    },
-    {
-     "type": "text",
-     "text": "Don Shula's Miami Dolphins made the nickel a regular part of the game in the 1970s, bringing it on for third and long. By the end of the decade substitution by down and distance was routine: a run-stopping linebacker on first down, a nickel back on third. The substitution never went away, and by the 2020s five defensive backs had become the normal defense."
-    },
-    {
-     "type": "text",
-     "text": "With scoring at its lowest level in 35 years, the league's competition committee met in the winter of 1977 to change the rules."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Five questions on the defenses of the 1970s.",
-     "task": "Answer all five",
-     "options": {
-      "items": [
-       {
-        "ask": "What did lining two Flex linemen up off the ball let them do?",
-        "choices": [
-         "Read their keys before committing, then hold their gaps",
-         "Get a running start at the quarterback on passing downs",
-         "Drop back into short zones when the offense passed",
-         "Slant into the backfield before the blockers could reach them"
-        ],
-        "answer": 0,
-        "why": "Starting off the ball bought time to read. It slowed the pass rush rather than speeding it, Flex linemen did not drop into coverage, and slanting before reading is the opposite of the Flex's rule."
-       },
-       {
-        "ask": "Why did a jam at the line break up a 1970s passing play?",
-        "choices": [
-         "The receiver arrived late and off his path, where a timed throw did not expect him",
-         "The jam drew a penalty that moved the offense back",
-         "The quarterback had to wait until the corner let go",
-         "The receiver had to switch to blocking the corner"
-        ],
-        "answer": 0,
-        "why": "Timed throws need the receiver on schedule. The jam was legal then, the quarterback's timing did not depend on the corner letting go, and the receiver kept running his route."
-       },
-       {
-        "ask": "In Bud Carson's Cover 2, what did the corners do after jamming the receiver?",
-        "choices": [
-         "Played the flats underneath while two safeties took the deep halves",
-         "Ran with the receiver deep while the safeties played the flats",
-         "Dropped to the deep middle between the two safeties",
-         "Rushed the quarterback from the edge after the jam"
-        ],
-        "answer": 0,
-        "why": "The corners took the flats and the safeties split the deep field. Deep coverage was the safeties' job, the middle linebackers dropped underneath, not deep, and the corners did not rush."
-       },
-       {
-        "ask": "Why does Deacon Jones have no official sacks?",
-        "choices": [
-         "The NFL did not keep sacks as an official statistic until 1982",
-         "His sacks with the head slap were taken away after the 1977 ban",
-         "The Rams counted them as tackles, not sacks",
-         "Sacks counted only in playoff games before 1982"
-        ],
-        "answer": 0,
-        "why": "Sacks became official in 1982, after he retired. The ban was not applied to earlier plays, the Rams' count of 173.5 is their own, unofficial one, and the league kept no sack count at all before 1982."
-       },
-       {
-        "ask": "Why did teams bring in a nickel back on passing downs?",
-        "choices": [
-         "A fifth defensive back covers an extra receiver better than a linebacker",
-         "A fifth defensive back rushes the passer faster than a lineman",
-         "It let the defense line up six men on the line",
-         "The rules required five defensive backs against four receivers"
-        ],
-        "answer": 0,
-        "why": "A faster defensive back replaces a slower linebacker in coverage. The nickel is for coverage, not the rush, it takes a man off the front rather than adding one, and no rule sets the number of defensive backs."
-       }
+      "title": "A hundred and twenty-nine points",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1977 the Atlanta Falcons gave up 129 points in fourteen games, about nine a game. No NFL defense has allowed fewer in a season since. Their coordinator, Jerry Glanville, blitzed linebackers and safeties from every angle in a scheme the Atlanta papers called the Grits Blitz.[^grits] Half of the Falcons' opponents scored seven points or fewer. Atlanta still finished 7 and 7, because its own offense could barely score either."
+        },
+        {
+          "type": "text",
+          "text": "Across the league, NFL teams averaged 17.2 points a game in 1977, the lowest since 1942, in the middle of the Second World War. A decade of defensive coaching had caught up with the offenses of the 1960s. Most of it came from a front that held every gap, a coverage that broke the timing of the passing game, and a faster pass rush."
+        }
       ]
-     }
+    },
+    {
+      "title": "The Flex",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tom Landry, who had built the Giants' 4-3 in the 1950s, became the Dallas Cowboys' first head coach in 1960, and he spent his early years losing to Lombardi's Packers. Running to daylight beat an ordinary 4-3 because its linemen charged upfield, and when a blocker drove one of them out of his gap the back ran through the space he left. In 1964 Landry installed an answer he called the **Flex**."
+        },
+        {
+          "type": "text",
+          "text": "In the Flex, two of the four linemen lined up a yard or more off the ball instead of on it, staggered so the front looked uneven. Each defender was responsible for one gap and was forbidden to leave it. A lineman off the ball had a moment to read his key, the movement of the blockers in front of him, before he moved, so a pulling guard told him where the play was going before he had committed to a gap. The middle linebacker, with every gap filled in front of him, was free to run to the ball."
+        },
+        {
+          "type": "text",
+          "text": "The Flex was hard to learn and passive by design: linemen who read before they move do not rush the passer well. But with Bob Lilly at defensive tackle it left no empty gap for a back to find, and the Cowboys' defense, nicknamed Doomsday, played in five Super Bowls in the 1970s.[^flex]"
+        }
+      ]
+    },
+    {
+      "title": "The sack",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A second threat to the quarterback came off the edge. **Deacon Jones**, a fourteenth-round draft pick of the Los Angeles Rams in 1961, played defensive end with a speed nobody at the position had shown before. With Merlin Olsen, Rosey Grier and Lamar Lundy he made up the Fearsome Foursome, the most famous line of the 1960s. Jones gave the act of tackling a quarterback behind the line its name: a **sack**."
+        },
+        {
+          "type": "text",
+          "text": "Jones's weapon was the head slap, a swing of his open hand at the side of the blocker's helmet as he went past him. It left the tackle dazed for a moment, long enough for Jones to get around him. The league banned it in 1977, and the rule is still informally named after him. Sacks did not become an official statistic until 1982, so Jones has none on the books; the Rams credit him with 173.5 from game film.[^sacks]"
+        },
+        {
+          "type": "text",
+          "text": "Jones changed the job of the defensive end. Through the 1950s an end's first duty was to hold the outside against the run and keep the quarterback from escaping the pocket. By the 1970s the best ends were rushers first, attacking the quarterback on every passing down, and offenses had to find ways to block them."
+        }
+      ]
+    },
+    {
+      "title": "Cover 2 and the jam",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In Pittsburgh, Bud Carson built the coverage. He had begun developing **Cover 2** as head coach at Georgia Tech, and he brought it to the Steelers as secondary coach in 1972 and coordinator from 1973. Two safeties split the deep field into halves. The corners, instead of running with receivers downfield, played near the line and took the flats, and the three linebackers dropped into the middle zones underneath."
+        },
+        {
+          "type": "text",
+          "text": "The key was the corners' hands. The rules of the time let a defender hit a receiver more than once anywhere before the ball was thrown, and the Steelers' corners, above all the 6-foot-3 **Mel Blount**, hit receivers at the line and kept hitting them. A receiver jammed at the snap started his route late and often in the wrong direction, steered inside toward the linebackers. Passes thrown before the receiver's cut missed when he was not where the quarterback expected him. On some snaps the corners played off instead, so the quarterback could not count on either."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "A play-action corner route against Cover 2. The ringed corner either plays off the flanker or jams him at the line. You are the quarterback.",
+          "task": "Read the corner and decide where to throw, then run the other version",
+          "goal": "read",
+          "options": {
+            "play": "steel-cover-2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Ahead of the linebackers was the Steel Curtain line. Joe Greene often lined up at an angle toward the gap between center and guard, so one blocker had to take him alone.[^stunt] In 1976, during a nine-game winning streak, the Pittsburgh defense gave up 28 points in total. The Steelers won four Super Bowls in six seasons, from 1974 to 1979."
+        }
+      ]
+    },
+    {
+      "title": "The fifth defensive back",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Passing downs got their own defense in the same years. In the 1960 championship game Jerry Williams, the Philadelphia Eagles' defensive coach, took a linebacker off the field and put in a fifth defensive back, a faster man to cover the extra receiver, and the Eagles beat Lombardi's Packers 17 to 13. George Allen, then a Bears assistant, borrowed the idea and gave it its name, the **nickel**, five defensive backs."
+        },
+        {
+          "type": "text",
+          "text": "Don Shula's Miami Dolphins made the nickel a regular part of the game in the 1970s, bringing it on for third and long. By the end of the decade substitution by down and distance was routine: a run-stopping linebacker on first down, a nickel back on third. The substitution never went away, and by the 2020s five defensive backs had become the normal defense."
+        },
+        {
+          "type": "text",
+          "text": "With scoring at its lowest level in 35 years, the league's competition committee met in the winter of 1977 to change the rules."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions on the defenses of the 1970s.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "What did lining two Flex linemen up off the ball let them do?",
+                "choices": [
+                  "Read their keys before committing, then hold their gaps",
+                  "Get a running start at the quarterback on passing downs",
+                  "Drop back into short zones when the offense passed",
+                  "Slant into the backfield before the blockers could reach them"
+                ],
+                "answer": 0,
+                "why": "Starting off the ball bought time to read. It slowed the pass rush rather than speeding it, Flex linemen did not drop into coverage, and slanting before reading is the opposite of the Flex's rule."
+              },
+              {
+                "ask": "Why did a jam at the line break up a 1970s passing play?",
+                "choices": [
+                  "The receiver arrived late and off his path, where a timed throw did not expect him",
+                  "The jam drew a penalty that moved the offense back",
+                  "The quarterback had to wait until the corner let go",
+                  "The receiver had to switch to blocking the corner"
+                ],
+                "answer": 0,
+                "why": "Timed throws need the receiver on schedule. The jam was legal then, the quarterback's timing did not depend on the corner letting go, and the receiver kept running his route."
+              },
+              {
+                "ask": "In Bud Carson's Cover 2, what did the corners do after jamming the receiver?",
+                "choices": [
+                  "Played the flats underneath while two safeties took the deep halves",
+                  "Ran with the receiver deep while the safeties played the flats",
+                  "Dropped to the deep middle between the two safeties",
+                  "Rushed the quarterback from the edge after the jam"
+                ],
+                "answer": 0,
+                "why": "The corners took the flats and the safeties split the deep field. Deep coverage was the safeties' job, the middle linebackers dropped underneath, not deep, and the corners did not rush."
+              },
+              {
+                "ask": "Why does Deacon Jones have no official sacks?",
+                "choices": [
+                  "The NFL did not keep sacks as an official statistic until 1982",
+                  "His sacks with the head slap were taken away after the 1977 ban",
+                  "The Rams counted them as tackles, not sacks",
+                  "Sacks counted only in playoff games before 1982"
+                ],
+                "answer": 0,
+                "why": "Sacks became official in 1982, after he retired. The ban was not applied to earlier plays, the Rams' count of 173.5 is their own, unofficial one, and the league kept no sack count at all before 1982."
+              },
+              {
+                "ask": "Why did teams bring in a nickel back on passing downs?",
+                "choices": [
+                  "A fifth defensive back covers an extra receiver better than a linebacker",
+                  "A fifth defensive back rushes the passer faster than a lineman",
+                  "It let the defense line up six men on the line",
+                  "The rules required five defensive backs against four receivers"
+                ],
+                "answer": 0,
+                "why": "A faster defensive back replaces a slower linebacker in coverage. The nickel is for coverage, not the rush, it takes a man off the front rather than adding one, and no rule sets the number of defensive backs."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Landry's **Flex** set two linemen off the ball to read their keys and hold their gaps, leaving the Packers sweep no empty gap to find.",
+    "Deacon Jones named the **sack** and made the defensive end a pass rusher first; the head slap he used was banned in 1977.",
+    "Bud Carson's **Cover 2** split the deep field between two safeties while corners like Mel Blount jammed receivers at the line.",
+    "The **nickel**, a fifth defensive back first used by the Eagles in 1960, became a standard third-down substitution in the 1970s."
+  ],
+  "footnotes": {
+    "flex": {
+      "kind": "digression",
+      "title": "Learning the Flex",
+      "text": "Cowboys players said it took two or three seasons to learn the Flex well enough to trust it, because its rules often told a lineman to do the opposite of what his instincts said: stand still against a block he could have beaten, or step away from the ball to protect his gap. Landry kept a version of it until he was fired in 1989."
+    },
+    "grits": {
+      "kind": "digression",
+      "title": "Glanville",
+      "text": "Jerry Glanville went on to be head coach of the Houston Oilers and the Atlanta Falcons, dressed all in black on the sideline, and was known for leaving tickets at the box office for Elvis Presley, years after the singer's death. The name of his 1977 defense was spelled Grits and Gritz about equally often."
+    },
+    "stunt": {
+      "kind": "technical",
+      "title": "The Stunt 4-3",
+      "text": "Pittsburgh's line coach George Perles had Greene line up tilted, his shoulders angled toward the gap between the center and a guard, with the middle linebacker stacked behind the other tackle. From that angle Greene was into the gap at the snap, a blocker had to take him alone, and the linebacker behind the line was harder to reach. Teams called it the Stunt 4-3."
+    },
+    "sacks": {
+      "kind": "technical",
+      "title": "Counting sacks",
+      "text": "Researchers have since gone back through play-by-play sheets and film to count the sacks of the years before 1982. Their totals are unofficial, and they differ from one count to another, but they agree that Jones was among the most prolific pass rushers in the history of the game."
+    }
   }
- ],
- "summary": [
-  "Landry's **Flex** set two linemen off the ball to read their keys and hold their gaps, leaving the Packers sweep no empty gap to find.",
-  "Deacon Jones named the **sack** and made the defensive end a pass rusher first; the head slap he used was banned in 1977.",
-  "Bud Carson's **Cover 2** split the deep field between two safeties while corners like Mel Blount jammed receivers at the line.",
-  "The **nickel**, a fifth defensive back first used by the Eagles in 1960, became a standard third-down substitution in the 1970s."
- ],
- "footnotes": {
-  "flex": {
-   "kind": "digression",
-   "title": "Learning the Flex",
-   "text": "Cowboys players said it took two or three seasons to learn the Flex well enough to trust it, because its rules often told a lineman to do the opposite of what his instincts said: stand still against a block he could have beaten, or step away from the ball to protect his gap. Landry kept a version of it until he was fired in 1989."
-  },
-  "grits": {
-   "kind": "digression",
-   "title": "Glanville",
-   "text": "Jerry Glanville went on to be head coach of the Houston Oilers and the Atlanta Falcons, dressed all in black on the sideline, and was known for leaving tickets at the box office for Elvis Presley, years after the singer's death. The name of his 1977 defense was spelled Grits and Gritz about equally often."
-  },
-  "stunt": {
-   "kind": "technical",
-   "title": "The Stunt 4-3",
-   "text": "Pittsburgh's line coach George Perles had Greene line up tilted, his shoulders angled toward the gap between the center and a guard, with the middle linebacker stacked behind the other tackle. From that angle Greene was into the gap at the snap, a blocker had to take him alone, and the linebacker behind the line was harder to reach. Teams called it the Stunt 4-3."
-  },
-  "sacks": {
-   "kind": "technical",
-   "title": "Counting sacks",
-   "text": "Researchers have since gone back through play-by-play sheets and film to count the sacks of the years before 1982. Their totals are unofficial, and they differ from one count to another, but they agree that Jones was among the most prolific pass rushers in the history of the game."
-  }
- }
 }

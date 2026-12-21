@@ -1,40 +1,49 @@
 {
   "id": "wing",
-  "n": 10,
-  "title": "How did Carlisle beat the big schools?",
-  "teaches": "Pop Warner's single wing, Jim Thorpe, and deception in the backfield",
+  "n": 4,
+  "title": "The ball under the jersey",
+  "teaches": "Carlisle and Pop Warner, the single wing's direct snap and unbalanced line, counting blockers against defenders at the hole, deception in the backfield, and Jim Thorpe's afternoon at Harvard in 1911",
   "parts": [
     {
-      "title": "Carlisle at Cambridge",
+      "title": "The hidden-ball kickoff",
       "blocks": [
         {
           "type": "text",
-          "text": "On November 11, 1911, the football team from the Carlisle Indian Industrial School traveled to Cambridge, Massachusetts, to play Harvard, a national powerhouse whose roster was bigger, better fed, and drawn from some of the wealthiest families in America. Carlisle pulled off an 18 to 15 upset. Halfback Jim Thorpe, playing on a badly injured leg, kicked four field goals. A year later Carlisle beat Army 27 to 6 at West Point, with Thorpe running through a defense that featured a sophomore cadet named Dwight Eisenhower.[^ike]"
+          "text": "On October 31, 1903, about twelve thousand people watched Harvard play the Carlisle Indian School at Soldiers' Field in Boston. Carlisle led 5 to 0 at halftime, and Harvard kicked off to start the second half. Carlisle's quarterback, Jimmie Johnson, caught the ball deep in his own territory, and his teammates closed around him in a tight knot. When the knot broke apart, every Carlisle player ran upfield hunched over as if he carried the ball, and Harvard's tacklers went after them one by one."
         },
         {
           "type": "text",
-          "text": "Carlisle was a federal boarding school for Native American children in Pennsylvania, founded in 1879 by Army officer Richard Henry Pratt, who summed up its mission as \"Kill the Indian in him, and save the man.\" Children were separated from their families, often transported hundreds or thousands of miles from home, given English names, punished for speaking their native languages, and drilled under military discipline. Many died at the school; its cemetery holds more than 180 student graves. Administrators promoted the football team as showcase proof of assimilation, while for the players themselves, defeating elite universities that assumed they were superior became a deep source of pride.[^carlisle]"
-        },
-        {
-          "type": "text",
-          "text": "Their coach was Glenn \"Pop\" Warner, and the offense he perfected at Carlisle was the **single wing**, a formation that dominated American football for the next thirty years."
+          "text": "None of them had it. Before the game, Carlisle's coach, Glenn \"Pop\" Warner, had a strip of elastic sewn into the bottom of halfback Charles Dillon's jersey, and in the huddle Johnson had slipped the ball up the back of it. Dillon ran the length of the field with his arms swinging free, past defenders hunting for a ball he seemed not to have, and touched it down behind the Harvard goal. Nothing in the rules forbade it. The touchdown and the kick after it made the score 11 to 0, though Harvard came back with two touchdowns of its own and won 12 to 11.[^trick]"
         }
       ]
     },
     {
-      "title": "The single wing",
+      "title": "The Carlisle Indian School",
       "blocks": [
         {
           "type": "text",
-          "text": "The single wing begins with a direct snap. Rather than handing the ball to a quarterback tucked under center, the center fires a snap four or five yards back to the **tailback**. That alignment turned the tailback into the offense's centerpiece: from the same spot he could run, pass, or quick-kick, leaving the defense unable to read the play before the snap.[^triple] Beside him lined up the **fullback**, a second runner and lead blocker who could also take direct snaps."
+          "text": "The players Warner coached were students at a federal boarding school for Native American children in Carlisle, Pennsylvania, founded in 1879 by an Army officer, Richard Henry Pratt. Pratt summed up its purpose in a speech as \"Kill the Indian in him, and save the man.\" Children were taken from their families, often hundreds or thousands of miles from home, given English names, punished for speaking their own languages and drilled like soldiers. Many died there, and the school cemetery holds more than 180 graves.[^carlisle]"
         },
         {
           "type": "text",
-          "text": "The remaining two backs focused on blocking. The **blocking back** (often still called the quarterback by single-wing coaches even though he seldom carried the ball) crouched close behind the strong side of the line. Just outside the strong-side end, a yard behind the line of scrimmage, stood the **wingback**, the flanking player who gave the formation its name."
+          "text": "The school promoted its football team as proof that its methods worked, and sent it east to play the colleges that trained the country's lawyers and bankers. For the players, beating Harvard, Penn and Army on those teams' own fields was a point of pride against the schools of the people who had taken them from home. They were usually lighter than their opponents, and Warner, hired in 1899,[^warner] built his football around that fact. Since his players could not win a straight pushing match, he looked for ways to bring more of them to the spot where a play hit than the defense could, and to make the defense guess where that spot would be."
+        }
+      ]
+    },
+    {
+      "title": "Four linemen on one side of the center",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "By the early 1910s Warner had arrived at the formation that carried his name for decades, the **single wing**. Its center did not hand the ball to a quarterback crouched behind him. He snapped it four or five yards back through the air to the **tailback**, who could run, throw or quick-kick from the same spot, so the defense could not tell from his stance what was coming.[^triple] The **fullback** stood beside him as a second runner and lead blocker. A **blocking back** crouched just behind the line, and a **wingback** stood a yard outside the end, the wing that named the formation."
         },
         {
           "type": "text",
-          "text": "Warner paired that backfield with an **unbalanced line**: both tackles lined up on the same side of the center, putting four linemen on the strong side and only two on the weak side. Add the blocking back, wingback, and fullback, and the offense stacked an overwhelming crowd of blockers onto one side before the ball even moved, aiming to outnumber defenders at the point of attack while the runner hit top speed behind them."
+          "text": "The 1910 rules required seven men on the line of scrimmage, and Warner arranged his seven so that both tackles stood on the same side of the center. That **unbalanced line** put four linemen to the right of the ball and two to the left, with the blocking back, the wingback and the fullback all set to the right as well. The crowded side is the **strong side**, the other the **weak side**."
+        },
+        {
+          "type": "text",
+          "text": "Defenses of the time spread seven linemen evenly across the field, with four more behind them: a linebacker, two halfbacks and a safety. About half of them stood on each side of the ball, while seven of the offense's ten blockers lined up on the strong side. At the **point of attack**, the spot just outside the strong-side tackle where Warner's favorite run hit, the numbers were more lopsided still. The defensive tackle, the defensive end and the linebacker were the only defenders who could get there in time, and five blockers arrived to meet them: the end and the tackle, the blocking back, a pulling guard and the fullback. Offenses have weighed blockers against defenders at the point of attack ever since, and many quarterbacks now count the defenders near the ball before the snap."
         }
       ]
     },
@@ -43,16 +52,16 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Warner's staple play was off-tackle power, aimed just outside the strong-side tackle. On the play below, the end and tackle join forces on a **double-team** to drive the defensive tackle out of the gap, while the blocking back takes the defensive end, driving him whichever way he chooses to go. Meanwhile, the weak-side guard pulls behind the line and leads through the opening right alongside the fullback. Against a seven-man defensive line with four defenders behind it, Carlisle put five blockers and a runner against just three defenders at the point of attack."
+          "text": "Warner's staple play was off-tackle power. The end and the tackle on the strong side **double-team** the defensive tackle, two blockers on one man, and drive him out of the hole. The blocking back takes the defensive end, and the weak-side guard **pulls**: he leaves the line at the snap, runs behind it and leads through the hole beside the fullback."
         },
         {
           "type": "text",
-          "text": "Even with that blocking wall, the tailback still had to read one key defender, just like the runner on a modern power play. If the end fought outside, the blocking back drove him wider and the hole opened inside him; if the end crashed hard inside to blow up the hole, the blocking back pinned him there and the tailback bounced around the corner. Take the tailback's role below and key on the defensive end."
+          "text": "The tailback still had one defender to read, the end. The blocking back simply blocked him in whichever direction he went. If the end fought outside, the blocking back drove him toward the sideline and the hole opened inside him. If the end crashed inside to plug the hole, the blocking back pinned him there and the edge opened. On the board below, you are the tailback, watching the end."
         },
         {
           "type": "interactive_diagram",
           "id": "board",
-          "caption": "Single-wing off-tackle power against a seven-man line. You are the tailback; the defensive end you read is ringed in white.",
+          "caption": "Single-wing off-tackle power against a seven-man line with a diamond behind it. You are the tailback; the defensive end you read is ringed in white.",
           "task": "Make the tailback's read, then run the other version",
           "goal": "read",
           "options": {
@@ -61,7 +70,7 @@
         },
         {
           "type": "text",
-          "text": "Outnumbering defenders at the hole and letting the runner read the one unblocked man left over remains the foundation of run design. Because the single wing executed that formula so reliably, defenses spent the 1910s through the 1930s packing linemen onto the line to stop it."
+          "text": "Arriving at the hole with more blockers than the defense has tacklers, and letting the runner read the one defender left over, is still how power runs are drawn up. For the defensive coaches of the 1910s and 1920s it meant finding a front that did not run out of tacklers on the strong side."
         }
       ]
     },
@@ -70,28 +79,28 @@
       "blocks": [
         {
           "type": "text",
-          "text": "If the single wing only ran straight behind its overload of blockers, defenses would slide toward the strong side. Warner kept them honest with **deception**. On a **spinner**, the fullback took the snap, pivoted with his back to the line, and spun a full circle while either handing off to a streaking tailback or wingback, faking the handoff, or keeping the ball himself in the opposite direction. From across the line, every back looked like a live ball carrier. On a **reverse**, the tailback started hard toward the strong side before handing off to the wingback cutting back the other way against the defense's momentum."
+          "text": "A defense that knew the power was coming could shift toward the strong side before the snap. Warner's answer was deception. On a **spinner**, the snap went to the fullback, who turned a full circle with his back to the line, handing the ball to a back sweeping past him, faking the handoff, or keeping it and running the other way. From across the line every back looked like the runner. On a **reverse**, the tailback started hard toward the strong side and handed to the wingback running back the other way, against the defense's own momentum."
         },
         {
           "type": "text",
-          "text": "Adding the tailback's passing and punting made the offense harder still to defend. Against an all-around tailback, a defense had to stay braced for a power run, a misdirection fake, a forward pass, or a quick kick on every snap. Warner later introduced a **double wing**, placing wingbacks outside both ends to threaten either sideline equally.[^trick]"
+          "text": "The tailback's arm made it harder still. Warner's tailbacks threw as well as ran once the pass was legal, and one who could also punt from the same spot kept the safety deep on every down, so a defense could never commit everyone to stopping the run."
         }
       ]
     },
     {
-      "title": "Thorpe and Nevers",
+      "title": "Thorpe at Harvard",
       "blocks": [
         {
           "type": "text",
-          "text": "Jim Thorpe, a member of the Sac and Fox Nation from Oklahoma, suited the single-wing tailback role. He combined bruising power with sprinter's speed, threw passes, punted, drop-kicked field goals, and shut down opponents on defense. During the summer of 1912, between his two All-America seasons at Carlisle, Thorpe captured both the pentathlon and decathlon gold medals at the Stockholm Olympics. He went on to play major-league baseball and pro football, becoming the first president of the league that turned into the NFL in 1920.[^olympics]"
+          "text": "Carlisle's best tailback was Jim Thorpe, a member of the Sac and Fox Nation from Oklahoma, fast and strong enough to run over tacklers or around them, who also passed, punted, drop-kicked and played defense. On November 11, 1911, Carlisle went back to Harvard, this time to the new concrete stadium. Thorpe played on an injured leg and kicked four field goals, one of them from 47 yards, and Alex Arcasa ran for Carlisle's only touchdown. Harvard had a field goal and a touchdown by halftime, and in the fourth quarter its rested first team blocked a Thorpe punt for another touchdown, but Carlisle held on and won 18 to 15."
         },
         {
           "type": "text",
-          "text": "After leaving Carlisle, Warner coached at Pittsburgh and then Stanford, where he built his 1920s attack around another do-it-all back, fullback Ernie Nevers. In the Rose Bowl following the 1924 season, facing Notre Dame's Four Horsemen backfield, Nevers played on ankles he had broken earlier that season and still rushed for 114 yards in Stanford's 27 to 10 loss. Warner later called Nevers the finest football player he ever coached."
+          "text": "The following summer Thorpe won the pentathlon and the decathlon at the Olympic Games in Stockholm,[^olympics] and that November Carlisle beat Army 27 to 6 at West Point. He went on to major-league baseball and professional football, and in 1920 he was the first president of the league that became the NFL."
         },
         {
           "type": "text",
-          "text": "The last major college powers built around the single wing played in the 1940s and 1950s, though scattered high schools kept running it into the 21st century. Its core tools never left football: the direct snap five yards deep returned as today's shotgun, and unbalanced lines, pulling guards, and option reads on the defensive end reappear throughout modern playbooks.[^wildcat]"
+          "text": "Warner left Carlisle after the 1914 season for Pittsburgh and then Stanford, and the single wing went with him and with the coaches who had learned it. Through the 1920s and 1930s it was the formation of the best college teams and most of the professional ones, and the defenses of those years were built to stop it.[^wildcat]"
         }
       ]
     },
@@ -101,64 +110,64 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Five questions on the single wing.",
+          "caption": "Five questions on Carlisle and the single wing.",
           "task": "Answer all five",
           "options": {
             "items": [
               {
-                "ask": "Who takes the snap in the single wing?",
-                "choices": [
-                  "The tailback, about five yards behind the center, or sometimes the fullback",
-                  "The blocking back, crouched behind the line",
-                  "The wingback",
-                  "The center hands it to a quarterback under him"
-                ],
-                "answer": 0,
-                "why": "The center snaps directly back to the tailback or fullback. The blocking back and wingback handle blocks and reverses, while taking snaps directly under center defines the T formation."
-              },
-              {
                 "ask": "Why did Warner line up both tackles on the same side of the center?",
                 "choices": [
-                  "To put extra blockers on the strong side, outnumbering the defense where the power play hit",
-                  "To leave the weak side open for reverses",
-                  "So the tailback could see over a shorter line",
-                  "Because the rules then required six linemen on one side"
+                  "To outnumber the defense where the power play hit",
+                  "To leave the weak side empty for his reverses to run into",
+                  "Because the 1910 rules required four linemen on one side",
+                  "So that the tailback could see over a shorter line of blockers"
                 ],
                 "answer": 0,
-                "why": "The unbalanced line stacked four linemen, plus the backs, onto one side before the snap, so the play started with more blockers than defenders at the hole. Reverses used the weak side but were not the reason, the tailback's view had nothing to do with it, and no rule demanded it."
+                "why": "The unbalanced line moved a blocker to the strong side before the snap, so the power play started with more men than the defense had there. Reverses used the weak side but were not the reason, the rules said nothing about which side, and the tailback's view had nothing to do with it."
               },
               {
-                "ask": "On the off-tackle power, the defensive end crashes inside to plug the hole and the blocking back seals him there. Where should the tailback run?",
+                "ask": "On off-tackle power, the defensive end crashes inside to plug the hole, and the blocking back seals him there. Where should the tailback run?",
                 "choices": [
-                  "Outside the blocking back's block, around the end",
-                  "Straight into the hole, behind the double team",
-                  "Cut back to the weak side, away from the blockers",
-                  "Pull up and throw to the wingback"
+                  "Outside, around the end the blocking back has pinned",
+                  "Straight into the hole behind the double-team",
+                  "Back across the formation toward the weak side",
+                  "He should pull up and throw to the wingback instead"
                 ],
                 "answer": 0,
-                "why": "Once the end crashes inside and is pinned there, the edge is open. The hole is now filled by the end, the weak side has no lead blockers, and a called run with an open edge is no time to throw."
+                "why": "With the end pinned inside, the edge is open. The hole is now filled by the end, every lead blocker is going the other way from the weak side, and stopping to throw wastes an open run."
               },
               {
-                "ask": "What is a spinner play?",
+                "ask": "A defense spreads its seven linemen evenly across the field against the single wing. What problem does it face on the strong side?",
                 "choices": [
-                  "The fullback spins with the ball and gives it, fakes it or keeps it, hiding who has it",
-                  "The tailback fakes a pass and then runs the other way",
-                  "The wingback circles behind the line and takes a handoff on a reverse",
-                  "The blocking back turns to the sideline to start a sweep"
+                  "It runs short of tacklers where the play hits",
+                  "It cannot see the ball behind the blocking back",
+                  "It has too few men on the weak side to stop reverses",
+                  "It is penalized for having as many linemen as the offense"
                 ],
                 "answer": 0,
-                "why": "A spinner uses the fullback's full turn with his back to the defense to conceal handoffs and fakes. A fake pass and run is a different misdirection, the wingback's handoff is a reverse, and the blocking back's job is blocking."
+                "why": "Seven of the single wing's ten blockers line up to one side, against about half of an evenly spread defense, so the count at the hole favors the offense. The tailback holds the ball in plain view, the weak side is the defense's lesser worry, and no rule limits defensive linemen."
               },
               {
-                "ask": "Why did the single wing suit a player like Jim Thorpe?",
+                "ask": "What made the spinner hard to defend?",
                 "choices": [
-                  "The tailback ran, passed and kicked from the same spot, so a player who could do all three kept the defense guessing",
-                  "Its unbalanced line suited a big, slow runner who needed blockers in front",
-                  "It used the tailback mainly as a blocker for the fullback",
-                  "It let a fast runner take the snap under center"
+                  "The fullback's turn hid whether he gave, faked or kept the ball",
+                  "The fullback threw the ball backward to the tailback before turning",
+                  "It always went to the weak side, where the defense was thinnest",
+                  "The officials lost sight of the ball and rarely blew it dead"
                 ],
                 "answer": 0,
-                "why": "Single-wing tailbacks were triple threats who ran, passed and punted from the same alignment, which let a versatile athlete like Thorpe keep defenses guessing. Thorpe was fast as well as strong, the tailback was the main ball carrier, and the single wing used a direct snap, not one under center."
+                "why": "With his back to the line, the fullback could hand off, fake or keep, and every back looked like a runner. He did not throw the ball, the play could go either way, and the officials had nothing to do with it."
+              },
+              {
+                "ask": "Why did the single wing suit a back like Jim Thorpe?",
+                "choices": [
+                  "Its tailback could run, pass and kick from the same spot",
+                  "Its lead blockers suited a slow runner who needed a wall",
+                  "Its tailback mostly blocked for the fullback, who ran",
+                  "It let a fast runner take the snap from under center"
+                ],
+                "answer": 0,
+                "why": "From four or five yards deep the tailback threatened the run, the pass and the quick kick at once, and Thorpe could do all three. He was fast as well as strong, he carried the ball far more than he blocked, and the snap came through the air, not from under center."
               }
             ]
           }
@@ -167,41 +176,41 @@
     }
   ],
   "summary": [
-    "Pop Warner's teams at Carlisle, a federal boarding school built to strip Native American children of their culture, upset Harvard in 1911 and routed Army in 1912 behind Jim Thorpe.",
-    "In the **single wing**, the center snaps directly to a tailback five yards deep who can run, pass, or kick, while an **unbalanced line**, blocking back, and wingback overload the strong side with blockers.",
-    "Off-tackle power stacks a **double-team**, pulling guard, and lead fullback at the hole, leaving the tailback to read the defensive end and cut inside or bounce outside.",
-    "Spinners, reverses, passes, and quick kicks paired deception with power; the formation ruled football for thirty years, and its direct snap lives on in the modern shotgun."
+    "The **single wing** snapped the ball through the air to a tailback four or five yards deep, who could run, pass or quick-kick from the same spot.",
+    "An **unbalanced line** and three backs set to one side brought more blockers than defenders to the **point of attack**.",
+    "On off-tackle power the runner reads the defensive end, cutting inside if the end is driven out and bouncing outside if he crashes in.",
+    "Spinners, reverses and the threat of a pass kept defenses from loading up against the single wing's power runs."
   ],
   "footnotes": {
-    "ike": {
+    "trick": {
       "kind": "digression",
-      "title": "Eisenhower against Thorpe",
-      "text": "Eisenhower played halfback and defense for Army in 1912 and in the Carlisle game he collided with a teammate as the two tried to tackle Thorpe together. A week later he twisted his knee against Tufts, and a riding drill soon afterwards damaged it for good, ending his playing career. He stayed with West Point football as a cheerleader and junior varsity coach, and years later recalled Thorpe as better than any other player he ever saw."
+      "title": "The end of the hidden ball",
+      "text": "Carlisle was not the first to hide a ball under a jersey; John Heisman claimed he had used a version of it at Auburn a few years earlier. Later rules made it illegal to hide the ball in a player's clothing."
     },
     "carlisle": {
       "kind": "technical",
       "title": "The school after football",
-      "text": "Carlisle closed in 1918 when the Army reclaimed the grounds for a military hospital. Since 2017 the Army has been disinterring and returning the remains of children buried in the school cemetery to their tribal nations at families' request. Dickinson College preserves the school's records through the Carlisle Indian School Digital Resource Center."
+      "text": "Carlisle closed in 1918, when the Army took back the grounds for a hospital. Since 2017 the Army has been disinterring the remains of children buried in the school cemetery and returning them to their tribal nations at families' request. Dickinson College keeps the school's records in the Carlisle Indian School Digital Resource Center."
     },
     "triple": {
       "kind": "technical",
-      "title": "The triple-threat back",
-      "text": "Sportswriters called a star single-wing tailback a \"triple threat\" because he could run, pass, or quick-kick from the same five-yard depth. The T formation shared those jobs out: a quarterback took the snap under center and passed, running backs carried the ball, and a punter kicked."
-    },
-    "trick": {
-      "kind": "digression",
-      "title": "The hidden ball",
-      "text": "Warner's Carlisle teams became famous for trick plays. Against Harvard in 1903, he had an elastic band sewn into the bottom of guard Charles Dillon's jersey. On a kickoff return Carlisle huddled around the returner while the ball was tucked up the back of Dillon's jersey, then scattered. Dillon ran the length of the field with the ball under his shirt while Harvard tackled decoys. The play was legal then, though Harvard still came back to win 12 to 11."
+      "title": "The triple threat",
+      "text": "Sportswriters called a star single-wing tailback a \"triple threat\" because he could run, pass or quick-kick from the same depth. A quick kick was a punt on an early down, before the defense had dropped a man back to field it, and it often rolled forty or fifty yards. The T formation, with its quarterback under the center, later split the three jobs among the quarterback, the running backs and a punter."
     },
     "olympics": {
       "kind": "digression",
       "title": "The Olympic medals",
-      "text": "In 1913 officials stripped Thorpe of his Olympic medals after learning he had earned modest wages playing minor-league summer baseball in 1909 and 1910, violating strict amateur rules. In 1982, nearly thirty years after his death, the International Olympic Committee voted to restore him as co-champion (presenting commemorative medals to his family in 1983), and in July 2022 it reinstated him as sole winner of both events."
+      "text": "In 1913 Olympic officials took away Thorpe's medals after learning he had been paid to play two summers of minor-league baseball in 1909 and 1910, breaking the amateur rules of the time. In 1982, nearly thirty years after his death, the International Olympic Committee restored him as co-champion, and in July 2022 it named him the sole winner of both events."
+    },
+    "warner": {
+      "kind": "digression",
+      "title": "Pop Warner's name",
+      "text": "Warner coached for 44 seasons, at Carlisle, Pittsburgh, Stanford and Temple among others. A youth football league founded in Philadelphia in 1929 took his name a few years later, which is why millions of children have played \"Pop Warner\" football without knowing who he was."
     },
     "wildcat": {
       "kind": "digression",
-      "title": "The single wing's modern echo",
-      "text": "In September 2008, the Miami Dolphins beat the New England Patriots 38 to 13 using the \"Wildcat\", a modern single wing that snapped the ball directly to running back Ronnie Brown behind an unbalanced line while the quarterback split out wide. Defenses adjusted within a couple of seasons, though NFL teams still use direct-snap plays in short yardage."
+      "title": "The single wing in 2008",
+      "text": "In September 2008 the Miami Dolphins beat the New England Patriots 38 to 13 with the \"Wildcat\", a single wing under a new name that snapped the ball directly to running back Ronnie Brown behind an unbalanced line while the quarterback split out wide. Defenses caught up with it within a couple of seasons, though direct snaps to a running back still turn up near the goal line."
     }
   }
 }

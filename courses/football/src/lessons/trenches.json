@@ -1,193 +1,193 @@
 {
- "id": "trenches",
- "n": 104,
- "branch": "greats",
- "needs": [
-  "pros"
- ],
- "title": "Who were the best players nobody watched?",
- "teaches": "Chuck Bednarik, the last sixty-minute man, Jim Parker and the pass block, and Forrest Gregg at right tackle",
- "parts": [
-  {
-   "title": "The last tackle at Franklin Field",
-   "blocks": [
+  "id": "trenches",
+  "n": 103,
+  "branch": "greats",
+  "needs": [
+    "option"
+  ],
+  "title": "Who were the best players nobody watched?",
+  "teaches": "Chuck Bednarik, the last sixty-minute man, Jim Parker and the pass block, and Forrest Gregg at right tackle",
+  "parts": [
     {
-     "type": "text",
-     "text": "The 1960 NFL championship ended with one tackle. On December 26 at Franklin Field in Philadelphia, the Eagles led the Green Bay Packers 17 to 13 with seconds left, and Bart Starr threw a short pass to fullback Jim Taylor, who broke toward the end zone. The last defender between him and the goal line was **Chuck Bednarik**, the Eagles' 35-year-old center, who had also played linebacker most of the afternoon. Bednarik tackled Taylor at the 8-yard line and lay on top of him while the clock ran out. By Bednarik's own account, he told Taylor then that he could get up, because the game was over."
-    },
-    {
-     "type": "text",
-     "text": "Bednarik played 58 of the 60 minutes. Free substitution had been permanent for a decade, and almost every lineman in the league played on one side of the ball, but injuries in 1960 led the Eagles to ask their twelfth-year veteran to play both ways again. He was the last regular two-way player in the NFL.[^b24]"
-    }
-   ]
-  },
-  {
-   "title": "Concrete Charlie",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Bednarik had played both ways at Penn after the war, at center and linebacker, and won the Maxwell Award in 1948. The Eagles took him with the first pick of the 1949 draft. His nickname, Concrete Charlie, came from his off-season job selling concrete, not from his tackling. He entered the Hall of Fame in 1967, his first year of eligibility."
-    },
-    {
-     "type": "text",
-     "text": "Five weeks before the title game, at Yankee Stadium on November 20, 1960, he hit the Giants' Frank Gifford on a crossing route so hard that Gifford fumbled and was carried off unconscious. Gifford missed the rest of that season and all of the next. A photograph of Bednarik standing over him, fist raised, made Bednarik notorious in New York. Bednarik said he was celebrating the fumble, which the Eagles recovered to seal the win, and Gifford later called it a clean hit.[^gifford]"
-    }
-   ]
-  },
-  {
-   "title": "Keeping Unitas clean",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Offensive linemen rarely appear in box scores, and the Hall of Fame, which opened in 1963, did not elect a player who had played only on the offensive line until 1973. **Jim Parker** was that player. He came to Baltimore in 1957 from Ohio State, where Woody Hayes's offense was built on the run, and the Colts put him at tackle to protect Johnny Unitas. At 6 feet 3 and about 275 pounds he was big for his time and quick enough to slide with a speed rusher."
-    },
-    {
-     "type": "text",
-     "text": "Pass blocking then had tighter limits than it does now. Until 1978 an offensive lineman could not extend his arms to push a rusher away; he had to keep his hands near his chest and absorb the charge with his body.[^hands] Parker mastered the skill of retreating square to the rusher and giving ground slowly while Unitas waited for Raymond Berry to come open. The Colts won the championship in 1958 and 1959 with him at left tackle, and in 1963 they moved him to guard, where he kept making all-pro teams."
-    },
-    {
-     "type": "diagram",
-     "id": "timeline",
-     "caption": "Linemen and the Hall of Fame.",
-     "options": {
-      "events": [
-       {
-        "at": 1949,
-        "label": "Bednarik drafted first overall"
-       },
-       {
-        "at": 1957,
-        "label": "Parker joins the Colts"
-       },
-       {
-        "at": 1960,
-        "label": "Bednarik's 58 minutes in the title game"
-       },
-       {
-        "at": 1967,
-        "label": "Bednarik enters the Hall of Fame"
-       },
-       {
-        "at": 1971,
-        "label": "Gregg retires after 188 straight games"
-       },
-       {
-        "at": 1973,
-        "label": "Parker, the first pure offensive lineman in the Hall"
-       },
-       {
-        "at": 1978,
-        "label": "Blockers allowed to extend their arms"
-       }
-      ],
-      "spacing": "time"
-     }
-    }
-   ]
-  },
-  {
-   "title": "Right tackle in Green Bay",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "**Forrest Gregg** played right tackle for Vince Lombardi's Packers, and when the Packers needed a guard he moved inside, in the 1961 championship game, in 1964 while Jerry Kramer was hurt, and for much of 1965. The power sweep depended on linemen who could pull, seal and block downfield, and Lombardi called Gregg quick off the ball and a fine downfield blocker. Gregg played in 188 straight games, then an NFL record, before he retired in 1971, and he won five championships with the Packers, the last two followed by Super Bowls I and II, and a sixth with Dallas in Super Bowl VI.[^lombardi]"
-    },
-    {
-     "type": "text",
-     "text": "At 6 feet 4 and about 250 pounds he was not big for a tackle. Twice a season the Packers played the Rams, whose left end was Deacon Jones, and twice the Colts, with Gino Marchetti. Gregg held up against them with quick feet and position, staying between the rusher and the quarterback rather than trying to overpower bigger men."
-    },
-    {
-     "type": "text",
-     "text": "Linemen of this era are remembered through stories like these rather than numbers, because the play-by-play of the 1950s and 1960s rarely recorded who made a block or who allowed a sack."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the linemen.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "What made Chuck Bednarik's 1960 championship game unusual for its time?",
-        "choices": [
-         "He played 58 minutes, on offense and on defense",
-         "He had come out of retirement for the game",
-         "He played the whole game with a broken hand",
-         "He kicked the Eagles' extra points as well"
-        ],
-        "answer": 0,
-        "why": "Bednarik played center and linebacker a decade after free substitution made two-way players rare. He was in his twelfth straight season, not returning from retirement, he was not playing hurt, and the Eagles had a kicker, Bobby Walston."
-       },
-       {
-        "ask": "Why was pass blocking especially hard before 1978?",
-        "choices": [
-         "Linemen could not extend their arms",
-         "Linemen could not move backward before the pass",
-         "Defensive ends could line up offside",
-         "Only five players were allowed to block"
-        ],
-        "answer": 0,
-        "why": "Until 1978 blockers had to keep their hands near the chest and absorb the rush. Retreating was legal and was Parker's skill, offside was always a penalty, and backs and tight ends could also block."
-       },
-       {
-        "ask": "What distinction does Jim Parker hold in the Pro Football Hall of Fame?",
-        "choices": [
-         "First player elected who played only offensive line",
-         "First lineman elected in the Hall's opening class",
-         "First player elected from the Baltimore Colts",
-         "First player elected straight from college stardom"
-        ],
-        "answer": 0,
-        "why": "Parker, elected in 1973, was the first full-time offensive lineman in the Hall. The 1963 class included two-way linemen, Colts were elected before him, and players are elected for pro careers."
-       },
-       {
-        "ask": "What did the Packers' power sweep ask of linemen like Forrest Gregg?",
-        "choices": [
-         "Pulling, sealing and blocking on the move",
-         "Holding their ground and never leaving the line",
-         "Dropping into pass coverage on run plays",
-         "Snapping the ball to the runner directly"
-        ],
-        "answer": 0,
-        "why": "Lombardi's sweep pulled linemen to lead the runner and sealed defenders inside, which is why Gregg could move between tackle and guard. Staying put, dropping into coverage and snapping to the runner are not what the sweep asked."
-       }
+      "title": "The last tackle at Franklin Field",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 1960 NFL championship ended with one tackle. On December 26 at Franklin Field in Philadelphia, the Eagles led the Green Bay Packers 17 to 13 with seconds left, and Bart Starr threw a short pass to fullback Jim Taylor, who broke toward the end zone. The last defender between him and the goal line was **Chuck Bednarik**, the Eagles' 35-year-old center, who had also played linebacker most of the afternoon. Bednarik tackled Taylor at the 8-yard line and lay on top of him while the clock ran out. By Bednarik's own account, he told Taylor then that he could get up, because the game was over."
+        },
+        {
+          "type": "text",
+          "text": "Bednarik played 58 of the 60 minutes. Free substitution had been permanent for a decade, and almost every lineman in the league played on one side of the ball, but injuries in 1960 led the Eagles to ask their twelfth-year veteran to play both ways again. He was the last regular two-way player in the NFL.[^b24]"
+        }
       ]
-     }
+    },
+    {
+      "title": "Concrete Charlie",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bednarik had played both ways at Penn after the war, at center and linebacker, and won the Maxwell Award in 1948. The Eagles took him with the first pick of the 1949 draft. His nickname, Concrete Charlie, came from his off-season job selling concrete, not from his tackling. He entered the Hall of Fame in 1967, his first year of eligibility."
+        },
+        {
+          "type": "text",
+          "text": "Five weeks before the title game, at Yankee Stadium on November 20, 1960, he hit the Giants' Frank Gifford on a crossing route so hard that Gifford fumbled and was carried off unconscious. Gifford missed the rest of that season and all of the next. A photograph of Bednarik standing over him, fist raised, made Bednarik notorious in New York. Bednarik said he was celebrating the fumble, which the Eagles recovered to seal the win, and Gifford later called it a clean hit.[^gifford]"
+        }
+      ]
+    },
+    {
+      "title": "Keeping Unitas clean",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Offensive linemen rarely appear in box scores, and the Hall of Fame, which opened in 1963, did not elect a player who had played only on the offensive line until 1973. **Jim Parker** was that player. He came to Baltimore in 1957 from Ohio State, where Woody Hayes's offense was built on the run, and the Colts put him at tackle to protect Johnny Unitas. At 6 feet 3 and about 275 pounds he was big for his time and quick enough to slide with a speed rusher."
+        },
+        {
+          "type": "text",
+          "text": "Pass blocking then had tighter limits than it does now. Until 1978 an offensive lineman could not extend his arms to push a rusher away; he had to keep his hands near his chest and absorb the charge with his body.[^hands] Parker mastered the skill of retreating square to the rusher and giving ground slowly while Unitas waited for Raymond Berry to come open. The Colts won the championship in 1958 and 1959 with him at left tackle, and in 1963 they moved him to guard, where he kept making all-pro teams."
+        },
+        {
+          "type": "diagram",
+          "id": "timeline",
+          "caption": "Linemen and the Hall of Fame.",
+          "options": {
+            "events": [
+              {
+                "at": 1949,
+                "label": "Bednarik drafted first overall"
+              },
+              {
+                "at": 1957,
+                "label": "Parker joins the Colts"
+              },
+              {
+                "at": 1960,
+                "label": "Bednarik's 58 minutes in the title game"
+              },
+              {
+                "at": 1967,
+                "label": "Bednarik enters the Hall of Fame"
+              },
+              {
+                "at": 1971,
+                "label": "Gregg retires after 188 straight games"
+              },
+              {
+                "at": 1973,
+                "label": "Parker, the first pure offensive lineman in the Hall"
+              },
+              {
+                "at": 1978,
+                "label": "Blockers allowed to extend their arms"
+              }
+            ],
+            "spacing": "time"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Right tackle in Green Bay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Forrest Gregg** played right tackle for Vince Lombardi's Packers, and when the Packers needed a guard he moved inside, in the 1961 championship game, in 1964 while Jerry Kramer was hurt, and for much of 1965. The power sweep depended on linemen who could pull, seal and block downfield, and Lombardi called Gregg quick off the ball and a fine downfield blocker. Gregg played in 188 straight games, then an NFL record, before he retired in 1971, and he won five championships with the Packers, the last two followed by Super Bowls I and II, and a sixth with Dallas in Super Bowl VI.[^lombardi]"
+        },
+        {
+          "type": "text",
+          "text": "At 6 feet 4 and about 250 pounds he was not big for a tackle. Twice a season the Packers played the Rams, whose left end was Deacon Jones, and twice the Colts, with Gino Marchetti. Gregg held up against them with quick feet and position, staying between the rusher and the quarterback rather than trying to overpower bigger men."
+        },
+        {
+          "type": "text",
+          "text": "Linemen of this era are remembered through stories like these rather than numbers, because the play-by-play of the 1950s and 1960s rarely recorded who made a block or who allowed a sack."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the linemen.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "What made Chuck Bednarik's 1960 championship game unusual for its time?",
+                "choices": [
+                  "He played 58 minutes, on offense and on defense",
+                  "He had come out of retirement for the game",
+                  "He played the whole game with a broken hand",
+                  "He kicked the Eagles' extra points as well"
+                ],
+                "answer": 0,
+                "why": "Bednarik played center and linebacker a decade after free substitution made two-way players rare. He was in his twelfth straight season, not returning from retirement, he was not playing hurt, and the Eagles had a kicker, Bobby Walston."
+              },
+              {
+                "ask": "Why was pass blocking especially hard before 1978?",
+                "choices": [
+                  "Linemen could not extend their arms",
+                  "Linemen could not move backward before the pass",
+                  "Defensive ends could line up offside",
+                  "Only five players were allowed to block"
+                ],
+                "answer": 0,
+                "why": "Until 1978 blockers had to keep their hands near the chest and absorb the rush. Retreating was legal and was Parker's skill, offside was always a penalty, and backs and tight ends could also block."
+              },
+              {
+                "ask": "What distinction does Jim Parker hold in the Pro Football Hall of Fame?",
+                "choices": [
+                  "First player elected who played only offensive line",
+                  "First lineman elected in the Hall's opening class",
+                  "First player elected from the Baltimore Colts",
+                  "First player elected straight from college stardom"
+                ],
+                "answer": 0,
+                "why": "Parker, elected in 1973, was the first full-time offensive lineman in the Hall. The 1963 class included two-way linemen, Colts were elected before him, and players are elected for pro careers."
+              },
+              {
+                "ask": "What did the Packers' power sweep ask of linemen like Forrest Gregg?",
+                "choices": [
+                  "Pulling, sealing and blocking on the move",
+                  "Holding their ground and never leaving the line",
+                  "Dropping into pass coverage on run plays",
+                  "Snapping the ball to the runner directly"
+                ],
+                "answer": 0,
+                "why": "Lombardi's sweep pulled linemen to lead the runner and sealed defenders inside, which is why Gregg could move between tackle and guard. Staying put, dropping into coverage and snapping to the runner are not what the sweep asked."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Chuck Bednarik played 58 minutes at center and linebacker in the 1960 title game, the last regular two-way player in the NFL.",
+    "Jim Parker protected Johnny Unitas and in 1973 became the first player in the Hall of Fame who had played only on the offensive line.",
+    "Before 1978 linemen had to block with their hands near the chest, which made **pass protection** a matter of footwork and giving ground slowly.",
+    "Forrest Gregg played 188 straight games at tackle and guard, holding up against rushers like Deacon Jones with quick feet rather than size."
+  ],
+  "footnotes": {
+    "b24": {
+      "kind": "digression",
+      "title": "Thirty missions",
+      "text": "Before Penn, Bednarik flew 30 combat missions over Germany as a waist gunner on a B-24 bomber with the Eighth Air Force, from August 1944 to April 1945. He enrolled at Penn when he came home."
+    },
+    "gifford": {
+      "kind": "digression",
+      "title": "Gifford's return",
+      "text": "Gifford came back in 1962 as a flanker rather than a halfback and played three more seasons, then became a broadcaster, for years one of the voices of Monday Night Football."
+    },
+    "lombardi": {
+      "kind": "digression",
+      "title": "A quote nobody can find",
+      "text": "Lombardi is often quoted as calling Gregg the finest player he ever coached, and the line appears in many profiles of Gregg. The Packers' team historian, Cliff Christl, looked for it and found no evidence that Lombardi ever said or wrote it."
+    },
+    "hands": {
+      "kind": "technical",
+      "title": "Blocking with the hands",
+      "text": "The blocking rules of the 1950s and 1960s let a lineman use his hands only if they stayed close to his body, so pass blockers crossed their forearms in front of the chest or kept their fists tight. The 1978 change, which let blockers extend their arms and open their hands, came in the same year as the rule limiting contact with receivers, and passing numbers rose quickly after both."
+    }
   }
- ],
- "summary": [
-  "Chuck Bednarik played 58 minutes at center and linebacker in the 1960 title game, the last regular two-way player in the NFL.",
-  "Jim Parker protected Johnny Unitas and in 1973 became the first player in the Hall of Fame who had played only on the offensive line.",
-  "Before 1978 linemen had to block with their hands near the chest, which made **pass protection** a matter of footwork and giving ground slowly.",
-  "Forrest Gregg played 188 straight games at tackle and guard, holding up against rushers like Deacon Jones with quick feet rather than size."
- ],
- "footnotes": {
-  "b24": {
-   "kind": "digression",
-   "title": "Thirty missions",
-   "text": "Before Penn, Bednarik flew 30 combat missions over Germany as a waist gunner on a B-24 bomber with the Eighth Air Force, from August 1944 to April 1945. He enrolled at Penn when he came home."
-  },
-  "gifford": {
-   "kind": "digression",
-   "title": "Gifford's return",
-   "text": "Gifford came back in 1962 as a flanker rather than a halfback and played three more seasons, then became a broadcaster, for years one of the voices of Monday Night Football."
-  },
-  "lombardi": {
-   "kind": "digression",
-   "title": "A quote nobody can find",
-   "text": "Lombardi is often quoted as calling Gregg the finest player he ever coached, and the line appears in many profiles of Gregg. The Packers' team historian, Cliff Christl, looked for it and found no evidence that Lombardi ever said or wrote it."
-  },
-  "hands": {
-   "kind": "technical",
-   "title": "Blocking with the hands",
-   "text": "The blocking rules of the 1950s and 1960s let a lineman use his hands only if they stayed close to his body, so pass blockers crossed their forearms in front of the chest or kept their fists tight. The 1978 change, which let blockers extend their arms and open their hands, came in the same year as the rule limiting contact with receivers, and passing numbers rose quickly after both."
-  }
- }
 }

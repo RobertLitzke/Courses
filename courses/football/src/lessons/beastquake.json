@@ -1,174 +1,174 @@
 {
- "id": "beastquake",
- "n": 302,
- "branch": "seattle",
- "needs": [
-  "match"
- ],
- "title": "Why did a run make the ground shake?",
- "teaches": "Marshawn Lynch's 67-yard run against New Orleans on January 8, 2011: 17 Power, nine missed tackles, the seismometer across the street, and the crowd noise that shapes visiting offenses",
- "parts": [
-  {
-   "title": "Seven wins, nine losses",
-   "blocks": [
+  "id": "beastquake",
+  "n": 302,
+  "branch": "seattle",
+  "needs": [
+    "match"
+  ],
+  "title": "Why did a run make the ground shake?",
+  "teaches": "Marshawn Lynch's 67-yard run against New Orleans on January 8, 2011: 17 Power, nine missed tackles, the seismometer across the street, and the crowd noise that shapes visiting offenses",
+  "parts": [
     {
-     "type": "text",
-     "text": "The Seattle Seahawks won the NFC West in 2010 with seven wins and nine losses, the first team with a losing record ever to win its division over a full season. Their reward was a home playoff game on January 8, 2011, against the New Orleans Saints, who had won the Super Bowl eleven months earlier and finished 11 and 5. Seattle was a heavy underdog.[^losing]"
-    },
-    {
-     "type": "text",
-     "text": "The Seahawks had traded two draft picks to Buffalo in October for Marshawn Lynch, a running back whom the Bills no longer wanted. With 3:38 left Seattle led 34 to 30 and had second and 10 at its own 33. One more first down would let it run down the clock; a punt would give Drew Brees the ball with time to score."
-    }
-   ]
-  },
-  {
-   "title": "17 Power",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The call was 17 Power, a run the Seahawks had mostly stopped calling because they ran it badly in practice. \"[The coaches] don't think we're good at it,\" said Matt Hasselbeck, the quarterback, years later, \"and they were right.\" **Power** is the old gap-blocking play. The linemen on the play side block down on the defenders inside them, the fullback kicks out the end, and a guard from the far side pulls across behind the line and turns up through the hole as the runner's lead blocker. The play gains its yards by putting one more blocker at the point of attack than the defense has there."
-    },
-    {
-     "type": "text",
-     "text": "Lynch had been stopped at the line on the play before, and this one was not blocked well either; a Saints linebacker, Scott Shanle, came through untouched."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The Beast Quake, reconstructed: 17 Power to the left, with Marshawn Lynch ringed. The defenders' spots are approximate.",
-     "task": "Run it and count the Saints who get a hand on Lynch",
-     "goal": "watch",
-     "options": {
-      "play": "beast-quake"
-     }
-    }
-   ]
-  },
-  {
-   "title": "Nine tackles",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Two Saints met Lynch in the hole and he ran through both. A third dove at his ankles, and two more grabbed a leg each; he stumbled and stayed on his feet. Cornerback Jabari Greer wrapped him around the waist and was dragged along until he let go. \"If I would've just wrapped up,\" Greer said later, \"we wouldn't be talking about this.\""
-    },
-    {
-     "type": "text",
-     "text": "Cornerback Tracy Porter came across to make the tackle, and Lynch put a stiff-arm into him that dropped him to the turf.[^porter] Two more defenders dove at his legs and missed. Hasselbeck, who had handed off and kept running, shoved a pursuing defensive end, Alex Brown, close to the back, where a block is illegal; no flag was thrown. Lynch slowed at the goal line, turned, and fell backward into the end zone with the ball raised in one hand. Lynch had broken nine tackles on a 67-yard touchdown run. New Orleans scored once more, and Seattle won 41 to 36.[^bounty]"
-    }
-   ]
-  },
-  {
-   "title": "A signal at station KDK",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "John Vidale, the director of the Pacific Northwest Seismic Network at the University of Washington, watched the run on YouTube and wondered whether his instruments had noticed. One of the network's permanent seismometers, KDK, stood directly across the street from the stadium. It had recorded a burst of shaking the size of a very small earthquake, about magnitude 1 to 2 but centered on the stadium, with the ground moving about a hundredth of a millimeter."
-    },
-    {
-     "type": "text",
-     "text": "The shaking came from the nearly 67,000 people jumping and stamping in the stands, carried through the stadium's concrete into the soil. Seattle writers named it the **Beast Quake**, after Lynch's nickname, Beast Mode. For later playoff games the Seahawks let the network put portable seismometers inside the stadium, and its staff used the readings to measure how long their systems took to report shaking. That delay matters for earthquake warnings, which are useful only if they arrive seconds before the strong shaking does.[^quake]"
-    }
-   ]
-  },
-  {
-   "title": "Noise as a defense",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Seattle's stadium, then called Qwest Field, amplifies its crowd, though not by design. Its two curved roofs cover about 70 percent of the seats, to keep the rain off, and they reflect the crowd's noise back toward the field. At the north end, aluminum bleachers add to it. On December 2, 2013, against the same Saints, the crowd reached 137.6 decibels, a Guinness record for an outdoor stadium until Kansas City's fans topped it the next season."
-    },
-    {
-     "type": "text",
-     "text": "Noise matters to football because the visiting linemen often cannot hear their quarterback. At home, an offense snaps the ball on a count the defense doesn't know, and a quarterback can vary it to draw defenders offside. In a loud stadium the offensive linemen can't hear that count, so the visitors switch to a **silent count**, with the center or a guard watching for a signal and starting the snap on his own. The offense loses its head start, because defensive linemen can watch the ball and move with it, and an offensive lineman who misses the signal and moves on a guess commits a false start. By 2014, Sports Illustrated reported, visiting teams had been flagged for more false starts in Seattle than in any other NFL stadium."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the Beast Quake.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "On Power, what does the guard on the far side of the formation do?",
-        "choices": [
-         "Pulls behind the line and leads through the hole",
-         "Blocks the defensive end on his own side",
-         "Drops back as if to protect a passer",
-         "Blocks the nearest linebacker straight ahead"
-        ],
-        "answer": 0,
-        "why": "The pulling guard adds a blocker at the point of attack. He leaves his own side rather than blocking the end there, does not set up to pass block, and does not go straight ahead; the play-side linemen and the fullback take those defenders."
-       },
-       {
-        "ask": "What did the seismometer near the stadium actually record?",
-        "choices": [
-         "The crowd jumping and stamping after the run",
-         "Lynch's collisions with the Saints' tacklers",
-         "A small natural earthquake at the same moment",
-         "Vibration from the stadium's loudspeakers"
-        ],
-        "answer": 0,
-        "why": "About 67,000 fans moved the ground through the stands. Collisions on the field are far too small to register, the network traced the signal to the stadium and its crowd rather than a fault, and the loudspeakers were not the source."
-       },
-       {
-        "ask": "Why does crowd noise help a home defense?",
-        "choices": [
-         "Visitors must use a silent count and lose the head start",
-         "Noise makes officials more likely to call holding",
-         "The visitors cannot hear the plays sent in by radio",
-         "The home defense can hear the visitors' audibles"
-        ],
-        "answer": 0,
-        "why": "With a silent count the offense can't vary the snap to draw defenders offside, and linemen who move on a guess commit false starts. Officials don't call holding by volume, the quarterback's helmet radio is not the problem, and noise doesn't help the defense hear anything."
-       },
-       {
-        "ask": "What made Seattle's 2010 playoff team unusual?",
-        "choices": [
-         "It won its division with seven wins and nine losses",
-         "It had lost its starting quarterback for the season",
-         "It was the first wild card to host a playoff game",
-         "It had gone thirty years without a playoff game"
-        ],
-        "answer": 0,
-        "why": "No team with a losing record had won a division in a full season before. Hasselbeck played in the game, division winners host in the first round, and Seattle had reached the Super Bowl five years earlier."
-       }
+      "title": "Seven wins, nine losses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Seattle Seahawks won the NFC West in 2010 with seven wins and nine losses, the first team with a losing record ever to win its division over a full season. Their reward was a home playoff game on January 8, 2011, against the New Orleans Saints, who had won the Super Bowl eleven months earlier and finished 11 and 5. Seattle was a heavy underdog.[^losing]"
+        },
+        {
+          "type": "text",
+          "text": "The Seahawks had traded two draft picks to Buffalo in October for Marshawn Lynch, a running back whom the Bills no longer wanted. With 3:38 left Seattle led 34 to 30 and had second and 10 at its own 33. One more first down would let it run down the clock; a punt would give Drew Brees the ball with time to score."
+        }
       ]
-     }
+    },
+    {
+      "title": "17 Power",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The call was 17 Power, a run the Seahawks had mostly stopped calling because they ran it badly in practice. \"[The coaches] don't think we're good at it,\" said Matt Hasselbeck, the quarterback, years later, \"and they were right.\" **Power** is the old gap-blocking play. The linemen on the play side block down on the defenders inside them, the fullback kicks out the end, and a guard from the far side pulls across behind the line and turns up through the hole as the runner's lead blocker. The play gains its yards by putting one more blocker at the point of attack than the defense has there."
+        },
+        {
+          "type": "text",
+          "text": "Lynch had been stopped at the line on the play before, and this one was not blocked well either; a Saints linebacker, Scott Shanle, came through untouched."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The Beast Quake, reconstructed: 17 Power to the left, with Marshawn Lynch ringed. The defenders' spots are approximate.",
+          "task": "Run it and count the Saints who get a hand on Lynch",
+          "goal": "watch",
+          "options": {
+            "play": "beast-quake"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Nine tackles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two Saints met Lynch in the hole and he ran through both. A third dove at his ankles, and two more grabbed a leg each; he stumbled and stayed on his feet. Cornerback Jabari Greer wrapped him around the waist and was dragged along until he let go. \"If I would've just wrapped up,\" Greer said later, \"we wouldn't be talking about this.\""
+        },
+        {
+          "type": "text",
+          "text": "Cornerback Tracy Porter came across to make the tackle, and Lynch put a stiff-arm into him that dropped him to the turf.[^porter] Two more defenders dove at his legs and missed. Hasselbeck, who had handed off and kept running, shoved a pursuing defensive end, Alex Brown, close to the back, where a block is illegal; no flag was thrown. Lynch slowed at the goal line, turned, and fell backward into the end zone with the ball raised in one hand. Lynch had broken nine tackles on a 67-yard touchdown run. New Orleans scored once more, and Seattle won 41 to 36.[^bounty]"
+        }
+      ]
+    },
+    {
+      "title": "A signal at station KDK",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "John Vidale, the director of the Pacific Northwest Seismic Network at the University of Washington, watched the run on YouTube and wondered whether his instruments had noticed. One of the network's permanent seismometers, KDK, stood directly across the street from the stadium. It had recorded a burst of shaking the size of a very small earthquake, about magnitude 1 to 2 but centered on the stadium, with the ground moving about a hundredth of a millimeter."
+        },
+        {
+          "type": "text",
+          "text": "The shaking came from the nearly 67,000 people jumping and stamping in the stands, carried through the stadium's concrete into the soil. Seattle writers named it the **Beast Quake**, after Lynch's nickname, Beast Mode. For later playoff games the Seahawks let the network put portable seismometers inside the stadium, and its staff used the readings to measure how long their systems took to report shaking. That delay matters for earthquake warnings, which are useful only if they arrive seconds before the strong shaking does.[^quake]"
+        }
+      ]
+    },
+    {
+      "title": "Noise as a defense",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Seattle's stadium, then called Qwest Field, amplifies its crowd, though not by design. Its two curved roofs cover about 70 percent of the seats, to keep the rain off, and they reflect the crowd's noise back toward the field. At the north end, aluminum bleachers add to it. On December 2, 2013, against the same Saints, the crowd reached 137.6 decibels, a Guinness record for an outdoor stadium until Kansas City's fans topped it the next season."
+        },
+        {
+          "type": "text",
+          "text": "Noise matters to football because the visiting linemen often cannot hear their quarterback. At home, an offense snaps the ball on a count the defense doesn't know, and a quarterback can vary it to draw defenders offside. In a loud stadium the offensive linemen can't hear that count, so the visitors switch to a **silent count**, with the center or a guard watching for a signal and starting the snap on his own. The offense loses its head start, because defensive linemen can watch the ball and move with it, and an offensive lineman who misses the signal and moves on a guess commits a false start. By 2014, Sports Illustrated reported, visiting teams had been flagged for more false starts in Seattle than in any other NFL stadium."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the Beast Quake.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "On Power, what does the guard on the far side of the formation do?",
+                "choices": [
+                  "Pulls behind the line and leads through the hole",
+                  "Blocks the defensive end on his own side",
+                  "Drops back as if to protect a passer",
+                  "Blocks the nearest linebacker straight ahead"
+                ],
+                "answer": 0,
+                "why": "The pulling guard adds a blocker at the point of attack. He leaves his own side rather than blocking the end there, does not set up to pass block, and does not go straight ahead; the play-side linemen and the fullback take those defenders."
+              },
+              {
+                "ask": "What did the seismometer near the stadium actually record?",
+                "choices": [
+                  "The crowd jumping and stamping after the run",
+                  "Lynch's collisions with the Saints' tacklers",
+                  "A small natural earthquake at the same moment",
+                  "Vibration from the stadium's loudspeakers"
+                ],
+                "answer": 0,
+                "why": "About 67,000 fans moved the ground through the stands. Collisions on the field are far too small to register, the network traced the signal to the stadium and its crowd rather than a fault, and the loudspeakers were not the source."
+              },
+              {
+                "ask": "Why does crowd noise help a home defense?",
+                "choices": [
+                  "Visitors must use a silent count and lose the head start",
+                  "Noise makes officials more likely to call holding",
+                  "The visitors cannot hear the plays sent in by radio",
+                  "The home defense can hear the visitors' audibles"
+                ],
+                "answer": 0,
+                "why": "With a silent count the offense can't vary the snap to draw defenders offside, and linemen who move on a guess commit false starts. Officials don't call holding by volume, the quarterback's helmet radio is not the problem, and noise doesn't help the defense hear anything."
+              },
+              {
+                "ask": "What made Seattle's 2010 playoff team unusual?",
+                "choices": [
+                  "It won its division with seven wins and nine losses",
+                  "It had lost its starting quarterback for the season",
+                  "It was the first wild card to host a playoff game",
+                  "It had gone thirty years without a playoff game"
+                ],
+                "answer": 0,
+                "why": "No team with a losing record had won a division in a full season before. Hasselbeck played in the game, division winners host in the first round, and Seattle had reached the Super Bowl five years earlier."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Seattle won its division at 7 and 9 and beat the defending champion Saints 41 to 36 in January 2011.",
+    "On **Power**, the play-side linemen block down, the fullback kicks out the end, and the far-side guard pulls through the hole to lead.",
+    "Marshawn Lynch broke nine tackles on the 67-yard run, and the crowd's celebration registered on a seismometer across the street.",
+    "Crowd noise forces visiting offenses into a **silent count**, which costs them the snap-count advantage and adds false starts."
+  ],
+  "footnotes": {
+    "losing": {
+      "kind": "technical",
+      "title": "Losing records in the playoffs",
+      "text": "Teams with losing records had reached the playoffs before, in 1982, when a players' strike cut the season to nine games and sixteen teams qualified, Cleveland and Detroit among them at 4 and 5. Seattle was the first to win a division with a losing record, and the 2014 Carolina Panthers did it again at 7, 8 and 1."
+    },
+    "porter": {
+      "kind": "digression",
+      "title": "Tracy Porter",
+      "text": "In Super Bowl XLIV, in February 2010, Porter had jumped a Peyton Manning pass and returned it 74 yards for the touchdown that sealed New Orleans's first championship."
+    },
+    "bounty": {
+      "kind": "digression",
+      "title": "The bounty",
+      "text": "In 2012 the NFL found that Saints defenders had been paid bonuses from a pool for knocking opponents out of games, and that this game was one in which Seattle players had been targeted. The league suspended the Saints' coach, Sean Payton, for the 2012 season."
+    },
+    "quake": {
+      "kind": "digression",
+      "title": "Watching it live",
+      "text": "The network built a web page that showed the stadium's sensors in real time during a later playoff game, and it crashed when fans tried to watch. Seismic networks elsewhere started recording big games too. Washington and Oregon began sending public earthquake warnings in 2021."
+    }
   }
- ],
- "summary": [
-  "Seattle won its division at 7 and 9 and beat the defending champion Saints 41 to 36 in January 2011.",
-  "On **Power**, the play-side linemen block down, the fullback kicks out the end, and the far-side guard pulls through the hole to lead.",
-  "Marshawn Lynch broke nine tackles on the 67-yard run, and the crowd's celebration registered on a seismometer across the street.",
-  "Crowd noise forces visiting offenses into a **silent count**, which costs them the snap-count advantage and adds false starts."
- ],
- "footnotes": {
-  "losing": {
-   "kind": "technical",
-   "title": "Losing records in the playoffs",
-   "text": "Teams with losing records had reached the playoffs before, in 1982, when a players' strike cut the season to nine games and sixteen teams qualified, Cleveland and Detroit among them at 4 and 5. Seattle was the first to win a division with a losing record, and the 2014 Carolina Panthers did it again at 7, 8 and 1."
-  },
-  "porter": {
-   "kind": "digression",
-   "title": "Tracy Porter",
-   "text": "In Super Bowl XLIV, in February 2010, Porter had jumped a Peyton Manning pass and returned it 74 yards for the touchdown that sealed New Orleans's first championship."
-  },
-  "bounty": {
-   "kind": "digression",
-   "title": "The bounty",
-   "text": "In 2012 the NFL found that Saints defenders had been paid bonuses from a pool for knocking opponents out of games, and that this game was one in which Seattle players had been targeted. The league suspended the Saints' coach, Sean Payton, for the 2012 season."
-  },
-  "quake": {
-   "kind": "digression",
-   "title": "Watching it live",
-   "text": "The network built a web page that showed the stadium's sensors in real time during a later playoff game, and it crashed when fans tried to watch. Seismic networks elsewhere started recording big games too. Washington and Oregon began sending public earthquake warnings in 2021."
-  }
- }
 }

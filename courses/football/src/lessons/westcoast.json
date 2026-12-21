@@ -1,183 +1,183 @@
 {
- "id": "westcoast",
- "n": 23,
- "title": "How did short passes become a running game?",
- "teaches": "Bill Walsh's West Coast offense: short timed throws, reads tied to the drop, yards after the catch and the scripted start",
- "parts": [
-  {
-   "title": "The Catch",
-   "blocks": [
+  "id": "westcoast",
+  "n": 26,
+  "title": "How did short passes become a running game?",
+  "teaches": "Bill Walsh's West Coast offense: short timed throws, reads tied to the drop, yards after the catch and the scripted start",
+  "parts": [
     {
-     "type": "text",
-     "text": "On January 10, 1982, the same afternoon the Chargers froze in Cincinnati, the San Francisco 49ers faced third and 3 at the Dallas 6-yard line with 58 seconds left in the NFC championship game. Dallas led 27 to 21. Joe Montana took the snap and ran to his right with Ed \"Too Tall\" Jones, a 6-foot-9 defensive end, closing on him. Near the sideline, off his back foot, he threw high toward the back of the end zone, where Dwight Clark jumped and caught the ball with his fingertips. Ray Wersching's extra point won it, 28 to 27.[^saw]"
-    },
-    {
-     "type": "text",
-     "text": "Two seasons earlier the 49ers had gone 2 and 14. Their quarterback had been a third-round draft pick and their receiver a tenth-round one.[^clark] The play that sent them to their first Super Bowl looked like a scramble but was a called pass, run from the 49ers' playbook as drawn, with Clark as the second choice. It came from an offense Bill Walsh had begun to build a dozen years before, in Cincinnati, for a quarterback who could not throw deep."
-    }
-   ]
-  },
-  {
-   "title": "An offense for a weak arm",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Walsh coached the Bengals' quarterbacks and receivers from the team's founding in 1968 under Paul Brown, who had built the Cleveland Browns. In 1970 the strong-armed Greg Cook, who had led the AFL in passing as a rookie, was lost to a shoulder injury, and the job went to Virgil Carter, who was accurate and quick-footed but could not throw the ball far. Walsh designed a passing game around what Carter could do."
-    },
-    {
-     "type": "text",
-     "text": "It threw short and to the sides of the field: quick outs, slants and passes to backs running into the flat, timed so the ball arrived as the receiver turned. Each throw was close to a sure thing, so a pass gained four or five yards about as reliably as a run did, and the receiver caught it in space with a chance to run. Carter led the NFL in completion percentage in 1971. Ken Anderson, who followed him, led the league in passing in 1974 with the same ideas, and Walsh left in 1976 when Brown chose another assistant as his successor.[^fouts]"
-    }
-   ]
-  },
-  {
-   "title": "Reads tied to the feet",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Walsh's rule was that the quarterback's feet set the timing of every throw. A three-step drop meant a quick pass to the first receiver; a five-step drop matched routes breaking at ten to twelve yards; a seven-step drop gave time for deep ones. On most plays the quarterback had a first, second and third receiver in order, each one open at a later moment in the drop, and a back underneath as the last outlet. If the first man was covered, his eyes moved to the second on the next step."
-    },
-    {
-     "type": "text",
-     "text": "Defenses of the 1970s were built to stop the run and the deep pass. Walsh's offense threw into the space between those threats, wide and short, where linebackers had to cover ground sideways and cornerbacks had to tackle receivers who already had the ball. Walsh's coaches counted yards after the catch as closely as completions. Jerry Rice, whom Walsh drafted in 1985, finished his career with 1,549 catches, still the record, many of them slants he turned into long gains."
-    }
-   ]
-  },
-  {
-   "title": "Sprint Right Option",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The Catch was a progression on the move. The play, called \"Sprint Right Option,\" sent Montana rolling to the right behind his blockers. Freddie Solomon, in the slot, was the first read, breaking out toward the sideline at the goal line; he had scored on the same play earlier in the game. Clark ran inside to cross the path of Solomon's defender, then crossed the back of the end zone and turned back toward the side Montana was running to."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "Sprint Right Option from the Dallas 6, the call on The Catch. Montana sprints right; the ringed end chases him. Run it once with Solomon open, then with Solomon covered.",
-     "task": "Make Montana's choice at the first read, then run the other variant",
-     "goal": "read",
-     "options": {
-      "play": "sprint-option"
-     }
-    },
-    {
-     "type": "text",
-     "text": "On the day, Solomon was covered, and the end was nearly on Montana. Throwing the ball away would have left fourth down from the 6. Waiting let Clark come open in the back of the end zone, and the high throw put the ball where only a 6-foot-4 receiver could reach it. Walsh had drilled exactly this: if the first read fails, hold the ball and keep running toward the second man, who was coached to come back toward the quarterback."
-    }
-   ]
-  },
-  {
-   "title": "Fifteen plays on a card",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Walsh also planned the start of a game in advance. Before each game he wrote out the first fifteen or so offensive plays, his script, and the 49ers rehearsed them in that order during the week. The plays were chosen days before, away from the pressure of the sideline, and they were also probes: each formation and each play showed Walsh how that week's defense answered it, and he planned the rest of the game from what he saw."
-    },
-    {
-     "type": "text",
-     "text": "A defense facing a script could not see a pattern in the first quarter, because the order had nothing to do with down and distance. Walsh had learned the habit of planning from Brown, who sent plays in from the sideline with messenger guards, but the scripted opening was his own. Nearly every NFL team uses one now, and the number of plays on the card has grown on some teams to twenty or more."
-    }
-   ]
-  },
-  {
-   "title": "A name it did not choose",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Walsh never liked the name. \"West Coast offense\" had first meant the deep passing of Gillman and Coryell in San Diego. It may have stuck to the 49ers after Bill Parcells's Giants beat them in the 1985 playoffs; by another account a reporter attached a 1993 Bernie Kosar remark about the Coryell offense to Walsh instead. Either way, by the mid-1990s it meant Walsh's system.[^name]"
-    },
-    {
-     "type": "text",
-     "text": "The 49ers won Super Bowls XVI, XIX and XXIII under Walsh, the first of them against Cincinnati and Ken Anderson, the team and the quarterback he had built the offense for. His assistants and their assistants carried it everywhere: George Seifert won two more in San Francisco, Mike Holmgren won with the Packers, Mike Shanahan won two with Denver, Jon Gruden won with Tampa Bay, and Andy Reid won three with Kansas City."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the West Coast offense.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "Why did Bill Walsh build his Bengals passing game around short throws to the sides of the field?",
-        "choices": [
-         "Virgil Carter was accurate but could not throw deep",
-         "The rules of the time limited passes to ten yards",
-         "Paul Brown refused to call running plays",
-         "The Bengals' receivers were too slow to run deep"
-        ],
-        "answer": 0,
-        "why": "The offense was designed for Carter's arm. No rule limited pass length, Brown ran the ball plenty, and the receivers were not the problem."
-       },
-       {
-        "ask": "In Walsh's offense, what set the moment for each read in the progression?",
-        "choices": [
-         "The step of the quarterback's drop it was matched to",
-         "A signal from the sideline after the snap",
-         "The position of the referee",
-         "Whichever receiver the quarterback liked best"
-        ],
-        "answer": 0,
-        "why": "Each receiver came open at a set step of the drop, so the quarterback's feet timed his eyes. No signal comes after the snap, the referee has nothing to do with it, and the order was fixed in advance."
-       },
-       {
-        "ask": "What did Walsh's scripted opening give the 49ers besides plays rehearsed all week?",
-        "choices": [
-         "A look at how that week's defense answered each formation",
-         "Extra timeouts in the first quarter",
-         "The right to see the defense's signals",
-         "A guarantee of scoring on the first drive"
-        ],
-        "answer": 0,
-        "why": "The script was a set of probes, and Walsh planned the rest of the game from the answers. It brought no extra timeouts, no access to the defense's calls, and no guaranteed points."
-       },
-       {
-        "ask": "On The Catch, why did Montana keep the ball after his first read was covered?",
-        "choices": [
-         "The play's second read, Clark, was coached to come open late across the back of the end zone",
-         "He was looking for a defensive penalty",
-         "He planned to run the ball in himself",
-         "He was waiting for a blocker to pick up Too Tall Jones"
-        ],
-        "answer": 0,
-        "why": "Clark was the designed second option, coming back toward the side Montana ran to. Montana was throwing, not hoping for a flag or trying to outrun Too Tall Jones to the goal line, and nobody was coming to block Jones."
-       }
+      "title": "The Catch",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On January 10, 1982, the same afternoon the Chargers froze in Cincinnati, the San Francisco 49ers faced third and 3 at the Dallas 6-yard line with 58 seconds left in the NFC championship game. Dallas led 27 to 21. Joe Montana took the snap and ran to his right with Ed \"Too Tall\" Jones, a 6-foot-9 defensive end, closing on him. Near the sideline, off his back foot, he threw high toward the back of the end zone, where Dwight Clark jumped and caught the ball with his fingertips. Ray Wersching's extra point won it, 28 to 27.[^saw]"
+        },
+        {
+          "type": "text",
+          "text": "Two seasons earlier the 49ers had gone 2 and 14. Their quarterback had been a third-round draft pick and their receiver a tenth-round one.[^clark] The play that sent them to their first Super Bowl looked like a scramble but was a called pass, run from the 49ers' playbook as drawn, with Clark as the second choice. It came from an offense Bill Walsh had begun to build a dozen years before, in Cincinnati, for a quarterback who could not throw deep."
+        }
       ]
-     }
+    },
+    {
+      "title": "An offense for a weak arm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walsh coached the Bengals' quarterbacks and receivers from the team's founding in 1968 under Paul Brown, who had built the Cleveland Browns. In 1970 the strong-armed Greg Cook, who had led the AFL in passing as a rookie, was lost to a shoulder injury, and the job went to Virgil Carter, who was accurate and quick-footed but could not throw the ball far. Walsh designed a passing game around what Carter could do."
+        },
+        {
+          "type": "text",
+          "text": "It threw short and to the sides of the field: quick outs, slants and passes to backs running into the flat, timed so the ball arrived as the receiver turned. Each throw was close to a sure thing, so a pass gained four or five yards about as reliably as a run did, and the receiver caught it in space with a chance to run. Carter led the NFL in completion percentage in 1971. Ken Anderson, who followed him, led the league in passing in 1974 with the same ideas, and Walsh left in 1976 when Brown chose another assistant as his successor.[^fouts]"
+        }
+      ]
+    },
+    {
+      "title": "Reads tied to the feet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walsh's rule was that the quarterback's feet set the timing of every throw. A three-step drop meant a quick pass to the first receiver; a five-step drop matched routes breaking at ten to twelve yards; a seven-step drop gave time for deep ones. On most plays the quarterback had a first, second and third receiver in order, each one open at a later moment in the drop, and a back underneath as the last outlet. If the first man was covered, his eyes moved to the second on the next step."
+        },
+        {
+          "type": "text",
+          "text": "Defenses of the 1970s were built to stop the run and the deep pass. Walsh's offense threw into the space between those threats, wide and short, where linebackers had to cover ground sideways and cornerbacks had to tackle receivers who already had the ball. Walsh's coaches counted yards after the catch as closely as completions. Jerry Rice, whom Walsh drafted in 1985, finished his career with 1,549 catches, still the record, many of them slants he turned into long gains."
+        }
+      ]
+    },
+    {
+      "title": "Sprint Right Option",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Catch was a progression on the move. The play, called \"Sprint Right Option,\" sent Montana rolling to the right behind his blockers. Freddie Solomon, in the slot, was the first read, breaking out toward the sideline at the goal line; he had scored on the same play earlier in the game. Clark ran inside to cross the path of Solomon's defender, then crossed the back of the end zone and turned back toward the side Montana was running to."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Sprint Right Option from the Dallas 6, the call on The Catch. Montana sprints right; the ringed end chases him. Run it once with Solomon open, then with Solomon covered.",
+          "task": "Make Montana's choice at the first read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "sprint-option"
+          }
+        },
+        {
+          "type": "text",
+          "text": "On the day, Solomon was covered, and the end was nearly on Montana. Throwing the ball away would have left fourth down from the 6. Waiting let Clark come open in the back of the end zone, and the high throw put the ball where only a 6-foot-4 receiver could reach it. Walsh had drilled exactly this: if the first read fails, hold the ball and keep running toward the second man, who was coached to come back toward the quarterback."
+        }
+      ]
+    },
+    {
+      "title": "Fifteen plays on a card",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walsh also planned the start of a game in advance. Before each game he wrote out the first fifteen or so offensive plays, his script, and the 49ers rehearsed them in that order during the week. The plays were chosen days before, away from the pressure of the sideline, and they were also probes: each formation and each play showed Walsh how that week's defense answered it, and he planned the rest of the game from what he saw."
+        },
+        {
+          "type": "text",
+          "text": "A defense facing a script could not see a pattern in the first quarter, because the order had nothing to do with down and distance. Walsh had learned the habit of planning from Brown, who sent plays in from the sideline with messenger guards, but the scripted opening was his own. Nearly every NFL team uses one now, and the number of plays on the card has grown on some teams to twenty or more."
+        }
+      ]
+    },
+    {
+      "title": "A name it did not choose",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walsh never liked the name. \"West Coast offense\" had first meant the deep passing of Gillman and Coryell in San Diego. It may have stuck to the 49ers after Bill Parcells's Giants beat them in the 1985 playoffs; by another account a reporter attached a 1993 Bernie Kosar remark about the Coryell offense to Walsh instead. Either way, by the mid-1990s it meant Walsh's system.[^name]"
+        },
+        {
+          "type": "text",
+          "text": "The 49ers won Super Bowls XVI, XIX and XXIII under Walsh, the first of them against Cincinnati and Ken Anderson, the team and the quarterback he had built the offense for. His assistants and their assistants carried it everywhere: George Seifert won two more in San Francisco, Mike Holmgren won with the Packers, Mike Shanahan won two with Denver, Jon Gruden won with Tampa Bay, and Andy Reid won three with Kansas City."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the West Coast offense.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Bill Walsh build his Bengals passing game around short throws to the sides of the field?",
+                "choices": [
+                  "Virgil Carter was accurate but could not throw deep",
+                  "The rules of the time limited passes to ten yards",
+                  "Paul Brown refused to call running plays",
+                  "The Bengals' receivers were too slow to run deep"
+                ],
+                "answer": 0,
+                "why": "The offense was designed for Carter's arm. No rule limited pass length, Brown ran the ball plenty, and the receivers were not the problem."
+              },
+              {
+                "ask": "In Walsh's offense, what set the moment for each read in the progression?",
+                "choices": [
+                  "The step of the quarterback's drop it was matched to",
+                  "A signal from the sideline after the snap",
+                  "The position of the referee",
+                  "Whichever receiver the quarterback liked best"
+                ],
+                "answer": 0,
+                "why": "Each receiver came open at a set step of the drop, so the quarterback's feet timed his eyes. No signal comes after the snap, the referee has nothing to do with it, and the order was fixed in advance."
+              },
+              {
+                "ask": "What did Walsh's scripted opening give the 49ers besides plays rehearsed all week?",
+                "choices": [
+                  "A look at how that week's defense answered each formation",
+                  "Extra timeouts in the first quarter",
+                  "The right to see the defense's signals",
+                  "A guarantee of scoring on the first drive"
+                ],
+                "answer": 0,
+                "why": "The script was a set of probes, and Walsh planned the rest of the game from the answers. It brought no extra timeouts, no access to the defense's calls, and no guaranteed points."
+              },
+              {
+                "ask": "On The Catch, why did Montana keep the ball after his first read was covered?",
+                "choices": [
+                  "The play's second read, Clark, was coached to come open late across the back of the end zone",
+                  "He was looking for a defensive penalty",
+                  "He planned to run the ball in himself",
+                  "He was waiting for a blocker to pick up Too Tall Jones"
+                ],
+                "answer": 0,
+                "why": "Clark was the designed second option, coming back toward the side Montana ran to. Montana was throwing, not hoping for a flag or trying to outrun Too Tall Jones to the goal line, and nobody was coming to block Jones."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Bill Walsh built the **West Coast offense** in Cincinnati for Virgil Carter's weak arm: short, timed throws to the sides that gained yards as reliably as runs.",
+    "Each read in a **progression** was matched to a step of the quarterback's drop, with a back underneath as the last outlet, and yards after the catch counted as much as the completion itself.",
+    "The Catch in January 1982 was a called pass, Sprint Right Option, in which Dwight Clark was the second read behind Freddie Solomon.",
+    "Walsh **scripted** his first fifteen or so plays to probe the defense, won three Super Bowls, and passed the system to coaches from Seifert and Holmgren to Andy Reid."
+  ],
+  "footnotes": {
+    "saw": {
+      "kind": "digression",
+      "title": "Montana never saw it",
+      "text": "Too Tall Jones knocked Montana to the ground just after the throw, and he learned that Clark had caught it from the roar of the crowd at Candlestick Park. Dallas still had 51 seconds. Danny White completed a long pass into 49ers territory, and on the next play Lawrence Pillers sacked him and forced a fumble that San Francisco recovered."
+    },
+    "clark": {
+      "kind": "digression",
+      "title": "Found by accident",
+      "text": "Walsh came across Dwight Clark in the spring of 1979 while working out Clemson's quarterback, Steve Fuller. Clark was there to catch Fuller's passes, Walsh liked how he caught them, and the 49ers took him in the tenth round, 249th overall. They had taken Montana in the third round, 82nd."
+    },
+    "fouts": {
+      "kind": "digression",
+      "title": "Walsh and Fouts",
+      "text": "After Cincinnati, Walsh spent the 1976 season as offensive coordinator of the San Diego Chargers, two years before Don Coryell arrived. He brought film of Ken Anderson to teach Dan Fouts how to drop and throw on time, so the quarterback of Air Coryell learned his footwork from the West Coast offense."
+    },
+    "name": {
+      "kind": "technical",
+      "title": "How the plays are called",
+      "text": "Walsh's descendants name a pass play by a formation, a protection and a word for the combination of routes, so a call can run to a dozen words, where a Coryell team called routes by number. Many NFL teams now pair West Coast passes with the outside-zone running game that Mike Shanahan brought to Denver after three years as the 49ers' offensive coordinator, under coaches such as his son Kyle and Sean McVay."
+    }
   }
- ],
- "summary": [
-  "Bill Walsh built the **West Coast offense** in Cincinnati for Virgil Carter's weak arm: short, timed throws to the sides that gained yards as reliably as runs.",
-  "Each read in a **progression** was matched to a step of the quarterback's drop, with a back underneath as the last outlet, and yards after the catch counted as much as the completion itself.",
-  "The Catch in January 1982 was a called pass, Sprint Right Option, in which Dwight Clark was the second read behind Freddie Solomon.",
-  "Walsh **scripted** his first fifteen or so plays to probe the defense, won three Super Bowls, and passed the system to coaches from Seifert and Holmgren to Andy Reid."
- ],
- "footnotes": {
-  "saw": {
-   "kind": "digression",
-   "title": "Montana never saw it",
-   "text": "Too Tall Jones knocked Montana to the ground just after the throw, and he learned that Clark had caught it from the roar of the crowd at Candlestick Park. Dallas still had 51 seconds. Danny White completed a long pass into 49ers territory, and on the next play Lawrence Pillers sacked him and forced a fumble that San Francisco recovered."
-  },
-  "clark": {
-   "kind": "digression",
-   "title": "Found by accident",
-   "text": "Walsh came across Dwight Clark in the spring of 1979 while working out Clemson's quarterback, Steve Fuller. Clark was there to catch Fuller's passes, Walsh liked how he caught them, and the 49ers took him in the tenth round, 249th overall. They had taken Montana in the third round, 82nd."
-  },
-  "fouts": {
-   "kind": "digression",
-   "title": "Walsh and Fouts",
-   "text": "After Cincinnati, Walsh spent the 1976 season as offensive coordinator of the San Diego Chargers, two years before Don Coryell arrived. He brought film of Ken Anderson to teach Dan Fouts how to drop and throw on time, so the quarterback of Air Coryell learned his footwork from the West Coast offense."
-  },
-  "name": {
-   "kind": "technical",
-   "title": "How the plays are called",
-   "text": "Walsh's descendants name a pass play by a formation, a protection and a word for the combination of routes, so a call can run to a dozen words, where a Coryell team called routes by number. Many NFL teams now pair West Coast passes with the outside-zone running game that Mike Shanahan brought to Denver after three years as the 49ers' offensive coordinator, under coaches such as his son Kyle and Sean McVay."
-  }
- }
 }

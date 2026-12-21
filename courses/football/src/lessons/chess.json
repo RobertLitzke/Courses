@@ -1,262 +1,262 @@
 {
- "id": "chess",
- "n": 33,
- "title": "What happens in the forty seconds before the snap?",
- "teaches": "Who calls the play and how it reaches the field, from messenger guards to helmet radios; audibles, hard counts and disguise at the line; tendencies, self-scouting and stolen signals",
- "parts": [
-  {
-   "title": "Cab calls on Michigan Avenue",
-   "blocks": [
+  "id": "chess",
+  "n": 34,
+  "title": "What happens in the forty seconds before the snap?",
+  "teaches": "Who calls the play and how it reaches the field, from messenger guards to helmet radios; audibles, hard counts and disguise at the line; tendencies, self-scouting and stolen signals",
+  "parts": [
     {
-     "type": "text",
-     "text": "In the summer of 1956 two Ohio inventors, John Campbell and George Sarles, showed Paul Brown a radio receiver small enough to fit inside a football helmet. Brown called every Cleveland play from the sideline and had been sending them in with messenger guards since 1946. A radio would let him talk to his quarterback directly. He tried it in an exhibition game against the Detroit Lions, with the transmitter hidden on a light pole behind the Browns' bench, until a Lions assistant found it in the second half."
-    },
-    {
-     "type": "text",
-     "text": "In the season opener in Chicago, the quarterback George Ratterman wore the receiver and complained that he was hearing taxi dispatchers sending cabs along Michigan Avenue. A few weeks later, at Yankee Stadium, the New York Giants tuned in to Brown's frequency and had a former Browns player translate the calls. Within days of that game the commissioner, Bert Bell, banned radios in helmets. The helmet went to the Hall of Fame, and the NFL did not allow a radio in a player's helmet again for 38 years.[^ratterman]"
-    }
-   ]
-  },
-  {
-   "title": "Who calls the play",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "For most of the game's history the quarterback called the plays himself. Johnny Unitas chose his own, and so did most quarterbacks into the 1960s. Brown's messengers were unusual in their day, but by the 1970s most coaches sent the calls in from the sideline, by substitutes or by hand signals, and by the 1980s quarterbacks who called their own games were rare."
-    },
-    {
-     "type": "text",
-     "text": "In 1994 the NFL put a radio receiver in one offensive player's helmet, the quarterback's. The offensive coordinator talks to him from the sideline or the booth until the play clock reaches 15 seconds, when the radio cuts off. The quarterback gives the call in the huddle, the offense breaks, and he has the rest of the clock to change it. Defenses got the same radio in 2008, worn by one defender, usually the middle linebacker, whose helmet carries a green dot so officials can tell which one it is.[^vote] College football kept relying on signs and signal boards until 2024."
-    },
-    {
-     "type": "diagram",
-     "id": "timeline",
-     "caption": "How the call reaches the field.",
-     "options": {
-      "events": [
-       {
-        "at": 1946,
-        "to": 1956,
-        "label": "Paul Brown's messenger guards"
-       },
-       {
-        "at": 1956,
-        "label": "Radio in Ratterman's helmet, banned within weeks"
-       },
-       {
-        "at": 1994,
-        "label": "NFL quarterbacks get a helmet radio"
-       },
-       {
-        "at": 2007,
-        "label": "The Patriots are fined for filming the Jets' defensive signals",
-        "when": "Sep 2007"
-       },
-       {
-        "at": 2008,
-        "label": "NFL defenses get a radio, in one green-dot helmet"
-       },
-       {
-        "at": 2023,
-        "label": "Michigan's sign-stealing investigation"
-       },
-       {
-        "at": 2024,
-        "label": "College football allows helmet radios"
-       }
-      ],
-      "spacing": "time"
-     }
-    }
-   ]
-  },
-  {
-   "title": "At the line",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The call from the sideline is a guess about the defense. At the line the quarterback sees the defense itself: how many are in the box, how deep the safeties stand, whether the corners are pressed or off. If the call is wrong for the defense, he changes it with an **audible**. Many offenses make the choice easier by calling two plays in the huddle, often a run and a pass, and letting the quarterback kill one at the line with a code word.[^kill] Peyton Manning's pointing and shouting in the 2000s were the most famous version, and his coaches gave him more freedom to change plays than most quarterbacks of his time."
-    },
-    {
-     "type": "text",
-     "text": "The quarterback has tools to make the defense show itself. Motion moves a receiver and watches who follows. A **hard count**, a snap count shouted with a sudden change in rhythm, can draw a lineman offside for a free play, and even when no one jumps, linebackers creeping toward a blitz may twitch and give it away. Dummy calls, words that mean nothing, are shouted for the defense to hear. The quarterback has until the play clock runs out, 40 seconds from the end of the last play in the NFL, and many snap the ball with only a second or two left so the defense has the least time to adjust."
-    },
-    {
-     "type": "text",
-     "text": "The defense plays the same game in reverse. It shows two safeties and rotates to one at the snap. Linebackers stand in the A gaps as if to blitz and drop out at the snap, while a safety creeps toward the line and backs out as the quarterback looks at him. Ed Reed in Baltimore and Troy Polamalu in Pittsburgh were known for moving around before the snap, so that quarterbacks could not tell where they would be when it came. The green-dot linebacker can change the call too, to a coverage or a front that fits the formation the offense has shown."
-    }
-   ]
-  },
-  {
-   "title": "Tendencies",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Every team has habits, and every opponent spends the week looking for them. Coaches break down an opponent's film by down, distance, field position, personnel and formation, and ask what it does in each situation: what it runs on second and short from two tight ends, which way it runs from a particular formation, which blitz it likes on third and long. A defense that knows an offense passes nine times in ten on third and six can play the pass. The league as a whole shows the pattern."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "scale-guess",
-     "caption": "How often NFL offenses passed in 2024, by down and yards to go. Sacks and scrambles count as passes; plays with the game already decided (one team's chance of winning above 90 percent) are left out. Source: nflverse play-by-play, regular season.",
-     "goal": "guess",
-     "task": "Guess first and ten first",
-     "options": {
-      "title": "Share of plays that were passes, NFL 2024",
-      "unit": "%",
-      "items": [
-       {
-        "label": "1st and 10",
-        "value": 49,
-        "color": "offense",
-        "bold": true
-       },
-       {
-        "label": "2nd and 1 to 3",
-        "value": 35,
-        "color": "steel"
-       },
-       {
-        "label": "2nd and 7 to 9",
-        "value": 71,
-        "color": "steel"
-       },
-       {
-        "label": "3rd and 1 to 3",
-        "value": 52,
-        "color": "steel"
-       },
-       {
-        "label": "3rd and 4 to 6",
-        "value": 93,
-        "color": "steel"
-       },
-       {
-        "label": "3rd and 7 to 9",
-        "value": 96,
-        "color": "steel"
-       }
-      ],
-      "guess": {
-       "item": 0,
-       "ask": "On first and ten, what share of plays were passes?",
-       "options": [
-        34,
-        49,
-        66
-       ]
-      }
-     }
-    },
-    {
-     "type": "text",
-     "text": "First and ten is a coin flip, and that is the down offenses work hardest to keep unpredictable. By third and medium, nearly everything is a pass, and the defense can call a pass rush and a coverage without much fear of the run. Teams also scout themselves, looking for the habits an opponent will find: a running back who lines up deeper on runs, a guard whose stance changes when he pulls, a formation that has only ever been used for one play. When they find one, they break it, running the opposite play from the same look."
-    }
-   ]
-  },
-  {
-   "title": "Stealing signs",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Teams have tried to read each other's signals since coaches first sent plays in by hand, and in college football, which relied on hand signs until 2024, teams long hid them behind waving decoys and big boards covered in pictures. The rules allow a team to read signs it can see from its own bench. What they forbid is recording them. In September 2007 the NFL fined the New England Patriots and Bill Belichick and took away a first-round draft pick after a team employee filmed the New York Jets' defensive signals from the sideline.[^spygate]"
-    },
-    {
-     "type": "text",
-     "text": "In 2023 the NCAA investigated Michigan after reports that a staff member had bought tickets to opponents' games and had their sideline signals recorded from the stands. A few months later college football approved helmet radios for one player on each side, beginning in 2024. Radios replaced many of the signs, sixty-eight years after Paul Brown's experiment.[^college]"
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the battle before the snap.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "When does the NFL quarterback's helmet radio cut off?",
-        "choices": [
-         "When the play clock reaches 15 seconds",
-         "When the offense breaks the huddle",
-         "When the center touches the ball",
-         "When the ball is snapped"
-        ],
-        "answer": 0,
-        "why": "The cutoff at 15 seconds leaves the rest of the clock to the quarterback at the line, so he, not the coordinator, makes the last change. Breaking the huddle or the center's grip don't end it, and talking through the snap would let the coordinator call audibles."
-       },
-       {
-        "ask": "What is a hard count for?",
-        "choices": [
-         "Drawing a defender offside or making a blitzer show himself",
-         "Snapping before the defense can change its players",
-         "Telling the receivers which route to run",
-         "Making the officials reset the play clock"
-        ],
-        "answer": 0,
-        "why": "A sudden change in the snap count tests the defense's discipline. Hurrying to stop substitution is a different tactic, routes are set in the huddle or by signal, and the play clock resets only on certain stoppages."
-       },
-       {
-        "ask": "Why do teams scout themselves?",
-        "choices": [
-         "To find and break habits an opponent could read",
-         "To learn what the opponent will call on third down",
-         "To measure which positions get the most snaps",
-         "To check that their plays meet the rules"
-        ],
-        "answer": 0,
-        "why": "Self-scouting looks for tendencies before the opponent does. The opponent's calls come from scouting the opponent, snap counts are a separate record, and legality is not the point."
-       },
-       {
-        "ask": "What did the NFL punish the Patriots for in 2007?",
-        "choices": [
-         "Filming the Jets' defensive signals from the sideline",
-         "Reading the Jets' signals from the Patriots' bench",
-         "Using a helmet radio after the 15-second cutoff",
-         "Sending in plays with substitutes every down"
-        ],
-        "answer": 0,
-        "why": "Recording signals is what the rules forbid. Reading signs you can see is allowed, the radio was not the issue, and messengers have always been legal."
-       }
+      "title": "Cab calls on Michigan Avenue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the summer of 1956 two Ohio inventors, John Campbell and George Sarles, showed Paul Brown a radio receiver small enough to fit inside a football helmet. Brown called every Cleveland play from the sideline and had been sending them in with messenger guards since 1946. A radio would let him talk to his quarterback directly. He tried it in an exhibition game against the Detroit Lions, with the transmitter hidden on a light pole behind the Browns' bench, until a Lions assistant found it in the second half."
+        },
+        {
+          "type": "text",
+          "text": "In the season opener in Chicago, the quarterback George Ratterman wore the receiver and complained that he was hearing taxi dispatchers sending cabs along Michigan Avenue. A few weeks later, at Yankee Stadium, the New York Giants tuned in to Brown's frequency and had a former Browns player translate the calls. Within days of that game the commissioner, Bert Bell, banned radios in helmets. The helmet went to the Hall of Fame, and the NFL did not allow a radio in a player's helmet again for 38 years.[^ratterman]"
+        }
       ]
-     }
+    },
+    {
+      "title": "Who calls the play",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For most of the game's history the quarterback called the plays himself. Johnny Unitas chose his own, and so did most quarterbacks into the 1960s. Brown's messengers were unusual in their day, but by the 1970s most coaches sent the calls in from the sideline, by substitutes or by hand signals, and by the 1980s quarterbacks who called their own games were rare."
+        },
+        {
+          "type": "text",
+          "text": "In 1994 the NFL put a radio receiver in one offensive player's helmet, the quarterback's. The offensive coordinator talks to him from the sideline or the booth until the play clock reaches 15 seconds, when the radio cuts off. The quarterback gives the call in the huddle, the offense breaks, and he has the rest of the clock to change it. Defenses got the same radio in 2008, worn by one defender, usually the middle linebacker, whose helmet carries a green dot so officials can tell which one it is.[^vote] College football kept relying on signs and signal boards until 2024."
+        },
+        {
+          "type": "diagram",
+          "id": "timeline",
+          "caption": "How the call reaches the field.",
+          "options": {
+            "events": [
+              {
+                "at": 1946,
+                "to": 1956,
+                "label": "Paul Brown's messenger guards"
+              },
+              {
+                "at": 1956,
+                "label": "Radio in Ratterman's helmet, banned within weeks"
+              },
+              {
+                "at": 1994,
+                "label": "NFL quarterbacks get a helmet radio"
+              },
+              {
+                "at": 2007,
+                "label": "The Patriots are fined for filming the Jets' defensive signals",
+                "when": "Sep 2007"
+              },
+              {
+                "at": 2008,
+                "label": "NFL defenses get a radio, in one green-dot helmet"
+              },
+              {
+                "at": 2023,
+                "label": "Michigan's sign-stealing investigation"
+              },
+              {
+                "at": 2024,
+                "label": "College football allows helmet radios"
+              }
+            ],
+            "spacing": "time"
+          }
+        }
+      ]
+    },
+    {
+      "title": "At the line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The call from the sideline is a guess about the defense. At the line the quarterback sees the defense itself: how many are in the box, how deep the safeties stand, whether the corners are pressed or off. If the call is wrong for the defense, he changes it with an **audible**. Many offenses make the choice easier by calling two plays in the huddle, often a run and a pass, and letting the quarterback kill one at the line with a code word.[^kill] Peyton Manning's pointing and shouting in the 2000s were the most famous version, and his coaches gave him more freedom to change plays than most quarterbacks of his time."
+        },
+        {
+          "type": "text",
+          "text": "The quarterback has tools to make the defense show itself. Motion moves a receiver and watches who follows. A **hard count**, a snap count shouted with a sudden change in rhythm, can draw a lineman offside for a free play, and even when no one jumps, linebackers creeping toward a blitz may twitch and give it away. Dummy calls, words that mean nothing, are shouted for the defense to hear. The quarterback has until the play clock runs out, 40 seconds from the end of the last play in the NFL, and many snap the ball with only a second or two left so the defense has the least time to adjust."
+        },
+        {
+          "type": "text",
+          "text": "The defense plays the same game in reverse. It shows two safeties and rotates to one at the snap. Linebackers stand in the A gaps as if to blitz and drop out at the snap, while a safety creeps toward the line and backs out as the quarterback looks at him. Ed Reed in Baltimore and Troy Polamalu in Pittsburgh were known for moving around before the snap, so that quarterbacks could not tell where they would be when it came. The green-dot linebacker can change the call too, to a coverage or a front that fits the formation the offense has shown."
+        }
+      ]
+    },
+    {
+      "title": "Tendencies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every team has habits, and every opponent spends the week looking for them. Coaches break down an opponent's film by down, distance, field position, personnel and formation, and ask what it does in each situation: what it runs on second and short from two tight ends, which way it runs from a particular formation, which blitz it likes on third and long. A defense that knows an offense passes nine times in ten on third and six can play the pass. The league as a whole shows the pattern."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "scale-guess",
+          "caption": "How often NFL offenses passed in 2024, by down and yards to go. Sacks and scrambles count as passes; plays with the game already decided (one team's chance of winning above 90 percent) are left out. Source: nflverse play-by-play, regular season.",
+          "goal": "guess",
+          "task": "Guess first and ten first",
+          "options": {
+            "title": "Share of plays that were passes, NFL 2024",
+            "unit": "%",
+            "items": [
+              {
+                "label": "1st and 10",
+                "value": 49,
+                "color": "offense",
+                "bold": true
+              },
+              {
+                "label": "2nd and 1 to 3",
+                "value": 35,
+                "color": "steel"
+              },
+              {
+                "label": "2nd and 7 to 9",
+                "value": 71,
+                "color": "steel"
+              },
+              {
+                "label": "3rd and 1 to 3",
+                "value": 52,
+                "color": "steel"
+              },
+              {
+                "label": "3rd and 4 to 6",
+                "value": 93,
+                "color": "steel"
+              },
+              {
+                "label": "3rd and 7 to 9",
+                "value": 96,
+                "color": "steel"
+              }
+            ],
+            "guess": {
+              "item": 0,
+              "ask": "On first and ten, what share of plays were passes?",
+              "options": [
+                34,
+                49,
+                66
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "First and ten is a coin flip, and that is the down offenses work hardest to keep unpredictable. By third and medium, nearly everything is a pass, and the defense can call a pass rush and a coverage without much fear of the run. Teams also scout themselves, looking for the habits an opponent will find: a running back who lines up deeper on runs, a guard whose stance changes when he pulls, a formation that has only ever been used for one play. When they find one, they break it, running the opposite play from the same look."
+        }
+      ]
+    },
+    {
+      "title": "Stealing signs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Teams have tried to read each other's signals since coaches first sent plays in by hand, and in college football, which relied on hand signs until 2024, teams long hid them behind waving decoys and big boards covered in pictures. The rules allow a team to read signs it can see from its own bench. What they forbid is recording them. In September 2007 the NFL fined the New England Patriots and Bill Belichick and took away a first-round draft pick after a team employee filmed the New York Jets' defensive signals from the sideline.[^spygate]"
+        },
+        {
+          "type": "text",
+          "text": "In 2023 the NCAA investigated Michigan after reports that a staff member had bought tickets to opponents' games and had their sideline signals recorded from the stands. A few months later college football approved helmet radios for one player on each side, beginning in 2024. Radios replaced many of the signs, sixty-eight years after Paul Brown's experiment.[^college]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the battle before the snap.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "When does the NFL quarterback's helmet radio cut off?",
+                "choices": [
+                  "When the play clock reaches 15 seconds",
+                  "When the offense breaks the huddle",
+                  "When the center touches the ball",
+                  "When the ball is snapped"
+                ],
+                "answer": 0,
+                "why": "The cutoff at 15 seconds leaves the rest of the clock to the quarterback at the line, so he, not the coordinator, makes the last change. Breaking the huddle or the center's grip don't end it, and talking through the snap would let the coordinator call audibles."
+              },
+              {
+                "ask": "What is a hard count for?",
+                "choices": [
+                  "Drawing a defender offside or making a blitzer show himself",
+                  "Snapping before the defense can change its players",
+                  "Telling the receivers which route to run",
+                  "Making the officials reset the play clock"
+                ],
+                "answer": 0,
+                "why": "A sudden change in the snap count tests the defense's discipline. Hurrying to stop substitution is a different tactic, routes are set in the huddle or by signal, and the play clock resets only on certain stoppages."
+              },
+              {
+                "ask": "Why do teams scout themselves?",
+                "choices": [
+                  "To find and break habits an opponent could read",
+                  "To learn what the opponent will call on third down",
+                  "To measure which positions get the most snaps",
+                  "To check that their plays meet the rules"
+                ],
+                "answer": 0,
+                "why": "Self-scouting looks for tendencies before the opponent does. The opponent's calls come from scouting the opponent, snap counts are a separate record, and legality is not the point."
+              },
+              {
+                "ask": "What did the NFL punish the Patriots for in 2007?",
+                "choices": [
+                  "Filming the Jets' defensive signals from the sideline",
+                  "Reading the Jets' signals from the Patriots' bench",
+                  "Using a helmet radio after the 15-second cutoff",
+                  "Sending in plays with substitutes every down"
+                ],
+                "answer": 0,
+                "why": "Recording signals is what the rules forbid. Reading signs you can see is allowed, the radio was not the issue, and messengers have always been legal."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "A helmet radio for Paul Brown's quarterback was banned within weeks in 1956; the NFL allowed one for quarterbacks in 1994 and for one defender in 2008.",
+    "At the line the quarterback reads the defense and can change the play with an **audible**, while motion, **hard counts** and dummy calls try to draw out the defense's plan.",
+    "Defenses disguise their coverage and pressure until the snap, rotating safeties and showing blitzes they don't bring.",
+    "Teams study an opponent's **tendencies** by down, distance and formation, and scout themselves to break their own."
+  ],
+  "footnotes": {
+    "ratterman": {
+      "kind": "digression",
+      "title": "The helmet",
+      "text": "The Federal Communications Commission had given Brown a call number for the transmitter. Ratterman's helmet, with its receiver, is in the Pro Football Hall of Fame. Three weeks after the Giants game a knee injury ended his career."
+    },
+    "vote": {
+      "kind": "technical",
+      "title": "One vote",
+      "text": "Owners had voted down a radio for the defense more than once before 2008, and it passed that spring by a single vote. Teams may put the green dot on two helmets, but only one of those players may be on the field at a time, so the backup has a radio too."
+    },
+    "spygate": {
+      "kind": "digression",
+      "title": "Spygate",
+      "text": "Belichick was fined $500,000 and the team $250,000, and the Patriots lost their first-round pick in the 2008 draft. Commissioner Roger Goodell had sent every team a memo before the season reminding them that videotaping opponents' signals from the sideline was banned. The defensive radio passed the next spring, which made the defense's hand signals less important to steal."
+    },
+    "college": {
+      "kind": "digression",
+      "title": "Pictures on the sideline",
+      "text": "College offenses that ran without a huddle had to signal every play from the sideline, and the boards held up to send them grew into collages of pictures, logos and celebrities, only some of which meant anything. Several assistants would signal at once, with the real signaler changed during the game."
+    },
+    "kill": {
+      "kind": "technical",
+      "title": "Kill calls",
+      "text": "In a two-play call the quarterback gives both plays in the huddle. At the line he says the code word, often 'kill', to switch to the second, or says nothing to keep the first. Because both plays are known in advance, no one has to learn a new assignment at the line."
+    }
   }
- ],
- "summary": [
-  "A helmet radio for Paul Brown's quarterback was banned within weeks in 1956; the NFL allowed one for quarterbacks in 1994 and for one defender in 2008.",
-  "At the line the quarterback reads the defense and can change the play with an **audible**, while motion, **hard counts** and dummy calls try to draw out the defense's plan.",
-  "Defenses disguise their coverage and pressure until the snap, rotating safeties and showing blitzes they don't bring.",
-  "Teams study an opponent's **tendencies** by down, distance and formation, and scout themselves to break their own."
- ],
- "footnotes": {
-  "ratterman": {
-   "kind": "digression",
-   "title": "The helmet",
-   "text": "The Federal Communications Commission had given Brown a call number for the transmitter. Ratterman's helmet, with its receiver, is in the Pro Football Hall of Fame. Three weeks after the Giants game a knee injury ended his career."
-  },
-  "vote": {
-   "kind": "technical",
-   "title": "One vote",
-   "text": "Owners had voted down a radio for the defense more than once before 2008, and it passed that spring by a single vote. Teams may put the green dot on two helmets, but only one of those players may be on the field at a time, so the backup has a radio too."
-  },
-  "spygate": {
-   "kind": "digression",
-   "title": "Spygate",
-   "text": "Belichick was fined $500,000 and the team $250,000, and the Patriots lost their first-round pick in the 2008 draft. Commissioner Roger Goodell had sent every team a memo before the season reminding them that videotaping opponents' signals from the sideline was banned. The defensive radio passed the next spring, which made the defense's hand signals less important to steal."
-  },
-  "college": {
-   "kind": "digression",
-   "title": "Pictures on the sideline",
-   "text": "College offenses that ran without a huddle had to signal every play from the sideline, and the boards held up to send them grew into collages of pictures, logos and celebrities, only some of which meant anything. Several assistants would signal at once, with the real signaler changed during the game."
-  },
-  "kill": {
-   "kind": "technical",
-   "title": "Kill calls",
-   "text": "In a two-play call the quarterback gives both plays in the huddle. At the line he says the code word, often 'kill', to switch to the second, or says nothing to keep the first. Because both plays are known in advance, no one has to learn a new assignment at the line."
-  }
- }
 }

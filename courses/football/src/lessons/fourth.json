@@ -1,220 +1,220 @@
 {
- "id": "fourth",
- "n": 35,
- "title": "Why do coaches go for it on fourth down now?",
- "teaches": "Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability late in games, and two-point tries",
- "parts": [
-  {
-   "title": "Fourth and 2 at Indianapolis",
-   "blocks": [
+  "id": "fourth",
+  "n": 35,
+  "title": "Why do coaches go for it on fourth down now?",
+  "teaches": "Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability late in games, and two-point tries",
+  "parts": [
     {
-     "type": "text",
-     "text": "On November 15, 2009, the New England Patriots led the unbeaten Indianapolis Colts 34 to 28 with 2:08 left. They faced fourth and 2 at their own 28. Almost any other coach would have punted, and Bill Belichick kept his offense on the field. Tom Brady threw a short pass to Kevin Faulk, who caught it near the first-down marker and was pushed back. The officials spotted the ball inches short of the 30. Peyton Manning needed four plays to score, throwing the winning touchdown to Reggie Wayne with 13 seconds left, and Indianapolis won 35 to 34."
-    },
-    {
-     "type": "text",
-     "text": "The call was widely criticized. Brian Burke, who ran the Advanced NFL Stats website, worked through the numbers and argued that it was the right one: punting would have given Manning the ball around his own 30 with two minutes and all three timeouts, and he had scored touchdowns on his previous two drives. Belichick said afterward that he thought going for it gave his team its best chance to win."
-    }
-   ]
-  },
-  {
-   "title": "Expected points, from 1969 play-by-play",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Virgil Carter, the Cincinnati Bengals quarterback for whom Bill Walsh built his short passing game, was studying for an MBA at Northwestern University while he played. With his professor Robert Machol he recorded 8,373 plays from the first 56 games of the 1969 NFL season, play by play, and asked a question nobody had measured: what is it worth to have the ball at a given spot on the field?[^carter]"
-    },
-    {
-     "type": "text",
-     "text": "Their answer, published in the journal Operations Research in 1971, was **expected points**: the average net points of the next score, for whichever team scores it, from first and ten at each yard line. A first down near your own goal line was worth about minus 1.2 points, because the opponent was more likely to score next. A first down near the opponent's goal line was worth about 6. Every play could then be measured by how much it moved that number. Carter and Machol used it to question one habit at once: kicking a field goal on fourth and goal from close in, when a run would score often enough to be worth more."
-    }
-   ]
-  },
-  {
-   "title": "Three choices",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "On fourth down a team can go for it, kick a field goal or punt, and expected points price all three. Going for it is worth the value of a first down at the line to gain times the chance of making it, plus the value of giving the opponent the ball at the spot times the chance of failing. A field goal is worth three points times the chance it is good, less what the opponent gets from the kickoff, plus, if it misses, the value of the opponent's ball at the spot of the kick. A punt is worth the field position the opponent usually gets after a punt from that spot."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "fourth",
-     "caption": "Expected points of each choice on fourth down, from NFL play-by-play in the 2023 to 2025 seasons. The clock and the score are left out. Source: nflverse.",
-     "task": "Find a spot where each of the three choices is best",
-     "goal": "all"
-    },
-    {
-     "type": "text",
-     "text": "The chart shows what Carter and Machol suspected and later studies confirmed. Teams convert fourth and 1 about seven times in ten, and on fourth and 1 or 2 going for it is worth more than punting or kicking a field goal almost everywhere on the field, even on your own side of midfield.[^romer2] A punt is the best choice only deep in your own territory with long yardage to go, and a field goal is best inside the opponent's 35 when the yards to go are long. In 2006 the economist David Romer published a study of three NFL seasons titled \"Do Firms Maximize?\" and concluded that coaches kicked far more often than the numbers justified.[^romer]"
-    }
-   ]
-  },
-  {
-   "title": "Winning, not scoring",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Expected points ignore the scoreboard. Late in a game what matters is **win probability**, the chance of winning from this score, time, field position, down and distance, measured from thousands of past games in the same situation. A field goal that ties the game with ten seconds left is worth more than its three points; a touchdown when trailing by 20 with a minute left is worth very little. Belichick's call in 2009 turned on win probability: teams convert on fourth and 2 more often than not, a conversion would have kept the ball away from Peyton Manning, and a punt left him needing only a touchdown, with two minutes and three timeouts."
-    },
-    {
-     "type": "text",
-     "text": "Coaches went on punting for years after the numbers were public. A failed fourth down is blamed on the coach who called it, while a punt that leads to a loss is usually blamed on the defense. The habit changed as front offices hired analysts and sent their numbers to the sideline during games. Philadelphia under Doug Pederson went for it often on the way to winning the Super Bowl after the 2017 season, and in 2021 Detroit, under Dan Campbell, went for it more than any other team."
-    },
-    {
-     "type": "diagram",
-     "id": "scale",
-     "caption": "How often NFL teams went for it on fourth and 1 or 2 between the 40-yard lines, with the game still in doubt (each team's chance of winning between 10 and 90 percent).",
-     "options": {
-      "title": "Went for it on fourth and 1 or 2, between the 40s",
-      "unit": "%",
-      "items": [
-       {
-        "label": "2000",
-        "value": 22,
-        "color": "steel"
-       },
-       {
-        "label": "2005",
-        "value": 23,
-        "color": "steel"
-       },
-       {
-        "label": "2010",
-        "value": 28,
-        "color": "steel"
-       },
-       {
-        "label": "2016",
-        "value": 33,
-        "color": "steel"
-       },
-       {
-        "label": "2018",
-        "value": 55,
-        "color": "offense"
-       },
-       {
-        "label": "2020",
-        "value": 67,
-        "color": "offense"
-       },
-       {
-        "label": "2023",
-        "value": 64,
-        "color": "offense"
-       },
-       {
-        "label": "2025",
-        "value": 73,
-        "color": "offense",
-        "bold": true
-       }
-      ],
-      "note": "Source: nflverse play-by-play, regular seasons."
-     }
-    }
-   ]
-  },
-  {
-   "title": "One point or two",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The same arithmetic governs the try after a touchdown. College football added the two-point conversion in 1958 and the NFL in 1994, but for twenty years the kick from the 2-yard line was nearly automatic and almost nobody went for two except when the score demanded it. In 2015 the NFL moved the kick back to the 15-yard line, a 33-yard attempt. Kickers began missing one try in fifteen to twenty-five, while two-point tries from the 2 succeed about half the time, so the two choices are worth close to the same number of points.[^charts]"
-    },
-    {
-     "type": "text",
-     "text": "That leaves the choice to the score. Coaches now carry charts that say when to go for two, based on the margin after the touchdown; a team that scores to pull within 2 late in a game, for example, goes for two to tie. Some go for two when trailing by 14 and score a touchdown, on the reasoning that learning early whether they need one more score is worth more than the extra point."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on fourth downs.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "What did Carter and Machol's expected points measure?",
-        "choices": [
-         "The average net points of the next score from first and ten at each spot",
-         "The chance of winning from each score, time and spot on the field",
-         "The average yards a team gains per play from each yard line",
-         "The points a team scores on each drive that starts at a given spot"
-        ],
-        "answer": 0,
-        "why": "Expected points value a spot by the next score, whichever team makes it. Win probability adds score and time, yards per play measures gains, and points per drive ignores the opponent's next score."
-       },
-       {
-        "ask": "Why is going for it on fourth and 1 near midfield usually worth more than punting?",
-        "choices": [
-         "A first down there is worth more than the field position a punt gains",
-         "A punt from midfield usually goes out of bounds at the 20",
-         "A failed fourth down there gives the opponent no advantage",
-         "Teams convert fourth and 1 nine times in ten"
-        ],
-        "answer": 0,
-        "why": "Teams convert about seven times in ten, and keeping the ball is worth more than the yards a punt gains. Punts from midfield often land inside the 20, a failure hands the opponent good field position, and nine in ten overstates the odds."
-       },
-       {
-        "ask": "What does win probability add to expected points?",
-        "choices": [
-         "The score and the time left",
-         "The weather and the wind",
-         "The kicker's range and the wind",
-         "The yards gained on the last drive"
-        ],
-        "answer": 0,
-        "why": "Win probability is measured by score and clock as well as field position. Weather, wind and a kicker's range matter to a single call but are not what the model adds, and the last drive's yards don't enter it."
-       },
-       {
-        "ask": "Why do NFL teams go for two more often since 2015?",
-        "choices": [
-         "The extra-point kick moved back, so it is missed more and two points from the 2 are worth about the same",
-         "The two-point try moved to the 1-yard line, so it is converted far more often than before",
-         "Kickers were limited to a set number of extra-point attempts in each game",
-         "The two-point conversion became worth three points when the try is run in"
-        ],
-        "answer": 0,
-        "why": "A 33-yard kick made the two choices close in value. The two-point try is still snapped from the 2, there is no limit on kicks, and a conversion is worth two however it is scored."
-       }
+      "title": "Fourth and 2 at Indianapolis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On November 15, 2009, the New England Patriots led the unbeaten Indianapolis Colts 34 to 28 with 2:08 left. They faced fourth and 2 at their own 28. Almost any other coach would have punted, and Bill Belichick kept his offense on the field. Tom Brady threw a short pass to Kevin Faulk, who caught it near the first-down marker and was pushed back. The officials spotted the ball inches short of the 30. Peyton Manning needed four plays to score, throwing the winning touchdown to Reggie Wayne with 13 seconds left, and Indianapolis won 35 to 34."
+        },
+        {
+          "type": "text",
+          "text": "The call was widely criticized. Brian Burke, who ran the Advanced NFL Stats website, worked through the numbers and argued that it was the right one: punting would have given Manning the ball around his own 30 with two minutes and all three timeouts, and he had scored touchdowns on his previous two drives. Belichick said afterward that he thought going for it gave his team its best chance to win."
+        }
       ]
-     }
+    },
+    {
+      "title": "Expected points, from 1969 play-by-play",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Virgil Carter, the Cincinnati Bengals quarterback for whom Bill Walsh built his short passing game, was studying for an MBA at Northwestern University while he played. With his professor Robert Machol he recorded 8,373 plays from the first 56 games of the 1969 NFL season, play by play, and asked a question nobody had measured: what is it worth to have the ball at a given spot on the field?[^carter]"
+        },
+        {
+          "type": "text",
+          "text": "Their answer, published in the journal Operations Research in 1971, was **expected points**: the average net points of the next score, for whichever team scores it, from first and ten at each yard line. A first down near your own goal line was worth about minus 1.2 points, because the opponent was more likely to score next. A first down near the opponent's goal line was worth about 6. Every play could then be measured by how much it moved that number. Carter and Machol used it to question one habit at once: kicking a field goal on fourth and goal from close in, when a run would score often enough to be worth more."
+        }
+      ]
+    },
+    {
+      "title": "Three choices",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On fourth down a team can go for it, kick a field goal or punt, and expected points price all three. Going for it is worth the value of a first down at the line to gain times the chance of making it, plus the value of giving the opponent the ball at the spot times the chance of failing. A field goal is worth three points times the chance it is good, less what the opponent gets from the kickoff, plus, if it misses, the value of the opponent's ball at the spot of the kick. A punt is worth the field position the opponent usually gets after a punt from that spot."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "fourth",
+          "caption": "Expected points of each choice on fourth down, from NFL play-by-play in the 2023 to 2025 seasons. The clock and the score are left out. Source: nflverse.",
+          "task": "Find a spot where each of the three choices is best",
+          "goal": "all"
+        },
+        {
+          "type": "text",
+          "text": "The chart shows what Carter and Machol suspected and later studies confirmed. Teams convert fourth and 1 about seven times in ten, and on fourth and 1 or 2 going for it is worth more than punting or kicking a field goal almost everywhere on the field, even on your own side of midfield.[^romer2] A punt is the best choice only deep in your own territory with long yardage to go, and a field goal is best inside the opponent's 35 when the yards to go are long. In 2006 the economist David Romer published a study of three NFL seasons titled \"Do Firms Maximize?\" and concluded that coaches kicked far more often than the numbers justified.[^romer]"
+        }
+      ]
+    },
+    {
+      "title": "Winning, not scoring",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Expected points ignore the scoreboard. Late in a game what matters is **win probability**, the chance of winning from this score, time, field position, down and distance, measured from thousands of past games in the same situation. A field goal that ties the game with ten seconds left is worth more than its three points; a touchdown when trailing by 20 with a minute left is worth very little. Belichick's call in 2009 turned on win probability: teams convert on fourth and 2 more often than not, a conversion would have kept the ball away from Peyton Manning, and a punt left him needing only a touchdown, with two minutes and three timeouts."
+        },
+        {
+          "type": "text",
+          "text": "Coaches went on punting for years after the numbers were public. A failed fourth down is blamed on the coach who called it, while a punt that leads to a loss is usually blamed on the defense. The habit changed as front offices hired analysts and sent their numbers to the sideline during games. Philadelphia under Doug Pederson went for it often on the way to winning the Super Bowl after the 2017 season, and in 2021 Detroit, under Dan Campbell, went for it more than any other team."
+        },
+        {
+          "type": "diagram",
+          "id": "scale",
+          "caption": "How often NFL teams went for it on fourth and 1 or 2 between the 40-yard lines, with the game still in doubt (each team's chance of winning between 10 and 90 percent).",
+          "options": {
+            "title": "Went for it on fourth and 1 or 2, between the 40s",
+            "unit": "%",
+            "items": [
+              {
+                "label": "2000",
+                "value": 22,
+                "color": "steel"
+              },
+              {
+                "label": "2005",
+                "value": 23,
+                "color": "steel"
+              },
+              {
+                "label": "2010",
+                "value": 28,
+                "color": "steel"
+              },
+              {
+                "label": "2016",
+                "value": 33,
+                "color": "steel"
+              },
+              {
+                "label": "2018",
+                "value": 55,
+                "color": "offense"
+              },
+              {
+                "label": "2020",
+                "value": 67,
+                "color": "offense"
+              },
+              {
+                "label": "2023",
+                "value": 64,
+                "color": "offense"
+              },
+              {
+                "label": "2025",
+                "value": 73,
+                "color": "offense",
+                "bold": true
+              }
+            ],
+            "note": "Source: nflverse play-by-play, regular seasons."
+          }
+        }
+      ]
+    },
+    {
+      "title": "One point or two",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The same arithmetic governs the try after a touchdown. College football added the two-point conversion in 1958 and the NFL in 1994, but for twenty years the kick from the 2-yard line was nearly automatic and almost nobody went for two except when the score demanded it. In 2015 the NFL moved the kick back to the 15-yard line, a 33-yard attempt. Kickers began missing one try in fifteen to twenty-five, while two-point tries from the 2 succeed about half the time, so the two choices are worth close to the same number of points.[^charts]"
+        },
+        {
+          "type": "text",
+          "text": "That leaves the choice to the score. Coaches now carry charts that say when to go for two, based on the margin after the touchdown; a team that scores to pull within 2 late in a game, for example, goes for two to tie. Some go for two when trailing by 14 and score a touchdown, on the reasoning that learning early whether they need one more score is worth more than the extra point."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on fourth downs.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "What did Carter and Machol's expected points measure?",
+                "choices": [
+                  "The average net points of the next score from first and ten at each spot",
+                  "The chance of winning from each score, time and spot on the field",
+                  "The average yards a team gains per play from each yard line",
+                  "The points a team scores on each drive that starts at a given spot"
+                ],
+                "answer": 0,
+                "why": "Expected points value a spot by the next score, whichever team makes it. Win probability adds score and time, yards per play measures gains, and points per drive ignores the opponent's next score."
+              },
+              {
+                "ask": "Why is going for it on fourth and 1 near midfield usually worth more than punting?",
+                "choices": [
+                  "A first down there is worth more than the field position a punt gains",
+                  "A punt from midfield usually goes out of bounds at the 20",
+                  "A failed fourth down there gives the opponent no advantage",
+                  "Teams convert fourth and 1 nine times in ten"
+                ],
+                "answer": 0,
+                "why": "Teams convert about seven times in ten, and keeping the ball is worth more than the yards a punt gains. Punts from midfield often land inside the 20, a failure hands the opponent good field position, and nine in ten overstates the odds."
+              },
+              {
+                "ask": "What does win probability add to expected points?",
+                "choices": [
+                  "The score and the time left",
+                  "The weather and the wind",
+                  "The kicker's range and the wind",
+                  "The yards gained on the last drive"
+                ],
+                "answer": 0,
+                "why": "Win probability is measured by score and clock as well as field position. Weather, wind and a kicker's range matter to a single call but are not what the model adds, and the last drive's yards don't enter it."
+              },
+              {
+                "ask": "Why do NFL teams go for two more often since 2015?",
+                "choices": [
+                  "The extra-point kick moved back, so it is missed more and two points from the 2 are worth about the same",
+                  "The two-point try moved to the 1-yard line, so it is converted far more often than before",
+                  "Kickers were limited to a set number of extra-point attempts in each game",
+                  "The two-point conversion became worth three points when the try is run in"
+                ],
+                "answer": 0,
+                "why": "A 33-yard kick made the two choices close in value. The two-point try is still snapped from the 2, there is no limit on kicks, and a conversion is worth two however it is scored."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Virgil Carter and Robert Machol published **expected points** in 1971, from 1969 play-by-play: the value of first and ten at each spot on the field.",
+    "Expected points price the three fourth-down choices, and going for it on short yardage beats punting across most of the field.",
+    "Late in games **win probability**, which adds the score and the clock, decides the call; Belichick went for it in 2009 because a conversion would have kept the ball away from Peyton Manning.",
+    "In close games, NFL teams going for it on fourth and 1 or 2 near midfield went from about one try in five in 2000 to three in four by 2025."
+  ],
+  "footnotes": {
+    "carter": {
+      "kind": "digression",
+      "title": "Charting by hand",
+      "text": "Carter and Machol got play-by-play sheets from the teams' public-relations offices and coded each play by hand, more than 160 hours of work, filling in the Oakland Raiders' games from their opponents' sheets. The Bengals had acquired Carter from Buffalo for a sixth-round pick."
+    },
+    "romer": {
+      "kind": "technical",
+      "title": "Do firms maximize?",
+      "text": "Romer, an economist at Berkeley, used first-quarter plays from the 1998 to 2000 seasons, when the score and the clock mattered least, and found that teams kicked in most of the situations where going for it was worth more. He used football as a test of a broader question: whether organizations under pressure make the choices that serve them best."
+    },
+    "charts": {
+      "kind": "technical",
+      "title": "The arithmetic",
+      "text": "In 2025 NFL extra-point kicks were good 96 percent of the time, worth 0.96 points a try, and two-point tries succeeded 46 percent of the time, worth 0.92. In 2023 two-point tries had succeeded 55 percent of the time, worth 1.1. With the averages that close, the decision turns on the score."
+    },
+    "romer2": {
+      "kind": "digression",
+      "title": "Fourth and inches",
+      "text": "The broadcast term for an attempt on fourth and less than a yard is fourth and inches, and the quarterback sneak is the usual play. In the 2020s the Eagles made a version with players pushing the quarterback from behind so reliable that it became known as the tush push, and owners debated banning it."
+    }
   }
- ],
- "summary": [
-  "Virgil Carter and Robert Machol published **expected points** in 1971, from 1969 play-by-play: the value of first and ten at each spot on the field.",
-  "Expected points price the three fourth-down choices, and going for it on short yardage beats punting across most of the field.",
-  "Late in games **win probability**, which adds the score and the clock, decides the call; Belichick went for it in 2009 because a conversion would have kept the ball away from Peyton Manning.",
-  "In close games, NFL teams going for it on fourth and 1 or 2 near midfield went from about one try in five in 2000 to three in four by 2025."
- ],
- "footnotes": {
-  "carter": {
-   "kind": "digression",
-   "title": "Charting by hand",
-   "text": "Carter and Machol got play-by-play sheets from the teams' public-relations offices and coded each play by hand, more than 160 hours of work, filling in the Oakland Raiders' games from their opponents' sheets. The Bengals had acquired Carter from Buffalo for a sixth-round pick."
-  },
-  "romer": {
-   "kind": "technical",
-   "title": "Do firms maximize?",
-   "text": "Romer, an economist at Berkeley, used first-quarter plays from the 1998 to 2000 seasons, when the score and the clock mattered least, and found that teams kicked in most of the situations where going for it was worth more. He used football as a test of a broader question: whether organizations under pressure make the choices that serve them best."
-  },
-  "charts": {
-   "kind": "technical",
-   "title": "The arithmetic",
-   "text": "In 2025 NFL extra-point kicks were good 96 percent of the time, worth 0.96 points a try, and two-point tries succeeded 46 percent of the time, worth 0.92. In 2023 two-point tries had succeeded 55 percent of the time, worth 1.1. With the averages that close, the decision turns on the score."
-  },
-  "romer2": {
-   "kind": "digression",
-   "title": "Fourth and inches",
-   "text": "The broadcast term for an attempt on fourth and less than a yard is fourth and inches, and the quarterback sneak is the usual play. In the 2020s the Eagles made a version with players pushing the quarterback from behind so reliable that it became known as the tush push, and owners debated banning it."
-  }
- }
 }

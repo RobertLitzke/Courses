@@ -1,36 +1,45 @@
 {
   "id": "seven",
-  "n": 11,
-  "title": "How did defenses build a wall against the single wing?",
-  "teaches": "The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski",
+  "n": 5,
+  "title": "Seven Blocks of Granite",
+  "teaches": "Fordham and Pittsburgh's scoreless ties, the 7-diamond, the 6-2 and the 5-3, and how each front answered the single wing and opened a new weakness",
   "parts": [
     {
-      "title": "Three scoreless ties",
+      "title": "Fifty-seven thousand people and no points",
       "blocks": [
         {
           "type": "text",
-          "text": "Three autumns running, in 1935, 1936 and 1937, Fordham and Pittsburgh played each other and finished 0 to 0. Pitt's coach, Jock Sutherland, had played for Pop Warner at Pitt and ran Warner's single wing as well as anyone in the country; his 1937 team was named national champion. Fordham's answer was its line. A sportswriter's phrase made the 1936 linemen the **Seven Blocks of Granite**, and one of them, a guard named Vince Lombardi, would become the most famous coach in the sport. Like every lineman of the era they played the whole game, blocking for their own runners and then lining up across from the single wing on defense.[^granite]"
+          "text": "On October 31, 1936, fifty-seven thousand people filled the Polo Grounds in New York to watch Fordham play Pittsburgh. Pitt was ranked second in the country and Fordham fifth. Pitt's coach, Jock Sutherland, had played guard for Pop Warner and ran Warner's single wing as well as any coach of his day,[^sutherland] and his tailbacks had spent the season running over Eastern defenses. All afternoon they ran into Fordham's line, and the game ended 0 to 0. The same two teams had tied 0 to 0 the year before, and they would tie 0 to 0 again in 1937."
         },
         {
           "type": "text",
-          "text": "Defenses had been building walls against the single wing since the 1910s. The oldest was the **7-diamond**: seven linemen shoulder to shoulder along the line, matching the offensive front from end to end, and behind them a diamond of four, one linebacker behind the middle, two defensive halfbacks wider and deeper, and a lone safety twenty yards downfield to field punts. It fit an era when offenses ran on most downs. Packing seven bodies onto the line stopped drives at the source, passes were rare enough for two halfbacks and a safety to cover, and the tailback's threat to quick-kick kept the safety deep."
+          "text": "Fordham's publicist gave the New York papers a name for the linemen, borrowed from an earlier Fordham line: the **Seven Blocks of Granite**.[^granite] Their line coach was Frank Leahy, later the head coach at Notre Dame, and their right guard was a 5-foot-8 New Yorker named Vince Lombardi. Like every lineman of the era they played the whole game, blocking for Fordham's runners and then lining up across from Pitt's. On Thanksgiving a 7 to 6 loss to NYU cost Fordham an invitation to the Rose Bowl, a game Lombardi later called \"the most devastating loss of my life.\""
         }
       ]
     },
     {
-      "title": "Six and two",
+      "title": "Seven men on the line",
       "blocks": [
         {
           "type": "text",
-          "text": "The single wing cracked the seven-man front with the single wing's off-tackle power play, flooding the strong side with blockers until the defense ran out of tacklers. With seven men tied up on the line, only one linebacker stood free to plug the off-tackle hole, and once a lead blocker took him out, the tailback broke straight into the secondary."
+          "text": "The oldest defense built against the single wing was the **7-diamond**: seven linemen shoulder to shoulder, matching the offense's seven from end to end, and behind them a diamond of four. One linebacker stood behind the middle, two defensive halfbacks stood wider and deeper, and a lone safety waited far back to field punts, a 7-1-2-1 in the numbering coaches use.[^names] It suited a game in which offenses ran on almost every down. Seven bodies on the line met the run at its source, passes were rare enough that two halfbacks and a safety could cover them, and the tailback's quick kick kept the safety deep anyway."
         },
         {
           "type": "text",
-          "text": "Through the 1920s and 1930s, defenses answered by shifting to the **6-2**: six linemen on the line, two linebackers behind them, two defensive halfbacks, and a deep safety. Pulling one lineman back a few yards gave the defense a second mobile tackler who could read the play and scrape to the ball. Against single-wing power, that extra linebacker typically shaded toward the strong side, hovering directly over the off-tackle gap.[^names]"
+          "text": "Against the single wing it ran short of tacklers. Warner's unbalanced line and three backs put more blockers on the strong side than the evenly spread seven could match, and on off-tackle power the double-team, the blocking back, the pulling guard and the fullback dealt with the defenders near the hole, until the lone linebacker was the only tackler left there. Once a lead blocker reached him, the tailback was past the line with only the halfbacks and the safety to beat."
+        }
+      ]
+    },
+    {
+      "title": "A lineman steps back",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Through the 1920s and 1930s defenses moved to the **6-2**: six men on the line and a second linebacker behind them, with two halfbacks and a safety as before. Pulling one lineman back a few yards gave the defense a second linebacker who started out of the blockers' reach and could read the backfield before he committed. Against the single wing the extra linebacker usually set up on the strong side, right over the off-tackle hole."
         },
         {
           "type": "text",
-          "text": "That extra run stopper came with a clear vulnerability down the middle of the field. With six linemen rushing and two linebackers charging forward at the snap to meet the run, only three defenders remained deep, leaving a wide pocket open behind the linebackers whenever they bit on a run fake."
+          "text": "The cost was in the middle of the field. With six linemen charging and both linebackers watching the backs, ready to fill against the run, the space behind the linebackers belonged to nobody until the safety came forward, and a single-wing tailback could throw into it."
         }
       ]
     },
@@ -39,55 +48,34 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The diagram below compares three plays from the same single-wing look. First comes off-tackle power against the 6-2. Next comes a play-action pass disguised to look identical to power at the snap: the line fires out, the backs charge toward the hole, and the end slips past the linebackers into the empty middle. Finally, the same pass runs against the **5-3**, which drops one more lineman back into the linebacking corps."
+          "text": "The board runs off-tackle power against the 6-2, then a pass built to look like the power at the snap, with the end slipping past the linebackers into the middle. Last comes the same pass against the **5-3**, which takes one more man off the line and stands him up as a third linebacker."
         },
         {
           "type": "interactive_diagram",
           "id": "board",
           "caption": "The single wing against the 6-2, and then the 5-3. Pick the play with the pills.",
           "task": "Run all three",
-          "goal": "compare",
+          "goal": "watch",
           "options": {
             "play": "six-two"
           }
         },
         {
           "type": "text",
-          "text": "Against off-tackle power, the 6-2 fixes the 7-diamond's problem by stationing a free linebacker right over the hole. Against the play-action pass, however, those two linebackers are keyed on the backfield and charge forward on the fake, clearing out the middle. In the 5-3, a fifth lineman stands up as a third linebacker in the middle; even when the outside pair bite on the run fake, he stays home in the throwing lane."
-        },
-        {
-          "type": "text",
-          "text": "As passing expanded during the 1930s, more teams turned to the 5-3 on likely passing downs or as their base defense, accepting a lighter front against the run in exchange for an extra defender in coverage."
+          "text": "Against the power, the 6-2's second linebacker meets the tailback at the hole. Against the fake, both linebackers read the backs, see power and come forward, and the end catches the ball in the space they left. In the 5-3 the middle linebacker can afford to drop back instead, because two others are already there to meet the run, and the pass goes straight to him."
         }
       ]
     },
     {
-      "title": "Sixty minutes",
+      "title": "Five and three",
       "blocks": [
         {
           "type": "text",
-          "text": "Nearly every player in these formations played both offense and defense for the full sixty minutes. Rosters were small and substitution rules tight, often barring a college player who left the game from re-entering until the next quarter or half.[^platoon] The offensive center doubled as middle linebacker, ends lined up at defensive end, and tailbacks patrolled the secondary as defensive halfbacks. Coaches built defensive schemes around the athletes already on their offensive roster, and they called offensive plays knowing their blockers were also logging dozens of defensive snaps."
+          "text": "As passing grew through the 1930s, teams facing a good passer played a 5-3 on likely passing downs, and some made it their usual front, accepting a lighter front against the run in exchange for a man in the middle of the coverage. The man in the middle needed to tackle like a lineman and read plays like a quarterback. The best of the era was the Giants' Mel Hein, a center on offense and a linebacker on defense for fifteen seasons, who in 1938 became the only center ever voted the NFL's most valuable player."
         },
         {
           "type": "text",
-          "text": "Two-way football produced remarkable all-around athletes. **Bronko Nagurski** starred at both fullback and tackle at Minnesota, earning All-America honors at both positions in 1929. Joining the Chicago Bears in 1930, he ran over tacklers as a fullback on offense and anchored the front as a defensive tackle or linebacker on defense. In the 1933 NFL championship game, taking advantage of the new passing rule his own 1932 jump pass had inspired,[^indoor] Nagurski leaped behind the line and lobbed two short touchdown passes over charging Giants defenders; the second went to end Bill Hewitt, who lateraled to Bill Karr for the winning score.[^bronko]"
-        },
-        {
-          "type": "text",
-          "text": "**Mel Hein** played center and middle linebacker for the New York Giants for fifteen consecutive seasons from 1931 through 1945. In 1938 voters named him the NFL's Most Valuable Player, making him the only center ever named the league's most valuable player. From the middle of the defense, Hein diagnosed plays and called adjustments for his teammates, defining the quarterback-of-the-defense role that later became the middle linebacker in the 4-3."
-        }
-      ]
-    },
-    {
-      "title": "Into the 1940s",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Every front in this lesson began as a wall against the run. Once the T formation and the slimmer 1934 football turned passing into an every-down threat, defenses had to shift bodies deeper into coverage. Coach Greasy Neale's Philadelphia Eagles won back-to-back NFL championships in 1948 and 1949 using the **Eagle defense**, a 5-2 front backed by four defensive backs instead of three.[^eagle] Within a few years, the 4-3 defense also put four defenders deep, relegating the seven-man line to history."
-        },
-        {
-          "type": "text",
-          "text": "Even as formations changed, the trade-off on the 6-2 board stayed. Every defense balances how many tacklers it commits near the line against how many it drops downfield, and the rest of this course follows that balance as passing took over."
+          "text": "Each of these changes moved a lineman back to cover space the passing game had learned to use, and the trend ran on through the 1940s. Greasy Neale's Philadelphia Eagles won the NFL title in 1948 and 1949 with a 5-2 that put four defensive backs behind the line instead of three,[^eagle] and four deep backs have been standard since."
         }
       ]
     },
@@ -97,64 +85,64 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Five questions on early defenses.",
+          "caption": "Five questions on the defenses built against the single wing.",
           "task": "Answer all five",
           "options": {
             "items": [
               {
                 "ask": "Why did early defenses put seven men on the line?",
                 "choices": [
-                  "Most plays were runs, and passing was risky enough that three defenders could cover it",
-                  "Seven linemen were needed to match the seven offensive linemen the rules required",
-                  "The single wing's quick kick forced defenses to rush as many men as possible",
-                  "Defenses had no players fast enough to play linebacker"
+                  "Offenses ran on most downs and rarely threw",
+                  "The rules required seven defenders on the line",
+                  "Rushing seven was the only way to block a quick kick",
+                  "Coaches wanted to match each blocker with one defender"
                 ],
                 "answer": 0,
-                "why": "With offenses running on most downs and throwing rarely, stacking seven tacklers up front made sense. The defense had no matching rule to follow, the quick kick pushed the safety back rather than more men forward, and the diamond did have a linebacker."
+                "why": "With offenses running on most downs and throwing rarely, seven tacklers up front made sense. No rule set the defense's numbers, the quick kick pushed the safety back rather than more men forward, and matching man for man was exactly what the single wing's unbalanced line beat."
               },
               {
                 "ask": "What did the 6-2 gain by taking a lineman off the line?",
                 "choices": [
-                  "A second linebacker free to move to the ball, often right over the off-tackle hole",
-                  "A fourth defender deep against the pass",
-                  "A sixth rusher aimed at the tailback",
-                  "A safety who could play closer to the line"
+                  "A second linebacker, often right over the off-tackle hole",
+                  "A fourth defensive back deep against the pass",
+                  "An extra pass rusher aimed at the tailback",
+                  "A safety free to play up close to the line"
                 ],
                 "answer": 0,
-                "why": "Moving a lineman back gave the 6-2 two mobile linebackers to fill running lanes. A fourth deep back came later with the Eagle 5-2, the 6-2 rushed fewer men, not more, and its safety still played deep."
+                "why": "Moving a lineman back gave the 6-2 two free linebackers to fill running lanes. The fourth deep back came later with the Eagle 5-2, the 6-2 rushed fewer men rather than more, and its safety still played deep."
               },
               {
-                "ask": "Why was the 6-2 weak against a pass that started like a run?",
+                "ask": "A single-wing team fakes its off-tackle power and throws to the end in the middle of the field. Why does this work against the 6-2?",
                 "choices": [
-                  "Its two linebackers came up to stop the run fake, leaving the middle empty in front of the safety",
-                  "It had no linemen to rush",
-                  "Its safety played too close to the line",
-                  "The single wing could not throw"
+                  "Both linebackers come forward for the run fake",
+                  "Its safety plays too close to the line to help",
+                  "Its six linemen are all too slow to rush the passer",
+                  "A lineman covers the end and cannot keep up"
                 ],
                 "answer": 0,
-                "why": "When both linebackers stepped up to defend the run fake, they vacated the middle of the field in front of the deep safety. The 6-2 rushed six, kept its safety deep, and faced single-wing tailbacks who threw regularly."
+                "why": "The 6-2's linebackers were there to stop the power, so a pass that began as power pulled them forward and emptied the middle. Its safety played deep, it rushed six, and no lineman covered the end."
               },
               {
-                "ask": "What does the 5-3 do differently against that pass?",
+                "ask": "What does the 5-3 do differently against that same pass?",
                 "choices": [
-                  "A third linebacker in the middle is still there when the other two bite on the fake",
-                  "It rushes more players",
-                  "It drops both ends into coverage",
-                  "It moves the safety up to the line"
+                  "Its middle linebacker drops into the throwing lane",
+                  "It rushes more players, so the tailback has no time",
+                  "It drops both defensive ends into deep coverage",
+                  "It moves the safety up to the line to stop the fake"
                 ],
                 "answer": 0,
-                "why": "The 5-3 trades a down lineman for a middle linebacker who holds the throwing lane. It rushes fewer linemen, dropping both ends belongs to the umbrella defense, and the safety stays deep."
+                "why": "With three linebackers, two can answer the run fake while the third drops into the middle. The 5-3 rushes fewer men, dropping the ends into coverage came with the Umbrella defense of the 1950 Giants, and the safety still plays deep."
               },
               {
-                "ask": "Why did the 6-2's linebackers bite on a single-wing play-action pass?",
+                "ask": "Which trade-off ran through every front from the 7-diamond to the Eagle 5-2?",
                 "choices": [
-                  "They read the backfield, and the play started exactly like the off-tackle power they were there to stop",
-                  "They were assigned to rush the passer on every play",
-                  "They were watching the receivers and lost sight of the ball",
-                  "The rules kept them from dropping more than five yards"
+                  "A man moved off the line helped against the pass and cost a tackler at the line",
+                  "An extra linebacker left the defense too slow to line up before the snap",
+                  "A deeper front left nobody close enough to block a field goal",
+                  "Moving a lineman back weakened the defense against the quick kick"
                 ],
                 "answer": 0,
-                "why": "The 6-2's whole reason for its linebackers was to meet power at the hole, so a pass that began as power pulled them forward and emptied the middle. They were run defenders, not rushers; watching the backfield, not the receivers, is what fooled them; and nothing limited how deep they could drop."
+                "why": "Every front balanced tacklers near the ball against defenders downfield, and moving a lineman back shifted that balance toward the pass. Lining up was not the issue, kick blocking was not what these fronts were built around, and a deeper defender helped rather than hurt against a quick kick."
               }
             ]
           }
@@ -163,41 +151,31 @@
     }
   ],
   "summary": [
-    "Defenses of the 1910s met the single wing with a **7-diamond** (seven linemen, one linebacker, two halfbacks, and a deep safety) because runs dominated and passes stayed rare.",
-    "The **6-2** pulled one lineman off the line to station a second linebacker over the off-tackle hole, yet its linebackers bit on play-action fakes and left the middle open.",
-    "The **5-3** converted one more lineman into a middle linebacker guarding the throwing lane, illustrating the lasting trade-off between stopping the run and covering passes.",
-    "Tight substitution rules made stars like Bronko Nagurski and Mel Hein **two-way** sixty-minute players; by the late 1940s, the Eagle 5-2 moved a fourth defender deep to counter modern passing."
+    "The **7-diamond** put seven men on the line because offenses ran on most downs, but it came up short of defenders on the single wing's strong side.",
+    "The **6-2** stood a second linebacker over the off-tackle hole, which left space behind its linebackers for a pass faked off the power run.",
+    "The **5-3** added a middle linebacker who could stay home in the throwing lane, giving up some run defense for it.",
+    "Each lineman moved back helped the defense against the pass and cost it a tackler against the run."
   ],
   "footnotes": {
-    "names": {
-      "kind": "technical",
-      "title": "Reading the numbers",
-      "text": "Defenses are named from front to back: a 6-2-2-1 puts six linemen on the line, two linebackers behind them, two defensive halfbacks outside, and one deep safety, usually shortened to the first two digits. The same numbering gives us the 5-3, the 5-2, and the 4-3 of later lessons. Those early defensive halfbacks evolved into today's cornerbacks."
-    },
-    "platoon": {
-      "kind": "technical",
-      "title": "Two platoons",
-      "text": "College football legalized free substitution in 1941, and the NFL followed in 1943 when wartime drafts thinned rosters, allowing separate offensive and defensive units (two platoons). The NFL restricted substitution again after the war before allowing it freely from 1949 and 1950, while colleges limited it from 1953 into the 1960s, sending college players back to two-way football for about a decade."
-    },
-    "indoor": {
+    "sutherland": {
       "kind": "digression",
-      "title": "The 1932 indoor jump pass",
-      "text": "Nagurski's touchdown pass to Red Grange in the 1932 indoor playoff against Portsmouth was disputed because he threw it from closer than five yards behind the line; the NFL dropped that rule the following year, so his passes in the 1933 title game were legal."
-    },
-    "bronko": {
-      "kind": "digression",
-      "title": "Nagurski's comeback",
-      "text": "Nagurski retired after the 1937 season to wrestle professionally, where he earned better pay before bigger crowds. When World War II depleted the Bears' roster in 1943, he returned at age 35 to play tackle and then fullback, scoring a touchdown in Chicago's 41 to 21 NFL championship win over Washington."
-    },
-    "eagle": {
-      "kind": "technical",
-      "title": "How the Eagle defense worked",
-      "text": "Greasy Neale built the Eagle 5-2 in the 1940s to slow the T formation's quick inside runs. Five linemen, with a middle guard over the center, crowded the inside lanes, and two linebackers and four defensive backs covered the flats and receivers downfield."
+      "title": "The coaching dentist",
+      "text": "John Bain \"Jock\" Sutherland came to the United States from Scotland as a teenager, played guard for Warner at Pittsburgh, and earned a degree in dentistry there. He taught at the dental school while he coached, and his Pitt teams of 1924 to 1938 claimed several national titles. He later coached the NFL's Brooklyn Dodgers and Pittsburgh Steelers."
     },
     "granite": {
       "kind": "digression",
-      "title": "The other Seven Blocks",
-      "text": "Fordham's publicist, Tim Cohane, borrowed the nickname from an earlier Fordham line of 1930 and fed it to New York's newspapers. Of the 1936 seven, center Alex Wojciechowicz went on to the Hall of Fame as a player with the Lions and Eagles, and Lombardi became a high school teacher and coach in New Jersey before he reached the NFL as an assistant with the Giants in 1954."
+      "title": "Where the name came from",
+      "text": "Fordham's publicist, Tim Cohane, borrowed the nickname from an earlier Fordham line of 1930 and gave it to New York's sportswriters. Of the 1936 seven, center Alex Wojciechowicz reached the Hall of Fame as a player with the Lions and Eagles. Lombardi taught and coached at a high school in New Jersey before he reached the NFL as a Giants assistant in 1954."
+    },
+    "names": {
+      "kind": "technical",
+      "title": "Reading the numbers",
+      "text": "Defenses are named from front to back: a 6-2-2-1 puts six linemen on the line, two linebackers behind them, two defensive halfbacks and one deep safety, and is usually shortened to its first two digits. The same numbering gives the 5-3, the 5-2 and the 4-3. The defensive halfbacks of that era became today's cornerbacks."
+    },
+    "eagle": {
+      "kind": "technical",
+      "title": "The Eagle defense",
+      "text": "Neale's 5-2 put a middle guard over the center and four linemen beside him to crowd the inside running lanes of the T formation, with two linebackers behind them. Its four defensive backs covered the short areas near the sidelines and the deep field."
     }
   }
 }

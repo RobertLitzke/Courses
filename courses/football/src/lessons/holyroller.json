@@ -1,156 +1,156 @@
 {
- "id": "holyroller",
- "n": 202,
- "branch": "plays",
- "needs": [
-  "westcoast"
- ],
- "title": "How did a fumble change the rule book?",
- "teaches": "The Holy Roller of September 1978, the officials' ruling, the fumble rule of 1979, and the Miracle at the Meadowlands that made the kneel-down routine",
- "parts": [
-  {
-   "title": "Ten seconds in San Diego",
-   "blocks": [
+  "id": "holyroller",
+  "n": 202,
+  "branch": "plays",
+  "needs": [
+    "toe"
+  ],
+  "title": "How did a fumble change the rule book?",
+  "teaches": "The Holy Roller of September 1978, the officials' ruling, the fumble rule of 1979, and the Miracle at the Meadowlands that made the kneel-down routine",
+  "parts": [
     {
-     "type": "text",
-     "text": "On September 10, 1978, in the second week of the season, the Oakland Raiders trailed the San Diego Chargers 20 to 14 with ten seconds left. Oakland had the ball at the San Diego 14. Ken Stabler dropped back, found nobody open, and felt the Chargers' linebacker Woodrow Lowe wrap him up at the 24. The play that followed led the league to rewrite its fumble rule."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The Holy Roller, reconstructed. The two pills run the same motion under the rules of 1978 and under the rule written for 1979.",
-     "task": "Run it under each rule and read the result.",
-     "goal": "read",
-     "options": {
-      "play": "holy-roller"
-     }
-    },
-    {
-     "type": "text",
-     "text": "As Lowe pulled him down, the ball left Stabler's hand and bounced forward. Pete Banaszak, the running back, reached it at the 12, and instead of falling on it he pushed it on toward the goal line. Dave Casper, the tight end, caught up with it at about the 5, batted it ahead, kicked it into the end zone and fell on it as time ran out. Errol Mann kicked the extra point, and Oakland won 21 to 20."
-    }
-   ]
-  },
-  {
-   "title": "The ruling",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Referee Jerry Markbreit's crew ruled that Stabler had fumbled and Casper had recovered in the end zone. A forward pass that fell incomplete would have ended the game, so the question was whether Stabler had thrown the ball or lost it, and then whether Banaszak and Casper had batted it forward on purpose, which was illegal. The officials said they could not tell intent from the field, and there was no replay to consult.[^markbreit]"
-    },
-    {
-     "type": "text",
-     "text": "Stabler said for years that he had fumbled, then told NFL Films in 2008 that he had flipped the ball forward deliberately. Banaszak and Casper later said they had pushed and batted it toward the end zone on purpose, as the Chargers had claimed at the time.[^names] In Oakland the play was the Holy Roller; in San Diego it became the Immaculate Deception, the name Oakland's own fans had given Pittsburgh's Immaculate Reception six years earlier."
-    }
-   ]
-  },
-  {
-   "title": "Only the fumbler",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The league rewrote the fumble rule before the 1979 season. On fourth down, and in the last two minutes of either half, only the player who fumbled may recover the ball and advance it. If a teammate recovers it, the ball comes back to the spot of the fumble, or to the spot of recovery if that is behind it. The rule changed how teams play the end of close games, because an offense can no longer push a loose ball forward for a score with the clock running out."
-    },
-    {
-     "type": "text",
-     "text": "Under that rule the Holy Roller gives Oakland the ball at the San Diego 24 with no time left, and San Diego wins 20 to 14. It is still in the rule book."
-    }
-   ]
-  },
-  {
-   "title": "The Miracle at the Meadowlands",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Ten weeks later, on November 19, 1978, the New York Giants led the Philadelphia Eagles 17 to 12 with about 30 seconds left and the ball. A kneel-down would have ended the game. Instead the Giants' offensive coordinator, Bob Gibson, called a handoff, and quarterback Joe Pisarcik fumbled the exchange with fullback Larry Csonka. Herm Edwards of the Eagles picked up the bouncing ball and ran 26 yards for the winning touchdown.[^herm]"
-    },
-    {
-     "type": "text",
-     "text": "The Giants fired Gibson the next day. Kneeling had been an option before, but after Pisarcik's fumble leading teams used it almost every time. The **victory formation**, a quarterback taking the snap and kneeling with backs set behind him to recover any loose ball, became the usual way to end a game a team was winning."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the Holy Roller.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "On the Holy Roller in 1978, what did the officials have to decide?",
-        "choices": [
-         "Whether Stabler fumbled or passed, and whether the batting was deliberate",
-         "Whether Lowe's tackle was roughing the passer, which would replay the down",
-         "Whether Casper had stepped out of the end zone before recovering",
-         "Whether the clock had run out before Oakland snapped the ball"
-        ],
-        "answer": 0,
-        "why": "An incomplete forward pass would have ended the game; a fumble, advanced by accident, stayed live. Lowe's tackle was legal, Casper stayed in the end zone, and the snap came with time left."
-       },
-       {
-        "ask": "What does the fumble rule written for 1979 say?",
-        "choices": [
-         "On fourth down or in the last two minutes of a half, only the fumbler may advance a fumble",
-         "Any fumble in the last two minutes of a half is dead at the spot where it is recovered",
-         "Any forward fumble in the last two minutes of a half is ruled an incomplete pass",
-         "After a fourth-down fumble the defense gets the ball wherever it is recovered"
-        ],
-        "answer": 0,
-        "why": "Only the fumbler may advance it in those situations, and a teammate's recovery comes back to the fumble spot. The ball is not dead wherever recovered, a forward fumble is not ruled a pass, and the defense still has to recover it."
-       },
-       {
-        "ask": "Under the 1979 rule, how would the Holy Roller have ended?",
-        "choices": [
-         "San Diego wins, with Oakland's ball at the 24 and no time left",
-         "Oakland wins, because Casper recovered in the end zone",
-         "San Diego wins on a penalty for batting the ball",
-         "The down is replayed, because the officials could not judge intent"
-        ],
-        "answer": 0,
-        "why": "Casper was not the fumbler, so the ball comes back to the spot of the fumble with the clock at zero. His recovery would not count, no batting penalty is needed to decide it, and there is no replay of the down."
-       },
-       {
-        "ask": "What changed after the Giants fumbled away a win in November 1978?",
-        "choices": [
-         "Leading teams began kneeling at the end instead of handing off",
-         "The league banned handoffs in the final minute of a game",
-         "Fumble returns for touchdowns began to be reviewed by replay",
-         "Head coaches took over calling plays in the final two minutes"
-        ],
-        "answer": 0,
-        "why": "After Pisarcik's fumble, kneeling became the routine finish. No rule banned handoffs, replay did not exist yet, and no rule moved play calling to head coaches."
-       }
+      "title": "Ten seconds in San Diego",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On September 10, 1978, in the second week of the season, the Oakland Raiders trailed the San Diego Chargers 20 to 14 with ten seconds left. Oakland had the ball at the San Diego 14. Ken Stabler dropped back, found nobody open, and felt the Chargers' linebacker Woodrow Lowe wrap him up at the 24. The play that followed led the league to rewrite its fumble rule."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The Holy Roller, reconstructed. The two pills run the same motion under the rules of 1978 and under the rule written for 1979.",
+          "task": "Run it under each rule and read the result.",
+          "goal": "read",
+          "options": {
+            "play": "holy-roller"
+          }
+        },
+        {
+          "type": "text",
+          "text": "As Lowe pulled him down, the ball left Stabler's hand and bounced forward. Pete Banaszak, the running back, reached it at the 12, and instead of falling on it he pushed it on toward the goal line. Dave Casper, the tight end, caught up with it at about the 5, batted it ahead, kicked it into the end zone and fell on it as time ran out. Errol Mann kicked the extra point, and Oakland won 21 to 20."
+        }
       ]
-     }
+    },
+    {
+      "title": "The ruling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Referee Jerry Markbreit's crew ruled that Stabler had fumbled and Casper had recovered in the end zone. A forward pass that fell incomplete would have ended the game, so the question was whether Stabler had thrown the ball or lost it, and then whether Banaszak and Casper had batted it forward on purpose, which was illegal. The officials said they could not tell intent from the field, and there was no replay to consult.[^markbreit]"
+        },
+        {
+          "type": "text",
+          "text": "Stabler said for years that he had fumbled, then told NFL Films in 2008 that he had flipped the ball forward deliberately. Banaszak and Casper later said they had pushed and batted it toward the end zone on purpose, as the Chargers had claimed at the time.[^names] In Oakland the play was the Holy Roller; in San Diego it became the Immaculate Deception, the name Oakland's own fans had given Pittsburgh's Immaculate Reception six years earlier."
+        }
+      ]
+    },
+    {
+      "title": "Only the fumbler",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The league rewrote the fumble rule before the 1979 season. On fourth down, and in the last two minutes of either half, only the player who fumbled may recover the ball and advance it. If a teammate recovers it, the ball comes back to the spot of the fumble, or to the spot of recovery if that is behind it. The rule changed how teams play the end of close games, because an offense can no longer push a loose ball forward for a score with the clock running out."
+        },
+        {
+          "type": "text",
+          "text": "Under that rule the Holy Roller gives Oakland the ball at the San Diego 24 with no time left, and San Diego wins 20 to 14. It is still in the rule book."
+        }
+      ]
+    },
+    {
+      "title": "The Miracle at the Meadowlands",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ten weeks later, on November 19, 1978, the New York Giants led the Philadelphia Eagles 17 to 12 with about 30 seconds left and the ball. A kneel-down would have ended the game. Instead the Giants' offensive coordinator, Bob Gibson, called a handoff, and quarterback Joe Pisarcik fumbled the exchange with fullback Larry Csonka. Herm Edwards of the Eagles picked up the bouncing ball and ran 26 yards for the winning touchdown.[^herm]"
+        },
+        {
+          "type": "text",
+          "text": "The Giants fired Gibson the next day. Kneeling had been an option before, but after Pisarcik's fumble leading teams used it almost every time. The **victory formation**, a quarterback taking the snap and kneeling with backs set behind him to recover any loose ball, became the usual way to end a game a team was winning."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the Holy Roller.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "On the Holy Roller in 1978, what did the officials have to decide?",
+                "choices": [
+                  "Whether Stabler fumbled or passed, and whether the batting was deliberate",
+                  "Whether Lowe's tackle was roughing the passer, which would replay the down",
+                  "Whether Casper had stepped out of the end zone before recovering",
+                  "Whether the clock had run out before Oakland snapped the ball"
+                ],
+                "answer": 0,
+                "why": "An incomplete forward pass would have ended the game; a fumble, advanced by accident, stayed live. Lowe's tackle was legal, Casper stayed in the end zone, and the snap came with time left."
+              },
+              {
+                "ask": "What does the fumble rule written for 1979 say?",
+                "choices": [
+                  "On fourth down or in the last two minutes of a half, only the fumbler may advance a fumble",
+                  "Any fumble in the last two minutes of a half is dead at the spot where it is recovered",
+                  "Any forward fumble in the last two minutes of a half is ruled an incomplete pass",
+                  "After a fourth-down fumble the defense gets the ball wherever it is recovered"
+                ],
+                "answer": 0,
+                "why": "Only the fumbler may advance it in those situations, and a teammate's recovery comes back to the fumble spot. The ball is not dead wherever recovered, a forward fumble is not ruled a pass, and the defense still has to recover it."
+              },
+              {
+                "ask": "Under the 1979 rule, how would the Holy Roller have ended?",
+                "choices": [
+                  "San Diego wins, with Oakland's ball at the 24 and no time left",
+                  "Oakland wins, because Casper recovered in the end zone",
+                  "San Diego wins on a penalty for batting the ball",
+                  "The down is replayed, because the officials could not judge intent"
+                ],
+                "answer": 0,
+                "why": "Casper was not the fumbler, so the ball comes back to the spot of the fumble with the clock at zero. His recovery would not count, no batting penalty is needed to decide it, and there is no replay of the down."
+              },
+              {
+                "ask": "What changed after the Giants fumbled away a win in November 1978?",
+                "choices": [
+                  "Leading teams began kneeling at the end instead of handing off",
+                  "The league banned handoffs in the final minute of a game",
+                  "Fumble returns for touchdowns began to be reviewed by replay",
+                  "Head coaches took over calling plays in the final two minutes"
+                ],
+                "answer": 0,
+                "why": "After Pisarcik's fumble, kneeling became the routine finish. No rule banned handoffs, replay did not exist yet, and no rule moved play calling to head coaches."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Trailing San Diego 20 to 14 with ten seconds left in 1978, Oakland scored when Stabler's forward fumble was batted into the end zone and recovered by Casper.",
+    "The officials could not judge intent, though Stabler, Banaszak and Casper each later said they had moved the ball forward on purpose.",
+    "Since 1979, only the player who fumbles may advance the ball on fourth down or in the last two minutes of a half.",
+    "After the Giants fumbled away a won game in November 1978, leading teams began ending games in the **victory formation**."
+  ],
+  "footnotes": {
+    "markbreit": {
+      "kind": "digression",
+      "title": "The referee",
+      "text": "Jerry Markbreit went on to referee four Super Bowls, a record when he retired after the 1998 season. On the Holy Roller his crew had to rule on intent, which no official can see."
+    },
+    "names": {
+      "kind": "technical",
+      "title": "Batting the ball",
+      "text": "Batting a loose ball toward the opponent's goal line was already illegal in 1978, and so was kicking it deliberately. The problem for the officials was that both fouls depend on intent, and a player falling on a bouncing ball can knock it forward by accident."
+    },
+    "herm": {
+      "kind": "digression",
+      "title": "The man who scored",
+      "text": "Herm Edwards, an undrafted cornerback, later coached the New York Jets and the Kansas City Chiefs. He is remembered for a news conference line about the purpose of games: \"You play to win the game.\""
+    }
   }
- ],
- "summary": [
-  "Trailing San Diego 20 to 14 with ten seconds left in 1978, Oakland scored when Stabler's forward fumble was batted into the end zone and recovered by Casper.",
-  "The officials could not judge intent, though Stabler, Banaszak and Casper each later said they had moved the ball forward on purpose.",
-  "Since 1979, only the player who fumbles may advance the ball on fourth down or in the last two minutes of a half.",
-  "After the Giants fumbled away a won game in November 1978, leading teams began ending games in the **victory formation**."
- ],
- "footnotes": {
-  "markbreit": {
-   "kind": "digression",
-   "title": "The referee",
-   "text": "Jerry Markbreit went on to referee four Super Bowls, a record when he retired after the 1998 season. On the Holy Roller his crew had to rule on intent, which no official can see."
-  },
-  "names": {
-   "kind": "technical",
-   "title": "Batting the ball",
-   "text": "Batting a loose ball toward the opponent's goal line was already illegal in 1978, and so was kicking it deliberately. The problem for the officials was that both fouls depend on intent, and a player falling on a bouncing ball can knock it forward by accident."
-  },
-  "herm": {
-   "kind": "digression",
-   "title": "The man who scored",
-   "text": "Herm Edwards, an undrafted cornerback, later coached the New York Jets and the Kansas City Chiefs. He is remembered for a news conference line about the purpose of games: \"You play to win the game.\""
-  }
- }
 }

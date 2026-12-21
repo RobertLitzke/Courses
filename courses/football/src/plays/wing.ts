@@ -18,16 +18,16 @@ const d = (id: string, label: string, path: Key[], key?: boolean): PlayerDef => 
 
 /** The single-wing offense running off-tackle power to the right. */
 const powerOffense = (): PlayerDef[] => [
-  o('LE', 'E', [[-3.6, -1, 0], [-2.9, 0.1, 0.6]], 'block'),
+  o('LE', 'E', [[-3.6, -1, 0], [-2.9, 0.1, 0.6], [-2.8, 0.5, 2.8]], 'block'),
   o('LG', 'G', [[-1.8, -1, 0], [-1.6, -2.2, 0.3], [4.6, -1.8, 0.9], [7.0, 0.8, 1.3], [7.2, 6.0, 2.0]], 'block'),
-  o('C', 'C', [[0, -1, 0], [-0.5, 0.2, 0.5]], 'block'),
-  o('RG', 'G', [[1.8, -1, 0], [1.6, 0.3, 0.5]], 'block'),
-  o('LT', 'T', [[3.6, -1, 0], [3.5, 0.3, 0.5]], 'block'),
-  o('RT', 'T', [[5.4, -1, 0], [5.6, 0.4, 0.5], [5.0, 1.8, 1.2]], 'block'),
-  o('RE', 'E', [[7.2, -1, 0], [6.8, 0.4, 0.5], [5.9, 2.0, 1.2]], 'block'),
+  o('C', 'C', [[0, -1, 0], [-0.5, 0.2, 0.5], [-0.3, 0.6, 2.8]], 'block'),
+  o('RG', 'G', [[1.8, -1, 0], [1.6, 0.3, 0.5], [1.8, 0.7, 2.8]], 'block'),
+  o('LT', 'T', [[3.6, -1, 0], [3.5, 0.3, 0.5], [3.7, 0.6, 2.8]], 'block'),
+  o('RT', 'T', [[5.4, -1, 0], [5.6, 0.4, 0.5], [5.0, 1.8, 1.2], [4.8, 2.5, 2.8]], 'block'),
+  o('RE', 'E', [[7.2, -1, 0], [6.8, 0.4, 0.5], [5.9, 2.0, 1.2], [5.9, 2.7, 2.8]], 'block'),
   o('BB', 'BB', [[2.7, -2.2, 0], [6.6, -1.6, 0.6], [8.7, 0.0, 1.0]], 'block'),
   o('WB', 'WB', [[8.6, -2.0, 0], [9.6, 1.0, 0.6], [10.2, 5.4, 1.4]], 'block'),
-  o('FB', 'FB', [[1.2, -4.6, 0], [4.6, -3.2, 0.6], [7.2, -0.8, 1.1], [7.4, 3.0, 1.5]], 'block'),
+  o('FB', 'FB', [[1.2, -4.6, 0], [4.6, -3.2, 0.6], [7.2, -0.8, 1.1], [7.0, 3.0, 1.5], [6.2, 5.4, 2.1], [6.0, 6.6, 2.8]], 'block'),
   o('TB', 'TB', [[-0.4, -5.4, 0], [1.8, -5.0, 0.5], [5.6, -2.8, 1.0], [7.2, 0.0, 1.35], [7.6, 4.0, 1.8], [8.4, 8.5, 2.4], [8.6, 10.5, 2.8]]),
 ];
 
@@ -53,11 +53,11 @@ export const singleWing: Play = {
   players: [
     ...powerOffense(),
     d('E1', 'E', [[-4.8, 1, 0], [-3.0, -2.2, 1.0], [1.5, -1.5, 2.0], [4.0, 0, 2.8]]),
-    d('T1', 'T', [[-2.6, 1, 0], [-2.6, 1.4, 0.6]]),
-    d('G1', 'G', [[-0.6, 1, 0], [-0.6, 1.2, 0.5]]),
-    d('MC', 'C', [[1.4, 1, 0], [1.6, 1.2, 0.5]]),
-    d('G2', 'G', [[3.6, 1, 0], [3.4, 1.0, 0.5]]),
-    d('T2', 'T', [[6.3, 1, 0], [6.1, 1.2, 0.5], [5.5, 2.9, 1.2], [5.3, 3.4, 2.0]]),
+    d('T1', 'T', [[-2.6, 1, 0], [-2.6, 1.4, 0.6], [-2.4, 1.9, 2.8]]),
+    d('G1', 'G', [[-0.6, 1, 0], [-0.6, 1.2, 0.5], [-0.2, 1.6, 2.8]]),
+    d('MC', 'C', [[1.4, 1, 0], [1.6, 1.2, 0.5], [2.0, 1.7, 2.8]]),
+    d('G2', 'G', [[3.6, 1, 0], [3.4, 1.0, 0.5], [3.8, 1.6, 2.8]]),
+    d('T2', 'T', [[6.3, 1, 0], [6.1, 1.2, 0.5], [5.5, 2.9, 1.2], [5.4, 3.6, 2.8]]),
     d('E2', 'E', [[9.2, 1, 0], [8.9, 0.6, 0.6], [9.8, 0.0, 1.2]], true),
     d('M', 'L', [[2.6, 4, 0], [4.6, 3.8, 0.8], [6.6, 4.4, 1.5]]),
     d('HL', 'H', [[-7, 7.5, 0], [2.0, 10.0, 1.6], [7.8, 11.4, 2.8]]),
@@ -82,7 +82,7 @@ export const singleWing: Play = {
     { t: 0, label: 'Snap', text: 'The ball goes straight back five yards to the tailback. Both tackles line up right of the center, so the right side has four linemen and the wingback outside them.' },
     { t: 0.5, label: 'Blocks', text: 'The end and the tackle double-team the defensive tackle over the hole, the blocking back heads for the defensive end, and the left guard pulls behind the line to lead.' },
     { t: 1.0, label: 'Read', text: 'The tailback has the ball and a crowd of blockers ahead of him. Where he cuts depends on what the end did with the blocking back.' },
-    { t: 1.4, label: 'Through', text: 'The fullback and the pulling guard turn upfield and take the linebacker and the safety. The runner follows them.' },
+    { t: 1.4, label: 'Through', text: 'The pulling guard turns upfield through the hole and the fullback walls off the inside. The runner follows them.' },
   ],
   read: {
     t: 1.0,
@@ -123,8 +123,8 @@ export const sixTwo: Play = {
     d('E1', 'E', [[-4.6, 1, 0], [-3.0, -2.2, 1.0], [1.5, -1.5, 2.0]]),
     d('T1', 'T', [[-2.0, 1, 0], [-2.2, 1.4, 0.6]]),
     d('G1', 'G', [[0.9, 1, 0], [0.8, 1.2, 0.5]]),
-    d('G2', 'G', [[3.6, 1, 0], [3.4, 1.0, 0.5]]),
-    d('T2', 'T', [[6.3, 1, 0], [6.1, 1.2, 0.5], [5.5, 2.9, 1.2], [5.3, 3.4, 2.0]]),
+    d('G2', 'G', [[3.6, 1, 0], [3.4, 1.0, 0.5], [3.8, 1.6, 2.8]]),
+    d('T2', 'T', [[6.3, 1, 0], [6.1, 1.2, 0.5], [5.5, 2.9, 1.2], [5.4, 3.6, 2.8]]),
     d('E2', 'E', [[9.2, 1, 0], [8.9, 0.6, 0.6], [9.8, 0.0, 1.2]]),
     d('LB1', 'L', [[0.6, 4.2, 0], [3.4, 3.8, 0.8], [5.2, 3.2, 1.4]]),
     d('LB2', 'L', [[5.6, 4.2, 0], [7.0, 2.6, 0.9], [7.4, 1.6, 1.3]]),
@@ -174,6 +174,6 @@ export const sixTwo: Play = {
   beats: [
     { t: 0, label: 'Snap', text: 'The defense has six on the line and two linebackers behind them, with two halfbacks and a safety deep. The single wing snaps the ball to its tailback.' },
     { t: 0.6, label: 'Fake', text: 'The play starts like the power: the line blocks, the backs head for the off-tackle hole, and the defense reacts to what it sees.' },
-    { t: 1.5, label: 'Decide', text: 'If the tailback still has the ball and has not crossed the line, he can throw it. Watch what the linebackers did.' },
+    { t: 1.5, label: 'Decide', text: 'The tailback still has the ball, five yards behind the line, so he can throw it. Watch what the linebackers did.' },
   ],
 };

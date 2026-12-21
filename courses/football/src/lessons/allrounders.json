@@ -1,227 +1,227 @@
 {
- "id": "allrounders",
- "n": 101,
- "branch": "greats",
- "needs": [
-  "pros"
- ],
- "title": "Who could do everything on a football field?",
- "teaches": "Jim Thorpe, Ernie Nevers and Sammy Baugh: running, passing, kicking and defending in the years when players went both ways",
- "parts": [
-  {
-   "title": "Ninety-seven yards at West Point",
-   "blocks": [
+  "id": "allrounders",
+  "n": 101,
+  "branch": "greats",
+  "needs": [
+    "option"
+  ],
+  "title": "Who could do everything on a football field?",
+  "teaches": "Jim Thorpe, Ernie Nevers and Sammy Baugh: running, passing, kicking and defending in the years when players went both ways",
+  "parts": [
     {
-     "type": "text",
-     "text": "On November 9, 1912, Carlisle played Army at West Point. Jim Thorpe had come home that summer from the Stockholm Olympics with gold medals in the pentathlon and decathlon,[^platoon] and Army's cadets, among them a halfback named Dwight Eisenhower, had spent the week preparing for him. Early in the game Thorpe returned a kick 92 yards for a touchdown, and a Carlisle penalty brought it back. On the next play he ran 97 yards for the touchdown that counted. Carlisle won 27 to 6.[^ike]"
-    },
-    {
-     "type": "text",
-     "text": "Thorpe also passed, punted, drop-kicked field goals and tackled, all in the same afternoon, because the rules of his time asked it of everyone. A college player who left the game could not return until the next quarter, so the eleven who started usually finished, on offense, on defense and on every kick."
-    }
-   ]
-  },
-  {
-   "title": "Sixty minutes, every week",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Substitution rules shaped what a great player had to do. Through the 1930s, college and pro rules limited when a replaced player could come back, and coaches built teams of two-way players who rarely came off the field. The single wing's tailback, who took the snap a few yards deep, had to carry, throw and punt; a lineman blocked on one snap and rushed the passer on the next; the halfback who carried the ball was also the defensive back who tried to stop the other team's runner.[^rules]"
-    },
-    {
-     "type": "text",
-     "text": "Stamina counted as much as skill. In 1926 Ernie Nevers, Stanford's fullback, signed with the Duluth Eskimos, a team with no home games to speak of that traveled the country as a touring attraction. Duluth played 29 games that season, 14 of them league games and the rest exhibitions, and Nevers is credited with playing 1,714 of a possible 1,740 minutes, carrying the ball, throwing it, kicking the extra points and playing linebacker."
-    }
-   ]
-  },
-  {
-   "title": "Forty points in one afternoon",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "On Thanksgiving Day, November 28, 1929, Nevers, by then with the Chicago Cardinals, played the Bears. He scored six rushing touchdowns and kicked four extra points, all 40 of his team's points in a 40 to 6 win. Nearly a century later it is still the NFL record for points by one player in a game."
-    },
-    {
-     "type": "diagram",
-     "id": "scale",
-     "caption": "The most points scored by one player in an NFL game.",
-     "options": {
-      "title": "Points in one NFL game",
-      "unit": "points",
-      "items": [
-       {
-        "label": "Ernie Nevers, 1929",
-        "value": 40,
-        "color": "offense",
-        "bold": true
-       },
-       {
-        "label": "Dub Jones, 1951",
-        "value": 36,
-        "color": "steel"
-       },
-       {
-        "label": "Gale Sayers, 1965",
-        "value": 36,
-        "color": "steel"
-       },
-       {
-        "label": "Alvin Kamara, 2020",
-        "value": 36,
-        "color": "steel"
-       }
-      ],
-      "note": "Source: Pro Football Hall of Fame"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Pop Warner, the coach who built Carlisle's single wing, later coached Nevers at Stanford. Asked which of the two was the greater player, Warner named Nevers, for his effort as much as his skill. In 1950 the Associated Press asked sportswriters to name the greatest football player of the half-century, and they chose Thorpe.[^nevers]"
-    }
-   ]
-  },
-  {
-   "title": "Leading the league three ways",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Sammy Baugh came into the NFL in 1937 as Washington's tailback and became the first great quarterback of the T formation, in which the quarterback takes the snap directly from the center, when Washington switched to it in the 1940s. He also punted and played safety. In 1943 he finished first in the league in passing, in punting with an average of 45.9 yards, and in interceptions on defense with 11, and no other player has topped all three in one season."
-    },
-    {
-     "type": "text",
-     "text": "In one game that year, a 42 to 20 win over Detroit, he threw four touchdown passes and intercepted four. His 51.4-yard punting average in 1940 stood as the NFL record until Ryan Stonehouse beat it in 2022, and his 70.3 percent completion rate in 1945 lasted until 1982. Baugh played until 1952, by which time free substitution had changed what was asked of a player like him."
-    },
-    {
-     "type": "diagram",
-     "id": "timeline",
-     "caption": "Three all-rounders and the end of the two-way game.",
-     "options": {
-      "events": [
-       {
-        "at": 1912,
-        "label": "Thorpe's Olympic golds and the Army game"
-       },
-       {
-        "at": 1926,
-        "label": "Nevers plays nearly every minute for Duluth"
-       },
-       {
-        "at": 1929,
-        "label": "Nevers scores 40 points against the Bears"
-       },
-       {
-        "at": 1943,
-        "label": "Baugh leads in passing, punting and interceptions; wartime free substitution"
-       },
-       {
-        "at": 1950,
-        "label": "NFL adopts free substitution for good"
-       }
-      ],
-      "spacing": "time"
-     }
-    }
-   ]
-  },
-  {
-   "title": "Specialists take over",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The NFL allowed unlimited substitution in 1943, during the war, when rosters were thin, and made it permanent in 1950. Coaches who could now send in fresh players on every down began to build separate offensive and defensive units, called platoons, and then players who did only one job, such as a punter or a passer. College football went back and forth, restricting substitution again in 1953 before allowing two platoons for good in the 1960s."
-    },
-    {
-     "type": "text",
-     "text": "A few players still went both ways for a season or a few games when a team was short of men, but by the late 1950s an all-rounder in the NFL was a curiosity. Chuck Bednarik, who played center and linebacker through the 1960 championship game, is usually named as the last."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the all-rounders.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "Why did early football stars run, pass, kick and tackle in the same game?",
-        "choices": [
-         "Substitution rules kept starters on the field for most of the game",
-         "Rosters were capped at fifteen players in the NFL's early years",
-         "Coaches believed specialists slowed the pace of a game",
-         "Kicking and passing were the quarterback's job by rule"
-        ],
-        "answer": 0,
-        "why": "A replaced player could not come straight back, so starters played both ways. No fifteen-man cap or rule tying kicks to one position existed, and coaches built specialists as soon as substitution allowed them."
-       },
-       {
-        "ask": "What NFL record has Ernie Nevers held since 1929?",
-        "choices": [
-         "Most points by one player in a game, 40",
-         "Most rushing touchdowns in one game, 8",
-         "Most minutes played in a season, 1,740",
-         "Most extra points kicked in one game, 10"
-        ],
-        "answer": 0,
-        "why": "Nevers scored six touchdowns and kicked four extra points for all 40 of the Cardinals' points. He ran for six touchdowns, not eight, kicked four extra points, and 1,740 was the number of minutes available to him in 1926, not a record."
-       },
-       {
-        "ask": "What did Sammy Baugh do in 1943 that no other player has done?",
-        "choices": [
-         "Led the NFL in passing, punting and interceptions",
-         "Threw and caught a touchdown pass in the title game",
-         "Led the NFL in passing and in rushing touchdowns",
-         "Played every minute of every game that season"
-        ],
-        "answer": 0,
-        "why": "Baugh finished first in a passing category, a kicking category and a defensive one. He was not a receiver or a leading rusher, and the lesson's iron man of minutes was Nevers in 1926."
-       },
-       {
-        "ask": "What ended the era of the all-rounder in the NFL?",
-        "choices": [
-         "Free substitution, allowed in 1943 and permanent in 1950",
-         "The forward pass, legal from 1906",
-         "The 1933 rule letting passers throw from anywhere behind the line",
-         "The slimmer ball adopted in 1934"
-        ],
-        "answer": 0,
-        "why": "Once coaches could change players on every down, they built units and specialists. The pass, the 1933 rule and the slimmer ball all came while two-way players still ruled; Baugh himself threw that ball for years as a two-way man."
-       }
+      "title": "Ninety-seven yards at West Point",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On November 9, 1912, Carlisle played Army at West Point. Jim Thorpe had come home that summer from the Stockholm Olympics with gold medals in the pentathlon and decathlon,[^platoon] and Army's cadets, among them a halfback named Dwight Eisenhower, had spent the week preparing for him. Early in the game Thorpe returned a kick 92 yards for a touchdown, and a Carlisle penalty brought it back. On the next play he ran 97 yards for the touchdown that counted. Carlisle won 27 to 6.[^ike]"
+        },
+        {
+          "type": "text",
+          "text": "Thorpe also passed, punted, drop-kicked field goals and tackled, all in the same afternoon, because the rules of his time asked it of everyone. A college player who left the game could not return until the next quarter, so the eleven who started usually finished, on offense, on defense and on every kick."
+        }
       ]
-     }
+    },
+    {
+      "title": "Sixty minutes, every week",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Substitution rules shaped what a great player had to do. Through the 1930s, college and pro rules limited when a replaced player could come back, and coaches built teams of two-way players who rarely came off the field. The single wing's tailback, who took the snap a few yards deep, had to carry, throw and punt; a lineman blocked on one snap and rushed the passer on the next; the halfback who carried the ball was also the defensive back who tried to stop the other team's runner.[^rules]"
+        },
+        {
+          "type": "text",
+          "text": "Stamina counted as much as skill. In 1926 Ernie Nevers, Stanford's fullback, signed with the Duluth Eskimos, a team with no home games to speak of that traveled the country as a touring attraction. Duluth played 29 games that season, 14 of them league games and the rest exhibitions, and Nevers is credited with playing 1,714 of a possible 1,740 minutes, carrying the ball, throwing it, kicking the extra points and playing linebacker."
+        }
+      ]
+    },
+    {
+      "title": "Forty points in one afternoon",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On Thanksgiving Day, November 28, 1929, Nevers, by then with the Chicago Cardinals, played the Bears. He scored six rushing touchdowns and kicked four extra points, all 40 of his team's points in a 40 to 6 win. Nearly a century later it is still the NFL record for points by one player in a game."
+        },
+        {
+          "type": "diagram",
+          "id": "scale",
+          "caption": "The most points scored by one player in an NFL game.",
+          "options": {
+            "title": "Points in one NFL game",
+            "unit": "points",
+            "items": [
+              {
+                "label": "Ernie Nevers, 1929",
+                "value": 40,
+                "color": "offense",
+                "bold": true
+              },
+              {
+                "label": "Dub Jones, 1951",
+                "value": 36,
+                "color": "steel"
+              },
+              {
+                "label": "Gale Sayers, 1965",
+                "value": 36,
+                "color": "steel"
+              },
+              {
+                "label": "Alvin Kamara, 2020",
+                "value": 36,
+                "color": "steel"
+              }
+            ],
+            "note": "Source: Pro Football Hall of Fame"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Pop Warner, the coach who built Carlisle's single wing, later coached Nevers at Stanford. Asked which of the two was the greater player, Warner named Nevers, for his effort as much as his skill. In 1950 the Associated Press asked sportswriters to name the greatest football player of the half-century, and they chose Thorpe.[^nevers]"
+        }
+      ]
+    },
+    {
+      "title": "Leading the league three ways",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sammy Baugh came into the NFL in 1937 as Washington's tailback and became the first great quarterback of the T formation, in which the quarterback takes the snap directly from the center, when Washington switched to it in the 1940s. He also punted and played safety. In 1943 he finished first in the league in passing, in punting with an average of 45.9 yards, and in interceptions on defense with 11, and no other player has topped all three in one season."
+        },
+        {
+          "type": "text",
+          "text": "In one game that year, a 42 to 20 win over Detroit, he threw four touchdown passes and intercepted four. His 51.4-yard punting average in 1940 stood as the NFL record until Ryan Stonehouse beat it in 2022, and his 70.3 percent completion rate in 1945 lasted until 1982. Baugh played until 1952, by which time free substitution had changed what was asked of a player like him."
+        },
+        {
+          "type": "diagram",
+          "id": "timeline",
+          "caption": "Three all-rounders and the end of the two-way game.",
+          "options": {
+            "events": [
+              {
+                "at": 1912,
+                "label": "Thorpe's Olympic golds and the Army game"
+              },
+              {
+                "at": 1926,
+                "label": "Nevers plays nearly every minute for Duluth"
+              },
+              {
+                "at": 1929,
+                "label": "Nevers scores 40 points against the Bears"
+              },
+              {
+                "at": 1943,
+                "label": "Baugh leads in passing, punting and interceptions; wartime free substitution"
+              },
+              {
+                "at": 1950,
+                "label": "NFL adopts free substitution for good"
+              }
+            ],
+            "spacing": "time"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Specialists take over",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The NFL allowed unlimited substitution in 1943, during the war, when rosters were thin, and made it permanent in 1950. Coaches who could now send in fresh players on every down began to build separate offensive and defensive units, called platoons, and then players who did only one job, such as a punter or a passer. College football went back and forth, restricting substitution again in 1953 before allowing two platoons for good in the 1960s."
+        },
+        {
+          "type": "text",
+          "text": "A few players still went both ways for a season or a few games when a team was short of men, but by the late 1950s an all-rounder in the NFL was a curiosity. Chuck Bednarik, who played center and linebacker through the 1960 championship game, is usually named as the last."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the all-rounders.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did early football stars run, pass, kick and tackle in the same game?",
+                "choices": [
+                  "Substitution rules kept starters on the field for most of the game",
+                  "Rosters were capped at fifteen players in the NFL's early years",
+                  "Coaches believed specialists slowed the pace of a game",
+                  "Kicking and passing were the quarterback's job by rule"
+                ],
+                "answer": 0,
+                "why": "A replaced player could not come straight back, so starters played both ways. No fifteen-man cap or rule tying kicks to one position existed, and coaches built specialists as soon as substitution allowed them."
+              },
+              {
+                "ask": "What NFL record has Ernie Nevers held since 1929?",
+                "choices": [
+                  "Most points by one player in a game, 40",
+                  "Most rushing touchdowns in one game, 8",
+                  "Most minutes played in a season, 1,740",
+                  "Most extra points kicked in one game, 10"
+                ],
+                "answer": 0,
+                "why": "Nevers scored six touchdowns and kicked four extra points for all 40 of the Cardinals' points. He ran for six touchdowns, not eight, kicked four extra points, and 1,740 was the number of minutes available to him in 1926, not a record."
+              },
+              {
+                "ask": "What did Sammy Baugh do in 1943 that no other player has done?",
+                "choices": [
+                  "Led the NFL in passing, punting and interceptions",
+                  "Threw and caught a touchdown pass in the title game",
+                  "Led the NFL in passing and in rushing touchdowns",
+                  "Played every minute of every game that season"
+                ],
+                "answer": 0,
+                "why": "Baugh finished first in a passing category, a kicking category and a defensive one. He was not a receiver or a leading rusher, and the lesson's iron man of minutes was Nevers in 1926."
+              },
+              {
+                "ask": "What ended the era of the all-rounder in the NFL?",
+                "choices": [
+                  "Free substitution, allowed in 1943 and permanent in 1950",
+                  "The forward pass, legal from 1906",
+                  "The 1933 rule letting passers throw from anywhere behind the line",
+                  "The slimmer ball adopted in 1934"
+                ],
+                "answer": 0,
+                "why": "Once coaches could change players on every down, they built units and specialists. The pass, the 1933 rule and the slimmer ball all came while two-way players still ruled; Baugh himself threw that ball for years as a two-way man."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Before free substitution, starters played nearly every snap on offense, defense and kicks, so the best players had to do everything.",
+    "Ernie Nevers scored all 40 of his team's points against the Bears in 1929, still the NFL's single-game record.",
+    "A single season in 1943 made Sammy Baugh the only player to lead the NFL in passing, punting and interceptions.",
+    "Free substitution, permanent in the NFL from 1950, broke teams into offensive and defensive **platoons** and then into specialists."
+  ],
+  "footnotes": {
+    "ike": {
+      "kind": "digression",
+      "title": "The future president",
+      "text": "Eisenhower, a promising halfback and linebacker, played against Thorpe that day. In a 1961 speech he recalled Thorpe as the finest athlete he had ever seen. A story often told, though hard to confirm, has Eisenhower and a teammate trying to hit Thorpe high and low at once, Thorpe stepping back, and the two cadets colliding. Eisenhower's own football career ended a week later with a knee injury against Tufts."
+    },
+    "rules": {
+      "kind": "technical",
+      "title": "Once out, out",
+      "text": "In the early 1900s a player taken out of a college game could not come back at all. The rules loosened in stages, first allowing a return in the next quarter, but through the 1930s a coach who sent in a substitute was still giving up his starter for a stretch of the game, so most coaches substituted only for injuries."
+    },
+    "nevers": {
+      "kind": "digression",
+      "title": "Two home runs",
+      "text": "Nevers also pitched in the major leagues for the St. Louis Browns. In 1927 he gave up two of the 60 home runs Babe Ruth hit that season. Thorpe had played baseball too, six seasons in the majors, mostly with the New York Giants."
+    },
+    "platoon": {
+      "kind": "digression",
+      "title": "Thorpe's medals",
+      "text": "In 1913 the Olympic committee took away Thorpe's medals because he had played two summers of minor-league baseball for small pay, breaking the amateur rules of the time. The committee restored him as a co-champion in 1982, nearly thirty years after his death, and as the sole champion of both events in 2022."
+    }
   }
- ],
- "summary": [
-  "Before free substitution, starters played nearly every snap on offense, defense and kicks, so the best players had to do everything.",
-  "Ernie Nevers scored all 40 of his team's points against the Bears in 1929, still the NFL's single-game record.",
-  "A single season in 1943 made Sammy Baugh the only player to lead the NFL in passing, punting and interceptions.",
-  "Free substitution, permanent in the NFL from 1950, broke teams into offensive and defensive **platoons** and then into specialists."
- ],
- "footnotes": {
-  "ike": {
-   "kind": "digression",
-   "title": "The future president",
-   "text": "Eisenhower, a promising halfback and linebacker, played against Thorpe that day. In a 1961 speech he recalled Thorpe as the finest athlete he had ever seen. A story often told, though hard to confirm, has Eisenhower and a teammate trying to hit Thorpe high and low at once, Thorpe stepping back, and the two cadets colliding. Eisenhower's own football career ended a week later with a knee injury against Tufts."
-  },
-  "rules": {
-   "kind": "technical",
-   "title": "Once out, out",
-   "text": "In the early 1900s a player taken out of a college game could not come back at all. The rules loosened in stages, first allowing a return in the next quarter, but through the 1930s a coach who sent in a substitute was still giving up his starter for a stretch of the game, so most coaches substituted only for injuries."
-  },
-  "nevers": {
-   "kind": "digression",
-   "title": "Two home runs",
-   "text": "Nevers also pitched in the major leagues for the St. Louis Browns. In 1927 he gave up two of the 60 home runs Babe Ruth hit that season. Thorpe had played baseball too, six seasons in the majors, mostly with the New York Giants."
-  },
-  "platoon": {
-   "kind": "digression",
-   "title": "Thorpe's medals",
-   "text": "In 1913 the Olympic committee took away Thorpe's medals because he had played two summers of minor-league baseball for small pay, breaking the amateur rules of the time. The committee restored him as a co-champion in 1982, nearly thirty years after his death, and as the sole champion of both events in 2022."
-  }
- }
 }

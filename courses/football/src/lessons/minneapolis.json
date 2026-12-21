@@ -1,152 +1,152 @@
 {
- "id": "minneapolis",
- "n": 206,
- "branch": "plays",
- "needs": [
-  "westcoast"
- ],
- "title": "How did a last-second pass go all the way?",
- "teaches": "The Minneapolis Miracle, January 14, 2018: what each side needed with ten seconds left, the sideline throw, and the missed tackle that decided it",
- "parts": [
-  {
-   "title": "Ten seconds, no timeouts",
-   "blocks": [
+  "id": "minneapolis",
+  "n": 206,
+  "branch": "plays",
+  "needs": [
+    "toe"
+  ],
+  "title": "How did a last-second pass go all the way?",
+  "teaches": "The Minneapolis Miracle, January 14, 2018: what each side needed with ten seconds left, the sideline throw, and the missed tackle that decided it",
+  "parts": [
     {
-     "type": "text",
-     "text": "The Minnesota Vikings led the New Orleans Saints 17 to 0 at halftime of their divisional playoff game on January 14, 2018. Drew Brees brought the Saints back, and with 25 seconds left Wil Lutz kicked a 43-yard field goal that put New Orleans ahead 24 to 23. Minnesota's quarterback was Case Keenum, who had gone undrafted out of college and started the year as a backup and taken over when Sam Bradford hurt his knee. A few plays later the Vikings had third and 10 at their own 39, ten seconds on the clock and no timeouts."
-    },
-    {
-     "type": "text",
-     "text": "Minnesota needed about 25 yards and a step out of bounds to stop the clock, leaving time for a long field goal. New Orleans needed to keep any catch short of field-goal range or tackle the receiver in bounds, which would end the game. The Saints played deep, with safeties well back and their cornerbacks guarding the sidelines."
-    }
-   ]
-  },
-  {
-   "title": "The play",
-   "blocks": [
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The Minneapolis Miracle, reconstructed. Stefon Diggs runs up the right sideline; the ringed safety comes across from the middle.",
-     "task": "Run it, and watch the ringed safety at the catch.",
-     "goal": "read",
-     "options": {
-      "play": "minneapolis"
-     }
-    },
-    {
-     "type": "text",
-     "text": "The call was Buffalo Right Seven Heaven. Keenum dropped back and threw high toward the right sideline, where Stefon Diggs leaped and caught it at the New Orleans 34, with cornerback Ken Crawley underneath him. The safety, Marcus Williams, had come across from the middle to make the tackle. He dove at Diggs's legs a moment early, missed, and knocked Crawley over instead."
-    },
-    {
-     "type": "text",
-     "text": "Diggs stumbled, steadied himself with a hand near the turf, and stayed in bounds. Nobody was left between him and the goal line, and he ran the remaining 34 yards to the end zone as the clock ran out, a 61-yard play and the first NFL playoff game to end on a winning touchdown on the last play of regulation.[^first] Most of the Saints had left the field by the time the Vikings lined up for the extra point, and Keenum knelt instead of trying it. Minnesota won 29 to 24.[^kneel]"
-    }
-   ]
-  },
-  {
-   "title": "The tackle that wasn't",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Defensive backs are coached, at the end of a game, to keep the receiver in front of them and wrap him up in bounds rather than go for a big hit or a low dive. A tackle in bounds at the 34 would have ended the game with Minnesota out of timeouts."
-    },
-    {
-     "type": "text",
-     "text": "Williams, a rookie, went low instead, and with Crawley knocked down there was no one behind the play to save it."
-    }
-   ]
-  },
-  {
-   "title": "After",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The Vikings were one win from reaching a Super Bowl in their own stadium, since Super Bowl LII was scheduled for U.S. Bank Stadium that February, and no team had ever played one at home. They lost the NFC championship in Philadelphia a week later, 38 to 7, and the Eagles played the Super Bowl in Minneapolis instead and won it.[^home]"
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the Minneapolis Miracle.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "Trailing 24 to 23 with ten seconds left and no timeouts, what did Minnesota need from its last play?",
-        "choices": [
-         "A catch near field-goal range and a step out of bounds",
-         "A touchdown, because a field goal would only tie",
-         "A first down anywhere, since that stops the clock",
-         "A long run up the middle to the 20"
-        ],
-        "answer": 0,
-        "why": "A field goal would win, so a sideline catch in range was the aim. A field goal would not merely tie, a first down does not stop the clock in the NFL, and a run up the middle would leave the clock running."
-       },
-       {
-        "ask": "Leading 24 to 23 with ten seconds left, what did New Orleans's defense need?",
-        "choices": [
-         "To keep the catch short or tackle the receiver in bounds",
-         "To intercept the pass, because any catch would lose",
-         "To force a fumble, because a tackle would stop the clock",
-         "To rush six and sack the quarterback"
-        ],
-        "answer": 0,
-        "why": "An in-bounds tackle would end the game, and a short catch would leave too long a field goal. A catch did not have to lose, the clock keeps running after an in-bounds tackle, and a heavy rush was not required."
-       },
-       {
-        "ask": "Why did Stefon Diggs score instead of being tackled?",
-        "choices": [
-         "The safety dove too early, missed and knocked over his own cornerback",
-         "The cornerback slipped on the turf near the sideline",
-         "The Saints had blitzed both safeties, leaving no deep help",
-         "Diggs caught the ball inside the 10 and ran it in"
-        ],
-        "answer": 0,
-        "why": "Marcus Williams's dive missed Diggs and took out Ken Crawley, leaving nobody behind. No slip or double blitz is part of it, and Diggs caught the ball at the New Orleans 34."
-       },
-       {
-        "ask": "How are defensive backs coached to play the last seconds when a tackle in bounds wins the game?",
-        "choices": [
-         "Keep the receiver in front and wrap him up in bounds",
-         "Go for the ball, since an interception ends the game",
-         "Hit the receiver as he catches it to force a fumble",
-         "Play tight man coverage at the line to stop any catch"
-        ],
-        "answer": 0,
-        "why": "A sure tackle in bounds lets the clock run out. Going for the ball or a big hit risks a miss with nobody behind, and tight coverage at the line invites a pass over the top."
-       }
+      "title": "Ten seconds, no timeouts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Minnesota Vikings led the New Orleans Saints 17 to 0 at halftime of their divisional playoff game on January 14, 2018. Drew Brees brought the Saints back, and with 25 seconds left Wil Lutz kicked a 43-yard field goal that put New Orleans ahead 24 to 23. Minnesota's quarterback was Case Keenum, who had gone undrafted out of college and started the year as a backup and taken over when Sam Bradford hurt his knee. A few plays later the Vikings had third and 10 at their own 39, ten seconds on the clock and no timeouts."
+        },
+        {
+          "type": "text",
+          "text": "Minnesota needed about 25 yards and a step out of bounds to stop the clock, leaving time for a long field goal. New Orleans needed to keep any catch short of field-goal range or tackle the receiver in bounds, which would end the game. The Saints played deep, with safeties well back and their cornerbacks guarding the sidelines."
+        }
       ]
-     }
+    },
+    {
+      "title": "The play",
+      "blocks": [
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The Minneapolis Miracle, reconstructed. Stefon Diggs runs up the right sideline; the ringed safety comes across from the middle.",
+          "task": "Run it, and watch the ringed safety at the catch.",
+          "goal": "read",
+          "options": {
+            "play": "minneapolis"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The call was Buffalo Right Seven Heaven. Keenum dropped back and threw high toward the right sideline, where Stefon Diggs leaped and caught it at the New Orleans 34, with cornerback Ken Crawley underneath him. The safety, Marcus Williams, had come across from the middle to make the tackle. He dove at Diggs's legs a moment early, missed, and knocked Crawley over instead."
+        },
+        {
+          "type": "text",
+          "text": "Diggs stumbled, steadied himself with a hand near the turf, and stayed in bounds. Nobody was left between him and the goal line, and he ran the remaining 34 yards to the end zone as the clock ran out, a 61-yard play and the first NFL playoff game to end on a winning touchdown on the last play of regulation.[^first] Most of the Saints had left the field by the time the Vikings lined up for the extra point, and Keenum knelt instead of trying it. Minnesota won 29 to 24.[^kneel]"
+        }
+      ]
+    },
+    {
+      "title": "The tackle that wasn't",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Defensive backs are coached, at the end of a game, to keep the receiver in front of them and wrap him up in bounds rather than go for a big hit or a low dive. A tackle in bounds at the 34 would have ended the game with Minnesota out of timeouts."
+        },
+        {
+          "type": "text",
+          "text": "Williams, a rookie, went low instead, and with Crawley knocked down there was no one behind the play to save it."
+        }
+      ]
+    },
+    {
+      "title": "After",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Vikings were one win from reaching a Super Bowl in their own stadium, since Super Bowl LII was scheduled for U.S. Bank Stadium that February, and no team had ever played one at home. They lost the NFC championship in Philadelphia a week later, 38 to 7, and the Eagles played the Super Bowl in Minneapolis instead and won it.[^home]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the Minneapolis Miracle.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Trailing 24 to 23 with ten seconds left and no timeouts, what did Minnesota need from its last play?",
+                "choices": [
+                  "A catch near field-goal range and a step out of bounds",
+                  "A touchdown, because a field goal would only tie",
+                  "A first down anywhere, since that stops the clock",
+                  "A long run up the middle to the 20"
+                ],
+                "answer": 0,
+                "why": "A field goal would win, so a sideline catch in range was the aim. A field goal would not merely tie, a first down does not stop the clock in the NFL, and a run up the middle would leave the clock running."
+              },
+              {
+                "ask": "Leading 24 to 23 with ten seconds left, what did New Orleans's defense need?",
+                "choices": [
+                  "To keep the catch short or tackle the receiver in bounds",
+                  "To intercept the pass, because any catch would lose",
+                  "To force a fumble, because a tackle would stop the clock",
+                  "To rush six and sack the quarterback"
+                ],
+                "answer": 0,
+                "why": "An in-bounds tackle would end the game, and a short catch would leave too long a field goal. A catch did not have to lose, the clock keeps running after an in-bounds tackle, and a heavy rush was not required."
+              },
+              {
+                "ask": "Why did Stefon Diggs score instead of being tackled?",
+                "choices": [
+                  "The safety dove too early, missed and knocked over his own cornerback",
+                  "The cornerback slipped on the turf near the sideline",
+                  "The Saints had blitzed both safeties, leaving no deep help",
+                  "Diggs caught the ball inside the 10 and ran it in"
+                ],
+                "answer": 0,
+                "why": "Marcus Williams's dive missed Diggs and took out Ken Crawley, leaving nobody behind. No slip or double blitz is part of it, and Diggs caught the ball at the New Orleans 34."
+              },
+              {
+                "ask": "How are defensive backs coached to play the last seconds when a tackle in bounds wins the game?",
+                "choices": [
+                  "Keep the receiver in front and wrap him up in bounds",
+                  "Go for the ball, since an interception ends the game",
+                  "Hit the receiver as he catches it to force a fumble",
+                  "Play tight man coverage at the line to stop any catch"
+                ],
+                "answer": 0,
+                "why": "A sure tackle in bounds lets the clock run out. Going for the ball or a big hit risks a miss with nobody behind, and tight coverage at the line invites a pass over the top."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Down 24 to 23 with ten seconds left and no timeouts, Minnesota needed a sideline catch for a field goal, and New Orleans needed a tackle in bounds.",
+    "Case Keenum found Stefon Diggs at the New Orleans 34, and the safety's dive missed Diggs and knocked over his own cornerback.",
+    "With seconds left and the offense out of timeouts, defensive backs are coached to keep the receiver in front and tackle him in bounds.",
+    "It was the first NFL playoff game won on a touchdown on the last play of regulation."
+  ],
+  "footnotes": {
+    "kneel": {
+      "kind": "technical",
+      "title": "The extra point that wasn't",
+      "text": "In 2018 the rules still required a try after a touchdown even when time had run out and the game was decided, so the officials had the teams line up for it, and Keenum knelt. That spring the league dropped the requirement when a touchdown on the last play of regulation decides the game."
+    },
+    "first": {
+      "kind": "digression",
+      "title": "Last-play wins",
+      "text": "Playoff games had been won on the last play by field goals many times, and on touchdowns in overtime, but before this none had ended on a winning touchdown as regulation time expired."
+    },
+    "home": {
+      "kind": "digression",
+      "title": "A Super Bowl at home",
+      "text": "No team had played a Super Bowl in its home stadium before 2018. The Tampa Bay Buccaneers became the first in Super Bowl LV, in February 2021, and the Los Angeles Rams did it the next year; both won."
+    }
   }
- ],
- "summary": [
-  "Down 24 to 23 with ten seconds left and no timeouts, Minnesota needed a sideline catch for a field goal, and New Orleans needed a tackle in bounds.",
-  "Case Keenum found Stefon Diggs at the New Orleans 34, and the safety's dive missed Diggs and knocked over his own cornerback.",
-  "With seconds left and the offense out of timeouts, defensive backs are coached to keep the receiver in front and tackle him in bounds.",
-  "It was the first NFL playoff game won on a touchdown on the last play of regulation."
- ],
- "footnotes": {
-  "kneel": {
-   "kind": "technical",
-   "title": "The extra point that wasn't",
-   "text": "In 2018 the rules still required a try after a touchdown even when time had run out and the game was decided, so the officials had the teams line up for it, and Keenum knelt. That spring the league dropped the requirement when a touchdown on the last play of regulation decides the game."
-  },
-  "first": {
-   "kind": "digression",
-   "title": "Last-play wins",
-   "text": "Playoff games had been won on the last play by field goals many times, and on touchdowns in overtime, but before this none had ended on a winning touchdown as regulation time expired."
-  },
-  "home": {
-   "kind": "digression",
-   "title": "A Super Bowl at home",
-   "text": "No team had played a Super Bowl in its home stadium before 2018. The Tampa Bay Buccaneers became the first in Super Bowl LV, in February 2021, and the Los Angeles Rams did it the next year; both won."
-  }
- }
 }

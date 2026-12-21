@@ -1,156 +1,156 @@
 {
- "id": "musiccity",
- "n": 203,
- "branch": "plays",
- "needs": [
-  "westcoast"
- ],
- "title": "Was the Music City Miracle a lateral?",
- "teaches": "Tennessee against Buffalo, January 8, 2000: the Home Run Throwback, the rule on backward passes, and the replay review that let it stand",
- "parts": [
-  {
-   "title": "Sixteen seconds in Nashville",
-   "blocks": [
+  "id": "musiccity",
+  "n": 203,
+  "branch": "plays",
+  "needs": [
+    "toe"
+  ],
+  "title": "Was the Music City Miracle a lateral?",
+  "teaches": "Tennessee against Buffalo, January 8, 2000: the Home Run Throwback, the rule on backward passes, and the replay review that let it stand",
+  "parts": [
     {
-     "type": "text",
-     "text": "Steve Christie's 41-yard field goal gave the Buffalo Bills a 16 to 15 lead over the Tennessee Titans with 16 seconds left in a wild-card game on January 8, 2000. Tennessee's coach, Jeff Fisher, also had a problem on special teams. His regular kick returner, Derrick Mason, was hurt, and his backup, Anthony Dorsett, had cramps. For the kickoff he sent out Kevin Dyson, a receiver who rarely played on special teams, and explained the play to him on the sideline."
-    },
-    {
-     "type": "text",
-     "text": "The play was called Home Run Throwback. Alan Lowry, the Titans' special teams coach, had seen a version of it in 1982 while he was on the Dallas Cowboys' staff, in a film of a Southern Methodist return, and the Titans had practiced it through the season without using it in a game. It needed a short kick, a handoff and a throw across the field.[^smu]"
-    }
-   ]
-  },
-  {
-   "title": "The play",
-   "blocks": [
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The Music City Miracle, reconstructed. The kicking team is drawn as the offense, kicking from Buffalo's 30; the Titans return it the other way.",
-     "task": "Run it, then scrub to the throwback and decide whether the ball went forward.",
-     "goal": "read",
-     "options": {
-      "play": "music-city"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Christie kicked short and high, a pooch meant to keep the ball away from the returners and give the coverage time to arrive. Lorenzo Neal, a fullback, fielded it near the Titans' 25 and handed it straight to the tight end, Frank Wycheck. Wycheck ran toward the right sideline, drawing the coverage with him, then stopped, turned and threw back across the field to Dyson, standing alone near the left sideline. The Titans' blockers had drifted that way while the ball was in the air, and Dyson ran 75 yards behind them for a touchdown with three seconds left."
-    }
-   ]
-  },
-  {
-   "title": "Forward or backward",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "A team may throw only one forward pass on a play, and only from behind the line of scrimmage, so a forward pass on a kick return is illegal. A backward pass, a **lateral**, may be thrown at any time. What counts is the direction the ball travels relative to the yard lines, measured from where it leaves the passer's hand to where it is caught or touched. A ball thrown straight across the field, parallel to the yard lines, is a lateral."
-    },
-    {
-     "type": "text",
-     "text": "Wycheck's throw was close to parallel. The officials on the field ruled it a lateral and the touchdown stood, but the league had brought instant replay back that season after seven years without it, and inside the last two minutes the replay official in the booth could call for a review. He did, and referee Phil Luckett went to the sideline monitor. The ball had traveled nearly straight across the field, too close for the angles available to show clearly that it went forward. Luckett said the replay did not give him indisputable evidence to overturn the call, and the touchdown stood.[^replay]"
-    },
-    {
-     "type": "text",
-     "text": "Bills fans have argued since that the ball went forward. The call on the field stands unless the replay clearly shows otherwise, and that is still how replay review works."
-    }
-   ]
-  },
-  {
-   "title": "One yard short",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Tennessee won 22 to 16, beat Indianapolis and Jacksonville, and reached Super Bowl XXXIV against the St. Louis Rams. Down 23 to 16 with six seconds left, the Titans threw to Dyson on a slant at the 10. Linebacker Mike Jones wrapped him up at the 1-yard line, and Dyson reached the ball toward the goal line as he fell, a yard short, as time ran out. Three weeks after his miracle, Dyson finished a yard short.[^jones]"
-    },
-    {
-     "type": "text",
-     "text": "Buffalo did not reach the playoffs again until the 2017 season, seventeen seasons later."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the Music City Miracle.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "Why was it legal for Wycheck to throw the ball during a kickoff return?",
-        "choices": [
-         "A backward or sideways pass, a lateral, may be thrown at any time",
-         "A forward pass is legal on a return until the ball crosses midfield",
-         "Kick returns allow one forward pass from behind the receiving 20",
-         "The ball was still behind the spot where the kick was fielded"
-        ],
-        "answer": 0,
-        "why": "Laterals are legal anywhere on any play, while a forward pass on a kick return is not. There is no midfield or 20-yard allowance, and the spot of the catch does not make a forward pass legal."
-       },
-       {
-        "ask": "How is a lateral told apart from a forward pass?",
-        "choices": [
-         "By the ball's direction relative to the yard lines",
-         "By whether the passer is behind the receiver at the catch",
-         "By whether the passer's arm moves forward",
-         "By how far the ball travels in the air"
-        ],
-        "answer": 0,
-        "why": "The ball's path across the yard lines decides it: straight across or backward is a lateral. Where the players stand, the arm motion and the distance thrown do not decide it."
-       },
-       {
-        "ask": "Why did the Music City Miracle touchdown stand after the replay review?",
-        "choices": [
-         "The replay did not clearly show the ball going forward",
-         "The replay clearly showed the ball going backward",
-         "Kick returns could not be reviewed in the 2000 playoffs",
-         "Buffalo had already used both of its challenges"
-        ],
-        "answer": 0,
-        "why": "Luckett needed clear evidence to overturn the call on the field, and the angles did not give it. The replay did not prove a lateral either, returns could be reviewed, and a booth review in the last two minutes does not use a team's challenges."
-       },
-       {
-        "ask": "Why did Steve Christie kick short and high instead of deep?",
-        "choices": [
-         "To keep the ball from a returner and give the coverage time to arrive",
-         "To recover an onside kick and run out the clock",
-         "Because the wind made a deep kick likely to go out of bounds",
-         "Because the rules then required a short kick after a score"
-        ],
-        "answer": 0,
-        "why": "A pooch hangs in the air so the coverage can reach the catch before a return starts. The kick was meant for the Titans to catch, not for Buffalo to recover; wind was not the reason, and no rule has ever required a short kick."
-       }
+      "title": "Sixteen seconds in Nashville",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Steve Christie's 41-yard field goal gave the Buffalo Bills a 16 to 15 lead over the Tennessee Titans with 16 seconds left in a wild-card game on January 8, 2000. Tennessee's coach, Jeff Fisher, also had a problem on special teams. His regular kick returner, Derrick Mason, was hurt, and his backup, Anthony Dorsett, had cramps. For the kickoff he sent out Kevin Dyson, a receiver who rarely played on special teams, and explained the play to him on the sideline."
+        },
+        {
+          "type": "text",
+          "text": "The play was called Home Run Throwback. Alan Lowry, the Titans' special teams coach, had seen a version of it in 1982 while he was on the Dallas Cowboys' staff, in a film of a Southern Methodist return, and the Titans had practiced it through the season without using it in a game. It needed a short kick, a handoff and a throw across the field.[^smu]"
+        }
       ]
-     }
+    },
+    {
+      "title": "The play",
+      "blocks": [
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The Music City Miracle, reconstructed. The kicking team is drawn as the offense, kicking from Buffalo's 30; the Titans return it the other way.",
+          "task": "Run it, then scrub to the throwback and decide whether the ball went forward.",
+          "goal": "read",
+          "options": {
+            "play": "music-city"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Christie kicked short and high, a pooch meant to keep the ball away from the returners and give the coverage time to arrive. Lorenzo Neal, a fullback, fielded it near the Titans' 25 and handed it straight to the tight end, Frank Wycheck. Wycheck ran toward the right sideline, drawing the coverage with him, then stopped, turned and threw back across the field to Dyson, standing alone near the left sideline. The Titans' blockers had drifted that way while the ball was in the air, and Dyson ran 75 yards behind them for a touchdown with three seconds left."
+        }
+      ]
+    },
+    {
+      "title": "Forward or backward",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A team may throw only one forward pass on a play, and only from behind the line of scrimmage, so a forward pass on a kick return is illegal. A backward pass, a **lateral**, may be thrown at any time. What counts is the direction the ball travels relative to the yard lines, measured from where it leaves the passer's hand to where it is caught or touched. A ball thrown straight across the field, parallel to the yard lines, is a lateral."
+        },
+        {
+          "type": "text",
+          "text": "Wycheck's throw was close to parallel. The officials on the field ruled it a lateral and the touchdown stood, but the league had brought instant replay back that season after seven years without it, and inside the last two minutes the replay official in the booth could call for a review. He did, and referee Phil Luckett went to the sideline monitor. The ball had traveled nearly straight across the field, too close for the angles available to show clearly that it went forward. Luckett said the replay did not give him indisputable evidence to overturn the call, and the touchdown stood.[^replay]"
+        },
+        {
+          "type": "text",
+          "text": "Bills fans have argued since that the ball went forward. The call on the field stands unless the replay clearly shows otherwise, and that is still how replay review works."
+        }
+      ]
+    },
+    {
+      "title": "One yard short",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tennessee won 22 to 16, beat Indianapolis and Jacksonville, and reached Super Bowl XXXIV against the St. Louis Rams. Down 23 to 16 with six seconds left, the Titans threw to Dyson on a slant at the 10. Linebacker Mike Jones wrapped him up at the 1-yard line, and Dyson reached the ball toward the goal line as he fell, a yard short, as time ran out. Three weeks after his miracle, Dyson finished a yard short.[^jones]"
+        },
+        {
+          "type": "text",
+          "text": "Buffalo did not reach the playoffs again until the 2017 season, seventeen seasons later."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the Music City Miracle.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why was it legal for Wycheck to throw the ball during a kickoff return?",
+                "choices": [
+                  "A backward or sideways pass, a lateral, may be thrown at any time",
+                  "A forward pass is legal on a return until the ball crosses midfield",
+                  "Kick returns allow one forward pass from behind the receiving 20",
+                  "The ball was still behind the spot where the kick was fielded"
+                ],
+                "answer": 0,
+                "why": "Laterals are legal anywhere on any play, while a forward pass on a kick return is not. There is no midfield or 20-yard allowance, and the spot of the catch does not make a forward pass legal."
+              },
+              {
+                "ask": "How is a lateral told apart from a forward pass?",
+                "choices": [
+                  "By the ball's direction relative to the yard lines",
+                  "By whether the passer is behind the receiver at the catch",
+                  "By whether the passer's arm moves forward",
+                  "By how far the ball travels in the air"
+                ],
+                "answer": 0,
+                "why": "The ball's path across the yard lines decides it: straight across or backward is a lateral. Where the players stand, the arm motion and the distance thrown do not decide it."
+              },
+              {
+                "ask": "Why did the Music City Miracle touchdown stand after the replay review?",
+                "choices": [
+                  "The replay did not clearly show the ball going forward",
+                  "The replay clearly showed the ball going backward",
+                  "Kick returns could not be reviewed in the 2000 playoffs",
+                  "Buffalo had already used both of its challenges"
+                ],
+                "answer": 0,
+                "why": "Luckett needed clear evidence to overturn the call on the field, and the angles did not give it. The replay did not prove a lateral either, returns could be reviewed, and a booth review in the last two minutes does not use a team's challenges."
+              },
+              {
+                "ask": "Why did Steve Christie kick short and high instead of deep?",
+                "choices": [
+                  "To keep the ball from a returner and give the coverage time to arrive",
+                  "To recover an onside kick and run out the clock",
+                  "Because the wind made a deep kick likely to go out of bounds",
+                  "Because the rules then required a short kick after a score"
+                ],
+                "answer": 0,
+                "why": "A pooch hangs in the air so the coverage can reach the catch before a return starts. The kick was meant for the Titans to catch, not for Buffalo to recover; wind was not the reason, and no rule has ever required a short kick."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "With 16 seconds left in a January 2000 wild-card game, Tennessee's Home Run Throwback turned Buffalo's kickoff into a 75-yard touchdown.",
+    "A **lateral** may be thrown at any time, and it is judged by the ball's direction relative to the yard lines, whatever the players' positions.",
+    "Phil Luckett's replay review upheld the call because the angles did not clearly show the ball going forward, which is still the standard.",
+    "Kevin Dyson, who scored the touchdown, was stopped a yard short on the last play of Super Bowl XXXIV three weeks later."
+  ],
+  "footnotes": {
+    "smu": {
+      "kind": "digression",
+      "title": "Where it came from",
+      "text": "Lowry said he got the idea from a 1982 SMU kick return against Texas Tech, during the years when SMU's teams were among the best in college football."
+    },
+    "replay": {
+      "kind": "technical",
+      "title": "Replay in 1999",
+      "text": "The NFL used instant replay from 1986 to 1991, dropped it, and brought it back in 1999 in the form still used: coaches may challenge a limited number of plays, and inside the last two minutes of each half the replay official in the booth decides what to review. The referee watches the replay at a sideline monitor."
+    },
+    "jones": {
+      "kind": "digression",
+      "title": "The Tackle",
+      "text": "Mike Jones's stop is known in St. Louis as the Tackle. The win gave the Rams their first championship since 1951, when they played in Los Angeles."
+    }
   }
- ],
- "summary": [
-  "With 16 seconds left in a January 2000 wild-card game, Tennessee's Home Run Throwback turned Buffalo's kickoff into a 75-yard touchdown.",
-  "A **lateral** may be thrown at any time, and it is judged by the ball's direction relative to the yard lines, whatever the players' positions.",
-  "Phil Luckett's replay review upheld the call because the angles did not clearly show the ball going forward, which is still the standard.",
-  "Kevin Dyson, who scored the touchdown, was stopped a yard short on the last play of Super Bowl XXXIV three weeks later."
- ],
- "footnotes": {
-  "smu": {
-   "kind": "digression",
-   "title": "Where it came from",
-   "text": "Lowry said he got the idea from a 1982 SMU kick return against Texas Tech, during the years when SMU's teams were among the best in college football."
-  },
-  "replay": {
-   "kind": "technical",
-   "title": "Replay in 1999",
-   "text": "The NFL used instant replay from 1986 to 1991, dropped it, and brought it back in 1999 in the form still used: coaches may challenge a limited number of plays, and inside the last two minutes of each half the replay official in the booth decides what to review. The referee watches the replay at a sideline monitor."
-  },
-  "jones": {
-   "kind": "digression",
-   "title": "The Tackle",
-   "text": "Mike Jones's stop is known in St. Louis as the Tackle. The win gave the Rams their first championship since 1951, when they played in Los Angeles."
-  }
- }
 }

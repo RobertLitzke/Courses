@@ -1,170 +1,170 @@
 {
- "id": "zoneblitz",
- "n": 25,
- "title": "Why would a defensive lineman drop into coverage?",
- "teaches": "Dick LeBeau's zone blitz: five rushers, three deep and three under, the lineman in the hot lane, and simulated pressure",
- "parts": [
-  {
-   "title": "A hundred yards",
-   "blocks": [
+  "id": "zoneblitz",
+  "n": 28,
+  "title": "Why would a defensive lineman drop into coverage?",
+  "teaches": "Dick LeBeau's zone blitz: five rushers, three deep and three under, the lineman in the hot lane, and simulated pressure",
+  "parts": [
     {
-     "type": "text",
-     "text": "Eighteen seconds were left in the first half of Super Bowl XLIII, on February 1, 2009, and the Arizona Cardinals had the ball inside the Pittsburgh 2, trailing 10 to 7. The Steelers' defensive coordinator, Dick LeBeau, called an all-out blitz to force a quick throw. James Harrison, the outside linebacker who was supposed to rush, expected from the down and the clock that Kurt Warner would throw at once to Anquan Boldin, stepped back instead, and caught the pass at the goal line."
-    },
-    {
-     "type": "text",
-     "text": "He ran the length of the field along the sideline, with teammates blocking and Cardinals diving at him, and fell into the end zone as the half ended. The 100-yard return was then the longest play in Super Bowl history, and the Steelers went on to win 27 to 23.[^harrison] Harrison had broken the play on his own read. Dropping a rusher into the path of the hot throw was also the idea at the center of a defense LeBeau had begun building in Cincinnati in the 1980s."
-    }
-   ]
-  },
-  {
-   "title": "Born out of necessity",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "LeBeau had been a cornerback for the Detroit Lions from 1959 to 1972, with 62 interceptions, still the team record. In 1984 he became the Bengals' defensive coordinator, and the offenses he faced threw faster every year: West Coast teams throwing on three steps, run-and-shoot teams with four wide receivers, and quarterbacks taught to throw hot the instant a blitz came. A blitz with man coverage behind it left the cornerbacks alone, and the hot throw went behind the blitzers before they arrived."
-    },
-    {
-     "type": "text",
-     "text": "LeBeau said the zone blitz was \"born out of necessity.\" He wanted pressure \"without exposing our defensive backs to have to cover the whole field all of the time.\" Bill Arnsparger's Dolphins had dropped Bob Matheson, their linebacker who lined up as an end, into coverage from the line in the 1970s, and LeBeau took the idea further. He would send a linebacker or a safety, sometimes two, and drop a defensive lineman into the space they left, so the defense still played zone behind the rush.[^arnsparger]"
-    }
-   ]
-  },
-  {
-   "title": "Five rush, three under, three deep",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The most common zone blitz is the fire zone. Five men rush. Three play underneath zones, one in the middle and one toward each sideline, and three play deep, each taking a third of the field. That is the same three-deep shell as a four-man rush; the difference is who is in it. One of the underneath defenders is a lineman who began with his hand on the ground, and one of the rushers is a linebacker or defensive back who began in coverage."
-    },
-    {
-     "type": "text",
-     "text": "The offense blocks what it sees. Its linemen set their protection on the men in front of them, and the quarterback, seeing linebackers crowd the line on one side, expects a blitz from there and knows where his hot throw goes: a quick slant or a short route behind the blitzers. The fire zone puts a defender, often the lineman who dropped, in exactly that lane. Five rushers against six blockers leave time to find another receiver. But the quarterback has been coached for years to throw hot, and LeBeau built the defense around that habit."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "Third and 6, with both linebackers on the offense's left crowding the line. The rule is to throw hot to the slot receiver's slant. Run it against a man blitz, then against a zone blitz.",
-     "task": "Make the quarterback's choice, then run the other blitz",
-     "goal": "read",
-     "options": {
-      "play": "fire-zone"
-     }
-    }
-   ]
-  },
-  {
-   "title": "Blitzburgh",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "LeBeau moved to Pittsburgh in 1992 as the secondary coach and ran its defense in 1995 and 1996 under Bill Cowher. The Steelers of those years, with outside linebackers Greg Lloyd and Kevin Greene and the inside linebacker Levon Kirkland, blitzed from every spot on the field and dropped linemen into coverage, and their city took the nickname Blitzburgh. They reached Super Bowl XXX after the 1995 season and lost to Dallas."
-    },
-    {
-     "type": "text",
-     "text": "LeBeau came back to Pittsburgh for a second spell as coordinator from 2004 to 2014. With the safety Troy Polamalu[^hair] lining up anywhere from the line to twenty yards deep, and Harrison and LaMarr Woodley rushing or dropping from the edges, the Steelers won Super Bowls XL and XLIII. In 2008 they allowed the fewest yards in the league. LeBeau was voted into the Hall of Fame in 2010, as a player.[^christmas]"
-    }
-   ]
-  },
-  {
-   "title": "Pressure without the blitz",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Defenses have since turned the idea around. A simulated pressure shows a blitz and rushes only four, but not the expected four: a linebacker or safety comes while a lineman drops, so the protection is set on the wrong men and the quarterback reads a blitz that is not there. Defenses put two linebackers in the gaps beside the center before the snap, both threatening to come, and the offense has to decide which to block before it knows."
-    },
-    {
-     "type": "text",
-     "text": "Offenses answered by giving the quarterback the power to change the protection at the line, sliding the linemen toward the threat and telling the back which man is his. Both sides now settle who rushes and who drops before every snap, and quarterbacks known for reading it, such as Peyton Manning, set their teams' protection from the line."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the zone blitz.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "Why did a blitz with man coverage behind it become risky against the offenses of the 1980s?",
-        "choices": [
-         "Quarterbacks threw hot behind the blitzers before they arrived, with cornerbacks left alone",
-         "The rules limited blitzes to four rushers",
-         "Offensive linemen were allowed to hold blitzers",
-         "Defenses had to announce their blitzes before the snap"
-        ],
-        "answer": 0,
-        "why": "Quick throws beat the rush and left defensive backs alone in man coverage. No rule limits rushers or allows holding, and a defense never announces its call."
-       },
-       {
-        "ask": "In a fire zone, how many defenders rush, play underneath, and play deep?",
-        "choices": [
-         "Five rush, three underneath, three deep",
-         "Four rush, four underneath, three deep",
-         "Six rush, two underneath, three deep",
-         "Seven rush, no one underneath, four deep"
-        ],
-        "answer": 0,
-        "why": "The fire zone sends five and keeps a three-under, three-deep zone behind them. Four rushing is an ordinary zone, and six or seven rushing leaves man coverage or no underneath defenders at all."
-       },
-       {
-        "ask": "Why does a defensive lineman drop into coverage in a zone blitz?",
-        "choices": [
-         "To stand in the lane of the hot throw while a linebacker or safety rushes in his place",
-         "To spy on a quarterback who might scramble",
-         "To rest him for the next running down",
-         "To cover the deepest third of the field"
-        ],
-        "answer": 0,
-        "why": "He takes the space the quarterback has been coached to throw to against a blitz, and his blocker is left with nobody to block. Spying on a runner is a different job, rest has nothing to do with it, and the deep thirds belong to the defensive backs."
-       },
-       {
-        "ask": "What is a simulated pressure?",
-        "choices": [
-         "Showing a blitz and rushing four, with a linebacker or safety coming while a lineman drops",
-         "Rushing five and playing man coverage behind them",
-         "Rushing four from the usual spots and playing zone",
-         "Rushing six with a lineman dropping into coverage"
-        ],
-        "answer": 0,
-        "why": "It looks like a blitz but sends four men from unexpected spots. Five with man behind is a man blitz, four from the usual spots is an ordinary rush, and six is a real blitz."
-       }
+      "title": "A hundred yards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Eighteen seconds were left in the first half of Super Bowl XLIII, on February 1, 2009, and the Arizona Cardinals had the ball inside the Pittsburgh 2, trailing 10 to 7. The Steelers' defensive coordinator, Dick LeBeau, called an all-out blitz to force a quick throw. James Harrison, the outside linebacker who was supposed to rush, expected from the down and the clock that Kurt Warner would throw at once to Anquan Boldin, stepped back instead, and caught the pass at the goal line."
+        },
+        {
+          "type": "text",
+          "text": "He ran the length of the field along the sideline, with teammates blocking and Cardinals diving at him, and fell into the end zone as the half ended. The 100-yard return was then the longest play in Super Bowl history, and the Steelers went on to win 27 to 23.[^harrison] Harrison had broken the play on his own read. Dropping a rusher into the path of the hot throw was also the idea at the center of a defense LeBeau had begun building in Cincinnati in the 1980s."
+        }
       ]
-     }
+    },
+    {
+      "title": "Born out of necessity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "LeBeau had been a cornerback for the Detroit Lions from 1959 to 1972, with 62 interceptions, still the team record. In 1984 he became the Bengals' defensive coordinator, and the offenses he faced threw faster every year: West Coast teams throwing on three steps, run-and-shoot teams with four wide receivers, and quarterbacks taught to throw hot the instant a blitz came. A blitz with man coverage behind it left the cornerbacks alone, and the hot throw went behind the blitzers before they arrived."
+        },
+        {
+          "type": "text",
+          "text": "LeBeau said the zone blitz was \"born out of necessity.\" He wanted pressure \"without exposing our defensive backs to have to cover the whole field all of the time.\" Bill Arnsparger's Dolphins had dropped Bob Matheson, their linebacker who lined up as an end, into coverage from the line in the 1970s, and LeBeau took the idea further. He would send a linebacker or a safety, sometimes two, and drop a defensive lineman into the space they left, so the defense still played zone behind the rush.[^arnsparger]"
+        }
+      ]
+    },
+    {
+      "title": "Five rush, three under, three deep",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The most common zone blitz is the fire zone. Five men rush. Three play underneath zones, one in the middle and one toward each sideline, and three play deep, each taking a third of the field. That is the same three-deep shell as a four-man rush; the difference is who is in it. One of the underneath defenders is a lineman who began with his hand on the ground, and one of the rushers is a linebacker or defensive back who began in coverage."
+        },
+        {
+          "type": "text",
+          "text": "The offense blocks what it sees. Its linemen set their protection on the men in front of them, and the quarterback, seeing linebackers crowd the line on one side, expects a blitz from there and knows where his hot throw goes: a quick slant or a short route behind the blitzers. The fire zone puts a defender, often the lineman who dropped, in exactly that lane. Five rushers against six blockers leave time to find another receiver. But the quarterback has been coached for years to throw hot, and LeBeau built the defense around that habit."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Third and 6, with both linebackers on the offense's left crowding the line. The rule is to throw hot to the slot receiver's slant. Run it against a man blitz, then against a zone blitz.",
+          "task": "Make the quarterback's choice, then run the other blitz",
+          "goal": "read",
+          "options": {
+            "play": "fire-zone"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Blitzburgh",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "LeBeau moved to Pittsburgh in 1992 as the secondary coach and ran its defense in 1995 and 1996 under Bill Cowher. The Steelers of those years, with outside linebackers Greg Lloyd and Kevin Greene and the inside linebacker Levon Kirkland, blitzed from every spot on the field and dropped linemen into coverage, and their city took the nickname Blitzburgh. They reached Super Bowl XXX after the 1995 season and lost to Dallas."
+        },
+        {
+          "type": "text",
+          "text": "LeBeau came back to Pittsburgh for a second spell as coordinator from 2004 to 2014. With the safety Troy Polamalu[^hair] lining up anywhere from the line to twenty yards deep, and Harrison and LaMarr Woodley rushing or dropping from the edges, the Steelers won Super Bowls XL and XLIII. In 2008 they allowed the fewest yards in the league. LeBeau was voted into the Hall of Fame in 2010, as a player.[^christmas]"
+        }
+      ]
+    },
+    {
+      "title": "Pressure without the blitz",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Defenses have since turned the idea around. A simulated pressure shows a blitz and rushes only four, but not the expected four: a linebacker or safety comes while a lineman drops, so the protection is set on the wrong men and the quarterback reads a blitz that is not there. Defenses put two linebackers in the gaps beside the center before the snap, both threatening to come, and the offense has to decide which to block before it knows."
+        },
+        {
+          "type": "text",
+          "text": "Offenses answered by giving the quarterback the power to change the protection at the line, sliding the linemen toward the threat and telling the back which man is his. Both sides now settle who rushes and who drops before every snap, and quarterbacks known for reading it, such as Peyton Manning, set their teams' protection from the line."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the zone blitz.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did a blitz with man coverage behind it become risky against the offenses of the 1980s?",
+                "choices": [
+                  "Quarterbacks threw hot behind the blitzers before they arrived, with cornerbacks left alone",
+                  "The rules limited blitzes to four rushers",
+                  "Offensive linemen were allowed to hold blitzers",
+                  "Defenses had to announce their blitzes before the snap"
+                ],
+                "answer": 0,
+                "why": "Quick throws beat the rush and left defensive backs alone in man coverage. No rule limits rushers or allows holding, and a defense never announces its call."
+              },
+              {
+                "ask": "In a fire zone, how many defenders rush, play underneath, and play deep?",
+                "choices": [
+                  "Five rush, three underneath, three deep",
+                  "Four rush, four underneath, three deep",
+                  "Six rush, two underneath, three deep",
+                  "Seven rush, no one underneath, four deep"
+                ],
+                "answer": 0,
+                "why": "The fire zone sends five and keeps a three-under, three-deep zone behind them. Four rushing is an ordinary zone, and six or seven rushing leaves man coverage or no underneath defenders at all."
+              },
+              {
+                "ask": "Why does a defensive lineman drop into coverage in a zone blitz?",
+                "choices": [
+                  "To stand in the lane of the hot throw while a linebacker or safety rushes in his place",
+                  "To spy on a quarterback who might scramble",
+                  "To rest him for the next running down",
+                  "To cover the deepest third of the field"
+                ],
+                "answer": 0,
+                "why": "He takes the space the quarterback has been coached to throw to against a blitz, and his blocker is left with nobody to block. Spying on a runner is a different job, rest has nothing to do with it, and the deep thirds belong to the defensive backs."
+              },
+              {
+                "ask": "What is a simulated pressure?",
+                "choices": [
+                  "Showing a blitz and rushing four, with a linebacker or safety coming while a lineman drops",
+                  "Rushing five and playing man coverage behind them",
+                  "Rushing four from the usual spots and playing zone",
+                  "Rushing six with a lineman dropping into coverage"
+                ],
+                "answer": 0,
+                "why": "It looks like a blitz but sends four men from unexpected spots. Five with man behind is a man blitz, four from the usual spots is an ordinary rush, and six is a real blitz."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Dick LeBeau built the **zone blitz** in Cincinnati in the 1980s to pressure quick-throwing offenses without leaving his cornerbacks alone in man coverage.",
+    "A **fire zone** sends five rushers and keeps three underneath and three deep, with a dropped lineman often standing in the lane of the hot throw.",
+    "The defense exploits the quarterback's habit of throwing hot against a blitz, even when five rushers against six blockers leave him time.",
+    "Pittsburgh's Blitzburgh defenses made it famous, and today's **simulated pressures** rush four from unexpected spots while offenses change protection at the line."
+  ],
+  "footnotes": {
+    "hair": {
+      "kind": "digression",
+      "title": "Insured hair",
+      "text": "Polamalu's hair, which hung well below his shoulders and out of the back of his helmet, was insured for a million dollars in 2010 by the shampoo company he advertised. Ball carriers sometimes tackled him by it, which the rules allowed: hair counts as part of the uniform."
+    },
+    "harrison": {
+      "kind": "digression",
+      "title": "Undrafted",
+      "text": "No team drafted Harrison out of Kent State in 2002, and the Steelers and Ravens cut him several times before he stuck in Pittsburgh. He was the league's Defensive Player of the Year in 2008, the season of the Super Bowl return. Two Arizona receivers dragged him down as he crossed the goal line, and a replay review upheld the touchdown."
+    },
+    "arnsparger": {
+      "kind": "technical",
+      "title": "Before LeBeau",
+      "text": "Defensive coaches had experimented with dropping linemen for years, and Arnsparger used linebackers who stood on the line and then dropped as early as 1971. What LeBeau added was a system: a set of five-man pressures from every position, each with the same three-under, three-deep zone behind it, taught so that the players who dropped knew exactly where the hot throws would go."
+    },
+    "christmas": {
+      "kind": "digression",
+      "title": "The night before Christmas",
+      "text": "Every December, by his players' accounts, LeBeau recited Clement Clarke Moore's poem A Visit from St. Nicholas, which begins \"'Twas the night before Christmas,\" to his players from memory."
+    }
   }
- ],
- "summary": [
-  "Dick LeBeau built the **zone blitz** in Cincinnati in the 1980s to pressure quick-throwing offenses without leaving his cornerbacks alone in man coverage.",
-  "A **fire zone** sends five rushers and keeps three underneath and three deep, with a dropped lineman often standing in the lane of the hot throw.",
-  "The defense exploits the quarterback's habit of throwing hot against a blitz, even when five rushers against six blockers leave him time.",
-  "Pittsburgh's Blitzburgh defenses made it famous, and today's **simulated pressures** rush four from unexpected spots while offenses change protection at the line."
- ],
- "footnotes": {
-  "hair": {
-   "kind": "digression",
-   "title": "Insured hair",
-   "text": "Polamalu's hair, which hung well below his shoulders and out of the back of his helmet, was insured for a million dollars in 2010 by the shampoo company he advertised. Ball carriers sometimes tackled him by it, which the rules allowed: hair counts as part of the uniform."
-  },
-  "harrison": {
-   "kind": "digression",
-   "title": "Undrafted",
-   "text": "No team drafted Harrison out of Kent State in 2002, and the Steelers and Ravens cut him several times before he stuck in Pittsburgh. He was the league's Defensive Player of the Year in 2008, the season of the Super Bowl return. Two Arizona receivers dragged him down as he crossed the goal line, and a replay review upheld the touchdown."
-  },
-  "arnsparger": {
-   "kind": "technical",
-   "title": "Before LeBeau",
-   "text": "Defensive coaches had experimented with dropping linemen for years, and Arnsparger used linebackers who stood on the line and then dropped as early as 1971. What LeBeau added was a system: a set of five-man pressures from every position, each with the same three-under, three-deep zone behind it, taught so that the players who dropped knew exactly where the hot throws would go."
-  },
-  "christmas": {
-   "kind": "digression",
-   "title": "The night before Christmas",
-   "text": "Every December, by his players' accounts, LeBeau recited Clement Clarke Moore's poem A Visit from St. Nicholas, which begins \"'Twas the night before Christmas,\" to his players from memory."
-  }
- }
 }

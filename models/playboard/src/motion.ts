@@ -17,6 +17,8 @@
 // Blockers are also kept a disc's width off the defender they meet, so
 // neither hides the other, always on the side they came from; the ball
 // carrier never is, so that he runs a clean line and the tacklers reach him.
+// Last, any two players who would still overlap are eased apart (the ball
+// carrier holds his line and the other gives way).
 //
 // Nothing here changes a path or the diagram: it fills in what the paths
 // leave out, worked out once per play at fifty moments a second.
@@ -44,6 +46,10 @@ const JOG = 3;
 const JOG_STOP = 3;
 /** The fastest a disc is moved to keep it off a defender, yards a second. */
 const TOP = 13;
+/** The least distance between two discs, in yards, about a disc's width. */
+export const SPACE = 1.0;
+/** How fast that push can grow or fade, yards a second. */
+const EASE = 8;
 /** Seconds to reach full speed from a standstill. */
 const RAMP = 0.35;
 
@@ -82,6 +88,8 @@ function work(play: Play): Track {
   const locked = new Set<string>();
   const done = new Set<string>();
   const moving = new Map<string, number>();
+  const offsets = new Map<string, Pt>();
+  let rawPrev = new Map<string, Pt>();
   const ramp = (id: string, t: number) => {
     if (!moving.has(id)) moving.set(id, t);
     const u = Math.min(1, (t - moving.get(id)! + DT) / RAMP);
@@ -115,6 +123,8 @@ function work(play: Play): Track {
     const t = Math.min(play.duration, t0 + i * DT);
     const now = new Map<string, Pt>();
     for (const p of play.players) if (i === 0 || t <= lastKey(p)) now.set(p.id, at(p.path, t));
+    const onPath = new Set(now.keys());
+    const rawNow = new Map(now);
     const chase = runner(t, now);
     const chaser = chase ? byId.get(chase)!.side : undefined;
     const where = (id: string) => now.get(id) ?? prev.get(id);
@@ -203,6 +213,8 @@ function work(play: Play): Track {
         now.set(p.id, was && move > TOP * DT ? [was[0] + ((want[0] - was[0]) * TOP * DT) / move, was[1] + ((want[1] - was[1]) * TOP * DT) / move] : want);
       }
     }
+    if (t > 0) separate(now, holder, onPath, offsets, prev, rawPrev, rawNow);
+    rawPrev = rawNow;
     frames.push(now);
     prev = now;
   }
@@ -223,6 +235,71 @@ function work(play: Play): Track {
       return out;
     },
   };
+}
+
+/**
+ * Push apart any two discs closer than SPACE, so that no two players are
+ * drawn on top of each other when paths cross or a pursuer meets a blocker.
+ * The ball carrier is never moved (he runs his line; others give way). A
+ * player on his written path keeps the push from one moment to the next as
+ * an offset, and no push changes faster than EASE, so nobody jumps.
+ */
+function separate(now: Map<string, Pt>, holder: string | undefined, onPath: Set<string>, offsets: Map<string, Pt>, prev: Map<string, Pt>, rawPrev: Map<string, Pt>, rawNow: Map<string, Pt>): void {
+  const ids = [...now.keys()];
+  const raw = new Map(now);
+  const base = new Map<string, Pt>();
+  for (const id of ids) {
+    const r = raw.get(id)!;
+    const o = onPath.has(id) ? offsets.get(id) : undefined;
+    base.set(id, o ? [r[0] + o[0], r[1] + o[1]] : r);
+  }
+  const want = new Map(base);
+  for (let round = 0; round < 3; round++) {
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const a = want.get(ids[i])!, b = want.get(ids[j])!;
+        let dx = b[0] - a[0], dy = b[1] - a[1];
+        let d = Math.hypot(dx, dy);
+        if (d >= SPACE) continue;
+        if (d < 1e-6) [dx, dy, d] = [0.01, 0, 0.01];
+        const fixA = ids[i] === holder, fixB = ids[j] === holder;
+        if (fixA && fixB) continue;
+        const push = SPACE - d;
+        const ka = fixA ? 0 : fixB ? 1 : 0.5, kb = fixB ? 0 : fixA ? 1 : 0.5;
+        want.set(ids[i], [a[0] - (dx / d) * push * ka, a[1] - (dy / d) * push * ka]);
+        want.set(ids[j], [b[0] + (dx / d) * push * kb, b[1] + (dy / d) * push * kb]);
+      }
+    }
+  }
+  const most = EASE * DT;
+  for (const id of ids) {
+    const b = base.get(id)!, w = want.get(id)!;
+    let dx = w[0] - b[0], dy = w[1] - b[1];
+    const d = Math.hypot(dx, dy);
+    if (d > most) [dx, dy] = [(dx * most) / d, (dy * most) / d];
+    // Off his path, an eased offset drifts back to nothing.
+    const o = onPath.has(id) ? offsets.get(id) : undefined;
+    let f: Pt = [b[0] + dx, b[1] + dy];
+    if (o && d < 1e-6) {
+      const ol = Math.hypot(o[0], o[1]);
+      const back = Math.min(ol, most);
+      if (ol > 1e-6) f = [b[0] - (o[0] * back) / ol, b[1] - (o[1] * back) / ol];
+    }
+    // And never faster, all told, than he was already moving (or TOP).
+    const was = prev.get(id), rp = rawPrev.get(id);
+    if (was && id !== holder) {
+      const r = rawNow.get(id) ?? raw.get(id)!;
+      const own = rp && onPath.has(id) ? Math.hypot(r[0] - rp[0], r[1] - rp[1]) * 1.15 : 0;
+      const cap = Math.max(TOP * DT, own);
+      const m = Math.hypot(f[0] - was[0], f[1] - was[1]);
+      if (m > cap) f = [was[0] + ((f[0] - was[0]) * cap) / m, was[1] + ((f[1] - was[1]) * cap) / m];
+    }
+    now.set(id, f);
+    if (onPath.has(id)) {
+      const r = raw.get(id)!;
+      offsets.set(id, [f[0] - r[0], f[1] - r[1]]);
+    } else offsets.delete(id);
+  }
 }
 
 /** A step of at most `step` yards from `from` toward `to`, stopping `stop` yards short. */

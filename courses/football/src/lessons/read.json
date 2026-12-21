@@ -1,170 +1,170 @@
 {
- "id": "read",
- "n": 28,
- "title": "Why did the option come back in the shotgun?",
- "teaches": "The zone read: the unblocked backside end, the quarterback as the extra blocker, spread formations emptying the box, and the scrape exchange",
- "parts": [
-  {
-   "title": "Fourth and 5",
-   "blocks": [
+  "id": "read",
+  "n": 32,
+  "title": "Why did the option come back in the shotgun?",
+  "teaches": "The zone read: the unblocked backside end, the quarterback as the extra blocker, spread formations emptying the box, and the scrape exchange",
+  "parts": [
     {
-     "type": "text",
-     "text": "Texas trailed USC 38 to 33 with 19 seconds left in the Rose Bowl on January 4, 2006, the national championship game, and faced fourth and 5 at the USC 9. Vince Young took the snap in the shotgun, looked for a receiver, found them covered, and ran for the right corner of the end zone, where nobody caught him. He ran in the two-point conversion too, and Texas won 41 to 38."
-    },
-    {
-     "type": "text",
-     "text": "Young finished with 200 yards rushing and 267 passing. USC had spent the night trying to account for him, and so had every defense Texas played that season, because much of the Texas offense came from the shotgun with Young deciding after the snap whether to hand the ball off or keep it. College football had brought back the option, which had faded from most programs outside the service academies, without the quarterback ever going under center."
-    }
-   ]
-  },
-  {
-   "title": "The quarterback as a blocker",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "A running play is a count: blockers against the defenders who can reach the ball. In a normal handoff the quarterback gives the ball away and watches, so the defense always has a man nobody blocks. The zone read puts the quarterback back in the count. The line zone-blocks one way and leaves the end on the other side, the backside, unblocked. The quarterback holds the ball in the running back's stomach and watches that end. If the end stays outside, the back gets the ball; if the end chases the back, the quarterback keeps it and runs where the end was."
-    },
-    {
-     "type": "text",
-     "text": "The quarterback's threat to keep the ball holds the end in place, which gives the offense one more blocker than it appears to have. The read is Don Faurot's give-or-keep decision from 1941, now made from the shotgun, where the quarterback can see the whole defense and the back can take the handoff going either way. Rich Rodriguez, at small Glenville State in West Virginia in the early 1990s and later at West Virginia University, is usually credited with building it, though Bill Snyder's Kansas State teams of the late 1990s ran similar plays. Urban Meyer built his Utah and Florida offenses on it; Tim Tebow ran it for Florida's national champions of 2006 and 2008.[^tebow]"
-    }
-   ]
-  },
-  {
-   "title": "Emptying the box",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The zone read came with spread formations: three or four wide receivers, the quarterback in the shotgun, one back. Every receiver split wide pulls a defender with him, or else leaves a receiver uncovered, so the number of defenders near the line, the box, drops to six or even five. Against six in the box, the five linemen block five defenders and the read takes care of the sixth."
-    },
-    {
-     "type": "text",
-     "text": "The defense can bring a safety down into the box to get the extra man back. Then the receivers outside face one-on-one coverage with nobody deep, the trade that cost the 1985 Bears their only loss, to Dan Marino's Miami Dolphins, so on every snap the defense has to choose which to give up."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The zone read from the shotgun. The line zone-blocks left; the ringed end on the right is unblocked. Run it with the end staying home, then crashing, then with the defense's answer.",
-     "task": "Make the quarterback's read, then run the other variants",
-     "goal": "read",
-     "options": {
-      "play": "zone-read"
-     }
-    }
-   ]
-  },
-  {
-   "title": "The scrape exchange",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Defenses countered by giving the quarterback a false read. In the **scrape exchange**, the backside end and the linebacker behind him agree before the snap to swap jobs. The end crashes down on the back at once, which tells the quarterback to keep, and the linebacker runs around the outside, scraping, to meet the quarterback where the end used to be, so the quarterback keeps, as the read tells him to, and is tackled anyway."
-    },
-    {
-     "type": "text",
-     "text": "Offenses added replies of their own. A quarterback could read the linebacker instead of the end, or the offense added a third option, a receiver running a bubble screen or a back as a pitch man, so that the linebacker who scraped to the quarterback left someone else open. Each answer added another read, and the triple option of the 1970s returned to college football in a shotgun form. The same idea of reading one defender and throwing behind him became the run-pass option, where the second read ends in a pass."
-    }
-   ]
-  },
-  {
-   "title": "The NFL tries it",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Professional coaches had long refused to run their quarterbacks on purpose, because a quarterback hit ten times a game does not last a season. That changed in 2012, when three young quarterbacks ran the read option in the NFL: Robert Griffin III in Washington, Russell Wilson in Seattle, and Colin Kaepernick in San Francisco, who had run Chris Ault's Pistol offense at Nevada.[^pistol] In a playoff game against Green Bay in January 2013, Kaepernick ran for 181 yards, then the most ever by a quarterback in an NFL game."
-    },
-    {
-     "type": "text",
-     "text": "The same month Griffin, already hurt, played on a bad knee in a playoff game against Seattle and was hurt worse, and the risk of running a quarterback became plain to every coach.[^griffin] Defenses learned the scrape exchange and hit the quarterback on every read, keep or not. The read option settled into a smaller part of NFL offenses, used most by teams whose quarterbacks were built to run: Lamar Jackson was voted most valuable player in 2019 after running for 1,206 yards, then the most ever by a quarterback in a season.[^lamar]"
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on the zone read.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "In the zone read, why does the offense leave the backside end unblocked?",
-        "choices": [
-         "The quarterback reads him, and his threat to keep the ball holds him",
-         "The tackle assigned to him is needed to block inside",
-         "Blocking him from the shotgun draws a holding penalty",
-         "He is the fastest defender and can't be blocked cleanly"
-        ],
-        "answer": 0,
-        "why": "Reading the end turns the quarterback into an extra blocker. The tackle could block him if the play wanted, no rule makes blocking him a penalty, and his speed is the reason he is read, not a reason he can't be blocked."
-       },
-       {
-        "ask": "The unblocked end chases the running back down the line. What does the quarterback do?",
-        "choices": [
-         "Keeps the ball and runs where the end was",
-         "Hands off, since the back has the blockers",
-         "Pulls the ball and throws to the slot",
-         "Hands off and turns to block the end himself"
-        ],
-        "answer": 0,
-        "why": "The end has left his spot, so the quarterback takes it. Handing off runs the back into the end, the read is give or keep with no throw, and a quarterback who blocks gives up the point of the play."
-       },
-       {
-        "ask": "How do spread formations help the zone read?",
-        "choices": [
-         "Wide receivers pull defenders out of the box",
-         "They give the quarterback more time to pass",
-         "They let the quarterback take the snap under center",
-         "They slow down the defense's pass rush"
-        ],
-        "answer": 0,
-        "why": "Every wide receiver takes a defender with him or is left uncovered, so fewer defenders stay near the line. Time to pass and the pass rush are about passing plays, and the zone read is run from the shotgun."
-       },
-       {
-        "ask": "What is the scrape exchange?",
-        "choices": [
-         "The end crashes on the back while a linebacker loops outside to the quarterback",
-         "The end drops into coverage while a linebacker blitzes through the middle",
-         "The safety and the end trade places after the snap to confuse the read",
-         "The defensive tackles switch sides so the end can be blocked"
-        ],
-        "answer": 0,
-        "why": "The end tells the quarterback to keep and the linebacker is waiting for him. A dropping end belongs to the zone blitz, a safety trading with the end is not the exchange, and moving the tackles doesn't change the read."
-       }
+      "title": "Fourth and 5",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Texas trailed USC 38 to 33 with 19 seconds left in the Rose Bowl on January 4, 2006, the national championship game, and faced fourth and 5 at the USC 9. Vince Young took the snap in the shotgun, looked for a receiver, found them covered, and ran for the right corner of the end zone, where nobody caught him. He ran in the two-point conversion too, and Texas won 41 to 38."
+        },
+        {
+          "type": "text",
+          "text": "Young finished with 200 yards rushing and 267 passing. USC had spent the night trying to account for him, and so had every defense Texas played that season, because much of the Texas offense came from the shotgun with Young deciding after the snap whether to hand the ball off or keep it. College football had brought back the option, which had faded from most programs outside the service academies, without the quarterback ever going under center."
+        }
       ]
-     }
+    },
+    {
+      "title": "The quarterback as a blocker",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A running play is a count: blockers against the defenders who can reach the ball. In a normal handoff the quarterback gives the ball away and watches, so the defense always has a man nobody blocks. The zone read puts the quarterback back in the count. The line zone-blocks one way and leaves the end on the other side, the backside, unblocked. The quarterback holds the ball in the running back's stomach and watches that end. If the end stays outside, the back gets the ball; if the end chases the back, the quarterback keeps it and runs where the end was."
+        },
+        {
+          "type": "text",
+          "text": "The quarterback's threat to keep the ball holds the end in place, which gives the offense one more blocker than it appears to have. The read is Don Faurot's give-or-keep decision from 1941, now made from the shotgun, where the quarterback can see the whole defense and the back can take the handoff going either way. Rich Rodriguez, at small Glenville State in West Virginia in the early 1990s and later at West Virginia University, is usually credited with building it, though Bill Snyder's Kansas State teams of the late 1990s ran similar plays. Urban Meyer built his Utah and Florida offenses on it; Tim Tebow ran it for Florida's national champions of 2006 and 2008.[^tebow]"
+        }
+      ]
+    },
+    {
+      "title": "Emptying the box",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The zone read came with spread formations: three or four wide receivers, the quarterback in the shotgun, one back. Every receiver split wide pulls a defender with him, or else leaves a receiver uncovered, so the number of defenders near the line, the box, drops to six or even five. Against six in the box, the five linemen block five defenders and the read takes care of the sixth."
+        },
+        {
+          "type": "text",
+          "text": "The defense can bring a safety down into the box to get the extra man back. Then the receivers outside face one-on-one coverage with nobody deep, the trade that cost the 1985 Bears their only loss, to Dan Marino's Miami Dolphins, so on every snap the defense has to choose which to give up."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The zone read from the shotgun. The line zone-blocks left; the ringed end on the right is unblocked. Run it with the end staying home, then crashing, then with the defense's answer.",
+          "task": "Make the quarterback's read, then run the other variants",
+          "goal": "read",
+          "options": {
+            "play": "zone-read"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The scrape exchange",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Defenses countered by giving the quarterback a false read. In the **scrape exchange**, the backside end and the linebacker behind him agree before the snap to swap jobs. The end crashes down on the back at once, which tells the quarterback to keep, and the linebacker runs around the outside, scraping, to meet the quarterback where the end used to be, so the quarterback keeps, as the read tells him to, and is tackled anyway."
+        },
+        {
+          "type": "text",
+          "text": "Offenses added replies of their own. A quarterback could read the linebacker instead of the end, or the offense added a third option, a receiver running a bubble screen or a back as a pitch man, so that the linebacker who scraped to the quarterback left someone else open. Each answer added another read, and the triple option of the 1970s returned to college football in a shotgun form. The same idea of reading one defender and throwing behind him became the run-pass option, where the second read ends in a pass."
+        }
+      ]
+    },
+    {
+      "title": "The NFL tries it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Professional coaches had long refused to run their quarterbacks on purpose, because a quarterback hit ten times a game does not last a season. That changed in 2012, when three young quarterbacks ran the read option in the NFL: Robert Griffin III in Washington, Russell Wilson in Seattle, and Colin Kaepernick in San Francisco, who had run Chris Ault's Pistol offense at Nevada.[^pistol] In a playoff game against Green Bay in January 2013, Kaepernick ran for 181 yards, then the most ever by a quarterback in an NFL game."
+        },
+        {
+          "type": "text",
+          "text": "The same month Griffin, already hurt, played on a bad knee in a playoff game against Seattle and was hurt worse, and the risk of running a quarterback became plain to every coach.[^griffin] Defenses learned the scrape exchange and hit the quarterback on every read, keep or not. The read option settled into a smaller part of NFL offenses, used most by teams whose quarterbacks were built to run: Lamar Jackson was voted most valuable player in 2019 after running for 1,206 yards, then the most ever by a quarterback in a season.[^lamar]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the zone read.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "In the zone read, why does the offense leave the backside end unblocked?",
+                "choices": [
+                  "The quarterback reads him, and his threat to keep the ball holds him",
+                  "The tackle assigned to him is needed to block inside",
+                  "Blocking him from the shotgun draws a holding penalty",
+                  "He is the fastest defender and can't be blocked cleanly"
+                ],
+                "answer": 0,
+                "why": "Reading the end turns the quarterback into an extra blocker. The tackle could block him if the play wanted, no rule makes blocking him a penalty, and his speed is the reason he is read, not a reason he can't be blocked."
+              },
+              {
+                "ask": "The unblocked end chases the running back down the line. What does the quarterback do?",
+                "choices": [
+                  "Keeps the ball and runs where the end was",
+                  "Hands off, since the back has the blockers",
+                  "Pulls the ball and throws to the slot",
+                  "Hands off and turns to block the end himself"
+                ],
+                "answer": 0,
+                "why": "The end has left his spot, so the quarterback takes it. Handing off runs the back into the end, the read is give or keep with no throw, and a quarterback who blocks gives up the point of the play."
+              },
+              {
+                "ask": "How do spread formations help the zone read?",
+                "choices": [
+                  "Wide receivers pull defenders out of the box",
+                  "They give the quarterback more time to pass",
+                  "They let the quarterback take the snap under center",
+                  "They slow down the defense's pass rush"
+                ],
+                "answer": 0,
+                "why": "Every wide receiver takes a defender with him or is left uncovered, so fewer defenders stay near the line. Time to pass and the pass rush are about passing plays, and the zone read is run from the shotgun."
+              },
+              {
+                "ask": "What is the scrape exchange?",
+                "choices": [
+                  "The end crashes on the back while a linebacker loops outside to the quarterback",
+                  "The end drops into coverage while a linebacker blitzes through the middle",
+                  "The safety and the end trade places after the snap to confuse the read",
+                  "The defensive tackles switch sides so the end can be blocked"
+                ],
+                "answer": 0,
+                "why": "The end tells the quarterback to keep and the linebacker is waiting for him. A dropping end belongs to the zone blitz, a safety trading with the end is not the exchange, and moving the tackles doesn't change the read."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "The **zone read** leaves the backside end unblocked and has the quarterback read him, handing off if the end stays outside and keeping if he chases the back.",
+    "The quarterback's threat to run holds the end in place, so the offense gains a blocker that an ordinary handoff gives away.",
+    "Spread formations pull defenders out of the box, and the defense has to choose between stopping the run and covering the receivers.",
+    "Defenses countered with the **scrape exchange**, and in the NFL the read option stayed with quarterbacks built to run, from Kaepernick to Lamar Jackson."
+  ],
+  "footnotes": {
+    "tebow": {
+      "kind": "digression",
+      "title": "Twenty and twenty",
+      "text": "In 2007, between Florida's two championships, Tebow became the first player in major college football to pass for 20 touchdowns and run for 20 in one season, and the first sophomore to win the Heisman Trophy. On short yardage Florida often had him run straight up the middle, as a single-wing tailback would have."
+    },
+    "pistol": {
+      "kind": "technical",
+      "title": "The Pistol",
+      "text": "Chris Ault introduced the Pistol at Nevada in 2005. The quarterback stands about four yards behind the center, closer than in the shotgun, and the back lines up directly behind him rather than beside him. From there the back can take a handoff going either way without tipping the play's direction, and the quarterback is close enough to the line to run the read option and still see the defense."
+    },
+    "griffin": {
+      "kind": "digression",
+      "title": "Griffin's knee",
+      "text": "Griffin had hurt his right knee in December and played the playoff game against Seattle on January 6, 2013, visibly limping. Late in the game the knee buckled on a bad snap, and he needed surgery on two ligaments. The decision to leave him in was argued over for years, and he did not run as often again."
+    },
+    "lamar": {
+      "kind": "digression",
+      "title": "Lamar Jackson",
+      "text": "Jackson was the second unanimous choice as the NFL's most valuable player, after Tom Brady in 2010. He was also the league's leader in touchdown passes that season, with 36, so the defenses he faced could not simply put an extra man in the box to stop his runs."
+    }
   }
- ],
- "summary": [
-  "The **zone read** leaves the backside end unblocked and has the quarterback read him, handing off if the end stays outside and keeping if he chases the back.",
-  "The quarterback's threat to run holds the end in place, so the offense gains a blocker that an ordinary handoff gives away.",
-  "Spread formations pull defenders out of the box, and the defense has to choose between stopping the run and covering the receivers.",
-  "Defenses countered with the **scrape exchange**, and in the NFL the read option stayed with quarterbacks built to run, from Kaepernick to Lamar Jackson."
- ],
- "footnotes": {
-  "tebow": {
-   "kind": "digression",
-   "title": "Twenty and twenty",
-   "text": "In 2007, between Florida's two championships, Tebow became the first player in major college football to pass for 20 touchdowns and run for 20 in one season, and the first sophomore to win the Heisman Trophy. On short yardage Florida often had him run straight up the middle, as a single-wing tailback would have."
-  },
-  "pistol": {
-   "kind": "technical",
-   "title": "The Pistol",
-   "text": "Chris Ault introduced the Pistol at Nevada in 2005. The quarterback stands about four yards behind the center, closer than in the shotgun, and the back lines up directly behind him rather than beside him. From there the back can take a handoff going either way without tipping the play's direction, and the quarterback is close enough to the line to run the read option and still see the defense."
-  },
-  "griffin": {
-   "kind": "digression",
-   "title": "Griffin's knee",
-   "text": "Griffin had hurt his right knee in December and played the playoff game against Seattle on January 6, 2013, visibly limping. Late in the game the knee buckled on a bad snap, and he needed surgery on two ligaments. The decision to leave him in was argued over for years, and he did not run as often again."
-  },
-  "lamar": {
-   "kind": "digression",
-   "title": "Lamar Jackson",
-   "text": "Jackson was the second unanimous choice as the NFL's most valuable player, after Tom Brady in 2010. He was also the league's leader in touchdown passes that season, with 36, so the defenses he faced could not simply put an extra man in the box to stop his runs."
-  }
- }
 }

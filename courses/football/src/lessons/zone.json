@@ -1,183 +1,183 @@
 {
- "id": "zone",
- "n": 29,
- "title": "How does a run play work without a fixed hole?",
- "teaches": "Zone blocking against gap blocking, the wide zone's aiming point and one cut, play-action bootlegs, and pre-snap motion",
- "parts": [
-  {
-   "title": "Two thousand yards",
-   "blocks": [
+  "id": "zone",
+  "n": 31,
+  "title": "How does a run play work without a fixed hole?",
+  "teaches": "Zone blocking against gap blocking, the wide zone's aiming point and one cut, play-action bootlegs, and pre-snap motion",
+  "parts": [
     {
-     "type": "text",
-     "text": "Terrell Davis was the 196th player taken in the 1995 draft, a sixth-round pick from Georgia. Three years later, in 1998, he ran for 2,008 yards for the Denver Broncos, the fourth player to pass 2,000 in a season, and was voted the league's most valuable player. Denver won its second straight Super Bowl that season; Davis had been the most valuable player of the first.[^davis]"
-    },
-    {
-     "type": "text",
-     "text": "The running game behind him had been built by Mike Shanahan, Denver's head coach, and Alex Gibbs, his offensive line coach, around a kind of blocking that suited lighter, quicker linemen than most teams wanted. Denver's linemen were small for the NFL, and its runners came from late in the draft. After Davis was hurt, Olandis Gary, a fourth-round pick, ran for over 1,100 yards in 1999, and Mike Anderson, a sixth-rounder, for nearly 1,500 in 2000."
-    }
-   ]
-  },
-  {
-   "title": "Gap and zone",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The Packers sweep of the 1960s and most runs before it were **gap** plays. The play is called to a numbered hole, each blocker has a specific man to block, often by pulling across the line, and the back runs to the hole whatever happens. When it works the hole is there at the snap; when a defender slips a block or slants the wrong way, the back runs into him."
-    },
-    {
-     "type": "text",
-     "text": "In **zone** blocking the linemen do not have a man. At the snap they all move the same way together, and each blocks whoever comes into his area, with two linemen often taking one defender together until one of them can climb to a linebacker. Nobody knows in advance where the hole will be. The back runs toward an aiming point and finds it as the defense reacts, which means a slanting or stunting defender is easier to handle: he moves into someone's zone and gets blocked there."
-    }
-   ]
-  },
-  {
-   "title": "Gibbs's line",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Gibbs wanted linemen who could move rather than linemen who could overpower. His center, Tom Nalen, a seventh-round pick who weighed under 290 pounds, made five Pro Bowls. The whole line moved right or left at once, and on the backside, away from the play, linemen cut the defenders in front of them, diving at their legs to put them on the ground so they could not chase the back from behind."
-    },
-    {
-     "type": "text",
-     "text": "Opponents hated the cut blocks and called them dirty; they were legal, though the league later banned the high-low double team known as the chop block.[^cut] What they did was give the back a whole side of the field to cut back into."
-    }
-   ]
-  },
-  {
-   "title": "One cut",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The wide zone, or outside zone, is the play the system is known for. The line moves hard to one side, each blocker trying to reach the outside shoulder of the defender in front of him. The back takes the handoff running toward a point just outside the tackle or tight end, reading the first defender at the edge as he goes. If the edge is reached and the defense is slow, he bounces outside. If the defense flows hard with the line, he plants one foot and cuts back up inside, behind them. Coaches drill one cut and then straight upfield, with no waiting behind the line."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The wide zone to the right, with the back reading the ringed end and the linebackers. Run it with the defense slow to flow, then racing to the play.",
-     "task": "Choose the back's cut, then run the other variant",
-     "goal": "read",
-     "options": {
-      "play": "wide-zone"
-     }
-    },
-    {
-     "type": "text",
-     "text": "A defense facing the wide zone has to stay in its lanes. Defenders who chase the play to the sideline open the cutback, and defenders who wait get reached and pushed out of the way. The back's patience, running at the aiming point until the defense commits, is the part that cannot be taught quickly, and Davis was known for it."
-    }
-   ]
-  },
-  {
-   "title": "The same look, the other way",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "A run this good makes linebackers and safeties step toward it at the first sign. Shanahan built his passing game on that step. On a bootleg the quarterback fakes the wide zone handoff exactly as he does on the run, then turns the other way and rolls out, often with no blocker in front of him, a naked bootleg. A tight end runs across the field behind the linebackers who bit on the fake, and a receiver comes across deeper. The quarterback, on the move and outside the rush, throws to whichever is open or runs."
-    },
-    {
-     "type": "text",
-     "text": "John Elway, at the end of his career, ran the bootleg for Shanahan in both Super Bowl seasons, though his most famous run in those games was a scramble.[^elway] Because the run and the pass begin with the same movement by every player, the defense learns which it is only when the quarterback turns."
-    }
-   ]
-  },
-  {
-   "title": "Shanahan's son and McVay",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Kyle Shanahan, Mike's son, and Sean McVay, who had worked under Kyle in Washington, carried the system into the late 2010s, Shanahan as the Falcons' coordinator and then the 49ers' head coach, McVay as the Rams' head coach from 2017.[^mcvay] They added motion: a receiver running across the formation just before the snap, so the defense has to adjust while the play starts and the blocking angles change. They put the quarterback back under center, where play action works best, and built much of their passing game off the look of the wide zone."
-    },
-    {
-     "type": "text",
-     "text": "Their offenses spread through the league, and defenses answered with fronts built to squeeze the wide zone from the inside."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on zone running.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "How does zone blocking differ from gap blocking?",
-        "choices": [
-         "Linemen block whoever enters their area instead of an assigned man",
-         "Linemen pull across the formation on every play",
-         "Only the center and guards block the defensive line",
-         "Blockers hand off defenders to the next lineman before the snap"
-        ],
-        "answer": 0,
-        "why": "Zone blocking assigns areas, not men. Pulling across belongs to gap plays, every lineman blocks in both systems, and blockers can't exchange defenders before anyone has moved."
-       },
-       {
-        "ask": "On the wide zone, when does the back cut back?",
-        "choices": [
-         "When the defense flows hard toward the play",
-         "When the tight end turns the end inside",
-         "When a lineman pulls to the play side",
-         "When the first defender at the edge is blocked"
-        ],
-        "answer": 0,
-        "why": "Hard flow leaves space behind it. A turned-in end, a pulling lineman or a blocked edge all point the back outside, or belong to a different play."
-       },
-       {
-        "ask": "Why did Alex Gibbs's linemen cut defenders on the backside?",
-        "choices": [
-         "To keep them from chasing the back after a cutback",
-         "To draw holding calls against the defense",
-         "To stop the backside end from rushing the passer",
-         "To keep the biggest defenders away from the ball"
-        ],
-        "answer": 0,
-        "why": "Cut blocks cleared the backside for the cutback. They drew no holding calls, the play was a run, not a pass, and size had nothing to do with which defenders were cut."
-       },
-       {
-        "ask": "Why does a naked bootleg work off the wide zone?",
-        "choices": [
-         "Defenders step toward the run fake before the quarterback turns",
-         "A rolling quarterback may pass from beyond the line",
-         "Linebackers must stay in their zones on play action",
-         "The offense may send a sixth receiver on a bootleg"
-        ],
-        "answer": 0,
-        "why": "The identical start draws the defense toward the run. No rule allows a pass from beyond the line, linebackers may go where they like, and the offense still has five eligible receivers."
-       }
+      "title": "Two thousand yards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Terrell Davis was the 196th player taken in the 1995 draft, a sixth-round pick from Georgia. Three years later, in 1998, he ran for 2,008 yards for the Denver Broncos, the fourth player to pass 2,000 in a season, and was voted the league's most valuable player. Denver won its second straight Super Bowl that season; Davis had been the most valuable player of the first.[^davis]"
+        },
+        {
+          "type": "text",
+          "text": "The running game behind him had been built by Mike Shanahan, Denver's head coach, and Alex Gibbs, his offensive line coach, around a kind of blocking that suited lighter, quicker linemen than most teams wanted. Denver's linemen were small for the NFL, and its runners came from late in the draft. After Davis was hurt, Olandis Gary, a fourth-round pick, ran for over 1,100 yards in 1999, and Mike Anderson, a sixth-rounder, for nearly 1,500 in 2000."
+        }
       ]
-     }
+    },
+    {
+      "title": "Gap and zone",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Packers sweep of the 1960s and most runs before it were **gap** plays. The play is called to a numbered hole, each blocker has a specific man to block, often by pulling across the line, and the back runs to the hole whatever happens. When it works the hole is there at the snap; when a defender slips a block or slants the wrong way, the back runs into him."
+        },
+        {
+          "type": "text",
+          "text": "In **zone** blocking the linemen do not have a man. At the snap they all move the same way together, and each blocks whoever comes into his area, with two linemen often taking one defender together until one of them can climb to a linebacker. Nobody knows in advance where the hole will be. The back runs toward an aiming point and finds it as the defense reacts, which means a slanting or stunting defender is easier to handle: he moves into someone's zone and gets blocked there."
+        }
+      ]
+    },
+    {
+      "title": "Gibbs's line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gibbs wanted linemen who could move rather than linemen who could overpower. His center, Tom Nalen, a seventh-round pick who weighed under 290 pounds, made five Pro Bowls. The whole line moved right or left at once, and on the backside, away from the play, linemen cut the defenders in front of them, diving at their legs to put them on the ground so they could not chase the back from behind."
+        },
+        {
+          "type": "text",
+          "text": "Opponents hated the cut blocks and called them dirty; they were legal, though the league later banned the high-low double team known as the chop block.[^cut] What they did was give the back a whole side of the field to cut back into."
+        }
+      ]
+    },
+    {
+      "title": "One cut",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The wide zone, or outside zone, is the play the system is known for. The line moves hard to one side, each blocker trying to reach the outside shoulder of the defender in front of him. The back takes the handoff running toward a point just outside the tackle or tight end, reading the first defender at the edge as he goes. If the edge is reached and the defense is slow, he bounces outside. If the defense flows hard with the line, he plants one foot and cuts back up inside, behind them. Coaches drill one cut and then straight upfield, with no waiting behind the line."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The wide zone to the right, with the back reading the ringed end and the linebackers. Run it with the defense slow to flow, then racing to the play.",
+          "task": "Choose the back's cut, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "wide-zone"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A defense facing the wide zone has to stay in its lanes. Defenders who chase the play to the sideline open the cutback, and defenders who wait get reached and pushed out of the way. The back's patience, running at the aiming point until the defense commits, is the part that cannot be taught quickly, and Davis was known for it."
+        }
+      ]
+    },
+    {
+      "title": "The same look, the other way",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A run this good makes linebackers and safeties step toward it at the first sign. Shanahan built his passing game on that step. On a bootleg the quarterback fakes the wide zone handoff exactly as he does on the run, then turns the other way and rolls out, often with no blocker in front of him, a naked bootleg. A tight end runs across the field behind the linebackers who bit on the fake, and a receiver comes across deeper. The quarterback, on the move and outside the rush, throws to whichever is open or runs."
+        },
+        {
+          "type": "text",
+          "text": "John Elway, at the end of his career, ran the bootleg for Shanahan in both Super Bowl seasons, though his most famous run in those games was a scramble.[^elway] Because the run and the pass begin with the same movement by every player, the defense learns which it is only when the quarterback turns."
+        }
+      ]
+    },
+    {
+      "title": "Shanahan's son and McVay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kyle Shanahan, Mike's son, and Sean McVay, who had worked under Kyle in Washington, carried the system into the late 2010s, Shanahan as the Falcons' coordinator and then the 49ers' head coach, McVay as the Rams' head coach from 2017.[^mcvay] They added motion: a receiver running across the formation just before the snap, so the defense has to adjust while the play starts and the blocking angles change. They put the quarterback back under center, where play action works best, and built much of their passing game off the look of the wide zone."
+        },
+        {
+          "type": "text",
+          "text": "Their offenses spread through the league, and defenses answered with fronts built to squeeze the wide zone from the inside."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on zone running.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "How does zone blocking differ from gap blocking?",
+                "choices": [
+                  "Linemen block whoever enters their area instead of an assigned man",
+                  "Linemen pull across the formation on every play",
+                  "Only the center and guards block the defensive line",
+                  "Blockers hand off defenders to the next lineman before the snap"
+                ],
+                "answer": 0,
+                "why": "Zone blocking assigns areas, not men. Pulling across belongs to gap plays, every lineman blocks in both systems, and blockers can't exchange defenders before anyone has moved."
+              },
+              {
+                "ask": "On the wide zone, when does the back cut back?",
+                "choices": [
+                  "When the defense flows hard toward the play",
+                  "When the tight end turns the end inside",
+                  "When a lineman pulls to the play side",
+                  "When the first defender at the edge is blocked"
+                ],
+                "answer": 0,
+                "why": "Hard flow leaves space behind it. A turned-in end, a pulling lineman or a blocked edge all point the back outside, or belong to a different play."
+              },
+              {
+                "ask": "Why did Alex Gibbs's linemen cut defenders on the backside?",
+                "choices": [
+                  "To keep them from chasing the back after a cutback",
+                  "To draw holding calls against the defense",
+                  "To stop the backside end from rushing the passer",
+                  "To keep the biggest defenders away from the ball"
+                ],
+                "answer": 0,
+                "why": "Cut blocks cleared the backside for the cutback. They drew no holding calls, the play was a run, not a pass, and size had nothing to do with which defenders were cut."
+              },
+              {
+                "ask": "Why does a naked bootleg work off the wide zone?",
+                "choices": [
+                  "Defenders step toward the run fake before the quarterback turns",
+                  "A rolling quarterback may pass from beyond the line",
+                  "Linebackers must stay in their zones on play action",
+                  "The offense may send a sixth receiver on a bootleg"
+                ],
+                "answer": 0,
+                "why": "The identical start draws the defense toward the run. No rule allows a pass from beyond the line, linebackers may go where they like, and the offense still has five eligible receivers."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "In **zone blocking** the linemen move together and block whoever enters their area, so the hole forms where the defense lets it rather than where the play was drawn.",
+    "Alex Gibbs and Mike Shanahan built Denver's line from light, quick players who cut backside defenders, and late-round backs such as Terrell Davis ran for 1,000-yard seasons behind it.",
+    "On the **wide zone** the back runs at an aiming point outside the tackle and makes one cut: outside if the edge is reached, back inside if the defense flows hard.",
+    "Kyle Shanahan and Sean McVay built offenses on the wide zone, with bootlegs that start like the run and motion before the snap."
+  ],
+  "footnotes": {
+    "davis": {
+      "kind": "digression",
+      "title": "A migraine in San Diego",
+      "text": "Davis had suffered from migraines since childhood. In Super Bowl XXXII, in January 1998, one blurred his vision in the second quarter and he sat out much of the period. He came back to run for 157 yards and three touchdowns as Denver beat Green Bay 31 to 24, and was voted the game's most valuable player."
+    },
+    "cut": {
+      "kind": "technical",
+      "title": "Cut, chop and the rules",
+      "text": "A cut block is a single blocker going low at a defender's legs, legal inside the area near the ball at the snap. A chop block is one blocker engaging a defender high while another goes at his knees, which leaves the defender no way to protect himself. The NFL banned the chop block entirely in 2016; ordinary cut blocks near the line are still legal."
+    },
+    "elway": {
+      "kind": "digression",
+      "title": "The helicopter",
+      "text": "One of the best-known plays of Elway's career was a run, not a pass. Late in the third quarter of Super Bowl XXXII, on third and 6, he scrambled to his right and dived for the first down, and two Green Bay defenders hit him from opposite sides, spinning him in the air. Denver scored on the drive, and the play is known as the helicopter."
+    },
+    "mcvay": {
+      "kind": "digression",
+      "title": "Thirty years old",
+      "text": "McVay was 30 when the Rams hired him in January 2017, the youngest head coach in the modern NFL. He had been Washington's offensive coordinator, and before that its tight ends coach under Mike Shanahan, with Kyle Shanahan as the coordinator."
+    }
   }
- ],
- "summary": [
-  "In **zone blocking** the linemen move together and block whoever enters their area, so the hole forms where the defense lets it rather than where the play was drawn.",
-  "Alex Gibbs and Mike Shanahan built Denver's line from light, quick players who cut backside defenders, and late-round backs such as Terrell Davis ran for 1,000-yard seasons behind it.",
-  "On the **wide zone** the back runs at an aiming point outside the tackle and makes one cut: outside if the edge is reached, back inside if the defense flows hard.",
-  "Kyle Shanahan and Sean McVay built offenses on the wide zone, with bootlegs that start like the run and motion before the snap."
- ],
- "footnotes": {
-  "davis": {
-   "kind": "digression",
-   "title": "A migraine in San Diego",
-   "text": "Davis had suffered from migraines since childhood. In Super Bowl XXXII, in January 1998, one blurred his vision in the second quarter and he sat out much of the period. He came back to run for 157 yards and three touchdowns as Denver beat Green Bay 31 to 24, and was voted the game's most valuable player."
-  },
-  "cut": {
-   "kind": "technical",
-   "title": "Cut, chop and the rules",
-   "text": "A cut block is a single blocker going low at a defender's legs, legal inside the area near the ball at the snap. A chop block is one blocker engaging a defender high while another goes at his knees, which leaves the defender no way to protect himself. The NFL banned the chop block entirely in 2016; ordinary cut blocks near the line are still legal."
-  },
-  "elway": {
-   "kind": "digression",
-   "title": "The helicopter",
-   "text": "One of the best-known plays of Elway's career was a run, not a pass. Late in the third quarter of Super Bowl XXXII, on third and 6, he scrambled to his right and dived for the first down, and two Green Bay defenders hit him from opposite sides, spinning him in the air. Denver scored on the drive, and the play is known as the helicopter."
-  },
-  "mcvay": {
-   "kind": "digression",
-   "title": "Thirty years old",
-   "text": "McVay was 30 when the Rams hired him in January 2017, the youngest head coach in the modern NFL. He had been Washington's offensive coordinator, and before that its tight ends coach under Mike Shanahan, with Kyle Shanahan as the coordinator."
-  }
- }
 }

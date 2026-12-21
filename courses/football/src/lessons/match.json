@@ -1,165 +1,165 @@
 {
- "id": "match",
- "n": 31,
- "title": "How did defenses stop choosing between man and zone?",
- "teaches": "Pattern-match coverage: numbering receivers, Cover 3 match, Quarters and its safeties' read, and Cover 6 against trips",
- "parts": [
-  {
-   "title": "One trip past midfield",
-   "blocks": [
+  "id": "match",
+  "n": 33,
+  "title": "How did defenses stop choosing between man and zone?",
+  "teaches": "Pattern-match coverage: numbering receivers, Cover 3 match, Quarters and its safeties' read, and Cover 6 against trips",
+  "parts": [
     {
-     "type": "text",
-     "text": "Alabama and LSU met twice in the 2011 season. In November LSU won 9 to 6 in overtime. On January 9, 2012, they played again for the national championship in New Orleans, and Alabama won 21 to 0. LSU's offense crossed midfield once, late in the fourth quarter. Alabama's defense that season allowed 8.2 points a game and led the country in yards allowed against both the run and the pass.[^twice]"
-    },
-    {
-     "type": "text",
-     "text": "Its coach, Nick Saban, had spent twenty years refining a way of playing pass coverage that was neither man nor zone, and by then college and pro defenses were copying it. Coaches call it **pattern matching**: every defender starts in a zone, reads the routes the receivers run, and turns into man coverage on whichever receiver comes into his area as the play develops."
-    }
-   ]
-  },
-  {
-   "title": "The limits of zone and man",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "A spot-drop zone sends each defender to a landmark on the field at the snap: so many yards deep, so many from the hash. Spread offenses learned to beat it by putting more receivers in one zone than it has defenders. Four Verticals puts four receivers deep against three deep defenders; a flood puts three receivers at three depths along one sideline against two. The defenders stay in their spots and the ball goes over or between them."
-    },
-    {
-     "type": "text",
-     "text": "Man coverage has the opposite problem. A defender who follows one receiver everywhere turns his back to the ball, so he cannot see a quarterback who runs, and crossing routes such as Mesh run him into other players. Defenses that had to choose one or the other before the snap were wrong against many of the plays an offense could call."
-    }
-   ]
-  },
-  {
-   "title": "Numbering the receivers",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Match coverage starts by counting. On each side of the formation the receivers are numbered from the sideline in: the widest is #1, the next #2, the next #3. Each defender's rules are written in those numbers, not in positions, so the same rule works whether #2 is a tight end, a slot receiver or a back who has gone in motion.[^numbering]"
-    },
-    {
-     "type": "text",
-     "text": "In Saban's Cover 3 match, the call names which side the defense rotates to. The corner on that side plays the deep third but follows #1 if he goes deep. The underneath defender outside, a linebacker or a safety rolled down, takes #2: into the flat if he goes there, and up the seam man to man if he goes vertical. That carry stops Four Verticals, because with #2 carried the deep middle safety has one seam to cover instead of two. Once the receivers commit to routes, each zone defender becomes a man defender on whoever enters his area, and if nobody does, he keeps his zone.[^saban]"
-    }
-   ]
-  },
-  {
-   "title": "Quarters",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Quarters, or Cover 4, divides the deep field among four defenders: the two corners and the two safeties. Played as a match coverage it adapts to almost any pattern. Each safety starts eight to ten yards deep and reads #2 on his side. If #2 goes vertical, the safety carries him man to man. If #2 runs short or out, the defender underneath takes him, and the safety is free to double-cover #1 with the corner. If #2 blocks, it is a run, and the safety, close enough to matter, comes straight down into the run fit."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "Quarters match: the ringed right safety reads the slot receiver, #2 on his side. Run it with the slot going deep, going short, and blocking.",
-     "task": "Make the safety's read, then run the other variants",
-     "goal": "read",
-     "options": {
-      "play": "quarters"
-     }
-    },
-    {
-     "type": "text",
-     "text": "That last read is why Quarters spread so fast in the years of the RPO. The nickel back an RPO reads has two jobs, but in Quarters he has a safety eight yards behind him who is already reading the play. If the slot blocks, the safety is in the run fit; if the slot releases, the safety takes him. Teams use the same two-deep shell to play Cover 2, Quarters or a rotation to one deep safety, and the offense often can't tell which until the routes develop."
-    }
-   ]
-  },
-  {
-   "title": "Cover 6",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Offenses answered by unbalancing their formations. Three receivers to one side, trips, give #3 a route that no Quarters rule handles cleanly. Defenses answered with **Cover 6**, which plays Quarters to one half of the field and Cover 2 to the other, a quarter-quarter-half. The trips side gets the match rules of Quarters; the side with a single receiver gets a cornerback in the flat and a safety over the top."
-    },
-    {
-     "type": "text",
-     "text": "By the late 2010s many defenses could play several of these from one look before the snap, and the coordinator's call could change with the formation the offense showed."
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Four questions on match coverage.",
-     "task": "Answer all four",
-     "options": {
-      "items": [
-       {
-        "ask": "Why did spot-drop zones struggle against spread offenses?",
-        "choices": [
-         "Offenses put more receivers in one zone than it had defenders",
-         "Zone defenders were not allowed to jam receivers",
-         "Spot-drop zones left the deep middle uncovered",
-         "Zones were too slow to adjust to motion before the snap"
-        ],
-        "answer": 0,
-        "why": "Overloading a zone, as Four Verticals and floods do, beats defenders who stand on landmarks. Zone defenders may jam within five yards, a spot-drop zone has a deep middle defender, and adjusting to motion was never its main problem."
-       },
-       {
-        "ask": "In match coverage, how are receivers numbered?",
-        "choices": [
-         "From the sideline in on each side: the widest is #1",
-         "From the quarterback outward on each side",
-         "By position, with the tight end always #3",
-         "By the order they line up from left to right"
-        ],
-        "answer": 0,
-        "why": "Counting from the outside lets one rule cover any formation. Counting from the quarterback reverses it, positions change with every formation, and left to right ignores the two sides."
-       },
-       {
-        "ask": "A Quarters safety sees #2 on his side release straight up the field. What does he do?",
-        "choices": [
-         "Carries him man to man up the seam",
-         "Comes up to stop the run",
-         "Doubles the outside receiver with the corner",
-         "Drops to the middle of the field"
-        ],
-        "answer": 0,
-        "why": "A vertical #2 is the safety's man. Coming up is for a blocking #2, doubling #1 is for a #2 who goes short, and dropping to the middle leaves the seam open."
-       },
-       {
-        "ask": "What is Cover 6?",
-        "choices": [
-         "Quarters to one half of the field and Cover 2 to the other",
-         "Cover 2 on both halves with a six-man rush",
-         "Man coverage on six receivers with one safety deep",
-         "Cover 3 with the safeties rolled to the strong side"
-        ],
-        "answer": 0,
-        "why": "Quarter-quarter-half splits the field to handle trips. It has no six-man rush, isn't a man coverage, and has two safeties deep, not a rolled Cover 3."
-       }
+      "title": "One trip past midfield",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Alabama and LSU met twice in the 2011 season. In November LSU won 9 to 6 in overtime. On January 9, 2012, they played again for the national championship in New Orleans, and Alabama won 21 to 0. LSU's offense crossed midfield once, late in the fourth quarter. Alabama's defense that season allowed 8.2 points a game and led the country in yards allowed against both the run and the pass.[^twice]"
+        },
+        {
+          "type": "text",
+          "text": "Its coach, Nick Saban, had spent twenty years refining a way of playing pass coverage that was neither man nor zone, and by then college and pro defenses were copying it. Coaches call it **pattern matching**: every defender starts in a zone, reads the routes the receivers run, and turns into man coverage on whichever receiver comes into his area as the play develops."
+        }
       ]
-     }
+    },
+    {
+      "title": "The limits of zone and man",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A spot-drop zone sends each defender to a landmark on the field at the snap: so many yards deep, so many from the hash. Spread offenses learned to beat it by putting more receivers in one zone than it has defenders. Four Verticals puts four receivers deep against three deep defenders; a flood puts three receivers at three depths along one sideline against two. The defenders stay in their spots and the ball goes over or between them."
+        },
+        {
+          "type": "text",
+          "text": "Man coverage has the opposite problem. A defender who follows one receiver everywhere turns his back to the ball, so he cannot see a quarterback who runs, and crossing routes such as Mesh run him into other players. Defenses that had to choose one or the other before the snap were wrong against many of the plays an offense could call."
+        }
+      ]
+    },
+    {
+      "title": "Numbering the receivers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Match coverage starts by counting. On each side of the formation the receivers are numbered from the sideline in: the widest is #1, the next #2, the next #3. Each defender's rules are written in those numbers, not in positions, so the same rule works whether #2 is a tight end, a slot receiver or a back who has gone in motion.[^numbering]"
+        },
+        {
+          "type": "text",
+          "text": "In Saban's Cover 3 match, the call names which side the defense rotates to. The corner on that side plays the deep third but follows #1 if he goes deep. The underneath defender outside, a linebacker or a safety rolled down, takes #2: into the flat if he goes there, and up the seam man to man if he goes vertical. That carry stops Four Verticals, because with #2 carried the deep middle safety has one seam to cover instead of two. Once the receivers commit to routes, each zone defender becomes a man defender on whoever enters his area, and if nobody does, he keeps his zone.[^saban]"
+        }
+      ]
+    },
+    {
+      "title": "Quarters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quarters, or Cover 4, divides the deep field among four defenders: the two corners and the two safeties. Played as a match coverage it adapts to almost any pattern. Each safety starts eight to ten yards deep and reads #2 on his side. If #2 goes vertical, the safety carries him man to man. If #2 runs short or out, the defender underneath takes him, and the safety is free to double-cover #1 with the corner. If #2 blocks, it is a run, and the safety, close enough to matter, comes straight down into the run fit."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Quarters match: the ringed right safety reads the slot receiver, #2 on his side. Run it with the slot going deep, going short, and blocking.",
+          "task": "Make the safety's read, then run the other variants",
+          "goal": "read",
+          "options": {
+            "play": "quarters"
+          }
+        },
+        {
+          "type": "text",
+          "text": "That last read is why Quarters spread so fast in the years of the RPO. The nickel back an RPO reads has two jobs, but in Quarters he has a safety eight yards behind him who is already reading the play. If the slot blocks, the safety is in the run fit; if the slot releases, the safety takes him. Teams use the same two-deep shell to play Cover 2, Quarters or a rotation to one deep safety, and the offense often can't tell which until the routes develop."
+        }
+      ]
+    },
+    {
+      "title": "Cover 6",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Offenses answered by unbalancing their formations. Three receivers to one side, trips, give #3 a route that no Quarters rule handles cleanly. Defenses answered with **Cover 6**, which plays Quarters to one half of the field and Cover 2 to the other, a quarter-quarter-half. The trips side gets the match rules of Quarters; the side with a single receiver gets a cornerback in the flat and a safety over the top."
+        },
+        {
+          "type": "text",
+          "text": "By the late 2010s many defenses could play several of these from one look before the snap, and the coordinator's call could change with the formation the offense showed."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on match coverage.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did spot-drop zones struggle against spread offenses?",
+                "choices": [
+                  "Offenses put more receivers in one zone than it had defenders",
+                  "Zone defenders were not allowed to jam receivers",
+                  "Spot-drop zones left the deep middle uncovered",
+                  "Zones were too slow to adjust to motion before the snap"
+                ],
+                "answer": 0,
+                "why": "Overloading a zone, as Four Verticals and floods do, beats defenders who stand on landmarks. Zone defenders may jam within five yards, a spot-drop zone has a deep middle defender, and adjusting to motion was never its main problem."
+              },
+              {
+                "ask": "In match coverage, how are receivers numbered?",
+                "choices": [
+                  "From the sideline in on each side: the widest is #1",
+                  "From the quarterback outward on each side",
+                  "By position, with the tight end always #3",
+                  "By the order they line up from left to right"
+                ],
+                "answer": 0,
+                "why": "Counting from the outside lets one rule cover any formation. Counting from the quarterback reverses it, positions change with every formation, and left to right ignores the two sides."
+              },
+              {
+                "ask": "A Quarters safety sees #2 on his side release straight up the field. What does he do?",
+                "choices": [
+                  "Carries him man to man up the seam",
+                  "Comes up to stop the run",
+                  "Doubles the outside receiver with the corner",
+                  "Drops to the middle of the field"
+                ],
+                "answer": 0,
+                "why": "A vertical #2 is the safety's man. Coming up is for a blocking #2, doubling #1 is for a #2 who goes short, and dropping to the middle leaves the seam open."
+              },
+              {
+                "ask": "What is Cover 6?",
+                "choices": [
+                  "Quarters to one half of the field and Cover 2 to the other",
+                  "Cover 2 on both halves with a six-man rush",
+                  "Man coverage on six receivers with one safety deep",
+                  "Cover 3 with the safeties rolled to the strong side"
+                ],
+                "answer": 0,
+                "why": "Quarter-quarter-half splits the field to handle trips. It has no six-man rush, isn't a man coverage, and has two safeties deep, not a rolled Cover 3."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "Spot-drop zones lost to offenses that overloaded one zone, and man coverage lost to crossing routes and running quarterbacks.",
+    "**Pattern matching** starts every defender in a zone, numbers receivers from the sideline in, and turns zone defenders into man defenders as the routes declare.",
+    "In **Quarters** each safety reads #2: he carries #2 deep, doubles #1 if #2 goes short, or fills against the run if #2 blocks.",
+    "Nick Saban's teams made match coverage a model other defenses copied, and **Cover 6** split the field to handle trips formations."
+  ],
+  "footnotes": {
+    "twice": {
+      "kind": "digression",
+      "title": "Nine to six",
+      "text": "The November game, in Tuscaloosa, was called the game of the century before it was played, between the top two teams in the country. Neither scored a touchdown, Alabama missed four field goals, and LSU won on a field goal in overtime. The rematch was the first BCS title game between two teams from the same conference."
+    },
+    "saban": {
+      "kind": "digression",
+      "title": "Saban and Belichick",
+      "text": "Saban was Bill Belichick's defensive coordinator with the Cleveland Browns from 1991 to 1994, where the two worked together on coverage ideas each would build on; the 1994 Browns allowed the fewest points in the NFL. Saban developed the match rules further as head coach at Michigan State and LSU, and won six national championships at Alabama before retiring in January 2024."
+    },
+    "numbering": {
+      "kind": "technical",
+      "title": "When #3 moves",
+      "text": "Motion changes the count. A slot who goes in motion from one side to the other becomes #2 or #3 on the far side, and every defender's job changes as he crosses. Defenses teach a call for each motion, and offenses use motion partly to make defenders change jobs while the ball is being snapped."
+    }
   }
- ],
- "summary": [
-  "Spot-drop zones lost to offenses that overloaded one zone, and man coverage lost to crossing routes and running quarterbacks.",
-  "**Pattern matching** starts every defender in a zone, numbers receivers from the sideline in, and turns zone defenders into man defenders as the routes declare.",
-  "In **Quarters** each safety reads #2: he carries #2 deep, doubles #1 if #2 goes short, or fills against the run if #2 blocks.",
-  "Nick Saban's teams made match coverage a model other defenses copied, and **Cover 6** split the field to handle trips formations."
- ],
- "footnotes": {
-  "twice": {
-   "kind": "digression",
-   "title": "Nine to six",
-   "text": "The November game, in Tuscaloosa, was called the game of the century before it was played, between the top two teams in the country. Neither scored a touchdown, Alabama missed four field goals, and LSU won on a field goal in overtime. The rematch was the first BCS title game between two teams from the same conference."
-  },
-  "saban": {
-   "kind": "digression",
-   "title": "Saban and Belichick",
-   "text": "Saban was Bill Belichick's defensive coordinator with the Cleveland Browns from 1991 to 1994, where the two worked together on coverage ideas each would build on; the 1994 Browns allowed the fewest points in the NFL. Saban developed the match rules further as head coach at Michigan State and LSU, and won six national championships at Alabama before retiring in January 2024."
-  },
-  "numbering": {
-   "kind": "technical",
-   "title": "When #3 moves",
-   "text": "Motion changes the count. A slot who goes in motion from one side to the other becomes #2 or #3 on the far side, and every defender's job changes as he crosses. Defenses teach a call for each motion, and offenses use motion partly to make defenders change jobs while the ball is being snapped."
-  }
- }
 }

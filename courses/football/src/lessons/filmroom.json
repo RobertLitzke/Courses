@@ -1,312 +1,312 @@
 {
- "id": "filmroom",
- "n": 36,
- "title": "Can you call both sides of the ball?",
- "teaches": "Reading a snap from personnel and formation to the front, the shell and the key, across six plays from the course: the sweep, the veer, the fire zone, Smash, the RPO and Quarters",
- "parts": [
-  {
-   "title": "All twenty-two",
-   "blocks": [
+  "id": "filmroom",
+  "n": 36,
+  "title": "Can you call both sides of the ball?",
+  "teaches": "Reading a snap from personnel and formation to the front, the shell and the key, across six plays from the course: the sweep, the veer, the fire zone, Smash, the RPO and Quarters",
+  "parts": [
     {
-     "type": "text",
-     "text": "In 2012 the NFL began selling fans the film its coaches watch. Broadcast cameras follow the ball, so a television viewer sees the quarterback and the nearest few players and almost never the safeties.[^allgame] The coaches' film is shot from high above each end zone and from the sideline, wide enough to show all 22 players on every snap, and it is what teams have graded players and planned games from for decades. Writers and fans who bought it started explaining games the way coaches did, and many of the plays in this course are drawn from that kind of film.[^brown]"
-    },
-    {
-     "type": "text",
-     "text": "A coach watching a snap asks the same questions in the same order. Before the snap: what personnel is on the field, what formation, which front, and how many safeties are deep. At the snap: which player is the key, the defender the play is built to read or the offensive player whose first step tells the defense what is coming. After it: where the conflict was and which player had two jobs. The six snaps below come from different decades. For each, answer as the player the board names, then run the other version."
-    }
-   ]
-  },
-  {
-   "title": "Runs and reads",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Green Bay, 1962: Vince Lombardi's power sweep. Two backs, a tight end and a flanker against a 4-3. Before the snap, the question is which way the sweep is going and who blocks the outside linebacker. After the snap, the halfback reads one block and runs where it opens a hole."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The Packers sweep. You are the halfback: read the tight end's block on the ringed linebacker.",
-     "task": "Make the read, then run the other variant",
-     "goal": "read",
-     "options": {
-      "play": "packers-sweep"
-     }
-    },
-    {
-     "type": "text",
-     "text": "The veer, 1970s. The split backs and the quarterback under center tell the defense the option is coming. The question is which defender is left unblocked on purpose, and what he does. The quarterback has very little time to decide whether to give the ball to the dive back or keep it."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "The inside veer. You are the quarterback: read the ringed tackle.",
-     "task": "Make the read, then run the other variant",
-     "goal": "read",
-     "options": {
-      "play": "veer"
-     }
-    },
-    {
-     "type": "text",
-     "text": "An RPO, 2017. Shotgun, one back, a slot receiver to the right. The box has six defenders and the nickel back stands between the box and the slot. He has two jobs, and the quarterback will make him choose."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "Inside zone with a slant behind the ringed nickel back. You are the quarterback.",
-     "task": "Make the read, then run the other variant",
-     "goal": "read",
-     "options": {
-      "play": "rpo"
-     }
-    }
-   ]
-  },
-  {
-   "title": "Pressure and coverage",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "A fire zone, 1990s. The defense shows a blitz from the left. Count: how many rush, and who is dropping that you didn't expect? The quick throw to the slot, the hot route, works only if the defender who should cover the slot is rushing instead."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "A zone blitz against a hot route. You are the quarterback, watching the left side.",
-     "task": "Make the read, then run the other variant",
-     "goal": "read",
-     "options": {
-      "play": "fire-zone"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Smash against the Tampa 2, 2000s. Two deep safeties and corners five yards off the line. The whole concept turns on one cornerback, who can't be under the hitch and over the corner route at once."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "Smash. You are the quarterback: watch the ringed cornerback.",
-     "task": "Make the read, then run the other variant",
-     "goal": "read",
-     "options": {
-      "play": "smash"
-     }
-    },
-    {
-     "type": "text",
-     "text": "Quarters, 2010s, from the other side. Now you are the defense, and the safety has the read. The slot receiver, #2 on his side, will tell him whether it is a run, a short pass or a seam route, and he has to act on it in the first second."
-    },
-    {
-     "type": "interactive_diagram",
-     "id": "board",
-     "caption": "Quarters match. You are the ringed safety, reading the slot.",
-     "task": "Make the safety's read, then run the other variants",
-     "goal": "read",
-     "options": {
-      "play": "quarters"
-     }
-    }
-   ]
-  },
-  {
-   "title": "Concept and counter",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "Looked at together, the six snaps show the course's pattern. On offense, each concept attacks one defender who has to choose: Lombardi's sweep read a linebacker's leverage, the veer left a lineman unblocked and read him, Smash put a corner between two routes, and the RPO put a nickel back between the run and the slant.[^sweep] On defense, each answer gives that defender help or changes who he is. The zone blitz put a defensive end in coverage where the quarterback expected a rusher, and Quarters put a safety behind the nickel so that he no longer had to choose alone."
-    },
-    {
-     "type": "diagram",
-     "id": "tree",
-     "caption": "The offensive family tree, filled in. Each later system borrowed from more than one parent; the lines show the main one.",
-     "options": {
-      "layout": "across",
-      "root": {
-       "label": "Rugby scrum",
-       "note": "before 1880",
-       "children": [
+      "title": "All twenty-two",
+      "blocks": [
         {
-         "label": "Early T",
-         "note": "1880s to 1900s",
-         "children": [
-          {
-           "label": "Single wing",
-           "note": "Warner, about 1906",
-           "children": [
-            {
-             "label": "Shotgun",
-             "note": "direct snap again, 1960 on",
-             "children": [
-              {
-               "label": "Run and shoot",
-               "note": "Davis, Jones, 1970s to 1990s"
-              },
-              {
-               "label": "Air Raid",
-               "note": "Mumme and Leach, 1990s"
-              },
-              {
-               "label": "Zone read",
-               "note": "Faurot's read, Rodriguez, 1990s on",
-               "children": [
-                {
-                 "label": "RPO",
-                 "note": "2010s"
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "label": "Modern T",
-           "note": "Bears, 1940",
-           "children": [
-            {
-             "label": "Split T",
-             "note": "Faurot, 1941",
-             "children": [
-              {
-               "label": "Veer and wishbone",
-               "note": "1960s and 1970s"
-              }
-             ]
-            },
-            {
-             "label": "Pro set",
-             "note": "two backs, a flanker",
-             "children": [
-              {
-               "label": "Air Coryell",
-               "note": "San Diego, 1978"
-              },
-              {
-               "label": "West Coast",
-               "note": "Walsh, 1979 on",
-               "children": [
-                {
-                 "label": "Wide zone and boot",
-                 "note": "Shanahan, McVay"
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
+          "type": "text",
+          "text": "In 2012 the NFL began selling fans the film its coaches watch. Broadcast cameras follow the ball, so a television viewer sees the quarterback and the nearest few players and almost never the safeties.[^allgame] The coaches' film is shot from high above each end zone and from the sideline, wide enough to show all 22 players on every snap, and it is what teams have graded players and planned games from for decades. Writers and fans who bought it started explaining games the way coaches did, and many of the plays in this course are drawn from that kind of film.[^brown]"
+        },
+        {
+          "type": "text",
+          "text": "A coach watching a snap asks the same questions in the same order. Before the snap: what personnel is on the field, what formation, which front, and how many safeties are deep. At the snap: which player is the key, the defender the play is built to read or the offensive player whose first step tells the defense what is coming. After it: where the conflict was and which player had two jobs. The six snaps below come from different decades. For each, answer as the player the board names, then run the other version."
         }
-       ]
-      }
-     }
+      ]
     },
     {
-     "type": "text",
-     "text": "Offenses keep returning to old ideas in new formations: the option came back in the shotgun, and the motion of the 1940 Bears came back as the motion of the 2020s Rams and 49ers. Defenses keep returning too: the two deep backs of the Giants' umbrella defense of 1950 became Cover 2 and then the two-high shell, and the zone blitz's dropping lineman became the creeper. Rule changes decided which of those ideas worked in each era.[^rules]"
-    }
-   ]
-  },
-  {
-   "title": "Check",
-   "blocks": [
-    {
-     "type": "quiz",
-     "id": "check",
-     "caption": "Five questions across the course.",
-     "task": "Answer all five",
-     "options": {
-      "items": [
-       {
-        "ask": "Before the snap, a quarterback sees two safeties deep and six defenders in the box against his five linemen and a tight end. What does that tell him?",
-        "choices": [
-         "The defense is guarding the deep pass and has left the run a blocker for every defender",
-         "The defense is in Cover 1 with a safety ready to come down into the box",
-         "The defense has put eight in the box and left the receivers one on one",
-         "The defense is playing man coverage and will bring both safeties on a blitz"
-        ],
-        "answer": 0,
-        "why": "Two high with six in the box is a light box. Cover 1 shows one deep safety, eight in the box would need a safety down, and a double safety blitz would leave nobody deep."
-       },
-       {
-        "ask": "On a zone read, which defender does the quarterback read?",
-        "choices": [
-         "The backside end the line leaves unblocked",
-         "The middle linebacker behind the nose",
-         "The deepest safety in the middle of the field",
-         "The cornerback across from the slot receiver"
-        ],
-        "answer": 0,
-        "why": "The zone read reads the unblocked end. The linebacker is blocked or flows with the play, and the deep defenders and corners have nothing to do with the give."
-       },
-       {
-        "ask": "What makes a defender a conflict defender?",
-        "choices": [
-         "He has two jobs on the same play",
-         "He lines up over the center",
-         "He is the deepest player on the field",
-         "He calls the defense's signals"
-        ],
-        "answer": 0,
-        "why": "Conflict means two responsibilities at once, such as a run gap and a pass job. Alignment over the center, depth and calling signals don't give a player two jobs."
-       },
-       {
-        "ask": "A Quarters safety sees the slot receiver block. What does he do?",
-        "choices": [
-         "Comes down to fill against the run",
-         "Carries the slot up the seam",
-         "Doubles the outside receiver with the corner",
-         "Drops to the deep middle"
-        ],
-        "answer": 0,
-        "why": "A blocking #2 means a run, so the safety fills. Carrying the seam is for a vertical release, doubling the outside receiver is for a short one, and dropping to the middle leaves the run fit short."
-       },
-       {
-        "ask": "Why does Smash beat Cover 2?",
-        "choices": [
-         "The corner can't cover the hitch and the corner route at once",
-         "The safeties line up too shallow to cover the corner route",
-         "The middle linebacker can't turn and run with the tight end",
-         "The corner may not touch the hitch receiver past five yards"
-        ],
-        "answer": 0,
-        "why": "The flat corner is caught between a short route in front of him and a deep one behind. The safeties are deep, the Tampa 2 linebacker does run with the tight end, and the five-yard rule limits jams, not covering a receiver."
-       }
+      "title": "Runs and reads",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Green Bay, 1962: Vince Lombardi's power sweep. Two backs, a tight end and a flanker against a 4-3. Before the snap, the question is which way the sweep is going and who blocks the outside linebacker. After the snap, the halfback reads one block and runs where it opens a hole."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The Packers sweep. You are the halfback: read the tight end's block on the ringed linebacker.",
+          "task": "Make the read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "packers-sweep"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The veer, 1970s. The split backs and the quarterback under center tell the defense the option is coming. The question is which defender is left unblocked on purpose, and what he does. The quarterback has very little time to decide whether to give the ball to the dive back or keep it."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "The inside veer. You are the quarterback: read the ringed tackle.",
+          "task": "Make the read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "veer"
+          }
+        },
+        {
+          "type": "text",
+          "text": "An RPO, 2017. Shotgun, one back, a slot receiver to the right. The box has six defenders and the nickel back stands between the box and the slot. He has two jobs, and the quarterback will make him choose."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Inside zone with a slant behind the ringed nickel back. You are the quarterback.",
+          "task": "Make the read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "rpo"
+          }
+        }
       ]
-     }
+    },
+    {
+      "title": "Pressure and coverage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fire zone, 1990s. The defense shows a blitz from the left. Count: how many rush, and who is dropping that you didn't expect? The quick throw to the slot, the hot route, works only if the defender who should cover the slot is rushing instead."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "A zone blitz against a hot route. You are the quarterback, watching the left side.",
+          "task": "Make the read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "fire-zone"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Smash against the Tampa 2, 2000s. Two deep safeties and corners five yards off the line. The whole concept turns on one cornerback, who can't be under the hitch and over the corner route at once."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Smash. You are the quarterback: watch the ringed cornerback.",
+          "task": "Make the read, then run the other variant",
+          "goal": "read",
+          "options": {
+            "play": "smash"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Quarters, 2010s, from the other side. Now you are the defense, and the safety has the read. The slot receiver, #2 on his side, will tell him whether it is a run, a short pass or a seam route, and he has to act on it in the first second."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "board",
+          "caption": "Quarters match. You are the ringed safety, reading the slot.",
+          "task": "Make the safety's read, then run the other variants",
+          "goal": "read",
+          "options": {
+            "play": "quarters"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Concept and counter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Looked at together, the six snaps show the course's pattern. On offense, each concept attacks one defender who has to choose: Lombardi's sweep read a linebacker's leverage, the veer left a lineman unblocked and read him, Smash put a corner between two routes, and the RPO put a nickel back between the run and the slant.[^sweep] On defense, each answer gives that defender help or changes who he is. The zone blitz put a defensive end in coverage where the quarterback expected a rusher, and Quarters put a safety behind the nickel so that he no longer had to choose alone."
+        },
+        {
+          "type": "diagram",
+          "id": "tree",
+          "caption": "The offensive family tree, filled in. Each later system borrowed from more than one parent; the lines show the main one.",
+          "options": {
+            "layout": "across",
+            "root": {
+              "label": "Rugby scrum",
+              "note": "before 1880",
+              "children": [
+                {
+                  "label": "Early T",
+                  "note": "1880s to 1900s",
+                  "children": [
+                    {
+                      "label": "Single wing",
+                      "note": "Warner, about 1906",
+                      "children": [
+                        {
+                          "label": "Shotgun",
+                          "note": "direct snap again, 1960 on",
+                          "children": [
+                            {
+                              "label": "Run and shoot",
+                              "note": "Davis, Jones, 1970s to 1990s"
+                            },
+                            {
+                              "label": "Air Raid",
+                              "note": "Mumme and Leach, 1990s"
+                            },
+                            {
+                              "label": "Zone read",
+                              "note": "Faurot's read, Rodriguez, 1990s on",
+                              "children": [
+                                {
+                                  "label": "RPO",
+                                  "note": "2010s"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Modern T",
+                      "note": "Bears, 1940",
+                      "children": [
+                        {
+                          "label": "Split T",
+                          "note": "Faurot, 1941",
+                          "children": [
+                            {
+                              "label": "Veer and wishbone",
+                              "note": "1960s and 1970s"
+                            }
+                          ]
+                        },
+                        {
+                          "label": "Pro set",
+                          "note": "two backs, a flanker",
+                          "children": [
+                            {
+                              "label": "Air Coryell",
+                              "note": "San Diego, 1978"
+                            },
+                            {
+                              "label": "West Coast",
+                              "note": "Walsh, 1979 on",
+                              "children": [
+                                {
+                                  "label": "Wide zone and boot",
+                                  "note": "Shanahan, McVay"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "Offenses keep returning to old ideas in new formations: the option came back in the shotgun, and the motion of the 1940 Bears came back as the motion of the 2020s Rams and 49ers. Defenses keep returning too: the two deep backs of the Giants' umbrella defense of 1950 became Cover 2 and then the two-high shell, and the zone blitz's dropping lineman became the creeper. Rule changes decided which of those ideas worked in each era.[^rules]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Five questions across the course.",
+          "task": "Answer all five",
+          "options": {
+            "items": [
+              {
+                "ask": "Before the snap, a quarterback sees two safeties deep and six defenders in the box against his five linemen and a tight end. What does that tell him?",
+                "choices": [
+                  "The defense is guarding the deep pass and has left the run a blocker for every defender",
+                  "The defense is in Cover 1 with a safety ready to come down into the box",
+                  "The defense has put eight in the box and left the receivers one on one",
+                  "The defense is playing man coverage and will bring both safeties on a blitz"
+                ],
+                "answer": 0,
+                "why": "Two high with six in the box is a light box. Cover 1 shows one deep safety, eight in the box would need a safety down, and a double safety blitz would leave nobody deep."
+              },
+              {
+                "ask": "On a zone read, which defender does the quarterback read?",
+                "choices": [
+                  "The backside end the line leaves unblocked",
+                  "The middle linebacker behind the nose",
+                  "The deepest safety in the middle of the field",
+                  "The cornerback across from the slot receiver"
+                ],
+                "answer": 0,
+                "why": "The zone read reads the unblocked end. The linebacker is blocked or flows with the play, and the deep defenders and corners have nothing to do with the give."
+              },
+              {
+                "ask": "What makes a defender a conflict defender?",
+                "choices": [
+                  "He has two jobs on the same play",
+                  "He lines up over the center",
+                  "He is the deepest player on the field",
+                  "He calls the defense's signals"
+                ],
+                "answer": 0,
+                "why": "Conflict means two responsibilities at once, such as a run gap and a pass job. Alignment over the center, depth and calling signals don't give a player two jobs."
+              },
+              {
+                "ask": "A Quarters safety sees the slot receiver block. What does he do?",
+                "choices": [
+                  "Comes down to fill against the run",
+                  "Carries the slot up the seam",
+                  "Doubles the outside receiver with the corner",
+                  "Drops to the deep middle"
+                ],
+                "answer": 0,
+                "why": "A blocking #2 means a run, so the safety fills. Carrying the seam is for a vertical release, doubling the outside receiver is for a short one, and dropping to the middle leaves the run fit short."
+              },
+              {
+                "ask": "Why does Smash beat Cover 2?",
+                "choices": [
+                  "The corner can't cover the hitch and the corner route at once",
+                  "The safeties line up too shallow to cover the corner route",
+                  "The middle linebacker can't turn and run with the tight end",
+                  "The corner may not touch the hitch receiver past five yards"
+                ],
+                "answer": 0,
+                "why": "The flat corner is caught between a short route in front of him and a deep one behind. The safeties are deep, the Tampa 2 linebacker does run with the tight end, and the five-yard rule limits jams, not covering a receiver."
+              }
+            ]
+          }
+        }
+      ]
     }
-   ]
+  ],
+  "summary": [
+    "A snap is read in order: personnel, formation, front and deep safeties before it, the defender the play reads at it, and the conflict after it.",
+    "Many offensive concepts attack one defender who has to choose, and the **conflict defender** links the option, Smash and the RPO.",
+    "Many defensive answers give that defender help or change who he is, as the zone blitz, Quarters and the rotation from two deep safeties do.",
+    "Old ideas return in new forms, the option in the shotgun and the umbrella defense's two deep backs in the two-high shell."
+  ],
+  "footnotes": {
+    "brown": {
+      "kind": "digression",
+      "title": "Grading the film",
+      "text": "Paul Brown is usually credited with making film study routine in the NFL: his Cleveland staff graded players from game film in the late 1940s and 1950s, and studying an opponent's film during the week became standard in the decades after. Teams still exchange game film with the opponents they are about to play."
+    },
+    "rules": {
+      "kind": "technical",
+      "title": "Rules as strategy",
+      "text": "The examples run through the course: 1906's forward pass, 1910's seven on the line, 1933's pass from anywhere behind the line, 1978's contact rules, the downfield-blocking limit that shapes the RPO, the kickoff of 2024. Each changed which plays worked, and coaches spent the following years finding out how."
+    },
+    "sweep": {
+      "kind": "digression",
+      "title": "The same question in 1962 and 2017",
+      "text": "Lombardi's halfback read whether the tight end had the linebacker inside or outside and ran the other way. The RPO's quarterback reads whether the nickel back has come inside or stayed out and throws or hands off the other way. Fifty-five years apart, both plays ask one defender which way he went."
+    },
+    "allgame": {
+      "kind": "technical",
+      "title": "End zone and sideline",
+      "text": "Coaches' film is shot from two angles: the end-zone view shows the line and the depth of the safeties, and the sideline view shows depth and the routes. A coach watches each snap from both before moving on."
+    }
   }
- ],
- "summary": [
-  "A snap is read in order: personnel, formation, front and deep safeties before it, the defender the play reads at it, and the conflict after it.",
-  "Many offensive concepts attack one defender who has to choose, and the **conflict defender** links the option, Smash and the RPO.",
-  "Many defensive answers give that defender help or change who he is, as the zone blitz, Quarters and the rotation from two deep safeties do.",
-  "Old ideas return in new forms, the option in the shotgun and the umbrella defense's two deep backs in the two-high shell."
- ],
- "footnotes": {
-  "brown": {
-   "kind": "digression",
-   "title": "Grading the film",
-   "text": "Paul Brown is usually credited with making film study routine in the NFL: his Cleveland staff graded players from game film in the late 1940s and 1950s, and studying an opponent's film during the week became standard in the decades after. Teams still exchange game film with the opponents they are about to play."
-  },
-  "rules": {
-   "kind": "technical",
-   "title": "Rules as strategy",
-   "text": "The examples run through the course: 1906's forward pass, 1910's seven on the line, 1933's pass from anywhere behind the line, 1978's contact rules, the downfield-blocking limit that shapes the RPO, the kickoff of 2024. Each changed which plays worked, and coaches spent the following years finding out how."
-  },
-  "sweep": {
-   "kind": "digression",
-   "title": "The same question in 1962 and 2017",
-   "text": "Lombardi's halfback read whether the tight end had the linebacker inside or outside and ran the other way. The RPO's quarterback reads whether the nickel back has come inside or stayed out and throws or hands off the other way. Fifty-five years apart, both plays ask one defender which way he went."
-  },
-  "allgame": {
-   "kind": "technical",
-   "title": "End zone and sideline",
-   "text": "Coaches' film is shot from two angles: the end-zone view shows the line and the depth of the safeties, and the sideline view shows depth and the routes. A coach watches each snap from both before moving on."
-  }
- }
 }
