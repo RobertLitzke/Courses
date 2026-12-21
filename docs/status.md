@@ -23,7 +23,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Philosophy](#philosophy) | 0.4 beta | 42 | 0 | 0 | 0 | 0 | 6 | 36 |
 | [Fabric & Form](#textiles) | 0.3 beta | 50 | 0 | 0 | 32 | 0 | 7 | 16 |
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 2 | 0 | 2 | 3 |
-| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
+| [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
 | [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
@@ -31,8 +31,8 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [From rock to soil](#rock-soil) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
-| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
-| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
+| [Old weather in the rocks](#old-weather) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
+| [Building an oscillator](#oscillator) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The rot under the forest](#forest-floor) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 2 | 2 |
 | [Testing a theory](#testing) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 
@@ -57,7 +57,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Philosophy | 0.4 beta | 2026-12-20 | no: 6 awaiting photos |
 | Fabric & Form | 0.3 beta | 2026-11-28 | no: 32 to copy-edit, 7 awaiting photos |
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 2 to copy-edit, 2 awaiting photos |
-| Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
+| Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
 | Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
@@ -65,8 +65,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Shores that move | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | From rock to soil | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
-| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
-| Building an oscillator | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
+| Old weather in the rocks | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
+| Building an oscillator | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The rot under the forest | 0.1 beta | 2026-12-01 | no: 2 awaiting photos |
 | Testing a theory | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 
@@ -698,7 +698,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Fibers from a stem (`flax`) |  | done |  | The long fiber cells outside a flax stem's phloem, how retting frees them by rotting the soft tissue around them, and why linen is strong and hardly stretches. |
 | 2 | A seed's hairs (`cotton`) |  | done |  | How a cotton fiber grows as one cell from the seed coat, pumped up by turgor and then walled with cellulose, and what sets its length and its twist. |
 | 3 | One molecule, from linen to rayon (`cellulose`) |  | done |  | How plant cells spin cellulose chains into microfibrils, why cotton and wood differ, and why rayon remade from the same molecule is weaker, especially wet. |
-| 4 | Colours a plant makes (`dye-plants`) |  | awaiting Gemini review (queued 2026-12-01) |  | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
+| 4 | Colors a plant makes (`dye-plants`) |  | done |  | Madder roots and indigo leaves: why a plant makes these molecules, how it keeps them harmless with a sugar attached, and how dyers set them free. |
 
 ## Kitchen Theory <a id="cooking"></a>
 
@@ -927,7 +927,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | Winds written in sand (`fossil-dunes`) |  | done |  | Reading an ancient wind's direction from the slopes of fossil dunes. |
 | 2 | Rain shadows in stone (`shadow-stone`) |  | done |  | How the rise of a mountain range shows in the rocks and fossils downwind of it. |
 | 3 | Ice-age winds (`ice-winds`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Dust and loess from the ice ages, and what they say about ice-age winds. |
-| 4 | Climate in a lake's mud (`lake-mud`) |  | awaiting Gemini review (queued 2026-12-01) |  | Layers of mud laid down year by year, and the wet and dry centuries they record. |
+| 4 | Climate in a lake's mud (`lake-mud`) |  | done |  | Layers of mud laid down year by year, and the wet and dry centuries they record. |
 
 ## Building an oscillator <a id="oscillator"></a>
 
@@ -938,7 +938,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | A capacitor that fills and empties (`timer`) |  | done |  | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
 | 2 | Square, saw and their harmonics (`shapes`) |  | done |  | Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries. |
 | 3 | A filter made of two parts (`filter`) |  | done |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
-| 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-01) |  | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
+| 4 | Pitch from a voltage (`voltage`) |  | done |  | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
 ## The rot under the forest <a id="forest-floor"></a>
 
