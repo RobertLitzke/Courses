@@ -43,6 +43,12 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Out-of-work mill hands queue for relief tickets for bread, meat and coal at a Manchester provident society office in November 1862 (Illustrated London News).",
+          "options": {"photo": "cotton-famine", "aspect": 1.32}
+        },
+        {
+          "type": "diagram",
           "id": "series",
           "caption": "Raw cotton imported into Britain by source, and its price, 1855 to 1870. Figures rounded and approximate, from 19th-century trade returns.",
           "options": {

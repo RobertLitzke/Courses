@@ -12,6 +12,15 @@
           "text": "Over the Easter holiday of 1856, William Henry Perkin, a chemistry student aged 18, was working in a makeshift laboratory in his family's house in Shadwell, in east London. His professor at the Royal College of Chemistry, August Wilhelm Hofmann, had suggested that it might be possible to make **quinine** in the laboratory. Quinine was the only effective treatment for malaria, and it came from the bark of the cinchona tree, which grew in the Andes and was expensive and in short supply. Britain's soldiers and officials in India and Africa needed large quantities of it."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A silk skirt and blouse dyed with Perkin's mauve, 1862 to 1863, now in the Science Museum, London.",
+          "options": {
+            "photo": "mauve-dress",
+            "aspect": 0.75
+          }
+        },
+        {
           "type": "text",
           "text": "Chemists then knew the formula of quinine, the number of atoms of each element in a molecule, but not how those atoms were arranged. Perkin tried to build quinine by oxidising, that is, reacting with an oxygen-rich chemical, a simpler compound with roughly the right atoms, and got a reddish-brown sludge. He tried again with aniline, a compound made from coal tar, and got a black solid. When he washed it with alcohol, it gave a deep purple solution that dyed silk and did not wash out. He had not made quinine. He had made the first synthetic dye to be produced on a large scale, which came to be called **mauve**, or mauveine."
         }
