@@ -68,7 +68,7 @@ export const homeView: View = (root, nav) => {
           'div.ref-card',
           {},
           el('h2', {}, 'Reference'),
-          el('p', {}, 'What the lessons teach, set out to look up in the field: the four decisions, the stop scale, the camera at a glance, and settings to start from.'),
+          el('p', {}, 'Field notes distilled from the lessons: the four core decisions, the stop scale, camera controls at a glance, and dependable starting settings.'),
           el('a.btn', { href: '#/reference' }, 'Open the reference'),
         ),
       ),

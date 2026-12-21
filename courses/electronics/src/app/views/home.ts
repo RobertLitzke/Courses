@@ -74,7 +74,7 @@ export const homeView: View = (root, nav) => {
           'div.ref-card',
           {},
           el('h2', {}, 'Reference'),
-          el('p', {}, 'What the lessons cover, set out to look up at the bench: Ohm’s law with a live circuit, part markings, wire and trace sizes, the multimeter, solder faults, pedal standards and solar sizing.'),
+          el('p', {}, 'Bench-ready lookup for the whole course: an interactive Ohm’s law circuit, component markings, wire and trace sizing, multimeter checks, solder faults, pedal standards, and solar sizing.'),
           el('a.btn', { href: '#/reference' }, 'Open the reference'),
         ),
       ),

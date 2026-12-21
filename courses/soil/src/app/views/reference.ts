@@ -26,5 +26,5 @@ export const referenceView = reference<ReturnType<typeof store.get>, PictureBloc
       return l ? { href: `#/lesson/${l.id}`, label: `Lesson ${l.n}` } : undefined;
     },
   },
-  blurb: 'What the lessons teach, to look up in the garden.',
+  blurb: 'Everything from the lessons, pared down for quick checks in the garden.',
 });

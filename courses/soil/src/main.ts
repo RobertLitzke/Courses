@@ -49,7 +49,7 @@ defineCourse({
   encyclopedia: { data: encyclopedia, course: 'soil', terms: glossaryFromFile(glossary as GlossaryFile) },
   quiz: {
     deck: DECK,
-    blurb: 'Flash cards on the ideas in the lessons. Cards you get right come back after longer and longer gaps; cards you miss come back soon.',
+    blurb: 'Spaced-repetition cards for the soil ideas in the lessons. Whatever sticks stays away longer, and anything rusty moves back near the top of the deck.',
   },
   photos: {
     photos: PHOTOS,
