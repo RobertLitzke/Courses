@@ -79,10 +79,10 @@
     }
   ],
   "summary": [
-    "**An island's species count balances arrivals and losses.** The count settles where the two rates meet while the list keeps changing, as emptied mangrove islets refilled to their old numbers with different kinds.",
-    "**Near, large islands hold the most species.** Distance from the mainland sets the rate of arrivals, and island size sets the rate of losses.",
-    "**Ten times the area holds twice the species.** The species-area rule, S = cA^z with z near 0.3, also applies to habitat patches such as lakes, mountaintops and parks.",
-    "**Old barriers still shape where species live.** Wallace's line follows a deep strait that ice-age land bridges never crossed."
+    "**Island species counts balance arrivals against local losses.** Totals settle where both rates match while species turn over, as emptied mangrove islets refilled to prior counts with different kinds.",
+    "**Large islands near mainlands hold the most species.** Distance from the mainland controls arrival rates, while island size controls extinction rates.",
+    "**Ten times the area holds twice the species.** The species-area rule, S = cA^z with z near 0.3, also applies to habitat islands like lakes, mountaintops, and parks.",
+    "**Ancient geographic barriers still divide living faunas.** Wallace's line traces a deep strait that ice-age land bridges never crossed."
   ],
   "journal": [],
   "footnotes": {

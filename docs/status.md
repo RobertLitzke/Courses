@@ -12,7 +12,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Circuitry](#electronics) | 0.2 beta | 14 | 0 | 0 | 14 | 14 | 0 | 0 |
 | [Photography: Out of Auto](#photography) | 0.2 beta | 12 | 0 | 0 | 12 | 12 | 4 | 0 |
 | [Astronomy](#astronomy) | 0.3 beta | 25 | 43 | 0 | 0 | 25 | 0 | 0 |
-| [Ecology](#ecology) | 0.3 beta | 37 | 0 | 0 | 37 | 37 | 3 | 0 |
+| [Ecology](#ecology) | 0.3 beta | 37 | 0 | 0 | 0 | 37 | 3 | 0 |
 | [Botany](#botany) | 0.3 beta | 33 | 0 | 0 | 0 | 33 | 3 | 0 |
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
@@ -46,7 +46,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Circuitry | 0.2 beta | 2026-11-28 | no: 14 to copy-edit, 14 to fact-check |
 | Photography: Out of Auto | 0.2 beta | 2026-11-28 | no: 12 to copy-edit, 12 to fact-check, 4 awaiting photos |
 | Astronomy | 0.3 beta | 2026-11-28 | no: 43 lessons to write, 25 to fact-check |
-| Ecology | 0.3 beta | 2026-11-28 | no: 37 to copy-edit, 37 to fact-check, 3 awaiting photos |
+| Ecology | 0.3 beta | 2026-11-28 | no: 37 to fact-check, 3 awaiting photos |
 | Botany | 0.3 beta | 2026-11-28 | no: 33 to fact-check, 3 awaiting photos |
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
@@ -286,43 +286,43 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | How many kinds are there? (`kinds`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How to estimate what you can’t count, and why no one knows how many species there are. |
-| 2 | Why aren’t we knee-deep in elephants? (`elephants`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How populations grow, why growth compounds, and what brings it to a stop. |
-| 3 | The reindeer of St Matthew Island (`reindeer`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why a population can shoot past its ceiling and crash when its food is slow to grow back. |
-| 4 | The hare and the lynx (`lynx`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why predators and prey rise and fall in cycles, and why fishing both can help the prey. |
-| 5 | A drought on Daphne Major (`finches`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What natural selection is, and how it was watched changing a population in a single year. |
-| 6 | Gause’s bottles (`gause`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why two species can’t share one food in the same way, and how splitting it lets them live together. |
-| 7 | The sea star experiment (`seastar`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How one predator can keep many species on a shore, and what a keystone species is. |
-| 8 | Why is the world green? (`green`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a predator can protect plants it never eats, and why food chains flip in alternation. |
-| 9 | The ants that guard a tree (`acacia`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What a mutualism is, what each partner pays, and how cheaters threaten it. |
-| 10 | Why big fierce animals are rare (`pyramid`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How energy passes up a food chain, why most of it ends as heat, and why that keeps chains short and top predators few. |
-| 11 | The planet breathes (`breathes`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Keeling’s curve, its yearly sawtooth and the carbon cycle as stocks and flows. |
-| 12 | The forest that was cut on purpose (`hubbard`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Hubbard Brook, and how living plants hold a watershed’s nitrogen. |
-| 13 | A curtain across a lake (`curtain`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Lake 226 and the nutrient that runs short. |
-| 14 | Walking back in time (`glacier-bay`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Glacier Bay and how new ground fills with life. |
-| 15 | Is a forest an organism? (`gaps`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Clements, Gleason and a forest grown gap by gap. |
-| 16 | Boulders and fires (`fires`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why some disturbance keeps more kinds alive. |
-| 17 | Humboldt’s mountain (`humboldt`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Chimborazo, climate zones and why they move. |
-| 18 | Islands that refilled (`islands`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Mangrove islets, arrivals, losses and the species-area rule. |
-| 19 | Half the Earth? (`half`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Habitat loss, extinction debt and how much to protect. |
-| H1 | Eggs that broke (`eggs`) | People in the web | awaiting Gemini review (queued 2026-11-28) | Fact check | Peregrines, DDT and poisons that build up the food chain. |
-| H2 | Arrivals (`arrivals`) | People in the web | awaiting Gemini review (queued 2026-11-28) | Fact check | Species carried to new places, and the few that take over. |
-| H3 | The cod that didn’t come back (`cod`) | People in the web | awaiting Gemini review (queued 2026-11-28) | Fact check | Harvesting a stock, and a fishery that collapsed. |
-| N1 | Trails that fade (`trails`) | Ants and other societies | awaiting Gemini review (queued 2026-11-28) | Fact check | How ants find the shortest path with no one in charge. |
-| N2 | Why work for someone else’s children? (`kin`) | Ants and other societies | awaiting Gemini review (queued 2026-11-28) | Fact check | Hamilton’s rule and the sterile workers. |
-| N3 | Farmers in the forest (`farmers`) | Ants and other societies | awaiting Gemini review (queued 2026-11-28) | Fact check | Leafcutter ants and their fungus gardens. |
-| T1 | Stripes on the rocks (`stripes`) | Tide pools of the Salish Sea | awaiting Gemini review (queued 2026-11-28) | Fact check | Zones of a Salish Sea shore and what sets each edge. |
-| T2 | The year the sea stars melted (`melted`) | Tide pools of the Salish Sea | awaiting Gemini review (queued 2026-11-28) | Fact check | Sea star wasting and the urchins that followed. |
-| T3 | The otters came back (`otters`) | Tide pools of the Salish Sea | awaiting Gemini review (queued 2026-11-28) | Fact check | Sea otters on the outer coast of Washington. |
-| M1 | Survivors under the snow (`under-snow`) | Mount St Helens | awaiting Gemini review (queued 2026-11-28) | Fact check | What lived through the 1980 blast at Mount St Helens. |
-| M2 | Lupine on the pumice (`lupine`) | Mount St Helens | awaiting Gemini review (queued 2026-11-28) | Fact check | The first plants on the Pumice Plain. |
-| M3 | Spirit Lake (`spirit-lake`) | Mount St Helens | awaiting Gemini review (queued 2026-11-28) | Fact check | A lake that went dead and came back. |
-| S1 | Why no trees? (`no-trees`) | The dry side | awaiting Gemini review (queued 2026-11-28) | Fact check | The shrub-steppe of the dry side. |
-| S2 | Cheatgrass and fire (`cheatgrass`) | The dry side | awaiting Gemini review (queued 2026-11-28) | Fact check | An annual grass that changed a fire cycle. |
-| S3 | The prairie under the wheat (`palouse`) | The dry side | awaiting Gemini review (queued 2026-11-28) | Fact check | The Palouse prairie and what is left of it. |
-| W1 | Salmon in the trees (`salmon-trees`) | Salmon and Lake Washington | awaiting Gemini review (queued 2026-11-28) | Fact check | Ocean nitrogen carried up rivers by salmon. |
-| W2 | After the dams came down (`elwha`) | Salmon and Lake Washington | awaiting Gemini review (queued 2026-11-28) | Fact check | The Elwha River since 2014. |
-| W3 | The lake Seattle saved (`lake-washington`) | Salmon and Lake Washington | awaiting Gemini review (queued 2026-11-28) | Fact check | Edmondson, sewage and a lake that cleared. |
+| 1 | How many kinds are there? (`kinds`) |  | awaiting fact check |  | How to estimate what you can’t count, and why no one knows how many species there are. |
+| 2 | Why aren’t we knee-deep in elephants? (`elephants`) |  | awaiting fact check |  | How populations grow, why growth compounds, and what brings it to a stop. |
+| 3 | The reindeer of St Matthew Island (`reindeer`) |  | awaiting fact check |  | Why a population can shoot past its ceiling and crash when its food is slow to grow back. |
+| 4 | The hare and the lynx (`lynx`) |  | awaiting fact check |  | Why predators and prey rise and fall in cycles, and why fishing both can help the prey. |
+| 5 | A drought on Daphne Major (`finches`) |  | awaiting fact check |  | What natural selection is, and how it was watched changing a population in a single year. |
+| 6 | Gause’s bottles (`gause`) |  | awaiting fact check |  | Why two species can’t share one food in the same way, and how splitting it lets them live together. |
+| 7 | The sea star experiment (`seastar`) |  | awaiting fact check |  | How one predator can keep many species on a shore, and what a keystone species is. |
+| 8 | Why is the world green? (`green`) |  | awaiting fact check |  | How a predator can protect plants it never eats, and why food chains flip in alternation. |
+| 9 | The ants that guard a tree (`acacia`) |  | awaiting fact check |  | What a mutualism is, what each partner pays, and how cheaters threaten it. |
+| 10 | Why big fierce animals are rare (`pyramid`) |  | awaiting fact check |  | How energy passes up a food chain, why most of it ends as heat, and why that keeps chains short and top predators few. |
+| 11 | The planet breathes (`breathes`) |  | awaiting fact check |  | Keeling’s curve, its yearly sawtooth and the carbon cycle as stocks and flows. |
+| 12 | The forest that was cut on purpose (`hubbard`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Hubbard Brook, and how living plants hold a watershed’s nitrogen. |
+| 13 | A curtain across a lake (`curtain`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Lake 226 and the nutrient that runs short. |
+| 14 | Walking back in time (`glacier-bay`) |  | awaiting fact check |  | Glacier Bay and how new ground fills with life. |
+| 15 | Is a forest an organism? (`gaps`) |  | awaiting fact check |  | Clements, Gleason and a forest grown gap by gap. |
+| 16 | Boulders and fires (`fires`) |  | awaiting fact check |  | Why some disturbance keeps more kinds alive. |
+| 17 | Humboldt’s mountain (`humboldt`) |  | awaiting fact check |  | Chimborazo, climate zones and why they move. |
+| 18 | Islands that refilled (`islands`) |  | awaiting fact check |  | Mangrove islets, arrivals, losses and the species-area rule. |
+| 19 | Half the Earth? (`half`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Habitat loss, extinction debt and how much to protect. |
+| H1 | Eggs that broke (`eggs`) | People in the web | awaiting fact check |  | Peregrines, DDT and poisons that build up the food chain. |
+| H2 | Arrivals (`arrivals`) | People in the web | awaiting fact check |  | Species carried to new places, and the few that take over. |
+| H3 | The cod that didn’t come back (`cod`) | People in the web | awaiting fact check |  | Harvesting a stock, and a fishery that collapsed. |
+| N1 | Trails that fade (`trails`) | Ants and other societies | awaiting fact check |  | How ants find the shortest path with no one in charge. |
+| N2 | Why work for someone else’s children? (`kin`) | Ants and other societies | awaiting fact check |  | Hamilton’s rule and the sterile workers. |
+| N3 | Farmers in the forest (`farmers`) | Ants and other societies | awaiting fact check |  | Leafcutter ants and their fungus gardens. |
+| T1 | Stripes on the rocks (`stripes`) | Tide pools of the Salish Sea | awaiting fact check |  | Zones of a Salish Sea shore and what sets each edge. |
+| T2 | The year the sea stars melted (`melted`) | Tide pools of the Salish Sea | awaiting fact check |  | Sea star wasting and the urchins that followed. |
+| T3 | The otters came back (`otters`) | Tide pools of the Salish Sea | awaiting fact check |  | Sea otters on the outer coast of Washington. |
+| M1 | Survivors under the snow (`under-snow`) | Mount St Helens | awaiting fact check |  | What lived through the 1980 blast at Mount St Helens. |
+| M2 | Lupine on the pumice (`lupine`) | Mount St Helens | awaiting fact check |  | The first plants on the Pumice Plain. |
+| M3 | Spirit Lake (`spirit-lake`) | Mount St Helens | awaiting fact check |  | A lake that went dead and came back. |
+| S1 | Why no trees? (`no-trees`) | The dry side | awaiting fact check |  | The shrub-steppe of the dry side. |
+| S2 | Cheatgrass and fire (`cheatgrass`) | The dry side | awaiting fact check |  | An annual grass that changed a fire cycle. |
+| S3 | The prairie under the wheat (`palouse`) | The dry side | awaiting fact check |  | The Palouse prairie and what is left of it. |
+| W1 | Salmon in the trees (`salmon-trees`) | Salmon and Lake Washington | awaiting fact check |  | Ocean nitrogen carried up rivers by salmon. |
+| W2 | After the dams came down (`elwha`) | Salmon and Lake Washington | awaiting fact check |  | The Elwha River since 2014. |
+| W3 | The lake Seattle saved (`lake-washington`) | Salmon and Lake Washington | awaiting fact check |  | Edmondson, sewage and a lake that cleared. |
 
 ## Botany <a id="botany"></a>
 

@@ -87,11 +87,11 @@
     }
   ],
   "summary": [
-    "**Unchecked populations grow by compounding.** Births are a share of the population, so numbers rise by a fixed percentage and double in about 70 ÷ the percent a year.",
-    "**A population is a stock.** Births flow in and deaths flow out, and it holds steady only when the two are equal.",
-    "**Crowding brakes growth at a carrying capacity.** As numbers rise, births fall or deaths rise until the two balance at a ceiling.",
-    "**The logistic curve is a model.** Carlson's yeast fits it closely, but most wild populations fit it less well.",
-    "**Mark and recapture counts what you cannot see.** The population is about the number tagged times the second catch, divided by the tagged animals in that catch."
+    "**Unchecked populations grow through steady compounding.** Because births are a fraction of current numbers, populations rise by a fixed percent and double in about 70 divided by that yearly percent.",
+    "**A population behaves like a stock.** Births flow in while deaths flow out, so numbers hold steady only when both flows match.",
+    "**Crowding slows growth toward a carrying capacity.** As numbers climb, birth rates fall or death rates rise until both balance at an upper ceiling.",
+    "**The logistic curve is an idealized model.** Carlson's laboratory yeast tracks it closely, whereas most wild populations fit it much less neatly.",
+    "**Mark and recapture estimates hidden population sizes.** Total population is roughly the tagged count times the second catch, divided by how many tagged animals reappear in that catch."
   ],
   "journal": [],
   "footnotes": {

@@ -83,10 +83,10 @@
     }
   ],
   "summary": [
-    "**Predator and prey that feed each other cycle.** In Lotka and Volterra's model both swing with predators behind, as hare and lynx numbers peak about every ten years, lynx a year or two later.",
-    "**Self-limited prey damp the cycle.** If the prey are also limited by their own crowding, the swings shrink and the cycle dies away.",
-    "**Fishing both kinds favours the prey.** Taking the same share of predator and prey lowers the predators' average and raises the prey's, which is Volterra's principle.",
-    "**Spraying a pest can make it worse.** Killing its predators as well leads to pest resurgence."
+    "**Linked predators and prey can swing in cycles.** In Lotka and Volterra's model predators trail prey, just as hares and lynx peak roughly every ten years with lynx a year or two behind.",
+    "**Self-limited prey damp out population cycles.** When crowding also checks the prey directly, the ups and downs shrink until the cycle fades away.",
+    "**Harvesting predators and prey together favors prey.** Under Volterra's principle, removing the same share of both lowers the predators' average numbers and raises the prey's.",
+    "**Broad pest spraying can make outbreaks worse.** Killing a pest's natural predators alongside it often triggers a stronger pest resurgence."
   ],
   "journal": [],
   "footnotes": {
