@@ -9,6 +9,7 @@
       "blocks": [
         {"type": "text", "text": "In 1912 William Mackie, a country doctor and amateur geologist in the north-east of Scotland, was looking at the stones in a field wall near the village of Rhynie when he noticed one that was unlike the rest: a hard, glassy, grey-black rock called chert. Cut thin and held up to the light under a microscope, it was full of plants. These were not impressions or carbon smudges, as most plant fossils are, but whole plants, stems, spores and cells, each wall and pore in place, turned to stone so finely that they could be studied almost as if they were alive."},
         {"type": "text", "text": "The chert had formed 407 million years ago around hot springs, like the ones at Yellowstone today. Silica-rich water flooded a marsh at the edge of the springs, soaked into the plants growing there and set around them like glass. Between 1917 and 1921 the palaeobotanists Robert Kidston and William Lang described what was inside.[^kidston] The plants were no taller than a hand. Most had no leaves and no roots: just green stems that forked in two, and forked again, with a little bag of spores at the tip of each branch, and hair-like threads underneath to hold them to the mud. One of them, *Asteroxylon*, had small flaps along its stems like a clubmoss, the beginning of leaves.[^clubmoss] These were among the earliest plants to grow on land that anyone has been able to look at cell by cell."},
+        {"type": "diagram", "id": "photo", "caption": "A polished piece of Rhynie chert: the round dark spots are stems of *Rhynia*, cut across, turned to stone where they stood.", "options": {"photo": "rhynie-chert", "aspect": 1.24}},
         {"type": "text", "text": "Mosses, ferns and clubmosses are sometimes called primitive plants, as if they were early drafts that failed and were left behind. Rhynie suggests a better way to see them. Every plant on land today descends from small green things like those in the chert, and each living group is a different solution, still working, to the same problems."}
       ]
     },
@@ -76,10 +77,10 @@
     }
   ],
   "summary": [
-    "**Land plants evolved defences against drying and sagging.** A waxy cuticle with stomata held water in, stiff xylem held stems up, and tough spores survived the air.",
-    "**Every land plant alternates two generations.** One makes spores, and the plant a spore grows into makes eggs and sperm.",
-    "**Mosses live mainly as the egg-and-sperm generation.** In ferns and pines the spore generation is the big plant, and fern sperm can swim only a few centimetres, so ferns need wet ground to breed.",
-    "**Pollen and seeds freed plants from water.** A pollen tube carries sperm to the egg, and a seed packs an embryo with food and a coat."
+    "**Land plants evolved structures against drying and collapse.** A waxy cuticle with stomata held in moisture, stiff xylem supported upright stems, and tough spores endured dry air.",
+    "**Every land plant alternates between two generations.** One generation produces spores, and the separate plant growing from each spore makes eggs and sperm.",
+    "**Mosses and ferns differ in their dominant stage.** Mosses live mainly as the egg-and-sperm generation, while ferns live mostly as spore plants whose sperm still swim only a few centimeters in water.",
+    "**Pollen and seeds broke plant dependence on water.** A pollen tube delivers sperm directly to the egg, and a seed packages an embryo with food inside a protective coat."
   ],
   "journal": [],
   "footnotes": {

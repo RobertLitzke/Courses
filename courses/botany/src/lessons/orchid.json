@@ -9,6 +9,7 @@
       "blocks": [
         {"type": "text", "text": "In January 1862 a box of orchids arrived at Charles Darwin's house from James Bateman, a grower who knew Darwin was writing a book on how orchids are pollinated. Among them was a flower from Madagascar, *Angraecum sesquipedale*, now called the comet orchid or Darwin's orchid: a waxy white star, and hanging below it a green tube, a **spur**, almost 30 centimetres long. Only the bottom few centimetres of the spur held nectar. \"Good Heavens what insect can suck it,\" Darwin wrote to a friend."},
         {"type": "text", "text": "In his orchid book that year, Darwin made a prediction. Somewhere in Madagascar there must be a moth with a tongue ten or eleven inches long, 25 to 28 centimetres, long enough to reach that nectar. Some entomologists doubted it. In 1867 Alfred Russel Wallace backed him: a tropical American hawkmoth already known had a tongue almost long enough, and a relative living in Madagascar could reach. In 1903 the moth was described: a big hawkmoth whose tongue, coiled like a watch spring under its head, unrolled to about 25 centimetres. It was named *praedicta*, the predicted one.[^moth] Nobody recorded one actually visiting the orchid in the wild until the 1990s."},
+        {"type": "diagram", "id": "photo", "caption": "A specimen of Morgan's sphinx moth in the Natural History Museum, London, with its tongue drawn out to full length. The Madagascar form was found in 1903.", "options": {"photo": "morgans-sphinx", "aspect": 0.73}},
         {"type": "text", "text": "Darwin was not guessing blindly. He had a theory of why the spur was so long: the orchid and its moth had lengthened together, each pushing the other. The theory needed the moth. To see how it works, we start with what a flower is for."}
       ]
     },
@@ -74,10 +75,10 @@
     }
   ],
   "summary": [
-    "**Flowers get animals to carry their pollen.** Nectar guides, hidden nectar and timing make visitors do the work, and colour and scent are tuned to what each pollinator can sense.",
-    "**A typical flower has four rings of parts.** They are sepals, petals, pollen-making stamens and the carpel, whose stigma, style and ovary hold the ovules.",
-    "**Flowering plants fertilise twice.** One sperm makes the embryo and the other the seed's food store, and then the ovary becomes the fruit and the ovules the seeds.",
-    "**Spur and tongue lengthen together by coevolution.** Each step on one side made extra length pay on the other, as with the comet orchid's 30 cm spur and the moth Darwin predicted."
+    "**Flowers recruit animals to carry their pollen.** Nectar guides, tucked-away nectar, and timing put visitors to work, with color and scent tuned to what each pollinator senses.",
+    "**A typical flower contains four concentric rings.** Going inward, they are sepals, petals, pollen-making stamens, and the carpel whose stigma, style, and ovary hold the ovules.",
+    "**Flowering plants rely on double fertilization.** One sperm forms the embryo while the other makes its food store, after which the ovary becomes fruit and ovules become seeds.",
+    "**Coevolution can lengthen spurs and tongues together.** Incremental gains on one side favored extra length on the other, producing the comet orchid's 30 cm spur and the moth Darwin predicted."
   ],
   "journal": [],
   "footnotes": {

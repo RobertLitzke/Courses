@@ -9,6 +9,7 @@
       "blocks": [
         {"type":"text","text":"In 1967 Jocelyn Bell was a graduate student at Cambridge, and her telescope was a field. She and a handful of others had spent two years hammering in more than a thousand wooden posts and stringing 190 kilometres of wire and cable between them, covering an area the size of fifty-seven tennis courts. It was a radio telescope, built to study how distant radio sources twinkle, and its output came out as a wavering ink line on rolls of chart paper, about thirty metres of it every day. Bell's job was to read it, by eye."},
         {"type":"text","text":"In August she noticed something odd: a little patch of what she called “scruff”, a few millimetres of untidy wiggles in more than a hundred metres of chart, that didn't look like twinkling and didn't look like interference from cars or radios. It came back. And it came back four minutes earlier each day, which was the clue that mattered. The stars rise four minutes earlier each day, because a day by the stars is four minutes shorter than a day by the Sun.[^sidereal-day] Whatever the scruff was, it kept time with the stars, not with anything on Earth."},
+        {"type":"diagram","id":"photo","caption":"The stretch of chart from 6 August 1967 where the first scruff appeared, marked up later with the pulsar's name, CP 1919.","options":{"photo":"pulsar-chart","aspect":1.43}},
         {"type":"text","text":"In November she set the recorder to run fast when the source was due. On 28 November the scruff came out as a row of sharp pulses, one every 1.337 seconds, as regular as a clock."},
         {"type":"diagram","id":"bell-chart","caption":"Bell's chart, redrawn. The slow survey showed a smudge; run fast, it was a row of pulses."}
       ]
@@ -35,6 +36,7 @@
       "title": "The guest star",
       "blocks": [
         {"type":"text","text":"In the summer of 1054, Chinese court astronomers recorded a “guest star” in the constellation we call Taurus, bright enough to see in daylight for more than three weeks. At the same spot today is the Crab Nebula, a tangled cloud of glowing gas about eleven light years across and still expanding at over a thousand kilometres a second. Run its expansion backwards and it started from a point about nine hundred years ago. The guest star was a star exploding, and the Crab pulsar is what was left of its core."},
+        {"type":"diagram","id":"photo","caption":"The Crab Nebula, the wreck of the 1054 guest star, in a mosaic of Hubble pictures. Its pulsar sits near the middle.","options":{"photo":"crab-nebula","aspect":1}},
         {"type":"text","text":"How does a spinning star flash? A neutron star keeps the magnetic field of the star it came from, squeezed with it into a much smaller space and so made enormously stronger. Particles streaming out along the magnetic poles make two beams of radio waves, and when the magnetic poles don't line up with the spin axis, the beams sweep round the sky like a lighthouse's. We see a flash each time one sweeps over the Earth."},
         {"type":"text","text":"The Crab pulsar is also slowing down, by a tiny amount each day. Work out how much energy that loss of spin releases and it matches what the whole nebula gives out in light. The cloud glows because a city-sized star in its middle is braking."}
       ]
@@ -60,10 +62,10 @@
     }
   ],
   "summary": [
-    "**Pulsars are spinning neutron stars.** Jocelyn Bell found the first in 1967, and they are collapsed cores of more than a Sun's mass, about 20 km across.",
-    "**Fast flashes mean a small star.** A white dwarf spinning 30 times a second would fly apart, so only a neutron star can flash that fast.",
-    "**Each flash is a beam sweeping past.** Beams along the magnetic poles sweep round, and we see a flash each time one passes us.",
-    "**The Crab pulsar powers its nebula.** It is the core left by the guest star of 1054, and its slowing spin powers the nebula's glow."
+    "**Pulsars are rapidly spinning neutron stars.** Jocelyn Bell found the first in 1967, each a collapsed core heavier than the Sun packed into about 20 km across.",
+    "**Rapid pulses require a very small star.** Spinning 30 times a second would tear a white dwarf apart, leaving only a neutron star able to flash that fast.",
+    "**Sweeping magnetic beams produce the regular flashes.** Beams from the star's magnetic poles sweep around as it rotates, flashing each time one passes us.",
+    "**A slowing pulsar can power its nebula.** Left behind by the guest star of 1054, the Crab pulsar loses spin energy that keeps its surrounding nebula glowing."
   ],
   "journal": [],
   "footnotes": {

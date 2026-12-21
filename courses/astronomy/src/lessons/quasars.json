@@ -9,6 +9,7 @@
       "blocks": [
         {"type":"text","text":"The early radio telescopes found the sky full of radio sources, which Cambridge astronomers catalogued by number. The 273rd in their third catalogue, 3C 273, was a strong one, but radio telescopes then were too blurry to say exactly where it was. In 1962 Cyril Hazard and his colleagues at the Parkes dish in Australia used a clever trick: they waited for the Moon to pass in front of it and timed exactly when the radio signal vanished and came back.[^parkes-occultation] That pinned it down, and at that spot there was an ordinary-looking faint blue star."},
         {"type":"text","text":"At the end of 1962 Maarten Schmidt at Palomar took its spectrum. It had bright lines in places no element was supposed to have them. Schmidt puzzled over them for weeks, until one afternoon in February 1963 he noticed that four of them were spaced in a familiar pattern: they were hydrogen's Balmer lines, the four lines of *A schoolteacher's number puzzle*, all shifted towards the red by 16 percent."},
+        {"type":"diagram","id":"photo","caption":"3C 273 through the Hubble Space Telescope. Above, it looks like a single star with a jet off to one side; below, the quasar's glare is blocked out to show the faint galaxy round it.","options":{"photo":"3c-273","aspect":0.77}},
         {"type":"text","text":"No star in our galaxy moves that fast. But by the Hubble–Lemaître law of *Everything is running away*, a galaxy receding that fast would be about two and a half billion light years away. And at that distance, to look even as bright as a faint star, 3C 273 must be giving out the light of four trillion Suns: a hundred times as much as our whole galaxy. Similar objects turned up fast.[^3c-48] They were called quasi-stellar radio sources, soon shortened to **quasars**."}
       ]
     },
@@ -49,6 +50,7 @@
       "blocks": [
         {"type":"text","text":"A black hole is far too small to see from here with any ordinary telescope. Sagittarius A*'s horizon is about 25 million kilometres across, which at 26,000 light years is like a doughnut on the Moon. So astronomers built a telescope the size of the Earth: the Event Horizon Telescope, a network of radio dishes from Hawaii to the South Pole to Spain, recording on the same night, with their data combined afterwards as if they were one dish."},
         {"type":"text","text":"In 2019 they released the first image, of the black hole at the centre of the galaxy M87, 55 million light years away and six and a half billion times the mass of the Sun. In 2022 came Sagittarius A*. Both show a glowing ring round a dark centre. The ring is hot gas, its light bent round the black hole as starlight was bent round the Sun; the dark centre is the black hole's shadow, about two and a half times as wide as the horizon itself."},
+        {"type":"diagram","id":"photo","caption":"The Event Horizon Telescope's picture of the black hole in M87: a ring of hot gas round a dark shadow.","options":{"photo":"m87-shadow","aspect":1.72}},
         {"type":"text","text":"Nearly every big galaxy, it now seems, has a giant black hole at its heart, weighing roughly a thousandth as much as the galaxy's central bulge of stars. The black holes and their galaxies grew up together, each shaping the other, though exactly how is still being worked out."}
       ]
     },
@@ -67,10 +69,10 @@
     }
   ],
   "summary": [
-    "**Quasars outshine whole galaxies.** Redshifted hydrogen lines put 3C 273 two and a half billion light years away, so it shines a hundred times as bright as our galaxy.",
-    "**Fast flickers mean a small source.** A source that changes in days is no more than a few light-days across.",
-    "**A giant black hole powers a quasar.** Gas swirling in heats up and gives out a tenth or more of its mass-energy as light.",
-    "**Our galaxy's centre holds four million Suns.** The star S2 orbits an invisible point there every 16 years, and the Event Horizon Telescope imaged that black hole's shadow in 2022."
+    "**A single quasar can outshine whole galaxies.** Redshifted hydrogen lines place 3C 273 two and a half billion light-years away, meaning it shines a hundred times brighter than our galaxy.",
+    "**Rapid brightness shifts limit a source's size.** An object whose output changes in days can measure no more than a few light-days across.",
+    "**A giant black hole powers each quasar.** Gas swirling inward heats up and gives off a tenth or more of its mass-energy as light.",
+    "**Our galactic center holds four million Suns.** The star S2 orbits that invisible point every 16 years, and the Event Horizon Telescope imaged the black hole's shadow in 2022."
   ],
   "journal": [],
   "footnotes": {

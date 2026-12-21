@@ -19,6 +19,7 @@
         {"type": "diagram", "id": "ten", "caption": "Ten families, each by its signature. Drawn simply."},
         {"type": "text", "text": "The **rose** family gives most of the fruit in a temperate orchard: apples, pears, cherries, plums, strawberries, raspberries and blackberries. The **pea** family's flowers have a big upright petal (the banner), two side petals (the wings), and two bottom petals joined into a boat-shaped keel that hides the stamens; its seeds grow in pods, and its roots carry lesson 10's nitrogen-fixing bacteria. The **mint** family, with basil, sage, lavender and self-heal (one of lesson K2's drawn plants), has square stems you can feel by rolling one between your fingers, opposite leaves and two-lipped flowers, and usually a scent when a leaf is rubbed."},
         {"type": "text", "text": "The **aster** family, with sunflowers, daisies, dandelions and lettuce, is one of the two largest families of flowering plants, with over 30,000 species.[^orchids] What looks like one flower is a head of dozens or hundreds: a sunflower's face is a central disc of tiny flowers, each making one seed, ringed by flowers that each grow one long strap-shaped petal. The **carrot** family carries its tiny flowers in flat-topped or rounded clusters on spokes like umbrella ribs, called umbels, on hollow stems; it includes carrots, parsley, dill and celery, and some of the most poisonous plants there are (lesson K4)."},
+        {"type": "diagram", "id": "photo", "caption": "A sunflower head: hundreds of small flowers packed together, ringed by yellow ray flowers that look like petals.", "options": {"photo": "sunflower-head", "aspect": 1.43}},
         {"type": "text", "text": "The **mustard** family has six stamens, four long and two short (lesson K1's class for them), and its four petals in a cross gave it its old name, Cruciferae, the cross-bearers;[^old-names] lesson 20's cabbage white lives on it. The **buttercup** family has many stamens around a central cluster of separate carpels, and many of its members, including buttercups themselves, larkspurs and monkshood, are poisonous. The **heath** family, with blueberries, huckleberries, salal, rhododendrons and heather, often hangs its flowers as little bells or urns and grows on acid soil with fungal partners in its roots; lesson 11's pinesap belongs to it."}
       ]
     },
@@ -63,10 +64,10 @@
     }
   ],
   "summary": [
-    "**Identify the family first.** A family's own key is far shorter than a key to everything, and each family shows a signature of several features together.",
-    "**Ten families cover much of a temperate field.** Rose, pea, mint, aster, carrot, mustard, buttercup and heath each have a flower or growth habit you can learn at a glance.",
-    "**Sedges have edges, rushes are round, grasses have joints.** Rolling the stem between your fingers tells the three grass-like families apart.",
-    "**Grasses feed the world.** Wheat, rice and corn are grasses, with tiny green flowers pollinated by wind."
+    "**Identifying the family first saves effort.** A single family's key is much shorter than a general key, and each family displays a recognizable cluster of traits.",
+    "**Ten families cover much of a temperate field.** Rose, pea, mint, aster, carrot, mustard, buttercup, and heath each show a flower or growth pattern you can spot quickly.",
+    "**Stem shape separates sedges, rushes, and grasses.** Rolling a stem between your fingers shows that sedges have edges, rushes are round, and grasses have joints.",
+    "**Grasses supply the world's main staple crops.** Wheat, rice, and corn are all grasses bearing tiny green wind-pollinated flowers."
   ],
   "journal": [],
   "footnotes": {

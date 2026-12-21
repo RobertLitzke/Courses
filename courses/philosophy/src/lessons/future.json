@@ -16,6 +16,12 @@
           "text": "In 1984 the Oxford philosopher Derek Parfit published *Reasons and Persons*, a dense book that many philosophers rank among the most important of the 20th century. A major section deals with people who do not exist yet. Parfit opened with a straightforward case: a 14-year-old girl chooses to have a child now, even though waiting several years would let her give a child a much better start in life. Most of us would say she is making a bad choice, and that the person she wrongs is her child."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Derek Parfit speaking at Harvard in 2015.",
+          "options": {"photo": "parfit-2015", "aspect": 1.5}
+        },
+        {
           "type": "text",
           "text": "Look closer, though, and that explanation falls apart. A child conceived years later would come from a different egg and sperm, making them a completely different person. If the girl had waited, the child she actually had would never have existed at all. Suppose that child's life, while harder than it might have been for a later child, is still clearly worth living. Then the child was never made worse off than they would otherwise have been, because the only alternative for them was nonexistence. Parfit named this puzzle the **non-identity problem**: whenever a choice changes who will come into existence, the resulting people cannot claim the choice harmed them."
         }

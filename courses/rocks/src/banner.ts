@@ -40,7 +40,7 @@ export function makeBanner(): SVGSVGElement {
     parts.push(crystal(x - 30 * s, 470, 40 * s, 130 * s, -16, i), crystal(x + 26 * s, 470, 44 * s, 160 * s, 12, i + 1), crystal(x, 470, 54 * s, 210 * s, 0, i + 2));
   });
   // The big cluster in the middle, which a phone sees.
-  parts.push(crystal(620, 480, 90, 300, -20, 0), crystal(830, 480, 90, 290, 18, 2), crystal(720, 480, 120, 400, 0, 1));
+  parts.push(crystal(630, 480, 80, 150, -20, 0), crystal(815, 480, 80, 140, 18, 2), crystal(720, 480, 104, 200, 0, 1));
   // Rubble along the bottom.
   for (let x = -20; x < W + 40; x += 46) {
     const y = 470 + ((x * 37) % 23);

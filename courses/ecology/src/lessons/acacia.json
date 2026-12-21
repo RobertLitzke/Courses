@@ -9,6 +9,7 @@
       "blocks": [
         {"type": "text", "text": "Thomas Belt was a British mining engineer who spent four years from 1868 to 1872 running gold mines in Chontales, Nicaragua. In his spare time he watched animals, and in 1874 he published *The Naturalist in Nicaragua*, which Darwin called the best of all natural history journals. One of its puzzles was a small tree, the bullhorn acacia."},
         {"type": "text", "text": "The bullhorn acacia has pairs of large, swollen thorns shaped like a bull's horns. Each pair is hollow, and in almost every tree the hollows were full of small, fierce ants that stung anyone who brushed the branches. The tree seemed to be looking after them. At the base of each leaf stalk it had little cups that oozed sweet nectar[^extrafloral-nectaries]. And at the tip of each tiny leaflet sat a yellow-orange bead, rich in protein and fat, that the ants picked off and carried home to feed their larvae. These are now called **Beltian bodies**, after him."},
+        {"type": "diagram", "id": "photo", "caption": "*Pseudomyrmex* ants on a bullhorn acacia in Costa Rica.", "options": {"photo": "acacia-ants", "aspect": 1.55}},
         {"type": "text", "text": "Belt guessed what the tree got in return. The ants swarmed out to attack anything that touched it, and in particular they drove off the leaf-cutting ants that stripped other trees in the area bare. The ants, he wrote, were “a standing army for the plant”. It was a good story, though some prominent naturalists doubted that the tree needed them[^wheeler-doubt]. Nobody tested it properly for ninety years."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["The bullhorn acacia houses ants in hollow thorns and feeds them nectar and protein-rich Beltian bodies.", "In 1874 Thomas Belt guessed the ants were the tree's guards."]}
       ]
@@ -72,10 +73,10 @@
     }
   ],
   "summary": [
-    "**A mutualism is a trade.** Each partner pays a cost and gains more than it pays, as bullhorn acacias feed and house ants that guard them.",
-    "**Every bargain has a best price.** Paying too little buys no service, and paying too much costs more than the service saves.",
-    "**Cheaters can unravel a mutualism.** Partners that take the reward without doing the work can spread, and if they become common the trade stops paying.",
-    "**Partners often punish cheats.** Yuccas drop flowers overloaded with yucca moth eggs."
+    "**Mutualisms work as two-way biological trades.** Both sides pay a cost and gain more in return, as bullhorn acacias feed and shelter ants that guard them.",
+    "**Every biological trade has an optimal price.** Paying too little buys no help, whereas paying too much costs more than the help saves.",
+    "**Cheaters can break down a working mutualism.** Partners that take rewards without helping can spread until the bargain stops paying off.",
+    "**Partners often evolve ways to punish cheaters.** Yuccas, for instance, drop flowers that yucca moths overload with too many eggs."
   ],
   "journal": [],
   "footnotes": {

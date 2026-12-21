@@ -19,7 +19,7 @@ export const referenceView = kitReferenceView<ReturnType<typeof store.get>, Symb
   prose: (t) => prose(t),
   figures: FIGURES,
   lessons: LESSONS,
-  blurb: 'What the lessons teach, to look up at the bench.',
+  blurb: 'Quick lookup sheets from the lessons, built to keep open at the bench.',
   blocks: {
     symbols: (b, ctx) =>
       el('div.symbols', {}, b.items.map((s) => {

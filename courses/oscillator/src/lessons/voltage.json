@@ -18,7 +18,7 @@
         },
         {
           "type": "text",
-          "text": "In October 1964 [[Robert Moog]] gave a paper at the Audio Engineering Society's convention in New York, printed the next year as \"Voltage-Controlled Electronic Music Modules\".[^moog] He described oscillators, filters and amplifiers in separate boxes, joined by patch cords, in which every setting that mattered could be set by a voltage as well as a knob. Plug one module's output into another's control input and the first turns the second's knob. In this lesson we will build the 555 version of that idea and see why Moog's oscillators answer to voltage in a different way from the 555."
+          "text": "In October 1964 [[Robert Moog]] gave a paper at the Audio Engineering Society's convention in New York, printed the next year as \"Voltage-Controlled Electronic Music Modules\".[^moog] He described oscillators, filters and amplifiers in separate boxes, joined by patch cords, in which every setting that mattered could be set by a voltage as well as a knob. Plug one module's output into another's control input and the first turns the second's knob. Two 555s wired together make a small version of that idea, and they show why Moog's oscillators answer to voltage in a different way from the 555."
         },
         {
           "type": "diagram",
@@ -51,7 +51,7 @@
         },
         {
           "type": "text",
-          "text": "Lowering pin 5 shortens the climb in two ways. The capacitor has less far to go, and it goes faster, because it is filling towards 9 V from levels well below it, on the steep early part of the RC curve. So halving the pin 5 voltage more than doubles the speed of the filling leg. The draining leg does not change at all: it still halves its gap and still takes 0.69 × R2 × C. With R2 small, that leg is a small part of the cycle, and the pitch can rise well over an octave."
+          "text": "Lowering pin 5 shortens the climb in two ways. The capacitor has less far to go, and it goes faster, because it is filling toward 9 V from levels well below it, on the steep early part of the RC curve. So halving the pin 5 voltage more than doubles the speed of the filling leg. The draining leg does not change at all: it still halves its gap and still takes 0.69 × R2 × C. With R2 small, that leg is a small part of the cycle, and the pitch can rise well over an octave."
         },
         {
           "type": "text",
@@ -106,7 +106,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Pitch was only the start. Lesson 3 ended with a filter whose cutoff is set by a current, and so by a voltage; an amplifier's gain can be set the same way, which gives the voltage-controlled amplifier that shapes a note's loudness. Once pitch, cutoff and loudness are all voltages, any module that makes a voltage can steer any of them: a keyboard (for pitch, or for key tracking of the cutoff as in lesson 3), a slow oscillator, an envelope, another oscillator. A modular synth is a rack of such modules and a bundle of patch cords. On a synth like the MicroFreak the cords are gone and the same connections are made in a modulation matrix, but each one still sends a control signal to a setting."
+          "text": "Pitch was only the start. Lesson 3 ended with a filter whose cutoff is set by a current, and so by a voltage; an amplifier's gain can be set the same way, which gives the voltage-controlled amplifier that shapes a note's loudness.[^vca-env] Once pitch, cutoff and loudness are all voltages, any module that makes a voltage can steer any of them: a keyboard (for pitch, or for key tracking of the cutoff as in lesson 3), a slow oscillator, an envelope, another oscillator. A modular synth is a rack of such modules and a bundle of patch cords. On a synth like the MicroFreak the cords are gone and the same connections are made in a modulation matrix, but each one still sends a control signal to a setting."
         }
       ]
     },
@@ -162,7 +162,7 @@
                   "Nothing, because pin 5 only sets the output's level"
                 ],
                 "answer": 0,
-                "why": "Lower levels mean a shorter climb, and the climb is faster because the levels sit further below the supply."
+                "why": "Lower levels mean a shorter climb, and the climb is faster because the levels sit farther below the supply."
               },
               {
                 "ask": "What does one volt per octave mean on a synthesizer?",
@@ -185,7 +185,7 @@
                 "why": "A square has two voltages, so pin 5 and the pitch each have two values; a ramp or triangle would make the note slide."
               },
               {
-                "ask": "How does a typical analogue synth oscillator turn a control voltage into pitch?",
+                "ask": "How does a typical analog synth oscillator turn a control voltage into pitch?",
                 "choices": [
                   "An exponential converter turns the voltage into a current that fills the timing capacitor",
                   "The voltage sets the levels the timing capacitor fills to, as on a 555",
@@ -207,6 +207,11 @@
     "**A modular synth patches voltages to settings.** Pitch, cutoff and loudness each follow a control voltage, so any module that makes a voltage can steer any other."
   ],
   "footnotes": {
+    "vca-env": {
+      "kind": "technical",
+      "title": "Envelopes and VCAs",
+      "text": "An oscillator runs without stopping once it is powered. To carve separate notes out of that drone, pressing a key starts an **envelope generator**, which puts out a one-time control voltage that rises during the attack, settles through decay to the sustain level, and falls to zero on release. Sent to a voltage-controlled amplifier, it opens and closes the sound; sent to a filter, it shapes the brightness of each note."
+    },
     "moog": {
       "kind": "digression",
       "title": "Moog's paper",

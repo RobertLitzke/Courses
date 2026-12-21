@@ -9,6 +9,7 @@
       "blocks": [
         {"type": "text", "text": "Mukkaw Bay is a small, rocky bay on the Makah Reservation, near the northwestern tip of Washington State, open to the Pacific. At low tide its rocks are crowded: bands of barnacles, beds of blue-black California mussels, goose barnacles in clusters, limpets and chitons grazing the bare patches, anemones, sponges and several kinds of seaweed. Among them, mostly lower down, sit big ochre sea stars, purple or orange, as wide as a dinner plate."},
         {"type": "text", "text": "In June 1963 a young zoologist from the University of Washington, Robert Paine, picked a stretch of this shore about eight metres long and two metres from top to bottom. He pried off every ochre sea star he could find with a crowbar and threw it as far out into the bay as he could. He came back every month or two and did it again, for years.[^tatoosh] Beside it he left a matching stretch alone."},
+        {"type": "diagram", "id": "photo", "caption": "An ochre sea star, *Pisaster ochraceus*, eating a mussel on the northern California coast: it pulls the shells apart and turns its stomach out into the gap.", "options": {"photo": "ochre-star-mussel", "aspect": 1.33}},
         {"type": "text", "text": "The ochre sea star is the shore's top predator. It eats barnacles and mussels mostly, along with limpets, chitons and snails, prying shells open with its tube feet and pushing its stomach inside to digest them.[^stomach] Remove it, and you might expect all its prey to do better. The question Paine was asking was what happens to everything else."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["From 1963 Robert Paine removed every ochre sea star from a stretch of shore at Mukkaw Bay, Washington, and left a matching stretch alone.", "The ochre sea star eats barnacles and mussels mostly, along with limpets, chitons and snails."]}
       ]
@@ -71,10 +72,10 @@
     }
   ],
   "summary": [
-    "**Eating the dominant competitor keeps more species.** When Paine removed ochre sea stars from a Washington shore, California mussels smothered other kinds and the common species fell from fifteen to eight.",
-    "**Keystone species matter far beyond their numbers.** Sea stars, sea otters and beavers are examples, but most species are not keystones.",
-    "**Physical conditions set where a species can live.** Other species decide where it does, as drying set the upper edge of Connell's barnacles and competition the lower.",
-    "**Removal experiments test causes.** Taking a species away from one patch and comparing it with a control patch left alone shows what that species does."
+    "**Predators can raise diversity by checking dominant competitors.** After Paine removed ochre sea stars from a Washington shore, California mussels crowded others out and common species fell from fifteen to eight.",
+    "**Keystone species shape communities beyond their numbers.** Sea stars, sea otters, and beavers act as keystones, though most species in an ecosystem do not.",
+    "**Physical limits and neighbors set species ranges.** Physical stress sets where a species can live while other species set where it does, as drying capped Connell's barnacles above and competition below.",
+    "**Removal experiments isolate what one species does.** Clearing a species from one patch and comparing it with an untouched control patch tests its actual role."
   ],
   "journal": [],
   "footnotes": {

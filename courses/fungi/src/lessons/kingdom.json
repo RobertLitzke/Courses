@@ -14,6 +14,7 @@
       "title": "Not a plant",
       "blocks": [
         {"type": "text", "text": "A mushroom comes up out of the ground on a stalk and stays where it is. Bracket fungi grow on trees like shelves. Moulds spread over bread and fruit like a fuzzy lawn. Until well into the twentieth century, fungi were taught in botany classes, stored in herbaria (collections of dried plants) between the mosses and the ferns, and named under the same rules as plants. They are still named under those rules today.[^code]"},
+        {"type": "diagram", "id": "photo", "caption": "Hoof-shaped brackets of the tinder fungus on a fallen log. They stay put like a plant, but they are feeding on the wood.", "options": {"photo": "tinder-fungus-log", "aspect": 1.45}},
         {"type": "text", "text": "Yet a fungus does none of the things that make a plant a plant. It has no leaves and no green. It cannot make sugar from light. It does not even take in food the way a plant takes in carbon dioxide and water: it lives on food that something else made, like an animal. This lesson follows the question of what fungi actually are. The answer, which took until the 1990s to settle, is that they are our relatives more than they are the oak's."}
       ]
     },

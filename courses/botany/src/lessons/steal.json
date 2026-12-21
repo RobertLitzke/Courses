@@ -10,6 +10,7 @@
       "title": "A few days to find a host",
       "blocks": [
         {"type": "text", "text": "Dodder looks like a tangle of orange string thrown over a hedge or a field of clover. It has no leaves to speak of and almost no chlorophyll. Its seedling comes up from the soil as a thin yellow thread with a root that withers within days, and it has about a week of food stored in its seed. In that time it must find another plant, wrap itself around it and break in. If it doesn't, it dies."},
+        {"type": "diagram", "id": "photo", "caption": "Dodder's pale yellow threads wound over another plant, with clusters of its own small white flowers.", "options": {"photo": "dodder", "aspect": 1.33}},
         {"type": "text", "text": "Like most growing shoots, the dodder seedling's tip sweeps slowly round in circles as it grows, a habit Darwin measured in climbing plants.[^circumnutation] But a dodder doesn't wander at random. In 2006 Justin Runyon, Mark Mescher and Consuelo De Moraes at Penn State set dodder seedlings between a tomato and a wheat plant, and most grew towards the tomato. They still did when the tomato was hidden in a box so that only its air could reach them, and they grew towards a rubber stopper that had been soaked in a scent extracted from tomatoes. The seedlings were following a smell."}
       ]
     },
@@ -60,9 +61,9 @@
     }
   ],
   "summary": [
-    "**About one flowering plant in a hundred is parasitic.** Whole parasites take sugar and water from their host, while green half parasites take only water and minerals.",
-    "**Parasites tap the host's pipes with haustoria.** These organs grow into the host and join its xylem and phloem cell to cell.",
-    "**Parasite seeds find hosts by chemical cues.** A dodder seedling follows its host's scent within about a week, and witchweed seeds wake to strigolactones a crop root releases for its fungal partners."
+    "**Roughly one percent of flowering plants are parasitic.** Full parasites draw sugar and water from their hosts, whereas green half parasites steal only water and minerals.",
+    "**Parasitic plants tap host pipes using specialized organs.** These structures, called haustoria, grow directly into the host and join its xylem and phloem cell to cell.",
+    "**Chemical signals guide parasitic seedlings to their hosts.** Dodder seedlings track host scents within about a week, while witchweed seeds wake to strigolactones crop roots release for fungal partners."
   ],
   "journal": [],
   "footnotes": {

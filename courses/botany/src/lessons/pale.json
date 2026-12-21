@@ -8,6 +8,7 @@
       "title": "A white plant in the dark",
       "blocks": [
         {"type": "text", "text": "Walk into an old conifer forest in midsummer, somewhere deep enough that hardly any light reaches the floor, and you may find a plant that looks as if it has been left in a cellar. Ghost pipe comes up in clumps of waxy white stems, each bent over at the top into a single nodding flower. Its cousin pinesap is the same idea in pale yellow or pink. Neither has a trace of green anywhere: no leaves to speak of, only a few scales on the stem, and no chlorophyll at all."},
+        {"type": "diagram", "id": "photo", "caption": "Ghost pipe, *Monotropa uniflora*: white all over, with no green at all.", "options": {"photo": "ghost-pipe", "aspect": 0.67}},
         {"type": "text", "text": "By the first eight lessons, such a plant should starve. A plant builds itself from sugar it makes out of carbon dioxide and water using the energy of light, and chlorophyll is what catches the light. Ghost pipe has none and grows in the darkest places in the forest. Yet it flowers and sets seed, and stems, flowers and seeds are built from sugar, so it is getting sugar from somewhere. It is not eating insects, it does not twine round other plants, and if you dig it up its roots are a short, matted ball buried in the litter. Nineteenth-century botanists assumed it lived on rotting leaves, as many mushrooms do. The real answer began with a commission to farm truffles and ended, in 1960, with sugar made radioactive so it could be followed through a forest."}
       ]
     },
@@ -76,10 +77,10 @@
     }
   ],
   "summary": [
-    "**Most land plants have fungi in their roots.** In this mycorrhiza, or fungus-root, fungal threads finer than any root gather phosphate for the plant.",
-    "**The plant pays its fungus in sugar.** It commonly hands over a twentieth to a fifth of what it makes, and the deal pays more the poorer the soil.",
-    "**Some plants cheat on the trade.** Mycoheterotrophs such as ghost pipe and pinesap have no chlorophyll and take sugar from fungi partnered with trees, giving nothing back.",
-    "**How much trees share through fungi is unsettled.** Carbon can move between trees through fungi, but field evidence that it matters is thin."
+    "**Most land plants partner with fungi in roots.** In this mycorrhiza, or fungus-root partnership, fungal threads finer than any root gather phosphate from soil for the plant.",
+    "**Plants pay root fungi with photosynthetic sugar.** A plant commonly trades a twentieth to a fifth of its sugar, a deal that pays off more strongly in poor soil.",
+    "**Some chlorophyll-free plants cheat the fungal network.** Mycoheterotrophs like ghost pipe and pinesap make no sugar of their own and siphon it from fungi partnered with trees, giving nothing back.",
+    "**Significant tree-to-tree sharing through fungi remains unsettled.** Carbon can move between trees through connected fungi, yet field evidence that the transfer matters to trees is thin."
   ],
   "journal": [],
   "footnotes": {

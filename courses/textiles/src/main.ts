@@ -25,8 +25,8 @@ defineCourse({
   branches: BRANCHES,
   hero: makeBanner,
   welcome: el('div', {},
-    el('p', {}, 'Lessons 1 to 5 are about the cloth itself: fibre, yarn, weaving and knitting, and dye. From lesson 6 the course follows cloth through history in time order, from Roman purple to the cotton fields of today, and each lesson opens on a real scene with real people, places and dates.'),
-    el('p', {}, 'Several figures are machines you can run: twist a yarn until it holds, build denim on a loom, dye in an indigo vat, sail a monsoon, and add the spinning and weaving machines one by one to a workshop to see where the work piles up. Branches hold fashion, the questions your own wardrobe raises, other structures such as lace and felt, and cloth traditions from around the world.')),
+    el('p', {}, 'Before the history comes the material itself. Lessons 1 to 5 cover fiber, yarn, weaving, knitting, and dye; from Lesson 6 on, the course follows cloth chronologically from Roman purple to today’s cotton fields, grounding every chapter in real people, places, and dates.'),
+    el('p', {}, 'Many of the figures are working machines you can run yourself: twist a yarn until it holds, weave denim on a loom, dye in an indigo vat, sail a monsoon, or add spinning and weaving machines one by one to a workshop to watch where the work piles up. Further branches cover fashion, the questions your own wardrobe raises, other structures like lace and felt, and cloth traditions from around the world.')),
   figures: FIGURES,
   prose,
   // "Lesson 3 of 27": the trunk's whole plan.

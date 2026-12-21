@@ -32,7 +32,7 @@ defineCourse({
   site: SITE_URL,
   lessons: LESSONS,
   branches: BRANCHES,
-  welcome: el('p', {}, 'Everything we know about the stars was worked out by people standing on one small planet, reasoning from points of light. Each lesson starts from a puzzle one of them faced. The trunk runs from the size of the Earth to the age of the universe; the branches go to the giant planets, other suns’ planets, black holes, and the sky over Puget Sound.'),
+  welcome: el('p', {}, 'Nobody has ever left the solar system, yet we know what distant stars are made of and when the universe began. This course retraces how people worked that out from pinpricks of light, taking up the real problems that stumped them along the way. The main path climbs from measuring the Earth to dating the cosmos, with branches into the giant planets, worlds around other stars, black holes, and the night sky over Puget Sound.'),
   figures: FIGURES,
   prose,
   pages: [{

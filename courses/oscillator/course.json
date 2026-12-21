@@ -1,9 +1,9 @@
 {
   "title": "Building an oscillator",
-  "subtitle": "Circuitry meets Synthesizers",
+  "subtitle": "Turning a 555 timer into a working synth",
   "department": "Bridges",
   "order": 100,
-  "summary": "A bridge between Circuitry and Synthesizers, in four lessons. A 555 timer chip, one capacitor and two resistors make the oscillator: the capacitor's filling and draining sets the pitch, and the share between the two resistors sets the timbre, a hollow square or a buzzy ramp. One more resistor and capacitor make the filter, and a voltage on the chip's control pin turns the pitch for you, a siren or a vibrato, the idea behind every modular synth. Every circuit on the page is simulated and plays as you change it.",
+  "summary": "Four lessons connecting Circuitry and Synthesizers. Wire up a 555 timer chip with one capacitor and two resistors and you have an oscillator: the capacitor charging and draining sets the pitch, while the balance between the two resistors shapes the timbre from a hollow square to a buzzy ramp. Add one more resistor and capacitor for a filter, then feed a voltage into the control pin to bend the pitch into a siren or vibrato, the core trick behind every modular synth. Every circuit runs live on the page and plays as you tweak it.",
   "lessons": "src/lessons",
   "icon": "public/icons/icon.svg",
   "save": "oscillator.save",

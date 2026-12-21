@@ -24,6 +24,12 @@
         {
           "type": "text",
           "text": "A **truffle**, in the broad sense mycologists use, is any fungus whose fruiting body forms underground and stays closed: a lump, often the size of a marble or a walnut, with the spores sealed inside. The famous European truffles are only a few of them. The Northwest forests hold hundreds of kinds, and most are the fruit of sheath fungi, the root partners from lesson 9 that wrap the root tips of Douglas-fir, hemlock and pine."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "*Rhizopogon* truffles dug from the soil in Spain: lumpy, potato-like fruiting bodies that never open.",
+          "options": {"photo": "rhizopogon", "aspect": 1.33}
         }
       ]
     },
@@ -76,6 +82,12 @@
         {
           "type": "text",
           "text": "The northern spotted owl hunts at night in old conifer forest from British Columbia to northern California. In Washington and northern Oregon its main prey is the northern flying squirrel; farther south, woodrats matter more. A pair of owls needs a large area of forest to find enough squirrels, in Washington often thousands of hectares. In 1990 the owl was listed as threatened under the US Endangered Species Act, mainly because of the logging of old forest, and arguments over it changed how the national forests of the Northwest are managed."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A northern flying squirrel, the truffle-eater the spotted owl hunts.",
+          "options": {"photo": "flying-squirrel", "aspect": 1.5}
         },
         {
           "type": "text",

@@ -5,6 +5,7 @@ import { defineCourse } from 'didactics/app';
 import { el } from 'didactics/dom';
 import encyclopedia from 'virtual:didactics/encyclopedia';
 import { SITE_URL } from './asset';
+import { makeBanner } from './banner';
 import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
@@ -18,12 +19,13 @@ defineCourse({
   title: 'Testing a theory',
   subtitle: 'A bridge between Philosophy and Astronomy',
   mark: el('img', { src: 'icons/icon.svg', alt: '' }),
+  hero: makeBanner,
   site: SITE_URL,
   lessons: LESSONS,
   branches: BRANCHES,
   welcome: el('div', {},
-    el('p', {}, 'Urbain Le Verrier made the same move twice. When Uranus strayed, he kept Newton’s law and added an unseen planet, and Neptune was found where he said. When Mercury strayed, he did it again, and the planet Vulcan was never there. This short course asks what separated the two, without the benefit of hindsight, and follows the answers philosophers gave, from Popper’s risky prediction to Lakatos’s research programmes, through the 1919 eclipse, Pluto and the dark matter we still cannot find.'),
-    el('p', {}, 'It is a bridge between ', el('a', { href: '../philosophy/' }, 'Philosophy'), ' and ', el('a', { href: '../astronomy/' }, 'Astronomy'), ', and it assumes three of their lessons: Philosophy’s ', el('em', {}, 'Why do you expect the sun to rise tomorrow?'), ' (Hume and induction), and Astronomy’s ', el('em', {}, 'A planet found with a pen'), ' and ', el('em', {}, 'The Sun bends starlight'), '. Read those first, or come back to them when a lesson leans on them.')),
+    el('p', {}, 'Urbain Le Verrier made the same bet twice. When Uranus drifted off course, he kept Newton’s law and predicted an unseen planet; astronomers looked where he pointed and found Neptune. When Mercury drifted too, he made the same prediction, but the planet Vulcan was never there. This short course asks what separated a triumph from a dead end without the benefit of hindsight, tracing answers from Popper’s risky prediction to Lakatos’s research programmes across the 1919 eclipse, Pluto, and the dark matter we still cannot find.'),
+    el('p', {}, 'Joining ', el('a', { href: '../philosophy/' }, 'Philosophy'), ' and ', el('a', { href: '../astronomy/' }, 'Astronomy'), ', the course assumes three prior lessons: Philosophy’s ', el('em', {}, 'Why do you expect the sun to rise tomorrow?'), ' (Hume and induction), plus Astronomy’s ', el('em', {}, 'A planet found with a pen'), ' and ', el('em', {}, 'The Sun bends starlight'), '. Read those first, or circle back whenever a lesson calls on them.')),
   figures: FIGURES,
   prose,
   lesson: { of: () => LESSONS.length },

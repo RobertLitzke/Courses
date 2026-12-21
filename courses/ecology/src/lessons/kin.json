@@ -35,6 +35,7 @@
       "title": "Termites and mole rats",
       "blocks": [
         {"type": "text", "text": "The three-quarters idea turned out to be only part of the story. Termites live in colonies of sterile workers too, of both sexes, and both their males and females have two sets of genes, so brothers and sisters share a half. In 1981 the South African zoologist Jennifer Jarvis described the colonies of the naked mole rat, a nearly hairless rodent of East Africa that lives underground with a single breeding queen and dozens of workers that never breed[^molerat]. Hamilton's rule still applies to them, since their colonies are close families, but the special three-quarters is not needed."},
+        {"type": "diagram", "id": "photo", "caption": "A termite queen, her abdomen swollen with eggs, among the workers and soldiers who feed her and never breed themselves.", "options": {"photo": "termite-queen", "aspect": 1.43}},
         {"type": "text", "text": "Many ant colonies also complicate the arithmetic. Where a queen mates with several males, her daughters are often half-sisters, sharing only a quarter, and colonies with several queens are less related still. In 2008 William Hughes and colleagues traced the family tree of ants, bees and wasps and found that the species in which colonies first evolved had queens that mated only once. Close family came first; the many matings came later, once workers could no longer go back to breeding on their own."}
       ]
     },
@@ -53,9 +54,9 @@
     }
   ],
   "summary": [
-    "**Helping relatives can spread a gene.** By Hamilton's rule, a gene for helping spreads if r × B, the help weighted by relatedness, beats the cost C.",
-    "**Relatedness sets the price of helping.** A brother or sister shares a half and a cousin an eighth, so a cousin must gain far more for help to pay.",
-    "**Close families matter more than three-quarters relatedness.** Hamilton thought ant sisters' three-quarters explained colonies in ants, bees and wasps, but termites and naked mole rats have sterile workers without it."
+    "**Helping close relatives can spread a shared gene.** Under Hamilton's rule, a helping gene spreads whenever r × B, the benefit weighted by relatedness, exceeds cost C.",
+    "**Genetic relatedness sets how costly helping can be.** Siblings share half their genes while cousins share an eighth, so a cousin needs a far bigger gain for help to pay.",
+    "**Close family ties matter more than unusual relatedness.** Hamilton linked ant sisters' three-quarters relatedness to colonies in ants, bees, and wasps, yet termites and naked mole rats evolved sterile workers without it."
   ],
   "journal": [],
   "footnotes": {

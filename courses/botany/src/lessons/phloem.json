@@ -26,6 +26,7 @@
       "title": "Aphids as syringes",
       "blocks": [
         {"type": "text", "text": "Phloem is hard to study, because the tubes are tiny and they seal themselves within seconds when cut.[^phloem-plug] In 1953 two entomologists at Cambridge, John Kennedy and Tom Mittler, found a way in. Aphids feed on phloem sap, pushing a needle-like mouthpart, the stylet, into a single sieve tube. Kennedy and Mittler let aphids settle on a willow stem, put them to sleep with carbon dioxide, and cut their bodies away from their stylets with a fine blade."},
+        {"type": "diagram", "id": "photo", "caption": "Aphids on a rose stem, each with its mouthparts pushed into the phloem.", "options": {"photo": "aphids-stem", "aspect": 1.5}},
         {"type": "text", "text": "The stylets stayed in place, and sap kept welling out of them, drop after drop, for hours and sometimes days. The aphid hadn't been sucking at all. The sap was under pressure inside the tube, and was being pushed out.[^honeydew] Collected and analysed, it was a strong solution of sugar, mostly sucrose, ordinary table sugar, with amino acids and other substances: a tree's food on the move."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Kennedy and Mittler (1953) cut feeding aphids away from their stylets; phloem sap kept flowing out under pressure.", "Phloem sap is a strong sugar solution under positive pressure."]}
       ]
@@ -77,10 +78,10 @@
     }
   ],
   "summary": [
-    "**Sugar travels in the phloem, in the bark.** Its pipes are living sieve tubes kept alive by companion cells, unlike the xylem that carries water up.",
-    "**Osmotic pressure pushes sap from source to sink.** Sugar loaded at a source draws water in by osmosis, and the pressure drives sap toward a sink, as cut aphid stylets show by oozing it.",
-    "**Sources and sinks change with the season.** Mature leaves are the source in summer, while in spring a sprouting bulb or tuber is a source that feeds new growth.",
-    "**A complete girdle starves a tree's roots.** Sugar can no longer pass the ring, so the leaves stay green for months and die only when the roots fail."
+    "**Sugar moves through phloem pipes inside the bark.** Unlike dead xylem vessels that carry water upward, phloem consists of living sieve tubes maintained by companion cells.",
+    "**Osmotic pressure drives sap from sources to sinks.** Loading sugar at a source pulls water in by osmosis and pushes sap toward sinks, a pressure visible when sap oozes from cut aphid stylets.",
+    "**Plant sources and sinks shift with the seasons.** Mature leaves serve as sources in summer, whereas a sprouting bulb or tuber acts as a spring source feeding new growth.",
+    "**Girdling a trunk eventually starves the tree's roots.** Because sugar cannot cross the cut ring, leaves stay green for months and die only after the roots fail."
   ],
   "journal": [],
   "footnotes": {

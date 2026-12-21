@@ -8,6 +8,7 @@
       "title": "Four numbers from Basel",
       "blocks": [
         {"type":"text","text":"In 1885 **Johann Balmer** was sixty, and he taught mathematics at a girls' secondary school in Basel. He had published a little on geometry and on the proportions of the Temple in Ezekiel's vision, and he enjoyed number puzzles. A friend at the university, the physicist Eduard Hagenbach, told him he had a good one."},
+        {"type":"diagram","id":"photo","caption":"Johann Balmer in Basel around 1865, twenty years before his number puzzle.","options":{"photo":"balmer","aspect":0.63}},
         {"type":"text","text":"Hydrogen, heated in a tube until it glows, gives out light of four colours that the eye can see clearly: a red, a blue-green, and two violets. The Swedish physicist Anders Ångström had measured them with great care. In nanometres (millionths of a millimetre), they were 656.2, 486.1, 434.0 and 410.1. Here, in a list of four numbers, was the simplest atom there is, writing its signature. Look at the numbers: there is no obvious pattern."},
         {"type":"text","text":"Balmer found one. Take a single number, 364.56. Multiply it by 9/5 and you get the red line. By 4/3, the blue-green. By 25/21 and 9/8, the two violets. Written out to show the pattern, the fractions are 9/5, 16/12, 25/21 and 36/32: on top, the squares of 3, 4, 5 and 6; underneath, each square less 4. Every line came out right to within a part in ten thousand.",
         "audio": "spoken"},
@@ -67,10 +68,10 @@
     }
   ],
   "summary": [
-    "**Hydrogen's lines follow a simple number rule.** Balmer found in 1885 that 364.56 nm times 9/5, 16/12, 25/21 and 36/32 gives the four visible lines, and the rule predicted more.",
-    "**Electrons sit only on certain energy rungs.** In Bohr's model a fall between two rungs gives one packet of light whose colour is set by the size of the fall.",
-    "**Absorption is the same jump upward.** That is why a gas's dark lines and bright lines fall in the same places, and an electron knocked off the top leaves the atom ionised.",
-    "**Energy rungs exist because electrons are waves.** Like a string held at both ends, a wave held round a nucleus fits only certain patterns, each with its own energy."
+    "**Hydrogen's spectral lines obey a simple rule.** In 1885, Balmer multiplied 364.56 nm by 9/5, 16/12, 25/21, and 36/32 to get the four visible lines and predict more.",
+    "**Electrons occupy only specific energy rungs.** In Bohr's model, dropping between two rungs emits one packet of light whose color matches the size of the drop.",
+    "**Absorbing light reverses that energy jump.** A gas's dark and bright lines therefore share identical places, and knocking an electron off the top leaves the atom ionized.",
+    "**Wave behavior creates those fixed energy rungs.** Like a string held at both ends, a wave around a nucleus fits only certain patterns, each carrying its own energy."
   ],
   "journal": [],
   "footnotes": {

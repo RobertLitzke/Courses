@@ -23,7 +23,8 @@
       "blocks": [
         {"type": "text", "text": "A fungus needs nitrogen to build proteins, and the food of a decomposer is short of it. Wood, as lesson 8 described, is mostly cellulose and lignin, which hold no nitrogen at all. A nematode is a packet of protein. So it is not surprising that many hunting fungi live on rotting wood, and in laboratory dishes some make more traps when their food is short of nitrogen."},
         {"type": "text", "text": "They also build them when prey is near. In 2013 Yen-Ping Hsueh and her colleagues at Caltech showed that the commonest trapping fungus, *Arthrobotrys oligospora*, grows almost no traps on its own. Add nematodes, or just the chemicals nematodes give off to signal to each other,[^ascarosides] and it starts building nets within hours. The fungus is listening to its prey."},
-        {"type": "text", "text": "Not all the hunters are obscure. The oyster mushroom, a white rot fungus of dead trees, also attacks nematodes. Its threads carry tiny stalked droplets of a toxin; a worm that touches one is paralysed within minutes, and the threads grow into it.[^oyster]"}
+        {"type": "text", "text": "Not all the hunters are obscure. The oyster mushroom, a white rot fungus of dead trees, also attacks nematodes. Its threads carry tiny stalked droplets of a toxin; a worm that touches one is paralysed within minutes, and the threads grow into it.[^oyster]"},
+        {"type": "diagram", "id": "photo", "caption": "Oyster mushrooms on the cut end of a log. Inside the wood, the same fungus's threads trap nematodes.", "options": {"photo": "oyster-log", "aspect": 1.53}}
       ]
     },
     {

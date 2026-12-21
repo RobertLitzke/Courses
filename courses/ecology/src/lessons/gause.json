@@ -9,6 +9,7 @@
       "blocks": [
         {"type": "text", "text": "In the early 1930s a young biologist at Moscow University, Georgii Gause, set out to test a question that had been argued about since Darwin: when two species compete for the same food, what happens? Field naturalists could tell stories in either direction, but a field is too complicated to settle anything. Gause brought the question indoors, into test tubes, where he could control everything."},
         {"type": "text", "text": "His animals were *Paramecium*, single-celled creatures shaped like a slipper, a fraction of a millimetre long, that swim with fine hairs[^cilia] and eat bacteria. He grew them in tubes of a broth made from oats, or a salt solution, to which he added a measured amount of bacteria each day as food. Each morning he stirred a tube, drew off a tiny sample and counted the cells under a microscope. Grown alone, each of his species did what lesson 2's yeast did: it multiplied quickly, slowed, and levelled off at a ceiling set by the food."},
+        {"type": "diagram", "id": "photo", "caption": "*Paramecium caudatum*, one of Gause's two species, under the microscope. Its whole body is one cell, covered in beating hairs.", "options": {"photo": "paramecium", "aspect": 1.32}},
         {"type": "text", "text": "Then he put two species in the same tube: *Paramecium aurelia* and *Paramecium caudatum*, which feed in the same way on the same bacteria. In 1934, still in his early twenties, he published the result in a short book, *The Struggle for Existence*.[^gause-antibiotics]"},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Gause grew Paramecium species in tubes with a measured daily ration of bacteria and counted them every day.", "Each species alone rose and levelled off at a ceiling."]}
       ]
@@ -78,10 +79,10 @@
     }
   ],
   "summary": [
-    "**Two species cannot share one niche for long.** When two use the same limiting resource in the same way, the slightly better competitor wins, as in Gause's tubes of *Paramecium*.",
-    "**Small competitive advantages compound quickly.** A 10 percent edge per generation reduces the loser to a tenth in about 24 generations.",
-    "**Coexistence needs each species to crowd itself most.** Then whichever becomes rare recovers, as when similar species divide a resource, like warblers feeding in different zones of a spruce.",
-    "**Changing conditions slow exclusion.** That is part of why so many kinds of plankton share the same water."
+    "**Two species cannot share one niche indefinitely.** When both rely on one limiting resource in identical ways, the slightly stronger competitor wins, as in Gause's tubes of *Paramecium*.",
+    "**Small competitive edges compound surprisingly fast.** Even a 10 percent advantage per generation cuts the weaker competitor to one tenth in about 24 generations.",
+    "**Coexistence requires each species to limit itself most.** Whichever grows rare can then recover, as when similar species split a resource like warblers feeding in separate zones of a spruce.",
+    "**Shifting conditions slow competitive exclusion down.** Constantly changing environments help explain why so many kinds of plankton share the same water."
   ],
   "journal": [],
   "footnotes": {

@@ -8,6 +8,7 @@
       "title": "Priestley's jar",
       "blocks": [
         {"type": "text", "text": "Joseph Priestley was a dissenting minister in Leeds, in the north of England, who did chemistry in his spare time. He lived next door to a brewery, and he got interested in the gas that rose off the fermenting vats, the gas van Helmont had found in burning charcoal and called gas sylvestre, which chemists of Priestley's day called “fixed air”: carbon dioxide. Before long he was collecting and testing every kind of “air” he could make."},
+        {"type": "diagram", "id": "photo", "caption": "Joseph Priestley in the 1790s, in a pastel portrait by Ellen Sharples.", "options": {"photo": "priestley", "aspect": 0.82}},
         {"type": "text", "text": "Everyone knew that a candle burning in a closed jar soon goes out, and that a mouse sealed in a jar soon dies. The air was “injured” somehow, and stayed injured. On 17 August 1771 Priestley put a sprig of mint into a jar of air in which a wax candle had burned out, standing it in a little water, and left it. On the 27th he lowered another candle into the jar, and it burned perfectly well. The mint had restored the air."},
         {"type": "text", "text": "He tried other plants, and they did it too. In 1772 he reported that a mouse could live in air that a plant had restored. He thought he had found how the world's air, constantly fouled by fires, breathing and rot, was kept fit to breathe. “The injury which is continually done to the atmosphere by the respiration of such a number of animals,” he wrote, “… is, in part at least, repaired by the vegetable creation.”"},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Priestley (1771) found a sprig of mint, in ten days, restored air in which a candle had burned out.", "He thought plants keep the world's air fit to breathe."]}
@@ -71,10 +72,10 @@
     }
   ],
   "summary": [
-    "**Plants photosynthesise in light but respire always.** Respiration burns sugar with oxygen in every living cell, so only green parts in light restore the air, and at night a plant makes it worse.",
-    "**A plant gives off the net of both.** In bright light photosynthesis wins and the plant gives off oxygen, and in the dark it only respires.",
-    "**A leaf pays only above its compensation point.** Sun leaves make more in bright light but cost more to run, while cheap shade leaves break even in a forest floor's dim light.",
-    "**Nearly all the air's oxygen came from photosynthesis.** Senebier and de Saussure completed the picture by showing that plants build themselves from carbon dioxide and water."
+    "**Plants photosynthesize in light but respire nonstop.** Every living cell burns sugar with oxygen, so only lit green tissues restore air, while plants deplete oxygen at night.",
+    "**A plant's gas exchange reflects the net balance.** In bright light photosynthesis outpaces respiration and releases oxygen, whereas in darkness the plant only respires.",
+    "**Leaves pay off only above their compensation point.** Sun leaves earn more in bright light but cost more to maintain, while shade leaves break even on dim forest floors.",
+    "**Photosynthesis supplied nearly all oxygen in the air.** Senebier and de Saussure completed the picture by showing that plants build their tissues from carbon dioxide and water."
   ],
   "journal": [],
   "footnotes": {

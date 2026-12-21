@@ -5,6 +5,7 @@ import { defineCourse } from 'didactics/app';
 import encyclopedia from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
 import { SITE_URL } from './asset';
+import { makeBanner } from './banner';
 import { RULES_YEAR } from './engine/rules';
 import { FIGURES } from './figures';
 import { prose } from './figures/kit';
@@ -24,13 +25,14 @@ defineCourse({
   title: 'Money That Lasts',
   subtitle: 'Saving, spending and paying less tax',
   mark: el('img', { src: 'icons/icon.svg', alt: '' }),
+  hero: makeBanner,
   site: SITE_URL,
   lessons: LESSONS,
   branches: BRANCHES,
   welcome: el('div', {},
-    el('p', {}, 'A course for someone who already knows what an index fund and a Roth IRA are, and wants to know how the pieces behave together over a lifetime: how much a portfolio can pay out, why the order of good and bad years matters, and how to move money between accounts so that tax and income-tested costs take as little as the law allows.'),
-    el('p', {}, 'The models run on US stock, bond and inflation history since 1871 and on the ', String(RULES_YEAR), ' federal tax rules. Branches cover Washington state, living in Portugal, equity pay, couples and more.'),
-    el('p.advice-note', {}, el('b', {}, 'Not personal advice. '), 'Every lesson explains how rules work in general, with sample households. Before acting, check the current year’s rules or ask a fee-only planner or a CPA.')),
+    el('p', {}, 'If you already know what an index fund and a Roth IRA are, this picks up where the basics stop: how all the pieces behave together over a lifetime. You look at how much a portfolio can reliably pay out, why the order of good and bad market years matters so much, and how to move money between accounts so taxes and income-tested costs take only what the law requires.'),
+    el('p', {}, 'The models run on US stock, bond, and inflation history going back to 1871 alongside the ', String(RULES_YEAR), ' federal tax rules. Extra branches cover Washington state, living in Portugal, equity pay, couples, and more.'),
+    el('p.advice-note', {}, el('b', {}, 'Not personal advice. '), 'Every lesson illustrates general rules through sample households; before acting, check the current year’s rules or talk to a fee-only planner or CPA.')),
   figures: FIGURES,
   prose,
   lesson: { intro: adviceNote, of: () => 14 },

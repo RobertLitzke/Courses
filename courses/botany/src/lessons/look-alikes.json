@@ -17,13 +17,15 @@
       "title": "Telling them apart",
       "blocks": [
         {"type": "diagram", "id": "alike", "caption": "Camas and death camas, and three plants of the carrot family. Drawn simply."},
-        {"type": "text", "text": "Queen Anne's lace has a hairy stem, finely cut leaves, a smell of carrot, and often a single dark purple floret (one tiny flower) in the middle of the white umbrella. Poison hemlock's stem is smooth, often taller than a person, and blotched with purple; botanists describe its smell as musty, like mice. Its sap can be absorbed through skin or a cut, and children have been poisoned using its hollow stems as whistles or peashooters. Water hemlock grows with its feet in water, along ditches, marshes and stream banks. Botanists who have cut one open describe a swollen stem base divided into a row of hollow chambers, oozing a yellowish, poisonous liquid; that is a fact for a field guide, not a test to try. All three vary, and young plants without flowers are much harder to tell apart than the drawings suggest."}
+        {"type": "text", "text": "Queen Anne's lace has a hairy stem, finely cut leaves, a smell of carrot, and often a single dark purple floret (one tiny flower) in the middle of the white umbrella. Poison hemlock's stem is smooth, often taller than a person, and blotched with purple; botanists describe its smell as musty, like mice. Its sap can be absorbed through skin or a cut, and children have been poisoned using its hollow stems as whistles or peashooters. Water hemlock grows with its feet in water, along ditches, marshes and stream banks. Botanists who have cut one open describe a swollen stem base divided into a row of hollow chambers, oozing a yellowish, poisonous liquid; that is a fact for a field guide, not a test to try. All three vary, and young plants without flowers are much harder to tell apart than the drawings suggest."},
+        {"type": "diagram", "id": "photo", "caption": "The smooth stem of poison hemlock, blotched with purple.", "options": {"photo": "poison-hemlock-stem", "aspect": 0.75}}
       ]
     },
     {
       "title": "Camas and death camas",
       "blocks": [
         {"type": "text", "text": "On the prairies of Whidbey Island and around the south end of Puget Sound, common camas turns whole meadows blue in May. Its bulbs[^bulb], slow-roasted in pits until sweet, were a staple food of the Coast Salish, the Native peoples of the Puget Sound region, and of peoples across the Northwest. Families tended their camas meadows with fire and digging for generations. Growing in the same meadows is death camas, whose bulb looks almost the same and contains a poison that slows and stops the heart. Ranchers lose sheep and cattle to it, and people have died after mistaking it for camas or wild onion."},
+        {"type": "diagram", "id": "photo", "caption": "Common camas in flower on Lacamas Prairie, in south-west Washington.", "options": {"photo": "camas-prairie", "aspect": 1.33}},
         {"type": "text", "text": "In flower they are easy to tell apart: camas has blue to violet stars a few centimetres across, death camas a dense spike of many small cream-coloured flowers. Out of flower, the grass-like leaves and the bulbs are nearly identical. The peoples who tended camas meadows managed that danger with knowledge built up over generations and passed on in person, by people who knew each meadow, every year.[^camas-weeding] A reader of a book has none of that."}
       ]
     },
@@ -54,10 +56,10 @@
     }
   ],
   "summary": [
-    "**Queen Anne's lace has two deadly look-alikes.** Poison hemlock and water hemlock, often called the most poisonous plant in North America, share its family and its white umbrellas of flowers.",
-    "**Stem and smell separate the carrot-family look-alikes.** Queen Anne's lace is hairy and smells of carrot, while poison hemlock is smooth, blotched with purple and musty.",
-    "**Death camas grows among camas.** Blue camas stars stand out against death camas's spike of cream flowers, but out of flower the two are nearly identical.",
-    "**Learn these plants to leave them alone.** Telling them apart safely takes knowledge passed on in person, so never eat a wild plant you are not certain of."
+    "**Harmless carrot-family plants have deadly look-alikes.** Poison hemlock and water hemlock, often called North America's most poisonous plant, share Queen Anne's lace's family and white flower umbrellas.",
+    "**Stem texture and scent separate carrot-family look-alikes.** Queen Anne's lace has hairy stems and a carrot scent, whereas poison hemlock is smooth, purple-blotched, and musty.",
+    "**Toxic bulbs often grow right beside edible ones.** Blue camas stars stand out against death camas's cream flower spikes, yet out of bloom the two look nearly identical.",
+    "**Learn these look-alikes to leave them alone.** Telling them apart safely takes knowledge passed on in person, so never eat a wild plant you are not certain of."
   ],
   "journal": [],
   "footnotes": {

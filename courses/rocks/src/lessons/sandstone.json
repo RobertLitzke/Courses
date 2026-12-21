@@ -2,14 +2,14 @@
   "id": "sandstone",
   "n": 15,
   "title": "Why did city sidewalks come from one kind of stone?",
-  "teaches": "Sedimentary rocks by grain size (the Wentworth scale) and feel, sorting and rounding, sand's journey from greywacke and arkose to quartz sandstone, why some sandstones split into flagstones, shale and argillite, and conglomerate against breccia",
+  "teaches": "Sedimentary rocks by grain size (the Wentworth scale) and feel, sorting and rounding, sand's journey from graywacke and arkose to quartz sandstone, why some sandstones split into flagstones, shale and argillite, and conglomerate against breccia",
   "parts": [
     {
       "title": "Stone under every foot",
       "blocks": [
         {
           "type": "text",
-          "text": "Walk the older streets of central London and the pavement under your feet is likely to be grey-brown slabs of **York stone**, quarried 300 km to the north in the hills of West Yorkshire. Through the 1800s, as cities grew and laid pavements, or sidewalks, for the first time on a large scale, the slabs came south in vast numbers, first by canal and then by rail. Other cities did the same with a fine, hard sandstone that splits into slabs from their own region, often called **flagstone**, and in North America **bluestone** (no relation to the bluestones of Stonehenge)."
+          "text": "Stroll down older streets in central London and the sidewalk beneath your boots is likely paved with gray-brown slabs of **York stone**, quarried 300 kilometers north in West Yorkshire. Throughout the 1800s, as booming cities paved sidewalks on an industrial scale, barges and trains hauled York stone south by the thousands of metric tons. North American cities did the same thing with local splitting sandstones called **flagstone**, most famously New York and Pennsylvania **bluestone**, unrelated to Stonehenge's Welsh igneous bluestones.[^catskill]"
         },
         {
           "type": "diagram",
@@ -22,7 +22,7 @@
         },
         {
           "type": "text",
-          "text": "Sandstone is one of the commonest rocks on Earth, and most regions have plenty of it. Yet city engineers paid to haul one particular kind hundreds of kilometres. Most sandstone is useless for paving: it crumbles under traffic, wears into hollows, or breaks into blocks rather than slabs. A flagstone has to split into flat sheets a few centimetres thick and as large as a door, then stay hard and flat for a century under boots and cartwheels. To see why only a few sandstones can, start with what a sedimentary rock is made of."
+          "text": "Sandstone is everywhere, yet city engineers paid stiff freight charges to ship these particular varieties across regions. Ordinary sandstone fails quickly underfoot, crumbling to grit, wearing into hollows, or snapping into chunky blocks. A great paving flagstone must cleave cleanly into door-sized slabs just a few centimeters thick and resist a century of boots, frost, and iron-rimmed wheels, and only a few sandstones can."
         }
       ]
     },
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A sedimentary rock is made of grains worn from older rock, carried by water, wind or ice, laid down, and stuck together, usually by minerals deposited from water seeping between them, which geologists call the **cement**. The first thing to judge is the size of the grains, and geologists use a scale set out by the American geologist Chester Wentworth in 1922, in which each named band covers a range many times larger than the one before, with the boundaries falling on powers of 2.[^phi]"
+          "text": "Clastic sedimentary rocks are built from weathered fragments of older rock transported by rivers, waves, wind, or ice, then locked together by mineral **cement** deposited from circulating groundwater. Geologists classify them first by grain size using the scale established by American geologist Chester Wentworth in 1922, where each boundary is double the one below it, falling on powers of 2.[^phi]"
         },
         {
           "type": "diagram",
@@ -40,7 +40,7 @@
         },
         {
           "type": "text",
-          "text": "Sand grains, from a sixteenth of a millimetre to 2 mm, are visible to the eye and feel gritty. Silt is finer, too small to see, and feels like flour, faintly gritty. Clay is finer still, made of flakes of clay minerals that slide over one another, so wet clay feels smooth and sticky. Hardened, sand makes **sandstone**, silt makes **siltstone**, and mud, a mix of silt and clay, makes **mudstone**, or **shale** when it splits into thin layers. Mudstone that has been hardened further by burial, so that it no longer splits or softens in water, is called **argillite**."
+          "text": "Sand grains span from 1/16 mm up to 2 mm, visible to the naked eye and distinctly gritty between your fingers. Silt runs finer, invisible individually and feeling faintly gritty like flour. Clay consists of microscopic flat mineral platelets that glide past one another, feeling smooth and sticky when damp. Cemented into rock, sand becomes **sandstone**, silt becomes **siltstone**, and mud (mixed silt and clay) becomes **mudstone**, or **shale** when it splits into thin papery flakes. Mudstone hardened further by deep burial until it neither splits easily nor softens in water is called **argillite**."
         },
         {
           "type": "diagram",
@@ -54,7 +54,7 @@
         },
         {
           "type": "text",
-          "text": "Grains larger than 2 mm make **conglomerate** if they are rounded and **breccia** if they are angular. The difference tells a story: rounded pebbles were rolled a long way in a river or on a beach, while angular pieces did not travel far, perhaps a rockfall at the foot of a cliff."
+          "text": "Fragments coarser than 2 mm form **conglomerate** when rounded and **breccia** when sharply angular. Grain shape records transport history: smooth pebbles rolled long distances down tumbling rivers or along surf-beaten beaches, whereas jagged chunks buried near their source mark landslides, fault zones, or cliff-base rockfalls."
         }
       ]
     },
@@ -63,7 +63,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sand fresh from a granite mountain is a mixture: grains of quartz and feldspar, flakes of mica, small chips of rock, and mud. Each kilometre of travel in a river, and each tide on a beach, tests them, and not all of them survive."
+          "text": "Fresh sediment washed off a granite mountain starts as a messy blend of quartz, feldspar, mica flakes, tiny rock chips, and mud. Every kilometer downriver and every crashing wave acts as a mechanical and chemical filter."
         },
         {
           "type": "interactive_diagram",
@@ -74,15 +74,15 @@
         },
         {
           "type": "text",
-          "text": "Chips of rock break apart along the boundaries between their minerals. Feldspar splits along its cleavage and slowly weathers to clay. Mica is so light and flat that the current carries it away with the mud into quieter water. Quartz is hard, has no cleavage and hardly dissolves, so it survives. A sand that has travelled far is therefore mostly quartz, its grains rounded and sorted to a similar size, and geologists call it **mature**."
+          "text": "Composite rock chips shatter along internal grain boundaries. Feldspar splits along flat cleavage planes and slowly weathers into clay. Thin, buoyant mica flakes stay suspended and drift away with mud into calm pools. Hard, cleavage-free, chemically stubborn quartz survives it all. After long transport, sand becomes **mature**: almost pure quartz grains worn smooth and sorted into a uniform size.[^sand-desert]"
         },
         {
           "type": "key_ideas",
           "title": "Sandstones by maturity",
           "points": [
-            "**Greywacke**: dark grey, hard, with angular grains of rock and feldspar set in mud; sand dumped quickly, often by underwater landslides into deep sea.",
-            "**Arkose**: pink or reddish with plenty of feldspar grains; sand that has not travelled far from a granite.",
-            "**Quartz sandstone**: white, buff or pale grey, almost all rounded quartz of one size; sand reworked for a long time, often by waves or wind."
+            "**Graywacke**: dark gray, tough sandstone packed with angular rock chips and feldspar set in a muddy matrix, typically dumped rapidly by underwater landslides into deep ocean basins.",
+            "**Arkose**: pink or reddish sandstone loaded with feldspar grains that traveled only a short distance from eroding granite.",
+            "**Quartz sandstone**: white, buff, or pale gray sandstone composed almost entirely of uniform, rounded quartz grains reworked thoroughly by waves or desert wind."
           ]
         }
       ]
@@ -92,11 +92,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "So York stone and its kind are the rare sandstones in which two things come together. Its grains are held by a cement of quartz, grown on to the sand grains from silica in the water, so the rock is nearly as hard as the grains themselves and does not crumble. And its layers are marked by thin films of mica. The mica carried off with the mud settles wherever the water slows, so sand laid down in water that now and then went slack, in a delta or a tidal flat, gathered a film of flat mica flakes on top of each layer. Those films are weak planes, and a quarry worker with a chisel can split the stone along them into flat slabs, the way slate splits, though for a different reason, which the lesson on slate explains."
+          "text": "York stone and northeastern bluestone owe their sidewalk fame to two geological traits occurring together. First, silica-rich groundwater grew a tight **quartz cement** directly onto the sand grains, locking them nearly as hard as solid quartz so boots cannot scuff them loose. Second, flat mica flakes settled out along thin bedding films whenever river deltas or tidal currents briefly slowed down. Those paper-thin mica partings act as built-in splitting planes, letting quarrymen drive wedges along the bedding to pop out huge flat slabs (a sedimentary parting distinct from metamorphic slate cleavage, covered in the slate lesson)."
         },
         {
           "type": "text",
-          "text": "Most sandstones lack one or the other. A sandstone held together by clay is soft and crumbles, and one held by calcite, which dissolves in rainwater, weakens and crumbles in time; rub it with a thumb and grains come away. A sandstone with no mica layers splits unevenly or not at all, so it can be cut into blocks for building but not split into slabs. Look at an old flagstone pavement and the split surfaces often glitter faintly with the mica that made it possible.[^ripples]"
+          "text": "Most sandstones miss at least one of those ingredients. Clay-cemented sandstones stay soft, and calcite-cemented sandstones slowly loosen in acidic rain until a firm rub of your thumb sheds loose sand. Conversely, thick-bedded quartz sandstone without mica partings makes sturdy building blocks yet fractures irregularly instead of peeling into thin flagstones. Glance closely at an old flagstone sidewalk in low sunlight and you can often spot tiny mica flakes glinting right on the split surface.[^ripples]"
         }
       ]
     },
@@ -105,7 +105,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Look at the grains first: their size, whether they are rounded or angular, and what they are made of. Then judge the cement by hardness: a sandstone with quartz cement scratches glass and keeps its grains, while a weak one crumbles."
+          "text": "Inspect the grains first: check size, roundness, and mineral makeup. Then test the cement with hardness and a rub: quartz-cemented sandstone scratches glass and holds tight, while weak cement sheds loose grains."
         },
         {
           "type": "interactive_diagram",
@@ -160,10 +160,10 @@
                   "It is a sandstone"
                 ],
                 "answer": 0,
-                "why": "Angular pieces have not been worn round by long transport; rounded ones make a conglomerate."
+                "why": "Sharp, angular rock fragments show minimal transport before burial, forming breccia; long river or beach tumbling rounds pebbles into conglomerate."
               },
               {
-                "ask": "Why is a sand that has travelled far mostly quartz?",
+                "ask": "Why is a sand that has traveled far mostly quartz?",
                 "choices": [
                   "Quartz is hard, has no cleavage and hardly dissolves, so it outlasts feldspar, mica and rock chips",
                   "Quartz forms from feldspar as it travels",
@@ -171,7 +171,7 @@
                   "Quartz is lighter than every other grain"
                 ],
                 "answer": 0,
-                "why": "The weaker grains break, weather to clay or are carried off with the mud, and quartz is left."
+                "why": "Transport shatters rock chips, weathers feldspar into clay, and winnows flat mica away with mud, leaving durable quartz grains behind."
               },
               {
                 "ask": "What lets a flagstone split into flat slabs?",
@@ -182,7 +182,7 @@
                   "It has a cleavage like feldspar"
                 ],
                 "answer": 0,
-                "why": "Mica flakes settled flat on each layer of sand, and the stone parts along those films. A quartz cement keeps the slabs hard."
+                "why": "Flat mica flakes deposited on quiet bedding surfaces create neat splitting planes, while quartz cement keeps each slab hard enough for heavy foot traffic."
               },
               {
                 "ask": "Rubbed between finger and thumb, a pinch of fine sediment feels smooth and sticky when damp. What is it mostly?",
@@ -193,7 +193,7 @@
                   "Quartz powder"
                 ],
                 "answer": 0,
-                "why": "Clay's flat flakes slide over one another and feel smooth; silt feels like flour and sand is gritty."
+                "why": "Microscopic flat clay platelets glide smoothly when wet, whereas silt feels faintly gritty like flour and sand feels distinctly coarse."
               },
               {
                 "ask": "From an earlier tray: a pale, light stone full of bubbles floats in a glass of water. What is it?",
@@ -204,7 +204,7 @@
                   "Sandstone"
                 ],
                 "answer": 0,
-                "why": "Pumice is glass froth with enough sealed bubbles to float. Scoria and tuff are light but sink."
+                "why": "Pumice traps enough sealed gas bubbles in volcanic glass to float, whereas scoria, tuff, and sandstone sink."
               }
             ]
           }
@@ -213,20 +213,30 @@
     }
   ],
   "summary": [
-    "Sedimentary rocks are named first by grain size: mud makes mudstone and shale, silt siltstone, sand sandstone, and larger grains make conglomerate if rounded or breccia if angular.",
-    "Travel breaks up rock chips, weathers feldspar and carries off mica, so sand matures from mixed, muddy sand like that of greywacke and arkose towards rounded, sorted quartz sandstone.",
-    "A sandstone is only as strong as its cement, and one with a quartz cement and mica films on its layers splits into hard, flat flagstones."
+    "Clastic sedimentary rocks are named first by grain size: mud forms mudstone and shale, silt forms siltstone, sand forms sandstone, and gravel forms conglomerate (rounded) or breccia (angular).",
+    "Long transport breaks up rock chips, weathers feldspar, and winnows out mica, maturing mixed muddy sand like graywacke and arkose toward sorted, rounded quartz sandstone.",
+    "A sandstone's durability depends on its cement; pairing hard quartz cement with thin mica bedding films produces flat-splitting, long-wearing flagstones."
   ],
   "footnotes": {
+    "catskill": {
+      "kind": "digression",
+      "title": "Pennsylvania and New York bluestone",
+      "text": "Northeastern American \"bluestone\" is a fine-grained Devonian sandstone laid down roughly 370 million years ago across the ancient Catskill river delta in New York and Pennsylvania. Its subtle blue-gray tone comes from dark rock fragments and iron minerals, and it has no geological connection to Stonehenge's Welsh igneous bluestones."
+    },
     "phi": {
       "kind": "technical",
       "title": "The phi scale",
-      "text": "In 1934 William Krumbein turned Wentworth's bands into a number, phi, equal to minus the base-2 logarithm of the grain diameter in millimetres. A 1 mm grain is 0 phi, a 2 mm grain −1 and a 1/16 mm grain 4, so each whole step halves or doubles the size and grain-size statistics can be worked out with ordinary arithmetic."
+      "text": "In 1934, William Krumbein converted Wentworth's size bands into a logarithmic number called **phi**, equal to minus the base-2 logarithm of grain diameter in millimeters. A 1 mm grain is 0 phi, 2 mm is −1 phi, and 1/16 mm is 4 phi, turning every halving or doubling into a neat unit step for statistical calculations."
+    },
+    "sand-desert": {
+      "kind": "digression",
+      "title": "Why desert sand won't make concrete",
+      "text": "Wind-blown dune sand is very mature quartz, its grains fine, all of one size and worn smooth. Grains like that bind poorly in cement paste, so builders avoid dune sand for structural concrete, and even desert cities such as Dubai have imported rougher sand dredged from rivers and seabeds."
     },
     "ripples": {
       "kind": "digression",
       "title": "Ripples underfoot",
-      "text": "Because flagstones split along the surfaces where sand once settled, their faces often keep what was on the sea floor or river bed at the time: ripple marks, the pits of raindrops on wet sand, worm trails, and now and then the footprints of animals. Some old pavements carry ripples hundreds of millions of years old."
+      "text": "Because flagstones part right along ancient depositional surfaces, split slabs frequently preserve snapshots of prehistoric riverbeds and tidal flats: wave ripple marks, raindrop craters, worm burrows, and occasional vertebrate footprints preserved hundreds of millions of years ago."
     }
   }
 }

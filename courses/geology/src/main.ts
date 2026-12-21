@@ -32,7 +32,7 @@ defineCourse({
   site: SITE_URL,
   lessons: LESSONS,
   branches: BRANCHES,
-  welcome: el('p', {}, 'Each lesson starts from a puzzle: something odd in a cliff or a hand of rock, or a question people argued about for decades. The trunk is geology anywhere. Some branches read Seattle, Whidbey Island and the ice age floods with it; others go further, to the Moon, into fossils and down to the core.'),
+  welcome: el('p', {}, 'A strange band in a cliff face or an odd rock in your hand can spark an argument that lasts decades. This course works outward from concrete mysteries like those, building a core toolkit that reads geology anywhere on Earth. From there, local branches apply it to Seattle, Whidbey Island, and the Ice Age floods, while others venture to the Moon, into fossils, and all the way down to the core.'),
   figures: FIGURES,
   prose,
   pages: [{

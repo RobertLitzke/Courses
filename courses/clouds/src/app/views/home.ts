@@ -72,7 +72,7 @@ export const homeView: View = (root, nav) => {
         'div.letter',
         {},
         save.name ? el('p', {}, `Welcome back, ${save.name}.`) : null,
-        el('p', {}, 'Short lessons on what a cloud is made of, how to name every kind, and what each one says about the weather to come. Branches fork off the main line for weather further afield, and the last lesson is on cloud seeding.'),
+        el('p', {}, 'Look up and know what you are seeing. These short lessons break down what clouds are made of, how to name every type overhead, and what each one signals about incoming weather. Branches veer off into broader weather patterns further afield, and the final lesson tackles cloud seeding.'),
       ),
       releaseSlip(course.release as CourseRelease),
       nextUp ? el('a.btn.btn-big', { href: `#/lesson/${nextUp.id}` }, started(nextUp) ? `Continue ${lessonName(nextUp).toLowerCase()}: ${nextUp.title}` : nextUp.n === 1 && !save.lessons[nextUp.id] ? 'Start the first lesson' : `${lessonName(nextUp)}: ${nextUp.title}`) : null,

@@ -56,7 +56,7 @@ defineCourse({
   offline: { noun: 'photos' },
   quiz: {
     deck: DECK,
-    blurb: 'Flash cards on the ideas in the lessons. Cards you get right come back after longer and longer gaps; cards you miss come back soon.',
+    blurb: 'Review cards to keep the camera concepts sharp between shoots. Solid answers fade further out on the schedule; misses return soon for another pass.',
   },
   photos: CREDITS,
   settings: {

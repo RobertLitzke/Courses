@@ -8,6 +8,7 @@
       "title": "Measuring every bird",
       "blocks": [
         {"type": "text", "text": "Daphne Major is a dead volcano in the Galápagos, a cone of rock a few hundred metres across with a crater in the middle and no fresh water. In 1973 Peter and Rosemary Grant, two British biologists then working at McGill University, started visiting it with their students to study its finches.[^daphne-camp] Darwin's finches, as they are now called, are small, dull-coloured birds whose beaks vary from species to species, from slim insect-picking beaks to heavy nutcrackers.[^darwins-finches] The Grants wanted to see how a beak's shape fitted what a bird ate."},
+        {"type": "diagram", "id": "photo", "caption": "Daphne Major from the sea.", "options": {"photo": "daphne-major", "aspect": 1.33}},
         {"type": "text", "text": "The island's main species is the **medium ground finch**. The Grants caught almost every one of them in mist nets, gave each a unique set of coloured leg bands, and measured it: weight, wing length, and the length, width and depth of its beak, to a tenth of a millimetre. Then they let it go and watched which seeds it ate, whom it mated with, and how many chicks it raised. Year after year they came back and did it again. By the mid-1970s they knew the island's finches as individuals."},
         {"type": "text", "text": "Their measurements showed what any breeder of pigeons or dogs would expect: the birds varied. Beak depth, from top to bottom at the base, ranged from about 8 to 11 millimetres. And parents with deep beaks tended to have chicks with deep beaks. Neither fact seemed very important until the rain stopped."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["The Grants caught, banded and measured nearly every medium ground finch on Daphne Major every year from 1973.", "Beak depth varied from bird to bird, and deep-beaked parents tended to have deep-beaked chicks."]}
@@ -78,10 +79,10 @@
     }
   ],
   "summary": [
-    "**Natural selection changes populations, not individuals.** Inherited traits that help survival and breeding become commoner in the next generation, as an antibiotic dose leaves resistant survivors to breed.",
-    "**Drought selected deeper beaks on Daphne Major.** When the 1977 drought left only big, hard seeds, about 85 percent of the medium ground finches died, and the survivors had deeper beaks.",
-    "**Heritability sets how far the next generation moves.** Beak depth has a heritability of about 0.8, so the next generation's beaks were about four percent deeper.",
-    "**Selection changes direction when conditions change.** After the wet El Niño of 1982–83, finches with smaller beaks did better."
+    "**Natural selection changes populations rather than individuals.** Inherited traits that aid survival and breeding grow more common in the next generation, as an antibiotic leaves resistant survivors to breed.",
+    "**Severe weather can shift traits in one season.** When Daphne Major's 1977 drought left only big, hard seeds, about 85 percent of medium ground finches died and survivors had deeper beaks.",
+    "**Heritability sets how far offspring traits shift.** With beak depth heritability near 0.8, the next generation of finches grew beaks about four percent deeper.",
+    "**Selection reverses direction when environments shift.** After the wet El Niño of 1982 and 1983, finches carrying smaller beaks fared better."
   ],
   "journal": [],
   "footnotes": {

@@ -9,6 +9,7 @@
       "blocks": [
         {"type":"text","text":"Run the expansion of the universe backwards, as *Everything is running away* did, and the galaxies crowd together. Further back, the universe was the hot, dense glowing gas of *Why is the night sky dark?*, and before that it was hotter and denser still. How far back does that go? Was there a first moment?"},
         {"type":"text","text":"Georges Lemaître, the Belgian priest who first worked out the expansion, was also the first to follow it all the way back. In 1931 he proposed that the universe began as a single “primeval atom”, a kind of enormous nucleus holding all the matter there is, which broke up and expanded on a day without a yesterday. Many physicists disliked it. A beginning of the universe sounded far too much like the first chapter of Genesis, and coming from a priest that made them doubly suspicious. Lemaître himself insisted the science and his religion had nothing to do with each other, and when Pope Pius XII declared in 1951 that science had confirmed the Creation, Lemaître quietly persuaded him to stop saying so."},
+        {"type":"diagram","id":"photo","caption":"Lemaître in 1959, standing, with Andrée Bartholomé at one of the first computers at the University of Louvain.","options":{"photo":"lemaitre-computer","aspect":1.5}},
         {"type":"text","text":"Fred Hoyle's Steady State was in part a way to avoid a beginning: a universe that had always existed, and always looked the same. By 1965 the afterglow had settled that the universe really had been hot and dense. But a hot, dense past is not the same as a first moment. Perhaps the universe had shrunk to some small size and bounced, or perhaps the crowding stopped short of anything infinite. Most physicists assumed that, somehow, it did."}
       ]
     },
@@ -50,10 +51,10 @@
     }
   ],
   "summary": [
-    "**Run back, the expansion points to a beginning.** Everything crowds together, and Lemaître's 1931 primeval atom was the first picture of such a start.",
-    "**General relativity predicts a singularity, then fails there.** Hawking and Penrose showed in 1970 that if the theory holds the universe began in one, where a theory of quantum gravity is needed.",
-    "**The hot Big Bang is well tested.** From about a second on, helium, deuterium, the afterglow and the expansion all fit it.",
-    "**Whether time had a beginning is still open.** Proposals such as Hawking and Hartle's no-boundary idea remain speculation."
+    "**Rewinding expansion points toward a beginning.** Running the universe backward crowds everything together, an idea Lemaître first sketched in 1931 as a primeval atom.",
+    "**Relativity predicts a singularity where it fails.** Hawking and Penrose showed in 1970 that if the theory holds, the universe began in a singularity needing a theory of quantum gravity.",
+    "**Evidence strongly supports the hot Big Bang.** From about a second onward, helium, deuterium, the afterglow, and cosmic expansion all fit it.",
+    "**Whether time began remains an open question.** Proposals such as Hawking and Hartle's no-boundary idea are still speculation."
   ],
   "journal": [],
   "footnotes": {}

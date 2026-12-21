@@ -9,7 +9,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "From the late 1960s into the 1980s the Sahel, the belt of dry grassland south of the Sahara, suffered one of the worst droughts of the twentieth century. Rain gauges in West Africa go back about a century, so nobody could say whether a drought that long was rare or ordinary. The answer came from Lake Bosumtwi in Ghana, a lake about 8 kilometres across that fills a crater blasted by a meteorite impact about a million years ago, at 6.5 degrees north, in the forest country well south of the Sahel. Its rain comes from the same West African monsoon."
+          "text": "From the late 1960s into the 1980s the Sahel, the belt of dry grassland south of the Sahara, suffered one of the worst droughts of the twentieth century. Rain gauges in West Africa go back about a century, so nobody could say whether a drought that long was rare or ordinary. The answer came from Lake Bosumtwi in Ghana, a lake about 8 kilometers across that fills a crater blasted by a meteorite impact about a million years ago, at 6.5 degrees north, in the forest country well south of the Sahel. Its rain comes from the same West African monsoon."
         },
         {
           "type": "diagram",
@@ -22,7 +22,7 @@
         },
         {
           "type": "text",
-          "text": "No river flows out of Bosumtwi today. It loses water only by evaporation, so its level rises in wet decades and falls in dry ones. Around its shores, standing in the water well below today's surface, are the trunks of drowned trees. A tree cannot grow under water. Each one took root on dry ground, on the lake floor, when the lake stood far lower than it does now, and was drowned when the water came back. In this lesson we will read the rest of that story from the mud on the bottom of the lake."
+          "text": "No river flows out of Bosumtwi today. It loses water only by evaporation, so its level rises in wet decades and falls in dry ones. Around its shores, standing in the water well below today's surface, are the trunks of drowned trees. A tree cannot grow under water. Each one took root on dry ground, on the lake floor, when the lake stood far lower than it does now, and was drowned when the water came back. The mud on the lake floor holds the rest of the story."
         }
       ]
     },
@@ -36,7 +36,7 @@
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "Varved clay from a glacial-age lake at Baumkirchen, Austria, beside a centimetre scale.",
+          "caption": "Varved clay from a glacial-age lake at Baumkirchen, Austria, beside a centimeter scale.",
           "options": {
             "photo": "varves",
             "aspect": 1.02
@@ -53,7 +53,7 @@
         },
         {
           "type": "text",
-          "text": "Most lakes have no varves at all. Worms, snails and other animals burrow through the mud on a lake floor and mix the layers within a few years. Stripes survive only where nothing lives on the bottom: in cold lakes muddied by glacial melt and quickly buried, or in deep lakes whose bottom water has no oxygen. Bosumtwi is the second kind. It is about 80 metres deep and sheltered by its crater walls from the wind that would stir it, so its deep water never mixes with the surface. Dead algae sinking into that still water use up its oxygen as they decay, nothing can live on the bottom, and the mud lies in fine layers."
+          "text": "Most lakes have no varves at all. Worms, snails and other animals burrow through the mud on a lake floor and mix the layers within a few years. Stripes survive only where nothing lives on the bottom: in cold lakes muddied by glacial melt and quickly buried, or in deep lakes whose bottom water has no oxygen. Bosumtwi is the second kind. It is about 80 meters deep and sheltered by its crater walls from the wind that would stir it, so its deep water never mixes with the surface. Dead algae sinking into that still water use up its oxygen as they decay, nothing can live on the bottom, and the mud lies in fine layers.[^meromictic]"
         }
       ]
     },
@@ -66,11 +66,11 @@
         },
         {
           "type": "text",
-          "text": "Radiocarbon dates on leaves and twigs in the mud, from the steady decay of carbon-14 in anything that once lived, catch large miscounts. Closer to the present there are sharper markers. Nuclear weapons tests in the atmosphere peaked in 1963 and spread radioactive cesium-137 across the planet, and that spike appears in lake mud worldwide; a count that does not put the spike at 1963 has gone wrong. Layers of volcanic ash from dated eruptions do the same job further back, and a second core from another part of the lake shows whether a layer was missed. At Lake Suigetsu in Japan, careful counting of several overlapping cores has produced a record of layers going back tens of thousands of years, now used to calibrate radiocarbon dating itself.[^suigetsu]"
+          "text": "Radiocarbon dates on leaves and twigs in the mud, from the steady decay of carbon-14 in anything that once lived, catch large miscounts. Closer to the present there are sharper markers. Nuclear weapons tests in the atmosphere peaked in 1963 and spread radioactive cesium-137 across the planet, and that spike appears in lake mud worldwide; a count that does not put the spike at 1963 has gone wrong. Layers of volcanic ash from dated eruptions do the same job farther back, and a second core from another part of the lake shows whether a layer was missed. At Lake Suigetsu in Japan, careful counting of several overlapping cores has produced a record of layers going back tens of thousands of years, now used to calibrate radiocarbon dating itself.[^suigetsu]"
         },
         {
           "type": "text",
-          "text": "Counting can still mislead. In Lake Korttajärvi in Finland, the varves record climate well until farming began around the lake about 300 years ago; after that the soil washing in from ploughed fields swamped the climate signal. A thick or thin layer can mean several things, and the lake's history has to be known before it is read."
+          "text": "Counting can still mislead. In Lake Korttajärvi in Finland, the varves record climate well until farming began around the lake about 300 years ago; after that the soil washing in from plowed fields swamped the climate signal. A thick or thin layer can mean several things, and the lake's history has to be known before it is read."
         }
       ]
     },
@@ -83,7 +83,7 @@
         },
         {
           "type": "text",
-          "text": "That oxygen works the other way round from *Rain shadows in stone*. There, heavy water left the air first as it rained, and the vapour that crossed the mountain grew lighter. In a lake with no outlet, light water leaves first as it evaporates, because molecules with ordinary oxygen escape into the air a little more readily. A lake that is drying out keeps its heavy water, and grows richer in oxygen-18 the more it shrinks. So high values of δ18O in the mud of a closed lake mark the dry times.[^amount]"
+          "text": "That oxygen works the other way round from *Rain shadows in stone*. There, heavy water left the air first as it rained, and the vapor that crossed the mountain grew lighter. In a lake with no outlet, light water leaves first as it evaporates, because molecules with ordinary oxygen escape into the air a little more readily. A lake that is drying out keeps its heavy water, and grows richer in oxygen-18 the more it shrinks. So high values of δ18O in the mud of a closed lake mark the dry times.[^amount]"
         },
         {
           "type": "interactive_diagram",
@@ -95,7 +95,7 @@
         },
         {
           "type": "text",
-          "text": "In 2009 Timothy Shanahan, Jonathan Overpeck and colleagues published the record from Bosumtwi's mud. Dating confirmed that its layers are annual, and the team read the lake's level, and from it the rain, through about 3,000 years. Droughts lasting 30 to 60 years turned out to be common. Some lasted three or four times as long, and in the worst the lake fell so far, for so long, that forests grew on its exposed floor: the trees that now stand drowned around its shore. The droughts were not random. They lined up with long swings in the temperature of the North Atlantic: a cool North Atlantic holds the monsoon's rain belt further south, and the land to its north goes short. The drought of the late twentieth century, devastating as it was over a couple of decades, was neither unusual nor long by the standard of the last 3,000 years."
+          "text": "In 2009 Timothy Shanahan, Jonathan Overpeck and colleagues published the record from Bosumtwi's mud. Dating confirmed that its layers are annual, and the team read the lake's level, and from it the rain, through about 3,000 years. Droughts lasting 30 to 60 years turned out to be common. Some lasted three or four times as long, and in the worst the lake fell so far, for so long, that forests grew on its exposed floor: the trees that now stand drowned around its shore. The droughts were not random. They lined up with long swings in the temperature of the North Atlantic: a cool North Atlantic holds the monsoon's rain belt farther south, and the land to its north goes short. The drought of the late twentieth century, devastating as it was over a couple of decades, was neither unusual nor long by the standard of the last 3,000 years."
         }
       ]
     },
@@ -195,6 +195,11 @@
     "**West Africa's droughts once lasted centuries.** Lake Bosumtwi's mud shows droughts of 30 to 60 years were common over 3,000 years, and some lasted far longer."
   ],
   "footnotes": {
+    "meromictic": {
+      "kind": "technical",
+      "title": "Lakes that never turn over",
+      "text": "Limnologists call a lake whose deep water never mixes with its surface **meromictic**. Deep basins with small surface areas, sheltered from the wind, such as volcanic maars and impact craters like Bosumtwi, are the likeliest to keep a dense, oxygen-free bottom layer year after year, so their floors become undisturbed archives."
+    },
     "suigetsu": {
       "kind": "digression",
       "title": "A lake that calibrates radiocarbon",
@@ -203,7 +208,7 @@
     "amount": {
       "kind": "technical",
       "title": "A complication in the tropics",
-      "text": "In the tropics the heaviest rains are themselves light in oxygen-18, because big storms rain out much of their vapour. So a wet season can lower the δ18O of a lake twice over, through lighter rain and less evaporation. The two effects point the same way, which is part of why closed tropical lakes make good rain gauges."
+      "text": "In the tropics the heaviest rains are themselves light in oxygen-18, because big storms rain out much of their vapor. So a wet season can lower the δ18O of a lake twice over, through lighter rain and less evaporation. The two effects point the same way, which is part of why closed tropical lakes make good rain gauges."
     }
   }
 }

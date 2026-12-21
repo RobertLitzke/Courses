@@ -44,6 +44,7 @@
         {"type":"text","text":"The war was barely over when the British astronomer Arthur Eddington and the Astronomer Royal, Frank Dyson, sent two expeditions to photograph the eclipse of 29 May 1919: Eddington sailed to Príncipe, an island off West Africa, and a Greenwich team went to Sobral in Brazil. The Sun would be passing in front of a bright cluster of stars, the Hyades, which was a piece of luck. Eddington, a Quaker who had refused to fight, was keen to show that science could cross the lines of a war, and that an English expedition could test a German's theory."},
         {"type":"diagram","id":"eclipse-1919","caption":"Stars beside the eclipsed Sun are seen pushed outwards, away from it, compared with where the same stars are at night. Stars nearer the Sun's edge are pushed more."},
         {"type":"text","text":"Clouds covered Príncipe until the last moments; Eddington got only two usable plates. The Sobral team had clear skies, though the Sun's heat warped the mirror feeding their main telescope and blurred its images. The results were rough: Eddington's plates gave about 1.61 seconds of arc, a smaller backup lens at Sobral gave 1.98, and the blurred plates from the main Sobral instrument gave 0.93, near the Newtonian value, and were set aside. In November the results were announced in London: Einstein was right[^silberstein]. “Revolution in Science,” said *The Times*, and Einstein was famous overnight."},
+        {"type":"diagram","id":"photo","caption":"A plate from the 1919 eclipse, as printed in the expedition report: the Moon covers the Sun, and short lines mark the stars that were measured.","options":{"photo":"eclipse-1919","aspect":0.78}},
         {"type":"text","text":"Was the analysis fair? Historians have argued about it ever since. The measurements were near the limit of what the plates could show, and leaving out the awkward set looked suspicious, though it was Dyson who reduced the Sobral plates and decided to discount the blurred ones. There were real reasons to distrust them, and when both Sobral sets were measured again in 1979 with modern machines, even the rejected plates came out at 1.55 seconds of arc, on Einstein's side. Since the 1970s, radio telescopes timing quasars as the Sun passes near them have confirmed the bending to better than one part in a thousand. The 1919 answer was right, even if the evidence was thinner than the headlines."},
         {"type":"text","text":"A big enough mass bends light enough to act as a lens. When a far galaxy lies exactly behind a nearer one, the nearer galaxy's pull bends its light round both sides, and we see the far galaxy smeared into a ring. This is **gravitational lensing**, and the rings are called Einstein rings. Astronomers now use lensing to weigh galaxies and clusters, which turns out to matter a great deal in *Unseen mass or a wrong law?*"},
         {"type":"diagram","id":"einstein-ring","caption":"How a near galaxy bends a far galaxy's light into a ring."}
@@ -72,10 +73,10 @@
     }
   ],
   "summary": [
-    "**Lower clocks run slower.** Pound and Rebka measured the difference up a 22.5-metre tower in 1959.",
-    "**Gravity is time running at different rates.** A thrown ball follows the path on which a watch carried with it ticks the most.",
-    "**General relativity explains Mercury and bends starlight.** It gave Mercury's extra 43 seconds of arc a century and twice the bending Einstein first predicted, which the 1919 eclipse roughly confirmed.",
-    "**GPS needs both relativities.** Uncorrected, satellite clocks would gain about 38 millionths of a second a day, about 11 km of position error."
+    "**Clocks run slower deeper in gravity.** In 1959, Pound and Rebka measured that tiny difference between the top and bottom of a 22.5-meter tower.",
+    "**Uneven time rates produce the pull of gravity.** A thrown ball follows the path along which a watch carried with it ticks the most.",
+    "**General relativity explains Mercury and bent starlight.** It accounted for Mercury's extra 43 seconds of arc per century and twice Einstein's first predicted bending, which the 1919 eclipse roughly confirmed.",
+    "**GPS depends on both theories of relativity.** Without corrections, satellite clocks would gain about 38 millionths of a second daily, producing about 11 km of position error."
   ],
   "journal": [],
   "footnotes": {

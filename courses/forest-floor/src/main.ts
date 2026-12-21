@@ -5,6 +5,7 @@ import { defineCourse } from 'didactics/app';
 import encyclopedia from 'virtual:didactics/encyclopedia';
 import { el } from 'didactics/dom';
 import { SITE_URL } from './asset';
+import { makeBanner } from './banner';
 import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { LESSONS } from './lessons';
@@ -21,14 +22,12 @@ defineCourse({
   title: 'The rot under the forest',
   subtitle: 'A bridge between Dirt and Fungi',
   mark: el('img', { src: 'icons/icon.svg', alt: '' }),
+  hero: makeBanner,
   site: SITE_URL,
   lessons: LESSONS,
   welcome: el('div', {},
-    el('p', {}, 'A bridge between two courses on this site, Dirt, a soil workbook, and Fungi, threads in the dark. Dirt says to feed a garden bed with compost and mulch; Fungi says how a fungus eats wood. These four lessons follow the fungi into the garden: what white rot and brown rot leave in the soil, who works in a compost heap, why fresh wood chips seem to take nitrogen and how they give it back, and where the dark, lasting part of the soil comes from.'),
-    el('p', {}, 'The lessons take four others as read: in Dirt, ',
-      elsewhere('soil', 'food-web', 'The living soil'), ' and ', elsewhere('soil', 'organic-matter', 'Organic matter and compost'),
-      '; in Fungi, ', elsewhere('fungi', 'tips', 'Eating from the outside'), ' and ', elsewhere('fungi', 'rot', 'The gap in the coal'),
-      '. Each gives no advice on eating any wild fungus.')),
+    el('p', {}, 'Dirt tells you to feed a garden bed with compost and mulch; Fungi explains how a fungus digests wood. These four lessons connect the two courses right in the garden, following what white rot and brown rot leave in the soil, who actually works inside a compost heap, why fresh wood chips appear to tie up nitrogen before giving it back, and where the dark, lasting part of good soil comes from.'),
+    el('p', {}, 'It builds directly on four earlier lessons: ', elsewhere('soil', 'food-web', 'The living soil'), ' and ', elsewhere('soil', 'organic-matter', 'Organic matter and compost'), ' from Dirt, plus ', elsewhere('fungi', 'tips', 'Eating from the outside'), ' and ', elsewhere('fungi', 'rot', 'The gap in the coal'), ' from Fungi. Nothing here is advice on foraging or eating wild fungi.')),
   figures: FIGURES,
   prose,
   save: { units: 'metric' },

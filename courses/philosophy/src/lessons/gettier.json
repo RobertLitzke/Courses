@@ -16,6 +16,12 @@
           "text": "In 1963 Edmund Gettier was a young philosopher at Wayne State University in Detroit. Colleagues warned him he needed a publication to keep his job, so he wrote up an idea they had been talking through in under three pages: \"Is Justified True Belief Knowledge?\", published in the journal *Analysis*. It became one of the most argued-over papers of 20th-century philosophy. Gettier published almost nothing else across the rest of his long career, reportedly explaining that he had nothing more to say.[^gettier]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Edmund Gettier in the 1960s.",
+          "options": {"photo": "gettier-1960s", "aspect": 1}
+        },
+        {
           "type": "text",
           "text": "His paper broke a definition of knowledge with roots reaching back to Plato. In Plato's *Theaetetus*, Socrates and a young mathematician test the proposal that knowledge is true belief backed by an account or reason. Later philosophers called that third piece **justification**. The standard recipe became: to know a claim, you must believe it, it must be true, and you must have good reason to believe it. Knowledge, in short, is **justified true belief**."
         },

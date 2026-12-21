@@ -31,6 +31,7 @@
       "title": "Partners of the trees",
       "blocks": [
         {"type": "text", "text": "Many of the mushrooms in a Northwest conifer forest in autumn are the fruit of root fungi, the sheath fungi of lesson 9 that wrap the tips of tree roots. Their food comes from the trees, as sugar passed down to the roots. A tree has sugar to spare late in the growing season, once its new shoots are built, and the fungi fruit when water arrives to go with it. Decomposers on logs and needles fruit with them, but in many forests the root fungi make most of the show."},
+        {"type": "diagram", "id": "photo", "caption": "A Pacific golden chanterelle, just picked, on the forest floor where it grew. It is a root fungus of Douglas fir and hemlock.", "options": {"photo": "pacific-chanterelle", "aspect": 0.75}},
         {"type": "text", "text": "Not every fungus follows the autumn. Some fruit in spring after snowmelt, among them the morels that come up on burned ground the year after a forest fire, and a few, like the velvet shank of broadleaf woods, fruit in the middle of winter and survive freezing.[^velvet-shank] But the great flush is in autumn."}
       ]
     },

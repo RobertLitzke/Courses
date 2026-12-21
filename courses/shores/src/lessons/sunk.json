@@ -9,20 +9,20 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Portage was a railway stop and a small settlement at the head of Turnagain Arm, a long inlet of Cook Inlet about 75 kilometres southeast of Anchorage. Around it the Placer and Twentymile rivers wandered through flat meadows of grasses and sedges, with stands of Sitka spruce on the slightly higher ground. The meadows lay just above the reach of ordinary tides. Only the highest tides of the year spread a little salt water over their lower edges."
+          "text": "Portage was a small railroad stop and settlement at the head of Turnagain Arm, a narrow branch of Cook Inlet about 75 kilometers southeast of Anchorage. Surrounding it, the Placer and Twentymile rivers wound across flat grass and sedge meadows dotted with Sitka spruce on slightly higher ground. Those meadows sat just above ordinary high tides, touched by salt water only along their lowest fringes during the peak tides of the year."
         },
         {
           "type": "text",
-          "text": "In the earthquake of 27 March 1964 the ground at Portage dropped by about 2 metres. Part of the drop was the subsidence behind the trench that Geology's *Barnacles above the tide* explains; part was the loose river sediment under the meadows settling as it was shaken. By the next high tide the meadows were under water. Turnagain Arm has some of the largest tides in North America, often more than 9 metres from low to high, and twice a day the inlet now filled the valley floor, the settlement and the forest."
+          "text": "During the great earthquake of March 27, 1964, the ground around Portage dropped by about 2 meters, combining deep tectonic subsidence behind the Aleutian trench (Geology's *Barnacles above the tide*) with shaking-induced compaction of loose river sediments. By the very next high tide, seawater submerged the valley floor. Turnagain Arm has some of the largest tides in North America, regularly swinging 9 meters or more from low to high, so twice every day salt water now surged across the meadows, town buildings, and spruce groves.[^bore]"
         },
         {
           "type": "text",
-          "text": "The spruce died within a year or two, as the salt reached their roots, and their grey trunks still stand along the Seward Highway. The rest of this lesson follows the meadow, which changed far more and far faster."
+          "text": "Salt water killed the spruce trees within a year or two, leaving bleached gray trunks that still stand beside the Seward Highway.[^ghost-forest] Even faster, though, the drowned meadow beneath them began transforming into bare mud and then rebuilding itself."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "Dead spruce at Portage in winter, at the head of Turnagain Arm, where the ground dropped about 2 metres in 1964.",
+          "caption": "Dead spruce at Portage in winter, at the head of Turnagain Arm, where the ground dropped about 2 meters in 1964.",
           "options": {
             "photo": "portage-flats",
             "aspect": 1.5
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Lesson 1 showed that a salt marsh is a ruler for sea level: its plants live only in a narrow band of heights near high tide, and their lower edge is set by flooding. Drop a marsh or a meadow by 2 metres and every plant on it is far below that edge. Its roots sit in waterlogged mud that holds no oxygen, and salt water bathes them twice a day. The grasses and sedges of Portage died in their first summer under the tide. Within a season the meadow was a **tideflat**, bare mud covered at high tide and exposed at low tide, crossed by winding channels."
+          "text": "Lesson 1 showed that salt-marsh plants occupy a narrow elevation belt near high tide whose lower boundary is fixed by flooding stress. Dropping a meadow by 2 meters pushes every plant far below that limit, trapping its roots in oxygen-free mud soaked by seawater twice a day. Portage's grasses and sedges died during their very first summer under the tide, leaving behind a barren **tideflat** of open mud submerged at high tide and crisscrossed by winding drainage channels at low tide."
         },
         {
           "type": "text",
-          "text": "This is the opposite of what happens on rock. Lesson 2 showed that a rocky shore dropped by a metre loses little, because its animals only need to be wet and their young settle higher up. A marsh dropped by a metre loses almost everything at once, because its plants cannot stand being wet for long and cannot move. On a marsh, a lift is the slower kind of change, as the end of this lesson shows."
+          "text": "Marsh subsidence reverses the rocky-shore pattern from lesson 2. Dropping bedrock by a meter kills almost nothing because barnacles and mussels tolerate submersion and their larvae settle higher up. Dropping a marsh by a meter wipes out almost its entire plant community within a single season because rooted plants cannot relocate and drown below their flooding limit. On a marsh, uplift is the slower transformation."
         }
       ]
     },
@@ -48,11 +48,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The water of Turnagain Arm is grey with **glacial flour**, rock ground to fine silt by the glaciers of the Chugach and Kenai mountains.[^flour] When the tide covers a flat, the water slows and stills at the top of the tide, and some of the silt settles out before the water drains away. Each tide leaves a film of mud, a fraction of a millimetre to a few millimetres thick."
+          "text": "Turnagain Arm's water runs opaque gray with **glacial flour**, bedrock ground to fine silt by glaciers in the surrounding Chugach and Kenai mountains.[^flour] As incoming tidewater spreads across a flat and pauses at slack high tide, suspended silt settles out before the ebb drains away, adding a thin film of mud from a fraction of a millimeter to several millimeters thick on each tide."
         },
         {
           "type": "text",
-          "text": "How much mud a patch of ground gets depends on how deep it lies. A surface far below high tide is covered by every tide, for hours at a time, under deep water carrying plenty of silt, so it gains mud fast. As it builds up, fewer tides reach it, and those that do cover it for less time under shallower water, so it gains mud more slowly. Once the surface is back up near the level of the highest tides, only a few tides a month reach it and it hardly grows at all. The hole fills fastest when it is deepest and slows as it fills, and the surface comes to rest near the height where marsh plants live."
+          "text": "Deposition speed depends directly on elevation. Ground sunk far below high tide sits under deep, silt-laden water for hours on every single tide, accumulating mud rapidly. As the mudflat builds upward, fewer tides reach it, flooding lasts for shorter spans under shallower water, and annual buildup slows down. Once the surface nears the highest tides, only a handful of tides per month wash over it and deposition virtually halts. The sunken basin therefore fills fastest when deepest and tapers off right inside the elevation belt where marsh plants thrive."
         },
         {
           "type": "interactive_diagram",
@@ -64,11 +64,11 @@
         },
         {
           "type": "text",
-          "text": "At Portage the mud came fast. The geologists Arnold Ovenshine, David Lawson and Susan Bartsch-Winkler of the US Geological Survey mapped what they called the **Placer River Silt**, the new layer laid over the drowned valley since 1964: by the mid-1970s it covered more than 18 square kilometres and averaged 1.5 metres thick near the inlet and 0.9 metres farther up the valley, more than 20 million cubic metres of mud in about a decade.[^placer] The old meadow soil, with the stumps of plants still rooted in it, lay buried beneath."
+          "text": "At Portage, tidal silt filled the sunken valley at remarkable speed. Three US Geological Survey geologists, Ovenshine, Lawson, and Bartsch-Winkler, mapped the post-1964 deposit, naming it the **Placer River Silt**. By the mid-1970s it blanketed over 18 square kilometers, averaging roughly 1.5 meters thick near the inlet and 0.9 meters farther up-valley, representing more than 20 million cubic meters of tidal sediment laid down in roughly a decade directly atop the buried pre-quake meadow soil and rooted plant stems.[^placer]"
         },
         {
           "type": "text",
-          "text": "In 1988 Bartsch-Winkler reported that the upper end of Turnagain Arm had returned to its state before the earthquake about 17 years after it. The mud had built the surface back up until the tides seldom covered it, little new mud was being laid, and grasses, shrubs and young trees were growing on the new flats, with voles and air-breathing snails living among them."
+          "text": "In 1988, Bartsch-Winkler reported that upper Turnagain Arm had returned to its state before the earthquake roughly 17 years after the drop. With tides rarely covering the rebuilt surface anymore, silt deposition nearly stopped, allowing grasses, shrubs, young trees, voles, and air-breathing land snails to recolonize the new flats."
         }
       ]
     },
@@ -77,19 +77,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Seventeen years is fast for a marsh that dropped 2 metres to rebuild, and the figure shows why it can be. Two things set the pace. One is how much silt the water carries. Turnagain Arm, fed by glaciers, carries a great deal of it. The other is how much water crosses the flat each tide. A tide that rises 9 metres sweeps far more water, and so far more silt, over a flat than one that rises 2. The ground around upper Cook Inlet also rose slowly in the years after 1964, as the rock deep beneath it recovered from the earthquake, which helped the surface come back up.[^rebound]"
+          "text": "Rebuilding a 2-meter drop in seventeen years is fast for a marsh, and the figure shows why it can be. Glacial rivers load Turnagain Arm with abundant suspended silt, and a 9-meter tidal range sweeps far deeper, sediment-rich water across the flats every cycle than a modest 2-meter tide can. The ground around upper Cook Inlet also rose slowly in the decades after 1964, as the rock deep beneath it recovered from the earthquake, which helped the surface come back up.[^rebound]"
         },
         {
           "type": "text",
-          "text": "Most estuaries have none of those advantages. The bays of the Washington coast, such as Willapa Bay and Grays Harbor, carry much less silt than a glacial inlet, and their tides rise about 2 to 3 metres. In the banks of their tidal rivers, the buried marsh soils that recorded past Cascadia earthquakes are covered by tidal mud tens of centimetres thick, laid down after each drop and before marsh plants could take hold again. A marsh in water like that takes decades, perhaps a century or more, to come back."
+          "text": "Most coastal estuaries rebuild much more slowly. Washington bays like Willapa Bay and Grays Harbor carry far less suspended sediment than a glacial fjord and see tidal ranges of only 2 to 3 meters. Along their tidal riverbanks, prehistoric buried marsh soils from past Cascadia megathrust quakes sit capped by tens of centimeters of tidal mud laid down before marsh vegetation could return, a recovery that takes decades, perhaps a century or more."
         },
         {
           "type": "key_ideas",
           "title": "What sets the pace",
           "points": [
-            "A dropped marsh fills with mud fastest when it lies deepest, and slows as it nears high tide.",
-            "A lot of silt in the water and a large tide range make the rebuild faster; clear water and small tides make it slower.",
-            "Marsh plants return once the surface is back within their band, a little below the level of the highest tides."
+            "A dropped marsh traps mud fastest when deepest and slows down as its surface approaches high tide.",
+            "Heavy sediment loads and large tidal ranges speed rebuilding; clear water and small tides stretch recovery over decades or centuries.",
+            "Marsh vegetation re-establishes once the rising mud surface re-enters the narrow flooding zone just below peak high tides."
           ]
         }
       ]
@@ -99,19 +99,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The same earthquake lifted the delta of the Copper River, about 200 kilometres east of Portage, by between about 1.8 and 3.4 metres. Before 1964 much of the delta's seaward edge was salt marsh of sedges and grasses, flooded by the higher tides, and it was the nesting ground of almost the whole population of the dusky Canada goose, a dark subspecies that winters in Oregon and Washington."
+          "text": "That same 1964 earthquake pushed the Copper River Delta, about 200 kilometers east of Portage, upward by roughly 1.8 to 3.4 meters. Before the quake, its outer fringe consisted of tidal sedge and grass marsh flooded by higher tides, serving as the primary nesting ground for nearly the entire population of the dusky Canada goose, a dark subspecies that winters in Oregon's Willamette Valley and along the lower Columbia River."
         },
         {
           "type": "text",
-          "text": "Lifted above the reach of most tides, the marsh did not die at once. Rain and river water washed the salt out of it, and over the next decades it changed into a fresher, drier wetland. Sweet gale, willows and alders spread across its higher ground, and cottonwoods followed. Beavers moved in and dammed long, narrow ponds ringed by shrubs. Each step followed from the last, the way bare ground fills with life in stages, as at Glacier Bay in Ecology's *Walking back in time*, over decades rather than days."
+          "text": "Stranded above most saltwater tides, the uplifted marsh did not die overnight. Rain and fresh river runoff gradually flushed salt from the soil, shifting the delta over decades into drier freshwater wetland. Sweet gale, willow, and alder shrubs colonized the raised banks, cottonwoods followed, and beavers moved in to dam long, shrub-lined ponds. Each stage prepared the ground for the next, unfolding across decades like the plant succession at Glacier Bay in Ecology's *Walking back in time*."
         },
         {
           "type": "text",
-          "text": "For the geese the change has been slow and costly. In the 1950s and 1960s about four nests in five produced goslings; later, fewer than half did. The shrubs gave cover and lookout perches to the animals that eat goose eggs and goslings, from brown bears and coyotes to gulls and bald eagles. The dusky goose population fell from more than 20,000 birds in the 1970s to around 11,000 to 15,000 in the 1990s, and wildlife managers have since built hundreds of small nesting islands in the delta's ponds, where nests are harder to reach."
+          "text": "That slow shift hit nesting geese hard. During the 1950s and 1960s, roughly four out of five dusky goose nests hatched goslings; decades later, nest success dropped below half as spreading shrubs provided hunting cover and lookout perches for brown bears, coyotes, gulls, and bald eagles. Wintering numbers fell from over 20,000 birds in the 1970s to roughly 11,000 to 15,000 by the 1990s, prompting wildlife managers to build hundreds of small artificial nesting islands inside delta ponds to shield nests from ground predators."
         },
         {
           "type": "text",
-          "text": "So on a marsh the two directions are the reverse of the rocky shore. A drop drowns a marsh within a season, and it rebuilds only as fast as the mud comes in. A lift kills little at once, because marsh plants can live above their usual height for a while, but it starts a long change from salt marsh to fresh wetland and shrubland that is still going on sixty years later."
+          "text": "Coastal marshes thus invert the rocky-shore rule. Subsidence drowns a marsh within one summer and forces a slow mud-driven rebuild, whereas uplift kills little immediately yet sets off a multi-decade ecological shift from salt marsh to freshwater shrubland that is still playing out more than sixty years later."
         }
       ]
     },
@@ -133,47 +133,47 @@
                   "As the surface rises, the channels across it deepen and carry the tide past the flat without spreading over it"
                 ],
                 "answer": 0,
-                "why": "The amount of mud depends on how deep and how often the surface is flooded. Rising cuts both, so the rebuild slows as it nears high tide."
+                "why": "Mud buildup depends on how often, how deeply, and how long tidewater floods the flat. Rising cuts all three, slowing deposition as the surface nears high tide."
               },
               {
-                "ask": "Two marshes drop 1 metre in the same earthquake. One lies in a narrow inlet whose water is grey with silt and whose tides rise 9 metres; the other in a clear bay with 2-metre tides. Which is likely to become marsh again first?",
+                "ask": "Two marshes drop 1 meter in the same earthquake. One lies in a narrow inlet whose water is gray with silt and whose tides rise 9 meters; the other in a clear bay with 2-meter tides. Which is likely to become marsh again first?",
                 "choices": [
                   "The silty inlet, because more silt in the water and more water over the flat each tide build the surface faster",
                   "The clear bay, because smaller tides tear fewer young plants out of the mud, so the marsh takes hold sooner",
                   "Both at the same time, because both dropped by the same amount and the plants return at a set height"
                 ],
                 "answer": 0,
-                "why": "Recovery is set by how fast mud builds the surface back up, and that depends on the silt in the water and how much water crosses the flat."
+                "why": "Recovery speed depends on how quickly tidal sediment refills the sunken space, which is driven by suspended silt supply and tidal range."
               },
               {
-                "ask": "Why does a drop of 1 metre kill a salt marsh, when the same drop kills few animals on a rocky shore?",
+                "ask": "Why does a drop of 1 meter kill a salt marsh, when the same drop kills few animals on a rocky shore?",
                 "choices": [
                   "Marsh plants are limited at their lower edge by flooding and cannot move, while barnacles and mussels survive being wet and their young settle higher",
                   "Marsh plants need fresh water from rain, and a drop lets salt water reach them, while rocky shore animals are used to salt",
-                  "Marsh mud sinks further than rock in the shaking, so a 1 metre drop of the land is a much bigger drop for the marsh"
+                  "Marsh mud sinks further than rock in the shaking, so a 1 meter drop of the land is a much bigger drop for the marsh"
                 ],
                 "answer": 0,
-                "why": "For marsh plants, flooding is the hard limit; for rocky shore animals, drying is. A drop pushes the marsh across its limit and leaves the rock animals inside theirs."
+                "why": "Flooding is the hard physical limit for marsh plants, whereas drying is the hard limit for rocky-shore animals. Subsidence pushes marsh plants past their limit while keeping rock animals inside theirs."
               },
               {
-                "ask": "After the 1964 earthquake, the Copper River Delta's salt marsh, lifted about 2 to 3 metres, slowly became shrubland. Why did this harm the dusky Canada goose?",
+                "ask": "After the 1964 earthquake, the Copper River Delta's salt marsh, lifted about 2 to 3 meters, slowly became shrubland. Why did this harm the dusky Canada goose?",
                 "choices": [
                   "The shrubs gave cover and perches to the bears, coyotes, gulls and eagles that eat eggs and goslings, so fewer nests succeeded",
                   "The lifted marsh flooded less often, so the ponds the goslings fed in dried out before they could fly",
                   "The fresh water that replaced the salt let mosquitoes breed, and their swarms drove the nesting geese away"
                 ],
                 "answer": 0,
-                "why": "Nest success fell from about four in five to under half as the delta grew shrubs that helped predators find nests."
+                "why": "Expanding alder and willow shrubs sheltered and perched predators, cutting dusky goose nest success from roughly four in five down to under half."
               },
               {
                 "ask": "What is the Placer River Silt?",
                 "choices": [
-                  "The layer of tidal mud, averaging about 1 to 1.5 metres thick, laid over the drowned valley at Portage after it dropped in 1964",
+                  "The layer of tidal mud, averaging about 1 to 1.5 meters thick, laid over the drowned valley at Portage after it dropped in 1964",
                   "The layer of glacial silt under the Portage meadows that shook loose and slid into Turnagain Arm in 1964",
                   "The sheet of sand a tsunami spread over the Portage meadows in 1964, which buried and killed the meadow plants"
                 ],
                 "answer": 0,
-                "why": "Ovenshine, Lawson and Bartsch-Winkler named it for the new layer the tides built over the sunken valley in the decade after the earthquake."
+                "why": "Ovenshine, Lawson, and Bartsch-Winkler named the Placer River Silt for the thick blanket of tidal sediment deposited across the subsided Portage flats in the decade after 1964."
               }
             ]
           }
@@ -182,27 +182,37 @@
     }
   ],
   "summary": [
-    "**A drop drowns a salt marsh within a season.** Its plants are limited at their lower edge by flooding and cannot move, so a drop of a metre or two turns marsh into bare tideflat.",
-    "**A drowned marsh fills fastest when deepest.** The tide lays most mud on low ground, so the surface rises quickly at first and slows as it nears high tide.",
-    "**Silt and big tides set the pace of rebuilding.** Turnagain Arm's glacial silt and 9-metre tides rebuilt Portage's flats in about 17 years, while clearer estuaries take decades or longer.",
-    "**A lifted marsh changes slowly instead.** Raised above the tides, salt marsh turns over decades to fresh wetland and shrubs, as on the Copper River Delta after 1964."
+    "**Subsidence drowns a salt marsh within one growing season.** Rooted marsh plants face a hard lower flooding limit and cannot relocate, turning a dropped meadow into bare tideflat.",
+    "**Sunken marshes fill fastest when deepest.** Low flats sit longer under deeper silt-laden tides, so mud accumulates rapidly at first and tapers off near high-tide marsh elevation.",
+    "**Sediment supply and tidal range set recovery speed.** Glacial silt and 9-meter tides rebuilt Portage's flats in roughly 17 years, whereas clearer, smaller-tide estuaries take decades or a century.",
+    "**Uplifted marshes transform slowly instead.** Raised above salt water, salt marsh shifts over decades into freshwater wetland and shrubland, reshaping wildlife habitat as on Alaska's Copper River Delta."
   ],
   "journal": [],
   "footnotes": {
+    "bore": {
+      "kind": "digression",
+      "title": "Turnagain Arm's tidal bore",
+      "text": "When Turnagain Arm's 9-meter tide rushes into its shallow, narrowing upper channel, the leading edge piles up into a foaming breaking wave called a **tidal bore**, up to about 2 meters high on the biggest spring tides and drawing surfers in drysuits. Its turbulence stirs up glacial silt and helps carry it up the arm toward the Portage flats."
+    },
+    "ghost-forest": {
+      "kind": "digression",
+      "title": "Ghost forests of Cascadia",
+      "text": "Portage's drowned spruce groves look strikingly like the older \"ghost forests\" of dead western red cedars standing along Washington's Willapa Bay, Copalis River, and Grays Harbor. Those Pacific Northwest cedars died when the last Cascadia megathrust earthquake dropped parts of the outer coast in January 1700. Their tree rings, studied by David Yamaguchi, Brian Atwater and colleagues, show that they died between the growing seasons of 1699 and 1700."
+    },
     "flour": {
       "kind": "technical",
       "title": "Glacial flour",
-      "text": "A glacier grinds the rock beneath it with the stones frozen into its base, making silt and clay finer than flour. Meltwater carries it away, which is why glacial rivers and inlets run milky grey or turquoise."
+      "text": "Stones frozen into the base of a moving glacier grind bedrock into silt and clay finer than wheat flour. Meltwater flushes that suspended rock flour downstream, turning glacial rivers and inlets opaque gray or milky turquoise."
     },
     "placer": {
       "kind": "digression",
       "title": "Portage after 1964",
-      "text": "Portage was never rebuilt where it stood. Its few buildings were abandoned to the tide and the silt, and the Alaska Railroad and the Seward Highway were rebuilt higher across the flats."
+      "text": "Portage was never rebuilt on its sunken site. Its flooded buildings were abandoned to the tides and silt, and engineers raised the Alaska Railroad and Seward Highway onto higher embankments across the flats."
     },
     "rebound": {
       "kind": "technical",
       "title": "After the shaking",
-      "text": "For years after a great earthquake, the hot, slowly flowing rock deep under the crust keeps adjusting, and the ground above rises or sinks by centimetres a year. Resurveys around Cook Inlet in the decades after 1964 found ground that had dropped in the earthquake rising back part of the way."
+      "text": "For decades after a megathrust earthquake, hot, ductile rock beneath the crust slowly flows to relax stress, raising or lowering the surface above by centimeters per year. Repeat elevation surveys around upper Cook Inlet found ground that had dropped in the earthquake rising back part of the way."
     }
   }
 }

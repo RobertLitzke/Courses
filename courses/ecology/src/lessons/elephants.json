@@ -8,6 +8,7 @@
       "title": "Darwin's elephants",
       "blocks": [
         {"type": "text", "text": "In the third chapter of *On the Origin of Species* (1859), Charles Darwin set out to show that every kind of living thing produces far more young than can possibly survive. To make the point as hard as he could, he chose the slowest breeder he knew of: the elephant. Suppose, he wrote, that an elephant starts breeding at thirty, goes on until ninety, has six young in that time and lives to a hundred. Start with one pair. How many elephants would there be after a few centuries?"},
+        {"type": "diagram", "id": "photo", "caption": "African elephants crossing the plain in Amboseli National Park, Kenya. A cow has her first calf in her teens and then one about every four or five years.", "options": {"photo": "amboseli-elephants", "aspect": 1.5}},
         {"type": "text", "text": "Darwin's own sum went wrong at first. The first edition said fifteen million after five hundred years; later editions corrected it to “nearly nineteen million” after about 750 years.[^sum] The exact figure depends on small choices, such as when in her life each calf arrives, but every honest version of the sum comes out in the millions. One pair, a slow breeder, and in less time than has passed since the Norman Conquest the descendants would cover a country."},
         {"type": "interactive_diagram", "id": "darwin", "caption": "Darwin's elephants, with each female's calves spread evenly between her first and age ninety, and every elephant living to a hundred.", "task": "Guess, then play the 750 years", "goal": "run", "aspect_ratio": 1.6},
         {"type": "text", "text": "There are not millions of elephants descended from every pair. Africa holds a few hundred thousand, and they have been there for millions of years. Something stops them, and something stops every other population too. This lesson is about what that something is, and how to think about a population that grows and then stops."},
@@ -86,11 +87,11 @@
     }
   ],
   "summary": [
-    "**Unchecked populations grow by compounding.** Births are a share of the population, so numbers rise by a fixed percentage and double in about 70 ÷ the percent a year.",
-    "**A population is a stock.** Births flow in and deaths flow out, and it holds steady only when the two are equal.",
-    "**Crowding brakes growth at a carrying capacity.** As numbers rise, births fall or deaths rise until the two balance at a ceiling.",
-    "**The logistic curve is a model.** Carlson's yeast fits it closely, but most wild populations fit it less well.",
-    "**Mark and recapture counts what you cannot see.** The population is about the number tagged times the second catch, divided by the tagged animals in that catch."
+    "**Unchecked populations grow through steady compounding.** Because births are a fraction of current numbers, populations rise by a fixed percent and double in about 70 divided by that yearly percent.",
+    "**A population behaves like a stock.** Births flow in while deaths flow out, so numbers hold steady only when both flows match.",
+    "**Crowding slows growth toward a carrying capacity.** As numbers climb, birth rates fall or death rates rise until both balance at an upper ceiling.",
+    "**The logistic curve is an idealized model.** Carlson's laboratory yeast tracks it closely, whereas most wild populations fit it much less neatly.",
+    "**Mark and recapture estimates hidden population sizes.** Total population is roughly the tagged count times the second catch, divided by how many tagged animals reappear in that catch."
   ],
   "journal": [],
   "footnotes": {

@@ -14,6 +14,7 @@
       "title": "A plate left out",
       "blocks": [
         {"type": "text", "text": "In September 1928 Alexander Fleming came back from a summer holiday to his cramped laboratory at St Mary's Hospital in London. Before leaving he had stacked a pile of glass dishes on his bench, each spread with a jelly on which he was growing *Staphylococcus*, a bacterium that lives on skin and causes boils. Sorting through them, he noticed that one had been spoiled by a mould. A greenish colony had grown near its edge, and around it the bacterial colonies, which elsewhere covered the jelly in golden dots, had turned pale and see-through and were dying. Further out, the bacteria grew normally."},
+        {"type": "diagram", "id": "photo", "caption": "A colony of *Penicillium* growing on a dish of agar: blue-green where it is making spores, white at the edge where it is still spreading.", "options": {"photo": "penicillium-plate", "aspect": 1.33}},
         {"type": "text", "text": "Contaminated dishes were thrown away by the hundred in any bacteriology lab. Fleming kept this one. He had spent years looking for something that would kill bacteria without harming the body, and had already found one, an enzyme in tears and egg white that broke open some harmless bacteria.[^lysozyme] Here was something stronger. The mould, a *Penicillium*, had probably drifted up from a lab on the floor below where moulds were being studied.[^which]"}
       ]
     },

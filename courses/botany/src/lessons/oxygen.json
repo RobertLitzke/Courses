@@ -16,6 +16,7 @@
       "title": "Purple bacteria",
       "blocks": [
         {"type": "text", "text": "The first doubt came from a stranger kind of life. In the early 1930s Cornelis van Niel, a Dutch microbiologist at Stanford's marine station in Pacific Grove, California, was studying purple sulphur bacteria. These live in stagnant water and mud that smell of rotten eggs, and they photosynthesise: they need light and they turn carbon dioxide into the stuff of their bodies. But they give off no oxygen at all. Instead they need hydrogen sulphide, the rotten-egg gas, and they leave behind grains of yellow sulphur."},
+        {"type": "diagram", "id": "photo", "caption": "A pond in Germany turned purple by a bloom of purple bacteria, the kind of life van Niel compared with plants.", "options": {"photo": "purple-bacteria-pond", "aspect": 1.33}},
         {"type": "text", "text": "Van Niel compared the two. A purple bacterium takes in carbon dioxide and hydrogen sulphide, H₂S, and gives off sulphur. A plant takes in carbon dioxide and water, H₂O, and gives off oxygen. Line them up and the sulphur in the bacterium's equation sits exactly where the oxygen sits in the plant's. Nobody thought the bacteria were getting sulphur from carbon dioxide. So, van Niel argued, perhaps both are doing the same thing: using light to tear hydrogen off something. The bacteria tear it off hydrogen sulphide and leave sulphur. Plants tear it off water and leave oxygen."},
         {"type": "text", "text": "It was a bold argument from comparison alone, and it was an argument, not proof. The proof needed a way to tell one oxygen atom from another."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Purple bacteria photosynthesise with hydrogen sulphide and give off sulphur, not oxygen.", "Van Niel argued that plants likewise split water, and that the oxygen comes from the water."]}
@@ -78,10 +79,10 @@
     }
   ],
   "summary": [
-    "**The oxygen plants release comes from water.** Tracing heavy oxygen in 1941 showed that the gas comes from split water, while carbon dioxide's oxygen goes into the sugar.",
-    "**Photosynthesis runs in two halves.** Light splits water and charges energy carriers, and the carriers are then spent building sugar.",
-    "**A cycle turns carbon dioxide into sugar.** Carbon dioxide first becomes PGA, and the cycle then builds sugar and regenerates the molecule that catches more carbon dioxide.",
-    "**Leaves make vast amounts of slow rubisco.** The enzyme that catches carbon dioxide works slowly and sometimes grabs oxygen by mistake, so a leaf needs a great deal of it."
+    "**Plants release oxygen by splitting water molecules.** Heavy-oxygen tracing in 1941 showed that the gas comes from water, whereas oxygen from carbon dioxide ends up in sugar.",
+    "**Photosynthesis operates in two linked stages.** Sunlight splits water and charges energy carriers, which the plant then spends to assemble sugar.",
+    "**A chemical cycle turns carbon dioxide into sugar.** Carbon dioxide first forms PGA, and the cycle then builds sugar while rebuilding the molecule that captures more carbon dioxide.",
+    "**Leaves pack in vast amounts of rubisco.** The enzyme that catches carbon dioxide works slowly and sometimes grabs oxygen instead, forcing leaves to make huge quantities of it."
   ],
   "journal": [],
   "footnotes": {

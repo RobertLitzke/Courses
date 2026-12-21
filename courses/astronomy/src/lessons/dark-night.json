@@ -32,6 +32,7 @@
       "title": "Pigeons",
       "blocks": [
         {"type":"text","text":"In 1964 Arno Penzias and Robert Wilson, two radio astronomers at Bell Telephone Laboratories in New Jersey, were trying to use a big horn-shaped antenna, built for early satellite communication, to measure faint radio waves from our galaxy. They couldn't get rid of a faint hiss. It came from every direction, day and night, all year round, equal to a glow at about three and a half degrees above absolute zero."},
+        {"type":"diagram","id":"photo","caption":"The horn antenna at Holmdel, New Jersey, in 1962, when it was built to pick up signals bounced off satellites.","options":{"photo":"holmdel-horn","aspect":1.27}},
         {"type":"text","text":"They checked everything. They found a pair of pigeons nesting in the horn, which had coated the inside with what Penzias politely called “a white dielectric material” (meaning stuff that doesn't conduct electricity). They trapped the pigeons and sent them away, twice, since the first time the pigeons flew back, and cleaned out the droppings. The hiss stayed."},
         {"type":"text","text":"Thirty miles away at Princeton, Robert Dicke and his group (Jim Peebles, Peter Roll and David Wilkinson) had independently worked out that a hot Big Bang should have left a glow, and were building an instrument on a roof to find it. Word reached Penzias through the astronomer Bernard Burke; Penzias telephoned Princeton, and Dicke listened, put the phone down, and turned to his colleagues: “Boys, we've been scooped.” The two groups published side by side in 1965. Penzias and Wilson shared the Nobel Prize in 1978. The Steady State had no natural way to make such a glow, and its supporters gradually gave up.[^sciama]"}
       ]
@@ -67,10 +68,10 @@
     }
   ],
   "summary": [
-    "**A dark night sky implies a beginning.** In an endless, ageless universe every line of sight would end on a star, but light has had only 13.8 billion years to reach us.",
-    "**A hot, dense start should leave a glow.** Squeezed gas heats up, so in 1948 Alpher and Herman predicted that a hot young universe left an afterglow.",
-    "**The afterglow ruled out the Steady State.** Found in 1964–65, it is light set free 380,000 years after the start at about 3,000 K, stretched 1,100 times into 2.7 K microwaves.",
-    "**Ripples in the afterglow seeded the galaxies.** COBE measured a flawless glow curve in 1990 and ripples of one part in 100,000 in 1992."
+    "**Night's darkness points to a finite past.** In an endless, ageless universe every line of sight would end on a star, yet light has had only 13.8 billion years to reach us.",
+    "**A hot, dense start leaves an afterglow.** Because squeezed gas heats up, Alpher and Herman predicted in 1948 that a hot young universe left behind a glow.",
+    "**That afterglow ruled out the Steady State.** Found in 1964 and 1965, this light escaped 380,000 years after the start at about 3,000 K and stretched 1,100 times into 2.7 K microwaves.",
+    "**Tiny afterglow ripples grew into galaxies.** COBE measured a flawless glow curve in 1990 and detected ripples of one part in 100,000 in 1992."
   ],
   "journal": [],
   "footnotes": {

@@ -73,7 +73,7 @@ defineCourse({
   quiz: {
     // The same wrong answers every time a card comes up, so a card is a card.
     deck: buildDeck(PHOTOS, makeRng(1931)),
-    blurb: 'Flash cards on real photos, on what makes each cloud and what it means, and on the ideas behind the lessons. Cards you get right come back after longer and longer gaps; cards you miss come back soon.',
+    blurb: 'Practice cards built from real sky photos, testing how each cloud forms, what weather it hints at, and the physics behind the lessons. Strong answers wait longer before returning; anything you miss comes back quickly.',
     media: (card) => (card.photo ? photoFigure(card.photo, 'A cloud to name', mirrorFor(card.photo, Math.random)) : null),
   },
   photos: {

@@ -12,7 +12,7 @@
     "aspect": 1.5
    }
   },
-  "search": "Wikimedia Commons, search 'bat catching insect', 'Myotis catching moth', Category:Bats in flight; Flickr CC BY/BY-SA 'bat catching moth' (high-speed flash shots). Unverified."
+  "search": "Wikimedia Commons, search 'bat catching insect', 'Myotis catching moth', Category:Bats in flight; Flickr CC BY/BY-SA 'bat catching moth' (high-speed flash shots). Unverified. Dec 2026: Commons searches found only a blurred Tanzanian shot; nothing usable."
  },
  {
   "lesson": "buzz",
@@ -27,7 +27,7 @@
     "aspect": 1.5
    }
   },
-  "search": "Wikimedia Commons 'Donald Griffin' (Category:Donald Griffin, zoologist); Smithsonian Open Access. Unverified that a free photo exists; skip if none."
+  "search": "Wikimedia Commons 'Donald Griffin' (Category:Donald Griffin, zoologist); Smithsonian Open Access. Unverified that a free photo exists; skip if none. Dec 2026: no photo of Donald R. Griffin on Commons."
  },
  {
   "lesson": "crowds",
@@ -42,51 +42,6 @@
     "aspect": 1.5
    }
   },
-  "search": "NOAA/NWS public domain: NWS Austin/San Antonio (EWX) pages or NOAA Weather and Climate Toolkit images of 'bat emergence radar'; Wikimedia Commons search 'NEXRAD bats'. Unverified; use only a NOAA/NWS image."
- },
- {
-  "lesson": "diets",
-  "part": "Flowers that open at night",
-  "after": "The bat hovers, pushes its head into a cluster of flowers and laps, and comes aw",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A lesser long-nosed bat at an agave flower, its face dusted with pollen.",
-   "options": {
-    "photo": "lesser-long-nosed-bat-agave",
-    "aspect": 1.5
-   }
-  },
-  "search": "USFWS public domain photos on Commons, e.g. Category:Leptonycteris yerbabuenae (\"Lesser long-nosed bat feeding on agave\", Merlin Tuttle? check licence: Tuttle photos are usually NOT free; prefer USFWS/NPS). Unverified."
- },
- {
-  "lesson": "winter",
-  "part": "A fungus that likes the cold",
-  "after": "The disease it causes is called **white-nose syndrome** after the fuzz on the mu",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A little brown bat's wing held up to ultraviolet light: the glowing spots are pits where the white-nose fungus has eaten into the skin. US Geological Survey photograph.",
-   "options": {
-    "photo": "white-nose-wing-damage",
-    "aspect": 1.5
-   }
-  },
-  "search": "USGS National Wildlife Health Center or Commons 'White-nose syndrome UV fluorescence' (Turner et al. 2014, USGS, public domain); or USFWS 'wing damage from white-nose syndrome'. Unverified."
- },
- {
-  "lesson": "winter",
-  "part": "From Albany to North Bend",
-  "after": "On 11 March 2016 hikers near North Bend, on the edge of the Cascades in King Cou",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The little brown bat found near North Bend, Washington, in March 2016, the first case of white-nose syndrome in western North America.",
-   "options": {
-    "photo": "washington-wns-bat",
-    "aspect": 1.5
-   }
-  },
-  "search": "USGS or USFWS press photos of the North Bend bat (March 2016, public domain if USGS/USFWS staff); check Commons Category:White-nose syndrome in Washington. Unverified; skip if only a PAWS (non-free) photo exists."
+  "search": "NOAA/NWS public domain: NWS Austin/San Antonio (EWX) pages or NOAA Weather and Climate Toolkit images of 'bat emergence radar'; Wikimedia Commons search 'NEXRAD bats'. Unverified; use only a NOAA/NWS image. Dec 2026: Commons' Category:Radar images of animals has only an SPC velocity image of bats near a Val Verde County supercell (2006, French labels added), not the San Antonio emergence."
  }
 ]

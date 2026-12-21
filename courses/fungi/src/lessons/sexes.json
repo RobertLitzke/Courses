@@ -14,6 +14,7 @@
       "title": "The split-gill",
       "blocks": [
         {"type": "text", "text": "The split-gill mushroom, *Schizophyllum commune*, is one of the most widespread fungi on Earth. It grows on dead branches and logs on every continent but Antarctica, as small, tough, fan-shaped caps a centimetre or two across, grey and furry on top. Turn one over and its gills look as if each had been slit down its edge, which gives it its name. In dry weather the split edges curl over and the cap shrivels; after rain it opens again and goes back to shedding spores."},
+        {"type": "diagram", "id": "photo", "caption": "Split-gill mushrooms on a dead branch: small grey fans, furry on top.", "options": {"photo": "split-gill", "aspect": 1.5}},
         {"type": "text", "text": "In the 1950s and 1960s John Raper and his students at Harvard crossed thousands of split-gill strains in the laboratory, pairing them two by two to see which could mate.[^raper] What they found was not two sexes, nor three, but thousands of **mating types**: strains that can mate with each other but not with their own kind, which is the work sexes do, though they look the same. Later counts put the total at more than 23,000. Any one of them can mate with almost any unrelated strain. Why a fungus would have so many sexes begins with how it mates at all."}
       ]
     },

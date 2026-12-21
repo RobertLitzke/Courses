@@ -63,6 +63,12 @@
         {
           "type": "text",
           "text": "Some are already in hand. Fungarium drawers hold specimens collected decades ago that no one has had time to study, and Hawksworth and Lücking argued that a large share of the new species of the coming decades will be found there rather than in the field. Others are being found by amateurs. Naturalists posting photographs and specimens to sites such as iNaturalist, and community projects that barcode the mushrooms they collect, now add records of fungi faster than professionals alone could.[^amateurs]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Dried mushrooms mounted on labelled sheets in the fungarium at Kew.",
+          "options": {"photo": "kew-fungarium", "aspect": 1.33}
         }
       ]
     },

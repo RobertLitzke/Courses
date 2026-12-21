@@ -10,6 +10,7 @@
       "title": "One plant, 47,000 trunks",
       "blocks": [
         {"type": "text", "text": "On a mountainside in central Utah, near Fish Lake, grows a grove of quaking aspen covering about 43 hectares, the size of sixty football pitches. It has about 47,000 trunks, white-barked and up to about 25 metres tall, and every one of them is part of a single plant, joined underground by one root system and carrying the same genes. It has a name, Pando, Latin for \"I spread\", and its weight has been estimated at about 6,000 tonnes, which would make it the heaviest living thing known.[^pando-name]"},
+        {"type": "diagram", "id": "photo", "caption": "Part of Pando in autumn: thousands of trunks, all one plant.", "options": {"photo": "pando", "aspect": 1.51}},
         {"type": "text", "text": "From the 1960s the forester Burton Barnes mapped aspen clones across the West by eye, from features every trunk in a clone shares: the shape of the leaves, the colour of the bark, and above all the day in autumn when the leaves turn. Look at an aspen-covered hillside in late September and it is a patchwork, one patch gold, the next still green: each patch is one clone. In 2008 a genetic study confirmed that Pando's trunks share one set of genes."}
       ]
     },
@@ -60,10 +61,10 @@
     }
   ],
   "summary": [
-    "**An aspen clone may be the heaviest organism.** Pando, in central Utah, has about 47,000 trunks on 43 hectares and weighs about 6,000 tonnes.",
-    "**Aspen spreads by suckers from its roots.** Each trunk lives about a century, but the shared roots can outlive them by thousands of years.",
-    "**A clone counts as one plant.** Everything grown from one fertilised egg is one clone, so Pando is a forest when counted by trunks and one plant when counted by clone.",
-    "**Browsing animals are shrinking Pando.** Deer, elk and cattle eat its suckers, and the parts that have been fenced off regrow."
+    "**An aspen clone may be the heaviest organism.** Pando in central Utah spans 43 hectares with about 47,000 trunks and weighs around 6,000 metric tons.",
+    "**Aspens spread by sprouting suckers from shared roots.** Individual trunks live about a century, while the underground root system can outlive them by thousands of years.",
+    "**A whole clone counts as one plant.** Everything grown from one fertilized egg forms one clone, making Pando a forest counted by trunks and one plant counted by clone.",
+    "**Heavy browsing can shrink an ancient clone.** Deer, elk, and cattle eat Pando's suckers, while sections fenced off from them regrow."
   ],
   "journal": [],
   "footnotes": {

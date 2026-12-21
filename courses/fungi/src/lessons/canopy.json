@@ -16,7 +16,8 @@
       "title": "Seventy metres up",
       "blocks": [
         {"type": "text", "text": "The old-growth forests of the Cascades and the Oregon and Washington coast are among the tallest on Earth. Douglas-firs there grow seventy metres high and live five hundred years or more. Until the 1970s almost nothing was known about their crowns. They were too high for ladders, and the lowest branches were often thirty metres up."},
-        {"type": "text", "text": "In the early 1970s William Denison, a lichenologist at Oregon State University, and his students began climbing them, using ropes and techniques borrowed from caving. What they found in the upper branches surprised them: a rich garden of lichens, mosses and liverworts, in some trees weighing more than the tree's own needles. The commonest large lichen was a pale green, leafy one with lobes the size of a hand, the **lettuce lichen**, *Lobaria oregana*."}
+        {"type": "text", "text": "In the early 1970s William Denison, a lichenologist at Oregon State University, and his students began climbing them, using ropes and techniques borrowed from caving. What they found in the upper branches surprised them: a rich garden of lichens, mosses and liverworts, in some trees weighing more than the tree's own needles. The commonest large lichen was a pale green, leafy one with lobes the size of a hand, the **lettuce lichen**, *Lobaria oregana*."},
+        {"type": "diagram", "id": "photo", "caption": "Lettuce lichen, *Lobaria oregana*, a leafy lichen of the old-growth canopy. Small pockets inside it hold cyanobacteria that take nitrogen from the air.", "options": {"photo": "lettuce-lichen", "aspect": 1.33}}
       ]
     },
     {

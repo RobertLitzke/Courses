@@ -28,7 +28,8 @@
         {"type":"text","text":"Picture a cluster on the day its stars are born: a whole main sequence, from a few heavy blue stars at the top to hosts of small red ones at the bottom. Now let time run. The heaviest run out of core hydrogen first and leave the main sequence. Then the next heaviest, and the next. The main sequence burns down from the top like a candle, and the point where it now stops, the **turnoff**, tells you how long the candle has been lit. The stars just at the turnoff are the ones whose lives are exactly as long as the cluster is old."},
         {"type":"interactive_diagram","id":"clusters","caption":"A few hundred stars born together, on the Hertzsprung–Russell diagram (light against temperature, hot on the left), each dot in its own colour. The dashed box marks where the real cluster's main sequence ends.","task":"Make a prediction, then age the cluster to match the Pleiades, and then M67","goal":"both","aspect_ratio":1.6},
         {"type":"text","text":"The Pleiades come out at around a hundred million years: young enough that stars of five or six Suns are still on the main sequence, so young that the dinosaurs were alive when they were born. M67 is around four billion years old, nearly as old as the Sun, and its turnoff sits at stars only a little heavier than the Sun. Astronomers have found stars in M67 that are near-twins of the Sun, which is a little like finding a family of strangers who share your birthday and your face."},
-        {"type":"text","text":"Clusters come in two kinds, and the clock reads both. **Open clusters** like the Pleiades and M67 are loose groups of hundreds or thousands of stars in the disc of our galaxy; most are young and drift apart within a few hundred million years. **Globular clusters** are dense balls of a hundred thousand or a million stars, swarming round the galaxy like bees round a hive. Their turnoffs sit below the Sun's mass, at stars that live longer than the Sun does. They are among the oldest things in the galaxy, twelve or thirteen billion years old."}
+        {"type":"text","text":"Clusters come in two kinds, and the clock reads both. **Open clusters** like the Pleiades and M67 are loose groups of hundreds or thousands of stars in the disc of our galaxy; most are young and drift apart within a few hundred million years. **Globular clusters** are dense balls of a hundred thousand or a million stars, swarming round the galaxy like bees round a hive. Their turnoffs sit below the Sun's mass, at stars that live longer than the Sun does. They are among the oldest things in the galaxy, twelve or thirteen billion years old."},
+        {"type":"diagram","id":"photo","caption":"47 Tucanae, a globular cluster in the southern sky: perhaps a million old stars packed into a ball.","options":{"photo":"47-tucanae","aspect":1.25}}
       ]
     },
     {
@@ -65,10 +66,10 @@
     }
   ],
   "summary": [
-    "**Cluster stars share an age and distance.** They were born together, so the differences between them come from mass.",
-    "**Mass sets a star's lifetime.** Heavier stars burn far faster, so ten Suns last about 30 million years and the Sun about ten billion.",
-    "**The main-sequence turnoff gives a cluster's age.** The main sequence burns down from the top, so its end gives about 100 million years for the Pleiades and four billion for M67.",
-    "**Stars out of core hydrogen become red giants.** The core shrinks and heats, hydrogen burns in a shell around it, and the outer layers swell and cool."
+    "**Stars in a cluster share age and distance.** Because they formed together, the differences among them come down to mass.",
+    "**Mass sets how long a star lives.** Heavier stars burn much faster, giving a ten-Sun star about 30 million years compared with about ten billion for the Sun.",
+    "**The main-sequence turnoff dates a cluster.** Stars leave that band from the top down, placing the Pleiades at about 100 million years old and M67 at four billion.",
+    "**Depleted cores turn stars into red giants.** Once core hydrogen runs out, the core shrinks and heats, hydrogen burns in a surrounding shell, and the outer layers swell and cool."
   ],
   "journal": [],
   "footnotes": {

@@ -4,10 +4,10 @@
   "title": "Where humus comes from",
   "teaches": "What is left when the fungi have finished, why the lasting part of soil is built mostly by microbes and roots, and how it holds water and nutrients",
   "summary": [
-    "**Lasting soil carbon is mostly microbial remains.** Dead fungi and bacteria bound to clay and silt, or sealed in crumbs, can last for centuries; plant fragments mostly go within decades.",
-    "**Much forest soil carbon comes from below.** On Swedish lake islands, half to 70 per cent of the stored carbon came from roots and their fungi, not from fallen needles.",
-    "**Easy food makes more lasting soil than lignin.** Microbes build bodies efficiently from sugary leaves and roots, and those bodies are what binds to minerals.",
-    "**A soil can bind only so much.** Its clay, silt, iron and aluminium set a limit; above it, added organic matter feeds the soil life and is breathed out."
+    "**Lasting soil carbon consists mostly of microbial remains.** Dead fungal and bacterial cell fragments bound to clay and silt, or locked inside soil crumbs, can endure for centuries, whereas loose plant fragments mostly break down within decades.",
+    "**Much forest soil carbon enters from underground.** On forested islands in northern Sweden, 50 to 70 percent of stored humus carbon came from roots and root-associated fungi rather than fallen needles.",
+    "**Fast-rotting food builds more lasting soil than lignin.** Microbes convert sugary leaves and root exudates into body mass efficiently, supplying more microbial remains to bind onto mineral surfaces.",
+    "**Mineral surfaces set a storage ceiling.** A soil's clay, silt, iron, and aluminum limit how much carbon can bind permanently; beyond that cap, fresh organic matter still feeds soil life before cycling back to the air."
   ],
   "parts": [
     {
@@ -15,15 +15,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Dirt's *Organic matter and compost* described humus as the dark, lasting part of the soil's organic matter, what is left when the fresh plant matter has gone. The question of what that leftover is made of was settled, for most of the twentieth century, by one book. In 1936 Selman Waksman of Rutgers University in New Jersey, later famous for the antibiotic streptomycin, published *Humus*, a survey of everything then known about it.[^waksman]"
+          "text": "Dirt's *Organic matter and compost* introduced humus as the dark, enduring fraction of soil organic matter remaining after fresh plant debris breaks down. For much of the twentieth century, soil science explained its composition through one influential book: *Humus* (1936), by Rutgers University microbiologist Selman Waksman, who later became famous for antibiotics.[^waksman]"
         },
         {
           "type": "text",
-          "text": "Waksman's answer seemed to follow from the chemistry. When plant matter rots, the sugars and cellulose go first, and the lignin last. So humus, he argued, was mostly lignin, altered by the microbes and joined to proteins from their bodies. Lesson 1's brown-rot cubes fit his picture well: lignin, changed, and lasting for decades. Textbooks taught a version of this for sixty years, and many gardening books still do."
+          "text": "Waksman's reasoning looked straightforward from the chemistry of decay. Because sugars and cellulose disappear quickly while tough lignin lingers longest, he proposed that humus consisted primarily of microbially altered lignin bound to proteins, a picture that echoed lesson 1's persistent brown-rot wood cubes. Textbooks taught variations of that lignin theory for sixty years, and many gardening manuals still repeat it."
         },
         {
           "type": "text",
-          "text": "Two lines of evidence have since turned it over. One came from the forest floor on a set of islands in northern Sweden; the other from following labelled carbon through soil in the laboratory. Both point the same way: most of the lasting part of a soil was never lignin. It was made by living things, mostly underground."
+          "text": "Two independent streams of research overturned that consensus: long-term forest floor profiles from remote islands in northern Sweden, and laboratory experiments tracking isotopically labeled carbon through soil. Together they revealed that most long-lived soil carbon builds from microbial bodies grown largely underground rather than leftover plant lignin."
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Lakes Hornavan and Uddjaure, near Arjeplog in Swedish Lapland, hold hundreds of forested islands. Lightning strikes big islands more often than small ones, so the forests on big islands burn every few centuries, while some small islands have gone thousands of years without a fire. On those, the forest floor has never been burned off, and its dark humus has piled up, layer on layer, for millennia. The islands are a natural experiment in how a forest floor builds up over time."
+          "text": "Lakes Hornavan and Uddjaure near Arjeplog in Swedish Lapland are dotted with hundreds of forested islands. Because lightning hits large islands far more frequently than small ones, forests on big islands burn every few centuries while tiny islands can escape fire for millennia, letting deep layers of unburned humus accumulate undisturbed over thousands of years."
         },
         {
           "type": "text",
-          "text": "In 2013 Karina Clemmensen, Björn Lindahl and colleagues at the Swedish University of Agricultural Sciences sampled the forest floor of 30 of these islands layer by layer. They dated each layer's carbon from its carbon-14, using the extra carbon-14 the atomic bomb tests of the 1950s and 1960s put into everything alive then to model how fast carbon moved down through the layers, and identified the fungi in each layer from their DNA.[^bomb] If the humus was built from fallen needles, the litter fungi that rot needles should have dominated it. Instead, the litter fungi lived only in the top few centimetres. Below, in the old humus, almost all the fungi were the root fungi of the trees and shrubs. A root fungus lives on sugar the tree sends down through its roots, so its body is made of carbon that came from below, and the dating showed that the carbon in those layers had arrived from below rather than as needles from above."
+          "text": "In 2013, Karina Clemmensen, Björn Lindahl, and colleagues at the Swedish University of Agricultural Sciences sampled the humus profiles of 30 islands slice by slice. They tracked carbon age using \"bomb carbon\" (the spike of carbon-14 injected into the atmosphere by 1950s and 1960s nuclear tests) to model how fast carbon moved downward, and sequenced fungal DNA in each layer.[^bomb] If fallen needles built the humus, surface litter-rotting fungi should have dominated throughout. Instead, litter fungi occupied only the top few centimeters, while deeper, older humus layers were packed overwhelmingly with DNA from tree and shrub root fungi. Because root fungi feed on sugars piped downward through living roots, both the DNA and radiocarbon profiles showed that deep humus carbon had entered directly from below."
         },
         {
           "type": "diagram",
@@ -45,7 +45,7 @@
         },
         {
           "type": "text",
-          "text": "Their estimate was that 50 to 70 per cent of the carbon stored in the forest floor came from roots and the fungi on them, not from the needles and leaves falling on top. Fungi's *Do trees share through fungi?* described the trade: a tree pays its root fungi in sugar. The fungi build that sugar into threads, and as the threads die their remains collect in the humus. Much of the forest floor is old fungus."
+          "text": "Clemmensen's team estimated that 50 to 70 percent of the carbon stored in those forest floors originated from living roots and their symbiotic fungi rather than needles falling on top. As Fungi's *Do trees share through fungi?* described, trees feed root fungi sugar in exchange for water and minerals; those fungi spin sugar into fungal threads, and when those threads die, their remains pile up into deep, dark humus."
         },
         {
           "type": "diagram",
@@ -63,15 +63,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Dirt's footnote on humus named the new view: a large share of the lasting organic matter in soil is **microbial necromass**, the dead bodies of fungi and bacteria, held on the surfaces of clay and silt or sealed inside crumbs where no microbe can reach it. Measurements of the remains of microbial cell walls in farm, grassland and forest soils put this necromass at roughly a third to a half or more of their organic carbon, and in most soils the fungal remains outweigh the bacterial ones.[^amino]"
+          "text": "Soil ecologists now recognize that a large share of enduring soil organic matter is **microbial necromass**: dead remnants of fungal and bacterial cells clinging tightly to clay and silt grains or tucked inside microscopic crumbs out of reach of decomposers. Assays of microbial cell-wall compounds across croplands, grasslands, and forests estimate that necromass makes up roughly a third to half or more of total soil organic carbon, with fungal remains usually outweighing bacterial ones.[^amino]"
         },
         {
           "type": "text",
-          "text": "What protects it is where it sits more than what it is made of. A fungal wall's chitin, left loose in a dish of soil, is eaten within weeks. Bound to a clay surface, the same molecule can last for centuries, because the microbe that would eat it cannot get its enzymes into the right position, or cannot get into a pore far finer than itself. Some fungal walls carry dark **melanin** as well, which slows their decay further."
+          "text": "Physical shelter protects this carbon far more than chemical toughness does. Chitin from fungal cell walls breaks down within weeks when left exposed in a laboratory dish, yet glued tightly onto a clay mineral face or sealed inside a sub-micron pore, that same molecule can persist for centuries because later microbes cannot reach it with their enzymes. Dark **melanin** pigments woven into certain fungal cell walls slow breakdown further still."
         },
         {
           "type": "text",
-          "text": "Soil scientists now split soil organic matter in two. **Particulate** organic matter is plant fragments: bits of leaf and root, charcoal, and lesson 1's brown-rot cubes. It is light, it floats off when soil is shaken in a liquid denser than water, and it lasts years to decades. **Mineral-associated** organic matter is the microbial remains and small molecules stuck to clay and silt. It lasts decades to centuries, and it is most of the carbon in most garden soils."
+          "text": "Modern soil science therefore divides soil organic matter into two functional pools. **Particulate** organic matter consists of recognizable plant fragments (shredded leaves, dead roots, charcoal, and lesson 1's brown-rot cubes) that are light enough to float in a dense liquid and typically cycle over years to decades. **Mineral-associated** organic matter consists of microbial necromass and small dissolved molecules bonded directly to clay and silt surfaces, lasting decades to centuries and making up the bulk of carbon in most garden soils."
         }
       ]
     },
@@ -80,7 +80,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "If lasting soil is built from microbial bodies, then the food that makes the most bodies makes the most lasting soil. In 2013 and 2015 Francesca Cotrufo and her colleagues at Colorado State University set this out and tested it, following labelled carbon from litter into soil. Lesson 3's ledger shows why, with one change: the share of carbon microbes keep is not fixed. They keep a larger share of easy food, sugars and young plant tissue, as body, and breathe out more of hard food such as lignin. So sugary leaves and roots, which rot fast, put more microbial carbon onto the minerals than lignin-rich wood, which rots slowly and mostly goes to the air or stays as fragments.[^debate]"
+          "text": "If microbial bodies form the raw material for long-lived soil carbon, then whatever feeds microbes most efficiently builds the most lasting humus. In 2013 and 2015, Colorado State University soil scientist Francesca Cotrufo and colleagues laid out and tested this idea using isotopically labeled litter. Extending lesson 3's carbon ledger, microbes do not keep a fixed fraction of every food: they convert a much higher share of simple sugars and tender young leaves into new cell mass while respiring away a larger share of tough lignin. Fast-rotting leaves and root exudates therefore funnel more microbial carbon onto mineral surfaces than slow-rotting woody debris, which mostly returns to the air or lingers as loose fragments.[^debate]"
         },
         {
           "type": "interactive_diagram",
@@ -90,7 +90,7 @@
         },
         {
           "type": "text",
-          "text": "Roots have one more advantage: they die inside the soil, already pressed against the minerals, and their fungi reach into the smallest pores. That fits what Clemmensen found under the island forests. The model also shows the limit. Mineral surfaces can hold only so much, and a sandy soil with little clay and silt has little room. In the volcanic ash soils common in the Pacific Northwest, iron and aluminium minerals do the binding and hold far more than their clay would suggest. A soil that is full can take no more; extra organic matter still feeds its life but is breathed out within a few years."
+          "text": "Roots enjoy a second edge: they grow and die right inside mineral soil, with symbiotic fungi threading into tiny pores already touching clay and silt, matching Clemmensen's island findings. Mineral surfaces also impose a storage ceiling. Coarse sandy soils offer very little surface area to bind necromass, whereas volcanic ash soils common across the Pacific Northwest hold far more carbon than their clay content alone predicts because reactive iron and aluminum minerals bind organic molecules tightly.[^andisol] Once a soil's mineral surfaces fill up, additional organic matter still fuels soil organisms before cycling back out as carbon dioxide within a few years."
         }
       ]
     },
@@ -99,18 +99,18 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The two kinds of organic matter do different work in a bed. The particulate kind is the sponge. Lesson 1's brown-rot residue holds more than its own weight in water, and leaf fragments and compost hold water in their own pores. It is also food: it feeds the fungi and the rest of the web described in Dirt's *The living soil*."
+          "text": "Both organic-matter pools perform distinct jobs in a garden bed. Particulate fragments act as a moisture sponge (like lesson 1's water-holding brown-rot cubes and porous compost) while serving as the active food supply for fungi, springtails, and the broader soil web from Dirt's *The living soil*."
         },
         {
           "type": "text",
-          "text": "The mineral-associated kind does its work where it sits. Its many acid groups carry negative charges that hold calcium, potassium, magnesium and ammonium against rain, in the way Dirt's *Feeding plants* describes for humus and clay. And the fungal threads and microbial glues that make it also bind mineral grains into the crumbs of Dirt's *Crumb and soil structure*, whose fine pores hold water and whose larger ones let air in."
+          "text": "Mineral-associated organic matter works right on the mineral surfaces. Its abundant acidic chemical groups carry negative charges that hold calcium, potassium, magnesium, and ammonium against leaching rain (Dirt's *Feeding plants*). Meanwhile, fungal hyphae and sticky microbial secretions glue silt and clay into the water-stable soil crumbs of Dirt's *Crumb and soil structure*, balancing fine water-storing pores with wider air channels.[^glomalin]"
         },
         {
           "type": "key_ideas",
           "title": "Hold on to",
           "points": [
-            "Fragments of plants, including brown-rot residue, are the sponge and the food; they last years to decades.",
-            "Microbial remains bound to minerals are the lasting part; they hold nutrients and help build crumbs."
+            "Particulate plant fragments (including brown-rot residue) act as moisture sponges and microbial fuel over years to decades.",
+            "Mineral-associated microbial remains form the lasting pool, retaining plant nutrients and helping stabilize soil crumbs."
           ]
         }
       ]
@@ -120,18 +120,18 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the leading view, the lasting part of a garden soil is built mostly by what lives in it, so the work is to keep that life fed. Living roots feed it every day, and their fungi carry the carbon into the fine pores; a bed with a crop or a cover crop in it for most of the year builds more lasting soil than a bed left bare. Digging breaks the crumbs that seal the remains in and the fungal threads that build them."
+          "text": "In the leading view, living microbes build most enduring soil carbon, so good soil care comes down to keeping roots and microbes steadily fed. Active roots leak sugars daily while their fungi carry carbon deep into fine mineral pores, so keeping beds planted with crops or winter cover crops builds more lasting soil than leaving bare dirt exposed. Skipping heavy digging protects both the fragile fungal networks and the crumbs that keep necromass sealed away from rapid breakdown."
         },
         {
           "type": "text",
-          "text": "Feed both kinds of organic matter. Green material, compost and roots feed the microbes that make the lasting part. Wood chips, leaves and straw on the surface make the sponge and feed the fungi, and in time they rot into the soil too. A bed that already has plenty of compost added every year is probably near its limit for the lasting kind, and the yearly topping up of Dirt's *Organic matter and compost* is feeding its life rather than banking more carbon. That is still the reason to do it."
+          "text": "Balanced beds benefit from feeding both pools: tender green residues, compost, and living roots fuel microbial biomass for the mineral-bound pool, while surface wood chips, autumn leaves, and straw build the water-holding sponge and gradually weather downward. A heavily composted vegetable bed may already sit close to its mineral-binding cap, yet continuing the seasonal top-dressing recommended in Dirt's *Organic matter and compost* keeps the living food web active and nutrient cycling steady."
         },
         {
           "type": "key_ideas",
           "title": "Try it",
           "points": [
-            "Shake a tablespoon of garden soil hard in a jar of water and let it settle overnight. The bits floating on top or lying loose on the surface are particulate organic matter (soil scientists float off the rest with a denser liquid); the dark colour of the settled soil itself is mostly the mineral-bound kind.",
-            "Sow a winter cover crop, such as crimson clover, cereal rye or field beans, in a bed that would otherwise lie bare from October to April."
+            "Shake a tablespoon of garden soil vigorously in a jar of water and let it settle overnight. Loose bits floating at the top or resting on the sediment surface are particulate organic matter (labs float off denser pieces with heavier liquids), while the dark color coating the settled silt and clay is mostly mineral-associated organic matter.",
+            "Sow a winter cover crop such as crimson clover, cereal rye, or field beans in any bed that would otherwise sit bare from October through April."
           ]
         }
       ]
@@ -154,7 +154,7 @@
                   "Charcoal from old fires"
                 ],
                 "answer": 0,
-                "why": "Since lignin rots last, Waksman argued that what lasts in soil is mostly altered lignin. Later work found most lasting soil carbon is microbial remains instead."
+                "why": "Because lignin breaks down slowest, Waksman proposed that lasting humus consisted mostly of altered lignin joined to proteins, a view later displaced by microbial necromass."
               },
               {
                 "ask": "On Swedish lake islands, where did Clemmensen's group find most of the carbon in the old humus had come from?",
@@ -164,7 +164,7 @@
                   "Mosses growing on the surface"
                 ],
                 "answer": 0,
-                "why": "Bomb-carbon dating and DNA showed litter fungi only near the top; below, root fungi dominated, and 50 to 70 per cent of the stored carbon came from below."
+                "why": "Bomb-carbon modeling and fungal DNA showed surface litter fungi only in the top few centimeters, with roots and root-associated fungi supplying 50 to 70 percent of stored humus carbon."
               },
               {
                 "ask": "Why does a fungal cell wall that is eaten within weeks in a dish last for centuries in some soils?",
@@ -174,7 +174,7 @@
                   "Cold soil stops all decay"
                 ],
                 "answer": 0,
-                "why": "Mineral-associated organic matter is protected by where it sits: on mineral surfaces and in pores too fine for microbes."
+                "why": "Physical protection (chemical bonding to mineral faces and entrapment inside sub-micron pores) keeps decomposers and their enzymes from reaching mineral-associated organic matter."
               },
               {
                 "ask": "A kilogram of carbon goes into soil as fresh leaves, another as wood chips. Which is likely to leave more carbon bound to minerals after decades, and why?",
@@ -184,7 +184,7 @@
                   "Neither leaves any; it all goes to the air"
                 ],
                 "answer": 0,
-                "why": "Microbes keep a larger share of easy food as body, and their remains are what bind to minerals. Wood mostly goes to the air or stays as fragments."
+                "why": "Microbes convert a larger fraction of easily digested leaves into cell biomass, supplying more necromass to bond onto mineral surfaces, whereas wood mostly respires away or stays as fragments."
               },
               {
                 "ask": "A bed has had 5 cm of compost every year for twenty years. Why might more compost no longer raise its lasting organic matter?",
@@ -194,7 +194,7 @@
                   "Old compost slowly weathers back into clay and silt, so the bed only gains minerals"
                 ],
                 "answer": 0,
-                "why": "Clay, silt, iron and aluminium set a limit on mineral-bound matter. Past it, extra organic matter still feeds the soil's life but does not accumulate."
+                "why": "Available surfaces on clay, silt, iron, and aluminum minerals set a saturation cap on mineral-bound carbon; extra additions still fuel soil life before respiring away."
               }
             ]
           }
@@ -206,22 +206,32 @@
     "waksman": {
       "kind": "digression",
       "title": "From humus to streptomycin",
-      "text": "Waksman spent his career on soil microbes. Looking for soil organisms that kill bacteria, his laboratory found streptomycin in 1943, in an actinomycete, the first drug that worked against tuberculosis, and he received the Nobel Prize in 1952."
+      "text": "Waksman built his career screening soil microbes for compounds that killed harmful bacteria. In 1943, PhD student Albert Schatz working in Waksman's Rutgers laboratory isolated **streptomycin** from a soil actinomycete (*Streptomyces griseus*), producing the first drug that worked against tuberculosis. Waksman alone received the 1952 Nobel Prize in Physiology or Medicine, sparking a lasting dispute over credit with Schatz."
     },
     "bomb": {
       "kind": "technical",
       "title": "Bomb carbon",
-      "text": "Atmospheric nuclear tests nearly doubled the carbon-14 in the air by 1963. Since the test ban the excess has been falling year by year as it mixes into the oceans and plants. Carbon fixed by a plant in a given year carries that year's level, so the carbon-14 in a soil layer shows roughly when its carbon left the air, to within a few years for recent decades."
+      "text": "Above-ground nuclear weapons tests nearly doubled atmospheric carbon-14 by 1963 before the Test Ban Treaty sent levels steadily declining as oceans and plants absorbed the spike. Because every leaf and root locks in the atmospheric carbon-14 level of the year it grew, measuring carbon-14 down a soil profile clocks recent carbon inputs to within a few years."
     },
     "amino": {
       "kind": "technical",
       "title": "Counting dead microbes",
-      "text": "Necromass is measured through amino sugars, building blocks of cell walls: glucosamine, mostly from fungal chitin, and muramic acid, found only in bacterial walls. Converting them to total necromass takes assumed factors, so the shares carry wide uncertainty; a 2019 review by Chao Liang and colleagues gave the most-cited estimates."
+      "text": "Soil labs estimate microbial necromass by measuring amino sugars from cell walls: glucosamine (derived mainly from fungal chitin) and muramic acid (found exclusively in bacterial walls). Converting those markers into total carbon requires conversion factors with substantial uncertainty; a widely cited 2019 synthesis by Chao Liang and colleagues compiled the main global estimates."
     },
     "debate": {
       "kind": "digression",
       "title": "An argument still running",
-      "text": "The microbial route is the leading view, not a settled law. Some studies find that wood and other lignin-rich inputs add more lasting carbon than the model allows, often as charcoal or residue held in crumbs, and several, such as Noah Sokol and Mark Bradford's of 2019, find roots far more efficient than leaves at making mineral-bound matter, which fits Clemmensen's islands."
+      "text": "Soil carbon science is still evolving. Several studies show that woody, lignin-rich inputs can contribute more lasting carbon than simple efficiency models predict (especially as wildfire charcoal or fragments locked inside crumbs), while work such as Noah Sokol and Mark Bradford's 2019 experiments found that living roots build mineral-associated carbon far more efficiently than surface leaves, aligning closely with Clemmensen's Swedish islands."
+    },
+    "andisol": {
+      "kind": "technical",
+      "title": "Volcanic ash soils",
+      "text": "Across Oregon, Washington, and Idaho, ancient volcanic ash falls weathered into fluffy, dark soils called **Andisols**. Instead of ordinary flat clay plates, weathered volcanic glass forms microscopic hollow spheres and threads of non-crystalline aluminum and iron minerals (such as allophane and imogolite) with enormous surface area, locking up far more organic carbon than standard clay soils."
+    },
+    "glomalin": {
+      "kind": "technical",
+      "title": "Sticky microbial glues",
+      "text": "Soil microbes cement loose mineral grains into crumbs using a mix of living fungal threads and sticky extracellular secretions: bacterial polysaccharides and tough, hydrophobic fungal proteins often measured as **glomalin-related soil protein**. That biological glue keeps soil aggregates from slaking into mud during heavy winter rains."
     }
   }
 }

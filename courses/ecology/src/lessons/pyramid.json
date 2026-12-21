@@ -8,6 +8,7 @@
       "title": "A young man and a bog lake",
       "blocks": [
         {"type": "text", "text": "Cedar Bog Lake, north of Minneapolis, is small and shallow: a few acres of open water, nowhere much deeper than a tall person, slowly filling in with peat and turning into bog. In the late 1930s a graduate student at the University of Minnesota, Raymond Lindeman, chose it for his doctorate. With his wife Eleanor, he spent several years sampling everything that lived in it, through all seasons, including through holes in the winter ice: the algae and water plants, the tiny animals that ate them, the insect larvae and fish that ate those, and the bacteria in the ooze at the bottom.[^eleanor]"},
+        {"type": "diagram", "id": "photo", "caption": "Cedar Bog Lake from the air, with the bog closing in around its open water.", "options": {"photo": "cedar-bog-lake", "aspect": 1.48}},
         {"type": "text", "text": "Ecologists before him had described food chains: who eats whom. Lindeman wanted to measure them. He converted every sample into the energy it contained, in calories, and asked how much energy flowed from each **trophic level**, or feeding level, to the next: from sunlight to plants, plants to plant-eaters, plant-eaters to meat-eaters. It was a new way to look at a lake, as a machine that energy runs through."},
         {"type": "text", "text": "In 1941 he went to Yale to work with G. Evelyn Hutchinson, and wrote the results up as a short, bold paper. The journal *Ecology* turned it down: its reviewers, two distinguished lake scientists, thought it too theoretical, built on too little data.[^reviewers] Hutchinson argued for it, and it was accepted. By then Lindeman was seriously ill with liver disease. He died in June 1942, aged 26, a few months before “The trophic-dynamic aspect of ecology” appeared. It became one of the most cited papers in the subject."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Raymond Lindeman measured the energy in every level of Cedar Bog Lake's food chain in the late 1930s.", "His 1942 paper treated a lake as energy flowing through **trophic levels**, or feeding levels."]}
@@ -80,11 +81,11 @@
     }
   ],
   "summary": [
-    "**Each feeding level passes on only a share.** Roughly a tenth reaches the next level as a rule of thumb, really from 2 to 25 percent, and most of the rest ends as heat.",
-    "**Warm-blooded animals pass on least.** A lion turns only a few percent at most of its food into new lion.",
-    "**Food chains are short and top predators rare.** After four or five levels there is not enough energy left.",
-    "**Pyramids of mass can stand on their point.** Fast-growing ocean algae can weigh less at any moment than the animals eating them, but the energy made each year always forms a pyramid.",
-    "**Matter cycles, but energy flows through.** Atoms are reused for ever, while energy enters as sunlight and leaves as heat."
+    "**Each feeding level passes on only a fraction.** Roughly a tenth moves up as a rule of thumb, actually 2 to 25 percent, while most of the rest escapes as heat.",
+    "**Warm-blooded animals pass on the smallest share.** A lion converts at most a few percent of what it eats into new lion.",
+    "**Energy loss keeps chains short and predators scarce.** After four or five feeding levels, too little energy remains to support another tier.",
+    "**Biomass pyramids can flip, unlike energy pyramids.** Fast-growing ocean algae can weigh less at any moment than their grazers, yet yearly energy production always forms a pyramid.",
+    "**Matter cycles continuously while energy flows through.** Atoms are reused forever, whereas energy enters as sunlight and leaves as heat."
   ],
   "journal": [],
   "footnotes": {

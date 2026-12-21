@@ -8,6 +8,7 @@
       "title": "De Mairan's cupboard",
       "blocks": [
         {"type": "text", "text": "The sensitive plant, mimosa, is known for folding its leaflets when touched. It also folds them every evening and opens them every morning, as if asleep. In 1729 Jean-Jacques d'Ortous de Mairan, a French astronomer better known for his work on the aurora, wondered whether the plant was simply responding to the sun. He put one in a dark cupboard, where it could not see daylight at all, and looked in on it."},
+        {"type": "diagram", "id": "photo", "caption": "The sensitive plant, *Mimosa pudica*, with its leaflets open in daylight.", "options": {"photo": "mimosa", "aspect": 1.33}},
         {"type": "text", "text": "The leaves went on opening in the morning and folding in the evening for days, in the dark. De Mairan published a short note and left it there.[^linnaeus] Others repeated it with the room temperature held steady, to rule out the daily warming and cooling. The plant was keeping time by itself. Later work found that, left alone in constant conditions, the rhythm runs a little longer or shorter than 24 hours, so it drifts slowly out of step with the real day. An outside cue the cupboard failed to shut out, such as some daily change in the air, would keep exact 24-hour time. A rhythm that drifts must come from inside the plant."},
         {"type": "text", "text": "Nearly every living thing has such a clock, called **circadian**, from Latin for about a day. In plants it is a loop of genes, each switching the next on or off, that takes about a day to go round. Each morning's light nudges it back into step. It lets a plant get ready for dawn before dawn comes, opening its stomata and making the proteins of photosynthesis in advance, and it lets the plant measure how long the night has been."}
       ]
@@ -68,10 +69,10 @@
     }
   ],
   "summary": [
-    "**Plants keep time with an inner clock.** De Mairan's mimosa kept opening and folding its leaves in a dark cupboard in 1729, with no sunlight to follow.",
-    "**Many plants flower by day length.** Short-day plants flower as days shorten and long-day plants as they lengthen, a calendar that falls on the same dates whatever the weather.",
-    "**The plant times the night, not the day.** A minute of light at midnight is enough to stop a short-day plant from flowering.",
-    "**Low red to far-red light means shade.** Leaves absorb red and pass far-red, so phytochrome, switched on by red and off by far-red, lets a seedling sense neighbours above it."
+    "**Plants track daily rhythms with an internal clock.** In 1729, de Mairan saw a mimosa keep opening and folding its leaves inside a dark cupboard without any sunlight to cue it.",
+    "**Many plants time flowering by seasonal day length.** Short-day plants bloom as days shrink and long-day plants as days stretch, giving a calendar that holds steady despite shifting weather.",
+    "**Plants measure continuous night length, not daylight.** Even a single minute of light at midnight is enough to stop a short-day plant from flowering.",
+    "**Low red to far-red light signals overhead shade.** Leaves absorb red light while letting far-red pass, so phytochrome switches between both wavelengths and warns a seedling of neighbors above."
   ],
   "journal": [],
   "footnotes": {

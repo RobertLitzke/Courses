@@ -16,6 +16,7 @@
       "blocks": [
         {"type":"text","text":"In the Solar System, the further a planet is from the Sun, the slower it goes: Mercury races round at 48 kilometres a second, Neptune plods at 5. Nearly all the mass is in the middle, so the pull fades with distance and the outer planets need less speed to stay in orbit. A spiral galaxy's light is concentrated towards its middle too, so its outer stars ought to orbit more slowly, the same way. Plot how fast things orbit against distance from the centre, a graph called a **rotation curve**, and you'd expect it to rise and then fall away."},
         {"type":"text","text":"In the 1970s Vera Rubin and Kent Ford at the Carnegie Institution in Washington, using a sensitive new spectrograph Ford had built, measured the speeds of glowing gas clouds across spiral galaxy after spiral galaxy, by the Doppler shifts of their light.[^rubin] The curves didn't fall. They rose and then stayed flat, out to the faintest edges of the starlight. At about the same time, the Dutch astronomer Albert Bosma used radio telescopes to follow the cold hydrogen gas that extends far beyond the stars. Out there, where there is almost no light at all, the gas was still going round just as fast."},
+        {"type":"diagram","id":"photo","caption":"Vera Rubin measuring spectra at the Carnegie Institution in 1974.","options":{"photo":"vera-rubin","aspect":1.26}},
         {"type":"interactive_diagram","id":"rotation","caption":"A spiral galaxy's rotation curve: orbit speed against distance from the centre. The dots are measurements; the line is what the mass you include predicts.","task":"Make a prediction, then add unseen mass until the prediction fits","goal":"flat","aspect_ratio":1.67},
         {"type":"key_ideas","title":"Hold on to","points":["The outer parts of galaxies orbit too fast for the mass we can see. Either there is a lot of unseen mass, or gravity behaves differently far out."]}
       ]
@@ -33,6 +34,7 @@
       "blocks": [
         {"type":"text","text":"Most of the ordinary matter in a cluster of galaxies is not in the galaxies at all. It is in thin gas between them, heated to tens of millions of degrees, glowing in X-rays. And the total mass of a cluster can be mapped independently, by the way it bends the light of more distant galaxies behind it: the gravitational lensing of *The Sun bends starlight*."},
         {"type":"text","text":"In 2006 astronomers led by Douglas Clowe looked at a pair of clusters, nicknamed the Bullet Cluster, that had collided head-on about 150 million years before the light we see left them. The galaxies, mostly empty space with stars far apart, sailed past one another. The hot gas clouds of the two clusters slammed into each other, slowed, and were left behind in the middle. So most of the ordinary matter is in the middle. But the lensing map shows most of the mass is out with the galaxies, on either side, having passed straight through as the galaxies did."},
+        {"type":"diagram","id":"photo","caption":"The Bullet Cluster. The pink is the hot gas, seen in X-rays; the blue shows where the mass is, worked out from how it bends the light of galaxies behind.","options":{"photo":"bullet-cluster","aspect":1.38}},
         {"type":"diagram","id":"bullet","caption":"The Bullet Cluster, drawn simply. The hot gas (pink) was left in the middle; the mass, mapped by lensing (blue), went on with the galaxies."},
         {"type":"text","text":"If gravity simply followed the ordinary matter under a different law, it should be centred on the gas. It isn't. Something with mass, which doesn't collide as gas does, passed through. Modified-gravity theories have struggled to explain this without adding unseen matter of their own."}
       ]
@@ -70,10 +72,10 @@
     }
   ],
   "summary": [
-    "**Galaxies move as if they hold unseen mass.** Galaxies in clusters move too fast for the mass we see, and the outer stars of spirals orbit as fast as the inner ones.",
-    "**Unseen mass or modified gravity must explain it.** Either unseen mass is pulling, as Neptune pulled Uranus, or the law of gravity changes, as Mercury's orbit required.",
-    "**Several tests favour unseen mass.** In the Bullet Cluster the mass passed through with the galaxies while the gas stayed behind, and early ripples grow too slowly without it.",
-    "**Dark matter is not ordinary atoms.** Ordinary matter is about a sixth of all matter, yet decades of searches have caught no dark matter particle."
+    "**Galaxies move faster than visible matter allows.** Cluster galaxies move too fast for the mass we see, and outer stars in spirals orbit just as fast as inner ones.",
+    "**Hidden mass or modified gravity must explain it.** The extra pull comes either from unseen matter, like Neptune tugging Uranus, or from changed gravity, as Mercury's orbit required.",
+    "**Several lines of evidence favor dark matter.** In the Bullet Cluster, mass passed through with the galaxies while gas stayed behind, and early ripples grow too slowly without it.",
+    "**Dark matter is not ordinary atoms.** Ordinary matter makes up about a sixth of all matter, yet decades of searches have caught no dark matter particle."
   ],
   "journal": [],
   "footnotes": {

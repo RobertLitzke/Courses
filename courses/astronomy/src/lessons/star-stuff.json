@@ -9,7 +9,8 @@
       "blocks": [
         {"type":"text","text":"On the evening of 11 November 1572, Tycho Brahe, the nobleman with the metal nose from *Planets that loop backwards*, was walking home from his laboratory when he noticed a star in Cassiopeia where no star should be. It was brighter than Venus. He didn't trust his own eyes and called his servants out to look. They saw it too."},
         {"type":"text","text":"This mattered more than it sounds. Since Aristotle, everyone had agreed that the heavens beyond the Moon were perfect and unchanging; anything new in the sky, like a comet, must be close by, in the air. Tycho measured the new star carefully against its neighbours, night after night, and found it didn't shift at all, as something near the Earth would. It was far beyond the Moon. The unchanging heavens had changed. The star stayed visible for sixteen months, then faded away, and Tycho's little book about it[^nova] made his name."},
-        {"type":"text","text":"Tycho's new star was what we now call a **supernova**: a star blowing itself apart, for a few weeks outshining a whole galaxy of a hundred billion stars. Tycho's was the white-dwarf kind from *Stars that shouldn't exist*. Another blazed up in 1604 and Kepler watched that one. There hasn't been one visible to the naked eye in our galaxy since."}
+        {"type":"text","text":"Tycho's new star was what we now call a **supernova**: a star blowing itself apart, for a few weeks outshining a whole galaxy of a hundred billion stars. Tycho's was the white-dwarf kind from *Stars that shouldn't exist*. Another blazed up in 1604 and Kepler watched that one. There hasn't been one visible to the naked eye in our galaxy since."},
+        {"type":"diagram","id":"photo","caption":"What is left of Tycho's star: a shell of hot gas still spreading outwards, photographed in X-rays by the Chandra telescope.","options":{"photo":"tycho-remnant","aspect":1}}
       ]
     },
     {
@@ -42,6 +43,7 @@
       "title": "Caught in the act",
       "blocks": [
         {"type":"text","text":"On 23 February 1987, a star blew up in the Large Magellanic Cloud, a small galaxy next to ours, 168,000 light years away: the nearest supernova seen since Kepler's. A few hours before anyone saw the light, giant underground tanks of water in Japan, the United States and Russia, built to look for other things, recorded a burst of two dozen neutrinos within thirteen seconds. Those few particles, out of an estimated ten billion trillion trillion trillion trillion that the collapsing core gave out, were the core's own announcement that it had become a neutron star. It is the same trick that proved the Sun's fusion in *What makes the Sun shine?*"},
+        {"type":"diagram","id":"photo","caption":"Supernova 1987A, photographed by Hubble seven years on: rings of gas the star shed long before, lit up by the flash, round the debris in the middle.","options":{"photo":"sn-1987a","aspect":0.95}},
         {"type":"text","text":"Heavy stars make the elements up to iron, and some heavier ones. But the very heaviest, like gold, platinum and uranium, need a sudden flood of neutrons, far more than most stars can supply. On 17 August 2017, detectors in the United States and Italy felt the ripples in space from two neutron stars spiralling together and merging, 130 million light years away. Telescopes all over the world turned to the spot and watched the wreckage glow and fade over days, with the colours of freshly made heavy elements in its light: a quantity of gold and platinum estimated at many times the mass of the Earth. How much of the universe's gold comes from mergers like this, and how much from rare kinds of exploding star, is still argued about."},
         {"type":"interactive_diagram","id":"origins","caption":"The periodic table, coloured by where each element was mostly made (simplified from Jennifer Johnson's chart). Gold is outlined.","task":"Make a prediction, then switch on every source of elements","goal":"all","aspect_ratio":1.6}
       ]
@@ -68,10 +70,10 @@
     }
   ],
   "summary": [
-    "**Elements heavier than helium were made in stars.** The Big Bang made almost only hydrogen and helium, so our carbon, oxygen, calcium and iron came from stars.",
-    "**Fusion releases energy only up to iron.** Iron is the bottom of the valley, and heavier elements give energy by splitting.",
-    "**Heavy stars end when their iron core collapses.** They burn in layers, each stage faster, from hydrogen for millions of years to silicon for a day, then explode.",
-    "**Supernovae and neutron-star mergers make heavy elements.** Neutrinos came from supernova 1987A, and newly made heavy elements glowed in the 2017 neutron-star merger."
+    "**Stars built the elements heavier than helium.** Because the Big Bang produced almost only hydrogen and helium, our carbon, oxygen, calcium, and iron came from stars.",
+    "**Fusion stops releasing energy at iron.** Iron sits at the bottom of the energy valley, while heavier elements release energy by splitting.",
+    "**An iron core ends a massive star.** Heavy stars burn in faster and faster layers, from hydrogen for millions of years to silicon for a day, before collapsing and exploding.",
+    "**Exploding stars and mergers make heavy elements.** Neutrinos arrived from supernova 1987A, and newly formed heavy elements glowed in the 2017 neutron-star merger."
   ],
   "journal": [],
   "footnotes": {

@@ -76,6 +76,12 @@
         {
           "type": "text",
           "text": "A larger one had already been found. In the Malheur National Forest in eastern Oregon, a honey fungus that kills conifers by attacking their roots was mapped around 2000 across about 965 hectares, nearly ten square kilometres, all one individual by its markers. Its age is very uncertain, somewhere between about two and eight thousand years.[^malheur]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Honey fungus, *Armillaria ostoyae*, the kind that makes up the giant in Oregon. Each clump of mushrooms is a small outlet of a mycelium that may cover a whole hillside.",
+          "options": {"photo": "honey-fungus", "aspect": 1.5}
         }
       ]
     },

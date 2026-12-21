@@ -1,167 +1,107 @@
 [
- {
-  "lesson": "floods",
-  "part": "January 2009",
-  "after": "By 8 January the Snoqualmie had risen to one of the largest floods ever measured",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The Snoqualmie valley in flood: the river out of its banks across the farmland below Fall City and Carnation.",
-   "options": {
-    "photo": "snoqualmie-valley-flood",
-    "aspect": 1.5
-   }
+  {
+    "lesson": "floods",
+    "part": "January 2009",
+    "after": "By 8 January the Snoqualmie had risen to one of the largest floods ever measured",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "The Snoqualmie valley in flood: the river out of its banks across the farmland below Fall City and Carnation.",
+      "options": {
+        "photo": "snoqualmie-valley-flood",
+        "aspect": 1.5
+      }
+    },
+    "search": "Wikimedia Commons, Category:Snoqualmie River or Category:Floods in Washington (state); January 2009 flood photos if any; Flickr CC BY/BY-SA (no NC, no WSDOT Flickr which is NC-ND) Dec 2026: Commons has only File:Snoqualmie River.jpg (CC0, high water in forest, not the valley floor); Flickr CC searches found nothing."
   },
-  "search": "Wikimedia Commons, Category:Snoqualmie River or Category:Floods in Washington (state); January 2009 flood photos if any; Flickr CC BY/BY-SA (no NC, no WSDOT Flickr which is NC-ND)"
- },
- {
-  "lesson": "baseflow",
-  "part": "A normal winter, a dry river",
-  "after": "In May the governor declared a drought across the whole state. By August many riv",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A western Washington river in the low water of a dry late summer: gravel bars exposed, the channel shrunk to what the ground supplies.",
-   "options": {
-    "photo": "river-low-summer",
-    "aspect": 1.5
-   }
+  {
+    "lesson": "baseflow",
+    "part": "A normal winter, a dry river",
+    "after": "In May the governor declared a drought across the whole state. By August many riv",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "A western Washington river in the low water of a dry late summer: gravel bars exposed, the channel shrunk to what the ground supplies.",
+      "options": {
+        "photo": "river-low-summer",
+        "aspect": 1.5
+      }
+    },
+    "search": "Wikimedia Commons or USGS: a western Washington river at very low summer flow, ideally August 2015 (e.g. Snoqualmie, Skokomish, Dosewallips, Cedar); search Commons 'Category:2015 Washington drought' if it exists, else 'low water' plus the river's category. Licence PD, CC0, CC BY or BY-SA only. Dec 2026: nothing found on Commons for low summer flow in western Washington."
   },
-  "search": "Wikimedia Commons or USGS: a western Washington river at very low summer flow, ideally August 2015 (e.g. Snoqualmie, Skokomish, Dosewallips, Cedar); search Commons 'Category:2015 Washington drought' if it exists, else 'low water' plus the river's category. Licence PD, CC0, CC BY or BY-SA only."
- },
- {
-  "lesson": "baseflow",
-  "part": "Gaining and losing",
-  "after": "**On a bluff.** After a wet spell, walk a beach below one of the high bluffs on ",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A bluff on Puget Sound, with seeps and wet ground partway up the face where water soaking down meets a layer it cannot pass.",
-   "options": {
-    "photo": "bluff-seep",
-    "aspect": 1.5
-   }
+  {
+    "lesson": "baseflow",
+    "part": "Gaining and losing",
+    "after": "**On a bluff.** After a wet spell, walk a beach below one of the high bluffs on ",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "A bluff on Puget Sound, with seeps and wet ground partway up the face where water soaking down meets a layer it cannot pass.",
+      "options": {
+        "photo": "bluff-seep",
+        "aspect": 1.5
+      }
+    },
+    "search": "Wikimedia Commons or USGS: a Puget Sound coastal bluff showing seepage or a landslide scar (Discovery Park, Carkeek Park, Magnolia, Whidbey Island; USGS has Puget Sound landslide and Ledgewood 2013 photos, public domain). Must show the bluff face clearly. Dec 2026: nothing on Commons; usgs.gov search lists only data releases (Mukilteo time-lapse, Woodway) with no image pages."
   },
-  "search": "Wikimedia Commons or USGS: a Puget Sound coastal bluff showing seepage or a landslide scar (Discovery Park, Carkeek Park, Magnolia, Whidbey Island; USGS has Puget Sound landslide and Ledgewood 2013 photos, public domain). Must show the bluff face clearly."
- },
- {
-  "lesson": "olympia",
-  "part": "King tides",
-  "after": "On 27 December 2022 it came together. A high king tide was predicted for that mo",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "The king tide of 27 December 2022 at Seattle, the highest water the city's gauge had recorded.",
-   "options": {
-    "photo": "seattle-king-tide-2022",
-    "aspect": 1.5
-   }
+  {
+    "lesson": "olympia",
+    "part": "King tides",
+    "after": "On 27 December 2022 it came together. A high king tide was predicted for that mo",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "The king tide of 27 December 2022 at Seattle, the highest water the city's gauge had recorded.",
+      "options": {
+        "photo": "seattle-king-tide-2022",
+        "aspect": 1.5
+      }
+    },
+    "search": "Flickr Washington King Tides Initiative group (only photos individually licensed CC BY or CC BY-SA; many are NC, skip those) or Wikimedia Commons: Alki, Harbor Avenue SW or South Park, Seattle, on 27 December 2022. If none is licensed, any Seattle-area king tide photo from Commons with water over a seawall or path, and change the caption to say which date. Dec 2026: Flickr search with CC licence filter and Openverse found no 2022 Seattle king tide photo."
   },
-  "search": "Flickr Washington King Tides Initiative group (only photos individually licensed CC BY or CC BY-SA; many are NC, skip those) or Wikimedia Commons: Alki, Harbor Avenue SW or South Park, Seattle, on 27 December 2022. If none is licensed, any Seattle-area king tide photo from Commons with water over a seawall or path, and change the caption to say which date."
- },
- {
-  "lesson": "olympia",
-  "part": "The sea under the tides",
-  "after": "The Seattle tide gauge has been measuring the water on the waterfront since 1898",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "NOAA's tide station on the Seattle waterfront, station 9447130, whose record runs from 1898.",
-   "options": {
-    "photo": "seattle-tide-gauge",
-    "aspect": 1.5
-   }
+  {
+    "lesson": "hoodcanal",
+    "part": "Watching it happen",
+    "after": "The canal is now watched closely. The University of Washington keeps moored buoy",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "A University of Washington ORCA buoy moored in Hood Canal, whose instruments profile the water several times a day.",
+      "options": {
+        "photo": "orca-buoy",
+        "aspect": 1.5
+      }
+    },
+    "search": "Wikimedia Commons or Flickr CC BY/BY-SA: \"ORCA buoy Hood Canal\" (UW Applied Physics Laboratory / NANOOS); if none is freely licensed, drop this photo Dec 2026: nothing on Commons or Openverse."
   },
-  "search": "NOAA (public domain): a photo of the Seattle tide station 9447130 (Elliott Bay, Pier 69 area) from NOAA Tides and Currents station pages or the NOAA Photo Library; or Wikimedia Commons if a photo of the station hut or sensor exists. Skip this one rather than use an unidentified pier."
- },
- {
-  "lesson": "hoodcanal",
-  "part": "A trench with a doorstep",
-  "after": "Hood Canal is not a canal.[^name] It is a **fjord**: a long, steep-sided trough ",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Hood Canal from the air: a long, narrow fjord between the Olympics and the Kitsap Peninsula.",
-   "options": {
-    "photo": "hood-canal-aerial",
-    "aspect": 1.5
-   }
+  {
+    "lesson": "lowering",
+    "part": "Docks on mud",
+    "after": "In the autumn of 1916, people along the south end of Lake Washington watched the",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "Docks standing on mud at the south end of Lake Washington after the lake was lowered in 1916.",
+      "options": {
+        "photo": "rainier-beach-1916",
+        "aspect": 1.4
+      }
+    },
+    "search": "Seattle Municipal Archives or Museum of History and Industry items on Wikimedia Commons: search 'Lake Washington lowering 1916', 'Rainier Beach 1916', 'exposed lake bed'. Public domain only (pre-1929 publications); skip if none clearly shows it. Dec 2026: Seattle Municipal Archives search ('Rainier Beach', 'lowering lake washington') turned up only 1930s Rainier Avenue shots; Commons has nothing."
   },
-  "search": "Wikimedia Commons, Category:Hood Canal (aerial or high viewpoint showing the canal's length, e.g. from the Olympics or a plane); CC BY or BY-SA or public domain only"
- },
- {
-  "lesson": "hoodcanal",
-  "part": "Watching it happen",
-  "after": "The canal is now watched closely. The University of Washington keeps moored buoy",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A University of Washington ORCA buoy moored in Hood Canal, whose instruments profile the water several times a day.",
-   "options": {
-    "photo": "orca-buoy",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons or Flickr CC BY/BY-SA: \"ORCA buoy Hood Canal\" (UW Applied Physics Laboratory / NANOOS); if none is freely licensed, drop this photo"
- },
- {
-  "lesson": "cedar",
-  "part": "The burst",
-  "after": "In December 1918 the side of the moraine at the head of Boxley Creek gave way. W",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Boxley Creek's canyon after the 1918 burst, cut through the moraine by the flood.",
-   "options": {
-    "photo": "boxley-burst",
-    "aspect": 1.4
-   }
-  },
-  "search": "Seattle Municipal Archives: search 'Boxley' or 'Boxley Creek' or 'Edgewick' (1918 to 1919 photos of the washout exist in the water department series). Only if clearly the burst site; public domain or CC BY only."
- },
- {
-  "lesson": "lowering",
-  "part": "Docks on mud",
-  "after": "In the autumn of 1916, people along the south end of Lake Washington watched the",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Docks standing on mud at the south end of Lake Washington after the lake was lowered in 1916.",
-   "options": {
-    "photo": "rainier-beach-1916",
-    "aspect": 1.4
-   }
-  },
-  "search": "Seattle Municipal Archives or Museum of History and Industry items on Wikimedia Commons: search 'Lake Washington lowering 1916', 'Rainier Beach 1916', 'exposed lake bed'. Public domain only (pre-1929 publications); skip if none clearly shows it."
- },
- {
-  "lesson": "vanport",
-  "part": "Memorial Day, 1948",
-  "after": "In 1942 Henry J. Kaiser's company was building ships for the war in yards on bot",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Vanport in 1943: rows of two-storey apartment blocks on low ground beside the Columbia.",
-   "options": {
-    "photo": "vanport-1943",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:Vanport, Oregon; a wartime aerial or street view (public domain government photo only; check licence, many Oregon Historical Society images are not free)."
- },
- {
-  "lesson": "bar",
-  "part": "Swell against the ebb tide",
-  "after": "Lesson 7 (waves) showed that a wave carries energy, not water, and that its ener",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Swell breaking on the Columbia bar.",
-   "options": {
-    "photo": "columbia-bar-breakers",
-    "aspect": 1.5
-   }
-  },
-  "search": "Wikimedia Commons, Category:Columbia Bar (US Coast Guard or NOAA photos, public domain), a photo of breakers on the bar or a vessel crossing in heavy seas."
- }
+  {
+    "lesson": "vanport",
+    "part": "Memorial Day, 1948",
+    "after": "In 1942 Henry J. Kaiser's company was building ships for the war in yards on bot",
+    "block": {
+      "type": "diagram",
+      "id": "photo",
+      "caption": "Vanport in 1943: rows of two-storey apartment blocks on low ground beside the Columbia.",
+      "options": {
+        "photo": "vanport-1943",
+        "aspect": 1.5
+      }
+    },
+    "search": "Wikimedia Commons, Category:Vanport, Oregon; a wartime aerial or street view (public domain government photo only; check licence, many Oregon Historical Society images are not free). Dec 2026: Commons has only Portland City Archives copies at 600 px under 'Copyrighted free use', which the pipeline refuses; the 1948 flood aerial (File:1948 Vanport flood.jpg, PD) exists if the block is rewritten around the flood."
+  }
 ]

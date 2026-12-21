@@ -12,6 +12,12 @@
           "text": "In 1971 the Pakistani army began a campaign of killing in East Pakistan, which broke away as Bangladesh by year's end. Roughly nine million refugees poured into India, and by autumn people were dying of hunger, cholera and exposure in camps around Calcutta. Britain gave about 15 million pounds in aid, having already spent more than 275 million pounds developing the supersonic airliner Concorde."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Refugees from East Pakistan in the Salt Lake camp at Calcutta, one of the camps Singer's essay was written about.",
+          "options": {"photo": "salt-lake-camp", "aspect": 1.5}
+        },
+        {
           "type": "text",
           "text": "That November a 25-year-old Australian philosopher at Oxford, Peter Singer, wrote \"Famine, Affluence, and Morality\", published in 1972 in the first volume of *Philosophy and Public Affairs*. Fifteen pages long, it turns on one famous thought experiment and has provoked arguments ever since.[^concert]"
         }

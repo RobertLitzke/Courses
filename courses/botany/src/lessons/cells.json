@@ -8,6 +8,7 @@
       "title": "Empty boxes",
       "blocks": [
         {"type": "text", "text": "In 1665 Robert Hooke, curator of experiments to the new Royal Society in London, published *Micrographia*, a book of drawings of things seen through his microscope: a flea, the point of a needle, frost, and a thin slice of cork. The cork, he wrote, was “all perforated and porous, much like a Honey-comb”, made of tiny empty boxes with walls between them. He called them **cells**, after the small rooms of monks, and worked out that a cubic inch of cork held more than twelve hundred million of them."},
+        {"type": "diagram", "id": "photo", "caption": "Hooke's drawing of a thin slice of cork under his microscope, from *Micrographia*: the boxes he called cells.", "options": {"photo": "hooke-cork", "aspect": 0.69}},
         {"type": "text", "text": "Cork is bark, and its cells are dead: what Hooke saw were their walls, with air where the living contents had been. A living plant cell is very different. The wall is still there, a stiff box made largely of cellulose. But inside it, pressed against the wall, is a living cell: a thin bag of membrane, a layer of jelly-like cytoplasm with the chloroplasts in it, and in the middle a big sac of watery sap called the **vacuole**, often taking up most of the space. A plant is built from billions of these water-filled boxes."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Hooke (1665) named **cells** from the empty walls he saw in cork.", "A living plant cell is a stiff wall around a living bag of cytoplasm, with a big watery **vacuole** in the middle."]}
       ]
@@ -78,10 +79,10 @@
     }
   ],
   "summary": [
-    "**Turgor pressure holds soft plant parts stiff.** Each cell's big watery vacuole presses its living contents against a stiff wall, like a balloon in a box, and losing that pressure is wilting.",
-    "**Osmosis moves water toward more dissolved substance.** Water crosses a membrane toward the side with more dissolved in it and keeps flowing until something pushes back.",
-    "**Cells in fresh water build high pressure.** They take in water until the wall pushes back at half a megapascal or more, several times the pressure in a car tyre.",
-    "**Salt pulls water out of cells.** In saltier water cells shrink away from their walls, called plasmolysis, which is why pickling works and why salty fields kill plants."
+    "**Internal water pressure keeps soft plants upright.** Each cell's watery vacuole pushes its living contents against a stiff wall like a balloon in a box, and losing that pressure causes wilting.",
+    "**Osmosis pulls water toward higher solute concentrations.** Water crosses a membrane toward the side holding more dissolved material and keeps flowing until physical pressure pushes back.",
+    "**Plant cells in fresh water build high pressure.** They draw in water until their walls push back at half a megapascal or more, several times the pressure inside a car tire.",
+    "**Salty surroundings pull water out of plant cells.** Cells shrink away from their walls in a process called plasmolysis, which is why pickling preserves food and salty soils kill crops."
   ],
   "journal": [],
   "footnotes": {

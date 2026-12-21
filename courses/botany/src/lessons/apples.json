@@ -39,7 +39,8 @@
       "title": "Washington's apples",
       "blocks": [
         {"type": "text", "text": "Washington grows most of the fresh apples sold in the United States, in irrigated valleys east of the Cascades around Wenatchee, Yakima and the Okanogan, where dry sunny summers mean few fungal diseases and cold nights colour the fruit. For most of the twentieth century its main apple was Red Delicious. It has since given way to newer varieties, including Cosmic Crisp, bred at Washington State University from a 1997 cross of Enterprise and Honeycrisp: one of thousands of seedlings tested, and the rare good one, now grafted onto millions of trees."},
-        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."}
+        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."},
+        {"type": "diagram", "id": "photo", "caption": "A wild apple, *Malus sieversii*, picked in the Tarbagatai mountains of Kazakhstan.", "options": {"photo": "wild-apple", "aspect": 1.35}}
       ]
     },
     {
@@ -62,10 +63,10 @@
     }
   ],
   "summary": [
-    "**Apples don't come true from seed.** Apples can't self-fertilise and carry two different copies of many genes, so each seed is a new mix and most seedlings bear small, sour fruit.",
-    "**Grafting copies a tree exactly.** Every Red Delicious descends by grafting from one chance seedling that came up in an Iowa orchard in the 1870s.",
-    "**A graft takes where cambium meets cambium.** The cambium is the only dividing layer, and it grows across the cut to join the xylem and phloem of stock and scion.",
-    "**The rootstock sets the tree's size.** On a dwarfing rootstock such as M9 an apple tree stays small and fruits in two or three years."
+    "**Apple trees do not grow true from seed.** Apples cannot self-fertilize and carry varied gene copies, so every seed is a fresh mix and most seedlings produce small, sour fruit.",
+    "**Grafting produces an exact copy of a tree.** Every Red Delicious descends by grafting from one chance seedling that sprouted in an Iowa orchard in the 1870s.",
+    "**A graft succeeds only where cambium layers meet.** Because cambium is the sole dividing layer, it grows across the cut to connect the xylem and phloem of stock and scion.",
+    "**The chosen rootstock controls a grafted tree's size.** On a dwarfing rootstock like M9, an apple tree stays compact and begins fruiting within two or three years."
   ],
   "journal": [],
   "footnotes": {

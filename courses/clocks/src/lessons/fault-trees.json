@@ -9,12 +9,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On the morning of 8 December 1812, a Tuesday and the feast of the Immaculate Conception, people were at Mass in the great stone church of the mission at San Juan Capistrano, on the coast of Spanish California between what are now Los Angeles and San Diego. The ground began to shake, the poorly mortared walls gave way, and the roof came down on the congregation. Forty people died, all of them Native people of the mission. Thirteen days later a second strong earthquake wrecked the church at Mission Santa Barbara, about 200 kilometres up the coast, and destroyed Mission La Purísima Concepción so completely that it was rebuilt on a new site."
+          "text": "On Tuesday morning, December 8, 1812, the feast of the Immaculate Conception, worshipers gathered for Mass inside the great stone church at Mission San Juan Capistrano along the coast of Spanish California, between modern Los Angeles and San Diego. Violent shaking buckled the poorly mortared masonry, collapsing the vaulted roof onto the nave and killing forty people, all of them Native residents of the mission. Thirteen days later, a second powerful shock wrecked the church at Mission Santa Barbara roughly 200 kilometers up the coast and flattened Mission La Purísima Concepción so completely that the friars rebuilt it on a new site."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "The ruins of the Great Stone Church at Mission San Juan Capistrano, which fell in the earthquake of 8 December 1812.",
+          "caption": "The ruins of the Great Stone Church at Mission San Juan Capistrano, which fell in the earthquake of December 8, 1812.",
           "options": {
             "photo": "capistrano-church",
             "aspect": 1.5
@@ -22,11 +22,11 @@
         },
         {
           "type": "text",
-          "text": "The friars' letters record the damage and the days, and nothing else. There were no seismographs, and no one in California in 1812 knew what a fault was. For most of the next two centuries, nobody could say which fault had broken on 8 December. The obvious candidate was the San Andreas Fault, which Geology's *Why faults snap* followed through the San Francisco earthquake of 1906. Its southern stretch runs along the foot of the San Gabriel Mountains, about 100 kilometres inland from San Juan Capistrano, and it broke there in January 1857 in the Fort Tejon earthquake, the last great earthquake on that part of the fault."
+          "text": "Mission letters documented the dates and the ruin, leaving no clues to the geology underneath. Seismographs did not exist, and nobody in California in 1812 understood fault ruptures. For nearly two centuries, geologists could not prove which fault had broken on December 8. The prime suspect was the southern San Andreas Fault (introduced in Geology's *Why faults snap*), which skirts the northern flank of the San Gabriel Mountains roughly 100 kilometers inland from San Juan Capistrano and last ruptured on January 9, 1857, in the Fort Tejon earthquake.[^fort-tejon]"
         },
         {
           "type": "text",
-          "text": "In the 1970s and 1980s the geologist Kerry Sieh dug trenches across the San Andreas at Pallett Creek, in the desert north of the San Gabriels, and found the layers of peat and sand there torn and offset again and again by past earthquakes.[^pallett] Radiocarbon could date the layers only to within decades, and it could not say whether the break before 1857 had come in 1812 or a century or more before it. The evidence that settled it came from the trees standing on the fault."
+          "text": "During the 1970s and 1980s, geologist Kerry Sieh excavated trenches across the San Andreas at Pallett Creek on the desert edge north of the San Gabriels, exposing peat and sand layers torn and offset by repeated prehistoric quakes.[^pallett] Radiocarbon dating pinned those breaks only within decades, leaving open whether the rupture prior to 1857 happened in 1812 or a century earlier. Living trees rooted directly astride the fault supplied the decisive clock."
         }
       ]
     },
@@ -35,20 +35,20 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A tree growing on the line of a fault stands on two blocks of ground that move several metres past each other in a few seconds. Its roots cross the break, and some of them are torn apart or stretched. The violent shaking whips the crown back and forth and can snap the top off. The trunk may be left leaning where the ground under it has cracked, slumped or been pushed up. Trees a few hundred metres from the fault are shaken just as hard, but the ground under them stays in one piece, and most come through with little harm."
+          "text": "A tree growing directly across a fault line straddles two blocks of earth that can lurch several meters past each other in seconds. Crossing roots snap or stretch, violent shaking whips the crown and breaks off the top, and slumped or cracked soil tilts the trunk. Trees standing a few hundred meters off the fault ride through intense shaking on ground that stays intact, escaping largely unharmed."
         },
         {
           "type": "text",
-          "text": "Botany's *Rings that tell time* showed what the tree does next, in reverse. The cambium under the bark builds each ring from water drawn up through the roots and sugar sent down from the leaves. A tree that has lost a large part of its roots draws up less water, and a tree that has lost its top has fewer needles to make sugar. Either way the cambium has less to build with, and the rings it lays down are thin. They stay thin until the tree grows new roots and a new crown, which can take years or decades. A tree that survives an earthquake keeps a record of it as a sudden run of thin rings, called a **growth suppression**, starting in the first growing season after the damage."
+          "text": "Botany's *Rings that tell time* explained how the cambium layer beneath a tree's bark builds each annual ring from water pulled through roots and sugar made by needles. Strip away major roots and water intake drops; snap the crown and sugar production plunges. Either injury starves the cambium, forcing it to lay down unusually narrow rings until the tree rebuilds its roots and foliage over years or decades. Tree-ring scientists call an abrupt, lasting drop in ring width a **growth suppression**, starting in the first growing season after the injury."
         },
         {
           "type": "text",
-          "text": "Other damage leaves its own mark in the wood. A conifer whose trunk is tilted lays down extra wood on its lower side, so its rings become lopsided from the year of the tilt onward.[^compression] A wound to the cambium leaves a scar that the new rings slowly grow over, and in pines and some other conifers the cambium answers a wound by making a band of extra resin canals in that year's ring.[^resin] The opposite can happen too: when a neighbouring tree dies and its shade is gone, a survivor nearby can grow wider rings than before, a **growth release**."
+          "text": "Other physical shocks leave distinct signatures in the wood. A tilted conifer pushes itself back upright by building wide, lopsided bands of dense wood along its lower side, starting with the first ring after the tilt.[^compression] Bark wounds leave buried scars and trigger pines and spruces to pack a band of extra resin canals into that season's ring.[^resin] Conversely, when an earthquake topples a large neighboring tree and floods the forest floor with sunlight, nearby survivors can jump to wider rings, a **growth release**."
         },
         {
           "type": "diagram",
           "id": "tilt",
-          "caption": "A slice across a pine trunk that was tilted by the ground moving under it. Before the tilt the rings are even; afterwards the tree lays down wide bands of dense, reddish compression wood on its lower side."
+          "caption": "A slice across a pine trunk that was tilted by the ground moving under it. Before the tilt the rings are even; afterward the tree lays down wide bands of dense, reddish compression wood on its lower side."
         }
       ]
     },
@@ -57,11 +57,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the mountains of southern California, a pine's cambium works from about late spring to late summer. By autumn the year's ring is complete, with its dark late wood at the outer edge, and the cambium rests through the winter. So a ring is not a calendar year. The 1812 ring is the wood made in the summer of 1812, and from about October 1812 to the following spring, nothing is added."
+          "text": "High in the mountains of southern California, a pine's cambium wakes in late spring and lays down wood through late summer. By early autumn the ring finishes with its dark band of latewood along the outer edge, and growth shuts down for winter. Each ring therefore records a single summer growing season rather than a January-to-December calendar year, with no wood added between roughly October and the following spring."
         },
         {
           "type": "text",
-          "text": "An earthquake on 8 December falls in that gap. A tree damaged that morning had already finished its 1812 ring, and it showed nothing unusual. The first ring the tree could make after the damage was the ring of 1813, so that is where a suppression starts. Read the other way, a suppression that begins with the 1813 ring, after a normal 1812 ring, dates the damage to the **dormant season** between the two: some time from the autumn of 1812 to the spring of 1813. The rings cannot do better than that. They cannot tell 8 December from 21 December, or either of them from a quiet day in February. The written records supply the day. The rings supply the season, and the places where the damaged trees stand supply the fault."
+          "text": "An earthquake on December 8 strikes squarely inside that winter pause. Any pine injured that morning had already finished a normal 1812 ring, so the first ring able to record the shock was the 1813 ring. Reading the wood backward, a normal 1812 ring followed by sudden suppression starting in 1813 narrows the trauma to the **dormant season** between autumn 1812 and spring 1813. Wood alone cannot distinguish December 8 from December 21 or a quiet afternoon in February; instead, historical letters provide the exact day while the rings confirm the winter and the line of injured trees identifies the fault."
         }
       ]
     },
@@ -70,7 +70,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A run of thin rings in one tree is not much evidence on its own. A drought thins rings too, and so do insects, disease, fire and a falling neighbour. Two tests separate an earthquake from the rest. The first is the master series from Botany: a dry year shows up as a thin ring in every tree in the region, on and off the fault, so the rings of trees far from the fault show what the weather did. A thin ring that the regional master shares is the weather. The second is where the damaged trees stand. Earthquake damage starts in the same year in several trees, and those trees stand on or very near the break, while trees a short walk away grow on as before."
+          "text": "Narrow rings inside a single trunk prove little by themselves, since droughts, bark beetles, fire, disease, or a falling neighbor all stunt growth. Two straightforward checks isolate an earthquake. First, geologists compare cores against the regional master series from Botany: a dry summer narrows rings across the entire mountain range, both on and off the fault. Second, they map where the anomalous suppression appears: fault rupture starts a simultaneous multi-year slowdown across several trees rooted right on the break while trees a short walk away keep growing normally."
         },
         {
           "type": "interactive_diagram",
@@ -82,7 +82,7 @@
         },
         {
           "type": "text",
-          "text": "In the model, as in a real forest, the drought year is the easy one: every core has a thin ring there, and so does the master. The earthquake is the run of thin rings that appears only in the trees on the fault and starts in the same year in each of them."
+          "text": "Both in the model and in real forests, regional drought stands out immediately because every core and the master series shrink together in that year. The earthquake reveals itself as the sudden drop that begins in the same season only in trees on the fault."
         }
       ]
     },
@@ -91,15 +91,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the 1980s Gordon Jacoby and Paul Sheppard, tree-ring scientists at Columbia University's Lamont-Doherty observatory, worked with Sieh to core old pines along the San Andreas near the mountain town of Wrightwood, on the stretch of fault the 1857 earthquake broke. They cored trees growing on the fault itself and trees well away from it, and cross-dated every core against the region's master series. In 1988 they reported nine trees, spread along 12 kilometres of the fault, whose 1812 ring was normal and whose rings from 1813 onward were very narrow or, in places, missing altogether. Some grew thinly for nearly two decades. Trees away from the fault grew normally through the same years, so the cause was not the weather. Something had damaged the trees on the fault, and only those trees, in the winter of 1812 to 1813."
+          "text": "In the 1980s, tree-ring scientists Gordon Jacoby and Paul Sheppard at Columbia University's Lamont-Doherty observatory teamed up with Sieh to core old pines along the San Andreas near the mountain town of Wrightwood, on the same stretch broken in 1857. Sampling trunks right on the fault alongside healthy controls farther off it, they cross-dated every core against the regional master chronology. In 1988 they reported nine trees spaced along 12 kilometers of the fault that all grew normal 1812 rings before dropping abruptly in 1813 into severely narrowed or locally missing rings.[^missing-rings] Several stayed suppressed for nearly two decades while nearby off-fault trees grew normally, showing that fault motion had injured those trees during the winter of 1812 to 1813."
         },
         {
           "type": "text",
-          "text": "One of them, which they called the Lone Pine Canyon tree, stands directly on the fault. In the earthquake it lost its top and much of its root system. For several years it grew almost no wood; its rings stayed very thin until the early 1820s and were not back to normal until the late 1830s. Two side branches turned upward to replace the lost leader, and the tree still carries that forked top. Its rings show the 1857 earthquake too."
+          "text": "One of them, which they called the Lone Pine Canyon tree, sits directly over the break. Stripped of its crown and much of its root system in the rupture, it added almost no wood for years, growing wafer-thin rings through the early 1820s and taking until the late 1830s to recover. Two side branches bent upward to replace its snapped leader, leaving a forked crown still visible today, and its rings went on to record the 1857 quake as well."
         },
         {
           "type": "text",
-          "text": "The rings fit either December earthquake. The 21 December shock did its worst damage around Santa Barbara and is usually placed offshore there, while the 8 December shock was felt far inland, so the trees point to 8 December 1812 as a break of the San Andreas near Wrightwood, a large one, of about magnitude 7.5.[^which] The fault there had broken in 1812 and again in 1857, only 44 years apart. Sieh's trenches gave an average gap between large earthquakes on that stretch of well over a century. So the gaps are irregular: sometimes many generations long, sometimes shorter than a lifetime. Geology's *Why faults snap* explained why faults do not break on a timetable; the trees at Wrightwood showed how far from one this fault strays."
+          "text": "Because the December 21 shock devastated the Santa Barbara coast and likely ruptured offshore, while the December 8 shock shook inland southern California heavily, geologists tie the Wrightwood trees to December 8, 1812, estimating a rupture of about magnitude 7.5.[^which] That meant the San Andreas at Wrightwood snapped in 1812 and again in 1857, barely 44 years apart, even though Sieh's trenches put the long-term average interval there well above a century. Geology's *Why faults snap* explained why earthquakes never follow a strict clock; the Wrightwood pines showed how far the intervals on a single fault can stray."
         }
       ]
     },
@@ -114,14 +114,14 @@
           "options": {
             "items": [
               {
-                "ask": "Why does a tree whose roots were torn in an earthquake grow thin rings for years afterwards?",
+                "ask": "Why does a tree whose roots were torn in an earthquake grow thin rings for years afterward?",
                 "choices": [
                   "With fewer roots it draws up less water, so its cambium has less to build new wood with",
                   "The shaking compacts the new wood, so the rings that follow look thinner",
                   "The earthquake shortens the growing season of every tree in the region"
                 ],
                 "answer": 0,
-                "why": "The cambium builds each ring from water brought up by the roots and sugar made by the leaves. Lose roots or crown and the rings stay thin until they regrow."
+                "why": "The cambium builds each annual ring using water from the roots and sugar from the foliage. Losing roots or crown leaves rings narrow until the tree regrows them."
               },
               {
                 "ask": "A pine's 1812 ring is normal and its rings from 1813 on are very thin. When was it most likely damaged?",
@@ -131,17 +131,17 @@
                   "In the summer of 1813, while that ring was growing"
                 ],
                 "answer": 0,
-                "why": "A ring is one growing season's wood. A normal 1812 ring followed by thin ones puts the damage in the dormant season between them."
+                "why": "Each ring represents one growing season. A normal 1812 ring followed by thin 1813 wood places the injury during the dormant season between them."
               },
               {
                 "ask": "Several trees show thin rings starting in the same year. Which finding points to an earthquake rather than a drought?",
                 "choices": [
-                  "Only trees on the fault show it, while trees a few hundred metres away grow normally",
+                  "Only trees on the fault show it, while trees a few hundred meters away grow normally",
                   "The thin rings appear in every tree in the region, including the master series",
                   "The thin ring lasts exactly one year and then growth returns to normal"
                 ],
                 "answer": 0,
-                "why": "Weather reaches every tree in the region; damage from a break in the ground reaches only the trees standing on it."
+                "why": "Drought slows growth across the entire region, whereas tearing roots along a surface rupture injures only trees standing right on the break."
               },
               {
                 "ask": "Tree rings put an earthquake in the winter of 1812 to 1813. What do they leave for written records to supply?",
@@ -151,7 +151,7 @@
                   "The year, since rings date only the season"
                 ],
                 "answer": 0,
-                "why": "The cambium is resting all winter, so any day in that gap leaves the same record. The mission letters give 8 and 21 December."
+                "why": "Because the cambium rests all winter, every date between autumn and spring looks identical in the wood. Mission records pinpoint December 8 and December 21."
               },
               {
                 "ask": "Trenches give the San Andreas near Wrightwood an average gap of over a century between large earthquakes. What did the trees there add?",
@@ -161,7 +161,7 @@
                   "It had not broken for several centuries before 1857"
                 ],
                 "answer": 0,
-                "why": "Two breaks 44 years apart on a stretch whose average gap is well over a century mean the fault does not keep a timetable."
+                "why": "Two major breaks 44 years apart on a segment averaging over a century between events show how irregular earthquake recurrence really is."
               }
             ]
           }
@@ -170,31 +170,41 @@
     }
   ],
   "summary": [
-    "**Damaged trees grow thin rings for years.** Torn roots or a lost crown leave the cambium short of water and sugar, so a survivor makes thin rings until it regrows them.",
-    "**A ring dates an event to a season.** Damage done while the cambium rests first shows in the next year's ring, so the rings give the winter and written records the day.",
-    "**Only trees on the break record an earthquake.** A dry year thins the rings of every tree in a region, while earthquake damage starts in one year only in trees on the fault.",
-    "**The San Andreas breaks at irregular intervals.** Pines at Wrightwood record breaks in 1812 and 1857, 44 years apart on a stretch whose average gap is over a century."
+    "**Injured trees lay down narrow rings for years.** Torn roots or a snapped crown starve the cambium of water and sugar, creating a growth suppression until the tree recovers.",
+    "**Annual rings pin dormant-season damage to a winter.** An injury while the cambium rests shows up first in the following spring's ring, leaving written archives to supply the exact day.",
+    "**Spatial pattern separates earthquakes from drought.** Drought narrows rings across the entire regional master series, whereas fault rupture suppresses growth simultaneously only in trees standing on the break.",
+    "**The San Andreas ruptures irregularly.** Pines at Wrightwood proved the fault broke in 1812 and again in 1857, just 44 years apart on a stretch averaging over a century between major quakes."
   ],
   "footnotes": {
+    "fort-tejon": {
+      "kind": "digression",
+      "title": "The 1857 Fort Tejon earthquake",
+      "text": "The January 9, 1857 earthquake (estimated around magnitude 7.9) tore roughly 350 kilometers along the central and southern San Andreas, offsetting stream channels by several meters across the Carrizo Plain. Because southern California held only a few thousand residents at the time, just two people died, a stark contrast to the toll a repeat rupture would bring today."
+    },
     "pallett": {
       "kind": "digression",
       "title": "Pallett Creek",
-      "text": "At Pallett Creek, a stream crossing the San Andreas northwest of Wrightwood, layers of marsh peat and sand had built up across the fault for well over a thousand years. Each large earthquake tore and offset the layers laid down before it, and later layers buried the break. Sieh's trenches counted about ten such breaks in the twelve centuries before 1857, the first long record of a fault's earthquakes from digging, and a model for the trenches since dug across faults worldwide."
+      "text": "At Pallett Creek, where a desert stream crosses the San Andreas northwest of Wrightwood, alternating layers of marsh peat and stream sand accumulated across the fault for more than a thousand years. Each major rupture sheared older beds before fresh sediment buried the scar. Sieh's trenches revealed roughly ten earthquakes in the twelve centuries before 1857, the first long record of a fault's earthquakes from digging, and a model for the trenches since dug across faults worldwide."
     },
     "compression": {
       "kind": "technical",
       "title": "Compression wood",
-      "text": "A tilted conifer pushes itself upright with dense, reddish wood made on the lower side of the trunk, called compression wood. Broadleaf trees do the opposite and pull themselves up with tension wood on the upper side. Either way the rings become wider on one side than the other, and the year the lopsided growth begins dates the tilt."
+      "text": "A leaning conifer pushes itself upright by growing wide, dense, reddish **compression wood** along the lower side of its trunk. Broadleaf trees pull themselves upright instead, building **tension wood** on the upper side. In both cases, the ring where lopsided growth starts dates the tilt."
     },
     "resin": {
       "kind": "technical",
       "title": "Traumatic resin ducts",
-      "text": "Resin canals are tubes that carry resin through the wood of pines, spruces and larches. After a wound the cambium makes a tangential row of extra canals, called traumatic resin ducts, in the wood it is laying down. Their position inside a ring shows whether the injury came early or late in the growing season."
+      "text": "Pines, spruces, and larches channel protective pitch through microscopic resin canals. After a bark wound or severe shock, the cambium often packs a tight row of extra **traumatic resin ducts** into the active ring, whose position inside earlywood or latewood tells whether the injury struck early or late in the growing season."
+    },
+    "missing-rings": {
+      "kind": "technical",
+      "title": "How scientists spot a missing ring",
+      "text": "After extreme root loss or severe drought, a stressed tree can skip forming wood completely around part or all of its trunk for a year, creating a **missing ring**. Simply counting rings inward from the bark would misdate every earlier year by one; cross-dating against the regional master series catches the gap immediately because the drought-year patterns fall out of alignment until the missing year is inserted."
     },
     "which": {
       "kind": "digression",
-      "title": "Which fault",
-      "text": "The trees show that the San Andreas near Wrightwood broke in that winter, and the 8 December earthquake is the usual match, since it was felt widely inland. The 21 December earthquake is usually placed offshore near Santa Barbara. Not everyone agrees on the details: in 2016 Julian Lozos argued from computer models that the 8 December rupture began on the nearby San Jacinto fault and jumped onto the San Andreas."
+      "title": "Which fault broke?",
+      "text": "The Wrightwood pines show the San Andreas ruptured during the winter of 1812–1813, matching the widely felt December 8 shock, while the December 21 earthquake is generally placed offshore near Santa Barbara. Details of the rupture path remain debated: in 2016, Julian Lozos used dynamic computer models to propose that the December 8 earthquake started on the nearby San Jacinto Fault and jumped across onto the San Andreas."
     }
   },
   "journal": []

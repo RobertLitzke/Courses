@@ -70,6 +70,15 @@
           "text": "The second is the length of the path through the air. Light from a Moon just above the horizon crosses tens of times as much air as light from overhead. The air scatters blue light more than red, as it does to make the sky blue, so the low Moon is dimmer and orange. The heat shimmer from *The lens* is worse too, since there is so much more air to look through."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "A full Moon just above the horizon: orange from the long path through air, and visibly squashed from top to bottom. The lighthouse stands a few kilometres offshore.",
+          "options": {
+            "photo": "rising-moon",
+            "aspect": 1.78
+          }
+        },
+        {
           "type": "interactive_diagram",
           "id": "squash",
           "caption": "The Moon at different heights above a flat horizon, with the squash, dimming and color that the air gives it",

@@ -47,6 +47,7 @@
         {"type": "text", "text": "In autumn a deciduous tree takes its leaves apart before dropping them. The leaf's photosynthetic machinery (its chlorophyll and the proteins that hold it) contains a lot of nitrogen, which is precious, so the tree breaks it down and moves the nitrogen into its twigs and roots for next spring. As the green goes, the yellow that was there all along shows through. That is the gold of a birch, an aspen or a bigleaf maple."},
         {"type": "interactive_diagram", "id": "autumn", "caption": "A maple leaf through autumn. Chlorophyll goes; the yellow stays; red is made new, if the weather allows. A model.", "task": "Find weather that turns the leaf red", "goal": "red", "aspect_ratio": 2},
         {"type": "text", "text": "Red is different. The red pigments, **anthocyanins**, are made new in autumn, from sugar. Sunny days make plenty of sugar, and cool nights slow the sugar's movement out of the leaf to the rest of the tree (lesson 9 follows that route). More stays behind to be made into red, so a run of bright days and chilly but not freezing nights gives the reddest autumns. A warm, cloudy autumn is dull; an early hard frost kills leaves before they colour. Why a tree spends sugar on making red pigment in a leaf it is about to drop is still debated. The leading idea is that it works as a sunscreen, protecting the leaf's cells from bright light in the cold while the nitrogen is moved out."},
+        {"type": "diagram", "id": "photo", "caption": "Fallen maple leaves in autumn: yellow where the green has been taken apart to show the carotenoids, red where new anthocyanin was made.", "options": {"photo": "autumn-maple-leaves", "aspect": 1.5}},
         {"type": "key_ideas", "title": "Hold on to", "points": ["Yellow **carotenoids** are in leaves all summer, hidden by chlorophyll.", "In autumn trees break down chlorophyll to save nitrogen, and the yellow shows.", "Red **anthocyanins** are made new from sugar; sunny days and cool nights make the brightest reds."]}
       ]
     },
@@ -71,10 +72,10 @@
     }
   ],
   "summary": [
-    "**Chlorophyll absorbs red and blue, passing green.** Engelmann showed it with bacteria that swim toward oxygen, which crowded under the red and blue parts of a spectrum shone on an alga.",
-    "**Leaves still absorb most green light.** Light bounces around inside a real leaf, which absorbs 70 to 90 percent of green and looks green because it returns slightly more.",
-    "**Autumn yellow was there all along.** Trees break down chlorophyll to recover its nitrogen, which uncovers the yellow carotenoids already in the leaf.",
-    "**Autumn red is made new from sugar.** Sunny days and cool nights give the brightest reds."
+    "**Chlorophyll absorbs red and blue light best.** Engelmann showed this with oxygen-seeking bacteria that clustered under the red and blue bands of a spectrum projected onto an alga.",
+    "**Leaves still absorb most incoming green light.** Light bounces around inside leaf tissue, which absorbs 70 to 90 percent of green light and looks green by reflecting slightly more.",
+    "**Yellow autumn pigments were present all summer.** Trees break down chlorophyll to reclaim its nitrogen, leaving behind the yellow carotenoids already sitting in the leaf.",
+    "**Leaves make red autumn pigments fresh from sugar.** Sunny days paired with cool nights produce the brightest fall reds."
   ],
   "journal": [],
   "footnotes": {

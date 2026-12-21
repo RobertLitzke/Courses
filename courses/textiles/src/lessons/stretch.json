@@ -43,6 +43,15 @@
           "text": "Before the 1960s, the only fibre that could stretch to several times its length and spring back was rubber. Thread of rubber wrapped in cotton or silk was used in corsets, girdles and the tops of socks, but it was heavy, perished with age and sweat, and could not be dyed. In 1958 the chemist **Joseph Shivers** at the American chemical company DuPont produced a synthetic fibre that stretched like rubber but was lighter and stronger. DuPont sold it from 1962 under the trade name **Lycra**. The fibre is called **spandex**[^spandex-name] in North America and **elastane** elsewhere."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Bare elastane (spandex) yarn on a cone. In cloth it is usually wrapped in nylon or cotton, which protects it and gives the yarn a familiar feel.",
+          "options": {
+            "photo": "elastane-yarn",
+            "aspect": 1.25
+          }
+        },
+        {
           "type": "text",
           "text": "Elastane is a polyurethane made of long chains with two kinds of segments alternating along the chain. The **soft segments** are flexible and lie coiled, like loose springs. The **hard segments** cling to the hard segments of neighbouring chains, forming fixed points that hold the chains together. When the fibre is pulled, the soft segments uncoil and the fibre can stretch to five or six times its length. When it is let go, the soft segments coil up again, and because the hard segments have held the chains in place, the fibre returns to its starting length."
         },

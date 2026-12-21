@@ -23,6 +23,7 @@
       "title": "Beschel's clock",
       "blocks": [
         {"type": "text", "text": "In 1950 the Austrian botanist Roland Beschel, then a student at Innsbruck, noticed that the map lichens on old gravestones and moraines in the Alps were larger the older the stone. He measured lichens on surfaces whose dates were known and found that, after a few years' delay while the first spores and fragments arrived and took hold, the largest lichen on each surface had grown at a steady rate. Lesson 10 explained why lichens are slow: they grow only while wet and lit. In a cold, dry mountain climate a map lichen may widen by a fraction of a millimetre a year, slowly enough to go on for centuries."},
+        {"type": "diagram", "id": "photo", "caption": "Map lichens on a boulder in Sweden: yellow-green patches, each edged in black, that widen a little every year.", "options": {"photo": "map-lichen-boulder", "aspect": 1.33}},
         {"type": "text", "text": "Beschel called his method **lichenometry**, lichen measuring. It needs only a ruler and a known set of surfaces to calibrate against."}
       ]
     },

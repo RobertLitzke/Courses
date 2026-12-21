@@ -8,6 +8,7 @@
       "title": "Counting spirals",
       "blocks": [
         {"type": "text", "text": "Pick up a pine cone and look at it from the bottom, where it was attached to the branch. Its scales are not in rings. They run in spirals out from the stalk, and there are two sets of them, one winding clockwise and the other anticlockwise, crossing each other. Count each set. On many cones you get 8 one way and 13 the other. On others, 5 and 8. On a big sunflower head the seeds run in spirals too, 34 one way and 55 the other, or on a giant one 55 and 89. The same thing turns up in pineapples, the florets of a cauliflower, the leaf rosettes of succulents and the bumps on a round cactus."},
+        {"type": "diagram", "id": "photo", "caption": "A pine cone seen end on. Its scales line up in spirals running both ways round.", "options": {"photo": "pine-cone-spirals", "aspect": 1}},
         {"type": "text", "text": "Each pair is two numbers next to each other in the series 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, in which each number is the sum of the two before it. It is named after Leonardo of Pisa, called Fibonacci, who used it in 1202 in a puzzle about breeding rabbits. A cone with 8 and 11 spirals, or 7 and 12, is very rare.[^lucas] A pine has no way of counting its scales, so the numbers must come out of the way it grows."}
       ]
     },
@@ -73,10 +74,10 @@
     }
   ],
   "summary": [
-    "**Plants grow longer only near their tips.** A meristem of dividing cells at each tip makes new cells and the cells behind it stretch, so a trunk thickens but never lengthens.",
-    "**Each new leaf forms in the biggest gap.** Placing each leaf as far as possible from earlier ones settles the angle, near 137.5° when older leaves drift out only a little.",
-    "**A 137.5° angle makes Fibonacci spirals.** Steps of 5, 8, 13 or 21 leaves land almost a whole number of turns round, so the eye joins them into spirals.",
-    "**A sleeping bud waits above each leaf.** Cut off the shoot tip and these buds grow into branches."
+    "**Plants grow longer only near their tips.** Dividing meristem cells at each tip produce new cells that stretch behind them, so a trunk grows thicker without ever stretching taller.",
+    "**Each new leaf emerges in the widest gap.** Forming as far as possible from earlier leaves settles the spacing near 137.5° when older leaves shift outward only slightly.",
+    "**Spacing near 137.5° generates visible Fibonacci spirals.** Steps of 5, 8, 13, or 21 leaves land nearly full turns around the stem, so the eye connects them into spirals.",
+    "**Dormant buds wait right above every leaf.** Removing the shoot tip wakes those buds so they grow out into side branches."
   ],
   "journal": [],
   "footnotes": {

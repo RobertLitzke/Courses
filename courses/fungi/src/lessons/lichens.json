@@ -14,6 +14,7 @@
       "title": "The crust on the gravestone",
       "blocks": [
         {"type": "text", "text": "Old stone walls and gravestones are spotted with flat crusts of yellow, orange, grey and green, some in neat rings a hand across. Tree trunks in clean air carry leafy grey-green flakes and beards of grey threads. These are **lichens**. They grow on bare rock and bark, on fence posts and roof tiles, and on Arctic tundra and desert soil, in places too dry or cold for any plant."},
+        {"type": "diagram", "id": "photo", "caption": "An old churchyard stone in Essex, spotted with orange, yellow and grey lichens.", "options": {"photo": "gravestone-lichens", "aspect": 0.71}},
         {"type": "text", "text": "For most of history they were filed as plants, a little like mosses. They have no roots, leaves or flowers, but they are green or coloured, and they seem to live on light and air. Under the microscope in the nineteenth century, a slice through one showed something odd: a body built of fungal threads, with a layer of small green cells tucked inside."}
       ]
     },

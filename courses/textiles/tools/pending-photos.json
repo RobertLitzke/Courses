@@ -1,50 +1,5 @@
 [
  {
-  "lesson": "king-cotton",
-  "part": "The cotton famine",
-  "after": "The **Lancashire cotton famine** began in earnest in 1862. Mills went on short time and th",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Lancashire mill workers queue for relief during the cotton famine of 1862 to 1863.",
-   "options": {
-    "photo": "cotton-famine",
-    "aspect": 1.5
-   }
-  },
-  "search": "Commons, Category:Lancashire Cotton Famine; an engraving from the Illustrated London News or a period photo; kind illustration if an engraving"
- },
- {
-  "lesson": "mauve",
-  "part": "An Easter experiment",
-  "after": "Over the Easter holiday of 1856, William Henry Perkin, a chemistry student aged 18, was wo",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "A silk dress dyed with Perkin's mauve, about 1862.",
-   "options": {
-    "photo": "mauve-dress",
-    "aspect": 1
-   }
-  },
-  "search": "Commons, Category:Mauveine; a museum photo of a mauve dress or skein (Science Museum or a costume collection)"
- },
- {
-  "lesson": "stretch",
-  "part": "Elastane",
-  "after": "Before the 1960s, the only fibre that could stretch to several times its length and spring",
-  "block": {
-   "type": "diagram",
-   "id": "photo",
-   "caption": "Covered elastane yarn: a core of elastane wrapped in nylon.",
-   "options": {
-    "photo": "elastane-yarn",
-    "aspect": 1.5
-   }
-  },
-  "search": "Commons, Category:Spandex; a macro photo of elastane yarn or a stretch fabric; skip if nothing clear"
- },
- {
   "lesson": "rain",
   "part": "Rubber, wax and tight weaves",
   "after": "In 1823 the Scottish chemist **Charles Macintosh** patented a waterproof cloth. He dissolv",
@@ -57,7 +12,7 @@
     "aspect": 1
    }
   },
-  "search": "Commons, Category:Mackintoshes; a museum photo of an early rubberised coat"
+  "search": "Commons, Category:Mackintoshes; a museum photo of an early rubberised coat Dec 2026: Commons has no museum photo; the nearest is File:Carson, Pirie, Scott & Co. Macintosh, 1893.jpg, a catalogue drawing (PD, very tall), not used."
  },
  {
   "lesson": "felt",
@@ -72,7 +27,7 @@
     "aspect": 1
    }
   },
-  "search": "Commons, Category:Pazyryk culture or Category:Hermitage Museum felt swan; photo of the stuffed felt swan"
+  "search": "Commons, Category:Pazyryk culture or Category:Hermitage Museum felt swan; photo of the stuffed felt swan Dec 2026: nothing on Commons for the felt swan; only the Pazyryk carpet."
  },
  {
   "lesson": "cut",
@@ -87,7 +42,7 @@
     "aspect": 1
    }
   },
-  "search": "Commons, Category:Pourpoint of Charles de Blois; a museum photo"
+  "search": "Commons, Category:Pourpoint of Charles de Blois; a museum photo Dec 2026: Category:Pourpoint has no photo of the Charles de Blois pourpoint (File:Pourpoint.jpg is an unidentified drawing)."
  },
  {
   "lesson": "denim",
@@ -102,6 +57,6 @@
     "aspect": 1
    }
   },
-  "search": "Commons, Category:Levi Strauss & Co.; the patent drawing (US patent 139,121), kind scan"
+  "search": "Commons, Category:Levi Strauss & Co.; the patent drawing (US patent 139,121), kind scan Dec 2026: Commons has only File:Copy of Figure from Patent.jpg at 250x390 px, too small."
  }
 ]

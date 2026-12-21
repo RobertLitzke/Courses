@@ -12,7 +12,8 @@
       "title": "2 July 1992",
       "blocks": [
         {"type": "text", "text": "On 2 July 1992 Canada's fisheries minister, John Crosbie, stood up in a hotel in St John's, Newfoundland, and closed the northern cod fishery. For nearly five hundred years, since John Cabot's sailors reported cod so thick off Newfoundland that they could be scooped up in baskets, European and then Canadian boats had fished the shelf and the Grand Banks. Whole towns lived on it. Overnight about 30,000 people lost their work, the largest single layoff in Canadian history."},
-        {"type": "text", "text": "The closing was meant to be for two years, to let the cod recover. They didn't. Thirty years later the northern cod were still a small fraction of what they had been in the 1960s. This lesson asks how a fish that had stood five centuries of fishing could be wiped out in a few decades, and why it stayed down."}
+        {"type": "text", "text": "The closing was meant to be for two years, to let the cod recover. They didn't. Thirty years later the northern cod were still a small fraction of what they had been in the 1960s. This lesson asks how a fish that had stood five centuries of fishing could be wiped out in a few decades, and why it stayed down."},
+        {"type": "diagram", "id": "photo", "caption": "French ships fishing for cod on the Grand Banks, from Duhamel du Monceau's treatise on fisheries (1769 to 1782). Below, the baited hooks of the hand lines among the cod.", "options": {"photo": "grand-banks-cod-fishery", "aspect": 0.68}}
       ]
     },
     {
@@ -54,10 +55,10 @@
     }
   ],
   "summary": [
-    "**A stock yields most at half size.** The maximum sustainable yield comes at half the unfished stock, where logistic growth is fastest.",
-    "**A fixed quota is riskier than a share.** After a bad year a fixed quota takes a growing share of fewer fish.",
-    "**Catch rates can hide a decline.** Northern cod crowded into schools as they declined, so trawlers' catches per hour held up and estimates of the stock ran too high.",
-    "**A collapsed stock can stay down.** After Canada closed the northern cod fishery in 1992, predators of young cod flourished and the cod stayed low for two decades."
+    "**A harvested stock yields most at half size.** Maximum sustainable yield sits at half the unfished population, where logistic growth runs fastest.",
+    "**Fixed catch quotas carry more risk than shares.** After a poor year, a fixed quota removes an ever-larger share of fewer remaining fish.",
+    "**Steady catch rates can mask a shrinking stock.** Declining northern cod stayed densely schooled, keeping trawlers' hourly catches high and pushing stock estimates too high.",
+    "**A collapsed fishery can stay stuck down.** After Canada closed northern cod fishing in 1992, predators of young cod expanded and cod stayed low for two decades."
   ],
   "journal": [],
   "footnotes": {

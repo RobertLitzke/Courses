@@ -34,6 +34,7 @@
       "title": "VAR!",
       "blocks": [
         {"type":"text","text":"Edwin Hubble was a former amateur boxer, Rhodes scholar and lawyer who had taken up astronomy and acquired an English accent along the way. At Mount Wilson he had the 100-inch telescope, the biggest in the world. On the night of 5–6 October 1923 he photographed the Andromeda nebula and found three spots that weren't on a handful of older plates. He marked each with an N for nova, a star flaring up. Then he checked the observatory's whole stack of earlier photographs and found that one of the three came and went regularly. He crossed out its N and wrote, in red, “VAR!”: a variable star. It was a Cepheid, with a period of about 31 days."},
+        {"type":"diagram","id":"photo","caption":"Hubble's plate of 6 October 1923 (bottom right), where he crossed out the N for nova and wrote VAR!, set beside a modern photograph of Andromeda and a Hubble Space Telescope view of the same star.","options":{"photo":"hubble-var","aspect":1.25}},
         {"type":"interactive_diagram","id":"cepheid","caption":"A Cepheid's brightness through its cycle, against Hubble's measurements of V1 in Andromeda; and how bright it looks at the distance you choose, against V1 on Hubble's plate.","task":"Make a prediction, then match V1's rhythm and its faintness to find how far away it is","goal":"distance","aspect_ratio":1.6},
         {"type":"text","text":"A Cepheid that keeps that rhythm shines like thousands of Suns, and this one looked very faint. Hubble put it about 900,000 light years away, many times further than even Shapley's giant galaxy stretched. Andromeda was not a cloud inside our galaxy. It was a galaxy itself, an island universe, just as Kant had guessed. In February 1924 Hubble wrote to Shapley with the news. Shapley read the letter, handed it to a colleague in his office, and said, “Here is the letter that has destroyed my universe.”[^shapley-letter]"}
       ]
@@ -59,10 +60,10 @@
     }
   ],
   "summary": [
-    "**The Sun is far from our galaxy's centre.** In 1918 Shapley found the globular clusters swarm round a centre towards Sagittarius, after dust had fooled earlier star counts.",
-    "**Cepheids are standard candles.** As Leavitt found in 1912, a Cepheid's period gives its true brightness, and brightness falls as the square of distance, so its apparent brightness gives distance.",
-    "**Andromeda is a separate galaxy.** Hubble found a Cepheid in it in 1923, putting it about 2.5 million light years away and settling the 1920 debate over the spiral nebulae.",
-    "**The universe is full of galaxies.** Ours is about 100,000 light years across, and there are hundreds of billions of others."
+    "**The Sun sits far from the galactic center.** Dust had misled earlier star counts, until Shapley found in 1918 that globular clusters swarm around a center toward Sagittarius.",
+    "**Pulsing Cepheid stars work as standard candles.** As Leavitt found in 1912, a Cepheid's period sets its true brightness, and apparent brightness plus the inverse-square drop gives distance.",
+    "**Andromeda is a separate galaxy outside ours.** Hubble spotted a Cepheid there in 1923, putting it about 2.5 million light-years away and settling the 1920 debate over spiral nebulae.",
+    "**Galaxies fill the universe in vast numbers.** Our own spans about 100,000 light-years across, and hundreds of billions of other galaxies lie beyond it."
   ],
   "journal": [],
   "footnotes": {

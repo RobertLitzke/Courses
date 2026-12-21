@@ -8,6 +8,7 @@
       "title": "The Company's ledgers",
       "blocks": [
         {"type": "text", "text": "For over two hundred years the Hudson's Bay Company bought furs from trappers across northern Canada, and it kept careful books. Every year its posts recorded how many pelts of each animal came in: beaver, marten, fox, muskrat, and the Canada lynx, a big-footed wild cat of the northern forest. In the 1920s the Oxford ecologist Charles Elton went through the Company's records and saw that the lynx numbers rose and fell in a regular ten-year rhythm.[^elton] At a peak, trappers brought in tens of thousands of lynx; in a trough a few years later, they could hardly find any."},
+        {"type": "diagram", "id": "photo", "caption": "A Canada lynx and a snowshoe hare in winter white, mounted together at the Royal Ontario Museum.", "options": {"photo": "lynx-hare-rom", "aspect": 1.5}},
         {"type": "text", "text": "Lynx eat snowshoe hares, and little else in winter. When Elton and others put the hare records beside the lynx, the hares followed the same rhythm, and the lynx peaks came a year or two after the hares'. The hare cycle was well known to the people of the north. In a peak year hares were everywhere, stripping the bark from willows; in a crash year a hunter could walk all day and not see one."},
         {"type": "interactive_diagram", "id": "timeline-live", "caption": "Some of the people in the hare and lynx story.", "task": "Play it through", "goal": "end", "options": {"events": [{"at": 1670, "label": "The Hudson's Bay Company founded; it keeps fur records from its early years"}, {"at": 1925, "label": "Alfred Lotka publishes two equations for predator and prey"}, {"at": 1926, "label": "Vito Volterra publishes the same equations, prompted by his future son-in-law's fish"}, {"at": 1942, "label": "Charles Elton and Mary Nicholson publish the lynx series from 1821"}, {"at": 1986, "label": "Charles Krebs starts fencing and feeding hares at Kluane Lake, Yukon"}]}},
         {"type": "text", "text": "Why should two populations swing up and down, again and again, with the predator always a little behind? Lesson 2's yeast rose and stopped; lesson 3's reindeer rose and crashed once. The hares and lynx do something different: they never settle."},
@@ -82,10 +83,10 @@
     }
   ],
   "summary": [
-    "**Predator and prey that feed each other cycle.** In Lotka and Volterra's model both swing with predators behind, as hare and lynx numbers peak about every ten years, lynx a year or two later.",
-    "**Self-limited prey damp the cycle.** If the prey are also limited by their own crowding, the swings shrink and the cycle dies away.",
-    "**Fishing both kinds favours the prey.** Taking the same share of predator and prey lowers the predators' average and raises the prey's, which is Volterra's principle.",
-    "**Spraying a pest can make it worse.** Killing its predators as well leads to pest resurgence."
+    "**Linked predators and prey can swing in cycles.** In Lotka and Volterra's model predators trail prey, just as hares and lynx peak roughly every ten years with lynx a year or two behind.",
+    "**Self-limited prey damp out population cycles.** When crowding also checks the prey directly, the ups and downs shrink until the cycle fades away.",
+    "**Harvesting predators and prey together favors prey.** Under Volterra's principle, removing the same share of both lowers the predators' average numbers and raises the prey's.",
+    "**Broad pest spraying can make outbreaks worse.** Killing a pest's natural predators alongside it often triggers a stronger pest resurgence."
   ],
   "journal": [],
   "footnotes": {

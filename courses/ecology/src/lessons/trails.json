@@ -60,9 +60,9 @@
     }
   ],
   "summary": [
-    "**Fading trails find a colony the shorter path.** Ants on a short branch return sooner and mark it more, and this positive feedback draws the colony onto it.",
-    "**Evaporation keeps a colony flexible.** A trail fades in about two minutes unless ants keep marking it, so a colony can leave a strong old trail for a better path.",
-    "**No one is in charge of a colony.** Simple rules followed by thousands of workers add up to a colony that seems to decide."
+    "**Fading pheromone trails guide colonies onto shorter paths.** Ants taking a shorter branch return faster and lay more scent, creating positive feedback that pulls the colony there.",
+    "**Scent evaporation keeps ant foraging flexible.** A trail fades in about two minutes unless reinforced, letting the colony abandon an old route for a better one.",
+    "**Ant colonies make group decisions without a leader.** Simple local rules followed by thousands of workers add up to a colony that seems to choose."
   ],
   "journal": [],
   "footnotes": {

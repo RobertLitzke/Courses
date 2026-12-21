@@ -10,6 +10,7 @@
       "title": "A flower that melts snow",
       "blocks": [
         {"type": "text", "text": "In the swamps of eastern North America, in February, while the ground is still frozen, eastern skunk cabbage pushes up a mottled purple hood. Inside it stands a stubby club covered in tiny flowers, and around the hood the snow has melted into a ring. The club is warm: measured on frosty nights, it holds itself near 20 °C for a week or two, sometimes 30 °C warmer than the air around it. The Northwest's yellow skunk cabbage, flowering in wet woods in March, warms itself only slightly."},
+        {"type": "diagram", "id": "photo", "caption": "Eastern skunk cabbage in early March, having melted a hole in the snow around itself.", "options": {"photo": "skunk-cabbage-snow", "aspect": 1.33}},
         {"type": "text", "text": "Plants are usually at the temperature of their surroundings, or a little cooler in sun when they sweat water through their stomata (lesson 7). A few make heat, and some of those make a lot of it. In 1778 Lamarck, in the same flora of France that made keys popular (lesson K2), noted that the flowers of an arum were warm to the touch."}
       ]
     },
@@ -55,10 +56,10 @@
     }
   ],
   "summary": [
-    "**Some flowers make their own heat.** Eastern skunk cabbage holds itself near 20 °C and melts its way up through snow.",
-    "**The heat comes from a respiration short cut.** The alternative oxidase burns starch and releases the energy as heat instead of storing it as ATP.",
-    "**A sacred lotus flower works as a thermostat.** It holds 30 to 35 °C and burns more starch as the air cools.",
-    "**The warmth rewards visitors or pumps scent.** Beetles spend warm nights in lotus flowers, and the titan arum's heat spreads its stench."
+    "**Some flowers generate substantial heat on their own.** Eastern skunk cabbage holds itself near 20 °C and melts straight up through snow.",
+    "**A respiration shortcut turns stored starch into heat.** The alternative oxidase enzyme burns starch and releases its energy as warmth instead of storing it in ATP.",
+    "**Certain heat-making flowers regulate their own temperature.** A sacred lotus holds between 30 and 35 °C by burning extra starch whenever the surrounding air cools.",
+    "**Floral warmth either rewards pollinators or spreads scent.** Beetles spend warm nights inside lotus blossoms, while the titan arum's heat helps broadcast its stench."
   ],
   "journal": [],
   "footnotes": {
