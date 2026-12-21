@@ -1,117 +1,88 @@
 {
   "id": "downs",
   "n": 1,
-  "title": "Why does a team get four tries to go ten yards?",
-  "teaches": "The field, downs and distance, scoring, and the line of scrimmage that split football from rugby",
+  "title": "The game that almost bored itself to death",
+  "teaches": "The block games of 1880 and 1881, Walter Camp's downs, the kicker's era of scoring, and why early teams punted on early downs",
   "parts": [
     {
-      "title": "A game nobody tried to win",
+      "title": "Thanksgiving at the Polo Grounds",
       "blocks": [
         {
           "type": "text",
-          "text": "In November 1881 Princeton and Yale met at the Polo Grounds in Manhattan for the college football championship, and for most of the afternoon neither team tried to score.[^polo] Princeton got the ball early and held onto it for nearly the entire first half, its players falling on the ball, picking it up and falling on it again. After halftime Yale did the same. Nothing in the rules required either team to move forward, and a team that refused to give up the ball could never lose. The game ended 0 to 0, just as the same matchup had in 1880, and the crowd went home angry."
+          "text": "On Thanksgiving Day, November 24, 1881, Princeton and Yale met at the Polo Grounds in Manhattan to settle the college championship. About ten thousand people stood in a freezing wind to watch,[^polo] and for most of the afternoon neither team tried to score. Princeton got the ball early and kept it for nearly the whole first half, its runners going down with the ball, getting up and going down again whenever Yale came close. After halftime Yale took the ball and did the same thing. The game ended 0 to 0, as the same match had a year earlier."
         },
         {
           "type": "text",
-          "text": "The sport had only recently taken that shape. When Rutgers beat Princeton 6 to 4 in New Brunswick in 1869, in what is usually counted as the first intercollegiate game, the rules looked much closer to soccer. In 1876 Harvard, Princeton and Columbia adopted rules drawn from English rugby, and Yale soon played under them too. Rugby restarts play with a **scrum**: two packs of forwards bind together over the ball and shove until it pops out to one side or the other. Winning a scrum comes down largely to weight and luck."
+          "text": "Both teams were playing within the rules. The game they played had been rugby only five years before, when Harvard, Princeton and Columbia adopted the English rugby code in 1876 and Yale followed. Rugby restarts play with a **scrum**: two packs of forwards bind together over the ball and shove until it comes out one side, so possession after every stoppage is a contest decided by weight and luck. Walter Camp, a Yale halfback who would sit on the rules committee for nearly fifty years, disliked the scrum, and in 1880 he talked the committee into replacing it with a [[line of scrimmage|los]]. The ball sat on the ground between two lines of players, and one team owned it and put it in play by snapping it back to a teammate."
         },
         {
           "type": "text",
-          "text": "Walter Camp, a Yale player who sat on the rules committee for nearly fifty years, wanted a cleaner restart. In 1880 he persuaded the committee to replace the scrum with a [[line of scrimmage|los]]: the ball sits on the ground, each team lines up on its own side, and one player on the offense puts it in play by snapping it back to a teammate.[^snap] That same year Camp cut each team from fifteen players to eleven. Giving one team guaranteed possession at every restart solved the mess of the scrum, and accidentally created the 1881 stalemate: a team holding the ball had no obligation to go anywhere."
+          "text": "The scrimmage gave a team the ball at every restart and asked nothing in return. A side with a lead, or one content with a tie, could sit on the ball until the light failed."
         }
       ]
     },
     {
-      "title": "Five yards in three downs",
+      "title": "Five yards or the ball",
       "blocks": [
         {
           "type": "text",
-          "text": "Camp fixed the stalemate the next spring. Starting in 1882, a team got three plays, called **downs**, to gain five yards. Make five yards and you earned three more tries; fall short and the other team took over where the last play ended. (Early on, a team could also keep possession by losing ten yards in three downs, a loophole that let offenses run backward on purpose until rule makers changed it.) To help officials spot the ball, the field was chalked with cross-lines every five yards, giving the sport its gridiron nickname.[^gridiron]"
+          "text": "Camp's answer, adopted for 1882, was the **down**. A team got three plays to gain five yards; make it and the count started again, miss and the ball went to the other side where the last play ended. Camp's fellow rule makers doubted it would work, and it went in on trial, to be dropped early in the fall if it failed. It stayed. To help officials judge five yards, groundskeepers chalked a line across the field every five yards, and the striped field gave the sport the name **gridiron**.[^gridiron] The rule had one escape hatch: a team that lost ten yards in its three downs also held on to possession, on the theory that a team going backward was unlucky rather than stalling, and it took years of abuse before that went away.[^backward]"
         },
         {
           "type": "text",
-          "text": "How hard it is to keep the ball depends on the balance between yards required, downs allowed, and how far a typical play gains. In the 1880s almost every play was a run into a crowd, usually worth zero to four yards. Today teams mix runs and passes, producing a much wider spread: roughly a quarter of plays gain nothing, most others pick up a few yards, and a handful break for twenty or more. The simulator below runs twelve drives from a team's own 25-yard line under whichever rule you dial in. It uses rough gain shapes rather than real league averages, and goes for it on every last down, which real coaches rarely do."
+          "text": "Whether a rule like that works depends on how far a typical play goes. In the 1880s nearly every play was a run into a crowd of bodies, worth a yard or three. The simulator below runs twelve drives from a team's own 25 under any rule you choose, with the gains drawn from rough shapes for a run-only offense and for today's mix of runs and passes. It plays every last down rather than punting, which no real coach would do."
         },
         {
           "type": "interactive_diagram",
           "id": "downs",
-          "caption": "Twelve drives from the offense's own 25. Each bar is one drive: yellow ticks are first downs, a gold bar reached the end zone.",
+          "caption": "Twelve drives from the offense's own 25. Each bar is one drive: yellow ticks are first downs, and a gold bar crossed the goal line.",
           "task": "Set the rule of 1882: runs only, 5 yards, 3 downs",
           "goal": "rules"
         },
         {
           "type": "text",
-          "text": "With runs only, five yards in three downs is generous: a team keeps the ball roughly three times in four, and drives march down the field. When the rules were overhauled in 1906 to open up a game deadly enough to draw the president's attention, the required gain doubled to ten yards in three downs.[^roosevelt] Try that setting with runs only and fewer than one series in three succeeds. Offenses bogged down, pushing teams to experiment with the forward pass, which became legal that same year. In 1912 rule makers added a fourth down, settling the modern rule of ten yards in four tries."
-        },
-        {
-          "type": "text",
-          "text": "With today's mix of runs and passes, offenses pick up ten yards in four downs most of the time if they play every fourth down. In real games, a team facing fourth down far from the end zone usually punts, trading the ball for field position so the opponent starts deeper in its own half. That makes the working rule closer to ten yards in three downs with a fourth held in reserve. When to break that habit and go for it on fourth down has become one of football's sharpest debates, covered in a later lesson."
+          "text": "Five yards in three tries is generous for a run-only offense: a team earns a new set of downs about three times in four, and drives march the length of the field. The committee tightened it in 1906, when football's deaths had reached the White House and reformers wanted the short plunging game broken up. Ten yards in three downs, tried in the simulator with runs only, succeeds less than a third of the time, and offenses that could not gain it had every reason to try the new forward pass. A fourth down came in 1912, giving the rule still played: ten yards in four downs."
         }
       ]
     },
     {
-      "title": "A hundred yards between the goal lines",
+      "title": "Punting on second down",
       "blocks": [
         {
           "type": "text",
-          "text": "The early field was bigger. The rugby-style rules of 1876 laid it out 140 yards long and 70 wide, and in 1879 the colleges shrank it to 110 yards by 53⅓ (160 feet). There was no end zone. As in rugby, a team scored by carrying the ball over the opponent's goal line and touching it to the ground, which is where the word **touchdown** comes from."
+          "text": "Holding the ball was one thing; moving it the length of a 110-yard field was another. Every carry risked a fumble, and losing the ball near your own goal handed the other side an easy score. So coaches of the 1880s and 1890s played for **field position**. A team pinned deep in its own territory would often punt on second down, or even on first, rather than run plays there. A good punt moved the fight fifty or sixty yards away, and the defense could wait for the other team to make the mistake near its own goal."
         },
         {
           "type": "text",
-          "text": "The width has stayed at 160 feet ever since. When the rules committee looked for ways to open up the game in 1906, some members wanted a much wider field. The story usually told is that Harvard's concrete stadium, opened in 1903, had no room for one, so the committee legalized the forward pass instead. The length reached its modern form in 1912: 100 yards between the goal lines, with a 10-yard **end zone** beyond each where a pass could be caught for a touchdown, 120 yards in all."
-        },
-        {
-          "type": "text",
-          "text": "Yard lines cross the field every five yards, numbered every ten from each goal line up to the 50 at midfield, so a team on its own 25 has 75 yards to go. Until 1933 a play that ended a step from the sideline restarted right there, with the offense jammed against the edge, and teams often spent a down just running the ball back toward the middle. The NFL's answer that year was the **hash marks**, two rows of short lines down the middle of the field: when a play ends outside them, the ball comes in to the nearer one. The league has pulled its hashes closer together over the years, and since 1972 they have lined up with the goalpost uprights.[^hashes]"
-        },
-        {
-          "type": "diagram",
-          "id": "field",
-          "caption": "The field from above, with an offense on its own 25 going right: the line of scrimmage in blue, the line to gain in yellow. The goalposts stand on the end lines."
-        },
-        {
-          "type": "text",
-          "text": "Broadcasts draw the two lines that matter on every snap. The blue [[line of scrimmage|los]] runs through the ball; the yellow [[line to gain|first]] sits ten yards ahead, or wherever the current set of downs ends.[^yellow] Neither line is painted on the turf. On the sideline, officials track the same ten yards with two poles linked by a chain, carrying it onto the field whenever a play ends too close to call by eye."
+          "text": "That made the punt something closer to an offensive play than a surrender. Long drives stayed rare for decades, and early-down punts lasted well into the era of the single wing."
         }
       ]
     },
     {
-      "title": "Points for crossing the line and for kicking",
+      "title": "Five points for a kick",
       "blocks": [
         {
           "type": "text",
-          "text": "A **touchdown**, worth 6 points, comes from carrying the ball into the opponent's end zone or catching a pass inside it. Scoring earns one extra play, the **try**: a kick through the goalposts for 1 point, or a run or pass into the end zone from close range for 2.[^two] A **field goal**, kicked through the goalposts during normal play, is worth 3 points. A **safety** gives 2 points to the defense when the offense is tackled with the ball in its own end zone."
-        },
-        {
-          "type": "text",
-          "text": "Rule makers tweaked those numbers for thirty years. When numerical scoring began in 1883, a field goal counted 5 points and a touchdown just 2 (with 4 more for the kick after it); the next year a touchdown rose to 4 and the kick dropped to 2. Kickers still outscored runners until field goals fell to 3 in 1909 and touchdowns rose to 6 in 1912. Every adjustment reshaped what coaches played for."
-        }
-      ]
-    },
-    {
-      "title": "One play, start to finish",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Football unfolds as a string of short, separate plays, each lasting a few seconds with a reset in between. During the pause the offense calls a play in the **huddle** (or takes a signal from the sideline) and lines up; the defense sets up across from it. At the snap everyone moves at once until the ball carrier is tackled, steps out of bounds or scores, or a pass falls incomplete, ending the play on the whistle. Where the ball stops becomes the next line of scrimmage."
-        },
-        {
-          "type": "text",
-          "text": "The board below draws plays the way the rest of this course will: looking straight down, the offense in blue drives up the field from the bottom while the defense in red tries to stop it from the top. White lines before the snap trace each offensive player's assignment. Press Play to watch, or drag the slider to scrub through step by step; Half speed slows the motion. Ticks along the slider mark the moments explained below the board."
+          "text": "Scoring came from rugby too, and rugby prized the kick. In rugby, carrying the ball over the goal line and touching it down earned only a chance to kick at goal, which is where the word **touchdown** comes from.[^touchdown] When Camp's committee first gave points in 1883, it kept that order: 5 for a field goal, 4 for the goal kicked after a touchdown, 2 for the touchdown itself. From 1884 the touchdown counted 4 and the goal after it 2, so a field goal still beat a touchdown that was not converted. The conversion was hard to make, because it had to be kicked from straight out from where the runner crossed the line, and a touchdown scored near the sideline left a sharp angle or a very long try."
         },
         {
           "type": "interactive_diagram",
-          "id": "board",
-          "caption": "First and 10: a run off the right side from the I formation, against a 4-3 defense.",
-          "task": "Run the play to the whistle",
-          "goal": "watch",
-          "options": {
-            "play": "first-down"
-          }
+          "id": "scoring",
+          "caption": "Kick now, or keep the ball and go for a touchdown? Pick a year's scoring values, then set the odds. The bars show the average points each choice is worth.",
+          "task": "Find a setting where kicking is right and one where going for it is right",
+          "goal": "flip"
         },
         {
           "type": "text",
-          "text": "Broadcasters and coaches describe every situation by down and distance: \"second and 6\" means second down with six yards still needed for a first. \"Third and long\" signals a third down needing plenty of yards, when defenses expect a pass, while \"fourth and 1\" is the final try needing a single yard. On the play you just ran, the offense gained four yards, leaving six to go with three downs left."
+          "text": "Multiply each score by its chance of coming off to compare them. Give a field goal and a touchdown drive the same 50% chance, with the conversion good two times in three: under the 1884 values the kick is worth 2.5 points on average and the drive about 2.7, nearly a toss-up. Under the 1912 values (6 for the touchdown, 1 for the goal after it, 3 for the field goal) the same odds give the kick 1.5 and the drive about 3.3."
+        },
+        {
+          "type": "text",
+          "text": "The kicker's era produced the most famous kick of the century. On Thanksgiving Day 1898, in a snowstorm at Northwestern, Wisconsin's fullback Pat O'Dea dropped the ball, let it touch the ground, and kicked it on the rise through the uprights from 62 yards.[^odea] That was a **drop kick**, struck on the half-volley the instant the ball comes off the turf, and it needed no holder, so a back could take an ordinary snap and kick without warning. It worked because the ball was plump and round-ended and bounced true; when the NFL slimmed the ball for passing in 1934, the pointed ends bounced at odd angles and kickers moved to the held place kick.[^flutie]"
+        },
+        {
+          "type": "text",
+          "text": "The committee moved points toward the touchdown a step at a time: touchdowns to 5 in 1898, field goals to 4 in 1904 and 3 in 1909, touchdowns to 6 in 1912. Down, distance and scoring have kept the numbers of 1912 ever since, apart from the two-point try."
         }
       ]
     },
@@ -121,64 +92,64 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Five questions on how the downs, the field and the scoring took shape.",
+          "caption": "Five questions on the block game, downs and the kicker's era.",
           "task": "Answer all five",
           "options": {
             "items": [
               {
                 "ask": "Why did Princeton and Yale play to 0 to 0 in 1881?",
                 "choices": [
-                  "The new line of scrimmage gave a team clear possession, and nothing forced it to gain ground, so each side kept the ball for a half",
-                  "Neither team was allowed to kick, so the ball could not be advanced",
-                  "The game was stopped by the referee for fighting before anyone scored",
-                  "Scoring was not counted until 1883, so the result was recorded as a tie"
+                  "Nothing in the rules made the team with the ball gain ground, so each side sat on it for a half",
+                  "Kicking was banned that season, so neither side could score a goal from the field",
+                  "The referee stopped the game for fighting early in the second half, before anyone scored",
+                  "Points were not counted until 1883, so every game of 1881 went into the record as a tie"
                 ],
                 "answer": 0,
-                "why": "Camp's 1880 line of scrimmage gave one team clear possession at every restart, and until downs arrived in 1882 a team holding the ball had no reason to give it up. Kicking was legal, the game played to the end, and scores were recorded before 1883 by counting goals and touchdowns rather than points."
+                "why": "Camp's 1880 scrimmage gave one team uncontested possession, and until downs arrived in 1882 a team holding the ball had no reason to give it up. Kicking was legal, the game was played to the end, and before 1883 games were decided by counting goals."
               },
               {
-                "ask": "In 1906 the rules committee wanted to open up the game. Why, as the story is usually told, did it legalize the forward pass instead of widening the field?",
+                "ask": "Five yards in three downs let run-only offenses keep the ball about three times in four. Why did ten yards in three downs, in 1906, cut that to less than one in three?",
                 "choices": [
-                  "Harvard's concrete stadium, opened in 1903, had no room for a wider field",
-                  "A wider field would have needed more than eleven players a side",
-                  "Walter Camp refused to change the field he had laid out in 1880",
-                  "The end zones added that year already used up the extra space"
+                  "Most runs gained a yard or three, and three of those rarely add up to ten",
+                  "The field was made longer in 1906, so drives had farther to go between the goal lines",
+                  "After 1906 the ball went back to where each play began, not where it ended",
+                  "From 1906 teams had to punt on third down until the fourth down was added"
                 ],
                 "answer": 0,
-                "why": "The field has been 160 feet wide since 1879, and Harvard's new stadium was built close around it. Team size had nothing to do with it, Camp himself favored a wider field, and end zones did not arrive until 1912."
+                "why": "With short gains, the chance of adding up to ten yards in three plays is much lower than the chance of reaching five. The field did not change in 1906, the ball was spotted where each play ended, and no rule forced a punt."
               },
               {
-                "ask": "In 1906 the distance went up to 10 yards in three downs. Why did offenses of the time find that so hard?",
+                "ask": "Teams of the 1880s and 1890s often punted on first or second down from deep in their own territory. What did that buy them?",
                 "choices": [
-                  "Almost every play was a run that gained a few yards at most, so three of them rarely added up to ten",
-                  "The field was made longer at the same time",
-                  "The ball was placed farther back after every play",
-                  "Teams had to punt on third down"
+                  "Field position: the next series was played far from their own goal",
+                  "A new set of downs, since a punt recovered by the kicking team counted as a first down",
+                  "Time off the clock, because a punt in the last minute of a half ended that half at once",
+                  "Two points, since a punt that rolled over the goal line counted as a safety for the kickers"
                 ],
                 "answer": 0,
-                "why": "With runs only, ten yards in three tries succeeded fewer than one time in three; adding a fourth down in 1912 restored the balance. The field did not grow, the ball was spotted where each play ended, and nothing required a third-down punt."
+                "why": "Moving the ball was slow and every carry risked a fumble, so pushing the game toward the other goal was worth more than a few yards. A punt gave the ball away rather than renewing downs, it did not end halves, and a safety scores against the team in its own end zone."
               },
               {
-                "ask": "With today's mix of runs and passes, offenses convert ten yards in four downs most of the time. Why do teams still usually punt on fourth down far from the end zone?",
+                "ask": "In 1884 a touchdown and the kick after it were worth 6 points together, and a field goal 5. What did that do to a coach's choice inside the opponent's 30?",
                 "choices": [
-                  "A failed fourth down hands the opponent the ball where the play ended, so a punt trades the ball for field position instead",
-                  "The rules only allow a team to go for it on fourth down inside the opponent's half",
-                  "A punt keeps possession if the kicking team recovers it",
-                  "Fourth-down plays are limited to runs"
+                  "A field goal was worth nearly as much as a converted touchdown, so kicking was a real alternative to pushing for the line",
+                  "Teams stopped kicking field goals, since a touchdown was always worth more than any kick",
+                  "Touchdowns counted only if the kick after them was good, so teams never ran near the sideline",
+                  "A missed field goal gave the kicking team the ball back, so trying one cost nothing at all"
                 ],
                 "answer": 0,
-                "why": "Punting gives up the ball on purpose but pushes the opponent deep into its own half, while a stop on fourth down leaves the ball right there. Any team may go for it anywhere, the kicking team gets a punt back only if a receiver touches it and loses it, and any play can be run on fourth down."
+                "why": "Five points for one kick against six for a touchdown and its conversion made the two choices close, and the gap opened only as touchdowns rose and field goals fell between 1898 and 1912. A touchdown counted on its own, so teams did score near the sidelines and lived with a hard conversion; a touchdown was not always worth more than a field goal; and a missed kick did not return the ball."
               },
               {
-                "ask": "In 1884 a touchdown and the kick after it were together worth 6 points, and a field goal 5. What did that do to how teams played near the goal line?",
+                "ask": "Pat O'Dea's 62-yard field goal of 1898 was a drop kick. Why did that kind of kick become rare after the 1930s?",
                 "choices": [
-                  "A kick could earn nearly as much as a converted touchdown without crossing the goal line, so kickers outscored runners",
-                  "Teams stopped kicking, since a touchdown was always worth more",
-                  "Touchdowns counted only if the kick after them was good",
-                  "Every field goal attempt that missed gave the kicking team the ball back"
+                  "The slimmer ball bounced unpredictably off its points",
+                  "The rules banned drop kicks in 1934 to protect kickers from defenders rushing in",
+                  "Field goals were cut to 3 points, so teams stopped kicking them from long range",
+                  "Kicking tees were allowed on field goals, so nobody needed to kick off the bounce"
                 ],
                 "answer": 0,
-                "why": "Five points for one kick against six for a touchdown and its kick made the field goal the efficient choice, and kickers kept that edge until field goals fell to 3 in 1909 and touchdowns rose to 6 in 1912. A touchdown always counted on its own, and a missed kick did not return the ball."
+                "why": "A drop kick depends on a true bounce, and the narrow ball of 1934 did not give one. Drop kicks are still legal, the 3-point field goal dates from 1909, and field goals from scrimmage are kicked from a holder, not a tee."
               }
             ]
           }
@@ -187,46 +158,41 @@
     }
   ],
   "summary": [
-    "Walter Camp's **line of scrimmage** (1880) gave one team clear possession at every restart and split football from rugby's scrum.",
-    "Because a team that kept the ball could never lose, Camp added **downs** in 1882; the rule settled at ten yards in four downs in 1912.",
-    "The difficulty of picking up a first down depends on how far a typical play goes, so the right rule shifted as football moved from runs alone to runs and passes.",
-    "A touchdown is worth 6 points and a try 1 or 2 more, a field goal 3, and a safety 2 for the defense."
+    "Walter Camp's 1880 **line of scrimmage** gave one team the ball at every restart, and with no duty to gain ground a side could hold it for a half.",
+    "**Downs** made a team gain ground to keep the ball, starting at five yards in three tries in 1882 and settling at ten yards in four in 1912.",
+    "A first down is only as hard as a typical play is long, so ten yards in three downs stalled run-only offenses until a fourth down was added.",
+    "Early scoring rewarded the kick, so a 5-point **field goal** could beat a touchdown, and teams punted on early downs to win **field position**."
   ],
   "footnotes": {
     "polo": {
       "kind": "digression",
       "title": "Polo at the Polo Grounds",
-      "text": "The Polo Grounds took its name from the sport first played there: newspaper publisher James Gordon Bennett Jr. laid out a polo field north of Central Park, between 110th and 112th Streets and Fifth and Sixth Avenues, in 1876. Baseball's New York Gothams moved in a few years later, taking the name along to their later stadiums farther up Manhattan."
-    },
-    "snap": {
-      "kind": "technical",
-      "title": "A snap with the foot",
-      "text": "Early snaps used the foot: the center stood over the ball and heeled or kicked it back to the quarterback, a holdover from rugby. Snapping by hand took over during the following decade."
+      "text": "The Polo Grounds took its name from the sport first played there: the newspaper publisher James Gordon Bennett Jr. laid out a polo field north of Central Park, between 110th and 112th Streets and Fifth and Sixth Avenues, in 1876. Baseball's New York Gothams moved in a few years later and took the name with them to their later grounds farther up Manhattan."
     },
     "gridiron": {
       "kind": "digression",
       "title": "Why it is called a gridiron",
-      "text": "A gridiron is an iron grate for cooking over a fire. With chalk lines crossing the field every five yards, and lengthwise lines added for several years in the early 1900s, the field resembled one from the stands, and the nickname stuck to the sport."
+      "text": "A gridiron is an iron grate for cooking over a fire. With chalk lines across the field every five yards, and for several years in the early 1900s lengthwise lines as well, the field looked like one from the stands, and the name stuck to the sport."
     },
-    "yellow": {
-      "kind": "digression",
-      "title": "The line that is not there",
-      "text": "The yellow first-down line debuted on an ESPN broadcast in September 1998, built by Sportvision. The tricky part was keeping it underneath players: the system had to tell grass pixels apart from uniform pixels so the line vanished behind a runner's legs."
-    },
-    "two": {
+    "backward": {
       "kind": "technical",
-      "title": "How long the two-point try has been there",
-      "text": "College football adopted the two-point try in 1958; the NFL waited until 1994. In 2015 the NFL moved its kicked try back to the 15-yard line (roughly a 33-yard kick) after kickers made almost all of the old 20-yard attempts, and allowed defenses to return turnovers or blocks for 2 points."
+      "title": "Going backward to keep the ball",
+      "text": "The loss needed to keep the ball was raised from ten yards to twenty by 1888. For years teams kept to its spirit, but in the 1899 season some began losing twenty yards on purpose to earn a new set of downs and run out the clock. The rule makers closed the loophole once the trick spread."
     },
-    "roosevelt": {
-      "kind": "digression",
-      "title": "Roosevelt steps in",
-      "text": "After a brutal 1905 season linked to more than a dozen player deaths across college and amateur games, President Theodore Roosevelt summoned coaches from Harvard, Yale and Princeton to the White House in October 1905. Pressed to curb mass-formation collisions, the rules committee rewrote the sport for 1906, creating the neutral zone and legalizing the forward pass."
-    },
-    "hashes": {
+    "touchdown": {
       "kind": "technical",
-      "title": "Hash marks by level",
-      "text": "The distance between the hash marks differs by level: 18 feet 6 inches apart in the NFL, 40 feet apart in college, and 53 feet 4 inches in high school (splitting the 160-foot field into thirds). Wider college hashes let coaches put the ball far closer to one sideline, opening a broad \"field\" side with extra space for receivers and speed runs."
+      "title": "Why it is called a touchdown",
+      "text": "In rugby a player scores by pressing the ball to the ground behind the goal line, and the score was first called a try because it earned a try at kicking a goal. American rules kept the requirement to touch the ball down for years before letting a runner score simply by carrying it across the plane of the goal line, but kept the old name."
+    },
+    "odea": {
+      "kind": "digression",
+      "title": "The Kangaroo Kicker",
+      "text": "Pat O'Dea grew up in Melbourne playing Australian rules football, a game built on long kicking, before joining his brother at Wisconsin in 1896. Newspapers called him the Kangaroo Kicker. With the wind behind him and a long roll on a 110-yard field, he was also credited with a 116-yard punt in the same 1898 game."
+    },
+    "flutie": {
+      "kind": "digression",
+      "title": "The last drop-kick score",
+      "text": "Drop kicks are still legal in the NFL. On January 1, 2006, Patriots quarterback Doug Flutie drop-kicked an extra point against Miami, the first successful drop kick for points in an NFL game since the Bears' Ray McLean made one in the 1941 championship game, and still the most recent."
     }
   }
 }

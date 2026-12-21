@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-20. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-21. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 42 | 0 | 0 | 12 |
-| [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 46 | 0 | 0 |
+| [Xs and Os](#football) | 0.6 beta | 52 | 0 | 0 | 52 | 47 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 2 | 0 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | no: 1 to copy-edit |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 42 to copy-edit |
-| Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 46 to fact-check |
+| Xs and Os | 0.6 beta | 2026-12-20 | no: 52 to copy-edit, 47 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 4 to copy-edit, 2 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | no: 1 to copy-edit, 1 awaiting photos |
@@ -821,15 +821,15 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why does a team get four tries to go ten yards? (`downs`) |  | awaiting Gemini review (queued 2026-12-20) |  | The field, downs and distance, scoring, and the line of scrimmage that split football from rugby. |
-| 2 | What makes a formation legal? (`formation`) |  | awaiting Gemini review (queued 2026-12-20) |  | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
-| 3 | Why does an offense count the defenders in the box? (`gaps`) |  | awaiting Gemini review (queued 2026-12-20) |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
-| 4 | Why do receivers run past the first-down marker? (`routes`) |  | awaiting Gemini review (queued 2026-12-20) |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
-| 5 | How does a defense wall off every gap? (`fronts`) |  | awaiting Gemini review (queued 2026-12-20) |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
-| 6 | What is Cover 2, and how does coverage hide space? (`shells`) |  | awaiting Gemini review (queued 2026-12-20) |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
-| 7 | Why did a president call football's leaders to the White House? (`wedge`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906. |
-| 8 | Why was a field goal once worth more than a touchdown? (`kick`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | How scoring values changed, the drop kick, and the punt as a weapon. |
-| 9 | Why was the first forward pass a gamble? (`pass`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson. |
+| 1 | The game that almost bored itself to death (`downs`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | The block games of 1880 and 1881, Walter Camp's downs, the kicker's era of scoring, and why early teams punted on early downs. |
+| 2 | Human battering rams (`wedge`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | The flying wedge and the mass plays that replaced it, the deaths of 1905 and 1909, Roosevelt's White House meeting, and the rules of 1906 and 1910 that put seven men on the line. |
+| 3 | A summer on the beach at Cedar Point (`pass`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Why the early forward pass was a gamble, who may catch a pass and why, Dorais and Rockne's summer of practice, and Notre Dame's win at West Point in 1913. |
+| 4 | What makes a formation legal? (`formation`) |  | awaiting Gemini review (queued 2026-12-20) |  | Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os. |
+| 5 | Why does an offense count the defenders in the box? (`gaps`) |  | awaiting Gemini review (queued 2026-12-20) |  | Gaps and techniques, the box, and numbers, leverage and space in the run game. |
+| 6 | Why do receivers run past the first-down marker? (`routes`) |  | awaiting Gemini review (queued 2026-12-20) |  | The route tree, the quarterback's drop and timing, stretching a defender, and how long protection holds. |
+| 7 | How does a defense wall off every gap? (`fronts`) |  | awaiting Gemini review (queued 2026-12-20) |  | Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley. |
+| 8 | What is Cover 2, and how does coverage hide space? (`shells`) |  | awaiting Gemini review (queued 2026-12-20) |  | Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage. |
+| 9 | Why was a field goal once worth more than a touchdown? (`kick`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | How scoring values changed, the drop kick, and the punt as a weapon. |
 | 10 | How did Carlisle beat the big schools? (`wing`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Pop Warner's single wing, Jim Thorpe, and deception in the backfield. |
 | 11 | How did defenses build a wall against the single wing? (`seven`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski. |
 | 12 | How did a college game become a professional league? (`pros`) |  | awaiting Gemini review (queued 2026-12-20) | Fact check | Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban. |

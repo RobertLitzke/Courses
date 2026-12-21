@@ -21,17 +21,19 @@ const plays = on('plays', ['westcoast']);
 const seattle = on('seattle', ['match']);
 
 const COMING: FootballLesson[] = [
-  // Part I: reading the board
-  coming('downs', 1, 'Why does a team get four tries to go ten yards?', 'The field, downs and distance, scoring, and the line of scrimmage that split football from rugby'),
-  coming('formation', 2, 'What makes a formation legal?', 'Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os'),
-  coming('gaps', 3, 'Why does an offense count the defenders in the box?', 'Gaps and techniques, the box, and numbers, leverage and space in the run game'),
-  coming('routes', 4, 'Why do receivers run past the first-down marker?', 'The route tree, the quarterback\'s drop and timing, stretching a defender, and how long protection holds'),
-  coming('fronts', 5, 'How does a defense wall off every gap?', 'Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley'),
-  coming('shells', 6, 'What is Cover 2, and how does coverage hide space?', 'Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage'),
-  // Part II: mass, kicks and the pass (1869 to 1939)
-  coming('wedge', 7, 'Why did a president call football\'s leaders to the White House?', 'The rugby origins, the flying wedge, the deaths of 1905 and the rules of 1906'),
-  coming('kick', 8, 'Why was a field goal once worth more than a touchdown?', 'How scoring values changed, the drop kick, and the punt as a weapon'),
-  coming('pass', 9, 'Why was the first forward pass a gamble?', 'The early pass rules, the slimmer ball, Dorais and Rockne, and Baugh and Hutson'),
+  // Part I: blood, trickery and the rules of war (1880 to 1933). Rob's
+  // restructure of 21 Dec 2026: lessons 1 to 3 are rebuilt; the old reading-
+  // the-board lessons and the kicking lesson sit at 4 to 9 until their
+  // material moves into the story lessons (harvest map, Claude Doc).
+  coming('downs', 1, 'The game that almost bored itself to death', 'The block games of 1880 and 1881, Walter Camp\'s downs, the kicker\'s era of scoring, and why early teams punted on early downs'),
+  coming('wedge', 2, 'Human battering rams', 'The flying wedge, mass plays at the line, the deaths of 1905 and 1909, and the rules that put seven men on the line'),
+  coming('pass', 3, 'A summer on the beach at Cedar Point', 'The early pass rules, eligible receivers, and Dorais and Rockne at West Point in 1913'),
+  coming('formation', 4, 'What makes a formation legal?', 'Seven on the line, eligible receivers, the positions, personnel groups and defensive packages, and reading Xs and Os'),
+  coming('gaps', 5, 'Why does an offense count the defenders in the box?', 'Gaps and techniques, the box, and numbers, leverage and space in the run game'),
+  coming('routes', 6, 'Why do receivers run past the first-down marker?', 'The route tree, the quarterback\'s drop and timing, stretching a defender, and how long protection holds'),
+  coming('fronts', 7, 'How does a defense wall off every gap?', 'Even and odd fronts, one-gap and two-gap play, and the run fits: force, spill and alley'),
+  coming('shells', 8, 'What is Cover 2, and how does coverage hide space?', 'Man and zone, Cover 0 to 4, one-high and two-high shells, and cornerback leverage'),
+  coming('kick', 9, 'Why was a field goal once worth more than a touchdown?', 'How scoring values changed, the drop kick, and the punt as a weapon'),
   coming('wing', 10, 'How did Carlisle beat the big schools?', 'Pop Warner\'s single wing, Jim Thorpe, and deception in the backfield'),
   coming('seven', 11, 'How did defenses build a wall against the single wing?', 'The 7-diamond, the 6-2 and the 5-3, and two-way players like Nagurski'),
   coming('pros', 12, 'How did a college game become a professional league?', 'Heffelfinger, the Canton founding, Red Grange, the 1933 rules, and the color ban'),
