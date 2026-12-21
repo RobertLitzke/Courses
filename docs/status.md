@@ -8,7 +8,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Clouds](#clouds) | 0.2 beta | 16 | 0 | 0 | 16 | 16 | 0 | 0 |
 | [Dirt](#soil) | 0.2 beta | 11 | 0 | 0 | 11 | 11 | 0 | 0 |
-| [Geology](#geology) | 1.2 released | 47 | 0 | 0 | 47 | 0 | 1 | 0 |
+| [Geology](#geology) | 1.2 released | 47 | 0 | 0 | 1 | 0 | 1 | 45 |
 | [Circuitry](#electronics) | 0.2 beta | 14 | 0 | 0 | 14 | 14 | 0 | 0 |
 | [Photography: Out of Auto](#photography) | 0.2 beta | 12 | 0 | 0 | 12 | 12 | 4 | 0 |
 | [Astronomy](#astronomy) | 0.3 beta | 25 | 43 | 0 | 25 | 25 | 0 | 0 |
@@ -42,7 +42,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | --- | --- | --- | --- |
 | Clouds | 0.2 beta | 2026-11-28 | no: 16 to copy-edit, 16 to fact-check |
 | Dirt | 0.2 beta | 2026-11-28 | no: 11 to copy-edit, 11 to fact-check |
-| Geology | 1.2 released | 2026-11-28 | released; still to do: 47 to copy-edit, 1 awaiting photos |
+| Geology | 1.2 released | 2026-11-28 | released; still to do: 1 to copy-edit, 1 awaiting photos |
 | Circuitry | 0.2 beta | 2026-11-28 | no: 14 to copy-edit, 14 to fact-check |
 | Photography: Out of Auto | 0.2 beta | 2026-11-28 | no: 12 to copy-edit, 12 to fact-check, 4 awaiting photos |
 | Astronomy | 0.3 beta | 2026-11-28 | no: 43 lessons to write, 25 to copy-edit, 25 to fact-check |
@@ -117,53 +117,53 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Seashells on mountaintops (`steno`) |  | awaiting Gemini review (queued 2026-11-28) |  | How loose mud becomes layers of rock, and how to read their order. |
-| 2 | A desert turned to stone (`dunes`) |  | awaiting Gemini review (queued 2026-11-28) |  | How water and wind sort grains, and how a moving dune leaves sloping layers behind. |
-| 3 | The map that read the ground (`smith`) |  | awaiting Gemini review (queued 2026-11-28) |  | How fossils match layers across the countryside, and how tilted beds show up on a map. |
-| 4 | The rock that was once on fire (`basalt`) |  | awaiting Gemini review (queued 2026-11-28) |  | How molten rock cools into glass or crystals, and how a lava flow cracks into columns. |
-| 5 | Garnets in the mud (`barrow`) |  | awaiting Gemini review (queued 2026-11-28) |  | How heat and pressure alter buried rock in the solid state, and how the resulting minerals record the depth of burial. |
-| 6 | Fossils in the schist (`families`) |  | awaiting Gemini review (queued 2026-11-28) |  | How the conditions a rock has been through sort it into one of three families, and why the families shade into one another. |
-| 7 | The rock at Siccar Point (`siccar`) |  | awaiting Gemini review (queued 2026-11-28) |  | Unconformities, the cycle that makes and unmakes rock, and how Hutton read deep time in a single cliff. |
-| 8 | How old is the Earth? (`age`) |  | awaiting Gemini review (queued 2026-11-28) |  | Kelvin's cooling Earth, the objections that undid it, and the clock in radioactive atoms. |
-| 9 | Continents that fit (`drift`) |  | awaiting Gemini review (queued 2026-11-28) |  | Wegener's evidence that the continents have moved, and why most geologists rejected it for forty years. |
-| 10 | Stripes on the seafloor (`stripes`) |  | awaiting Gemini review (queued 2026-11-28) |  | How magnetic reversals recorded in ocean-floor rock showed the sea floor spreading apart. |
-| 11 | Where the Earth shakes (`quakes`) |  | awaiting Gemini review (queued 2026-11-28) |  | How earthquakes outline the plates, and how the angle of a sinking slab of ocean floor sets where volcanoes rise. |
-| 12 | Islands that get older in a line (`hotspot`) |  | awaiting Gemini review (queued 2026-11-28) |  | How a nearly fixed source of magma under a moving plate builds a chain of volcanoes, and what the Hawaiian-Emperor bend records. |
-| 13 | The ocean before the Atlantic (`supercontinents`) |  | awaiting Gemini review (queued 2026-11-28) |  | How geologists rebuilt the map for a billion years: an ocean that closed before the Atlantic opened, compass needles frozen in rock, and the cycle of supercontinents from Rodinia through Gondwana and Pangaea to today. |
-| 14 | A river that cuts through a mountain (`rivers`) |  | awaiting Gemini review (queued 2026-11-28) |  | How rivers cut down to base level, and how a river can come to cross a mountain range rather than go around it. |
-| 15 | Boulders where they don't belong (`erratics`) |  | awaiting Gemini review (queued 2026-11-28) |  | How glaciers grow, flow, carry rock and drop it, and how Agassiz argued for an ice age. |
-| 16 | The pacemaker of the ice ages (`pacemaker`) |  | awaiting Gemini review (queued 2026-11-28) |  | How slow changes in the Earth's orbit time the ice ages, and how the record was read from deep-sea mud. |
-| 17 | A lake with no river (`kettles`) |  | awaiting Gemini review (queued 2026-11-28) |  | The landforms an ice sheet leaves behind, how shaded relief reveals them, and how the land rises once the ice is gone. |
-| 18 | Why faults snap (`faults`) |  | awaiting Gemini review (queued 2026-11-28) |  | How a stuck fault stores the plates' motion as bent rock and releases it in an earthquake, what sets an earthquake's size, and why soft ground shakes harder. |
-| 19 | Why some volcanoes explode (`explode`) |  | awaiting Gemini review (queued 2026-11-28) |  | How the silica and water in magma decide whether a volcano pours out lava or explodes, and what a pyroclastic flow is. |
-| 20 | Barnacles above the tide (`barnacles`) |  | awaiting Gemini review (queued 2026-11-28) |  | How George Plafker read the 1964 Alaska earthquake from barnacles and drowned forests, and how a locked subduction zone lifts and drops a coast and starts a tsunami. |
-| W1 | Shells at the top of the bluff (`ebey`) | Whidbey Island | awaiting Gemini review (queued 2026-11-28) |  | How to read the bluff at Ebey’s Landing from the beach up, and why clam shells and boulders sit together in clay near its top. |
-| W2 | Holes in the prairie (`prairie`) | Whidbey Island | awaiting Gemini review (queued 2026-11-28) |  | Why central Whidbey has open prairies and pits with no outlets: gravel that drains too fast for young firs, blocks of buried ice, and thousands of years of fire. |
-| W3 | Where the beaches come from (`feeder-bluffs`) | Whidbey Island | awaiting Gemini review (queued 2026-11-28) |  | How Whidbey’s bluffs fail when water builds up above clay, and how the sand that falls feeds the beaches along the shore, until a bulkhead cuts it off. |
-| W4 | Seafloor at Deception Pass (`deception`) | Whidbey Island | awaiting Gemini review (queued 2026-11-28) |  | How pillow basalt, ribbon chert and serpentinite at Deception Pass record pieces of ocean floor scraped off and welded onto North America. |
-| W5 | A fault under the island (`whidbey-fault`) | Whidbey Island | awaiting Gemini review (queued 2026-11-28) |  | How geologists showed that the South Whidbey Island fault is active with no earthquake on record: lidar that sees through forest, trenches across scarps, and dates from the layers. |
-| S1 | Why Seattle’s hills run north–south (`hills`) | Seattle | awaiting Gemini review (queued 2026-11-28) |  | How a lobe of the Cordilleran ice sheet, a kilometre thick, flowed south over Seattle and left its hills, lakes and the Sound lined up in its direction. |
-| S2 | Drowned forests in Lake Washington (`drowned`) | Seattle | awaiting Gemini review (queued 2026-11-28) | Photos (1 photo parked in pending-photos.json) | How tree rings, a raised beach, a tsunami sand and underwater landslides together revealed a large earthquake on the Seattle fault about 1,100 years ago. |
-| S3 | Why the hills slide (`slides`) | Seattle | awaiting Gemini review (queued 2026-11-28) |  | Why Seattle’s landslides happen at the same level on its bluffs, and why they come after wet winters: sand over clay, and water that cannot get out. |
-| S4 | The ground people built (`fill`) | Seattle | awaiting Gemini review (queued 2026-11-28) |  | How Seattle sluiced away hills and filled its tideflats, and why loose, wet fill shook hardest and liquefied in the 2001 Nisqually earthquake. |
-| F1 | Bretz’s heresy (`bretz`) | The ice age floods | awaiting Gemini review (queued 2026-11-28) |  | How J Harlen Bretz read the channelled scablands of eastern Washington as the work of a flood far bigger than any river, and why geologists refused to believe him for forty years. |
-| F2 | Ripples the size of hills (`ripples`) | The ice age floods | awaiting Gemini review (queued 2026-11-28) |  | How Joseph Pardee found the source of Bretz's flood in a glacial lake in Montana, how an ice dam floats and fails, and why the lake drained again and again. |
-| F3 | How many floods? (`rhythmites`) | The ice age floods | awaiting Gemini review (queued 2026-11-28) |  | How Richard Waitt counted dozens of separate floods in the Touchet Beds of Washington's Walla Walla valley, using burrows, ash and the shape of each bed. |
-| F4 | Montana rocks in Oregon (`montana-rocks`) | The ice age floods | awaiting Gemini review (queued 2026-11-28) |  | How boulders from Montana came to rest on hillsides in Oregon's Willamette Valley, carried by icebergs on the floodwater. |
-| C1 | The orphan tsunami (`orphan`) | Cascadia | awaiting Gemini review (queued 2026-11-28) |  | How buried marshes, dead cedars, Japanese records and Indigenous stories showed that Cascadia's megathrust broke in a magnitude 9 earthquake on 26 January 1700. |
-| C2 | Mud under Auburn (`osceola`) | Cascadia | awaiting Gemini review (queued 2026-11-28) |  | How towns from Enumclaw to Kent came to stand on a mudflow from Mount Rainier, and why lahars are the volcano's biggest threat to the Puget Lowland. |
-| C3 | The sideways blast (`blast`) | Cascadia | awaiting Gemini review (queued 2026-11-28) |  | Why Mount St Helens exploded sideways on 18 May 1980: a bulging flank, a landslide, and magma suddenly unloaded. |
-| P1 | Round holes on the Moon (`craters`) | The Moon and planets | awaiting Gemini review (queued 2026-11-28) |  | Why craters were long thought to be volcanoes, how a fast impact becomes an explosion, and how geologists trained the Apollo crews. |
-| P2 | Dating a surface you can’t visit (`crater-ages`) | The Moon and planets | awaiting Gemini review (queued 2026-11-28) |  | How counting craters gives an age, and how the Apollo and Luna samples turned the count into years. |
-| P3 | Why the highlands are white (`highlands`) | The Moon and planets | awaiting Gemini review (queued 2026-11-28) |  | White crystals in Apollo 11's soil, the ocean of magma that floated the Moon's crust, and where the mare lavas came from. |
-| P4 | Where the Moon came from (`moon-origin`) | The Moon and planets | awaiting Gemini review (queued 2026-11-28) |  | Three theories that Apollo's samples ruled out, the giant impact that replaced them, and the oxygen puzzle that remains. |
-| L1 | Wood that turned to stone (`petrified`) | Fossils | awaiting Gemini review (queued 2026-11-28) |  | Why most living things leave no trace, and the chemistry that turns wood, shell and soft bodies into fossils. |
-| D1 | Weighing the Earth (`weigh`) | Deep Earth | awaiting Gemini review (queued 2026-11-28) |  | How a mountain and a pair of lead balls measured the Earth's density, and why that density demands a dense core. |
-| D2 | Finding a quake nobody saw (`epicentre`) | Deep Earth | awaiting Gemini review (queued 2026-11-28) |  | The two kinds of wave an earthquake sends through the Earth, how three stations find where it happened, and how its size is measured. |
-| D3 | Mohorovičić’s second wave (`moho`) | Deep Earth | awaiting Gemini review (queued 2026-11-28) |  | How a doubled wave from a 1909 earthquake revealed the base of the crust, and why the crust is thick under mountains and thin under oceans. |
-| D4 | The shadow behind the core (`core`) | Deep Earth | awaiting Gemini review (queued 2026-11-28) |  | How missing waves on the far side of the Earth revealed the core, and how S waves showed it is liquid. |
-| D5 | Lehmann’s inner core (`lehmann`) | Deep Earth | awaiting Gemini review (queued 2026-11-28) |  | Faint waves inside the shadow zone, the solid inner core they revealed, and how its growth powers the magnetic field. |
-| D6 | The deepest hole (`boreholes`) | Deep Earth | awaiting Gemini review (queued 2026-11-28) |  | Project Mohole, the Kola Superdeep Borehole and KTB: what drilling into the crust found, and why the holes stopped. |
+| 1 | Seashells on mountaintops (`steno`) |  | done |  | How loose mud becomes layers of rock, and how to read their order. |
+| 2 | A desert turned to stone (`dunes`) |  | done |  | How water and wind sort grains, and how a moving dune leaves sloping layers behind. |
+| 3 | The map that read the ground (`smith`) |  | done |  | How fossils match layers across the countryside, and how tilted beds show up on a map. |
+| 4 | The rock that was once on fire (`basalt`) |  | done |  | How molten rock cools into glass or crystals, and how a lava flow cracks into columns. |
+| 5 | Garnets in the mud (`barrow`) |  | done |  | How heat and pressure alter buried rock in the solid state, and how the resulting minerals record the depth of burial. |
+| 6 | Fossils in the schist (`families`) |  | done |  | How the conditions a rock has been through sort it into one of three families, and why the families shade into one another. |
+| 7 | The rock at Siccar Point (`siccar`) |  | done |  | Unconformities, the cycle that makes and unmakes rock, and how Hutton read deep time in a single cliff. |
+| 8 | How old is the Earth? (`age`) |  | done |  | Kelvin's cooling Earth, the objections that undid it, and the clock in radioactive atoms. |
+| 9 | Continents that fit (`drift`) |  | done |  | Wegener's evidence that the continents have moved, and why most geologists rejected it for forty years. |
+| 10 | Stripes on the seafloor (`stripes`) |  | done |  | How magnetic reversals recorded in ocean-floor rock showed the sea floor spreading apart. |
+| 11 | Where the Earth shakes (`quakes`) |  | done |  | How earthquakes outline the plates, and how the angle of a sinking slab of ocean floor sets where volcanoes rise. |
+| 12 | Islands that get older in a line (`hotspot`) |  | done |  | How a nearly fixed source of magma under a moving plate builds a chain of volcanoes, and what the Hawaiian-Emperor bend records. |
+| 13 | The ocean before the Atlantic (`supercontinents`) |  | done |  | How geologists rebuilt the map for a billion years: an ocean that closed before the Atlantic opened, compass needles frozen in rock, and the cycle of supercontinents from Rodinia through Gondwana and Pangaea to today. |
+| 14 | A river that cuts through a mountain (`rivers`) |  | done |  | How rivers cut down to base level, and how a river can come to cross a mountain range rather than go around it. |
+| 15 | Boulders where they don't belong (`erratics`) |  | done |  | How glaciers grow, flow, carry rock and drop it, and how Agassiz argued for an ice age. |
+| 16 | The pacemaker of the ice ages (`pacemaker`) |  | done |  | How slow changes in the Earth's orbit time the ice ages, and how the record was read from deep-sea mud. |
+| 17 | A lake with no river (`kettles`) |  | done |  | The landforms an ice sheet leaves behind, how shaded relief reveals them, and how the land rises once the ice is gone. |
+| 18 | Why faults snap (`faults`) |  | awaiting Gemini review (queued 2026-12-11) |  | How a stuck fault stores the plates' motion as bent rock and releases it in an earthquake, what sets an earthquake's size, and why soft ground shakes harder. |
+| 19 | Why some volcanoes explode (`explode`) |  | done |  | How the silica and water in magma decide whether a volcano pours out lava or explodes, and what a pyroclastic flow is. |
+| 20 | Barnacles above the tide (`barnacles`) |  | done |  | How George Plafker read the 1964 Alaska earthquake from barnacles and drowned forests, and how a locked subduction zone lifts and drops a coast and starts a tsunami. |
+| W1 | Shells at the top of the bluff (`ebey`) | Whidbey Island | done |  | How to read the bluff at Ebey’s Landing from the beach up, and why clam shells and boulders sit together in clay near its top. |
+| W2 | Holes in the prairie (`prairie`) | Whidbey Island | done |  | Why central Whidbey has open prairies and pits with no outlets: gravel that drains too fast for young firs, blocks of buried ice, and thousands of years of fire. |
+| W3 | Where the beaches come from (`feeder-bluffs`) | Whidbey Island | done |  | How Whidbey’s bluffs fail when water builds up above clay, and how the sand that falls feeds the beaches along the shore, until a bulkhead cuts it off. |
+| W4 | Seafloor at Deception Pass (`deception`) | Whidbey Island | done |  | How pillow basalt, ribbon chert and serpentinite at Deception Pass record pieces of ocean floor scraped off and welded onto North America. |
+| W5 | A fault under the island (`whidbey-fault`) | Whidbey Island | done |  | How geologists showed that the South Whidbey Island fault is active with no earthquake on record: lidar that sees through forest, trenches across scarps, and dates from the layers. |
+| S1 | Why Seattle’s hills run north–south (`hills`) | Seattle | done |  | How a lobe of the Cordilleran ice sheet, a kilometre thick, flowed south over Seattle and left its hills, lakes and the Sound lined up in its direction. |
+| S2 | Drowned forests in Lake Washington (`drowned`) | Seattle | awaiting photos/images (1 photo parked in pending-photos.json) |  | How tree rings, a raised beach, a tsunami sand and underwater landslides together revealed a large earthquake on the Seattle fault about 1,100 years ago. |
+| S3 | Why the hills slide (`slides`) | Seattle | done |  | Why Seattle’s landslides happen at the same level on its bluffs, and why they come after wet winters: sand over clay, and water that cannot get out. |
+| S4 | The ground people built (`fill`) | Seattle | done |  | How Seattle sluiced away hills and filled its tideflats, and why loose, wet fill shook hardest and liquefied in the 2001 Nisqually earthquake. |
+| F1 | Bretz’s heresy (`bretz`) | The ice age floods | done |  | How J Harlen Bretz read the channelled scablands of eastern Washington as the work of a flood far bigger than any river, and why geologists refused to believe him for forty years. |
+| F2 | Ripples the size of hills (`ripples`) | The ice age floods | done |  | How Joseph Pardee found the source of Bretz's flood in a glacial lake in Montana, how an ice dam floats and fails, and why the lake drained again and again. |
+| F3 | How many floods? (`rhythmites`) | The ice age floods | done |  | How Richard Waitt counted dozens of separate floods in the Touchet Beds of Washington's Walla Walla valley, using burrows, ash and the shape of each bed. |
+| F4 | Montana rocks in Oregon (`montana-rocks`) | The ice age floods | done |  | How boulders from Montana came to rest on hillsides in Oregon's Willamette Valley, carried by icebergs on the floodwater. |
+| C1 | The orphan tsunami (`orphan`) | Cascadia | done |  | How buried marshes, dead cedars, Japanese records and Indigenous stories showed that Cascadia's megathrust broke in a magnitude 9 earthquake on 26 January 1700. |
+| C2 | Mud under Auburn (`osceola`) | Cascadia | done |  | How towns from Enumclaw to Kent came to stand on a mudflow from Mount Rainier, and why lahars are the volcano's biggest threat to the Puget Lowland. |
+| C3 | The sideways blast (`blast`) | Cascadia | done |  | Why Mount St Helens exploded sideways on 18 May 1980: a bulging flank, a landslide, and magma suddenly unloaded. |
+| P1 | Round holes on the Moon (`craters`) | The Moon and planets | done |  | Why craters were long thought to be volcanoes, how a fast impact becomes an explosion, and how geologists trained the Apollo crews. |
+| P2 | Dating a surface you can’t visit (`crater-ages`) | The Moon and planets | done |  | How counting craters gives an age, and how the Apollo and Luna samples turned the count into years. |
+| P3 | Why the highlands are white (`highlands`) | The Moon and planets | done |  | White crystals in Apollo 11's soil, the ocean of magma that floated the Moon's crust, and where the mare lavas came from. |
+| P4 | Where the Moon came from (`moon-origin`) | The Moon and planets | done |  | Three theories that Apollo's samples ruled out, the giant impact that replaced them, and the oxygen puzzle that remains. |
+| L1 | Wood that turned to stone (`petrified`) | Fossils | done |  | Why most living things leave no trace, and the chemistry that turns wood, shell and soft bodies into fossils. |
+| D1 | Weighing the Earth (`weigh`) | Deep Earth | done |  | How a mountain and a pair of lead balls measured the Earth's density, and why that density demands a dense core. |
+| D2 | Finding a quake nobody saw (`epicentre`) | Deep Earth | done |  | The two kinds of wave an earthquake sends through the Earth, how three stations find where it happened, and how its size is measured. |
+| D3 | Mohorovičić’s second wave (`moho`) | Deep Earth | done |  | How a doubled wave from a 1909 earthquake revealed the base of the crust, and why the crust is thick under mountains and thin under oceans. |
+| D4 | The shadow behind the core (`core`) | Deep Earth | done |  | How missing waves on the far side of the Earth revealed the core, and how S waves showed it is liquid. |
+| D5 | Lehmann’s inner core (`lehmann`) | Deep Earth | done |  | Faint waves inside the shadow zone, the solid inner core they revealed, and how its growth powers the magnetic field. |
+| D6 | The deepest hole (`boreholes`) | Deep Earth | done |  | Project Mohole, the Kola Superdeep Borehole and KTB: what drilling into the crust found, and why the holes stopped. |
 
 ## Circuitry <a id="electronics"></a>
 
