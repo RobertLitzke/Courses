@@ -2,18 +2,18 @@
   "id": "halos",
   "n": 4,
   "title": "Halos, sundogs and arcs",
-  "teaches": "How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs round the zenith and along the horizon, pillars, and halo against corona round the Moon",
+  "teaches": "How the shape and tilt of ice crystals decide which halos appear: sundogs from flat plates, the 46° halo and the arcs around the zenith and along the horizon, pillars, and halo against corona around the Moon",
   "parts": [
     {
       "title": "Two bright patches",
       "blocks": [
         {
           "type": "text",
-          "text": "On a cold morning with a thin veil of high cloud, the low Sun sometimes has a bright patch of light on each side of it, level with it and a spread hand away: reddish on the side toward the Sun, white trailing outward. These are **[[sundogs|@sundog]]**. Sometimes they sit on a faint 22° halo; often there is no halo at all, only the two patches. And sometimes, higher up, there is a short, vividly coloured arc near the top of the sky, brighter than any rainbow."
+          "text": "On a cold morning with a thin veil of high cloud, the low Sun sometimes has a bright patch of light on each side of it, level with it and a spread hand away: reddish on the side toward the Sun, white trailing outward. These are **[[sundogs|@sundog]]**.[^parhelion] Sometimes they sit on a faint 22° halo; often there is no halo at all, only the two patches. And sometimes, higher up, there is a short, vividly coloured arc near the top of the sky, brighter than any rainbow."
         },
         {
           "type": "text",
-          "text": "Clouds' *Tomorrow's weather written high up* explained the [[22° halo]]: ice crystals are six-sided prisms, and light through two side faces that meet at 60° is bent by at least 22°, so it piles up in a ring 22° from the Sun, as rainbow light piles up at 42°. That needs crystals turned every which way. In this lesson we look at what happens when they aren't, and how the shape and tilt of the crystals decide which halos appear and at what Sun height each one can and cannot appear."
+          "text": "Clouds' *Tomorrow's weather written high up* explained the [[22° halo]]: ice crystals are six-sided prisms, and light through two side faces that meet at 60° is bent by at least 22°, so it piles up in a ring 22° from the Sun, as rainbow light piles up at 42°. That needs crystals turned every which way. When the crystals are not tumbling, their shape and tilt decide which halos appear, and each one can form only within a range of Sun heights."
         },
         {
           "type": "key_ideas",
@@ -29,7 +29,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Ice crystals in high cloud grow as two main shapes: thin hexagonal **plates**, like tiny tiles, and long hexagonal **columns**, like pencils. Very small crystals tumble at random as they fall, which gives the 22° halo. Once a plate grows to a few tens of micrometres across, the air resisting its fall holds it face down, and it drops like a leaf, its flat faces level and its six narrow side faces upright, rocking a little as it goes."
+          "text": "Ice crystals in high cloud grow as two main shapes: thin hexagonal **plates**, like tiny tiles, and long hexagonal **columns**, like pencils.[^columns] Very small crystals tumble at random as they fall, which gives the 22° halo. Once a plate grows to a few tens of micrometres across, the air resisting its fall holds it face down, and it drops like a leaf, its flat faces level and its six narrow side faces upright, rocking a little as it goes."
         },
         {
           "type": "text",
@@ -51,7 +51,7 @@
         {
           "type": "interactive_diagram",
           "id": "crystal-sky",
-          "caption": "The whole sky as if you were lying on your back: the horizon round the edge, the zenith in the middle and the Sun at the bottom. Choose which crystals are in the cloud and how high the Sun is.",
+          "caption": "The whole sky as if you were lying on your back: the horizon around the edge, the zenith in the middle and the Sun at the bottom. Choose which crystals are in the cloud and how high the Sun is.",
           "task": "Find a Sun height where neither coloured arc can appear",
           "goal": "no-arcs",
           "aspect_ratio": 1
@@ -71,7 +71,7 @@
         },
         {
           "type": "text",
-          "text": "In flat plates the 90° prism lies in two fixed ways. Light can enter through the level top face and leave through an upright side face, or enter through a side face and leave through the level bottom. Each gives an arc of strong, clean colour, purer than a rainbow's, because every plate turns the light by the same amount."
+          "text": "In flat plates the 90° prism lies in two fixed ways. Light can enter through the level top face and leave through an upright side face, or enter through a side face and leave through the level bottom. Each gives an arc of strong, clean color, purer than a rainbow's, because every plate turns the light by the same amount."
         },
         {
           "type": "text",
@@ -80,7 +80,7 @@
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "A circumzenithal arc: a short arc of clean colour high in the sky, curving round the zenith with red on the side toward the Sun.",
+          "caption": "A circumzenithal arc: a short arc of clean color high in the sky, curving around the zenith with red on the side toward the Sun.",
           "options": {
             "photo": "circumzenithal-arc",
             "aspect": 1.5
@@ -88,7 +88,7 @@
         },
         {
           "type": "text",
-          "text": "Side in, bottom out makes the **circumhorizontal arc**: a long band of colour low in the sky, running level with the horizon about 46° below the Sun. It is sometimes called a fire rainbow, which it isn't either. It appears only when the Sun is higher than about 58°, and is bright only above about 68°. At Seattle the Sun never gets higher than about 66°, so the circumhorizontal arc there is rare, faint and brief, around midday from May to early August. Further south it is a common summer sight."
+          "text": "Side in, bottom out makes the **circumhorizontal arc**: a long band of color low in the sky, running level with the horizon about 46° below the Sun. It is sometimes called a fire rainbow, which it isn't either. It appears only when the Sun is higher than about 58°, and is bright only above about 68°. At Seattle the Sun never gets higher than about 66°, so the circumhorizontal arc there is rare, faint and brief, around midday from May to early August. Farther south it is a common summer sight."
         },
         {
           "type": "diagram",
@@ -98,7 +98,7 @@
         },
         {
           "type": "text",
-          "text": "The two arcs can never be seen together, and both are missing for a Sun between 32° and 58°. The reason is a rule from the inside of a prism. Light leaving ice for air bends away from the perpendicular to the face it crosses, and if it meets the face more than about 50° from the perpendicular, an angle called the **critical angle**, it cannot get out at all: it reflects back inside the crystal. This is **total internal reflection**[^critical], the same effect that keeps light inside an optical fibre. For the circumzenithal arc, the higher the Sun, the more steeply the light meets the side face on its way out, until above 32° it is trapped. For the circumhorizontal arc it is the other way round: the lower the Sun, the more steeply the light meets the bottom face, and below 58° it is trapped. Sundogs vanish above 61° for the same reason."
+          "text": "The two arcs can never be seen together, and both are missing for a Sun between 32° and 58°. The reason is a rule from the inside of a prism. Light leaving ice for air bends away from the perpendicular to the face it crosses, and if it meets the face more than about 50° from the perpendicular, an angle called the **critical angle**, it cannot get out at all: it reflects back inside the crystal. This is **total internal reflection**[^critical], the same effect that keeps light inside an optical fiber. For the circumzenithal arc, the higher the Sun, the more steeply the light meets the side face on its way out, until above 32° it is trapped. For the circumhorizontal arc it is the other way around: the lower the Sun, the more steeply the light meets the bottom face, and below 58° it is trapped. Sundogs vanish above 61° for the same reason."
         }
       ]
     },
@@ -107,11 +107,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Ice faces also reflect, like small mirrors, and reflection does not split colours. The upright side faces of flat plates reflect sunlight round the sky at the Sun's own height, making a faint white line running level all the way round the sky through the Sun and the sundogs: the **parhelic circle**. It is rarely complete, but a white streak running out from a sundog away from the Sun is common."
+          "text": "Ice faces also reflect, like small mirrors, and reflection does not split colors. The upright side faces of flat plates reflect sunlight around the sky at the Sun's own height, making a faint white line running level all the way around the sky through the Sun and the sundogs: the **parhelic circle**. It is rarely complete, but a white streak running out from a sundog away from the Sun is common."
         },
         {
           "type": "text",
-          "text": "The level faces of plates reflect too. If every plate lay perfectly flat they would make a single bright spot, a reflection of the Sun as in a lake. Because the plates rock as they fall, each tilted a few degrees one way or the other, the reflections spread up and down into a vertical column of light above (and below) a low Sun: a **sun pillar**. Pillars are commonest at sunrise and sunset, and take the Sun's colour, so they are often orange or red. On frosty nights, ice crystals in the air near the ground make pillars over street lights in the same way."
+          "text": "The level faces of plates reflect too. If every plate lay perfectly flat they would make a single bright spot, a reflection of the Sun as in a lake. Because the plates rock as they fall, each tilted a few degrees one way or the other, the reflections spread up and down into a vertical column of light above (and below) a low Sun: a **sun pillar**. Pillars are commonest at sunrise and sunset, and take the Sun's color, so they are often orange or red. On frosty nights, ice crystals in the air near the ground make pillars over street lights in the same way."
         }
       ]
     },
@@ -129,11 +129,11 @@
       ]
     },
     {
-      "title": "A ring round the Moon",
+      "title": "A ring around the Moon",
       "blocks": [
         {
           "type": "text",
-          "text": "Moonlight makes halos too, and the 22° halo round the Moon is the ring of the old forecast, *ring around the Moon, rain soon*. But a ring round the Moon can be something different. When thin altocumulus or another cloud of small water droplets crosses the Moon, the Moon is often surrounded by a much smaller disc of light, a few degrees across, edged with pale colour: a **corona**."
+          "text": "Moonlight makes halos too, and the 22° halo around the Moon is the ring of the old forecast, *ring around the Moon, rain soon*. But a ring around the Moon can be something different. When thin altocumulus or another cloud of small water droplets crosses the Moon, the Moon is often surrounded by a much smaller disk of light, a few degrees across, edged with pale color: a **corona**."
         },
         {
           "type": "text",
@@ -142,7 +142,7 @@
         {
           "type": "diagram",
           "id": "rings",
-          "caption": "Two kinds of ring round the Moon, at arm's length: a corona from water droplets, hugging the Moon, and the 22° halo from ice crystals, a spread hand away.",
+          "caption": "Two kinds of ring around the Moon, at arm's length: a corona from water droplets, hugging the Moon, and the 22° halo from ice crystals, a spread hand away.",
           "aspect_ratio": 1.4
         },
         {
@@ -172,7 +172,7 @@
                 "why": "The upright side faces of flat plates bend light only sideways, so it piles up level with the Sun. A full 22° ring needs crystals turned every way."
               },
               {
-                "ask": "Why do sundogs move further from the Sun as it climbs higher?",
+                "ask": "Why do sundogs move farther from the Sun as it climbs higher?",
                 "choices": [
                   "The light crosses the upright faces of the plates at a slant, which makes the prism bend it more",
                   "The crystals fall faster when the Sun is high",
@@ -192,14 +192,14 @@
                 "why": "Light entering a plate's top face meets the side face too steeply to leave once the Sun is above 32°, and reflects back inside. A circumhorizontal arc, low in the sky, is just possible then."
               },
               {
-                "ask": "Why are a circumzenithal arc's colours purer than a rainbow's?",
+                "ask": "Why are a circumzenithal arc's colors purer than a rainbow's?",
                 "choices": [
-                  "Every flat plate turns the light by the same amount, so each colour lands in one narrow band",
+                  "Every flat plate turns the light by the same amount, so each color lands in one narrow band",
                   "Ice is clearer than water",
                   "The arc is closer to the observer than a rainbow"
                 ],
                 "answer": 0,
-                "why": "The plates are all lined up the same way, so each colour comes out at one angle. In a rainbow the colours of neighbouring drops and their wave fringes overlap."
+                "why": "The plates are all lined up the same way, so each color comes out at one angle. In a rainbow the colors of neighboring drops and their wave fringes overlap."
               },
               {
                 "ask": "What makes a sun pillar?",
@@ -209,7 +209,7 @@
                   "Light scattered by air molecules above the setting Sun"
                 ],
                 "answer": 0,
-                "why": "Reflection does not separate colours, so a pillar takes the Sun's own colour. The plates' small tilts spread the reflection up and down."
+                "why": "Reflection does not separate colors, so a pillar takes the Sun's own color. The plates' small tilts spread the reflection up and down."
               },
               {
                 "ask": "A small coloured ring hugs the Moon, bluish inside and red outside, a couple of thumb-widths across. What is it?",
@@ -228,12 +228,22 @@
     }
   ],
   "summary": [
-    "**Crystal orientation decides which halos appear.** Tumbling crystals make rings round the Sun, while flat plates falling face down send light only to fixed places such as sundogs.",
-    "**Sundogs come from flat plates.** Their upright faces bend light sideways, so the patches sit level with the Sun, 22° out on the horizon and further out as it climbs, vanishing above 61°.",
+    "**Crystal orientation decides which halos appear.** Tumbling crystals make rings around the Sun, while flat plates falling face down send light only to fixed places such as sundogs.",
+    "**Sundogs come from flat plates.** Their upright faces bend light sideways, so the patches sit level with the Sun, 22° out on the horizon and farther out as it climbs, vanishing above 61°.",
     "**Total internal reflection sets each arc's Sun height.** The circumzenithal arc needs the Sun below 32° and the circumhorizontal arc needs it above 58°, so they never appear together.",
     "**A ring's size tells ice from water.** A 22° halo, red inside, means ice crystals; a corona a few degrees across, red outside, means small water droplets."
   ],
   "footnotes": {
+    "parhelion": {
+      "kind": "digression",
+      "title": "Mock suns in history",
+      "text": "The technical name for a sundog is **parhelion**, Greek for \"beside the Sun\"; where \"sundog\" comes from is uncertain. Before the battle of Mortimer's Cross in 1461, Edward of York is said to have rallied his frightened troops when three suns rose together, and Shakespeare put the scene in *Henry VI, Part 3*: \"Three glorious suns, each one a perfect sun.\""
+    },
+    "columns": {
+      "kind": "technical",
+      "title": "What pencil-shaped columns make",
+      "text": "Long hexagonal columns tend to fall with their long axis level, like dropped pencils. Light through their 60° side faces makes the **upper and lower tangent arcs**, which touch the top and bottom of the 22° halo; with the Sun above about 30° the two arcs join into an oval, the **circumscribed halo**, around the 22° ring."
+    },
     "bravais": {
       "kind": "technical",
       "title": "A prism crossed at a slant",
@@ -242,7 +252,7 @@
     "diamond": {
       "kind": "digression",
       "title": "Diamond dust",
-      "text": "In very cold, still air, at about −20 °C and below, ice crystals can grow in clear air close to the ground and drift down glittering in the sunlight, a fall called diamond dust. Halos and pillars in diamond dust can seem to stand only a few metres away, in front of trees and buildings."
+      "text": "In very cold, still air, at about −20 °C and below, ice crystals can grow in clear air close to the ground and drift down glittering in the sunlight, a fall called diamond dust. Halos and pillars in diamond dust can seem to stand only a few meters away, in front of trees and buildings."
     },
     "scheiner": {
       "kind": "digression",

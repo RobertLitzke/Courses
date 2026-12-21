@@ -2,7 +2,7 @@
   "id": "twinkle",
   "n": 5,
   "title": "Why stars twinkle and planets don’t",
-  "teaches": "How turbulent air focuses starlight into moving patches on the ground, why a planet’s disc steadies it, why low stars twinkle in colour, and why the air limits telescopes on the ground",
+  "teaches": "How turbulent air focuses starlight into moving patches on the ground, why a planet’s disk steadies it, why low stars twinkle in color, and why the air limits telescopes on the ground",
   "parts": [
     {
       "title": "Two bright points",
@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "**Aristotle** noticed this in the fourth century BC and offered an explanation in *On the Heavens*. Sight, he thought, reaches out from the eye to what it sees; the stars are so far away that sight trembles on the long journey, while the planets are near enough for it to arrive steady. The pattern is real but the cause is in the last few kilometres of the light's journey, not the first. In this lesson we follow starlight through the air, see why it flickers, why a planet's light does not, and what the same flicker costs astronomers."
+          "text": "**Aristotle** noticed this in the fourth century BC and offered an explanation in *On the Heavens*. Sight, he thought, reaches out from the eye to what it sees; the stars are so far away that sight trembles on the long journey, while the planets are near enough for it to arrive steady. The pattern is real but the cause is in the last few kilometers of the light's journey, not the first."
         }
       ]
     },
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "The whole atmosphere has pockets like this, made wherever air of different temperatures is stirred together: near the warm ground by day, and high up, 5 to 10 kilometres overhead, where fast winds near the jet stream shear past slower air and churn the layers. The pockets range from metres across down to centimetres, and differ in temperature by fractions of a degree, which is enough to bend a ray of starlight by about a ten-thousandth of a degree."
+          "text": "The whole atmosphere has pockets like this, made wherever air of different temperatures is stirred together: near the warm ground by day, and high up, 5 to 10 kilometers overhead, where fast winds near the jet stream shear past slower air and churn the layers. The pockets range from meters across down to centimeters, and differ in temperature by fractions of a degree, which is enough to bend a ray of starlight by about a ten-thousandth of a degree."
         }
       ]
     },
@@ -35,11 +35,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Starlight arrives as a single flat wave from one direction. After it has crossed a turbulent layer several kilometres up, that wave is slightly crumpled: each pocket has acted as a very weak lens, bending its share of the light a little inward or outward. Over the kilometres down to the ground those small bends add up. Where neighbouring pockets bend light toward each other, it is focused into a brighter patch; where they bend it apart, the light is spread into a dimmer one. On the ground, the starlight is a pattern of brighter and dimmer patches, each about 5 to 10 centimetres across."
+          "text": "Starlight arrives as a single flat wave from one direction. After it has crossed a turbulent layer several kilometers up, that wave is slightly crumpled: each pocket has acted as a very weak lens, bending its share of the light a little inward or outward. Over the kilometers down to the ground those small bends add up. Where neighboring pockets bend light toward each other, it is focused into a brighter patch; where they bend it apart, the light is spread into a dimmer one. On the ground, the starlight is a pattern of brighter and dimmer patches, each about 5 to 10 centimeters across."
         },
         {
           "type": "text",
-          "text": "The wind carries the pattern along at the speed of the high layer, often 20 or 30 metres a second, so hundreds of patches sweep past any one spot each second. The pupil of your eye at night is about 7 millimetres wide, smaller than a patch, so it sits in one patch at a time and sees the star brighten and fade as they cross it. That flicker in brightness is **[[scintillation]]**. It is the same pattern that runs across the ground as faint ripples of light and shade, called **shadow bands**, in the last seconds before a total eclipse of the Sun, when only a thin crescent of it is left.[^bands]"
+          "text": "The wind carries the pattern along at the speed of the high layer, often 20 or 30 meters a second, so hundreds of patches sweep past any one spot each second. The pupil of your eye at night is about 7 millimeters wide, smaller than a patch, so it sits in one patch at a time and sees the star brighten and fade as they cross it. That flicker in brightness is **[[scintillation]]**. It is the same pattern that runs across the ground as faint ripples of light and shade, called **shadow bands**, in the last seconds before a total eclipse of the Sun, when only a thin crescent of it is left.[^bands]"
         },
         {
           "type": "diagram",
@@ -66,15 +66,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Every star except the Sun is so far away that it looks like a point. Even Betelgeuse, one of the largest stars in the sky, is about a twentieth of an arcsecond across (an arcsecond is 1/3,600 of a degree). A planet is a small disc. Jupiter is 30 to 50 arcseconds across, Venus up to a minute of arc as it comes close to us, and Saturn about 18. The eye cannot see these discs as discs, but the air can."
+          "text": "Every star except the Sun is so far away that it looks like a point. Even Betelgeuse, one of the largest stars in the sky, is about a twentieth of an arcsecond across (an arcsecond is 1/3,600 of a degree). A planet is a small disk. Jupiter is 30 to 50 arcseconds across, Venus up to a minute of arc as it comes close to us, and Saturn about 18. The eye cannot see these disks as disks, but the air can."
         },
         {
           "type": "text",
-          "text": "Each point on a planet's disc sends light from a slightly different direction, so it crosses the turbulent layer along a slightly different path and casts its own pattern of patches on the ground, shifted from the others. From 8 kilometres up, a shift of one arcsecond moves the pattern about 4 centimetres. Points 30 arcseconds apart cast patterns more than a metre apart, which have nothing to do with each other. Your eye adds up the light from all the points of the disc, and their flickers, brightening and dimming at random, cancel out. The planet holds steady."
+          "text": "Each point on a planet's disk sends light from a slightly different direction, so it crosses the turbulent layer along a slightly different path and casts its own pattern of patches on the ground, shifted from the others. From 8 kilometers up, a shift of one arcsecond moves the pattern about 4 centimeters. Points 30 arcseconds apart cast patterns more than a meter apart, which have nothing to do with each other. Your eye adds up the light from all the points of the disk, and their flickers, brightening and dimming at random, cancel out. The planet holds steady."
         },
         {
           "type": "text",
-          "text": "The test is the size of the disc against the size of the patches as seen from the layer, about 1 or 2 arcseconds (5 to 10 centimetres seen from about 8 kilometres up). A disc much bigger than that holds steady. Mercury, only 5 to 13 arcseconds across and always low in twilight, and Mars when it is far from us and only 4 or 5 arcseconds across, can twinkle; so can any planet very close to the horizon in turbulent air. A steady point of light is usually a planet, but not always."
+          "text": "The test is the size of the disk against the size of the patches as seen from the layer, about 1 or 2 arcseconds (5 to 10 centimeters seen from about 8 kilometers up). A disk much bigger than that holds steady. Mercury, only 5 to 13 arcseconds across and always low in twilight, and Mars when it is far from us and only 4 or 5 arcseconds across, can twinkle; so can any planet very close to the horizon in turbulent air. A steady point of light is usually a planet, but not always."
         }
       ]
     },
@@ -87,7 +87,7 @@
         },
         {
           "type": "text",
-          "text": "Low stars also twinkle in colour. Lesson 2 showed that the air near the horizon lifts blue light slightly more than red, so a low star's blue and red light arrive from directions a few arcseconds apart: about 5 arcseconds for a star 10° up, and about 30 on the horizon. A few arcseconds is enough to send the colours through the turbulent layer by paths tens of centimetres apart, and each colour casts its own pattern of patches. They flicker out of step: for a moment the red light is focused on your eye and the blue spread away from it, then the other way round. Sirius, the brightest star in the night sky, never climbs higher than about 26° above Seattle's southern horizon, which is why it flashes red, green and blue on winter and early spring evenings there."
+          "text": "Low stars also twinkle in color. Lesson 2 showed that the air near the horizon lifts blue light slightly more than red, so a low star's blue and red light arrive from directions a few arcseconds apart: about 5 arcseconds for a star 10° up, and about 30 on the horizon. A few arcseconds is enough to send the colors through the turbulent layer by paths tens of centimeters apart, and each color casts its own pattern of patches. They flicker out of step: for a moment the red light is focused on your eye and the blue spread away from it, then the other way around. Sirius, the brightest star in the night sky, never climbs higher than about 26° above Seattle's southern horizon, which is why it flashes red, green and blue on winter and early spring evenings there."
         }
       ]
     },
@@ -96,11 +96,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A telescope's opening is far wider than a patch. A mirror 20 centimetres across collects light from several patches at once and averages them, as the eye does for a planet, so through a telescope a star's brightness hardly flickers. The air does something worse to it instead: each part of the mirror sees the star in a slightly different place, and the image dances and spreads into a blur about one arcsecond across. This blur is what astronomers call **seeing**."
+          "text": "A telescope's opening is far wider than a patch. A mirror 20 centimeters across collects light from several patches at once and averages them, as the eye does for a planet, so through a telescope a star's brightness hardly flickers. The air does something worse to it instead: each part of the mirror sees the star in a slightly different place, and the image dances and spreads into a blur about one arcsecond across. This blur is what astronomers call **seeing**."
         },
         {
           "type": "text",
-          "text": "**Isaac Newton** saw the problem in 1704, in his *Opticks*. Telescopes, he wrote, cannot be made to show stars sharply, because 'the Air through which we look upon the Stars, is in a perpetual Tremor'. 'The only Remedy is a most serene and quiet Air, such as may perhaps be found on the tops of the highest Mountains above the grosser Clouds.' Modern observatories followed his advice: the great telescopes stand on Mauna Kea in Hawaii, 4,200 metres up, and on the mountains of Chile's Atacama desert, above much of the turbulent air. The Hubble Space Telescope, launched in 1990, went above all of it; today large ground telescopes also measure the air's distortion hundreds of times a second and bend a thin mirror to undo it, a technique called **adaptive optics**, which is the subject of Astronomy's lessons on telescopes."
+          "text": "**Isaac Newton** saw the problem in 1704, in his *Opticks*. Telescopes, he wrote, cannot be made to show stars sharply, because 'the Air through which we look upon the Stars, is in a perpetual Tremor'. 'The only Remedy is a most serene and quiet Air, such as may perhaps be found on the tops of the highest Mountains above the grosser Clouds.' Modern observatories followed his advice: the great telescopes stand on Mauna Kea in Hawaii, 4,200 meters up, and on the mountains of Chile's Atacama desert, above much of the turbulent air. The Hubble Space Telescope, launched in 1990, went above all of it; today large ground telescopes also measure the air's distortion hundreds of times a second and bend a thin mirror to undo it, a technique called **adaptive optics**, which is the subject of Astronomy's lessons on telescopes.[^laser-guide][^lucky-imaging]"
         },
         {
           "type": "diagram",
@@ -132,40 +132,40 @@
                   "Clouds too thin to see pass in front of the star"
                 ],
                 "answer": 0,
-                "why": "A layer of mixed warm and cool air bends starlight in and out, making patches 5 to 10 centimetres across that the wind sweeps past a 7 millimetre pupil."
+                "why": "A layer of mixed warm and cool air bends starlight in and out, making patches 5 to 10 centimeters across that the wind sweeps past a 7 millimeter pupil."
               },
               {
                 "ask": "A friend says planets don't twinkle because they are close, and stars do because they are far. What is the better explanation?",
                 "choices": [
-                  "A planet is a disc whose points each cast their own pattern on the ground; the eye adds them and the flickers cancel",
+                  "A planet is a disk whose points each cast their own pattern on the ground; the eye adds them and the flickers cancel",
                   "Light from planets is reflected sunlight, and reflected light cannot twinkle",
                   "Planets are above the atmosphere's turbulent layer, and stars are below it"
                 ],
                 "answer": 0,
-                "why": "A star is a point, so all its light follows one path through the air. A disc tens of arcseconds across casts many independent patterns, and their average is steady."
+                "why": "A star is a point, so all its light follows one path through the air. A disk tens of arcseconds across casts many independent patterns, and their average is steady."
               },
               {
                 "ask": "Mars is far from the Earth and only 4 arcseconds across, low in the evening sky. What will it probably do?",
                 "choices": [
-                  "Twinkle a little, because its disc is small and its light crosses a lot of air",
+                  "Twinkle a little, because its disk is small and its light crosses a lot of air",
                   "Shine perfectly steadily, as every planet does",
                   "Disappear and reappear as it is hidden by the patches"
                 ],
                 "answer": 0,
-                "why": "A disc only a few times larger than the 1 to 2 arcsecond patches averages too few patterns to cancel the flicker fully, especially low down."
+                "why": "A disk only a few times larger than the 1 to 2 arcsecond patches averages too few patterns to cancel the flicker fully, especially low down."
               },
               {
                 "ask": "Why does Sirius flash red and blue when it is low in the south?",
                 "choices": [
-                  "The air near the horizon spreads its colours slightly, so each colour crosses the turbulent layer by a different path and flickers out of step",
+                  "The air near the horizon spreads its colors slightly, so each color crosses the turbulent layer by a different path and flickers out of step",
                   "Sirius is a pair of stars, one red and one blue, that orbit each other quickly",
                   "The air near the horizon absorbs green light and lets red and blue through"
                 ],
                 "answer": 0,
-                "why": "Near the horizon blue is lifted slightly more than red, by a few arcseconds. That sends the colours through different pockets, and each casts its own moving pattern."
+                "why": "Near the horizon blue is lifted slightly more than red, by a few arcseconds. That sends the colors through different pockets, and each casts its own moving pattern."
               },
               {
-                "ask": "Why does a 20 centimetre telescope show a star barely flickering in brightness, yet blurred?",
+                "ask": "Why does a 20 centimeter telescope show a star barely flickering in brightness, yet blurred?",
                 "choices": [
                   "It averages several patches at once, but each part of the mirror sees the star in a slightly different place",
                   "The telescope's lens absorbs the flicker",
@@ -192,11 +192,21 @@
   ],
   "summary": [
     "**Turbulent air makes starlight flicker.** Pockets of warm and cool air high up focus starlight into bright and dim patches on the ground, which the wind sweeps past your pupil.",
-    "**A planet's disc averages the flicker away.** Each point of the disc casts its own pattern, and the eye adds them, so planets usually shine steadily; small or very low planets can twinkle.",
-    "**Low stars twinkle in colour.** The air near the horizon spreads their colours by a few arcseconds, so each colour crosses different pockets and flickers out of step.",
+    "**A planet's disk averages the flicker away.** Each point of the disk casts its own pattern, and the eye adds them, so planets usually shine steadily; small or very low planets can twinkle.",
+    "**Low stars twinkle in color.** The air near the horizon spreads their colors by a few arcseconds, so each color crosses different pockets and flickers out of step.",
     "**The same air blurs telescopes on the ground.** It spreads star images to about an arcsecond, which is why observatories stand on high mountains and some telescopes go to space."
   ],
   "footnotes": {
+    "laser-guide": {
+      "kind": "technical",
+      "title": "Laser guide stars",
+      "text": "Adaptive optics needs a bright point of light near the target to measure the air's distortion many times a second. Where no bright star is close enough, the telescope shines a yellow-orange sodium laser up to a thin layer of sodium atoms, left by burning meteors, about 90 kilometers high. The glowing spot it makes is a **laser guide star**."
+    },
+    "lucky-imaging": {
+      "kind": "technical",
+      "title": "Lucky imaging",
+      "text": "Amateur planet photographers get around the turbulence without a flexible mirror by **lucky imaging**. Instead of one long exposure they record thousands of short video frames, and software throws away the blurred ones and aligns and stacks the sharpest few percent, taken in the brief moments when the air was steady."
+    },
     "bands": {
       "kind": "digression",
       "title": "Shadow bands",
@@ -205,7 +215,7 @@
     "seeing": {
       "kind": "technical",
       "title": "Seeing",
-      "text": "Astronomers give the seeing as the width of a star's blurred image, in arcseconds. At a good mountain site it is often 0.5 to 1 arcsecond; in a city back garden 2 to 4. A telescope larger than about 10 to 15 centimetres cannot show finer detail than the seeing allows, however large it is, unless the distortion is measured and undone."
+      "text": "Astronomers give the seeing as the width of a star's blurred image, in arcseconds. At a good mountain site it is often 0.5 to 1 arcsecond; in a city back garden 2 to 4. A telescope larger than about 10 to 15 centimeters cannot show finer detail than the seeing allows, however large it is, unless the distortion is measured and undone."
     }
   }
 }
