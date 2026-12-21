@@ -83,7 +83,7 @@ export function shadowHeight(minutes: number): number {
   return EARTH * (1 / Math.cos(d) - 1);
 }
 
-/** The three clouds over Harrow, one on each floor, and their heights in km. */
+/** The three clouds over Seattle, one on each floor, and their heights in km. */
 const CLOUDS = [
   { name: 'stratocumulus', km: 1.5, w: 90 },
   { name: 'altocumulus', km: 5, w: 70 },
@@ -116,10 +116,10 @@ export const afterglowFigure = figure(['dark'], (ctx, t) => {
         ];
       }),
       svg('rect', { x: 0, y: 250, width: 400, height: 30, fill: COL.land }),
-      label(12, 270, 'Harrow', { fill: '#e8ecf5', size: 'small' }),
+      label(12, 270, 'Seattle', { fill: '#e8ecf5', size: 'small' }),
     );
     const sunDown = SINK * min;
-    f.readout.textContent = min === 0 ? 'Sunset at Harrow: every cloud is in sunlight.' : `${Math.round(min)} minutes after sunset, the Sun is ${sunDown.toFixed(1)}° below the horizon. ${CLOUDS.filter((c) => lit(c.km)).map((c) => c.name).join(' and ') || 'No cloud'} ${CLOUDS.filter((c) => lit(c.km)).length === 1 ? 'is' : 'are'} still lit${CLOUDS.some((c) => lit(c.km)) ? ', from below, by reddened light' : ''}.`;
+    f.readout.textContent = min === 0 ? 'Sunset at Seattle: every cloud is in sunlight.' : `${Math.round(min)} minutes after sunset, the Sun is ${sunDown.toFixed(1)}° below the horizon. ${CLOUDS.filter((c) => lit(c.km)).map((c) => c.name).join(' and ') || 'No cloud'} ${CLOUDS.filter((c) => lit(c.km)).length === 1 ? 'is' : 'are'} still lit${CLOUDS.some((c) => lit(c.km)) ? ', from below, by reddened light' : ''}.`;
     if (!lit(9.5) && t.goal === 'dark') t.done();
   };
   const s = slider('Minutes after sunset', { min: 0, max: 30, step: 0.5, value: min, show: (v) => `${v} min`, onInput: (v) => { min = v; paint(); }, color: 'shadow' });
