@@ -12,7 +12,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Circuitry](#electronics) | 0.2 beta | 14 | 0 | 0 | 14 | 14 | 0 | 0 |
 | [Photography: Out of Auto](#photography) | 0.2 beta | 12 | 0 | 0 | 12 | 12 | 4 | 0 |
 | [Astronomy](#astronomy) | 0.3 beta | 25 | 43 | 0 | 25 | 25 | 15 | 0 |
-| [Ecology](#ecology) | 0.3 beta | 37 | 0 | 0 | 37 | 37 | 15 | 0 |
+| [Ecology](#ecology) | 0.3 beta | 37 | 0 | 0 | 37 | 37 | 3 | 0 |
 | [Botany](#botany) | 0.3 beta | 33 | 0 | 0 | 33 | 33 | 33 | 0 |
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
@@ -46,7 +46,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Circuitry | 0.2 beta | 2026-11-28 | no: 14 to copy-edit, 14 to fact-check |
 | Photography: Out of Auto | 0.2 beta | 2026-11-28 | no: 12 to copy-edit, 12 to fact-check, 4 awaiting photos |
 | Astronomy | 0.3 beta | 2026-11-28 | no: 43 lessons to write, 25 to copy-edit, 25 to fact-check, 15 awaiting photos |
-| Ecology | 0.3 beta | 2026-11-28 | no: 37 to copy-edit, 37 to fact-check, 15 awaiting photos |
+| Ecology | 0.3 beta | 2026-11-28 | no: 37 to copy-edit, 37 to fact-check, 3 awaiting photos |
 | Botany | 0.3 beta | 2026-11-28 | no: 33 to copy-edit, 33 to fact-check, 33 awaiting photos |
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
@@ -286,16 +286,16 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | How many kinds are there? (`kinds`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How to estimate what you can’t count, and why no one knows how many species there are. |
-| 2 | Why aren’t we knee-deep in elephants? (`elephants`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How populations grow, why growth compounds, and what brings it to a stop. |
-| 3 | The reindeer of St Matthew Island (`reindeer`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Why a population can shoot past its ceiling and crash when its food is slow to grow back. |
-| 4 | The hare and the lynx (`lynx`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Why predators and prey rise and fall in cycles, and why fishing both can help the prey. |
-| 5 | A drought on Daphne Major (`finches`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | What natural selection is, and how it was watched changing a population in a single year. |
-| 6 | Gause’s bottles (`gause`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Why two species can’t share one food in the same way, and how splitting it lets them live together. |
-| 7 | The sea star experiment (`seastar`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How one predator can keep many species on a shore, and what a keystone species is. |
-| 8 | Why is the world green? (`green`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How a predator can protect plants it never eats, and why food chains flip in alternation. |
-| 9 | The ants that guard a tree (`acacia`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | What a mutualism is, what each partner pays, and how cheaters threaten it. |
-| 10 | Why big fierce animals are rare (`pyramid`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | How energy passes up a food chain, why most of it ends as heat, and why that keeps chains short and top predators few. |
+| 1 | How many kinds are there? (`kinds`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How to estimate what you can’t count, and why no one knows how many species there are. |
+| 2 | Why aren’t we knee-deep in elephants? (`elephants`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How populations grow, why growth compounds, and what brings it to a stop. |
+| 3 | The reindeer of St Matthew Island (`reindeer`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why a population can shoot past its ceiling and crash when its food is slow to grow back. |
+| 4 | The hare and the lynx (`lynx`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why predators and prey rise and fall in cycles, and why fishing both can help the prey. |
+| 5 | A drought on Daphne Major (`finches`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What natural selection is, and how it was watched changing a population in a single year. |
+| 6 | Gause’s bottles (`gause`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Why two species can’t share one food in the same way, and how splitting it lets them live together. |
+| 7 | The sea star experiment (`seastar`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How one predator can keep many species on a shore, and what a keystone species is. |
+| 8 | Why is the world green? (`green`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How a predator can protect plants it never eats, and why food chains flip in alternation. |
+| 9 | The ants that guard a tree (`acacia`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | What a mutualism is, what each partner pays, and how cheaters threaten it. |
+| 10 | Why big fierce animals are rare (`pyramid`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | How energy passes up a food chain, why most of it ends as heat, and why that keeps chains short and top predators few. |
 | 11 | The planet breathes (`breathes`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check | Keeling’s curve, its yearly sawtooth and the carbon cycle as stocks and flows. |
 | 12 | The forest that was cut on purpose (`hubbard`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Hubbard Brook, and how living plants hold a watershed’s nitrogen. |
 | 13 | A curtain across a lake (`curtain`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Lake 226 and the nutrient that runs short. |
@@ -307,9 +307,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 19 | Half the Earth? (`half`) |  | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (1 photo parked in pending-photos.json) | Habitat loss, extinction debt and how much to protect. |
 | H1 | Eggs that broke (`eggs`) | People in the web | awaiting Gemini review (queued 2026-11-28) | Fact check | Peregrines, DDT and poisons that build up the food chain. |
 | H2 | Arrivals (`arrivals`) | People in the web | awaiting Gemini review (queued 2026-11-28) | Fact check | Species carried to new places, and the few that take over. |
-| H3 | The cod that didn’t come back (`cod`) | People in the web | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Harvesting a stock, and a fishery that collapsed. |
+| H3 | The cod that didn’t come back (`cod`) | People in the web | awaiting Gemini review (queued 2026-11-28) | Fact check | Harvesting a stock, and a fishery that collapsed. |
 | N1 | Trails that fade (`trails`) | Ants and other societies | awaiting Gemini review (queued 2026-11-28) | Fact check | How ants find the shortest path with no one in charge. |
-| N2 | Why work for someone else’s children? (`kin`) | Ants and other societies | awaiting Gemini review (queued 2026-11-28) | Fact check; Photos (no photos chosen yet) | Hamilton’s rule and the sterile workers. |
+| N2 | Why work for someone else’s children? (`kin`) | Ants and other societies | awaiting Gemini review (queued 2026-11-28) | Fact check | Hamilton’s rule and the sterile workers. |
 | N3 | Farmers in the forest (`farmers`) | Ants and other societies | awaiting Gemini review (queued 2026-11-28) | Fact check | Leafcutter ants and their fungus gardens. |
 | T1 | Stripes on the rocks (`stripes`) | Tide pools of the Salish Sea | awaiting Gemini review (queued 2026-11-28) | Fact check | Zones of a Salish Sea shore and what sets each edge. |
 | T2 | The year the sea stars melted (`melted`) | Tide pools of the Salish Sea | awaiting Gemini review (queued 2026-11-28) | Fact check | Sea star wasting and the urchins that followed. |

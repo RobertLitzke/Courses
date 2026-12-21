@@ -8,6 +8,7 @@
       "title": "Twenty-nine reindeer",
       "blocks": [
         {"type": "text", "text": "St Matthew Island lies in the Bering Sea, about 300 kilometres off the coast of Alaska: fifty kilometres of tundra, cliffs and seabirds, with no trees and no people. In 1944, during the Second World War, the United States Coast Guard built a radio navigation station there. In August of that year it shipped in 29 reindeer from Nunivak Island, 24 females and 5 males, as a store of fresh meat for the station's crew in case supplies were cut off."},
+        {"type": "diagram", "id": "photo", "caption": "St Matthew Island from a satellite, in false colour that shows plants as red.", "options": {"photo": "st-matthew-island", "aspect": 1}},
         {"type": "text", "text": "The war ended, and the station closed the next year. The reindeer were left behind. They had what reindeer need: thick mats of lichen, the pale grey-green “reindeer moss” they live on through the winter, which had been growing undisturbed on the island since the end of the last ice age.[^lichen] There were no wolves, no bears and no hunters. For the herd, it was as close to the beginning of Darwin's elephant sum as a real population ever gets."},
         {"type": "key_ideas", "title": "Hold on to", "points": ["St Matthew Island: 29 reindeer released in 1944, with plenty of lichen and no predators."]}
       ]

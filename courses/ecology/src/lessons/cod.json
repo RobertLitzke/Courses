@@ -12,7 +12,8 @@
       "title": "2 July 1992",
       "blocks": [
         {"type": "text", "text": "On 2 July 1992 Canada's fisheries minister, John Crosbie, stood up in a hotel in St John's, Newfoundland, and closed the northern cod fishery. For nearly five hundred years, since John Cabot's sailors reported cod so thick off Newfoundland that they could be scooped up in baskets, European and then Canadian boats had fished the shelf and the Grand Banks. Whole towns lived on it. Overnight about 30,000 people lost their work, the largest single layoff in Canadian history."},
-        {"type": "text", "text": "The closing was meant to be for two years, to let the cod recover. They didn't. Thirty years later the northern cod were still a small fraction of what they had been in the 1960s. This lesson asks how a fish that had stood five centuries of fishing could be wiped out in a few decades, and why it stayed down."}
+        {"type": "text", "text": "The closing was meant to be for two years, to let the cod recover. They didn't. Thirty years later the northern cod were still a small fraction of what they had been in the 1960s. This lesson asks how a fish that had stood five centuries of fishing could be wiped out in a few decades, and why it stayed down."},
+        {"type": "diagram", "id": "photo", "caption": "French ships fishing for cod on the Grand Banks, from Duhamel du Monceau's treatise on fisheries (1769 to 1782). Below, the baited hooks of the hand lines among the cod.", "options": {"photo": "grand-banks-cod-fishery", "aspect": 0.68}}
       ]
     },
     {
