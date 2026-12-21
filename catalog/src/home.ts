@@ -249,6 +249,17 @@ export function daysInARow(courses: readonly CatalogEntry[], read: Read, today: 
 /** How many rows show before "Show all". */
 const OVERVIEW_ROWS = 4;
 
+/** A small play mark: this is the lesson the link opens. */
+function playMark(): SVGElement {
+  return svg('svg', { class: 'ov-play', viewBox: '0 0 16 16', 'aria-hidden': 'true' }, svg('circle', { cx: 8, cy: 8, r: 7.25 }), svg('path', { d: 'M6.5 5 11 8l-4.5 3z' }));
+}
+
+/** A lesson's parts as pips: the ones read filled, the one open ringed. */
+function partPips(at: number, parts: number, fresh: boolean): HTMLElement {
+  const label = fresh ? `Not started, ${parts} parts` : `Part ${at + 1} of ${parts}`;
+  return el('span.ov-part', { role: 'img', 'aria-label': label, title: label }, Array.from({ length: parts }, (_, i) => el(`i${i < at ? '.d' : i === at ? '.n' : ''}`)));
+}
+
 function standingRow(s: Standing, read: Read): HTMLElement {
   const c = s.course;
   const p = s.place;
@@ -266,7 +277,10 @@ function standingRow(s: Standing, read: Read): HTMLElement {
         {},
         // One line: the lesson to open, cut short if long, and where in it the reader is.
         p
-          ? [el('a', { href: lessonHref(c, p.lesson), title: p.lesson.title }, p.lesson.title), el('span.ov-part', {}, p.part === null ? 'start' : `part ${p.part + 1} of ${p.lesson.parts}`)]
+          ? [
+              el('a', { href: lessonHref(c, p.lesson), title: p.lesson.title }, playMark(), el('span', {}, p.lesson.title)),
+              partPips(p.part ?? 0, p.lesson.parts, p.part === null),
+            ]
           : '✓ Finished',
       ),
     ),

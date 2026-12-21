@@ -336,8 +336,16 @@ html { overflow-x: clip; }
 .ov-bar .trail i { flex: 1 1 0; min-width: 0; width: auto; height: 8px; border-radius: 2px; }
 .ov-bar .trail i.n { box-shadow: inset 0 0 0 1.5px var(--head); background: color-mix(in srgb, var(--head) 30%, transparent); }
 .ov-next { display: flex; align-items: baseline; gap: 8px; margin: 0; font: 0.82rem/1.35 var(--sans); color: var(--soft); }
-.ov-next a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ov-part { flex: none; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.ov-next a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+.ov-next a span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-play { flex: none; width: 15px; height: 15px; }
+.ov-play circle { fill: var(--link); }
+.ov-play path { fill: var(--card, #fff); }
+/* The open lesson's parts, like the course's ticks: read filled, open ringed. */
+.ov-part { flex: none; display: inline-flex; gap: 3px; align-self: center; }
+.ov-part i { width: 6px; height: 6px; border-radius: 50%; background: var(--pill); }
+.ov-part i.d { background: var(--head); }
+.ov-part i.n { background: transparent; box-shadow: inset 0 0 0 1.5px var(--head); }
 .ov-more { display: none; margin-top: 6px; padding: 4px 0; border: 0; background: none; font: 0.88rem var(--sans); color: var(--link); text-decoration: underline; cursor: pointer; }
 
 /* Every course and bridge as an icon (home.ts atlas). */
