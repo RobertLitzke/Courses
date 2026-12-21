@@ -8,6 +8,7 @@
       "title": "Four numbers from Basel",
       "blocks": [
         {"type":"text","text":"In 1885 **Johann Balmer** was sixty, and he taught mathematics at a girls' secondary school in Basel. He had published a little on geometry and on the proportions of the Temple in Ezekiel's vision, and he enjoyed number puzzles. A friend at the university, the physicist Eduard Hagenbach, told him he had a good one."},
+        {"type":"diagram","id":"photo","caption":"Johann Balmer in Basel around 1865, twenty years before his number puzzle.","options":{"photo":"balmer","aspect":0.63}},
         {"type":"text","text":"Hydrogen, heated in a tube until it glows, gives out light of four colours that the eye can see clearly: a red, a blue-green, and two violets. The Swedish physicist Anders Ångström had measured them with great care. In nanometres (millionths of a millimetre), they were 656.2, 486.1, 434.0 and 410.1. Here, in a list of four numbers, was the simplest atom there is, writing its signature. Look at the numbers: there is no obvious pattern."},
         {"type":"text","text":"Balmer found one. Take a single number, 364.56. Multiply it by 9/5 and you get the red line. By 4/3, the blue-green. By 25/21 and 9/8, the two violets. Written out to show the pattern, the fractions are 9/5, 16/12, 25/21 and 36/32: on top, the squares of 3, 4, 5 and 6; underneath, each square less 4. Every line came out right to within a part in ten thousand.",
         "audio": "spoken"},

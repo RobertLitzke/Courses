@@ -8,6 +8,7 @@
       "title": "Slipher's spectra",
       "blocks": [
         {"type":"text","text":"In 1912, years before anyone knew what the spiral nebulae were, Vesto Slipher at the Lowell Observatory in Flagstaff, Arizona, set out to measure how fast they were moving. It was miserable work. A spiral is so faint that to spread its light into a spectrum he had to keep the telescope pointed at it for twenty, thirty, or forty hours, over several nights, on the same photographic plate. But a spectrum shows dark lines, and as *What the stars are made of* showed, the lines of something coming towards you are shifted to the blue and the lines of something going away are shifted to the red. The size of the shift gives the speed."},
+        {"type":"diagram","id":"photo","caption":"The spectrograph Slipher fixed to the 24-inch telescope at Lowell Observatory, now on show there.","options":{"photo":"slipher-spectrograph","aspect":1.38}},
         {"type":"text","text":"His first target was the Andromeda nebula. Its lines were shifted to the blue: it was coming towards us at 300 kilometres a second, faster than any star then known. Then he tried others, and the pattern turned round. By 1917 he had measured twenty-five spirals, and twenty-one were moving away, some at over a thousand kilometres a second. The redshifts kept coming. Andromeda, it turned out, was the exception, a near neighbour falling towards us. Nearly everything else was running away."}
       ]
     },
