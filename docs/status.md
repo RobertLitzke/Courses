@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 39 | 0 | 0 | 15 |
-| [Xs and Os](#football) | 0.6 beta | 50 | 0 | 0 | 50 | 50 | 0 | 0 |
+| [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 52 | 52 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 39 to copy-edit |
-| Xs and Os | 0.6 beta | 2026-12-20 | no: 50 to copy-edit, 50 to fact-check |
+| Xs and Os | 0.7 beta | 2026-12-21 | no: 52 to copy-edit, 52 to fact-check |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -817,7 +817,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.6 (beta, 2026-12-20). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.
+`courses/football`, version 0.7 (beta, 2026-12-21). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard. Its catalog description waits for Gemini (queued 2026-12-21).
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -857,10 +857,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 34 | What happens in the forty seconds before the snap? (`chess`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Helmet radios and audibles, the Patriots' eligibility trick of 2015, the open grass in every coverage, disguise from a two-high shell, and tendencies and stolen signals. |
 | 35 | Why do coaches go for it on fourth down now? (`fourth`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Expected points from Carter and Machol to the play-by-play era, the choice between going for it, kicking and punting, win probability, two-point tries, and the 2024 kickoff. |
 | 36 | Can you call both sides of the ball? (`filmroom`) |  | awaiting Gemini review (queued 2026-12-21) | Fact check | Reading a snap from personnel and formation to the front, the shell and the key, across six plays: single-wing power, the Packers sweep, the RPO, the fire zone, Smash and Quarters. |
-| P1 | Who could do everything on a football field? (`allrounders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Jim Thorpe, Ernie Nevers and Sammy Baugh: running, passing, kicking and defending in the years when players went both ways. |
-| P2 | What made the great runners hard to bring down? (`runners`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Steve Van Buren, Joe Perry, Hugh McElhenny, Ollie Matson and Lenny Moore: the backs who carried the NFL between Grange and Jim Brown. |
-| P3 | Who were the best players nobody watched? (`trenches`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Chuck Bednarik, the last sixty-minute man, Jim Parker and the pass block, and Forrest Gregg at right tackle. |
-| P4 | Who were the defenders offenses planned around? (`defenders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-20) | Fact check | Gino Marchetti's pass rush, Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception. |
+| P1 | The last iron men (`allrounders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-21) | Fact check | Ernie Nevers's 1,714 minutes and 40 points, and Chuck Bednarik, the last NFL regular to play both ways. |
+| P2 | What made the great runners hard to bring down? (`runners`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-21) | Fact check | Steve Van Buren, Joe Perry, Hugh McElhenny, Ollie Matson and Lenny Moore: the backs who carried the NFL between Grange and Jim Brown. |
+| P3 | Pass blocking with hands tied (`trenches`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-21) | Fact check | Jim Parker and Forrest Gregg, and pass protection under the blocking rules before 1978. |
+| P4 | Who were the defenders offenses planned around? (`defenders`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-21) | Fact check | Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception. |
+| P5 | The Ice Bowl (`icebowl`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-21) | Fact check | Green Bay against Dallas for the 1967 NFL title at 13 below zero, the last drive, and the choice to run a wedge with no timeouts left. |
+| P6 | The bidding war (`bidding`) | Greats before 1970 | awaiting Gemini review (queued 2026-12-21) | Fact check | Billy Cannon's two contracts, rival drafts and the NFL's babysitters, Al Davis's raid on NFL quarterbacks, and the merger of 1966. |
 | G1 | What really happened on the Immaculate Reception? (`immaculate`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Pittsburgh against Oakland, December 23, 1972: the scramble, the collision, the rule on deflected passes, and a call made by telephone. |
 | G2 | How did a fumble change the rule book? (`holyroller`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | The Holy Roller of September 1978, the officials' ruling, the fumble rule of 1979, and the Miracle at the Meadowlands that made the kneel-down routine. |
 | G3 | Was the Music City Miracle a lateral? (`musiccity`) | Great plays | awaiting Gemini review (queued 2026-12-20) | Fact check | Tennessee against Buffalo, January 8, 2000: the Home Run Throwback, the rule on backward passes, and the replay review that let it stand. |

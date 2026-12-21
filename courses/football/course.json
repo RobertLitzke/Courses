@@ -3,7 +3,7 @@
   "subtitle": "How football plays evolved",
   "department": "Sport",
   "order": 22,
-  "summary": "In 1881 Princeton and Yale played a whole half without trying to score, because nothing in the rules made them. Every rule since has been an answer to a problem like that, and every play an answer to a defense. The course follows the game from the college scrums of 1869 through the flying wedge, the forward pass, the single wing and the T, Lombardi's sweep and the 4-3, the 1978 rules that set receivers free, the West Coast offense, the zone blitz, the spread and the RPO, and the match coverages built to stop them. Each play is drawn on a field you can run snap by snap, and you make the reads yourself, from the quarterback's seat and the linebacker's. Along the way are the players who made each idea work, from Jim Thorpe and Don Hutson to Jim Brown and Deacon Jones, and the kickers and special teams that decide close games.",
+  "summary": "In 1881 Princeton and Yale played a whole half without trying to score, because nothing in the rules made them. The course follows the game through the people who broke it and the rules written to fix it: the flying wedge and the deaths of 1905, Dorais and Rockne on the beach at Cedar Point, Pop Warner's single wing, the Bears' 73 to 0, Paul Brown and the color line, Landry and Lombardi, the AFL and Super Bowl III, then the 1978 rules, Bill Walsh, the zone blitz, the zone read and today's two-high defenses. Most of it happens before 1970. Each play is drawn on a field you can run snap by snap, and you make the reads yourself, from the quarterback's seat and the linebacker's. Branches follow the great players before 1970, the Ice Bowl and the bidding war, famous plays redrawn, and Seattle.",
   "lessons": "src/lessons",
   "icon": "public/icons/icon.svg",
   "save": "football.save",
@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.6",
+    "version": "0.7",
     "stage": "beta",
-    "date": "2026-12-20",
-    "note": "Three branches: greats before 1970, six great plays redrawn on the board, and Seattle (the Legion of Boom, the Beast Quake, Super Bowl XLIX and Don James's Huskies).",
+    "date": "2026-12-21",
+    "note": "Rebuilt as stories: every lesson now opens on a real game or person, with most of the course before 1970. The branch on greats before 1970 adds the Ice Bowl and the bidding war between the leagues.",
     "history": [
+      {
+        "version": "0.6",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Three branches: greats before 1970, six great plays redrawn on the board, and Seattle (the Legion of Boom, the Beast Quake, Super Bowl XLIX and Don James's Huskies)."
+      },
       {
         "version": "0.5",
         "stage": "beta",

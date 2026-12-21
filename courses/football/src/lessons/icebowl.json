@@ -1,0 +1,235 @@
+{
+  "id": "icebowl",
+  "n": 105,
+  "branch": "greats",
+  "needs": [
+    "option"
+  ],
+  "title": "The Ice Bowl",
+  "teaches": "Green Bay against Dallas for the 1967 NFL title at 13 below zero, the last drive, and the choice to run a wedge with no timeouts left",
+  "parts": [
+    {
+      "title": "Thirteen below",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When the referee, Norm Schachter, blew his whistle to start the 1967 NFL championship game at Lambeau Field on December 31, the metal froze to his lips. It tore the skin when he pulled it away, and for the rest of the afternoon the officials called the game with their voices. The temperature at kickoff was 13 degrees below zero, with a wind that made it feel like 48 below by the measure used at the time.[^whistle] The halftime show was canceled after the La Crosse band's woodwinds froze and brass mouthpieces stuck to the musicians' lips."
+        },
+        {
+          "type": "text",
+          "text": "Vince Lombardi had paid about $80,000 for electric heating coils under the field, made by General Electric, so that it would never freeze. The system failed. When the grounds crew pulled off the tarp, the moisture under it froze as the stadium's shadow crossed the field, and by the second half the south end was a sheet of ice.[^folly]"
+        }
+      ]
+    },
+    {
+      "title": "A third straight title",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Green Bay had won the NFL championships of 1965 and 1966, and after the second it had beaten Kansas City in Super Bowl I. No team had won three straight championships since the title game began in 1933. Lombardi's players were growing old: Bart Starr was 33, and several of the linemen who had pulled on the Packers sweep since 1959 were near the end."
+        },
+        {
+          "type": "text",
+          "text": "Dallas had lost the 1966 title game to them, 34 to 27, when the Cowboys failed to score from the Green Bay 2 at the end. Tom Landry's team was younger and faster, built around his Flex defense, which set its linemen at different depths, and the defensive tackle Bob Lilly."
+        }
+      ]
+    },
+    {
+      "title": "Fourteen points, then the ice",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Green Bay scored twice in the first quarter, both times on passes from Starr to Boyd Dowler. On the first, at the Dallas 8, Starr saw a blitz coming and changed the play at the line. After that the Dallas front controlled the game. In the second quarter Willie Townes hit Starr from behind and knocked the ball loose, and George Andrie picked it up and ran it in. The Packers' safety Willie Wood fumbled a punt, and Danny Villanueva's field goal made it 14 to 10 at halftime."
+        },
+        {
+          "type": "text",
+          "text": "Neither offense scored in the third quarter. On the first play of the fourth, Dallas ran a halfback option: Dan Reeves took a pitch, ran toward the sideline as if on a sweep, and threw 50 yards to Lance Rentzel, who had run past the Green Bay defense. Dallas led 17 to 14. The Packers' offense had gained little since the first quarter. It took over on its own 32 with 4 minutes 50 seconds left."
+        }
+      ]
+    },
+    {
+      "title": "Sixty-eight yards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Starr ran the last drive mostly with short throws to his halfback, Donny Anderson, and runs and catches by his fullback, Chuck Mercein. He also used Dallas's own speed against it once, on 54 Give, a play Lombardi called the sucker play: the left guard, Gale Gillingham, pulled as if leading a sweep, Lilly chased him, and Mercein ran straight through the spot Lilly had left."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "timeline-live",
+          "caption": "The last drive, from 4:50 left at the Green Bay 32 to the touchdown with about 13 seconds to play. Times are approximate between the marked clock readings.",
+          "goal": "end",
+          "task": "Play the drive through",
+          "options": {
+            "events": [
+              {
+                "at": 0,
+                "label": "Ball at the Green Bay 32",
+                "text": "Starr opens with a double fake, and Donny Anderson takes a short pass for 6. Chuck Mercein runs a sweep for 7 and steps out of bounds.",
+                "when": "4:50"
+              },
+              {
+                "at": 40,
+                "label": "Dowler, then a loss",
+                "text": "Boyd Dowler catches a pass for 13 and is driven into the frozen turf; Max McGee replaces him. On the next play Willie Townes drops Anderson for a 9-yard loss."
+              },
+              {
+                "at": 110,
+                "label": "Two passes to Anderson",
+                "text": "Anderson catches two more short passes, for 12 and 9 yards, and the Packers have a first down at the Dallas 30."
+              },
+              {
+                "at": 180,
+                "label": "Mercein to the 11",
+                "text": "Starr throws to Mercein, who carries the ball to the 11 and gets out of bounds.",
+                "when": "1:11"
+              },
+              {
+                "at": 220,
+                "label": "54 Give",
+                "text": "Gale Gillingham pulls, Bob Lilly follows him, and Mercein runs through the hole Lilly left to the 3."
+              },
+              {
+                "at": 250,
+                "label": "Anderson to the 1",
+                "text": "Anderson gets a first down at the 1. On the next two plays he slips on the ice and gains almost nothing."
+              },
+              {
+                "at": 274,
+                "label": "Last timeout",
+                "text": "Third and goal. Starr goes to the sideline to talk to Lombardi.",
+                "when": "0:16"
+              },
+              {
+                "at": 290,
+                "label": "Starr scores",
+                "text": "Kramer and Ken Bowman drive Jethro Pugh back, and Starr follows them across the goal line. Packers 21, Cowboys 17.",
+                "when": "0:13"
+              }
+            ],
+            "spacing": "even",
+            "textLines": 3
+          }
+        }
+      ]
+    },
+    {
+      "title": "A wedge with no timeouts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With 16 seconds left, the ball a yard or two from the goal line and the Packers' last timeout used, Starr went to the sideline. The choice had a hard edge. A pass that fell incomplete would stop the clock and leave time for a field goal to tie and send the game to sudden death in the cold. A run that came up short would leave the clock running with no way to stop it, and Green Bay would lose. Anderson had slipped on both of his tries."
+        },
+        {
+          "type": "text",
+          "text": "Before the timeout Starr had asked his right guard, Jerry Kramer, whether he could get his footing for a wedge, a straight-ahead play in which two linemen block one defender together, and Kramer said yes. On the sideline Starr told Lombardi that the linemen could get their footing but the backs were slipping. Lombardi answered, \"Run it, and let's get the hell out of here.\""
+        },
+        {
+          "type": "text",
+          "text": "In the huddle Starr called Brown right 31 wedge, a handoff to the fullback, and did not tell anyone he meant to keep the ball.[^wedge] At the snap Kramer and the center, Ken Bowman, drove into Dallas's left defensive tackle, Jethro Pugh, and moved him back. Mercein, expecting the handoff, ran up behind them and pulled up when he saw that he did not have the ball. Starr lunged in behind Kramer for the touchdown with about 13 seconds left, and Green Bay won 21 to 17.[^replay]"
+        }
+      ]
+    },
+    {
+      "title": "Super Bowl II and the replays",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two weeks later the Packers beat the Oakland Raiders 33 to 14 in Super Bowl II, Lombardi's last game as Green Bay's coach. Starr had frostbitten fingers, and Ray Nitschke's frostbitten toes cost him his toenails; several Cowboys were frostbitten too. Television showed Kramer's block over and over in replay,[^coffee] and with the photographs of the frozen field it made the Ice Bowl one of the best-known games of the decade. By air temperature it is still the coldest game in NFL history."
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the Ice Bowl.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why was Starr's keep riskier than a pass on the last play?",
+                "choices": [
+                  "A stopped run would let the clock run out",
+                  "A sneak drew a penalty on a frozen field",
+                  "A pass could be kicked as a field goal",
+                  "The officials could not whistle the play dead"
+                ],
+                "answer": 0,
+                "why": "With no timeouts left, a failed run ended the game, while an incomplete pass would have stopped the clock for a tying field goal. The ice brought no special penalty, a pass is not kicked, and the officials stopped plays by voice."
+              },
+              {
+                "ask": "Why did Starr keep the ball instead of handing it to Mercein?",
+                "choices": [
+                  "The linemen had footing, but the backs were slipping",
+                  "Mercein had been hurt on the play before",
+                  "Dallas had lined up to stop a pass",
+                  "Lombardi had told him to keep the ball"
+                ],
+                "answer": 0,
+                "why": "Starr told Lombardi the linemen could get their footing and the backs could not, so he followed the double team himself. Mercein ran the play expecting the ball, the lesson gives no Dallas alignment, and Lombardi told him only to run it."
+              },
+              {
+                "ask": "What went wrong with Lambeau Field's heating system?",
+                "choices": [
+                  "It failed, and moisture froze once the tarp came off",
+                  "It overheated and turned the field to mud",
+                  "It worked only under the north end zone",
+                  "It was switched off at Dallas's request"
+                ],
+                "answer": 0,
+                "why": "The coils failed, and the moisture under the tarp froze as shadow crossed the field. The field turned to ice rather than mud, the worst of it was at the south end, and no evidence supports the charge that it was switched off."
+              },
+              {
+                "ask": "How did Dallas take the lead at the start of the fourth quarter?",
+                "choices": [
+                  "A halfback option pass from Dan Reeves to Lance Rentzel",
+                  "A fumble return by George Andrie after a sack",
+                  "A field goal after Willie Wood fumbled a punt",
+                  "A blitz that forced a safety in the end zone"
+                ],
+                "answer": 0,
+                "why": "Reeves took a pitch and threw 50 yards to Rentzel. Andrie's fumble return and the field goal after Wood's fumble both came in the second quarter, and the fourth quarter opened with a pass rather than a blitz."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "The 1967 NFL title game was played at 13 below zero on a field that froze when its heating coils failed.",
+    "Dallas came back from 14 to 0 down and led 17 to 14 after a 50-yard halfback option pass from Dan Reeves to Lance Rentzel.",
+    "Green Bay drove 68 yards in the last five minutes on short passes and a pulling guard who drew Bob Lilly out of the hole.",
+    "With no timeouts and 16 seconds left, Bart Starr kept the ball on a **wedge** behind Kramer and Bowman's double team."
+  ],
+  "footnotes": {
+    "whistle": {
+      "kind": "technical",
+      "title": "Two wind chills",
+      "text": "The wind chill index of the 1960s put the afternoon at about 48 below zero. The formula was revised in 2001 to match how fast skin actually loses heat, and by the newer measure the Ice Bowl's wind chill was about 36 below. By the final drive the air had dropped to about 20 below."
+    },
+    "folly": {
+      "kind": "digression",
+      "title": "Lombardi's Folly",
+      "text": "Before the coils, Green Bay had protected the field in cold weather by covering it with hay. After the game the heating system was mocked as Lombardi's Folly, and some Dallas players suspected Lombardi of switching it off, a charge no evidence supports."
+    },
+    "wedge": {
+      "kind": "technical",
+      "title": "Brown right 31 wedge",
+      "text": "Brown right was the formation. In the Packers' numbering the first digit named the back and the second the hole, so 31 sent the fullback into the hole just to the right of the center, between Bowman and Kramer. A wedge play has the linemen at the point of attack drive one defender straight back together."
+    },
+    "replay": {
+      "kind": "digression",
+      "title": "Instant Replay",
+      "text": "Kramer had spent the 1967 season keeping a diary with the sportswriter Dick Schaap, and the book, published in 1968 as Instant Replay, ended with the block. It became a bestseller."
+    },
+    "coffee": {
+      "kind": "digression",
+      "title": "A bite of coffee",
+      "text": "In the CBS booth Frank Gifford, the former Giants star, said on the air that he would take a bite of his coffee. Only fragments of the television broadcast survive, but complete radio calls from Dallas and Milwaukee stations do."
+    }
+  }
+}

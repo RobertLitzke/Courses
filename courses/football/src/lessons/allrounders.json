@@ -5,32 +5,32 @@
   "needs": [
     "option"
   ],
-  "title": "Who could do everything on a football field?",
-  "teaches": "Jim Thorpe, Ernie Nevers and Sammy Baugh: running, passing, kicking and defending in the years when players went both ways",
+  "title": "The last iron men",
+  "teaches": "Ernie Nevers's 1,714 minutes and 40 points, and Chuck Bednarik, the last NFL regular to play both ways",
   "parts": [
     {
-      "title": "Ninety-seven yards at West Point",
+      "title": "The last tackle at Franklin Field",
       "blocks": [
         {
           "type": "text",
-          "text": "On November 9, 1912, Carlisle played Army at West Point. Jim Thorpe had come home that summer from the Stockholm Olympics with gold medals in the pentathlon and decathlon,[^platoon] and Army's cadets, among them a halfback named Dwight Eisenhower, had spent the week preparing for him. Early in the game Thorpe returned a kick 92 yards for a touchdown, and a Carlisle penalty brought it back. On the next play he ran 97 yards for the touchdown that counted. Carlisle won 27 to 6.[^ike]"
+          "text": "The 1960 NFL championship ended with one tackle. On December 26 at Franklin Field in Philadelphia, the Eagles led the Green Bay Packers 17 to 13 with seconds left, and Bart Starr threw a short pass to fullback Jim Taylor, who broke toward the end zone. The last defender between him and the goal line was **Chuck Bednarik**, the Eagles' 35-year-old center, who had also played linebacker most of the afternoon. Bednarik tackled Taylor at the 8-yard line and lay on top of him while the clock ran out. By Bednarik's own account, he told Taylor then that he could get up, because the game was over."
         },
         {
           "type": "text",
-          "text": "Thorpe also passed, punted, drop-kicked field goals and tackled, all in the same afternoon, because the rules of his time asked it of everyone. A college player who left the game could not return until the next quarter, so the eleven who started usually finished, on offense, on defense and on every kick."
+          "text": "Bednarik played 58 of the 60 minutes. Free substitution had been permanent for a decade, and almost every lineman in the league played on one side of the ball, but injuries in 1960 led the Eagles to ask their twelfth-year veteran to play both ways again. He was the last regular two-way player in the NFL."
         }
       ]
     },
     {
-      "title": "Sixty minutes, every week",
+      "title": "Ernie Nevers' Eskimos",
       "blocks": [
         {
           "type": "text",
-          "text": "Substitution rules shaped what a great player had to do. Through the 1930s, college and pro rules limited when a replaced player could come back, and coaches built teams of two-way players who rarely came off the field. The single wing's tailback, who took the snap a few yards deep, had to carry, throw and punt; a lineman blocked on one snap and rushed the passer on the next; the halfback who carried the ball was also the defensive back who tried to stop the other team's runner.[^rules]"
+          "text": "Bednarik's 58 minutes were remarkable because by 1960 almost nobody played both ways. In 1926 it had been every starter's job. In 1926 Ernie Nevers, Stanford's fullback, signed with the Duluth Eskimos, a team with no home games to speak of that traveled the country billed as Ernie Nevers' Eskimos.[^eskimos] Duluth played 29 games that season, 14 of them league games and the rest exhibitions, and Nevers is credited with playing 1,714 of a possible 1,740 minutes, carrying the ball, throwing it, kicking the extra points and playing linebacker."
         },
         {
           "type": "text",
-          "text": "Stamina counted as much as skill. In 1926 Ernie Nevers, Stanford's fullback, signed with the Duluth Eskimos, a team with no home games to speak of that traveled the country as a touring attraction. Duluth played 29 games that season, 14 of them league games and the rest exhibitions, and Nevers is credited with playing 1,714 of a possible 1,740 minutes, carrying the ball, throwing it, kicking the extra points and playing linebacker."
+          "text": "With small traveling rosters, teams had no choice. A player taken out of a game could not come back until the next quarter, so the eleven who started usually finished, on offense, on defense and on every kick, and a star was expected to run, pass, punt and tackle in the same afternoon. Nevers had already shown how far he would take that at Stanford, where he played the 1925 Rose Bowl on two ankles that had been broken that season.[^ankles]"
         }
       ]
     },
@@ -76,63 +76,67 @@
         },
         {
           "type": "text",
-          "text": "Pop Warner, the coach who built Carlisle's single wing, later coached Nevers at Stanford. Asked which of the two was the greater player, Warner named Nevers, for his effort as much as his skill. In 1950 the Associated Press asked sportswriters to name the greatest football player of the half-century, and they chose Thorpe.[^nevers]"
+          "text": "Pop Warner, who had coached Jim Thorpe at Carlisle, also coached Nevers at Stanford. Asked which of the two was the greater player, Warner named Nevers, for his effort as much as his skill.[^nevers]"
         }
       ]
     },
     {
-      "title": "Leading the league three ways",
+      "title": "Concrete Charlie",
       "blocks": [
         {
           "type": "text",
-          "text": "Sammy Baugh came into the NFL in 1937 as Washington's tailback and became the first great quarterback of the T formation, in which the quarterback takes the snap directly from the center, when Washington switched to it in the 1940s. He also punted and played safety. In 1943 he finished first in the league in passing, in punting with an average of 45.9 yards, and in interceptions on defense with 11, and no other player has topped all three in one season."
+          "text": "Bednarik grew up in Bethlehem, Pennsylvania, the son of a steelworker, and came to Penn after the war, where he played center and linebacker and won the Maxwell Award in 1948.[^b24] The Eagles took him with the first pick of the 1949 draft. His nickname came from his off-season job selling concrete."
         },
         {
           "type": "text",
-          "text": "In one game that year, a 42 to 20 win over Detroit, he threw four touchdown passes and intercepted four. His 51.4-yard punting average in 1940 stood as the NFL record until Ryan Stonehouse beat it in 2022, and his 70.3 percent completion rate in 1945 lasted until 1982. Baugh played until 1952, by which time free substitution had changed what was asked of a player like him."
+          "text": "Five weeks before the title game, at Yankee Stadium on November 20, 1960, he hit the Giants' Frank Gifford on a crossing route so hard that Gifford fumbled and was carried off unconscious. Gifford missed the rest of that season and all of the next. A photograph of Bednarik standing over him, fist raised, made Bednarik notorious in New York. Bednarik said he was celebrating the fumble, which the Eagles recovered to seal the win, and Gifford later called it a clean hit.[^gifford]"
+        }
+      ]
+    },
+    {
+      "title": "Free substitution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The NFL had allowed free substitution during the war, when rosters were thin, and made it permanent in 1950, Bednarik's second season. Coaches who could send in fresh players on every down built separate offensive and defensive units, called platoons, and Bednarik spent most of the 1950s at linebacker. In 1960, with injuries on the Eagles' line, he was asked to play center as well, and at 35 he did it for the last weeks of the season and the championship game."
         },
         {
           "type": "diagram",
           "id": "timeline",
-          "caption": "Three all-rounders and the end of the two-way game.",
+          "caption": "Two iron men and the end of the two-way game.",
           "options": {
             "events": [
               {
-                "at": 1912,
-                "label": "Thorpe's Olympic golds and the Army game"
-              },
-              {
                 "at": 1926,
-                "label": "Nevers plays nearly every minute for Duluth"
+                "label": "Nevers plays 1,714 of 1,740 minutes for Duluth"
               },
               {
                 "at": 1929,
                 "label": "Nevers scores 40 points against the Bears"
               },
               {
-                "at": 1943,
-                "label": "Baugh leads in passing, punting and interceptions; wartime free substitution"
+                "at": 1949,
+                "label": "Bednarik drafted first overall"
               },
               {
                 "at": 1950,
                 "label": "NFL adopts free substitution for good"
+              },
+              {
+                "at": 1960,
+                "label": "Bednarik's 58 minutes in the title game"
+              },
+              {
+                "at": 1967,
+                "label": "Bednarik enters the Hall of Fame"
               }
             ],
             "spacing": "time"
           }
-        }
-      ]
-    },
-    {
-      "title": "Specialists take over",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "The NFL allowed unlimited substitution in 1943, during the war, when rosters were thin, and made it permanent in 1950. Coaches who could now send in fresh players on every down began to build separate offensive and defensive units, called platoons, and then players who did only one job, such as a punter or a passer. College football went back and forth, restricting substitution again in 1953 before allowing two platoons for good in the 1960s."
         },
         {
           "type": "text",
-          "text": "A few players still went both ways for a season or a few games when a team was short of men, but by the late 1950s an all-rounder in the NFL was a curiosity. Chuck Bednarik, who played center and linebacker through the 1960 championship game, is usually named as the last."
+          "text": "A few players still went both ways for a game or two when a team was short of men, but nobody did it as a regular again. Bednarik entered the Hall of Fame in 1967, his first year of eligibility."
         }
       ]
     },
@@ -142,86 +146,91 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Four questions on the all-rounders.",
-          "task": "Answer all four",
           "options": {
             "items": [
               {
-                "ask": "Why did early football stars run, pass, kick and tackle in the same game?",
+                "ask": "What made Chuck Bednarik's 1960 championship game unusual?",
                 "choices": [
-                  "Substitution rules kept starters on the field for most of the game",
-                  "Rosters were capped at fifteen players in the NFL's early years",
-                  "Coaches believed specialists slowed the pace of a game",
-                  "Kicking and passing were the quarterback's job by rule"
+                  "He played 58 minutes, at center and linebacker",
+                  "He came out of retirement to play in the game",
+                  "He played the whole game with a broken hand",
+                  "He kicked the Eagles' extra points and punts"
                 ],
                 "answer": 0,
-                "why": "A replaced player could not come straight back, so starters played both ways. No fifteen-man cap or rule tying kicks to one position existed, and coaches built specialists as soon as substitution allowed them."
+                "why": "Free substitution had made two-way players rare a decade earlier, and Bednarik played both ways anyway. He was a twelfth-year veteran who had never retired, and the lesson gives him no broken hand and no kicking."
               },
               {
-                "ask": "What NFL record has Ernie Nevers held since 1929?",
+                "ask": "Why did Ernie Nevers play nearly every minute for Duluth in 1926?",
+                "choices": [
+                  "A replaced player could not return until the next quarter",
+                  "The league capped every roster at eleven players",
+                  "Duluth's owners paid him by the minute he played",
+                  "Substitutes were allowed only for kickers"
+                ],
+                "answer": 0,
+                "why": "With a replaced player kept out until the next quarter and small rosters, starters played both ways all game. The other three choices describe rules the lesson does not give."
+              },
+              {
+                "ask": "What NFL record has Nevers held since 1929?",
                 "choices": [
                   "Most points by one player in a game, 40",
-                  "Most rushing touchdowns in one game, 8",
+                  "Most passing touchdowns in a game, 7",
                   "Most minutes played in a season, 1,740",
-                  "Most extra points kicked in one game, 10"
+                  "Most extra points kicked in a game, 10"
                 ],
                 "answer": 0,
-                "why": "Nevers scored six touchdowns and kicked four extra points for all 40 of the Cardinals' points. He ran for six touchdowns, not eight, kicked four extra points, and 1,740 was the number of minutes available to him in 1926, not a record."
+                "why": "Six rushing touchdowns and four extra points made all 40 of the Cardinals' points. He scored by running rather than passing, kicked four extra points, and 1,740 was the number of minutes available to him in 1926."
               },
               {
-                "ask": "What did Sammy Baugh do in 1943 that no other player has done?",
+                "ask": "What ended the era of the two-way regular in the NFL?",
                 "choices": [
-                  "Led the NFL in passing, punting and interceptions",
-                  "Threw and caught a touchdown pass in the title game",
-                  "Led the NFL in passing and in rushing touchdowns",
-                  "Played every minute of every game that season"
+                  "Free substitution, permanent from 1950",
+                  "Bednarik's retirement after 1962",
+                  "A rule against playing both ways",
+                  "Longer seasons with more games"
                 ],
                 "answer": 0,
-                "why": "Baugh finished first in a passing category, a kicking category and a defensive one. He was not a receiver or a leading rusher, and the lesson's iron man of minutes was Nevers in 1926."
-              },
-              {
-                "ask": "What ended the era of the all-rounder in the NFL?",
-                "choices": [
-                  "Free substitution, allowed in 1943 and permanent in 1950",
-                  "The forward pass, legal from 1906",
-                  "The 1933 rule letting passers throw from anywhere behind the line",
-                  "The slimmer ball adopted in 1934"
-                ],
-                "answer": 0,
-                "why": "Once coaches could change players on every down, they built units and specialists. The pass, the 1933 rule and the slimmer ball all came while two-way players still ruled; Baugh himself threw that ball for years as a two-way man."
+                "why": "Once coaches could change players on every down, they built separate units. Bednarik was the last of the two-way regulars rather than the cause, no rule forced players to pick a side, and Duluth's 29 games show that a long season had not stopped it."
               }
             ]
-          }
+          },
+          "caption": "Four questions on the iron men.",
+          "task": "Answer all four"
         }
       ]
     }
   ],
   "summary": [
-    "Before free substitution, starters played nearly every snap on offense, defense and kicks, so the best players had to do everything.",
-    "Ernie Nevers scored all 40 of his team's points against the Bears in 1929, still the NFL's single-game record.",
-    "A single season in 1943 made Sammy Baugh the only player to lead the NFL in passing, punting and interceptions.",
-    "Free substitution, permanent in the NFL from 1950, broke teams into offensive and defensive **platoons** and then into specialists."
+    "Before free substitution, a player taken out could not return until the next quarter, so starters played offense, defense and every kick.",
+    "Ernie Nevers played 1,714 of 1,740 minutes for Duluth in 1926, and in 1929 he scored all 40 of the Cardinals' points, still the NFL record.",
+    "Free substitution, permanent from 1950, split teams into offensive and defensive **platoons**.",
+    "Chuck Bednarik played 58 minutes at center and linebacker in the 1960 title game and ended it by tackling Jim Taylor at the 8."
   ],
   "footnotes": {
-    "ike": {
+    "eskimos": {
       "kind": "digression",
-      "title": "The future president",
-      "text": "Eisenhower, a promising halfback and linebacker, played against Thorpe that day. In a 1961 speech he recalled Thorpe as the finest athlete he had ever seen. A story often told, though hard to confirm, has Eisenhower and a teammate trying to hit Thorpe high and low at once, Thorpe stepping back, and the two cadets colliding. Eisenhower's own football career ended a week later with a knee injury against Tufts."
+      "title": "A team on the road",
+      "text": "Duluth's owners signed Nevers before the 1926 season and sent the team on tour to sell tickets on his name; it played most of its games away from Minnesota, and newspapers called it Ernie Nevers' Eskimos. The team played its last season in 1927."
     },
-    "rules": {
-      "kind": "technical",
-      "title": "Once out, out",
-      "text": "In the early 1900s a player taken out of a college game could not come back at all. The rules loosened in stages, first allowing a return in the next quarter, but through the 1930s a coach who sent in a substitute was still giving up his starter for a stretch of the game, so most coaches substituted only for injuries."
+    "ankles": {
+      "kind": "digression",
+      "title": "The Four Horsemen",
+      "text": "Stanford met Notre Dame, with its backfield of Four Horsemen, in the Rose Bowl on January 1, 1925. Nevers, his ankles taped, played the whole game and ran for 114 yards, but Stanford lost 27 to 10."
     },
     "nevers": {
       "kind": "digression",
       "title": "Two home runs",
-      "text": "Nevers also pitched in the major leagues for the St. Louis Browns. In 1927 he gave up two of the 60 home runs Babe Ruth hit that season. Thorpe had played baseball too, six seasons in the majors, mostly with the New York Giants."
+      "text": "Nevers also pitched in the major leagues for the St. Louis Browns, and in 1927 he gave up two of the 60 home runs Babe Ruth hit that season."
     },
-    "platoon": {
+    "b24": {
       "kind": "digression",
-      "title": "Thorpe's medals",
-      "text": "In 1913 the Olympic committee took away Thorpe's medals because he had played two summers of minor-league baseball for small pay, breaking the amateur rules of the time. The committee restored him as a co-champion in 1982, nearly thirty years after his death, and as the sole champion of both events in 2022."
+      "title": "Thirty missions",
+      "text": "Before Penn, Bednarik flew 30 combat missions over Germany as a waist gunner on a B-24 bomber with the Eighth Air Force, from August 1944 to April 1945. He enrolled at Penn when he came home."
+    },
+    "gifford": {
+      "kind": "digression",
+      "title": "Gifford's return",
+      "text": "Gifford came back in 1962 as a flanker rather than a halfback and played three more seasons, then became a broadcaster, for years one of the voices of Monday Night Football."
     }
   }
 }

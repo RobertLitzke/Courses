@@ -5,32 +5,32 @@
   "needs": [
     "option"
   ],
-  "title": "Who were the best players nobody watched?",
-  "teaches": "Chuck Bednarik, the last sixty-minute man, Jim Parker and the pass block, and Forrest Gregg at right tackle",
+  "title": "Pass blocking with hands tied",
+  "teaches": "Jim Parker and Forrest Gregg, and pass protection under the blocking rules before 1978",
   "parts": [
     {
-      "title": "The last tackle at Franklin Field",
+      "title": "A wave to Johnny",
       "blocks": [
         {
           "type": "text",
-          "text": "The 1960 NFL championship ended with one tackle. On December 26 at Franklin Field in Philadelphia, the Eagles led the Green Bay Packers 17 to 13 with seconds left, and Bart Starr threw a short pass to fullback Jim Taylor, who broke toward the end zone. The last defender between him and the goal line was **Chuck Bednarik**, the Eagles' 35-year-old center, who had also played linebacker most of the afternoon. Bednarik tackled Taylor at the 8-yard line and lay on top of him while the clock ran out. By Bednarik's own account, he told Taylor then that he could get up, because the game was over."
+          "text": "Jim Parker's first game as a professional was an exhibition against the Chicago Bears in Cincinnati in the summer of 1957. The Baltimore Colts had drafted him in the first round from Ohio State and put him at left tackle, in front of their young quarterback, Johnny Unitas. Across from him in the second half was Doug Atkins, the Bears' defensive end, 6 feet 8 and fast.[^atkins] \"He rammed me back there so hard,\" Parker remembered, \"the only thing I could do was wave to Johnny as I went by.\""
         },
         {
           "type": "text",
-          "text": "Bednarik played 58 of the 60 minutes. Free substitution had been permanent for a decade, and almost every lineman in the league played on one side of the ball, but injuries in 1960 led the Eagles to ask their twelfth-year veteran to play both ways again. He was the last regular two-way player in the NFL.[^b24]"
+          "text": "Parker had blocked almost entirely for the run at Ohio State, where Woody Hayes's teams seldom threw. In Baltimore his job was to keep men like Atkins away from a quarterback who liked to wait for his receiver, Raymond Berry, to come open, and he had to do it under rules that favored the rusher."
         }
       ]
     },
     {
-      "title": "Concrete Charlie",
+      "title": "Hands at the chest",
       "blocks": [
         {
           "type": "text",
-          "text": "Bednarik had played both ways at Penn after the war, at center and linebacker, and won the Maxwell Award in 1948. The Eagles took him with the first pick of the 1949 draft. His nickname, Concrete Charlie, came from his off-season job selling concrete, not from his tackling. He entered the Hall of Fame in 1967, his first year of eligibility."
+          "text": "Until 1978 an offensive lineman could not extend his arms to push a rusher away. He could use his hands only if they stayed close to his body, so pass blockers kept their fists against the chest or crossed their forearms and took the charge with their bodies.[^hands] The rusher had no such limit. He could grab, shove and throw a blocker aside, and until 1977 he could swing an open hand at the side of the blocker's helmet, the head slap that the Rams' Deacon Jones made famous.[^deacon]"
         },
         {
           "type": "text",
-          "text": "Five weeks before the title game, at Yankee Stadium on November 20, 1960, he hit the Giants' Frank Gifford on a crossing route so hard that Gifford fumbled and was carried off unconscious. Gifford missed the rest of that season and all of the next. A photograph of Bednarik standing over him, fist raised, made Bednarik notorious in New York. Bednarik said he was celebrating the fumble, which the Eagles recovered to seal the win, and Gifford later called it a clean hit.[^gifford]"
+          "text": "A blocker who could not reach out had to win with his feet. He set up square to the rusher, gave ground a step at a time, and kept his body between the rusher and the quarterback while the quarterback dropped back seven yards behind him. A lineman who let the rusher turn the corner or get his shoulders past him had nothing left to stop him with."
         }
       ]
     },
@@ -39,33 +39,25 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Offensive linemen rarely appear in box scores, and the Hall of Fame, which opened in 1963, did not elect a player who had played only on the offensive line until 1973. **Jim Parker** was that player. He came to Baltimore in 1957 from Ohio State, where Woody Hayes's offense was built on the run, and the Colts put him at tackle to protect Johnny Unitas. At 6 feet 3 and about 275 pounds he was big for his time and quick enough to slide with a speed rusher."
-        },
-        {
-          "type": "text",
-          "text": "Pass blocking then had tighter limits than it does now. Until 1978 an offensive lineman could not extend his arms to push a rusher away; he had to keep his hands near his chest and absorb the charge with his body.[^hands] Parker mastered the skill of retreating square to the rusher and giving ground slowly while Unitas waited for Raymond Berry to come open. The Colts won the championship in 1958 and 1959 with him at left tackle, and in 1963 they moved him to guard, where he kept making all-pro teams."
+          "text": "Parker learned the craft fast. At about 6 feet 3 and 275 pounds he was big for his time and quick enough to slide with a speed rusher, and he became the model pass blocker of his era. The Colts won the championship in 1958 and 1959 with him at left tackle, and in 1963 they moved him to guard, where he kept making all-pro teams. He was a first-team all-pro in nine of his eleven seasons, until a knee injury in 1967 ended his career."
         },
         {
           "type": "diagram",
           "id": "timeline",
-          "caption": "Linemen and the Hall of Fame.",
+          "caption": "Two tackles and the rules they blocked under.",
           "options": {
             "events": [
-              {
-                "at": 1949,
-                "label": "Bednarik drafted first overall"
-              },
               {
                 "at": 1957,
                 "label": "Parker joins the Colts"
               },
               {
-                "at": 1960,
-                "label": "Bednarik's 58 minutes in the title game"
+                "at": 1958,
+                "label": "Colts win the title with Parker at left tackle"
               },
               {
-                "at": 1967,
-                "label": "Bednarik enters the Hall of Fame"
+                "at": 1963,
+                "label": "Parker moves to guard"
               },
               {
                 "at": 1971,
@@ -76,12 +68,20 @@
                 "label": "Parker, the first pure offensive lineman in the Hall"
               },
               {
+                "at": 1977,
+                "label": "The head slap is banned"
+              },
+              {
                 "at": 1978,
                 "label": "Blockers allowed to extend their arms"
               }
             ],
             "spacing": "time"
           }
+        },
+        {
+          "type": "text",
+          "text": "Offensive linemen rarely appear in box scores, and the Hall of Fame, which opened in 1963, did not elect a player who had played only on the offensive line until 1973. Parker was that player, in his first year of eligibility."
         }
       ]
     },
@@ -90,15 +90,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Forrest Gregg** played right tackle for Vince Lombardi's Packers, and when the Packers needed a guard he moved inside, in the 1961 championship game, in 1964 while Jerry Kramer was hurt, and for much of 1965. The power sweep depended on linemen who could pull, seal and block downfield, and Lombardi called Gregg quick off the ball and a fine downfield blocker. Gregg played in 188 straight games, then an NFL record, before he retired in 1971, and he won five championships with the Packers, the last two followed by Super Bowls I and II, and a sixth with Dallas in Super Bowl VI.[^lombardi]"
+          "text": "**Forrest Gregg** played right tackle for Vince Lombardi's Packers, and when the Packers needed a guard he moved inside, in the 1961 championship game, in 1964 while Jerry Kramer was hurt, and for much of 1965. The power sweep depended on linemen who could pull, seal and block downfield, and Lombardi called Gregg quick off the ball and a fine downfield blocker.[^lombardi] Gregg played in 188 straight games, then an NFL record, and won five NFL championships with the Packers, the last two followed by wins in Super Bowls I and II, before finishing with Dallas, where he won Super Bowl VI and retired after the 1971 season."
         },
         {
           "type": "text",
-          "text": "At 6 feet 4 and about 250 pounds he was not big for a tackle. Twice a season the Packers played the Rams, whose left end was Deacon Jones, and twice the Colts, with Gino Marchetti. Gregg held up against them with quick feet and position, staying between the rusher and the quarterback rather than trying to overpower bigger men."
-        },
-        {
-          "type": "text",
-          "text": "Linemen of this era are remembered through stories like these rather than numbers, because the play-by-play of the 1950s and 1960s rarely recorded who made a block or who allowed a sack."
+          "text": "At 6 feet 4 and about 250 pounds he was not big for a tackle. Twice a season the Packers played the Rams, whose left end was Deacon Jones, and twice the Colts, with Gino Marchetti. Gregg held up against them with quick feet and position, staying between the rusher and the quarterback rather than trying to overpower them."
         }
       ]
     },
@@ -108,31 +104,29 @@
         {
           "type": "quiz",
           "id": "check",
-          "caption": "Four questions on the linemen.",
-          "task": "Answer all four",
           "options": {
             "items": [
               {
-                "ask": "What made Chuck Bednarik's 1960 championship game unusual for its time?",
-                "choices": [
-                  "He played 58 minutes, on offense and on defense",
-                  "He had come out of retirement for the game",
-                  "He played the whole game with a broken hand",
-                  "He kicked the Eagles' extra points as well"
-                ],
-                "answer": 0,
-                "why": "Bednarik played center and linebacker a decade after free substitution made two-way players rare. He was in his twelfth straight season, not returning from retirement, he was not playing hurt, and the Eagles had a kicker, Bobby Walston."
-              },
-              {
                 "ask": "Why was pass blocking especially hard before 1978?",
                 "choices": [
-                  "Linemen could not extend their arms",
-                  "Linemen could not move backward before the pass",
+                  "Blockers had to keep their hands close to the chest",
+                  "Blockers could not move backward before the pass",
                   "Defensive ends could line up offside",
                   "Only five players were allowed to block"
                 ],
                 "answer": 0,
-                "why": "Until 1978 blockers had to keep their hands near the chest and absorb the rush. Retreating was legal and was Parker's skill, offside was always a penalty, and backs and tight ends could also block."
+                "why": "Until 1978 a blocker could not extend his arms, so he absorbed the rush with his body. Giving ground was legal and was Parker's skill, offside was always a penalty, and backs and tight ends could also block."
+              },
+              {
+                "ask": "What could a pass rusher do before 1977 that he cannot do now?",
+                "choices": [
+                  "Slap the side of the blocker's helmet",
+                  "Line up across the line of scrimmage",
+                  "Grab the blocker by the shoulder pads",
+                  "Rush from outside the tight end"
+                ],
+                "answer": 0,
+                "why": "The head slap was banned in 1977. Lining up across the line was never legal, while grabbing and shoving the blocker and rushing from wide are still part of a rusher's game."
               },
               {
                 "ask": "What distinction does Jim Parker hold in the Pro Football Hall of Fame?",
@@ -140,45 +134,37 @@
                   "First player elected who played only offensive line",
                   "First lineman elected in the Hall's opening class",
                   "First player elected from the Baltimore Colts",
-                  "First player elected straight from college stardom"
+                  "First tackle elected after moving to guard"
                 ],
                 "answer": 0,
-                "why": "Parker, elected in 1973, was the first full-time offensive lineman in the Hall. The 1963 class included two-way linemen, Colts were elected before him, and players are elected for pro careers."
+                "why": "Parker, elected in 1973, was the first player in the Hall who had played only on the offensive line. The Hall had opened in 1963, so its first class came ten years before him, and his move to guard came long after he had made his name at tackle."
               },
               {
-                "ask": "What did the Packers' power sweep ask of linemen like Forrest Gregg?",
+                "ask": "How did Forrest Gregg hold up against rushers such as Deacon Jones?",
                 "choices": [
-                  "Pulling, sealing and blocking on the move",
-                  "Holding their ground and never leaving the line",
-                  "Dropping into pass coverage on run plays",
-                  "Snapping the ball to the runner directly"
+                  "Quick feet and position between rusher and quarterback",
+                  "Extending his arms to keep the rusher away",
+                  "Cut blocks at the rusher's knees on every pass",
+                  "Help from a tight end on every passing down"
                 ],
                 "answer": 0,
-                "why": "Lombardi's sweep pulled linemen to lead the runner and sealed defenders inside, which is why Gregg could move between tackle and guard. Staying put, dropping into coverage and snapping to the runner are not what the sweep asked."
+                "why": "Gregg won with footwork, staying between the rusher and the quarterback. Extending the arms was illegal until 1978, and cut blocks and a tight end's help are not how the lesson says he did it."
               }
             ]
-          }
+          },
+          "caption": "Four questions on the pass blockers.",
+          "task": "Answer all four"
         }
       ]
     }
   ],
   "summary": [
-    "Chuck Bednarik played 58 minutes at center and linebacker in the 1960 title game, the last regular two-way player in the NFL.",
-    "Jim Parker protected Johnny Unitas and in 1973 became the first player in the Hall of Fame who had played only on the offensive line.",
-    "Before 1978 linemen had to block with their hands near the chest, which made **pass protection** a matter of footwork and giving ground slowly.",
-    "Forrest Gregg played 188 straight games at tackle and guard, holding up against rushers like Deacon Jones with quick feet rather than size."
+    "Before 1978 blockers had to keep their hands close to the chest, while rushers could grab, shove and, until 1977, slap the helmet.",
+    "**Pass blocking** under those rules depended on footwork, setting up square and giving ground a step at a time.",
+    "Jim Parker kept rushers off Johnny Unitas and in 1973 became the first player in the Hall of Fame who had played only on the offensive line.",
+    "Forrest Gregg played 188 straight games, most of them at tackle or guard for Lombardi's Packers, and held off stronger rushers with quick feet."
   ],
   "footnotes": {
-    "b24": {
-      "kind": "digression",
-      "title": "Thirty missions",
-      "text": "Before Penn, Bednarik flew 30 combat missions over Germany as a waist gunner on a B-24 bomber with the Eighth Air Force, from August 1944 to April 1945. He enrolled at Penn when he came home."
-    },
-    "gifford": {
-      "kind": "digression",
-      "title": "Gifford's return",
-      "text": "Gifford came back in 1962 as a flanker rather than a halfback and played three more seasons, then became a broadcaster, for years one of the voices of Monday Night Football."
-    },
     "lombardi": {
       "kind": "digression",
       "title": "A quote nobody can find",
@@ -188,6 +174,16 @@
       "kind": "technical",
       "title": "Blocking with the hands",
       "text": "The blocking rules of the 1950s and 1960s let a lineman use his hands only if they stayed close to his body, so pass blockers crossed their forearms in front of the chest or kept their fists tight. The 1978 change, which let blockers extend their arms and open their hands, came in the same year as the rule limiting contact with receivers, and passing numbers rose quickly after both."
+    },
+    "atkins": {
+      "kind": "digression",
+      "title": "Doug Atkins",
+      "text": "Atkins had gone to Tennessee on a basketball scholarship and also high-jumped there. He played 17 NFL seasons, 12 of them with the Bears, and entered the Hall of Fame in 1982."
+    },
+    "deacon": {
+      "kind": "digression",
+      "title": "The sack's name",
+      "text": "Deacon Jones is usually credited with naming the sack, saying it was like sacking a city. He played for the Rams from 1961 to 1971, and researchers working from film and play-by-play later counted 173.5 sacks for him, though the NFL did not record sacks until 1982."
     }
   }
 }

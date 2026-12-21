@@ -1,0 +1,219 @@
+{
+  "id": "bidding",
+  "n": 106,
+  "branch": "greats",
+  "needs": [
+    "option"
+  ],
+  "title": "The bidding war",
+  "teaches": "Billy Cannon's two contracts, rival drafts and the NFL's babysitters, Al Davis's raid on NFL quarterbacks, and the merger of 1966",
+  "parts": [
+    {
+      "title": "Cannon's contracts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On New Year's Day 1960, after LSU lost the Sugar Bowl to Ole Miss 21 to 0, Billy Cannon signed a professional contract on the field. He had won the Heisman Trophy that season, much of it for an 89-yard punt return on Halloween night that beat the same Ole Miss team 7 to 3. The contract was with the Houston Oilers of the new American Football League: $33,000 a year for three years, a $10,000 bonus and, at Cannon's request, a Cadillac for his father."
+        },
+        {
+          "type": "text",
+          "text": "Cannon had already signed with someone else. Two months earlier, the Los Angeles Rams had made him the first pick of the NFL draft, and their general manager, Pete Rozelle, had signed him to three years at $30,000 and a $10,000 bonus. Rozelle became NFL commissioner that January, and the Rams sued. In June a federal judge, William Lindberg, ruled against the Rams, calling Cannon \"exceptionally naive\" and finding that Rozelle had taken advantage of him, and Cannon was free to play in Houston, where he was the most valuable player of the AFL's first two championship games.[^cannon]"
+        }
+      ]
+    },
+    {
+      "title": "Competing drafts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lamar Hunt, the son of a Texas oil billionaire, had founded the AFL in 1959 after the NFL refused to give him a team.[^foolish] For seven years the two leagues held separate drafts, usually within days of each other, and a good college player was drafted twice and signed with whichever team paid more. The AFL had money behind it: in January 1964 it signed a five-year television contract with NBC worth $36 million, and some of that money went straight into signing bonuses."
+        },
+        {
+          "type": "text",
+          "text": "Prices rose every year. In January 1965 the Jets signed Alabama's Joe Namath for a reported $427,000, more than twice what any rookie had been paid, and their season-ticket sales rose from about 11,000 to 35,000."
+        },
+        {
+          "type": "diagram",
+          "id": "timeline",
+          "caption": "Seven years of competing drafts, from the AFL's first to the merger.",
+          "options": {
+            "events": [
+              {
+                "at": 1959.6,
+                "label": "The AFL is founded",
+                "when": "Aug 1959"
+              },
+              {
+                "at": 1960.0,
+                "label": "Cannon signs twice",
+                "when": "Nov 1959 and Jan 1960"
+              },
+              {
+                "at": 1964.0,
+                "label": "NBC's five-year, $36 million AFL contract",
+                "when": "Jan 1964"
+              },
+              {
+                "at": 1964.9,
+                "label": "The NFL's babysitters",
+                "when": "Nov 1964"
+              },
+              {
+                "at": 1965.0,
+                "label": "Namath signs with the Jets",
+                "when": "Jan 1965"
+              },
+              {
+                "at": 1966.3,
+                "label": "Davis becomes AFL commissioner; Schramm and Hunt meet",
+                "when": "Apr 1966"
+              },
+              {
+                "at": 1966.4,
+                "label": "The Giants sign Gogolak",
+                "when": "May 1966"
+              },
+              {
+                "at": 1966.45,
+                "label": "The merger is announced",
+                "when": "Jun 8, 1966"
+              },
+              {
+                "at": 1967.0,
+                "label": "Super Bowl I",
+                "when": "Jan 1967"
+              }
+            ],
+            "spacing": "even"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Babysitters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The NFL's answer before the 1964 drafts was an operation run out of Rozelle's office. About 90 men, recommended by the teams and paid around $50 a day, were each assigned to a top college player. In the days before the drafts they took their players to hotels in other cities, out of reach of AFL scouts, and they carried blank contracts and checkbooks so that a player could sign the moment an NFL team drafted him. The NFL called them representatives; everyone else called them babysitters. Bert Rose, who ran it, said all but five or six of the players they guarded signed with the NFL."
+        },
+        {
+          "type": "text",
+          "text": "Some slipped away. Otis Taylor, a receiver from Prairie View A&M, was being kept at a Holiday Inn in Dallas when a Kansas City scout got him out, and the Chiefs signed him.[^taylor] A year later Jim Grabowski, an Illinois fullback whom Miami had made the first pick of the AFL draft, was in New York to appear on The Ed Sullivan Show. His NFL babysitter, a Chicago meatpacking executive named Vern Buol, brought Grabowski's fiancée to town and put the three of them up at the Plaza. Grabowski signed with Green Bay."
+        }
+      ]
+    },
+    {
+      "title": "Davis and the quarterbacks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "By the spring of 1966 the AFL owners wanted a fighter. In April they made Al Davis, the Raiders' coach and general manager, their commissioner, and Davis prepared to go after the NFL's established players. In May the New York Giants gave him his reason. They signed Pete Gogolak, the Buffalo Bills' kicker, who had played out his contract, breaking the leagues' unwritten agreement not to sign each other's veterans."
+        },
+        {
+          "type": "text",
+          "text": "AFL teams went after NFL quarterbacks. On May 23 the Raiders announced they had signed Roman Gabriel of the Los Angeles Rams to a four-year contract at $75,000 a year with a $100,000 bonus, and the Oilers offered San Francisco's John Brodie a three-year contract worth $500,000; the 49ers had offered him $38,000."
+        }
+      ]
+    },
+    {
+      "title": "Peace in a parking lot",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Davis did not know that the war was already being ended without him. On April 4 Tex Schramm, the Dallas Cowboys' general manager, had called Hunt, and two days later they met in the parking lot at Love Field in Dallas, beside a statue of a Texas Ranger. Over the next two months, in their homes and by telephone, Schramm and Hunt worked out terms, and on June 8, 1966, the leagues announced a merger."
+        },
+        {
+          "type": "text",
+          "text": "Rozelle would be commissioner of both. The champions would play each other that season, in the game Hunt soon nicknamed the Super Bowl. The leagues would hold a common draft from 1967 and play one schedule from 1970, and the AFL teams would pay the NFL $18 million over 20 years. Davis resigned as commissioner in July and went back to the Raiders.[^saints]"
+        }
+      ]
+    },
+    {
+      "title": "Check",
+      "blocks": [
+        {
+          "type": "quiz",
+          "id": "check",
+          "caption": "Four questions on the bidding war.",
+          "task": "Answer all four",
+          "options": {
+            "items": [
+              {
+                "ask": "Why did Billy Cannon play for Houston rather than the Rams?",
+                "choices": [
+                  "A judge ruled against the Rams' contract",
+                  "The Rams traded his rights to Houston",
+                  "He had never signed with the Rams",
+                  "The NFL let him choose after the draft"
+                ],
+                "answer": 0,
+                "why": "Judge Lindberg ruled against the Rams, finding that Rozelle had taken advantage of Cannon. The Rams sued rather than giving him up, Cannon had signed their contract, and the NFL did not leave the choice to him."
+              },
+              {
+                "ask": "What was the NFL's babysitting operation for?",
+                "choices": [
+                  "Keeping draft picks away from AFL scouts until they signed",
+                  "Teaching rookies the NFL's playbooks before camp",
+                  "Escorting college players to the Pro Bowl",
+                  "Watching AFL owners for signs of a merger"
+                ],
+                "answer": 0,
+                "why": "The babysitters hid players in hotels and carried contracts so they could sign the moment they were drafted. They taught no playbooks, had nothing to do with the Pro Bowl, and the merger talks were Schramm and Hunt's."
+              },
+              {
+                "ask": "What set off Al Davis's raid on NFL quarterbacks in 1966?",
+                "choices": [
+                  "The Giants signing the Bills' kicker, Pete Gogolak",
+                  "The NFL drafting Joe Namath ahead of the Jets",
+                  "A court ruling that voided all AFL contracts",
+                  "Rozelle's appointment as commissioner of both leagues"
+                ],
+                "answer": 0,
+                "why": "Gogolak's signing broke the agreement against taking each other's veterans. The Jets had signed Namath the year before, the only court case in the story was Cannon's in 1960, and Rozelle became commissioner of both only through the merger."
+              },
+              {
+                "ask": "What did the AFL agree to pay under the 1966 merger?",
+                "choices": [
+                  "$18 million to the NFL over 20 years",
+                  "A share of every Super Bowl's gate",
+                  "The salaries of the NFL's babysitters",
+                  "Bonuses for players drafted twice"
+                ],
+                "answer": 0,
+                "why": "The AFL teams agreed to pay the NFL $18 million over 20 years. The other three choices are not among the merger terms."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Billy Cannon signed with both the Rams and the Oilers, and a judge's ruling against the Rams left him free to play in Houston.",
+    "From 1960 to 1966 the leagues drafted separately, and the AFL's television money and Namath's $427,000 contract drove bonuses up.",
+    "The NFL hid its draft picks with paid **babysitters** until they signed, and lost only a few.",
+    "Tex Schramm and Lamar Hunt worked out the 1966 merger while Al Davis raided NFL quarterbacks; it brought a common draft and the Super Bowl."
+  ],
+  "footnotes": {
+    "cannon": {
+      "kind": "digression",
+      "title": "Two championships",
+      "text": "Cannon caught an 88-yard touchdown pass from George Blanda in the first AFL championship game, in January 1961, and scored the only touchdown of the second, in December 1961. That season he led the AFL in rushing with 948 yards, and in one game against the New York Titans he gained 373 all-purpose yards and scored five touchdowns."
+    },
+    "taylor": {
+      "kind": "digression",
+      "title": "Out the back window",
+      "text": "A Green Bay scout, Pat Peppler, said later that the Packers were calling Taylor's babysitters on draft day when they learned he had gone out the back window. Five years later Taylor caught a 46-yard touchdown pass that put Super Bowl IV out of the Vikings' reach."
+    },
+    "saints": {
+      "kind": "digression",
+      "title": "A team for New Orleans",
+      "text": "The merger needed an exemption from the antitrust laws, which Congress passed in October 1966 by attaching it to an unrelated tax bill. Two Louisiana members of Congress, Senator Russell Long and Representative Hale Boggs, helped it through, and on November 1, 1966, the NFL awarded New Orleans a team, the Saints."
+    },
+    "foolish": {
+      "kind": "digression",
+      "title": "The Foolish Club",
+      "text": "The AFL's eight original owners, Hunt and Bud Adams of Houston among them, called themselves the Foolish Club. All eight teams were still playing when the leagues merged, though several had moved or changed hands."
+    }
+  }
+}

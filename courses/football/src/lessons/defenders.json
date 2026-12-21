@@ -6,31 +6,18 @@
     "option"
   ],
   "title": "Who were the defenders offenses planned around?",
-  "teaches": "Gino Marchetti's pass rush, Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception",
+  "teaches": "Larry Wilson and the safety blitz, Dick Butkus in the middle and Willie Wood's Super Bowl interception",
   "parts": [
     {
-      "title": "A foot short",
+      "title": "Two casts in St. Louis",
       "blocks": [
         {
           "type": "text",
-          "text": "Late in the fourth quarter of the 1958 championship game at Yankee Stadium, the Giants led the Colts 17 to 14 and faced third and 4 near midfield. A first down would let them run out the clock. Frank Gifford took the handoff and ran right, and Baltimore's defensive end **Gino Marchetti** fought off his blocker and dragged Gifford down. The officials spotted the ball a foot short of the first down, and the Giants punted. Unitas then drove the Colts to the tying field goal and won the game in overtime."
+          "text": "On October 31, 1965, against the New York Giants, the St. Louis Cardinals' free safety Larry Wilson broke both of his hands. His coach, Wally Lemm, said he would play the next Sunday anyway, and on November 7 Wilson took the field against the Pittsburgh Steelers with casts on both hands. Late in the first half, with Pittsburgh leading 3 to 0, the Steelers' quarterback Bill Nelsen threw toward midfield. Wilson pinned the ball against his chest at the Pittsburgh 37 and ran it back to the 3. Bill Triplett ran it in on the next play, and the Cardinals won 21 to 17.[^scored]"
         },
         {
           "type": "text",
-          "text": "Marchetti had fractured his ankle on the tackle. He refused to leave and watched the Colts' tying drive from the sideline, and he was carried to the locker room only as overtime began. Eleven years later, for the league's fiftieth anniversary, he was named the best defensive end of its first half-century.[^bulge]"
-        }
-      ]
-    },
-    {
-      "title": "Running into a tree trunk",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Marchetti was 6 feet 4 and about 245 pounds, and Don Shula, his coach in Baltimore from 1963, credited him with beating blockers by technique rather than by bull rushes straight into them. Bobby Layne said being sacked by him was like running into a tree trunk in the dark. Marchetti also played the run, which is how he came to make the tackle on Gifford."
-        },
-        {
-          "type": "text",
-          "text": "Sacks were not an official statistic until 1982, so the numbers that would show what Marchetti did are lost. What survives is what opponents said about him and the extra blockers they sent his way, which left other Colts linemen one on one."
+          "text": "Wilson was one of a few defenders of the 1960s who changed where offenses blocked and where a quarterback could safely throw."
         }
       ]
     },
@@ -43,12 +30,12 @@
         },
         {
           "type": "text",
-          "text": "Other teams copied the blitz, and it worked best with a safety who could also cover, as Wilson could. He intercepted 52 passes in his career, ten of them in 1966, when he had at least one in seven straight games; among the Hall of Fame defensive backs of the era, only a few, Emlen Tunnell and Night Train Lane among them, had more. In one game he played with casts on both hands for broken wrists and still intercepted a pass.[^wildcat]"
+          "text": "Other teams copied the blitz, and it worked best with a safety who could also cover, as Wilson could. He intercepted 52 passes in his career, ten of them in 1966, when he had at least one in seven straight games.[^wildcat]"
         },
         {
           "type": "diagram",
           "id": "scale",
-          "caption": "Career interceptions of five Hall of Fame defensive backs whose careers began before 1970.",
+          "caption": "Career interceptions of Wilson, Wood and three other Hall of Fame defensive backs whose careers began before 1970.",
           "options": {
             "title": "Career interceptions",
             "unit": "interceptions",
@@ -95,7 +82,7 @@
         },
         {
           "type": "text",
-          "text": "Butkus tackled to strip the ball, and he recovered 27 fumbles, a career record when he retired, along with 22 interceptions. The Bears around him won only 48 games in his nine seasons and went 1 and 13 in 1969, and a knee he had hurt in high school gave out in 1973. He retired at 31 and entered the Hall of Fame in 1979, his first year of eligibility.[^bite]"
+          "text": "Butkus tackled to strip the ball, and he recovered 27 fumbles, a career record when he retired, along with 22 interceptions. The Bears around him won only 48 games in his nine seasons and went 1 and 13 in 1969, and his knees gave out in 1973. He retired at 31 and entered the Hall of Fame in 1979, his first year of eligibility.[^bite]"
         }
       ]
     },
@@ -119,15 +106,15 @@
           "options": {
             "items": [
               {
-                "ask": "Why could Gino Marchetti stop Frank Gifford on third and 4 in the 1958 title game?",
+                "ask": "How did Larry Wilson make his interception against Pittsburgh in November 1965?",
                 "choices": [
-                  "He played the run as well as he rushed the passer",
-                  "The Colts had moved him to linebacker for the drive",
-                  "Gifford ran toward the side Marchetti was blitzing from",
-                  "The Giants left him unblocked to double-team a tackle"
+                  "He trapped the ball against his chest with both hands in casts",
+                  "He tipped it to himself while blitzing from the edge",
+                  "He caught it one-handed after the other hand was hurt",
+                  "He fell on a fumbled snap near the goal line"
                 ],
                 "answer": 0,
-                "why": "Marchetti fought off his blocker and made the tackle because he was a complete end, not only a rusher. He stayed at end, the lesson describes no blitz, and he was blocked on the play."
+                "why": "Wilson had broken both hands the week before and caught Nelsen's pass against his chest. He was not blitzing on the play, both hands were in casts rather than one, and it was a thrown pass, not a fumble."
               },
               {
                 "ask": "What made Larry Wilson's safety blitz hard to block?",
@@ -138,18 +125,18 @@
                   "He always blitzed from the same side"
                 ],
                 "answer": 0,
-                "why": "Blockers had already assigned the defenders near the line, and a safety coming from depth was not among them. He lined up deep, any defender may be blocked, and a blitz from one side every time would have been easy to pick up."
+                "why": "Blockers had already assigned the defenders near the line, and a safety coming from depth was not among them. He lined up deep rather than on the line, linemen could block him once he arrived, and a blitz from the same side every time would have been easy to pick up."
               },
               {
                 "ask": "What NFL career record did Dick Butkus hold when he retired?",
                 "choices": [
                   "Most fumbles recovered, 27",
                   "Most interceptions by a linebacker, 22",
-                  "Most consecutive games started, 188",
+                  "Most tackles in one season",
                   "Most Pro Bowls by a middle linebacker"
                 ],
                 "answer": 0,
-                "why": "Butkus stripped the ball as he tackled and recovered 27 fumbles. His 22 interceptions were not a record, 188 straight games was Forrest Gregg's streak, and the lesson makes no Pro Bowl claim."
+                "why": "Butkus stripped the ball as he tackled and recovered 27 fumbles, a career record when he retired. The other three are not records the lesson gives him."
               },
               {
                 "ask": "What did Willie Wood's interception do in Super Bowl I?",
@@ -169,17 +156,11 @@
     }
   ],
   "summary": [
-    "Gino Marchetti rushed the passer with technique and still played the run, which is how he stopped Gifford short in the 1958 championship.",
     "Larry Wilson made the **safety blitz** work for the Cardinals from about 1961, coming from depth after the offensive line had made its count.",
     "Dick Butkus played middle linebacker hard enough to strip the ball, and he retired with the record of 27 fumble recoveries.",
     "Willie Wood, an undrafted safety, intercepted Len Dawson in the third quarter of Super Bowl I and set up the touchdown that broke the game open."
   ],
   "footnotes": {
-    "bulge": {
-      "kind": "digression",
-      "title": "From the Siegfried Line",
-      "text": "Marchetti enlisted at 17 in 1944 and fought as a machine gunner with the 69th Infantry Division in Europe, reaching the front near the end of the Battle of the Bulge. He entered the Hall of Fame in 1972, his first year of eligibility."
-    },
     "wildcat": {
       "kind": "technical",
       "title": "Who invented it",
@@ -194,6 +175,11 @@
       "kind": "technical",
       "title": "The blitz behind the interception",
       "text": "Green Bay's defense relied mostly on its four linemen to rush, so the blitz on that third down was a change of plan. Linebackers Dave Robinson and Lee Roy Caffey came through the line, and Dawson's pass toward tight end Fred Arbanas came out weak and wobbling. Wood was dragged down at the 5 by Mike Garrett, and Elijah Pitts ran it in to make it 21 to 10."
+    },
+    "scored": {
+      "kind": "digression",
+      "title": "The painful part",
+      "text": "Wilson told Sports Illustrated in 1995 that the only painful thing about the play was that he should have scored. Triplett's touchdown gave St. Louis a 7 to 3 lead at halftime."
     }
   }
 }
