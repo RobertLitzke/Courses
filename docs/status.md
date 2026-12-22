@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 0 | 0 | 1 | 4 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 24 | 0 | 0 | 30 |
+| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 21 | 0 | 0 | 33 |
 | [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 52 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 24 to copy-edit |
+| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 21 to copy-edit |
 | Xs and Os | 0.7 beta | 2026-12-21 | no: 52 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -790,9 +790,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 205 | Where do the agates on Washington beaches come from? (`agates`) |  | done |  | Thundereggs, Oregon's state rock; how agate fills cavities in lava and ash; why agates turn up on Puget Sound and Pacific beaches; and hunting them with a low sun while telling them apart from beach glass. |
 | 206 | What is the Capitol in Olympia made of? (`stone-walk`) |  | done |  | Washington's three main building sandstones (Wilkeson, Tenino and Chuckanut) and Index granodiorite; Seattle's brick-and-stone rebuilding after the 1889 fire; and identifying downtown building stones from local sandstone to imported marble, limestone and terra cotta. |
 | 207 | Why is the beach at Ruston black and glassy? (`ruston`) |  | done |  | The Asarco smelter at Ruston and its slag; how copper smelting produces slag; the smelter's plume of arsenic and lead; and recognising slag so you leave it behind. |
-| 208 | Where may you collect rocks in Washington? (`wa-collecting`) |  | awaiting Gemini review (queued 2026-12-08) |  | Why a stone belongs to the owner of the land it lies on, from the Willamette meteorite case; who manages the land in Washington and what each allows; tidelands and beaches; and how to collect without harm. |
-| 301 | What are the cabbage heads in Saratoga's limestone? (`sea-gardens`) |  | awaiting Gemini review (queued 2026-12-08) |  | The stromatolites of Lester Park and the Petrified Sea Gardens near Saratoga Springs; how James Hall named them and Winifred Goldring showed what built them; how microbial mats build layered domes; and how to recognise stromatolites and the limestone and dolostone around them. |
-| 302 | Why do Saratoga's springs fizz? (`springs`) |  | awaiting Gemini review (queued 2026-12-08) |  | Saratoga's carbonated springs and the companies that pumped them dry; how salty, gas-charged water rises along a fault and loses its gas; tufa and travertine, the rock the springs build; and how to recognise them. |
+| 208 | Where may you collect rocks in Washington? (`wa-collecting`) |  | done |  | Why a stone belongs to the landowner, from the Willamette meteorite case; Washington's public and private land managers and their collecting rules; private versus public tidelands on Puget Sound; and collecting safely and responsibly. |
+| 301 | What are the cabbage heads in Saratoga's limestone? (`sea-gardens`) |  | done |  | The stromatolites of Lester Park and the Petrified Sea Gardens near Saratoga Springs; how James Hall named them and Winifred Goldring explained how they grew; how microbial mats build layered domes; and recognising stromatolites alongside limestone and dolostone. |
+| 302 | Why do Saratoga's springs fizz? (`springs`) |  | done |  | Saratoga's carbonated mineral springs and the gas-pumping crisis around 1900; how salty, gas-charged brine rises along a fault and fizzes; tufa and travertine deposited by springs; and how to identify them. |
 | 303 | What is the Helderberg escarpment made of? (`helderbergs`) |  | awaiting Gemini review (queued 2026-12-08) |  | The Devonian limestones of the Helderberg escarpment at Thacher Park and their fossils; how slightly acid water dissolves limestone into caves, sinkholes and disappearing streams, from Hailes Cave to Howe Caverns; and how to read a fossil limestone in the hand. |
 | 304 | Why is Albany built on clay and sand? (`lake-albany`) |  | awaiting Gemini review (queued 2026-12-08) |  | Glacial Lake Albany and its varved clays, counted year by year; the sand of the Mohawk's delta blown into the dunes of the Albany Pine Bush; the brickyards of the Hudson; and the erratics the ice left across the Capital District. |
 | 305 | Why are Granville's roofs red, green and purple? (`slate-valley`) |  | awaiting Gemini review (queued 2026-12-08) |  | The coloured roofing slates of the Slate Valley on the New York and Vermont line: how oxygen on the old sea floor set each colour, why some slates fade on a roof and others do not, how the slates were made by Welsh and later immigrant quarrymen, and why the Taconic slates lie on younger rock. |

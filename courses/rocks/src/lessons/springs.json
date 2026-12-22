@@ -2,22 +2,22 @@
   "id": "springs",
   "n": 302,
   "title": "Why do Saratoga's springs fizz?",
-  "teaches": "Saratoga's carbonated springs and the companies that pumped them dry; how salty, gas-charged water rises along a fault and loses its gas; tufa and travertine, the rock the springs build; and how to recognise them",
+  "teaches": "Saratoga's carbonated mineral springs and the gas-pumping crisis around 1900; how salty, gas-charged brine rises along a fault and fizzes; tufa and travertine deposited by springs; and how to identify them",
   "parts": [
     {
       "title": "Selling the fizz",
       "blocks": [
         {
           "type": "text",
-          "text": "Long before there was a town, the Mohawk knew a place where water bubbled up from the ground, salty, iron-tasting and full of gas, out of a low cone of stone.[^johnson] By the nineteenth century the place was Saratoga Springs, the most fashionable spa in America, and visitors came by the trainload to drink from its springs, bathe in them and go to the races."
+          "text": "Long before European settlement, the Mohawk knew a spot in the woods where salty, iron-rich, fizzy water bubbled out of a low stone cone.[^johnson] By the nineteenth century that spot had become Saratoga Springs, America's most fashionable resort, drawing trainloads of visitors to drink the mineral waters, soak in bathhouses and attend the horse races."
         },
         {
           "type": "text",
-          "text": "The gas was the problem. The springs give off **carbon dioxide**, the gas that puts the fizz in soda water, and companies drilled wells to pump up the water and collect it. By 1880 there were more than 200 mineral wells in and around the town, and between 1892 and 1904 the gas companies pulled up more than 150 million gallons of water a year, about 570 million litres, mostly to collect the gas from it and let the water run to waste. The water level underground fell by as much as 30 m, and the famous springs began to weaken and die."
+          "text": "Commercial gas extraction nearly destroyed the springs. The water carries natural **carbon dioxide**, the same gas that puts the fizz in soda water, and bottling companies drilled deep wells to strip it out. By 1880 more than 200 mineral wells dotted the town; between 1892 and 1904 gas companies pumped over 150 million gallons (about 570 million litres) of mineral water a year, skimming off the carbon dioxide and dumping the water to waste. Underground water levels plunged by up to 30 m, and famous springs slowed to a trickle or went dry."
         },
         {
           "type": "text",
-          "text": "In 1908 New York passed a law against pumping the springs for gas, and the state then bought up the springs and the land that is now Saratoga Spa State Park. With the pumping stopped, the water level rose again and the springs recovered. They still flow, and anyone can taste them, each with its own mix of salts and its own strength of fizz."
+          "text": "In 1908 New York passed a law outlawing the pumping of mineral water for gas extraction, and the state soon bought up the springs and surrounding land that became Saratoga Spa State Park. Once heavy pumping stopped, underground water levels rebounded and the springs returned. Today visitors can still sample many springs and drilled wells across town, each with its own balance of dissolved salts and fizz."
         }
       ]
     },
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Saratoga's springs all lie along one line, the **Saratoga–McGregor fault**, a break in the rock where the ground to the east has dropped by tens of metres. Beneath the town, layers of limestone and dolostone, part of the same old sea floor as the stromatolites of the previous lesson, a little younger, are covered by a cap of **shale** that water hardly passes through. The fault cuts through both, and it makes a path."
+          "text": "Saratoga's springs trace a single line across the landscape: the **Saratoga–McGregor fault**, a fracture where bedrock to the east has dropped by tens of metres. Beneath the town, layers of limestone and dolostone, slightly younger than the stromatolite-bearing beds from the last lesson, sit sealed beneath a thick cap of impermeable **shale**. Where the fault slices through both layers, it opens a pathway for deep water to climb towards the surface."
         },
         {
           "type": "diagram",
@@ -35,7 +35,7 @@
         },
         {
           "type": "text",
-          "text": "The water is not ordinary rain that soaked in nearby. It is a **brine**, most likely water from deep in the thick pile of sedimentary rock that underlies the Catskills to the south, much saltier than fresh water though less salty than the sea, carrying a great deal of dissolved carbon dioxide. It seeps north along the fault zone and mixes with local groundwater on the way up. Deep down, under pressure, the gas stays dissolved, as it does in a sealed bottle of soda. As the water rises the pressure falls, and the gas comes out of solution as bubbles. In a few springs the gas comes out fast enough to throw the water up in a fountain: the Island Spouter in the state park is a cold geyser, driven by gas rather than heat, that can spray several metres high."
+          "text": "Unlike ordinary shallow groundwater fed by local rain, the mineral water starts out as deep **brine**, saltier than fresh water though less salty than the sea, migrating northward along the fault zone from the thick sedimentary rock beneath the Catskills to the south and mixing with fresher groundwater as it rises. Deep underground, high pressure keeps large amounts of carbon dioxide dissolved, just as in a capped soda bottle. As the water ascends and pressure drops, the gas fizzes out into bubbles. At a few drilled wells the expanding gas shoots water straight into the air: the Island Spouter in the state park is a cold, gas-driven geyser that sprays several metres high."
         },
         {
           "type": "text",
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Water full of carbon dioxide is a weak acid, carbonic acid, and on its way up it dissolves calcite from the limestone. When the gas escapes at the surface the acid goes with it, and the water can no longer hold its calcite, so it lays it down as a crust on everything it flows over. The pale, porous rock it builds is called **tufa** when it is soft and spongy, and **travertine** when it is denser and banded. The mound at High Rock Spring, the one the Mohawk knew, is tufa built by the spring itself, and the Orenda spring in the state park has built a cascade of orange-stained tufa down the side of a ravine, adding by one estimate about two tonnes of calcite a year."
+          "text": "Carbon dioxide dissolved in water forms weak carbonic acid, which dissolves calcite from the limestone and dolostone as the brine travels upward. Once gas escapes at the surface, the water loses its acidity and can no longer hold all that dissolved calcite, precipitating a pale mineral crust over everything it touches. Spongy, porous deposits are called **tufa**, whereas denser, banded stone is **travertine**. High Rock Spring's cone is natural tufa built by the spring itself, and the Orenda spring in the state park has draped a thick, orange-stained cascade of tufa down a ravine wall."
         },
         {
           "type": "diagram",
@@ -61,7 +61,7 @@
         },
         {
           "type": "text",
-          "text": "Tufa is easy to know: pale cream, buff or orange-stained, light, full of holes, and often holding the moulds of the leaves, twigs and moss it grew over. It fizzes at once in vinegar, since it is calcite, and is soft enough to scratch with steel. Denser travertine, cut and polished, is a common building stone, with wavy bands and long holes along them; the travertine of Rome's buildings, the Colosseum among them, came from warm springs near Tivoli."
+          "text": "Tufa is easy to recognise: pale cream, buff or rust-stained, unusually light, riddled with pores and often preserving hollow moulds of moss, leaves and twigs it encrusted. Being calcite, it is scratched by steel and fizzes immediately in vinegar. Denser travertine cuts and polishes into a classic building stone marked by wavy bands and elongated cavities. The same rock was quarried near Tivoli to build ancient Rome, including the Colosseum."
         }
       ]
     },
@@ -70,7 +70,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This tray holds tufa and travertine with the rocks the springs pass through, and a few that look like them. Use the vinegar, the steel and the lens for holes and plant moulds."
+          "text": "This tray pairs tufa and travertine with the rocks Saratoga's waters flow through, plus a few porous look-alikes. Check each piece with vinegar, steel and the hand lens for pores and plant moulds."
         },
         {
           "type": "diagram",
@@ -146,7 +146,7 @@
                   "They follow the edge of the ice sheet"
                 ],
                 "answer": 0,
-                "why": "The Saratoga–McGregor fault cuts through the shale that otherwise seals the water in the limestone and dolostone below."
+                "why": "The Saratoga–McGregor fault breaks through the impermeable shale cap, letting deep water rise from the limestone and dolostone below."
               },
               {
                 "ask": "Why does the spring water start to bubble as it rises?",
@@ -168,7 +168,7 @@
                   "Stromatolite"
                 ],
                 "answer": 0,
-                "why": "Tufa is calcite laid down by springs over plants. Pumice does not fizz, chalk is fine and dense without plant moulds, and a stromatolite has domed layers."
+                "why": "Tufa is porous calcite deposited by springs around plants. Pumice does not fizz, chalk is fine-grained without plant moulds, and stromatolites show tightly arched domed layers."
               },
               {
                 "ask": "From an earlier tray: a black stone breaks with smooth, curved, shell-like surfaces and razor edges, and is glassy all through. What is it?",
@@ -188,21 +188,21 @@
     }
   ],
   "summary": [
-    "Saratoga's springs are salty, carbon dioxide-charged water from deep beneath the Catskills, rising along the Saratoga–McGregor fault through limestone and dolostone under a cap of shale.",
-    "The gas comes out as bubbles when the pressure falls near the surface, as in an opened soda bottle, and in a few springs it drives a cold geyser.",
-    "As the gas escapes, the water drops its calcite as tufa or travertine: pale, porous rock that fizzes in vinegar and often holds plant moulds.",
-    "Pumping the springs for their gas nearly killed them around 1900, until a 1908 law stopped it."
+    "Saratoga's mineral waters are salty, carbon dioxide-charged brines rising along the Saratoga–McGregor fault from limestone and dolostone beneath an impermeable shale cap.",
+    "As rising water loses pressure near the surface, dissolved carbon dioxide fizzes out like an opened soda bottle, powering cold geysers at a few wells.",
+    "Losing carbon dioxide causes the water to drop calcite as porous tufa or denser banded travertine, soft calcite rocks that fizz immediately in vinegar and often trap plant moulds.",
+    "Heavy commercial pumping for carbon dioxide gas nearly drained the springs around 1900 until a 1908 New York law halted it."
   ],
   "footnotes": {
-    "gas": {
-      "kind": "technical",
-      "title": "The brine and its gas",
-      "text": "The saltiest Saratoga water, from a well called Hathorn 3, holds about 1.8 percent dissolved salts, about half the saltiness of sea water, but in different proportions from sea water, more like the brines found deep in oil fields. That is the main evidence that it comes from deep sedimentary rock and not from trapped sea water. The water reacts with the limestone around it within days or weeks, so its chemistry records where it has been only roughly."
-    },
     "johnson": {
       "kind": "digression",
       "title": "Sir William Johnson's cure",
-      "text": "The story told in Saratoga is that in 1771 the Mohawk carried Sir William Johnson, the British superintendent of Indian affairs and an ally of theirs, to High Rock Spring on a litter to treat an old wound, and that his recovery spread the springs' fame among the colonists. It is a local tradition, retold in nearly every history of the town."
+      "text": "Local tradition holds that in 1771 Mohawk allies carried Sir William Johnson, the British superintendent of Indian affairs, on a litter to High Rock Spring to soothe an old war wound, and that his recovery spread word of the waters across the colonies. Retold in nearly every history of Saratoga Springs, the story helped launch its reputation as a healing spa."
+    },
+    "gas": {
+      "kind": "technical",
+      "title": "The brine and its gas",
+      "text": "The saltiest Saratoga water, from the Hathorn 3 well, contains roughly 1.8 percent dissolved salts, about half as salty as sea water, yet with chemical ratios closer to deep oil-field brines than trapped ocean water. That chemistry points to a deep sedimentary origin, though rapid reactions with the surrounding limestone blur the water's earlier history."
     }
   }
 }
