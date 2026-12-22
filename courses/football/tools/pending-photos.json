@@ -1,887 +1,137 @@
 [
-  {
-    "lesson": "downs",
-    "part": "Five yards or the ball",
-    "after": "Camp's answer, adopted for 1882, was the **down**. A team got three plays to gain five yar",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Walter Camp as a Yale player, about 1880.",
-      "options": {
-        "photo": "walter-camp",
-        "aspect": 0.8
-      }
-    },
-    "search": "Walter Camp in Yale football kit, c. 1878 to 1882 (PD). Not a later portrait if a playing-days one exists."
+ {
+  "lesson": "seventies",
+  "part": "The sack",
+  "after": "A second threat to the quarterback came off the edge. **Deacon Jones**, a fourteenth-round",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Deacon Jones of the Los Angeles Rams.",
+   "options": {
+    "photo": "deacon-jones",
+    "aspect": 0.8
+   }
   },
-  {
-    "lesson": "downs",
-    "part": "Five points for a kick",
-    "after": "The kicker's era produced the most famous kick of the century. On Thanksgiving Day 1898, i",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Pat O'Dea, Wisconsin's kicker.",
-      "options": {
-        "photo": "pat-odea",
-        "aspect": 0.8
-      }
-    },
-    "search": "Pat O'Dea, University of Wisconsin, 1896 to 1900 (PD)."
+  "search": "Deacon Jones, Rams, 1961 to 1971, in uniform; or Mel Blount for the part on the jam. Looked on Commons, Flickr CC and Openverse (Dec 2026): only a 1963 Topps card (card art, refused), a 1971 Brady Bunch promo (not football) and a 1972 portrait 173 px wide. Mel Blount: only old-age photos. Nothing in a Rams uniform."
+ },
+ {
+  "lesson": "coryell",
+  "part": "Air Coryell",
+  "after": "The passing numbers rose at once. Teams that had averaged 142 passing yards a game in 1977",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Don Coryell.",
+   "options": {
+    "photo": "don-coryell",
+    "aspect": 0.8
+   }
   },
-  {
-    "lesson": "wedge",
-    "part": "From the kickoff to the line",
-    "after": "Penn's coach George Woodruff built the best known of these plays in 1894, the **guards bac",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A mass play in the 1890s.",
-      "options": {
-        "photo": "mass-play",
-        "aspect": 1.5
-      }
-    },
-    "search": "American football game photograph 1890s, mass play, wedge, Harvard Yale or Princeton Yale (PD). A period engraving is fine if its kind says illustration."
+  "search": "Don Coryell or Dan Fouts, Chargers, 1978 to 1987, or Coryell at San Diego State. Looked (Dec 2026): Commons has only police-card scans 239 px wide (1981, 1987) and a 1969 yearbook head 277 px; too small. No Coryell at San Diego State free and sharp."
+ },
+ {
+  "lesson": "westcoast",
+  "part": "An offense for a weak arm",
+  "after": "Walsh coached the Bengals' quarterbacks and receivers from the team's founding in 1968 und",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Bill Walsh.",
+   "options": {
+    "photo": "bill-walsh",
+    "aspect": 0.8
+   }
   },
-  {
-    "lesson": "pass",
-    "part": "Throwing to a spot",
-    "after": "Dorais and Rockne spent the summer of 1913 working at Cedar Point, a resort on Lake Erie i",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Knute Rockne as a Notre Dame player.",
-      "options": {
-        "photo": "rockne-player",
-        "aspect": 0.8
-      }
-    },
-    "search": "Knute Rockne or Gus Dorais as Notre Dame players, 1913, or the 1913 Notre Dame team (PD)."
+  "search": "Bill Walsh with the 49ers or Stanford; or Joe Montana in a 49ers uniform. Looked (Dec 2026): Commons has Walsh as a Chiefs assistant 1974 (186 px) and with Dick Tomey 2007 (400 px); Joe Montana only in old age (2013 to 2016). Nothing in a 49ers setting."
+ },
+ {
+  "lesson": "rush",
+  "part": "The blind side",
+  "after": "The Giants took Taylor second in the 1981 draft. Bill Parcells, then the defensive coordin",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Lawrence Taylor of the New York Giants.",
+   "options": {
+    "photo": "lawrence-taylor",
+    "aspect": 0.8
+   }
   },
-  {
-    "lesson": "wing",
-    "part": "The Carlisle Indian School",
-    "after": "The players Warner coached were students at a federal boarding school for Native American ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The Carlisle football team.",
-      "options": {
-        "photo": "carlisle-team",
-        "aspect": 1.5
-      }
-    },
-    "search": "Carlisle Indian School football team, 1903 to 1912, ideally with Pop Warner (PD, Library of Congress)."
+  "search": "Lawrence Taylor in a Giants uniform, 1981 to 1993, rushing the passer if possible. Looked (Dec 2026): 'Lawrence Taylor tackle.jpg' (AP, 1984, sack of DeBerg) is the right picture but its PD-no-notice claim for a 1984 wire photo is doubtful, so refused. Everything else is golf or old age."
+ },
+ {
+  "lesson": "zone",
+  "part": "One cut",
+  "after": "The wide zone, or outside zone, is the play the system is known for. The line moves hard t",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "An offensive line moving together on a zone run.",
+   "options": {
+    "photo": "zone-blocking",
+    "aspect": 1.5
+   }
   },
-  {
-    "lesson": "wing",
-    "part": "Thorpe at Harvard",
-    "after": "Carlisle's best tailback was Jim Thorpe, a member of the Sac and Fox Nation from Oklahoma,",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Jim Thorpe in his Carlisle uniform.",
-      "options": {
-        "photo": "thorpe-carlisle",
-        "aspect": 0.8
-      }
-    },
-    "search": "Jim Thorpe in Carlisle football uniform, 1909 to 1912 (PD)."
+  "search": "NFL or college offensive line all stepping the same way on an outside zone run, back with the ball; Denver, Houston, 49ers or Rams if possible. Looked on Commons search, categories and Openverse (Dec 2026): no free photo of a line stepping together on a zone run; game photos show piles, not the step."
+ },
+ {
+  "lesson": "chess",
+  "part": "Calls from the sideline",
+  "after": "For most of the game's history the quarterback called the plays himself. Johnny Unitas cho",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "A coach calling plays from the sideline.",
+   "options": {
+    "photo": "play-sheet",
+    "aspect": 1.3
+   }
   },
-  {
-    "lesson": "seven",
-    "part": "Fifty-seven thousand people and no points",
-    "after": "Fordham's publicist gave the New York papers a name for the linemen, borrowed from an earl",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The Polo Grounds in New York.",
-      "options": {
-        "photo": "polo-grounds",
-        "aspect": 1.5
-      }
-    },
-    "search": "Fordham 1936 line (Seven Blocks of Granite) if PD, else Vince Lombardi at Fordham, else the Polo Grounds set up for football in the 1920s or 1930s."
+  "search": "NFL coach with headset and call sheet, ideally covering the mouth with it, or a quarterback pointing out defenders at the line. Looked (Dec 2026): Openverse turned up a Cerritos College wrestling coach; no free NFL coach with a call sheet over his mouth."
+ },
+ {
+  "lesson": "fourth",
+  "part": "Ten men standing still",
+  "after": "Rules change the arithmetic, and in the 2020s no play changed more than the kickoff. On Au",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "The kickoff under the rules used since 2024.",
+   "options": {
+    "photo": "kickoff-2024",
+    "aspect": 1.6
+   }
   },
-  {
-    "lesson": "pros",
-    "part": "A meeting in a car showroom",
-    "after": "On September 17, 1920, men from a dozen or so clubs met in Canton in the Hupmobile showroo",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The Canton Bulldogs.",
-      "options": {
-        "photo": "canton-bulldogs",
-        "aspect": 1.5
-      }
-    },
-    "search": "Canton Bulldogs or Akron Pros team photo 1916 to 1922, or Fritz Pollard (PD)."
+  "search": "An NFL kickoff in 2024 or 2025 showing the coverage and blockers lined up close. If none is free, park it and say so; an older kickoff would mislead. Looked (Dec 2026): no free photo of a 2024 or 2025 NFL kickoff under the new alignment; older kickoffs would mislead."
+ },
+ {
+  "lesson": "defenders",
+  "part": "In the middle",
+  "after": "The Bears drafted **Dick Butkus** third overall in 1965, one pick before Gale Sayers. He p",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Dick Butkus of the Chicago Bears.",
+   "options": {
+    "photo": "dick-butkus",
+    "aspect": 0.8
+   }
   },
-  {
-    "lesson": "pros",
-    "part": "Grange on the road",
-    "after": "The player who made the NFL national news was Harold \"Red\" Grange of Illinois, the most fa",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Red Grange.",
-      "options": {
-        "photo": "red-grange",
-        "aspect": 0.8
-      }
-    },
-    "search": "Red Grange in Illinois or Bears uniform, 1923 to 1926 (PD, Library of Congress)."
+  "search": "Dick Butkus, Bears or Illinois, in uniform; or Larry Wilson, Willie Wood. Looked (Dec 2026): Commons has Butkus at a 1995 card show (Alan Light, CC BY) and a logo; nothing in uniform. No Larry Wilson or Willie Wood category."
+ },
+ {
+  "lesson": "holyroller",
+  "part": "Ten seconds in San Diego",
+  "after": "On September 10, 1978, in the second week of the season, the Oakland Raiders trailed the S",
+  "block": {
+   "type": "diagram",
+   "id": "photo",
+   "caption": "Ken Stabler of the Oakland Raiders.",
+   "options": {
+    "photo": "ken-stabler",
+    "aspect": 0.8
+   }
   },
-  {
-    "lesson": "routes",
-    "part": "A receiver nobody could cover alone",
-    "after": "By the early 1940s defenses put two and sometimes three men on Hutson, and some teams assi",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Don Hutson with the Green Bay Packers.",
-      "options": {
-        "photo": "don-hutson",
-        "aspect": 0.8
-      }
-    },
-    "search": "Don Hutson, Packers, 1935 to 1945 (PD card or press photo)."
-  },
-  {
-    "lesson": "baugh",
-    "part": "A frozen field in Chicago",
-    "after": "The NFL championship game of December 12, 1937, was played at Wrigley Field in Chicago at ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Sammy Baugh.",
-      "options": {
-        "photo": "sammy-baugh",
-        "aspect": 0.8
-      }
-    },
-    "search": "Sammy Baugh passing, TCU or Washington, 1935 to 1945 (Library of Congress Harris and Ewing)."
-  },
-  {
-    "lesson": "motion",
-    "part": "The quarterback takes over",
-    "after": "Sid Luckman, a single-wing tailback at Columbia whom Halas converted, was the first great ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Sid Luckman of the Chicago Bears.",
-      "options": {
-        "photo": "sid-luckman",
-        "aspect": 0.8
-      }
-    },
-    "search": "Sid Luckman, Columbia or Bears, 1938 to 1948."
-  },
-  {
-    "lesson": "platoons",
-    "part": "Freshmen against Army",
-    "after": "Crisler split his squad so that none of them had to. Eight players played only offense, ei",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Army backs Doc Blanchard and Glenn Davis.",
-      "options": {
-        "photo": "blanchard-davis",
-        "aspect": 1.2
-      }
-    },
-    "search": "Doc Blanchard and Glenn Davis, Army, 1944 to 1946 (PD, US Army), or Fritz Crisler."
-  },
-  {
-    "lesson": "pioneers",
-    "part": "Twelve seasons without a Black player",
-    "after": "From 1934 through 1945 not one Black player had appeared in the NFL. The best-known casual",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Kenny Washington.",
-      "options": {
-        "photo": "kenny-washington",
-        "aspect": 0.8
-      }
-    },
-    "search": "Kenny Washington at UCLA or with the Rams, 1937 to 1948; or Woody Strode, Jackie Robinson and Washington at UCLA."
-  },
-  {
-    "lesson": "pioneers",
-    "part": "A fullback who stayed in to block",
-    "after": "Brown ran the T formation with Graham at quarterback, and Motley's first job on passing do",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Marion Motley of the Cleveland Browns.",
-      "options": {
-        "photo": "marion-motley",
-        "aspect": 0.8
-      }
-    },
-    "search": "Marion Motley, Browns, 1946 to 1953 (PD card or press photo)."
-  },
-  {
-    "lesson": "option",
-    "part": "From the navy to Norman",
-    "after": "The split T spread through the war. In 1943 Faurot coached the Iowa Pre-Flight Seahawks, a",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Bud Wilkinson.",
-      "options": {
-        "photo": "bud-wilkinson",
-        "aspect": 0.8
-      }
-    },
-    "search": "Don Faurot at Missouri (yearbook), else Bud Wilkinson or Jim Tatum at Oklahoma."
-  },
-  {
-    "lesson": "umbrella",
-    "part": "Shut out in Cleveland",
-    "after": "Two weeks after the Browns beat the champion Eagles 35 to 10 in their first NFL game, the ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Otto Graham of the Cleveland Browns.",
-      "options": {
-        "photo": "otto-graham",
-        "aspect": 0.8
-      }
-    },
-    "search": "Steve Owen or Emlen Tunnell with the Giants, else Otto Graham with the Browns, about 1950."
-  },
-  {
-    "lesson": "fourthree",
-    "part": "Eight yards",
-    "after": "The playoff was a week later on the same field, before 61,254 people. Brown had led the le",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Sam Huff of the New York Giants.",
-      "options": {
-        "photo": "sam-huff",
-        "aspect": 0.8
-      }
-    },
-    "search": "Sam Huff with the Giants, 1956 to 1963, or Tom Landry with the Giants."
-  },
-  {
-    "lesson": "rams",
-    "part": "Three ends",
-    "after": "Clark Shaughnessy, who had rebuilt the T with the Bears, coached the Rams in 1948 and 1949",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Elroy Hirsch of the Los Angeles Rams.",
-      "options": {
-        "photo": "elroy-hirsch",
-        "aspect": 0.8
-      }
-    },
-    "search": "Elroy \"Crazylegs\" Hirsch or Norm Van Brocklin or Tom Fears, Rams, 1949 to 1957."
-  },
-  {
-    "lesson": "tv",
-    "part": "Two castoffs",
-    "after": "Neither of the men who would move the ball was supposed to be there. The Pittsburgh Steele",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Johnny Unitas of the Baltimore Colts.",
-      "options": {
-        "photo": "johnny-unitas",
-        "aspect": 0.8
-      }
-    },
-    "search": "Johnny Unitas, Colts, 1956 to 1967; the 1958 title game itself is best if free."
-  },
-  {
-    "lesson": "gaps",
-    "part": "237 yards",
-    "after": "On November 24, 1957, the Los Angeles Rams came to Cleveland Stadium and met a fullback in",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Jim Brown carrying the ball for Cleveland.",
-      "options": {
-        "photo": "jim-brown",
-        "aspect": 0.8
-      }
-    },
-    "search": "Jim Brown, Browns, 1957 to 1965, in uniform."
-  },
-  {
-    "lesson": "sweep",
-    "part": "Eight hours on one play",
-    "after": "In June 1963 Vince Lombardi spoke at a coaching clinic in Reno, Nevada. He had run the Gia",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Vince Lombardi in Green Bay.",
-      "options": {
-        "photo": "lombardi",
-        "aspect": 0.8
-      }
-    },
-    "search": "Vince Lombardi with the Packers, 1959 to 1967; a sweep with Hornung or Taylor behind the guards is best."
-  },
-  {
-    "lesson": "wishbone",
-    "part": "Fourth and three in Fayetteville",
-    "after": "On the first play of the fourth, Texas's quarterback, James Street, scrambled 42 yards for",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "President Nixon with Darrell Royal after the game in Fayetteville, December 6, 1969.",
-      "options": {
-        "photo": "nixon-royal",
-        "aspect": 1.4
-      }
-    },
-    "search": "Nixon in the Texas locker room, Dec 6, 1969, White House photo (PD), else Darrell Royal."
-  },
-  {
-    "lesson": "afl",
-    "part": "Bambi",
-    "after": "The receiver the play was built for was Lance Alworth, who had been a halfback at the Univ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Lance Alworth of the San Diego Chargers.",
-      "options": {
-        "photo": "lance-alworth",
-        "aspect": 0.8
-      }
-    },
-    "search": "Lance Alworth, Chargers, 1962 to 1970; or Lamar Hunt, or Sid Gillman."
-  },
-  {
-    "lesson": "namath",
-    "part": "The $427,000 quarterback",
-    "after": "Namath was the AFL's most famous player before he had thrown a pass in it. He had played f",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Joe Namath of the New York Jets.",
-      "options": {
-        "photo": "joe-namath",
-        "aspect": 0.8
-      }
-    },
-    "search": "Joe Namath, Jets, 1965 to 1970, in uniform."
-  },
-  {
-    "lesson": "toe",
-    "part": "The Toe",
-    "after": "The straight-on kicker's model was Lou Groza of the Cleveland Browns, nicknamed \"the Toe\" ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Lou Groza kicking for the Browns.",
-      "options": {
-        "photo": "lou-groza",
-        "aspect": 0.8
-      }
-    },
-    "search": "Lou Groza kicking straight on, 1946 to 1967; the foot and approach should show."
-  },
-  {
-    "lesson": "toe",
-    "part": "Soccer style",
-    "after": "Swinging around from the side, the leg travels a curved path and builds more speed by the ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A soccer-style kick.",
-      "options": {
-        "photo": "soccer-kick",
-        "aspect": 1.3
-      }
-    },
-    "search": "NFL or college kicker striking a field goal soccer style, instep and curved approach visible, ball on the holder's spot. Any clear modern photo; name the kicker and date."
-  },
-  {
-    "lesson": "seventies",
-    "part": "The sack",
-    "after": "A second threat to the quarterback came off the edge. **Deacon Jones**, a fourteenth-round",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Deacon Jones of the Los Angeles Rams.",
-      "options": {
-        "photo": "deacon-jones",
-        "aspect": 0.8
-      }
-    },
-    "search": "Deacon Jones, Rams, 1961 to 1971, in uniform; or Mel Blount for the part on the jam."
-  },
-  {
-    "lesson": "threefour",
-    "part": "The nose tackle",
-    "after": "The whole front leans on the man in the middle. Lined up head-on over the center, the nose",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A nose tackle over the center in a 3-4 front.",
-      "options": {
-        "photo": "nose-tackle",
-        "aspect": 1.4
-      }
-    },
-    "search": "NFL line of scrimmage with a 3-4 front, nose tackle head up on the center (Vince Wilfork, Casey Hampton, Jamal Williams), or Curley Culp."
-  },
-  {
-    "lesson": "coryell",
-    "part": "Air Coryell",
-    "after": "The passing numbers rose at once. Teams that had averaged 142 passing yards a game in 1977",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Don Coryell.",
-      "options": {
-        "photo": "don-coryell",
-        "aspect": 0.8
-      }
-    },
-    "search": "Don Coryell or Dan Fouts, Chargers, 1978 to 1987, or Coryell at San Diego State."
-  },
-  {
-    "lesson": "westcoast",
-    "part": "An offense for a weak arm",
-    "after": "Walsh coached the Bengals' quarterbacks and receivers from the team's founding in 1968 und",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Bill Walsh.",
-      "options": {
-        "photo": "bill-walsh",
-        "aspect": 0.8
-      }
-    },
-    "search": "Bill Walsh with the 49ers or Stanford; or Joe Montana in a 49ers uniform."
-  },
-  {
-    "lesson": "rush",
-    "part": "The blind side",
-    "after": "The Giants took Taylor second in the 1981 draft. Bill Parcells, then the defensive coordin",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Lawrence Taylor of the New York Giants.",
-      "options": {
-        "photo": "lawrence-taylor",
-        "aspect": 0.8
-      }
-    },
-    "search": "Lawrence Taylor in a Giants uniform, 1981 to 1993, rushing the passer if possible."
-  },
-  {
-    "lesson": "zoneblitz",
-    "part": "Born out of necessity",
-    "after": "LeBeau had been a cornerback for the Detroit Lions from 1959 to 1972, with 62 interception",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Dick LeBeau.",
-      "options": {
-        "photo": "dick-lebeau",
-        "aspect": 0.8
-      }
-    },
-    "search": "Dick LeBeau coaching the Steelers or Titans."
-  },
-  {
-    "lesson": "shoot",
-    "part": "The Air Raid",
-    "after": "Hal Mumme and his assistant Mike Leach took over Iowa Wesleyan, a small college in Iowa, i",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Mike Leach.",
-      "options": {
-        "photo": "mike-leach",
-        "aspect": 0.8
-      }
-    },
-    "search": "Mike Leach coaching at Texas Tech, Washington State or Mississippi State; or Warren Moon with Houston."
-  },
-  {
-    "lesson": "tampa",
-    "part": "Speed over size",
-    "after": "In the Tampa 2, the middle linebacker's first job on a pass is to sprint straight back, of",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A Tampa 2 linebacker.",
-      "options": {
-        "photo": "derrick-brooks",
-        "aspect": 0.8
-      }
-    },
-    "search": "Derrick Brooks, Warren Sapp, Brian Urlacher or Tony Dungy, in uniform or coaching."
-  },
-  {
-    "lesson": "zone",
-    "part": "One cut",
-    "after": "The wide zone, or outside zone, is the play the system is known for. The line moves hard t",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "An offensive line moving together on a zone run.",
-      "options": {
-        "photo": "zone-blocking",
-        "aspect": 1.5
-      }
-    },
-    "search": "NFL or college offensive line all stepping the same way on an outside zone run, back with the ball; Denver, Houston, 49ers or Rams if possible."
-  },
-  {
-    "lesson": "read",
-    "part": "The NFL tries it",
-    "after": "The same month Griffin, already hurt, played on a bad knee in a playoff game against Seatt",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Lamar Jackson running for Baltimore.",
-      "options": {
-        "photo": "lamar-jackson",
-        "aspect": 1.3
-      }
-    },
-    "search": "Lamar Jackson at the mesh with a running back or running with the ball, Ravens, 2018 on; or Robert Griffin III."
-  },
-  {
-    "lesson": "match",
-    "part": "One trip past midfield",
-    "after": "Alabama and LSU met twice in the 2011 season. In November LSU won 9 to 6 in overtime.[^twi",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Nick Saban coaching Alabama.",
-      "options": {
-        "photo": "nick-saban",
-        "aspect": 0.8
-      }
-    },
-    "search": "Nick Saban on the sideline at Alabama, 2007 to 2023."
-  },
-  {
-    "lesson": "chess",
-    "part": "Calls from the sideline",
-    "after": "For most of the game's history the quarterback called the plays himself. Johnny Unitas cho",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "A coach calling plays from the sideline.",
-      "options": {
-        "photo": "play-sheet",
-        "aspect": 1.3
-      }
-    },
-    "search": "NFL coach with headset and call sheet, ideally covering the mouth with it, or a quarterback pointing out defenders at the line."
-  },
-  {
-    "lesson": "fourth",
-    "part": "Ten men standing still",
-    "after": "Rules change the arithmetic, and in the 2020s no play changed more than the kickoff. On Au",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The kickoff under the rules used since 2024.",
-      "options": {
-        "photo": "kickoff-2024",
-        "aspect": 1.6
-      }
-    },
-    "search": "An NFL kickoff in 2024 or 2025 showing the coverage and blockers lined up close. If none is free, park it and say so; an older kickoff would mislead."
-  },
-  {
-    "lesson": "filmroom",
-    "part": "All twenty-two",
-    "after": "In 2012 the NFL began selling fans the film its coaches watch. Broadcast cameras follow th",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Both teams seen from high in the stands before the snap.",
-      "options": {
-        "photo": "all-22",
-        "aspect": 1.6
-      }
-    },
-    "search": "NFL or college snap from high behind or beside the field with all or nearly all 22 players visible and formation readable."
-  },
-  {
-    "lesson": "allrounders",
-    "part": "Ernie Nevers' Eskimos",
-    "after": "Bednarik's 58 minutes were remarkable because by 1960 almost nobody played both ways. In t",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Ernie Nevers.",
-      "options": {
-        "photo": "ernie-nevers",
-        "aspect": 0.8
-      }
-    },
-    "search": "Ernie Nevers, Stanford, Duluth or Chicago Cardinals, 1924 to 1931 (PD)."
-  },
-  {
-    "lesson": "allrounders",
-    "part": "Concrete Charlie",
-    "after": "Bednarik grew up in Bethlehem, Pennsylvania, the son of a steelworker, and came to Penn af",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Chuck Bednarik of the Philadelphia Eagles.",
-      "options": {
-        "photo": "chuck-bednarik",
-        "aspect": 0.8
-      }
-    },
-    "search": "Chuck Bednarik, Penn or Eagles, 1946 to 1962. Not the Gifford photo, which is in copyright."
-  },
-  {
-    "lesson": "runners",
-    "part": "Power and speed in one back",
-    "after": "Van Buren had been a blocking back at LSU until his senior year, when LSU, short of backs ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Steve Van Buren of the Philadelphia Eagles.",
-      "options": {
-        "photo": "steve-van-buren",
-        "aspect": 0.8
-      }
-    },
-    "search": "Steve Van Buren, Eagles, 1944 to 1951; or Joe Perry, Ollie Matson, Lenny Moore."
-  },
-  {
-    "lesson": "trenches",
-    "part": "Keeping Unitas clean",
-    "after": "Parker learned the craft fast. At about 6 feet 3 and 275 pounds he was big for his time an",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Jim Parker of the Baltimore Colts.",
-      "options": {
-        "photo": "jim-parker",
-        "aspect": 0.8
-      }
-    },
-    "search": "Jim Parker, Colts, or Forrest Gregg, Packers, in uniform."
-  },
-  {
-    "lesson": "defenders",
-    "part": "In the middle",
-    "after": "The Bears drafted **Dick Butkus** third overall in 1965, one pick before Gale Sayers. He p",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Dick Butkus of the Chicago Bears.",
-      "options": {
-        "photo": "dick-butkus",
-        "aspect": 0.8
-      }
-    },
-    "search": "Dick Butkus, Bears or Illinois, in uniform; or Larry Wilson, Willie Wood."
-  },
-  {
-    "lesson": "icebowl",
-    "part": "A third straight title",
-    "after": "Green Bay had won the NFL championships of 1965 and 1966, and after the second it had beat",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Bart Starr of the Green Bay Packers.",
-      "options": {
-        "photo": "bart-starr",
-        "aspect": 0.8
-      }
-    },
-    "search": "The Ice Bowl itself if a free photo exists; else Bart Starr with the Packers in the 1960s; else Lambeau Field in snow, dated honestly."
-  },
-  {
-    "lesson": "bidding",
-    "part": "Cannon's contracts",
-    "after": "On New Year's Day 1960, after LSU lost the Sugar Bowl to Ole Miss 21 to 0, Billy Cannon si",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Billy Cannon.",
-      "options": {
-        "photo": "billy-cannon",
-        "aspect": 0.8
-      }
-    },
-    "search": "Billy Cannon at LSU or with the Oilers, 1957 to 1963."
-  },
-  {
-    "lesson": "immaculate",
-    "part": "Twenty-two seconds at Three Rivers",
-    "after": "Art Rooney had owned the Pittsburgh Steelers for forty seasons without winning a playoff g",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Three Rivers Stadium in Pittsburgh.",
-      "options": {
-        "photo": "three-rivers",
-        "aspect": 1.5
-      }
-    },
-    "search": "Three Rivers Stadium, or Franco Harris or Terry Bradshaw in uniform. Avoid the airport statue: US sculpture is in copyright."
-  },
-  {
-    "lesson": "holyroller",
-    "part": "Ten seconds in San Diego",
-    "after": "On September 10, 1978, in the second week of the season, the Oakland Raiders trailed the S",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Ken Stabler of the Oakland Raiders.",
-      "options": {
-        "photo": "ken-stabler",
-        "aspect": 0.8
-      }
-    },
-    "search": "Ken Stabler with the Raiders, 1970 to 1979; or San Diego Stadium in the 1970s."
-  },
-  {
-    "lesson": "musiccity",
-    "part": "Sixteen seconds in Nashville",
-    "after": "Steve Christie's 41-yard field goal gave the Buffalo Bills a 16 to 15 lead over the Tennes",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "The Titans' stadium in Nashville.",
-      "options": {
-        "photo": "nashville-stadium",
-        "aspect": 1.5
-      }
-    },
-    "search": "Adelphia Coliseum (Nissan Stadium), Nashville, or Frank Wycheck or Kevin Dyson."
-  },
-  {
-    "lesson": "helmet",
-    "part": "Third and 5",
-    "after": "On fourth and 1, Brandon Jacobs pushed for 2 yards to keep the drive going. Two plays late",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Eli Manning.",
-      "options": {
-        "photo": "eli-manning-xlii",
-        "aspect": 0.9
-      }
-    },
-    "search": "Super Bowl XLII action, Glendale, Feb 3, 2008; or David Tyree or Eli Manning in a Giants uniform, 2007 to 2008."
-  },
-  {
-    "lesson": "phillyspecial",
-    "part": "Philly Philly",
-    "after": "Foles was not supposed to be there. Carson Wentz, the starter and a candidate for most val",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Nick Foles of the Philadelphia Eagles.",
-      "options": {
-        "photo": "nick-foles",
-        "aspect": 0.9
-      }
-    },
-    "search": "Super Bowl LII, or Nick Foles with the Eagles in 2017 or 2018. Avoid the statue: US sculpture is in copyright."
-  },
-  {
-    "lesson": "minneapolis",
-    "part": "Ten seconds, no timeouts",
-    "after": "The Minnesota Vikings led the New Orleans Saints 17 to 0 at halftime of their divisional p",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Stefon Diggs of the Minnesota Vikings.",
-      "options": {
-        "photo": "stefon-diggs",
-        "aspect": 0.9
-      }
-    },
-    "search": "Stefon Diggs or Case Keenum with the Vikings in 2017, or U.S. Bank Stadium inside during a game."
-  },
-  {
-    "lesson": "legion",
-    "part": "One safety and long corners",
-    "after": "Carroll learned defense as a 25-year-old graduate assistant at Arkansas in 1977, under the",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Seattle's secondary.",
-      "options": {
-        "photo": "legion-of-boom",
-        "aspect": 1.4
-      }
-    },
-    "search": "Richard Sherman, Earl Thomas, Kam Chancellor together, Seahawks, 2011 to 2017; or one of them in coverage."
-  },
-  {
-    "lesson": "beastquake",
-    "part": "Seven wins, nine losses",
-    "after": "The Seahawks had traded two draft picks to Buffalo in October for Marshawn Lynch, a runnin",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Marshawn Lynch running for Seattle.",
-      "options": {
-        "photo": "marshawn-lynch",
-        "aspect": 0.9
-      }
-    },
-    "search": "Marshawn Lynch with the ball, Seahawks, 2010 to 2015."
-  },
-  {
-    "lesson": "beastquake",
-    "part": "Noise as a defense",
-    "after": "Seattle's stadium, then called Qwest Field, amplifies its crowd, though not by design. Its",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Seattle's stadium, with the curved roofs over the stands.",
-      "options": {
-        "photo": "seattle-stadium",
-        "aspect": 1.6
-      }
-    },
-    "search": "CenturyLink, Qwest or Lumen Field with both curved roofs visible; Commons, Flickr CC or the Seattle Municipal Archives."
-  },
-  {
-    "lesson": "xlix",
-    "part": "A catch on his back",
-    "after": "Russell Wilson moved Seattle past midfield with a 31-yard pass to Lynch and an 11-yarder t",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Super Bowl XLIX.",
-      "options": {
-        "photo": "super-bowl-xlix",
-        "aspect": 1.3
-      }
-    },
-    "search": "Super Bowl XLIX, Glendale, Feb 1, 2015; or Malcolm Butler or Russell Wilson in that season."
-  },
-  {
-    "lesson": "donjames",
-    "part": "The pose in Pasadena",
-    "after": "Miami had also finished unbeaten, after beating Nebraska 22 to 0 in the Orange Bowl. When ",
-    "block": {
-      "type": "diagram",
-      "id": "photo",
-      "caption": "Husky Stadium in Seattle.",
-      "options": {
-        "photo": "husky-stadium",
-        "aspect": 1.6
-      }
-    },
-    "search": "Don James at Washington, else Husky Stadium on a game day, ideally before the 2011 rebuild; the Seattle Municipal Archives may have it."
-  }
+  "search": "Ken Stabler with the Raiders, 1970 to 1979; or San Diego Stadium in the 1970s. Looked (Dec 2026): Commons has only a 1976 newspaper page and old-age photos; the one Flickr CC 'Ken Stabler' is a snake. Nothing of San Diego Stadium in the 1970s found either."
+ }
 ]

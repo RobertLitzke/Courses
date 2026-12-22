@@ -47,6 +47,15 @@
           "text": "Penn's coach George Woodruff built the best known of these plays in 1894, the **guards back**.[^woodruff] Before the snap the right guard dropped into the backfield and a halfback took his place on the line. The quarterback took the snap, the guard took the ball from him on the run and drove into the hole beside the center, and five teammates fell in behind him and pushed. Looking back in 1926, a writer for the *Harvard Crimson* called it a wedge of six men hurled \"like a flying meat axe\". Penn rode it to the top of the college game, and the board below runs it twice: as Woodruff drew it, and under the rules that finally ended it."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Players closing into a wedge, from Parke Davis's 1911 history of the college game, which printed the photograph as the flying wedge. The guards back put the same mass of bodies behind one runner, but from a snap instead of a kickoff.",
+          "options": {
+            "photo": "mass-play",
+            "aspect": 1.68
+          }
+        },
+        {
           "type": "interactive_diagram",
           "id": "board",
           "caption": "Penn's guards back, as described in 1926: the right guard (ringed in gold once he has the ball) carries, and five teammates push. Switch the rules to see the same play in 1910.",

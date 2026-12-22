@@ -42,6 +42,15 @@
           "text": "On September 17, 1920, men from a dozen or so clubs met in Canton in the Hupmobile showroom of Ralph Hay, the Bulldogs' manager. They formed the **American Professional Football Association**, agreed to stop raiding one another's rosters,[^draft] set a franchise fee and made Thorpe, still playing for Canton, the league's president for the sake of his name.[^fee] In 1922 the association renamed itself the **National Football League**."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "The Canton Bulldogs of 1923, champions of the league that had been founded in their manager's showroom three years earlier.",
+          "options": {
+            "photo": "canton-bulldogs",
+            "aspect": 1.82
+          }
+        },
+        {
           "type": "text",
           "text": "Its early years were shaky, with teams joining and folding every season, uneven schedules, and titles settled by winning percentage or, when that was disputed, by a vote of the owners. Two charter clubs survive: the Decatur Staleys, sponsored by a starch company, became George Halas's Chicago Bears, and the Chicago Cardinals of 1920 are today's Arizona Cardinals. Most of the rest, from the Rock Island Independents to the Duluth Eskimos, folded within a few years."
         },
@@ -57,6 +66,15 @@
         {
           "type": "text",
           "text": "The player who made the NFL national news was Harold \"Red\" Grange of Illinois, the most famous athlete in college sports after he scored four touchdowns in the first twelve minutes against Michigan in October 1924. In November 1925, days after his last college game, he signed with the Bears through a promoter, C. C. Pyle, who negotiated a share of the gate."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Red Grange takes the opening kickoff against Michigan on October 18, 1924, the start of a run the length of the field. It was the first of his four touchdowns in the first twelve minutes.",
+          "options": {
+            "photo": "red-grange",
+            "aspect": 1
+          }
         },
         {
           "type": "text",

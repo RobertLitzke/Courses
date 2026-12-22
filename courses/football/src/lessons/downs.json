@@ -29,6 +29,15 @@
           "text": "Camp's answer, adopted for 1882, was the **down**. A team got three plays to gain five yards; make it and the count started again, miss and the ball went to the other side where the last play ended. Camp's fellow rule makers doubted it would work, and it went in on trial, to be dropped early in the fall if it failed. It stayed. To help officials judge five yards, groundskeepers chalked a line across the field every five yards, and the striped field gave the sport the name **gridiron**.[^gridiron] The rule had one escape hatch: a team that lost ten yards in its three downs also held on to possession, on the theory that a team going backward was unlucky rather than stalling, and it took years of abuse before that went away.[^backward]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Yale's football team in 1879, when Walter Camp was one of its players. Under the rules of their day a team could hold the ball as long as it liked, as Princeton did against Yale in 1881.",
+          "options": {
+            "photo": "yale-team-1879",
+            "aspect": 1.35
+          }
+        },
+        {
           "type": "text",
           "text": "Whether a rule like that works depends on how far a typical play goes. In the 1880s nearly every play was a run into a crowd of bodies, worth a yard or three. The simulator below runs twelve drives from a team's own 25 under any rule you choose, with the gains drawn from rough shapes for a run-only offense and for today's mix of runs and passes. It plays every last down rather than punting, which no real coach would do."
         },
@@ -79,6 +88,15 @@
         {
           "type": "text",
           "text": "The kicker's era produced the most famous kick of the century. On Thanksgiving Day 1898, in a snowstorm at Northwestern, Wisconsin's fullback Pat O'Dea dropped the ball, let it touch the ground, and kicked it on the rise through the uprights from 62 yards.[^odea] That was a **drop kick**, struck on the half-volley the instant the ball comes off the turf, and it needed no holder, so a back could take an ordinary snap and kick without warning. It worked because the ball was plump and round-ended and bounced true; when the NFL slimmed the ball for passing in 1934, the pointed ends bounced at odd angles and kickers moved to the held place kick.[^flutie]"
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Pat O'Dea in his Wisconsin uniform, about 1899. Notice the ball in his hands: plump and round at the ends, the shape that bounced true for a drop kick.",
+          "options": {
+            "photo": "pat-odea",
+            "aspect": 0.62
+          }
         },
         {
           "type": "text",

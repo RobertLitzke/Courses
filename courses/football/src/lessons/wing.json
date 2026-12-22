@@ -25,6 +25,15 @@
           "text": "The players Warner coached were students at a federal boarding school for Native American children in Carlisle, Pennsylvania, founded in 1879 by an Army officer, Richard Henry Pratt. Pratt summed up its purpose in a speech as \"Kill the Indian in him, and save the man.\" Children were taken from their families, often hundreds or thousands of miles from home, given English names, punished for speaking their own languages and drilled like soldiers. Many died there, and the school cemetery holds more than 180 graves.[^carlisle]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Carlisle's football team of 1903, with Pop Warner, the coach, in a suit at the right end of the back row. Every player in the picture was a student at the boarding school.",
+          "options": {
+            "photo": "carlisle-team",
+            "aspect": 1.47
+          }
+        },
+        {
           "type": "text",
           "text": "The school promoted its football team as proof that its methods worked, and sent it east to play the colleges that trained the country's lawyers and bankers. For the players, beating Harvard, Penn and Army on those teams' own fields was a point of pride against the schools of the people who had taken them from home. They were usually lighter than their opponents, and Warner, hired in 1899,[^warner] built his football around that fact. Since his players could not win a straight pushing match, he looked for ways to bring more of them to the spot where a play hit than the defense could, and to make the defense guess where that spot would be."
         }
@@ -93,6 +102,15 @@
         {
           "type": "text",
           "text": "Carlisle's best tailback was Jim Thorpe, a member of the Sac and Fox Nation from Oklahoma, fast and strong enough to run over tacklers or around them, who also passed, punted, drop-kicked and played defense. On November 11, 1911, Carlisle went back to Harvard, this time to the new concrete stadium. Thorpe played on an injured leg and kicked four field goals, one of them from 47 yards, and Alex Arcasa ran for Carlisle's only touchdown. Harvard had a field goal and a touchdown by halftime, and in the fourth quarter its rested first team blocked a Thorpe punt for another touchdown, but Carlisle held on and won 18 to 15."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Jim Thorpe in his Carlisle football uniform in 1909, two years before the win at Harvard. He wears a sweater with the school's C, and no helmet.",
+          "options": {
+            "photo": "thorpe-carlisle",
+            "aspect": 0.55
+          }
         },
         {
           "type": "text",

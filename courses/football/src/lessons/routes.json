@@ -79,6 +79,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Don Hutson reaching for a pass, in a photograph published in 1940. He reaches for the ball with his hands, arms stretched up and away from his body.",
+          "options": {
+            "photo": "don-hutson",
+            "aspect": 0.68
+          }
+        },
+        {
+          "type": "diagram",
           "id": "scale",
           "caption": "Passes caught in the 1942 NFL season.",
           "options": {

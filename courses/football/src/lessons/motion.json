@@ -105,6 +105,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Sid Luckman of the Chicago Bears in 1941, at quarterback in the Bears' T.",
+          "options": {
+            "photo": "sid-luckman",
+            "aspect": 0.7
+          }
+        },
+        {
+          "type": "diagram",
           "id": "tree",
           "caption": "Where the main offensive formations came from.",
           "options": {
