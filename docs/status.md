@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 0 | 0 | 1 | 4 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 21 | 0 | 0 | 33 |
+| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 18 | 0 | 0 | 36 |
 | [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 52 | 0 | 0 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 21 to copy-edit |
+| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 18 to copy-edit |
 | Xs and Os | 0.7 beta | 2026-12-21 | no: 52 to copy-edit |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -793,9 +793,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 208 | Where may you collect rocks in Washington? (`wa-collecting`) |  | done |  | Why a stone belongs to the landowner, from the Willamette meteorite case; Washington's public and private land managers and their collecting rules; private versus public tidelands on Puget Sound; and collecting safely and responsibly. |
 | 301 | What are the cabbage heads in Saratoga's limestone? (`sea-gardens`) |  | done |  | The stromatolites of Lester Park and the Petrified Sea Gardens near Saratoga Springs; how James Hall named them and Winifred Goldring explained how they grew; how microbial mats build layered domes; and recognising stromatolites alongside limestone and dolostone. |
 | 302 | Why do Saratoga's springs fizz? (`springs`) |  | done |  | Saratoga's carbonated mineral springs and the gas-pumping crisis around 1900; how salty, gas-charged brine rises along a fault and fizzes; tufa and travertine deposited by springs; and how to identify them. |
-| 303 | What is the Helderberg escarpment made of? (`helderbergs`) |  | awaiting Gemini review (queued 2026-12-08) |  | The Devonian limestones of the Helderberg escarpment at Thacher Park and their fossils; how slightly acid water dissolves limestone into caves, sinkholes and disappearing streams, from Hailes Cave to Howe Caverns; and how to read a fossil limestone in the hand. |
-| 304 | Why is Albany built on clay and sand? (`lake-albany`) |  | awaiting Gemini review (queued 2026-12-08) |  | Glacial Lake Albany and its varved clays, counted year by year; the sand of the Mohawk's delta blown into the dunes of the Albany Pine Bush; the brickyards of the Hudson; and the erratics the ice left across the Capital District. |
-| 305 | Why are Granville's roofs red, green and purple? (`slate-valley`) |  | awaiting Gemini review (queued 2026-12-08) |  | The coloured roofing slates of the Slate Valley on the New York and Vermont line: how oxygen on the old sea floor set each colour, why some slates fade on a roof and others do not, how the slates were made by Welsh and later immigrant quarrymen, and why the Taconic slates lie on younger rock. |
+| 303 | What is the Helderberg escarpment made of? (`helderbergs`) |  | done |  | The Devonian limestones of the Helderberg escarpment at Thacher Park and their marine fossils; how slightly acidic groundwater carves limestone into caves, sinkholes and disappearing streams, from Hailes Cave to Howe Caverns; and reading a fossil limestone in the hand. |
+| 304 | Why is Albany built on clay and sand? (`lake-albany`) |  | done |  | Glacial Lake Albany and its annual varved clays; Mohawk delta sand blown into the dunes of the Albany Pine Bush; the Hudson Valley brickyards; and Adirondack erratics and iceberg dropstones across the Capital District. |
+| 305 | Why are Granville's roofs red, green and purple? (`slate-valley`) |  | done |  | The coloured roofing slates of the Slate Valley along the New York–Vermont border: how sea-floor oxygen controlled each colour, why some slates weather while others stay unfading, how Welsh and later immigrant quarrymen split them, and why older Taconic slates rest on younger rock. |
 | 306 | Why are Herkimer diamonds so clear? (`herkimer`) |  | awaiting Gemini review (queued 2026-12-08) |  | The double-pointed quartz crystals of the Mohawk valley: how they grew loose and slowly in cavities of the Cambrian Little Falls dolostone long after the rock formed, what their specks of tar and moving bubbles record, how to tell them from diamond, glass and cubic zirconia, and how a fee dig works. |
 | 307 | How did a mountain of garnet become sandpaper? (`gore`) |  | awaiting Gemini review (queued 2026-12-08) |  | Henry Hudson Barton and the garnet mine on Gore Mountain; why its garnets grew so large, deep in an old mountain belt; the black hornblende rims and the parting that makes crushed garnet cut; and the anorthosite and labradorite of the High Peaks. |
 | 308 | Where may you collect rocks in New York? (`ny-collecting`) |  | awaiting Gemini review (queued 2026-12-08) |  | How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm. |
