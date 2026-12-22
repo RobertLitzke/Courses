@@ -43,6 +43,15 @@
         },
         {
           "type": "diagram",
+          "id": "photo",
+          "caption": "Jim Parker of the Baltimore Colts, about 1960, when he was Unitas's left tackle.",
+          "options": {
+            "photo": "jim-parker",
+            "aspect": 1.17
+          }
+        },
+        {
+          "type": "diagram",
           "id": "timeline",
           "caption": "Two tackles and the rules they blocked under.",
           "options": {

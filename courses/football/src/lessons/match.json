@@ -12,6 +12,15 @@
           "text": "Alabama and LSU met twice in the 2011 season. In November LSU won 9 to 6 in overtime.[^twice] On January 9, 2012, they played again for the national championship in New Orleans, and Alabama won 21 to 0. LSU's offense crossed midfield once, late in the fourth quarter. Alabama's defense that season allowed 8.2 points a game and led the country in yards allowed against both the run and the pass.[^shelley]"
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Nick Saban watching Alabama's spring scrimmage in Tuscaloosa on April 17, 2010, two seasons before the defense that let LSU past midfield once in the title game.",
+          "options": {
+            "photo": "nick-saban",
+            "aspect": 0.8
+          }
+        },
+        {
           "type": "text",
           "text": "Its coach, Nick Saban, had spent twenty years refining a way of playing pass coverage that was neither man nor zone, and by then college and pro defenses were copying it. Coaches call it **pattern matching**: every defender starts in a zone, reads the routes the receivers run, and turns into man coverage on whichever receiver comes into his area as the play develops."
         }
