@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "Hutson had come from Alabama, which had won the Rose Bowl that January. The end on the other side of Alabama's line was a farm boy from Arkansas named Paul Bryant.[^bryant] Hutson was thin, about 180 pounds, and at Alabama he had run the 100-yard dash in under ten seconds. But some of the backs who covered him in the NFL were nearly as fast, and speed alone does not explain how open he got."
+          "text": "Hutson had come from Alabama, which had won the Rose Bowl that January. The end on the other side of Alabama's line was a farm boy from Arkansas named Paul Bryant.[^bryant] Hutson was thin, about 180 pounds, and at Alabama he had run the 100-yard dash in under ten seconds. Yet some of the backs who covered him in the NFL were nearly as fast, so speed alone does not explain how open he got."
         }
       ]
     },
@@ -26,7 +26,7 @@
         },
         {
           "type": "text",
-          "text": "The accounts of Hutson's first catch do not say exactly how he ran it, so the board runs it two ways. In the first he sprints from the snap. In the second he uses the change of pace. Watch the ringed halfback in each."
+          "text": "The accounts of Hutson's first catch do not say exactly how he ran it, so the board below runs it two ways: an all-out sprint from the snap, then a change of pace. Watch the ringed halfback in each."
         },
         {
           "type": "interactive_diagram",
@@ -75,7 +75,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "By the early 1940s defenses put two and sometimes three men on Hutson, and some teams assigned a defender to follow him wherever he lined up. That left fewer defenders for everyone else, and Hutson still got open. In 1942, throwing mostly to Hutson, the tailback Cecil Isbell led the league in passing, and Hutson caught 74 passes for 1,211 yards and 17 touchdowns. No player had gained 1,000 yards receiving in a season before, and the next-best receiver that year caught 27 passes."
+          "text": "By the early 1940s defenses put two and sometimes three men on Hutson, and some teams assigned a defender to follow him wherever he lined up. That left fewer defenders for everyone else, and Hutson still got open. In 1942, throwing mostly to Hutson, the tailback Cecil Isbell led the league in passing, and Hutson caught 74 passes for 1,211 yards and 17 touchdowns in eleven games. No player had gained 1,000 yards receiving in a season before, and the next-best receiver that year caught 27 passes."
         },
         {
           "type": "diagram",
@@ -110,7 +110,7 @@
         },
         {
           "type": "text",
-          "text": "He led the league in catches eight times in eleven seasons, and he was voted the NFL's most valuable player in 1941 and 1942. Like everyone of his era he also played defense, as a safety, and he kicked extra points."
+          "text": "He led the league in catches eight times in eleven seasons, and he was voted the NFL's most valuable player in 1941 and 1942. Like everyone of his era he also played defense, as a safety who intercepted 30 passes in his career, and he kicked extra points."
         },
         {
           "type": "text",
@@ -159,7 +159,7 @@
                   "Extra yards after the catch, because he is already running upfield"
                 ],
                 "answer": 0,
-                "why": "The receiver knows where he is going and the defender does not, so a quick cut leaves the defender a step behind. Defenders could still play a receiver after a cut, a break shortens the throw rather than lengthening it, and the cut turns the receiver across the field, not upfield."
+                "why": "The receiver knows where he is cutting while the defender has to react, so a quick cut leaves the defender a step behind. Defenders could still play a receiver after a cut, a break shortens the throw rather than lengthening it, and the cut turns the receiver across the field, not upfield."
               },
               {
                 "ask": "Who numbered the route tree, so that a pass play could be called as a string of digits?",

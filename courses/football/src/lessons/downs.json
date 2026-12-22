@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "Both teams were playing within the rules. The game they played had been rugby only five years before, when Harvard, Princeton and Columbia adopted the English rugby code in 1876 and Yale followed. Rugby restarts play with a **scrum**: two packs of forwards bind together over the ball and shove until it comes out one side, so possession after every stoppage is a contest decided by weight and luck. Walter Camp, a Yale halfback who would sit on the rules committee for nearly fifty years, disliked the scrum, and in 1880 he talked the committee into replacing it with a [[line of scrimmage|los]]. The ball sat on the ground between two lines of players, and one team owned it and put it in play by snapping it back to a teammate."
+          "text": "Both teams were playing within the rules. The game they played had been rugby only five years before, when Harvard, Princeton and Columbia adopted the English rugby code in 1876 and Yale followed. Rugby restarts play with a **scrum**: two packs of forwards bind together over the ball and shove until it comes out one side, leaving possession after every stoppage to weight and luck. Walter Camp, a Yale halfback who would sit on the rules committee for nearly fifty years, disliked the scrum, and in 1880 he talked the committee into replacing it with a [[line of scrimmage|los]]. The ball sat on the ground between two lines of players, and one team owned it and put it in play by snapping it back to a teammate."
         },
         {
           "type": "text",
@@ -59,11 +59,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Holding the ball was one thing; moving it the length of a 110-yard field was another. Every carry risked a fumble, and losing the ball near your own goal handed the other side an easy score. So coaches of the 1880s and 1890s played for **field position**. A team pinned deep in its own territory would often punt on second down, or even on first, rather than run plays there. A good punt moved the fight fifty or sixty yards away, and the defense could wait for the other team to make the mistake near its own goal."
+          "text": "Moving the ball the length of a 110-yard field was far harder than picking up a single first down. Every carry risked a fumble, and losing the ball near your own goal handed the other side an easy score. So coaches of the 1880s and 1890s played for **field position**. A team pinned deep in its own territory would often punt on second down, or even on first, rather than run plays there. A good punt moved the fight fifty or sixty yards away, and the defense could wait for the other team to make the mistake near its own goal."
         },
         {
           "type": "text",
-          "text": "That made the punt something closer to an offensive play than a surrender. Long drives stayed rare for decades, and early-down punts lasted well into the era of the single wing."
+          "text": "A punt in that era was an offensive tactic rather than a surrender. Long drives stayed rare for decades, and early-down punts lasted well into the era of the single wing."
         }
       ]
     },
@@ -72,7 +72,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Scoring came from rugby too, and rugby prized the kick. In rugby, carrying the ball over the goal line and touching it down earned only a chance to kick at goal, which is where the word **touchdown** comes from.[^touchdown] When Camp's committee first gave points in 1883, it kept that order: 5 for a field goal, 4 for the goal kicked after a touchdown, 2 for the touchdown itself. From 1884 the touchdown counted 4 and the goal after it 2, so a field goal still beat a touchdown that was not converted. The conversion was hard to make, because it had to be kicked from straight out from where the runner crossed the line, and a touchdown scored near the sideline left a sharp angle or a very long try."
+          "text": "Early scoring followed rugby too, where the kick mattered most. In rugby, carrying the ball over the goal line and touching it down earned only a chance to kick at goal, which is where the word **touchdown** comes from.[^touchdown] When Camp's committee first gave points in 1883, it kept that order: 5 for a field goal, 4 for the goal kicked after a touchdown, 2 for the touchdown itself. From 1884 the touchdown counted 4 and the goal after it 2, so a field goal still beat a touchdown that was not converted. The conversion was hard to make, because it had to be kicked from straight out from where the runner crossed the line, and a touchdown scored near the sideline left a sharp angle or a very long try."
         },
         {
           "type": "interactive_diagram",
@@ -83,11 +83,11 @@
         },
         {
           "type": "text",
-          "text": "Multiply each score by its chance of coming off to compare them. Give a field goal and a touchdown drive the same 50% chance, with the conversion good two times in three: under the 1884 values the kick is worth 2.5 points on average and the drive about 2.7, nearly a toss-up. Under the 1912 values (6 for the touchdown, 1 for the goal after it, 3 for the field goal) the same odds give the kick 1.5 and the drive about 3.3."
+          "text": "To compare the kick with the drive, multiply each score by its chance of succeeding. Give a field goal and a touchdown drive the same 50% chance, with the conversion good two times in three: under the 1884 values the kick is worth 2.5 points on average and the drive about 2.7, nearly a toss-up. Under the 1912 values (6 for the touchdown, 1 for the goal after it, 3 for the field goal) the same odds make the kick worth 1.5 points and the drive about 3.3."
         },
         {
           "type": "text",
-          "text": "The kicker's era produced the most famous kick of the century. On Thanksgiving Day 1898, in a snowstorm at Northwestern, Wisconsin's fullback Pat O'Dea dropped the ball, let it touch the ground, and kicked it on the rise through the uprights from 62 yards.[^odea] That was a **drop kick**, struck on the half-volley the instant the ball comes off the turf, and it needed no holder, so a back could take an ordinary snap and kick without warning. It worked because the ball was plump and round-ended and bounced true; when the NFL slimmed the ball for passing in 1934, the pointed ends bounced at odd angles and kickers moved to the held place kick.[^flutie]"
+          "text": "The kicker's era produced the most famous kick of the century. On Thanksgiving Day 1898, in a snowstorm at Northwestern, Wisconsin's Australian-born fullback Pat O'Dea dropped the ball, let it touch the ground, and kicked it on the rise through the uprights from 62 yards.[^odea] That was a **drop kick**, struck on the half-volley the instant the ball comes off the turf. Because it needed no holder, a back could take an ordinary snap and kick without warning. Drop kicks worked while the ball was plump and round-ended and bounced true; when the NFL slimmed the ball for passing in 1934, the pointed ends bounced at odd angles and kickers moved to the held place kick.[^flutie]"
         },
         {
           "type": "diagram",
@@ -100,7 +100,7 @@
         },
         {
           "type": "text",
-          "text": "The committee moved points toward the touchdown a step at a time: touchdowns to 5 in 1898, field goals to 4 in 1904 and 3 in 1909, touchdowns to 6 in 1912. Down, distance and scoring have kept the numbers of 1912 ever since, apart from the two-point try."
+          "text": "Step by step, the committee moved points away from the kick and toward the touchdown. Touchdowns rose to 5 in 1898, when the goal after dropped to 1, field goals fell to 4 in 1904 and 3 in 1909, and touchdowns reached 6 in 1912. Apart from the two-point try, football has kept the 1912 numbers for downs, distance and scoring ever since."
         }
       ]
     },
@@ -156,7 +156,7 @@
                   "A missed field goal gave the kicking team the ball back, so trying one cost nothing at all"
                 ],
                 "answer": 0,
-                "why": "Five points for one kick against six for a touchdown and its conversion made the two choices close, and the gap opened only as touchdowns rose and field goals fell between 1898 and 1912. A touchdown counted on its own, so teams did score near the sidelines and lived with a hard conversion; a touchdown was not always worth more than a field goal; and a missed kick did not return the ball."
+                "why": "Five points for one kick against six for a touchdown and its conversion made the two choices close, and the gap opened only as touchdowns rose and field goals fell between 1898 and 1912. A touchdown counted even if the conversion missed, it was not always worth more than a field goal, and a missed kick did not return the ball."
               },
               {
                 "ask": "Pat O'Dea's 62-yard field goal of 1898 was a drop kick. Why did that kind of kick become rare after the 1930s?",
@@ -178,7 +178,7 @@
   "summary": [
     "Walter Camp's 1880 **line of scrimmage** gave one team the ball at every restart, and with no duty to gain ground a side could hold it for a half.",
     "**Downs** made a team gain ground to keep the ball, starting at five yards in three tries in 1882 and settling at ten yards in four in 1912.",
-    "A first down is only as hard as a typical play is long, so ten yards in three downs stalled run-only offenses until a fourth down was added.",
+    "Early runs averaged only a few yards, so raising the distance to ten yards in three downs in 1906 stalled run-only offenses until a fourth down was added.",
     "Early scoring rewarded the kick, so a 5-point **field goal** could beat a touchdown, and teams punted on early downs to win **field position**."
   ],
   "footnotes": {
