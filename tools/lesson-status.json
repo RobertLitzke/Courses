@@ -565,6 +565,7 @@
     },
     "football": {
       "note": "Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard.",
+      "expectsPhotos": true,
       "lessons": {
         "downs": {
           "student": "done",
