@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "Hutson had come from Alabama, which had won the Rose Bowl that January. The end on the other side of Alabama's line was a farm boy from Arkansas named Paul Bryant.[^bryant] He was thin, about 180 pounds, and at Alabama he had run the 100-yard dash in under ten seconds. But some of the backs who covered him in the NFL were nearly as fast, and speed alone was not what beat Feathers."
+          "text": "Hutson had come from Alabama, which had won the Rose Bowl that January. The end on the other side of Alabama's line was a farm boy from Arkansas named Paul Bryant.[^bryant] Hutson was thin, about 180 pounds, and at Alabama he had run the 100-yard dash in under ten seconds. But some of the backs who covered him in the NFL were nearly as fast, and speed alone does not explain how open he got."
         }
       ]
     },
@@ -120,7 +120,7 @@
           "options": {
             "items": [
               {
-                "ask": "On Hutson's first NFL catch, why did the change of pace beat a defender as fast as he was?",
+                "ask": "Some halfbacks of the 1930s were as fast as Hutson. How did his change of pace beat them?",
                 "choices": [
                   "The halfback stopped to read the play, and Hutson sped past him",
                   "Hutson pushed off as he went by, which officials of the day allowed",
@@ -128,7 +128,7 @@
                   "Hutson lined up in the backfield, where the halfback could not see him"
                 ],
                 "answer": 0,
-                "why": "Running at three-quarter speed persuaded the halfback to stop and read, and from a stop he could not turn and catch a man accelerating past. Pushing off drew penalties then as now, Feathers was on Hutson, and Hutson lined up at end."
+                "why": "Running at three-quarter speed persuaded the halfback to stop and read, and from a stop he could not turn and catch a man accelerating past. Pushing off drew penalties then as now, the halfback was covering Hutson himself, and Hutson lined up at end."
               },
               {
                 "ask": "What is the difference between a route's stem and its break?",
@@ -205,7 +205,7 @@
     "signed": {
       "kind": "digression",
       "title": "Signed twice",
-      "text": "When Hutson left Alabama in 1935 he signed contracts with both the Packers and the NFL's Brooklyn Dodgers. The league president, Joe Carr, ruled that the contract postmarked first counted, and Green Bay's had been mailed 17 minutes before Brooklyn's."
+      "text": "When Hutson left Alabama in 1935 he signed contracts with both the Packers and the NFL's Brooklyn Dodgers. The league president, Joe Carr, gave him to Green Bay, whose contract came first. The story usually told is that Green Bay's envelope was postmarked 17 minutes ahead of Brooklyn's, though the Packers' own historians call the postmark a legend."
     }
   }
 }
