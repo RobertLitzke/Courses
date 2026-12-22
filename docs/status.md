@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 18 | 0 | 0 | 36 |
-| [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 52 | 0 | 52 | 0 |
+| [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 49 | 0 | 52 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 18 to copy-edit |
-| Xs and Os | 0.7 beta | 2026-12-21 | no: 52 to copy-edit, 52 awaiting photos |
+| Xs and Os | 0.7 beta | 2026-12-21 | no: 49 to copy-edit, 52 awaiting photos |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -821,9 +821,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The game that almost bored itself to death (`downs`) |  | awaiting Gemini review (queued 2026-12-21) | Photos (2 photos parked in pending-photos.json) | The block games of 1880 and 1881, Walter Camp's downs, the kicker's era of scoring, and why early teams punted on early downs. |
-| 2 | Human battering rams (`wedge`) |  | awaiting Gemini review (queued 2026-12-21) | Photos (1 photo parked in pending-photos.json) | The flying wedge and the mass plays that replaced it, the deaths of 1905 and 1909, Roosevelt's White House meeting, and the rules of 1906 and 1910 that put seven men on the line. |
-| 3 | A summer on the beach at Cedar Point (`pass`) |  | awaiting Gemini review (queued 2026-12-21) | Photos (1 photo parked in pending-photos.json) | Why the early forward pass was a gamble, who may catch a pass and why, Dorais and Rockne's summer of practice, and Notre Dame's win at West Point in 1913. |
+| 1 | The game that almost bored itself to death (`downs`) |  | awaiting photos/images (2 photos parked in pending-photos.json) |  | The block games of 1880 and 1881, Walter Camp's downs, the kicker's era of scoring, and why early teams punted on early downs. |
+| 2 | Human battering rams (`wedge`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | The flying wedge and the mass plays that replaced it, the deaths of 1905 and 1909, Roosevelt's White House meeting, and the rules of 1906 and 1910 that put seven men on the line. |
+| 3 | A summer on the beach at Cedar Point (`pass`) |  | awaiting photos/images (1 photo parked in pending-photos.json) |  | Why the early forward pass was a gamble, who may catch a pass and why, Dorais and Rockne's summer of practice, and Notre Dame's win at West Point in 1913. |
 | 4 | The ball under the jersey (`wing`) |  | awaiting Gemini review (queued 2026-12-21) | Photos (2 photos parked in pending-photos.json) | Carlisle and Pop Warner, the single wing's direct snap and unbalanced line, counting blockers against defenders at the hole, deception in the backfield, and Jim Thorpe's afternoon at Harvard in 1911. |
 | 5 | Seven Blocks of Granite (`seven`) |  | awaiting Gemini review (queued 2026-12-21) | Photos (1 photo parked in pending-photos.json) | Fordham and Pittsburgh's scoreless ties, the 7-diamond, the 6-2 and the 5-3, and how each front answered the single wing and opened a new weakness. |
 | 6 | Football on a circus floor (`pros`) |  | awaiting Gemini review (queued 2026-12-21) | Photos (2 photos parked in pending-photos.json) | Pudge Heffelfinger and the first paid players, the Ohio town teams and the 1920 meeting in Canton, Red Grange's tour, the indoor playoff of 1932, and the NFL's own rules of 1933. |
