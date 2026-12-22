@@ -18,6 +18,15 @@
         {
           "type": "text",
           "text": "The Seahawks had traded two draft picks to Buffalo in October for Marshawn Lynch, a running back whom the Bills no longer wanted. With 3:38 left Seattle led 34 to 30 and had second and 10 at its own 33. One more first down would let it run down the clock; a punt would give Drew Brees the ball with time to score."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Marshawn Lynch on the field for Seattle in the 2014 preseason, four years after the Seahawks traded for him.",
+          "options": {
+            "photo": "marshawn-lynch",
+            "aspect": 0.7
+          }
         }
       ]
     },
@@ -76,6 +85,15 @@
         {
           "type": "text",
           "text": "Seattle's stadium, then called Qwest Field, amplifies its crowd, though not by design. Its two curved roofs cover about 70 percent of the seats, to keep the rain off, and they reflect the crowd's noise back toward the field. At the north end, aluminum bleachers add to it. On December 2, 2013, against the same Saints, the crowd reached 137.6 decibels, a Guinness record for an outdoor stadium until Kansas City's fans topped it the next season."
+        },
+        {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Seattle's stadium from Rizal Park in 2015, then called CenturyLink Field. The roofs over the stands on both sides curve in toward the field, which sends the crowd's noise back down onto it.",
+          "options": {
+            "photo": "seattle-stadium",
+            "aspect": 1.52
+          }
         },
         {
           "type": "text",

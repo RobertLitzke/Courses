@@ -29,6 +29,15 @@
           "text": "Green Bay had won the NFL championships of 1965 and 1966, and after the second it had beaten Kansas City in Super Bowl I. No team had won three straight championships since the title game began in 1933. Lombardi's players were growing old: Bart Starr was 33, and several of the linemen who had pulled on the Packers sweep since 1959 were near the end."
         },
         {
+          "type": "diagram",
+          "id": "photo",
+          "caption": "Bart Starr of the Green Bay Packers, from his years under Lombardi. By the Ice Bowl he was 33.",
+          "options": {
+            "photo": "bart-starr",
+            "aspect": 0.8
+          }
+        },
+        {
           "type": "text",
           "text": "Dallas had lost the 1966 title game to them, 34 to 27, when the Cowboys failed to score from the Green Bay 2 at the end. Tom Landry's team was younger and faster, built around his Flex defense, which set its linemen at different depths, and the defensive tackle Bob Lilly."
         }
