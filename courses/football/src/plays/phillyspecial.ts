@@ -29,7 +29,7 @@ export const phillySpecial: Play = {
     o('Y', 'Y', [[5.6, -1, 0], [5.4, 1.4, 0.6], [4, 4, 1.4], [2, 5.6, 2.4], [0.4, 6.4, 3.4], [-0.6, 6.8, 4.4]]),
     { ...o('QB', 'QB', [[0.4, -5.2, -1.2], [1.8, -4.4, -0.8], [3.6, -3, -0.4], [4.6, -2.2, 0], [5, -2, 0.6], [6, -0.6, 1.4], [7.6, 1.6, 2.2], [9, 3.4, 2.9], [9.8, 4.2, 3.35], [10.2, 4.6, 3.8], [10.4, 4.8, 4.4]], 'none'), job: 'Nick Foles, the quarterback, who walks up to stand behind the right tackle and then slips into the end zone.' },
     { ...o('RB', 'RB', [[-1.6, -5, 0], [-2.6, -5, 0.4], [-3.8, -4.8, 0.9], [-4.6, -4.6, 1.2], [-5.2, -4, 1.6], [-5.4, -3, 2.2], [-5, -2, 3], [-4.6, -1.4, 4.4]], 'none'), job: 'Corey Clement, the running back, who takes the snap and runs left.' },
-    { ...o('TE', 'TE', [[9, -2.2, -1.2], [4, -2.2, -0.6], [-1, -2.2, -0.15], [-2.2, -2.2, 0], [-3.2, -2.8, 0.4], [-3.6, -4, 0.9], [-3.6, -5.4, 1.3], [-1.6, -6.4, 1.8], [1.4, -6.6, 2.3], [3.6, -6, 2.7], [4.8, -5.2, 3.0], [5.4, -4.4, 3.4], [5.8, -3.6, 4.4]], 'none'), job: 'Trey Burton, a tight end who had been a quarterback in high school.' },
+    { ...o('TE', 'TE', [[-8.4, -2.4, 0], [-7.4, -3.2, 0.4], [-5.8, -5, 0.9], [-4, -6, 1.3], [-1.6, -6.4, 1.8], [1.4, -6.6, 2.3], [3.6, -6, 2.7], [4.8, -5.2, 3.0], [5.4, -4.4, 3.4], [5.8, -3.6, 4.4]], 'none'), job: 'Trey Burton, a tight end who had been a quarterback in high school.' },
     o('Z', 'Z', [[14, -2, 0], [13.6, 2, 0.6], [12, 6, 1.4], [10, 8, 2.4], [8, 9, 3.4], [6.6, 9.4, 4.4]]),
     d('E1', 'E', [[-5, 1, 0], [-5.6, 0.4, 0.5], [-6.4, -1.4, 1.2], [-6.4, -3, 1.8], [-5.4, -4, 2.6], [-3.6, -4.4, 3.4], [-2.2, -4.4, 4.4]]),
     d('T1', 'T', [[-2.8, 1, 0], [-3, 0.6, 0.5], [-3.2, 0.4, 1.4], [-3.2, 0.2, 2.4], [-2.6, 0.2, 3.4], [-2, 0.2, 4.4]]),
@@ -46,7 +46,7 @@ export const phillySpecial: Play = {
   ball: [{ t: 0, to: 'RB', air: 0.35 }, { t: 1.25, to: 'TE', air: 0.25 }, { t: 2.95, to: 'QB', air: 0.4 }],
   beats: [
     { t: -1.2, label: 'Walk-up', text: 'Fourth and goal at the 1, 38 seconds before halftime. Foles starts in the shotgun, then walks up beside the right tackle, calling out a signal as if checking the protection.' },
-    { t: 0, label: 'Snap', text: 'The center snaps the ball straight to Clement, the running back. Burton, who went in motion across the formation, is moving left with him.' },
+    { t: 0, label: 'Snap', text: 'The center snaps the ball straight to Clement, the running back. Burton, lined up on the left, starts back toward him.' },
     { t: 1.25, label: 'Toss', text: 'Clement runs left and tosses the ball to Burton coming back the other way. The defense has flowed toward Clement.' },
     { t: 2.2, label: 'Leak', text: 'Foles, standing as a blocker a moment ago, has drifted into the right side of the end zone. The ringed end ran inside and nobody went with him.' },
     { t: 2.95, label: 'Throw', text: 'Burton throws a soft pass over the line, and Foles catches it alone.' },
