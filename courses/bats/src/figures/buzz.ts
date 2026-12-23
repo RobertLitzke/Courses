@@ -219,8 +219,8 @@ export const approachFigure = figure(['catch'], (ctx, t) => {
   const hear = playButton('Hear it, slowed 10 times', () => approachCalls(pulses));
   const row = document.createElement('div');
   row.className = 'chips';
-  row.append(play.node, hear);
-  f.controls.append(start.node, row, time.node);
+  row.append(hear);
+  f.controls.append(start.node, play.node, time.node, row);
   reset();
   return f.node;
 });

@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-22. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-23. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -8,12 +8,12 @@ A lesson's status is the first step it still waits for, in the order: student re
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Clouds](#clouds) | 0.2 beta | 16 | 0 | 0 | 16 | 16 | 0 | 0 |
 | [Dirt](#soil) | 0.2 beta | 11 | 0 | 0 | 11 | 11 | 0 | 0 |
-| [Geology](#geology) | 1.2 released | 47 | 0 | 0 | 1 | 0 | 1 | 45 |
+| [Geology](#geology) | 1.2 released | 47 | 0 | 0 | 20 | 0 | 1 | 26 |
 | [Circuitry](#electronics) | 0.2 beta | 14 | 0 | 0 | 14 | 14 | 0 | 0 |
 | [Photography: Out of Auto](#photography) | 0.2 beta | 12 | 0 | 0 | 12 | 12 | 4 | 0 |
 | [Astronomy](#astronomy) | 0.3 beta | 25 | 43 | 0 | 0 | 25 | 0 | 0 |
 | [Ecology](#ecology) | 0.3 beta | 37 | 0 | 0 | 0 | 37 | 3 | 0 |
-| [Botany](#botany) | 0.3 beta | 33 | 0 | 0 | 0 | 33 | 3 | 0 |
+| [Botany](#botany) | 0.3 beta | 33 | 0 | 0 | 1 | 33 | 3 | 0 |
 | [Synthesizers](#synthesizers) | 0.4 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.4 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
 | [Fungi](#fungi) | 0.4 beta | 25 | 0 | 0 | 25 | 25 | 0 | 0 |
@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
 | [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 18 | 0 | 0 | 36 |
-| [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 43 | 0 | 9 | 9 |
+| [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -42,12 +42,12 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | --- | --- | --- | --- |
 | Clouds | 0.2 beta | 2026-11-28 | no: 16 to copy-edit, 16 to fact-check |
 | Dirt | 0.2 beta | 2026-11-28 | no: 11 to copy-edit, 11 to fact-check |
-| Geology | 1.2 released | 2026-11-28 | released; still to do: 1 to copy-edit, 1 awaiting photos |
+| Geology | 1.2 released | 2026-11-28 | released; still to do: 20 to copy-edit, 1 awaiting photos |
 | Circuitry | 0.2 beta | 2026-11-28 | no: 14 to copy-edit, 14 to fact-check |
 | Photography: Out of Auto | 0.2 beta | 2026-11-28 | no: 12 to copy-edit, 12 to fact-check, 4 awaiting photos |
 | Astronomy | 0.3 beta | 2026-11-28 | no: 43 lessons to write, 25 to fact-check |
 | Ecology | 0.3 beta | 2026-11-28 | no: 37 to fact-check, 3 awaiting photos |
-| Botany | 0.3 beta | 2026-11-28 | no: 33 to fact-check, 3 awaiting photos |
+| Botany | 0.3 beta | 2026-11-28 | no: 1 to copy-edit, 33 to fact-check, 3 awaiting photos |
 | Synthesizers | 0.4 beta | 2026-11-28 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.4 beta | 2026-11-28 | no: 32 to copy-edit, 32 to fact-check |
 | Fungi | 0.4 beta | 2026-11-28 | no: 25 to copy-edit, 25 to fact-check |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
 | Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 18 to copy-edit |
-| Xs and Os | 0.7 beta | 2026-12-21 | no: 43 to copy-edit, 9 awaiting photos |
+| Xs and Os | 0.7 beta | 2026-12-21 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -118,25 +118,25 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Seashells on mountaintops (`steno`) |  | done |  | How loose mud becomes layers of rock, and how to read their order. |
-| 2 | A desert turned to stone (`dunes`) |  | done |  | How water and wind sort grains, and how a moving dune leaves sloping layers behind. |
-| 3 | The map that read the ground (`smith`) |  | done |  | How fossils match layers across the countryside, and how tilted beds show up on a map. |
-| 4 | The rock that was once on fire (`basalt`) |  | done |  | How molten rock cools into glass or crystals, and how a lava flow cracks into columns. |
-| 5 | Garnets in the mud (`barrow`) |  | done |  | How heat and pressure alter buried rock in the solid state, and how the resulting minerals record the depth of burial. |
-| 6 | Fossils in the schist (`families`) |  | done |  | How the conditions a rock has been through sort it into one of three families, and why the families shade into one another. |
-| 7 | The rock at Siccar Point (`siccar`) |  | done |  | Unconformities, the cycle that makes and unmakes rock, and how Hutton read deep time in a single cliff. |
-| 8 | How old is the Earth? (`age`) |  | done |  | Kelvin's cooling Earth, the objections that undid it, and the clock in radioactive atoms. |
-| 9 | Continents that fit (`drift`) |  | done |  | Wegener's evidence that the continents have moved, and why most geologists rejected it for forty years. |
-| 10 | Stripes on the seafloor (`stripes`) |  | done |  | How magnetic reversals recorded in ocean-floor rock showed the sea floor spreading apart. |
-| 11 | Where the Earth shakes (`quakes`) |  | done |  | How earthquakes outline the plates, and how the angle of a sinking slab of ocean floor sets where volcanoes rise. |
-| 12 | Islands that get older in a line (`hotspot`) |  | done |  | How a nearly fixed source of magma under a moving plate builds a chain of volcanoes, and what the Hawaiian-Emperor bend records. |
-| 13 | The ocean before the Atlantic (`supercontinents`) |  | done |  | How geologists rebuilt the map for a billion years: an ocean that closed before the Atlantic opened, compass needles frozen in rock, and the cycle of supercontinents from Rodinia through Gondwana and Pangaea to today. |
-| 14 | A river that cuts through a mountain (`rivers`) |  | done |  | How rivers cut down to base level, and how a river can come to cross a mountain range rather than go around it. |
-| 15 | Boulders where they don't belong (`erratics`) |  | done |  | How glaciers grow, flow, carry rock and drop it, and how Agassiz argued for an ice age. |
-| 16 | The pacemaker of the ice ages (`pacemaker`) |  | done |  | How slow changes in the Earth's orbit time the ice ages, and how the record was read from deep-sea mud. |
-| 17 | A lake with no river (`kettles`) |  | done |  | The landforms an ice sheet leaves behind, how shaded relief reveals them, and how the land rises once the ice is gone. |
+| 2 | A desert turned to stone (`dunes`) |  | awaiting Gemini review (queued 2026-12-23) |  | How water and wind sort grains, and how a moving dune leaves sloping layers behind. |
+| 3 | The map that read the ground (`smith`) |  | awaiting Gemini review (queued 2026-12-23) |  | How fossils match layers across the countryside, and how tilted beds show up on a map. |
+| 4 | The rock that was once on fire (`basalt`) |  | awaiting Gemini review (queued 2026-12-23) |  | How molten rock cools into glass or crystals, and how a lava flow cracks into columns. |
+| 5 | Garnets in the mud (`barrow`) |  | awaiting Gemini review (queued 2026-12-23) |  | How heat and pressure alter buried rock in the solid state, and how the resulting minerals record the depth of burial. |
+| 6 | Fossils in the schist (`families`) |  | awaiting Gemini review (queued 2026-12-23) |  | How the conditions a rock has been through sort it into one of three families, and why the families shade into one another. |
+| 7 | The rock at Siccar Point (`siccar`) |  | awaiting Gemini review (queued 2026-12-23) |  | Unconformities, the cycle that makes and unmakes rock, and how Hutton read deep time in a single cliff. |
+| 8 | How old is the Earth? (`age`) |  | awaiting Gemini review (queued 2026-12-23) |  | Kelvin's cooling Earth, the objections that undid it, and the clock in radioactive atoms. |
+| 9 | Continents that fit (`drift`) |  | awaiting Gemini review (queued 2026-12-23) |  | Wegener's evidence that the continents have moved, and why most geologists rejected it for forty years. |
+| 10 | Stripes on the seafloor (`stripes`) |  | awaiting Gemini review (queued 2026-12-23) |  | How magnetic reversals recorded in ocean-floor rock showed the sea floor spreading apart. |
+| 11 | Where the Earth shakes (`quakes`) |  | awaiting Gemini review (queued 2026-12-23) |  | How earthquakes outline the plates, and how the angle of a sinking slab of ocean floor sets where volcanoes rise. |
+| 12 | Islands that get older in a line (`hotspot`) |  | awaiting Gemini review (queued 2026-12-23) |  | How a nearly fixed source of magma under a moving plate builds a chain of volcanoes, and what the Hawaiian-Emperor bend records. |
+| 13 | The ocean before the Atlantic (`supercontinents`) |  | awaiting Gemini review (queued 2026-12-23) |  | How geologists rebuilt the map for a billion years: an ocean that closed before the Atlantic opened, compass needles frozen in rock, and the cycle of supercontinents from Rodinia through Gondwana and Pangaea to today. |
+| 14 | A river that cuts through a mountain (`rivers`) |  | awaiting Gemini review (queued 2026-12-23) |  | How rivers cut down to base level, and how a river can come to cross a mountain range rather than go around it. |
+| 15 | Boulders where they don't belong (`erratics`) |  | awaiting Gemini review (queued 2026-12-23) |  | How glaciers grow, flow, carry rock and drop it, and how Agassiz argued for an ice age. |
+| 16 | The pacemaker of the ice ages (`pacemaker`) |  | awaiting Gemini review (queued 2026-12-23) |  | How slow changes in the Earth's orbit time the ice ages, and how the record was read from deep-sea mud. |
+| 17 | A lake with no river (`kettles`) |  | awaiting Gemini review (queued 2026-12-23) |  | The landforms an ice sheet leaves behind, how shaded relief reveals them, and how the land rises once the ice is gone. |
 | 18 | Why faults snap (`faults`) |  | awaiting Gemini review (queued 2026-12-11) |  | How a stuck fault stores the plates' motion as bent rock and releases it in an earthquake, what sets an earthquake's size, and why soft ground shakes harder. |
-| 19 | Why some volcanoes explode (`explode`) |  | done |  | How the silica and water in magma decide whether a volcano pours out lava or explodes, and what a pyroclastic flow is. |
-| 20 | Barnacles above the tide (`barnacles`) |  | done |  | How George Plafker read the 1964 Alaska earthquake from barnacles and drowned forests, and how a locked subduction zone lifts and drops a coast and starts a tsunami. |
+| 19 | Why some volcanoes explode (`explode`) |  | awaiting Gemini review (queued 2026-12-23) |  | How the silica and water in magma decide whether a volcano pours out lava or explodes, and what a pyroclastic flow is. |
+| 20 | Barnacles above the tide (`barnacles`) |  | awaiting Gemini review (queued 2026-12-23) |  | How George Plafker read the 1964 Alaska earthquake from barnacles and drowned forests, and how a locked subduction zone lifts and drops a coast and starts a tsunami. |
 | W1 | Shells at the top of the bluff (`ebey`) | Whidbey Island | done |  | How to read the bluff at Ebey’s Landing from the beach up, and why clam shells and boulders sit together in clay near its top. |
 | W2 | Holes in the prairie (`prairie`) | Whidbey Island | done |  | Why central Whidbey has open prairies and pits with no outlets: gravel that drains too fast for young firs, blocks of buried ice, and thousands of years of fire. |
 | W3 | Where the beaches come from (`feeder-bluffs`) | Whidbey Island | done |  | How Whidbey’s bluffs fail when water builds up above clay, and how the sand that falls feeds the beaches along the shore, until a bulkhead cuts it off. |
@@ -146,7 +146,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | S2 | Drowned forests in Lake Washington (`drowned`) | Seattle | awaiting photos/images (1 photo parked in pending-photos.json) |  | How tree rings, a raised beach, a tsunami sand and underwater landslides together revealed a large earthquake on the Seattle fault about 1,100 years ago. |
 | S3 | Why the hills slide (`slides`) | Seattle | done |  | Why Seattle’s landslides happen at the same level on its bluffs, and why they come after wet winters: sand over clay, and water that cannot get out. |
 | S4 | The ground people built (`fill`) | Seattle | done |  | How Seattle sluiced away hills and filled its tideflats, and why loose, wet fill shook hardest and liquefied in the 2001 Nisqually earthquake. |
-| F1 | Bretz’s heresy (`bretz`) | The ice age floods | done |  | How J Harlen Bretz read the channelled scablands of eastern Washington as the work of a flood far bigger than any river, and why geologists refused to believe him for forty years. |
+| F1 | Bretz’s heresy (`bretz`) | The ice age floods | awaiting Gemini review (queued 2026-12-23) |  | How J Harlen Bretz read the channelled scablands of eastern Washington as the work of a flood far bigger than any river, and why geologists refused to believe him for forty years. |
 | F2 | Ripples the size of hills (`ripples`) | The ice age floods | done |  | How Joseph Pardee found the source of Bretz's flood in a glacial lake in Montana, how an ice dam floats and fails, and why the lake drained again and again. |
 | F3 | How many floods? (`rhythmites`) | The ice age floods | done |  | How Richard Waitt counted dozens of separate floods in the Touchet Beds of Washington's Walla Walla valley, using burrows, ash and the shape of each bed. |
 | F4 | Montana rocks in Oregon (`montana-rocks`) | The ice age floods | done |  | How boulders from Montana came to rest on hillsides in Oregon's Willamette Valley, carried by icebergs on the floodwater. |
@@ -336,7 +336,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 4 | Where the oxygen comes from (`oxygen`) |  | awaiting fact check |  | That the oxygen plants give off comes from splitting water, and how carbon dioxide is turned into sugar in a cycle. |
 | 5 | Boxes full of water (`cells`) |  | awaiting fact check |  | What plant cells are, how water moves into them by osmosis, and how its pressure holds a soft plant up. |
 | 6 | Higher than a pump can lift (`xylem`) |  | awaiting fact check |  | How trees lift water a hundred metres by pulling it, under tension, through dead pipes. |
-| 7 | The pores on old herbarium sheets (`stomata`) |  | awaiting fact check |  | How leaves trade water for carbon dioxide through their pores, and how a plant adjusts within its life. |
+| 7 | The pores on old herbarium sheets (`stomata`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | How leaves trade water for carbon dioxide through their pores, and how a plant adjusts within its life. |
 | 8 | Sour in the morning (`cam`) |  | awaiting fact check |  | Rubisco's mistake with oxygen, and the two ways plants get round it: the C4 pump and CAM's night shift. |
 | 9 | The ring around the trunk (`phloem`) |  | awaiting fact check |  | How sugar moves through a plant in the phloem, pushed by osmotic pressure from where it's made to where it's used. |
 | 10 | Peas in sterile sand (`peas`) |  | awaiting fact check | Photos (wanted: root nodules on a pea or bean root, clearly visible; the Commons candidates were blurred or showed only hands and soil) | What plants take from the soil, why fertiliser isn't food, and how peas get nitrogen from the air with the help of bacteria. |
@@ -821,15 +821,15 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The game that almost bored itself to death (`downs`) |  | done |  | The block games of 1880 and 1881, Walter Camp's downs, the kicker's era of scoring, and why early teams punted on early downs. |
-| 2 | Human battering rams (`wedge`) |  | done |  | The flying wedge and the mass plays that replaced it, the deaths of 1905 and 1909, Roosevelt's White House meeting, and the rules of 1906 and 1910 that put seven men on the line. |
-| 3 | A summer on the beach at Cedar Point (`pass`) |  | done |  | Why the early forward pass was a gamble, who may catch a pass and why, Dorais and Rockne's summer of practice, and Notre Dame's win at West Point in 1913. |
-| 4 | The ball under the jersey (`wing`) |  | done |  | Carlisle and Pop Warner, the single wing's direct snap and unbalanced line, counting blockers against defenders at the hole, deception in the backfield, and Jim Thorpe's afternoon at Harvard in 1911. |
-| 5 | Seven Blocks of Granite (`seven`) |  | done |  | Fordham and Pittsburgh's scoreless ties, the 7-diamond, the 6-2 and the 5-3, and how each front answered the single wing and opened a new weakness. |
-| 6 | Football on a circus floor (`pros`) |  | done |  | Pudge Heffelfinger and the first paid players, the Ohio town teams and the 1920 meeting in Canton, Red Grange's tour, the indoor playoff of 1932, and the NFL's own rules of 1933. |
-| 7 | Don Hutson and the sharp cut (`routes`) |  | done |  | Don Hutson's change of pace and sharp cuts, the stem and the break, the route tree that later coaches numbered, and how one receiver bent defenses around him. |
-| 8 | Sammy Baugh and the deep field (`baugh`) |  | done |  | Washington's 1937 championship, why a tailback who could throw long pushed defenses deeper, man and zone coverage and how a passer tells them apart, and Baugh's season as the league's best passer, punter and interceptor. |
-| 9 | 73 to 0 (`motion`) |  | done |  | The Bears' 73 to 0 win in 1940, the modern T formation, motion before the snap and the counter, and how the quarterback became the center of the offense. |
+| 1 | The game that almost bored itself to death (`downs`) |  | awaiting Gemini review (queued 2026-12-23) |  | The block games of 1880 and 1881, Walter Camp's downs, the kicker's era of scoring, and why early teams punted on early downs. |
+| 2 | Human battering rams (`wedge`) |  | awaiting Gemini review (queued 2026-12-23) |  | The flying wedge and the mass plays that replaced it, the deaths of 1905 and 1909, Roosevelt's White House meeting, and the rules of 1906 and 1910 that put seven men on the line. |
+| 3 | A summer on the beach at Cedar Point (`pass`) |  | awaiting Gemini review (queued 2026-12-23) |  | Why the early forward pass was a gamble, who may catch a pass and why, Dorais and Rockne's summer of practice, and Notre Dame's win at West Point in 1913. |
+| 4 | The ball under the jersey (`wing`) |  | awaiting Gemini review (queued 2026-12-23) |  | Carlisle and Pop Warner, the single wing's direct snap and unbalanced line, counting blockers against defenders at the hole, deception in the backfield, and Jim Thorpe's afternoon at Harvard in 1911. |
+| 5 | Seven Blocks of Granite (`seven`) |  | awaiting Gemini review (queued 2026-12-23) |  | Fordham and Pittsburgh's scoreless ties, the 7-diamond, the 6-2 and the 5-3, and how each front answered the single wing and opened a new weakness. |
+| 6 | Football on a circus floor (`pros`) |  | awaiting Gemini review (queued 2026-12-23) |  | Pudge Heffelfinger and the first paid players, the Ohio town teams and the 1920 meeting in Canton, Red Grange's tour, the indoor playoff of 1932, and the NFL's own rules of 1933. |
+| 7 | Don Hutson and the sharp cut (`routes`) |  | awaiting Gemini review (queued 2026-12-23) |  | Don Hutson's change of pace and sharp cuts, the stem and the break, the route tree that later coaches numbered, and how one receiver bent defenses around him. |
+| 8 | Sammy Baugh and the deep field (`baugh`) |  | awaiting Gemini review (queued 2026-12-23) |  | Washington's 1937 championship, why a tailback who could throw long pushed defenses deeper, man and zone coverage and how a passer tells them apart, and Baugh's season as the league's best passer, punter and interceptor. |
+| 9 | 73 to 0 (`motion`) |  | awaiting Gemini review (queued 2026-12-23) |  | The Bears' 73 to 0 win in 1940, the modern T formation, motion before the snap and the counter, and how the quarterback became the center of the offense. |
 | 10 | The war and the end of the sixty-minute man (`platoons`) |  | awaiting Gemini review (queued 2026-12-21) |  | Why players once played both ways, Fritz Crisler's platoons against Army in 1945, the NFL's wartime free substitution, the college rollback of 1953, and the personnel groups that specialists made possible. |
 | 11 | Four players in 1946 (`pioneers`) |  | awaiting Gemini review (queued 2026-12-21) |  | How a stadium lease ended the NFL's ban, Paul Brown's Cleveland Browns of the AAFC with Marion Motley and Bill Willis, the draw play, and the slower fight over the quarterback position. |
 | 12 | Leave him unblocked (`option`) |  | awaiting Gemini review (queued 2026-12-21) |  | Don Faurot's split T at Missouri in 1941, why spreading the line and leaving one defender unblocked solves the running game's count, the pitch-or-keep read on the conflict defender, and how the split T reached Oklahoma. |

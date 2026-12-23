@@ -114,6 +114,7 @@ function pieces(lesson) {
   const add = (where, get, set, mark = false) => typeof get() === 'string' && out.push({ where, text: get(), set, mark });
   const list = (where, arr) => (arr ?? []).forEach((_, i) => add(where, () => arr[i], (v) => (arr[i] = v)));
   add('teaches', () => lesson.teaches, (v) => (lesson.teaches = v));
+  add('teaser, shown at the end of the lesson before this one: it opens the mystery and must not give the answer', () => lesson.tease, (v) => (lesson.tease = v));
   lesson.parts.forEach((p, i) => {
     add(`part ${i + 1} title`, () => p.title, (v) => (p.title = v));
     p.blocks.forEach((b, j) => {
