@@ -11,15 +11,19 @@ export function config(name, out) {
   if (!existsSync(`${BEFORE}/courses`)) throw new Error(`No checkout of the originals at ${BEFORE}; see tools/redraw/README.md.`);
   return {
     root: HERE, base: './', configFile: false, logLevel: 'warn', cacheDir: `${AFTER}/node_modules/.vite-redraw`,
+    // Nothing is bundled ahead: a stale bundle would show yesterday's drawing.
+    optimizeDeps: { noDiscovery: true, include: [] },
     server: { port: 6350, fs: { strict: false } },
     resolve: { alias: [
       { find: /^didactics\/(.*\.css)$/, replacement: `${lib}/$1` },
-      { find: /^didactics\/([\w-]+)$/, replacement: `${lib}/src/$1.ts` },
     ] },
     build: { assetsInlineLimit: 1e8, cssCodeSplit: false, outDir: out, emptyOutDir: true, modulePreload: false },
     plugins: [
       // Each side's figures get their own copy of the shared models.
       { name: 'sides', enforce: 'pre', resolveId(id, from) {
+        // The library is one copy, but for the charts, which are drawings too: each side has the ones it was pinned to.
+        const d = id.match(/^didactics\/([\w-]+)$/);
+        if (d) return `${/charts$/.test(d[1]) && from.startsWith(`${BEFORE}/`) && existsSync(`${BEFORE}/node_modules/didactics`) ? `${BEFORE}/node_modules/didactics` : lib}/src/${d[1]}.ts`;
         const m = id.match(/^(playboard|specimens|diagram-art|sandtable|sysdiagram)\/([\w-]+)$/);
         return m && `${from.startsWith(`${BEFORE}/`) ? BEFORE : AFTER}/models/${m[1]}/src/${m[2]}.ts`;
       } },

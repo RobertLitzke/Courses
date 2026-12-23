@@ -1,19 +1,19 @@
 // The specimen tray: a lesson figure where the reader picks up stones one at
 // a time, runs home tests on them, and names each one, or names two or three
-// it could be. Beside the stone, the possibility space: every candidate as a
-// dot by hardness and heft, and each test result dims the candidates it rules
-// out. A result that tells nothing (a crust, a powder trail) dims nothing.
-// A lesson can ask for the bench: the stone in good light with the results
-// written under it, and the plot at a size a phone can read, its axes fitted
-// to the candidates and the band a scratch test points to lit up.
-// A wrong name gets the test that would have told the two apart.
+// it could be. Beside it the possibility space: every candidate as a dot by
+// hardness and heft, its axes fitted to the candidates. A result shows in
+// three places: on the test's own button (or under the stone, where there is
+// room), as a lit band on the chart for a scratch or a heft, and in the
+// candidates it rules out, whose dots empty and whose names are struck
+// through. A result that tells nothing (a crust, a powder trail) rules
+// nothing out. A wrong name gets the test that would have told the two apart.
 //
 // The course passes in its colours and where the reader's tray progress is
 // kept; a lesson's options say which species it opens and which tests.
 
 import { el, svg } from 'didactics/dom';
 import { figure, frame, type FigureFactory, type Options } from 'didactics/figure';
-import { label, line, redraw } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { drawStone } from './look';
 import { DUSK, sheet } from '../../diagram-art/src/sheet';
@@ -24,12 +24,7 @@ import { compatible, expected, scratchBands, heftBands, TESTS, testInfo, type Re
 import { named, pickSpecimens, type TrayRecord } from './progress';
 
 export interface TrayColors {
-  ink: string;
-  soft: string;
-  paper: string;
-  grid: string;
   good: string;
-  bad: string;
   /** The reader's own pick. */
   you: string;
 }
@@ -62,20 +57,12 @@ export interface TrayOptions extends Options {
   review?: number;
   /** Named right to finish the task. */
   right?: number;
-  /** 'bench' for the lit stone and the larger, fitted plot. */
-  look?: 'bench';
 }
 
 const W = 400;
-const H = 220;
-const BENCH_H = 268;
-const PLOT = { x0: 224, x1: 392, y0: 20, y1: 196 };
-const hx = (h: number) => PLOT.x0 + ((h - 1) / 9) * (PLOT.x1 - PLOT.x0);
-const hy = (sg: number) => PLOT.y1 - (Math.log(Math.max(0.3, sg) / 0.3) / Math.log(20 / 0.3)) * (PLOT.y1 - PLOT.y0);
-
 const SHORT: Record<string, string> = {
   'potassium feldspar': 'K-feldspar', 'plagioclase feldspar': 'plagioclase', 'muscovite mica': 'muscovite', 'biotite mica': 'biotite',
-  'native copper': 'copper', 'garnet amphibolite': 'garnet rock', 'mica schist': 'schist',
+  'native copper': 'copper', 'garnet amphibolite': 'garnet rock', 'mica schist': 'schist', 'banded iron formation': 'banded iron',
 };
 
 /** A species' name short enough for the possibility space: no bracketed gloss, and a few long names shortened. */
@@ -97,7 +84,7 @@ const SAID: Partial<Record<TestId, string>> = { wet: 'Wet', lens: '10x lens', fl
 /** Labels for dots, moved apart so none overlap: each goes right of its dot (left near the right edge), pushed down past any it would cover, or to the nearest free place above or below when `top` says how high a label may go. */
 export function placeTags<T extends { x: number; y: number; text: string }>(tags: T[], o: { right?: number; letter?: number; line?: number; top?: number } = {}): (T & { lx: number; ly: number; anchor: 'start' | 'end' })[] {
   const placed: (T & { lx: number; ly: number; anchor: 'start' | 'end' })[] = [];
-  const { right = PLOT.x1, letter = 5.6, line: gap = 10, top } = o;
+  const { right = 392, letter = 5.6, line: gap = 10, top } = o;
   const width = (t: string) => t.length * letter;
   // With room above, a label that can sit beside its own dot goes first, so one that has to move never takes its place.
   const crowded = (t: T) => (top === undefined ? 0 : Number(tags.some((d) => d !== t && Math.abs(d.y - t.y) < gap + 2 && (t.x + 6 + width(t.text) > right + 6 ? d.x < t.x && d.x > t.x - 11 - width(t.text) : d.x > t.x && d.x < t.x + 11 + width(t.text)))));
@@ -174,12 +161,13 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     const names = [...new Set([...o.species, ...stones.map((x) => x.species), ...(o.candidates ?? [])])].map(species);
     names.sort((a, b) => a.name.localeCompare(b.name));
 
-    const bench = o.look === 'bench';
-    const art = bench ? sheet(W, BENCH_H, ...DUSK) : undefined;
-    const plain = art ? undefined : frame(W, H, 4);
-    const f = art ? frame({ drawing: art.node, lines: 4 }) : plain!;
+    // Many names or many tests need the room: a smaller stone, a bigger chart, and results on the test buttons.
+    const many = names.length > 8 || o.tests.length > 4;
+    const H = many ? 286 : 268;
+    const art = sheet(W, H, ...DUSK);
+    const f = frame({ drawing: art.node, lines: 4 });
     const g = svg('g');
-    (art ? art.svg : plain!.svg).append(g);
+    art.svg.append(g);
     let at = 0;
     let right = 0;
     let wet = false;
@@ -197,14 +185,13 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     };
     const ruledOut = (s: Species) => ran.some((r) => !compatible(s, r.test, r.result.value));
 
-    const header = el('p.fig-note', {});
     const testRow = el('div.chips', {});
     const nameRow = el('div.chips', {});
     const nameIt = el('button.chip', { type: 'button', onclick: () => answer() }, 'Name it') as HTMLButtonElement;
     const next = el('button.chip', { type: 'button', onclick: () => go(at + 1) }, 'Next stone') as HTMLButtonElement;
-    const log = el('p.fig-note', {});
-    if (bench) f.controls.append(testRow, el('p.fig-note', {}, 'What is it? Pick one, or up to three it could be.'), nameRow, el('div.chips', {}, nameIt, next));
-    else f.controls.append(header, el('p.fig-note', {}, 'Tests'), testRow, el('p.fig-note', {}, 'What is it? Pick one, or up to three it could be.'), nameRow, el('div.chips', {}, nameIt, next), log);
+    const ask = el('div.fig-row', {}, el('p.fig-note', { style: 'margin:0;flex:1' }, 'What is it? (up to three)'), nameIt, next);
+    if (many) for (const r of [testRow, nameRow]) r.style.gap = '6px';
+    f.controls.append(testRow, nameRow, ask);
 
     /** So near steel and glass in hardness that a scratch test can go either way. */
     const close = (x: Specimen) => {
@@ -212,41 +199,59 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       return (a + b) / 2 > 4.8 && (a + b) / 2 < 5.8;
     };
 
-    /** The bench's drawing: the stone, and what each test has shown. */
-    const drawBench = () => {
+    /** What a test showed, in a few words. */
+    const says = (r: { test: TestId; result: Result }) => (r.result.value === null ? (r.test === 'wet' ? 'rules nothing out' : 'hidden: wet it first') : r.test === 'scratch' && close(stone()) ? 'near steel and glass' : benchWord(r.test, r.result.value));
+
+    /** The stone in good light, what the tests have shown, and the chart. */
+    const drawing = () => {
       const x = stone();
-      const [cx, cy] = [96, 112];
+      const [cx, cy, size] = many ? [76, 112, 128] : [96, 112, 164];
       const parts: SVGElement[] = [
-        svg('ellipse', { cx: cx + 3, cy: 172, rx: 74, ry: 11, fill: '#151022', opacity: 0.5 }),
-        drawStone(lookOf(x), { cx, cy, size: lens ? 146 : 164, seed: x.seed, view: { weathered: x.weathered, wet, lens, tilted, lit: true, shine: tilted && !lens ? (ran.find((q) => q.test === 'flash')?.result.value as 'flat' | null) ?? undefined : undefined } }),
+        svg('ellipse', { cx: cx + 3, cy: cy + size * 0.37, rx: size * 0.45, ry: 11, fill: '#151022', opacity: 0.5 }),
+        drawStone(lookOf(x), { cx, cy, size: lens ? size * 0.89 : size, seed: x.seed, view: { weathered: x.weathered, wet, lens, tilted, lit: true, shine: tilted && !lens ? (ran.find((q) => q.test === 'flash')?.result.value as 'flat' | null) ?? undefined : undefined } }),
         words(12, 22, `Stone ${at + 1} of ${stones.length}, ${right} right`, { as: 'title', edge: 'none' }),
       ];
-      if (lens) parts.push(svg('circle', { cx, cy, r: 73, fill: 'none', stroke: '#c9a45c', 'stroke-width': 5 }));
-      // What the tests have shown, under the stone.
-      ran.forEach((r, i) => {
-        const says = r.result.value === null ? (r.test === 'wet' ? 'rules nothing out' : 'hidden: wet it first') : r.test === 'scratch' && close(x) ? 'near steel and glass' : benchWord(r.test, r.result.value);
-        const t0 = words(12, 208 + i * 16, `${SAID[r.test] ?? testInfo(r.test).label}: `, { edge: 'none', color: '#ffcf8a' });
-        const t1 = svg('tspan', { fill: '#fbeedb', 'font-weight': 500 });
-        t1.textContent = says;
-        t0.append(t1);
-        parts.push(t0);
-      });
-      if (!ran.length) parts.push(words(12, 208, 'No tests run yet', { as: 'note', edge: 'none', color: '#b9a9c4' }));
+      if (lens) parts.push(svg('circle', { cx, cy, r: size * 0.445, fill: 'none', stroke: '#c9a45c', 'stroke-width': 5 }));
+      const left = names.filter((n) => !ruledOut(n)).length;
+      if (many) {
+        parts.push(words(12, 208, ran.length ? `${left} of ${names.length} names left` : 'No tests run yet', { edge: 'none', color: ran.length ? '#ffcf8a' : '#b9a9c4' }));
+        const last = ran.at(-1);
+        if (last) parts.push(words(12, 226, `${SAID[last.test] ?? testInfo(last.test).label}:`, { as: 'note', edge: 'none', color: '#e6dbe8' }), words(12, 242, says(last), { as: 'note', edge: 'none' }));
+      } else {
+        // What the tests have shown, under the stone.
+        ran.forEach((r, i) => {
+          const t0 = words(12, 208 + i * 16, `${SAID[r.test] ?? testInfo(r.test).label}: `, { edge: 'none', color: '#ffcf8a' });
+          const t1 = svg('tspan', { fill: '#fbeedb', 'font-weight': 500 });
+          t1.textContent = says(r);
+          t0.append(t1);
+          parts.push(t0);
+        });
+        if (!ran.length) parts.push(words(12, 208, 'No tests run yet', { as: 'note', edge: 'none', color: '#b9a9c4' }));
+      }
 
-      // The possibility space, its axes fitted to the candidates.
-      const box = { x0: 212, x1: 392, y0: 32, y1: 214 };
-      const mids = names.map((s) => ({ s, h: (s.hardness[0] + s.hardness[1]) / 2, g: (s.sg[0] + s.sg[1]) / 2 }));
+      // The possibility space, its axes fitted to the candidates. Heft runs by ratios, as a hand feels it.
+      const box = { x0: many ? 164 : 212, x1: 392, y0: 32, y1: H - 54 };
+      const mids = names.map((s) => ({ s, h: (s.hardness[0] + s.hardness[1]) / 2, g: Math.log((s.sg[0] + s.sg[1]) / 2) }));
       const hMax = Math.max(8, ...mids.map((m) => m.h + 0.6));
       const [g0, g1] = [Math.min(...mids.map((m) => m.g)), Math.max(...mids.map((m) => m.g))];
-      const span = Math.max(0.4, g1 - g0);
-      const px = (h: number) => box.x0 + ((h - 0.6) / (hMax - 0.6)) * (box.x1 - box.x0);
+      const span = Math.max(0.16, g1 - g0);
+      const hMin = Math.max(0.6, Math.min(...mids.map((m) => m.h)) - 1.4);
+      const px = (h: number) => box.x0 + ((Math.max(h, hMin) - hMin) / (hMax - hMin)) * (box.x1 - box.x0);
       const py = (g: number) => (box.y0 + box.y1) / 2 - 8 - ((g - (g0 + g1) / 2) / span) * (box.y1 - box.y0 - 56);
       const scratched = ran.find((r) => r.test === 'scratch')?.result.value;
       const bands = [{ id: 'nail', from: 0.6, to: 2.5, says: ['a nail', 'marks it'] }, { id: 'steel', from: 2.5, to: 5.5, says: ['steel', 'marks it'] }, { id: 'glass', from: 5.5, to: hMax, says: ['it marks', 'glass'] }];
-      for (const b of bands) {
+      const felt = ran.find((r) => r.test === 'heft')?.result.value;
+      for (const b of bands.filter((q) => px(q.to) > box.x0)) {
+        const roomy = px(b.to) - px(b.from) > 40;
         const lit = scratched && (close(x) ? b.id !== 'nail' : b.id === scratched);
         parts.push(svg('rect', { x: px(b.from), y: box.y0, width: px(b.to) - px(b.from), height: box.y1 - box.y0, fill: lit ? '#ffcf8a' : '#15121f', opacity: lit ? 0.26 : 0.34, stroke: '#cdbfd6', 'stroke-width': 0.8 }),
-          ...b.says.map((line, i) => words((px(b.from) + px(b.to)) / 2, box.y1 + 15 + i * 14, line, { as: 'note', anchor: 'middle', edge: 'none', color: lit ? '#ffcf8a' : '#e6dbe8' })));
+          ...(roomy ? b.says : []).map((line, i) => words((px(b.from) + px(b.to)) / 2, box.y1 + 15 + i * 14, line, { as: 'note', anchor: 'middle', edge: 'none', color: lit ? '#ffcf8a' : '#e6dbe8' })));
+      }
+      if (felt) {
+        // The heft a hand gives, as a band across the chart.
+        const HEFT: Record<string, [number, number]> = { floats: [0.01, 1], light: [1, 2.3], ordinary: [2.3, 3.2], heavy: [3.2, 4.6], 'very heavy': [4.6, 99] };
+        const [lo, hi] = HEFT[felt].map((v) => Math.max(box.y0, Math.min(box.y1, py(Math.log(v)))));
+        parts.push(svg('rect', { x: box.x0, y: hi, width: box.x1 - box.x0, height: Math.max(0, lo - hi), fill: '#ffcf8a', opacity: 0.2 }));
       }
       parts.push(words(box.x0, 22, 'heavier for its size ↑', { as: 'note', edge: 'none', color: '#e6dbe8' }),
         words((box.x0 + box.x1) / 2, box.y1 + 46, 'harder →', { as: 'note', anchor: 'middle', edge: 'none', color: '#cdbfd6' }));
@@ -255,11 +260,11 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
         const out = ruledOut(s);
         const chosen = picks.includes(s.id);
         const truth = answered && s.id === x.species;
-        const color = truth ? '#a5e0a8' : chosen ? '#ffb45e' : '#fbeedb';
+        const color = truth ? C.good : chosen ? C.you : '#fbeedb';
         parts.push(svg('circle', { cx: px(h), cy: py(g), r: chosen || truth ? 6 : 4.4, fill: out && !chosen && !truth ? 'none' : color, stroke: out ? '#9a8ca8' : '#2b2340', 'stroke-width': 1.2 }));
         if (!out || chosen || truth) tags.push({ x: px(h), y: py(g), text: shortName(s.name), fill: color });
       }
-      for (const tg of placeTags(tags, { right: box.x1 - 4, letter: 7, line: 15, top: box.y0 + 14 })) {
+      for (const tg of placeTags(tags, { right: box.x1 - 4, letter: 7, line: many ? 13.5 : 15, top: box.y0 + 14 })) {
         if (Math.abs(tg.ly - 3 - tg.y) > 5) parts.push(line(tg.x, tg.y, tg.anchor === 'end' ? tg.lx + 1 : tg.lx - 1, tg.ly - 3, '#cdbfd6', 1));
         parts.push(words(tg.lx + (tg.anchor === 'end' ? -2 : 2), tg.ly + 1, tg.text, { anchor: tg.anchor, color: tg.fill }));
       }
@@ -267,56 +272,30 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     };
 
     const paint = () => {
-      const x = stone();
-      if (bench) {
-        redraw(g, ...drawBench());
-        controls();
-        return;
-      }
-      const parts: SVGElement[] = [drawStone(lookOf(x), { cx: 104, cy: 108, size: 180, seed: x.seed, view: { weathered: x.weathered, wet, lens, tilted } })];
-      if (lens) parts.push(label(104, 210, '10x lens', { size: 'small', anchor: 'middle', soft: true }));
-      // The possibility space.
-      parts.push(svg('rect', { x: PLOT.x0, y: PLOT.y0, width: PLOT.x1 - PLOT.x0, height: PLOT.y1 - PLOT.y0, fill: 'none', stroke: C.grid }));
-      for (const h of [2.5, 5.5]) parts.push(line(hx(h), PLOT.y0, hx(h), PLOT.y1, C.grid, 1, { 'stroke-dasharray': '3 3' }));
-      parts.push(label((PLOT.x0 + PLOT.x1) / 2, PLOT.y1 + 16, 'harder →', { size: 'small', anchor: 'middle', soft: true }),
-        label(PLOT.x0 - 4, PLOT.y0 + 8, 'heavier', { size: 'small', anchor: 'end', soft: true }),
-        label(PLOT.x0 - 4, PLOT.y0 + 20, '↑', { size: 'small', anchor: 'end', soft: true }));
-      parts.push(label(hx(1.75), PLOT.y1 - 4, 'nail', { size: 'small', anchor: 'middle', soft: true }),
-        label(hx(4), PLOT.y1 - 4, 'steel', { size: 'small', anchor: 'middle', soft: true }),
-        label(hx(7.75), PLOT.y1 - 4, 'glass', { size: 'small', anchor: 'middle', soft: true }));
-      const dots: SVGElement[] = [];
-      const tags: { x: number; y: number; text: string; fill: string }[] = [];
-      for (const s of names) {
-        const out = ruledOut(s);
-        const chosen = picks.includes(s.id);
-        const cx = hx((s.hardness[0] + s.hardness[1]) / 2);
-        const cy = hy((s.sg[0] + s.sg[1]) / 2);
-        const isTruth = answered && s.id === x.species;
-        dots.push(svg('circle', { cx, cy, r: chosen || isTruth ? 5 : 3.5, fill: isTruth ? C.good : chosen ? C.you : out ? C.paper : C.ink, stroke: out ? C.grid : C.ink, 'stroke-width': 1, opacity: out && !chosen ? 0.5 : 1 }));
-        if (!out || chosen || isTruth) tags.push({ x: cx, y: cy, text: shortName(s.name), fill: isTruth ? C.good : chosen ? C.you : C.ink });
-      }
-      parts.push(...dots, ...placeTags(tags).map((tg) => {
-        const g2: SVGElement[] = [label(tg.lx, tg.ly, tg.text, { size: 'small', fill: tg.fill, anchor: tg.anchor === 'end' ? 'end' : undefined })];
-        if (Math.abs(tg.ly - 3 - tg.y) > 4) g2.unshift(line(tg.x, tg.y, tg.anchor === 'end' ? tg.lx + 2 : tg.lx - 2, tg.ly - 3, C.grid, 1));
-        return g2;
-      }).flat());
-      redraw(g, ...parts);
+      redraw(g, ...drawing());
       controls();
-      header.textContent = `Stone ${at + 1} of ${stones.length}. Named right: ${right}.`;
-      log.textContent = ran.length ? ran.map((r) => `${testInfo(r.test).label}: ${r.result.value ?? 'tells nothing'}`).join(' · ') : '';
+    };
+
+    const chip = (on: boolean, words_: string, onclick: () => void) => {
+      const b = el(`button.chip${on ? '.on' : ''}`, { type: 'button', onclick }, words_) as HTMLButtonElement;
+      if (many) b.style.cssText = 'padding:6px 10px;font-size:.86rem;min-height:34px';
+      return b;
     };
 
     const controls = () => {
       // Test buttons, each marked once run.
       testRow.replaceChildren(...o.tests.map((id) => {
         const done = ran.some((r) => r.test === id) || (id === 'wet' && wet) || (id === 'lens' && lens);
-        return el(`button.chip${done ? '.on' : ''}`, { type: 'button', onclick: () => run(id) }, testInfo(id).label);
+        const r = ran.find((q) => q.test === id);
+        const b = chip(done, many && r && r.result.value !== null ? `${SAID[id] ?? testInfo(id).label}: ${says(r)}` : testInfo(id).label, () => run(id));
+        b.setAttribute('aria-label', testInfo(id).label);
+        return b;
       }));
       nameRow.replaceChildren(...names.map((s) => {
-        const b = el(`button.chip${picks.includes(s.id) ? '.on' : ''}`, { type: 'button', onclick: () => toggle(s.id) }, s.name) as HTMLButtonElement;
+        const b = chip(picks.includes(s.id), many ? shortName(s.name) : s.name, () => toggle(s.id));
         if (ruledOut(s) && !picks.includes(s.id)) {
           b.style.opacity = '0.45';
-          if (bench) b.style.textDecoration = 'line-through';
+          b.style.textDecoration = 'line-through';
         }
         b.disabled = answered;
         return b;
@@ -329,10 +308,12 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       const x = stone();
       if (id === 'wet') wet = true;
       if (id === 'lens') lens = !lens;
-      if (bench && id !== 'lens') lens = false;
+      if (id !== 'lens') lens = false;
       if (id === 'flash') tilted = true;
       const r = resultOf(x, id);
       ran = [...ran.filter((q) => q.test !== id), { test: id, result: r }];
+      // Wetting it shows what the crust hid from an earlier test.
+      if (id === 'wet') ran = ran.map((q) => (q.test !== 'wet' && q.result.value === null ? { test: q.test, result: resultOf(x, q.test) } : q));
       f.readout.textContent = r.text;
       paint();
     };
@@ -377,7 +358,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       ran = [];
       picks = [];
       answered = false;
-      f.readout.textContent = bench ? 'Run tests on the stone, then name it. A result fades the candidates it rules out, on the chart and in the list.' : 'Run tests on the stone, then name it. Dots on the right are the candidates by hardness and heft; each result fades the ones it rules out.';
+      f.readout.textContent = 'Run tests on the stone, then name it. A result fades the candidates it rules out, on the chart and in the list.';
       paint();
     };
     go(0);

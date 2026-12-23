@@ -38,35 +38,52 @@
               {
                 "at": 1946,
                 "to": 1962,
-                "label": "Paul Brown's messenger guards"
+                "label": "Paul Brown's messenger guards",
+                "color": "offense"
               },
               {
                 "at": 1956,
-                "label": "Radio in Ratterman's helmet, banned within weeks"
+                "label": "Radio in Ratterman's helmet, banned within weeks",
+                "color": "offense"
               },
               {
                 "at": 1994,
-                "label": "NFL quarterbacks get a helmet radio"
+                "label": "NFL quarterbacks get a helmet radio",
+                "color": "offense"
               },
               {
                 "at": 2007,
                 "label": "The Patriots are fined for filming the Jets' defensive signals",
-                "when": "Sep 2007"
+                "when": "Sep 2007",
+                "color": "offense"
               },
               {
                 "at": 2008,
-                "label": "NFL defenses get a radio, in one green-dot helmet"
+                "label": "NFL defenses get a radio, in one green-dot helmet",
+                "color": "offense"
               },
               {
                 "at": 2023,
-                "label": "Michigan's sign-stealing investigation"
+                "label": "Michigan's sign-stealing investigation",
+                "color": "defense"
               },
               {
                 "at": 2024,
-                "label": "College football allows helmet radios"
+                "label": "College football allows helmet radios",
+                "color": "defense"
               }
             ],
-            "spacing": "time"
+            "spacing": "time",
+            "key": [
+              {
+                "color": "offense",
+                "label": "NFL"
+              },
+              {
+                "color": "defense",
+                "label": "college"
+              }
+            ]
           }
         }
       ]

@@ -11,14 +11,14 @@
 
 import { el } from 'didactics/dom';
 import { choices, figure, frame, lock, lockIn, pills, player, slider, type FigureContext, type FigureFactory, type Options, type Slider } from 'didactics/figure';
-import { clockWords, drawBoard, viewOf, type BoardColors, type DrawOptions } from './draw';
-import type { Scene } from './tilt';
+import { clockWords, type BoardColors } from './draw';
+import { playScene, type Scene } from './tilt';
 import { firstMoment, readAnswer, readWhy, withVariant, type Play } from './play';
 
 export interface BoardConfig {
   plays: Readonly<Record<string, Play>>;
   colors: BoardColors;
-  /** Plays drawn another way than the flat board, by play id. */
+  /** Plays drawn their own way, by play id, with the one thing to watch written over the field. */
   scenes?: Readonly<Record<string, (play: Play, ctx: FigureContext) => Scene>>;
 }
 
@@ -60,12 +60,8 @@ export function boardFigure(config: BoardConfig): FigureFactory {
     let vi = Math.max(0, variants.findIndex((v) => v.id === options?.variant));
     let play = withVariant(base, variants[vi]?.id);
     const read = options?.noRead ? undefined : base.read;
-    const v = viewOf(base);
-    const scene = config.scenes?.[base.id]?.(base, ctx);
-    const flat = scene ? undefined : frame(v.w, v.h, 4);
-    flat?.svg.classList.add('pb-board');
-    const f = flat ?? frame({ drawing: scene!.node, lines: 4 });
-    const draw: DrawOptions = { space: options?.space };
+    const scene = config.scenes?.[base.id]?.(base, ctx) ?? playScene(base, config.colors, { space: options?.space });
+    const f = frame({ drawing: scene.node, lines: 4 });
 
     const kept = (t.kept ?? {}) as { reads?: Record<string, number> };
     const reads: Record<string, number> = { ...(kept.reads ?? {}) };
@@ -89,8 +85,7 @@ export function boardFigure(config: BoardConfig): FigureFactory {
       return label;
     };
     const render = (time: number) => {
-      if (scene) scene.draw(play, time);
-      else drawBoard(flat!.svg, play, time, config.colors, draw);
+      scene.draw(play, time);
       say(time);
     };
 
@@ -174,7 +169,7 @@ export function boardFigure(config: BoardConfig): FigureFactory {
     });
 
     const sliders: Slider[] = [time];
-    f.controls.append(...(scene?.controls ?? []));
+    f.controls.append(...(scene.controls ?? []));
     if (variants.length > 1) {
       const which = pills(base.variantLabel ?? 'What if', {
         options: variants.map((x) => x.label),

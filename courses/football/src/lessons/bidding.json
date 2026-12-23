@@ -46,54 +46,54 @@
           "id": "timeline",
           "caption": "Seven years of competing drafts, from the AFL's first to the merger.",
           "options": {
-            "events": [
+            "key": [{ "color": "defense", "label": "AFL" }, { "color": "offense", "label": "NFL" }, { "color": "steel", "label": "both" }], "events": [
               {
                 "at": 1959.6,
-                "label": "The AFL is founded",
+                "label": "The AFL is founded", "color": "defense",
                 "when": "Aug 1959"
               },
               {
                 "at": 1960.0,
-                "label": "Cannon signs twice",
+                "label": "Cannon signs twice", "color": "steel",
                 "when": "Nov 1959 and Jan 1960"
               },
               {
                 "at": 1964.0,
-                "label": "NBC's five-year, $36 million AFL contract",
+                "label": "NBC's five-year, $36 million AFL contract", "color": "defense",
                 "when": "Jan 1964"
               },
               {
                 "at": 1964.9,
-                "label": "The NFL's babysitters",
+                "label": "The NFL's babysitters", "color": "offense",
                 "when": "Nov 1964"
               },
               {
                 "at": 1965.0,
-                "label": "Namath signs with the Jets",
+                "label": "Namath signs with the Jets", "color": "defense",
                 "when": "Jan 1965"
               },
               {
                 "at": 1966.3,
-                "label": "Davis becomes AFL commissioner; Schramm and Hunt meet",
+                "label": "Davis becomes AFL commissioner; Schramm and Hunt meet", "color": "defense",
                 "when": "Apr 1966"
               },
               {
                 "at": 1966.4,
-                "label": "The Giants sign Gogolak",
+                "label": "The Giants sign Gogolak", "color": "offense",
                 "when": "May 1966"
               },
               {
                 "at": 1966.45,
-                "label": "The merger is announced",
+                "label": "The merger is announced", "color": "steel",
                 "when": "Jun 8, 1966"
               },
               {
                 "at": 1967.0,
-                "label": "Super Bowl I",
+                "label": "Super Bowl I", "color": "steel",
                 "when": "Jan 1967"
               }
             ],
-            "spacing": "even"
+            "spacing": "time"
           }
         }
       ]

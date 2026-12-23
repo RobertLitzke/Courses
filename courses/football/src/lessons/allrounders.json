@@ -126,30 +126,50 @@
             "events": [
               {
                 "at": 1926,
-                "label": "Nevers plays 1,714 of 1,740 minutes for Duluth"
+                "label": "Nevers plays 1,714 of 1,740 minutes for Duluth",
+                "color": "offense"
               },
               {
                 "at": 1929,
-                "label": "Nevers scores 40 points against the Bears"
+                "label": "Nevers scores 40 points against the Bears",
+                "color": "offense"
               },
               {
                 "at": 1949,
-                "label": "Bednarik drafted first overall"
+                "label": "Bednarik drafted first overall",
+                "color": "defense"
               },
               {
                 "at": 1950,
-                "label": "NFL adopts free substitution for good"
+                "label": "NFL adopts free substitution for good",
+                "color": "steel"
               },
               {
                 "at": 1960,
-                "label": "Bednarik's 58 minutes in the title game"
+                "label": "Bednarik's 58 minutes in the title game",
+                "color": "defense"
               },
               {
                 "at": 1967,
-                "label": "Bednarik enters the Hall of Fame"
+                "label": "Bednarik enters the Hall of Fame",
+                "color": "defense"
               }
             ],
-            "spacing": "time"
+            "spacing": "time",
+            "key": [
+              {
+                "color": "offense",
+                "label": "Nevers"
+              },
+              {
+                "color": "defense",
+                "label": "Bednarik"
+              },
+              {
+                "color": "steel",
+                "label": "the rules"
+              }
+            ]
           }
         },
         {

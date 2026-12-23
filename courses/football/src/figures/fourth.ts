@@ -18,7 +18,9 @@
 
 import { svg } from 'didactics/dom';
 import { figure, frame } from 'didactics/figure';
-import { label, line, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
+import { PAPER, sheet } from '../../../../models/diagram-art/src/sheet';
+import { words } from '../../../../models/diagram-art/src/type';
 import { COL, slider } from './kit';
 
 /** Expected points on first down, by yards from the goal line being attacked. */
@@ -72,56 +74,89 @@ export function fourthDown(toGoal: number, toGo: number): { go: number; fg?: num
 /** Where the ball is, as a broadcast would say it. */
 export const spot = (toGoal: number) => (toGoal === 50 ? 'midfield' : toGoal > 50 ? `your own ${100 - toGoal}` : `the opponent's ${toGoal}`);
 
-const W = 360;
-const H = 170;
-const BX = 118;
-const BW = 222;
+const [W, H] = [400, 312];
+const BX = 92;
+const BW = 296;
 const LO = -4;
 const HI = 6;
 const px = (v: number) => BX + ((v - LO) / (HI - LO)) * BW;
 
 const CHOICES = ['go', 'fg', 'punt'] as const;
+type Choice = (typeof CHOICES)[number];
 const NAMES = { go: 'Go for it', fg: 'Field goal', punt: 'Punt' };
 const COLORS = { go: COL.offense, fg: COL.ball, punt: COL.steel };
 
-export const fourthFigure = figure(['all'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+/** What each choice is worth, and which is worth the most. */
+function weigh(toGoal: number, toGo: number) {
+  const v = fourthDown(toGoal, toGo);
+  const options = CHOICES.filter((c) => v[c] !== undefined);
+  return { v, options, best: options.reduce<Choice>((a, b) => (v[b]! > v[a]! ? b : a), options[0]) };
+}
+
+/** The map: every spot on the field across, every distance up, each cell in the color of its best choice. */
+const MAP = { x: 92, y: 172, w: 296, h: 100 };
+const mx = (yard: number) => MAP.x + ((yard - 20) / 80) * MAP.w;
+const my = (toGo: number) => MAP.y + MAP.h - (toGo / 10) * MAP.h;
+function bestMap(): SVGElement {
   const g = svg('g');
-  f.svg.append(g);
+  for (let d = 1; d <= 10; d++) {
+    // One bar for each run of yards with the same answer.
+    let from = 20;
+    let was = weigh(80, d).best;
+    for (let yard = 21; yard <= 100; yard++) {
+      const now = yard < 100 ? weigh(100 - yard, d).best : undefined;
+      if (now === was) continue;
+      g.append(svg('rect', { x: mx(from), y: my(d), width: mx(yard) - mx(from) + 0.3, height: MAP.h / 10 + 0.3, fill: COLORS[was], opacity: 0.85 }));
+      from = yard;
+      was = now ?? was;
+    }
+  }
+  return g;
+}
+
+export const fourthFigure = figure(['all'], (_ctx, t) => {
+  const art = sheet(W, H, ...PAPER);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  const ink = (x: number, y: number, text: string, s: Parameters<typeof words>[3] = {}) => words(x, y, text, { edge: 'none', color: COL.ink, ...s });
+  const soft = (x: number, y: number, text: string, anchor: 'start' | 'middle' | 'end' = 'middle') => ink(x, y, text, { as: 'note', anchor, color: COL.soft });
+  art.svg.append(
+    bestMap(),
+    ink(12, 162, 'The best choice from every spot', { as: 'title' }),
+    soft(MAP.x - 8, MAP.y + 10, '10 to go', 'end'), soft(MAP.x - 8, MAP.y + MAP.h, '1 to go', 'end'),
+    ...[[20, 'own 20', 'start'], [50, 'midfield', 'middle'], [80, 'opp 20', 'middle']].map(([yard, name, anchor]) => soft(mx(yard as number), MAP.y + MAP.h + 15, name as string, anchor as 'start')),
+    soft(MAP.x + MAP.w, MAP.y + MAP.h + 15, 'goal', 'end'),
+    ...CHOICES.flatMap((c, i) => [svg('rect', { x: 92 + i * 100, y: H - 17, width: 11, height: 11, rx: 2, fill: COLORS[c] }), soft(108 + i * 100, H - 7, NAMES[c].toLowerCase(), 'start')]),
+    g,
+  );
   let toGoal = 72;
   let toGo = 2;
   const seen = new Set<string>((t.kept as string[] | undefined) ?? []);
   const fmt = (v: number) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
   const render = () => {
-    const v = fourthDown(toGoal, toGo);
-    const options = CHOICES.filter((c) => v[c] !== undefined);
-    const best = options.reduce((a, b) => (v[b]! > v[a]! ? b : a));
+    const { v, options, best } = weigh(toGoal, toGo);
     const bars = CHOICES.flatMap((c, i) => {
-      const y = 24 + i * 38;
+      const y = 32 + i * 27;
       const value = v[c];
-      if (value === undefined) {
-        const why = c === 'fg' ? 'too far to kick' : 'too close to punt';
-        return [label(BX - 8, y + 15, NAMES[c], { anchor: 'end', soft: true }), label(px(0) + 6, y + 15, why, { size: 'note', soft: true })];
-      }
-      const x0 = px(Math.min(0, value));
-      const w = Math.max(1, Math.abs(px(value) - px(0)));
+      const name = ink(BX - 8, y + 15, NAMES[c], { as: c === best ? 'name' : 'note', anchor: 'end' });
+      if (value === undefined) return [name, soft(px(0) + 8, y + 15, c === 'fg' ? 'too far to kick' : 'too close to punt', 'start')];
       return [
-        label(BX - 8, y + 15, NAMES[c], { anchor: 'end', bold: c === best }),
-        svg('rect', { x: x0, y, width: w, height: 22, fill: COLORS[c], rx: 3, 'fill-opacity': c === best ? 1 : 0.55 }),
-        label(value >= 0 ? px(value) + 5 : px(value) - 5, y + 15, fmt(value), value >= 0 ? { size: 'note', bold: c === best } : { size: 'note', anchor: 'end', bold: c === best }),
+        name,
+        svg('rect', { x: px(Math.min(0, value)), y, width: Math.max(1, Math.abs(px(value) - px(0))), height: 21, fill: COLORS[c], rx: 3, opacity: c === best ? 1 : 0.5 }),
+        ink(value >= 0 ? px(value) + 6 : px(value) - 6, y + 15.5, fmt(value), { as: c === best ? 'title' : 'note', anchor: value >= 0 ? 'start' : 'end' }),
       ];
     });
-    const ticks = Array.from({ length: HI - LO + 1 }, (_, i) => LO + i).flatMap((n) => [
-      line(px(n), 134, px(n), 139, COL.soft, 1),
-      label(px(n), 152, n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0', { size: 'note', anchor: 'middle', soft: true }),
-    ]);
+    const [sx, sy] = [mx(100 - toGoal), my(Math.min(toGo, 10)) + MAP.h / 20];
     redraw(
       g,
-      label(W / 2, 14, `Fourth and ${toGo >= toGoal ? 'goal' : toGo} from ${spot(toGoal)}`, { anchor: 'middle', bold: true }),
-      line(px(0), 20, px(0), 134, COL.soft, 1),
+      ink(12, 21, `Fourth and ${toGo >= toGoal ? 'goal' : toGo} from ${spot(toGoal)}`, { as: 'title' }),
+      ...[-4, -2, 2, 4, 6].map((n) => svg('line', { x1: px(n), x2: px(n), y1: 30, y2: 114, stroke: COL.ink, opacity: 0.12 })),
       ...bars,
-      ...ticks,
-      label(BX + BW / 2, 167, 'expected points of the next score', { size: 'note', anchor: 'middle', soft: true }),
+      svg('line', { x1: px(0), x2: px(0), y1: 28, y2: 114, stroke: COL.ink, 'stroke-width': 1.5 }),
+      ...[-4, -2, 0, 2, 4, 6].map((n) => soft(px(n), 127, n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0', n === 6 ? 'end' : n === -4 ? 'start' : 'middle')),
+      soft(px(1), 141, 'expected points of the next score'),
+      svg('path', { d: `M${sx} ${MAP.y}V${MAP.y + MAP.h}M${MAP.x} ${sy}H${MAP.x + MAP.w}`, stroke: '#ffffff', 'stroke-width': 1, opacity: 0.65 }),
+      svg('circle', { cx: sx, cy: sy, r: 6.5, fill: COLORS[best], stroke: '#ffffff', 'stroke-width': 2.4 }),
     );
     const others = options.filter((c) => c !== best).map((c) => `${NAMES[c].toLowerCase()} ${fmt(v[c]!)}`);
     f.readout.textContent =

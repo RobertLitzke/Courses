@@ -58,34 +58,55 @@
             "events": [
               {
                 "at": 1957,
-                "label": "Parker joins the Colts"
+                "label": "Parker joins the Colts",
+                "color": "offense"
               },
               {
                 "at": 1958,
-                "label": "Colts win the title with Parker at left tackle"
+                "label": "Colts win the title with Parker at left tackle",
+                "color": "offense"
               },
               {
                 "at": 1963,
-                "label": "Parker moves to guard"
+                "label": "Parker moves to guard",
+                "color": "offense"
               },
               {
                 "at": 1971,
-                "label": "Gregg retires after 188 straight games"
+                "label": "Gregg retires after 188 straight games",
+                "color": "good"
               },
               {
                 "at": 1973,
-                "label": "Parker, the first pure offensive lineman in the Hall"
+                "label": "Parker, the first pure offensive lineman in the Hall",
+                "color": "offense"
               },
               {
                 "at": 1977,
-                "label": "The head slap is banned"
+                "label": "The head slap is banned",
+                "color": "defense"
               },
               {
                 "at": 1978,
-                "label": "Blockers allowed to extend their arms"
+                "label": "Blockers allowed to extend their arms",
+                "color": "defense"
               }
             ],
-            "spacing": "time"
+            "spacing": "time",
+            "key": [
+              {
+                "color": "offense",
+                "label": "Parker"
+              },
+              {
+                "color": "good",
+                "label": "Gregg"
+              },
+              {
+                "color": "defense",
+                "label": "the rules"
+              }
+            ]
           }
         },
         {

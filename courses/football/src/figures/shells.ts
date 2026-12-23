@@ -10,7 +10,8 @@
 // shapes; a real zone defender moves with the routes (lesson 31).
 
 import { figure, frame, pills } from 'didactics/figure';
-import { drawBoard, K } from 'playboard/draw';
+import type { DrawOptions } from 'playboard/draw';
+import { playScene } from 'playboard/tilt';
 import type { Key, PlayerDef } from 'playboard/play';
 import { COL } from './kit';
 import { LINE, def, lineup, off } from './lineups';
@@ -112,12 +113,15 @@ export const coverageFigure = figure(['explore'], (_ctx, t) => {
   const seen = new Set<string>((t.kept as string[] | undefined) ?? []);
   let c = 3;
   let p = 0;
-  const f = frame((VIEW[1] - VIEW[0]) * K, (VIEW[3] - VIEW[2]) * K, 4);
-  f.svg.classList.add('pb-board');
+  let marks: DrawOptions = {};
+  const board = () => lineup('coverage', [...patternOffense(p), ...COVERAGE[c].defense], VIEW);
+  const scene = playScene(board(), COL, { marks: () => marks, trace: ['X', 'H', 'Y', 'Z', 'RB'] });
+  const f = frame({ drawing: scene.node, lines: 4 });
   const render = () => {
     const cov = COVERAGE[c];
     const [x, y, hw, hh, why] = OPEN[c][p];
-    drawBoard(f.svg, { ...lineup('coverage', [...patternOffense(p), ...cov.defense], VIEW), toGain: undefined }, 0, COL, { clock: false, zones: cov.zones, links: cov.links, space: [[x, y, hw, hh]] });
+    marks = { zones: cov.zones, links: cov.links, space: [[x, y, hw, hh]] };
+    scene.draw(board(), 0);
     f.readout.textContent = `${COVERS[c]}, ${PATTERNS[p].toLowerCase()}. ${why}`;
     seen.add(`${c}-${p}`);
     t.keep([...seen]);

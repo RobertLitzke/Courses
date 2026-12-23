@@ -13,36 +13,53 @@
 // the safeties down and watches the unblocked defenders appear.
 
 import { svg } from 'didactics/dom';
-import { label, line, still } from 'didactics/draw';
 import { figure, frame, guessFirst, slider } from 'didactics/figure';
-import { drawBoard, K } from 'playboard/draw';
 import type { PlayerDef } from 'playboard/play';
+import { path, playScene, tiltedScene } from 'playboard/tilt';
+import { words } from '../../../../models/diagram-art/src/type';
 import { COL } from './kit';
 import { LINE, def, lineup, off } from './lineups';
 
-const GAP_VIEW = [-8.4, 8.4, -3.6, 4.6] as const;
+const GAP_VIEW = [-7.6, 7.6, -4.2, 5.4] as const;
 
 export const TECHNIQUES: [string, number][] = [['0', 0], ['1', 0.6], ['2i', 1.2], ['2', 1.8], ['3', 2.4], ['4i', 3.0], ['4', 3.6], ['5', 4.2], ['7', 4.8], ['6', 5.4], ['9', 6.0]];
 
 export function gapsStill(): { node: HTMLElement } {
-  const v = { w: 16.8 * K, h: 8.2 * K, px: (x: number) => (x - GAP_VIEW[0]) * K, py: (y: number) => (GAP_VIEW[3] - y) * K };
-  const s = still(v.w, v.h);
-  const players = [...LINE(), off('TEL', 'Y', -5.4, -1), off('TE', 'Y', 5.4, -1)];
-  drawBoard(s.svg, lineup('gaps', players, GAP_VIEW), 0, COL, { clock: false });
-  const extra: SVGElement[] = [];
-  // Gaps, lettered on the line between the blockers.
-  const gaps: [string, number][] = [['A', 0.9], ['B', 2.7], ['C', 4.5], ['D', 6.9]];
-  for (const [g, x] of gaps) for (const sx of [-1, 1]) extra.push(label(v.px(sx * x), v.py(-2.5) + 4, g, { anchor: 'middle', bold: true, fill: COL.first, size: 'small' }));
-  // Techniques, on the right side, on two rows so the shades and the head-up spots don't collide.
-  extra.push(label(v.px(-8.1), v.py(3.4) + 3, 'technique', { size: 'small', fill: '#ffffff' }));
-  TECHNIQUES.forEach(([n, x], i) => {
-    const y = i % 2 ? 1.5 : 3.1;
-    extra.push(line(v.px(x), v.py(0.15), v.px(x), v.py(y - 0.5), '#ffffff', 0.8, { 'stroke-opacity': 0.6 }));
-    extra.push(svg('circle', { cx: v.px(x), cy: v.py(y), r: 6.4, fill: COL.defense, stroke: '#fff', 'stroke-width': 0.8 }));
-    extra.push(label(v.px(x), v.py(y) + 3, n, { anchor: 'middle', bold: true, fill: '#ffffff', attrs: { 'font-size': n.length > 1 ? 6.5 : 8 } }));
+  const play = lineup('gaps', [...LINE(), off('TEL', 'Y', -5.4, -1), off('TE', 'Y', 5.4, -1)], GAP_VIEW);
+  const scene = tiltedScene(play, COL, {
+    view: GAP_VIEW, h: 262, far: 0.95, trace: [], disc: 1.45, lines: false,
+    under: ({ view: v }) => {
+      // Each gap is a lane through the line, in the same color on both sides of the center.
+      const lanes: [string, number, number][] = [['A', 0.45, 1.35], ['B', 2.25, 3.15], ['C', 4.05, 4.95], ['D', 5.85, 7.5]];
+      return lanes.flatMap(([g, x0, x1]) => [-1, 1].flatMap((side) => {
+        const [cx, cy] = v.at((side * (x0 + x1)) / 2, -3.1);
+        return [
+          svg('path', { d: `${path(v, [[side * x0, -3.7], [side * x0, 0], [side * x1, 0], [side * x1, -3.7]])}Z`, fill: COL.first, opacity: 0.22 }),
+          words(cx, cy + 6, g, { as: 'title', anchor: 'middle', color: COL.first }),
+        ];
+      }));
+    },
+    notes: ({ view: v }) => TECHNIQUES.flatMap(([n, x], i) => {
+      // On two rows, so the shoulders and the head-up spots don't collide: head up in the far row, a shoulder in the near one.
+      const y = i % 2 ? 1.75 : 3.7;
+      const [cx, cy] = v.at(x, y);
+      const [lx, ly] = v.at(x, 0.05);
+      return [
+        svg('line', { x1: cx, y1: cy, x2: lx, y2: ly, stroke: '#ffffff', 'stroke-width': 1, opacity: 0.55 }),
+        svg('circle', { cx, cy: cy + 2, r: 11.5, fill: '#7a221c' }),
+        svg('circle', { cx, cy, r: 11.5, fill: COL.defense, stroke: '#ffd9d2', 'stroke-width': 1 }),
+        words(cx, cy + 4.6, n, { as: 'name', anchor: 'middle', edge: 'none', color: '#ffffff' }),
+      ];
+    }).concat([
+      words(12, 30, 'Where a defender stands', { as: 'title' }),
+      words(12, 49, 'even: head up on a blocker', { as: 'note' }),
+      words(12, 65, 'odd: on his outside shoulder', { as: 'note' }),
+      words(12, 81, 'i: on his inside shoulder', { as: 'note' }),
+      words(12, 254, 'gaps between the blockers', { as: 'note', color: COL.first }),
+    ]),
   });
-  s.svg.append(...extra);
-  return { node: s.node };
+  scene.draw(play, 0);
+  return { node: scene.node };
 }
 
 /** The box: from just outside the tight end on one side to the same on the other, up to about seven yards deep. */
@@ -90,15 +107,25 @@ export function sayBox(box: number): string {
 }
 
 export const boxFigure = figure(['count'], (_ctx, t) => {
-  const v = { w: 32 * K, h: 22 * K };
-  const f = frame(v.w, v.h, 4);
-  f.svg.classList.add('pb-board');
-  const render = (box: number) => {
-    drawBoard(f.svg, lineup('box', [...offense(), ...boxDefense(box)], [-16, 16, -8, 14]), 0, COL, { clock: false });
-    const px = (x: number) => (x + 16) * K, py = (y: number) => (14 - y) * K;
-    const rect = svg('rect', { x: px(BOX.x0), y: py(BOX.y1), width: (BOX.x1 - BOX.x0) * K, height: (BOX.y1 - BOX.y0) * K, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '6 4' });
-    const tag = label(px(BOX.x1) + 4, py(BOX.y1) + 10, `box: ${box}`, { fill: '#ffffff', bold: true, size: 'small' });
-    f.svg.querySelector('.pb-players')?.before(rect, tag);
+  let box = 6;
+  const board = () => lineup('box', [...offense(), ...boxDefense(box)], [-16, 16, -8, 14]);
+  const scene = playScene(board(), COL, {
+    h: 278, top: 34,
+    under: ({ view: v }) => [svg('path', { d: `${path(v, [[BOX.x0, BOX.y0], [BOX.x1, BOX.y0], [BOX.x1, BOX.y1], [BOX.x0, BOX.y1]])}Z`, fill: '#ffffff', 'fill-opacity': 0.1, stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-dasharray': '7 5' })],
+    notes: ({ view: v }) => {
+      const free = Math.max(0, box - BLOCKERS);
+      return [
+        svg('rect', { x: 0, y: 0, width: v.w, height: 30, fill: '#1a2a30' }),
+        words(10, 20, `${box} in the box`, { as: 'title' }),
+        words(200, 20, `${BLOCKERS} blockers`, { as: 'name', anchor: 'middle' }),
+        words(390, 20, free ? `${free} unblocked` : 'nobody free', { as: 'name', anchor: 'end', color: free ? COL.ball : '#ffffff' }),
+      ];
+    },
+  });
+  const f = frame({ drawing: scene.node, lines: 4 });
+  const render = (n: number) => {
+    box = n;
+    scene.draw(board(), 0);
     if (open()) f.readout.textContent = sayBox(box);
     if (box === 8) t.done();
   };

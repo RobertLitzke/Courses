@@ -1,7 +1,7 @@
 // Pictures of each figure in a list, before (top row) and after (bottom row),
 // at its start and in each of its `states`, at phone width: one PNG a figure.
 // npm run redraw:shots -- <list> <out folder> [key …]
-// Needs Playwright on the path (NODE_PATH=$(npm root -g) in a cloud session).
+// SIDE=after (or before) takes that row alone. Needs Playwright on the path (NODE_PATH=$(npm root -g) in a cloud session).
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -25,12 +25,12 @@ async function row(it, side) {
   const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1.5 });
   page.on('pageerror', (e) => console.log(it.key, side, 'ERROR', e.message));
   page.on('console', (m) => m.type() === 'error' && !/Failed to load/.test(m.text()) && console.log(it.key, side, m.text()));
+  await page.goto(`${base}?only=${encodeURIComponent(it.key)}`);
+  await page.waitForSelector('.place > *', { timeout: 60000 });
   const shots = [];
   for (const state of ['', ...(it.states ?? [])]) {
-    await page.goto(`${base}?only=${encodeURIComponent(it.key)}`);
-    await page.waitForSelector('.place > *', { timeout: 60000 });
-    if (side === 'before') await page.click('.versions button');
-    await page.waitForTimeout(500);
+    await page.evaluate((i) => document.querySelector('.place').dispatchEvent(new CustomEvent('fresh', { detail: i })), side === 'after' ? 1 : 0);
+    await page.waitForTimeout(350);
     if (state) {
       const problem = await page.evaluate(async (s) => {
         const f = document.querySelector('.place');
@@ -55,7 +55,7 @@ async function row(it, side) {
 }
 
 async function sheet(it) {
-  const rows = [await row(it, 'before'), await row(it, 'after')];
+  const rows = await Promise.all((process.env.SIDE ? [process.env.SIDE] : ['before', 'after']).map((side) => row(it, side)));
   const sized = await Promise.all(rows.map((r) => Promise.all(r.map(async (b) => ({ input: b, ...(await sharp(b).metadata()) })))));
   const gap = 12;
   let top = gap;

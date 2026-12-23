@@ -11,10 +11,12 @@
 // `personnel` picks an offensive personnel group (21, 12, 11, 10) and shows
 // the defensive package that usually answers it: base 4-3, nickel or dime.
 
-import { el } from 'didactics/dom';
+import { el, svg } from 'didactics/dom';
 import { figure, frame, pills } from 'didactics/figure';
 import { drawBoard } from 'playboard/draw';
+import { playScene } from 'playboard/tilt';
 import { eligible, onLine } from 'playboard/rules';
+import { words } from '../../../../models/diagram-art/src/type';
 import { COL } from './kit';
 import { LINE, def, lineup, off } from './lineups';
 import { fourThree } from '../plays/defense';
@@ -143,10 +145,30 @@ export const PERSONNEL = [
 
 export const personnelFigure = figure(['pick'], (_ctx, t) => {
   const seen = new Set<number>((t.kept as number[] | undefined) ?? []);
-  const f = frame(32 * 12, 22 * 12, 4);
-  const render = (i: number) => {
+  let i = 2;
+  const board = () => lineup(PERSONNEL[i].name, [...PERSONNEL[i].offense(), ...PERSONNEL[i].defense()], [-16, 16, -8.5, 14.5]);
+  // The men the group's two digits count, and the defensive backs who came on to answer the receivers.
+  const scene = playScene(board(), COL, {
+    h: 306, top: 34,
+    marks: () => ({ ringed: board().players.filter((p) => ['FB', 'TB', 'RB', 'TE', 'TE2', 'N', 'D'].includes(p.id) || (p.side === 'offense' && p.id === 'Y')).map((p) => p.id) }),
+    notes: ({ view: v }) => {
+      const [backs, ends] = [...PERSONNEL[i].name].map(Number);
+      const count = (n: number, one: string) => `${n || 'no'} ${one}${n === 1 ? '' : 's'}`;
+      const extra = board().players.filter((p) => p.id === 'N' || p.id === 'D').length;
+      return [
+        svg('rect', { x: 0, y: 0, width: v.w, height: 30, fill: '#1a2a30' }),
+        words(10, 20, `${4 + extra} defensive backs`, { as: 'title', color: '#ffd9d2' }),
+        words(390, 20, ['base defense', 'nickel: N came on', 'dime: N and D came on'][extra], { as: 'note', anchor: 'end' }),
+        words(10, v.h - 27, `${count(backs, 'back')}, ${count(ends, 'tight end')}`, { as: 'title', color: '#cfe0ff' }),
+        words(10, v.h - 10, `and ${5 - backs - ends} wide receivers`, { as: 'note' }),
+      ];
+    },
+  });
+  const f = frame({ drawing: scene.node, lines: 5 });
+  const render = (n: number) => {
+    i = n;
     const g = PERSONNEL[i];
-    drawBoard(f.svg, lineup(g.name, [...g.offense(), ...g.defense()], [-16, 16, -8, 14]), 0, COL, { clock: false });
+    scene.draw(board(), 0);
     f.readout.textContent = g.say;
     seen.add(i);
     t.keep([...seen]);
@@ -154,7 +176,6 @@ export const personnelFigure = figure(['pick'], (_ctx, t) => {
   };
   const p = pills('Personnel', { options: PERSONNEL.map((g) => g.name), value: 2, onInput: render, color: COL.offense });
   f.controls.append(p.node);
-  f.svg.classList.add('pb-board');
   render(2);
   return f.node;
 });

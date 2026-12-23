@@ -53,6 +53,8 @@ for (const it of list.items) {
     it.was ? el('p.why', {}, el('b', {}, 'Was: '), it.was) : '',
     it.now ? el('p.why', {}, el('b', {}, 'Now: '), it.now) : '',
     el('div.versions', { role: 'group', 'aria-label': 'Version of the diagram' }, ...tabs), place));
+  // The picture tool asks for a figure built afresh.
+  place.addEventListener('fresh', (e) => { const i = (e as CustomEvent<number>).detail; built[i] = undefined; show(i); });
   // A long page builds each figure as it comes near.
   if (only || typeof IntersectionObserver === 'undefined') show(1);
   else {

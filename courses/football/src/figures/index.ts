@@ -24,6 +24,7 @@ import { coverageFigure } from './shells';
 import { passRulesFigure, scoringFigure } from './rulebook';
 import { rulesYearsStill } from './rules-years';
 import { fourthFigure } from './fourth';
+import { driveFigure } from './drive';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),
@@ -43,5 +44,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   scoring: scoringFigure,
   'pass-rules': passRulesFigure,
   fourth: fourthFigure,
+  // The Ice Bowl's last drive, the course's one played timeline, is a drive chart.
+  'timeline-live': driveFigure,
   'rules-years': rulesYearsStill as unknown as FigureFactory,
 };

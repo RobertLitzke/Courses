@@ -5,7 +5,9 @@
 // Numbering differs from team to team.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, still } from 'didactics/draw';
+import { tilt, tiltedField, path, TURF } from 'playboard/tilt';
+import { stillSheet } from '../../../../models/diagram-art/src/sheet';
+import { words } from '../../../../models/diagram-art/src/type';
 import { COL } from './kit';
 
 /** Each route as yards from the receiver's spot: x toward the middle of the field, y downfield. */
@@ -22,33 +24,34 @@ export const TREE: { n: string; name: string; pts: [number, number][]; at?: [num
   { n: '9', name: 'go', pts: [[0, 0], [0, 21]] },
 ];
 
+const TOWARD = { side: '#ffd257', middle: '#ffffff' } as const;
+
 export function routeTreeStill(): { node: HTMLElement } {
-  const S = 12;
-  const X0 = -13, X1 = 14, Y0 = -3, Y1 = 23;
-  const W = (X1 - X0) * S, H = (Y1 - Y0) * S;
-  const px = (x: number) => (x - X0) * S, py = (y: number) => (Y1 - y) * S;
-  const s = still(W, H);
-  const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.turf })];
-  for (let y = 5; y < Y1; y += 10) parts.push(svg('rect', { x: 0, y: py(y + 5), width: W, height: 5 * S, fill: COL.turf2 }));
-  for (let y = 5; y < Y1; y += 5) parts.push(line(0, py(y), W, py(y), COL.chalk, 1.2, { 'stroke-opacity': 0.6 }));
-  parts.push(line(0, py(0), W, py(0), COL.los, 2.5));
+  const [W, H] = [400, 372];
+  const v = tilt([-12.5, 15, -3.4, 23.6], W, H, { far: 0.92 });
+  const art = stillSheet(W, H, TURF);
+  const add = (...e: SVGElement[]) => art.svg.append(...e);
+  add(tiltedField(v, COL));
+  // The depths, which are half of what a route is.
+  for (const y of [5, 10, 15, 20]) add(words(W - 8, v.at(0, y)[1] - 4, y === 20 ? '20 yards' : String(y), { as: 'note', anchor: 'end', color: '#dfe9e4' }));
   for (const r of TREE) {
-    const pts = r.pts.map(([x, y]) => [px(x), py(y)] as [number, number]);
-    parts.push(polyline(pts, COL.chalk, 2));
+    const color = r.n === '9' ? '#ffffff' : Number(r.n) % 2 ? TOWARD.side : TOWARD.middle;
+    const pts = r.pts.map(([x, y]) => v.at(x, y));
+    add(svg('path', { d: path(v, r.pts), fill: 'none', stroke: color, 'stroke-width': 2.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
     const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
     const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
-    parts.push(svg('path', { d: `M${b[0]} ${b[1]}L${b[0] - ux * 7 - uy * 4.5} ${b[1] - uy * 7 + ux * 4.5}L${b[0] - ux * 7 + uy * 4.5} ${b[1] - uy * 7 - ux * 4.5}Z`, fill: COL.chalk }));
-    const lx = r.at ? px(r.at[0]) : b[0] + ux * 11, ly = r.at ? py(r.at[1]) : b[1] + uy * 11 + 4;
-    const anchor = r.at ? 'end' : ux > 0.3 ? undefined : ux < -0.3 ? 'end' : 'middle';
-    parts.push(label(lx, ly, `${r.n} ${r.name}`, { anchor, bold: true, size: 'small', fill: '#ffffff', halo: COL.turf }));
+    add(svg('path', { d: `M${b[0] + ux * 3} ${b[1] + uy * 3}L${b[0] - ux * 7 - uy * 5} ${b[1] - uy * 7 + ux * 5}L${b[0] - ux * 7 + uy * 5} ${b[1] - uy * 7 - ux * 5}Z`, fill: color }));
+    const [lx, ly] = r.at ? v.at(...r.at) : [b[0] + ux * 13, b[1] + uy * 13 + 4];
+    add(words(lx, ly, `${r.n} ${r.name}`, { as: 'name', anchor: r.at ? 'end' : ux > 0.3 ? 'start' : ux < -0.3 ? 'end' : 'middle', color }));
   }
-  parts.push(
-    svg('circle', { cx: px(0), cy: py(-1), r: 9, fill: COL.offense, stroke: 'rgba(0,0,0,0.35)' }),
-    label(px(0), py(-1) + 3.4, 'X', { anchor: 'middle', bold: true, fill: '#ffffff' }),
-    label(px(X0) + 6, py(-2.3), '← sideline', { size: 'small', fill: '#ffffff' }),
-    label(px(X1) - 6, py(-2.3), 'middle of the field →', { size: 'small', fill: '#ffffff', anchor: 'end' }),
+  const [cx, cy] = v.at(0, -1);
+  add(
+    svg('ellipse', { cx, cy: cy + 3, rx: 12, ry: 10, fill: '#101f3d' }),
+    svg('ellipse', { cx, cy, rx: 12, ry: 10, fill: COL.offense, stroke: '#0f1420', 'stroke-opacity': 0.5 }),
+    words(cx, cy + 4.5, 'X', { as: 'name', anchor: 'middle', edge: 'none', color: '#ffffff' }),
+    words(10, H - 7, '← odd: toward the sideline', { color: TOWARD.side }),
+    words(W - 10, H - 7, 'even: toward the middle →', { anchor: 'end' }),
   );
-  s.svg.append(...parts);
-  return { node: s.node };
+  return { node: art.node };
 }

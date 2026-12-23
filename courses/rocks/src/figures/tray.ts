@@ -7,7 +7,6 @@ import { trayFigure } from 'specimens/tray';
 import type { TrayOptions } from 'specimens/tray';
 import { WRITTEN } from '../lessons';
 import { store } from '../store';
-import { COL } from './kit';
 
 /** The species a lesson's trays open, by lesson id. */
 function traySpecies(): Map<string, { n: number; species: string[] }> {
@@ -28,7 +27,8 @@ export function earlierSpecies(lesson: string): string[] {
 }
 
 export const trayFig = trayFigure({
-  colors: { ink: COL.ink, soft: COL.soft, paper: COL.paper, grid: 'rgba(38, 33, 29, 0.22)', good: COL.good, bad: COL.bad, you: COL.you },
+  // Lighter than the course's own green and orange, for the dusk ground.
+  colors: { good: '#a5e0a8', you: '#ffb45e' },
   read: () => store.get().tray,
   write: (id, rec) => void store.update((s) => ({ ...s, tray: { ...s.tray, [id]: rec } })),
   earlier: earlierSpecies,

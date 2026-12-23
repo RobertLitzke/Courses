@@ -1,0 +1,827 @@
+{
+ "title": "rocks",
+ "items": [
+  {
+   "course": "rocks",
+   "lesson": "colour",
+   "id": "gem-colours",
+   "title": "Three minerals that are colourless when pure alongside the t"
+  },
+  {
+   "course": "rocks",
+   "lesson": "colour",
+   "id": "chromium",
+   "title": "White light passing through a crystal with a trace of chromi"
+  },
+  {
+   "course": "rocks",
+   "lesson": "colour",
+   "id": "streak",
+   "title": "Minerals rubbed on unglazed porcelain."
+  },
+  {
+   "course": "rocks",
+   "lesson": "colour",
+   "id": "tray",
+   "title": "Test each stone with your tools, then name it or pick the tw",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "gold",
+   "id": "pan",
+   "title": "A pan of stream gravel, swirled under water, with a tally of"
+  },
+  {
+   "course": "rocks",
+   "lesson": "gold",
+   "id": "tray",
+   "title": "Any test you like, then a name, or a short list of names.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "feldspar",
+   "id": "lens-granite",
+   "title": "A wet granite seen through a 10x hand lens, highlighting the"
+  },
+  {
+   "course": "rocks",
+   "lesson": "feldspar",
+   "id": "kiln",
+   "title": "A porcelain cup fired with a candle behind it. The body is k"
+  },
+  {
+   "course": "rocks",
+   "lesson": "feldspar",
+   "id": "tray",
+   "title": "Feldspars, quartz, and micas, including unusual colours and ",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "labradorite",
+   "id": "layers",
+   "title": "Light reflected from the thin layers inside labradorite, and"
+  },
+  {
+   "course": "rocks",
+   "lesson": "labradorite",
+   "id": "tray",
+   "title": "Turn each stone in the light before naming it.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "fibre",
+   "id": "silicates",
+   "title": "Silicon–oxygen tetrahedra (oxygen red, silicon blue) joined "
+  },
+  {
+   "course": "rocks",
+   "lesson": "fibre",
+   "id": "tray",
+   "title": "Dark minerals and their look-alikes.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "flint",
+   "id": "knap",
+   "title": "A flint core seen edge on, struck from above. Set the angle "
+  },
+  {
+   "course": "rocks",
+   "lesson": "flint",
+   "id": "agate",
+   "title": "An agate cut in half: bands of chalcedony grown inward from "
+  },
+  {
+   "course": "rocks",
+   "lesson": "flint",
+   "id": "tray",
+   "title": "Fine-grained quartz and its lookalikes.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "geode",
+   "id": "steno",
+   "title": "Three quartz crystals, cut across the column. The sides have"
+  },
+  {
+   "course": "rocks",
+   "lesson": "geode",
+   "id": "grower",
+   "title": "A crystal of a cubic mineral, such as salt, fluorite or pyri"
+  },
+  {
+   "course": "rocks",
+   "lesson": "geode",
+   "id": "geode",
+   "title": "A geode in lava, cut through: a chalcedony rind on the wall "
+  },
+  {
+   "course": "rocks",
+   "lesson": "geode",
+   "id": "tray",
+   "title": "Crystals that grew into open space, with an earlier stone am",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "copper",
+   "id": "ophiolite",
+   "title": "An ophiolite: a slice of old ocean floor, from the sea-floor"
+  },
+  {
+   "course": "rocks",
+   "lesson": "copper",
+   "id": "tray",
+   "title": "Green rocks of the old ocean floor, the copper minerals, and",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "texture",
+   "id": "textures",
+   "title": "Six rocks seen through a hand lens, one at a time. Sort each"
+  },
+  {
+   "course": "rocks",
+   "lesson": "texture",
+   "id": "tray",
+   "title": "Rocks from the three families, with an earlier stone among t",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "granite",
+   "id": "cooling",
+   "title": "A melt cooling to rock, seen through a lens. Choose the melt"
+  },
+  {
+   "course": "rocks",
+   "lesson": "granite",
+   "id": "igneous-grid",
+   "title": "The igneous grid: coarse rocks above, fine below, from pale "
+  },
+  {
+   "course": "rocks",
+   "lesson": "granite",
+   "id": "tray",
+   "title": "Coarse igneous rocks, a kitchen lookalike, and an earlier st",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "lava",
+   "id": "bubbles",
+   "title": "A piece of frozen lava froth dropped into water. Choose the "
+  },
+  {
+   "course": "rocks",
+   "lesson": "lava",
+   "id": "tray",
+   "title": "Fine-grained and glassy volcanic rocks, with an earlier ston",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "sandstone",
+   "id": "grain-size",
+   "title": "The Wentworth grain-size scale, on a scale that multiplies a"
+  },
+  {
+   "course": "rocks",
+   "lesson": "sandstone",
+   "id": "sand",
+   "title": "Sand seen through a lens after being carried from its source"
+  },
+  {
+   "course": "rocks",
+   "lesson": "sandstone",
+   "id": "tray",
+   "title": "Sedimentary rocks from fine to coarse, with an earlier stone",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "limestone",
+   "id": "fossil-limestone",
+   "title": "Wet fossil limestone showing crinoid stems, brachiopod shell"
+  },
+  {
+   "course": "rocks",
+   "lesson": "limestone",
+   "id": "tray",
+   "title": "Pale rocks of old seabeds and their minerals, with an earlie",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "slate",
+   "id": "squeeze",
+   "title": "A block of layered mud compressed from the sides and heated."
+  },
+  {
+   "course": "rocks",
+   "lesson": "slate",
+   "id": "tray",
+   "title": "Metamorphic rocks with foliation, two lookalikes, and an ear",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "marble",
+   "id": "through-grains",
+   "title": "A crack in sandstone winds around the grains through weaker "
+  },
+  {
+   "course": "rocks",
+   "lesson": "marble",
+   "id": "tray",
+   "title": "Metamorphic rocks without foliation, their parent rocks, and",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "cobbles",
+   "id": "trail",
+   "title": "Bags of glacial gravel on a grid, each showing how many indi"
+  },
+  {
+   "course": "rocks",
+   "lesson": "cobbles",
+   "id": "tray",
+   "title": "A mixed gravel bar: rocks from all three families, plus a fe",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "fake",
+   "id": "growth-lines",
+   "title": "A natural ruby (left) and a flame-grown ruby (right) under m"
+  },
+  {
+   "course": "rocks",
+   "lesson": "fake",
+   "id": "tray",
+   "title": "Natural and synthetic gems, imitations and a treated stone.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "graves",
+   "id": "headstones",
+   "title": "Four headstones carved in the same year. Adjust the age and "
+  },
+  {
+   "course": "rocks",
+   "lesson": "graves",
+   "id": "tray",
+   "title": "Stones from every lesson.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "chladni",
+   "id": "strewn",
+   "title": "Stones from a single fireball, sorted by air drag as they fa"
+  },
+  {
+   "course": "rocks",
+   "lesson": "chladni",
+   "id": "meteorite",
+   "title": "The outside of a stony meteorite, a sawn slice of one, and a"
+  },
+  {
+   "course": "rocks",
+   "lesson": "chladni",
+   "id": "tray",
+   "title": "Rocks brought in as possible meteorites, including two real ",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "meteorwrong",
+   "id": "meteorwrong",
+   "title": "The usual meteorwrongs against a stony meteorite, check by c"
+  },
+  {
+   "course": "rocks",
+   "lesson": "meteorwrong",
+   "id": "tray",
+   "title": "Suspected meteorites: slag, rusty iron oxides (limonite and ",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "canadian-stones",
+   "id": "sources",
+   "title": "The main source regions for Puget Sound beach stones and how"
+  },
+  {
+   "course": "rocks",
+   "lesson": "canadian-stones",
+   "id": "tray",
+   "title": "A handful of cobbles from a Puget Sound beach.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "cascades",
+   "id": "volcano",
+   "title": "A Cascade volcano and what it leaves around it. A schematic,"
+  },
+  {
+   "course": "rocks",
+   "lesson": "cascades",
+   "id": "tray",
+   "title": "Cascade lavas, pumice and tuff, plus one stone brought south",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "vantage",
+   "id": "flow",
+   "title": "A single basalt flow in a road cut along the Columbia at Van"
+  },
+  {
+   "course": "rocks",
+   "lesson": "vantage",
+   "id": "tray",
+   "title": "Gravel from the Columbia basin: basalts, petrified wood and ",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "twin-sisters",
+   "id": "dunite",
+   "title": "A split dunite cobble beside serpentinite, the rock olivine "
+  },
+  {
+   "course": "rocks",
+   "lesson": "twin-sisters",
+   "id": "tray",
+   "title": "Gravel below the Twin Sisters: olivine, serpentinite and old",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "agates",
+   "id": "backlight",
+   "title": "A patch of beach gravel and a low sun you can swing around y"
+  },
+  {
+   "course": "rocks",
+   "lesson": "agates",
+   "id": "tray",
+   "title": "A gravel beach: agates, jasper and their look-alikes.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "stone-walk",
+   "id": "tray",
+   "title": "Building and paving stones from a Northwest downtown.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "ruston",
+   "id": "furnace",
+   "title": "A copper smelting furnace in section: the melt separates int"
+  },
+  {
+   "course": "rocks",
+   "lesson": "ruston",
+   "id": "tray",
+   "title": "A beach below an old smelter: slag alongside the stones peop",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "wa-collecting",
+   "id": "tray",
+   "title": "Stones from across the Pacific Northwest.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "sea-gardens",
+   "id": "stromatolite",
+   "title": "Stromatolites seen from the side, as in a cliff or a sawn sl"
+  },
+  {
+   "course": "rocks",
+   "lesson": "sea-gardens",
+   "id": "tray",
+   "title": "The old sea floor around Saratoga: stromatolites, limestone,",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "springs",
+   "id": "springs",
+   "title": "A section through the springs: salty, gas-charged water rise"
+  },
+  {
+   "course": "rocks",
+   "lesson": "springs",
+   "id": "tray",
+   "title": "Stones from the springs: tufa and travertine, and rocks they",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "helderbergs",
+   "id": "karst",
+   "title": "How water hollows a limestone plateau, as on the Helderbergs"
+  },
+  {
+   "course": "rocks",
+   "lesson": "helderbergs",
+   "id": "tray",
+   "title": "Limestones, chert and shale from the Helderbergs, and a cave",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "lake-albany",
+   "id": "varves",
+   "title": "One varve a year on the floor of a glacial lake. Layer thick"
+  },
+  {
+   "course": "rocks",
+   "lesson": "lake-albany",
+   "id": "tray",
+   "title": "A field near Albany: cobbles from the Adirondacks, rocks fro",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "slate-valley",
+   "id": "slatecolour",
+   "title": "How oxygen on the sea floor set the colour of a slate, and w"
+  },
+  {
+   "course": "rocks",
+   "lesson": "slate-valley",
+   "id": "tray",
+   "title": "Slates, shales and their neighbours from the Slate Valley.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "herkimer",
+   "id": "vug",
+   "title": "A vug in the Little Falls dolostone, with quartz grown from "
+  },
+  {
+   "course": "rocks",
+   "lesson": "herkimer",
+   "id": "tray",
+   "title": "Quartz, dolostone and its neighbours from a fee dig, and cle",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "gore",
+   "id": "gore",
+   "title": "A Gore Mountain garnet in its rim of hornblende, and what ha"
+  },
+  {
+   "course": "rocks",
+   "lesson": "gore",
+   "id": "tray",
+   "title": "Garnet, hornblende, anorthosite and their neighbours from th",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "ny-collecting",
+   "id": "tray",
+   "title": "Stones from Saratoga, Albany, the Mohawk valley and the Adir",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "symmetry",
+   "id": "tiles",
+   "title": "Fitting regular tiles of one shape round a point."
+  },
+  {
+   "course": "rocks",
+   "lesson": "symmetry",
+   "id": "tray",
+   "title": "Crystals of several systems from a rock-shop table.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "laue",
+   "id": "bragg",
+   "title": "X-rays reflecting from layers of atoms, with the extra path "
+  },
+  {
+   "course": "rocks",
+   "lesson": "laue",
+   "id": "tray",
+   "title": "Salt, diamond and their neighbours, among the first structur",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "thin-sections",
+   "id": "thinsection",
+   "title": "One view of a granite thin section, with one polariser and b"
+  },
+  {
+   "course": "rocks",
+   "lesson": "thin-sections",
+   "id": "tray",
+   "title": "Rocks of the three families, read by their texture.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "polarised",
+   "id": "polar",
+   "title": "A grain on a microscope stage between crossed polarisers. Th"
+  },
+  {
+   "course": "rocks",
+   "lesson": "polarised",
+   "id": "tray",
+   "title": "Clear stones that double and clear stones that do not.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "cut-stone",
+   "id": "cut",
+   "title": "Light through a cut stone, side on. A simplified flat-topped"
+  },
+  {
+   "course": "rocks",
+   "lesson": "cut-stone",
+   "id": "tray",
+   "title": "Clear cut stones from a jeweller's counter.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "kimberlite",
+   "id": "kimberlite",
+   "title": "A kimberlite pipe rising through the old keel of a continent"
+  },
+  {
+   "course": "rocks",
+   "lesson": "kimberlite",
+   "id": "tray",
+   "title": "Heavy minerals from a stream below a kimberlite pipe, and th",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "organic-gems",
+   "id": "tray",
+   "title": "Pearls, amber, jet, coral and their imitations.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "grading",
+   "id": "carat",
+   "title": "Round brilliant diamonds of four weights, drawn to scale fro"
+  },
+  {
+   "course": "rocks",
+   "lesson": "grading",
+   "id": "tray",
+   "title": "Stones from a gem laboratory's bench.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "cut-off",
+   "id": "cutoff",
+   "title": "A section through a low-grade copper deposit, cut into block"
+  },
+  {
+   "course": "rocks",
+   "lesson": "cut-off",
+   "id": "tray",
+   "title": "Rocks and minerals from a porphyry copper mine.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "agricola",
+   "id": "tray",
+   "title": "Ores and vein minerals of a Renaissance silver and copper mi",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "tin",
+   "id": "tray",
+   "title": "Heavy grains from a stream below a tin-bearing granite, and ",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "banded-iron",
+   "id": "oxygen",
+   "title": "Oxygen in the air through Earth's history, and the time of t"
+  },
+  {
+   "course": "rocks",
+   "lesson": "banded-iron",
+   "id": "tray",
+   "title": "Banded iron formation, its minerals, and the rocks beside it",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "lithium",
+   "id": "tray",
+   "title": "Minerals of a lithium pegmatite, and salt from a dried lake.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "collection",
+   "id": "labelcard",
+   "title": "A numbered stone and its label. The number ties the stone to"
+  },
+  {
+   "course": "rocks",
+   "lesson": "collection",
+   "id": "tray",
+   "title": "A mixed handful for a new collection.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  },
+  {
+   "course": "rocks",
+   "lesson": "cleaning",
+   "id": "tray",
+   "title": "Stones that each need different care in cleaning.",
+   "states": [
+    "click('Scratch')",
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+   ]
+  }
+ ]
+}

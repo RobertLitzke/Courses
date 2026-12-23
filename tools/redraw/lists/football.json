@@ -1,0 +1,674 @@
+{
+ "title": "football",
+ "items": [
+  {
+   "course": "football",
+   "lesson": "wing",
+   "id": "board",
+   "title": "Single-wing off-tackle power against a seven-man line with a",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "seven",
+   "id": "board",
+   "title": "The single wing against the 6-2, and then the 5-3. Pick the ",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "pros",
+   "id": "timeline",
+   "title": "From the first paid player to the league's own rule book, an"
+  },
+  {
+   "course": "football",
+   "lesson": "routes",
+   "id": "board",
+   "title": "Herber to Hutson, September 22, 1935, drawn in general terms",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "routes",
+   "id": "route-tree",
+   "title": "A route tree for a receiver on the left. Odd numbers break t"
+  },
+  {
+   "course": "football",
+   "lesson": "routes",
+   "id": "scale",
+   "title": "Passes caught in the 1942 NFL season."
+  },
+  {
+   "course": "football",
+   "lesson": "baugh",
+   "id": "board",
+   "title": "Washington's single wing against man and zone, late 1930s, i",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "motion",
+   "id": "board",
+   "title": "A T-formation counter with a halfback in motion, against a 6",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "motion",
+   "id": "board",
+   "title": "Who follows the man in motion? You are the quarterback; the ",
+   "nth": 1,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "motion",
+   "id": "tree",
+   "title": "Where the main offensive formations came from."
+  },
+  {
+   "course": "football",
+   "lesson": "platoons",
+   "id": "timeline",
+   "title": "Substitution rules in college and pro football, 1941 to 1965"
+  },
+  {
+   "course": "football",
+   "lesson": "platoons",
+   "id": "personnel",
+   "title": "Pick an offensive personnel group and see the defensive pack"
+  },
+  {
+   "course": "football",
+   "lesson": "pioneers",
+   "id": "timeline",
+   "title": "Black players in pro football after the ban, 1934 to 1968."
+  },
+  {
+   "course": "football",
+   "lesson": "pioneers",
+   "id": "board",
+   "title": "The Browns' draw, late 1940s, drawn in general terms. Graham",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "option",
+   "id": "board",
+   "title": "Faurot's split-T option, 1941, drawn in general terms agains",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "umbrella",
+   "id": "board",
+   "title": "A Browns pass against the Giants' six-man line, 1950, drawn ",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "fourthree",
+   "id": "gaps",
+   "title": "The gaps, in yellow, on both sides of the line, and on the r"
+  },
+  {
+   "course": "football",
+   "lesson": "fourthree",
+   "id": "board",
+   "title": "Sam Huff against the Browns, late 1950s, drawn in general te",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "rams",
+   "id": "board",
+   "title": "The Rams' three ends against a five-man line, 1951, drawn in",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "tv",
+   "id": "board",
+   "title": "A timed out to Berry on the left, drawn in general terms. Tw",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "gaps",
+   "id": "box",
+   "title": "Six blockers against the defenders in the dashed box. Unbloc"
+  },
+  {
+   "course": "football",
+   "lesson": "gaps",
+   "id": "board",
+   "title": "Power to the right, drawn with the later I formation. Switch",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "gaps",
+   "id": "board",
+   "title": "Power against a defense that spills the run outside, drawn i",
+   "nth": 1,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "sweep",
+   "id": "board",
+   "title": "The Packers sweep to the right. Both guards pull, and the st",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "wishbone",
+   "id": "board",
+   "title": "The inside veer: the dive back goes right, and the defensive",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "afl",
+   "id": "board",
+   "title": "Gillman's Chargers against man coverage with one free safety",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "namath",
+   "id": "board",
+   "title": "A check at the line, drawn in general terms from the Jets' p",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "toe",
+   "id": "scale-guess",
+   "title": "League-wide field goal accuracy in 1967 and in 2013. Source:"
+  },
+  {
+   "course": "football",
+   "lesson": "toe",
+   "id": "scale",
+   "title": "Field goals made from 50 yards or more, by decade."
+  },
+  {
+   "course": "football",
+   "lesson": "seventies",
+   "id": "board",
+   "title": "A play-action corner route against Cover 2. The ringed corne",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "threefour",
+   "id": "board",
+   "title": "A 3-4 rushing four. Both outside linebackers, ringed, look t",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "coryell",
+   "id": "board",
+   "title": "A pressed flanker on a go route. The ringed corner may jam h",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "coryell",
+   "id": "scale",
+   "title": "NFL passing yards per team per game, before and after the 19"
+  },
+  {
+   "course": "football",
+   "lesson": "coryell",
+   "id": "board",
+   "title": "Winslow up the seam and the flanker on a deep dig, against t",
+   "nth": 1,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "westcoast",
+   "id": "board",
+   "title": "Sprint Right Option from the Dallas 6, the call on The Catch",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "rush",
+   "id": "board",
+   "title": "Third and 8 against the 46, with six blockers: five linemen ",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "zoneblitz",
+   "id": "board",
+   "title": "Third and 6, with both linebackers on the offense's left cro",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "shoot",
+   "id": "board",
+   "title": "The inside receiver on the right runs an option route, with ",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "tampa",
+   "id": "board",
+   "title": "Smash on the right against the Tampa 2. Watch the middle lin",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "zone",
+   "id": "board",
+   "title": "The wide zone to the right, with the back reading the ringed",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "read",
+   "id": "board",
+   "title": "The zone read from the shotgun. The line zone-blocks left; t",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "read",
+   "id": "board",
+   "title": "Inside zone to the right with a slant by the slot. The quart",
+   "nth": 1,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "match",
+   "id": "board",
+   "title": "Quarters match: the ringed right safety reads the slot recei",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "chess",
+   "id": "timeline",
+   "title": "How the call reaches the field."
+  },
+  {
+   "course": "football",
+   "lesson": "chess",
+   "id": "coverage",
+   "title": "Pick a coverage and a pass pattern. Red washes are zone defe"
+  },
+  {
+   "course": "football",
+   "lesson": "chess",
+   "id": "board",
+   "title": "The same look, two coverages. Both safeties stand deep befor",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "chess",
+   "id": "scale-guess",
+   "title": "How often NFL offenses passed in 2024, by down and yards to "
+  },
+  {
+   "course": "football",
+   "lesson": "fourth",
+   "id": "fourth",
+   "title": "Expected points of each choice on fourth down, from NFL play"
+  },
+  {
+   "course": "football",
+   "lesson": "fourth",
+   "id": "scale",
+   "title": "How often NFL teams went for it on fourth and 1 or 2 between"
+  },
+  {
+   "course": "football",
+   "lesson": "fourth",
+   "id": "scale",
+   "title": "Kickoffs returned, as a share of all kickoffs, NFL regular s",
+   "nth": 1
+  },
+  {
+   "course": "football",
+   "lesson": "fourth",
+   "id": "board",
+   "title": "The kickoff as played since 2025. The blue line is the recei",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "filmroom",
+   "id": "board",
+   "title": "Single-wing power off tackle. You are the tailback: watch th",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "filmroom",
+   "id": "board",
+   "title": "The Packers sweep. You are the halfback: read the tight end'",
+   "nth": 1,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "filmroom",
+   "id": "board",
+   "title": "Inside zone with a slant behind the ringed nickel back. You ",
+   "nth": 2,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "filmroom",
+   "id": "board",
+   "title": "A zone blitz against a hot route. You are the quarterback, w",
+   "nth": 3,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "filmroom",
+   "id": "board",
+   "title": "Smash. You are the quarterback: watch the ringed cornerback.",
+   "nth": 4,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "filmroom",
+   "id": "board",
+   "title": "Quarters match. You are the ringed safety, reading the slot.",
+   "nth": 5,
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "filmroom",
+   "id": "tree",
+   "title": "The offensive family tree, filled in. Each later system borr"
+  },
+  {
+   "course": "football",
+   "lesson": "allrounders",
+   "id": "scale",
+   "title": "The most points scored by one player in an NFL game."
+  },
+  {
+   "course": "football",
+   "lesson": "allrounders",
+   "id": "timeline",
+   "title": "Two iron men and the end of the two-way game."
+  },
+  {
+   "course": "football",
+   "lesson": "runners",
+   "id": "scale",
+   "title": "Four holders of the NFL career rushing record and their care"
+  },
+  {
+   "course": "football",
+   "lesson": "trenches",
+   "id": "timeline",
+   "title": "Two tackles and the rules they blocked under."
+  },
+  {
+   "course": "football",
+   "lesson": "defenders",
+   "id": "scale",
+   "title": "Career interceptions of Wilson, Wood and three other Hall of"
+  },
+  {
+   "course": "football",
+   "lesson": "icebowl",
+   "id": "timeline-live",
+   "title": "The last drive, from 4:50 left at the Green Bay 32 to the to",
+   "states": [
+    "set(0,3)",
+    "set(0,6)",
+    "set(0,7)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "bidding",
+   "id": "timeline",
+   "title": "Seven years of competing drafts, from the AFL's first to the"
+  },
+  {
+   "course": "football",
+   "lesson": "immaculate",
+   "id": "board",
+   "title": "The Immaculate Reception, reconstructed from the broadcast. ",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "immaculate",
+   "id": "timeline",
+   "title": "The Immaculate Reception and what followed."
+  },
+  {
+   "course": "football",
+   "lesson": "holyroller",
+   "id": "board",
+   "title": "The Holy Roller, reconstructed. The two pills run the same m",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "musiccity",
+   "id": "board",
+   "title": "The Music City Miracle, reconstructed. The kicking team is d",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "helmet",
+   "id": "board",
+   "title": "The Helmet Catch, reconstructed from the broadcast. Tyree's ",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "helmet",
+   "id": "scale",
+   "title": "Points scored per game, 2007 Patriots against the Super Bowl"
+  },
+  {
+   "course": "football",
+   "lesson": "phillyspecial",
+   "id": "board",
+   "title": "The Philly Special, reconstructed. Foles walks up from the s",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "minneapolis",
+   "id": "board",
+   "title": "The Minneapolis Miracle, reconstructed. Stefon Diggs runs up",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "legion",
+   "id": "board",
+   "title": "Seattle's Cover 3 against Four Verticals. The ringed strong ",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "beastquake",
+   "id": "board",
+   "title": "The Beast Quake, reconstructed: 17 Power to the left, with M",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "xlix",
+   "id": "board",
+   "title": "Second and goal at the 1, reconstructed. Kearse and Lockette",
+   "states": [
+    "set(0,1.2)",
+    "set(0,9)"
+   ]
+  },
+  {
+   "course": "football",
+   "lesson": "donjames",
+   "id": "timeline",
+   "title": "Don James as a head coach, 1971 to 1993."
+  }
+ ]
+}

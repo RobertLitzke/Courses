@@ -59,39 +59,57 @@
             "events": [
               {
                 "at": 1941,
-                "label": "Colleges loosen substitution"
+                "label": "Colleges loosen substitution",
+                "color": "defense"
               },
               {
                 "at": 1943,
-                "label": "NFL adopts free substitution for the war"
+                "label": "NFL adopts free substitution for the war",
+                "color": "offense"
               },
               {
                 "at": 1945,
-                "label": "Crisler platoons against Army"
+                "label": "Crisler platoons against Army",
+                "color": "defense"
               },
               {
                 "at": 1946,
-                "label": "NFL limits substitutes to three at a time"
+                "label": "NFL limits substitutes to three at a time",
+                "color": "offense"
               },
               {
                 "at": 1949,
-                "label": "NFL brings back free substitution"
+                "label": "NFL brings back free substitution",
+                "color": "offense"
               },
               {
                 "at": 1950,
-                "label": "NFL makes free substitution permanent"
+                "label": "NFL makes free substitution permanent",
+                "color": "offense"
               },
               {
                 "at": 1953,
                 "to": 1964,
-                "label": "Colleges end free substitution"
+                "label": "Colleges end free substitution",
+                "color": "defense"
               },
               {
                 "at": 1965,
-                "label": "Colleges allow free substitution again"
+                "label": "Colleges allow free substitution again",
+                "color": "defense"
               }
             ],
-            "spacing": "time"
+            "spacing": "time",
+            "key": [
+              {
+                "color": "offense",
+                "label": "NFL"
+              },
+              {
+                "color": "defense",
+                "label": "college"
+              }
+            ]
           }
         }
       ]

@@ -57,7 +57,7 @@
           "id": "scale",
           "caption": "NFL passing yards per team per game, before and after the 1978 rules.",
           "options": {
-            "title": "Passing yards per team game",
+            "key": [{ "color": "steel", "label": "before the 1978 rules" }, { "color": "offense", "label": "after" }], "title": "Passing yards per team game",
             "unit": "yards",
             "items": [
               {
