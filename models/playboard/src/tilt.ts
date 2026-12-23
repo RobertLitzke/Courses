@@ -18,7 +18,8 @@ import { ballAt, endOf, firstMoment, walked, withVariant, type Play } from './pl
 /** What draws a play in place of the flat board. */
 export interface Scene {
   node: HTMLElement;
-  draw: (play: Play, t: number) => void;
+  /** While the reader has a call to make, `options` holds the play each way it can go: every path is drawn, none marked as the one that runs. */
+  draw: (play: Play, t: number, options?: readonly Play[]) => void;
   /** Its own controls, put above the board's. */
   controls?: HTMLElement[];
 }
@@ -130,6 +131,8 @@ export interface TiltedOptions {
   lines?: boolean;
   /** Follow the ball with the camera, showing this much of the field (yards wide, yards deep), with a map of the whole of `view` beside it. */
   follow?: readonly [number, number];
+  /** Once the ball is away from the snap, keep these players in the picture in place of the ball. */
+  watch?: readonly string[];
   /** Zones, man coverage, open grass and rings for a still board, read each time it is drawn. */
   marks?: () => DrawOptions;
   /** Laid under the players. */
@@ -152,9 +155,9 @@ export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene
   art.svg.append(ground, g);
   return {
     node: art.node,
-    draw: (now, t) => {
+    draw: (now, t, options) => {
       if (o.follow) {
-        v = tilt(windowAt(now, t, o.view, o.follow), wide, o.h, o);
+        v = tilt(windowAt(now, t, o.view, o.follow, o.watch), wide, o.h, o);
         redraw(ground, field());
       }
       const pos = positions(now, t);
@@ -173,18 +176,23 @@ export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene
       const carrier = now.ball[now.ball.length - 1]?.to;
       // Everyone's assignment, whole; then, over it, the part he has run so far.
       for (const p of [...now.players].sort((a, b) => Number(o.trace.includes(a.id)) - Number(o.trace.includes(b.id)))) {
-        const strong = o.trace.includes(p.id);
+        const strong = !options && o.trace.includes(p.id);
         const def = p.side === 'defense';
-        const color = def ? mix(p.key && o.ring !== false ? c.key : c.defense, '#ffffff', 0.5) : p.id === carrier && t >= thrown && !start ? c.ball : c.chalk;
-        const width = def ? 1.5 : strong ? 2.8 : 1.9;
+        const color = def ? mix(p.key && o.ring !== false ? c.key : c.defense, '#ffffff', 0.5) : p.id === carrier && t >= thrown && !start && !options ? c.ball : c.chalk;
+        const width = def ? 1.5 : strong ? 2.8 : options ? 2.1 : 1.9;
         const draw = (pts: [number, number][], opacity: number, dash = 'none') => {
           if (pts.length > 1) parts.push(svg('path', { d: path(v, pts), fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': dash, opacity }));
         };
         if (!def) {
-          const whole = walked(p.path, now.duration);
-          draw(whole, start ? (strong ? 0.95 : 0.8) : strong ? 0.5 : 0.34);
-          const end = tip(v, whole, endOf(p), color, width);
-          if (end) parts.push(svg('g', { opacity: start || strong ? 0.95 : 0.55 }, end));
+          // One path, or each way he may go, in one stroke so that the shared part is no heavier.
+          const ways = (options ?? [now]).map((x) => x.players.find((q) => q.id === p.id)!).filter((q, i, all) => all.findIndex((r) => endOf(r) === endOf(q) && JSON.stringify(r.path) === JSON.stringify(q.path)) === i);
+          const lines = ways.map((q) => inside(v, walked(q.path, planEnd(options?.find((x) => x.players.includes(q)) ?? now, q.id))));
+          const d = lines.filter((l) => l.length > 1).map((l) => path(v, l)).join('');
+          if (d) parts.push(svg('path', { d, fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: start ? (strong || options ? 0.95 : 0.8) : strong || options ? 0.5 : 0.34 }));
+          ways.forEach((q, i) => {
+            const end = tip(v, lines[i], endOf(q), color, width);
+            if (end) parts.push(svg('g', { opacity: start || strong || options ? 0.95 : 0.55 }, end));
+          });
         }
         if (!start) draw(track(now).trail(p.id, t), def ? 0.8 : strong ? 0.95 : 0.7, def ? '3 4' : 'none');
       }
@@ -221,9 +229,21 @@ export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene
         const [sx, sy] = v.at(...ball.air);
         parts.push(svg('ellipse', { cx: sx, cy: sy, rx: 4, ry: 2, fill: '#101a20', opacity: 0.5 }), football(...v.at(ball.air[0], ball.air[1], high)));
       }
-      redraw(g, ...parts, ...(o.follow ? map(now, t, pos, c, o, v) : []), ...(o.notes?.(m) ?? []));
+      redraw(g, ...parts, ...(o.follow ? map(now, t, pos, c, o, v, options) : []), ...(o.notes?.(m) ?? []));
     },
   };
+}
+
+/** When a player's planned path ends: a receiver's at the catch, since what he runs after it is not planned. */
+function planEnd(play: Play, id: string): number {
+  const last = play.ball[play.ball.length - 1];
+  return last && last.to === id && (last.air ?? 0) > 0.3 && last.t > 0.6 ? last.t + last.air! : play.duration;
+}
+
+/** A path up to where it leaves the top or the sides of the picture, so that its arrowhead can always be seen. */
+function inside(v: Tilt, pts: [number, number][]): [number, number][] {
+  const out = pts.findIndex(([x, y]) => { const [px, py] = v.at(x, y); return py < 9 || px < 4 || px > v.w - 4; });
+  return out > 1 ? pts.slice(0, out) : pts;
 }
 
 /** Where the ball is, in the air or in someone's hands. */
@@ -233,14 +253,30 @@ function ballSpot(play: Play, t: number): [number, number] {
 }
 
 /** The part of the field in view as the camera follows the ball, never past the edges of the whole view. */
-function windowAt(play: Play, t: number, view: TiltedOptions['view'], [wide, deep]: readonly [number, number]): [number, number, number, number] {
+function windowAt(play: Play, t: number, view: TiltedOptions['view'], [wide, deep]: readonly [number, number], watch?: readonly string[]): [number, number, number, number] {
   const t0 = firstMoment(play);
   // Averaged over a second and a half, so a snap or a throw never jerks the picture.
-  let [x, y, n] = [0, 0, 0];
+  let [x, y, n, wider] = [0, 0, 0, 0];
   for (let k = -5; k <= 5; k++) {
-    const [bx, by] = ballSpot(play, Math.max(t0, Math.min(play.duration, t + k * 0.15)));
-    x += bx; y += by; n++;
+    const s = Math.max(t0, Math.min(play.duration, t + k * 0.15));
+    let [bx, by] = ballSpot(play, s);
+    let room = 1;
+    const pass = play.ball.find((b) => (b.air ?? 0) > 0.3 && b.t > 0.2 && s >= b.t && s <= b.t + b.air!);
+    if (watch && s > 1) {
+      const at = watch.map((id) => track(play).at(id, s));
+      [bx, by] = [0, 1].map((i) => at.reduce((a, p) => a + p[i], 0) / at.length);
+    } else if (pass) {
+      // Both men in the picture while the ball is between them.
+      const [a, b] = [ballSpot(play, pass.t - 0.01), ballSpot(play, pass.t + pass.air!)];
+      room = Math.max((Math.abs(a[0] - b[0]) + 8) / wide, (Math.abs(a[1] - b[1]) + 10) / deep);
+      if (room < 1.7) [bx, by] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    }
+    x += bx; y += by; wider += Math.max(1, Math.min(1.7, room)); n++;
   }
+  const most = Math.min((view[1] - view[0]) / wide, (view[3] - view[2]) / deep);
+  const grow = Math.min(wider / n, most);
+  wide *= grow;
+  deep *= grow;
   const fit = (c: number, half: number, lo: number, hi: number) => Math.max(lo + half, Math.min(hi - half, c));
   const cx = fit(x / n, wide / 2, view[0], view[1]);
   const cy = fit(y / n + deep * 0.12, deep / 2, view[2], view[3]);
@@ -251,7 +287,7 @@ function windowAt(play: Play, t: number, view: TiltedOptions['view'], [wide, dee
 const STRIP = 84;
 
 /** The whole field at the side: everyone as a dot, the ball's path so far, and the part the camera shows. */
-function map(play: Play, t: number, pos: Map<string, [number, number]>, c: BoardColors, o: TiltedOptions, v: Tilt): SVGElement[] {
+function map(play: Play, t: number, pos: Map<string, [number, number]>, c: BoardColors, o: TiltedOptions, v: Tilt, options?: readonly Play[]): SVGElement[] {
   const [x0, x1, y0, y1] = o.view;
   const k = Math.min((o.h - 34) / (y1 - y0), (STRIP - 14) / (x1 - x0));
   const [w, tall] = [(x1 - x0) * k, (y1 - y0) * k];
@@ -266,6 +302,10 @@ function map(play: Play, t: number, pos: Map<string, [number, number]>, c: Board
   if (play.goal !== undefined && play.goal < y1) out.push(across(play.goal, c.chalk, 1.6));
   if (play.ownGoal !== undefined && play.ownGoal > y0) out.push(across(play.ownGoal, c.chalk, 1.6));
   out.push(across(0, c.los, 1.2));
+  // Everyone's planned path, faint, since the moving picture shows only part of it.
+  let plans = '';
+  for (const p of play.players) if (p.side === 'offense') for (const x of options ?? [play]) plans += `M${walked(x.players.find((q) => q.id === p.id)!.path, planEnd(x, p.id)).filter((_, i, all) => i % 4 === 0 || i === all.length - 1).map((q) => at(q).map((k) => k.toFixed(1)).join(' ')).join('L')}`;
+  out.push(svg('path', { d: plans, fill: 'none', stroke: '#ffffff', 'stroke-width': 0.8, opacity: 0.5 }));
   const spots: string[] = [];
   const t0 = firstMoment(play);
   for (let s = t0; s <= t + 1e-6; s += 0.1) spots.push(at(ballSpot(play, s)).map((n) => n.toFixed(1)).join(' '));

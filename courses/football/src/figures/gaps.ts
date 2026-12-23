@@ -53,8 +53,8 @@ export function gapsStill(): { node: HTMLElement } {
     }).concat([
       words(12, 30, 'Where a defender stands', { as: 'title' }),
       words(12, 49, 'even: head up on a blocker', { as: 'note' }),
-      words(12, 65, 'odd: on his outside shoulder', { as: 'note' }),
-      words(12, 81, 'i: on his inside shoulder', { as: 'note' }),
+      words(12, 65, 'odd: outside shoulder', { as: 'note' }),
+      words(12, 81, 'i, and 7: inside shoulder', { as: 'note' }),
       words(12, 254, 'gaps between the blockers', { as: 'note', color: COL.first }),
     ]),
   });
@@ -108,6 +108,7 @@ export function sayBox(box: number): string {
 
 export const boxFigure = figure(['count'], (_ctx, t) => {
   let box = 6;
+  let told = () => false;
   const board = () => lineup('box', [...offense(), ...boxDefense(box)], [-16, 16, -8, 14]);
   const scene = playScene(board(), COL, {
     h: 278, top: 34,
@@ -118,7 +119,7 @@ export const boxFigure = figure(['count'], (_ctx, t) => {
         svg('rect', { x: 0, y: 0, width: v.w, height: 30, fill: '#1a2a30' }),
         words(10, 20, `${box} in the box`, { as: 'title' }),
         words(200, 20, `${BLOCKERS} blockers`, { as: 'name', anchor: 'middle' }),
-        words(390, 20, free ? `${free} unblocked` : 'nobody free', { as: 'name', anchor: 'end', color: free ? COL.ball : '#ffffff' }),
+        words(390, 20, !told() ? '? unblocked' : free ? `${free} unblocked` : 'nobody free', { as: 'name', anchor: 'end', color: free ? COL.ball : '#ffffff' }),
       ];
     },
   });
@@ -143,6 +144,7 @@ export const boxFigure = figure(['count'], (_ctx, t) => {
     sliders: [s],
     after: () => render(Number(s.input.value)),
   });
+  told = open;
   render(6);
   return f.node;
 });

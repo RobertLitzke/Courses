@@ -50,7 +50,7 @@ export const umbrella: Play = {
     {
       id: 'rush',
       label: 'Rush',
-      result: 'With both ends rushing, only the linebacker was left underneath, and he was in the middle with the tight end. The halfback caught the ball alone in the flat and turned up for eight yards before the halfback behind him came up.',
+      result: 'With both ends rushing, only the linebacker was left underneath, and he was in the middle with the tight end. The halfback caught the ball alone in the flat and turned up for six yards before the halfback behind him came up.',
       players: { HB: { path: [[2.6, -5.2, 0], [7.0, -3.2, 0.6], [11.0, -0.4, 1.2], [12.6, 0.8, 1.7], [13.4, 5.8, 2.6]] } },
     },
     {

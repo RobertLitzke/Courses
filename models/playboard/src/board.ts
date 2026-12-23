@@ -59,6 +59,7 @@ export function boardFigure(config: BoardConfig): FigureFactory {
     const variants = base.variants ?? [];
     let vi = Math.max(0, variants.findIndex((v) => v.id === options?.variant));
     let play = withVariant(base, variants[vi]?.id);
+    const every = variants.length > 1 ? variants.map((v) => withVariant(base, v.id)) : undefined;
     const read = options?.noRead ? undefined : base.read;
     const scene = config.scenes?.[base.id]?.(base, ctx) ?? playScene(base, config.colors, { space: options?.space });
     const f = frame({ drawing: scene.node, lines: 4 });
@@ -85,7 +86,8 @@ export function boardFigure(config: BoardConfig): FigureFactory {
       return label;
     };
     const render = (time: number) => {
-      scene.draw(play, time);
+      // Until the call is made, the paths show every way the play can go.
+      scene.draw(play, time, read && reads[variantId()] === undefined ? every : undefined);
       say(time);
     };
 

@@ -12,4 +12,4 @@ export const def = at0('defense');
 export const LINE = (): PlayerDef[] => [off('LT', 'LT', -3.6, -1), off('LG', 'LG', -1.8, -1), off('C', 'C', 0, -1), off('RG', 'RG', 1.8, -1), off('RT', 'RT', 3.6, -1)];
 
 /** A play that only stands: for drawing a line-up at the snap. */
-export const lineup = (id: string, players: PlayerDef[], view?: Play['view']): Play => ({ id, title: id, players, ball: [], duration: 1, beats: [], ...(view ? { view } : {}) });
+export const lineup = (id: string, players: PlayerDef[], view?: Play['view']): Play => ({ id, title: id, players, ball: [], duration: Math.max(1, ...players.map((p) => p.path[p.path.length - 1][2])), beats: [], ...(view ? { view } : {}) });

@@ -147,10 +147,11 @@ export const personnelFigure = figure(['pick'], (_ctx, t) => {
   const seen = new Set<number>((t.kept as number[] | undefined) ?? []);
   let i = 2;
   const board = () => lineup(PERSONNEL[i].name, [...PERSONNEL[i].offense(), ...PERSONNEL[i].defense()], [-16, 16, -8.5, 14.5]);
-  // The men the group's two digits count, and the defensive backs who came on to answer the receivers.
+  // Ringed: the men who were not on the field in the group picked before.
+  let changed: string[] = [];
   const scene = playScene(board(), COL, {
     h: 306, top: 34,
-    marks: () => ({ ringed: board().players.filter((p) => ['FB', 'TB', 'RB', 'TE', 'TE2', 'N', 'D'].includes(p.id) || (p.side === 'offense' && p.id === 'Y')).map((p) => p.id) }),
+    marks: () => ({ ringed: changed }),
     notes: ({ view: v }) => {
       const [backs, ends] = [...PERSONNEL[i].name].map(Number);
       const count = (n: number, one: string) => `${n || 'no'} ${one}${n === 1 ? '' : 's'}`;
@@ -166,7 +167,13 @@ export const personnelFigure = figure(['pick'], (_ctx, t) => {
   });
   const f = frame({ drawing: scene.node, lines: 5 });
   const render = (n: number) => {
-    i = n;
+    if (n !== i) {
+      // Told apart by the job, not the letters: a tight end is one whether he is TE or Y.
+      const role = (id: string) => (({ TE: 'Y', SE: 'X', FL: 'Z', TB: 'RB' }) as Record<string, string>)[id] ?? id;
+      const was = [...PERSONNEL[i].offense(), ...PERSONNEL[i].defense()].map((p) => p.side + role(p.id));
+      i = n;
+      changed = board().players.filter((p) => !was.includes(p.side + role(p.id))).map((p) => p.id);
+    }
     const g = PERSONNEL[i];
     scene.draw(board(), 0);
     f.readout.textContent = g.say;

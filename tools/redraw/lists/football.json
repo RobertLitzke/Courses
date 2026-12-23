@@ -7,11 +7,11 @@
    "id": "board",
    "title": "Single-wing off-tackle power against a seven-man line with a diamond behind it",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -19,11 +19,11 @@
    "id": "board",
    "title": "The single wing against the 6-2, and then the 5-3",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -39,11 +39,11 @@
    "id": "board",
    "title": "Herber to Hutson, September 22, 1935, drawn in general terms from the accounts",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -67,11 +67,11 @@
    "id": "board",
    "title": "Washington's single wing against man and zone, late 1930s, in general terms",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -79,11 +79,11 @@
    "id": "board",
    "title": "A T-formation counter with a halfback in motion, against a 6-2",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -92,11 +92,11 @@
    "title": "Who follows the man in motion? You are the quarterback; the scrubber stops in the…",
    "nth": 1,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -136,11 +136,11 @@
    "id": "board",
    "title": "The Browns' draw, late 1940s, drawn in general terms",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -148,11 +148,11 @@
    "id": "board",
    "title": "Faurot's split-T option, 1941, drawn in general terms against a 6-2",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -160,11 +160,11 @@
    "id": "board",
    "title": "A Browns pass against the Giants' six-man line, 1950, drawn in general terms",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -180,11 +180,11 @@
    "id": "board",
    "title": "Sam Huff against the Browns, late 1950s, drawn in general terms",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -192,11 +192,11 @@
    "id": "board",
    "title": "The Rams' three ends against a five-man line, 1951, drawn in general terms",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -204,11 +204,11 @@
    "id": "board",
    "title": "A timed out to Berry on the left, drawn in general terms",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -224,11 +224,11 @@
    "id": "board",
    "title": "Power to the right, drawn with the later I formation",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -237,11 +237,11 @@
    "title": "Power against a defense that spills the run outside, drawn in modern terms",
    "nth": 1,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -249,11 +249,11 @@
    "id": "board",
    "title": "The Packers sweep to the right",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -261,11 +261,11 @@
    "id": "board",
    "title": "The inside veer",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -273,11 +273,11 @@
    "id": "board",
    "title": "Gillman's Chargers against man coverage with one free safety, ringed",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -285,11 +285,11 @@
    "id": "board",
    "title": "A check at the line, drawn in general terms from the Jets' plan",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -313,11 +313,11 @@
    "id": "board",
    "title": "A play-action corner route against Cover 2",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -325,11 +325,11 @@
    "id": "board",
    "title": "A 3-4 rushing four",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -337,11 +337,11 @@
    "id": "board",
    "title": "A pressed flanker on a go route",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -358,11 +358,11 @@
    "title": "Winslow up the seam and the flanker on a deep dig, against two deep safeties",
    "nth": 1,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -370,11 +370,11 @@
    "id": "board",
    "title": "Sprint Right Option from the Dallas 6, the call on The Catch",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -382,11 +382,11 @@
    "id": "board",
    "title": "Third and 8 against the 46, with six blockers",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -394,11 +394,11 @@
    "id": "board",
    "title": "Third and 6, with both linebackers on the offense's left crowding the line",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -406,11 +406,11 @@
    "id": "board",
    "title": "The inside receiver on the right runs an option route, with the nickel back lined up a…",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -418,11 +418,11 @@
    "id": "board",
    "title": "Smash on the right against the Tampa 2",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -430,11 +430,11 @@
    "id": "board",
    "title": "The wide zone to the right, with the back reading the ringed end and the linebackers",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -442,11 +442,11 @@
    "id": "board",
    "title": "The zone read from the shotgun",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -455,11 +455,11 @@
    "title": "Inside zone to the right with a slant by the slot",
    "nth": 1,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -467,11 +467,11 @@
    "id": "board",
    "title": "Quarters match",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -495,11 +495,11 @@
    "id": "board",
    "title": "The same look, two coverages",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -540,11 +540,11 @@
    "id": "board",
    "title": "The kickoff as played since 2025",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -552,11 +552,11 @@
    "id": "board",
    "title": "Single-wing power off tackle",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -565,11 +565,11 @@
    "title": "The Packers sweep",
    "nth": 1,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -578,11 +578,11 @@
    "title": "Inside zone with a slant behind the ringed nickel back",
    "nth": 2,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -591,11 +591,11 @@
    "title": "A zone blitz against a hot route",
    "nth": 3,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -604,11 +604,11 @@
    "title": "Smash",
    "nth": 4,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -617,11 +617,11 @@
    "title": "Quarters match",
    "nth": 5,
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -698,11 +698,11 @@
    "id": "board",
    "title": "The Immaculate Reception, reconstructed from the broadcast",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -718,11 +718,11 @@
    "id": "board",
    "title": "The Holy Roller, reconstructed",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -730,11 +730,11 @@
    "id": "board",
    "title": "The Music City Miracle, reconstructed",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -742,11 +742,11 @@
    "id": "board",
    "title": "The Helmet Catch, reconstructed from the broadcast",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -762,11 +762,11 @@
    "id": "board",
    "title": "The Philly Special, reconstructed",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -774,11 +774,11 @@
    "id": "board",
    "title": "The Minneapolis Miracle, reconstructed",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -786,11 +786,11 @@
    "id": "board",
    "title": "Seattle's Cover 3 against Four Verticals",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -798,11 +798,11 @@
    "id": "board",
    "title": "The Beast Quake, reconstructed",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",
@@ -810,11 +810,11 @@
    "id": "board",
    "title": "Second and goal at the 1, reconstructed",
    "states": [
-    "set(0,1.2)",
-    "set(0,9)"
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,.4)",
+    "const n=f.querySelectorAll('input[type=range]').length-1;set(n,9);const c=f.querySelector('.pb-read button');if(c){c.click();await wait(100);[...f.querySelectorAll('.pb-read button')].at(-1).click();await wait(4500)}"
    ],
    "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
-   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap. When there is a read to make, every way the play can go is drawn alike until you make it and hash marks and yard lines kept."
   },
   {
    "course": "football",

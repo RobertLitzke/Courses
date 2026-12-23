@@ -19,7 +19,8 @@ export const sprintOption: Play = {
   title: 'Sprint Right Option from the Dallas 6: the first read open, then The Catch',
   era: 1982,
   duration: 3.2,
-  toGain: 6,
+  toGain: 3,
+  goal: 6,
   view: [-12, 17, -8, 17],
   variantLabel: 'The out',
   players: [

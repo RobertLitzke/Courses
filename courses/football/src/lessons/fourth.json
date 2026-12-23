@@ -112,7 +112,17 @@
                 "bold": true
               }
             ],
-            "note": "Source: nflverse play-by-play, regular seasons."
+            "note": "Source: nflverse play-by-play, regular seasons.",
+            "key": [
+              {
+                "color": "steel",
+                "label": "before 2018"
+              },
+              {
+                "color": "offense",
+                "label": "2018 on"
+              }
+            ]
           }
         }
       ]
@@ -167,8 +177,7 @@
               {
                 "label": "2023",
                 "value": 22,
-                "color": "steel",
-                "bold": true
+                "color": "steel"
               },
               {
                 "label": "2024",
@@ -182,7 +191,17 @@
                 "bold": true
               }
             ],
-            "note": "Onside kicks left out. Source: nflverse play-by-play."
+            "note": "Onside kicks left out. Source: nflverse play-by-play.",
+            "key": [
+              {
+                "color": "steel",
+                "label": "old kickoff"
+              },
+              {
+                "color": "offense",
+                "label": "new kickoff"
+              }
+            ]
           }
         },
         {

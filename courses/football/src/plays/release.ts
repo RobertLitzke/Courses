@@ -52,7 +52,7 @@ export const release: Play = {
         CR: { path: [[12, 0.8, 0], [12.3, 0.0, 0.45], [12.9, 4.4, 1.1], [13.4, 10.2, 1.7], [14.2, 12.8, 2.0], [15.0, 15.8, 2.4], [15.4, 18.6, 2.8]] },
       },
       ball: [{ t: 0, to: 'QB', air: 0.1 }, { t: 1.75, to: 'HB', air: 0.35 }],
-      result: 'The corner stayed on the flanker all the way, hitting him at the line and again at ten yards, and rode him toward the sideline. By the time the quarterback looked, there was no window, so he dumped the ball to the halfback in the flat for three yards.',
+      result: 'The corner stayed on the flanker all the way, hitting him at the line and again at ten yards, and rode him toward the sideline. By the time the quarterback looked, there was no window, so he dumped the ball to the halfback in the flat for five yards.',
     },
     {
       id: 'after',
