@@ -2,10 +2,13 @@
 // mint, in light and dark, and a leaf's light curve for sun and shade leaves.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider, toggles } from './kit';
+import { label, line, redraw, small, type P } from 'didactics/draw';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, frame, guessFirst, player, slider, toggles } from './kit';
+import { cell, curve, INK, inked, LOOK, through, wash } from './look';
 
 const W = 400;
+const f1 = (v: number) => v.toFixed(1);
 
 /** Oxygen below which a candle goes out, percent. */
 export const CANDLE = 16.5;
@@ -109,43 +112,100 @@ export const breakEven = (leaf: keyof typeof LEAVES) => {
   return (-l.top / SLOPE) * Math.log(1 - l.breathe / l.top);
 };
 
+/** Full summer sun, micromoles of photons per square meter per second. */
+const FULL = 2000;
+/** The sheet behind the chart's words, and the same under the green band. */
+const GROUND = '#ebf1da';
+const BAND = '#ccdcb9';
+
+/** A piece of leaf cut through: how many rows of tall cells it has is what its light and its upkeep pay for. */
+function slice(x: number, y: number, w: number, rows: number, light: number): SVGElement[] {
+  const cw = w / 8;
+  const out: SVGElement[] = [];
+  const layer = (at: number, h: number, box: number, k: number, color: string, alpha: number, wide = cw) => {
+    for (let i = 0; i < Math.round(w / wide); i++) {
+      const pts = cell(x + (i + 0.5) * wide, at + h / 2, wide * 0.97, h, 17 * k + i, box, 0.03);
+      out.push(wash(through(pts, true), color, alpha, [1.1, 0.9]), inked(pts, INK, 1, true));
+    }
+  };
+  layer(y, 5, 1, 1, COL.light, 0.12, w / 4);
+  for (let r = 0; r < rows; r++) layer(y + 5 + r * 16, 16, 0.6, 2 + r, COL.leaf, 0.62 - r * 0.12);
+  const low = y + 5 + rows * 16;
+  layer(low, 10, 0, 6, COL.leaf, 0.34, w / 5);
+  layer(low + 10, 5, 1, 8, COL.light, 0.12, w / 4);
+  // The light on it, by the same tenfold steps as the chart.
+  const k = Math.log10(light / 2) / 3;
+  for (let i = 0; i < 4; i++) out.push(svg('path', { d: `M${x + 9 + i * 17},${y - 4 - 11 * k} L${x + 6 + i * 17},${y - 3}`, stroke: '#a97b12', 'stroke-width': 0.8 + 1.8 * k, 'stroke-linecap': 'round', opacity: 0.35 + 0.65 * k }));
+  return out;
+}
+
+/** What the reader should work out: a leaf gains only while what it makes is more than what it breathes away, so the
+ *  leaf that is cheap to run pays its way in light where the bigger maker loses. */
 export const lightFigure = figure(['shade'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 326, 3);
   const g = svg('g');
   f.svg.append(g);
-  let light = 600;
-  let zoom = 0;
+  const { ink, soft } = LOOK;
+  const [X0, X1, Y0, Y20] = [34, 386, 156, 34];
+  const X = (light: number) => X0 + (Math.log10(light / 2) / 3) * (X1 - X0);
+  const Y = (gain: number) => Y0 - (gain / 20) * (Y0 - Y20);
+  let light = 400;
+  let found = false;
+  const pct = (v: number) => { const p = (v / FULL) * 100; return `${p >= 10 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p.toFixed(2)}%`; };
+  const signed = (v: number) => (Math.abs(v) < 0.05 ? '0' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}`);
   const paint = () => {
-    const xmax = zoom ? 200 : 2000;
-    const ymin = zoom ? -2.5 : -3;
-    const ymax = zoom ? 8 : 20;
-    const ax = axes({ x: 46, y: 18, w: 330, h: 170, xmin: 0, xmax, ymin, ymax, xticks: zoom ? [0, 50, 100, 150, 200] : [0, 500, 1000, 1500, 2000], yticks: zoom ? [-2, 0, 4, 8] : [0, 10, 20], xlabel: 'light on the leaf', ylabel: 'sugar gained', ink: COL.ink, grid: COL.grid });
-    const curve = (k: keyof typeof LEAVES) => Array.from({ length: 121 }, (_, i) => [(i / 120) * xmax, net(k, (i / 120) * xmax)] as const);
-    const x = Math.min(light, xmax);
-    const sun = net('sun', light);
-    const shade = net('shade', light);
+    const both = (['sun', 'shade'] as const).map((k) => ({ k, ...LEAVES[k], gain: net(k, light) }));
+    if (both[0].gain < 0 && both[1].gain > 0) found = true;
+    const [a, b] = [X(breakEven('shade')), X(breakEven('sun'))];
+    const pts = (k: keyof typeof LEAVES) => Array.from({ length: 91 }, (_, i): P => { const v = 2 * 10 ** (i / 30); return [X(v), Y(net(k, v))]; });
     redraw(g,
-      ...ax.parts,
-      line(ax.X(0), ax.Y(0), ax.X(xmax), ax.Y(0), COL.ink, 1.2),
-      small(ax.X(xmax), ax.Y(0) + 12, 'break even', { anchor: 'end', soft: true }),
-      ax.path(curve('sun'), LEAVES.sun.color, 2.6),
-      ax.path(curve('shade'), LEAVES.shade.color, 2.6),
-      line(ax.X(x), ax.Y(ymin), ax.X(x), ax.Y(ymax), COL.ink, 1, { 'stroke-dasharray': '3 3' }),
-      svg('circle', { cx: ax.X(x), cy: ax.Y(Math.max(ymin, Math.min(ymax, sun))), r: 4, fill: LEAVES.sun.color, stroke: COL.ink }),
-      svg('circle', { cx: ax.X(x), cy: ax.Y(Math.max(ymin, Math.min(ymax, shade))), r: 4, fill: LEAVES.shade.color, stroke: COL.ink }),
-      ...legend(46, 232, [{ text: 'sun leaf: thick, more machinery', color: LEAVES.sun.color }, { text: 'shade leaf: thin, cheap', color: LEAVES.shade.color }]),
+      soft(8, 18, 'sugar gained'),
+      ...[10, 20].flatMap((v) => [line(X0, Y(v), X1, Y(v), 'rgba(34,48,31,0.16)', 1), soft(X0 - 6, Y(v) + 4, `${v}`, { anchor: 'end' })]),
+      soft(X0 - 6, Y0 + 4, '0', { anchor: 'end' }),
+      // Below the line a leaf costs the tree more than it earns.
+      svg('rect', { x: X0, y: Y0, width: X1 - X0, height: Y(-2.6) - Y0, fill: COL.soil, opacity: 0.16 }),
+      found ? svg('rect', { x: a, y: Y20 + 8, width: b - a, height: Y(-2.6) - Y20 - 8, fill: COL.leaf, opacity: 0.2 }) : null,
+      line(X(light), found && X(light) > a && X(light) < b ? Y20 + 60 : Y20 - 8, X(light), Y(-2.6), INK, 1.2, { 'stroke-dasharray': '3 3' }),
+      ...(found ? [ink((a + b) / 2, Y20 + 24, 'only the', { anchor: 'middle', edge: BAND }), ink((a + b) / 2, Y20 + 39, 'shade leaf', { anchor: 'middle', edge: BAND }), ink((a + b) / 2, Y20 + 54, 'gains', { anchor: 'middle', edge: BAND })] : []),
+      line(X0, Y0, X1, Y0, INK, 1.3),
+      soft(X1, Y0 + 13, 'loses sugar', { anchor: 'end' }),
+      ...[[2, '0.1%', 'start'], [20, '1%', 'middle'], [200, '10%', 'middle'], [2000, '100%', 'end']].flatMap(([v, s, anchor]) => [line(X(v as number), Y0 - 3, X(v as number), Y0 + 3, INK, 1.2), soft(X(v as number), 188, s as string, { anchor: anchor as 'start' })]),
+      soft((X(20) + X(200)) / 2, 188, 'of full sun', { anchor: 'middle' }),
+      ...both.flatMap((l) => curve(pts(l.k), l.color)),
+      ink(X(340), Y(net('sun', 440)) - 6, 'sun leaf', { anchor: 'end', edge: GROUND }),
+      ink(X(1900), Y(5.6) - 9, 'shade leaf', { anchor: 'end', edge: GROUND }),
+      ...both.map((l) => svg('circle', { cx: X(light), cy: Y(l.gain), r: 5, fill: l.color, stroke: INK, 'stroke-width': 1.6 })),
+      // Each leaf cut through, and its sum: made, less breathed away.
+      ...both.flatMap((l, i) => {
+        const y = i ? 281 : 217;
+        const made = l.gain + l.breathe;
+        const bar = (at: number, v: number, name: string, color: string, alpha: number) => {
+          const w = Math.max(1.2, v * 5.5);
+          return [wash(`M182,${at} h${f1(w)} v11 h${f1(-w)} Z`, color, alpha, [0, 0]), svg('path', { d: `M182,${at - 2} v15`, stroke: INK, 'stroke-width': 1.2 }), soft(176, at + 10, name, { anchor: 'end' }), ink(188 + w, at + 10, v.toFixed(1))];
+        };
+        return [
+          ...slice(12, i ? y + 2 : y - 8, 72, i ? 1 : 2, light),
+          ...bar(y, made, 'makes', COL.sugar, 0.85),
+          ...bar(y + 17, l.breathe, 'breathes away', COL.co2, 0.6),
+          ink(388, y, i ? 'shade leaf' : 'sun leaf', { anchor: 'end' }),
+          words(388, y + 31, signed(l.gain), { as: 'title', anchor: 'end', color: l.gain < -0.05 ? '#8f3226' : INK, edge: 'none' }),
+          soft(388, y + 14, l.gain < -0.05 ? 'loses' : 'gains', { anchor: 'end' }),
+        ];
+      }),
+      line(12, 264, 388, 264, 'rgba(34,48,31,0.16)', 1),
     );
-    const place = light >= 1500 ? 'full summer sun' : light >= 300 ? 'an overcast day' : light >= 60 ? 'light shade' : 'deep forest shade';
+    const place = light >= 1500 ? 'In full summer sun' : light >= 300 ? 'Under a cloudy sky' : light >= 60 ? 'In light shade' : light >= 12 ? 'On a forest floor' : 'In the darkest shade';
+    const [sun, shade] = both.map((l) => l.gain);
     f.readout.textContent = sun > 0 && shade > 0
-      ? `In ${place} both leaves gain, and ${sun > shade ? 'the sun leaf gains far more' : 'the shade leaf gains a little more'}.`
+      ? `${place} both leaves gain, and ${sun > shade ? `the sun leaf gains ${sun > 2 * shade ? 'far more' : 'more'}` : 'the thin shade leaf gains more'}.`
       : sun <= 0 && shade > 0
-        ? `In ${place} the sun leaf breathes away more sugar than it makes; the thin shade leaf, cheaper to run, still gains.`
-        : `In ${place} neither leaf makes as much sugar as it breathes away.`;
+        ? `${place} the sun leaf breathes away more sugar than it makes. The shade leaf makes less but costs less to run, so it still gains.`
+        : `${place} neither leaf makes as much sugar as it breathes away.`;
     if (sun < 0 && shade > 0) t.done();
   };
-  const s = slider('Light', 0, 2000, 5, light, (v) => `${v}`, (v) => { light = v; paint(); }, 'light');
-  const z = pick(['Whole range', 'Dim end, close up'], 0, (i) => { zoom = i; paint(); });
-  f.controls.append(s.node, z.node);
+  // The slider moves by equal steps of brightness, so the dim end has as much room as the bright one.
+  const s = slider('Light', 0, 300, 1, 230, (v) => `${pct(2 * 10 ** (v / 100))} of full sun`, (v) => { light = 2 * 10 ** (v / 100); paint(); }, 'light');
+  f.controls.append(s.node);
   paint();
   return f.node;
 });

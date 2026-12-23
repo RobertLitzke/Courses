@@ -2,8 +2,8 @@
 
 import type { FigureId } from '../../core/lessons';
 import { burnOffDiagram, dayNightDiagram, densityDiagram, fogStratusDiagram, inversionDiagram, jarFigure, kettleDiagram, moleculesDiagram, nightFigure, radiatorsDiagram, specksDiagram } from './fog';
-import { barographDiagram, barometerDiagram, buysBallotDiagram, crossedWindsDiagram, frontPassFigure, frontRadarFigure, lowMapDiagram, occlusionDiagram, radarMapDiagram, rainShadowFigure, slopeFigure, twoFrontsDiagram, veerDiagram } from './front';
-import { billowFigure, chargeDiagram, flashFigure, mammaFigure, soundingFigure, stormFigure, stormRadarDiagram, tropopauseDiagram, waveFigure } from './giants';
+import { barographDiagram, barometerDiagram, buysBallotDiagram, crossedWindsDiagram, frontPassFigure, frontRadarFigure, lowMapDiagram, occlusionDiagram, radarMapDiagram, rainShadowFigure, twoFrontsDiagram, veerDiagram } from './front';
+import { billowFigure, chargeDiagram, flashFigure, mammaFigure, stormFigure, stormRadarDiagram, tropopauseDiagram, waveFigure } from './giants';
 import { expandDiagram, heapDiagram, latentDiagram, nudgeFigure, parcelFigure, stabilityDiagram, thermalsFigure } from './heaps';
 import { brightBandFigure, escapeDiagram, freezeSeedsDiagram, frontFigure, haloFigure, haloSightDiagram, iceGrowthFigure, prismFigure, radarEchoFigure, snowToRainDiagram, streaksFigure } from './ice-realm';
 import { collideDiagram, depthDiagram, dropsFigure, edgesDiagram, freezingFigure, layerKindsDiagram, millionDiagram, nameGridDiagram, spreadFigure, subsidenceDiagram } from './low-sky';
@@ -11,6 +11,8 @@ import { glideDiagram, handFigure, overturnDiagram, shadowFigure, sunThroughDiag
 import { checkFigure, lookAlikeDiagram, namesFigure, sortFigure } from './quizzes';
 import { agentRangeDiagram, coldBoxFigure, dryIceDiagram, fallstreakDiagram, iceShortageDiagram, iceStealDiagram, latticeDiagram, mountainSeedDiagram, seedLayerFigure } from './seeding';
 import { cloudWaterDiagram, conveyorDiagram, fairTestDiagram, fogHoleDiagram, seedLinesDiagram, seedWindowDiagram, trialFigure } from './seeding-limits';
+import { slopeFigure } from './slope';
+import { soundingFigure } from './sounding';
 import { jetStreamDiagram, lowHighDiagram, pressureMapDiagram, spinLatitudeDiagram, turntableFigure, windBalanceFigure } from './wind';
 import { coastSoundingFigure, marineLayerFigure, pacificHighDiagram, upwellingFigure } from './coast';
 import { acrossWashingtonDiagram, atmosphericRiverDiagram, convergenceZoneDiagram, snowLevelFigure, stormTrackFigure, windwardFigure } from './rivers';

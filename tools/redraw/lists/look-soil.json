@@ -1,0 +1,28 @@
+{
+  "title": "Dirt",
+  "intro": "Dirt is drawn as a cut face of garden soil seen close: torn-edged crumbs with grains pressed into them, and blue water clinging to their sides. Charts stand on the pale green of a seed packet. Scenes stand on deep humus brown.",
+  "style": {
+    "light": "Seed-packet green, #eff2dc to #dae2ba. For charts, bars and anything compared.",
+    "dark": "Deep humus brown, #40301f to #1e150d. For soil in section, roots and moving water.",
+    "material": "Torn layers. Soil, compost and water are torn-edged shapes, a darker layer under a lit one, with sand, silt and clay grains pressed into the face in the soil's real shares.",
+    "lines": "Soil has no outline; its shaded edge does the work. Rules are 1 unit, data 2.5, roots 1 to 4. Axes and ticks stay straight.",
+    "colors": "Water blue, air pale light, sand gold, silt olive, clay terracotta, organic matter near black, roots cream, leaves lime green. None is used as decoration.",
+    "avoid": "Cream pages, black outlines, grit behind words or on the ground of a chart, brown words on brown."
+  },
+  "items": [
+    {
+      "course": "soil", "lesson": "structure", "id": "crumb", "title": "Building and breaking crumb", "marquee": true,
+      "purpose": "Work out what builds crumbs and what breaks them, and that the gaps between crumbs are what let rain, air and roots in.",
+      "was": "Brown circles in a box with threads over them. The gaps hardly changed, no water was shown, and four sets of controls ran past a phone screen.",
+      "now": "One loam as a cut face under one steady shower. Its crumbs shrink and round as they strengthen, opening gaps to water, air and roots; pack it and the rain stands on top. Walking joins the ways of working the bed, so there are three controls. Crumb strength, pore space and drainage are all kept.",
+      "states": ["set(2,4)", "set(2,3); set(0,0); set(1,1)", "set(2,0); set(0,8)", "set(2,0); set(0,12); set(1,7)"]
+    },
+    {
+      "course": "soil", "lesson": "water", "id": "pores", "title": "What the pores hold", "marquee": false,
+      "purpose": "Work out which soil runs short of water and which of air, and what organic matter does for each.",
+      "was": "Plain bars with a color key to look up, no share given for any part.",
+      "now": "The bars are soil cores. Each part is named beside the clay core and carries its share, and the solid part shows the grains that make each soil sandy or clayey. The readout says how much organic matter has changed the sandy and clay beds.",
+      "states": ["set(0,5)", "set(0,8)"]
+    }
+  ]
+}

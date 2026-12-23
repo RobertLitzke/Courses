@@ -3,9 +3,12 @@
 // renewed at neap tides; a salt wedge in a river mouth; the drain at the locks.
 
 import { svg } from 'didactics/dom';
-import { arrow, curve, line, redraw, small, still, type P } from 'didactics/draw';
+import { arrow, line, redraw, small, still, type P } from 'didactics/draw';
 import { length } from 'didactics/units';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider, tint, wrapped } from './kit';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { boundary, H as ART_H, paintSound, SEA, settles, W as ART_W, Y } from './estuary-art';
+import { COL, figure, frame, player, slider, tint, wrapped } from './kit';
+import { INK, LOOK, NIGHT } from './look';
 
 // ---- Salt and density ----------------------------------------------------------------------
 
@@ -97,119 +100,118 @@ const W = 400;
 const RIVER_STEPS = [0.4, 0.7, 1, 1.6, 2.5];
 const riverWords = (v: number) => (v < 0.6 ? 'late-summer low' : v < 0.9 ? 'below average' : v < 1.3 ? 'average' : v < 2 ? 'high' : 'winter flood');
 
+/** The moon's phase on a day, day 0 a full moon. */
+const moonOn = (day: number) => {
+  const quarters = (day / SPRING_NEAP) * 2;
+  if (Math.abs(quarters - Math.round(quarters)) > 0.2) return quarters < 2 ? 'waning moon' : 'waxing moon';
+  return ['full moon', 'last quarter moon', 'new moon', 'first quarter moon'][Math.round(quarters) % 4];
+};
+
+// What it is for: work out why the weak tides, not the strong ones, renew the
+// Sound's deep water. Strong currents stir more light water into the inflow,
+// and an inflow lighter than the bottom water cannot sink through it.
 export const sillFigure = figure(['neap'], (ctx, t) => {
-  const f = frame(W, 352, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let river = 1;
   let day = 0;
   let run = sillMonth(river);
+  let flowed = 0;
   let sawRenewal = false;
+  const now = () => Math.min(run.days.length - 1, Math.round(day * 8));
+  /** How much heavier the inflow is than the bottom water, kg/m³. */
+  const heavier = (i: number) => density(run.inflow[i]) - density(run.bottom[i]);
+  const art: Stage = stage(ART_W, ART_H, (c) => paintSound(c, art, { day, river, tide: tideStrength(day), reflux: reflux(day), heavier: heavier(now()), run: flowed }), 0.5);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { cream, pale } = LOOK;
+  const over = 'rgba(6, 34, 46, 0.62)';
 
-  const section = (i: number) => {
-    const r = reflux(run.days[i]);
-    const renewing = run.renewing[i];
-    const sea = 22;
-    const iface = 46 + 6 * (river - 1);
-    const sill = 100;
-    const parts: SVGElement[] = [];
-    // Floor: the Strait, the sill and the deep Main Basin.
-    const floor = `M0,150 L95,150 C120,150 125,${sill} 145,${sill} C165,${sill} 175,168 200,168 L400,168`;
-    parts.push(
-      svg('rect', { x: 0, y: sea, width: W, height: 150, fill: tint(COL.salt, 0.45) }),
-      svg('rect', { x: 0, y: sea, width: W, height: iface - sea, fill: tint(COL.water, 0.45) }),
-      line(0, iface, W, iface, COL.water, 1, { 'stroke-dasharray': '4 3' }),
-      svg('path', { d: `${floor} L400,180 L0,180 Z`, fill: COL.rock }),
-      line(0, sea, W, sea, COL.salt, 1.5),
-      small(10, 16, 'Strait', { bold: true }),
-      small(145, 16, 'Admiralty Inlet sill', { anchor: 'middle', bold: true }),
-      small(W - 14, 16, 'Main Basin', { bold: true, anchor: 'end' }),
-    );
-    // River water in at the head, fresher water out on top.
-    const rw = 1.5 + river * 1.4;
-    parts.push(arrow(W - 12, sea + 4, W - 44, sea + 10, COL.water, rw), small(W - 14, sea + 24, 'rivers', { anchor: 'end', fill: COL.water, bold: true, halo: COL.paper }));
-    parts.push(arrow(320, (sea + iface) / 2, 210, (sea + iface) / 2, COL.flow, 2.5), arrow(110, (sea + iface) / 2, 20, (sea + iface) / 2, COL.flow, 2.5));
-    parts.push(small(265, (sea + iface) / 2 - 6, 'out on top', { anchor: 'middle', fill: COL.flow, bold: true, halo: COL.paper }));
-    // In below, over the sill.
-    parts.push(arrow(10, 128, 120, 106, COL.flow, 2.5), small(14, 142, 'in below', { fill: COL.flow, bold: true, halo: COL.paper }));
-    // Mixing at the sill: swirls, more at springs.
-    const n = Math.round(2 + 6 * r);
-    for (let k = 0; k < n; k++) {
-      const x = 128 + (k % 4) * 11;
-      const y = iface + 8 + Math.floor(k / 4) * 16;
-      parts.push(svg('circle', { cx: x, cy: y, r: 4 + r * 2, fill: 'none', stroke: COL.ink, 'stroke-width': 1, 'stroke-dasharray': '6 3', opacity: 0.6 }));
-    }
-    parts.push(arrow(175, iface - 6, 168, sill - 2, COL.flow, 1.5 + r * 3));
-    parts.push(small(182, 72, `${Math.round(r * 100)}% carried back in`, { fill: COL.flow, bold: true, halo: COL.paper }));
-    // Where the new water goes.
-    if (renewing) {
-      const pts: P[] = curve([175, 108], [205, 165], [330, 160]);
-      parts.push(svg('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.salt, 'stroke-width': 4, 'stroke-linecap': 'round' }));
-      parts.push(arrow(320, 160, 345, 160, COL.salt, 4));
-      parts.push(small(260, 150, 'sinks to the bottom', { anchor: 'middle', bold: true, fill: COL.paper }));
-    } else {
-      const depth = 92 + (run.bottom[i] - run.inflow[i]) * -10;
-      parts.push(arrow(175, 104, 330, Math.max(80, Math.min(120, depth)), COL.salt, 4));
-      parts.push(small(260, 136, 'spreads at mid-depth', { anchor: 'middle', bold: true, fill: COL.paper }));
-    }
-    return parts;
+  /** The month under the seabed: the tide's strength, and the two densities whose order decides everything. */
+  const month = (i: number): SVGElement[] => {
+    const [x0, x1, top, base] = [46, 388, 374, 432];
+    const all = [...run.inflow, ...run.bottom].map(density);
+    const [lo, hi] = [Math.min(...all) - 0.05, Math.max(...all) + 0.05];
+    const X = (d: number) => x0 + ((x1 - x0) * d) / 30;
+    const Yd = (v: number) => base - ((v - lo) / (hi - lo)) * (base - top);
+    const Yt = (d: number) => 350 - (tideStrength(d) - 0.3) * 30;
+    const path = (arr: readonly number[], y: (v: number, j: number) => number) => arr.map((v, j) => `${j ? 'L' : 'M'}${X(run.days[j]).toFixed(1)},${y(v, j).toFixed(1)}`).join('');
+    const tide = path(run.days, (d) => Yt(d));
+    const step = hi - lo > 0.75 ? 0.5 : 0.2;
+    const ticks: number[] = [];
+    for (let v = Math.ceil(lo / step) * step; v < hi; v += step) ticks.push(v);
+    return [
+      cream(8, 346, 'tide', { color: NIGHT.moon }),
+      svg('path', { d: `${tide} L${x1},351 L${x0},351 Z`, fill: NIGHT.moon, opacity: 0.16 }),
+      svg('path', { d: tide, fill: 'none', stroke: NIGHT.moon, 'stroke-width': 1.6 }),
+      ...[0.6, SPRING_NEAP, 29].map((d) => pale(X(d), 347, 'spring', { edge: '#243c50', anchor: d < 1 ? 'start' : d > 20 ? 'end' : 'middle' })),
+      ...[0.5, 1.5].map((k) => pale(X(k * SPRING_NEAP), 340, 'neap', { anchor: 'middle', edge: '#0b2c39' })),
+      ...renewals(run).filter(([a]) => a <= day).map(([a, b]) => svg('rect', { x: X(a), y: top - 2, width: Math.max(1.5, X(Math.min(b, day)) - X(a)), height: base - top + 2, fill: NIGHT.salt, opacity: 0.24 })),
+      ...ticks.flatMap((v) => [svg('path', { d: `M${x0},${Yd(v)}H${x1}`, stroke: INK.pale, 'stroke-width': 0.7, opacity: 0.3 }), pale(x0 - 4, Yd(v) + 4, v.toFixed(1), { anchor: 'end' })]),
+      svg('path', { d: `M${x0},${base}H${x1}`, stroke: INK.pale, 'stroke-width': 1 }),
+      ...[0, 5, 10, 15, 20, 25, 30].map((d) => pale(X(d), 447, d === 0 ? 'day 0' : `${d}`, { anchor: 'middle' })),
+      svg('path', { d: path(run.bottom.slice(0, i + 1), (v) => Yd(density(v))), fill: 'none', stroke: INK.cream, 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }),
+      svg('path', { d: path(run.inflow.slice(0, i + 1), (v) => Yd(density(v))), fill: 'none', stroke: '#4fe0d2', 'stroke-width': 2.4 }),
+      svg('path', { d: `M${X(day)},328V${base}`, stroke: INK.cream, 'stroke-width': 1, opacity: 0.8 }),
+      svg('circle', { cx: X(day), cy: Yt(day), r: 3.6, fill: NIGHT.moon }),
+      svg('circle', { cx: X(day), cy: Yd(density(run.bottom[i])), r: 3, fill: INK.cream }),
+      svg('circle', { cx: X(day), cy: Yd(density(run.inflow[i])), r: 3.8, fill: '#4fe0d2' }),
+      pale(8, 464, 'kg/m³'),
+      svg('path', { d: 'M62,460h16', stroke: '#4fe0d2', 'stroke-width': 2.4 }), pale(83, 464, 'water crossing the sill'),
+      svg('path', { d: 'M246,460h16', stroke: INK.cream, 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }), pale(267, 464, 'bottom water'),
+    ];
   };
 
   const paint = () => {
-    const i = Math.min(run.days.length - 1, Math.round(day * 8));
-    const all = [...run.inflow, ...run.bottom].map(density);
-    const lo = Math.floor(Math.min(...all) * 2) / 2 - 0.25;
-    const hi = Math.ceil(Math.max(...all) * 2) / 2 + 0.25;
-    const ax = axes({
-      x: 44, y: 234, w: 340, h: 76, xmin: 0, xmax: 30, ymin: lo, ymax: hi,
-      xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [Math.ceil(lo * 2) / 2, Math.floor(hi * 2) / 2],
-      yfmt: (v) => v.toFixed(1), xlabel: 'days', ylabel: 'density, kg/m³', ink: COL.ink, grid: COL.grid,
-    });
-    const upto = (arr: number[]) => arr.slice(0, i + 1).map((s, j) => [run.days[j], density(s)] as [number, number]);
-    // The tide's strength as a strip above the graph.
-    const tideY = (v: number) => 210 - v * 18;
-    const tide = run.days.slice(0, i + 1).map((d) => [ax.X(d), tideY(tideStrength(d))] as P);
-    const bands = renewals(run).filter(([a]) => a <= day).map(([a, b]) => svg('rect', { x: ax.X(a), y: 234, width: Math.max(1, ax.X(Math.min(b, day)) - ax.X(a)), height: 76, fill: tint(COL.salt, 0.18) }));
-    redraw(g,
-      ...section(i),
-      ...bands,
-      small(10, 204, 'tide', { fill: COL.moon, bold: true }),
-      svg('polyline', { points: tide.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.moon, 'stroke-width': 2 }),
-      ...[0, SPRING_NEAP, 2 * SPRING_NEAP].map((d) => small(ax.X(d) + (d > 20 ? -6 : d < 1 ? 2 : 0), 189, 'spring', { anchor: d > 20 ? 'end' : d < 1 ? undefined : 'middle', soft: true })),
-      ...[SPRING_NEAP / 2, 1.5 * SPRING_NEAP].map((d) => small(ax.X(d), 222, 'neap', { anchor: 'middle', soft: true })),
-      ...ax.parts,
-      ax.path(upto(run.inflow), COL.salt, 2.2),
-      ax.path(upto(run.bottom), COL.ink, 1.8, { 'stroke-dasharray': '5 3' }),
-      line(ax.X(day), 190, ax.X(day), 310, COL.ink, 1),
-      ...legend(44, 348, [
-        { text: 'water crossing the sill', color: COL.salt },
-        { text: 'bottom water', color: COL.ink, dash: true },
-      ]),
-    );
-    if (!open()) return;
+    const i = now();
     const renewing = run.renewing[i];
+    const share = Math.round(reflux(day) * 100);
+    const s = tideStrength(day);
+    const phase = s > 0.8 ? 'spring tides' : s < 0.5 ? 'neap tides' : s > tideStrength(day + 0.2) ? 'tides weakening' : 'tides growing';
+    const depth = settles(heavier(i));
+    const floats = Y(boundary(river) / 2) + 4;
+    redraw(g,
+      cream(12, 34, `Day ${Math.floor(day)}`, { as: 'figure', edge: over }),
+      cream(13, 53, phase, { color: NIGHT.moon, edge: over }),
+      pale(330, 20, moonOn(day), { anchor: 'end', edge: over }),
+      cream(8, SEA - 8, 'Strait', { edge: over }),
+      cream(168, SEA - 8, 'Admiralty Inlet', { anchor: 'middle', edge: over }),
+      cream(286, SEA - 8, 'Main Basin', { anchor: 'middle', edge: over }),
+      cream(394, 62, 'rivers', { anchor: 'end', color: NIGHT.water, edge: over }),
+      ...current(66, floats - 4, 40, floats - 4), cream(72, floats, 'out on top', { color: NIGHT.flow, edge: over }),
+      ...current(70, Y(94) - 4, 96, Y(94) - 4), cream(8, Y(94), 'in below', { color: NIGHT.flow, edge: over }),
+      ...[50, 100].map((z) => pale(396, Y(z) + (z < 60 ? 6 : 4), `${z} m`, { anchor: 'end', edge: over })),
+      cream(161, Y(106), `${share}%`, { as: 'title', anchor: 'middle' }),
+      pale(161, Y(121), 'of outflow', { anchor: 'middle' }),
+      pale(161, Y(136), 'carried back in', { anchor: 'middle' }),
+      ...(renewing
+        ? [cream(290, Y(134), 'heavy enough to sink', { anchor: 'middle', edge: over })]
+        : [cream(286, Y(depth) - 32, 'too light to sink further', { anchor: 'middle', edge: over }), cream(293, Y(172), 'bottom water', { anchor: 'middle', edge: over }), pale(293, Y(187), `${Math.round(run.age[i])} days old`, { anchor: 'middle', edge: over })]),
+      ...month(i),
+    );
+    art.paint();
     if (renewing) sawRenewal = true;
-    const phase = tideStrength(day) > 0.8 ? 'Near spring tides' : tideStrength(day) < 0.5 ? 'Near neap tides' : 'Between springs and neaps';
-    f.readout.textContent = `Day ${Math.round(day)}. ${phase}, ${Math.round(reflux(day) * 100)}% of the outflow is mixed down and carried back in. ` + (renewing
-      ? 'The water crossing the sill is denser than the bottom water, so it sinks to the floor and replaces it.'
-      : `The water crossing the sill is lighter than the bottom water, so it spreads at mid-depth. The bottom water is ${Math.round(run.age[i])} days old.`);
+    const when = s > 0.8 ? 'Near spring tides' : s < 0.5 ? 'Near neap tides' : 'Between springs and neaps';
+    f.readout.textContent = `${when}, stirring at the sill mixes ${share}% of the outflow back in. ` + (renewing
+      ? 'The inflow is still denser than the bottom water, so it sinks to the floor and lifts the old water.'
+      : 'That makes the inflow lighter than the bottom water, so it spreads out partway down.');
     if (sawRenewal && day >= 15 && t.goal === 'neap') t.done();
   };
 
-  const ds = slider('Day', 0, 30, 0.125, day, (v) => `${Math.round(v)}`, (v) => { day = v; paint(); }, 'moon');
-  const play = player(ds, ctx, { seconds: 15 });
-  const rs = slider('River flow', { steps: RIVER_STEPS, value: river, show: riverWords, onInput: (v) => { river = v; run = sillMonth(river); paint(); }, color: 'water' });
+  const flow = stir(art.node, ctx, (dt) => { flowed += dt * 34; art.flow(); }, 5);
+  const ds = slider('Day', 0, 30, 0.125, day, (v) => `${Math.floor(v)}`, (v) => { day = v; paint(); flow.wake(); }, 'moon');
+  const play = player(ds, ctx, { seconds: 22 });
+  const rs = slider('River flow', { steps: RIVER_STEPS, value: river, show: riverWords, onInput: (v) => { river = v; run = sillMonth(river); paint(); flow.wake(); }, color: 'water' });
   f.controls.append(play.node, ds.node, rs.node);
-  const open = guessFirst(t, f, {
-    ask: 'New ocean water reaches the bottom of the Main Basin in pulses, about twice a month. Do they come at the strong spring tides or the weak neaps?',
-    options: ['At spring tides', 'At neap tides', 'A little on every tide'],
-    answer: 1,
-    sliders: [ds, rs],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });
+
+/** A current's arrow on the dark ground. */
+const current = (x1: number, y1: number, x2: number, y2: number): SVGElement[] => {
+  const s = Math.sign(x2 - x1) * 6;
+  const d = `M${x1},${y1}H${x2}M${x2 - s},${y1 - 4.5}L${x2},${y2}L${x2 - s},${y1 + 4.5}`;
+  return ['rgba(6, 34, 46, 0.62)', NIGHT.flow].map((stroke, i) => svg('path', { d, fill: 'none', stroke, 'stroke-width': i ? 2 : 4.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+};
 
 // ---- A salt wedge in a river mouth ------------------------------------------------------------
 

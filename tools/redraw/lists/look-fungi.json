@@ -1,0 +1,28 @@
+{
+  "title": "Fungi",
+  "intro": "The look comes from a spore print and the threads that made it. Below ground it is plum-brown dark, with pale threads that light up gold only where they feed. Charts stand on the pinkish buff of a mushroom's gills, and their shading is laid as fine dots, the way spores fall on paper.",
+  "style": {
+    "light": "A gill buff leaning pink, for charts, keys and cut-open drawings.",
+    "dark": "Plum-brown soil, for anything alive below ground and anything that glows.",
+    "material": "Spores for shade and thread for line: tone is fine dots, thicker where it is darker, over flat color. The fungus is always thread.",
+    "lines": "Threads are hair-fine while they search and become wide cords with a pale core once they carry food. Chart lines are 2.5 wide and plain, axes 1, limits dashed.",
+    "colors": "Buff is the fungus, brown a mushroom, violet spores, gold food and sugar on the move, blue water. Warmth and frost are drawn in ink. Gold light means feeding, and foxfire green is kept for the glow lesson.",
+    "avoid": "Red caps with white spots, fairy-tale woods, dots under words, and threads used as wallpaper."
+  },
+  "items": [
+    {
+      "course": "fungi", "lesson": "tips", "id": "forage", "title": "A mycelium searching", "marquee": true,
+      "purpose": "Work out why a mycelium that cannot tell where wood lies still ends up as a few cords between blocks, and why a block too far off is reached only if another lies on the way.",
+      "was": "The wood could not be moved, the cost of searching was only in the text, and the colony was a handful of straight lines on a beige box. A second search never set out from the wood it found.",
+      "now": "You drag the wood where you like and run the days. The food left to spend is shown and runs out if the wood is too far, new wood pays for a second search from its own edge, and food runs home along the cords. The model now has threads that lean apart and fuse, as the lesson describes.",
+      "states": ["set(0, 14)", "set(0, 26)", "set(0, 40)", "click('Three'); set(0, 40)", "click('One'); const h = f.querySelector('g[role=button]'); for (let i = 0; i < 14; i++) h.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); set(0, 24)"]
+    },
+    {
+      "course": "fungi", "lesson": "flush", "id": "flush", "title": "The autumn flush",
+      "purpose": "Work out why the mushroom season is set at both ends: its start by ten days of wet soil, its end by cold.",
+      "was": "Two lines on unlabeled scales lay over brown bars in one box, the ten-day wait and the limits of warmth were not drawn, and the picture gave away the answer before the guess.",
+      "now": "Three strips share the dates, causes above and mushrooms below, each with its scale and its limit marked. The ten days are measured on the forest floor, and the mushrooms stay hidden until the guess.",
+      "states": ["click('About a week or two later'); click('Lock it in')", "click('About a week or two later'); click('Lock it in'); set(0, 70)", "click('About a week or two later'); click('Lock it in'); click('Early hard frost')", "click('About a week or two later'); click('Lock it in'); set(0, 90)"]
+    }
+  ]
+}

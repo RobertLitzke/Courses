@@ -1,108 +1,18 @@
-// Figures about the vertical giants and the rare ones: how tall heaps grow,
-// a thunderstorm's life and how it looks on radar, counting the seconds to the thunder, standing waves
+// Figures about the vertical giants and the rare ones (how tall heaps grow is
+// in sounding.ts): a thunderstorm's life and how it looks on radar, counting the seconds to the thunder, standing waves
 // over a ridge, wind-shear billows, mammatus pouches under an anvil, and
 // stills of the tropopause and a storm's charges.
 
-import { G, cloudBase, column, dawnTemp, envTemp, mixedTop, parcelAt, type Environment } from '../../core/air';
+import { G } from '../../core/air';
 import { el, svg } from 'didactics/dom';
 import { realClouds } from '../clouds/real';
 import { celAnvil, celCumulus, celHeap } from '../clouds/flat';
 import { FIGURE } from '../clouds/tones';
 import { arrow, heading, heapAt, line, points, polyline, radarImage, radarKey, redraw, small, still } from './draw';
 import { fbm } from '../clouds/noise';
-import { COL, animate, choices, figure, frame, height, lock, lockIn, slider, startRng, tellCard, type FigureFactory } from './kit';
+import { COL, animate, choices, figure, frame, lock, lockIn, slider, startRng, tellCard, type FigureFactory } from './kit';
 import { between } from 'didactics/rng';
 import { strikeKm } from '../../core/sky';
-
-// ---- How tall the clouds grow -----------------------------------------------
-
-export const soundingFigure = figure(['cumulonimbus', 'humilis', 'mediocris', 'congestus'], (ctx, t) => {
-  const W = 400;
-  const H = 300;
-  const f = frame(W, H, 2);
-  const top = 12000;
-  const bottom = 276;
-  const yOf = (m: number) => bottom - (m / top) * 262;
-  const cx0 = 44;
-  const cx1 = 262;
-  const tMin = -60;
-  const tMax = 36;
-  const xOf = (c: number) => cx0 + ((c - tMin) / (tMax - tMin)) * (cx1 - cx0);
-  const env: Environment = { dawnC: 12, lapsePerKm: 6, groundC: 20, inversion: { atM: 2400, deltaC: 3 } };
-  let dewC = 9;
-
-  const grid = svg('g');
-  for (let m = 0; m <= top; m += 2000) {
-    grid.append(line(cx0, yOf(m), cx1, yOf(m), COL.grid, 1));
-    grid.append(small(cx0 - 4, yOf(m) + 3, height(m, ctx.save.units), { anchor: 'end' }));
-  }
-  for (let c = -60; c <= 30; c += 30) {
-    grid.append(line(xOf(c), yOf(0), xOf(c), yOf(top), COL.grid, 1));
-    grid.append(small(xOf(c), bottom + 14, `${c}°`, { anchor: 'middle' }));
-  }
-  const live = svg('g');
-  f.svg.append(
-    svg('rect', { x: 276, y: 0, width: W - 276, height: bottom, fill: '#e3eff3' }),
-    svg('rect', { x: 0, y: bottom, width: W, height: H - bottom, fill: 'transparent' }),
-    svg('rect', { x: 276, y: bottom, width: W - 276, height: H - bottom, fill: COL.ground }),
-    grid,
-    live,
-  );
-
-  const curve = (fn: (m: number) => number, to = top, step = 100): [number, number][] => {
-    const pts: [number, number][] = [];
-    for (let m = 0; m <= to; m += step) pts.push([xOf(fn(m)), yOf(m)]);
-    return pts;
-  };
-  const paint = () => {
-    const col = column(env, dewC);
-    const start = env.groundC + 0.5;
-    const stop = col.topM;
-    const parcelPts = curve((m) => parcelAt(m, start, dewC).tempC, stop, 50);
-    const base = cloudBase(start, dewC);
-    const dewPts = curve((m) => parcelAt(m, start, dewC).dewC, Math.min(base, stop), 50);
-    const cloudX = 338;
-    let cloud: SVGElement | null = null;
-    if (col.baseM != null) {
-      const h = yOf(col.baseM) - yOf(col.topM);
-      cloud = svg('g', {}, heapAt(cloudX, yOf(col.baseM), 22 + Math.min(30, h * 0.18), Math.max(10, h)));
-      if (col.kind === 'cumulonimbus') {
-        const ay = yOf(Math.min(col.topM, 11000));
-        cloud.append(svg('polygon', { points: `${cloudX - 24},${ay + 6} ${cloudX - 56},${ay} ${cloudX + 60},${ay - 2} ${cloudX + 28},${ay + 8}`, fill: COL.cloud, stroke: COL.cloudShade }));
-        for (const dx of [-14, -4, 6, 16]) cloud.append(line(cloudX + dx, yOf(col.baseM), cloudX + dx - 4, bottom, COL.rain, 1.5, { opacity: 0.7 }));
-      }
-    }
-    redraw(live,
-      polyline(curve((m) => dawnTemp(m, env)), COL.env, 1.5, { 'stroke-dasharray': '4 4', opacity: 0.7 }),
-      polyline(curve((m) => envTemp(m, env)), COL.env, 2.5),
-      polyline(dewPts, COL.dew, 2.5),
-      polyline(parcelPts, COL.parcel, 2.5),
-      col.baseM != null ? line(cx0, yOf(col.baseM), W, yOf(col.baseM), COL.ink, 1, { 'stroke-dasharray': '6 4', opacity: 0.6 }) : null,
-      line(cx0, yOf(col.topM), W, yOf(col.topM), COL.ink, 1, { 'stroke-dasharray': '2 3', opacity: 0.6 }),
-      small(cx1 - 2, yOf(mixedTop(env)) + 12, 'stirred layer', { soft: true, anchor: 'end' }),
-      cloud,
-    );
-    const names: Record<string, string> = {
-      none: 'No cloud: the thermals stop before they reach their dew point',
-      humilis: 'Cumulus humilis: small, flat, fair-weather heaps',
-      mediocris: 'Cumulus mediocris: heaps as tall as they are wide',
-      congestus: 'Cumulus congestus: towering, sprouting cauliflower tops',
-      cumulonimbus: 'Cumulonimbus: the top has frozen into an anvil of ice',
-    };
-    f.readout.textContent = `${names[col.kind]}.` + (col.baseM != null ? ` Base ${height(col.baseM, ctx.save.units)}, top ${height(col.topM, ctx.save.units)}.` : ` They stop at ${height(col.topM, ctx.save.units)}.`);
-    if (t.goal && col.kind === t.goal) t.done();
-  };
-  f.controls.append(
-    slider('Sun', 14, 32, 0.5, env.groundC, (v) => `${v} °C at the ground`, (v) => { env.groundC = v; paint(); }, 'sun').node,
-    slider('Moisture', 2, 16, 0.5, dewC, (v) => `dew point ${v} °C`, (v) => { dewC = v; paint(); }, 'dew').node,
-    slider('Lid', 0, 5, 0.5, env.inversion!.deltaC, (v) => (v === 0 ? 'none' : `${v} °C warmer above`), (v) => { env.inversion = v ? { atM: 2400, deltaC: v } : undefined; paint(); }, 'env').node,
-  );
-  if (t.goal === 'cumulonimbus') {
-    f.controls.append(slider('Instability', 5, 7.5, 0.1, env.lapsePerKm, (v) => `air cools ${v.toFixed(1)} °C/km`, (v) => { env.lapsePerKm = v; paint(); }, 'env').node);
-  }
-  paint();
-  return f.node;
-});
 
 // ---- The lid at the top of the weather --------------------------------------
 

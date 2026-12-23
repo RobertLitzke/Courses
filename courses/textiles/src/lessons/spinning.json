@@ -53,7 +53,7 @@
         {
           "type": "interactive_diagram",
           "id": "spin-hours",
-          "caption": "An estimate from the arithmetic above, with round numbers: the bars use a log scale, where each step along the axis is ten times the last, so very different totals fit on one chart. A hand weaver makes about 150 passes of the weft an hour, and preparing the fibre, which can take as long again, is left out. These round rates give a sail far fewer hours than Andersson Strand's timed experiments, which come to roughly 14,000 hours of spinning and weaving.",
+          "caption": "An estimate from the arithmetic above, with round numbers. The white stitches on the spinning bar mark off the time the weaving takes, and the scale of hours changes to suit the cloth. A hand weaver makes about 150 passes of the weft an hour, and preparing the fibre, which can take as long again, is left out. These round rates give a sail far fewer hours than Andersson Strand's timed experiments, which come to roughly 14,000 hours of spinning and weaving.",
           "task": "Estimate the spinning in a Viking sail",
           "goal": "sail"
         },

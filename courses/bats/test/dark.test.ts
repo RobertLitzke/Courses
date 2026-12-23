@@ -4,8 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { isDiagram } from 'didactics/blocks';
 import { FIGURES } from '../src/figures';
 import { echoes, flights, touches } from '../src/figures/dark';
+import { HALF, WIRES } from '../src/figures/wire-room-art';
 import { WRITTEN } from '../src/lessons';
-import { click, context, guess } from './helpers';
+import { click, context, guess, setSlider } from './helpers';
 
 /** A block's options from this lesson (the same live chart may be in other lessons too). */
 const own = (id: string) => {
@@ -26,12 +27,22 @@ describe('lesson 1: dark', () => {
     expect(flights(none)).toEqual(flights(none));
   });
 
+  it('a bat is marked as touching a wire exactly when its wings meet one', () => {
+    for (const eyes of [false, true]) for (const ears of [false, true]) for (const f of flights({ eyes, ears, mouth: false })) {
+      f.hits.forEach((hit, i) => {
+        const near = Math.min(...WIRES[i].map((w) => Math.abs(w - f.path[i + 1])));
+        expect(near < HALF).toBe(hit !== null);
+      });
+    }
+  });
+
   it('the wire room is done once each sense has been taken away on its own', async () => {
     const f = FIGURES['wire-room'](context(), 'senses');
-    for (const n of ['Eyes covered', 'Ears plugged', 'Mouth tied shut']) {
+    for (const n of ['Eyes', 'Ears', 'Mouth']) {
       click(f.node, n);
-      click(f.node, n);
+      setSlider(f.node, 1, 1);
     }
+    expect(f.node.querySelector('.fig-readout')!.textContent).toMatch(/echoes of their own calls/);
     await expect(f.done).resolves.toBeUndefined();
   });
 

@@ -1,0 +1,35 @@
+{
+ "title": "Synthesizers",
+ "intro": "Phosphor and front panel. Waves and spectra glow as beams on a dark instrument screen. Everything else is printed on a cool gray faceplate, where any wave runs in its own small scope.",
+ "style": {
+  "light": "A cool gray synth faceplate, for charts, block diagrams and stills. Parts are grouped by printed brackets with their names set into the line.",
+  "dark": "A screen in a dim room, near black going violet, for sound seen as light: waves, spectra, sound on the move.",
+  "material": "The beam: a thin pale core in a soft halo of its own color, used for signals only. It carries onto the light ground inside small dark scopes.",
+  "lines": "Beams 2 to 2.5, printed ink 1.4, grids 0.7. Bars are flat, with square feet.",
+  "colors": "Teal is the wave as heard, orange its harmonics, violet the filter, red clipping, pink a second tone, green time. Each has a brighter twin for the dark ground. What is taken away keeps its color, faint.",
+  "avoid": "Neon on everything, false screws and knobs that do not turn, glow behind words, red against green, a scope with nothing to read in it."
+ },
+ "items": [
+  {
+   "course": "synthesizers",
+   "lesson": "vowels",
+   "id": "vowel",
+   "title": "A mouth is a filter",
+   "marquee": true,
+   "purpose": "Work out that a vowel is where two peaks stand, and that the jaw and tongue move those peaks while the buzz stays the same.",
+   "was": "Bars under a dashed curve, with no throat, jaw or tongue to explain why the peaks move, and nothing to show what the filter had taken away.",
+   "now": "The head is cut open, so each slider moves the jaw or tongue and its peak together. The whole buzz stands faint behind the harmonics that get out, and the wave at the lips redraws itself for each vowel. The pills light the nearest vowel as you drag. The sound is unchanged.",
+   "states": ["click('ee');", "click('oo');", "set(0,500);set(1,1600);", "click('▶ Hear it');set(0,900);set(1,900);wait(400);"]
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "fuzz",
+   "id": "clip",
+   "title": "Odd and even",
+   "purpose": "See that drive decides how much of a wave fits, that the cut adds harmonics, and that an off-center cut adds the even ones.",
+   "was": "The two waves and the bars were there, but not the ceiling that does the cutting, so nothing showed why a lopsided circuit differs.",
+   "now": "A red band on the incoming sine marks the part that fits. Drive narrows it, Lopsided moves it off center, and the second scope shows that band at full size. The harmonics chart stays, with the even bars striped as well as violet.",
+   "states": ["set(0,4);", "set(0,4);click('Lopsided');", "set(0,12);click('Lopsided');"]
+  }
+ ]
+}

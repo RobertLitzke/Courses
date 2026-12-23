@@ -6,7 +6,8 @@
 import { svg } from 'didactics/dom';
 import { arrow, label, line, redraw, small, still } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { button, COL, type FigureFactory, figure, frame, guessFirst, player, slider, tint, toggles, wrapped } from './kit';
+import { button, COL, type FigureFactory, figure, frame, guessFirst, pills, player, slider, tint, wrapped } from './kit';
+import { hachures, INK, LOOK, tints } from './look';
 
 const W = 400;
 
@@ -208,58 +209,134 @@ export function hydrograph(s: Storm): { q: number[]; peak: number; peakHour: num
 
 const START: Storm = { rain: 150, soil: 0.85, freezing: 1000, snow: true, paved: 0.05 };
 
+/** What the storm falls on: one change at a time from wet, unpaved ground. */
+const GROUNDS = [
+  { name: 'Dry soil', soil: 0.1, snow: false, paved: 0.05 },
+  { name: 'Wet soil', soil: 0.85, snow: false, paved: 0.05 },
+  { name: 'Fresh snow', soil: 0.85, snow: true, paved: 0.05 },
+  { name: 'Half paved', soil: 0.85, snow: false, paved: 0.5 },
+] as const;
+
+/** The hillside: the basin's height, m, where `share` of its area lies lower, straight between the middles of its bands. */
+const heightAt = (share: number): number => {
+  const mids: [number, number][] = [[0, 20]];
+  let sum = 0;
+  for (const [z, a] of BASIN.bands) { mids.push([sum + a / 2, z]); sum += a; }
+  mids.push([1, 2000]);
+  const i = Math.max(1, mids.findIndex(([x]) => x >= share));
+  const [p, q] = [mids[i - 1], mids[i]];
+  return p[1] + ((q[1] - p[1]) * (share - p[0])) / (q[0] - p[0]);
+};
+
+// What it is for: work out how high the river will peak from how much of the
+// basin gets rain and what the rain lands on. The hillside is the cause, drawn
+// so its width is area; the hydrograph under it is the effect.
 export const hydrographFigure = figure(['flood'], (_ctx, t) => {
-  const f = frame(W, 236, 4);
+  const f = LOOK.frame(W, 384, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const s: Storm = { ...START };
+  let ground = 2;
   const first = hydrograph(START);
-  const x0 = 46;
-  const x1 = 386;
+  const [x0, x1] = [46, 388];
+  const HILL = 152;
+  const Yz = (z: number) => HILL - z * 0.0464;
+  /** The hillside falls from the ridge on the left to the gauge on the right. */
+  const slope = (x: number) => Yz(heightAt(1 - (x - x0) / (x1 - x0)));
+
+  const hillside = (rainShare: number): SVGElement[] => {
+    const line = Yz(s.freezing);
+    // The freezing level cuts the hillside here: snow uphill of it, rain down.
+    let cut = x0;
+    while (cut < x1 && slope(cut) < line) cut += 1;
+    const xs = Array.from({ length: 58 }, (_, i) => x0 + i * 6);
+    const edge = (from: number, to: number, up = 0) => [from, ...xs.filter((x) => x > from && x < to), to].map((x) => `${x.toFixed(1)},${(slope(x) - up).toFixed(1)}`).join(' L');
+    const rng = makeRng(8);
+    const [rain, snow]: string[][] = [[], []];
+    for (let i = 0; i < 30 + s.rain * 0.7; i++) {
+      const x = x0 + 5 + rng() * (x1 - x0 - 8);
+      const y = 26 + rng() * (slope(x) - 30);
+      if (slope(x) - y < 5 || (x > x1 - 146 && y > line - 19 && y < line + 1)) continue;
+      if (y < line) snow.push(`M${x.toFixed(1)},${y.toFixed(1)}h.01`);
+      else rain.push(`M${x.toFixed(1)},${y.toFixed(1)}l-1.6,6`);
+    }
+    const wet = 3 + s.soil * 8;
+    const paved: SVGElement[] = [];
+    if (s.paved > 0.2) for (let x = x0 + (x1 - x0) * (1 - s.paved); x < x1 - 5; x += 11) paved.push(svg('rect', { x, y: slope(x + 4) - 7 - ((x * 7) % 5), width: 7, height: 12, fill: COL.works }));
+    return [
+      svg('path', { d: `M${edge(x0, x1)} L${x1},${HILL + 6} L${x0},${HILL + 6} Z`, fill: '#a9bda9' }),
+      // The soil, and how much of its depth already holds water.
+      svg('path', { d: `M${edge(x0, x1, -1)} L${edge(x0, x1, -12).split(' L').reverse().join(' L')} Z`, fill: '#d9d8b4' }),
+      svg('path', { d: `M${edge(x0, x1, -(12 - wet))} L${edge(x0, x1, -12).split(' L').reverse().join(' L')} Z`, fill: COL.ground, opacity: 0.75 }),
+      hachures((x) => slope(x) + 12, x0 + 3, x1 - 30, { every: 7, long: 9 }),
+      ...(s.snow ? [svg('path', { d: `M${edge(x0, x1, 2)}`, fill: 'none', stroke: '#fff', 'stroke-width': 5 })] : []),
+      // Where the storm itself lies as snow, and where its rain runs off.
+      ...(cut > x0 + 1 ? [svg('path', { d: `M${edge(x0, cut, 3)}`, fill: 'none', stroke: '#fff', 'stroke-width': 8 }), svg('path', { d: `M${edge(x0, cut, 7.4)}`, fill: 'none', stroke: COL.cold, 'stroke-width': 0.9 })] : []),
+      ...(cut < x1 - 1 ? [svg('path', { d: `M${edge(cut, x1)}`, fill: 'none', stroke: COL.water, 'stroke-width': 2.4 })] : []),
+      ...paved,
+      svg('path', { d: rain.join(''), fill: 'none', stroke: COL.water, 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: 0.7 }),
+      svg('path', { d: snow.join(''), fill: 'none', stroke: COL.cold, 'stroke-width': 4, 'stroke-linecap': 'round' }),
+      svg('path', { d: snow.join(''), fill: 'none', stroke: '#fff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
+      svg('path', { d: `M${x0},${line}H${x1}`, stroke: COL.cold, 'stroke-width': 1.4, 'stroke-dasharray': '5 3' }),
+      ink(x1, line - 5, `freezing level, ${s.freezing.toLocaleString('en-US')} m`, { anchor: 'end', color: '#235f8c', edge: LOOK.paper[0] }),
+      ...[0, 1000, 2000].map((z) => soft(x0 - 4, Yz(z) + 4, `${z ? z.toLocaleString('en-US') : '0 m'}`, { anchor: 'end' })),
+      ink(12, 18, 'The basin, ridge to gauge', { as: 'title' }),
+      // A ruler of area under the hill: how much of the basin gets rain.
+      svg('path', { d: `M${x0},${HILL + 13}H${x1}`, stroke: '#fff', 'stroke-width': 6 }),
+      svg('path', { d: `M${x1 - rainShare * (x1 - x0)},${HILL + 13}H${x1}`, stroke: COL.water, 'stroke-width': 6 }),
+      ink(x1, HILL + 32, `rain on ${Math.round(rainShare * 100)}% of its area`, { anchor: 'end', color: '#205f8d' }),
+      ...(rainShare < 0.7 ? [soft(x0, HILL + 32, 'snow on the rest', {})] : []),
+    ];
+  };
+
   const X = (h: number) => x0 + ((x1 - x0) * h) / HOURS;
-  const top = 18;
-  const Yr = (mm: number) => top + (mm / 8) * 40; // rain hangs from the top
-  const Yq = (q: number) => 206 - (Math.min(q, 2600) / 2600) * 130;
+  const [top, base] = [214, 360];
+  const Yq = (q: number) => base - (q / 3500) * (base - top - 20);
+  /** The peak's name: beside a tall peak, inside a broad one, uphill of a low one. */
+  const peakName = (q: number, px: number, py: number) => {
+    const text = `peak ${Math.round(q).toLocaleString('en-US')}`;
+    if (q > 1400) return [ink(px + 14, py + 3, text, { edge: LOOK.paper[1] })];
+    return q > 650 ? [ink(px, py + 19, text, { anchor: 'middle', edge: '#8fbad0' })] : [ink(px - 7, py - 7, text, { anchor: 'end', edge: LOOK.paper[1] })];
+  };
   const paint = () => {
     const r = hydrograph(s);
-    const rain = rainHours(s.rain);
-    const parts: SVGElement[] = [];
-    rain.forEach((mm, h) => {
-      if (mm > 0) parts.push(svg('rect', { x: X(h), y: top, width: (x1 - x0) / HOURS, height: Yr(mm) - top, fill: COL.rain }));
-    });
-    parts.push(line(x0, top, x1, top, COL.ink, 1), small(x0, top - 6, `Rain, ${s.rain} mm in two days`, { bold: true, fill: COL.rain }));
-    for (const q of [500, 1000, 1500, 2000, 2500]) parts.push(line(x0, Yq(q), x1, Yq(q), COL.grid, 1), small(x0 - 4, Yq(q) + 3, `${q / 1000 >= 1 ? (q / 1000).toFixed(1) + 'k' : q}`, { anchor: 'end', soft: true }));
-    for (let d = 0; d <= 5; d++) parts.push(small(X(d * 24), 220, d === 0 ? 'day 0' : `${d}`, { anchor: 'middle', soft: true }));
-    parts.push(
-      line(x0, 206, x1, 206, COL.ink, 1),
-      small(x0, 70, 'River at the gauge, m³/s', { bold: true }),
-      line(x0, Yq(FLOOD), x1, Yq(FLOOD), COL.bad, 1.2, { 'stroke-dasharray': '5 3' }),
-      small(x1, Yq(FLOOD) - 4, 'flood stage', { anchor: 'end', fill: COL.bad }),
-      svg('polyline', { points: first.q.map((q, h) => `${X(h)},${Yq(q)}`).join(' '), fill: 'none', stroke: COL.soft, 'stroke-width': 1, 'stroke-dasharray': '3 3' }),
-      svg('path', { d: `M${X(0)},206 ${r.q.map((q, h) => `L${X(h)},${Yq(q)}`).join(' ')} L${X(HOURS - 1)},206 Z`, fill: tint(COL.water, 0.18) }),
-      svg('polyline', { points: r.q.map((q, h) => `${X(h)},${Yq(q)}`).join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 2.2 }),
-      svg('circle', { cx: X(r.peakHour), cy: Yq(r.peak), r: 3.5, fill: r.peak > FLOOD ? COL.bad : COL.water }),
-      small(x0, 234, 'Dashed: the storm as it started.', { soft: true }),
-    );
-    redraw(g, ...parts);
-    if (!open()) return;
     const over = r.peak > FLOOD;
+    const rain = rainHours(s.rain);
+    const same = Math.abs(r.peak - first.peak) < 1 && r.peakHour === first.peakHour;
+    const [px, py] = [X(r.peakHour), Yq(r.peak)];
+    redraw(g,
+      ...hillside(r.rainShare),
+      // The storm hangs from the top of the chart, hour by hour.
+      svg('path', { d: `M${x0},${top}` + rain.map((mm, h) => `V${(top + mm * 2).toFixed(1)}H${X(h + 1).toFixed(1)}`).join('') + `V${top} Z`, fill: COL.rain }),
+      svg('path', { d: `M${x0},${top}H${x1}`, stroke: INK.ink, 'stroke-width': 1.2 }),
+      ink(x0, top - 6, 'River at the gauge, m³/s', {}),
+      soft(X(62), top + 14, `rain, ${s.rain} mm in two days`, { color: '#35617f' }),
+      ...[1000, 2000, 3000].flatMap((q) => [svg('path', { d: `M${x0},${Yq(q)}H${x1}`, stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.16 }), soft(x0 - 4, Yq(q) + 4, q.toLocaleString('en-US'), { anchor: 'end' })]),
+      tints(r.q.map((q, h) => [X(h), Yq(q)] as const), base, [0, 1, 2, 3, 4, 5, 6].map((k) => Yq(k * 500))),
+      ...(same ? [] : [svg('path', { d: 'M' + first.q.map((q, h) => `${X(h).toFixed(1)},${Yq(q).toFixed(1)}`).join(' L'), fill: 'none', stroke: INK.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', opacity: 0.75 }), svg('path', { d: `M${x0 + 4},${top + 40}h16`, stroke: INK.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }), soft(x0 + 24, top + 44, 'first storm', {})]),
+      svg('path', { d: `M${x0},${Yq(FLOOD)}H${x1}`, stroke: COL.bad, 'stroke-width': 1.6, 'stroke-dasharray': '7 3' }),
+      ink(x1, Yq(FLOOD) - 5, 'flood stage', { anchor: 'end', color: COL.bad, edge: LOOK.paper[1] }),
+      svg('path', { d: `M${x0},${base}H${x1}`, stroke: INK.ink, 'stroke-width': 1.2 }),
+      ...[0, 1, 2, 3, 4, 5].map((d) => soft(X(d * 24), base + 16, d === 0 ? 'day 0' : `${d}`, { anchor: 'middle' })),
+      svg('circle', { cx: px, cy: py, r: 4.4, fill: over ? COL.bad : COL.water, stroke: '#fff', 'stroke-width': 1.4 }),
+      ...peakName(r.peak, px, py),
+    );
+    if (!open()) return;
     const lag = r.peakHour - 36;
     f.readout.textContent = `Peak ${both(r.peak)}, ${lag} hours after the heaviest rain: ${over ? 'over flood stage' : 'below flood stage'}. Rain fell on ${Math.round(r.rainShare * 100)}% of the basin${r.melt >= 1 ? `, and melting snow added ${Math.round(r.melt)} mm` : ''}.`;
     if (over && s.rain <= START.rain) t.done();
   };
   const rs = slider('Rain in two days', 50, 300, 10, s.rain, (v) => `${v} mm`, (v) => { s.rain = v; paint(); }, 'rain');
-  const ws = slider('Soil before the storm', 0, 1, 0.05, s.soil, (v) => (v < 0.3 ? 'dry' : v < 0.7 ? 'damp' : 'soaked'), (v) => { s.soil = v; paint(); }, 'ground');
   const fs = slider('Freezing level', 500, 2500, 100, s.freezing, (v) => `${v.toLocaleString('en-US')} m`, (v) => { s.freezing = v; paint(); }, 'cold');
-  const ps = slider('Basin paved', 0, 0.6, 0.05, s.paved, (v) => `${Math.round(v * 100)}%`, (v) => { s.paved = v; paint(); }, 'works');
-  const sn = toggles(['Fresh snow down to the valleys'], [s.snow], (on) => { s.snow = on[0]; paint(); });
-  f.controls.append(rs.node, ws.node, fs.node, sn.node, ps.node);
+  const gs = pills('Onto', { options: GROUNDS.map((x) => x.name), value: ground, onInput: (i) => { ground = i; const { soil, snow, paved } = GROUNDS[i]; Object.assign(s, { soil, snow, paved }); paint(); }, color: 'ground' });
+  f.controls.append(rs.node, fs.node, gs.node);
   const open = guessFirst(t, f, {
     ask: 'Snow lies down to the valleys, and 150 mm of rain is coming with the freezing level at 1,000 m: below flood stage. Now the storm turns warm, the freezing level rising to 2,000 m. Does the river flood?',
     options: ['Yes, well over flood stage', 'It just reaches flood stage', 'No: the snow soaks up the rain'],
     answer: 0,
-    sliders: [rs, ws, fs, ps],
-    buttons: sn.buttons,
+    sliders: [rs, fs, gs],
+    hidden: [rs.node, fs.node, gs.node],
     reveal: 'done',
     after: () => paint(),
   });

@@ -29,7 +29,8 @@ describe('figures', () => {
 
   it('lessons 2 to 6: guesses, then the tasks', async () => {
     const cyc = FIGURES.cycling(context(), 'cycle');
-    guess(cyc.node, 'A handful, all close together');
+    expect(cyc.node.textContent).toContain('5 of 123 starts ran out, all between 1965 and 1969');
+    expect(cyc.node.textContent).toContain('Retired in 1966: empty in year 25');
     setSlider(cyc.node, 0, 0.05);
     setSlider(cyc.node, 1, 0.8);
     await expect(cyc.done).resolves.toBeUndefined();

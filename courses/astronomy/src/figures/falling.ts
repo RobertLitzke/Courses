@@ -1,13 +1,12 @@
 // Lesson 3, The falling Moon: how far the Moon falls in a second against an
-// apple; Newton's cannon on a mountain; and why the inverse square law, and
-// no other, closes an orbit on itself.
+// apple; and why the inverse square law, and no other, closes an orbit on
+// itself. Newton's cannon is in cannon.ts.
 
 import { svg } from 'didactics/dom';
 import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { big, COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { COL, figure, frame, sig, slider } from './kit';
 
 const W = 400;
-const TAU = Math.PI * 2;
 
 // ---- The Moon falls: a still ----------------------------------------------------------------
 
@@ -47,101 +46,6 @@ export const moonDropStill = () => {
   node.append(s);
   return { node };
 };
-
-// ---- Newton's cannon ------------------------------------------------------------------------
-
-/** The Earth's pull, km³/s², and radius, km. */
-const GM = 398600;
-const RE = 6371;
-/** The mountain-top cannon fires from this far above the ground, km (above the air). */
-export const UP = 400;
-const R0 = RE + UP;
-export const circular = Math.sqrt(GM / R0);
-export const escape = Math.sqrt((2 * GM) / R0);
-
-/** The shot's path, km, until it lands, closes a loop or leaves the drawing. */
-export function shot(v: number): { path: P[]; landed: boolean; around: number } {
-  let x = 0;
-  let y = R0;
-  let vx = v;
-  let vy = 0;
-  const path: P[] = [[x, y]];
-  const dt = 8;
-  let angle = 0;
-  let last = Math.atan2(x, y);
-  for (let k = 0; k < 40000; k++) {
-    const r3 = Math.hypot(x, y) ** 3;
-    vx -= (GM * x * dt) / r3 / 2;
-    vy -= (GM * y * dt) / r3 / 2;
-    x += vx * dt;
-    y += vy * dt;
-    const r3b = Math.hypot(x, y) ** 3;
-    vx -= (GM * x * dt) / r3b / 2;
-    vy -= (GM * y * dt) / r3b / 2;
-    const a = Math.atan2(x, y);
-    let d = a - last;
-    if (d < -Math.PI) d += TAU;
-    angle += d;
-    last = a;
-    if (k % 4 === 0) path.push([x, y]);
-    const r = Math.hypot(x, y);
-    if (r < RE) return { path, landed: true, around: angle * RE };
-    if (angle >= TAU || r > 4 * RE) break;
-  }
-  return { path, landed: false, around: angle * RE };
-}
-
-export const cannonFigure = figure(['circle'], (_ctx, t) => {
-  const f = frame(W, 260, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let v = 4;
-  const paint = () => {
-    const c: P = [200, 140];
-    const k = 68 / RE;
-    const at = (p: P): P => [c[0] + p[0] * k, c[1] - p[1] * k];
-    const s = shot(v);
-    const top = at([0, R0]);
-    const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 260, fill: COL.sky }),
-      svg('circle', { cx: c[0], cy: c[1], r: RE * k + 4, fill: '#9cc0dd', opacity: 0.25 }),
-      svg('circle', { cx: c[0], cy: c[1], r: RE * k, fill: COL.earth }),
-      svg('polygon', { points: `${c[0] - 12},${c[1] - RE * k + 4} ${top[0]},${top[1]} ${c[0] + 12},${c[1] - RE * k + 4}`, fill: '#8b8f80' }),
-      polyline(s.path.map(at), COL.light, 2),
-      svg('circle', { cx: top[0], cy: top[1], r: 3, fill: COL.paper }),
-      small(10, 16, 'Mountain drawn far too tall: the cannon is 400 km up, above the air', { fill: '#cfd3e6' }),
-    ];
-    redraw(g, ...parts);
-    const a = 1 / (2 / R0 - (v * v) / GM);
-    const near = Math.abs(v - circular) < 0.12;
-    f.readout.textContent = v >= escape
-      ? `At ${v.toFixed(1)} km/s the ball never comes back. Gravity keeps slowing it, but it weakens so fast with distance that it can never stop the ball. Leaving for good takes ${escape.toFixed(1)} km/s from here.`
-      : s.landed
-        ? `At ${v.toFixed(1)} km/s the ball falls back to the ground ${big(s.around)} km around the curve. Faster, and the ground curves away beneath it before it lands.`
-        : near
-          ? `At ${v.toFixed(1)} km/s the ball falls exactly as fast as the ground curves away below it. It never lands: an orbit, once round every ${Math.round((TAU * R0) / v / 60)} minutes.`
-          : v > circular
-            ? `At ${v.toFixed(1)} km/s the ball swings out on an ellipse, ${big(2 * a - R0 - RE)} km up at its highest, then falls back round to the mountain top and repeats.`
-            : `At ${v.toFixed(1)} km/s the ball clears the ground on the far side, dipping to ${big(2 * a - R0 - RE)} km: an ellipse with the mountain at its high point.`;
-    if (near && t.goal === 'circle') t.done();
-  };
-  const s = slider('Speed of the shot', 0, 12, 0.05, v, (x) => `${x.toFixed(2)} km/s`, (x) => { v = x; paint(); }, 'light');
-  f.controls.append(s.node);
-  paint();
-  guessFirst(t, f, {
-    ask: `From 400 km up, a ball fired sideways at ${circular.toFixed(1)} km/s falls round the Earth in a circle. Fire it at 12 km/s, about half as fast again. What happens? Guess first.`,
-    options: ['A bigger circle', 'A long ellipse that comes back', 'It leaves for good'],
-    answer: 2,
-    sliders: [s],
-    after: () => {
-      v = 12;
-      s.set(12);
-      paint();
-      f.readout.textContent = `${f.readout.textContent} Now find the speed for a circle.`;
-    },
-  });
-  return f.node;
-});
 
 // ---- Why the inverse square -----------------------------------------------------------------
 

@@ -16,7 +16,7 @@ const out = resolve(to);
 mkdirSync(out, { recursive: true });
 const width = Number(process.env.WIDTH ?? 390);
 const items = readList(name).items.filter((x) => !keys.length || keys.some((k) => x.key === k || x.key.startsWith(`${k}-`) || x.id === k));
-const server = await createServer({ ...config(name), server: { port: 6351 + Math.floor(Math.random() * 400), fs: { strict: false }, hmr: false, watch: null } });
+const server = await createServer({ ...config(name), server: { port: 7100 + Math.floor(Math.random() * 400), fs: { strict: false }, hmr: false, watch: null } });
 await server.listen();
 const base = server.resolvedUrls.local[0];
 const browser = await chromium.launch();

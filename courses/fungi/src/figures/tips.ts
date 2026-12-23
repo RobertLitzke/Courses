@@ -1,11 +1,10 @@
 // Lesson 3, Eating from the outside: a hyphal tip digesting bread, a leaf or
-// wood with the enzymes the reader switches on, and a mycelium searching a
-// tray of soil for blocks of wood (the mycelium grower, ./mycelium).
+// wood with the enzymes the reader switches on. The lesson's other figure, a
+// mycelium searching a tray, is in ./forage.
 
 import { svg } from 'didactics/dom';
 import { label, line, redraw, small } from 'didactics/draw';
-import { grow, strength, type Food } from './mycelium';
-import { COL, figure, frame, pick, player, slider, toggles } from './kit';
+import { COL, figure, frame, pick, toggles } from './kit';
 
 const W = 400;
 
@@ -83,59 +82,3 @@ export const digestFigure = figure(['wood'], (_ctx, t) => {
   paint();
   return f.node;
 });
-
-// ---- Searching a tray (the mycelium grower) ---------------------------------------------------------
-
-const TRAY = { w: W, h: 200 };
-const START = { x: 40, y: 100 };
-
-/** The wood blocks on the tray: one near, and optionally one far. */
-export function blocks(far: boolean): Food[] {
-  return [
-    { x: 170, y: 52, r: 16, name: 'near' },
-    ...(far ? [{ x: 330, y: 150, r: 16, name: 'far' }] : []),
-  ];
-}
-
-export const forageFigure = figure(['found'], (ctx, t) => {
-  const f = frame(W, TRAY.h + 20, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let day = 0;
-  let far = true;
-  let runs = grow({ ...START, ...TRAY, food: blocks(far), days: 40, seed: 11 });
-  const paint = () => {
-    const c = runs[day];
-    const food = blocks(far);
-    const any = c.found.some((d) => d !== null);
-    const segs = c.segments.map((s) => {
-      const k = strength(s, day, any);
-      return line(s.x1, s.y1, s.x2, s.y2, s.fed ? '#8a6a34' : COL.hypha, s.fed ? 3 : 1, { opacity: k, 'stroke-linecap': 'round' });
-    });
-    redraw(g,
-      svg('rect', { x: 0, y: 0, width: TRAY.w, height: TRAY.h, fill: COL.soil, opacity: 0.18, rx: 6 }),
-      ...food.map((b) => svg('rect', { x: b.x - 14, y: b.y - 10, width: 28, height: 20, rx: 2, fill: COL.wood })),
-      ...segs,
-      svg('rect', { x: START.x - 10, y: START.y - 8, width: 20, height: 16, rx: 2, fill: COL.wood, stroke: '#8a6a34' }),
-      small(START.x, START.y + 22, 'start', { anchor: 'middle', soft: true }),
-      ...food.map((b, i) => small(b.x, b.y + 24, c.found[i] !== null ? `found, day ${c.found[i]}` : 'wood', { anchor: 'middle', bold: c.found[i] !== null })),
-      small(6, TRAY.h + 14, `Day ${day}.  Thick brown: cords carrying food.  Faint: threads left to die back.`, { soft: true }),
-    );
-    const n = c.found.filter((d) => d !== null).length;
-    f.readout.textContent = day === 0
-      ? 'A block of wood with the fungus in it, set on a tray of soil. Press Play.'
-      : n === 0
-        ? `Day ${day}: threads fan out in every direction at once. The colony is spending the food in its starting block on the search.`
-        : n < food.length
-          ? `Day ${day}: one block found. The threads that reached it thicken into a cord to carry food home, and threads that found nothing are let go.`
-          : `Day ${day}: both blocks found. The colony is now a few thick cords joining its food, and the fan of searching threads is gone.`;
-    if (n >= 2) t.done();
-  };
-  const days = slider('Days', 0, 40, 1, day, (v) => `${v}`, (v) => { day = v; paint(); }, 'hypha');
-  const play = player(days, ctx, { seconds: 8 });
-  const farOn = toggles(['A second block farther off'], [far], (v) => { far = v[0]; runs = grow({ ...START, ...TRAY, food: blocks(far), days: 40, seed: 11 }); paint(); });
-  f.controls.append(play.node, days.node, farOn.node);
-  paint();
-  return f.node;
-});
-

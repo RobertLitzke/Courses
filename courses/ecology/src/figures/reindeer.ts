@@ -2,10 +2,13 @@
 // stock, and what a delay does to growth.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small } from 'didactics/draw';
-import { axes, big, COL, figure, frame, guessFirst, legend, pick, player, slider } from './kit';
+import { line, redraw, small } from 'didactics/draw';
+import { stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { H, HEAD, paintIsland, W, type Scene } from './island-art';
+import { axes, big, COL, figure, frame, pills, player, slider } from './kit';
+import { LIT, LOOK, ridge } from './look';
 
-const W = 400;
 
 /** Klein's counts of the herd. */
 export const KLEIN: readonly (readonly [number, number])[] = [[1944, 29], [1957, 1350], [1963, 6000], [1966, 42]];
@@ -17,9 +20,9 @@ export const KLEIN: readonly (readonly [number, number])[] = [[1944, 29], [1957,
  * one; the herd's condition follows its food a year behind, so it breeds well
  * on stored fat after the food has gone, and starves late. A hard winter in
  * 1963-64 buries three-quarters of the lichen under ice and snow.
- * Returns the herd and lichen at the start of each year.
+ * Returns the herd and lichen at the start of each year, or `per` times a year.
  */
-export function island(regrow: number, hardWinter: boolean): { year: number; herd: number; lichen: number }[] {
+export function island(regrow: number, hardWinter: boolean, per = 1): { year: number; herd: number; lichen: number }[] {
   const RATION = 5e-5;
   const ENOUGH = 2e-5;
   const BREED = 0.28;
@@ -33,7 +36,7 @@ export function island(regrow: number, hardWinter: boolean): { year: number; her
   const out: { year: number; herd: number; lichen: number }[] = [];
   for (let i = 0; i <= 2600; i++) {
     const t = 1944 + i * dt;
-    if (i % 100 === 0) out.push({ year: Math.round(t), herd, lichen });
+    if (i % (100 / per) === 0) out.push({ year: Math.round(t * per) / per, herd, lichen });
     const buried = hardWinter && t >= 1963.8 && t < 1964.4 ? 0.25 : 1;
     const fed = Math.min(1, (buried * lichen) / Math.max(herd, 1) / ENOUGH);
     condition += ((fed - condition) / LAG) * dt;
@@ -44,53 +47,80 @@ export function island(regrow: number, hardWinter: boolean): { year: number; her
   return out;
 }
 
+/**
+ * A marquee and a playground. What the reader should be able to work out: a
+ * herd crashes when its food refills more slowly than the herd can empty it,
+ * and the same herd on quick-growing food does not. So the scene shows both
+ * stocks at once (animals to count, ground still under lichen) and the chart
+ * at the viewer's feet keeps the run, beside Klein's four counts.
+ */
 export const islandFigure = figure(['fast'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let regrow = 40;
   let hard = true;
   let year = 1944;
+  const PER = 10;
+  const real = island(40, true, PER);
+  let runs = real;
+  const scene: Scene = { year, herd: 29, peak: 29, lichen: 1, snow: 0 };
+  const art = stage(W, H, (c) => paintIsland(c, art, scene), 0.5);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+  const TOP = 12000;
+  const ax = axes({ x: 50, y: 252, w: 296, h: 72, xmin: 1944, xmax: 1970, ymin: 0, ymax: TOP });
+
   const paint = () => {
-    const runs = island(regrow, hard);
-    const ax = axes({ x: 50, y: 24, w: 300, h: 170, xmin: 1944, xmax: 1970, ymin: 0, ymax: 8000, xticks: [1944, 1950, 1960, 1970], yticks: [0, 4000, 8000], yfmt: (v) => big(v), ylabel: 'reindeer', ink: COL.ink, grid: COL.grid });
-    const shown = runs.filter((r) => r.year <= year);
+    const shown = runs.slice(0, Math.round((year - 1944) * PER) + 1);
     const now = shown[shown.length - 1];
-    // Lichen as a green band along the right edge, and a line under the herd.
-    const lichenY = (v: number) => 194 - v * 170;
-    redraw(g,
-      ...ax.parts,
-      ax.path(shown.map((r) => [r.year, r.lichen * 8000] as const), COL.lichen, 2.4, { 'stroke-dasharray': '5 3' }),
-      ax.path(shown.map((r) => [r.year, r.herd] as const), COL.prey, 2.6),
-      ...ax.dots(KLEIN.filter(([y]) => y <= year), COL.data, 3.2),
-      line(358, lichenY(0), 358, lichenY(1), COL.grid, 8),
-      line(358, lichenY(0), 358, lichenY(now.lichen), COL.lichen, 8),
-      small(366, lichenY(1) + 4, 'lichen', { fill: COL.plant }),
-      small(366, lichenY(1) + 14, 'cover', { fill: COL.plant }),
-      ...legend(50, 226, [{ text: 'herd (model)', color: COL.prey }, { text: 'lichen (model)', color: COL.lichen, dash: true }, { text: 'Klein’s counts', color: COL.data, dot: true }]),
-      hard ? note(ax.X(1963.9), 18, 'hard winter', { anchor: 'middle', fill: COL.water }) : null,
-      hard ? line(ax.X(1963.9), 22, ax.X(1963.9), 194, COL.water, 1, { 'stroke-dasharray': '2 3' }) : null,
-    );
-    if (!open()) return;
     const peak = shown.reduce((m, r) => (r.herd > m.herd ? r : m), shown[0]);
-    f.readout.textContent = year <= 1944
-      ? 'August 1944: 29 reindeer on an island of untouched lichen. Press Play.'
-      : `${now.year}: ${big(now.herd)} reindeer, lichen at ${Math.round(now.lichen * 100)}% of its old cover.${peak.herd > now.herd * 3 && peak.herd > 2000 ? ` The herd peaked at ${big(peak.herd)} in ${peak.year} and crashed.` : now.year >= 1970 && regrow <= 8 ? ' With lichen this quick to grow back, the herd wobbles and settles.' : ''}`;
+    // The ice comes in the autumn of 1963 and goes in the spring.
+    const snow = hard ? Math.max(0, Math.min(1, (year - 1963.6) / 0.2, (1964.6 - year) / 0.2)) : 0;
+    Object.assign(scene, { year, herd: now.herd, peak: peak.herd, lichen: now.lichen, snow });
+    art.paint();
+    const changed = regrow !== 40 || !hard;
+    const dark = { edge: 'none', color: COL.ink };
+    const { cream, pale } = LOOK;
+    redraw(g,
+      words(12, 34, big(now.herd), { as: 'figure', ...dark }),
+      words(13, 51, `reindeer in ${Math.floor(year)}`, dark),
+      words(W - 12, 34, `${Math.round(now.lichen * 100)}%`, { as: 'figure', anchor: 'end', ...dark }),
+      words(W - 12, 51, 'of the lichen left', { anchor: 'end', ...dark }),
+      ...[6000, TOP].flatMap((v) => [line(50, ax.Y(v), 346, ax.Y(v), LIT.pale, 1, { opacity: 0.2 }), pale(45, ax.Y(v) + 4, big(v), { anchor: 'end' })]),
+      line(50, ax.Y(0), 346, ax.Y(0), LIT.pale, 1.2),
+      ...[1944, 1950, 1957, 1963, 1970].map((y) => pale(ax.X(y), 340, String(y), { anchor: 'middle' })),
+      ...(hard ? [line(ax.X(1964), ax.Y(TOP), ax.X(1964), ax.Y(0), LIT.water, 1.2, { 'stroke-dasharray': '2 3' }), pale(ax.X(1964), 247, 'hard winter', { anchor: 'middle', color: LIT.water })] : []),
+      ...(changed ? [ax.path(real.map((r) => [r.year, r.herd] as const), LIT.prey, 1.2, { 'stroke-dasharray': '3 3', opacity: 0.75 })] : []),
+      ax.path(shown.map((r) => [r.year, r.lichen * TOP] as const), LIT.lichen, 2, { 'stroke-dasharray': '6 3' }),
+      ...ridge(ax, shown.map((r) => [r.year, r.herd] as const), LIT.prey),
+      ...ax.dots(KLEIN, LIT.data, 3.4),
+      ...['lichen', '100%'].map((w, i) => pale(352, ax.Y(TOP) + 4 + i * 14, w, { color: LIT.lichen })),
+      pale(352, ax.Y(0) - 1, '0%', { color: LIT.lichen }),
+      pale(ax.X(1957) - 8, ax.Y(1350) - 3, 'Klein’s counts', { anchor: 'end', color: LIT.data }),
+      cream(56, ax.Y(1350) - 3, 'herd', { color: LIT.prey }),
+    );
+    say(now, peak, Math.min(...shown.filter((r) => r.year >= peak.year).map((r) => r.herd)));
     if (year >= 1970 && regrow <= 6 && now.herd > 1000) t.done();
   };
-  const years = slider('Year', 1944, 1970, 1, 1944, (v) => `${v}`, (v) => { year = v; paint(); }, 'prey');
-  const play = player(years, ctx, { seconds: 9 });
-  const back = slider('Lichen grows back in', 3, 60, 1, regrow, (v) => `${v} years`, (v) => { regrow = v; paint(); }, 'plant');
-  const winter = pick(['Hard winter of 1963–64', 'Ordinary winter'], 0, (i) => { hard = i === 0; paint(); });
+  const say = (now: { herd: number; lichen: number }, peak: { year: number; herd: number }, low: number) => {
+    const y = Math.floor(year);
+    const falling = now.lichen < (runs[Math.round((year - 1944) * PER) - 5]?.lichen ?? 2) - 0.002;
+    const crashed = peak.herd > 2000 && low < peak.herd / 3;
+    f.readout.textContent = year <= 1944
+      ? `August 1944: 29 reindeer on untouched lichen. One animal drawn stands for ${HEAD}. Press Play, or drag the year.`
+      : crashed
+        ? `${y}: the herd peaked at ${big(peak.herd)} in ${Math.floor(peak.year)}, stripped the lichen and fell to ${big(low)}. White bones mark the dead.${regrow > 6 && y >= 1970 ? ' Make the lichen grow back faster.' : ''}`
+        : year >= 1970
+          ? `${y}: lichen that grows back in ${regrow} years feeds ${big(now.herd)} reindeer. ${peak.herd > now.herd * 1.1 ? `The herd overshot to ${big(peak.herd)}, fell back and levels off` : 'The herd wobbles and levels off'}: no crash.`
+          : now.lichen < 0.3
+            ? `${y}: ${big(now.herd)} reindeer eat ${falling ? 'more than grows back' : 'no more than grows back'}. ${Math.round(now.lichen * 100)}% of the lichen is left.`
+            : `${y}: food for every animal, so the herd grows by more than a quarter a year, living on ${now.lichen > 0.8 ? 'old lichen' : 'lichen it is using up'}.`;
+  };
+  const years = slider('Year', 1944, 1970, 0.1, 1944, (v) => `${Math.floor(v)}`, (v) => { year = v; paint(); }, 'prey');
+  const play = player(years, ctx, { seconds: 13 });
+  const rerun = () => { runs = island(regrow, hard, PER); paint(); };
+  const back = slider('Lichen grows back in', 3, 60, 1, regrow, (v) => `${v} years`, (v) => { regrow = v; rerun(); }, 'lichen');
+  const winter = pills('Winter 1963–64', { options: ['Hard', 'Ordinary'], value: 0, onInput: (i) => { hard = i === 0; rerun(); }, color: LIT.water });
   f.controls.append(play.node, years.node, back.node, winter.node);
-  const open = guessFirst(t, f, {
-    ask: 'Lichen on the island takes decades to grow back once eaten. If it grew back in five years instead, what would the herd do?',
-    options: ['Rise and crash the same way', 'Wobble, then level off', 'Grow without end'],
-    answer: 1,
-    reveal: 'done',
-    sliders: [years, back],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

@@ -68,7 +68,7 @@
         {
           "type": "interactive_diagram",
           "id": "sounding",
-          "caption": "A summer day over farm country, with a warm layer a couple of kilometres up.",
+          "caption": "A summer day over farm country, with a warm layer a couple of kilometres up. The chart and the sky share one height scale; the cloud’s width is not to scale.",
           "task": "Grow a cumulus congestus: a tower several kilometres tall.",
           "goal": "congestus"
         }
@@ -105,7 +105,7 @@
         {
           "type": "interactive_diagram",
           "id": "sounding",
-          "caption": "The same day, with the instability control added.",
+          "caption": "The same day with its moisture fixed, and a control for how fast the air aloft cools.",
           "task": "Remove the lid and make the air unstable enough to grow a cumulonimbus.",
           "goal": "cumulonimbus"
         },

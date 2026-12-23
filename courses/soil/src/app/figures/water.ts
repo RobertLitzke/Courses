@@ -5,15 +5,17 @@ import { el, svg } from 'didactics/dom';
 import { label, redraw, small, still } from 'didactics/draw';
 import { mixOf, type Mix } from '../../core/soil';
 import { available, availableMm, daysOfWater, hydraulics, storm } from '../../core/water';
+import { wander } from '../../../../../models/diagram-art/src/paint';
 import { COL, figure, frame, slider, tint } from './kit';
+import { grit, LOOK, pathOf, WATER, type Pt } from './look';
 
 const f1 = (n: number) => n.toFixed(1);
 
 /** The three soils the chips offer. */
-const SOILS: { name: string; mix: Mix }[] = [
-  { name: 'Sandy', mix: mixOf(85, 5) },
-  { name: 'Loam', mix: mixOf(40, 20) },
-  { name: 'Clay', mix: mixOf(25, 50) },
+const SOILS: { name: string; mix: Mix; body: string }[] = [
+  { name: 'Sandy', mix: mixOf(85, 5), body: '#8a6a43' },
+  { name: 'Loam', mix: mixOf(40, 20), body: '#6f5338' },
+  { name: 'Clay', mix: mixOf(25, 50), body: '#8a4d33' },
 ];
 
 /** A row of chips, one picked, that calls `onPick` with the index. */
@@ -42,59 +44,87 @@ export function plant(x: number, y: number, droop: number, scale = 1): SVGElemen
 // ---- What the pores hold ---------------------------------------------------------
 
 /**
- * A 30 cm column of root zone in each of the three soils, as one bar each:
- * solid grains, water held too tightly for roots, water a plant can use, and
- * the big pores that drain and fill with air. Texture can't be changed, so
- * the one control is what a gardener can change: organic matter.
+ * For: working out which soil runs short of water and which of air, and what
+ * organic matter does for each. The top 30 cm of three soils as cut cores,
+ * split into solid grains, water held too tightly for roots, water a plant can
+ * use, and the wide pores that drain and fill with air. Texture can't be
+ * changed, so the one control is what a gardener can change: organic matter.
  */
 export const poresFigure = figure(['more'], (_ctx, t) => {
   const W = 400;
-  const H = 262;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  const PARTS = [
-    { name: 'solid grains', fill: COL.mineral, text: COL.mineral },
-    { name: 'water held too tight', fill: tint(COL.water, 0.45), text: COL.water },
-    { name: 'water a plant can use', fill: COL.water, text: COL.water },
-    { name: 'drains, then holds air', fill: COL.airPale, text: '#3f7f97' },
-  ];
-  // The key, two by two along the top.
-  const key = svg('g', {}, ...PARTS.flatMap((p, i) => {
-    const x = 20 + (i % 2) * 190;
-    const y = 16 + Math.floor(i / 2) * 16;
-    return [svg('rect', { x, y: y - 9, width: 11, height: 11, rx: 2, fill: p.fill, stroke: COL.grid }), small(x + 16, y, p.name, { fill: p.text, bold: i === 2 })];
-  }));
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }), key, g);
+  const H = 306;
+  const f = LOOK.frame(W, H, 3);
+  const [top, tall, wide] = [30, 214, 82];
+  const base = top + tall;
+  const left = (i: number) => 14 + i * 95;
+  const cores = svg('g');
+  // The grains are drawn once for each soil; only the cut across their top moves.
+  const cuts = SOILS.map(() => svg('path', {}));
+  f.svg.append(svg('defs', {}, ...cuts.map((p, i) => svg('clipPath', { id: `pores-cut-${i}` }, p))));
+  SOILS.forEach((soil, i) => f.svg.append(svg('g', { 'clip-path': `url(#pores-cut-${i})` },
+    svg('rect', { x: left(i) - 3, y: top, width: wide + 6, height: tall + 4, fill: soil.body }), grit(left(i) - 2, top + 60, wide + 4, tall - 58, soil.mix, 31 + i))));
+  f.svg.append(LOOK.soft(14, 18, 'share of the soil’s volume, top 30 cm'), cores);
+  const start = SOILS.map((s) => availableMm(hydraulics(s.mix, 1), 300));
   let om = 1;
+  /** A layer of a core, torn along its top and bottom. */
+  const layer = (i: number, k: number, y0: number, y1: number) => {
+    const x = left(i);
+    const edge = (y: number, seed: number) => {
+      const w = wander(seed + i * 9, 11);
+      return Array.from({ length: 18 }, (_, n): Pt => [x + (wide * n) / 17, y + (y <= top + 0.1 || y >= base - 0.1 ? 0.6 : 1.5) * w(n * 5)]);
+    };
+    return pathOf([...edge(y0, 40 + k), ...edge(y1, 39 + k).reverse()]);
+  };
   const paint = () => {
     const shapes: SVGElement[] = [];
-    const by = 48;
-    const bh = 150;
-    const bw = 64;
+    const ends: number[] = [];
     const results = SOILS.map((soil, i) => {
       const h = hydraulics(soil.mix, om);
       const shares = [1 - h.saturated, h.wilt, available(h), h.saturated - h.field];
-      const bx = 36 + i * 128;
-      let y = by + bh;
+      let y = base;
       shares.forEach((share, k) => {
-        const ph = bh * share;
-        y -= ph;
-        shapes.push(svg('rect', { x: bx, y: f1(y), width: bw, height: f1(ph), fill: PARTS[k].fill }));
+        const y1 = y;
+        y -= tall * share;
+        const d = layer(i, k, y, y1);
+        if (k === 0) cuts[i].setAttribute('d', d);
+        else shapes.push(svg('path', { d, fill: ['', WATER.held, WATER.loose, '#fafcf3'][k] }));
+        if (i === 2) ends.push((y + y1) / 2);
+        // The loose water shines along its top edge.
+        if (k === 2) shapes.push(svg('path', { d: `M${left(i) + 5},${f1(y + 3.6)} h11 m5,0 h2`, stroke: WATER.shine, 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: 0.85, fill: 'none' }));
+        // The grains stay out from behind their own number.
+        if (k === 0) shapes.push(svg('rect', { x: left(i) + wide / 2 - 19, y: f1((y + y1) / 2 - 10), width: 38, height: 20, rx: 4, fill: soil.body }));
+        if (share >= 0.049) {
+          shapes.push(LOOK.ink(left(i) + wide / 2, (y + y1) / 2 + 4.5, `${Math.round(share * 100)}%`, { anchor: 'middle', as: k === 2 ? 'name' : 'note', color: k === 0 || k === 2 ? '#fff' : COL.ink}));
+        }
       });
-      shapes.push(svg('rect', { x: bx, y: by, width: bw, height: bh, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }));
       const mm = availableMm(h, 300);
+      const more = Math.round(mm) - Math.round(start[i]);
+      const mid = left(i) + wide / 2;
       shapes.push(
-        label(bx + bw / 2, by + bh + 16, soil.name, { anchor: 'middle', bold: true }),
-        small(bx + bw / 2, by + bh + 30, `${Math.round(mm)} mm to drink`, { anchor: 'middle', fill: COL.water, bold: true }),
-        small(bx + bw / 2, by + bh + 43, `drains ${h.ksat < 10 ? h.ksat.toFixed(1) : Math.round(h.ksat)} mm/h`, { anchor: 'middle', soft: true }),
+        LOOK.ink(mid, base + 20, soil.name, { anchor: 'middle', as: 'title' }),
+        LOOK.ink(mid, base + 38, `${Math.round(mm)} mm`, { anchor: 'middle', color: WATER.word }),
+        LOOK.soft(mid, base + 54, `${h.ksat < 10 ? h.ksat.toFixed(1) : Math.round(h.ksat)} mm/h`, { anchor: 'middle' }),
       );
-      return { mm, ksat: h.ksat };
+      return { mm, more, ksat: h.ksat };
     });
-    redraw(g, ...shapes);
+    shapes.push(LOOK.ink(left(2) + wide + 17, base + 38, 'usable water', { color: WATER.word }), LOOK.soft(left(2) + wide + 17, base + 54, 'drainage'));
+    // Each part named once, level with it in the clay, the names pushed apart where the layers are thin.
+    const NAMES = [['solid', 'grains'], ['water held', 'too tight'], ['water a', 'plant can use'], ['drains, then', 'holds air']];
+    let limit = top + 10;
+    for (let k = 3; k >= 0; k--) {
+      const y = Math.max(limit, ends[k]);
+      limit = y + 34;
+      const bold = k === 2 ? { as: 'name', color: WATER.word } as const : {};
+      shapes.push(
+        svg('path', { d: `M${left(2) + wide + 3},${f1(ends[k])} L${left(2) + wide + 13},${f1(y)}`, stroke: COL.soft, 'stroke-width': 1, fill: 'none' }),
+        LOOK.soft(left(2) + wide + 17, y - 2, NAMES[k][0], bold), LOOK.soft(left(2) + wide + 17, y + 12, NAMES[k][1], bold),
+      );
+    }
+    redraw(cores, ...shapes);
     const [sandy, , clay] = results;
     f.readout.textContent = om <= 1
-      ? `Three soils, 30 cm deep, with little organic matter. The sandy bed stores ${Math.round(sandy.mm)} mm of usable water (roughly ${Math.round(sandy.mm / 5)} hot summer days), while the clay bed drains at under a millimetre an hour.`
-      : `At ${om}% organic matter, the sandy bed stores ${Math.round(sandy.mm)} mm of usable water and the clay bed drains at ${clay.ksat.toFixed(1)} mm an hour, shoring up each soil's weak spot.`;
+      ? `With little organic matter, the sandy bed stores ${Math.round(sandy.mm)} mm of usable water, about ${Math.round(sandy.mm / 5)} hot days’ worth. The clay bed drains under 1 mm an hour.`
+      : `At ${om}% organic matter, the sandy bed stores ${Math.round(sandy.mm)} mm of usable water${sandy.more ? `, ${sandy.more} mm more than at 1%` : ''}. The clay bed drains at ${clay.ksat.toFixed(1)} mm an hour, up from 0.8.`;
     if (t.goal === 'more' && om >= 5) t.done();
   };
   f.controls.append(slider('Organic matter', 1, 8, 0.5, om, (v) => `${v}%`, (v) => { om = v; paint(); }, 'organic').node);

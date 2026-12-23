@@ -12,13 +12,24 @@
 // contact, so crowding adds water without adding area to boil it from.
 // Rough coefficients, chosen so that 250 g of mushrooms in a 28 cm pan on a
 // home burner browns in about 3 minutes and 500 g in about 7.
-// Goals: 'brown' (pan mode: get a load of 200 g or more browning within
-// 5 minutes) and 'wok' (wok mode: 400 g or more of greens with the wok never
-// stuck near 100 °C for more than 30 seconds).
+//
+// What it is for: working out why a pile of food stews where a single layer
+// browns. Water boils away only as fast as the burner feeds it, and holds the
+// pan near 100 °C until it is gone. A marquee: the pan is cut open
+// (crowded-pan-art.ts) over a chart of its temperature, the reader plays the
+// time and changes the load (and, in the wok, the burner), and nothing is
+// guessed.
+// Goals: 'brown' (pan mode: see a load of 200 g or more browning within
+// 5 minutes) and 'wok' (wok mode: see 400 g or more of greens browning, with
+// the wok never stuck near 100 °C for more than 30 seconds).
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { stage, stir, type Ctx, type Stage } from '../../../../models/diagram-art/src/stage';
+import { fade } from '../../../../models/diagram-art/src/paint';
+import { FRONT, H, painter, W, type Moment } from './crowded-pan-art';
+import { COL, figure, frame, player, slider } from './kit';
+import { heatGradient, INK, LOOK } from './look';
 
 export const LATENT = 2.26e6;
 const DT = 0.5;
@@ -48,6 +59,12 @@ export interface PanRun {
   pan: number[];
   /** Grams of free water standing in the pan. */
   water: number[];
+  /** Grams of steam leaving a minute. */
+  steam: number[];
+  /** The share of its water the food has let go, 0 to 1. */
+  dried: number[];
+  /** How far browning has come: 1 is well under way. */
+  brown: number[];
   /** Seconds until browning is well under way, or Infinity. */
   brownAt: number;
   /** Seconds the pan spent at or below 115 °C after the food went in. */
@@ -63,7 +80,7 @@ export function cook(s: PanSetup): PanRun {
   let browned = 0;
   const initial = s.load * s.wet;
   const cover = Math.min(1, s.load / s.layer);
-  const run: PanRun = { t: [], pan: [], water: [], brownAt: Infinity, wetSeconds: 0 };
+  const run: PanRun = { t: [], pan: [], water: [], steam: [], dried: [], brown: [], brownAt: Infinity, wetSeconds: 0 };
   for (let time = 0; time <= s.seconds; time += DT) {
     // Heat into the food until it reaches 100 °C.
     const qFood = food < 100 ? 600 * Math.max(0, pan - food) * A * cover : 0;
@@ -93,6 +110,9 @@ export function cook(s: PanSetup): PanRun {
       run.t.push(time);
       run.pan.push(pan);
       run.water.push(free);
+      run.steam.push((qBoil / LATENT) * 60000);
+      run.dried.push(1 - bound / initial);
+      run.brown.push(browned);
     }
   }
   return run;
@@ -101,86 +121,119 @@ export function cook(s: PanSetup): PanRun {
 export const PAN = { power: 1800, panHeat: 1200, wet: 0.5, layer: 300, seconds: 720, release: 80, waitsForWater: true } as const;
 export const WOK = { panHeat: 800, wet: 0.35, layer: 250, seconds: 240, release: 30, waitsForWater: false } as const;
 
-const W = 520;
-const H = 230;
-const X0 = 56;
-const X1 = 480;
-const PT = 40;
-const PB = 190;
-const sayMin = (s: number) => (s === Infinity ? 'not yet' : s < 60 ? `${Math.round(s)} s` : `${(s / 60).toFixed(1)} min`);
+const X0 = 50;
+const X1 = 388;
+const PT = FRONT + 22;
+const PB = H - 26;
+const TOP = 300;
+/** A temperature on the heat ramp, which is full red at 250 °C. */
+const warm = (c: number) => (c - 20) / 230;
+const mins = (s: number) => (s < 60 ? `${Math.round(s)} s` : `${(s / 60).toFixed(1)} min`);
 const sayG = (g: number) => `${Math.round(g)} g (${(g / 28.35).toFixed(0)} oz)`;
 const sayKW = (w: number) => `${(w / 1000).toFixed(1)} kW`;
+const { cream, pale } = LOOK;
+let count = 0;
 
-export const crowdedPanFigure = figure<{ mode?: 'pan' | 'wok' }>(['brown', 'wok'], (_ctx, t, o) => {
+export const crowdedPanFigure = figure<{ mode?: 'pan' | 'wok' }>(['brown', 'wok'], (ctx, t, o) => {
   const wok = o?.mode === 'wok';
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let load = wok ? 500 : 250;
+  const food = wok ? 'greens' : 'mushrooms';
+  const pot = wok ? 'wok' : 'pan';
+  let load = 500;
   let power = wok ? 2000 : PAN.power;
-  let opened = false;
+  let now = wok ? 75 : 240;
+  let run: PanRun;
+  const span = wok ? WOK.seconds : PAN.seconds;
+  const setup = (g = load, w = power): PanSetup => (wok ? { load: g, power: w, ...WOK } : { load: g, ...PAN });
+  /** The dashed line to compare with: a batch that fits this pan on a home burner. */
+  const small = cook(wok ? setup(200, 2000) : setup(250));
+  const smallName = wok ? '200 g on 2 kW' : '250 g';
 
-  const setup = (): PanSetup => (wok ? { load, power, ...WOK } : { load, ...PAN });
+  const paintPan = painter(wok);
+  let stirred = 0;
+  const art: Stage = stage(W, H, (c: Ctx) => paintPan(c, art, moment()), 0.5);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const id = `pan-heat-${++count}`;
+  const [chart, over] = [svg('g'), svg('g')];
+  const seen = svg('rect', { x: X0, y: PT - 6, width: 0, height: PB - PT + 6 });
+  const tx = (sec: number) => X0 + (sec / span) * (X1 - X0);
+  const ty = (c: number) => PB - ((c - 20) / (TOP - 20)) * (PB - PT);
+  art.svg.append(svg('defs', {}, heatGradient(id, [0, PB], [0, PT], (k) => warm(20 + k * (TOP - 20))), svg('clipPath', { id: `${id}-seen` }, seen)), chart, over);
 
-  const paint = () => {
-    const s = setup();
-    const run = cook(s);
-    const tx = (sec: number) => X0 + (sec / s.seconds) * (X1 - X0);
-    const ty = (c: number) => PB - ((c - 20) / (260 - 20)) * (PB - PT);
-    const parts: SVGElement[] = [
-      label(X0, 20, wok ? `${sayG(load)} of greens in a wok on a ${sayKW(power)} burner` : `${sayG(load)} of mushrooms in a 28 cm (11 in) pan`, { bold: true }),
-      line(X0, PB, X1, PB, COL.grid, 1),
-      line(X0, ty(100), X1, ty(100), COL.water, 1, { 'stroke-dasharray': '4 3' }),
-      label(X0 - 6, ty(100) + 4, '100 °C', { size: 'small', anchor: 'end', fill: COL.water }),
-      label(X0 - 6, ty(200) + 4, '200 °C', { size: 'small', anchor: 'end', soft: true }),
-      label(X0 - 6, PB + 4, '20 °C', { size: 'small', anchor: 'end', soft: true }),
-      label(X0, PB + 18, 'pan temperature over time', { size: 'small', soft: true }),
-      label(X1, PB + 18, sayMin(s.seconds), { size: 'small', anchor: 'end', soft: true }),
-    ];
-    // Standing water, as a band under the curve.
-    const maxW = Math.max(20, ...run.water);
-    const wpts = run.t.map((sec, i) => `${tx(sec)},${PB - (run.water[i] / maxW) * 40}`);
-    parts.push(svg('polygon', { points: `${X0},${PB} ${wpts.join(' ')} ${X1},${PB}`, fill: tint(COL.water, 0.35), stroke: 'none' }));
-    parts.push(label(X1 - 4, PB - 6, 'standing water', { size: 'small', anchor: 'end', fill: COL.water }));
-    if (run.brownAt !== Infinity) {
-      parts.push(
-        svg('rect', { x: tx(run.brownAt), y: PT, width: X1 - tx(run.brownAt), height: PB - PT, fill: tint(COL.umami, 0.12) }),
-        label(tx(run.brownAt) + 4, PT + 12, 'browning', { size: 'small', fill: COL.umami, bold: true }),
-      );
-    }
-    parts.push(svg('polyline', { points: run.t.map((sec, i) => `${tx(sec)},${ty(run.pan[i])}`).join(' '), fill: 'none', stroke: COL.hot, 'stroke-width': 2.5 }));
-    redraw(g, ...parts);
-    const piles = load > s.layer ? ` The food is piled ${(load / s.layer).toFixed(1)} layers deep, so it releases more water without adding any pan surface to boil it from.` : '';
-    f.readout.textContent = run.brownAt === Infinity
-      ? `The pan spends ${sayMin(run.wetSeconds)} at or near 100 °C boiling off water, and browning has not started by the end.${piles}`
-      : `The pan spends ${sayMin(run.wetSeconds)} at or near 100 °C boiling off water; browning is well under way at ${sayMin(run.brownAt)}.${piles}`;
-    if (opened && !wok && load >= 200 && run.brownAt <= 300) t.done();
-    if (opened && wok && load >= 400 && run.wetSeconds <= 30 && run.brownAt <= 180) t.done();
+  /** A series read at `now`, between its samples. */
+  const at = (xs: readonly number[]) => {
+    const i = Math.min(xs.length - 1, now / 5);
+    const a = Math.floor(i);
+    return xs[a] + ((xs[a + 1] ?? xs[a]) - xs[a]) * (i - a);
+  };
+  const moment = (): Moment => ({ pan: at(run.pan), warmth: warm(at(run.pan)), load, water: at(run.water), steam: at(run.steam), dried: at(run.dried), brown: Math.min(1, at(run.brown) / 1.4), power, run: stirred });
+
+  const drawChart = () => {
+    const pts = (r: PanRun) => r.t.map((sec, i) => `${tx(sec).toFixed(1)},${ty(r.pan[i]).toFixed(1)}`).join(' ');
+    // Water in grams on one scale for every load, so a bigger puddle looks bigger.
+    const wy = (g: number) => PB - (g / 300) * (PB - PT) * 0.55;
+    const water = `${X0},${PB} ${run.t.map((sec, i) => `${tx(sec).toFixed(1)},${wy(run.water[i]).toFixed(1)}`).join(' ')} ${X1},${PB}`;
+    const browns = run.brownAt !== Infinity;
+    const most = Math.max(...run.water);
+    const peak = run.t[run.water.indexOf(most)];
+    redraw(chart,
+      ...(browns ? [svg('rect', { x: tx(run.brownAt), y: PT, width: X1 - tx(run.brownAt), height: PB - PT, fill: fade(COL.umami, 0.5) })] : []),
+      svg('path', { d: `M${X0},${PB} H${X1}`, stroke: INK.pale, 'stroke-width': 1.2, opacity: 0.7 }),
+      svg('path', { d: `M${X0},${ty(200)} H${X1}`, stroke: INK.pale, 'stroke-width': 1, opacity: 0.22 }),
+      svg('polygon', { points: water, fill: fade(COL.water, 0.75) }),
+      svg('path', { d: `M${X0},${ty(100)} H${X1}`, stroke: '#8fc0de', 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }),
+      ...(load === (wok ? 200 : 250) && power <= 2000 ? [] : [svg('polyline', { points: pts(small), fill: 'none', stroke: INK.cream, 'stroke-width': 1.3, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round', opacity: 0.8 })]),
+      svg('polyline', { points: pts(run), fill: 'none', stroke: `url(#${id})`, 'stroke-width': 2, opacity: 0.45 }),
+      svg('polyline', { points: pts(run), fill: 'none', stroke: `url(#${id})`, 'stroke-width': 3.2, 'stroke-linejoin': 'round', 'clip-path': `url(#${id}-seen)` }),
+      pale(X0 - 6, ty(200) + 4, '200 °C', { anchor: 'end' }), pale(X0 - 6, ty(100) + 4, '100 °C', { anchor: 'end', color: '#a5d0e8' }), pale(X0 - 6, PB + 4, '20 °C', { anchor: 'end' }),
+      cream(X0, FRONT + 15, `The ${pot}'s temperature`), pale(X1, FRONT + 15, `dotted: ${smallName}`, { anchor: 'end' }),
+      ...(browns && tx(run.brownAt) < X1 - 58 ? [cream(X1 - 6, PB - 7, 'browning', { anchor: 'end', color: '#f0c08e' })] : []),
+      ...(most > 60 ? [pale(Math.min(X1 - 90, tx(peak) + 4), PB - 6, 'water', { color: '#d8eef6' })] : []),
+      ...(wok ? [0, 1, 2, 3, 4] : [0, 3, 6, 9, 12]).map((m) => pale(tx(m * 60), PB + 17, m ? `${m}${m * 60 === span ? ' min' : ''}` : '0', { anchor: m * 60 === span ? 'end' : 'middle' })),
+    );
   };
 
-  const sL = slider(wok ? 'Greens in the wok' : 'Mushrooms in the pan', { min: 100, max: 900, step: 25, value: load, show: sayG, onInput: (v) => { load = v; paint(); }, color: 'umami' });
-  const sliders = [sL];
+  const drawNow = () => {
+    const m = moment();
+    const left = run.brownAt - now;
+    const state = left <= 0 ? 'Browning' : m.water >= 1 ? 'Stewing' : m.dried < 0.02 ? 'Warming the food' : m.steam > 5 ? 'Steaming dry' : 'Dry and heating';
+    seen.setAttribute('width', String(tx(now) - X0));
+    redraw(over,
+      svg('path', { d: `M${tx(now)},${PT - 4} V${PB}`, stroke: INK.cream, 'stroke-width': 1.2, opacity: 0.75 }),
+      svg('circle', { cx: tx(now), cy: ty(m.pan), r: 5, fill: INK.cream, stroke: '#20240f', 'stroke-width': 1.5 }),
+      cream(14, 36, `${Math.round(m.pan)} °C`, { as: 'figure' }),
+      pale(14, 54, `the ${pot} (${Math.round(m.pan * 1.8 + 32)} °F), ${mins(now)} in`),
+      cream(W - 14, 26, state, { as: 'title', anchor: 'end' }),
+      pale(W - 14, 43, m.water >= 1 ? `${Math.round(m.water)} g of water standing` : 'no water standing', { anchor: 'end' }),
+      pale(W - 14, 59, `${Math.round(m.steam)} g of steam a minute`, { anchor: 'end' }),
+    );
+    const deep = load / setup().layer;
+    const here = left <= 0
+      ? `The ${pot} is dry, and browning got going at ${mins(run.brownAt)}.`
+      : m.water >= 1
+        ? `Water holds the ${pot} at ${Math.round(m.pan)} °C, and browning needs 140 °C.`
+        : m.dried < 0.02 ? `The cold ${food} pull heat out of the ${pot}.` : m.steam > 5 ? `Water boils off as fast as the ${food} release it, so none collects.` : `The ${pot} is dry, and can climb past 140 °C.`;
+    const all = run.brownAt === Infinity ? ` This batch sits near 100 °C for ${mins(run.wetSeconds)} and is not brown by the end.` : left > 0 ? ` This batch ${run.wetSeconds ? `sits near 100 °C for ${mins(run.wetSeconds)} and` : ''} browns at ${mins(run.brownAt)}.` : run.wetSeconds ? ` The batch first spent ${mins(run.wetSeconds)} near 100 °C.` : ` The ${pot} never got stuck near 100 °C.`;
+    f.readout.textContent = here + all + (deep > 1 ? ` At ${deep.toFixed(1)} layers it adds water but no hot metal.` : '');
+    art.paint();
+    if (left <= 0 && !wok && load >= 200 && run.brownAt <= 300) t.done();
+    if (left <= 0 && wok && load >= 400 && run.wetSeconds <= 30 && run.brownAt <= 180) t.done();
+  };
+  const motion = stir(art.node, ctx, (dt) => { stirred += dt; art.flow(); });
+  const change = () => { run = cook(setup()); drawChart(); drawNow(); motion.wake(); };
+
+  const sL = slider(wok ? 'Greens in the wok' : 'Mushrooms in the pan', { min: 100, max: 900, step: 25, value: load, show: sayG, onInput: (v) => { load = v; change(); }, color: 'umami' });
   f.controls.append(sL.node);
-  if (wok) {
-    const sP = slider('Burner power into the wok', { min: 1000, max: 20000, step: 100, value: power, scale: 'log', show: sayKW, onInput: (v) => { power = v; paint(); }, color: 'hot' });
-    f.controls.append(sP.node);
-    sliders.push(sP);
-  }
-  paint();
-  guessFirst(t, f, wok
-    ? {
-      ask: 'A home burner puts about 2 kW into a wok. About how much power does it take to stir-fry 500 g of greens without them stewing?',
-      options: ['About 3 kW', 'About 6 kW', 'About 12 kW'],
-      answer: 1,
-      sliders,
-      after: () => { opened = true; paint(); },
-    }
-    : {
-      ask: '250 g of mushrooms in this pan start to brown after about 3 minutes. When will 500 g start?',
-      options: ['After about 3 minutes', 'After about 7 minutes', 'After about 15 minutes'],
-      answer: 1,
-      sliders,
-      after: () => { opened = true; paint(); },
-    });
+  if (wok) f.controls.append(slider('Burner power into the wok', { min: 1000, max: 20000, step: 100, value: power, scale: 'log', show: sayKW, onInput: (v) => { power = v; change(); }, color: 'hot' }).node);
+  let last = now;
+  const sT = slider('Time since the food went in', { min: 0, max: span, step: 1, value: now, show: mins, onInput: (v) => {
+    now = v;
+    // Time that runs moves the steam and the flames with it.
+    stirred += Math.min(0.05, Math.abs(now - last) / 40);
+    last = now;
+    drawNow();
+    motion.wake();
+  }, color: 'rich' });
+  f.controls.append(player(sT, ctx, { seconds: 12 }).node, sT.node);
+  change();
   return f.node;
 });

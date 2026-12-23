@@ -5,6 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import { isDiagram } from 'didactics/blocks';
 import { FIGURES } from '../src/app/figures';
+import { crossing } from '../src/app/figures/focus';
+import { stopsGiven } from '../src/app/figures/light';
 import { SITUATIONS, score } from '../src/app/figures/recipe';
 import { makeScene } from '../src/app/scene/field';
 import { FIGURE_IDS, LESSONS, type FigureId } from '../src/core/lessons';
@@ -182,6 +184,18 @@ describe('figures', () => {
     // It starts a stop bright; a stop faster on the shutter puts it back.
     setSlider(stops.node, 1, 9);
     await expect(stops.done).resolves.toBeUndefined();
+  });
+
+  it('counts every dial of the stops figure in stops of light', () => {
+    const sum = (...v: Parameters<typeof stopsGiven>) => stopsGiven(...v).reduce((a, b) => a + b, 0);
+    expect(sum(8, 1 / 4000, 100)).toBeCloseTo(0);
+    // f/4, 1/500 s, ISO 400 is the same light as f/8, 1/250 s, ISO 800.
+    expect(sum(4, 1 / 500, 400)).toBeCloseTo(sum(8, 1 / 250, 800));
+  });
+
+  it('crosses the rays before the sensor for a far point and behind it for a near one', () => {
+    expect(crossing(30)).toBeLessThan(crossing(8));
+    expect(crossing(3)).toBeGreaterThan(crossing(8));
   });
 
   it('the shake figure meets its goal at a long lens and a fast shutter', async () => {

@@ -13,15 +13,15 @@
         },
         {
           "type": "text",
-          "text": "Having seen nothing else, the prisoners take those shadows for reality. They even hold contests to see who can best remember which shadow usually follows another, and award honours and prizes to the winners. \"They are like us,\" Socrates says. Follow what happens in the diagram when one of them is freed."
+          "text": "Having seen nothing else, the prisoners take those shadows for reality. They even hold contests to see who can best remember which shadow usually follows another, and award honours and prizes to the winners. \"They are like us,\" Socrates says. In the diagram, change what is carried past the fire and watch the prisoners' world change with it, then free one of them and take him up to the daylight."
         },
         {
           "type": "interactive_diagram",
           "id": "cave",
-          "caption": "Plato's cave, as Socrates describes it in Book VII of the *Republic*. The freed prisoner is drawn in green; the others remain chained facing the wall.",
-          "task": "Step through to the end",
+          "caption": "Plato's cave, as Socrates describes it in Book VII of the *Republic*. The freed prisoner wears green; the others remain chained facing the wall. The shadow's size follows from the lines of light drawn from the fire. Distances are not to scale.",
+          "task": "Take him up to the sun and back down",
           "goal": "out",
-          "aspect_ratio": 1.74
+          "aspect_ratio": 1.37
         },
         {
           "type": "text",

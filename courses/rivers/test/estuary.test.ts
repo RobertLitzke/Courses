@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { density, froude, inflowSalt, renewals, SPRING_NEAP, sillMonth, wedgeLength } from '../src/figures/estuary';
-import { context, guess, setSlider } from './helpers';
+import { context, setSlider } from './helpers';
 
 describe('estuary: the physics', () => {
   it('Sound water is 2 to 3 percent denser than river water', () => {
@@ -36,11 +36,10 @@ describe('estuary: the physics', () => {
 });
 
 describe('estuary: the figures', () => {
-  it('the sill figure is done after the guess and half a month', async () => {
+  it('the sill figure is done after playing half a month, with no guess', async () => {
     let done = false;
     const h = FIGURES['estuary-sill'](context(), 'neap');
     h.done!.then(() => (done = true));
-    guess(h.node, 'At neap tides');
     setSlider(h.node, 0, 5);
     await Promise.resolve();
     expect(done).toBe(false);

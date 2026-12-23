@@ -77,8 +77,8 @@
         {
           "type": "interactive_diagram",
           "id": "knit",
-          "caption": "The same pull on a woven cloth and a knitted one.",
-          "task": "Pull each one hard",
+          "caption": "Three pieces of cloth the same size, laid three ways. Drag the cloth or the slider to pull. The stretches are typical figures for cotton.",
+          "task": "Pull the weave and the knit hard",
           "goal": "both"
         },
         {

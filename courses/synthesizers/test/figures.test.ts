@@ -12,10 +12,10 @@ import { LATEST_RULES } from '../src/core/gen';
 import { MATRIX_IDS, PARAMS, type ParamId, type Patch } from '../src/core/params';
 import { goalFor, type SynthOptions } from '../src/figures/synth';
 import { partials, sumAt } from '../src/figures/harmonics';
-import { nearestVowel } from '../src/figures/vowel';
+import { mouthFilter, nearestVowel } from '../src/figures/vowel';
 import { beatEnvelope } from '../src/figures/beats';
 import { bessel, fmSpectrum } from '../src/figures/sidebands';
-import { clipHarmonics } from '../src/figures/clip';
+import { clipHarmonics, room } from '../src/figures/clip';
 import { echoDelay, FUSE } from '../src/figures/echo';
 
 globalThis.IntersectionObserver ??= class { observe() {} disconnect() {} } as unknown as typeof IntersectionObserver;
@@ -40,6 +40,33 @@ describe('the figures', () => {
       expect(l, id).toBeTruthy();
       expect(l!.n).toBe(i + 1);
     });
+  });
+});
+
+describe('the vowel figure', () => {
+  const pills = (node: HTMLElement) => [...node.querySelectorAll<HTMLButtonElement>('.fig-pill')];
+  const ranges = (node: HTMLElement) => [...node.querySelectorAll<HTMLInputElement>('input[type=range]')];
+
+  it('sets both peaks from a vowel, and lights the vowel the peaks are nearest', () => {
+    const { node } = FIGURES.vowel(context(), 'ee');
+    pills(node)[0].click();
+    expect(ranges(node).slice(0, 2).map((r) => r.value)).toEqual(['280', '2250']);
+    ranges(node)[1].value = '850';
+    ranges(node)[1].dispatchEvent(new Event('input', { bubbles: true }));
+    expect(pills(node)[4].getAttribute('aria-checked')).toBe('true');
+    // Lighting it leaves the peaks where the reader put them.
+    expect(ranges(node).slice(0, 2).map((r) => r.value)).toEqual(['280', '850']);
+  });
+
+  it('is met by reaching “ee”', async () => {
+    const h = FIGURES.vowel(context(), 'ee');
+    let done = false;
+    void h.done!.then(() => (done = true));
+    pills(h.node)[4].click();
+    await Promise.resolve();
+    expect(done).toBe(false);
+    pills(h.node)[0].click();
+    await h.done;
   });
 });
 
@@ -97,6 +124,13 @@ describe('the sums', () => {
     expect(nearestVowel(740, 1100).name).toBe('ah');
   });
 
+  it('pass most at the two peaks, and little between them when they stand apart', () => {
+    // An "ee": the first peak at full height, the second at about 0.6.
+    expect(mouthFilter(280, 280, 2250).size).toBeCloseTo(1, 1);
+    expect(mouthFilter(2250, 280, 2250).size).toBeCloseTo(0.6, 1);
+    expect(mouthFilter(900, 280, 2250).size).toBeLessThan(0.1);
+  });
+
   it('beat at the difference', () => {
     // 440 and 443 Hz: loud at 0, silent at 1/6 s, loud again at 1/3 s.
     expect(beatEnvelope(440, 443, 0)).toBeCloseTo(1);
@@ -119,6 +153,12 @@ describe('the sums', () => {
     expect(sym[1] / sym[0]).toBeLessThan(1e-6);
     expect(sym[2] / sym[0]).toBeGreaterThan(0.1);
     expect(lop[1] / lop[0]).toBeGreaterThan(0.05);
+  });
+
+  it('leave less room for the wave with more drive, off center when lopsided', () => {
+    expect(room(4, false)).toEqual({ ceiling: 0.25, floor: -0.25 });
+    expect(room(4, true).ceiling - room(4, true).floor).toBeCloseTo(0.5);
+    expect(room(4, true).ceiling + room(4, true).floor).toBeCloseTo(-0.7);
   });
 
   it('time an echo there and back', () => {

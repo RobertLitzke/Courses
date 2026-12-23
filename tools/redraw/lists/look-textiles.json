@@ -1,0 +1,44 @@
+{
+ "title": "Fabric & Form",
+ "intro": "The drawings are made of yarn. Lines that stand for thread are round, lit and twisted, bars are yarn or cloth, and measures are a tailor's running stitch. The dark ground is a deep indigo dye and the light one is cool, undyed linen.",
+ "style": {
+  "light": "Undyed linen, a cool gray-white with a very faint weave. For charts, maps and flat drawings.",
+  "dark": "Cloth from a deep indigo vat, with one soft light. For yarn, looms and every marquee.",
+  "material": "Yarn: a round body with light from the upper left and the slant of its twist. Bars and areas are yarn side by side, or a plain weave.",
+  "lines": "Yarn 5 to 9 units thick, chart rules 1. A darker edge of the same dye in place of outlines. A running stitch shows a measure or where something was.",
+  "colors": "Indigo warp, pale weft, blue cloth, rose for the one yarn to follow, weld orange for the reader's own hand. Madder and the other dyes keep the meanings they have in the course.",
+  "avoid": "Texture behind words or on anything small, scenery, fringes used as ornament, a cream page."
+ },
+ "items": [
+  {
+   "course": "textiles",
+   "lesson": "structure",
+   "id": "knit",
+   "title": "One pull, three cloths",
+   "marquee": true,
+   "purpose": "Work out that the way the yarn is laid decides how far a cloth gives, because the yarn itself never gets longer.",
+   "was": "Thin lines stood for threads, and the knit was a row of open arches that never passed through each other, so the drawing did not show what a loop is. The bias, which the lesson explains right after, was missing. Nothing showed how big the cloth had been.",
+   "now": "Close enough to see each yarn cross or loop. The same weave turned on the bias joins the weave and the knit. A running stitch keeps the size at rest, and one rose yarn lies below by itself, so you can see its path change while its length stays the same. You can drag the cloth itself.",
+   "states": [
+    "set(0,100)",
+    "click('Bias'); set(0,100)",
+    "click('Knitted'); wait(900)",
+    "click('Knitted'); set(0,100)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "spinning",
+   "id": "spin-hours",
+   "title": "The hours in a piece of cloth",
+   "purpose": "Work out how much of a cloth's labor is spinning, and how many spinners it takes to keep one weaver busy.",
+   "was": "A log scale made 133 hours of spinning look only a little longer than 27 of weaving, which hid the point of the chart. The number of spinners a weaver needs was only in the text.",
+   "now": "Plain hours from zero, with spinning as a bar of yarn and weaving as a bar of cloth. Stitches mark off the weaving time along the spinning, and spindles count the spinners. A second small chart puts all three pieces on one scale, so the sail's size shows.",
+   "states": [
+    "set(1,2)",
+    "click('Viking sail')",
+    "set(1,7)"
+   ]
+  }
+ ]
+}

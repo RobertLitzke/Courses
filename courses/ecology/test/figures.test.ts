@@ -100,7 +100,8 @@ describe('figures', () => {
     expect(Math.max(...delayed(0))).toBeLessThan(101);
     expect(Math.max(...delayed(2))).toBeGreaterThan(200);
     const fig = FIGURES.island(context(), 'fast');
-    guess(fig.node, 'Wobble, then level off');
+    setSlider(fig.node, 0, 1970);
+    expect(fig.node.textContent).toMatch(/peaked at [\d,]+ in 1963, stripped the lichen/);
     setSlider(fig.node, 1, 5);
     setSlider(fig.node, 0, 1970);
     await expect(fig.done).resolves.toBeUndefined();

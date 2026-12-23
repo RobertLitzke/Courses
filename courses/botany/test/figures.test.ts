@@ -97,7 +97,7 @@ describe('figures', () => {
     setSlider(m.node, 0, 10);
     await expect(m.done).resolves.toBeUndefined();
     const l = FIGURES.light(context(), 'shade');
-    setSlider(l.node, 0, 20);
+    setSlider(l.node, 0, 100); // 20, or 1% of full sun
     await expect(l.done).resolves.toBeUndefined();
   });
 
@@ -161,14 +161,13 @@ describe('figures', () => {
   });
 
   it('lesson 7: a leaf trades about a hundred waters per CO₂, more in dry air, through a pore that closes', async () => {
-    const mild = stoma({ light: 0.8, dryAir: 0.3, soil: 0.8, co2: 400 });
-    const dry = stoma({ light: 0.8, dryAir: 1, soil: 0.8, co2: 400 });
+    const mild = stoma({ light: 0.8, dryAir: 0.3, co2: 400 });
+    const dry = stoma({ light: 0.8, dryAir: 1, co2: 400 });
     expect(mild.ratio).toBeGreaterThan(80);
     expect(mild.ratio).toBeLessThan(250);
     expect(dry.ratio).toBeGreaterThan(300);
     expect(dry.open).toBeLessThan(mild.open);
     const s = FIGURES.stoma(context(), 'trade');
-    guess(s.node, 'Closes them partly');
     setSlider(s.node, 1, 1);
     await expect(s.done).resolves.toBeUndefined();
   });

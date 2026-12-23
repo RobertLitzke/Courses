@@ -1,23 +1,27 @@
-// The painting behind the megathrust figure (megathrust.ts): a subduction
-// zone cut open before dawn. The sinking plate is cold and blue against the
+// The painting behind the megathrust figure (megathrust.ts): a coast at dusk
+// with its front cut away, the sea and the hills running back from the cut,
+// and under them a subduction zone. The sinking plate is cold and blue against the
 // glowing mantle, the edge of the continent lies over it in bent beds, and
 // the stuck fault between them heats as the strain builds.
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, land, mix, quiet, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, mix, quiet, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
+import { dryBrush } from './look';
 
 export const W = 400;
 export const H = 346;
 export const SEA = 146;
 /** Drawing units per kilometre along the section, and per metre of the ground's movement (exaggerated). */
 export const KMX = W / 420;
-export const MPX = 3.6;
-const TRENCH = 18; // km
+export const MPX = 3;
+/** The far horizon: the sea and the land run back to it from the cut face. */
+const FAR = SEA - 27;
+export const TRENCH = 18; // km
 
 const C = {
-  night: '#141a33', slate: '#33476b', dawn: '#c98a86', peach: '#f7c79a',
+  night: '#161c36', slate: '#3b4a70', dawn: '#c9837a', peach: '#f9c48c',
   deep: '#0d2f4a', snow: '#e6e2ea', ink: '#120f1b', hot: '#ff8a4c',
 };
 
@@ -46,34 +50,64 @@ export function groundAt(km: number): number {
 const crustBase = (km: number) => Math.min(slabTop(km), SEA + 66 - 8 * ease((km - 190) / 120));
 
 function sky(c: Ctx) {
-  c.fillStyle = ramp(c, 0, 0, 0, SEA, [[0, C.night], [0.45, C.slate], [0.8, C.dawn], [1, C.peach]]);
-  c.fillRect(0, 0, W, SEA + 4);
-  stars(c, W, 90, 28, '#fff3dc', 21);
-  glow(c, 40, SEA, 190, '#ffd9a4', 0.75, 0.4);
+  c.fillStyle = ramp(c, 0, 0, 0, FAR, [[0, C.night], [0.42, C.slate], [0.76, C.dawn], [1, C.peach]]);
+  c.fillRect(0, 0, W, FAR + 2);
+  stars(c, W, 70, 26, '#fff3dc', 21);
+  glow(c, 62, FAR, 190, '#ffdca0', 0.85, 0.42);
+  // A few long bars of cloud, lit from below.
   const rng = makeRng(12);
-  for (let i = 0; i < 6; i++) {
-    const y = 84 + rng() * 52;
-    c.fillStyle = mix(C.slate, C.peach, (y - 80) / 60, 0.35);
+  for (let i = 0; i < 5; i++) {
+    const y = 74 + rng() * 34;
+    c.fillStyle = mix(C.slate, C.peach, (y - 66) / 60, 0.4);
     c.beginPath();
-    c.ellipse(rng() * W, y, 30 + rng() * 80, 0.7 + rng() * 1.6, 0, 0, 7);
+    c.ellipse(rng() * 250, y, 40 + rng() * 70, 0.8 + rng() * 1.4, 0, 0, 7);
     c.fill();
   }
-  // Far peaks behind the coast, their seaward sides in the first light.
-  for (const [px, h, half] of [[346, 24, 60], [256, 27, 46], [298, 48, 54], [402, 58, 56]] as const) {
-    const foot = SEA - 4;
+  // Far peaks, their seaward sides in the last light.
+  for (const [px, h, half] of [[352, 20, 56], [262, 20, 44], [305, 38, 52], [404, 44, 54]] as const) {
+    const foot = FAR + 6;
     const peak = foot - h - 6;
-    shape(c, [[px - half, foot], [px - half * 0.42, foot - h * 0.52], [px - 3, peak], [px + 3, peak + 1], [px + half * 0.38, foot - h * 0.5], [px + half, foot]], '#5d5f88');
-    shape(c, [[px - half, foot], [px - half * 0.42, foot - h * 0.52], [px - 3, peak], [px + 1, peak + 1], [px - 4, foot - h * 0.6], [px + 5, foot - h * 0.35], [px - 3, foot]], '#b98a94');
+    shape(c, [[px - half, foot], [px - half * 0.42, foot - h * 0.52], [px - 3, peak], [px + 3, peak + 1], [px + half * 0.38, foot - h * 0.5], [px + half, foot]], '#65608a');
+    shape(c, [[px - half, foot], [px - half * 0.42, foot - h * 0.52], [px - 3, peak], [px + 1, peak + 1], [px - 4, foot - h * 0.6], [px + 5, foot - h * 0.35], [px - 3, foot]], '#c08a86');
     const k = h * 0.36;
-    shape(c, [[px - half * 0.29, peak + k + 2], [px - 3, peak], [px + 3, peak + 1], [px + half * 0.25, peak + k + 1], [px + half * 0.12, peak + k * 0.75], [px + 2, peak + k * 1.25], [px - half * 0.12, peak + k * 0.7]], '#f4e3dd');
+    shape(c, [[px - half * 0.29, peak + k + 2], [px - 3, peak], [px + 3, peak + 1], [px + half * 0.25, peak + k + 1], [px + half * 0.12, peak + k * 0.75], [px + 2, peak + k * 1.25], [px - half * 0.12, peak + k * 0.7]], '#f8dfca');
   }
-  // The peaks stand back in the morning haze.
-  quiet(c, 0, SEA - 90, W, 90, '#8f7f9a', 0.42, 50);
-  const m = wander(71, 30, 0.7);
-  land(c, 214, W, (x) => SEA - 6 - ((x - 214) / 186) * 25 - 5 * m(x), SEA + 20, '#4a4a6c');
-  // The far sea, running back to the horizon.
-  c.fillStyle = ramp(c, 0, SEA - 9, 0, SEA + 2, [[0, '#e6b39a'], [0.25, mix(COL.water, C.peach, 0.45)], [1, mix(COL.water, C.deep, 0.35)]]);
-  c.fillRect(0, SEA - 9, 222, 12);
+  quiet(c, 0, FAR - 70, W, 76, '#a07f92', 0.42, 40);
+  // The sea, running back to the horizon under the low light.
+  c.fillStyle = ramp(c, 0, FAR, 0, SEA + 2, [[0, '#f0bd90'], [0.2, mix('#7fa9bb', C.peach, 0.5)], [0.65, mix('#6fa6bd', C.peach, 0.18)], [1, '#6fa9c0']]);
+  c.fillRect(0, FAR, W, SEA - FAR + 4);
+  for (let i = 0; i < 26; i++) {
+    const y = FAR + 1.5 + (SEA - FAR - 4) * (i / 26) ** 1.2;
+    const near = (y - FAR) / (SEA - FAR);
+    c.fillStyle = fade('#ffe6b4', (0.8 - near * 0.5) * (0.5 + 0.5 * rng()));
+    c.fillRect(62 + (rng() - 0.5) * (22 + near * 66), y, 5 + rng() * (8 + near * 14), 0.7 + near * 0.7);
+  }
+}
+
+/** The country behind the cut: hills running back from the edge, rising and falling with it. */
+function country(c: Ctx, ground: (km: number) => number) {
+  const roll = wander(71, 26, 0.6);
+  // A headland far off, then the near land.
+  for (const [from, lift, tone, foot] of [[194, 19, '#5c5273', 18], [208, 10, '#7a6650', 6]] as const) {
+    const pts: [number, number][] = [];
+    for (let km = from; km <= 424; km += 5) pts.push([km * KMX, Math.min(SEA - 1, ground(km) + (ground(km) > SEA ? -3 : 0)) - (lift + 4 * roll(km)) * ease((km - from) / 34)]);
+    const x0 = from * KMX;
+    sweep(c, pts);
+    c.lineTo(W + 4, SEA + 8);
+    c.lineTo(x0 + foot, SEA + 6);
+    c.closePath();
+    c.fillStyle = ramp(c, x0, 0, W, 0, [[0, mix(tone, C.peach, 0.42)], [0.5, mix(tone, C.peach, 0.12)], [1, mix(tone, C.night, 0.12)]]);
+    c.fill();
+  }
+  // The far side of the island, behind the cut.
+  const back: [number, number][] = [];
+  for (let km = 86; km <= 166; km += 4) back.push([km * KMX + 3, Math.min(SEA - 1, ground(km) - 1 - 2 * Math.exp(-(((km - 122) / 22) ** 2)))]);
+  if (ground(120) < SEA - 1) {
+    sweep(c, back);
+    c.closePath();
+    c.fillStyle = ramp(c, 92, 0, 146, 0, [[0, '#b98a66'], [0.5, '#8a6a5c'], [1, '#6e5762']]);
+    c.fill();
+  }
 }
 
 /** What does not move: hot mantle, and the cold plate going down through it. */
@@ -132,7 +166,7 @@ function deepEarth(c: Ctx) {
 /** Speckle and short bedding strokes for the land's crust. */
 function rockTexture(c: Ctx) {
   const rng = makeRng(404);
-  for (let i = 0; i < 480; i++) {
+  for (let i = 0; i < 260; i++) {
     const x = rng() * W;
     const y = SEA - 40 + rng() * 130;
     c.fillStyle = rng() > 0.5 ? fade('#fff0cf', 0.1 + rng() * 0.14) : fade('#3a2418', 0.1 + rng() * 0.2);
@@ -147,6 +181,11 @@ export interface Margin {
   bend: number;
   /** Height change of the ground at full bend, metres, at a distance along the section. */
   bent: (km: number) => number;
+  /** The bend that the dashed line remembers: where the ground stood after the last earthquake, or just before this one. */
+  from: number;
+  /** The tints for ground that has risen and ground that has sunk. */
+  up: string;
+  down: string;
   /** Years of squeezing so far, for the plate's marks. */
   years: number;
   quaked: boolean;
@@ -160,6 +199,7 @@ export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
   const ground = (km: number) => groundAt(km) - m.bent(km) * m.bend * MPX;
   const surface = (km: number) => SEA - m.sea(km) * MPX;
   s.still(c, 'sky', sky, { box: [0, 0, W, SEA + 6] });
+  country(c, ground);
   s.still(c, 'deep', deepEarth, { box: [0, SEA + 34, W, H - SEA - 34] });
   marks(c, m.years);
 
@@ -171,7 +211,7 @@ export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
   sweep(c, top);
   sweep(c, floor, true);
   c.closePath();
-  c.fillStyle = ramp(c, 0, SEA - 34, 0, SEA + 46, [[0, mix(COL.water, '#bfe6ee', 0.5)], [0.42, mix(COL.water, '#8fd0e0', 0.25)], [0.62, COL.water], [1, C.deep]]);
+  c.fillStyle = ramp(c, 0, SEA - 34, 0, SEA + 46, [[0, mix(COL.water, '#8fd0e0', 0.12)], [0.42, mix(COL.water, C.deep, 0.12)], [0.62, mix(COL.water, C.deep, 0.3)], [1, C.deep]]);
   c.fill();
   c.save();
   c.clip();
@@ -186,12 +226,13 @@ export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
   }
   c.setLineDash([]);
   c.restore();
-  sweep(c, top.filter(([x]) => x < 204));
+  sweep(c, top.filter(([x, y]) => x < 200 || y < ground(x / KMX) - 0.6));
   c.strokeStyle = fade('#fff0d2', 0.95);
   c.lineWidth = 1.6;
   c.stroke();
 
   crust(c, s, m);
+  before(c, m, ground);
   fault(c, m);
   scenery(c, ground);
 
@@ -207,6 +248,26 @@ export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
       c.stroke();
     }
   }
+}
+
+/** Where the ground was: the ground that has risen above it, or sunk below it, tinted between the two lines. */
+function before(c: Ctx, m: Margin, ground: (km: number) => number) {
+  const was = (km: number) => groundAt(km) - m.bent(km) * m.from * MPX;
+  const kms = Array.from({ length: 101 }, (_, i) => TRENCH + i * 4);
+  if (Math.abs(m.from - m.bend) < 0.02) return;
+  for (const up of [true, false]) {
+    const [a, b] = [was, ground].map((y) => kms.map((km) => [km * KMX, y(km)] as [number, number]));
+    const far = kms.map((km, i) => [km * KMX, up ? Math.min(a[i][1], b[i][1]) : Math.max(a[i][1], b[i][1])] as const);
+    trace(c, [...a, ...far.slice().reverse()]);
+    c.fillStyle = fade(up ? m.up : m.down, 0.5);
+    c.fill();
+  }
+  sweep(c, kms.map((km) => [km * KMX, was(km)] as const));
+  c.setLineDash([4, 3.5]);
+  c.strokeStyle = fade('#fff6e2', 0.9);
+  c.lineWidth = 1.2;
+  c.stroke();
+  c.setLineDash([]);
 }
 
 /** Pale chevrons on the sinking plate, carried along by the years. */
@@ -273,8 +334,9 @@ function crust(c: Ctx, s: Stage, m: Margin) {
     c.fillStyle = tone;
     c.fill();
   });
+  tones.forEach((_, i) => i && dryBrush(c, lines[i], mix6(COL.landCrust, '#fff0cc', 0.55), i + 11, 0.62));
   // The beds are there to show the bend, not to be read one by one.
-  quiet(c, 0, SEA - 64, W, 200, mix6(COL.landCrust, '#7a4a35', 0.35), 0.4);
+  quiet(c, 0, SEA - 64, W, 200, mix6(COL.landCrust, '#7a4a35', 0.35), 0.26);
   s.still(c, 'texture', rockTexture, { box: [0, SEA - 44, W, 140] });
   c.fillStyle = ramp(c, 0, SEA - 20, 0, SEA + 74, [[0, fade(C.ink, 0)], [0.4, fade(C.ink, 0.08)], [1, fade(C.ink, 0.46)]]);
   c.fillRect(0, SEA - 60, W, 180);

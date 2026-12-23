@@ -106,14 +106,14 @@
         {
           "type": "interactive_diagram",
           "id": "floods-hydrograph",
-          "caption": "A two-day storm on a model basin the size of the Snoqualmie's. Top: the rain, hour by hour. Below: the river at the gauge, with flood stage as a red dashed line and the starting storm dashed in grey. Sliders set the rain, how wet the soil is, the freezing level and how much of the basin is paved; a switch lays fresh snow down to the valleys. A model: the numbers are about right for a river this size, but the flood stage is the model's own.",
+          "caption": "A two-day storm on a model basin the size of the Snoqualmie's. The hillside's width is the basin's area, so the share below the freezing level is the share that gets rain. Fresh snow and paving lie on wet soil. A model: the numbers are about right for a river this size, but the flood stage is its own.",
           "task": "Guess whether the warm storm floods the river, then push it over flood stage with the rain kept at 150 mm or less",
           "goal": "flood",
           "aspect_ratio": 1.69
         },
         {
           "type": "text",
-          "text": "Try each control on its own. Drying the soil lowers and delays the peak. Lowering the freezing level shrinks the flood, because the upper basin stores its share as snow. Paving the basin makes the peak come sooner and higher, since rain on roofs, roads and parking lots runs into drains and reaches the river in an hour or two instead of soaking in. For a basin the size of the Snoqualmie's, nearly all forest and farmland, pavement matters little. For a small city creek like Thornton Creek in north Seattle, it decides the flood: the creek rises within an hour of a downpour and falls nearly as fast."
+          "text": "Try each control on its own, and switch the ground the storm falls on. Dry soil lowers and delays the peak. Lowering the freezing level shrinks the flood, because the upper basin stores its share as snow. Paving half the basin makes the peak come sooner and higher, since rain on roofs, roads and parking lots runs into drains and reaches the river in an hour or two instead of soaking in. For a basin the size of the Snoqualmie's, nearly all forest and farmland, pavement matters little. For a small city creek like Thornton Creek in north Seattle, it decides the flood: the creek rises within an hour of a downpour and falls nearly as fast."
         }
       ]
     },

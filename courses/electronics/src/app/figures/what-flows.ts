@@ -1,87 +1,16 @@
-// Lesson 1, what is actually flowing: two bulbs in a line (is current used
-// up?), the electrons' real pace, a meter measuring volts across and amps
-// through, a resistor sized to hit a current, and a curve tracer on which a
-// lamp breaks Ohm's law.
+// Lesson 1, what is actually flowing: the electrons' real pace, a meter
+// measuring volts across and amps through, and a resistor sized to hit a
+// current. The lesson's first figure (two bulbs in a line) is in
+// series-bulbs.ts and its last (a curve tracer) in iv-curve.ts.
 
 import { el, svg } from 'didactics/dom';
-import { label, line, small, type P } from 'didactics/draw';
+import { label } from 'didactics/draw';
 import { e12, type Part } from 'circuit-kit/parts';
 import { solve, type Solution } from 'circuit-kit/solve';
 import { schematic, type Placement } from '../circuit/schematic';
 import { amps, ohms, si, volts } from '../circuit/units';
-import { guess, meterFace, placeTip, probeTip, stars } from './guess';
+import { meterFace, placeTip, probeTip, stars } from './guess';
 import { COL, figure, frame, slider } from './kit';
-
-/** A loop round the edge of a box: the corners, clockwise from the top left. */
-const box = (x0: number, y0: number, x1: number, y1: number) => ({ tl: [x0, y0] as P, tr: [x1, y0] as P, br: [x1, y1] as P, bl: [x0, y1] as P });
-
-// ---------------------------------------------------------------------------
-// Two bulbs in series. Which glows brighter? The drawing is covered until the
-// reader says.
-
-export const seriesBulbsFigure = figure(['reveal'], (ctx, t) => {
-  const f = frame(400, 230, 4);
-  const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9 };
-  const a = { id: 'a', kind: 'lamp' as const, a: 'a-in', b: 'mid', ohms: 30, rated: 4.5 };
-  const b = { id: 'b', kind: 'lamp' as const, a: 'mid2', b: 'b-out', ohms: 30, rated: 4.5 };
-  const parts: Part[] = [
-    bat,
-    { id: 'w1', kind: 'wire', a: 'top', b: 'a-in' },
-    a,
-    { id: 'w2', kind: 'wire', a: 'mid', b: 'mid2' },
-    b,
-    { id: 'w3', kind: 'wire', a: 'b-out', b: 'gnd' },
-  ];
-  const k = box(60, 40, 340, 190);
-  const sch = schematic(ctx, [
-    { part: bat, path: [[60, 85], [60, 145]], tag: '9 V', tagSide: 'left' },
-    { part: parts[1] as Extract<Part, { kind: 'wire' }>, path: [[60, 85], k.tl, [150, 40]] },
-    { part: a, path: [[150, 40], [250, 40]], tag: 'A', tagSide: 'left' },
-    { part: parts[3] as Extract<Part, { kind: 'wire' }>, path: [[250, 40], k.tr, [340, 90]] },
-    { part: b, path: [[340, 90], [340, 190]], tag: 'B', tagSide: 'right' },
-    { part: parts[5] as Extract<Part, { kind: 'wire' }>, path: [[340, 190], k.bl, [60, 145]] },
-  ], { topVolts: 9, typicalAmps: 0.15 });
-  f.svg.append(sch.node);
-  sch.cover({ colour: true, dots: true, glow: true });
-
-  let lockedIn = false;
-  const bSlider = slider('Bulb B', 10, 90, 5, 30, (x) => `${x} Ω lit`, (x) => { b.ohms = x; paint(); }, 'resistance');
-  bSlider.input.disabled = true;
-
-  const paint = () => {
-    const s = solve(parts);
-    sch.show(s);
-    if (!lockedIn) {
-      f.readout.textContent = 'The current leaves the battery, reaches bulb A first, then bulb B, then goes back to the battery. The bulbs are covered until you guess.';
-      return;
-    }
-    const same = Math.abs(b.ohms - a.ohms) < 1e-6;
-    f.readout.textContent =
-      `${q.reply()} ${amps(s.i.a)} goes through A and ${amps(s.i.b)} through B, and that exact same current returns to the battery. ` +
-      (same ? 'Now change bulb B and watch bulb A.' : `Change B and A changes too: the one current round the loop is set by both bulbs together.`);
-  };
-  const q = guess({
-    question: 'Which bulb will glow brighter?',
-    options: ['A, the first', 'B, the second', 'Both the same'],
-    answer: 2,
-    replies: [
-      'Most people guess A because it feels as if A gets the current first and uses some up, when in fact the same current flows through every part of a single loop.',
-      'B would only glow brighter if current piled up at the end of the line, but charge flows at the same rate through every part of a single loop.',
-      'Right, both bulbs carry the exact same current and glow equally.',
-    ],
-    unsure: 'Here is what happens.',
-    onLock: () => {
-      lockedIn = true;
-      sch.cover({});
-      bSlider.input.disabled = false;
-      paint();
-      t.done();
-    },
-  });
-  f.controls.append(q.node, bSlider.node);
-  paint();
-  return f.node;
-});
 
 // ---------------------------------------------------------------------------
 // The wire is already full: the same loop at the dots' usual pace, then at
@@ -293,112 +222,6 @@ export const ohmTargetFigure = figure(['hit'], (ctx, t) => {
     }
   };
   f.controls.append(slider('Resistor', { steps: values, value: 1000, show: ohms, onInput: (v) => { r.ohms = v; paint(); }, color: 'resistance' }).node, earned);
-  paint();
-  return f.node;
-});
-
-// ---------------------------------------------------------------------------
-// A curve tracer: sweep the voltage across a part and plot the current. A
-// resistor draws a straight line; a lamp does not.
-
-export const ivCurveFigure = figure(['lamp'], (ctx, t) => {
-  const f = frame(400, 250, 4);
-  const supply = { id: 'sup', kind: 'source' as const, a: 'top', b: 'gnd', volts: 0 };
-  const resistor = { id: 'dut', kind: 'resistor' as const, a: 'd-in', b: 'd-out', ohms: 40 };
-  const lamp = { id: 'dut', kind: 'lamp' as const, a: 'd-in', b: 'd-out', ohms: 40, rated: 12 };
-  const w = (id: string, a: string, b: string) => ({ id, kind: 'wire' as const, a, b });
-  const w1 = w('w1', 'top', 'd-in');
-  const w2 = w('w2', 'd-out', 'gnd');
-  let which: 'resistor' | 'lamp' = 'resistor';
-  const partsFor = (): Part[] => [supply, w1, which === 'resistor' ? resistor : lamp, w2];
-
-  const holder = svg('g');
-  const build = () => {
-    const dut = which === 'resistor' ? resistor : lamp;
-    const sch = schematic(ctx, [
-      { part: supply, path: [[34, 100], [34, 160]] },
-      { part: w1, path: [[34, 100], [34, 50], [110, 50], [110, 90]] },
-      { part: dut, path: [[110, 90], [110, 170]], tag: which === 'resistor' ? '40 Ω' : 'Lamp', tagSide: 'right' },
-      { part: w2, path: [[110, 170], [110, 215], [34, 215], [34, 160]] },
-    ], { topVolts: 12, typicalAmps: 0.15, grounds: [[34, 215]] });
-    holder.replaceChildren(sch.node);
-    return sch;
-  };
-  let sch = build();
-
-  // The plot: volts across, amps up.
-  const X0 = 170;
-  const X1 = 385;
-  const Y0 = 215;
-  const Y1 = 25;
-  const VMAX = 12;
-  const IMAX = 0.6;
-  const px = (v: number) => X0 + (v / VMAX) * (X1 - X0);
-  const py = (i: number) => Y0 - (i / IMAX) * (Y0 - Y1);
-  const axes = svg('g', {},
-    line(X0, Y0, X1, Y0, COL.ink, 1.4),
-    line(X0, Y0, X0, Y1, COL.ink, 1.4),
-    ...[0, 3, 6, 9, 12].map((v) => small(px(v), Y0 + 13, `${v}`, { anchor: 'middle', soft: true })),
-    ...[0.2, 0.4, 0.6].map((i) => small(X0 - 4, py(i) + 3, `${i}`, { anchor: 'end', soft: true })),
-    small(X1, Y0 + 26, 'volts across', { anchor: 'end', soft: true }),
-    small(X0 + 4, Y1 - 8, 'amps through', { soft: true }),
-  );
-  const traces = { resistor: svg('g', { fill: COL.resistance }), lamp: svg('g', { fill: COL.current, stroke: COL.ink, 'stroke-width': 0.6 }) };
-  const cursor = svg('circle', { r: 5, fill: 'none', stroke: COL.ink, 'stroke-width': 1.6 });
-  f.svg.append(holder, axes, traces.resistor, traces.lamp, cursor);
-
-  const swept = { resistor: new Set<number>(), lamp: new Set<number>() };
-  const paint = () => {
-    const s = solve(partsFor());
-    sch.show(s);
-    const v = supply.volts;
-    const i = s.i.dut;
-    cursor.setAttribute('cx', px(v).toFixed(1));
-    cursor.setAttribute('cy', py(i).toFixed(1));
-    const key = Math.round(v * 2);
-    if (!swept[which].has(key)) {
-      swept[which].add(key);
-      traces[which].append(svg('circle', { cx: px(v), cy: py(i), r: which === 'lamp' ? 3.2 : 2.6 }));
-    }
-    const rNow = i > 1e-6 ? v / i : which === 'resistor' ? resistor.ohms : lamp.ohms / 10;
-    if (which === 'resistor') {
-      f.readout.textContent = swept.resistor.size < 6
-        ? `${volts(v)} across, ${amps(i)} through. Slide the supply up and down to trace the resistor's curve.`
-        : `A straight line: doubling the voltage doubles the current, and V / I stays at ${ohms(rNow)} all the way along. That constant ratio is Ohm's law; now swap in the lamp.`;
-    } else {
-      f.readout.textContent = `${q.reply()} ${volts(v)} across, ${amps(i)} through, giving V / I = ${ohms(rNow)} at this point. The filament gets hotter as the current rises, and hot tungsten has higher resistance, so the curve bends over.`;
-      if (swept.lamp.size >= 12) t.done();
-    }
-    lampChip.disabled = swept.resistor.size < 6 || which === 'lamp';
-  };
-
-  const lampChip = el('button.btn.btn-small', { type: 'button' }, 'Swap in the lamp') as HTMLButtonElement;
-  const q = guess({
-    question: 'The resistor drew a straight line. What will the lamp draw?',
-    options: ['The same straight line', 'A line that bends over', 'A line that bends up'],
-    answer: 1,
-    replies: [
-      'A straight line was a fair guess, since a fixed resistance follows Ohm\'s law, but the lamp\'s resistance changes as its filament heats up.',
-      'Right, the curve bends over as the filament heats up and its resistance rises.',
-      'It bends the other way, letting through less current at higher voltages than a straight line would predict because hot tungsten resists more.',
-    ],
-    onLock: () => {
-      which = 'lamp';
-      supply.volts = 0;
-      volt.set(0);
-      sch = build();
-      volt.input.disabled = false;
-      paint();
-    },
-  });
-  q.node.style.display = 'none';
-  lampChip.addEventListener('click', () => {
-    q.node.style.display = '';
-    lampChip.style.display = 'none';
-    volt.input.disabled = true;
-  });
-  const volt = slider('Supply', 0, 12, 0.5, 0, (x) => volts(x), (x) => { supply.volts = x; paint(); }, 'voltage');
-  f.controls.append(volt.node, lampChip, q.node);
   paint();
   return f.node;
 });

@@ -1,0 +1,44 @@
+{
+  "title": "Circuitry",
+  "intro": "A circuit board come alive, and the drafting sheet it was drawn on. On the dark ground, copper traces take the color of their voltage and yellow lights run along them with the current; on the light one, the same traces become schematics and curves on green vellum. Both figures are from lesson 1.",
+  "style": {
+    "light": "Drafting vellum with a green cast and a fine green grid under graphs. For schematics, scope traces, graphs and anything read for a number.",
+    "dark": "Solder-mask green, darker toward the edges. For boards, real parts and every marquee.",
+    "material": "The trace: a line that carries something is a ribbon of color between two darker edges, and the point being measured is a ringed solder pad.",
+    "lines": "3 for a wire or curve, 2 for a symbol, 1.4 for axes, under 1 for the grid. Dashes are a guess or a reading. Schematics keep standard symbols and square corners; traces on a board turn at 45 degrees.",
+    "colors": "Voltage runs from ground blue through plum to orange, and glows more when higher on the dark ground. Current is yellow light moving along the line, resistance violet, power and heat red.",
+    "avoid": "Circuit-board wallpaper, neon, chrome, glow on the light ground, and copper that leads nowhere near the subject."
+  },
+  "items": [
+    {
+      "course": "electronics",
+      "lesson": "what-flows",
+      "id": "series-bulbs",
+      "title": "Two bulbs in a line",
+      "marquee": true,
+      "purpose": "Work out whether the first bulb uses up some of the current before the second one gets it, and what the bulbs share out instead.",
+      "was": "A gray schematic with everything covered until a guess, then one slider. Current was the same in every wire, but only the text box gave the number, and the volts at each point were never given.",
+      "now": "A playground on a painted board. The current is printed beside all three stretches of copper, so the reader sees it stay the same while the volts step down at each bulb. Either bulb can be changed, so B can outshine A or the other way round, and the battery can be turned down.",
+      "states": [
+        "set(2, 90)",
+        "set(2, 10)",
+        "set(0, 3); set(1, 60)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "what-flows",
+      "id": "iv-curve",
+      "title": "Tracing a resistor and a lamp",
+      "purpose": "Work out that V / I stays the same for a resistor and climbs for a lamp, so the lamp's curve bends over and one fixed resistance cannot describe it.",
+      "was": "The plot's top half was always empty, a quick drag left only a few loose dots, V / I appeared only in the text, and the guess did not say what the lamp and resistor have in common. A bug also drew the resistor in one flat color, so the voltage drop across it could not be seen.",
+      "now": "The scale fits the data and each sweep leaves a continuous curve. V / I has its own number and a dashed line that leans over as the lamp heats. The guess says the lamp is also 40 Ω at 12 V and sketches the other two ways to get there. The resistor's color now slides from one voltage to the other.",
+      "states": [
+        "set(0, 8)",
+        "set(0, 12); click('Swap in the lamp')",
+        "set(0, 12); click('Swap in the lamp'); click('A line that bends over'); click('Lock it in'); set(0, 4)",
+        "set(0, 12); click('Swap in the lamp'); click('A line that bends over'); click('Lock it in'); set(0, 12); set(0, 8.5)"
+      ]
+    }
+  ]
+}

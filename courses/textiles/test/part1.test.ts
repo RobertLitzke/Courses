@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { spinHours, weaveHours, yarnMetres } from '../src/figures/spin-hours';
+import { lean, loopHeight, loopLength, size } from '../src/figures/knit-art';
 import { liftAt, weaveName } from '../src/figures/weave';
 import { colourLeft, vatColour } from '../src/figures/dye';
 import { click, context, guess, setSlider } from './helpers';
@@ -52,6 +53,19 @@ describe('the knit', () => {
     click(h.node, 'Knitted');
     setSlider(h.node, 0, 90);
     await expect(h.done).resolves.toBeUndefined();
+  });
+  it('gives a few percent woven, more on the bias, most knitted', () => {
+    expect(size('woven', 1).strain).toBeLessThan(0.05);
+    expect(size('bias', 1).strain).toBeGreaterThan(0.1);
+    expect(size('knitted', 1).strain).toBeGreaterThanOrEqual(0.5);
+  });
+  it('never makes the yarn longer: only its path changes', () => {
+    // On the bias, a yarn keeps its length as its slope changes.
+    const { strain, tall } = size('bias', 1);
+    expect(Math.hypot(1 + strain, tall)).toBeCloseTo(Math.SQRT2, 5);
+    expect(lean(0)).toBeCloseTo(45, 5);
+    expect(loopLength(20 * 1.6, 13.2 * loopHeight(0.6))).toBeCloseTo(loopLength(20, 13.2), 2);
+    expect(loopHeight(0)).toBeCloseTo(1, 3);
   });
 });
 

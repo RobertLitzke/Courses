@@ -39,12 +39,12 @@
         },
         {
           "type": "text",
-          "text": "The figure tracks pan temperature and standing water for a batch of mushrooms in a 28 cm (11 in) pan on a home burner. Make a prediction first, then adjust the load."
+          "text": "The figure tracks pan temperature and standing water for a batch of mushrooms in a 28 cm (11 in) pan on a home burner. Play the twelve minutes for half a kilo, then change the load and play them again."
         },
         {
           "type": "interactive_diagram",
           "id": "crowded-pan",
-          "caption": "A pan of mushrooms on a home burner: the pan's temperature (red line), the water standing in the pan (blue band) and when browning gets going (brown shading). The model is a simple energy budget with rough coefficients.",
+          "caption": "A pan of mushrooms on a home burner, cut in half. The cut metal and the line on the chart share one color scale for temperature; blue is standing water, drawn three times too deep, and brown shading marks browning. A simple energy budget with rough coefficients.",
           "task": "Get 200 g or more browning within 5 minutes",
           "goal": "brown",
           "options": {

@@ -1,0 +1,43 @@
+{
+ "title": "Clouds",
+ "intro": "Gouache skies: air in broad soft bands of violet, rose and apricot, and clouds as lit volumes with a warm side and a cool side. Moving air is one brush stroke that swells toward its head. Charts and cross-sections sit on a pale blue-to-peach wash and borrow the same cloud and the same stroke.",
+ "style": {
+  "light": "High-altitude blue fading to peach, for charts, maps, instruments and cross-sections with a scale.",
+  "dark": "Indigo down to plum, for whole skies and anything where light is the point: storms, haloes, ice, night.",
+  "material": "Opaque paint in broad bands. A cloud is cream where the light falls, rose between and violet in the shade, its base cut flat, with the light always from the upper right.",
+  "lines": "Measured curves are plain and even, 2.5 wide. Guides are 1 wide and dashed. Moving air is a brush stroke, thin at the tail and wide at the head.",
+  "colors": "As the course already has them: orange rising air, violet the air around it, teal the dew point, blue ice and rain, gold the Sun. On the dark ground each has a lighter twin.",
+  "avoid": "Outlines round clouds, scenery above the horizon, words on a cloud’s lit side, and more than two soft bands behind a chart."
+ },
+ "items": [
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "sounding",
+   "title": "How tall will the cloud grow?",
+   "marquee": true,
+   "purpose": "Work out why one day gives a flat puff, another a tower and another an anvil, from the height where a rising bubble is no longer warmer than the air around it.",
+   "was": "The chart and the cloud were two separate boxes, and the curves had no names on the drawing. Nothing showed the air rising, or said why the cloud stopped where it did.",
+   "now": "The chart is painted in the same sky as the cloud, on one height scale. A bubble climbs the curve and the cloud together, with its lead over the surrounding air read out, and stops where the curves meet. The lid is a visible layer, the Sun warms the field, and the curves are named. The second time the lesson uses this figure it has three controls instead of four: moisture stays fixed there.",
+   "states": [
+    "set(0,16);await wait(3000)",
+    "set(0,27);await wait(900)",
+    "set(0,32);set(1,16);set(2,0);await wait(3500)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "slope",
+   "title": "How steep the front is",
+   "purpose": "Work out why one front brings hours of soaking rain and another a short downpour, from how steeply it lifts the same warm air.",
+   "was": "The cold air was labeled as pushing even at a warm front, where it gives way. The figure had no height or distance scale, and did not say that heights were stretched.",
+   "now": "The cold air gives way or pushes in to suit the slope, and the front is red or blue as on a weather map. Heights, distance and the stretch are marked. The readout adds up the rain, 10 mm either way, which is the point of the comparison.",
+   "states": [
+    "set(0,0)",
+    "set(0,0.7)",
+    "set(0,1)"
+   ]
+  }
+ ]
+}

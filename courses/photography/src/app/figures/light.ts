@@ -5,69 +5,129 @@
 
 import { svg } from 'didactics/dom';
 import { label, line, note, redraw } from 'didactics/draw';
-import { P950, apertureLabel, exposureValue, pixelNoise, shutterLabel } from '../../core/camera';
+import { P950, SHUTTER_STEPS, apertureLabel, exposureValue, pixelNoise, shutterLabel } from '../../core/camera';
 import { shoot } from '../../core/shot';
 import { photoOptions, shotPhoto, type PhotoOptions } from '../picture';
-import { COL, apertureSlider, figure, frame, isoSlider, shutterSlider, slider, tint } from './kit';
+import { COL, apertureSlider, figure, frame, isoSlider, slider, tint } from './kit';
+import { CARD, LOOK, tone } from './look';
 import { noPhoto, shotFrame } from './shot';
 
+/** The scene in the stops figure: a bright overcast day. */
+const OVERCAST = 12;
+/** The darkest setting the figure offers: f/8, 1/4000 s, ISO 100. Every amount is counted in stops up from it. */
+const DARKEST = exposureValue(8, 1 / 4000, 100);
+/** The stops each dial adds to the darkest setting; what the scene needs is about six. */
+export const stopsGiven = (n: number, shutter: number, iso: number) =>
+  [DARKEST - exposureValue(n, 1 / 4000, 100), Math.log2(shutter * 4000), Math.log2(iso / 100)] as const;
+const NEEDED = DARKEST - OVERCAST;
+
 /**
- * The exposure triangle, as a balance rather than a triangle: the scene needs
- * so much light, and aperture, shutter and ISO are three ways to give it that
- * much. Moving one dial lights the picture up or darkens it, and the reader's
- * task is to get back to a right exposure by moving a different dial: a stop
- * given up here has to be taken back there.
+ * The reader should be able to work out that exposure is a total: the three
+ * dials' stops add up, so a stop given up on one can come back on any other.
+ * Each dial's bar starts where the one above ends, on one scale of stops, and
+ * the last bar's end is read against what the scene needs. Under the scale is
+ * a step wedge, the gray a mid-gray card would come out at each total, and
+ * the little picture is that exposure of a white egret on a dull day.
  */
 export const stopsFigure = figure(['trade'], (_ctx, t) => {
-  const W = 400;
-  const H = 210;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 266, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
 
-  const ev = 12; // a bright overcast day
   let n = 5.6;
   let shutter = 1 / 250;
   let iso = 400;
   let moved = false;
 
-  const bar = (y: number, from: number, to: number, color: string, text: string) => [
-    line(70, y, 360, y, COL.grid, 10),
-    line(70, y, 70 + 290 * Math.min(1, Math.max(0, from)), y, color, 10),
-    label(64, y + 4, text, { anchor: 'end', bold: true, fill: color }),
-    note(70 + 290 * Math.min(1, Math.max(0, to)), y - 12, '', {}),
-  ];
-
+  const [X0, STOP, TOP, ROW] = [94, 17.6, 132, 26];
+  const x = (stops: number) => X0 + stops * STOP;
   const paint = () => {
-    const over = exposureValue(n, shutter, iso) - ev;
-    const stops = -over; // positive: brighter than right
+    const given = stopsGiven(n, shutter, iso);
+    const total = given[0] + given[1] + given[2];
+    const over = total - NEEDED;
+    const right = Math.abs(over) < 0.34;
+    const size = Math.abs(over).toFixed(1);
+    const count = (s: number) => `${size === '1.0' && s ? '1 stop' : `${size} stops`}`;
+    const need = x(NEEDED);
+    let from = 0;
+    const rows = ([['aperture', apertureLabel(n)], ['time', `${shutterLabel(shutter)} s`], ['sensor', `ISO ${iso}`]] as const).flatMap(([key, value], i) => {
+      const y = TOP + i * ROW;
+      const [a, b] = [x(from), x(from + given[i])];
+      from += given[i];
+      // A bar is cut at every whole stop, like the wedge under it.
+      const cells = Array.from({ length: Math.ceil(given[i] - 0.08) }, (_, k) => svg('rect', {
+        x: a + k * STOP + 0.5, y, width: Math.max(1, Math.min(STOP, b - a - k * STOP) - 1.2), height: 17, rx: 1.5, fill: COL[key],
+      }));
+      return [
+        ink(84, y + 13, value, { anchor: 'end', color: CARD[key] }),
+        svg('line', { x1: X0, x2: x(16.2), y1: y + 8.5, y2: y + 8.5, stroke: COL.ink, opacity: 0.14, 'stroke-width': 1 }),
+        ...cells,
+        given[i] < 0.05 ? svg('rect', { x: a - 1, y, width: 2, height: 17, fill: COL[key] }) : null,
+        svg('line', { x1: b, x2: b, y1: y + 17, y2: i < 2 ? y + ROW : WEDGE, stroke: CARD[key], 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }),
+      ];
+    });
     redraw(
       g,
-      label(200, 22, 'What the scene needs, and what the dials give', { anchor: 'middle', bold: true, soft: true }),
-      ...bar(60, (Math.log2(n * n) + 2) / 8, 0, COL.aperture, apertureLabel(n)),
-      ...bar(95, (Math.log2(1 / shutter) - 1) / 11, 0, COL.time, `${shutterLabel(shutter)} s`),
-      ...bar(130, Math.log2(iso / 100) / 6, 0, COL.sensor, `ISO ${iso}`),
-      // The verdict bar: how far from a right exposure, in stops.
-      line(70, 176, 360, 176, COL.grid, 3),
-      line(215, 168, 215, 184, COL.soft, 1.5),
-      svg('circle', { cx: 215 + Math.max(-140, Math.min(140, stops * 35)), cy: 176, r: 7, fill: Math.abs(stops) < 0.34 ? COL.ink : COL.light }),
-      note(215, 198, Math.abs(stops) < 0.34 ? 'exposed right' : `${Math.abs(stops).toFixed(1)} stops ${stops > 0 ? 'bright' : 'dark'}`, { anchor: 'middle' }),
+      picture(over),
+      ink(190, 42, right ? 'Exposed right' : `${count(1)} ${over > 0 ? 'bright' : 'dark'}`, { as: 'title', ...(right ? { color: CARD.focus } : {}) }),
+      soft(190, 62, 'scene: overcast day'),
+      soft(190, 78, `needs ${NEEDED.toFixed(0)} stops of light`, { color: CARD.light }),
+      soft(190, 94, `dials give ${total.toFixed(1)}`),
+      // What the scene needs, and how far the total is from it.
+      svg('rect', { x: Math.min(need, x(total)), y: TOP - 8, width: Math.abs(x(total) - need), height: WEDGE - TOP + 8, fill: COL.light, opacity: right ? 0 : 0.26 }),
+      ...rows,
+      svg('line', { x1: need, x2: need, y1: TOP - 10, y2: WEDGE + 17, stroke: CARD.light, 'stroke-width': 2 }),
+      soft(need, TOP - 14, 'needed', { anchor: 'middle', color: CARD.light }),
+      // The wedge: a gray card's tone at each total.
+      ...Array.from({ length: 16 }, (_, k) => svg('rect', { x: x(k), y: WEDGE, width: STOP + 0.3, height: 17, fill: tone(k + 0.5 - NEEDED) })),
+      svg('rect', { x: X0, y: WEDGE, width: 16 * STOP, height: 17, fill: 'none', stroke: COL.ink, opacity: 0.4 }),
+      soft(84, WEDGE + 13, 'gray card', { anchor: 'end' }),
+      svg('path', { d: `M${x(total)} ${WEDGE + 2}l-6 -9h12z`, fill: COL.ink, stroke: LOOK.paper[0], 'stroke-width': 1 }),
+      soft(X0, WEDGE + 33, 'comes out black'), soft(x(16), WEDGE + 33, 'white', { anchor: 'end' }),
     );
-    f.readout.textContent = Math.abs(stops) < 0.34
+    f.svg.setAttribute('aria-label', `${apertureLabel(n)}, ${shutterLabel(shutter)} s and ISO ${iso} add up to ${total.toFixed(1)} stops of light; the scene needs ${NEEDED.toFixed(0)}.`);
+    f.readout.textContent = right
       ? 'Right. Any pair of changes that cancel keeps it right: a stop narrower on the aperture, a stop longer on the shutter.'
-      : `${Math.abs(stops).toFixed(1)} stops too ${stops > 0 ? 'bright' : 'dark'}. Take the same number of stops back on one of the other two dials.`;
-    if (t.goal === 'trade' && moved && Math.abs(stops) < 0.34) t.done();
+      : `${count(1)} too ${over > 0 ? 'bright' : 'dark'}. ${over > 0 ? 'Take' : 'Put'} the same amount ${over > 0 ? 'off' : 'back on'} any dial, not only the one you moved.`;
+    if (t.goal === 'trade' && moved && right) t.done();
   };
 
   const mark = () => (moved = true);
   f.controls.append(
     apertureSlider(n, (v) => { n = v; mark(); paint(); }).node,
-    shutterSlider(shutter, (v) => { shutter = v; mark(); paint(); }).node,
+    slider('Shutter', { steps: SHUTTER_STEPS.filter((s) => s <= 1 / 30), value: shutter, show: (v) => `${shutterLabel(v)} s`, onInput: (v) => { shutter = v; mark(); paint(); }, color: 'time' }).node,
     isoSlider(iso, (v) => { iso = v; mark(); paint(); }).node,
   );
   paint();
   return f.node;
 });
+
+/** The top of the step wedge in the stops figure. */
+const WEDGE = 218;
+
+/** A white egret in a gray marsh, `stops` from a right exposure, every tone by its reflectance. */
+function picture(stops: number): SVGElement {
+  const t = (reflects: number) => tone(stops, reflects);
+  const d = (path: string, fill: string, more = {}) => svg('path', { d: path, fill, ...more });
+  return svg('g', { transform: 'translate(16 14)' },
+    svg('rect', { x: -3, y: -3, width: 162, height: 98, fill: '#fbfbfb', stroke: COL.ink, 'stroke-opacity': 0.25, 'stroke-width': 1 }),
+    svg('rect', { width: 156, height: 92, fill: t(0.42) }),
+    d('M0 40 C20 32 38 37 56 33 S104 29 122 35 S146 33 156 30 V58 H0Z', t(0.07)),
+    d('M0 50 C30 46 60 51 90 48 S140 50 156 47 V62 H0Z', t(0.13)),
+    svg('rect', { y: 58, width: 156, height: 34, fill: t(0.27) }),
+    d('M0 66 H60 M96 70 H156 M10 80 H48 M100 84 H150', 'none', { stroke: t(0.4), 'stroke-width': 1.4 }),
+    // Its reflection, then the bird: legs, body, neck, bill.
+    d('M66 78 C72 88 90 88 100 80 L94 92 H74Z', t(0.35)),
+    d('M80 60 V80 M87 60 V79', 'none', { stroke: t(0.03), 'stroke-width': 1.8 }),
+    d('M66 48 C70 36 88 36 100 46 C108 53 116 60 120 68 C104 66 84 66 74 60 C68 57 65 53 66 48Z', t(0.92)),
+    d('M84 47 C96 48 108 58 116 65 C102 63 88 58 84 47Z', t(0.62)),
+    d('M71 52 C60 44 78 34 70 25 C67 21 64 20 62 20', 'none', { stroke: t(0.92), 'stroke-width': 6, 'stroke-linecap': 'round' }),
+    d('M61 17 L44 21 L61 23.5Z', t(0.3)),
+    svg('circle', { cx: 62.5, cy: 19, r: 1.1, fill: t(0.02) }),
+    // Reeds, nearly black.
+    d('M132 92 C133 70 130 56 126 44 M137 92 C138 66 141 52 146 40 M142 92 C143 76 148 66 154 58 M8 92 C9 76 6 66 2 58 M14 92 C14 74 17 64 21 54', 'none', { stroke: t(0.03), 'stroke-width': 2 }));
+}
 
 /**
  * Noise on a real photograph. The scene's light is fixed, so raising ISO

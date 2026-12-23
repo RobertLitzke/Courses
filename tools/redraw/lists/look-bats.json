@@ -1,0 +1,21 @@
+{ "title": "Bats", "intro": "A violet night where sound is the light. A bat's call goes out as a fine violet wavefront, and whatever it meets lights up and sends a teal one back. Sonograms and charts stand on a pale moonlit lilac, with the same sounds printed as soft-edged strokes of ink.",
+  "style": {
+    "light": "Pale moonlit lilac-gray, for sonograms, charts, maps and timelines: anything read by its numbers.",
+    "dark": "Violet night, for places where a bat is flying. Things stay dim until a sound reaches them.",
+    "material": "The wavefront: one bright fine edge with fainter lines trailing it. An echo lights the thing it comes from. On the light ground the same sound is a stroke of ink with a soft halo.",
+    "lines": "2 to 4 for a sound on a chart, about 1.5 for a wavefront, 0.8 for grids. No outlines round shapes.",
+    "colors": "Violet is the bat's own call, teal the echo, amber the moth, coral a wire touched or a miss, always with a mark as well as the color.",
+    "avoid": "Moons, stars or trees behind a chart; glow on anything that is not sound; many calls in the air where one explains it."
+  },
+  "items": [
+    { "course": "bats", "lesson": "dark", "id": "wire-room", "title": "The room of wires", "marquee": true,
+      "purpose": "Work out that a bat needs both its voice and its ears, and not its eyes, so it must be finding the wires by the echoes of its own calls.",
+      "was": "The one experiment the course rests on was a small bat among dots. The echo was a dashed line, the same whether or not it mattered; 20 flights took over a minute to watch; and the results were three phrases with nothing to compare them with, not even the bat left alone.",
+      "now": "The first flight is slow enough to follow each call out to the wires and back. Plug the ears and the echoes still come but the bat flies on; tie the mouth and the room stays dark. The other 19 flights run quickly and leave their tracks and touches. Four heads show what was done to each bat, over a dot for every row of wires it crossed, with the untouched bat beside them. A touch is now geometry: a deaf bat flies straight and meets any wire inside its wingspan.",
+      "states": ["set(1,0.3)", "click('Eyes'); set(1,1)", "click('Ears'); set(1,0.2)", "for (const i of [0,1,2,3]) { set(0,i); set(1,1) }"] },
+    { "course": "bats", "lesson": "ultrasound", "id": "ultra-calls", "title": "Sweeps and steady tones",
+      "purpose": "Work out why a long steady call hears a moth's wings beat and a short sweep does not.",
+      "was": "The echo's spikes appeared with no cause to see: nothing showed when the moth's wings faced the bat, so the counts had to be taken on trust. Labels were under 11 px.",
+      "now": "The moth's wingbeat has its own line, wings open each time they face the bat, on the same time scale as the calls and the echo. The reader sees which flashes fall inside an echo: one of eight for a big brown bat, five for a horseshoe bat. The top of human hearing is marked. The two sonograms, the slowed sound and the share of time spent calling are kept.",
+      "states": ["click('Moth echo')", "click('Yuma'); click('Moth echo')", "click('Moth echo'); click('Horseshoe')"] }
+  ] }

@@ -1,0 +1,46 @@
+{
+ "title": "Rivers and the Salish Sea",
+ "intro": "The look is a hydrographic chart tinted by hand. Water is laid in flat steps of teal that darken at true depths or true flows, land is a firm line with short hachures under it, and moving water is fine lines you can count.",
+ "style": {
+  "light": "A pale tide-green chart sheet, for charts, maps, plans and hillsides.",
+  "dark": "Deep winter teal, for anything seen from the side under water.",
+  "material": "Depth tints: water in flat steps of wash, each darker than the one above and each ending on a true value, with the edge dried a little darker.",
+  "lines": "2.4 for the thing measured, 1.2 for shores and axes, 0.8 for grid and hachures. Dashed means a comparison.",
+  "colors": "Lighter blue is fresh water and deep teal is salt. Orange is a current, violet the moon and its tide, red flood stage. Dark ground takes lighter versions of the same hues.",
+  "avoid": "Foam, spray, bubbles and glossy waves; brown land; tints that carry no value; washes over a line the reader has to read."
+ },
+ "items": [
+  {
+   "course": "rivers",
+   "lesson": "estuary",
+   "id": "estuary-sill",
+   "title": "What the weak tides let in",
+   "marquee": true,
+   "purpose": "Work out why the weak neap tides, and not the strong springs, renew the Sound's deep water: strong currents mix light water into the inflow, and an inflow lighter than the bottom water cannot sink through it.",
+   "was": "A guess gave the reader the two answers before anything moved. The mixing was a few dashed circles and an arrow, so nothing showed why the inflow got lighter, and depths were not to scale.",
+   "now": "No guess: play the month. At the sill a share of the pale outgoing lines, the model's own percentage, turns down and joins the teal ocean lines, so you can see the inflow being diluted. It then runs down the slope only as deep as its density allows. The moon shows the tide's phase, depths are to scale, and the density chart sits in the seabed underneath.",
+   "states": [
+    "set(0, 4); await wait(600)",
+    "set(0, 7.5); await wait(900)",
+    "set(1, 4); set(0, 12); await wait(600)",
+    "set(0, 22); await wait(600)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "floods",
+   "id": "floods-hydrograph",
+   "title": "One storm on one basin",
+   "marquee": false,
+   "purpose": "Work out how high a river will peak from how much of its basin gets rain and what the rain lands on.",
+   "was": "Five controls moved one curve, and the cause was invisible: nothing showed the freezing level, the mountains or the snow. The biggest storms ran into the title.",
+   "now": "A hillside above the chart, its width equal to area, so raising the freezing level visibly turns more of the basin from snow to rain. The soil, snow and paving controls became one choice of ground, leaving three controls. The peak is named on the curve and the axis holds the largest flood.",
+   "states": [
+    "click('Yes, well over flood stage'); click('Lock it in');",
+    "click('Yes, well over flood stage'); click('Lock it in'); set(1, 2000)",
+    "click('Yes, well over flood stage'); click('Lock it in'); set(1, 2500); set(0, 300); click('Half paved')",
+    "click('Yes, well over flood stage'); click('Lock it in'); set(1, 500); set(0, 80); click('Dry soil')"
+   ]
+  }
+ ]
+}

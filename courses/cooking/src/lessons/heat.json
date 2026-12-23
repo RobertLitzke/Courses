@@ -76,13 +76,13 @@
         },
         {
           "type": "text",
-          "text": "The figure below heats a room-temperature slab of potato from both faces in boiling water. The bar shows temperature across the slice when you lift it out, and the curve tracks the centre before and after it leaves the pot. Make a guess before running it."
+          "text": "The figure below heats a room-temperature slab of potato from both faces in boiling water. The slice shows its temperature from face to face when you lift it out, and the curve tracks the centre before and after it leaves the pot. After your guess, a second chart gives the time each thickness needs, with a dot for yours. Make a guess before running it."
         },
         {
           "type": "interactive_diagram",
           "id": "heat-bench",
-          "caption": "A slice of potato in boiling water, then lifted out to rest in the air. Colour runs from cold blue through amber to hot red.",
-          "task": "Get the centre of a slice 2 cm or thicker to 90 °C",
+          "caption": "A slice of potato in boiling water, then lifted out to rest in the air. The slice is drawn to scale. Color runs from cold blue through amber to hot red.",
+          "task": "Get the center of a slice 2 cm or thicker to 90 °C",
           "goal": "through"
         },
         {

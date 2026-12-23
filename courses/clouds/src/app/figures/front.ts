@@ -1,6 +1,6 @@
 // Figures for reading an approaching front: a storm seen from above, what a
 // barometer weighs, a whole storm going over a town hour by hour with the
-// barograph tracing it, how a front's steepness sets its cloud and rain, the
+// barograph tracing it, the
 // storm and its fronts on radar, the crossed-winds rule, and what the
 // Cascades wring out of a Pacific storm.
 
@@ -13,7 +13,7 @@ import { PALETTES } from '../scene/landscape';
 import { arrow, curve, heading, label, line, note, points, polyline, radarImage, radarKey, redraw, still, type P } from './draw';
 import { fbm } from '../clouds/noise';
 import { rainDbz } from '../../core/radar';
-import { COL, animate, figure, frame, height, slider, type FigureFactory } from './kit';
+import { COL, figure, frame, height, slider, type FigureFactory } from './kit';
 
 // ---- Shared bits ------------------------------------------------------------
 
@@ -444,102 +444,6 @@ export const frontPassFigure = figure(['pass'], (ctx, t) => {
   };
   f.controls.append(slider('Hour', H0, H1, 1, H0, (v) => (v < 0 ? `${v} h` : `+${v} h`), paint, 'env').node);
   paint(H0);
-  return f.node;
-});
-
-// ---- How steep a front is ---------------------------------------------------
-
-export const slopeFigure = figure(['towers'], (ctx, t) => {
-  const W = 400;
-  const H = 220;
-  const f = frame(W, H, 4);
-  const ground = 196;
-  const kmPx = 20; // vertical; horizontally 1 px is 1 km, so heights are stretched 20 times
-  const nose = 330;
-  const g = svg('g');
-  const dots = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: ground, fill: COL.warmSide }), g, dots);
-  let slope = 100;
-  // Bits of warm air carried up the ramp at the front's speed: the steeper the ramp, the faster they climb.
-  const parcels = [0, 0.25, 0.5, 0.75].map((k) => ({ k }));
-  const surfY = (x: number) => ground - Math.max(0, ((nose - x) / slope) * kmPx);
-  animate(f.node, ctx, (dt) => {
-    for (const p of parcels) p.k = (p.k + dt * 0.12) % 1;
-    redraw(dots, ...parcels.map((p) => {
-      // Horizontally they come in from the right and run up the ramp to the left.
-      const x = W - p.k * (W + 20);
-      const y = x > nose ? ground - 8 : Math.max(18, surfY(x) - 8);
-      return svg('circle', { cx: x, cy: y, r: 4.5, fill: COL.parcel, stroke: '#fff', 'stroke-width': 1 });
-    }));
-  });
-  const paint = () => {
-    const lift = frontLift(slope);
-    const top: P[] = [];
-    for (let x = nose; x >= -4; x -= 4) top.push([x, Math.max(10, surfY(x))]);
-    // The path the warm air takes: in along the ground, then up the face of the front.
-    const path: P[] = [[W, ground - 8], [nose, ground - 8]];
-    for (let x = nose - 8; x >= 0; x -= 8) path.push([x, Math.max(18, surfY(x) - 8)]);
-    const parts: SVGElement[] = [
-      svg('polygon', { points: `${nose},${ground} ${points(top)} -4,${ground}`, fill: COL.cold, opacity: 0.4 }),
-      polyline(top, COL.coldInk, 2.5),
-      polyline(path, COL.parcel, 1.2, { 'stroke-dasharray': '3 3', opacity: 0.8 }),
-      svg('rect', { x: 10, y: 20, width: 92, height: 34, rx: 4, fill: '#ffffff', opacity: 0.85 }),
-      note(16, 33, 'cold air, pushing:', { bold: true, fill: COL.blue }),
-      arrow(16, 44, 70, 44, COL.blue, 2),
-      note(74, 47, 'front', { fill: COL.blue }),
-      note(W - 4, ground - 30, 'warm,', { anchor: 'end', fill: COL.parcel }),
-      note(W - 4, ground - 18, 'moist air', { anchor: 'end', fill: COL.parcel }),
-    ];
-    // Rain where the lifted cloud is deep: from the nose back to where the ramp is 3 km up.
-    const beltX = nose - 3 * slope;
-    const yBase = (x: number) => Math.max(14, surfY(x));
-    if (lift.kind === 'towers') {
-      for (const [dx, hKm] of [[-14, 8.2], [-40, 6.5], [-66, 4.6]] as [number, number][]) {
-        const x = nose + dx;
-        const base = ground - 1 * kmPx;
-        const topY = ground - hKm * kmPx;
-        parts.push(
-          svg('path', { d: `M${x - 13},${base} L${x - 11},${topY + 14} Q${x},${topY - 4} ${x + 11},${topY + 14} L${x + 13},${base} Z`, fill: '#ffffff', stroke: COL.cloudShade }),
-          hKm > 8 ? svg('path', { d: `M${x - 10},${topY + 4} Q${x - 50},${topY - 6} ${x - 80},${topY + 2} L${x - 10},${topY + 12} Z`, fill: '#ffffff', stroke: COL.cloudShade }) : null as unknown as SVGElement,
-        );
-      }
-    } else {
-      // Layers along the ramp, a little above it; thicker near the nose.
-      const sheet: P[] = [];
-      const under: P[] = [];
-      for (let x = nose - 6; x >= -4; x -= 4) {
-        const yb = yBase(x) - 6;
-        const depth = Math.max(14, (lift.kind === 'thick' ? 80 : 56) - (nose - x) * 0.1);
-        sheet.push([x, Math.max(6, yb - depth)]);
-        under.push([x, yb]);
-      }
-      parts.push(svg('polygon', { points: points([...sheet, ...under.reverse()]), fill: lift.kind === 'thick' ? '#cfcade' : '#ffffff', stroke: COL.cloudShade, 'stroke-linejoin': 'round' }));
-    }
-    const step = Math.max(4, 16 - lift.mmPerHour * 3);
-    parts.push(svg('rect', { x: 0, y: ground, width: W, height: H - ground, fill: COL.ground }));
-    for (let x = Math.max(0, beltX); x < nose; x += step) parts.push(line(x, Math.max(20, yBase(x) - 2), x - 4, ground, COL.rain, 1.1 + lift.mmPerHour * 0.2, { opacity: 0.6 }));
-    parts.push(
-      line(Math.max(0, beltX), ground + 6, nose, ground + 6, COL.rain, 3),
-      note((Math.max(0, beltX) + nose) / 2, ground + 18, beltX < 0 ? `rain belt ${Math.round(nose - beltX)} km wide: wider than the picture` : `rain belt ${Math.round(nose - beltX)} km wide`, { anchor: 'middle', fill: '#fff' }),
-    );
-    redraw(g, ...parts);
-    const speed = ctx.save.units === 'metric' ? `${lift.cmPerS.toFixed(0)} cm` : `${(lift.cmPerS / 2.54).toFixed(0)} inches`;
-    const kind = lift.kind === 'layers'
-      ? 'Gentle lifting: the air spreads into wide, smooth layers.'
-      : lift.kind === 'thick'
-        ? 'Brisker lifting: a thick, dark deck, with a few lumps.'
-        : 'Abrupt lifting: the air is shoved up into towers.';
-    const like = slope >= 70 ? ' (as steep as a warm front)' : slope <= 55 ? ' (as steep as a cold front’s nose)' : '';
-    f.readout.textContent = `1 in ${slope.toFixed(0)}${like}: the warm air climbs ${speed} a second. ${kind} Rain on any one spot lasts about ${lift.rainHours < 3 ? lift.rainHours.toFixed(1) : lift.rainHours.toFixed(0)} hours, ${lift.mmPerHour.toFixed(1)} mm an hour.`;
-    if (t.goal === 'towers' && lift.kind === 'towers') t.done();
-  };
-  // Steeper to the right: the slider runs over the logarithm of the slope.
-  f.controls.append(slider('Steepness', 0, 1, 0.01, 0.33, (v) => `1 in ${Math.round(200 * Math.pow(25 / 200, v))}`, (v) => {
-    slope = 200 * Math.pow(25 / 200, v);
-    paint();
-  }, 'parcel').node);
-  slope = 200 * Math.pow(25 / 200, 0.33);
-  paint();
   return f.node;
 });
 

@@ -58,7 +58,7 @@
         {
           "type": "interactive_diagram",
           "id": "vowel",
-          "caption": "A buzz on 110 Hz and its harmonics, passed through two resonant peaks as a mouth would. Move the peaks and the same buzz says a different vowel.",
+          "caption": "A buzz on 110 Hz and its harmonics, passed through two resonant peaks as a mouth would. Move the jaw and tongue and the same buzz says a different vowel. The mouth is simplified.",
           "task": "Make an “ee”: the first (lower) peak low, the second high",
           "goal": "ee",
           "aspect_ratio": 1.8181818181818181

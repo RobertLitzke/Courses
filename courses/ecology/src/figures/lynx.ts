@@ -3,7 +3,9 @@
 
 import { svg } from 'didactics/dom';
 import { label, line, note, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, player, run, slider, toggles } from './kit';
+import { axes, COL, figure, frame, guessFirst, player, run, slider, toggles, type Axes } from './kit';
+import { LOOK, ridge } from './look';
+import { crowd } from './silhouettes';
 
 const W = 400;
 
@@ -36,58 +38,87 @@ export function cycle(c: Cycle, years: number): number[][] {
   ], [30, 4], 0.02, Math.round(years / 0.02));
 }
 
+/** Years of the peaks of kind `k` (0 hares, 1 lynx) in a run, up to its end. */
+const peaks = (runs: readonly number[][], k: 0 | 1): number[] =>
+  runs.flatMap((y, i) => (i > 0 && i < runs.length - 1 && y[k] > runs[i - 1][k] && y[k] >= runs[i + 1][k] ? [i * 0.02] : []));
+
+/**
+ * What the reader should be able to work out: lynx peak after hares, because
+ * they go on breeding while hares last, and the loop is that lag drawn as one
+ * line. The hills carry the timing, a bracket measures the lag, and rows of
+ * animals give the numbers at the chosen year.
+ */
 export const cycleFigure = figure(['loop'], (ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 290, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const c: Cycle = { births: 0.5, hunting: 0.025, food: false };
   let year = 0;
   let ledgers = false;
+  let runs = cycle(c, 40);
   const paint = () => {
-    const runs = cycle(c, 40);
     const upto = runs.slice(0, Math.round(year / 0.02) + 1);
-    const time = axes({ x: 40, y: 22, w: 216, h: 170, xmin: 0, xmax: 40, ymin: 0, ymax: 160, xticks: [0, 10, 20, 30, 40], yticks: [0, 80, 160], xlabel: 'years', ylabel: 'thousands', ink: COL.ink, grid: COL.grid });
-    const phase = axes({ x: 290, y: 22, w: 96, h: 170, xmin: 0, xmax: 160, ymin: 0, ymax: 80, xticks: [0, 80, 160], yticks: [0, 40, 80], xlabel: 'hares', ylabel: 'lynx', ink: COL.ink, grid: COL.grid });
-    const step = 5;
-    const thin = (k: 0 | 1) => upto.filter((_, i) => i % step === 0).map((y, i) => [i * step * 0.02, y[k]] as const);
     const now = upto[upto.length - 1];
+    const time = axes({ x: 34, y: 30, w: 216, h: 146, xmin: 0, xmax: 40, ymin: 0, ymax: 200 });
+    const phase = axes({ x: 292, y: 62, w: 90, h: 114, xmin: 0, xmax: 200, ymin: 0, ymax: 100 });
+    const over = { edge: LOOK.paper[0] };
+    const thin = upto.filter((_, i) => i % 5 === 0 || i === upto.length - 1);
+    const series = (k: 0 | 1) => thin.map((y, i) => [Math.min(year, i * 0.1), y[k]] as const);
+    const grid = (ax: Axes, xs: number[], ys: number[]) => [
+      ...ys.flatMap((v) => [line(ax.o.x, ax.Y(v), ax.o.x + ax.o.w, ax.Y(v), v ? COL.grid : COL.ink, v ? 1 : 1.2), soft(ax.o.x - 5, ax.Y(v) + 4, String(v), { anchor: 'end' })]),
+      ...xs.map((v) => soft(ax.X(v), ax.o.y + ax.o.h + 15, String(v), { anchor: 'middle' })),
+    ];
+    const hare = peaks(upto, 0).pop();
+    const lynx = peaks(upto, 1).pop();
+    const lag = hare !== undefined && lynx !== undefined && lynx > hare ? lynx - hare : 0;
+    const drop = (at: number, k: 0 | 1, color: string) => line(time.X(at), 30, time.X(at), time.Y(runs[Math.round(at / 0.02)][k]), color, 1, { 'stroke-dasharray': '3 2' });
     redraw(g,
-      ...time.parts,
-      time.path(thin(0), COL.prey, 2.2),
-      time.path(thin(1), COL.predator, 2.2),
-      ...(ledgers ? [...time.dots(LEDGERS.map(([y, h]) => [y - 1900, h] as const), COL.prey, 2.4), ...time.dots(LEDGERS.map(([y, , l]) => [y - 1900, l] as const), COL.predator, 2.4)] : []),
-      ...phase.parts,
-      phase.path(upto.filter((_, i) => i % step === 0).map((y) => [y[0], y[1]] as const), COL.model, 1.6),
-      svg('circle', { cx: phase.X(Math.min(160, now[0])), cy: phase.Y(Math.min(80, now[1])), r: 3.5, fill: COL.heat }),
-      ...legend(40, 236, [{ text: 'hares', color: COL.prey }, { text: 'lynx', color: COL.predator }, ...(ledgers ? [{ text: 'the Company’s pelts', color: COL.ink, dot: true }] : [])]),
+      soft(8, 18, 'thousands'),
+      ...grid(time, [0, 10, 20, 30], [0, 100, 200]),
+      soft(250, 191, 'years', { anchor: 'end' }),
+      ...ridge(time, series(0), COL.prey),
+      ...ridge(time, series(1), COL.predator),
+      ...(ledgers ? ([[1, COL.prey], [2, COL.predator]] as const).flatMap(([k, color]) => LEDGERS.map((r) => svg('circle', { cx: time.X(r[0] - 1900), cy: time.Y(r[k]), r: 2.6, fill: k === 1 ? LOOK.paper[0] : color, stroke: color, 'stroke-width': 1.5 }))) : []),
+      ...(ledgers ? [soft(392, 262, 'dots: pelts, 1900 to 1920', { anchor: 'end' })] : []),
+      line(time.X(year), 30, time.X(year), 176, COL.ink, 1, { opacity: year ? 0.45 : 0 }),
+      ...(lag ? [drop(hare!, 0, COL.prey), drop(lynx!, 1, COL.predator), line(time.X(hare!), 31, time.X(lynx!), 31, COL.ink, 2.6), lynx! < 28 ? ink(time.X(lynx!) + 6, 35, `${lag.toFixed(1)} years`, over) : ink(time.X(hare!) - 6, 35, `${lag.toFixed(1)} years`, { anchor: 'end', ...over })] : []),
+      // The same run as a loop.
+      ink(292, 18, 'The same run'),
+      ink(292, 33, 'as a loop'),
+      soft(292, 54, 'lynx'),
+      ...grid(phase, [0, 100, 200], [0, 100]),
+      line(292, 62, 292, 176, COL.ink, 1.2),
+      soft(340, 207, 'hares', { anchor: 'middle' }),
+      phase.path(thin.map((y) => [y[0], y[1]] as const), COL.model, 2),
+      svg('circle', { cx: phase.X(now[0]), cy: phase.Y(now[1]), r: 4.5, fill: COL.model, stroke: LOOK.paper[0], 'stroke-width': 1.5 }),
+      // The numbers at this year, one animal to every ten thousand.
+      ...([['hare', 'hares', now[0], COL.prey, 238], ['lynx', 'lynx', now[1], COL.predator, 262]] as const).flatMap(([kind, name, n, color, y]) => [
+        ink(8, y, `${Math.round(n)} thousand ${name}`),
+        ...crowd(kind, 134, y + 1, n, 10, kind === 'hare' ? 15.5 : 12.5, 13.2, color),
+      ]),
+      soft(136, 281, 'one drawn = 10 thousand'),
     );
     if (!open()) return;
-    const hs = upto.map((y) => y[0]);
-    let lastPeakH = -1;
-    let lastPeakL = -1;
-    for (let i = 1; i < upto.length - 1; i++) {
-      if (hs[i] > hs[i - 1] && hs[i] >= hs[i + 1]) lastPeakH = i * 0.02;
-      if (upto[i][1] > upto[i - 1][1] && upto[i][1] >= upto[i + 1][1]) lastPeakL = i * 0.02;
-    }
     f.readout.textContent = year < 1
-      ? 'Hares and lynx as two stocks: lynx are born from hares eaten, and starve when hares are few. Press Play.'
-      : lastPeakH > 0 && lastPeakL > lastPeakH
-        ? `Hares peaked in year ${Math.round(lastPeakH)}, lynx about ${Math.round((lastPeakL - lastPeakH) * 10) / 10} years later. ${c.food ? 'With the hares short of food too, the swings shrink and the loop spirals in.' : 'Round and round the same loop: neither kind runs out, and neither settles.'}`
-        : `Year ${Math.round(year)}: ${Math.round(now[0])} thousand hares, ${Math.round(now[1])} thousand lynx.`;
+      ? 'Lynx are born from hares eaten, and starve when hares are few. Press Play.'
+      : lag
+        ? `Hares peaked in year ${Math.round(hare!)}, lynx about ${lag.toFixed(1)} years later. ${c.food ? 'With the hares short of food too, the swings shrink and the loop spirals in.' : year < 12 ? 'With hares scarce the lynx starve, and then the hares can climb again.' : 'The loop closes on itself: neither kind runs out, and neither settles.'}`
+        : `Year ${Math.round(year)}: ${Math.round(now[0])} thousand hares, ${Math.round(now[1])} thousand lynx${hare !== undefined ? '. Hares are past their peak, and lynx are still rising.' : `. Hares are rising, and lynx are ${now[1] > upto[Math.max(0, upto.length - 10)][1] ? 'rising after them' : 'still going hungry'}.`}`;
     if (year >= 20) t.done();
   };
+  const rerun = () => { runs = cycle(c, 40); paint(); };
   const years = slider('Year', 0, 40, 0.5, 0, (v) => `${Math.round(v)}`, (v) => { year = v; paint(); }, 'model');
   const play = player(years, ctx, { seconds: 12 });
-  const births = slider('Hare births', 0.3, 0.8, 0.02, c.births, (v) => `${Math.round(v * 100)}% a year`, (v) => { c.births = v; paint(); }, 'prey');
-  const hunting = slider('Lynx hunting skill', 0.015, 0.04, 0.001, c.hunting, (v) => `${Math.round(v * 1000)}`, (v) => { c.hunting = v; paint(); }, 'predator');
-  const sw = toggles(['Hares short of food too', 'Show the Company’s pelts'], [false, false], (on) => { c.food = on[0]; ledgers = on[1]; paint(); });
-  f.controls.append(play.node, years.node, births.node, hunting.node, sw.node);
+  const hunting = slider('A thousand lynx catch', 0.022, 0.04, 0.001, c.hunting, (v) => `${(v * 100).toFixed(1)}% of hares a year`, (v) => { c.hunting = v; rerun(); }, 'predator');
+  const sw = toggles(['Hares’ food limit', 'Fur records'], [false, false], (on) => { c.food = on[0]; ledgers = on[1]; rerun(); });
+  f.controls.append(play.node, years.node, hunting.node, sw.node);
   const open = guessFirst(t, f, {
     ask: 'When the hares are at their peak, what are the lynx doing?',
     options: ['At their peak too', 'Still rising', 'Already falling'],
     answer: 1,
     reveal: 'done',
-    sliders: [years, births, hunting],
+    sliders: [years, hunting],
     buttons: sw.buttons,
     after: () => paint(),
   });

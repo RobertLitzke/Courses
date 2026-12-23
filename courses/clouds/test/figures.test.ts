@@ -132,3 +132,35 @@ describe('figures coming back after the reader left', () => {
     }
   });
 });
+
+describe('the sounding and the front', () => {
+  const ctx = (): FigureContext => ({ save: emptySave(), closed: AbortSignal.abort(), score: () => {} });
+  const set = (node: HTMLElement, n: number, v: number) => {
+    const input = node.querySelectorAll<HTMLInputElement>('input[type=range]')[n];
+    input.value = String(v);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  // Sun, moisture, lid, instability: the order a saved lesson puts them back in.
+  it.each([
+    ['humilis', [20, 8, 5]], ['mediocris', [16, 9, 3]], ['congestus', [27, 9, 3]], ['cumulonimbus', [20, 9, 0, 7.5]],
+  ] as const)('grows a %s', async (goal, values) => {
+    const { node, done } = FIGURES.sounding(ctx(), goal);
+    values.forEach((v, i) => set(node, i, v));
+    await done;
+    expect(node.querySelector('svg')!.textContent!.toLowerCase()).toContain(goal);
+  });
+  it('shows three controls at most', () => {
+    for (const goal of ['congestus', 'cumulonimbus']) {
+      const { node } = FIGURES.sounding(ctx(), goal);
+      expect([...node.querySelectorAll<HTMLElement>('.fig-slider')].filter((s) => !s.hidden)).toHaveLength(3);
+    }
+  });
+  it('builds towers on a steep front, from the same rain', async () => {
+    const { node, done } = FIGURES.slope(ctx(), 'towers');
+    expect(node.textContent).toContain('10 mm in all');
+    set(node, 0, 1);
+    await done;
+    expect(node.textContent).toContain('towers');
+    expect(node.textContent).toContain('10 mm in all');
+  });
+});

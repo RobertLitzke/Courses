@@ -47,6 +47,23 @@ describe('figures', () => {
     await expect(web.done).resolves.toBeUndefined();
   });
 
+  it('the crumb figure answers to care, and strong crumb meets its goal', async () => {
+    const ctx = { save: emptySave(), closed: new AbortController().signal, score: () => {} };
+    const crumb = FIGURES.crumb(ctx, 'crumb');
+    const [roots, om, care] = crumb.node.querySelectorAll('input');
+    const set = (input: HTMLInputElement, v: number) => {
+      input.value = String(v);
+      input.dispatchEvent(new Event('input'));
+    };
+    set(care, 4);
+    expect(crumb.node.textContent).toContain('23 mm pools or runs off');
+    set(care, 0);
+    set(roots, 12);
+    set(om, 7);
+    await expect(crumb.done).resolves.toBeUndefined();
+    expect(crumb.node.textContent).toContain('all of it soaks in');
+  });
+
   it('the heat, settle and pot figures meet their goals', async () => {
     const ctx = { save: emptySave(), closed: new AbortController().signal, score: () => {} };
     const set = (node: HTMLElement, i: number, v: number) => {

@@ -10,17 +10,17 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Every circuit in this workbook is live. Wires are coloured by their [[voltage|voltage]], from the deep blue of the battery's - end up to orange, and yellow dots move along them with the [[current|current]].[^conventional] Before you see the live circuit, you will often be asked to make a prediction, because testing your intuition against a working circuit teaches more than reading the answer."
+          "text": "Every circuit in this workbook is live. Wires are coloured by their [[voltage|voltage]], from the deep blue of the battery's - end up to orange, and yellow lights move along them with the [[current|current]].[^conventional] Before a circuit shows you what it does, you will often be asked to make a prediction, because testing your intuition against a working circuit teaches more than reading the answer."
         },
         {
           "type": "text",
-          "text": "Here is a battery and two identical bulbs in a line, one after the other. The current leaves the battery's + end, goes through bulb A, then bulb B, and back into the - end. The bulbs are covered up for now."
+          "text": "Here is a battery and two identical bulbs in a line, one after the other. The current leaves the battery's + end, goes through bulb A, then bulb B, and back into the - end. Change either bulb's [[resistance|resistance]], which is how hard it is to push current through it, and compare the current before A, between the bulbs and on the way back."
         },
         {
           "type": "interactive_diagram",
           "id": "series-bulbs",
-          "caption": "A 9 V battery and two bulbs in series",
-          "task": "Guess which bulb glows brighter, then lock it in",
+          "caption": "A battery and two bulbs in series on a circuit board, not to scale. The lights along the copper are slowed down to be seen.",
+          "task": "Change one bulb and watch the other",
           "goal": "reveal"
         }
       ]

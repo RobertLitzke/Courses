@@ -1,15 +1,20 @@
 // Lesson 1, How does a bat fly in the dark? A room hung with wires, where the
 // reader covers a bat's eyes, plugs its ears or ties its mouth shut and counts
-// the wires it touches; and a still of a call going out and its echo coming
+// the wires it touches (painted in wire-room-art.ts); and a still of a call going out and its echo coming
 // back. The clue board and the put-in-order timeline are live charts from the
 // lesson's JSON.
 
 import { svg } from 'didactics/dom';
 import { label, line, redraw, small, still } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, animate, figure, frame, tint, toggles, type FigureFactory } from './kit';
+import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
+import { span, words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, frame, pills, player, slider, type FigureFactory } from './kit';
+import { NIGHT } from './look';
+import { COLS, H, HALF, paintRecord, paintRoom, ROOM, W, WIRES, X0, X1 } from './wire-room-art';
 
-const W = 400;
+const CREAM = '#f6eeff';
+const PALE = '#cdbfe8';
 
 /** What has been done to the bat: eyes covered, ears plugged, mouth tied shut. */
 export interface Senses {
@@ -18,185 +23,151 @@ export interface Senses {
   mouth: boolean;
 }
 
-/** The rows of wires a bat crosses on one flight down the room. */
-export const ROWS = 3;
-
-/**
- * The chance of touching a wire at each row: a bat that can hear the echoes
- * of its own calls steers through the gaps; one that can't flies nearly
- * blind, since the room is dark and covering the eyes changes nothing. A
- * model, with round numbers, not Griffin and Galambos's scores.
- */
-export const hitChance = (s: Senses): number => (s.ears || s.mouth ? 0.4 : 0.04);
+/** How often a bat that hears its echoes still touches a wire, at each row. */
+const SLIP = 0.04;
 
 /** Whether the bat can echolocate: it needs to call and to hear. */
 export const echoes = (s: Senses): boolean => !s.ears && !s.mouth;
 
 export interface Flight {
-  /** Where the bat enters the room, 0 (top) to 1 (bottom). */
-  start: number;
-  /** For each row of wires, whether the bat touches one. */
-  hits: boolean[];
+  /** The bat's height in the room at the start, at each row of wires and at the end (units of wire-room-art). */
+  path: number[];
+  /** Whether it steers by what it hears. */
+  steers: boolean;
+  /** For each row of wires, the height of the wire the bat touched, or null. */
+  hits: (number | null)[];
 }
 
-/** `n` flights down the room, the same each time for the same senses. */
+/**
+ * `n` flights down the room, the same each time for the same senses. A bat
+ * that hears its echoes makes for the nearest gap and seldom slips. One that
+ * cannot flies straight, and touches any wire that lies within its wingspan:
+ * wings 20 cm across meet wires 30 cm apart about two times in three. A model
+ * with round numbers, not Griffin and Galambos's scores.
+ */
 export function flights(s: Senses, n = 20): Flight[] {
+  const steers = echoes(s);
   const rng = makeRng(7 + (s.eyes ? 1 : 0) + (s.ears ? 2 : 0) + (s.mouth ? 4 : 0));
-  const p = hitChance(s);
-  return Array.from({ length: n }, () => ({ start: 0.15 + 0.7 * rng(), hits: Array.from({ length: ROWS }, () => rng() < p) }));
+  const near = (ys: readonly number[], y: number) => ys.reduce((b, q) => (Math.abs(q - y) < Math.abs(b - y) ? q : b));
+  return Array.from({ length: n }, (_, i) => {
+    // The first flight, which the reader follows closely, keeps to the middle of the room.
+    let y = i ? 26 + rng() * (ROOM - 52) : 98 + rng() * 34;
+    if (!steers) {
+      const end = Math.max(20, Math.min(ROOM - 20, y + (rng() - 0.5) * 110));
+      const path = [X0, ...COLS, X1].map((x) => y + ((end - y) * (x - X0)) / (X1 - X0));
+      return { path, steers, hits: WIRES.map((ys, i) => { const w = near(ys, path[i + 1]); return Math.abs(w - path[i + 1]) < HALF ? w : null; }) };
+    }
+    const path = [y];
+    const hits = WIRES.map((ys, i) => {
+      // The rows are staggered, so each row's gaps are where the next one's wires hang.
+      const gaps = WIRES[(i + 1) % 2];
+      const slip = rng() < SLIP;
+      const w = near(ys, y);
+      const gap = near(gaps, y);
+      y = slip ? w + Math.sign(gap - w) * (HALF - 3) : gap + (rng() - 0.5) * 9;
+      path.push(y);
+      return slip ? w : null;
+    });
+    return { path: [...path, y + (rng() - 0.5) * 30], steers, hits };
+  });
 }
 
 /** How many wires the bat touches in `n` flights. */
-export const touches = (s: Senses, n = 20): number => flights(s, n).reduce((a, f) => a + f.hits.filter(Boolean).length, 0);
+export const touches = (s: Senses, n = 20): number => flights(s, n).reduce((a, f) => a + f.hits.filter((h) => h !== null).length, 0);
 
-const NAMES = ['Eyes covered', 'Ears plugged', 'Mouth tied shut'] as const;
+const BATS: readonly { name: string; note: string; senses: Senses }[] = [
+  { name: 'Nothing', note: 'as it is', senses: { eyes: false, ears: false, mouth: false } },
+  { name: 'Eyes', note: 'eyes covered', senses: { eyes: true, ears: false, mouth: false } },
+  { name: 'Ears', note: 'ears plugged', senses: { eyes: false, ears: true, mouth: false } },
+  { name: 'Mouth', note: 'mouth tied', senses: { eyes: false, ears: false, mouth: true } },
+];
+/** The share of Play spent on the first flight, slowly enough to follow the sound. */
+const SLOW = 0.45;
 
+/**
+ * What the reader should be able to work out: the bat needs both its voice and
+ * its ears, and not its eyes, so it must be finding wires by the echoes of its
+ * own calls. A marquee: a playground with no guess.
+ */
 export const wireRoomFigure = figure(['senses'], (ctx, t) => {
-  const f = frame(W, 250, 4);
-  const room = { x: 10, y: 10, w: 380, h: 160 };
-  const cols = [150, 215, 280];
-  const gap = 32;
-  // Wires in each row, staggered, as seen from above.
-  const wires = cols.map((x, c) => {
-    const ys: number[] = [];
-    for (let y = room.y + 14 + (c % 2) * (gap / 2); y < room.y + room.h - 6; y += gap) ys.push(y);
-    return { x, ys };
+  const runs = BATS.map((b) => flights(b.senses));
+  /** How far each bat has got: 0 to 1 over its 20 flights, the first of them slow. */
+  const best = [0, 0, 0, 0];
+  let who = 0;
+  let at = 0.17;
+  const flown = (p: number) => (p >= 1 ? 20 : p < SLOW ? 0 : Math.min(19, 1 + Math.floor(((p - SLOW) / (1 - SLOW)) * 19)));
+  const along = (p: number) => (p < SLOW ? p / SLOW : (((p - SLOW) / (1 - SLOW)) * 19) % 1);
+  const counts = () => runs.map((flights, i) => ({ flights, flown: i === who ? flown(at) : best[i] >= 1 ? 20 : 0 }));
+
+  const art: Stage = stage(W, H, (c) => {
+    const s = BATS[who].senses;
+    paintRoom(c, art, { flights: runs[who], k: flown(at), x: X0 + along(at) * (X1 - X0), calls: !s.mouth, hears: !s.ears, who });
+    paintRecord(c, art, counts(), who);
   });
-  const back = svg('g');
-  const fly = svg('g');
-  const table = svg('g');
-  f.svg.append(back, fly, table);
-  back.append(
-    svg('rect', { x: room.x, y: room.y, width: room.w, height: room.h, rx: 4, fill: tint(COL.bat, 0.08), stroke: COL.grid }),
-    ...wires.flatMap((w) => w.ys.map((y) => svg('circle', { cx: w.x, cy: y, r: 2.4, fill: COL.ink }))),
-    small(room.x + 6, room.y + room.h - 6, 'A dark room hung with wires, seen from above', { soft: true }),
-  );
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
 
-  let senses: Senses = { eyes: false, ears: false, mouth: false };
-  let run = flights(senses);
-  let k = 0;
-  let x = room.x + 8;
-  let hitShown = new Set<number>();
-  let seenTouches = 0;
-  // What each sense, taken away on its own, did: touches in 20 flights.
-  const alone: (number | null)[] = [null, null, null];
-
-  /** The bat's height at x on flight `fl`: through the gaps, or straight on into a wire. */
-  const yAt = (fl: Flight, at: number) => {
-    const y0 = room.y + 10 + fl.start * (room.h - 20);
-    let y = y0;
-    for (let c = 0; c < cols.length; c++) {
-      const w = wires[c];
-      const near = w.ys.reduce((b, wy) => (Math.abs(wy - y) < Math.abs(b - y) ? wy : b), w.ys[0]);
-      // A bat that hears steers to the middle of the nearest gap; one that touches flies at the wire.
-      const aim = fl.hits[c] ? near : near + (y >= near ? gap / 2 : -gap / 2);
-      const from = c === 0 ? room.x + 8 : cols[c - 1];
-      const k2 = Math.max(0, Math.min(1, (at - from) / (w.x - from)));
-      // A bat that hears weaves smoothly; one that cannot drifts in a straight line.
-      if (at < w.x) return y + (aim - y) * (echoes(senses) ? k2 * k2 * (3 - 2 * k2) : k2);
-      y = aim;
+  const say = () => {
+    if (at < SLOW) {
+      return [
+        'Each call (violet) meets the wires, and each wire it meets sends back an echo (teal). The bat hears them and steers for a gap.',
+        'Nothing has changed. The calls go out, the echoes come back, and the bat steers by them, eyes covered.',
+        'The bat still calls and the echoes still come back, but it cannot hear them. It flies straight on.',
+        'No calls, so no echoes. The bat’s ears are open, but they tell it nothing about the wires, and it flies straight on.',
+      ][who];
     }
-    return y;
+    const { flights: fl, flown: k } = counts()[who];
+    const n = fl.slice(0, k).reduce((a, q) => a + q.hits.filter((h) => h !== null).length, 0);
+    if (at < 1) return `${n} wire${n === 1 ? '' : 's'} touched in ${k} flight${k === 1 ? '' : 's'} so far.`;
+    const left = BATS.filter((_, i) => i && best[i] < 1).map((b) => b.note);
+    return `${BATS[who].note[0].toUpperCase()}${BATS[who].note.slice(1)}: ${n} wires touched in 20 flights through three rows. ${left.length
+      ? `Next, try ${left.join(' or ')}.`
+      : 'Only the bats that can both call and hear get through, so they must be hearing echoes of their own calls.'}`;
   };
 
-  const paintTable = () => {
-    const parts: SVGElement[] = [small(room.x, 188, 'Each sense taken away on its own, 20 flights each:', { bold: true })];
-    NAMES.forEach((n, i) => {
-      const x0 = room.x + i * 128;
-      const v = alone[i];
-      parts.push(
-        small(x0, 206, n, { soft: v === null }),
-        v === null
-          ? small(x0, 222, 'not tried yet', { soft: true })
-          : small(x0, 222, `${v} wire${v === 1 ? '' : 's'} touched`, { bold: true, fill: v > 6 ? COL.bad : COL.good }),
-      );
-    });
-    redraw(table, ...parts);
+  /** A head in the record can be tapped as well as its pill. */
+  const tap = (i: number) => {
+    const r = svg('rect', { x: i * 98 + 6, y: ROOM + 4, width: 94, height: H - ROOM - 8, fill: 'transparent', style: 'cursor:pointer' });
+    r.addEventListener('click', () => { if (i !== who) bats.set(i); });
+    return r;
   };
 
-  const paintBat = () => {
-    const fl = run[k];
-    const y = yAt(fl, x);
-    const parts: SVGElement[] = [];
-    const calling = !senses.mouth;
-    if (calling) {
-      // Calls going out ahead (violet), and, if the bat can hear them, echoes from the wires ahead (teal).
-      const phase = (x / 26) % 1;
-      for (let j = 0; j < 2; j++) {
-        const r = 10 + (phase + j) * 22;
-        parts.push(svg('path', { d: `M${x + r * 0.7},${y - r * 0.7} A${r},${r} 0 0 1 ${x + r * 0.7},${y + r * 0.7}`, fill: 'none', stroke: COL.call, 'stroke-width': 1.4, opacity: 0.9 - 0.4 * (phase + j) }));
-      }
-      const next = cols.find((c) => c > x);
-      if (next !== undefined && next - x < 50 && !senses.ears) parts.push(line(next - 4, y, x + 8, y, COL.echo, 1.2, { 'stroke-dasharray': '3 3' }));
-    }
-    cols.forEach((c, i) => {
-      if (fl.hits[i] && x >= c - 3) {
-        if (!hitShown.has(i)) {
-          hitShown.add(i);
-          seenTouches += 1;
-        }
-        const wy = wires[i].ys.reduce((b, wy) => (Math.abs(wy - yAt(fl, c)) < Math.abs(b - yAt(fl, c)) ? wy : b), wires[i].ys[0]);
-        parts.push(svg('circle', { cx: c, cy: wy, r: 7, fill: 'none', stroke: COL.bad, 'stroke-width': 2 }));
-      }
-    });
-    parts.push(
-      svg('path', { d: `M${x - 9},${y - 2} Q${x - 4},${y - 9} ${x},${y - 2} Q${x + 4},${y - 9} ${x + 9},${y - 2} L${x + 4},${y + 3} L${x},${y + 1} L${x - 4},${y + 3} Z`, fill: COL.bat }),
-      label(room.x + room.w - 6, room.y + 16, `flight ${k + 1} of 20`, { anchor: 'end', size: 'small', soft: true }),
-      label(room.x + room.w - 6, room.y + 30, `${seenTouches} touched so far`, { anchor: 'end', size: 'small', bold: true, fill: seenTouches ? COL.bad : COL.ink }),
+  const paint = () => {
+    const k = flown(at);
+    redraw(g,
+      words(12, 24, k >= 20 ? 'All 20 flights' : `Flight ${k + 1} of 20`, { as: 'title' }),
+      span(338, 150, 338, 210, PALE),
+      words(345, 184, '30 cm', { as: 'note', color: PALE }),
+      ...counts().flatMap((c, i) => {
+        const x = 53 + i * 98;
+        const n = c.flights.slice(0, c.flown).reduce((a, q) => a + q.hits.filter((h) => h !== null).length, 0);
+        return [
+          words(x, ROOM + 74, BATS[i].note, { as: i === who ? 'name' : 'note', anchor: 'middle', edge: 'none', color: i === who ? CREAM : PALE }),
+          words(x, ROOM + 111, c.flown ? `${n} touched` : 'not flown', { as: c.flown ? 'name' : 'note', anchor: 'middle', edge: 'none', color: !c.flown ? PALE : n ? NIGHT.hit : CREAM }),
+          tap(i),
+        ];
+      }),
     );
-    redraw(fly, ...parts);
+    art.paint();
+    f.readout.textContent = say();
   };
 
-  const describe = () => {
-    const n = touches(senses);
-    const what = NAMES.filter((_, i) => [senses.eyes, senses.ears, senses.mouth][i]);
-    const head = what.length ? `${what.join(', ')}: ` : 'Nothing done to the bat: ';
-    if (echoes(senses)) {
-      return `${head}${n} wires touched in 20 flights. ${senses.eyes ? 'With its eyes covered it flies just as well; in the dark they were no use anyway.' : 'It weaves between the wires and touches one only now and then.'}`;
-    }
-    return `${head}${n} wires touched in 20 flights. ${senses.mouth && !senses.ears ? 'Its ears are open, yet it flies almost as if blind.' : 'It flies on, but blunders into wire after wire.'}`;
-  };
-
-  /** What to do next: each sense on its own, until all three are in the table. */
-  const next = (on: boolean[]) => {
-    const n = on.filter(Boolean).length;
-    if (n > 1) return 'Only one sense taken away at a time goes in the table.';
-    const left = NAMES.filter((_, i) => alone[i] === null);
-    if (!left.length) return '';
-    return n ? `Tap it again to undo, then try ${left.map((w) => w.toLowerCase()).join(' or ')}.` : `Next: ${left.map((w) => w.toLowerCase()).join(' or ')}.`;
-  };
-
-  const set = (on: boolean[]) => {
-    senses = { eyes: on[0], ears: on[1], mouth: on[2] };
-    run = flights(senses);
-    k = 0;
-    x = room.x + 8;
-    hitShown = new Set();
-    seenTouches = 0;
-    const only = on.filter(Boolean).length === 1 ? on.indexOf(true) : -1;
-    if (only >= 0) alone[only] = touches(senses);
-    paintTable();
-    paintBat();
-    f.readout.textContent = `${describe()} ${next(on)}`;
-    if (alone.every((v) => v !== null)) t.done();
-  };
-
-  const tg = toggles(NAMES, [false, false, false], set);
-  f.controls.append(tg.node);
-  paintTable();
-  paintBat();
-  f.readout.textContent = `${describe()} Tap a button below to take away one sense.`;
-
-  animate(f.node, ctx, (dt) => {
-    x += 110 * dt;
-    if (x > room.x + room.w - 10) {
-      x = room.x + 8;
-      k = (k + 1) % run.length;
-      hitShown = new Set();
-      if (k === 0) seenTouches = 0;
-    }
-    paintBat();
-  });
+  const run = slider('Flights', 0, 1, 0.001, at, (v) => (flown(v) >= 20 ? 'all 20' : `${flown(v) + 1} of 20`), (v) => {
+    at = v;
+    best[who] = Math.max(best[who], v);
+    paint();
+    if (best.slice(1).every((b) => b >= 1)) t.done();
+  }, 'call');
+  const play = player(run, ctx, { seconds: 15 });
+  const bats = pills('Take away', { options: BATS.map((b) => b.name), value: 0, color: COL.call, onInput: (i) => {
+    who = i;
+    play.pause();
+    run.set(0);
+    play.play();
+  } });
+  f.controls.append(bats.node, play.node, run.node);
+  paint();
   return f.node;
 });
 

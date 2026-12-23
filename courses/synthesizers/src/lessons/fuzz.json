@@ -102,7 +102,7 @@
         {
           "type": "interactive_diagram",
           "id": "clip",
-          "caption": "A sine wave into a clipper, and what comes out. The bars are the harmonics of the output: orange odd, purple even.",
+          "caption": "A sine wave into a clipper, and what comes out. The bars are the harmonics of the output: orange odd, striped purple even.",
           "task": "Push a lopsided clipper to ×4 (the sine turned up four times) or more and find the even harmonics",
           "goal": "even",
           "aspect_ratio": 1.7391304347826086

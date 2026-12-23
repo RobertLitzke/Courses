@@ -1,0 +1,44 @@
+{
+ "title": "Photography: Out of Auto",
+ "intro": "Light through glass, on neutral grounds. In the dark, light is a soft amber beam passing through real glass, with the picture it makes printed below. On the gray card, amounts of light go in cells of one stop, like a printer's step wedge.",
+ "style": {
+  "light": "A neutral pale gray card, for charts, dials and flat drawings, so tones are judged fairly.",
+  "dark": "A neutral darkroom charcoal, for light on its way through a lens or shutter.",
+  "material": "Light. In the dark, soft amber beams that add up, and glass with depth. On the card, the step wedge: tones and amounts cut into cells of one stop.",
+  "lines": "Rays 1.2, marks 1.5, scales 1. No black outlines round shapes.",
+  "colors": "Aperture teal, time rose, sensor violet, focus and sharpness green, light amber, as before. Words use a darker tint on the card and a paler one in the dark.",
+  "avoid": "Tinted grounds, colored gradients, and glow on anything that is not light."
+ },
+ "items": [
+  {
+   "course": "photography",
+   "lesson": "aperture",
+   "id": "cone",
+   "title": "The cone of light",
+   "marquee": true,
+   "purpose": "Work out why something off the focused distance is soft, and why a narrower aperture makes it look sharp again.",
+   "was": "The rays never crossed, so the reason for the disc was missing. There was no picture, and nothing showed which distances look sharp.",
+   "now": "The rays cross before, on or behind the sensor. The picture below shows the same disc at the same size, with a loupe on it, and a green band on the distance scale widens as the aperture narrows.",
+   "states": [
+    "set(0,120)",
+    "set(0,510)",
+    "set(0,700);set(1,10)",
+    "set(0,578);set(1,10)"
+   ]
+  },
+  {
+   "course": "photography",
+   "lesson": "light",
+   "id": "stops",
+   "title": "Three dials, one amount of light",
+   "purpose": "Work out that exposure is a total, so a stop given up on one dial can come back on any other.",
+   "was": "The bars were not on one scale: two grew as light was lost and one as it was gained, so nothing added up.",
+   "now": "Each dial's stops start where the last one's end, on one scale, against what the scene needs. A step wedge and a small picture show the result.",
+   "states": [
+    "set(1,9)",
+    "set(0,10);set(1,18)",
+    "set(1,0)"
+   ]
+  }
+ ]
+}

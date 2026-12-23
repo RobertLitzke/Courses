@@ -59,7 +59,7 @@ describe('lesson 2, floods', () => {
     const h = FIGURES['floods-hydrograph'](context(), 'flood');
     const done = finished(h);
     guess(h.node, 'Yes, well over flood stage');
-    setSlider(h.node, 2, 2000);
+    setSlider(h.node, 1, 2000);
     expect(await done()).toBe(true);
   });
 

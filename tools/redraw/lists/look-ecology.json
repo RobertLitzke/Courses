@@ -1,0 +1,45 @@
+{
+ "title": "Ecology",
+ "intro": "A field naturalist's landscape: hills in layers with air between them, and animals as small plain silhouettes you can count. In the charts the hills come back as the populations themselves, each one a filled ridge rising and falling over time.",
+ "style": {
+  "light": "Pale lichen gray-green, for charts and flat drawings, which is most lessons.",
+  "dark": "Spruce and peat, for water, soil, night and the count at the foot of a painted scene.",
+  "material": "Layered land. A hill is dark along its crest and thins into mist at its foot; a population over time is drawn the same way. Animals are silhouettes in numbers, and the drawing says how many each stands for.",
+  "lines": "2.4 for a population, 1.2 for an axis, 1 dashed for a moment or an earlier run. Real counts are dots, never joined.",
+  "colors": "Amber for animals that eat plants, plum for animals that eat them, green for what grows, violet for a model of the whole, ink or cream dots for real counts. Lighter shades of the same hues on the dark ground.",
+  "avoid": "Outlines round shapes, cartoon faces, scenery that means nothing, two kinds of animal in one crowd to be counted."
+ },
+ "items": [
+  {
+   "course": "ecology",
+   "lesson": "reindeer",
+   "id": "island",
+   "title": "The reindeer of St Matthew Island",
+   "marquee": true,
+   "purpose": "Work out that a herd crashes when its food grows back more slowly than the herd can eat it, and that the same herd on quick-growing food levels off.",
+   "was": "A line chart with a guess that asked for the answer before the reader had seen the crash. The reindeer and the lichen, the two things the lesson is about, were only lines.",
+   "now": "The island is the chart. Every animal drawn is 25 reindeer, pale mats are the lichen left, and bones mark the dead. The run is kept in the dark ground below, with Klein's four counts from the start, and a faint line keeps the real run for comparison once you change the lichen. The guess is gone; the goal is reached by playing.",
+   "states": [
+    "set(0,1957)",
+    "set(0,1963.4)",
+    "set(0,1964.1)",
+    "set(0,1966)",
+    "set(1,5);set(0,1970)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "lynx",
+   "id": "cycle",
+   "title": "The hare and the lynx",
+   "purpose": "Work out why lynx peak after hares, and see that the lag, drawn as one line, is a loop.",
+   "was": "The lag between the peaks had to be judged by eye, the loop had no link to the numbers, hunting skill was a bare number, and five rows of controls pushed the text off the phone screen.",
+   "now": "Each population is a ridge, a bracket measures the lag between peaks, and rows of animals count both at the chosen year. The hunting slider says what it means. The hare births slider went, because the lesson never uses it. The guess, the loop and the fur records stay.",
+   "states": [
+    "click('Still rising');click('Lock it in');set(0,9)",
+    "click('Still rising');click('Lock it in');set(0,26)",
+    "click('Still rising');click('Lock it in');click('Hares’ food limit');click('Fur records');set(0,40)"
+   ]
+  }
+ ]
+}

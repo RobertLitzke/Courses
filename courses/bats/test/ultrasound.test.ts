@@ -2,7 +2,7 @@
 // Lesson 3, Why so high?
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { CALLS, MIDGE, MOTH, absorption, dutyCycle, echoShare, glints, heard, reach, wavelength } from '../src/figures/ultrasound';
+import { CALLS, MIDGE, MOTH, absorption, dutyCycle, echoShare, flashesCaught, glints, heard, reach, wavelength } from '../src/figures/ultrasound';
 import { click, context, guess, setSlider } from './helpers';
 
 describe('lesson 3: ultrasound', () => {
@@ -39,6 +39,8 @@ describe('lesson 3: ultrasound', () => {
     expect(dutyCycle(horseshoe)).toBeGreaterThan(0.5);
     expect(glints(horseshoe.length)).toBeGreaterThanOrEqual(2);
     expect(glints(bigBrown.length)).toBe(0);
+    // Of the eight times the moth's wings face the bat in the sonogram.
+    expect([bigBrown, yuma, horseshoe].map((b) => flashesCaught(b).length)).toEqual([1, 0, 5]);
   });
 
   it('the waves figure is done once the midge echoes strongly', async () => {
@@ -58,7 +60,7 @@ describe('lesson 3: ultrasound', () => {
   it('the sonogram is done once a sweep and a steady tone have been seen with the echo', async () => {
     const f = FIGURES['ultra-calls'](context(), 'compare');
     click(f.node, 'Moth echo');
-    click(f.node, 'Greater horseshoe bat');
+    click(f.node, 'Horseshoe');
     click(f.node, '▶ Play slowed ten times');
     await expect(f.done).resolves.toBeUndefined();
   });

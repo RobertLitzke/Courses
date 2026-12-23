@@ -351,8 +351,8 @@
         {
           "type": "interactive_diagram",
           "id": "megathrust",
-          "caption": "A subduction zone in cross-section, with an island near the trench, a coast town and an inland town. The vertical movements are exaggerated thousands of times.",
-          "task": "Play the centuries to the earthquake, then the half hour after it",
+          "caption": "A subduction zone with its front cut away, modeled on southern Alaska. The rise and fall of the land and sea is drawn about 3,000 times too tall. Real faults slip after waits of very different lengths.",
+          "task": "Run the years, let the fault slip, then follow the half hour after it",
           "goal": "wave",
           "aspect_ratio": 1.16
         },

@@ -1,0 +1,46 @@
+{
+ "title": "Astronomy",
+ "intro": "An engraved star atlas. Charts and geometry are printed on a pale blue sheet, the sky and anything in space sits on a deep blue night, and gold is kept for light and for the one thing to watch.",
+ "style": {
+  "light": "A pale blue chart sheet, for charts, geometry and anything seen from outside.",
+  "dark": "A deep blue night, for the sky and for bodies in space. A window of it can sit on the paper sheet.",
+  "material": "Engraving: round things are shaded with fine curved lines on the side away from the light, and a measure sits against a graduated edge like the border of an old chart.",
+  "lines": "Graticule 0.6 and faint, orbits 1, sight lines and paths 1.8. Dashes mean “would have been”, or the second of two moments.",
+  "colors": "Gold is light, and the path or measure to watch. Blue is the Earth, amber the Sun, brick a planet, rose a model’s prediction.",
+  "avoid": "Nebulae, busy star fields, constellation figures, heavy outlines, gold on every line."
+ },
+ "items": [
+  {
+   "course": "astronomy",
+   "lesson": "falling",
+   "id": "cannon",
+   "title": "Newton’s cannon",
+   "marquee": true,
+   "purpose": "Work out that an orbit is a fall: the ball always drops from the straight line, and whether it lands, circles or leaves turns on how fast the ground curves away beneath it.",
+   "was": "The drawing showed the ball’s path but not the fall, so the main idea was only in the text. Long ellipses ran off the picture, and a guess stood in front of the cannon.",
+   "now": "No guess: set a speed and fire. The dashed line is the way with no gravity, and short lines show how far the ball has fallen every two minutes. Earlier shots stay to compare, as in Newton’s own plate, and the view draws back to fit long ellipses.",
+   "states": [
+    "await wait(4000)",
+    "set(0,6);click('Fire');await wait(4000);set(0,7.3);click('Fire');await wait(6000);set(0,7.65);click('Fire');await wait(2600)",
+    "set(0,9);click('Fire');await wait(6000)",
+    "set(0,11.5);click('Fire');await wait(2500)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "parallax",
+   "id": "parallax",
+   "title": "A near star’s swing",
+   "marquee": false,
+   "purpose": "Work out how a star’s yearly swing against the far stars gives its distance, and why twice as far means half the swing.",
+   "was": "The view from above and the view of the sky were two separate pictures that did not line up, and the ruler was one short bar. Most of the slider’s length changed almost nothing.",
+   "now": "One drawing: the two lines of sight land on the sky exactly where the star is seen, against an edge marked in seconds of arc. Named stars stand at their distances, and every part of the slider moves the star.",
+   "states": [
+    "click('It halves');click('Lock it in')",
+    "click('It halves');click('Lock it in');set(0,193)",
+    "click('It drops to a quarter');click('Lock it in');set(0,445)",
+    "click('It halves');click('Lock it in');set(0,1000)"
+   ]
+  }
+ ]
+}

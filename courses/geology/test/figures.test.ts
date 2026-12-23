@@ -453,9 +453,16 @@ describe('figures', () => {
     setSlider(column.node, 1, 500);
     await expect(column.done).resolves.toBeUndefined();
     const mt = FIGURES.megathrust(context(), 'wave');
-    guess(mt.node, 'Down');
+    const press = (label: string) => [...mt.node.querySelectorAll('button')].find((b) => b.textContent === label)!.click();
+    setSlider(mt.node, 0, 150);
+    expect(mt.node.textContent).toContain('▼ 4.3 m'); // the island, dragged down while the fault is locked
+    press('Let it slip');
+    expect(mt.node.textContent).toContain('▲ 4.3 m');
+    press('Lock it again');
     setSlider(mt.node, 0, 300);
-    expect(mt.node.textContent).toContain('coast town drops');
+    press('Let it slip');
+    expect(mt.node.textContent).toContain('coast town drops the 2.1 m');
+    expect(mt.node.textContent).toContain('▲ 8.5 m'); // twice the wait, twice the jump
     setSlider(mt.node, 1, 30);
     await expect(mt.done).resolves.toBeUndefined();
   });

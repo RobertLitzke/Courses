@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { isDiagram } from 'didactics/blocks';
 import { emptyProgress } from 'didactics/progress';
+import { circular, escape, loop, shot } from '../src/figures/cannon';
 import { marsMiss } from '../src/figures/loops';
 import { tilt } from '../src/figures/parallax';
 import { FIGURES } from '../src/figures';
@@ -70,12 +71,21 @@ describe('figures', () => {
 
   it('lesson 3: Newton’s cannon orbits, and only the inverse square closes', async () => {
     const c = FIGURES.cannon(context(), 'circle');
-    guess(c.node, 'It leaves for good');
+    // Fired too slowly, it lands; the goal waits for a shot that circles.
+    click(c.node, 'Fire');
+    expect(c.node.textContent).toContain('lands');
     setSlider(c.node, 0, 7.65);
+    click(c.node, 'Fire');
     await expect(c.done).resolves.toBeUndefined();
     const law = FIGURES.law(context(), 'closed');
     setSlider(law.node, 0, 2.5);
     setSlider(law.node, 0, 2);
+    expect(circular).toBeCloseTo(7.67, 2);
+    expect(escape).toBeCloseTo(10.85, 2);
+    expect(shot(5).landed).toBe(true);
+    expect(shot(7.7).landed).toBe(false);
+    // The path drawn agrees with Kepler: 9 km/s climbs to its worked-out height.
+    expect(Math.max(...shot(9).path.map(([x, y]) => Math.hypot(x, y))) - 6371).toBeCloseTo(loop(9).high, -2);
     await expect(law.done).resolves.toBeUndefined();
   });
 
@@ -90,7 +100,8 @@ describe('figures', () => {
   it('lesson 5: 61 Cygni’s parallax', async () => {
     const p = FIGURES.parallax(context(), 'bessel');
     guess(p.node, 'It halves');
-    setSlider(p.node, 0, 11.4);
+    // The slider runs on a log scale from 2 to 100 light-years, in thousandths.
+    setSlider(p.node, 0, Math.round((Math.log(11.4 / 2) / Math.log(50)) * 1000));
     await expect(p.done).resolves.toBeUndefined();
     const ab = FIGURES.aberration(context(), 'speed');
     guess(ab.node, 'About 10,000 times');

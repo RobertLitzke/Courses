@@ -67,8 +67,8 @@
         {
           "type": "interactive_diagram",
           "id": "cone",
-          "caption": "A point source, the cone of light the lens forms from it, and the disc it projects onto the sensor",
-          "task": "Move the point off the focused distance, then narrow the aperture until the disc looks sharp again",
+          "caption": "A small light, the cone the lens takes from it, and the picture it makes. The bend of the rays is exaggerated, and the P950 opens only to about f/4.6 at this zoom",
+          "task": "Move the light off the focused distance, then narrow the aperture until it looks sharp again",
           "goal": "sharp-again"
         },
         {
@@ -132,7 +132,7 @@
         {
           "type": "interactive_diagram",
           "id": "stops",
-          "caption": "Exposure controls for a single scene, with a meter showing how far the brightness sits from the target",
+          "caption": "Three controls and one scene: the stops each one gives, added up against what the scene needs",
           "task": "Change one control to shift the exposure, then restore the brightness using a different control",
           "goal": "trade"
         }

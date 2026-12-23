@@ -1,0 +1,35 @@
+{
+  "title": "Kitchen Theory",
+  "intro": "A printed cookbook illustration. Food is flat gouache with one shadow and one highlight, and pots are cut open so the science inside can be seen. Heat has one color scale everywhere, on the metal, in the food and along the chart line.",
+  "style": {
+    "light": "Enamel white with an olive cast, for charts and for things on a board or in a pot of water.",
+    "dark": "The course's deep olive, a faintly tiled kitchen wall in shadow, for anything over a flame or in an oven.",
+    "material": "Gouache: a flat color, one darker shape on the lower right, one pale stroke on the upper left. Pots, ovens and food are cut in half and the cut edge is a flat face.",
+    "lines": "Data lines 2.6 to 3.4 with round ends, axes 1.2, thresholds dashed. No outlines round food.",
+    "colors": "Temperature runs blue, straw, amber, red and is used for nothing else. Blue bands are water, brown is browning, purple is the reader's own choice. Tastes and ingredients keep the colors they have now.",
+    "avoid": "Utensils and scenery that do no work, steam over words, food shaded like a photograph, gradients that do not mean temperature."
+  },
+  "items": [
+    {
+      "course": "cooking", "lesson": "browning", "id": "crowded-pan", "title": "The crowded pan", "marquee": true,
+      "purpose": "Work out why a pile of mushrooms stews where a single layer browns: water leaves only as fast as the burner can boil it, and holds the pan near 100 °C until it is gone.",
+      "was": "A line chart with no pan, food or puddle in it. The guess could be answered without the chart, and the one slider gave a finished curve, so nothing could be watched happening.",
+      "now": "The pan is cut open and the twelve minutes can be played: the food lets go of its water, the water holds the metal pale at 100 °C, then the metal goes red and the bottom layer browns. The chart stays, printed on the stove front, with a dotted 250 g batch to compare with. The guess is gone.",
+      "states": ["set(1, 420)", "set(0, 200); set(1, 200)", "set(0, 900); set(1, 300)"]
+    },
+    {
+      "course": "cooking", "lesson": "wok", "id": "crowded-pan", "title": "The same scene as a wok", "marquee": true,
+      "purpose": "Work out how much burner power keeps a batch of greens out of its own water, and how small a batch a home burner can keep dry.",
+      "was": "The same chart, with a power slider and a guess.",
+      "now": "A wok of greens, cut open. The flame grows with the power, and the puddle shrinks as the burner keeps up with it. The dotted line is 200 g on a home burner.",
+      "states": ["set(2, 200)", "set(1, 700); set(2, 60)", "set(0, 200); set(2, 130)"]
+    },
+    {
+      "course": "cooking", "lesson": "heat", "id": "heat-bench", "title": "Heat into a potato slice", "marquee": false,
+      "purpose": "Work out that a slice twice as thick takes about four times as long, and that the center keeps warming after the slice is lifted out.",
+      "was": "The slice was drawn the same width whatever its thickness, and the time axis stretched to fit, so 3 minutes and 11 minutes looked alike. Nothing showed the square law itself.",
+      "now": "The slice is drawn to scale, in the water that heats it. The center's curve stays, and a second small chart sets the reader's thickness and time against the time each thickness needs. That curve appears only after the guess.",
+      "states": ["click('About 11 minutes'); click('Lock it in'); await wait(1000); set(0, 2)", "click('About 11 minutes'); click('Lock it in'); await wait(1000); set(0, 2); set(1, 580)", "click('About 11 minutes'); click('Lock it in'); await wait(1000); set(0, 4.5); set(1, 700)"]
+    }
+  ]
+}

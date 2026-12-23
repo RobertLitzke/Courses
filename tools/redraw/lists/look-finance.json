@@ -1,0 +1,46 @@
+{
+ "title": "Money That Lasts",
+ "intro": "The look is banknote and ledger engraving: fine parallel lines on pale ledger green or deep claret, and how close the lines stand always measures something. In the marquee each line of the landscape is one real retirement; in the everyday figure the ink on a slice of income is its tax rate.",
+ "style": {
+  "light": "Pale ledger green, for tax bands, balances and other charts: most figures in the course.",
+  "dark": "The cover's deep claret, for marquees, where many possible futures are seen at once.",
+  "material": "Engraved lines in place of flat tints. Money is solid color; what is done to it, such as tax, is engraved, and twice the rate is twice the ink.",
+  "lines": "Engraving 0.5 to 0.9, axes 1, the line being read 2.4.",
+  "colors": "The course's colors keep their meanings. On claret, gold is only the reader's own money and coral is a plan that ran out, which also stops at a dot.",
+  "avoid": "Coins and bills as decoration, guilloche behind a chart, gold on the light ground."
+ },
+ "items": [
+  {
+   "course": "finance",
+   "lesson": "four-percent",
+   "id": "cycling",
+   "title": "Every retirement since 1871",
+   "marquee": true,
+   "purpose": "Work out which retirements a withdrawal rate and a mix of shares and bonds would have sunk, and that they sit together in time because neighbors share most of their returns.",
+   "was": "All 123 lines lay on top of each other, so the start year of a line could not be seen and the bad era showed only as red ticks in a strip. A guess stood in front of it.",
+   "now": "Each retirement is an engraved line behind the one before it, so a bad era is a hollow in the land with the 1980s rising past it. Drag along the strip to follow any one retiree in gold. No guess. Same history, same sliders; tall balances are no longer cut off at 4 times the start.",
+   "states": [
+    "set(0,0.05)",
+    "set(0,0.05);set(1,0)",
+    "set(0,0.03);set(1,1)",
+    "const s=f.querySelector('svg.placing');if(s)for(let i=0;i<17;i++)s.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "brackets",
+   "id": "stack",
+   "title": "How a return stacks",
+   "marquee": false,
+   "purpose": "Work out which rate each dollar of gains meets, by seeing where it lands once ordinary income is stacked under it.",
+   "was": "The answer ($0) was printed in the drawing while the guess was still open. The shades of the bands had to be matched to rates, and an income above the end of the scale was cut off without a word.",
+   "now": "Ink measures the rate: bare paper is untaxed, 24 percent is twice as dark as 12. The household's own income carries the same engraving underneath, so gains pushed past the 0 percent line show at once. The tax appears only after the guess.",
+   "states": [
+    "click('Nothing');click('Lock it in')",
+    "click('Nothing');click('Lock it in');set(0,60000);set(1,120000)",
+    "click('Nothing');click('Lock it in');set(0,250000);set(1,200000)",
+    "click('Nothing');click('Lock it in');click('Single');set(0,30000);set(1,60000)"
+   ]
+  }
+ ]
+}

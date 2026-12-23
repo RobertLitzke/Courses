@@ -13,7 +13,9 @@ import { bjtSwitchFigure, blinkerFigure, mosfetSwitchFigure, relayFigure, shorte
 import { offsetFigure, sineFigure, stuckBiasFigure } from './signals';
 import { dividerFigure, mysteryBoxFigure, potFigure, sagFigure, wrongValueFigure } from './sources';
 import { brokenWireFigure, cellsFigure, junctionFigure, parallelBulbsFigure, rankingFigure } from './series-parallel';
-import { ivCurveFigure, meterFigure, ohmTargetFigure, seriesBulbsFigure, trueSpeedFigure } from './what-flows';
+import { ivCurveFigure } from './iv-curve';
+import { seriesBulbsFigure } from './series-bulbs';
+import { meterFigure, ohmTargetFigure, trueSpeedFigure } from './what-flows';
 
 export const FIGURES: Record<FigureId, FigureFactory> = {
   loop: loopFigure,

@@ -1,0 +1,20 @@
+{ "title": "Botany",
+  "intro": "Botany looks like a hand-colored botanical plate: a pen line that swells and thins, and see-through washes of color laid a little off the line. Flat drawings and charts sit on a pale green herbarium sheet. Cut tissue is lit from behind on forest green.",
+  "style": {
+    "light": "A herbarium sheet with a green cast. For charts, keys, whole plants and anything flat.",
+    "dark": "The deep green shade under trees. For cut tissue, night, and anything with light coming through it.",
+    "material": "Pen and wash. See-through color sits a little off its line, as on a hand-colored print, and overlapping tissue makes a deeper green.",
+    "lines": "The pen swells and thins: 1.2 for cells, 2 for a plant's outline, 3 for a curve. Dark green ink on the sheet, pale lines on the dark. Axes are thin and even.",
+    "colors": "As before: green tissue, blue water, gray carbon dioxide, amber sugar, yellow light, rose hormones. Pale curves get a thin ink edge.",
+    "avoid": "Scenery, gradients on everyday drawings, brown paper, black outlines, leaves used as decoration." },
+  "items": [
+    { "course": "botany", "lesson": "stomata", "id": "stoma", "title": "The trade through a pore", "marquee": true,
+      "purpose": "Work out that water and carbon dioxide share one hole, so dry or thin air raises the price in water, while opening or shutting the pore changes only the rate.",
+      "was": "A guess stood in front of four sliders. The pore opened upward to the sky, though on most tree leaves it is on the shaded underside, and nothing showed why dry air costs more water.",
+      "now": "A playground with three sliders. The leaf hangs the right way up, with light coming down through it. The water in the air inside and outside the leaf is given in percent, so the push can be read, and a round window shows the pore from below. Dry soil is left to the lesson's text, since it shuts the pore without changing the price.",
+      "states": ["set(0,0)", "set(1,1)", "set(2,800)"] },
+    { "course": "botany", "lesson": "air", "id": "light", "title": "Sun leaves and shade leaves",
+      "purpose": "Work out why a leaf that makes less sugar can still pay its way in shade where a bigger maker loses: gain is what it makes less what it breathes away.",
+      "was": "The light the task asks for was a sliver at the left edge of both the chart and the slider, and a second close-up view was needed to see it. Neither the leaves nor the sum behind the curves was shown.",
+      "now": "Light runs in tenfold steps, as a percent of full sun, so forest shade gets as much room as sunshine and one view is enough. Below the chart each leaf is cut through beside its own sum: made, breathed away, and what is left.",
+      "states": ["set(0,300)", "set(0,100)", "set(0,30)"] } ] }

@@ -6,9 +6,10 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { WRITTEN } from '../src/lessons';
 import { emptySave, migrate, store } from '../src/store';
+import { FIRE, WALL, magnify } from '../src/figures/cave-art';
 import { TENSIONS } from '../src/tensions';
 import { askedVerdicts, triggered, verdictsView } from '../src/verdicts-page';
-import { click, context } from './helpers';
+import { click, context, setSlider } from './helpers';
 
 const options = (key: string) => askedVerdicts().find((a) => a.options.key === key)?.options;
 
@@ -79,10 +80,19 @@ describe('the dialogue', () => {
 });
 
 describe('the cave', () => {
-  it('steps through to the way back down', async () => {
+  it('is done once he has been up to the sun and come back down', async () => {
     const h = FIGURES.cave(context(), 'out');
-    for (let k = 0; k < 4; k++) click(h.node, 'Next');
+    for (const v of [1, 2, 3, 4]) setSlider(h.node, 0, v);
     await expect(h.done).resolves.toBeUndefined();
+    expect(h.node.textContent).toContain('the climb ruined his eyes');
+  });
+  it('makes a bigger shadow the nearer the fire the statue is held', () => {
+    // Halfway from the fire to the wall doubles it, whatever is carried.
+    expect(magnify((FIRE.x + WALL) / 2)).toBeCloseTo(2);
+    expect(magnify(262)).toBeGreaterThan(1.8 * magnify(216));
+    const h = FIGURES.cave(context(), 'out');
+    click(h.node, 'Owl');
+    expect(h.node.textContent).toContain('He calls this an owl');
   });
 });
 
@@ -146,7 +156,7 @@ describe('the ledger in the last lesson', () => {
 });
 
 import { degree } from '../src/figures/heap';
-import { guess, setSlider } from './helpers';
+import { guess } from './helpers';
 
 describe('the heap', () => {
   it('rises smoothly from false to true', () => {

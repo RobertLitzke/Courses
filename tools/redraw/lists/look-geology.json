@@ -1,0 +1,46 @@
+{
+  "title": "Geology",
+  "intro": "Geology is drawn as land with its front cut away: a dusk sky above, heat below, and beds of rock laid on as washes with a dry brush dragged along each upper edge. The marquee is the locked coast of lesson 20, now a playground. The everyday figure is the cliff at Siccar Point, on the sandstone ground that sections, maps and charts would share.",
+  "style": {
+    "light": "Sandstone buff, for sections, maps, charts and anything read for a number.",
+    "dark": "Blue dusk above and ember below, for molten rock, the deep Earth and every marquee.",
+    "material": "Rock is laid on in flat washes, bed over bed, with a dry brush along each bed's upper edge. Only rock gets the brush.",
+    "lines": "1.6 for the surface or contact that matters, 1.2 for axes, fine and pale inside a bed. Dashed means something that is gone, or a level such as the sea.",
+    "colors": "The course's own meanings: blue water, red heat, purple time and age, tan continent, slate plate, orange mantle. Up and down always carry an arrow and a number.",
+    "avoid": "Cream paper and violet dusk (Rocks & Minerals has those), outlines round beds, rock symbols as wallpaper, scenery in an everyday figure."
+  },
+  "items": [
+    {
+      "course": "geology",
+      "lesson": "barnacles",
+      "id": "megathrust",
+      "title": "A locked coast",
+      "marquee": true,
+      "purpose": "Work out that the ground which sinks while the fault is locked is the ground that jumps up when it slips, and the other way round; that a longer wait stores a bigger jump; and that the raised sea floor starts the tsunami.",
+      "was": "A guess stood in front of the scene, the earthquake always came at 300 years, and the reader had to remember where the ground had been. The wave toward the trench crept at about 200 km an hour while the text said 800.",
+      "now": "No guess. The reader picks how long the plates stay locked and lets the fault slip, so a short wait and a long one can be compared. A dashed line keeps the old ground, with what rose and what sank tinted. The sea and hills now run back from the cut, and the waves move at speeds that fit the depth of water: 540 km an hour seaward, 230 toward the coast.",
+      "states": [
+        "set(0,300)",
+        "set(0,300); click('Let it slip'); wait(1600)",
+        "set(0,300); click('Let it slip'); set(1,8)",
+        "set(0,400); click('Let it slip'); set(1,30)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "siccar",
+      "id": "unconformity",
+      "title": "How Siccar Point was made",
+      "purpose": "Add up the rock laid down and worn away, divide by how fast that goes on today, and see that no reasonable speed gets the answer near 6,000 years.",
+      "was": "The speed slider changed only a number in the text, so there was nothing to compare the answer with. The stage in the text ran one ahead of the drawing, and labels were under 11 px.",
+      "now": "A scale of years stands under the section, with 6,000 years marked and a pale band for every speed on the slider, so both sliders move something. Each stage has its name on the drawing, and a dashed outline keeps the mountains that were worn away.",
+      "states": [
+        "click('Tens of millions of years'); click('Lock it in'); set(0,1)",
+        "click('Tens of millions of years'); click('Lock it in'); set(0,2)",
+        "click('Tens of millions of years'); click('Lock it in'); set(0,3)",
+        "click('Tens of millions of years'); click('Lock it in'); set(0,4)",
+        "click('Tens of millions of years'); click('Lock it in'); set(0,5); set(1,1)"
+      ]
+    }
+  ]
+}

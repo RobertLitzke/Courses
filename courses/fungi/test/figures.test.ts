@@ -9,8 +9,7 @@ import { FIGURES } from '../src/figures';
 import { WRITTEN } from '../src/lessons';
 import { grass, holder } from '../src/figures/rings';
 import { digest } from '../src/figures/tips';
-import { grow } from '../src/figures/mycelium';
-import { blocks } from '../src/figures/tips';
+import { DAYS, PLACES, run } from '../src/figures/forage';
 import { drift, escape, fallSpeed } from '../src/figures/spores';
 import { mateChance } from '../src/figures/sexes';
 import { flask } from '../src/figures/yeast';
@@ -98,8 +97,16 @@ describe('figures', () => {
     expect(digest(2, [false, true, false])).toBeLessThan(0.1);
     expect(digest(2, [false, true, true])).toBeGreaterThan(0.5);
     expect(digest(0, [true, false, false])).toBeGreaterThan(0.5);
-    const run = grow({ x: 40, y: 100, w: 400, h: 200, food: blocks(true), days: 40, seed: 11 });
-    expect(run[40].found.every((d) => d !== null)).toBe(true);
+    // Two blocks as they are laid out are both found; the far one alone is out of reach, and the food runs out.
+    const [near, far] = PLACES;
+    const both = run([near, far]);
+    expect(both.found.every((d) => d !== null && d <= DAYS)).toBe(true);
+    const alone = run([far]);
+    expect(alone.found).toEqual([null]);
+    expect(alone.starved).not.toBeNull();
+    // The threads search the same way wherever the wood lies, until one touches some.
+    const before = (g: typeof both) => g.segments.filter((s) => s.day < both.found[0]!).map((s) => [s.x2, s.y2]);
+    expect(before(both)).toEqual(before(alone));
     const d = FIGURES.digest(context(), 'wood');
     click(d.node, 'Lignin breakers');
     await expect(d.done).resolves.toBeUndefined();

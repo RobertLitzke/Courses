@@ -341,13 +341,13 @@
         },
         {
           "type": "text",
-          "text": "The figure below is a model of what they found. Its top half is a slice along the Sound: the Strait on the left, the sill, and the Main Basin on the right, with the outflow on top, the inflow below, swirls of mixing at the sill and an arrow showing the share of the outflow carried back in. A pulse is when the inflow arrow dives all the way to the floor of the basin. Below the slice, a purple strip shows the strength of the tidal currents, high at spring tides and low at neaps, and a chart compares the density of the water crossing the sill (solid) with that of the bottom water (dashed); a pulse shades the chart. A slider sets the rivers' flow. Before the controls open, the figure asks whether the pulses come at spring tides or at neaps."
+          "text": "The figure below is a model of what they found: a slice along the Sound, with the Strait on the left, the sill, and the Main Basin on the right. The pale lines are the Sound's own fresher water on its way out, and the teal ones are ocean water coming in. At the sill, some of the pale lines turn down and go back in with the teal. A pulse is when the inflow runs all the way to the floor of the basin. The moon and the purple strip show the tides, strong at springs and weak at neaps, and the chart compares the density of the water crossing the sill (solid) with that of the bottom water (dashed); a pulse shades the chart. A slider sets the rivers' flow. Play the month and watch which tides bring the pulses."
         },
         {
           "type": "interactive_diagram",
           "id": "estuary-sill",
-          "caption": "A month of exchange at the Admiralty Inlet sill. A model: salt alone sets the density, and the mixing at the sill grows with the strength of the tidal current.",
-          "task": "Answer the question, then play past day 15",
+          "caption": "A month of exchange at the Admiralty Inlet sill. Depths to scale, distances squeezed. A model: salt alone sets the density, and mixing grows with the tidal current.",
+          "task": "Play past day 15 and see when the inflow reaches the floor",
           "goal": "neap",
           "aspect_ratio": 1.2
         },

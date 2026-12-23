@@ -2,19 +2,14 @@
 // the Earth goes round the Sun, by an angle that shrinks with distance.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small, type P } from 'didactics/draw';
-import { makeRng } from 'didactics/rng';
+import { line, redraw, small } from 'didactics/draw';
 import { COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { BRASS, edge, GOLD, INKS, LOOK, orb, plate, starMark, sunHalo } from './look';
 
 const W = 400;
 
 /** The star's back-and-forth over six months, arcseconds, at `ly` light-years: twice the parallax. */
 export const shift = (ly: number) => (2 * 3.2616) / ly;
-
-const FAR = (() => {
-  const rng = makeRng(5);
-  return Array.from({ length: 22 }, () => [rng(), rng(), 0.6 + rng()]);
-})();
 
 const NAMED: { name: string; ly: number }[] = [
   { name: 'Proxima Centauri, the nearest star', ly: 4.25 },
@@ -25,59 +20,81 @@ const NAMED: { name: string; ly: number }[] = [
   { name: 'Arcturus', ly: 37 },
 ];
 
+/** Units across the sky for a second of arc, and the drawing's fixed heights: the chart's edge and the Earth's orbit. */
+const PER = 62;
+const [EDGE, ORBIT] = [112, 296];
+/** Half the width of the Earth's orbit, as drawn. */
+const HALF = 50;
+/** How high the star stands, for its two lines of sight to land on the edge as far apart as it swings: the drawing's one trick of scale. */
+const height = (ly: number) => ORBIT - ((ORBIT - EDGE) * 2 * HALF) / (2 * HALF + shift(ly) * PER);
+
+/** The stars marked beside the drawing, and how far each name is moved to clear the next. */
+const SHOWN: [string, number, number][] = [['Proxima', 4.25, 0], ['Sirius', 8.6, 4], ['61 Cygni', 11.4, 0], ['Vega', 25, 1], ['Arcturus', 37, -5]];
+
 export const parallaxFigure = figure(['bessel'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const H = 334;
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
-  f.svg.append(g);
+  const mid = W / 2;
+  // What never moves: the sky, its edge, the Earth's orbit and the stars to look for.
+  f.svg.append(
+    plate(12, 30, W - 24, EDGE - 30, PER / 2, 30),
+    edge(12, W - 12, EDGE, PER / 2),
+    ...[-2, -1, 1, 2].map((k) => LOOK.pale(mid + k * PER + 4, EDGE - 6, `${Math.abs(k)}″`)),
+    svg('ellipse', { cx: mid, cy: ORBIT, rx: HALF, ry: 11, fill: 'none', stroke: COL.orbit, 'stroke-width': 1 }),
+    sunHalo(mid, ORBIT, 8),
+    svg('circle', { cx: mid, cy: ORBIT, r: 8, fill: COL.sun }),
+    LOOK.soft(12, H - 11, 'Earth’s orbit: 300 million km across'),
+    LOOK.soft(W - 12, H - 11, 'not to scale', { anchor: 'end' }),
+    g,
+    ...SHOWN.flatMap(([name, ly, nudge]) => {
+      const y = height(ly);
+      return [
+        svg('path', { d: `M284,${y} h8 L300,${y + nudge}`, fill: 'none', stroke: INKS.soft, 'stroke-width': 1 }),
+        LOOK.soft(304, y + nudge + 4, `${name}, ${ly}`, { edge: LOOK.paper[0] }),
+      ];
+    }),
+    svg('path', { d: `M288,${height(100)} V${height(2)}`, stroke: INKS.soft, 'stroke-width': 1 }),
+    LOOK.soft(W - 12, height(2) + 16, 'light-years away', { anchor: 'end' }),
+  );
   let ly = 2;
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 250, fill: COL.paper })];
-    // From above: the Sun, the Earth in January and July, and the star, not to scale.
-    const sun: P = [70, 175];
-    const jan: P = [30, 175];
-    const jul: P = [110, 175];
-    const sy = 175 - 30 - 110 * Math.min(1, Math.log10(ly + 1) / 2);
-    const star: P = [70, sy];
-    parts.push(
-      svg('ellipse', { cx: sun[0], cy: sun[1], rx: 40, ry: 12, fill: 'none', stroke: COL.orbit }),
-      svg('circle', { cx: sun[0], cy: sun[1], r: 6, fill: COL.sun }),
-      line(jan[0], jan[1], star[0] + (star[0] - jan[0]) * ((sy - 10) / (jan[1] - sy)), 10, COL.earth, 1.2, { 'stroke-dasharray': '4 3' }),
-      line(jul[0], jul[1], star[0] - (jul[0] - star[0]) * ((sy - 10) / (jul[1] - sy)), 10, COL.planet, 1.2, { 'stroke-dasharray': '4 3' }),
-      svg('circle', { cx: jan[0], cy: jan[1], r: 5, fill: COL.earth }),
-      svg('circle', { cx: jul[0], cy: jul[1], r: 5, fill: COL.planet }),
-      small(jan[0] - 4, jan[1] + 20, 'January', { anchor: 'middle', fill: COL.earth, bold: true }),
-      small(jul[0] + 4, jul[1] + 20, 'July', { anchor: 'middle', fill: COL.planet, bold: true }),
-      svg('circle', { cx: star[0], cy: star[1], r: 4, fill: COL.light }),
-      small(star[0] + 8, star[1] + 4, 'near star', { bold: true }),
-      small(14, 238, 'From above, not to scale', { soft: true }),
-    );
-    // The sky, magnified: the near star in January and July against far ones.
-    const x0 = 160;
-    const x1 = 392;
     const sh = shift(ly);
-    // 1 second of arc = 70 units across the sky panel.
-    const px = Math.min(200, sh * 70);
-    const mid = (x0 + x1) / 2;
-    parts.push(
-      svg('rect', { x: x0, y: 20, width: x1 - x0, height: 180, fill: COL.sky, rx: 4 }),
-      ...FAR.map(([u, v, r]) => svg('circle', { cx: x0 + 6 + u * (x1 - x0 - 12), cy: 26 + v * 168, r, fill: '#e8e6f2', opacity: 0.75 })),
-      svg('circle', { cx: mid + px / 2, cy: 110, r: 5, fill: '#9cc9ff', opacity: 0.9 }),
-      svg('circle', { cx: mid - px / 2, cy: 110, r: 5, fill: '#ffb39c', opacity: 0.9 }),
-      line(mid - px / 2, 124, mid + px / 2, 124, '#f6dfa6', 1.5),
-      small(mid - px / 2, 140, 'July', { anchor: 'middle', fill: '#ffb39c' }),
-      small(mid + px / 2, 140, 'January', { anchor: 'middle', fill: '#9cc9ff' }),
-      line(x0 + 12, 188, x0 + 82, 188, '#f6dfa6', 2),
-      small(x0 + 47, 182, '1 second of arc', { anchor: 'middle', fill: '#f6dfa6' }),
-      small(x0, 14, 'The sky through a telescope, hugely magnified', { bold: true }),
-      note(276, 222, `Back and forth: ${sh >= 1 ? sig(sh, 3) : sig(sh, 2)} seconds of arc`, { anchor: 'middle', bold: true }),
+    const px = sh * PER;
+    const y = height(ly);
+    const [jan, jul] = [mid - HALF, mid + HALF];
+    const [a, b] = [mid + px / 2, mid - px / 2];
+    // The angle between the two lines of sight, marked at the star.
+    const wide = Math.atan2(HALF, ORBIT - y);
+    const [ax, ay] = [Math.sin(wide) * 36, Math.cos(wide) * 36];
+    redraw(g,
+      line(288, y, mid + 14, y, BRASS, 1, { 'stroke-dasharray': '2 3' }),
+      svg('circle', { cx: 288, cy: y, r: 3.4, fill: COL.light, stroke: INKS.ink, 'stroke-width': 0.9 }),
+      svg('path', { d: `M${mid},${y} L${mid - ax},${y + ay} A36,36 0 0 0 ${mid + ax},${y + ay}Z`, fill: COL.light, opacity: 0.38 }),
+      line(jan, ORBIT, a, EDGE, BRASS, 1.8),
+      line(jul, ORBIT, b, EDGE, BRASS, 1.8, { 'stroke-dasharray': '6 4' }),
+      line(a, EDGE, a, 76, GOLD, 1.2),
+      line(b, EDGE, b, 76, GOLD, 1.2, { 'stroke-dasharray': '4 3' }),
+      svg('rect', { x: b, y: EDGE, width: Math.max(1, px), height: 5, fill: COL.light, stroke: INKS.ink, 'stroke-width': 0.8 }),
+      starMark(b, 68, 6, { night: true, hollow: true }),
+      starMark(a, 68, 6, { night: true }),
+      LOOK.cream(a + 12, 72, 'January'),
+      LOOK.cream(b - 12, 72, 'July', { anchor: 'end' }),
+      orb(jan, ORBIT, 7, COL.earth, 90),
+      orb(jul, ORBIT, 7, COL.earth, -90),
+      LOOK.ink(jan - 12, ORBIT + 4, 'January', { anchor: 'end' }),
+      LOOK.ink(jul + 12, ORBIT + 4, 'July'),
+      starMark(mid, y, 8),
+      LOOK.ink(mid - 15, Math.max(y + 4, EDGE + 22), 'near star', { anchor: 'end', edge: LOOK.paper[0] }),
+      LOOK.ink(12, 21, 'The sky, magnified', { as: 'title' }),
+      LOOK.ink(W - 12, 21, `swing ${sh >= 1 ? sig(sh, 3) : sig(sh, 2)}″`, { as: 'title', anchor: 'end', color: BRASS }),
     );
-    redraw(g, ...parts);
     const near = NAMED.find((s) => Math.abs(s.ly - ly) / s.ly < 0.04);
     const coinKm = 0.0225 / ((sh / 3600) * (Math.PI / 180)) / 1000;
-    f.readout.textContent = `${near ? `${near.name}, ` : 'A star '}${sig(ly, 3)} light-years away swings ${sig(sh, 2)}″ over half a year: the width of a coin seen from ${sig(coinKm, 2)} km.${near?.ly === 11.4 ? ' Bessel measured this in 1838.' : ''}`;
+    f.readout.textContent = `${near ? `${near.name}, ` : 'A star '}${sig(ly, 3)} light-years away swings ${sig(sh, 2)} seconds of arc (″) over half a year: the width of a coin seen from ${sig(coinKm, 2)} km.${near?.ly === 11.4 ? ' Bessel measured this in 1838.' : ''}`;
     if (Math.abs(ly - 11.4) < 0.5 && t.goal === 'bessel') t.done();
   };
-  const s = slider('Distance to the star', 1, 100, 0.1, ly, (v) => `${sig(v, 3)} light-years`, (v) => { ly = v; paint(); }, 'light');
+  const s = slider('Distance to the star', { min: 2, max: 100, scale: 'log', step: 0.1, value: ly, show: (v) => `${sig(v, 3)} light-years`, onInput: (v) => { ly = v; paint(); }, color: 'light' });
   f.controls.append(s.node);
   paint();
   guessFirst(t, f, {

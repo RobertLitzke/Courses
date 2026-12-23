@@ -1,0 +1,28 @@
+{
+ "title": "Systems at Scale",
+ "intro": "A town's machinery at night, and an engineer's drawing of it by day. Every machine is a small block with one window for each request it can work on, and every request is a light, so a slow system shows its cause: lit windows and a crowd waiting outside one door.",
+ "style": {
+  "light": "Pale blueprint blue-gray, for latency charts, architecture drawings and timelines.",
+  "dark": "Slate blue night, for systems that are running, with requests moving through them.",
+  "material": "Blocks with a roof and a side, and a window for each request a machine works on at once, lit while it works. Requests are lights, and a queue is a set of marked places that fill up.",
+  "lines": "Crisp and square: 1.3 for outlines, 2.6 for the curve to follow, faint for grid lines, dashed for a level to compare with.",
+  "colors": "Blue is a request, amber is load and waiting, green is an answer, red with a cross is a request turned away, violet is stored data. On the night ground the same colors are lighter.",
+  "avoid": "Scenery, windows lit for decoration, words inside a machine, links at a slant where they cross, glow on anything that is not busy."
+ },
+ "items": [
+  {
+   "course": "systems", "lesson": "slashdot", "id": "slashdot-flow", "title": "Which box fills first", "marquee": true,
+   "purpose": "Work out that the part whose line fills first sets what the whole system can do, and that machines added anywhere else only move the crowd along to it.",
+   "was": "Thin gauges stood for the queues, half the drawing was empty, the answers were in a readout of up to seven lines, and changing the number of web servers restarted the whole system, so the crowd never moved.",
+   "now": "Every waiting request is a light in one of the real places (60 at each web server, 40 at the database). A web server added opens beside the others while the system runs, so the line drains there and builds at the database. The rate answered and the times stand over the scene, and the readout names the bottleneck.",
+   "states": ["set(0,400);await wait(12000)", "set(0,400);await wait(9000);set(1,6);await wait(9000)", "set(1,6);set(0,590);await wait(20000)"]
+  },
+  {
+   "course": "systems", "lesson": "slashdot", "id": "slashdot-queue", "title": "Waiting in line",
+   "purpose": "Work out that time at a server is its work divided by the share of time it stands free: small for most of the range, very long near the end.",
+   "was": "The question asks when the average time doubles, but the chart drew the median and not the average. It showed its curves before the guess, and its words were under 11 px.",
+   "now": "The chart draws the average and the slowest 1 in 100, with the waiting shaded above the 20 ms of work. The curves draw themselves in after the guess. The median and the measured values are in the readout and the dots, and the line outside the server is counted.",
+   "states": ["click('75% busy');click('Lock it in');await wait(1500)", "click('50% busy');click('Lock it in');set(0,45);await wait(1500)", "click('50% busy');click('Lock it in');set(0,49);await wait(1500)"]
+  }
+ ]
+}

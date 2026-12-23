@@ -52,8 +52,8 @@
         {
           "type": "interactive_diagram",
           "id": "cone",
-          "caption": "A point, the cone of light the lens takes from it, and the disc it lands as",
-          "task": "Move the point off the focused distance, then narrow the aperture until the disc looks sharp again",
+          "caption": "A small light, the cone the lens takes from it, and the picture it makes. The bend of the rays is exaggerated, and the P950 opens only to about f/4.6 at this zoom",
+          "task": "Move the light off the focused distance, then narrow the aperture until it looks sharp again",
           "goal": "sharp-again"
         }
       ]

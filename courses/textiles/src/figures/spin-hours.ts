@@ -1,5 +1,11 @@
 // Lesson 3: how many hours of spinning a piece of cloth needs, estimated from
-// first principles. A square metre of plain cloth with n threads per
+// first principles. An everyday chart: the reader should be able to work out
+// how much of a cloth's labor is spinning, and how many spinners it takes to
+// keep one weaver at the loom. Spinning is a bar of yarn and weaving a bar of
+// cloth, on one plain scale of hours, so one can be laid along the other; the
+// spindles count the answer. Below, all three pieces on one scale show how
+// far the sail is from anything a household wore.
+// A square metre of plain cloth with n threads per
 // centimetre each way holds n × 100 warp threads a metre long and as many
 // weft threads a metre wide: 200 × n metres of yarn. Divide by how many
 // metres a spinner makes in an hour. Weaving the same square metre takes one
@@ -7,8 +13,10 @@
 // spinners one weaver needs. Goal 'sail': the reader has looked at the sail.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, choices, figure, frame, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { pills } from 'didactics/figure';
+import { COL, figure, slider } from './kit';
+import { linen, LOOK, stitch, strand, threads, woven } from './look';
 
 export interface Piece {
   name: string;
@@ -36,50 +44,99 @@ export const PICKS_PER_HOUR = 150;
 export const weaveHours = (area: number, threads: number) => (area * threads * 100) / PICKS_PER_HOUR;
 
 const W = 400;
-const H = 200;
-const X0 = 96;
-const X1 = 370;
+const H = 286;
+const X0 = 82;
+const X1 = 384;
+const n0 = (v: number) => Math.round(v).toLocaleString('en-US');
+
+/** The round number of hours a scale runs to, from `most` up to two and a half times it. */
+export function scaleTop(most: number): number {
+  const ten = 10 ** Math.floor(Math.log10(most));
+  return [1, 2.5, 5, 10].map((k) => k * ten).find((v) => v >= most)!;
+}
+
+/** A drop spindle with its cop of yarn, hanging at x; `part` of it when less than a whole spinner is needed. */
+function spindle(x: number, y: number, part: number): SVGElement {
+  return svg('g', { transform: `translate(${x} ${y})`, opacity: part < 0.95 ? 0.4 : 1 },
+    svg('path', { d: 'M0,-3 V27', stroke: '#8a6a4c', 'stroke-width': 1.8, 'stroke-linecap': 'round' }),
+    svg('path', { d: 'M-1.5,4 C-7,9 -6.5,16 -4,19 H4 C6.5,16 7,9 1.5,4 Z', fill: COL.yarn }),
+    svg('path', { d: 'M-4,9 L4,7 M-5.4,13 L5.4,10.5 M-5,17 L5,14.5', stroke: '#ffffff', 'stroke-width': 0.9, opacity: 0.5 }),
+    svg('rect', { x: -6.5, y: 19.5, width: 13, height: 3.6, rx: 1.8, fill: '#6d5240' }));
+}
+
+/** A weighted loom, small: a frame, its warp, and cloth at the top. */
+const loom = (x: number, y: number): SVGElement => svg('g', { transform: `translate(${x} ${y})` },
+  svg('path', { d: 'M-9,11 V25 M-5,11 V25 M-1,11 V25 M3,11 V25 M7,11 V25', stroke: COL.warp, 'stroke-width': 1.1 }),
+  svg('rect', { x: -11, y: 0, width: 22, height: 11, fill: COL.cloth }),
+  svg('path', { d: 'M-14,-1 H14 M-13,-3 V28 M13,-3 V28', stroke: '#6d5240', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
 
 export const spinHoursFigure = figure(['sail'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 4);
+  const [yarns, cloth] = [threads(COL.yarn), woven(COL.cloth)];
   const g = svg('g');
-  f.svg.append(g);
+  f.svg.append(linen(W, H), yarns.defs, cloth.defs, g);
   let piece = PIECES[0];
-  let threads = piece.threads;
+  let threadsPerCm = piece.threads;
   let rate = 60;
 
-  // A log scale from 1 hour to 100,000 hours.
-  const x = (hours: number) => X0 + ((X1 - X0) * Math.log10(Math.max(1, hours))) / 5;
-
   const paint = () => {
-    const spin = spinHours(piece.area, threads, rate);
-    const weave = weaveHours(piece.area, threads);
-    const parts: SVGElement[] = [];
-    for (const [v, s] of [[1, '1 h'], [10, '10'], [100, '100'], [1000, '1,000'], [10000, '10,000'], [100000, '100,000']] as const) {
-      parts.push(line(x(v), 30, x(v), 150, COL.grid, 1), label(x(v), 166, s, { size: 'small', anchor: v === 100000 ? 'end' : 'middle', soft: true }));
-    }
-    parts.push(label(X0, 182, 'hours of work, on a log scale: each line is ten times the last', { size: 'small', soft: true }));
-    const bar = (y: number, name: string, hours: number, color: string) => [
-      label(X0 - 8, y + 14, name, { anchor: 'end', size: 'small', bold: true }),
-      svg('rect', { x: X0, y, width: Math.max(2, x(hours) - X0), height: 20, rx: 3, fill: color }),
-      label(Math.min(x(hours) + 6, X1 - 4), y + 14, `${Math.round(hours).toLocaleString('en-GB')} h`, { size: 'small', anchor: x(hours) + 60 > X1 ? 'end' : undefined, fill: x(hours) + 60 > X1 ? COL.paper : COL.ink, bold: true }),
-    ];
-    parts.push(...bar(44, 'Spinning', spin, COL.yarn), ...bar(84, 'Weaving', weave, COL.cloth));
-    const metres = yarnMetres(piece.area, threads);
-    parts.push(label(X0, 132, `${metres.toLocaleString('en-GB')} m of yarn in ${piece.area} m² of cloth`, { size: 'small' }));
-    parts.push(label(12, 20, piece.name, { bold: true }));
-    redraw(g, ...parts);
+    const spin = spinHours(piece.area, threadsPerCm, rate);
+    const weave = weaveHours(piece.area, threadsPerCm);
     const ratio = spin / weave;
+    const many = ratio.toFixed(1).replace('.0', '');
+    const top = scaleTop(Math.max(spin, weave) * 1.22);
+    const x = (hours: number) => X0 + ((X1 - X0) * hours) / top;
+    const metres = yarnMetres(piece.area, threadsPerCm);
+    const parts: SVGElement[] = [
+      LOOK.ink(16, 25, piece.name, { as: 'title' }),
+      LOOK.soft(X1, 25, `${n0(metres)} m of yarn in ${piece.area} m² of cloth`, { anchor: 'end' }),
+    ];
+    // The scale: plain hours, from nothing.
+    for (let i = 0; i <= 5; i++) {
+      const v = (top * i) / 5;
+      parts.push(svg('line', { x1: x(v), y1: 38, x2: x(v), y2: 104, stroke: '#1f2540', opacity: 0.16 }));
+      if (i === 0 || i === 2 || i === 5) parts.push(LOOK.soft(x(v), 119, i ? `${v.toLocaleString('en-US')}${i === 5 ? ' hours' : ''}` : '0', { anchor: i === 5 ? 'end' : 'middle' }));
+    }
+    const bar = (y: number, name: string, hours: number, fill: string, dye: string) => {
+      const w = Math.max(2, x(hours) - X0);
+      return [
+        LOOK.ink(X0 - 8, y + 16, name, { anchor: 'end' }),
+        svg('rect', { x: X0, y, width: w, height: 22, fill, stroke: dye, 'stroke-width': 1 }),
+        LOOK.ink(X0 + w + 7, y + 16, `${n0(hours)} h`),
+      ];
+    };
+    parts.push(...bar(43, 'Spinning', spin, yarns.url, '#8c4152'), ...bar(76, 'Weaving', weave, cloth.url, '#1f3f61'));
+    // The weaving time, stitched off along the spinning.
+    for (let k = 1; k < ratio - 0.02; k++) parts.push(stitch([[x(k * weave), 41], [x(k * weave), 67]], '#ffffff', { wide: 1.8 }));
+
+    // What that asks for: spinners for each weaver.
+    const count = Math.ceil(ratio - 0.02);
+    parts.push(LOOK.ink(16, 146, `${many} spinners keep 1 weaver busy`, { as: 'title' }));
+    for (let k = 0; k < count; k++) parts.push(spindle(24 + k * 19, 159, Math.min(1, ratio - k)));
+    parts.push(strand(`M${24 + (count - 1) * 19 + 12},172 H338`, 3.2, COL.yarn), svg('path', { d: 'M338,166.5 L347,172 L338,177.5 Z', fill: '#8c4152' }), loom(366, 158));
+
+    // All three pieces on one scale, the picked one as the sliders have it.
+    const all = PIECES.map((p) => spinHours(p.area, p === piece ? threadsPerCm : p.threads, rate));
+    const most = Math.max(...all);
+    parts.push(LOOK.soft(16, 210, 'Spinning for all three, on one scale'));
+    PIECES.forEach((p, i) => {
+      const y = 227 + i * 20;
+      const [w, on] = [Math.max(1.5, ((X1 - 172) * all[i]) / most), p === piece];
+      parts.push((on ? LOOK.ink : LOOK.soft)(16, y + 4, p.name), strand(`M104,${y} h${w}`, on ? 7 : 5, COL.yarn), (on ? LOOK.ink : LOOK.soft)(104 + w + 9, y + 4, `${n0(all[i])} h`));
+    });
+    redraw(g, ...parts);
+
     const days = spin / 10;
-    f.readout.textContent = `Spinning ${piece.phrase} takes about ${Math.round(spin).toLocaleString('en-GB')} hours, ${days >= 365 ? `${(days / 300).toFixed(1)} working years` : `${Math.round(days)} ten-hour days`}, at ${rate} m an hour. Weaving it takes about ${Math.round(weave).toLocaleString('en-GB')} hours, so one weaver needs about ${Math.round(ratio)} spinners to keep busy.`;
+    f.readout.textContent = `Spinning ${piece.phrase} takes about ${n0(spin)} hours, or ${days >= 365 ? `${(days / 300).toFixed(1)} working years` : `${n0(days)} ten-hour days`}, at ${rate} m an hour. Weaving it takes about ${n0(weave)} hours, so one weaver needs about ${many} spinners to keep busy.`;
     if (piece === PIECES[2]) t.done();
   };
 
-  const pick = choices(PIECES.map((p) => p.name), (i) => { piece = PIECES[i]; threads = piece.threads; dens.set(threads); paint(); });
-  const dens = slider('Threads per cm', { min: 4, max: 40, step: 1, value: threads, show: (v) => `${v} each way`, onInput: (v) => { threads = v; paint(); }, color: 'cloth' });
+  const pick = pills('Cloth', { options: PIECES.map((p) => p.name), value: 0, color: COL.cloth, onInput: (i) => { piece = PIECES[i]; threadsPerCm = piece.threads; dens.set(threadsPerCm); } });
+  const dens = slider('Threads per cm', { min: 4, max: 40, step: 1, value: threadsPerCm, show: (v) => `${v} each way`, onInput: (v) => { threadsPerCm = v; paint(); }, color: 'cloth' });
   const speed = slider('Spinning speed', { steps: [20, 30, 40, 60, 80, 100, 150, 200], value: rate, show: (v) => `${v} m an hour`, onInput: (v) => { rate = v; paint(); }, color: 'yarn' });
-  pick.pick(0);
-  f.controls.append(pick.node, dens.node, speed.node);
+  // First to the eye, last in the page, so the sliders keep the places readers' saved positions know them by.
+  pick.node.style.order = '-1';
+  f.controls.append(dens.node, speed.node, pick.node);
   paint();
   return f.node;
 });

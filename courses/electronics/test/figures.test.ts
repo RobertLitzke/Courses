@@ -47,14 +47,17 @@ describe('lesson 1', () => {
   const click = (el: Element) => el.dispatchEvent(new Event('click', { bubbles: true }));
   const chip = (node: HTMLElement, text: string) => [...node.querySelectorAll('.chip')].find((c) => c.textContent?.includes(text))!;
 
-  it('keeps the bulbs covered until a guess is locked in', async () => {
+  it('shows one current all round the loop, whichever bulb is changed', async () => {
     const fig = FIGURES['series-bulbs'](ctx(), 'reveal');
-    expect(fig.node.querySelector('.glow')!.getAttribute('opacity')).toBe('0');
-    click(chip(fig.node, 'A, the first'));
-    click([...fig.node.querySelectorAll('button')].find((b) => b.textContent === 'Lock it in')!);
+    const measured = () => [...fig.node.querySelectorAll('svg text')].map((e) => e.textContent!).filter((s) => /\d m?A$/.test(s));
+    expect(measured()).toEqual(['150 mA', '150 mA', '150 mA']);
+    const [, , b] = fig.node.querySelectorAll('input');
+    b.value = '90';
+    b.dispatchEvent(new Event('input'));
     await expect(fig.done).resolves.toBeUndefined();
-    expect(fig.node.textContent).toContain('Most people guess A');
-    expect(Number(fig.node.querySelector('.glow')!.getAttribute('opacity'))).toBeGreaterThan(0);
+    // More resistance in B: less current everywhere, and more of the battery's volts across B.
+    expect(measured()).toEqual(['68.9 mA', '68.9 mA', '68.9 mA']);
+    expect(fig.node.textContent).toContain('Bulb B is brighter');
   });
 
   it('measures volts across and blows its fuse in amps across a part', async () => {

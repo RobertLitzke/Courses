@@ -3,11 +3,13 @@
 // controls), and a grid of success rates in the manner of the Trinity study.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small, still } from 'didactics/draw';
-import { cycle, LAST, starts, type Plan, type Rule } from '../engine/history';
-import { axes, COL, figure, frame, guessFirst, pct, slider, tint } from './kit';
-
-const W = 400;
+import { label, note, redraw, small, still } from 'didactics/draw';
+import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
+import { glide } from '../../../../models/diagram-art/src/sheet';
+import { cycle, starts, type Plan, type Rule } from '../engine/history';
+import { FRONT, H, paintLand, place, W, type Row } from './cycling-art';
+import { COL, figure, frame, pct, placeable, slider, tint } from './kit';
+import { GOLD, LOOK, NOTE, PALE, SPENT } from './look';
 
 export interface CycleView {
   years: number;
@@ -37,64 +39,107 @@ export function summarise(v: CycleView): CycleSummary {
   return { runs, failed, medianEnd: ends[Math.floor(ends.length / 2)], grew: ends.filter((e) => e > 1).length / ends.length, worstSpend };
 }
 
-/** The cycling drawing: every start's balance against years, failures in red, and a strip of start years under it. */
-export function drawCycles(g: SVGElement, s: CycleSummary, years: number, highlight?: number): void {
-  const top = 4;
-  const a = axes({ x: 40, y: 18, w: 344, h: 150, xmin: 0, xmax: years, ymin: 0, ymax: top, xticks: years >= 50 ? [0, 10, 20, 30, 40, 50] : [0, 10, 20, 30], yticks: [0, 1, 2, 3, 4], yfmt: (v) => `${v}×`, xlabel: 'years into retirement', ylabel: 'balance, in starting balances (after inflation)', ink: COL.ink, grid: COL.grid });
-  const lines: SVGElement[] = [];
-  for (const r of s.runs) {
-    const bad = r.path.ranOut >= 0;
-    if (bad || r.start === highlight) continue;
-    lines.push(a.path(r.path.balance.map((b, i) => [i, Math.min(top + 0.1, b)] as const), tint(COL.balance, 0.22), 1));
-  }
-  for (const r of s.runs) {
-    if (r.path.ranOut < 0) continue;
-    lines.push(a.path(r.path.balance.map((b, i) => [i, b] as const), COL.bad, 1.4));
-  }
-  const hl = s.runs.find((r) => r.start === highlight);
-  if (hl) lines.push(a.path(hl.path.balance.map((b, i) => [i, Math.min(top + 0.1, b)] as const), COL.spending, 2.4));
-  // The strip of start years.
-  const first = s.runs[0].start;
-  const last = s.runs[s.runs.length - 1].start;
-  const sx = (y: number) => 40 + ((y - first) / Math.max(1, last - first)) * 344;
-  const strip: SVGElement[] = s.runs.map((r) => svg('rect', { x: sx(r.start) - 1.2, y: 212, width: 2.4, height: 14, fill: r.path.ranOut >= 0 ? COL.bad : tint(COL.good, 0.55) }));
-  const decades: SVGElement[] = [];
-  for (let y = Math.ceil(first / 20) * 20; y <= last; y += 20) decades.push(small(sx(y), 238, String(y), { anchor: 'middle', soft: true }));
-  redraw(g, line(40, a.Y(1), 384, a.Y(1), COL.ink, 0.8, { 'stroke-dasharray': '2 3' }), ...a.parts, ...lines, note(40, 206, `Each start year, ${first} to ${last}: red ran out`, { soft: true }), ...strip, ...decades);
-}
+const YEARS = 30;
 
+/**
+ * What the reader should be able to work out: which retirements a withdrawal
+ * and a mix would have sunk, and that they sit together in time, because
+ * neighbors share most of their returns. A marquee and a playground: the
+ * lines of the landscape are the data, and the reader picks one to follow.
+ */
 export const cyclingFigure = figure(['cycle'], (_ctx, t) => {
-  const f = frame(W, 246, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let rate = 0.04;
   let stocks = 0.6;
   let fee = 0;
   let touched = 0;
-  const paint = () => {
-    const s = summarise({ years: 30, rule: { kind: 'constant', rate }, stocks, fee });
-    drawCycles(g, s, 30);
-    if (!open()) return;
-    const n = s.runs.length;
+  let own = 1966 - starts(YEARS)[0];
+  const work = () => summarise({ years: YEARS, rule: { kind: 'constant', rate }, stocks, fee });
+  let s = work();
+  const n = s.runs.length;
+  const year = (row: number) => s.runs[0].start + row;
+  const rows: Row[] = s.runs.map((r) => ({ now: r.path.balance.slice(), out: r.path.ranOut }));
+  const art: Stage = stage(W, H, (c) => paintLand(c, art, rows, own), 0.4);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const at = place(n, YEARS);
+  const g = svg('g');
+  const { cream, pale } = LOOK;
+
+  // The strip of start years, which is also where a finger picks one.
+  const [sx, sw, sy] = [22, 356, 317];
+  const across = (row: number) => sx + (row / (n - 1)) * sw;
+  const grab = svg('rect', { x: 0, y: sy - 32, width: W, height: H - sy + 32, fill: 'transparent' });
+  art.svg.append(g, grab);
+
+  const letter = () => {
+    const mine = s.runs[own].path;
     const fails = s.failed.length;
-    f.readout.textContent = `${pct(rate, 2)} a year, raised with prices, ${pct(stocks, 0)} in shares${fee ? `, ${pct(fee, 2)} fees` : ''}: `
-      + (fails ? `${fails} of ${n} starts ran out, from ${s.failed[0]}${fails > 1 ? ` to ${s.failed[s.failed.length - 1]}` : ''}. ` : `every one of ${n} starts lasted 30 years. `)
-      + `The middle start ended with ${s.medianEnd.toFixed(1)} times its first balance.`;
-    if (touched >= 2) t.done();
+    const right = (row: number) => at.x(row, YEARS) + 7;
+    const parts: SVGElement[] = [
+      cream(14, 34, `${fails} of ${n}`, { as: 'figure' }),
+      pale(14, 51, 'retirements ran out of money'),
+      cream(14, 71, `Retired in ${year(own)}: ${mine.ranOut >= 0 ? `empty in year ${mine.ranOut + 1}` : `${mine.balance[YEARS].toFixed(1)}× left after 30 years`}`, { color: GOLD, edge: LOOK.dusk[0] }),
+    ];
+    // The ruler for balances, at the front.
+    const x = at.x(0, 0) - 5;
+    parts.push(svg('path', { d: `M${x} ${at.y(0)}V${at.y(0, 4)}` + [0, 1, 2, 3, 4].map((b) => `M${x - 4} ${at.y(0, b)}h4`).join(''), stroke: PALE, 'stroke-width': 1, fill: 'none' }),
+      ...[0, 2, 4].map((b) => pale(x - 7, at.y(0, b) + 4, `${b}×`, { anchor: 'end' })), pale(4, at.y(0, 4) - 24, 'balance,'), pale(4, at.y(0, 4) - 11, '× start'));
+    // Years into retirement, along the front.
+    for (const v of [0, 10, 20, 30]) parts.push(svg('path', { d: `M${at.x(0, v)} ${FRONT + 2}v4`, stroke: PALE, 'stroke-width': 1 }), pale(at.x(0, v), FRONT + 18, v === 30 ? '30 years in' : v ? String(v) : 'year 0', { anchor: 'middle' }));
+    // Start years, going back.
+    for (const y of [1880, 1900, 1920, 1940, 1960, 1980]) {
+      const r = y - year(0);
+      if (Math.abs(r - own) > 11) parts.push(pale(right(r), at.y(r) + 4, String(y)));
+    }
+    parts.push(cream(right(own), at.y(own) + 4, String(year(own)), { color: GOLD }));
+    s.runs.forEach((r, i) => {
+      const out = r.path.ranOut >= 0;
+      parts.push(svg('rect', { x: across(i) - 1.1, y: out ? sy - 9 : sy - 3, width: 2.2, height: out ? 13 : 7, fill: out ? SPENT : NOTE, opacity: out ? 1 : 0.55 }));
+    });
+    parts.push(pale(sx, sy - 21, 'Start years: tall red ran out. Drag to follow one.'));
+    for (const y of [1880, 1900, 1920, 1940, 1960, 1980]) parts.push(pale(across(y - year(0)), H - 8, String(y), { anchor: 'middle' }));
+    parts.push(svg('path', { d: `M${across(own)} ${sy - 8}v16`, stroke: GOLD, 'stroke-width': 2.4 }), svg('circle', { cx: across(own), cy: sy - 10, r: 4.6, fill: GOLD, stroke: LOOK.dusk[0], 'stroke-width': 1.2 }));
+    redraw(g, ...parts);
   };
+  const say = () => {
+    const fails = s.failed.length;
+    f.readout.textContent = `${pct(rate, 2)} a year, raised with prices, ${pct(stocks, 0)} in shares${fee ? `, ${pct(fee, 1)} fees` : ''}: `
+      + (fails ? `${fails} of ${n} starts ran out${fails > 1 ? `, all between ${s.failed[0]} and ${s.failed[fails - 1]}` : `, ${s.failed[0]}`}. ` : `every one of ${n} starts lasted 30 years. `)
+      + `The middle start ended with ${s.medianEnd.toFixed(1)} times its first balance.`;
+    if (touched === 3) t.done();
+  };
+
+  // The land rises and sinks to its new shape from wherever it is.
+  let from = rows.map((r) => r.now.slice());
+  const move = glide((k) => {
+    rows.forEach((r, i) => s.runs[i].path.balance.forEach((b, y) => { r.now[y] = from[i][y] + (b - from[i][y]) * k; }));
+    art.paint();
+  });
+  const paint = () => {
+    s = work();
+    from = rows.map((r) => r.now.slice());
+    rows.forEach((r, i) => { r.out = s.runs[i].path.ranOut; });
+    letter();
+    say();
+    move();
+  };
+  const choose = (row: number) => {
+    own = Math.max(0, Math.min(n - 1, row));
+    letter();
+    art.paint();
+  };
+  // A tap on the strip counts too, not only a drag along it.
+  grab.addEventListener('pointerdown', (e) => {
+    const r = art.svg.getBoundingClientRect();
+    if (r.width) choose(Math.round((((e.clientX - r.left) / r.width) * W - sx) / sw * (n - 1)));
+  });
+  placeable(art.svg, grab, (x, y) => choose(y > FRONT + 8 ? Math.round(((x - sx) / sw) * (n - 1)) : at.row(y)), (d) => choose(own + d)).enable(true);
+
   const sR = slider('Withdrawal', 0.03, 0.06, 0.0025, rate, (v) => pct(v, 2), (v) => { rate = v; touched |= 1; paint(); }, 'spending');
   const sS = slider('Shares', 0, 1, 0.05, stocks, (v) => `${pct(v, 0)} shares, ${pct(1 - v, 0)} bonds`, (v) => { stocks = v; touched |= 2; paint(); }, 'stocks');
   const sF = slider('Fees', 0, 0.015, 0.001, fee, (v) => pct(v, 1), (v) => { fee = v; paint(); }, 'tax');
   f.controls.append(sR.node, sS.node, sF.node);
-  const open = guessFirst(t, f, {
-    ask: `Spend 4 percent of the starting balance, raised with prices every year, from 60 percent shares and 40 percent bonds. Of the ${starts(30).length} thirty-year starts from 1871 to ${LAST - 29}, how many ran out of money?`,
-    options: ['None', 'A handful, all close together', 'About a quarter'],
-    answer: 1,
-    reveal: 'done',
-    sliders: [sR, sS, sF],
-    after: () => paint(),
-  });
-  paint();
+  letter();
+  say();
   return f.node;
 });
 

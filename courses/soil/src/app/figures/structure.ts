@@ -1,124 +1,116 @@
-// Lesson 6, crumb: a magnified bed whose grains gather into crumbs as roots,
-// fungi and organic matter build them, or pack flat as digging and footsteps
-// break them; and the slake test, two dry clods dropped in water, drawn at
+// Lesson 6, crumb: a cut face of a bed whose grains gather into crumbs as
+// roots, fungi and organic matter build them, or pack flat as digging and
+// footsteps break them (painted in crumb-art.ts); and the slake test, two dry clods dropped in water, drawn at
 // the moment they go in and five minutes later.
 
-import { el, svg } from 'didactics/dom';
-import { label, redraw, small, still } from 'didactics/draw';
+import { svg } from 'didactics/dom';
+import { redraw, small, still } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
+import { glide } from '../../../../../models/diagram-art/src/sheet';
+import { stage, stir, type Stage } from '../../../../../models/diagram-art/src/stage';
+import { CREAM, span } from '../../../../../models/diagram-art/src/type';
+import { pills } from 'didactics/figure';
 import { mixOf } from '../../core/soil';
-import { bedHydraulics, DISTURBANCE, slaked, stability, type Bed, type Disturbance } from '../../core/structure';
+import { bedHydraulics, density, slaked, stability, type Bed } from '../../core/structure';
+import { storm } from '../../core/water';
+import { FACE_H, FACE_W, gapAt, paintFace, SKY_EDGE, type Face } from './crumb-art';
 import { COL, figure, frame, slider, tint } from './kit';
+import { LOOK } from './look';
 
 const f1 = (n: number) => n.toFixed(1);
 const LOAM = mixOf(40, 20);
 
-/** Grains in a box, gathered into crumbs by `s` (0 packed flat, 1 good crumb), with threads and roots through them. */
-function drawCrumbs(g: SVGElement, s: number, roots: number, om: number, packed: boolean): void {
-  const rng = makeRng(9);
-  const x0 = 20;
-  const y0 = 16;
-  const w = 220;
-  const h = 180;
-  const shapes: SVGElement[] = [svg('rect', { x: x0, y: y0, width: w, height: h, fill: COL.airPale })];
-  // Twelve crumbs on a loose grid; each grain belongs to one.
-  const cols = 4;
-  const rows = 3;
-  const cw = w / cols;
-  const ch = h / rows;
-  const squeeze = packed ? 0.82 : 1;
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const cx = x0 + (i + 0.5) * cw + (rng() - 0.5) * 10;
-      const cy = y0 + h - (h - (j + 0.5) * ch) * squeeze + (rng() - 0.5) * 8;
-      for (let k = 0; k < 14; k++) {
-        // Where the grain would sit packed flat, and where it sits in its crumb.
-        const ax = x0 + (i + (k % 4) / 4 + 0.12) * cw;
-        const ay = y0 + h - (h - (j + Math.floor(k / 4) / 4 + 0.12) * ch) * squeeze;
-        const a = rng() * Math.PI * 2;
-        const rr = Math.sqrt(rng()) * 22;
-        const bx = cx + Math.cos(a) * rr;
-        const by = cy + Math.sin(a) * rr * 0.85;
-        const x = ax + (bx - ax) * s;
-        const y = ay + (by - ay) * s;
-        const r = 5 + rng() * 3;
-        shapes.push(svg('circle', { cx: f1(x), cy: f1(y), r: f1(r), fill: COL.mineral, stroke: '#7d6040', 'stroke-width': 0.6 }));
-      }
-      // Dark gums and humus binding the crumb.
-      if (s > 0.2) shapes.push(svg('ellipse', { cx: f1(cx), cy: f1(cy), rx: 24, ry: 20, fill: tint(COL.organic, Math.min(0.35, om * 0.05 * s)) }));
-    }
-  }
-  // Fungal threads and fine roots, more of them with more months of roots and less disturbance.
-  const threads = svg('g', { fill: 'none', stroke: COL.root, 'stroke-linecap': 'round' });
-  const n = Math.round(roots * s * 0.8);
-  for (let i = 0; i < n; i++) {
-    let x = x0 + rng() * w;
-    let y = y0 + rng() * 20;
-    let d = `M${f1(x)},${f1(y)}`;
-    for (let k = 0; k < 6; k++) {
-      x += (rng() - 0.5) * 40;
-      y += 18 + rng() * 14;
-      d += ` T${f1(Math.max(x0, Math.min(x0 + w, x)))},${f1(Math.min(y0 + h, y))}`;
-    }
-    threads.append(svg('path', { d, 'stroke-width': i % 3 === 0 ? 2 : 0.8 }));
-  }
-  shapes.push(threads, svg('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }));
-  redraw(g, ...shapes);
-}
+/** What is done to the bed each year, one thing at a time, from kindest to harshest. */
+const CARE: { name: string; does: Pick<Bed, 'disturbance' | 'trodden'>; harm: string }[] = [
+  { name: 'No dig', does: { disturbance: 'none', trodden: false }, harm: '' },
+  { name: 'Fork', does: { disturbance: 'fork', trodden: false }, harm: 'The fork snaps a few crumbs' },
+  { name: 'Dig', does: { disturbance: 'dig', trodden: false }, harm: 'The spade shatters crumbs and cuts their threads' },
+  { name: 'Till', does: { disturbance: 'till', trodden: false }, harm: 'The tiller grinds the crumbs to loose grains' },
+  { name: 'Walk on', does: { disturbance: 'none', trodden: true }, harm: 'Footsteps squeeze the wide pores shut' },
+];
 
-export const crumbFigure = figure(['crumb'], (_ctx, t) => {
-  const W = 400;
-  const H = 210;
-  const f = frame(W, H, 3);
-  const pic = svg('g');
-  const side = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }), pic, side);
-  const bed: Bed = { roots: 4, om: 2, disturbance: 'dig', trodden: true };
-  const paint = () => {
-    const s = stability(bed);
+/** A hard shower, for seeing what the bed can take: this many mm in an hour. */
+const SHOWER = 30;
+
+/**
+ * For: working out what builds crumbs and what breaks them, and that the gaps
+ * between crumbs are what let rain, air and roots in. A marquee: the same loam
+ * as a cut face about 5 cm across, always under the same shower.
+ */
+export const crumbFigure = figure(['crumb'], (ctx, t) => {
+  const bed: Bed = { roots: 4, om: 2, disturbance: 'dig', trodden: false };
+  let care = 2;
+  const faceOf = (): Face => {
     const h = bedHydraulics(LOAM, bed);
-    drawCrumbs(pic, s, bed.roots, bed.om, bed.trodden);
-    const x = 260;
-    const bar = (y: number, name: string, v: number, colour: string, say: string) => [
-      label(x, y, name, { bold: true, fill: colour }),
-      svg('rect', { x, y: y + 6, width: 120, height: 10, rx: 5, fill: tint(colour, 0.18) }),
-      svg('rect', { x, y: y + 6, width: f1(120 * Math.max(0, Math.min(1, v))), height: 10, rx: 5, fill: colour }),
-      small(x + 120, y, say, { anchor: 'end', soft: true }),
-    ];
-    redraw(side,
-      ...bar(40, 'crumb', s, COL.organic, s > 0.7 ? 'strong' : s > 0.35 ? 'fair' : 'weak'),
-      ...bar(90, 'pore space', (h.saturated - 0.3) / 0.3, COL.air, `${Math.round(h.saturated * 100)}%`),
-      ...bar(140, 'drains', Math.log10(Math.max(1, h.ksat)) / 2, COL.water, `${Math.round(h.ksat)} mm/h`),
-      small(x, 190, 'the same loam each time', { soft: true }),
-    );
-    f.readout.textContent = s > 0.7 && !bed.trodden
-      ? 'Good crumb: mineral grains are bound into rounded clumps, leaving wide pores between them for air, drainage, and roots.'
-      : bed.trodden
-        ? 'Footsteps crush the crumbs and squeeze out the large pores between them. Try keeping off the bed.'
-        : s < 0.35
-          ? 'Weak structure: mineral grains sit packed together with very few large pores between them.'
-          : 'Moderate crumb. Keeping living roots in the ground longer, adding compost, or digging less will build stronger aggregates.';
-    if (t.goal === 'crumb' && s > 0.7 && !bed.trodden) t.done();
+    const rain = storm(h, SHOWER, 1);
+    return { crumb: stability(bed), wide: h.saturated - h.field, density: density(bed), ksat: h.ksat, pooled: rain.pooled, roots: bed.roots, om: bed.om };
   };
-  const digs = Object.keys(DISTURBANCE) as Disturbance[];
-  const digChips = digs.map((d) => el('button.chip', { type: 'button', className: d === bed.disturbance ? 'chip on' : 'chip', onclick: () => {
-    bed.disturbance = d;
-    digChips.forEach((c, i) => c.classList.toggle('on', digs[i] === d));
-    paint();
-  } }, DISTURBANCE[d].name));
-  const walk = el('button.chip.on', { type: 'button', onclick: () => {
-    bed.trodden = !bed.trodden;
-    walk.classList.toggle('on', bed.trodden);
-    walk.textContent = bed.trodden ? 'Walked on' : 'Kept off';
-    paint();
-  } }, 'Walked on');
+  let from = faceOf();
+  let to = from;
+  let now = from;
+  let run = 0;
+  const art: Stage = stage(FACE_W, FACE_H, (c) => paintFace(c, art, now, run), 0.5);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const over = svg('g');
+  art.svg.append(over);
+  const water = stir(art.node, ctx, (dt) => { run += dt; art.flow(); }, 6);
+  const move = glide((k) => {
+    now = Object.fromEntries(Object.entries(to).map(([key, v]) => [key, from[key as keyof Face] + (v - from[key as keyof Face]) * k])) as unknown as Face;
+    art.paint();
+  }, 0.6);
+
+  const bar = (x: number, name: string, v: number, color: string, say: string) => [
+    LOOK.pale(x, 309, name),
+    svg('rect', { x, y: 315, width: 112, height: 5, rx: 2.5, fill: 'rgba(248,240,216,0.16)' }),
+    svg('rect', { x, y: 315, width: f1(112 * Math.max(0.02, Math.min(1, v))), height: 5, rx: 2.5, fill: color }),
+    LOOK.cream(x, 338, say, { as: 'title' }),
+  ];
+  const words = () => {
+    const h = bedHydraulics(LOAM, bed);
+    const s = to.crumb;
+    const pores = Math.round(h.saturated * 100);
+    const drains = Math.round(h.ksat);
+    const lost = Math.round(to.pooled);
+    const gap = gapAt(to);
+    const [gx, gy] = gap.at;
+    redraw(over,
+      LOOK.cream(12, 22, `${SHOWER} mm of rain in an hour`, { edge: SKY_EDGE }),
+      LOOK.pale(12, 38, lost ? `${lost} mm pools or runs off` : 'all of it soaks in', { edge: SKY_EDGE }),
+      span(348, 18, 388, 18, CREAM), LOOK.pale(368, 36, '5 mm', { anchor: 'middle', edge: SKY_EDGE }),
+      svg('path', { d: `M${f1(gx)},62 V${f1(gy)}`, stroke: SKY_EDGE, 'stroke-width': 3 }), svg('path', { d: `M${f1(gx)},62 V${f1(gy)}`, stroke: CREAM, 'stroke-width': 1.2 }), svg('circle', { cx: f1(gx), cy: f1(gy), r: 2.8, fill: CREAM, stroke: SKY_EDGE }),
+      LOOK.cream(gx, 57, gap.air ? 'wide gap: holds air' : 'narrow gap: stays full of water', { anchor: 'middle', edge: SKY_EDGE }),
+      ...bar(14, 'crumb', s, '#c98f56', s > 0.7 ? 'strong' : s > 0.35 ? 'fair' : 'weak'),
+      ...bar(144, 'pore space', (h.saturated - 0.3) / 0.35, '#a9cdd2', `${pores}%`),
+      ...bar(274, 'drains', Math.log10(Math.max(1, h.ksat)) / 1.8, '#5aa5dc', `${drains} mm/h`),
+    );
+    const good = s > 0.7 && !bed.trodden;
+    const harm = CARE[care].harm;
+    f.readout.textContent = good
+      ? `Roots, fungal threads and humus bind the grains into rounded crumbs. The wide gaps between them take in ${lost ? 'nearly all' : 'all'} the rain, then fill with air.`
+      : harm && s <= 0.7
+        ? `${harm}, faster than roots and compost rebuild them. ${lost ? `${lost} of the ${SHOWER} mm of rain can’t get in.` : 'The rain still soaks in.'}`
+        : bed.trodden
+          ? `The crumbs are strong, but footsteps press them together. Pore space is ${pores}%, and air and roots have less room.`
+          : s < 0.35
+            ? `Little holds the grains together, so they pack flat. ${lost} of the ${SHOWER} mm of rain can’t get in.`
+            : `Crumbs are forming and the gaps between them are opening. ${lost ? `${lost} of the ${SHOWER} mm of rain can’t get in yet.` : 'The rain soaks in.'} More roots or compost would help.`;
+    if (t.goal === 'crumb' && good) t.done();
+  };
+  const change = (slow: boolean) => {
+    from = now;
+    to = faceOf();
+    words();
+    water.wake();
+    if (slow) return move();
+    from = now = to;
+    art.paint();
+  };
   f.controls.append(
-    slider('Months with roots', 0, 12, 1, bed.roots, (v) => `${v}`, (v) => { bed.roots = v; paint(); }, 'leaf').node,
-    slider('Organic matter', 1, 8, 0.5, bed.om, (v) => `${v}%`, (v) => { bed.om = v; paint(); }, 'organic').node,
-    el('div.chips', {}, digChips),
-    el('div.chips', {}, walk),
+    slider('Months with roots', 0, 12, 1, bed.roots, (v) => `${v} a year`, (v) => { bed.roots = v; change(false); }, 'leaf').node,
+    slider('Organic matter', 1, 8, 0.5, bed.om, (v) => `${v}%`, (v) => { bed.om = v; change(false); }, 'organic').node,
+    pills('Each year', { options: CARE.map((c) => c.name), value: care, onInput: (i) => { care = i; Object.assign(bed, CARE[i].does); change(true); } }).node,
   );
-  paint();
+  words();
   return f.node;
 });
 

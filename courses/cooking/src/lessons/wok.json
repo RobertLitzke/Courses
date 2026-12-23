@@ -26,12 +26,12 @@
         },
         {
           "type": "text",
-          "text": "Commercial wok burners are rated at 30 kW or more, whereas a large home gas burner delivers 3 to 5 kW (and since much of a flame's heat washes past the pan, only around 2 kW reaches the food). Even accounting for wasted flame, a restaurant jet puts several times more energy into the steel than a home hob ever can. The simulation below runs a wok of greens on different burners. Make a guess first, then test how large a batch your own stove can realistically handle."
+          "text": "Commercial wok burners are rated at 30 kW or more, whereas a large home gas burner delivers 3 to 5 kW (and since much of a flame's heat washes past the pan, only around 2 kW reaches the food). Even accounting for wasted flame, a restaurant jet puts several times more energy into the steel than a home hob ever can. The simulation below runs a wok of greens on different burners. Find the power that keeps half a kilo dry, then test how large a batch your own stove can realistically handle."
         },
         {
           "type": "interactive_diagram",
           "id": "crowded-pan",
-          "caption": "A wok of greens: the wok's temperature (red line), the water standing in it (blue band) and when browning gets going (brown shading). The model is a simple energy budget with rough coefficients.",
+          "caption": "A wok of greens, cut in half. The cut metal and the line on the chart share one color scale for temperature; blue is standing water, drawn deeper than it is, and brown shading marks browning. A simple energy budget with rough coefficients.",
           "task": "Keep 400 g or more of greens out of their own water",
           "goal": "wok",
           "options": {

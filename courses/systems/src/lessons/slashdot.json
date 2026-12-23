@@ -64,7 +64,7 @@
         {
           "type": "interactive_diagram",
           "id": "slashdot-queue",
-          "caption": "A single server requiring 20 ms of processing time per request, with requests arriving at random. The moving dots represent requests in flight (shown in slow motion), and the amber dots above the server represent requests waiting in the queue. The chart below plots the total time a request spends at the server against server utilisation on a logarithmic scale, where each horizontal line represents roughly three times the latency of the line below it.",
+          "caption": "A single server requiring 20 ms of processing time per request, with requests arriving at random. Requests travel in slow motion, and the amber dots are requests waiting in the queue. The chart plots the time a request spends at the server, on average and for the slowest 1 in 100 (the 99th percentile), against utilisation. The shaded part is waiting. The scale is logarithmic: each line is roughly three times the latency of the line below it.",
           "goal": "ninety",
           "task": "Estimate the latency, then increase the arrival rate until the server reaches 90% utilisation or higher.",
           "aspect_ratio": 1.42
@@ -110,9 +110,9 @@
         {
           "type": "interactive_diagram",
           "id": "slashdot-flow",
-          "caption": "A load balancer, web servers with a capacity of 100 requests a second each, and a single database with a capacity of 500 requests a second. The bar beneath each component shows its percentage utilisation. The vertical meter above each component shows its current queue length relative to its maximum queue capacity (40 requests for the database, 60 requests for each web server), turning amber as the queue fills and red when the queue is full and rejecting new requests. Shown in slow motion.",
+          "caption": "Each light is one request, in slow motion: blue going out, amber waiting, green answered, red turned away. A web server handles 100 requests a second and has 60 places in its queue; the database handles 500 and has 40. Each window is one request being worked on, and the percentages show utilisation. The numbers cover the last few seconds.",
           "goal": "database",
-          "task": "Increase the request rate and add web servers until the database queue saturates while the web servers still have spare capacity.",
+          "task": "Add requests and web servers until the database's queue is full while the web servers still have spare capacity.",
           "aspect_ratio": 1.29
         },
         {

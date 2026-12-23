@@ -1,0 +1,42 @@
+{
+  "title": "Philosophy",
+  "intro": "Greek vase painting, kept plain: black figures and black writing on pale fired clay, clay red figures on black glaze. The cave is the marquee, and the argument map, which appears 21 times in the course, is the everyday figure.",
+  "style": {
+    "light": "Pale fired clay, pinker than paper. For arguments, charts and anything read closely.",
+    "dark": "Black glaze warming to red brown, as on a red-figure pot. For scenes and thought experiments.",
+    "material": "Flat silhouettes with a few fine lines scratched into them. Shadows are the same shapes with no lines. What follows from an argument is reversed: clay letters on a black slab.",
+    "lines": "1.6 units for what the reader follows, 0.8 for scratched detail, dashed for a line of sight or a step under attack. Square corners.",
+    "colors": "Unchanged in meaning: claim blue, objection rose, the freed prisoner green, light yellow. On clay they are deepened, on glaze lightened, so words in them stay readable.",
+    "avoid": "Temples, columns and laurels as decoration; more than one thin meander in a drawing; shading and drop shadows; ancient dress on later thinkers."
+  },
+  "items": [
+    {
+      "course": "philosophy",
+      "lesson": "cave",
+      "id": "cave",
+      "title": "Plato's cave",
+      "marquee": true,
+      "purpose": "Work out why the prisoners take shadows for the world, and why the one who has seen better cannot convince them: what each of them can know depends on where he sits and what throws the shadow.",
+      "was": "Five steps of text with a small drawing that barely changed. The shadows on the wall were fixed and matched nothing, there was no real thing outside for them to be copies of, and the dark he returns to was not shown.",
+      "now": "The reader chooses what is carried and how near the fire it is held, and the shadow on the wall changes by the true geometry of the light. The same horse, man or owl appears as a shadow, a statue, a reflection and the thing itself, as Plato ranks them. One slider, or Play, walks the freed prisoner out and back, a dashed line shows what he can look at, and when he returns the wall goes dark to his eyes. All five of Plato's steps are kept.",
+      "states": [
+        "set(2,262)",
+        "set(0,1); click('Owl')",
+        "set(0,1.7)",
+        "set(0,2); click('Man')",
+        "set(0,3)",
+        "set(0,4)"
+      ]
+    },
+    {
+      "course": "philosophy",
+      "lesson": "spinoza",
+      "id": "argument",
+      "title": "An argument map: does determinism rule out free will?",
+      "purpose": "See which claims a conclusion rests on, and which one of them has to fall for the objection to work.",
+      "was": "A stack of text boxes. The objection came last and named its target only by number, so the reader had to count back, and nothing drew the premises into the conclusion.",
+      "now": "The premises are strung on one line that runs into the conclusion, which is reversed onto a black slab. The objection points up the margin at the step it attacks, and that step is marked. The words, numbers and names are the same, and all 21 argument maps in the course take the new drawing.",
+      "states": []
+    }
+  ]
+}
