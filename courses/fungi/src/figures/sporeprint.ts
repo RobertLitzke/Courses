@@ -1,13 +1,16 @@
-// Branch M1, A spore print and a microscope: spore prints of four colours,
+// Branch M1, A spore print and a microscope: spore prints of four colors,
 // and measuring spores to tell two lookalike mushrooms apart.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, slider } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, slider } from './kit';
+import { INK, LOOK, spores } from './look';
+import { spore } from './pieces';
 
 const W = 400;
 
-/** Two lookalike species: mean spore length and spread, in micrometres. */
+/** Two lookalike species: mean spore length and spread, in micrometers. */
 export const LOOKALIKES = [
   { name: 'Species A', mean: 8.2, sd: 0.8 },
   { name: 'Species B', mean: 8.7, sd: 0.8 },
@@ -18,7 +21,7 @@ const rnd = (i: number, salt: number) => {
   return s - Math.floor(s);
 };
 
-/** The first `n` spores measured from the unknown mushroom (really species B), in micrometres. */
+/** The first `n` spores measured from the unknown mushroom (really species B), in micrometers. */
 export function measured(n: number): number[] {
   const b = LOOKALIKES[1];
   return Array.from({ length: n }, (_, i) => {
@@ -43,41 +46,41 @@ export function verdict(xs: number[]): number | null {
 }
 
 export const sporeSizeFigure = figure(['measured'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
   let n = 1;
   const paint = () => {
     const xs = measured(n);
-    const ax = axes({ x: 30, y: 20, w: 350, h: 120, xmin: 5, xmax: 13, ymin: 0, ymax: 1, xticks: [5, 7, 9, 11, 13], yticks: [], xlabel: 'spore length, micrometres', ink: COL.ink, grid: COL.grid });
-    const parts: SVGElement[] = [...ax.parts];
-    LOOKALIKES.forEach((s, i) => {
-      const y = 30 + i * 18;
-      parts.push(
-        svg('rect', { x: ax.X(s.mean - 2 * s.sd), y: y - 5, width: ax.X(s.mean + 2 * s.sd) - ax.X(s.mean - 2 * s.sd), height: 10, fill: i ? COL.spore : COL.food, opacity: 0.35, rx: 3 }),
-        line(ax.X(s.mean), y - 7, ax.X(s.mean), y + 7, i ? COL.spore : COL.food, 2),
-        small(ax.X(s.mean - 2 * s.sd) - 4, y + 4, s.name, { anchor: 'end', fill: i ? COL.spore : COL.food, bold: true }),
-      );
-    });
-    // Each spore as a dot, stacked where lengths repeat.
-    const stack = new Map<number, number>();
-    for (const x of xs) {
-      const k = Math.round(x * 5) / 5;
-      const h = stack.get(k) ?? 0;
-      stack.set(k, h + 1);
-      parts.push(svg('ellipse', { cx: ax.X(k), cy: 132 - h * 7, rx: 3.6, ry: 2.4, fill: COL.cap }));
-    }
-    if (xs.length) {
-      const { mean, half } = meanRange(xs);
-      parts.push(
-        svg('rect', { x: ax.X(mean - half), y: 72, width: ax.X(mean + half) - ax.X(mean - half), height: 10, fill: COL.ink, opacity: 0.18, rx: 3 }),
-        line(ax.X(mean), 68, ax.X(mean), 86, COL.ink, 2),
-        small(ax.X(mean), 64, `mean ${mean.toFixed(1)}`, { anchor: 'middle', bold: true }),
-      );
-    }
+    const { mean, half } = meanRange(xs);
+    const show = open();
     const v = verdict(xs);
-    parts.push(small(380, 196, v === null ? `${n} spores measured: could be either` : `${n} spores measured: ${LOOKALIKES[v].name}`, { anchor: 'end', bold: true }));
-    redraw(g, ...parts);
+    const ax = axes(LOOK, { x: 12, y: 30, w: 376, h: 178, across: { from: 5, to: 13, marks: [5, 7, 9, 11, 13], name: 'spore length, micrometers' }, up: { from: 0, to: 1, marks: [] } });
+    const tones = [COL.food, COL.matB];
+    // Each spore stands on the scale at its length, stacked where lengths repeat.
+    const stack = new Map<number, number>();
+    const pile = xs.map((x) => { const k = Math.round(x * 5) / 5; const h = stack.get(k) ?? 0; stack.set(k, h + 1); return spore(ax.X(k), 202 - h * 9.6, 4.4, 4.2); });
+    redraw(g,
+      ...ax.ground,
+      LOOK.ink(12, 20, n === 1 ? '1 spore measured' : `${n} spores measured`, { as: 'title' }),
+      ...(show ? [LOOK.ink(388, 20, v === null ? 'could be either' : `it is ${LOOKALIKES[v].name}`, { as: 'title', anchor: 'end' })] : []),
+      ...LOOKALIKES.flatMap((s, i) => {
+        const y = 46 + i * 24;
+        const c = LOOK.deep(tones[i]);
+        const ruled = show && v !== null && v !== i;
+        return [
+          svg('rect', { x: ax.X(s.mean - 2 * s.sd), y: y - 7, width: ax.X(s.mean + 2 * s.sd) - ax.X(s.mean - 2 * s.sd), height: 14, rx: 4, fill: tones[i], opacity: ruled ? 0.15 : 0.4 }),
+          line(ax.X(s.mean), y - 9, ax.X(s.mean), 208, c, 1.4, { 'stroke-dasharray': '4 3', opacity: ruled ? 0.5 : 1 }), line(ax.X(s.mean), y - 9, ax.X(s.mean), y + 9, c, 3),
+          LOOK.ink(ax.X(s.mean - 2 * s.sd) - 7, y + 4, s.name, { anchor: 'end', color: c }),
+          ...(i ? [] : [LOOK.soft(ax.X(s.mean + 2 * s.sd) + 10, y + 4, 'line: its mean')]),
+        ];
+      }),
+      // How far off the mean of these spores could still be.
+      svg('rect', { x: Math.max(12, ax.X(mean - half)), y: 100, width: ax.X(mean + half) - ax.X(mean - half), height: 14, rx: 4, fill: INK.ink, opacity: 0.28 }),
+      line(ax.X(mean), 96, ax.X(mean), 118, INK.ink, 3),
+      LOOK.ink(ax.X(mean + half) + 8, 111, `mean ${mean.toFixed(1)} ± ${half.toFixed(1)}`, { edge: LOOK.paper[0] }),
+      ...pile,
+    );
     if (!open()) return;
     f.readout.textContent = n < 4
       ? 'One spore, or a few, could belong to either species: their sizes overlap. The grey bar is how far the true mean could be from the mean measured so far.'
@@ -102,36 +105,35 @@ export const sporeSizeFigure = figure(['measured'], (_ctx, t) => {
 // ---- Spore prints (still) ----------------------------------------------------------------
 
 export const printsStill = () => {
-  const s = still(W, 206);
-  const parts: SVGElement[] = [
-    svg('rect', { x: 10, y: 10, width: 190, height: 172, fill: '#fbf8f1', stroke: '#c9c1b2' }),
-    svg('rect', { x: 200, y: 10, width: 190, height: 172, fill: '#1f1b19' }),
-  ];
+  const s = LOOK.still(W, 304);
+  const R = 46;
+  const PAPERS = ['#fffaf4', '#231b1f'] as const;
   const prints = [
-    { x: 105, y: 48, colour: '#e9d9e0', gills: true, text: 'pink', paper: 0 },
-    { x: 105, y: 124, colour: '#8a5a2b', gills: true, text: 'rusty brown', paper: 0 },
-    { x: 295, y: 48, colour: '#f3efe6', gills: true, text: 'white, seen on black', paper: 1 },
-    { x: 295, y: 124, colour: '#6b6a3a', gills: false, text: 'olive brown, from pores', paper: 1 },
-  ];
-  for (const p of prints) {
-    const r = 26;
-    if (p.gills) {
-      for (let k = 0; k < 48; k++) {
-        const a = (k / 48) * Math.PI * 2;
-        const r0 = k % 2 ? r * 0.55 : r * 0.25;
-        parts.push(line(p.x + r0 * Math.cos(a), p.y + r0 * Math.sin(a), p.x + r * Math.cos(a), p.y + r * Math.sin(a), p.colour, 2.2));
-      }
-    } else {
-      for (let k = 0; k < 140; k++) {
-        const rr = r * Math.sqrt((k + 0.5) / 140);
-        const a = k * 2.39996;
-        parts.push(svg('circle', { cx: p.x + rr * Math.cos(a), cy: p.y + rr * Math.sin(a), r: 1.6, fill: p.colour }));
-      }
-    }
-    parts.push(svg('circle', { cx: p.x, cy: p.y, r: 4, fill: p.paper ? '#1f1b19' : '#fbf8f1' }));
-    parts.push(small(p.x, p.y + r + 12, p.text, { anchor: 'middle', fill: p.paper ? '#f1e9dc' : COL.ink }));
-  }
-  parts.push(small(105, 198, 'white paper', { anchor: 'middle', fill: COL.soft }), small(295, 198, 'black paper', { anchor: 'middle', fill: COL.soft }));
-  s.svg.append(...parts);
+    { x: 105, y: 78, tone: '#d99bab', gills: 26, text: 'pink', on: 0 },
+    { x: 105, y: 202, tone: '#8a4f22', gills: 34, text: 'rusty brown', on: 0 },
+    { x: 295, y: 78, tone: '#fbf5ea', gills: 30, text: 'white', on: 1 },
+    { x: 295, y: 202, tone: '#a5a45c', gills: 0, text: 'olive brown, from pores', on: 1 },
+  ] as const;
+  // Spores fall straight down, so the print has a line under every gap between gills, or a dot under every pore.
+  const print = (p: (typeof prints)[number], i: number) => {
+    const tone = (x: number, y: number) => {
+      const d = Math.hypot(x - p.x, y - p.y);
+      if (d > R || d < 6) return 0;
+      if (!p.gills) { const row = Math.round((y - p.y) / 7); const shift = row % 2 ? 3.8 : 0; const nx = Math.round((x - p.x - shift) / 7.6) * 7.6 + shift; return Math.hypot(x - p.x - nx, y - p.y - row * 7) < 2.4 ? 1 : 0.03; }
+      const a = Math.atan2(y - p.y, x - p.x);
+      // Shorter gills fit in between the long ones toward the rim.
+      const lines = p.gills * (d > R * 0.52 ? 2 : 1);
+      return Math.cos(a * lines) > 0.1 ? 0.95 : 0.05;
+    };
+    const d = spores([p.x - R, p.y - R, 2 * R, 2 * R], tone, 1.25, 11 + i).map(([x, y]) => `M${x.toFixed(1)},${y.toFixed(1)}h0`).join('');
+    return svg('path', { d, stroke: p.tone, 'stroke-width': 1.35, 'stroke-linecap': 'round', fill: 'none' });
+  };
+  s.svg.append(
+    svg('rect', { x: 14, y: 13, width: 184, height: 266, rx: 3, fill: INK.ink, opacity: 0.14 }), svg('rect', { x: 206, y: 13, width: 184, height: 266, rx: 3, fill: INK.ink, opacity: 0.14 }),
+    svg('rect', { x: 12, y: 10, width: 184, height: 266, rx: 3, fill: PAPERS[0] }), svg('rect', { x: 204, y: 10, width: 184, height: 266, rx: 3, fill: PAPERS[1] }),
+    ...prints.map(print),
+    ...prints.map((p) => (p.on ? LOOK.cream : LOOK.ink)(p.x, p.y + R + 17, p.text, { anchor: 'middle' })),
+    LOOK.soft(105, 295, 'white paper', { anchor: 'middle' }), LOOK.soft(295, 295, 'black paper', { anchor: 'middle' }),
+  );
   return { node: s.node };
 };

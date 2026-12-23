@@ -3,8 +3,11 @@
 // laid on its side, its shoot turning up and its root down.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, pick, player, slider, toggles, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, guessFirst, pick, player, slider, toggles } from './kit';
+import { cell, INK, inked, LOOK } from './look';
+import { bar, blade, leaf, lines, ribbon, shape, soil, stem } from './plate';
 
 const W = 400;
 
@@ -49,13 +52,13 @@ export function bend(t: Treatment): { angle: number; shaded: number; lit: number
   }
 }
 
-/** The centre line of a seedling standing at (x, y), bent toward +x by `angle` over its upper half. */
+/** The centre line of a seedling standing at (x, y), bent toward +x by `angle` below its tip, which stays straight and is tilted over. */
 function stalk(x: number, y: number, h: number, angle: number): [number, number][] {
   const pts: [number, number][] = [];
   const n = 20;
   for (let i = 0; i <= n; i++) {
     const s = i / n;
-    const a = s < 0.4 ? 0 : (((s - 0.4) / 0.6) * angle * Math.PI) / 180;
+    const a = (Math.max(0, Math.min(1, (s - 0.32) / 0.36)) * angle * Math.PI) / 180;
     if (i === 0) pts.push([x, y]);
     else {
       const [px, py] = pts[i - 1];
@@ -65,51 +68,75 @@ function stalk(x: number, y: number, h: number, angle: number): [number, number]
   return pts;
 }
 
+/** A canary grass seedling standing at (x, y) with what was done to it, `k` times full size, bent by `angle`. */
+function seedling(x: number, y: number, k: number, t: Treatment, angle: number): SVGElement[] {
+  const pts = stalk(x, y, (t === 'cut' ? 96 : 128) * k, angle);
+  const at = (s: number) => pts[Math.round(s * 20)];
+  const wide = 22 * k;
+  const w = 0.5 + 1.1 * k;
+  /** A slab laid across the stalk at `s`, from `from` to `to` of its width. */
+  const slab = (s: number, from: number, to: number, high: number, color: string) => {
+    const [p, q] = [at(s - 0.05), at(s + 0.05)];
+    const turn = (Math.atan2(q[0] - p[0], p[1] - q[1]) * 180) / Math.PI;
+    return svg('g', { transform: `translate(${at(s)[0].toFixed(1)} ${at(s)[1].toFixed(1)}) rotate(${turn.toFixed(1)})` }, svg('rect', { x: from * wide, y: -high / 2, width: (to - from) * wide, height: high, fill: color, stroke: INK, 'stroke-width': w * 0.8 }));
+  };
+  const tip = pts.slice(-5);
+  const end = pts[pts.length - 1];
+  const body = t === 'cut' ? stem(pts, wide, wide * 0.92, COL.leaf, 0.32, w * 1.2) : shape([...ribbon(pts.slice(0, 18), wide, wide * 0.86).slice(1, 19), [end[0] + Math.sin((angle * Math.PI) / 180) * 5 * k, end[1] - Math.cos((angle * Math.PI) / 180) * 5 * k], ...ribbon(pts.slice(0, 18), wide, wide * 0.86).slice(21, 39)], COL.leaf, 0.32, w * 1.2);
+  return [
+    ...body,
+    ...(t === 'cap' ? [svg('path', { d: `M${tip.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' L')}`, stroke: INK, 'stroke-width': wide * 1.12, 'stroke-linecap': 'round', opacity: 0.88 })] : []),
+    ...(t === 'collar' ? [svg('path', { d: `M${pts.slice(6, 16).map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' L')}`, stroke: INK, 'stroke-width': wide * 1.18, fill: 'none', 'stroke-linejoin': 'round', opacity: 0.88 })] : []),
+    ...(t === 'agar' ? [slab(0.8, -0.62, 0.62, 9 * k, '#e6d27a')] : []),
+    ...(t === 'micaShade' || t === 'micaLit' ? [slab(0.8, t === 'micaShade' ? -0.8 : 0, t === 'micaShade' ? 0 : 0.8, 3.4 * k + 0.6, '#5a7f9c')] : []),
+  ];
+}
+
+/** What the reader should work out: which treatments stop the bend, and so that the tip sees the light and what it sends comes down the shaded side. */
 export const darwinFigure = figure(['all'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 300, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let which: Treatment = 'cap';
   const tried = new Set<Treatment>();
   const paint = () => {
     const shown = open();
+    if (shown) tried.add(which);
     const r = shown ? bend(which) : { angle: 0, shaded: 1, lit: 1 };
-    const x = 130;
-    const ground = 196;
-    const h = which === 'cut' ? 90 : 120;
-    const pts = stalk(x, ground, h, r.angle);
-    const top = pts[pts.length - 1];
-    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-    const at = (s: number) => pts[Math.round(s * (pts.length - 1))];
-    const auxinDots: SVGElement[] = [];
-    for (let k = 0; k < 6; k++) {
-      const p = at(0.45 + k * 0.08);
-      auxinDots.push(svg('circle', { cx: p[0] - 5, cy: p[1], r: 1.6 + 1.6 * r.shaded, fill: COL.hormone, opacity: Math.min(1, 0.2 + r.shaded * 0.6) }));
-      auxinDots.push(svg('circle', { cx: p[0] + 5, cy: p[1], r: 1.6 + 1.6 * r.lit, fill: COL.hormone, opacity: Math.min(1, 0.2 + r.lit * 0.6) }));
-    }
-    const mica = which === 'micaShade' || which === 'micaLit';
-    const micaAt = at(0.82);
+    const [x, ground] = [104, 190];
+    const pts = stalk(x, ground, which === 'cut' ? 96 : 128, r.angle);
+    // Auxin on its way down each side: more drops where more of it comes.
+    const drops = ([[-1, r.shaded], [1, r.lit]] as const).flatMap(([side, much]) => Array.from({ length: Math.round(much * 5) }, (_, k) => {
+      const s = 0.68 - (k + 0.5) * (0.6 / Math.max(5, Math.round(much * 5)));
+      const i = Math.round(s * 20);
+      const [p, q] = [pts[Math.max(0, i - 1)], pts[i + 1]];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      return svg('circle', { cx: (pts[i][0] - ((q[1] - p[1]) / len) * side * 5).toFixed(1), cy: (pts[i][1] + ((q[0] - p[0]) / len) * side * 5).toFixed(1), r: 3.6, fill: COL.hormone, stroke: INK, 'stroke-width': 0.7 });
+    }));
     redraw(g,
-      svg('rect', { x: 0, y: ground, width: 260, height: 34, fill: COL.soil, opacity: 0.35 }),
       // The lamp, to the right.
-      svg('circle', { cx: 240, cy: 70, r: 16, fill: COL.light }),
-      ...[0, 1, 2].map((k) => line(220, 60 + k * 10, 196, 56 + k * 14, COL.light, 2)),
-      small(240, 100, 'lamp', { anchor: 'middle', soft: true }),
-      small(20, 40, 'shaded side', { soft: true }),
-      svg('path', { d, stroke: '#cfe0a6', 'stroke-width': 14, fill: 'none', 'stroke-linecap': 'round' }),
-      svg('path', { d, stroke: '#9fbf6a', 'stroke-width': 1, fill: 'none' }),
-      ...auxinDots,
-      which === 'cap' ? svg('rect', { x: top[0] - 9, y: top[1] - 6, width: 18, height: 16, rx: 6, fill: COL.ink }) : null,
-      which === 'collar' ? svg('rect', { x: at(0.62)[0] - 10, y: at(0.82)[1], width: 20, height: at(0.62)[1] - at(0.82)[1], fill: COL.ink, opacity: 0.85 }) : null,
-      which === 'cut' ? small(top[0] + 12, top[1] + 4, 'cut', { fill: COL.bad }) : null,
-      which === 'agar' ? svg('rect', { x: at(0.86)[0] - 9, y: at(0.86)[1] - 3, width: 18, height: 6, fill: '#e9e3b8', stroke: COL.soft }) : null,
-      mica ? line(micaAt[0] + (which === 'micaShade' ? -6 : 1), micaAt[1] - 18, micaAt[0] + (which === 'micaShade' ? -1 : 6), micaAt[1] + 6, COL.blue, 3) : null,
-      label(270, 140, TREATMENTS.find((x) => x.id === which)!.name, { bold: true }),
-      small(270, 158, shown ? `bends ${r.angle}° toward the lamp` : 'before', { fill: r.angle > 0 ? COL.leaf : COL.soft }),
-      ...wrapped(270, 182, 'Pink: auxin coming down from the tip. A model.', 22, { soft: true }),
+      ...shape(cell(228, 52, 30, 34, 4, 0, 0.02), COL.light, 0.75, 1.5), svg('path', { d: 'M221,34 v-10 h14 v10 M228,24 V0', stroke: INK, 'stroke-width': 1.4, fill: 'none' }),
+      ...[0, 1, 2].map((k) => svg('path', { d: `M${208 - k * 2},${50 + k * 9} L${176 - k * 2},${58 + k * 14}`, stroke: '#a97b12', 'stroke-width': 2, 'stroke-linecap': 'round' })),
+      soft(228, 84, 'lamp', { anchor: 'middle' }),
+      ...soil(8, ground, 246, 14), ...seedling(x, ground, 1, which, r.angle), ...(which === 'collar' ? [] : drops),
+      soft(x - 20, 118, 'shaded', { anchor: 'end' }), soft(x - 20, 133, 'side', { anchor: 'end' }), soft(x + 26, 164, 'lit side'),
+      which === 'cut' ? ink(x + 18, 98, 'tip cut off') : null,
+      ink(268, 24, TREATMENTS.find((q) => q.id === which)!.name),
+      words(268, 50, shown ? (r.angle ? `bends ${r.angle}°` : 'no bend') : 'not lit yet', { as: 'title', color: r.angle ? deep(COL.leaf) : INK, edge: 'none' }),
+      ink(268, 88, 'auxin coming down', { color: deep(COL.hormone) }),
+      ...(shown ? [soft(268, 108, 'shaded side'), ...bar(268, 113, 116, r.shaded / 1.5, COL.hormone), soft(268, 144, 'lit side'), ...bar(268, 149, 116, r.lit / 1.5, COL.hormone), soft(268, 184, 'mark: unlit seedling'), ...[113, 149].map((y) => svg('path', { d: `M${268 + 116 / 1.5},${y - 4} v19`, stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }))] : [soft(268, 108, 'even on both sides')]),
+      // Every result so far, side by side.
+      soft(8, 222, tried.size ? 'Results so far' : 'Results will line up here'),
+      ...TREATMENTS.flatMap(({ id }, i) => {
+        const cx = 36 + i * 55;
+        return [
+          svg('rect', { x: cx - 25, y: 230, width: 50, height: 62, fill: id === which && shown ? COL.leaf : INK, opacity: id === which && shown ? 0.2 : 0.05 }),
+          ...(tried.has(id) ? [...seedling(cx - 5, 287, 0.38, id, bend(id).angle), svg('path', { d: `M${cx - 22},287.6 h44`, stroke: INK, 'stroke-width': 1.2 })] : []),
+        ];
+      }),
     );
     if (!shown) return;
-    tried.add(which);
     const says: Record<Treatment, string> = {
       none: 'Left alone, the seedling bends toward the lamp, and the bend is well below the tip.',
       cap: 'With only the tip covered, it grows straight up. The tip is where the light is seen.',
@@ -145,47 +172,61 @@ export function sideways(hours: number, capOff: boolean): { shoot: number; root:
   return { shoot: turn(5), root: capOff ? 0 : turn(4) };
 }
 
+/** What the reader should work out: the same extra auxin on the lower side speeds a shoot's cells and slows a root's, so one turns up and the other down. */
 export const gravityFigure = figure(['down'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 266, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let hours = 0;
   let capOff = false;
+  /** A line of points that runs level (`way` 1 right, -1 left) and then turns `deg` (up is positive) after `from` of its length. */
+  const turning = (x: number, y: number, len: number, way: number, deg: number, from: number): [number, number][] => {
+    const pts: [number, number][] = [[x, y]];
+    for (let i = 1; i <= 24; i++) {
+      const a = (Math.max(0, Math.min(1, (i / 24 - from) / 0.5)) * deg * Math.PI) / 180;
+      const [px, py] = pts[i - 1];
+      pts.push([px + (way * Math.cos(a) * len) / 24, py - (Math.sin(a) * len) / 24]);
+    }
+    return pts;
+  };
+  /** Drops along the side of a line that lies lowest. */
+  const low = (pts: [number, number][], way: number, from: number, off: number) => pts.filter((_, i) => i >= from && i < 22 && i % 3 === 0).map((p) => {
+    const i = pts.indexOf(p);
+    const [a, b] = [pts[i - 1], pts[i + 1]];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return svg('circle', { cx: (p[0] - ((b[1] - a[1]) / len) * off * way).toFixed(1), cy: (p[1] + ((b[0] - a[0]) / len) * off * way).toFixed(1), r: 3.3, fill: COL.hormone, stroke: INK, 'stroke-width': 0.7 });
+  });
   const paint = () => {
     const s = sideways(hours, capOff);
-    const cx = 150;
-    const cy = 110;
-    // The shoot leaves the seed to the right and turns up; the root leaves to the left and turns down.
-    const shoot: [number, number][] = [[cx, cy]];
-    const root: [number, number][] = [[cx, cy]];
-    const n = 16;
-    for (let i = 1; i <= n; i++) {
-      const k = i / n;
-      const a = (k > 0.35 ? ((k - 0.35) / 0.65) : 0) * s.shoot * (Math.PI / 180);
-      const [px, py] = shoot[i - 1];
-      shoot.push([px + Math.cos(a) * 7, py - Math.sin(a) * 7]);
-      const b = (k > 0.6 ? ((k - 0.6) / 0.4) : 0) * s.root * (Math.PI / 180);
-      const [qx, qy] = root[i - 1];
-      root.push([qx - Math.cos(b) * 5.5, qy + Math.sin(b) * 5.5]);
-    }
-    const path = (pts: [number, number][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-    const lower = (pts: [number, number][], from: number) => pts.slice(Math.round(from * n)).map((p) => svg('circle', { cx: p[0], cy: p[1] + 4, r: 2.4, fill: COL.hormone }));
-    const tip = root[root.length - 1];
+    const [x, y] = [118, 130];
+    const shoot = turning(x, y, 122, 1, s.shoot, 0.42);
+    const root = turning(x, y, 84, -1, -s.root, 0.36);
+    const tip = root[24];
+    const aim = Math.atan2(tip[1] - root[22][1], tip[0] - root[22][0]);
+    const [ix, iy] = [338, 214];
     redraw(g,
-      svg('rect', { x: 20, y: 30, width: 260, height: 170, rx: 10, fill: COL.soil, opacity: 0.18 }),
-      small(28, 46, 'pot laid on its side', { soft: true }),
-      svg('path', { d: path(shoot), stroke: COL.leaf, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }),
-      svg('path', { d: path(root), stroke: '#d9c49a', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }),
-      svg('ellipse', { cx, cy, rx: 10, ry: 7, fill: '#c9a36a' }),
-      ...lower(shoot, 0.35),
-      ...lower(root, 0.6),
-      capOff ? null : svg('circle', { cx: tip[0], cy: tip[1], r: 3, fill: '#a07d4a' }),
-      small(shoot[n][0] + 6, shoot[n][1], 'shoot', { soft: true }),
-      small(tip[0] - 6, tip[1] + 14, capOff ? 'root, cap cut off' : 'root', { anchor: 'end', soft: true }),
-      label(300, 50, `${hours} hours`, { bold: true }),
-      small(300, 74, `shoot up ${Math.round(s.shoot)}°`, { fill: COL.leaf }),
-      small(300, 90, `root down ${Math.round(s.root)}°`, { fill: '#a07d4a' }),
-      ...wrapped(300, 120, 'Pink: auxin, which collects on the lower side of both. A model.', 18, { soft: true }),
+      // The pot on its side, cut open: its mouth faces right.
+      svg('path', { d: 'M22,66 L154,50 V216 L22,200 Z', fill: COL.soil, opacity: 0.24 }), inked([[154, 50], [110, 55], [66, 61], [22, 66], [22, 66], [21, 110], [22, 160], [22, 200], [22, 200], [66, 205], [110, 211], [154, 216]], '#7d4a35', 5), svg('path', { d: 'M154,54 V212', stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '2 4' }),
+      ...stem(root, 11, 7, '#d9c49a', 0.9, 1.4), ...stem(shoot, 11, 8, COL.leaf, 0.5, 1.6),
+      ...leaf(shoot[24][0], shoot[24][1], 34, 15, -s.shoot - 24, { alpha: 0.6 }), ...leaf(shoot[24][0], shoot[24][1], 34, 15, -s.shoot + 24, { alpha: 0.6 }),
+      ...shape(cell(x, y, 30, 21, 6, 0, 0.05), '#c9a36a', 0.9, 1.6),
+      ...low(shoot, 1, 9, 5.5), ...low(root, -1, 9, 5),
+      capOff ? svg('path', { d: `M${tip[0]},${tip[1] - 6} v12`, stroke: INK, 'stroke-width': 2 }) : svg('g', {}, ...shape(blade(tip[0] - Math.cos(aim) * 2, tip[1] - Math.sin(aim) * 2, 11, 9, (aim * 180) / Math.PI, 0.4, true), COL.wood, 0.8, 1.2)),
+      soft(24, 40, 'pot laid on its side'),
+      ink(166, 160, 'shoot'), ink(62, 116, 'root', { anchor: 'middle' }),
+      words(388, 26, `${hours} hours`, { as: 'title', anchor: 'end', color: INK, edge: 'none' }),
+      ink(388, 50, `shoot up ${Math.round(s.shoot)}°`, { anchor: 'end', color: deep(COL.leaf) }),
+      ink(388, 68, `root down ${Math.round(s.root)}°`, { anchor: 'end', color: deep(COL.wood) }),
+      svg('circle', { cx: 21, cy: 238, r: 3.6, fill: COL.hormone, stroke: INK, 'stroke-width': 0.7 }), ink(30, 242, 'auxin collects on', { color: deep(COL.hormone) }), ink(30, 257, 'the lower side', { color: deep(COL.hormone) }),
+      // The cap, close up: its starch grains lie on whichever side is lowest.
+      ...(capOff
+        ? [...lines(272, 206, ['cap cut off: nothing', 'to feel which way'])]
+        : [
+          ...shape(blade(ix - Math.cos(aim) * 36, iy - Math.sin(aim) * 36, 78, 66, (aim * 180) / Math.PI, 0.45, true), COL.wood, 0.25, 1.6),
+          ...[-16, -8, 0, 8, 16, -11, -3, 5, 12].map((dx, i) => svg('circle', { cx: ix + dx, cy: iy + (i < 5 ? 25 - (dx * dx) / 45 : 17 - (dx * dx) / 45), r: 4, fill: '#f3ecd2', stroke: INK, 'stroke-width': 1 })),
+          ...lines(286, 196, ['root cap:', 'heavy grains', 'settle low'], soft, { anchor: 'end' }),
+        ]),
     );
     if (!open()) return;
     f.readout.textContent = hours === 0

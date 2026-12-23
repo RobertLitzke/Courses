@@ -42,7 +42,7 @@ const make = (ctx: FigureContext, _goal?: string, options?: Options): FigureHand
   const o = (options ?? { stage: 1, sounds: [] }) as SoundOptions;
   const rules = LATEST_RULES;
   const riff = riffById(o.riff ?? 69) ?? RIFFS[0];
-  const sound = player(ctx.closed, riff, o.stage);
+  const sound = player(ctx.closed, riff, o.stage, 'Press a sound and it shows here');
   let on = -1;
   const note = el('p.note', {}, `Press one to hear it. ${riff.title} loops on each.`);
   const buttons = o.sounds.map((s, i) =>

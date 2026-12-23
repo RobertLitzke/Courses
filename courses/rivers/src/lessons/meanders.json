@@ -455,7 +455,7 @@
         {
           "type": "interactive_diagram",
           "id": "meanders-teacup",
-          "caption": "A stirred teacup from above (left) and cut in half (right) in the seconds after the spoon comes out. The upper slider sets how hard it was stirred; Play runs the seconds. Watch the leaves on the bottom, and the red arrows of the slow loop across the cup. A model: the swirl dies away in about ten seconds, and a gentle stir drives a much weaker loop than a hard one.",
+          "caption": "A stirred teacup from above (left) and cut in half (right) in the seconds after the spoon comes out. The upper slider sets how hard it was stirred; Play runs the seconds. Watch the leaves on the bottom, and the orange arrows of the slow loop across the cup. A model: the swirl dies away in about ten seconds, and a gentle stir drives a much weaker loop than a hard one.",
           "task": "Stir hard, then play, and watch where the leaves go",
           "goal": "gather",
           "aspect_ratio": 1.74
@@ -467,7 +467,7 @@
         {
           "type": "diagram",
           "id": "meanders-pushes",
-          "caption": "The two pushes on the water near the top and at the bottom of a stirred cup. The push toward the middle (grey) is the same at both depths. The swirl's outward push (red) is strong near the top and weak at the bottom, where friction with the cup slows the water.",
+          "caption": "The two pushes on the water near the top and at the bottom of a stirred cup. The push toward the middle (dark) is the same at both depths. The swirl's outward push (orange) is strong near the top and weak at the bottom, where friction with the cup slows the water.",
           "aspect_ratio": 2
         },
         {
@@ -481,7 +481,7 @@
         {
           "type": "diagram",
           "id": "meanders-section",
-          "caption": "A river bend seen from above, and cut across at its sharpest point, looking downstream, so the outside bank is on the left. Red arrows are the flow; fast surface water runs toward the outside bank and down it, and the flow along the bed returns toward the inside. Depths are exaggerated about ten times.",
+          "caption": "A river bend seen from above, and cut across at its sharpest point, looking downstream, so the outside bank is on the left. Orange arrows are the flow; fast surface water runs toward the outside bank and down it, and the flow along the bed returns toward the inside. Depths are exaggerated about ten times.",
           "aspect_ratio": 1.6
         },
         {
@@ -518,7 +518,7 @@
         {
           "type": "interactive_diagram",
           "id": "meanders-migrate",
-          "caption": "A river meandering across its floodplain, seen from above, over a few centuries. The chips set what holds the banks: forest roots, bare banks or riprap. Play runs the years. The pale brown lines are where the channel ran 25, 50, 75 and 100 years before. A model: each stretch of bank moves at a rate set by the bend of the river just upstream of it, with the bank's strength as a brake.",
+          "caption": "A river meandering across its floodplain, seen from above, over a few centuries. The chips set what holds the banks: forest roots, bare banks or riprap. Play runs the years. The brown lines are where the channel ran 25, 50, 75 and 100 years before, and the dashed line is year 0. A model: each stretch of bank moves at a rate set by the bend of the river just upstream of it, with the bank's strength as a brake.",
           "task": "Guess which way the loops travel, then play until the river cuts off a loop",
           "goal": "cutoff",
           "aspect_ratio": 1.67
@@ -581,7 +581,7 @@
         {
           "type": "interactive_diagram",
           "id": "meanders-braid",
-          "caption": "A river seen from above (top) and its place on Leopold and Wolman's chart (bottom, the red dot). The upper slider sets the slope, the lower one the supply of sand and gravel. A sketch of the rule for a river carrying 300 cubic metres a second when full to the top of its banks, about three times the Snoqualmie's average flow at Carnation. The dashed lines are the edges of braiding (brown) and meandering (blue); the effect of sediment supply is a rough model.",
+          "caption": "A river seen from above (top) and its place on Leopold and Wolman's chart (bottom, the orange dot). The upper slider sets the slope, the lower one the supply of sand and gravel. A sketch of the rule for a river carrying 300 cubic metres a second when full to the top of its banks, about three times the Snoqualmie's average flow at Carnation. The dashed lines are the edges of braiding (brown) and meandering (blue); the effect of sediment supply is a rough model.",
           "task": "Make the river braid, then make it meander",
           "goal": "both",
           "aspect_ratio": 1.54
@@ -678,7 +678,7 @@
         {
           "type": "diagram",
           "id": "meanders-avulsion",
-          "caption": "An avulsion, cut across a valley floor. Blue is the river's water, brown its sediment, and the grey-brown the floodplain. A river that builds its bed up above the land beside it can be tipped out of its channel by a jam during a flood, and takes the lower ground. Heights exaggerated.",
+          "caption": "An avulsion, cut across a valley floor. Blue is the river's water, brown its sediment, and the gray-green the floodplain. A river that builds its bed up above the land beside it can be tipped out of its channel by a jam during a flood, and takes the lower ground. Heights exaggerated.",
           "aspect_ratio": 1.67
         },
         {

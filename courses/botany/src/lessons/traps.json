@@ -10,7 +10,8 @@
       "title": "One of the most wonderful plants",
       "blocks": [
         {"type": "text", "text": "In 1875 Charles Darwin published a book on plants that eat animals. Of the Venus flytrap he wrote that, from the rapidity and force of its movements, it is one of the most wonderful plants in the world. Each of its leaves ends in a pair of lobes hinged like a book, edged with stiff teeth and lined with a few short trigger hairs. An insect walks in after the sweet nectar on the rim; the lobes slam shut in about a tenth of a second, the teeth interlock like bars, and over the next week the leaf digests it."},
-        {"type": "text", "text": "Plants have no nerves and no muscles, yet the flytrap senses a touch, decides whether it is food, and moves faster than most animals blink."},
+        {"type": "text", "text": "Plants have no nerves and no muscles, yet the flytrap senses a touch, decides whether it is food, and moves faster than most animals blink."}
+,
         {"type": "diagram", "id": "photo", "caption": "A young Venus flytrap trap, open, with the short trigger hairs on the inside of each lobe.", "options": {"photo": "flytrap", "aspect": 1}}
       ]
     },
@@ -26,7 +27,7 @@
       "blocks": [
         {"type": "text", "text": "At Darwin's request, in 1873, the physiologist John Burdon-Sanderson laid electrodes[^electrodes] on a flytrap leaf and touched a trigger hair. He recorded a spike of voltage running across the leaf, like a nerve impulse in an animal. In plants, as in nerves, such a spike passes because charged atoms of salts, chiefly calcium, chloride and potassium, rush across cell membranes (lesson 5's membranes, which control what passes)."},
         {"type": "text", "text": "One spike doesn't shut the trap. A raindrop or a blown seed could touch one hair once. The leaf keeps a memory of the spike that fades over about half a minute, and only a second spike while the memory lasts shuts it. In 2016 Rainer Hedrich's group in Würzburg went further: after it shuts, the trap keeps counting. An insect struggling inside sets off spike after spike, and at about five the trap starts to make digestive enzymes and the channels to absorb what it digests. A trap that caught a pebble reopens within a day; one that caught a fly stays shut for a week."},
-        {"type": "interactive_diagram", "id": "flytrap", "caption": "A flytrap leaf's memory of touches. A model.", "task": "Guess; let one touch fade, then feed the trap", "goal": "digest", "aspect_ratio": 1.74}
+        {"type": "interactive_diagram", "id": "flytrap", "caption": "A flytrap leaf's memory of touches. A model.", "task": "Let one touch fade, then feed the trap", "goal": "digest", "aspect_ratio": 1.74}
       ]
     },
     {

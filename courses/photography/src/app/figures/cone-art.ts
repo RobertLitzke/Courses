@@ -9,7 +9,7 @@ import { GLOW, LOOK, beam, element, iris } from './look';
 
 export const W = 400;
 export const H = 400;
-/** The lens axis, the lens, the sensor, and the scale of distances. */
+/** The lens axis, the lens, the sensor, and the scale of distances (across from the right: paintCone turns the bench round). */
 export const AXIS = 80;
 export const LENS = 262;
 export const SENSOR = 346;
@@ -25,7 +25,7 @@ const LOUPE = { x: 346, y: 254, r: 31, zoom: 11 } as const;
 const BIRD = { x: 142, y: 304 } as const;
 
 export interface View {
-  /** The light's place along the scale, and the focused distance's. */
+  /** The light's place along the scale, and the focused distance's, from the right. */
   x: number; focusX: number;
   /** The sharp band's ends on the scale. */
   band: readonly [number, number];
@@ -42,6 +42,11 @@ export interface View {
 const roundRect = (c: Ctx, x: number, y: number, w: number, h: number, r: number) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 
 export function paintCone(c: Ctx, art: Stage, v: View): void {
+  // The bench is drawn with its light on the left and shown the other way
+  // round, so that farther is to the right, the way the slider runs.
+  c.save();
+  c.translate(W, 0);
+  c.scale(-1, 1);
   art.still(c, 'room', room);
   // The band of distances that looks sharp, on the scale.
   const [near, far] = v.band;
@@ -90,6 +95,7 @@ export function paintCone(c: Ctx, art: Stage, v: View): void {
   glow(c, v.x, AXIS, 24, '#ffbe57', 0.85);
   c.fillStyle = '#fff6df';
   c.beginPath(); c.arc(v.x, AXIS, 3.4, 0, 7); c.fill();
+  c.restore();
 
   c.save();
   roundRect(c, PRINT.x, PRINT.y, PRINT.w, PRINT.h, 3);
@@ -201,8 +207,8 @@ function twig(c: Ctx): void {
   sweep(c, [[176, 354], [196, 360], [216, 372]]); c.strokeStyle = '#3c302b'; c.lineWidth = 4; c.stroke();
 }
 
-/** A bluebird about 150 tall, facing left, its feet 54 below the origin. */
-function bluebird(c: Ctx): void {
+/** A bluebird about 150 tall, facing left, its feet 54 below the origin. Without `lit`, it has no light of its own: no gleam along the back or in the eye. */
+export function bluebird(c: Ctx, lit = true): void {
   c.lineCap = 'round';
   // Tail, behind.
   shape(c, [[24, 26], [44, 18], [64, 72], [56, 80], [46, 77]], ramp(c, 24, 20, 62, 78, [[0, '#2f5fa8'], [1, '#1b355f']]));
@@ -259,13 +265,16 @@ function bluebird(c: Ctx): void {
   for (let i = 0; i < 6; i++) { c.strokeStyle = fade('#a6cbf5', 0.5); c.lineWidth = 1.2; c.beginPath(); c.arc(-3 + i * 5.6, -14 + i * 4.2, 6, 0.4, 2); c.stroke(); }
   c.restore();
   // Light from the evening sky along the back.
-  c.strokeStyle = fade('#cfe4ff', 0.7); c.lineWidth = 1.6;
-  c.beginPath(); c.moveTo(-40, -61); c.bezierCurveTo(-26, -70, -12, -62, -6, -52); c.bezierCurveTo(4, -36, 26, -18, 34, 2); c.stroke();
+  if (lit) {
+    c.strokeStyle = fade('#cfe4ff', 0.7); c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(-40, -61); c.bezierCurveTo(-26, -70, -12, -62, -6, -52); c.bezierCurveTo(4, -36, 26, -18, 34, 2); c.stroke();
+  }
   // Bill and eye.
   shape(c, [[-49, -50], [-63, -43], [-48, -41]], '#22242a');
   c.strokeStyle = '#6a6f7a'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(-61, -44); c.lineTo(-48, -46); c.stroke();
   c.fillStyle = mix('#22406f', '#000000', 0.2); c.beginPath(); c.ellipse(-35, -50, 6.6, 5.8, 0, 0, 7); c.fill();
   c.fillStyle = '#0c0d10'; c.beginPath(); c.arc(-35.4, -50, 4.6, 0, 7); c.fill();
+  if (!lit) return;
   c.fillStyle = '#ffffff'; c.beginPath(); c.arc(-37, -51.8, 1.4, 0, 7); c.fill();
 }
 

@@ -30,9 +30,9 @@ export interface ShotFrame {
 /** One animation frame from now: the photo view draws on the next one. */
 const nextFrame = () => new Promise<void>((done) => requestAnimationFrame(() => done()));
 
-/** The figure's body for `photo`, with room for `lines` lines of readout. */
-export function shotFrame(photo: Photo, lines = 3): ShotFrame {
-  const view = photoView(photo);
+/** The figure's body for `photo`, with room for `lines` lines of readout, and a strip of card `strip` high under the print. */
+export function shotFrame(photo: Photo, lines = 3, strip = 0): ShotFrame {
+  const view = photoView(photo, strip);
   const f = frame({ drawing: view.node, lines });
   f.node.classList.add('shot-body');
   return {

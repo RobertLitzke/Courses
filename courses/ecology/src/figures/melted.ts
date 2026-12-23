@@ -3,8 +3,11 @@
 // warms as well.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { apart, block, chart, deep } from './chart';
+import { COL, figure, guessFirst, toggles } from './kit';
+import { LOOK } from './look';
+import { row } from './shapes';
 
 const W = 400;
 
@@ -47,30 +50,45 @@ export function coast(o: Stars): { mussels: number[]; urchins: number[]; kelp: n
   return out;
 }
 
+/**
+ * What the reader should be able to work out: the sunflower star was holding
+ * the kelp up by eating what eats it, while the ochre star's loss is felt on
+ * the shore instead. The dashes keep the kelp of a coast that lost nothing.
+ */
 export const meltedFigure = figure(['kelp'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 276, 5);
   const g = svg('g');
   f.svg.append(g);
   const o: Stars = { ochre: true, sunflower: true, warm: false };
+  const kept = coast(o);
+  const URCHIN = '#a8448f';
   const paint = () => {
+    const { ink, soft } = LOOK;
     const run = coast(o);
-    const a = axes({ x: 40, y: 20, w: 346, h: 150, xmin: START, xmax: END, ymin: 0, ymax: 100, xticks: [2010, 2013, 2016, 2019, 2022], yticks: [0, 50, 100], xlabel: 'year', ylabel: 'kelp and mussels, %; urchins per m²', ink: COL.ink, grid: COL.grid });
-    const at = (arr: number[], k = 1) => arr.map((v, i) => [START + i / 12, v * k] as [number, number]);
+    const a = chart({ x: 34, y: 30, w: 276, h: 168, across: { from: START, to: END, marks: [2010, 2013, 2016, 2019, 2022].map((y): [number, string] => [y, String(y)]) }, up: { from: 0, to: 100, marks: [0, 50, 100], name: 'Kelp and mussels, %; urchins per square meter' } });
+    const at = (arr: number[]) => arr.map((v, i) => [START + i / 12, v] as const);
+    const end = run.kelp.length - 1;
+    const wasted = !o.ochre || !o.sunflower;
+    const ends = apart([run.kelp[end], run.urchins[end], run.mussels[end]].map((v) => a.Y(v) + 4));
+    const urchins = run.urchins[end];
     redraw(g,
-      ...a.parts,
-      !o.ochre || !o.sunflower ? line(a.X(WASTING), a.Y(0), a.X(WASTING), a.Y(100), COL.heat, 1, { 'stroke-dasharray': '2 3' }) : null,
-      !o.ochre || !o.sunflower ? small(a.X(WASTING) + 4, a.Y(94), 'wasting', { fill: COL.heat }) : null,
-      o.warm ? svg('rect', { x: a.X(2014), y: a.Y(100), width: a.X(2017) - a.X(2014), height: a.Y(0) - a.Y(100), fill: COL.heat, opacity: 0.07 }) : null,
-      a.path(at(run.kelp), COL.plant, 2.4),
-      a.path(at(run.urchins), COL.rose, 2),
-      a.path(at(run.mussels), COL.rival, 1.6, { 'stroke-dasharray': '5 3' }),
-      ...legend(40, 212, [{ text: 'kelp canopy', color: COL.plant }, { text: 'urchins', color: COL.rose }, { text: 'mussel cover', color: COL.rival, dash: true }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      ...a.ground,
+      ...(o.warm ? [block(a.X(2014), 30, a.X(2017) - a.X(2014), 168, COL.heat, { opacity: 0.13 }), soft(a.X(2015.5), 130, 'warm sea', { anchor: 'middle', color: deep(COL.heat) })] : []),
+      ...(wasted || o.warm ? [a.curve(at(kept.kelp), COL.plant, 1.2, '3 3')] : []),
+      ...a.ridge(at(run.kelp), COL.plant, { fill: 0.42 }),
+      a.curve(at(run.urchins), URCHIN),
+      a.curve(at(run.mussels), COL.rival, 2, '6 3'),
+      ...(wasted ? [a.moment(WASTING, LOOK.color.ink), soft(a.X(WASTING) - 5, 130, 'stars die', { anchor: 'end' })] : []),
+      ...(['kelp', 'urchins', 'mussels'] as const).map((w, i) => ink(316, ends[i], w, { color: deep([COL.plant, URCHIN, COL.rival][i]) })),
+      // A square meter of the seafloor at the end, urchin by urchin.
+      soft(8, 246, `One square meter in ${END}`),
+      soft(8, 262, `${Math.round(urchins)} urchin${Math.round(urchins) === 1 ? '' : 's'}`),
+      ...Array.from({ length: 3 }, (_, k) => row('urchin', 170, 236 + k * 13, Math.max(0, Math.min(20, Math.round(urchins) - k * 20)), 1, 11.5, 11, URCHIN)).flat(),
     );
     if (!open()) return;
     const n = run.kelp.length - 1;
     const kelp = run.kelp[n];
-    f.readout.textContent = `By ${END}: kelp at ${Math.round(kelp)}% of its old canopy, ${Math.round(run.urchins[n])} urchins per square metre, mussels over ${Math.round(run.mussels[n])}% of the shore patch. ${!o.sunflower ? 'With no sunflower stars, urchins multiply and graze the kelp away.' : o.warm ? 'The warm years thin the kelp, but the urchins are kept in check and it grows back.' : 'The sunflower stars keep the urchins few.'}${!o.ochre ? ' Without ochre stars, mussels spread over the shore.' : ''}`;
+    f.readout.textContent = `By ${END}: kelp at ${Math.round(kelp)}% of its old canopy, ${Math.round(run.urchins[n])} urchins per square meter, mussels over ${Math.round(run.mussels[n])}% of the shore patch. ${!o.sunflower ? 'With no sunflower stars, urchins multiply and graze the kelp away.' : o.warm ? 'The warm years thin the kelp, but the urchins are kept in check and it grows back.' : 'The sunflower stars keep the urchins few.'}${!o.ochre ? ' Without ochre stars, mussels spread over the shore.' : ''}`;
     if (!o.sunflower && kelp < 20) t.done();
   };
   const sw = toggles(['Ochre stars survive', 'Sunflower stars survive', 'Warm years 2014 to 2016'], [true, true, false], (on) => { o.ochre = on[0]; o.sunflower = on[1]; o.warm = on[2]; paint(); });

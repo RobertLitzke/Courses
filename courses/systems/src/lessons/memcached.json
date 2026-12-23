@@ -60,7 +60,7 @@
         {
           "type": "interactive_diagram",
           "id": "memcached-flow",
-          "caption": "Cache-aside at 20,000 reads a second, through a pool of 16 memcached servers, in front of a database with a capacity of 4,000 reads a second (the dots run at a two-hundredth of that rate, in slow motion). Blue dots are requests and green dots are responses. A request answered at the cache is a hit, and one that proceeds to the database is a miss.",
+          "caption": "Cache-aside at 20,000 reads a second, through a pool of 16 memcached servers, in front of a database with a capacity of 4,000 reads a second (the drawing runs at one three-hundredth of that rate, in slow motion). Blue marks are requests and green marks are responses. Amber squares are reads waiting at the database. A request answered at the cache is a hit, and one that proceeds to the database is a miss.",
           "goal": "ninetynine",
           "task": "Estimate how much the database load falls when the hit rate rises from 90% to 99%, then raise the hit rate to 99%.",
           "aspect_ratio": 2.9
@@ -114,7 +114,7 @@
         {
           "type": "interactive_diagram",
           "id": "memcached-ring",
-          "caption": "Keys hashed onto a circle. With modulo n hashing, keys move to new servers almost entirely; on a ring, only the keys on the new server's arc change hands.",
+          "caption": "Keys hashed onto a circle. With modulo n hashing, keys move to new servers almost entirely; on a ring, only the keys on the new server's arc change hands. The drawing shows 240 keys; the percentage is for 10,000.",
           "goal": "both",
           "task": "Add a server with modulo n hashing, then switch to the ring and add one there.",
           "aspect_ratio": 1.47

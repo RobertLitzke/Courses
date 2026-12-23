@@ -2,14 +2,19 @@
 // by another sine (the modulator) hundreds of times a second. The spectrum
 // grows sidebands either side of the carrier, spaced by the modulator's
 // frequency, with heights from Bessel functions of the index (how far it swings).
+//
+// For: working out why one ratio sounds like a note and another like a bell:
+// whether the new lines land on the note's harmonics or between them.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { sounder } from '../audio/tone';
-import { choices, COL, figure, frame, hz, slider } from './kit';
+import { choices, figure, hz, slider, trace } from './kit';
+import { beamLine, LIT, LOOK, TONE } from './look';
+import { rule } from './parts';
 
 const W = 400;
-const H = 220;
+const H = 286;
 const CARRIER = 220;
 export const RATIOS = [1, 2, 3.5, 1.4];
 
@@ -41,12 +46,14 @@ export function fmSpectrum(ratio: number, index: number): { at: number; size: nu
 /** Do all the lines sit on harmonics of one note? A whole-number ratio, near enough. */
 export const harmonic = (ratio: number) => Math.abs(ratio - Math.round(ratio)) < 1e-6;
 
-const X0 = 30;
-const X1 = 385;
+const X0 = 18;
+const X1 = 382;
+const BASE = 236;
+const TALL = 104;
 const xOf = (m: number) => X0 + ((X1 - X0) * m) / 8;
 
 export const sidebandsFigure = figure(['clang'], (ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 5, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   let ratio = 1;
@@ -70,15 +77,33 @@ export const sidebandsFigure = figure(['clang'], (ctx, t) => {
   });
   const paint = () => {
     const spec = fmSpectrum(ratio, index);
-    const grid = Array.from({ length: 8 }, (_, i) => svg('line', { x1: xOf(i + 1), y1: 60, x2: xOf(i + 1), y2: 180, stroke: COL.grid, 'stroke-dasharray': '2 3' }));
+    const { cream, pale } = LOOK;
+    // The first pair's distance from the carrier, and the tallest line that came back up from below zero.
+    const [from, to] = [xOf(1), xOf(1 + ratio)];
+    const under = index === 0 || harmonic(ratio) ? [] : [-1, -2, -3].map((k) => 1 + k * ratio).filter((m) => m < 0)
+      .map((m) => spec.find((l) => Math.abs(l.at + m) < 1e-3)).filter((l) => l !== undefined && l.size > 0.08);
+    const fold = under.sort((a, b) => b!.size - a!.size)[0];
+    const wave = (x: number) => Math.sin(2 * Math.PI * 5 * x + index * Math.sin(2 * Math.PI * 5 * ratio * x));
     redraw(g,
-      ...grid,
-      ...spec.map((l) => svg('line', { x1: xOf(l.at), y1: 180, x2: xOf(l.at), y2: 180 - l.size * 120, stroke: Math.abs(l.at - 1) < 1e-6 ? COL.wave : COL.harmonic, 'stroke-width': 4 })),
-      svg('line', { x1: X0, y1: 180, x2: X1, y2: 180, stroke: COL.ink }),
-      ...[1, 2, 3, 4, 6, 8].map((m) => small(xOf(m), 196, hz(CARRIER * m), { anchor: m === 8 ? 'end' : 'middle', soft: true })),
-      label(X0, 18, `Carrier ${hz(CARRIER)}, modulator ×${ratio}, index ${index}`, { bold: true }),
-      small(X0, 40, 'dotted lines: the harmonics of the note', { soft: true }),
-      small(200, 214, 'frequency', { anchor: 'middle', soft: true }),
+      cream(X0, 22, 'The wave', { color: LIT.wave }),
+      pale(X1, 22, `five cycles of a ${hz(CARRIER)} carrier`, { anchor: 'end' }),
+      beamLine(trace(wave, X0, 54, X1 - X0, 21, 900), LIT.wave, 1.8),
+      cream(X0, 101, 'Its spectrum', { color: LIT.harmonic }),
+      pale(X1, 101, `modulator ×${ratio}, index ${index}`, { anchor: 'end' }),
+      ...Array.from({ length: 8 }, (_, i) => rule(xOf(i + 1), BASE - TALL - 6, xOf(i + 1), BASE, TONE.pale, 1.2, '2 4', 0.55)),
+      ...spec.map((l) => beamLine(`M${xOf(l.at).toFixed(1)},${BASE - 1}V${(BASE - Math.max(2, l.size * TALL)).toFixed(1)}`, Math.abs(l.at - 1) < 1e-6 ? LIT.wave : LIT.harmonic, 3.4)),
+      rule(X0, BASE, X1, BASE, TONE.pale, 1.2),
+      ...(index > 0 ? [
+        svg('path', { d: `M${from + 5},${BASE - TALL - 15}l-5,4l5,4M${from},${BASE - TALL - 11}H${to}m-5,-4l5,4l-5,4`, fill: 'none', stroke: TONE.cream, 'stroke-width': 1.3 }),
+        cream(to + 7, BASE - TALL - 7, `${hz(CARRIER * ratio)} apart`),
+      ] : []),
+      // Its name stands clear above it, with a line straight down to it.
+      ...(fold ? [
+        rule(xOf(fold.at), BASE - TALL + 26, xOf(fold.at), BASE - fold.size * TALL - 6, TONE.cream, 1.3),
+        cream(Math.max(X0, xOf(fold.at) - 34), BASE - TALL + 20, 'folded back', { edge: '#1b1730' }),
+      ] : []),
+      ...[1, 2, 3, 4, 6, 8].map((m) => pale(xOf(m), BASE + 17, m < 6 ? `${CARRIER * m}` : `${(CARRIER * m).toLocaleString('en-US')}${m === 8 ? ' Hz' : ''}`, { anchor: m === 8 ? 'end' : 'middle' })),
+      pale(X0, BASE + 38, 'dotted lines: the harmonics of the note'),
     );
     f.readout.textContent = index === 0
       ? 'With no modulation the carrier is a plain sine: one line. Turn up the index.'

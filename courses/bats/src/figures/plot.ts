@@ -4,7 +4,7 @@
 // belong in Didactics once someone moves them.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, small, type P } from 'didactics/draw';
+import { line, polyline, small, type P } from 'didactics/draw';
 
 export interface AxesOptions {
   /** The plotting box in drawing units. */
@@ -64,21 +64,6 @@ export function axes(o: AxesOptions): Axes {
     path: (pts, color, width = 2, extra = {}) => polyline(pts.map(at), color, width, extra),
     dots: (pts, color, r = 2.8) => pts.filter((p) => p[1] >= o.ymin && p[1] <= o.ymax * 1.0001).map((p) => svg('circle', { cx: X(p[0]), cy: Y(p[1]), r, fill: color, stroke: '#fbf8ef', 'stroke-width': 0.8 })),
   };
-}
-
-/** A key: a short line or dot and its words, in a row from (x, y). */
-export function legend(x: number, y: number, items: readonly { text: string; color: string; dot?: boolean; dash?: boolean }[], gap = 12): SVGElement[] {
-  const out: SVGElement[] = [];
-  let at = x;
-  for (const it of items) {
-    out.push(it.dot
-      ? svg('circle', { cx: at + 5, cy: y - 3, r: 3, fill: it.color })
-      : line(at, y - 3, at + 12, y - 3, it.color, 2.5, it.dash ? { 'stroke-dasharray': '3 2' } : {}));
-    const t = small(at + 16, y, it.text);
-    out.push(t);
-    at += 22 + it.text.length * 4.6 + gap;
-  }
-  return out;
 }
 
 /** A row of chips of which exactly one is on, as a radio group. */
@@ -165,19 +150,4 @@ export function run(f: (y: number[]) => number[], y0: number[], dt: number, step
     out.push(y);
   }
   return out;
-}
-
-/** Words in a drawing, wrapped to lines of about `chars` characters, from (x, y) down. */
-export function wrapped(x: number, y: number, text: string, chars: number, style: Parameters<typeof label>[3] = {}, lineHeight = 12): SVGElement[] {
-  const words = text.split(' ');
-  const lines: string[] = [];
-  let cur = '';
-  for (const w of words) {
-    if ((cur + ' ' + w).trim().length > chars && cur) {
-      lines.push(cur);
-      cur = w;
-    } else cur = (cur + ' ' + w).trim();
-  }
-  if (cur) lines.push(cur);
-  return lines.map((l, i) => label(x, y + i * lineHeight, l, { size: 'small', ...style }));
 }

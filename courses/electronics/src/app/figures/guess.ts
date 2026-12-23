@@ -9,9 +9,9 @@
 // tempting rather than a cross.
 
 import { el, svg } from 'didactics/dom';
-import { label } from 'didactics/draw';
 import { choices, COL, lockIn } from './kit';
 import type { Task } from 'didactics/figure';
+import { INK, LOOK } from './look';
 
 export interface GuessOptions {
   question: string;
@@ -83,15 +83,16 @@ export interface MeterFace {
   show(reading: string, unit: string, mode: string): void;
 }
 
-/** A multimeter's face, `w` wide, with its top-left corner at x, y. */
+/** A multimeter's face, `w` wide, with its top-left corner at x, y: a dark case and a pale screen, `w` + 14 across. */
 export function meterFace(x: number, y: number, w = 96): MeterFace {
-  const h = w * 0.56;
-  const value = label(x + w - 12, y + h * 0.74, '', { anchor: 'end', attrs: { 'font-size': w * 0.2, 'font-family': 'var(--mono)', fill: COL.ink } });
-  const unit = label(x + w - 10, y + h * 0.74, '', { size: 'note', attrs: { 'font-family': 'var(--mono)' } });
-  const mode = label(x + 12, y + 19, '', { size: 'small', bold: true });
+  const h = Math.max(54, w * 0.58);
+  const value = LOOK.ink(x + w - 9, y + h - 14, '', { anchor: 'end' });
+  value.style.cssText = `font: 600 ${(w * 0.21).toFixed(1)}px var(--mono)`;
+  const unit = LOOK.ink(x + w - 6, y + h - 14, '');
+  const mode = LOOK.soft(x + 13, y + 22, '');
   const node = svg('g', { class: 'meter-face' },
-    svg('rect', { x, y, width: w + 14, height: h, rx: 7, fill: '#f0b23e', stroke: COL.ink, 'stroke-width': 1.6 }),
-    svg('rect', { x: x + 6, y: y + 6, width: w + 2, height: h - 12, rx: 3, fill: '#c9d4b8', stroke: COL.ink, 'stroke-width': 1 }),
+    svg('rect', { x, y, width: w + 14, height: h, rx: 7, fill: '#23483c', stroke: INK, 'stroke-width': 1.3 }),
+    svg('rect', { x: x + 6, y: y + 6, width: w + 2, height: h - 12, rx: 3, fill: '#e3ead2', stroke: INK, 'stroke-width': 0.8 }),
     value, unit, mode,
   ) as SVGGElement;
   return {
@@ -99,7 +100,8 @@ export function meterFace(x: number, y: number, w = 96): MeterFace {
     show(reading, u, m) {
       value.textContent = reading;
       unit.textContent = u;
-      mode.textContent = m;
+      // The mode is left out where it would only say the unit again.
+      mode.textContent = m === u ? '' : m;
     },
   };
 }

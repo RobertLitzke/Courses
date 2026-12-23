@@ -1,13 +1,19 @@
 // Lesson 2, where water and air live: what the pores of a soil hold once it
 // has drained, rain soaking in or pooling, and a bed drying out in summer.
 
-import { el, svg } from 'didactics/dom';
-import { label, redraw, small, still } from 'didactics/draw';
+import { svg } from 'didactics/dom';
+import { redraw } from 'didactics/draw';
+import { pills } from 'didactics/figure';
 import { mixOf, type Mix } from '../../core/soil';
 import { available, availableMm, daysOfWater, hydraulics, storm } from '../../core/water';
+import { axes } from '../../../../../models/diagram-art/src/axes';
 import { wander } from '../../../../../models/diagram-art/src/paint';
-import { COL, figure, frame, slider, tint } from './kit';
+import { glide } from '../../../../../models/diagram-art/src/sheet';
+import { stage, stir, type Stage } from '../../../../../models/diagram-art/src/stage';
+import { SKY_EDGE } from './crumb-art';
+import { COL, figure, frame, slider } from './kit';
 import { grit, LOOK, pathOf, WATER, type Pt } from './look';
+import { BED_H, BED_W, DEEP, LENS, paintShower, TOP, type Shower } from './rain-art';
 
 const f1 = (n: number) => n.toFixed(1);
 
@@ -18,14 +24,8 @@ const SOILS: { name: string; mix: Mix; body: string }[] = [
   { name: 'Clay', mix: mixOf(25, 50), body: '#8a4d33' },
 ];
 
-/** A row of chips, one picked, that calls `onPick` with the index. */
-function chipRow(names: string[], at: number, onPick: (i: number) => void): HTMLElement {
-  const chips = names.map((n, i) => el('button.chip', { type: 'button', className: i === at ? 'chip on' : 'chip', onclick: () => {
-    chips.forEach((c, k) => c.classList.toggle('on', k === i));
-    onPick(i);
-  } }, n));
-  return el('div.chips', {}, chips);
-}
+/** The dark behind words on a bed. */
+const SOIL_EDGE = 'rgba(24, 15, 8, 0.72)';
 
 /** A seedling standing at (x, y), its leaves drooping by `droop` (0 fresh to 1 wilted). */
 export function plant(x: number, y: number, droop: number, scale = 1): SVGElement {
@@ -134,93 +134,101 @@ export const poresFigure = figure(['more'], (_ctx, t) => {
 
 // ---- Rain ---------------------------------------------------------------------
 
-/** An hour of rain on a bed: how deep it soaks, and how much pools on top and runs off. */
-export const rainFigure = figure(['puddle'], (_ctx, t) => {
-  const W = 400;
-  const H = 236;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }), g);
+/** What the lens on each soil's pores says. */
+const PORES = ['wide gaps', 'gaps between crumbs', 'only thin films'];
+
+/**
+ * For: working out when a bed puddles, which is when rain falls faster than
+ * the soil's pores can take it in. A marquee: an hour of rain on 30 cm of soil
+ * cut open, with a lens on its pores (painted in rain-art.ts).
+ */
+export const rainFigure = figure(['puddle'], (ctx, t) => {
   let soil = 0;
   let rate = 10;
-  const paint = () => {
+  const stateOf = (): Shower => {
     const h = hydraulics(SOILS[soil].mix, 3);
     const s = storm(h, rate, 1);
-    const top = 70;
-    const depth = 140; // drawing units for 300 mm of soil
-    const front = Math.min(depth, (s.front / 300) * depth);
-    const shapes: SVGElement[] = [];
-    // Rain.
-    for (let i = 0; i < Math.round(rate / 2); i++) {
-      const x = 20 + ((i * 53) % 360);
-      const y = 10 + ((i * 29) % 40);
-      shapes.push(svg('line', { x1: x, y1: y, x2: x - 3, y2: y + 9, stroke: COL.water, 'stroke-width': 1.5, 'stroke-linecap': 'round' }));
-    }
-    shapes.push(svg('rect', { x: 20, y: top, width: 360, height: depth, fill: tint(COL.soil, 0.75) }));
-    shapes.push(svg('rect', { x: 20, y: top, width: 360, height: f1(front), fill: tint(COL.water, 0.5) }));
-    shapes.push(svg('line', { x1: 20, y1: f1(top + front), x2: 380, y2: f1(top + front), stroke: COL.water, 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
-    shapes.push(small(376, top + front - 5, `wet to ${Math.round(s.front / 10)} cm`, { anchor: 'end', fill: '#fff', bold: true }));
-    // A puddle, as deep as what pooled, and an arrow for runoff.
-    if (s.pooled > 0.5) {
-      const ph = Math.min(18, 2 + s.pooled / 2);
-      shapes.push(svg('path', { d: `M60,${top} q120,${-ph * 2} 280,0 z`, fill: COL.water, opacity: 0.85 }));
-      shapes.push(label(200, top - ph - 6, `${Math.round(s.pooled)} mm pooled or ran off`, { anchor: 'middle', bold: true, fill: COL.water }));
-    }
-    shapes.push(small(24, top + depth + 14, '30 cm', { soft: true }));
-    redraw(g, ...shapes);
+    return { soil, mix: SOILS[soil].mix, body: SOILS[soil].body, rate, front: Math.min(DEEP, (s.front / 300) * DEEP), pooled: s.pooled, ksat: h.ksat };
+  };
+  let to = stateOf();
+  let [front, pooled, run] = [to.front, to.pooled, 0];
+  const art: Stage = stage(BED_W, BED_H, (c) => paintShower(c, art, { ...to, front, pooled }, run), 0.5);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const over = svg('g');
+  art.svg.append(over);
+  const water = stir(art.node, ctx, (dt) => { run += dt; art.flow(); }, 6);
+  let from = [front, pooled];
+  const soak = glide((k) => {
+    [front, pooled] = [from[0] + (to.front - from[0]) * k, from[1] + (to.pooled - from[1]) * k];
+    art.paint();
+  }, 1.4);
+  const number = (x: number, name: string, value: string, color?: string) => [LOOK.pale(x, 299, name), LOOK.cream(x, 318, value, { as: 'title', ...(color ? { color } : {}) })];
+
+  const words = () => {
+    const s = storm(hydraulics(SOILS[soil].mix, 3), rate, 1);
+    const [fell, soaked, stood] = [Math.round(rate), Math.round(s.soaked), Math.round(s.pooled)];
+    const wet = Math.round(s.front / 10);
+    const y = TOP + to.front;
+    const takes = to.ksat < 10 ? to.ksat.toFixed(1) : String(Math.round(to.ksat));
+    redraw(over,
+      LOOK.cream(12, 22, 'an hour of rain', { edge: SKY_EDGE }),
+      ...[10, 20, 30].map((cm) => svg('path', { d: `M0,${TOP + (cm / 30) * DEEP}h9`, stroke: LOOK.color.cream, 'stroke-width': 1.3 })),
+      ...[10, 20].map((cm) => LOOK.cream(13, TOP + (cm / 30) * DEEP + 4, `${cm} cm`, { as: 'note', edge: SOIL_EDGE })),
+      LOOK.cream(150, y + 17, `wet to ${wet} cm`, { anchor: 'middle', edge: SOIL_EDGE }),
+      LOOK.cream(LENS.x, 130, PORES[soil], { anchor: 'middle', edge: SOIL_EDGE }),
+      ...number(14, 'rain', `${fell} mm/h`), ...number(104, 'when wet, takes', `${takes} mm/h`), ...number(228, 'soaked in', `${soaked} mm`, '#8cc4ea'), ...number(312, 'pooled', `${stood} mm`, stood ? '#8cc4ea' : undefined),
+    );
+    const name = SOILS[soil].name;
     f.readout.textContent = s.pooled > 0.5
-      ? `${SOILS[soil].name}: rain fell faster than the pores could take it in. Out of ${rate} mm, ${Math.round(s.soaked)} mm soaked in while ${Math.round(s.pooled)} mm pooled on top or ran off.`
-      : `${SOILS[soil].name}: all ${rate} mm of the hour's rain soaked in, wetting the bed ${Math.round(s.front / 10)} cm deep.`;
+      ? `${name}: rain fell faster than the pores could take it in. Out of ${fell} mm, ${soaked} mm soaked in while ${stood} mm pooled on top or ran off.`
+      : `${name}: all ${fell} mm of the hour’s rain soaked in, wetting the bed ${wet} cm deep.`;
     if (t.goal === 'puddle' && s.pooled > 0.5) t.done();
   };
+  const change = (slow: boolean) => {
+    from = [front, pooled];
+    to = stateOf();
+    words();
+    water.wake();
+    if (slow) { from = [0, 0]; return soak(); }
+    [front, pooled] = [to.front, to.pooled];
+    art.paint();
+  };
   f.controls.append(
-    chipRow(SOILS.map((s) => s.name), soil, (i) => { soil = i; paint(); }),
-    slider('Rain', 2, 60, 1, rate, (v) => `${v} mm/h`, (v) => { rate = v; paint(); }, 'water').node,
+    pills('Soil', { options: SOILS.map((s) => s.name), value: soil, onInput: (i) => { soil = i; change(true); } }).node,
+    slider('Rain', 2, 60, 1, rate, (v) => `${v} mm/h`, (v) => { rate = v; change(false); }, 'water').node,
   );
-  paint();
+  words();
   return f.node;
 });
 
 // ---- Drying out ---------------------------------------------------------------
 
 /**
- * Three beds soaked once and then drunk at 5 mm a day on a warm summer week:
- * the water a crop can still use in each, falling to nothing on the day it wilts.
+ * For: comparing how many days without rain each soil carries a crop. Three
+ * beds soaked once, then drunk at 5 mm a day in a warm summer week: the water a
+ * crop can still use, falling to nothing on the day it wilts.
  */
 export function dryingDiagram(): { node: HTMLElement } {
-  const W = 400;
-  const H = 220;
-  const s = still(W, H);
-  const x0 = 44;
-  const x1 = 380;
-  const y0 = 20;
-  const y1 = 180;
-  const X = (d: number) => x0 + (d / 14) * (x1 - x0);
-  const Y = (mm: number) => y1 - (mm / 50) * (y1 - y0);
-  s.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }));
-  for (const mm of [0, 10, 20, 30, 40, 50]) {
-    s.svg.append(svg('line', { x1: x0, y1: Y(mm), x2: x1, y2: Y(mm), stroke: COL.grid }), small(x0 - 5, Y(mm) + 3, String(mm), { anchor: 'end', soft: true }));
-  }
-  for (let d = 0; d <= 14; d += 2) s.svg.append(small(X(d), y1 + 14, String(d), { anchor: 'middle', soft: true }));
-  s.svg.append(
-    small(x1, y1 + 28, 'days without rain', { anchor: 'end', soft: true }),
-    small(x0 - 36, y1 + 28, 'runs dry on', { soft: true }),
-    small(x0 - 36, y0 - 6, 'mm a plant can still use', { soft: true }),
-  );
-  const ink: Record<string, string> = { Sandy: COL.sand, Loam: COL.leaf, Clay: COL.clay };
-  // Each line named where it starts, and the day it runs dry under its dot.
-  for (const soil of SOILS) {
+  const s = LOOK.still(400, 262);
+  const a = axes(LOOK, { x: 34, y: 34, w: 350, h: 166,
+    across: { from: 0, to: 14, marks: [0, 2, 4, 6, 8, 10, 12, 14], name: 'days without rain' },
+    up: { from: 0, to: 50, marks: [0, 10, 20, 30, 40, 50], name: 'water a plant can still use, mm' } });
+  s.svg.append(...a.ground);
+  const colors = [LOOK.deep(COL.sand), '#4a3524', LOOK.deep(COL.clay)];
+  SOILS.forEach((soil, i) => {
     const h = hydraulics(soil.mix, 3);
     const mm = availableMm(h, 300);
     const last = daysOfWater(h, 300, 5);
-    const c = ink[soil.name];
+    const [nx, ny] = [a.X(1.7), a.Y(mm - 1.7 * 5)];
     s.svg.append(
-      svg('path', { d: `M${X(0)},${f1(Y(mm))} L${f1(X(last))},${Y(0)}`, stroke: c, 'stroke-width': 2.5, fill: 'none' }),
-      svg('circle', { cx: f1(X(last)), cy: Y(0), r: 4, fill: c }),
-      // Clay's name goes under its line, clear of the loam's just above.
-      label(X(0) + 6, soil.name === 'Clay' ? Y(mm) + 18 : Y(mm) - 6, soil.name, { fill: c, bold: true }),
-      small(X(last), y1 + 28, `day ${Math.round(last)}`, { anchor: 'middle', fill: c, bold: true }),
+      a.curve([[0, mm], [last, 0]], colors[i]),
+      plant(a.X(last), a.Y(0) - 3, 1, 0.55),
+      a.dot(last, 0, colors[i]),
+      svg('rect', { x: f1(nx - 23), y: f1(ny - 9), width: 46, height: 18, rx: 4, fill: '#f1f4e2' }),
+      LOOK.ink(nx, ny + 5, soil.name, { as: 'title', color: colors[i], anchor: 'middle' }),
+      LOOK.ink(a.X(last) + [0, 5, -4][i], a.Y(0) + 34, `day ${Math.round(last)}`, { anchor: 'middle', color: colors[i] }),
     );
-  }
+  });
+  s.svg.append(LOOK.soft(8, a.Y(0) + 34, 'wilts on'));
   return { node: s.node };
 }

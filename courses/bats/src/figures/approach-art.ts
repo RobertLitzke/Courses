@@ -183,7 +183,7 @@ export function bat(c: Ctx, x: number, y: number, k: number, beat: number, mouth
 }
 
 /** A moth in the moonlight, seen from the side and above; `beat` runs its wings. */
-function moth(c: Ctx, x: number, y: number, k: number, beat: number, struck: number) {
+export function moth(c: Ctx, x: number, y: number, k: number, beat: number, struck: number) {
   c.save();
   c.translate(x, y);
   c.scale(k, k);

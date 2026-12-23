@@ -1,0 +1,246 @@
+{
+  "title": "Dirt",
+  "items": [
+    {
+      "course": "soil",
+      "lesson": "made-of",
+      "id": "handful",
+      "title": "A handful, by volume",
+      "purpose": "Work out what a handful of good soil is made of, and see that half of it is not solid at all.",
+      "now": "Same crumb and bar. Grains are packed so rock, water and air take near their real shares, and each part of the bar carries its number.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "made-of",
+      "id": "sizes",
+      "title": "Sand, silt and clay to scale",
+      "purpose": "Grasp how far apart the three grain sizes are, by blowing a clay plate up to the size of a pea.",
+      "now": "The old sand and silt were half the size they should be. Now all three are to scale: a pea, a 14 cm grapefruit, and a 3.5 m boulder with a person beside it.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "made-of",
+      "id": "surface",
+      "title": "Surface from cutting",
+      "purpose": "Work out why clay holds so much more than sand: the same rock cut finer has far more surface.",
+      "now": "Same squares to scale, with the areas large enough to compare at a glance.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "made-of",
+      "id": "feel",
+      "title": "Texture by feel",
+      "purpose": "Work out a soil's texture from how it holds, ribbons and rubs, the way a surveyor does.",
+      "now": "Each answer now rules soils out on the triangle until one is left. The first question shows a wet lump; it used to show loose grains.",
+      "states": [
+        "click('Yes'); click('Yes'); click('2.5 to 5 cm')",
+        "click('Yes'); click('Yes'); click('2.5 to 5 cm'); click('Neither')",
+        "click('No, it falls apart')"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "made-of",
+      "id": "jar",
+      "title": "The jar test",
+      "purpose": "Know when to mark each layer in the jar, and why sand, silt and clay settle in that order.",
+      "now": "Same three jars, with the newest pencil mark the heavy one.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "made-of",
+      "id": "triangle",
+      "title": "The texture triangle",
+      "purpose": "Turn three layers in a jar into a soil's name, and find how little clay it takes to make a clay.",
+      "now": "Bigger triangle with every name readable, colored by the grains in each soil, and the soil you have made lights up.",
+      "states": [
+        "set(0,16); set(1,16); set(2,8)",
+        "set(0,10); set(1,10); set(2,20)"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "water",
+      "id": "rain",
+      "title": "An hour of rain",
+      "marquee": true,
+      "purpose": "Work out when a bed puddles: rain falling faster than its pores can take it in, which depends on texture.",
+      "now": "A painted bed cut 30 cm deep, with a lens on its pores. It now shows how fast the soil takes water beside how fast the rain falls, which is what decides the puddle.",
+      "states": [
+        "set(1,40)",
+        "set(0,1); set(1,40)",
+        "set(0,2); set(1,60)"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "water",
+      "id": "drying",
+      "title": "Drying out",
+      "purpose": "Compare how many days without rain each soil can carry a crop.",
+      "now": "Same chart, with each line named and a wilted plant on the day it runs dry.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "food-web",
+      "id": "teaspoon",
+      "title": "How many in a teaspoon",
+      "purpose": "Get a sense of how crowded soil is, and how much rarer each larger creature is.",
+      "now": "Same scale, with the counts written on it, and a line for fungi, which the old one left out.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "food-web",
+      "id": "web",
+      "title": "The soil food web",
+      "purpose": "Trace who feeds whom, and work out what goes missing when one member does.",
+      "now": "Each member is drawn, in the soil or above it. Tap one and green arrows show what it eats, gold what eats it; what starves is crossed out.",
+      "states": [
+        "f.querySelector('[aria-label^=\"Bacteria\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))",
+        "f.querySelector('[aria-label^=\"Fungi\"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); click('Take it out')",
+        "f.querySelector('[aria-label^=\"Dead plants\"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); click('Take it out')"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "organic-matter",
+      "id": "heap",
+      "title": "Building a heap",
+      "purpose": "Work out which buckets balance a heap, and why a few greens go with many browns.",
+      "now": "The buckets are named in the bin, and every material sits at its own ratio on the scale, so you can see what pulls the heap's mark up or down.",
+      "states": [
+        "click('+ autumn leaves'); click('+ autumn leaves'); click('+ grass clippings')",
+        "for (const m of ['autumn leaves','straw','wood chips','cardboard','grass clippings','kitchen scraps','horse manure','coffee grounds']) click('+ ' + m)",
+        "for (let i=0;i<4;i++) click('+ grass clippings')"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "organic-matter",
+      "id": "rot",
+      "title": "What is left",
+      "purpose": "See what rots fast and what lasts, and which materials leave the most humus.",
+      "now": "Same bars, larger, with the note that used to be cut off.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "compost-methods",
+      "id": "heat",
+      "title": "A hot heap",
+      "purpose": "Work out what a heap needs to stay hot: size, damp and air, all three.",
+      "now": "The time above 55 °C is filled in and counted on the chart, and turnings are marked with a fork.",
+      "states": [
+        "set(0,1); click('Damp as a wrung sponge')",
+        "set(0,1.25); click('Damp as a wrung sponge'); click('Every week')",
+        "set(0,1.5); click('Soggy')"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "compost-methods",
+      "id": "methods",
+      "title": "Ways to compost",
+      "purpose": "Pick a way to compost by how long it takes and what it asks for.",
+      "now": "Same bars, with the months written beside each.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "structure",
+      "id": "slake",
+      "title": "The slake test",
+      "purpose": "Tell strong crumbs from weak ones by what a dry clod does in water.",
+      "now": "The clods are soil now, with cloudy water and mud below, and how much is still whole after five minutes.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "nutrients",
+      "id": "parking",
+      "title": "Parking spots for nutrients",
+      "purpose": "Work out what lets a soil keep its nutrients through rain, and why nitrate goes anyway.",
+      "now": "Clay and humus are a slab as long as their charge, with named ions sitting on its minus signs. Nitrate washes out below the roots, where you can count it.",
+      "states": [
+        "set(2,8)",
+        "set(0,20); set(1,6); set(2,12)",
+        "set(0,50); set(1,8); set(2,3)"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "nutrients",
+      "id": "ph",
+      "title": "Nutrients and pH",
+      "purpose": "Find the pH where the most nutrients are in reach, and which run short to either side.",
+      "now": "Same bands, grouped by how much plants need of each nutrient.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "nutrients",
+      "id": "leaf",
+      "title": "Where a shortage shows",
+      "purpose": "Tell which nutrient is short from which leaves change first and how.",
+      "now": "Same six plants, with the leaves that change first picked out and drawn large enough to read.",
+      "states": []
+    },
+    {
+      "course": "soil",
+      "lesson": "seasons",
+      "id": "year",
+      "title": "A bed through the year",
+      "purpose": "Work out which mix of covers and digging builds organic matter, and how slowly it moves.",
+      "now": "The wheel shows what covers each season, bare soil included, and the chart marks where the bed started and ends up.",
+      "states": [
+        "click('Rototill')",
+        "for (let i = 0; i < 3; i++) f.querySelector('[aria-label^=\"winter\"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); for (let i = 0; i < 4; i++) f.querySelector('[aria-label^=\"autumn\"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); for (let i = 0; i < 2; i++) f.querySelector('[aria-label^=\"spring\"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); click('No dig')"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "diagnosis",
+      "id": "detective",
+      "title": "Reading a symptom",
+      "purpose": "Follow a symptom through field tests to its cause and the first thing to do.",
+      "now": "The trail now keeps your answers and the test behind each, and counts down the causes still possible.",
+      "states": [
+        "f.querySelector('.fig-controls button').click()",
+        "click('Water pools and the bed stays wet'); click('Loam or sandy soil')",
+        "click('Leaves turning yellow'); click('The oldest lower leaves'); click('No, it drains well'); click('No, the entire leaf blade is pale yellow')"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "raised-beds",
+      "id": "settle",
+      "title": "A new bed sinking",
+      "purpose": "Work out which fill keeps its level, and why compost and logs do not.",
+      "now": "The bed is drawn as it stands after three years, with the slice lost each year above it. The labels no longer pile up when little is lost.",
+      "states": [
+        "set(0,30)",
+        "set(1,40)"
+      ]
+    },
+    {
+      "course": "soil",
+      "lesson": "pots",
+      "id": "pot",
+      "title": "Water perched in a pot",
+      "marquee": true,
+      "purpose": "Work out why a short pot of fine mix drowns roots, and why gravel at the bottom does not help.",
+      "now": "A painted pot cut open, watered at every change and left to drain. Roots keep to the part with air, and droop when there is none.",
+      "states": [
+        "click('Peat or coir mix'); set(0,30)",
+        "click('Peat or coir mix'); set(0,30); click('5 cm of gravel under it')",
+        "click('Bark and grit mix'); set(0,40)"
+      ]
+    }
+  ]
+}

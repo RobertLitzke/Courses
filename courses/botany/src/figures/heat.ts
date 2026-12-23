@@ -2,8 +2,13 @@
 // cooling night, and the starch it burns to do it.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, guessFirst, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { bar, blade, shape, stem } from './plate';
 
 const W = 400;
 
@@ -26,35 +31,50 @@ export function flower(air: number, thermostat = true): { temp: number; watts: n
 /** Grams of starch burned in a 10-hour night at that output. */
 export const starch = (watts: number) => (watts * 10 * 3600) / STARCH;
 
+/** What the reader should work out: to hold one temperature the flower has to make up the whole gap to the air, so a colder night costs it more starch. */
 export const lotusHeatFigure = figure(['cold'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 292, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale, lit } = LOOK;
   let air = 20;
   let thermo = true;
   let sawCold = false;
   let sawWarm = false;
+  const a = axes(LOOK, { x: 212, y: 38, w: 172, h: 146, dusk: true, across: { from: 0, to: 35, marks: [0, 10, 20, 30], name: 'air, °C' }, up: { from: 0, to: 45, marks: [0, 15, 30, 45], name: 'flower, °C' } });
+  const xs = Array.from({ length: 36 }, (_, i) => i);
+  const [hot, cool] = [lit(COL.heat), lit(COL.water)];
   const paint = () => {
     const shown = open();
     const s = flower(air, thermo);
-    const a = axes({ x: 180, y: 30, w: 200, h: 140, xmin: 0, xmax: 35, ymin: 0, ymax: 45, xticks: [0, 10, 20, 30], yticks: [0, 15, 30, 45], xlabel: 'air, °C', ylabel: 'flower, °C', ink: COL.ink, grid: COL.grid });
-    const xs = Array.from({ length: 36 }, (_, i) => i);
-    const hot = Math.min(1, Math.max(0, (s.temp - 10) / 30));
-    const petal = `rgb(${Math.round(240)},${Math.round(200 - hot * 80)},${Math.round(210 - hot * 110)})`;
+    const k = Math.min(1, s.watts / MAX);
+    const [cx, cy] = [92, 116];
+    const petal = blend('#e9b9c4', '#ff9a6b', k);
+    const edge = '#fbe6dc';
     redraw(g,
-      // The flower.
-      ...[-2, -1, 0, 1, 2].map((k) => svg('ellipse', { cx: 80 + k * 18, cy: 100 - Math.abs(k) * -4, rx: 12, ry: 34, fill: petal, transform: `rotate(${k * 22} ${80 + k * 18} 110)` })),
-      svg('rect', { x: 66, y: 96, width: 28, height: 22, rx: 6, fill: '#c9cf6a', stroke: COL.leaf }),
-      line(80, 118, 80, 200, COL.leaf, 3),
-      label(80, 222, `${s.temp.toFixed(0)} °C`, { anchor: 'middle', bold: true, fill: s.temp > 28 ? COL.heat : COL.ink }),
-      ...a.parts,
-      a.path(xs.map((x) => [x, x] as const), COL.soft, 1, { 'stroke-dasharray': '3 3' }),
-      a.path(xs.map((x) => [x, flower(x, thermo).temp] as const), COL.heat, 2.2),
-      svg('circle', { cx: a.X(air), cy: a.Y(s.temp), r: 4.5, fill: COL.heat }),
-      small(a.X(35), a.Y(35) + 14, 'air', { anchor: 'end', soft: true }),
-      small(180, 212, `Heat made: ${s.watts.toFixed(2)} W`, { bold: true }),
-      small(180, 226, `Starch burned in a 10-hour night: ${starch(s.watts).toFixed(1)} g`, { fill: COL.sugar, bold: true }),
-      small(16, 22, thermo ? 'Thermostat on. A model.' : 'Steady heat. A model.', { soft: true }),
+      svg('defs', {}, svg('radialGradient', { id: 'lotus-glow' }, svg('stop', { offset: 0, 'stop-color': COL.light, 'stop-opacity': (0.75 * k).toFixed(2) }), svg('stop', { offset: 0.5, 'stop-color': COL.heat, 'stop-opacity': (0.3 * k).toFixed(2) }), svg('stop', { offset: 1, 'stop-color': COL.heat, 'stop-opacity': 0 }))),
+      svg('circle', { cx, cy: cy - 10, r: 90, fill: 'url(#lotus-glow)' }),
+      ...stem([[cx, cy + 16], [cx + 3, cy + 46], [cx - 2, cy + 76]], 9, 9, COL.leaf, 0.8, 1.2).slice(0, 1),
+      ...[-78, 78, -52, 52, -26, 26, 0].flatMap((d) => shape(blade(cx + d * 0.12, cy + 18, 88 - Math.abs(d) * 0.14, 33, -90 + d, 0.6, true), petal, 0.42, 1.5, edge)),
+      // The flat-topped middle, where the heat is made.
+      ...[-20, -13, 13, 20].map((d) => svg('path', { d: `M${cx + d * 0.7},${cy + 14} L${cx + d * 1.3},${cy - 12}`, stroke: '#ffe08a', 'stroke-width': 3.4, 'stroke-linecap': 'round' })),
+      ...shape([[cx - 21, cy - 14], [cx - 21, cy - 14], [cx, cy - 17], [cx + 21, cy - 14], [cx + 21, cy - 14], [cx + 11, cy + 14], [cx, cy + 18], [cx - 11, cy + 14]], blend('#8fa53f', '#f0a53a', k), 0.95, 1.4, edge),
+      ...[-12, -4, 4, 12].map((d) => svg('circle', { cx: cx + d, cy: cy - 13, r: 1.7, fill: LOOK.dusk[1] })),
+      words(14, 32, `${s.temp.toFixed(0)} °C`, { as: 'title', edge: 'none', color: hot }), pale(14, 48, 'flower'),
+      words(174, 32, `${air} °C`, { as: 'title', edge: 'none', color: cool, anchor: 'end' }), pale(174, 48, 'air', { anchor: 'end' }),
+      ...a.ground,
+      a.curve(xs.map((x) => [x, x] as const), cool, 1.6, '4 4'),
+      pale(a.X(10), a.Y(10) + 17, 'the air itself', { color: cool }),
+      ...(shown ? [
+        a.curve(xs.map((x) => [x, flower(x, thermo).temp] as const), hot, 3),
+        svg('path', { d: `M${a.X(air)},${a.Y(air)} V${a.Y(s.temp)}`, stroke: lit(COL.sugar), 'stroke-width': 5, opacity: 0.75 }),
+        ...(s.temp - air > 9 ? [cream(a.X(air) + (air > 20 ? -7 : 7), a.Y((air + s.temp) / 2 + 2), `+${Math.round(s.temp - air)}°`, { anchor: air > 20 ? 'end' : 'start', color: lit(COL.sugar) })] : []),
+        a.dot(air, s.temp, hot, 5),
+      ] : [pale(a.X(17.5), a.Y(38), '?', { anchor: 'middle' })]),
+      cream(14, 234, 'heat made'), ...bar(108, 224, 190, shown ? s.watts / MAX : 0, COL.heat, 12, LOOK.color.cream), cream(386, 234, shown ? `${s.watts.toFixed(2)} W` : '?', { anchor: 'end' }),
+      pale(298, 218, 'the most it can', { anchor: 'end' }),
+      cream(14, 260, 'starch burned'), ...bar(108, 250, 190, shown ? starch(s.watts) / starch(MAX) : 0, COL.sugar, 12, LOOK.color.cream), cream(386, 260, shown ? `${starch(s.watts).toFixed(1)} g` : '?', { anchor: 'end' }),
+      pale(14, 281, thermo ? 'in a 10-hour night, thermostat on' : 'in a 10-hour night, the same heat whatever the air'),
     );
     if (!shown) return;
     if (thermo && air <= 12) sawCold = true;

@@ -1,0 +1,376 @@
+{
+ "title": "Ecology, part 1",
+ "intro": "Lessons from the energy pyramid to the year the sea stars melted, in Ecology's look: hills for populations, silhouettes that can be counted, and four painted scenes.",
+ "items": [
+  {
+   "course": "ecology",
+   "lesson": "pyramid",
+   "id": "pyramid",
+   "title": "The energy pyramid",
+   "purpose": "Work out why food chains stop at four or five levels: each step up lives on what the heat has left.",
+   "now": "The lost heat is drawn as a wedge between the bars, so each bar is what is left over. The top levels are blank until the guess is in; the old drawing showed the answer.",
+   "states": [
+    "click('About 10');click('Lock it in');",
+    "click('About 10');click('Lock it in');set(0,0.2)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "pyramid",
+   "id": "standing",
+   "title": "The pyramid that stands on its point",
+   "purpose": "Work out how a level can weigh less than its eaters and still feed them.",
+   "now": "Two pyramids side by side on dark water, the mass at one moment and what is made in a year, with words large enough to read.",
+   "states": [
+    "set(0,3)",
+    "set(0,3);click('Show what each level makes in a year')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "acacia",
+   "id": "guards",
+   "title": "An acacia with and without its ants",
+   "purpose": "Work out that feeding the ants costs the tree far less than what they keep off it.",
+   "now": "The tree is recognizable now: horned thorns, paired leaflets, ants you can see, vines that climb. The other run is hidden until the guess is in, because it gave the answer.",
+   "states": [
+    "click('Much worse');click('Lock it in');set(0,12)",
+    "click('Much worse');click('Lock it in');click('Take the ants away');set(0,11)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "acacia",
+   "id": "trade",
+   "title": "What the tree pays its ants",
+   "purpose": "Work out that guarding has a best price, and that cheaters make any price a bad one.",
+   "now": "The gain from paying is shaded green, so you can see it shrink to nothing as cheaters spread.",
+   "states": [
+    "set(1,0.5)",
+    "set(0,0.25);set(1,0.9)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "seastar",
+   "id": "barnacles",
+   "title": "Two barnacles on one rock",
+   "purpose": "Work out that drying sets the top edge of each band and a rival sets the bottom edge of the small one.",
+   "now": "The barnacles are drawn on the rock, and each edge of a band is named with what sets it.",
+   "states": []
+  },
+  {
+   "course": "ecology",
+   "lesson": "seastar",
+   "id": "pool",
+   "title": "The rock with and without its sea stars",
+   "marquee": true,
+   "purpose": "Work out that the sea star keeps many kinds on the rock by eating the one kind that would cover it.",
+   "now": "The grid is now a painted rock at low tide, each patch filled with the animal or seaweed that holds it. A row shows which kinds are left, and a chart sets their number against the mussels. The guess is gone; you reach the goal by playing.",
+   "states": [
+    "set(0,8)",
+    "click('Throw out the sea stars');set(0,4)",
+    "click('Throw out the sea stars');set(0,12)",
+    "click('Throw out the sea stars');click('Mussels can’t overgrow others');set(0,12)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "elephants",
+   "id": "darwin",
+   "title": "Darwin’s elephants",
+   "purpose": "Work out that a steady doubling, however slow, ends in numbers no ground can hold.",
+   "now": "The herd is a hill rising over time, with a row of elephants counting it, each standing for a round number.",
+   "states": [
+    "click('Millions');click('Lock it in');set(0,300)",
+    "click('Millions');click('Lock it in');set(0,750)",
+    "click('Millions');click('Lock it in');set(0,750);click('Scale of tens')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "elephants",
+   "id": "bathtub",
+   "title": "A population as a tub of water",
+   "purpose": "Work out that a stock holds when in equals out, and compounds when both are shares of it.",
+   "now": "Each stream is as wide as its flow, and the words are readable on a phone.",
+   "states": [
+    "set(0,25)",
+    "click('Taps tied to the level');set(0,50)",
+    "click('Taps tied to the level');set(1,20);set(0,50)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "elephants",
+   "id": "brake",
+   "title": "The brake on growth",
+   "purpose": "Work out that the point where net growth reaches zero is the level the curve settles at.",
+   "now": "The ceiling is marked in both charts now, so the link between them can be seen.",
+   "states": [
+    "set(0,0.54);set(1,660)",
+    "click('No brake')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "elephants",
+   "id": "recapture",
+   "title": "Mark and recapture",
+   "purpose": "Work out the size of a pond from the share of tags in a second catch.",
+   "now": "The second catch is laid out in two rows you can count, with the estimate under it.",
+   "states": [
+    "click('Catch and tag 50')",
+    "click('Catch and tag 50');click('Second catch of 40')",
+    "click('Catch and tag 50');click('Second catch of 40');click('Drain the pond')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "hubbard",
+   "id": "weir",
+   "title": "Two valleys, one cut",
+   "purpose": "Work out that felled trees leave more water in the stream, and that lost roots let the nitrogen go with it.",
+   "now": "Each stream is as wide as the water it carries, and the moment of the cut is marked on both charts.",
+   "states": [
+    "click('More water');click('Lock it in');set(0,1968)",
+    "click('More water');click('Lock it in');set(0,1975)",
+    "click('More water');click('Lock it in');click('Herbicide keeps regrowth down until 1969');set(0,1970)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "hubbard",
+   "id": "ncycle",
+   "title": "A nitrogen cycle to break",
+   "purpose": "Work out where nitrogen piles up and where it leaks when one step stops.",
+   "now": "Arrows are as wide as the flows, and each store says how much it held in the unbroken forest.",
+   "states": [
+    "click('No plants')",
+    "click('No decomposers')",
+    "click('Waterlogged soil');click('No nitrogen fixers')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "curtain",
+   "id": "curtain",
+   "title": "A curtain across a lake",
+   "purpose": "Work out that algae grow only as far as the nutrient in shortest supply lets them.",
+   "now": "Under each half of the lake stand its three supplies, and the algae stop at the shortest one. Before, only the name of the shortest was given.",
+   "states": [
+    "click('Only the north-east half turns green');click('Lock it in');set(0,9)",
+    "click('Only the north-east half turns green');click('Lock it in');click('Nitrogen (NE)');click('Phosphorus (SW)');set(0,5)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "curtain",
+   "id": "oxygen",
+   "title": "A summer in the deep water",
+   "purpose": "Work out that phosphorus put in at the top takes oxygen out at the bottom, months later.",
+   "now": "The lake is a dark section with its warm lid, sinking algae and trout; the oxygen is a hill beside it with the level trout need.",
+   "states": [
+    "set(0,16);set(1,14)",
+    "set(0,45);set(1,20)",
+    "set(0,16);set(1,26)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "curtain",
+   "id": "control",
+   "title": "Feeding a chain from the bottom",
+   "purpose": "Work out that the top of a chain decides which levels gain from extra food.",
+   "now": "A dashed mark on each bar shows the lake before, so a level that did not change can be seen as well as read.",
+   "states": [
+    "set(0,240)",
+    "click('Four levels (add bass)');set(0,240)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "lake-washington",
+   "id": "lakewa",
+   "title": "The lake Seattle saved",
+   "purpose": "Work out that cutting the phosphorus cleared the lake, and a grazer cleared it again.",
+   "now": "Clarity is drawn the way it is measured, as depth down from the surface, and dashes keep the lake with nothing done. It used to share an axis with the algae, times ten.",
+   "states": [
+    "click('Divert the sewage, 1963 to 1968')",
+    "click('Divert the sewage, 1963 to 1968');click('Daphnia return, 1976')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "spirit-lake",
+   "id": "spirit",
+   "title": "Oxygen in Spirit Lake",
+   "purpose": "Work out that the lake stays airless until the dead matter is used up, which takes years.",
+   "now": "Dead matter has its own scale now, and a trout appears when the oxygen is back to what it needs.",
+   "states": [
+    "click('A few years');click('Lock it in');set(0,30)",
+    "click('A few years');click('Lock it in');set(0,100)",
+    "click('A few years');click('Lock it in');set(1,2);set(0,120)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "melted",
+   "id": "melted",
+   "title": "The year the sea stars melted",
+   "purpose": "Work out that the sunflower star held the kelp up by eating what eats it.",
+   "now": "Each line is named where it ends, dashes keep the coast that lost nothing, and the urchins on one square meter can be counted.",
+   "states": [
+    "click('Urchins multiplied and ate the kelp');click('Lock it in');click('Sunflower stars survive')",
+    "click('Urchins multiplied and ate the kelp');click('Lock it in');click('Ochre stars survive');click('Warm years 2014 to 2016')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "trails",
+   "id": "trail",
+   "title": "Trails that fade",
+   "purpose": "Work out that a colony can only change its path if the old trail fades.",
+   "now": "Each path is as wide as the trail lying on it, which is what the ants choose by, and every ant out walking is drawn. The long path is twice the short one, to scale.",
+   "states": [
+    "click('Mostly stays on the long path');click('Lock it in');set(0,50)",
+    "click('Mostly stays on the long path');click('Lock it in');set(1,0.2);set(0,24)",
+    "click('Mostly stays on the long path');click('Lock it in');set(1,0.2);set(0,55)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "fires",
+   "id": "boulders",
+   "title": "Boulders flipped by storms",
+   "purpose": "Work out why middling disturbance leaves the most kinds.",
+   "now": "The curve waits for the guess, because it gave the answer. The boulders are larger, their seaweeds drawn as seaweeds, and the axis says how long between flips.",
+   "states": [
+    "click('The middling ones');click('Lock it in');",
+    "click('The middling ones');click('Lock it in');set(0,1.3)",
+    "click('The middling ones');click('Lock it in');set(0,3)",
+    "click('The middling ones');click('Lock it in');click('Remove the trade-off');set(0,1.3)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "fires",
+   "id": "fire",
+   "title": "Two centuries of fire",
+   "purpose": "Work out that putting out small fires saves up fuel for one that cannot be put out.",
+   "now": "A stand of pines shows the forest in the chosen year, its brush as deep as the fuel, and what a crown fire leaves.",
+   "states": [
+    "set(0,60)",
+    "click('Put out every fire you can, from year 100');set(0,140)",
+    "click('Put out every fire you can, from year 100');set(0,199)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "islands",
+   "id": "refill",
+   "title": "An island refilling",
+   "purpose": "Work out that a far island settles at fewer kinds, and that the count holds while the kinds change.",
+   "now": "The island moves away as you drag the distance, each insect drawn is one kind, and the ones that came in the last ten years are green.",
+   "states": [
+    "click('Fewer: fewer arrive');click('Lock it in');set(0,30)",
+    "click('Fewer: fewer arrive');click('Lock it in');set(1,0.6);set(0,35)",
+    "click('Fewer: fewer arrive');click('Lock it in');set(1,0.3);set(2,4);set(0,40)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "islands",
+   "id": "area",
+   "title": "Kinds against area",
+   "purpose": "Work out what the steepness z means: how many times more kinds for ten times the area.",
+   "now": "A step under the line shows the multiple for one tenfold, and all seven islands are named.",
+   "states": [
+    "set(0,0.3)",
+    "set(0,0.55)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "glacier-bay",
+   "id": "glacier",
+   "title": "Glacier Bay, 1760 to 2020",
+   "marquee": true,
+   "purpose": "Work out that places along the bay are as old as the years since the ice left them, so a walk up the bay is a walk back in time.",
+   "now": "A view up the bay replaces the plain map: the ice draws back and the shores green behind it. The strip under it is the same bay to scale, with the dates of the ice front.",
+   "states": [
+    "set(0,1800);set(1,4)",
+    "set(0,1879);set(1,40)",
+    "set(0,1930);set(1,60)",
+    "set(0,2020);set(1,92)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "glacier-bay",
+   "id": "alder",
+   "title": "Spruce with and without alder",
+   "purpose": "Work out that alder slows young spruce with shade and speeds them with nitrogen, and over a century the soil wins.",
+   "now": "The plot stands beside the chart at the same scale, so the spruce is level with its curve, and its soil darkens. The other plot is hidden until the guess is in.",
+   "states": [
+    "click('Taller with alder');click('Lock it in');set(0,30)",
+    "click('Taller with alder');click('Lock it in');set(0,120)",
+    "click('Taller with alder');click('Lock it in');click('Alder');set(0,120)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "humboldt",
+   "id": "mountain",
+   "title": "Humboldt’s mountain",
+   "marquee": true,
+   "purpose": "Work out that warming moves every belt of plants up by the same height, onto less and less ground.",
+   "now": "The mountain is painted to its true height with the temperature beside it, as Humboldt set it out, and bars weigh each belt’s ground against today’s. The guess is gone; warm the climate and see.",
+   "states": [
+    "set(0,3)",
+    "set(0,6)",
+    "set(0,-3)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "humboldt",
+   "id": "biomes",
+   "title": "Biomes by warmth and rain",
+   "purpose": "Work out that two numbers place a spot in its kind of vegetation.",
+   "now": "The biomes are named on the chart, where before you had to find each one, and the one you are in stands out.",
+   "states": [
+    "click('Hoh rainforest')",
+    "click('Ritzville (Harrow)')",
+    "click('Manaus')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "otters",
+   "id": "coast",
+   "title": "The otters came back",
+   "purpose": "Work out that kelp grows back stretch by stretch, as the otters reach it.",
+   "now": "The sea is on the west now, as it is; the old drawing had the coast turned round. Otters are drawn in numbers, 50 to one.",
+   "states": [
+    "set(0,1995)",
+    "set(0,2020)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "under-snow",
+   "id": "snow",
+   "title": "The blast zone, and the month it happened",
+   "marquee": true,
+   "purpose": "Work out that snow decided what lived, so the month of the blast decided how the land came back.",
+   "now": "The grid is painted as land seen from above: trees blown away, flattened and killed standing, with the snow of the chosen month lying on it. The snow was missing before, though it is the reason for everything. A chart keeps the month beside the real one, May. The guess is gone; try the months.",
+   "states": [
+    "set(1,8)",
+    "set(0,7)",
+    "set(0,7);set(1,8)",
+    "set(0,1)"
+   ]
+  }
+ ]
+}

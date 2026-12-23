@@ -61,9 +61,8 @@ describe('lake: the physics', () => {
 });
 
 describe('lake: the figures', () => {
-  it('lake-year: guess, then play to winter and the lake mixes', async () => {
+  it('lake-year: play to winter and the lake mixes', async () => {
     const h = build('lake-year', 'mixed');
-    guess(h.node, 'Early winter, around December');
     await Promise.resolve();
     setSlider(h.node, 0, 7.5);
     expect(await h.done()).toBe(false);

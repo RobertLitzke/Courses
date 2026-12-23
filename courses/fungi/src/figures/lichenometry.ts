@@ -3,8 +3,12 @@
 // off it to date the moraine.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, slider } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { span } from '../../../../models/diagram-art/src/type';
+import { COL, figure, guessFirst, slider } from './kit';
+import { INK, LOOK, stipple } from './look';
+import { floor } from './pieces';
 
 const W = 400;
 
@@ -25,39 +29,47 @@ export const STONES: readonly [number, number][] = [
 ];
 
 export const datingFigure = figure(['dated'], (_ctx, t) => {
-  const f = frame(W, 210, 3);
+  const f = LOOK.frame(W, 272, 4);
   const g = svg('g');
   f.svg.append(g);
   let mm = 0;
   const now = 2025;
+  const [bx, by] = [334, 126];
+  const boulder = `M${bx - 56},${by + 58} C${bx - 64},${by + 10} ${bx - 44},${by - 48} ${bx + 2},${by - 50} C${bx + 46},${by - 48} ${bx + 62},${by + 8} ${bx + 54},${by + 58} Z`;
   const paint = () => {
-    const ax = axes({ x: 44, y: 22, w: 230, h: 150, xmin: 0, xmax: 300, ymin: 0, ymax: 130, xticks: [0, 100, 200, 300], yticks: [0, 50, 100], xlabel: 'years the rock has been bare', ylabel: 'largest lichen, mm across', ink: COL.ink, grid: COL.grid });
+    const ax = axes(LOOK, { x: 44, y: 38, w: 216, h: 156, across: { from: 0, to: 300, marks: [0, 100, 200, 300], name: 'years the rock has been bare' }, up: { from: 0, to: 130, marks: [0, 50, 100] } });
     const age = ageFrom(mm);
     const lo = DELAY + mm / (RATE * 1.15);
     const hi = DELAY + mm / (RATE * 0.87);
-    const parts: SVGElement[] = [
-      ...ax.parts,
-      ax.path([[0, 0], [DELAY, 0], [300, largest(300)]], COL.leaf, 2),
-      ...ax.dots(STONES.map(([y, d]) => [y, d]), COL.data, 3.2),
-    ];
-    if (mm > 0) {
-      parts.push(
-        svg('rect', { x: ax.X(lo), y: 22, width: ax.X(hi) - ax.X(lo), height: 150, fill: COL.cap, opacity: 0.15 }),
-        line(44, ax.Y(mm), ax.X(age), ax.Y(mm), COL.cap, 1.5, { 'stroke-dasharray': '4 3' }),
-        line(ax.X(age), ax.Y(mm), ax.X(age), 172, COL.cap, 1.5, { 'stroke-dasharray': '4 3' }),
-      );
-    }
-    // The lichen itself, to scale-ish, on a boulder.
-    const r = Math.max(1, mm * 0.33);
-    parts.push(
-      svg('ellipse', { cx: 340, cy: 120, rx: 54, ry: 44, fill: '#9a958c' }),
-      ...(mm > 0 ? [svg('circle', { cx: 340, cy: 112, r, fill: '#c9d24a', stroke: '#2b2b2b', 'stroke-width': 1.5 })] : []),
-      small(340, 186, mm > 0 ? `largest lichen: ${mm} mm` : 'no lichen yet measured', { anchor: 'middle', bold: true }),
-      small(290, 34, 'Dots: gravestones', { fill: COL.data, bold: true }),
-      small(290, 48, 'of known date', { fill: COL.data }),
+    const brown = LOOK.deep(COL.cap);
+    const r = mm / 3; // so 50 mm is 33 units across
+    redraw(g,
+      ...ax.ground,
+      LOOK.ink(12, 21, 'largest lichen, mm across'),
+      ...(mm > 0 ? [
+        svg('rect', { x: ax.X(lo), y: 38, width: Math.min(260, ax.X(hi)) - ax.X(lo), height: 156, fill: COL.cap, opacity: 0.2 }),
+        line(44, ax.Y(mm), ax.X(age), ax.Y(mm), brown, 1.6, { 'stroke-dasharray': '4 3' }),
+        line(ax.X(age), ax.Y(mm), ax.X(age), 194, brown, 1.6, { 'stroke-dasharray': '4 3' }),
+      ] : []),
+      ax.curve([[0, 0], [DELAY, 0], [300, largest(300)]], LOOK.deep(COL.leaf), 2.4),
+      ...STONES.map(([y, d]) => ax.dot(y, d, COL.data, 4)),
+      ...(mm > 0 ? [ax.dot(age, mm, brown, 5.4)] : []),
+      // The moraine's boulder, and its largest lichen to scale.
+      ...floor(by + 56, 14, 272, 120),
+      svg('path', { d: boulder, fill: '#b3a9a2' }),
+      stipple([bx - 54, by - 44, 106, 98], (x, y) => (((x - bx) / 52) ** 2 + ((y - by - 8) / 54) ** 2 < 0.9 ? 0.08 + 0.55 * Math.max(0, (x - bx) / 60 + (y - by) / 110) : 0), INK.ink, { size: 1.4, gap: 3, opacity: 0.45 }),
+      ...(mm > 0 ? [
+        // Map lichen: yellow-green, cracked, inside a black rim.
+        svg('circle', { cx: bx, cy: by, r: Math.max(1.6, r), fill: '#cdd454', stroke: '#1f1a18', 'stroke-width': Math.min(2.6, 0.8 + mm / 30) }),
+        ...(mm > 14 ? [stipple([bx - r, by - r, 2 * r, 2 * r], (x, y) => (Math.hypot(x - bx, y - by) < r * 0.88 ? 0.34 : 0), '#1f1a18', { size: 1.5, gap: 4.2, seed: 6, opacity: 0.85 })] : []),
+        span(bx - r, by + 52, bx + r, by + 52, INK.ink),
+      ] : []),
+      LOOK.ink(bx, 21, 'on the moraine', { anchor: 'middle' }),
+      LOOK.ink(bx, 60, mm > 0 ? `${mm} mm across` : 'not measured yet', { anchor: 'middle' }),
+      ...(mm > 0 ? [LOOK.ink(bx, 214, 'bare since', { anchor: 'middle', color: brown }), LOOK.ink(bx, 232, `about ${Math.round(now - age)}`, { as: 'title', anchor: 'middle', color: brown })] : []),
+      svg('circle', { cx: 18, cy: 260, r: 4, fill: COL.data }), LOOK.soft(28, 264, 'a gravestone of known date'),
+      ...(mm > 0 ? [svg('rect', { x: 206, y: 254, width: 13, height: 11, fill: COL.cap, opacity: 0.3 }), LOOK.soft(224, 264, 'how far off the date may be')] : []),
     );
-    if (mm > 0) parts.push(small(340, 202, `bare since about ${Math.round(now - age)}`, { anchor: 'middle', fill: COL.cap, bold: true }));
-    redraw(g, ...parts);
     if (!open()) return;
     f.readout.textContent = mm === 0
       ? 'Each dot is a gravestone: how long since it was carved, and the largest lichen on it. Set the size of the largest lichen on a moraine.'

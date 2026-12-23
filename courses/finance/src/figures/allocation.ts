@@ -3,11 +3,14 @@
 // 30-year start.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
+import { glide as ease } from '../../../../models/diagram-art/src/sheet';
+import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
 import { cycle, safeRate, starts } from '../engine/history';
-import { axes, COL, figure, frame, guessFirst, k, pct, slider, tint } from './kit';
+import { figure, frame, k, pct, slider } from './kit';
+import { GOLD, LOOK, PALE, SPENT } from './look';
+import { lamp, paintTerrain, spot, type Ridge, type View } from './terrain';
 
-const W = 400;
 const YEARS = 30;
 const RAMP = 10;
 
@@ -37,58 +40,102 @@ export function glideSummary(from: number, to: number): GlideSummary {
   return out;
 }
 
+/** The average share in shares over the thirty years. */
+export const averageShare = (from: number, to: number): number => {
+  const g = glide(from, to);
+  return Array.from({ length: YEARS }, (_, t) => g(t)).reduce((s, x) => s + x, 0) / YEARS;
+};
+
+const VIEW: View = { w: 400, h: 338, left: 40, wide: 268, front: 290, depth: 108, skew: 46, sun: [120, 116, 74] };
+/** Drawing units for one point of withdrawal rate. */
+const UNIT = 720;
+const FAILS = 0.04;
+
+/**
+ * What the reader should be able to work out: that the average share in shares,
+ * not the path to it, sets what a retirement could spend, and that bonds alone
+ * did worst. A marquee and a playground: each ridge is one fixed mix, and the
+ * reader's own path stands at the depth of its average mix.
+ */
 export const glideFigure = figure(['glide'], (_ctx, t) => {
-  const f = frame(W, 262, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let from = 0.6;
   let to = 0.6;
   let rose = false;
   let fell = false;
-  const paint = () => {
-    const s = glideSummary(from, to);
-    // The path, small, at the top.
-    const p = axes({ x: 40, y: 12, w: 120, h: 44, xmin: 0, xmax: YEARS, ymin: 0, ymax: 1, xticks: [0, 10, 30], yticks: [0, 1], yfmt: (v) => pct(v, 0), ink: COL.ink, grid: COL.grid });
-    const path = Array.from({ length: YEARS + 1 }, (_, i) => [i, glide(from, to)(i)] as const);
-    const a = axes({ x: 40, y: 92, w: 344, h: 120, xmin: 1871, xmax: 1994, ymin: 0, ymax: 0.12, xticks: [1880, 1900, 1920, 1940, 1960, 1980], yticks: [0, 0.04, 0.08, 0.12], yfmt: (v) => pct(v, 0), xlabel: 'year retirement began', ink: COL.ink, grid: COL.grid });
-    const bw = 344 / (1994 - 1871);
-    const bars = s.rates.map((r) => svg('rect', { x: a.X(r.start) - bw / 2 + 0.3, y: a.Y(Math.min(0.12, r.rate)), width: bw - 0.6, height: a.Y(0) - a.Y(Math.min(0.12, r.rate)), fill: r.rate < 0.04 ? tint(COL.bad, 0.6) : tint(COL.stocks, 0.5) }));
-    redraw(g, ...p.parts,
-      p.path(path, COL.stocks, 2.4),
-      small(170, 26, 'share in shares, year by year', { soft: true }),
-      small(170, 40, `${pct(from, 0)} at the start, ${pct(to, 0)} from year ${RAMP}`, { fill: COL.stocks, bold: true }),
-      ...a.parts, ...bars,
-      line(40, a.Y(0.04), 384, a.Y(0.04), COL.spending, 1.2, { 'stroke-dasharray': '4 3' }),
-      small(44, a.Y(0.04) - 4, '4%', { fill: COL.spending, bold: true }),
-      small(40, 86, 'highest steady rate that lasted 30 years, by start', { soft: true }),
-      label(Math.min(350, a.X(s.worst.start)), Math.min(a.Y(s.worst.rate), a.Y(0.04)) - 8, `${s.worst.start}: ${pct(s.worst.rate, 2)}`, { anchor: 'middle', fill: COL.bad, bold: true }),
-      note(40, 256, `At 4%: ${s.fails} of ${s.rates.length} starts ran out; typical end ${k(s.medianEnd)} from $1M`, { fill: COL.ink }),
-    );
-    if (!open()) return;
+  const mixes = Array.from({ length: 11 }, (_, i) => i / 10);
+  const ridges: Ridge[] = mixes.map((m) => {
+    const { rates } = glideSummary(m, m);
+    return { h: rates.map((r) => r.rate * UNIT), hot: (i) => rates[i].rate < FAILS };
+  });
+  let s = glideSummary(from, to);
+  const own = { h: s.rates.map((r) => r.rate * UNIT), at: averageShare(from, to), hot: (i: number) => own.h[i] < FAILS * UNIT };
+  const at = spot(VIEW);
+  const n = s.rates.length;
+  const u = (start: number) => (start - s.rates[0].start) / (n - 1);
+  const art: Stage = stage(VIEW.w, VIEW.h, (c) => {
+    paintTerrain(c, art, VIEW, ridges, own);
+    const i = s.worst.start - s.rates[0].start;
+    lamp(c, at.x(own.at, u(s.worst.start)), at.y(own.at, own.h[i]), s.worst.rate < FAILS ? SPENT : GOLD);
+  }, 0.4);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { cream, pale } = LOOK;
+  const edge = LOOK.dusk[0];
+
+  const letter = () => {
+    const parts: SVGElement[] = [
+      cream(14, 36, pct(s.worst.rate, 2), { as: 'figure' }),
+      pale(14, 53, `the most the worst start, ${s.worst.start}, could spend`, { edge }),
+      cream(14, 71, `At 4%, ${s.fails} of ${n} starts ran out`, { color: s.fails ? SPENT : GOLD, edge }),
+    ];
+    // The path itself, small.
+    const [px, py, pw, ph] = [300, 14, 62, 22];
+    parts.push(svg('path', { d: `M${px} ${py}v${ph}h${pw}`, stroke: PALE, 'stroke-width': 1, fill: 'none' }),
+      svg('path', { d: `M${px} ${py + ph * (1 - from)}L${px + (pw * RAMP) / YEARS} ${py + ph * (1 - to)}H${px + pw}`, stroke: GOLD, 'stroke-width': 2.2, fill: 'none', 'stroke-linejoin': 'round' }),
+      pale(px - 5, py + 7, '100%', { anchor: 'end' }), pale(px - 5, py + ph + 4, '0%', { anchor: 'end' }), pale(px + pw + 4, py + ph + 4, 'yr 30'), cream(px + pw, py + ph + 18, 'your shares', { anchor: 'end', color: GOLD }));
+    // The ruler, at the front.
+    const x = at.x(0, 0) - 5;
+    parts.push(svg('path', { d: `M${x} ${at.y(0)}V${at.y(0, 0.08 * UNIT)}` + [0, 0.02, 0.04, 0.06, 0.08].map((v) => `M${x - 4} ${at.y(0, v * UNIT)}h4`).join(''), stroke: PALE, 'stroke-width': 1, fill: 'none' }),
+      ...[0, 0.04, 0.08].map((v) => pale(x - 6, at.y(0, v * UNIT) + 4, pct(v, 0), { anchor: 'end' })));
+    // Mixes, going back; the reader's own in gold.
+    const mix = (m: number, words: string) => pale(at.x(m, 1) + 7, at.y(m) + 4, words);
+    for (const [m, words] of [[0, '0% shares'], [0.5, '50%'], [1, '100%']] as const) if (own.at - m > 0.13 || m - own.at > 0.2) parts.push(mix(m, words));
+    parts.push(cream(at.x(own.at, 1) + 7, at.y(own.at) + 4, 'yours', { color: GOLD }), cream(at.x(own.at, 1) + 7, at.y(own.at) + 18, pct(own.at, 0), { color: GOLD }));
+    for (const y of [1880, 1900, 1920, 1940, 1960, 1980]) parts.push(svg('path', { d: `M${at.x(0, u(y))} ${VIEW.front + 2}v4`, stroke: PALE, 'stroke-width': 1 }), pale(at.x(0, u(y)), VIEW.front + 18, String(y), { anchor: 'middle' }));
+    parts.push(pale(14, VIEW.front + 40, 'Height: highest steady rate that lasted 30 years. Red: under 4%.'));
+    redraw(g, ...parts);
+  };
+  const say = () => {
     if (to - from > 0.19) rose = true;
     if (from - to > 0.19) fell = true;
     const fixed = glideSummary(0.6, 0.6);
+    const plain = Math.abs(from - 0.6) < 0.01 && Math.abs(to - 0.6) < 0.01;
     f.readout.textContent = `${Math.abs(from - to) < 0.01 ? `${pct(from, 0)} shares throughout` : `${pct(from, 0)} shares ${to > from ? 'rising' : 'falling'} to ${pct(to, 0)}`}: the worst start could spend ${pct(s.worst.rate, 2)}`
-      + (Math.abs(from - 0.6) < 0.01 && Math.abs(to - 0.6) < 0.01 ? '.' : `, against ${pct(fixed.worst.rate, 2)} for 60 percent throughout.`)
+      + (plain ? '' : `, against ${pct(fixed.worst.rate, 2)} for 60 percent throughout`) + `. Typical end at 4%: ${k(s.medianEnd)} from $1M.`
       + (rose && fell ? ' The path matters far less than the average share in shares.' : rose ? ' Now try a falling path.' : fell ? ' Now try a rising one.' : '');
     if (rose && fell) t.done();
+  };
+  // The reader's line walks to its new place from wherever it is.
+  let [was, stood] = [own.h.slice(), own.at];
+  const move = ease((q) => {
+    s.rates.forEach((r, i) => { own.h[i] = was[i] + (r.rate * UNIT - was[i]) * q; });
+    own.at = stood + (averageShare(from, to) - stood) * q;
+    art.paint();
+  });
+  const paint = () => {
+    s = glideSummary(from, to);
+    [was, stood] = [own.h.slice(), own.at];
+    own.at = averageShare(from, to);
+    letter();
+    own.at = stood;
+    say();
+    move();
   };
   const sA = slider('Shares at the start', 0, 1, 0.1, from, (v) => pct(v, 0), (v) => { from = v; paint(); }, 'stocks');
   const sB = slider(`Shares from year ${RAMP}`, 0, 1, 0.1, to, (v) => pct(v, 0), (v) => { to = v; paint(); }, 'stocks');
   f.controls.append(sA.node, sB.node);
-  const open = guessFirst(t, f, {
-    ask: 'Bonds feel safe. Hold nothing but ten-year Treasury bonds and spend 4 percent a year, raised with prices. Of 123 thirty-year starts since 1871, how many ran out of money?',
-    options: ['None', 'About a tenth', 'About half'],
-    answer: 2,
-    sliders: [sA, sB],
-    after: () => {
-      from = 0;
-      to = 0;
-      sA.set(0);
-      sB.set(0);
-      paint();
-    },
-  });
-  paint();
+  letter();
+  say();
   return f.node;
 });

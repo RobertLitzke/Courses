@@ -19,7 +19,7 @@
         {
           "type": "interactive_diagram",
           "id": "bjt-switch",
-          "caption": "A lamp, an NPN transistor, and a base resistor from a 5 V control",
+          "caption": "A lamp, an NPN transistor, and a base resistor from a 5 V control, not to scale. The base's lights are sped up to be seen.",
           "task": "Switch the lamp hard on",
           "goal": "hard"
         }

@@ -52,8 +52,8 @@
         {
           "type": "interactive_diagram",
           "id": "blast",
-          "caption": "Mount St Helens from south to north. Rising magma bulges the north flank; when the flank slides away, the pressure on the magma falls and its gas share jumps past the point where it fragments. The bulge is greatly exaggerated.",
-          "task": "Play the weeks to 18 May",
+          "caption": "Mount St Helens from south to north. Rising magma bulges the north flank; when the flank slides away, the pressure on the magma falls and its gas share jumps past the point where it fragments. The bulge and the trees are drawn far too large.",
+          "task": "Play the weeks to May 18, then the first minute",
           "goal": "blasted",
           "aspect_ratio": 1.6
         },

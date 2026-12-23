@@ -10,7 +10,10 @@ import { redraw } from 'didactics/draw';
 import { asset } from '../asset';
 import { iceAt } from './pacemaker';
 import { bedAt, elaFor, glacierLength, JURA_KM, thickness } from './ice';
-import { figure, frame, player, slider } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, frame, player, slider } from './kit';
+import { LOOK } from './look';
+import { tuck } from './pieces';
 
 type LL = [number, number];
 
@@ -25,7 +28,7 @@ export const seaLevel = (ka: number) => -125 * iceShare(ka);
 const ICE: [number, number, number] = [246, 249, 252];
 const SEA = rgb('#8fb8c9');
 const LAKE = rgb('#9cc3d3');
-const DRY_SHELF = rgb('#e6dcbc');
+const DRY_SHELF = rgb('#e2b184');
 
 // ---- The northern ice sheets and the sea ---------------------------------------------------
 
@@ -104,7 +107,7 @@ function sayBridges(sea: number): string {
 
 export const iceSheetsFigure = figure(['played'], (ctx, t) => {
   const holder = el('div', {}, el('p.map-note', {}, 'Loading the map…'));
-  const f = frame({ drawing: holder, lines: 3 });
+  const f = frame({ drawing: holder, lines: 4 });
   const START = 130;
   let pos = 0;
   let relief: Relief | null = null;
@@ -114,13 +117,24 @@ export const iceSheetsFigure = figure(['played'], (ctx, t) => {
   let ramp: ReturnType<typeof heightRamp> | null = null;
   let painted = -1;
   const marks = svg('g');
+  // The sea's height through the whole time, under the map: slowly down, quickly back.
+  const strip = LOOK.still(400, 118);
+  const chart = axes(LOOK, { x: 48, y: 26, w: 334, h: 56,
+    across: { from: 0, to: START, marks: [[0, '130,000 years ago'], [START - 100, ''], [START - 50, '50,000'], [START, 'today']] },
+    up: { from: -130, to: 10, marks: [[0, '0'], [-60, ''], [-120, '−120']], name: 'sea level, m' } });
+  const [low, tide] = [LOOK.deep(COL.water), svg('g')];
+  const run = Array.from({ length: START + 1 }, (_, i) => [i, seaLevel(START - i)] as const);
+  strip.svg.append(...chart.ground, chart.between(run.map(([x]) => [x, -130] as const), run, COL.water), chart.curve(run, low, 1.3), tide);
+  tuck(chart.ground, 48, '130,000 years ago', 'start');
+  tuck(chart.ground, 392, 'today');
   const paint = () => {
     const ka = START - pos;
     if (pos >= START && t.goal === 'played') t.done();
+    redraw(tide, chart.curve(run.slice(0, Math.round(pos) + 1), low), chart.dot(pos, seaLevel(ka), COL.water, 5));
     const share = iceShare(ka);
     const sea = seaLevel(ka);
     f.readout.textContent = ka < 0.5
-      ? 'Today. Only Greenland’s ice is left, and the sea stands where it has stood for the last 6,000 years or so. Over a whole cycle, the ice took about 100,000 years to grow and about 10,000 to melt.'
+      ? 'Today. Only Greenland’s ice is left. The sea has stood about here for some 6,000 years. The ice took about 100,000 years to grow and about 10,000 to melt.'
       : `${Math.round(ka)},000 years ago: the ice sheets held ${share <= 0.03 ? 'no more ice than today' : `about ${Math.round(share * 100)}% as much ice as at their greatest`}, and the sea stood ${Math.abs(Math.round(sea))} m ${sea < 0 ? 'lower' : 'higher'} than today.${sayBridges(sea)}`;
     if (!relief || !view || !cover || !shade || !ramp) return;
     const key = Math.round(ka);
@@ -129,7 +143,9 @@ export const iceSheetsFigure = figure(['played'], (ctx, t) => {
     const size = sheetSize(share);
     const { need, always } = cover;
     const ground = ramp;
-    redraw(marks, ...mapLabels(view, BRIDGES.filter((b) => sea < b.depth).map((b) => ({ lon: b.lonlat[0], lat: b.lonlat[1], text: b.name, area: true }))));
+    const names = mapLabels(view, BRIDGES.filter((b) => sea < b.depth).map((b) => ({ lon: b.lonlat[0], lat: b.lonlat[1], text: b.name, area: true })));
+    for (const n of names) n.style.fontSize = '13px';
+    redraw(marks, ...names);
     view.paint({
       shade, relief: 0.8, ground,
       colorAt: (i, z) => {
@@ -151,8 +167,8 @@ export const iceSheetsFigure = figure(['played'], (ctx, t) => {
       cover = iceCover(r);
       view = mapView(r, { alt: 'A shaded relief map of the northern hemisphere from Alaska to the Urals, with the ice sheets and the coastline changing over the last 130,000 years.' });
       view.svg.append(marks);
-      const key = mapKey([{ text: 'Ice', color: '#e9eef3' }, { text: 'Sea', color: '#8fb8c9' }, { text: 'Sea floor laid dry', color: '#e6dcbc' }]);
-      holder.replaceChildren(view.node, key, el('p.map-credit', {}, `Heights: ${r.meta.credit}. Ice and sea level from the LR04 deep-sea record; ice-sheet shapes simplified.`));
+      const key = mapKey([{ text: 'Ice', color: '#e9eef3' }, { text: 'Sea', color: '#8fb8c9' }, { text: 'Sea floor laid dry', color: '#e2b184' }]);
+      holder.replaceChildren(view.node, key, strip.node, el('p.map-credit', {}, `Heights: ${r.meta.credit}. Ice and sea level from the LR04 deep-sea record; ice-sheet shapes simplified.`));
       painted = -1;
       paint();
     }).catch(() => holder.replaceChildren(el('p.map-note', {}, 'The map could not be loaded here.'))),

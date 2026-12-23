@@ -5,7 +5,9 @@
 import { svg } from 'didactics/dom';
 import { label, line, polyline, redraw, small, type P } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { INK, LOOK } from './look';
 
 const W = 400;
 const deg = (d: number) => (d * Math.PI) / 180;
@@ -139,45 +141,49 @@ const SAMPLES = [
 const MYSTERY = 3.8;
 export const MYSTERY_COUNT = Math.round(perKm2(MYSTERY) * AREA);
 
+// What it is for: reading an age from a crater count, and seeing that the count
+// climbs slowly with age and then, before about 3.5 billion years, very steeply.
 export const countFigure = figure(['date'], (ctx, t) => {
-  const f = frame(W, 220, 4);
+  const f = LOOK.frame(W, 238, 4);
+  f.svg.setAttribute('aria-label', 'Left, a square of the Moon collecting craters as it ages. Right, a graph of craters against age: nearly level to 3 billion years, then climbing steeply. A dashed line marks the count of the mystery plain.');
   const g = svg('g');
   f.svg.append(g);
   let gyr = 1;
-  const PX = 10;
-  const PS = 160;
-  const X0 = 222;
-  const X1 = 390;
-  const Y0 = 30;
-  const Y1 = 190;
-  const ax = (a: number) => X0 + (a / 4.5) * (X1 - X0);
-  const ay = (n: number) => Y1 - ((Math.log10(Math.max(n, 1e-4)) + 4) / 4) * (Y1 - Y0);
+  let isOpen: () => boolean = () => false;
+  const [PX, PY, PS] = [12, 48, 166];
+  const a = axes(LOOK, { x: 226, y: 48, w: 162, h: 146,
+    across: { from: 0, to: 4.5, marks: [0, 1, 2, 3, 4], name: 'billion years old' },
+    up: { from: 1e-4, to: 1, log: true, marks: [[1e-4, ''], [1e-3, '0.001'], [1e-2, '0.01'], [1e-1, '0.1'], [1, '1']] } });
+  const [RED, PURPLE] = [LOOK.deep(COL.heat), LOOK.deep(COL.old)];
   const paint = () => {
+    const open = isOpen();
     const n = perKm2(gyr) * AREA;
     const shown = Math.min(CAP, Math.round(n));
-    const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 220, fill: COL.paper }),
-      svg('rect', { x: PX, y: Y0, width: PS, height: PS, fill: '#cfc9bc' }),
-    ];
+    const parts: (SVGElement | null)[] = [svg('rect', { x: PX, y: PY, width: PS, height: PS, fill: '#a9a8a6' })];
+    // Each crater a shadowed bowl with its far wall lit; the sun is at the left.
+    const pits = svg('g', { 'clip-path': 'url(#count-patch)' });
     for (let i = 0; i < shown; i++) {
       const c = CRATERS[i];
-      const r = (c.d / 50) * PS * 0.5;
-      parts.push(svg('circle', { cx: PX + c.x * PS, cy: Y0 + c.y * PS, r: Math.max(0.8, r), fill: '#a39c8f', stroke: '#ece7dc', 'stroke-width': 0.6 }));
+      const r = Math.max(1.6, (c.d / 50) * PS * 0.5);
+      const [cx, cy] = [PX + c.x * PS, PY + c.y * PS];
+      pits.append(svg('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: r.toFixed(1), fill: '#6f6e72' }), svg('circle', { cx: (cx + r * 0.3).toFixed(1), cy: (cy + r * 0.12).toFixed(1), r: (r * 0.72).toFixed(1), fill: '#e9e6df' }));
     }
     parts.push(
-      small(PX, Y0 - 8, `50 km square: ${Math.round(n) > CAP ? 'full (saturated)' : `${Math.round(n)} craters over 1 km`}`, { bold: true }),
-      // The curve.
-      svg('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: '#f3ead9' }),
-      ...[0, 1, 2, 3, 4].map((a) => small(ax(a), Y1 + 11, `${a}`, { anchor: 'middle', soft: true })),
-      small(X1, Y1 + 23, 'billion years old', { anchor: 'end', soft: true }),
-      small(X0 - 3, ay(1) + 3, '1', { anchor: 'end', soft: true }),
-      small(X0 - 3, ay(0.01) + 3, '0.01', { anchor: 'end', soft: true }),
-      small(X0 - 3, ay(1e-4) + 3, '10⁻⁴', { anchor: 'end', soft: true }),
-      small(X0, Y0 - 8, 'craters over 1 km per km²', { soft: true }),
-      polyline(Array.from({ length: 91 }, (_, k) => [ax(k / 20), ay(perKm2(k / 20))] as P), COL.old, 2),
-      ...SAMPLES.map((s) => svg('circle', { cx: ax(s.gyr), cy: ay(perKm2(s.gyr)), r: 3, fill: COL.young, stroke: COL.ink, 'stroke-width': 0.6 })),
-      line(ax(gyr), Y0, ax(gyr), Y1, COL.heat, 1.2, { 'stroke-dasharray': '3 3' }),
-      small(X1 - 4, Y1 - 6, 'gold: dated samples', { fill: COL.young, bold: true, anchor: 'end' }),
+      svg('clipPath', { id: 'count-patch' }, svg('rect', { x: PX, y: PY, width: PS, height: PS })), pits,
+      LOOK.ink(PX, 24, Math.round(n) > CAP ? 'full (saturated)' : `${Math.round(n)} craters`, { as: 'title' }),
+      LOOK.soft(PX, 40, 'over 1 km, in a 50 km square'),
+      LOOK.ink(194, 24, 'craters over 1 km'), LOOK.soft(194, 40, 'on each square km'),
+      ...a.ground,
+      ...(open ? [
+        a.curve(Array.from({ length: 91 }, (_, k) => [k / 20, perKm2(k / 20)] as const).filter(([, v]) => v >= 1e-4 && v <= 1), PURPLE),
+        ...SAMPLES.map((s) => a.dot(s.gyr, perKm2(s.gyr), COL.young, 4)),
+        line(a.X(0), a.Y(MYSTERY_COUNT / AREA), a.X(4.5), a.Y(MYSTERY_COUNT / AREA), INK, 1.3, { 'stroke-dasharray': '4 4' }),
+        LOOK.ink(a.X(0) + 5, a.Y(MYSTERY_COUNT / AREA) - 6, `mystery plain: ${MYSTERY_COUNT}`),
+        line(a.X(gyr), a.Y(1), a.X(gyr), a.Y(1e-4), RED, 1.3),
+        n / AREA >= 1e-4 && n / AREA <= 1 ? a.dot(gyr, n / AREA, COL.heat, 5.5) : null,
+        svg('circle', { cx: 236, cy: a.Y(2.2e-4), r: 4, fill: COL.young, stroke: '#ffffff', 'stroke-width': 1.4 }),
+        LOOK.soft(245, a.Y(2.2e-4) + 4, 'dated samples', { color: INK }),
+      ] : [LOOK.soft(a.X(2.25), a.Y(0.01) + 4, 'the curve, once you guess', { anchor: 'middle' })]),
     );
     redraw(g, ...parts);
     const match = Math.abs(Math.round(n) - MYSTERY_COUNT) <= 3;
@@ -187,7 +193,7 @@ export const countFigure = figure(['date'], (ctx, t) => {
   const sa = slider('Age of the surface', 0, 4.4, 0.01, gyr, (v) => `${v.toFixed(2)} billion years`, (v) => { gyr = v; paint(); }, 'old');
   f.controls.append(player(sa, ctx).node, sa.node);
   paint();
-  guessFirst(t, f, {
+  isOpen = guessFirst(t, f, {
     ask: 'An old plain in the highlands, not yet saturated, has about ten times as many craters as a mare plain that Apollo 11 dated to 3.6 billion years. How old is the older plain? Guess first.',
     options: ['Ten times older than the mare', 'Twice as old', 'Only a few hundred million years older'],
     answer: 2, reveal: 'done',

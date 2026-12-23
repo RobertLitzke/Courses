@@ -3,42 +3,44 @@
 // markers are compared.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { span } from '../../../../models/diagram-art/src/type';
+import { figure, guessFirst, slider } from './kit';
+import { INK, LOOK, stipple } from './look';
+import { net } from './pieces';
 
 const W = 400;
 
 // ---- The pairing test (still) ------------------------------------------------------------------------
 
 export const pairingStill = () => {
-  const s = still(W, 170);
-  const parts: SVGElement[] = [];
-  const dish = (cx: number, same: boolean) => {
-    parts.push(svg('circle', { cx, cy: 86, r: 62, fill: '#f4eedb', stroke: '#b9b2a2', 'stroke-width': 2 }));
-    const colA = '#e9dcc0';
-    const colB = same ? colA : '#ddd0b4';
-    parts.push(svg('circle', { cx: cx - 26, cy: 86, r: 30, fill: colA, stroke: COL.hypha, 'stroke-width': 1 }));
-    parts.push(svg('circle', { cx: cx + 26, cy: 86, r: 30, fill: colB, stroke: COL.hypha, 'stroke-width': 1 }));
-    for (let i = 0; i < 14; i++) {
-      const a = (i / 14) * Math.PI * 2;
-      parts.push(line(cx - 26, 86, cx - 26 + 28 * Math.cos(a), 86 + 28 * Math.sin(a), COL.hypha, 0.8));
-      parts.push(line(cx + 26, 86, cx + 26 + 28 * Math.cos(a), 86 + 28 * Math.sin(a), COL.hypha, 0.8));
-    }
-    if (same) {
-      parts.push(svg('ellipse', { cx, cy: 86, rx: 10, ry: 20, fill: colA }));
-    } else {
-      parts.push(line(cx, 60, cx, 112, '#5b3d22', 4));
-    }
+  const s = LOOK.still(W, 246);
+  const cy = 122;
+  const dish = (cx: number, same: boolean): SVGElement[] => {
+    const id = `fungi-pair-${same ? 'one' : 'two'}`;
+    const half = (k: number) => {
+      const x = cx + k * 28;
+      const n = net(x, cy, { from: 0, to: Math.PI * 2, threads: 26, reach: () => 42, seed: same ? 31 + k : 41 + k });
+      const color = same || k < 0 ? '#a8854a' : '#7f6a58';
+      // Two strangers stop at the line between them; one individual's threads carry on across it.
+      return svg('g', { 'clip-path': `url(#${id}${same ? '' : k})` },
+        svg('circle', { cx: x, cy, r: 50, fill: same || k < 0 ? '#efdcb6' : '#dcccb8', opacity: 0.9 }),
+        svg('path', { d: n.fine, stroke: color, 'stroke-width': 0.8, fill: 'none', opacity: 0.8 }), svg('path', { d: n.main, stroke: color, 'stroke-width': 1.3, fill: 'none' }),
+        svg('circle', { cx: x, cy, r: 6, fill: color }));
+    };
+    const clip = (name: string, x: number, w: number) => svg('clipPath', { id: name }, svg('rect', { x, y: cy - 60, width: w, height: 120 }));
+    return [
+      svg('defs', {}, ...(same ? [clip(id, cx - 94, 188)] : [clip(`${id}-1`, cx - 94, 93), clip(`${id}1`, cx + 1, 93)])),
+      svg('circle', { cx: cx + 2, cy: cy + 4, r: 83, fill: INK.ink, opacity: 0.1 }),
+      svg('circle', { cx, cy, r: 82, fill: '#fffaf2', stroke: '#bfa79f', 'stroke-width': 2 }),
+      half(-1), half(1),
+      ...(same ? [] : [svg('path', { d: `M${cx},${cy - 43} q-3,14 1,28 t-1,30 t0,28`, stroke: '#4a2b22', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }), stipple([cx - 8, cy - 42, 16, 84], () => 0.6, '#4a2b22', { size: 1.4, gap: 2.4, opacity: 0.7 })]),
+    ];
   };
-  dish(100, true);
-  dish(300, false);
-  parts.push(
-    label(100, 14, 'Same individual', { anchor: 'middle', bold: true }),
-    label(300, 14, 'Different individuals', { anchor: 'middle', bold: true }),
-    small(100, 164, 'the threads meet and fuse', { anchor: 'middle', soft: true }),
-    small(300, 164, 'a dark line where they meet', { anchor: 'middle', soft: true }),
-  );
-  s.svg.append(...parts);
+  s.svg.append(...dish(101, true), ...dish(299, false),
+    LOOK.ink(101, 28, 'Same individual', { as: 'title', anchor: 'middle' }), LOOK.ink(299, 28, 'Two individuals', { as: 'title', anchor: 'middle' }),
+    LOOK.ink(101, 222, 'the threads fuse', { anchor: 'middle' }), LOOK.soft(101, 237, 'and make one colony', { anchor: 'middle' }),
+    LOOK.ink(299, 222, 'a dark line where they meet', { anchor: 'middle' }), LOOK.soft(299, 237, 'threads that touched died', { anchor: 'middle' }));
   return { node: s.node };
 };
 
@@ -84,40 +86,50 @@ export function groups(n: number): string[] {
 const PALETTE = ['#a8643a', '#3f9a9a', '#7a4e8a', '#c98a2e', '#5f8f4a'];
 
 export const mapFigure = figure(['markers'], (_ctx, t) => {
-  const f = frame(W, 196, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
   let n = 1;
   let sawOne = false;
   const cell = 21;
-  const x0 = 16;
-  const y0 = 22;
+  const [x0, y0] = [22, 48];
   const paint = () => {
     const keys = groups(n);
-    const order = [...new Set(keys)].sort((a, b) => keys.filter((k) => k === b).length - keys.filter((k) => k === a).length);
-    const colour = (k: string) => PALETTE[order.indexOf(k) % PALETTE.length];
-    const giant = keys.filter((k) => k === order[0]).length;
+    const many = (k: string) => keys.filter((x) => x === k).length;
+    const order = [...new Set(keys)].sort((a, b) => many(b) - many(a));
+    const color = (k: string) => PALETTE[order.indexOf(k) % PALETTE.length];
+    const giant = many(order[0]);
     const truth = SAMPLES.filter((s) => s.who === 'A').length;
-    const parts: SVGElement[] = [
-      svg('rect', { x: x0 - 6, y: y0 - 6, width: cell * 10 + 2, height: cell * 8 + 2, fill: '#e8e1cc', rx: 4 }),
-    ];
-    SAMPLES.forEach((s, k) => parts.push(svg('circle', { cx: x0 + s.i * cell + 4, cy: y0 + s.j * cell + 4, r: 6.5, fill: colour(keys[k]) })));
-    parts.push(
-      line(x0, 190, x0 + cell * 5, 190, COL.ink, 1.5),
-      small(x0 + cell * 2.5, 186, '300 m', { anchor: 'middle' }),
-      label(250, 30, `Markers compared: ${n}`, { bold: true }),
-      label(250, 54, `Individuals seen: ${order.length}`, { bold: true }),
-      small(250, 76, `Largest: ${giant} samples`),
-      ...wrapped(250, 100, 'Each dot is a sample of fungus from a root or stump. Dots of one colour match at every marker compared.', 26, { soft: true }, 11),
+    redraw(g,
+      LOOK.ink(12, 24, 'The forest, from above'),
+      svg('rect', { x: 10, y: 34, width: 214, height: 174, rx: 6, fill: '#cfd8b4' }),
+      stipple([12, 36, 210, 170], () => 0.3, '#4d6b35', { size: 1.6, gap: 6, seed: 3, opacity: 0.4 }),
+      ...SAMPLES.flatMap((s, k) => {
+        const [x, y] = [x0 + s.i * cell, y0 + s.j * cell];
+        return [svg('circle', { cx: x, cy: y, r: 8.6, fill: color(keys[k]), stroke: '#fffaf2', 'stroke-width': 1.2 }), LOOK.cream(x, y + 4.2, `${order.indexOf(keys[k]) + 1}`, { anchor: 'middle', color: '#ffffff' })];
+      }),
+      span(x0, 222, x0 + cell * 5, 222, INK.ink), LOOK.soft(x0 + cell * 5 + 8, 226, '300 m'),
+      LOOK.soft(12, 250, 'each dot a sample from a root or stump'),
+      // What tells the groups apart: the version each carries at every marker compared.
+      LOOK.ink(236, 42, `${order.length}`, { as: 'figure' }), LOOK.ink(260, 42, order.length === 1 ? 'individual seen' : 'individuals seen'),
+      LOOK.soft(236, 62, n === 1 ? 'version at 1 marker' : `versions at ${n} markers`),
+      ...order.flatMap((k, i) => {
+        const y = 82 + i * 28;
+        return [
+          svg('circle', { cx: 244, cy: y, r: 8.6, fill: color(k) }), LOOK.cream(244, y + 4.2, `${i + 1}`, { anchor: 'middle', color: '#ffffff' }),
+          ...[...k].map((v, m) => svg('rect', { x: 259 + m * 11.6, y: y - 7, width: 9.4, height: 14, rx: 2, fill: v === '1' ? '#fffaf2' : INK.ink, stroke: INK.ink, 'stroke-width': 1.1 })),
+          LOOK.ink(388, y + 4, `${many(k)}`, { anchor: 'end' }),
+        ];
+      }),
+      ...(order.length < 5 ? [LOOK.soft(388, 82 + order.length * 28, 'samples', { anchor: 'end' })] : [LOOK.soft(388, 221, 'samples', { anchor: 'end' })]),
     );
-    redraw(g, ...parts);
     if (!open()) return;
     if (n >= 5) sawOne = true;
     f.readout.textContent = n === 1
       ? `Compared at one marker, ${giant} samples look alike. But many unrelated fungi share a version of any one gene, so this proves little.`
       : giant > truth
-        ? `With ${n} markers some neighbours split off, but the largest group still holds samples from more than one fungus. Compare more.`
-        : `With ${n} markers every neighbour has split off, and ${giant} samples still match at every one: a single fungus spread across the middle of the forest.`;
+        ? `With ${n} markers some neighbors split off, but the largest group still holds samples from more than one fungus. Compare more.`
+        : `With ${n} markers every neighbor has split off, and ${giant} samples still match at every one: a single fungus spread across the middle of the forest.`;
     if (sawOne) t.done();
   };
   const ms = slider('Markers compared', 1, 8, 1, n, (v) => `${v}`, (v) => { n = v; paint(); }, 'hypha');

@@ -51,7 +51,7 @@
         {
           "type": "interactive_diagram",
           "id": "turntable",
-          "caption": "A ball rolled straight across a spinning turntable, viewed from stationary space above (left) and from aboard the rotating disc (right). The violet reference line is painted on the disc.",
+          "caption": "A ball rolled straight across a spinning turntable, seen from the ceiling or from on board. The violet stripe is painted on the disc.",
           "task": "Give the turntable some spin, then ride along and watch the ball swerve. Try spinning it the other way, as the Southern Hemisphere does.",
           "goal": "curve"
         },

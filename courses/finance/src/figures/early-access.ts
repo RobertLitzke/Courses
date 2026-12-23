@@ -4,10 +4,11 @@
 // those run short.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { federalTax } from '../engine/tax';
-import { COL, figure, frame, guessFirst, k, slider, tint, usd } from './kit';
-import { legend } from './plot';
+import { COL, figure, guessFirst, k, slider, usd } from './kit';
+import { chart, key, LEFT } from './ledger';
+import { engrave, LOOK } from './look';
 
 const W = 400;
 export const SEASON = 5;
@@ -83,13 +84,18 @@ export function bridge(stop: number, spend: number, taxable: number, basis: numb
 
 const SOURCES: readonly { key: Source; name: string; color: string }[] = [
   { key: 'taxable', name: 'taxable account', color: COL.taxable },
-  { key: 'basis', name: 'Roth contributions', color: tint(COL.roth, 0.55) },
+  { key: 'basis', name: 'Roth contributions', color: '#8fc4b0' },
   { key: 'ladder', name: 'conversions 5+ years old', color: COL.roth },
   { key: 'penalty', name: 'pre-tax, with penalty', color: COL.bad },
 ];
 
+/**
+ * What the reader should be able to work out: how much other money the first
+ * five years take, because each conversion can be spent only five years on.
+ * Every conversion is drawn with a line to the year it pays for.
+ */
 export const bridgeFigure = figure(['bridge'], (_ctx, t) => {
-  const f = frame(W, 232, 3);
+  const f = LOOK.frame(W, 306, 4);
   const g = svg('g');
   f.svg.append(g);
   let stop = 50;
@@ -101,32 +107,45 @@ export const bridgeFigure = figure(['bridge'], (_ctx, t) => {
   let sawNone = false;
   const paint = () => {
     const b = bridge(stop, spend, taxable, basis, pretax);
-    const n = ACCESS - 40;
-    const bw = 344 / n;
-    const X = (age: number) => 40 + (age - 40) * bw;
-    const H = 130;
-    const Y = (v: number) => 30 + H - (v / 100_000) * H;
-    const parts: SVGElement[] = [];
-    for (const v of [0, 50_000, 100_000]) parts.push(line(40, Y(v), 384, Y(v), COL.grid, 1), small(36, Y(v) + 3, k(v), { anchor: 'end', soft: true }));
-    for (const y of b.years) {
+    const known = open();
+    const { ink, soft, deep } = LOOK;
+    const [x0, wide, y0, high] = [46, 340, 34, 126];
+    const a = chart({ x: x0, y: y0, w: wide, h: high, xmin: 40, xmax: ACCESS, ymin: 0, ymax: 100_000, yticks: [0, 50_000, 100_000], yfmt: k, ylabel: 'Where each year’s spending comes from, until 60' });
+    const bw = wide / (ACCESS - 40);
+    const { X, Y } = a;
+    const parts: SVGElement[] = [...a.parts];
+    const floor = y0 + high;
+    const low = floor + 40;
+    if (known) for (const y of b.years) {
       let top = 0;
       for (const s of SOURCES) {
         const v = y.from[s.key];
         if (v <= 0) continue;
-        parts.push(svg('rect', { x: X(y.age) + 1, y: Y(top + v), width: bw - 2, height: Y(top) - Y(top + v), fill: s.color }));
+        const [x, w, t, h] = [X(y.age) + 1, bw - 2, Y(Math.min(100_000, top + v)), Y(top) - Y(Math.min(100_000, top + v))];
+        parts.push(...(s.key === 'penalty'
+          ? [engrave(x, t, w, h, s.color, 0.5), svg('rect', { x, y: t, width: w, height: h, fill: 'none', stroke: s.color, 'stroke-width': 1 })]
+          : [svg('rect', { x, y: t, width: w, height: h, fill: s.color })]));
         top += v;
       }
     }
-    // The first year the ladder pays.
-    const first = stop + SEASON;
-    if (first < ACCESS) parts.push(line(X(first), 26, X(first), Y(0), COL.roth, 1, { 'stroke-dasharray': '3 2' }), small(X(first) + (first > 52 ? -3 : 3), 24, 'first conversion ripens', { fill: COL.roth, ...(first > 52 ? { anchor: 'end' as const } : {}) }));
-    for (let a = 40; a <= ACCESS; a += 5) parts.push(small(X(a), Y(0) + 13, String(a), { anchor: 'middle', soft: true }));
-    parts.push(small(384, Y(0) + 26, 'age', { anchor: 'end', soft: true }));
-    parts.push(small(40, 16, 'Where each year’s spending comes from, until 60', { bold: true }));
-    if (stop > 40) parts.push(label((40 + X(stop)) / 2, Y(50_000), 'working', { anchor: 'middle', fill: COL.soft }));
-    parts.push(...legend(10, 214, SOURCES.slice(0, 2).map((s) => ({ text: s.name, color: s.color }))), ...legend(10, 228, SOURCES.slice(2).map((s) => ({ text: s.name, color: s.color }))));
+    // Each year's conversion, and the year it can be spent.
+    const green = deep(COL.roth);
+    for (const y of b.years) {
+      const cx = X(y.age) + bw / 2;
+      if (known && y.age + SEASON < ACCESS && y.converted > 1) {
+        const first = y.age === stop;
+        parts.push(svg('path', { d: `M${cx} ${low}L${cx + SEASON * bw} ${floor + 3}`, stroke: green, 'stroke-width': first ? 2 : 0.9, fill: 'none' }));
+      }
+      if (y.converted > 1) parts.push(svg('rect', { x: cx - 4.5, y: low, width: 9, height: 9, fill: COL.pretax }));
+    }
+    for (let age = 40; age <= ACCESS; age += 5) parts.push(soft(X(age) + (age < ACCESS ? bw / 2 : 0), low + 25, age === 40 ? 'age 40' : String(age), { anchor: age === ACCESS ? 'end' : 'middle' }));
+    if (stop > 42) parts.push(soft((X(40) + X(stop)) / 2, Y(50_000) - 5, 'working', { anchor: 'middle', edge: LOOK.paper[0] }));
+    if (!known) parts.push(ink((X(stop) + X(60)) / 2, Y(50_000), '?', { as: 'figure', anchor: 'middle' }));
+    parts.push(...key(254, [[LEFT, { text: 'taxable account', color: COL.taxable, box: true }], [186, { text: 'Roth contributions', color: '#8fc4b0', box: true }]]),
+      ...key(274, [[LEFT, { text: 'conversion, ripe', color: COL.roth, box: true }], [186, { text: 'pre-tax, with penalty', color: COL.bad, lines: true }]]),
+      ...key(294, [[LEFT, { text: known ? 'converted that year; the lines run to the year it can be spent' : 'converted that year', color: COL.pretax, box: true }]]));
     redraw(g, ...parts);
-    if (!open()) return;
+    if (!known) return;
     if (b.gapYears) sawGap = true;
     else sawNone = true;
     f.readout.textContent = `Stopping at ${stop}, spending ${k(spend)} a year, with ${k(taxable)} taxable and ${k(basis)} of Roth contributions: `

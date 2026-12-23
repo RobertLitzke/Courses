@@ -10,12 +10,25 @@
 // any D is the square law: the time to reach the middle grows with the
 // thickness squared. Lesson 8's heat bench uses the same series with heat's
 // much larger diffusivity.
+//
+// What it is for: working out that a slice twice as thick takes four times as
+// long, because the salt has only the two faces to come in by. The slice is
+// drawn to scale with its saltiness under it, face to face; beside them, the
+// reader's thickness and time against the hours each thickness needs (hidden
+// until the guess).
 // Goal 'through': after the guess, get the middle of a slice 2 cm or thicker
 // to half the surface saltiness.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import type { Pt } from '../../../../models/diagram-art/src/lines';
+import { fade } from '../../../../models/diagram-art/src/paint';
+import { glide } from '../../../../models/diagram-art/src/sheet';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { span } from '../../../../models/diagram-art/src/type';
+import { COL, figure, guessFirst, slider } from './kit';
+import { LOOK } from './look';
 
 /** Salt's diffusion coefficient in wet plant tissue, m²/s (rough). */
 export const D_SALT = 1e-9;
@@ -26,9 +39,9 @@ export function slabConc(x: number, L: number, t: number, D = D_SALT): number {
   let sum = 0;
   for (let n = 0; n < 60; n++) {
     const k = 2 * n + 1;
-    const term = ((n % 2 === 0 ? 1 : -1) / k) * Math.exp((-k * k * Math.PI * Math.PI * D * t) / (L * L)) * Math.cos((k * Math.PI * x) / L);
-    sum += term;
-    if (Math.abs(term) < 1e-9) break;
+    const size = Math.exp((-k * k * Math.PI * Math.PI * D * t) / (L * L)) / k;
+    sum += (n % 2 === 0 ? 1 : -1) * size * Math.cos((k * Math.PI * x) / L);
+    if (size < 1e-9) break;
   }
   return Math.min(1, Math.max(0, 1 - (4 / Math.PI) * sum));
 }
@@ -40,14 +53,24 @@ export function halfTime(L: number, D = D_SALT): number {
   return (a * L * L) / (Math.PI * Math.PI * D);
 }
 
-const W = 520;
-const H = 220;
-const X0 = 60;
-const X1 = 460;
-const TOP = 44;
-const BOT = 110;
-const PLOT_TOP = 130;
-const PLOT_BOT = 200;
+const W = 400;
+const H = 330;
+/** Units to a centimeter, and the middle of the slice. */
+const CM = 52;
+const MID = 156;
+const SLICE = { top: 58, bottom: 132 };
+const PLOT = { x: MID - 2 * CM, y: 186, w: 4 * CM, h: 104 };
+/** The slice's flesh, and salt in it: the pilot's blue-gray, deep enough to tell from the flesh. */
+const FLESH = '#f1e8c6';
+const BRINE = '#3f679a';
+const { ink, soft } = LOOK;
+const SALT = LOOK.deep(COL.salt);
+const YOU = LOOK.deep(COL.you);
+/** Seeds in the flesh, in centimeters from the middle and share of the height, so a thicker slice shows more of them. */
+const SEEDS = Array.from({ length: 34 }, (_, i) => [((i * 0.618) % 1 - 0.5) * 4, 0.16 + 0.68 * ((i * 0.7549 + 0.2) % 1), (i * 47) % 180] as const);
+/** Hours for the middle of each thickness to reach half. */
+const NEEDS: Pt[] = Array.from({ length: 41 }, (_, i) => [i / 10, halfTime(i / 1000) / 3600]);
+let count = 0;
 
 /** Time in words: minutes under two hours, else hours. */
 export function sayTime(s: number): string {
@@ -59,65 +82,89 @@ export function sayTime(s: number): string {
 const sayThick = (cm: number) => `${cm.toFixed(1)} cm (${(cm / 2.54).toFixed(2)} in)`;
 
 export const saltBenchFigure = figure(['through'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 4);
+  const id = `salted-${++count}`;
   const g = svg('g');
-  f.svg.append(g);
   let cm = 1;
   let min = 30;
   let opened = false;
+  /** How much of the thickness curve has been drawn, 0 to 1. */
+  let shown = 0;
+
+  const across = axes(LOOK, { ...PLOT, across: { from: -2, to: 2, marks: [] }, up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']] } });
+  const hours = axes(LOOK, { x: 302, y: PLOT.y, w: 74, h: PLOT.h, across: { from: 0, to: 4, marks: [0, 2, [4, '4 cm']] }, up: { from: 0, to: 48, marks: [0, 24, 48] } });
+  f.svg.append(...across.ground, ...hours.ground, g);
+
+  /** The slice on its side, salt coming in by both cut faces. */
+  const slice = (mid: number): SVGElement[] => {
+    const [x0, x1, y0, y1] = [MID - (cm * CM) / 2, MID + (cm * CM) / 2, SLICE.top, SLICE.bottom];
+    const body = `M${x0},${y0} H${x1} V${y1} H${x0} Z`;
+    const stops = Array.from({ length: 41 }, (_, i) => svg('stop', { offset: i / 40, 'stop-color': blend(FLESH, BRINE, 0.86 * slabConc((i / 40 - 0.5) * (cm / 100), cm / 100, min * 60)) }));
+    const arrow = (x: number, way: number) => svg('path', { d: `M${x - way * 34},0 H${x - way * 11} m${-way * 6},-5 l${way * 6},5 l${-way * 6},5`, fill: 'none', stroke: SALT, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const crystals = (x: number, way: number) => Array.from({ length: 9 }, (_, i) => svg('rect', { x: -2.6, y: -2.6, width: 5.2, height: 5.2, rx: 0.8, fill: '#ffffff', stroke: SALT, 'stroke-width': 0.9, transform: `translate(${x - way * (3.2 + (i % 2) * 2.4)} ${y0 + 5 + i * 8}) rotate(${(i * 31) % 60})` }));
+    const label = `${Math.round(mid * 100)}%`;
+    return [
+      svg('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: x0, y1: 0, x2: x1, y2: 0 }, ...stops),
+      svg('path', { d: body, fill: fade('#26301a', 0.2), transform: 'translate(3 6)' }),
+      svg('path', { d: body, fill: `url(#${id})` }),
+      ...SEEDS.filter(([x]) => Math.abs(x) < cm / 2 - 0.08).map(([x, v, turn]) => svg('ellipse', { rx: 3, ry: 1.6, fill: '#a98a4e', opacity: 0.45, transform: `translate(${(MID + x * CM).toFixed(1)} ${(y0 + v * (y1 - y0)).toFixed(1)}) rotate(${turn})` })),
+      svg('path', { d: `M${x0},${y0} H${x1} M${x0},${y1} H${x1}`, stroke: '#4a2b4f', 'stroke-width': 4.5, 'stroke-linecap': 'round' }),
+      svg('path', { d: `M${x0 + 2},${y0 - 1} H${x1 - 5}`, stroke: '#a883a8', 'stroke-width': 1.3, 'stroke-linecap': 'round' }),
+      ...crystals(x0, 1), ...crystals(x1, -1),
+      svg('g', { transform: `translate(0 ${(y0 + y1) / 2})` }, arrow(x0, 1), arrow(x1, -1)),
+      ink(x0 - 24, (y0 + y1) / 2 + 20, 'salt', { anchor: 'middle', color: SALT }), ink(x1 + 24, (y0 + y1) / 2 + 20, 'salt', { anchor: 'middle', color: SALT }),
+      svg('path', { d: `M${MID},${y0 + 4} V${y1 - 4}`, stroke: fade(COL.ink, 0.6), 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }),
+      svg('circle', { cx: MID, cy: (y0 + y1) / 2, r: 3.4, fill: COL.ink }),
+      ...(cm >= 1.7
+        ? [ink(MID + 6, y0 + 29, label, { edge: fade('#f6f6ea', 0.85) })]
+        : [svg('path', { d: `M${MID},${(y0 + y1) / 2} L${x1 + 44},${y0 + 6}`, stroke: COL.ink, 'stroke-width': 1.3 }), ink(x1 + 48, y0 + 9, `middle ${label}`)]),
+      span(x0, y1 + 12, x1, y1 + 12, COL.ink),
+    ];
+  };
 
   const paint = () => {
     const L = cm / 100;
     const s = min * 60;
-    // The slab is drawn at a fixed width; thickness is in the label and the profile's scale.
-    const cells = 48;
-    const parts: SVGElement[] = [];
-    for (let i = 0; i < cells; i++) {
-      const xm = ((i + 0.5) / cells - 0.5) * L;
-      const c = slabConc(xm, L, s);
-      parts.push(svg('rect', { x: X0 + (i * (X1 - X0)) / cells, y: TOP, width: (X1 - X0) / cells + 0.5, height: BOT - TOP, fill: tint(COL.salt, 0.08 + 0.85 * c) }));
-    }
-    parts.push(
-      svg('rect', { x: X0, y: TOP, width: X1 - X0, height: BOT - TOP, fill: 'none', stroke: COL.ink, 'stroke-width': 1 }),
-      label(X0 - 8, (TOP + BOT) / 2 + 4, 'salt', { size: 'small', anchor: 'end', fill: COL.salt, bold: true }),
-      label(X1 + 8, (TOP + BOT) / 2 + 4, 'salt', { size: 'small', fill: COL.salt, bold: true }),
-      line((X0 + X1) / 2, TOP - 4, (X0 + X1) / 2, BOT + 4, COL.soft, 1, { 'stroke-dasharray': '3 3' }),
-      label((X0 + X1) / 2, TOP - 8, 'middle', { size: 'small', anchor: 'middle', soft: true }),
-      label(X0, 22, `A slice ${sayThick(cm)} thick, salted on both faces, after ${sayTime(s)}`, { bold: true }),
-    );
-    // The profile: concentration across the slice.
-    const pts: string[] = [];
-    for (let i = 0; i <= 80; i++) {
-      const xm = (i / 80 - 0.5) * L;
-      const c = slabConc(xm, L, s);
-      pts.push(`${X0 + (i / 80) * (X1 - X0)},${PLOT_BOT - c * (PLOT_BOT - PLOT_TOP)}`);
-    }
-    parts.push(
-      line(X0, PLOT_BOT, X1, PLOT_BOT, COL.grid, 1),
-      line(X0, PLOT_TOP, X1, PLOT_TOP, COL.grid, 1),
-      line(X0, (PLOT_TOP + PLOT_BOT) / 2, X1, (PLOT_TOP + PLOT_BOT) / 2, COL.grid, 1, { 'stroke-dasharray': '2 4' }),
-      label(X0 - 6, PLOT_TOP + 4, '100%', { size: 'small', anchor: 'end', soft: true }),
-      label(X0 - 6, (PLOT_TOP + PLOT_BOT) / 2 + 4, '50%', { size: 'small', anchor: 'end', soft: true }),
-      label(X0 - 6, PLOT_BOT + 4, '0%', { size: 'small', anchor: 'end', soft: true }),
-      svg('polyline', { points: pts.join(' '), fill: 'none', stroke: COL.salt, 'stroke-width': 2.5 }),
-    );
-    redraw(g, ...parts);
     const mid = slabConc(0, L, s);
     const half = halfTime(L);
+    const pts: Pt[] = Array.from({ length: 81 }, (_, i) => [(i / 80 - 0.5) * cm, slabConc((i / 80 - 0.5) * L, L, s)]);
+    const curve = NEEDS.slice(0, Math.max(1, Math.round(shown * NEEDS.length)));
+    const floor = PLOT.y + PLOT.h;
+    const dash = (d: string, color: string) => svg('path', { d, fill: 'none', stroke: color, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
+    redraw(g,
+      ink(14, 26, `A slice ${cm.toFixed(1)} cm thick, ${sayTime(s)} after salting`, { as: 'title' }),
+      soft(W - 14, 26, 'to scale', { anchor: 'end' }),
+      ...slice(mid),
+      // How salty, face to face, in line with the slice above.
+      ink(14, PLOT.y - 14, 'Saltiness, face to face'),
+      across.between(pts, pts.map(([x]) => [x, 0]), SALT, 0.2),
+      dash(`M${PLOT.x},${across.Y(0.5)} H${PLOT.x + PLOT.w}`, SALT),
+      ...[-1, 1].map((k) => svg('path', { d: `M${across.X((k * cm) / 2)},${PLOT.y} V${floor}`, stroke: COL.ink, 'stroke-width': 1.2 })),
+      across.curve(pts, SALT, 2.8),
+      across.dot(0, mid, COL.ink),
+      soft(MID, floor + 18, 'middle', { anchor: 'middle' }),
+      ...(cm > 1.7 ? [-1, 1].map((k) => soft(across.X((k * cm) / 2), floor + 18, 'face', { anchor: 'middle' })) : []),
+      // The hours a middle needs to reach half, by thickness.
+      ink(W - 14, PLOT.y - 14, 'Hours to half', { anchor: 'end' }),
+      ...(shown ? [hours.between([[0, 48], [4, 48]], [[0, 0], ...curve, [4, 48]], SALT, 0.14 * shown), hours.curve(curve, SALT, 2.6), soft(hours.X(0.25), PLOT.y + 18, 'enough', { color: SALT })] : []),
+      dash(`M${hours.X(cm)},${floor} V${hours.Y(min / 60)} H${hours.X(0)}`, YOU),
+      hours.dot(cm, min / 60, COL.you, 5),
+    );
     f.readout.textContent = `The middle has ${Math.round(mid * 100)}% of the salt at the faces. At this thickness the middle reaches half in about ${sayTime(half)}; double the thickness and that becomes four times as long.`;
     if (opened && cm >= 2 && mid >= 0.5) t.done();
   };
 
-  const sT = slider('Thickness', { min: 0.5, max: 4, step: 0.1, value: cm, show: sayThick, onInput: (v) => { cm = v; paint(); }, color: 'salt' });
-  const sM = slider('Time after salting', { min: 5, max: 2880, step: 1, value: min, scale: 'log', show: (v) => sayTime(v * 60), onInput: (v) => { min = v; paint(); }, color: 'salt' });
+  const sT = slider('Thickness', { min: 0.5, max: 4, step: 0.1, value: cm, show: sayThick, onInput: (v) => { cm = v; paint(); }, color: 'crunch' });
+  const sM = slider('Time after salting', { min: 5, max: 2880, step: 1, value: min, scale: 'log', show: (v) => sayTime(v * 60), onInput: (v) => { min = v; paint(); }, color: 'you' });
   f.controls.append(sT.node, sM.node);
   paint();
+  const reveal = glide((k) => { shown = k; paint(); }, 0.9);
   guessFirst(t, f, {
     ask: 'Salt takes about 2½ hours to reach halfway into the middle of a 1 cm slice. About how long for a 2 cm slice?',
     options: ['About 5 hours', 'About 10 hours', 'About 20 hours'],
     answer: 1,
     sliders: [sT, sM],
-    after: () => { opened = true; paint(); },
+    after: () => { opened = true; reveal(); },
   });
   return f.node;
 });

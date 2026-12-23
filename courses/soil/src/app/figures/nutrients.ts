@@ -3,52 +3,78 @@
 // on a plant.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { availability, cec, NAMES, NUTRIENTS, SIGNS, ALUMINIUM_PH, type Shortage } from '../../core/nutrients';
-import { COL, figure, frame, slider, tint } from './kit';
-
-const f1 = (n: number) => n.toFixed(1);
+import { COL, figure, slider } from './kit';
+import { LOOK, WATER } from './look';
+import { f1, layer, leafPath } from './pieces';
 
 // ---- Parking spots --------------------------------------------------------------
 
+/** The ions that park, in the order they take their places, and the charges each covers. */
+const IONS = [{ name: 'Ca', charge: 2 }, { name: 'K', charge: 1 }, { name: 'Mg', charge: 2 }] as const;
+
+/**
+ * For: working out what lets a soil keep its nutrients through rain, and why
+ * nitrate goes anyway. The surface clay and humus give is drawn as one slab, as
+ * long as its charge: a minus sign for each cmol, with the positive ions
+ * sitting on them and nitrate loose in the water, counted as it washes out.
+ */
 export const parkingFigure = figure(['hold'], (_ctx, t) => {
   const W = 400;
-  const H = 220;
-  const f = frame(W, H, 3);
+  const H = 296;
+  const f = LOOK.frame(W, H, 4, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }), g);
+  const [top, below, y0, thick] = [58, 238, 134, 36];
+  f.svg.append(
+    svg('rect', { x: 0, y: top - 8, width: W, height: below - top + 8, fill: WATER.loose, opacity: 0.2 }),
+    svg('path', { d: `M0,${below}H${W}`, stroke: LOOK.color.pale, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' }),
+    g,
+  );
   let clay = 10;
   let om = 2;
   let rain = 0;
+  /** An ion as a disc with its name: cream for the ones that park, a blue ring for nitrate. */
+  const ion = (x: number, y: number, name: string, held: boolean) => svg('g', {},
+    svg('circle', { cx: f1(x), cy: f1(y), r: held ? 10.8 : 12.6, fill: held ? '#f1e2b8' : '#17364d', stroke: held ? '#1e150d' : '#8cc4ea', 'stroke-width': held ? 1 : 1.8 }),
+    LOOK.ink(x, y + 4, name, { anchor: 'middle', color: held ? COL.ink : '#d5ecfa', as: held ? 'name' : 'note' }));
   const paint = () => {
-    const rng = makeRng(5);
     const c = cec(clay, om);
-    const spots = Math.min(48, Math.round(c * 1.5));
     const shapes: SVGElement[] = [];
-    // The surface: a clay plate and a lump of humus, with their spots along the top.
-    const y = 150;
-    shapes.push(svg('rect', { x: 20, y, width: 360, height: 26, rx: 6, fill: COL.clayPale, stroke: COL.clay }));
-    const humusW = Math.min(170, 30 + om * 20);
-    shapes.push(svg('rect', { x: 380 - humusW, y, width: humusW, height: 26, rx: 10, fill: COL.organic }));
-    shapes.push(small(24, y + 42, 'clay', { fill: COL.clay, bold: true }), small(376, y + 42, 'humus', { anchor: 'end', fill: COL.organic, bold: true }));
-    const parked = ['#c08a28', '#7c8a5c', '#6a4fa0'];
-    for (let i = 0; i < spots; i++) {
-      const x = 28 + (i * 344) / Math.max(1, spots - 1);
-      shapes.push(svg('circle', { cx: f1(x), cy: y, r: 3, fill: COL.ink }));
-      shapes.push(svg('circle', { cx: f1(x), cy: y - 8, r: 4.5, fill: parked[i % 3] }));
+    // Each cmol of charge is 9 units of slab.
+    const long = (share: number) => share * 9;
+    const [clayW, humusW] = [long(0.5 * clay), long(2 * om)];
+    const x0 = (W - clayW - humusW) / 2;
+    if (clayW > 1) for (let k = 0; k < 4; k++) shapes.push(svg('path', { d: layer(x0 + (k % 2) * 1.5, y0 + (k * thick) / 4 + 0.6, clayW - 1.5, thick / 4 - 1.2, 40 + k, 0.5), fill: k % 2 ? '#a0492a' : COL.clay }));
+    if (humusW > 1) shapes.push(svg('path', { d: layer(x0 + clayW, y0 - 1, humusW, thick + 2, 50, 1.6), fill: '#120b05' }), svg('path', { d: layer(x0 + clayW + 1, y0, Math.max(1, humusW - 2), thick - 3, 52, 1.4), fill: '#3a2917' }));
+    // Each named on itself where there is room, or beside it.
+    if (clayW > 1) shapes.push(clayW > 40 ? LOOK.cream(x0 + clayW / 2, y0 + thick / 2 + 5, 'clay', { anchor: 'middle', edge: '#7a3219' }) : LOOK.cream(x0 - 10, y0 + thick / 2 + 5, 'clay', { anchor: 'end' }));
+    if (humusW > 1) shapes.push(humusW > 50 ? LOOK.cream(x0 + clayW + humusW / 2, y0 + thick / 2 + 5, 'humus', { anchor: 'middle' }) : LOOK.cream(x0 + clayW + humusW + 10, y0 + thick / 2 + 5, 'humus'));
+    let place = 0;
+    for (let i = 0; place + IONS[i % 3].charge <= Math.round(c) + 0.01; i++) {
+      const { name, charge } = IONS[i % 3];
+      // Two on the top face, then two below, so both fill from the left together.
+      const face = i % 2;
+      const x = x0 + 9 * (place + charge / 2);
+      const y = face ? y0 + thick : y0;
+      for (let k = 0; k < charge; k++) shapes.push(LOOK.cream(x + (k - (charge - 1) / 2) * 9, face ? y - 3 : y + 10, '−', { anchor: 'middle' }));
+      shapes.push(ion(x, face ? y + 10 : y - 10, name, true));
+      place += charge;
     }
-    // Loose nitrate in the water between, washing down with the rain.
+    if (c < 0.5) shapes.push(LOOK.pale(W / 2, y0 + 20, 'no clay, no humus: nowhere to park', { anchor: 'middle' }));
+    // Sixteen nitrates to start with: those the rain has taken are lined up below the roots.
     const left = Math.exp(-rain / 4);
-    for (let i = 0; i < 16; i++) {
-      const gone = rng() > left;
-      const x = 30 + rng() * 340;
-      const yy = gone ? 200 + rng() * 14 : 40 + rng() * 80;
-      if (!gone) shapes.push(svg('circle', { cx: f1(x), cy: f1(yy), r: 4, fill: 'none', stroke: COL.water, 'stroke-width': 2 }));
-    }
+    const stay = Math.round(16 * left);
+    const rng = makeRng(5);
+    const spots = Array.from({ length: 16 }, (_, i) => ({ x: 26 + ((i * 5) % 8) * 49.5 + (rng() - 0.5) * 8, y: i < 8 ? 78 + (i % 2) * 13 : 206 + (i % 2) * 14, order: (i * 7) % 16 }));
+    let gone = 0;
+    for (const s of spots) shapes.push(s.order < stay ? ion(s.x, s.y, 'NO₃', false) : ion(18 + (gone % 8) * 29, below + 15 + Math.floor(gone++ / 8) * 26, 'NO₃', false));
     shapes.push(
-      small(30, 20, 'held on soil charges: calcium, magnesium, potassium', { fill: COL.ink, bold: true }),
-      small(30, 32, 'dissolved in water: nitrate', { fill: COL.water, bold: true }),
+      LOOK.cream(12, 18, 'held on the surface: calcium, magnesium, potassium'),
+      LOOK.cream(12, 35, 'loose in the water: nitrate', { color: '#8cc4ea' }),
+      ...Array.from({ length: Math.ceil(rain / 2) }, (_, i) => svg('path', { d: `M${f1(10 + ((i * 147) % 380))},${46 + ((i * 5) % 8)}l-2.4,11`, stroke: '#b9dff2', 'stroke-width': 1.8, 'stroke-linecap': 'round' })),
+      LOOK.pale(388, below + 20, gone ? 'washed below the roots:' : 'below the roots', { anchor: 'end' }), ...(gone ? [LOOK.cream(388, below + 40, `${gone} of 16`, { as: 'title', anchor: 'end' })] : []),
     );
     redraw(g, ...shapes);
     f.readout.textContent = `Cation exchange capacity: ${Math.round(c)} cmol+/kg. ${rain > 0 ? `After ${rain} cm of rain, ${Math.round(left * 100)}% of the dissolved nitrate remains in the root zone, while ions held on clay and humus stay put.` : 'Move the rain slider to see how nitrate leaches out.'}`;
@@ -65,85 +91,80 @@ export const parkingFigure = figure(['hold'], (_ctx, t) => {
 
 // ---- pH -----------------------------------------------------------------------
 
-/** Each nutrient a band whose thickness is how easily roots reach it, from pH 4 to 9, with the range most vegetables like picked out. */
+/** The bands in the order plants need them, most first. */
+const GROUPS = [{ say: 'needed most', from: 0, to: 3, fill: '#4f7d30' }, { say: 'needed in part', from: 3, to: 6, fill: '#7fa24c' }, { say: 'needed in traces', from: 6, to: 12, fill: '#a8b46a' }] as const;
+
+/** For: finding the pH where the most nutrients are in reach, and which run short to either side. Each nutrient is a band as thick as roots find it easy to reach. */
 export function phDiagram(): { node: HTMLElement } {
-  const W = 400;
-  const H = 300;
-  const s = still(W, H);
-  const x0 = 88;
-  const x1 = 385;
+  const s = LOOK.still(400, 356);
+  const [x0, x1, y0, rowH, gap] = [98, 388, 47, 20, 9];
   const X = (ph: number) => x0 + ((ph - 4) / 5) * (x1 - x0);
-  const rowH = 20;
-  const y0 = 30;
-  const yb = y0 + NUTRIENTS.length * rowH + 4;
-  const colourOf = (i: number) => (i < 3 ? COL.leaf : i < 6 ? COL.sand : COL.clay);
+  const yOf = (i: number) => y0 + i * rowH + GROUPS.findIndex((g) => i < g.to) * gap + rowH / 2;
+  const floor = yOf(NUTRIENTS.length - 1) + rowH / 2 + 5;
   s.svg.append(
-    svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }),
-    // Where most vegetables do best, and where aluminium poisons roots.
-    svg('rect', { x: X(6), y: y0 - 6, width: X(7) - X(6), height: yb - y0 + 6, fill: tint(COL.good, 0.14) }),
-    small((X(6) + X(7)) / 2, y0 - 12, 'most vegetables', { anchor: 'middle', fill: COL.good, bold: true }),
-    svg('rect', { x: X(4), y: y0 - 6, width: X(ALUMINIUM_PH) - X(4), height: yb - y0 + 6, fill: tint(COL.clay, 0.08) }),
-    small((X(4) + X(ALUMINIUM_PH)) / 2, y0 - 12, 'aluminium harms roots', { anchor: 'middle', fill: COL.clay }),
+    svg('rect', { x: X(6), y: y0 - 8, width: X(7) - X(6), height: floor - y0 + 8, fill: '#ffffff', opacity: 0.75 }),
+    svg('rect', { x: X(4), y: y0 - 8, width: X(ALUMINIUM_PH) - X(4), height: floor - y0 + 8, fill: COL.clay, opacity: 0.14 }),
+    LOOK.ink(X(6.5), y0 - 14, 'most vegetables', { anchor: 'middle', color: LOOK.deep(COL.good) }),
+    LOOK.ink(X(4), y0 - 28, 'aluminium', { color: LOOK.deep(COL.clay), as: 'note' }), LOOK.ink(X(4), y0 - 14, 'harms roots', { color: LOOK.deep(COL.clay), as: 'note' }),
   );
   NUTRIENTS.forEach((n, i) => {
-    const yc = y0 + i * rowH + rowH / 2;
-    const top: string[] = [];
-    const bot: string[] = [];
+    const yc = yOf(i);
+    const upper: string[] = [];
+    const lower: string[] = [];
     for (let ph = 4; ph <= 9.001; ph += 0.1) {
-      const a = availability(n, ph) * (rowH / 2 - 1.5);
-      top.push(`${f1(X(ph))},${f1(yc - a)}`);
-      bot.unshift(`${f1(X(ph))},${f1(yc + a)}`);
+      const a = availability(n, ph) * (rowH / 2 - 1.2);
+      upper.push(`${f1(X(ph))},${f1(yc - a)}`);
+      lower.unshift(`${f1(X(ph))},${f1(yc + a)}`);
     }
-    s.svg.append(svg('polygon', { points: [...top, ...bot].join(' '), fill: tint(colourOf(i), 0.75) }), label(x0 - 8, yc + 4, NAMES[n], { anchor: 'end' }));
+    const group = GROUPS.find((g) => i < g.to)!;
+    s.svg.append(svg('polygon', { points: [...upper, ...lower].join(' '), fill: group.fill, 'fill-opacity': 0.9 }), LOOK.ink(x0 - 8, yc + 4, NAMES[n], { anchor: 'end', as: 'note' }));
   });
-  for (let ph = 4; ph <= 9; ph++) s.svg.append(small(X(ph), yb + 12, String(ph), { anchor: 'middle', soft: true }));
-  s.svg.append(small(X(4), yb + 24, 'acid', { soft: true }), small((X(4) + X(9)) / 2, yb + 24, 'pH', { anchor: 'middle', soft: true }), small(X(9), yb + 24, 'alkaline', { anchor: 'end', soft: true }));
+  s.svg.append(svg('path', { d: `M${x0},${floor}H${x1}`, stroke: COL.ink, 'stroke-width': 1.3 }));
+  for (let ph = 4; ph <= 9; ph++) s.svg.append(svg('path', { d: `M${f1(X(ph))},${floor}v5`, stroke: COL.ink, 'stroke-width': 1.2 }), LOOK.soft(X(ph), floor + 18, String(ph), { anchor: 'middle' }));
+  s.svg.append(LOOK.ink(X(4) - 4, floor + 34, 'acid'), LOOK.ink(X(6.5), floor + 34, 'pH', { anchor: 'middle' }), LOOK.ink(X(9) + 4, floor + 34, 'alkaline', { anchor: 'end' }));
   return { node: s.node };
 }
 
 // ---- Where it shows -------------------------------------------------------------
 
-/** A leaf at (x, y), pointing `dir` (-1 left, 1 right), coloured as a sign of a shortage. */
+/** A leaf from (x, y), pointing `dir` (-1 left, 1 right), in the colors of a shortage: its blade, its veins and, when that is the sign, its edge. */
 function leaf(x: number, y: number, dir: number, size: number, body: string, vein: string, edge?: string): SVGElement {
-  const L = 44 * size * dir;
-  const Wd = 15 * size;
-  const g = svg('g');
-  g.append(svg('path', { d: `M${x},${y} q${f1(L / 2)},${f1(-Wd)} ${f1(L)},0 q${f1(-L / 2)},${f1(Wd)} ${f1(-L)},0 z`, fill: body, stroke: edge ?? 'none', 'stroke-width': edge ? 3 : 0, 'stroke-linejoin': 'round' }));
-  g.append(svg('path', { d: `M${x},${y} L${f1(x + L * 0.95)},${y}`, stroke: vein, 'stroke-width': 1.6 }));
-  for (let k = 1; k <= 3; k++) {
-    const vx = x + (L * k) / 4.2;
-    g.append(svg('path', { d: `M${f1(vx)},${y} l${f1(L * 0.12)},${f1(-Wd * 0.5)} M${f1(vx)},${y} l${f1(L * 0.12)},${f1(Wd * 0.5)}`, stroke: vein, 'stroke-width': 1.1 }));
-  }
-  return g;
+  const [L, wide, turn] = [50 * size, 17 * size, dir > 0 ? -12 : 192];
+  const a = (turn * Math.PI) / 180;
+  const at = (u: number, v: number) => `${f1(x + Math.cos(a) * u - Math.sin(a) * v)},${f1(y + Math.sin(a) * u + Math.cos(a) * v)}`;
+  let ribs = '';
+  for (let k = 1; k <= 4; k++) for (const s of [-1, 1]) ribs += `M${at(L * (0.1 + k * 0.16), 0)}L${at(L * (0.22 + k * 0.17), s * wide * [0.5, 0.55, 0.48, 0.3][k - 1])}`;
+  return svg('g', { 'stroke-linecap': 'round' },
+    svg('path', { d: leafPath(x, y, L, wide, turn), fill: edge ?? body }),
+    svg('path', { d: edge ? leafPath(x + (Math.cos(a) * L) * 0.05, y + (Math.sin(a) * L) * 0.05, L * 0.84, wide * 0.72, turn) : '', fill: body }),
+    svg('path', { d: `M${at(0, 0)}L${at(L * 0.93, 0)}`, stroke: vein, 'stroke-width': 2 }), svg('path', { d: ribs, stroke: vein, 'stroke-width': 1.3 }));
 }
 
 const SHORTAGES: Shortage[] = ['N', 'P', 'K', 'Mg', 'Fe', 'Ca'];
-const HEALTHY = { leaf: COL.leaf, vein: '#4f7a33' };
+const HEALTHY = { leaf: '#5f8f3a', vein: '#477029' };
 
-/** Six plants side by side, each short of one nutrient: the older two pairs of leaves are at the bottom. */
+/** For: telling which nutrient is short from which leaves change first and how. Six plants, each short of one: the oldest leaves are at the bottom. */
 export function leafDiagram(): { node: HTMLElement } {
-  const W = 400;
-  const H = 300;
-  const s = still(W, H);
-  s.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }));
+  const s = LOOK.still(400, 342);
   SHORTAGES.forEach((n, k) => {
     const sign = SIGNS[n];
     const cx = 68 + (k % 3) * 132;
-    const base = 120 + Math.floor(k / 3) * 146;
-    s.svg.append(svg('path', { d: `M${cx},${base} L${cx},${base - 104}`, stroke: COL.leaf, 'stroke-width': 3 }));
-    for (let i = 0; i < 4; i++) {
-      const y = base - 12 - i * 26;
-      const sick = (sign.where === 'old') === (i < 2);
-      const body = sick ? sign.leaf : HEALTHY.leaf;
-      const vein = sick ? sign.vein : HEALTHY.vein;
-      const edge = sick ? sign.edge : undefined;
-      const size = 0.95 - i * 0.12;
-      s.svg.append(leaf(cx - 2, y, -1, size, body, vein, edge), leaf(cx + 2, y - 6, 1, size, body, vein, edge));
-    }
+    const base = 128 + Math.floor(k / 3) * 166;
+    const old = sign.where === 'old';
+    // A bracket beside the leaves that change.
+    const [ya, yb] = old ? [base - 50, base - 2] : [base - 106, base - 56];
     s.svg.append(
-      label(cx, base + 15, NAMES[n], { anchor: 'middle', bold: true }),
-      small(cx, base + 27, sign.where === 'old' ? 'old leaves first' : 'new leaves first', { anchor: 'middle', soft: true }),
+      svg('rect', { x: cx - 58, y: ya, width: 116, height: yb - ya, rx: 8, fill: '#ffffff', opacity: 0.62 }),
+      svg('path', { d: `M${cx},${base}C${cx - 2},${base - 40} ${cx + 2},${base - 70} ${cx},${base - 104}`, stroke: '#6f9142', 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round' }),
     );
+    for (let i = 0; i < 4; i++) {
+      const y = base - 10 - i * 26;
+      const sick = old === (i < 2);
+      const [body, vein, edge] = sick ? [sign.leaf, sign.vein, sign.edge] : [HEALTHY.leaf, HEALTHY.vein, undefined];
+      const size = 1.04 - i * 0.14;
+      s.svg.append(leaf(cx - 1, y, -1, size, body, vein, edge), leaf(cx + 1, y - 5, 1, size, body, vein, edge));
+    }
+    s.svg.append(LOOK.ink(cx, base + 19, NAMES[n], { anchor: 'middle', as: 'title' }), LOOK.soft(cx, base + 34, old ? 'old leaves first' : 'new leaves first', { anchor: 'middle' }));
   });
   return { node: s.node };
 }

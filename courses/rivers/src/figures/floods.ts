@@ -4,17 +4,21 @@
 // snow, pavement), and a century of 1-in-100 dice.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { button, COL, type FigureFactory, figure, frame, guessFirst, pills, player, slider, tint, wrapped } from './kit';
-import { hachures, INK, LOOK, tints } from './look';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { button, COL, type FigureFactory, figure, guessFirst, pills, player, slider } from './kit';
+import { hachures, INK, LOOK, tints, type Pt } from './look';
+import { box, key, patch, rule, run, soil } from './pieces';
 
 const W = 400;
 
 /** Cubic feet a second in a cubic metre a second. */
 export const CFS = 35.315;
 
-const both = (q: number) => `${Math.round(q).toLocaleString('en-US')} m³/s (${(Math.round((q * CFS) / 100) * 100).toLocaleString('en-US')} cubic feet a second)`;
+/** Cubic feet, rounded to what a gauge would say. */
+const big = (cfs: number) => { const to = cfs < 1000 ? 10 : 100; return (Math.max(1, Math.round(cfs / to)) * to).toLocaleString('en-US'); };
+const both = (q: number) => `${Math.round(q).toLocaleString('en-US')} m³/s (${big(q * CFS)} cubic feet a second)`;
 
 // ---- Discharge ------------------------------------------------------------------------------------
 
@@ -22,42 +26,49 @@ const both = (q: number) => `${Math.round(q).toLocaleString('en-US')} m³/s (${(
 export const discharge = (width: number, depth: number, speed: number) => width * depth * speed;
 
 export const dischargeFigure = figure(['flood'], (_ctx, t) => {
-  const f = frame(W, 212, 4);
+  const f = LOOK.frame(W, 240, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let width = 40;
   let depth = 1;
   let speed = 1;
+  // An oblique box: the front face is the cross-section, its length the distance the water goes in one second.
+  const px = 2; // per metre across
+  const pz = 12; // per metre deep (drawn 6 times deeper than wide)
+  const [sx, sy] = [21, -13]; // per metre along the river, drawn at a slant
+  const [x0, y0] = [50, 128];
+  const outline = (w: number, d: number, v: number) => {
+    const [ox, oy] = [v * sx, v * sy];
+    return `M${x0},${y0}h${w * px}v${d * pz}h${-w * px}ZM${x0},${y0}l${ox},${oy}h${w * px}l${-ox},${-oy}M${x0 + w * px + ox},${y0 + oy}v${d * pz}l${-ox},${-oy}`;
+  };
   const paint = () => {
     const q = discharge(width, depth, speed);
-    // An oblique box: the front face is the cross-section, its length the distance the water goes in one second.
-    const px = 2.0; // per metre across
-    const pz = 12; // per metre deep (drawn 6 times deeper than wide)
-    const ps = 26; // per metre along the river, drawn at a slant
-    const x0 = 34;
-    const y0 = 102;
-    const w = width * px;
-    const d = depth * pz;
-    const ox = speed * ps * 0.8;
-    const oy = -speed * ps * 0.5;
-    const face = `M${x0},${y0} h${w} v${d} h${-w} Z`;
-    const topFace = `M${x0},${y0} l${ox},${oy} h${w} l${-ox},${-oy} Z`;
-    const side = `M${x0 + w},${y0} l${ox},${oy} v${d} l${-ox},${-oy} Z`;
+    const [w, d, ox, oy] = [width * px, depth * pz, speed * sx, speed * sy];
+    const moved = width !== 40 || depth !== 1 || speed !== 1;
+    // One darker step of wash for every metre down, and a line across for every metre along.
+    const meters = (step: number, to: number) => Array.from({ length: Math.ceil(to / step) - 1 }, (_, i) => (i + 1) * step);
     redraw(g,
-      svg('path', { d: side, fill: tint(COL.water, 0.55), stroke: COL.water, 'stroke-width': 1 }),
-      svg('path', { d: topFace, fill: tint(COL.water, 0.3), stroke: COL.water, 'stroke-width': 1 }),
-      svg('path', { d: face, fill: COL.water, opacity: 0.85 }),
-      small(x0 + w / 2, y0 + d + 13, `${width} m wide`, { anchor: 'middle', soft: true }),
-      small(x0 - 4, y0 + d / 2 + 3, `${depth} m`, { anchor: 'end', soft: true }),
-      arrow(x0 + w + 6, y0 + d + 6, x0 + w + 6 + ox, y0 + d + 6 + oy, COL.flow, 1.5),
-      small(Math.min(392, x0 + w + 6 + ox), y0 + d + 18, `${speed.toFixed(1)} m in 1 s`, { fill: COL.flow, anchor: 'end' }),
-      label(x0, 22, `${width} × ${depth} × ${speed.toFixed(1)} = ${Math.round(q)} m³ every second`, { bold: true }),
-      small(x0, 38, 'The block is the water that passes one spot on the bank in one second.', { soft: true }),
-      small(x0, 206, 'Depth drawn six times larger than width, so a shallow river shows.', { soft: true }),
+      patch([[x0 + w, y0], [x0 + w + ox, y0 + oy], [x0 + w + ox, y0 + oy + d], [x0 + w, y0 + d]], '#5b9ac5'),
+      patch([[x0, y0], [x0 + ox, y0 + oy], [x0 + w + ox, y0 + oy], [x0 + w, y0]], '#b9d7e8'),
+      box(x0, y0, w, d, '#4b8fbf'),
+      ...meters(1, depth).map((m) => patch([[x0, y0 + m * pz], [x0 + w, y0 + m * pz], [x0 + w + ox, y0 + oy + m * pz], [x0 + w + ox, y0 + oy + d], [x0 + w, y0 + d], [x0, y0 + d]], COL.salt, 0.16)),
+      ...meters(1, speed).map((m) => run([[x0 + m * sx, y0 + m * sy], [x0 + w + m * sx, y0 + m * sy], [x0 + w + m * sx, y0 + m * sy + d]], '#ffffff', 1, { opacity: 0.75 })),
+      ...meters(10, width).map((m) => rule(x0 + m * px, y0, x0 + m * px, y0 + 4, '#ffffff', 1, { opacity: 0.8 })),
+      svg('path', { d: outline(width, depth, speed), fill: 'none', stroke: deep(COL.water), 'stroke-width': 1.3, 'stroke-linejoin': 'round' }),
+      ...(moved ? [svg('path', { d: outline(40, 1, 1), fill: 'none', stroke: '#ffffff', 'stroke-width': 3, opacity: 0.6 }), svg('path', { d: outline(40, 1, 1), fill: 'none', stroke: INK.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' })] : []),
+      soft(x0, y0 + Math.max(d, 12) + 18, `${width} m wide`),
+      soft(x0 - 7, y0 + d / 2 + 4, `${depth} m`, { anchor: 'end' }),
+      arrow(x0 - 5, y0 - 8, x0 - 5 + ox, y0 - 8 + oy, COL.flow, 2.4),
+      ink(x0 + ox + 2, Math.min(y0 + oy, y0 - 14) - 10, `${speed.toFixed(1)} m in 1 second`, { color: deep(COL.flow) }),
+      ink(12, 22, `${width} × ${depth} × ${speed.toFixed(1)} = ${Math.round(q).toLocaleString('en-US')} m³ every second`, { as: 'title' }),
+      soft(12, 39, 'The block is all the water that passes in one second.'),
+      ...(moved ? key(240, y0 + 90, 'the river at first', INK.ink, { dash: true }) : []),
+      soft(12, 232, 'Depth is drawn six times larger than width.'),
     );
     if (!open()) return;
     const pools = 2500 / q;
-    f.readout.textContent = `${both(q)}. That would fill an Olympic swimming pool in ${pools >= 10 ? Math.round(pools) : pools.toFixed(1)} seconds.${q >= 290 && width === 40 ? ' Three times as deep and two and a half times as fast: 7.5 times the water.' : ''}`;
+    f.readout.textContent = `${both(q)}${q >= 290 && width === 40 && depth === 3 ? ', 3 × 2.5 = 7.5 times the first river' : ''}. That would fill an Olympic swimming pool in ${pools >= 10 ? Math.round(pools).toLocaleString('en-US') : pools.toFixed(1)} seconds.`;
     if (q >= 290) t.done();
   };
   const ws = slider('Width', 10, 120, 5, width, (v) => `${v} m`, (v) => { width = v; paint(); }, 'water');
@@ -82,51 +93,58 @@ export const dischargeFigure = figure(['flood'], (_ctx, t) => {
 export const rating = (stage: number) => (stage <= 2 ? 0 : 160 * (stage - 2) ** 1.8);
 
 export const ratingStill = () => {
-  const s = still(W, 220);
-  const parts: SVGElement[] = [];
+  const s = LOOK.still(W, 268);
+  const { ink, soft, deep } = LOOK;
+  const wo = deep(COL.works);
   // Left: the bank, the river and the gauge house with its well.
-  const river = 150;
-  parts.push(
-    svg('path', { d: 'M0,60 L70,60 L120,200 L160,200 L160,220 L0,220 Z', fill: tint(COL.land, 0.45) }),
-    svg('rect', { x: 92, y: river, width: 78, height: 70, fill: COL.water, opacity: 0.8 }),
-    svg('rect', { x: 20, y: 20, width: 36, height: 40, fill: COL.paper, stroke: COL.works, 'stroke-width': 1.5 }),
-    svg('path', { d: 'M16,22 L38,6 L60,22', fill: 'none', stroke: COL.works, 'stroke-width': 1.5 }),
-    svg('rect', { x: 30, y: 60, width: 16, height: 140, fill: COL.paper, stroke: COL.works, 'stroke-width': 1.5 }),
-    svg('rect', { x: 31, y: river, width: 14, height: 49, fill: COL.water, opacity: 0.8 }),
-    line(46, 190, 120, 190, COL.works, 3),
-    svg('rect', { x: 32, y: river - 6, width: 12, height: 6, fill: COL.sun }),
-    line(38, river - 6, 38, 34, COL.ink, 1),
-    small(62, 34, 'recorder', { soft: true }),
-    small(62, 118, 'well', { soft: true }),
-    small(62, 130, 'and float', { soft: true }),
-    small(98, 208, 'intake pipe', { soft: true, fill: COL.paper }),
-    line(80, river, 176, river, COL.ink, 1, { 'stroke-dasharray': '3 2' }),
-    small(176, river - 4, 'stage', { anchor: 'end', bold: true }),
+  const river = 156;
+  const bankTop = (x: number) => (x < 76 ? 74 : Math.min(236, 74 + (x - 76) * 2.9));
+  s.svg.append(
+    ...tintedRiver(98, 172, river, 236),
+    ...soil(bankTop, 0, 132, 262, { every: 8 }),
+    box(131, 236, 41, 26, '#cfd8c6'),
+    rule(131, 236, 172, 236),
+    // The house, its well, and the pipe that lets the river in.
+    box(20, 32, 40, 42, '#ffffff', { stroke: wo, 'stroke-width': 1.6 }),
+    svg('path', { d: 'M14,34L40,15L66,34', fill: 'none', stroke: wo, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
+    box(31, 74, 18, 146, '#ffffff', { stroke: wo, 'stroke-width': 1.6 }),
+    box(32, river, 16, 63, '#8dbbd9'),
+    rule(49, 209, 128, 209, wo, 5), rule(49, 209, 128, 209, '#8dbbd9', 2),
+    rule(40, river - 6, 40, 48, INK.ink, 1.2),
+    box(32.5, river - 6, 15, 7, COL.sun, { stroke: INK.ink, 'stroke-width': 0.8 }),
+    run([[27, 50], [31, 44], [35, 52], [39, 42], [44, 53], [48, 45], [53, 49]], COL.data, 1.3),
+    rule(24, river, 172, river, INK.ink, 1.3, { 'stroke-dasharray': '4 3' }),
+    ink(72, 48, 'recorder'),
+    soft(54, 104, 'well'),
+    soft(54, 119, 'float'),
+    ink(172, river - 7, 'stage', { anchor: 'end' }),
+    soft(133, 254, 'pipe', { anchor: 'start' }),
+    rule(130, 249, 112, 213, INK.ink, 1),
   );
   // Right: stage against discharge, measured points and the curve through them.
-  const X = (cfs: number) => 214 + (cfs / 12000) * 170;
-  const Y = (ft: number) => 190 - ((ft - 2) / 14) * 160;
-  parts.push(line(214, 190, 388, 190, COL.ink, 1), line(214, 30, 214, 190, COL.ink, 1));
-  for (const ft of [4, 8, 12, 16]) parts.push(small(210, Y(ft) + 3, `${ft}`, { anchor: 'end', soft: true }));
-  for (const c of [4000, 8000, 12000]) parts.push(small(X(c), 202, `${c / 1000},000`, { anchor: c === 12000 ? 'end' : 'middle', soft: true }));
-  parts.push(
-    small(214, 22, 'Stage, feet', { bold: true }),
-    small(388, 214, 'Discharge, cubic feet a second', { anchor: 'end', bold: true }),
+  const a = axes(LOOK, { x: 214, y: 32, w: 160, h: 182, across: { from: 0, to: 12000, marks: [[4000, '4,000'], [8000, '8,000'], [12000, '12,000']], name: 'flow, cubic feet a second' }, up: { from: 2, to: 16, marks: [4, 8, 12, 16], name: 'stage, feet' } });
+  const curve: Pt[] = [];
+  for (let ft = 2; ft <= 13; ft += 0.25) curve.push([rating(ft), ft]);
+  const measured = [[3.2, 0.06], [4.1, -0.05], [5.5, 0.08], [6.8, -0.04], [8.3, 0.05], [9.9, -0.07], [12.6, 0.04]] as const;
+  // One foot of rise, low down and near flood stage: the band's width is the flow it adds.
+  const foot = (ft: number, words: string) => {
+    const [l, r] = [a.X(rating(ft)), a.X(rating(ft + 1))];
+    return [box(l, a.Y(ft), r - l, 214 - a.Y(ft), COL.water, { opacity: 0.3 }), svg('path', { d: `M${l},${a.Y(ft)}H${r}V${a.Y(ft + 1)}`, fill: 'none', stroke: deep(COL.water), 'stroke-width': 1.6 }), ink(r + 5, a.Y(ft) + 3, words, { color: deep(COL.water), edge: LOOK.paper[0] })];
+  };
+  s.svg.append(
+    ...a.ground,
+    ...foot(4, 'a foot adds 600'), ...foot(9, 'adds 1,400'),
+    rule(214, a.Y(12), 374, a.Y(12), COL.bad, 1.4, { 'stroke-dasharray': '7 3' }),
+    ink(218, a.Y(12) - 5, 'flood stage', { color: COL.bad }),
+    a.curve(curve, COL.model),
+    ...measured.map(([ft, e]) => a.dot(rating(ft) * (1 + e), ft, COL.data, 4)),
   );
-  const curve: string[] = [];
-  for (let ft = 2; ft <= 16; ft += 0.25) if (rating(ft) <= 12000) curve.push(`${X(rating(ft))},${Y(ft)}`);
-  parts.push(svg('polyline', { points: curve.join(' '), fill: 'none', stroke: COL.model, 'stroke-width': 2 }));
-  const measured = [[3.2, 0.06], [4.1, -0.05], [5.5, 0.08], [6.8, -0.04], [8.3, 0.05], [9.9, -0.07], [12.6, 0.04]];
-  for (const [ft, e] of measured) parts.push(svg('circle', { cx: X(rating(ft) * (1 + e)), cy: Y(ft), r: 3, fill: COL.data }));
-  const fs = 12;
-  parts.push(
-    line(214, Y(fs), 388, Y(fs), COL.bad, 1, { 'stroke-dasharray': '4 3' }),
-    small(218, Y(fs) - 4, 'flood stage', { fill: COL.bad, halo: COL.paper }),
-    ...wrapped(300, 140, 'Dots: flows measured by hand. Line: the rating curve drawn through them.', 20, { soft: true }),
-  );
-  s.svg.append(...parts);
   return { node: s.node };
 };
+
+/** Still water from `x0` to `x1`, a darker step every 26 units down. */
+const tintedRiver = (x0: number, x1: number, top: number, base: number): SVGElement[] => [
+  box(x0, top, x1 - x0, base - top, COL.water, { opacity: 0.32 }), box(x0, top + 26, x1 - x0, base - top - 26, COL.water, { opacity: 0.2 }), box(x0, top + 52, x1 - x0, base - top - 52, COL.water, { opacity: 0.2 }), rule(x0, top, x1, top, COL.water, 2.4)];
 
 // ---- The hydrograph -----------------------------------------------------------------------------------
 
@@ -232,7 +250,7 @@ const heightAt = (share: number): number => {
 // basin gets rain and what the rain lands on. The hillside is the cause, drawn
 // so its width is area; the hydrograph under it is the effect.
 export const hydrographFigure = figure(['flood'], (_ctx, t) => {
-  const f = LOOK.frame(W, 384, 4);
+  const f = LOOK.frame(W, 318, 3);
   const g = svg('g');
   f.svg.append(g);
   const { ink, soft } = LOOK;
@@ -240,8 +258,8 @@ export const hydrographFigure = figure(['flood'], (_ctx, t) => {
   let ground = 2;
   const first = hydrograph(START);
   const [x0, x1] = [46, 388];
-  const HILL = 152;
-  const Yz = (z: number) => HILL - z * 0.0464;
+  const HILL = 124;
+  const Yz = (z: number) => HILL - z * 0.0385;
   /** The hillside falls from the ridge on the left to the gauge on the right. */
   const slope = (x: number) => Yz(heightAt(1 - (x - x0) / (x1 - x0)));
 
@@ -283,20 +301,20 @@ export const hydrographFigure = figure(['flood'], (_ctx, t) => {
       ...[0, 1000, 2000].map((z) => soft(x0 - 4, Yz(z) + 4, `${z ? z.toLocaleString('en-US') : '0 m'}`, { anchor: 'end' })),
       ink(12, 18, 'The basin, ridge to gauge', { as: 'title' }),
       // A ruler of area under the hill: how much of the basin gets rain.
-      svg('path', { d: `M${x0},${HILL + 13}H${x1}`, stroke: '#fff', 'stroke-width': 6 }),
-      svg('path', { d: `M${x1 - rainShare * (x1 - x0)},${HILL + 13}H${x1}`, stroke: COL.water, 'stroke-width': 6 }),
-      ink(x1, HILL + 32, `rain on ${Math.round(rainShare * 100)}% of its area`, { anchor: 'end', color: '#205f8d' }),
-      ...(rainShare < 0.7 ? [soft(x0, HILL + 32, 'snow on the rest', {})] : []),
+      svg('path', { d: `M${x0},${HILL + 10}H${x1}`, stroke: '#fff', 'stroke-width': 6 }),
+      svg('path', { d: `M${x1 - rainShare * (x1 - x0)},${HILL + 10}H${x1}`, stroke: COL.water, 'stroke-width': 6 }),
+      ink(x1, HILL + 28, `rain on ${Math.round(rainShare * 100)}% of its area`, { anchor: 'end', color: '#205f8d' }),
+      ...(rainShare < 0.7 ? [soft(x0, HILL + 28, 'snow on the rest', {})] : []),
     ];
   };
 
   const X = (h: number) => x0 + ((x1 - x0) * h) / HOURS;
-  const [top, base] = [214, 360];
-  const Yq = (q: number) => base - (q / 3500) * (base - top - 20);
+  const [top, base] = [184, 298];
+  const Yq = (q: number) => base - (q / 3500) * (base - top - 12);
   /** The peak's name: beside a tall peak, inside a broad one, uphill of a low one. */
   const peakName = (q: number, px: number, py: number) => {
     const text = `peak ${Math.round(q).toLocaleString('en-US')}`;
-    if (q > 1400) return [ink(px + 14, py + 3, text, { edge: LOOK.paper[1] })];
+    if (q > 1400) return [ink(px + 14, Math.max(py + 3, top + 31), text, { edge: LOOK.paper[1] })];
     return q > 650 ? [ink(px, py + 19, text, { anchor: 'middle', edge: '#8fbad0' })] : [ink(px - 7, py - 7, text, { anchor: 'end', edge: LOOK.paper[1] })];
   };
   const paint = () => {
@@ -308,7 +326,7 @@ export const hydrographFigure = figure(['flood'], (_ctx, t) => {
     redraw(g,
       ...hillside(r.rainShare),
       // The storm hangs from the top of the chart, hour by hour.
-      svg('path', { d: `M${x0},${top}` + rain.map((mm, h) => `V${(top + mm * 2).toFixed(1)}H${X(h + 1).toFixed(1)}`).join('') + `V${top} Z`, fill: COL.rain }),
+      svg('path', { d: `M${x0},${top}` + rain.map((mm, h) => `V${(top + mm * 1.6).toFixed(1)}H${X(h + 1).toFixed(1)}`).join('') + `V${top} Z`, fill: COL.rain }),
       svg('path', { d: `M${x0},${top}H${x1}`, stroke: INK.ink, 'stroke-width': 1.2 }),
       ink(x0, top - 6, 'River at the gauge, m³/s', {}),
       soft(X(62), top + 14, `rain, ${s.rain} mm in two days`, { color: '#35617f' }),
@@ -324,12 +342,12 @@ export const hydrographFigure = figure(['flood'], (_ctx, t) => {
     );
     if (!open()) return;
     const lag = r.peakHour - 36;
-    f.readout.textContent = `Peak ${both(r.peak)}, ${lag} hours after the heaviest rain: ${over ? 'over flood stage' : 'below flood stage'}. Rain fell on ${Math.round(r.rainShare * 100)}% of the basin${r.melt >= 1 ? `, and melting snow added ${Math.round(r.melt)} mm` : ''}.`;
+    f.readout.textContent = `Peak ${both(r.peak)}, ${lag} hours after the heaviest rain: ${over ? 'over' : 'below'} flood stage. Rain on ${Math.round(r.rainShare * 100)}% of the basin${r.melt >= 1 ? `, plus ${Math.round(r.melt)} mm of snowmelt` : ''}.`;
     if (over && s.rain <= START.rain) t.done();
   };
   const rs = slider('Rain in two days', 50, 300, 10, s.rain, (v) => `${v} mm`, (v) => { s.rain = v; paint(); }, 'rain');
   const fs = slider('Freezing level', 500, 2500, 100, s.freezing, (v) => `${v.toLocaleString('en-US')} m`, (v) => { s.freezing = v; paint(); }, 'cold');
-  const gs = pills('Onto', { options: GROUNDS.map((x) => x.name), value: ground, onInput: (i) => { ground = i; const { soil, snow, paved } = GROUNDS[i]; Object.assign(s, { soil, snow, paved }); paint(); }, color: 'ground' });
+  const gs = pills('Falls on', { options: GROUNDS.map((x) => x.name), value: ground, onInput: (i) => { ground = i; const { soil, snow, paved } = GROUNDS[i]; Object.assign(s, { soil, snow, paved }); paint(); }, color: 'ground' });
   f.controls.append(rs.node, fs.node, gs.node);
   const open = guessFirst(t, f, {
     ask: 'Snow lies down to the valleys, and 150 mm of rain is coming with the freezing level at 1,000 m: below flood stage. Now the storm turns warm, the freezing level rising to 2,000 m. Does the river flood?',
@@ -362,9 +380,10 @@ export const century = (seed: number) => {
 export const mortgages = (years: readonly boolean[]) => [0, 30, 60].map((a) => years.slice(a, a + 30).some(Boolean));
 
 export const diceFigure = figure(['roll'], (ctx, t) => {
-  const f = frame(W, 236, 4);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let seed = 7;
   let years = century(seed);
   let year = 0;
@@ -382,45 +401,40 @@ export const diceFigure = figure(['roll'], (ctx, t) => {
       count(years);
       counted = true;
     }
-    const parts: SVGElement[] = [];
-    const cell = 19;
+    // Thirty years to a row, so each of the first three rows is one mortgage.
+    const cell = 12.4;
     const gx = 14;
-    const gy = 26;
+    const parts: SVGElement[] = [];
+    const hit = mortgages(years);
+    for (let r = 0; r < 4; r++) {
+      const y = 50 + r * 38;
+      const seen = year >= (r + 1) * 30;
+      const from = r * 30 + 1;
+      parts.push((r < 3 && seen ? ink : soft)(gx, y - 5, r < 3 ? `Years ${from} to ${from + 29}, a mortgage${seen ? (hit[r] ? ': flooded' : ': dry') : ''}` : 'Years 91 to 100', { ...(r < 3 && seen && hit[r] ? { color: deep(COL.water) } : {}) }));
+    }
     years.forEach((flood, i) => {
-      const x = gx + (i % 10) * cell;
-      const y = gy + Math.floor(i / 10) * cell;
+      const [x, y] = [gx + (i % 30) * cell, 50 + Math.floor(i / 30) * 38];
       const seen = i < year;
-      parts.push(svg('rect', { x, y, width: cell - 3, height: cell - 3, rx: 3, fill: seen ? (flood ? COL.water : tint(COL.land, 0.35)) : COL.paper, stroke: COL.grid, 'stroke-width': 1 }));
-      if (seen && flood) parts.push(small(x + (cell - 3) / 2, y + cell - 7, '●', { anchor: 'middle', fill: COL.paper }));
+      parts.push(box(x, y, cell - 2, 17, seen ? (flood ? COL.water : '#c5d0c3') : '#ffffff', { rx: 2, stroke: seen && flood ? deep(COL.salt) : INK.ink, 'stroke-width': seen && flood ? 1.2 : 0.7, 'stroke-opacity': seen && flood ? 1 : 0.35 }));
+      if (seen && flood) parts.push(svg('path', { d: `M${x - 1},${y + 6}q${cell / 4},-4 ${cell / 2},0t${cell / 2},0M${x - 1},${y + 12}q${cell / 4},-4 ${cell / 2},0t${cell / 2},0`, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.3 }));
     });
-    parts.push(small(gx, 16, `Year ${Math.min(year, 100)} of a century`, { bold: true }));
-    // The three mortgages, as brackets beside rows 1–3, 4–6 and 7–9.
-    mortgages(years).forEach((hit, k) => {
-      const y = gy + k * 3 * cell;
-      const doneYet = year >= (k + 1) * 30;
-      parts.push(
-        line(gx + 10 * cell + 2, y, gx + 10 * cell + 2, y + 3 * cell - 3, COL.works, 2),
-        small(gx + 10 * cell + 8, y + 1.5 * cell + 3, doneYet ? (hit ? 'flooded' : 'dry') : `mortgage ${k + 1}`, { fill: doneYet && hit ? COL.water : COL.soft, bold: doneYet }),
-      );
-    });
-    const tx = 268;
-    const pct = tally.mortgages ? Math.round((tally.flooded / tally.mortgages) * 100) : 0;
+    parts.push(ink(gx, 22, `Year ${Math.min(year, 100)} of a century`, { as: 'title' }), ...key(262, 22, 'a 100-year flood', COL.water, { stroke: deep(COL.salt) }));
+    // Every mortgage rolled so far, on one bar.
+    const pct = tally.mortgages ? (tally.flooded / tally.mortgages) * 100 : 0;
+    const [bx, bw, by] = [gx, 372, 236];
     parts.push(
-      small(tx, 40, 'All centuries rolled', { bold: true }),
-      small(tx, 58, `${tally.centuries.toLocaleString('en-US')} ${tally.centuries === 1 ? 'century' : 'centuries'}`),
-      small(tx, 74, `${tally.floods.toLocaleString('en-US')} floods`),
-      small(tx, 90, tally.centuries ? `${(tally.floods / tally.centuries).toFixed(2)} a century` : '', { soft: true }),
-      small(tx, 116, 'Mortgages with a flood', { bold: true }),
-      small(tx, 134, tally.mortgages ? `${tally.flooded.toLocaleString('en-US')} of ${tally.mortgages.toLocaleString('en-US')}: ${pct}%` : 'none finished yet'),
-      small(tx, 150, `the sums say ${Math.round(atLeastOne(0.01, 30) * 100)}%`, { soft: true }),
-      ...wrapped(gx, 222, 'Each square is a year, with a 1 in 100 chance of a flood. Filled: a flood came.', 70, { soft: true }),
+      ink(gx, 224, tally.mortgages ? `${tally.flooded.toLocaleString('en-US')} of ${tally.mortgages.toLocaleString('en-US')} mortgages flooded: ${Math.round(pct)}%` : 'No century finished yet'),
+      box(bx, by, bw, 14, '#ffffff', { stroke: INK.ink, 'stroke-width': 0.8 }),
+      box(bx, by, (bw * pct) / 100, 14, COL.water),
+      ...(open() ? [rule(bx + bw * atLeastOne(0.01, 30), by - 4, bx + bw * atLeastOne(0.01, 30), by + 18, INK.ink, 1.6, { 'stroke-dasharray': '3 2' }), soft(bx + bw * atLeastOne(0.01, 30) + 6, by + 29, `the sums say ${Math.round(atLeastOne(0.01, 30) * 100)}%`)] : []),
+      soft(gx, 284, `${tally.centuries.toLocaleString('en-US')} ${tally.centuries === 1 ? 'century' : 'centuries'} rolled, ${tally.floods.toLocaleString('en-US')} ${tally.floods === 1 ? 'flood' : 'floods'}${tally.centuries > 1 ? `: ${(tally.floods / tally.centuries).toFixed(2)} a century` : ''}`),
     );
     redraw(g, ...parts);
     if (!open()) return;
     const n = years.slice(0, year).filter(Boolean).length;
     f.readout.textContent = year < 100
       ? `${n === 0 ? 'No flood yet' : n === 1 ? 'One flood so far' : `${n} floods so far`} this century. Every year is a fresh roll: a flood last year makes one this year no more and no less likely.`
-      : `This century had ${n === 0 ? 'no 100-year flood at all' : n === 1 ? 'one 100-year flood' : `${n} 100-year floods`}. Over many centuries they average one each, but any one century can have none, or several.`;
+      : `This century had ${n === 0 ? 'no 100-year flood at all' : n === 1 ? 'one 100-year flood' : `${['two', 'three', 'four', 'five'][n - 2] ?? n} 100-year floods`}. Over many centuries they average one each, but any one century can have none, or several.`;
     if (tally.centuries >= 3) t.done();
   };
   const ys = slider('Year', 0, 100, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'water');

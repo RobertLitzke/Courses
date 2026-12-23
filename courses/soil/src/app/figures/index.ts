@@ -3,8 +3,9 @@
 import type { FigureId } from '../../core/lessons';
 import { checkFigure } from './check';
 import { settleFigure } from './beds';
-import { heapFigure, heatFigure, methodsDiagram, rotDiagram } from './compost';
+import { heapFigure, rotDiagram } from './compost';
 import { detectiveFigure } from './diagnosis';
+import { heatFigure, methodsDiagram } from './hot-heap';
 import type { FigureFactory } from './kit';
 import { teaspoonDiagram, webFigure } from './life';
 import { feelFigure, handfulDiagram, jarDiagram, sizesDiagram, surfaceDiagram, triangleFigure } from './made-of';

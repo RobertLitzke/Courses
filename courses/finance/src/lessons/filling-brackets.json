@@ -38,7 +38,7 @@
           "caption": "A married couple living on long-term gains from a taxable account converts some pre-tax money to a Roth. Above: the federal tax the conversion adds. Below: the rate on the next $1,000 converted. The dashed line is the top of the 12 percent bracket.",
           "task": "Guess, then try small and large gains",
           "goal": "fill",
-          "aspect_ratio": 1.6
+          "aspect_ratio": 1.31
         },
         {
           "type": "text",
@@ -61,7 +61,7 @@
           "type": "diagram",
           "id": "lifetime",
           "caption": "The same couple from 60 to 95 under three withdrawal plans, from the course's household model. Federal income tax only.",
-          "aspect_ratio": 1.8
+          "aspect_ratio": 1.07
         },
         {
           "type": "text",

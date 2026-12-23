@@ -2,12 +2,13 @@
 // carbon dioxide, and Woodward's falling pore counts.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { redraw, type P } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
 import { leader, words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, slider } from './kit';
-import { DROP, GAS, PALE } from './look';
+import { DROP, GAS, INK, LOOK, PALE } from './look';
+import { bar, shape } from './plate';
 import { CX, EYE, H as ART_H, NAMED, paintPore, poreWidth, SKIN, STRIP, tallyX } from './stoma-art';
 
 const W = 400;
@@ -97,29 +98,46 @@ export const stomaFigure = figure(['trade'], (ctx, t) => {
 
 // ---- Woodward's counts ---------------------------------------------------------------------------
 
+/** Pores strewn over a patch without touching: the first `n` places a fixed run of chance finds free. */
+function strewn(n: number, w: number, h: number, seed: number, apart: number): P[] {
+  const rng = makeRng(seed);
+  const out: P[] = [];
+  for (let i = 0; i < 6000 && out.length < n; i++) {
+    const p: P = [10 + rng() * (w - 20), 11 + rng() * (h - 22)];
+    if (out.every((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) > apart)) out.push(p);
+  }
+  return out;
+}
+
+/** What the reader should work out: as the air gained carbon dioxide, the same kinds of tree came to need fewer pores. */
 export const woodwardStill = () => {
-  const s = still(W, 220);
+  const s = LOOK.still(W, 282);
+  const { ink, soft, deep } = LOOK;
   const patch = (x: number, n: number, seed: number) => {
-    const rng = makeRng(seed);
-    const out: SVGElement[] = [svg('rect', { x, y: 40, width: 150, height: 110, fill: '#dbe9cc', rx: 6 })];
-    for (let i = 0; i < n; i++) {
-      const px = x + 10 + rng() * 130;
-      const py = 50 + rng() * 90;
-      out.push(svg('ellipse', { cx: px, cy: py, rx: 3.2, ry: 5, fill: '#9cc77e', stroke: COL.leaf, 'stroke-width': 0.8 }), line(px, py - 3, px, py + 3, '#3b4a33', 0.8));
-    }
-    return out;
+    const [y, w, h] = [44, 180, 116];
+    return [
+      ...shape([[x, y], [x, y], [x + w / 2, y - 1], [x + w, y], [x + w, y], [x + w + 1, y + h / 2], [x + w, y + h], [x + w, y + h], [x + w / 2, y + h + 1], [x, y + h], [x, y + h], [x - 1, y + h / 2]], COL.leaf, 0.24, 1.8),
+      ...strewn(n, w, h, seed, 16).flatMap(([px, py], i) => {
+        const [gx, gy] = [x + px, y + py];
+        const turn = (i * 67) % 180;
+        return [svg('g', { transform: `rotate(${turn} ${gx.toFixed(1)} ${gy.toFixed(1)})` },
+          svg('ellipse', { cx: gx.toFixed(1), cy: gy.toFixed(1), rx: 6, ry: 7.4, fill: COL.leaf, 'fill-opacity': 0.7, stroke: INK, 'stroke-width': 1.1 }),
+          svg('path', { d: `M${gx.toFixed(1)},${(gy - 7.4).toFixed(1)} v14.8`, stroke: INK, 'stroke-width': 0.8 }),
+          svg('ellipse', { cx: gx.toFixed(1), cy: gy.toFixed(1), rx: 1.9, ry: 4.4, fill: '#f3f7e2', stroke: INK, 'stroke-width': 0.9 }))];
+      }),
+    ];
   };
+  const pair = (y: number, name: string, a: number, b: number, unit: string, color: string, max: number) => [
+    ink(12, y + 10, name, { color: deep(color) }),
+    ...bar(112, y, 92, a / max, color, 12), soft(112, y + 27, `${a}${unit}`),
+    ...bar(270, y, 92, b / max, color, 12), soft(270, y + 27, `${b}${unit}`),
+  ];
   s.svg.append(
-    svg('rect', { width: W, height: 220, fill: COL.paper }),
-    label(30, 26, 'Herbarium leaves, about 200 years old', { bold: true, size: 'small' }),
-    label(220, 26, 'The same species, 1980s', { bold: true, size: 'small' }),
-    ...patch(30, 40, 1),
-    ...patch(220, 24, 2),
-    small(105, 168, 'Pores: 100%', { anchor: 'middle', bold: true }),
-    small(295, 168, 'Pores: about 60%', { anchor: 'middle', bold: true }),
-    small(105, 184, 'CO₂ about 280 ppm', { anchor: 'middle', fill: COL.co2 }),
-    small(295, 184, 'CO₂ about 340 ppm', { anchor: 'middle', fill: COL.co2 }),
-    small(200, 210, 'Pores per area of leaf, average of eight tree species, after Woodward (1987).', { anchor: 'middle', soft: true }),
+    ink(12, 20, 'About 200 years ago'), soft(12, 35, 'pressed leaves'), ink(208, 20, '1980s'), soft(208, 35, 'the same eight kinds of tree'),
+    ...patch(12, 40, 1), ...patch(208, 24, 2),
+    ...pair(178, 'pores', 100, 60, '%', COL.leaf, 100),
+    ...pair(222, 'CO₂ in the air', 280, 345, ' ppm', COL.co2, 345),
+    soft(12, 274, 'Pores per area of leaf, on average. Woodward, 1987.'),
   );
   return { node: s.node };
 };

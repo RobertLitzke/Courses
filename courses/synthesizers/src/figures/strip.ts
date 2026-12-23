@@ -40,6 +40,8 @@ export function createStrip(): Strip {
       const level: Record<Stage, number> = { osc: r.osc, filter: r.filter, amp: r.amp };
       for (const { id, node } of boxes) {
         const v = level[id];
+        // A meter behind the name: full at 0 dB, empty at 60 below.
+        node.style.setProperty('--level', `${Math.round(Math.max(0, Math.min(1, (v + 60) / 60)) * 100)}%`);
         node.classList.toggle('faint', v < FAINT_DB && v >= DEAD_DB);
         node.classList.toggle('dark', v < DEAD_DB);
         node.querySelector('.strip-db')!.textContent = v < -60 ? 'silent' : `${Math.round(v)} dB`;

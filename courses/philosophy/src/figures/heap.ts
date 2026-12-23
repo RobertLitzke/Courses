@@ -5,10 +5,18 @@
 // guesses where the heap stops being one, then moves the count and switches
 // theory. Goal 'borderline': all three theories seen with the count in the
 // borderline zone.
+//
+// Purpose: work out what each theory has to say about the step nobody can
+// find. Every grain is drawn, so a grain less shows no difference; then the
+// middle of the chart is what tells the theories apart. Degrees climb through
+// it, supervaluation leaves every place for the line open, and epistemicism
+// says there is one line there and covers it, since nobody can know where.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, redraw } from 'didactics/draw';
-import { COL, choices, figure, frame, guessFirst, slider, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, choices, figure, guessFirst, slider, tint } from './kit';
+import { CLAY, GLAZE, LOOK } from './look';
 
 export const COUNTS = [1, 2, 3, 5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1000, 2000, 5000, 10000];
 /** The borderline zone used for the drawing: clear cases below and above. */
@@ -25,69 +33,93 @@ const THEORIES: Theory[] = ['fuzzy', 'superval', 'epistemic'];
 const NAMES: Record<Theory, string> = { fuzzy: 'Degrees of truth', superval: 'Supervaluation', epistemic: 'Epistemicism' };
 
 const W = 400;
-const H = 230;
-const X0 = 40;
-const X1 = 388;
-const Y0 = 206;
-const Y1 = 120;
+const H = 300;
+/** The foot of the heap, and how far apart its grains are at first. */
+const FOOT = 116;
+const GRAIN = 1.3;
+/** From this many grains down the heap is drawn close up, five times the size. */
+const CLOSE = 300;
+/** Each row is this much shorter than the one under it, which gives sand's slope of about 34 degrees. */
+const STEP = 2.6;
+
+/** The rows of a heap of `count` grains, one grain deep, from the ground up. */
+export function rowsOf(count: number): number[] {
+  const wide = (b: number) => { const r: number[] = []; for (let k = 0; b - Math.floor(STEP * k) > 0; k++) r.push(b - Math.floor(STEP * k)); return r; };
+  const sum = (r: number[]) => r.reduce((x, y) => x + y, 0);
+  let b = 1;
+  while (sum(wide(b)) < count) b++;
+  const rows = wide(b);
+  for (let over = sum(rows) - count; over > 0;) {
+    const cut = Math.min(over, rows[rows.length - 1]);
+    rows[rows.length - 1] -= cut;
+    over -= cut;
+    if (!rows[rows.length - 1]) rows.pop();
+  }
+  return rows;
+}
+
+/** Every grain, as one line of round dots a row. */
+function sand(count: number, cx: number, foot: number, pitch: number): SVGElement {
+  const d = rowsOf(count).map((k, row) => `M${(cx - ((k - 1) / 2) * pitch).toFixed(2)},${(foot - pitch / 2 - row * pitch * 0.866).toFixed(2)}h${((k - 1) * pitch + 0.01).toFixed(2)}`).join('');
+  return svg('path', { d, fill: 'none', stroke: CLAY.bright, 'stroke-width': (pitch * 0.92).toFixed(2), 'stroke-linecap': 'round', 'stroke-dasharray': `0 ${pitch}` });
+}
 
 export const heapFigure = figure(['borderline'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 5);
+  const a = axes(LOOK, { x: 46, y: 176, w: 326, h: 76,
+    across: { from: 1, to: 10000, log: true, marks: [1, 10, 100, 1000, 10000], name: 'grains, ten times more at each mark' },
+    up: { from: 0, to: 1, marks: [[0, 'false'], [1, 'true']], name: '“This is a heap” is …' } });
   const pile = svg('g');
   const chart = svg('g');
-  f.svg.append(pile, chart);
-  const x = (n: number) => X0 + ((X1 - X0) * Math.log10(n)) / 4;
-  const y = (v: number) => Y0 - (Y0 - Y1) * v;
+  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: 148, fill: GLAZE }), svg('line', { x1: 20, x2: W - 20, y1: FOOT + 1, y2: FOOT + 1, stroke: CLAY.dim, 'stroke-width': 1.6 }), pile, ...a.ground, chart);
   let n = 10000;
   let theory: Theory | null = null;
   const seen = new Set<Theory>();
+  const written = (v: number) => v.toLocaleString('en-US');
 
-  const grains = (count: number) => {
-    // Grains stacked in a triangle: each row one grain narrower than the one below.
-    const shown = Math.min(count, 400);
-    const r = 2;
-    const out: SVGElement[] = [];
-    let width = Math.max(1, Math.ceil((Math.sqrt(8 * shown + 1) - 1) / 2));
-    let left = shown;
-    for (let row = 0; left > 0; row++) {
-      const k = Math.min(left, width);
-      for (let i = 0; i < k; i++) out.push(svg('circle', { cx: W / 2 + (i - (k - 1) / 2) * 2 * r, cy: 92 - row * 1.6 * r, r, fill: COL.light, stroke: tint(COL.ink, 0.35), 'stroke-width': 0.5 }));
-      left -= k;
-      width = Math.max(1, width - 1);
-    }
-    out.push(label(W / 2, 106, count > shown ? `showing 400 of ${count.toLocaleString('en-GB')} grains` : `${count} ${count === 1 ? 'grain' : 'grains'}`, { size: 'small', anchor: 'middle', soft: true }));
-    return out;
+  const grains = (count: number): SVGElement[] => {
+    const name = `${written(count)} ${count === 1 ? 'grain' : 'grains'}`;
+    if (count > CLOSE) return [sand(count, W / 2, FOOT, GRAIN), LOOK.cream(W / 2, 137, count === 10000 ? `${name}, every one drawn` : name, { anchor: 'middle' })];
+    return [sand(count, 152, FOOT, GRAIN * 5), LOOK.cream(152, 137, `${name}, five times the size`, { anchor: 'middle' }),
+      sand(count, 334, FOOT, GRAIN), LOOK.pale(334, 137, 'at the first scale', { anchor: 'middle' })];
   };
+
+  const [left, right, top, floor] = [a.X(LOW), a.X(HIGH), a.Y(1), a.Y(0)];
+  const centre = (left + right) / 2;
+  /** Clear cases on both sides, which every theory agrees on but the first. */
+  const clear = (col: string) => [a.curve([[1, 0], [LOW, 0]], col), a.curve([[HIGH, 1], [10000, 1]], col)];
+  const spot = (y: number, sure: boolean) => svg('circle', { cx: a.X(n), cy: y, r: 6, fill: sure ? COL.you : LOOK.paper[0], stroke: sure ? LOOK.color.ink : LOOK.deep(COL.you), 'stroke-width': sure ? 1.2 : 2.2 });
 
   const paint = () => {
     redraw(pile, ...grains(n));
-    const parts: SVGElement[] = [line(X0, Y0, X1, Y0, COL.grid, 1), line(X0, Y1, X1, Y1, COL.grid, 1),
-      label(X0 - 4, Y1 + 4, 'true', { size: 'small', anchor: 'end', soft: true }), label(X0 - 4, Y0 + 4, 'false', { size: 'small', anchor: 'end', soft: true })];
-    for (const c of [1, 10, 100, 1000, 10000]) parts.push(label(x(c), Y0 + 14, c.toLocaleString('en-GB'), { size: 'small', anchor: c === 10000 ? 'end' : 'middle', soft: true }));
-    if (theory) {
-      const col = COL[theory];
+    const parts: SVGElement[] = [];
+    const at = svg('path', { d: `M${a.X(n)},${top - 3} V${floor}`, stroke: LOOK.deep(COL.you), 'stroke-width': 1.3, 'stroke-dasharray': '4 3' });
+    if (!theory) parts.push(at);
+    else {
+      const col = LOOK.deep(COL[theory]);
+      const inside = n >= LOW && n <= HIGH;
       if (theory === 'fuzzy') {
         const pts: [number, number][] = [];
-        for (let e = 0; e <= 4.0001; e += 0.05) pts.push([x(10 ** e), y(degree(10 ** e))]);
-        parts.push(polyline(pts, col, 2.5));
+        for (let e = 0; e <= 4.0001; e += 0.05) pts.push([10 ** e, degree(10 ** e)]);
+        parts.push(svg('rect', { x: left, y: top, width: right - left, height: floor - top, fill: tint(COL[theory], 0.12) }), at, a.curve(pts, col), spot(a.Y(degree(n)), true));
       } else if (theory === 'superval') {
-        parts.push(svg('rect', { x: x(LOW), y: Y1, width: x(HIGH) - x(LOW), height: Y0 - Y1, fill: tint(col, 0.18) }),
-          line(X0, Y0, x(LOW), Y0, col, 3), line(x(HIGH), Y1, X1, Y1, col, 3),
-          label((x(LOW) + x(HIGH)) / 2, Y1 + 14, 'borderline', { size: 'small', anchor: 'middle', fill: col, bold: true }));
+        // Every place the line could be drawn, and none of them the right one.
+        const cuts = [1, 2, 3, 4, 5, 6].map((k) => left + ((right - left) * k) / 7);
+        parts.push(svg('rect', { x: left, y: top, width: right - left, height: floor - top, fill: tint(COL[theory], 0.16) }),
+          svg('path', { d: cuts.map((x) => `M${x.toFixed(1)},${floor}V${top}`).join(''), stroke: col, 'stroke-width': 1.1 }),
+          ...clear(col), at, LOOK.ink(centre, top + 16, 'borderline', { anchor: 'middle', color: col, edge: LOOK.paper[0] }),
+          spot(inside ? (top + floor) / 2 + 8 : a.Y(n < LOW ? 0 : 1), !inside));
       } else {
-        // The sharp line is somewhere in the zone, but nobody can know where, so it is not drawn.
-        parts.push(line(X0, Y0, x(LOW), Y0, col, 3), line(x(HIGH), Y1, X1, Y1, col, 3),
-          label((x(LOW) + x(HIGH)) / 2, (Y0 + Y1) / 2 + 6, '?', { anchor: 'middle', fill: col, bold: true }),
-          svg('rect', { x: x(LOW), y: Y1, width: x(HIGH) - x(LOW), height: Y0 - Y1, fill: tint(COL.ink, 0.08) }),
-          label((x(LOW) + x(HIGH)) / 2, Y1 + 14, 'a sharp line somewhere here', { size: 'small', anchor: 'middle', fill: col, bold: true }));
+        // One line, in a place nobody can know, so the chart covers the place.
+        parts.push(...clear(col), svg('rect', { x: left, y: top, width: right - left, height: floor - top, fill: GLAZE }),
+          svg('path', { d: `M${a.X(n)},${top - 3} V${floor}`, stroke: inside ? COL.you : LOOK.deep(COL.you), 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }),
+          ...['one sharp', 'line is in', 'here'].map((w, i) => LOOK.cream(centre, top + 24 + i * 16, w, { anchor: 'middle', color: LOOK.lit(COL[theory!]), edge: GLAZE })),
+          ...(inside ? [] : [spot(a.Y(n < LOW ? 0 : 1), true)]));
       }
-      const v = theory === 'fuzzy' ? degree(n) : n < LOW ? 0 : n > HIGH ? 1 : 0.5;
-      parts.push(svg('circle', { cx: x(n), cy: y(v), r: 5, fill: COL.you, stroke: COL.paper, 'stroke-width': 1.5 }));
     }
-    parts.push(line(x(n), Y1 - 4, x(n), Y0, tint(COL.you, 0.6), 1, { 'stroke-dasharray': '3 3' }));
     redraw(chart, ...parts);
     const mid = n >= LOW && n <= HIGH;
-    const s = `"${n.toLocaleString('en-GB')} ${n === 1 ? 'grain is' : 'grains are'} a heap"`;
+    const s = `"${written(n)} ${n === 1 ? 'grain is' : 'grains are'} a heap"`;
     f.readout.textContent = !theory ? 'Now choose a theory of vague words to see what it says as the heap shrinks.'
       : theory === 'fuzzy' ? `Degrees of truth: ${s} is true to degree ${degree(n).toFixed(2)}. Each grain lowers it a tiny amount, so no single grain makes the difference, and the paradox's second premise is almost true, not true.`
       : theory === 'superval' ? (mid ? `Supervaluation: ${s} is borderline, neither true nor false. But "there is a last heap" is true, since it holds on every sharp way of drawing the line.` : `Supervaluation: ${s} is ${n > HIGH ? 'true' : 'false'}, a clear case on any way of drawing the line.`)
@@ -96,7 +128,7 @@ export const heapFigure = figure(['borderline'], (_ctx, t) => {
     if (THEORIES.every((th) => seen.has(th))) t.done();
   };
 
-  const count = slider('Grains of sand', { steps: COUNTS, value: n, show: (v) => v.toLocaleString('en-GB'), onInput: (v) => { n = v; paint(); }, color: 'ink' });
+  const count = slider('Grains of sand', { steps: COUNTS, value: n, show: (v) => written(v), onInput: (v) => { n = v; paint(); }, color: 'you' });
   const pick = choices(THEORIES.map((th) => NAMES[th]), (i) => { theory = THEORIES[i]; paint(); });
   f.controls.append(count.node, pick.node);
   guessFirst(t, f, {
@@ -104,7 +136,13 @@ export const heapFigure = figure(['borderline'], (_ctx, t) => {
     options: ['Around 1,000 grains', 'Around 100 grains', 'Around 10 grains', 'There is no exact point'],
     sliders: [count],
     hidden: [pick.node],
-    after: () => paint(),
+    after: () => {
+      // The answer below the controls from here on, so the slider stays where it is.
+      f.readout.style.order = '3';
+      f.readout.style.fontWeight = '400';
+      f.readout.style.marginTop = '12px';
+      paint();
+    },
   });
   redraw(pile, ...grains(n));
   return f.node;

@@ -45,6 +45,7 @@ export const coneFigure = figure(['sharp-again'], (ctx, t) => {
   let at = 25;
   let n = 2.8;
 
+  /** From the right edge: near is by the lens, far is out to the right, as the slider runs. */
   const x = (m: number) => 222 - 208 * (Math.log(Math.min(40, Math.max(1.5, m)) / 1.5) / Math.log(40 / 1.5));
   const view = (): View => {
     const { near, far } = depthOfField(P950, FOCAL, n, FOCUS);
@@ -65,16 +66,17 @@ export const coneFigure = figure(['sharp-again'], (ctx, t) => {
     const cm = Math.abs(at - FOCUS) / FOCUS < 0.03 ? 0 : at < FOCUS ? -1 : 1;
     const zone = x(depthOfField(P950, FOCAL, n, FOCUS).far) - 8;
     const lx = Math.min(LENS - 74, Math.max(26, v.x));
+    const along = (u: number) => W - u;
     redraw(
       g,
-      cream(lx, AXIS - 26, distance(at, units), { anchor: 'middle', color: GLOW.light }),
-      cream(LENS + 4, 16, apertureLabel(n), { anchor: 'middle', color: GLOW.aperture }),
-      cream(SENSOR + 4, 14, 'sensor', { anchor: 'middle', color: GLOW.sensor }),
-      pale(LENS + 56, AXIS + 78, cm === 0 ? 'rays cross on the sensor' : cm > 0 ? 'rays cross too soon' : 'rays cross too late', { anchor: 'middle' }),
-      pale(zone, RULE - 9, 'looks sharp', { anchor: 'end', color: GLOW.focus }),
-      pale(14, RULE + 20, distance(40, units)),
-      cream(v.focusX, RULE + 20, `focused at ${distance(FOCUS, units)}`, { anchor: 'middle', color: GLOW.focus }),
-      pale(222, RULE + 20, distance(1.5, units), { anchor: 'end' }),
+      cream(along(lx), AXIS - 26, distance(at, units), { anchor: 'middle', color: GLOW.light }),
+      cream(along(LENS + 4), 16, apertureLabel(n), { anchor: 'middle', color: GLOW.aperture }),
+      cream(along(SENSOR + 4), 14, 'sensor', { anchor: 'middle', color: GLOW.sensor }),
+      pale(along(LENS + 56), AXIS + 78, cm === 0 ? 'rays cross on the sensor' : cm > 0 ? 'rays cross too soon' : 'rays cross too late', { anchor: 'middle' }),
+      pale(along(zone), RULE - 9, 'looks sharp', { color: GLOW.focus }),
+      pale(along(14), RULE + 20, distance(40, units), { anchor: 'end' }),
+      cream(along(v.focusX), RULE + 20, `focused at ${distance(FOCUS, units)}`, { anchor: 'middle', color: GLOW.focus }),
+      pale(along(222), RULE + 20, distance(1.5, units)),
       cream(306, 310, v.sharp ? 'inside the ring: sharp' : 'wider than the ring: soft', { anchor: 'middle', edge: 'rgba(16,20,28,0.7)' }),
       pale(PRINT.x + 8, PRINT.y + 18, 'the picture, enlarged', { edge: 'rgba(16,20,28,0.6)' }),
     );

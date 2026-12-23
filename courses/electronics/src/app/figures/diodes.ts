@@ -4,7 +4,7 @@
 // capacitor, diodes clipping a signal, and an LED put in the wrong way round.
 
 import { el, svg } from 'didactics/dom';
-import { line, polyline, small, type P } from 'didactics/draw';
+import { redraw, small } from 'didactics/draw';
 import { e12, type DiodeKind, type Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { wire } from '../circuit/build';
@@ -12,7 +12,10 @@ import { schematic } from '../circuit/schematic';
 import { amps, ohms, si, volts, watts } from '../circuit/units';
 import { hunt } from './bench';
 import { guess, stars } from './guess';
+import { axes } from '../../../../../models/diagram-art/src/axes';
+import { gauge } from './gauge';
 import { COL, figure, frame, slider } from './kit';
+import { deep, INK, LOOK, pad, trace, VELLUM } from './look';
 import { capture, scope } from './scope';
 
 const IN = '#5b9bd5';
@@ -28,7 +31,7 @@ const NAMES: Record<DiodeKind, string> = {
 const TRACE: Record<DiodeKind, string> = {
   silicon: COL.ink,
   germanium: '#8a6d3b',
-  schottky: COL.resistance,
+  schottky: '#1f8a8a',
   'led-red': '#e5332a',
   'led-green': '#2fbf4a',
   'led-blue': '#3a6ff0',
@@ -36,7 +39,7 @@ const TRACE: Record<DiodeKind, string> = {
 
 /** A row of chips, one picked, which calls `pick` with the chosen value. */
 function chipRow<T>(values: readonly T[], show: (v: T) => string, at: () => T, pick: (v: T) => void): HTMLElement {
-  const row = el('div.chips');
+  const row = el('div.chips', { style: 'margin: 4px 0 8px' });
   const paint = () => row.replaceChildren(...values.map((v) => el('button.chip', { type: 'button', className: v === at() ? 'chip on' : 'chip', onclick: () => { pick(v); paint(); } }, show(v))));
   paint();
   return row;
@@ -65,7 +68,7 @@ function curveOf(model: DiodeKind, celsius: number): [number, number][] {
 }
 
 export const diodeIvFigure = figure(['curves'], (ctx, t) => {
-  const f = frame(400, 250, 4);
+  const f = LOOK.frame(400, 276, 4);
   const sup = { id: 'sup', kind: 'source' as const, a: 'top', b: 'gnd', volts: 0 };
   // The tester's own 10 Ω, so a diode pushed past its knee doesn't take an endless current.
   const guard = { id: 'guard', kind: 'resistor' as const, a: 'top', b: 'd-in', ohms: 10 };
@@ -73,60 +76,77 @@ export const diodeIvFigure = figure(['curves'], (ctx, t) => {
   const w2 = wire('w2', 'd-out', 'gnd');
   const parts: Part[] = [sup, guard, d, w2];
   const holder = svg('g');
-  let sch = schematic(ctx, [], { topVolts: 4, typicalAmps: 0.01 });
+  let sch = schematic(ctx, [], { topVolts: 4, typicalAmps: 0.01, dress: VELLUM });
   const build = () => {
     sch = schematic(ctx, [
-      { part: sup, path: [[30, 100], [30, 160]], tag: 'Supply', tagSide: 'left' },
-      { part: guard, path: [[30, 100], [30, 40], [100, 40], [100, 70]] },
-      { part: d, path: [[100, 70], [100, 160]] },
-      { part: w2, path: [[100, 160], [100, 210], [30, 210], [30, 160]] },
-    ], { topVolts: 4, typicalAmps: 0.01, grounds: [[30, 210]] });
+      { part: sup, path: [[24, 110], [24, 170]] },
+      { part: guard, path: [[24, 110], [24, 62], [98, 62], [98, 88]], tag: '10 Ω', tagSide: 'right' },
+      { part: d, path: [[98, 88], [98, 168]] },
+      { part: w2, path: [[98, 168], [98, 226], [24, 226], [24, 170]] },
+    ], { topVolts: 4, typicalAmps: 0.01, grounds: [[24, 226]], dress: VELLUM });
     holder.replaceChildren(sch.node);
   };
   build();
 
-  const X0 = 165;
-  const X1 = 388;
-  const Y0 = 210;
-  const Y1 = 25;
+  const panel = { x: 178, y: 72, w: 208, h: 152 };
+  const across = { from: 0, to: VMAX, marks: [0, 1, 2, 3, 4], name: 'volts across the diode' };
+  const plain = axes(LOOK, { ...panel, across, up: { from: 0, to: IMAX, marks: [0, 0.01, 0.02, 0.03, 0.04].map((i) => [i, si(i, 'A')] as const) } });
+  const logs = axes(LOOK, { ...panel, across, up: { from: LOG_LO, to: LOG_HI, marks: [1e-6, 1e-4, 1e-2].map((i) => [i, si(i, 'A')] as const), log: true } });
   let log = false;
   let celsius = 25;
-  const px = (v: number) => X0 + (Math.min(VMAX, Math.max(0, v)) / VMAX) * (X1 - X0);
-  const py = (i: number) => log
-    ? Y0 - (Math.log(Math.min(LOG_HI, Math.max(LOG_LO, i)) / LOG_LO) / Math.log(LOG_HI / LOG_LO)) * (Y0 - Y1)
-    : Y0 - (Math.min(IMAX, Math.max(0, i)) / IMAX) * (Y0 - Y1);
-  const axes = svg('g');
-  const curves = svg('g', { fill: 'none' });
-  const cursor = svg('circle', { r: 5, fill: COL.current, stroke: COL.ink, 'stroke-width': 1.4 });
-  const cover = svg('rect', { x: X0 + 2, y: Y1 - 6, width: X1 - X0, height: Y0 - Y1 + 4, fill: COL.paper });
-  f.svg.append(holder, axes, curves, cursor, cover);
+  const ground = svg('g');
+  const curves = svg('g');
+  const live = svg('g');
+  f.svg.append(holder, ground, curves, live);
   const tried = new Set<DiodeKind>();
   let guessed = false;
   let fresh = false;
 
   const paint = () => {
-    axes.replaceChildren(
-      line(X0, Y0, X1, Y0, COL.ink, 1.4),
-      line(X0, Y0, X0, Y1, COL.ink, 1.4),
-      ...[0, 1, 2, 3, 4].map((v) => small(px(v), Y0 + 13, `${v} V`, { anchor: 'middle', soft: true })),
-      ...(log ? [1e-6, 1e-4, 1e-2] : [0.01, 0.02, 0.03, 0.04]).map((i) => small(X0 - 4, py(i) + 3, si(i, 'A'), { anchor: 'end', soft: true })),
-      small(X1, Y0 + 26, 'volts across the diode', { anchor: 'end', soft: true }),
-    );
-    curves.replaceChildren(...[...tried, d.model as DiodeKind].map((m) =>
-      polyline(curveOf(m, celsius).filter(([, i]) => log || i <= IMAX * 1.05).map(([v, i]): P => [px(v), py(i)]), TRACE[m], m === d.model ? 2.2 : 1.4, m === d.model ? {} : { opacity: 0.55 })));
+    const a = log ? logs : plain;
+    const top = log ? LOG_HI : IMAX;
+    const here = d.model as DiodeKind;
+    if (guessed) tried.add(here);
+    redraw(ground, ...a.ground);
+    // Every kind tried so far stays on the chart, with its name in the key above it: the one in the tester is the heavy line.
+    redraw(curves, ...(guessed ? [...[...tried].filter((m) => m !== here), here].map((m) => {
+      const run = curveOf(m, celsius);
+      const past = run.findIndex(([, i]) => i > top);
+      const pts = (past < 0 ? run : run.slice(0, past)).map(([v, i]): [number, number] => [a.X(v), a.Y(i)]);
+      // The last stretch ends exactly at the top of the chart.
+      if (past > 0) {
+        const [[v0, i0], [v1, i1]] = [run[past - 1], run[past]];
+        pts.push([a.X(v0 + ((v1 - v0) * (top - i0)) / (i1 - i0)), a.Y(top)]);
+      }
+      return m === here ? trace(pts, TRACE[m], 2.4) : svg('polyline', { points: pts.map((p) => p.map((c) => c.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: TRACE[m], 'stroke-width': 1.8 });
+    }) : []),
+    ...(guessed ? (Object.keys(NAMES) as DiodeKind[]).filter((m) => tried.has(m)).flatMap((m) => {
+      const k = Object.keys(NAMES).indexOf(m);
+      const [x, y] = [122 + (k % 3) * 94, 22 + Math.floor(k / 3) * 20];
+      return [
+        svg('path', { d: `M${x},${y - 4} h16`, stroke: TRACE[m], 'stroke-width': m === here ? 5 : 2.4, 'stroke-linecap': 'round' }),
+        (m === here ? LOOK.ink : LOOK.soft)(x + 23, y, NAMES[m]),
+      ];
+    }) : [LOOK.ink(a.X(2), a.Y(log ? 1e-4 : 0.02) + 4, 'Guess first', { anchor: 'middle' })]));
     const s = solve(parts, { celsius });
     sch.show(s);
     const vd = s.v['d-in'] - s.v['d-out'];
     const i = s.i.d;
-    cursor.setAttribute('cx', px(vd).toFixed(1));
-    cursor.setAttribute('cy', py(i).toFixed(1));
+    const off = i > top;
+    redraw(live,
+      LOOK.ink(39, 144, volts(sup.volts), { color: deep('voltage') }),
+      LOOK.ink(61, 50, amps(i), { anchor: 'middle' }),
+      ...(guessed ? [
+        ...(off ? [] : [svg('path', { d: `M${a.X(vd)},${a.Y(log ? LOG_LO : 0)} V${a.Y(Math.max(i, log ? LOG_LO : 0))}`, stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '2 3' })]),
+        // Off the top of the chart the reading is an arrow.
+        off ? svg('path', { d: `M${a.X(vd)},${a.Y(top) - 9} l-6,9 h12 Z`, fill: COL.current, stroke: INK, 'stroke-width': 1.2 })
+          : pad(a.X(Math.max(0, vd)), a.Y(Math.max(i, log ? LOG_LO : 0)), COL.current),
+      ] : []));
     if (!guessed) {
       f.readout.textContent = 'A silicon diode on a curve tracer. You will raise the voltage across it from 0 to 1 V and watch the current through it.';
       return;
     }
-    cover.setAttribute('display', 'none');
-    tried.add(d.model as DiodeKind);
-    const name = NAMES[d.model as DiodeKind];
+    const name = NAMES[here];
     f.readout.textContent =
       (fresh ? `${q.reply()} ` : '') +
       `${name}, at ${celsius} °C: ${volts(vd)} across it, ${amps(i)} through it. ` +
@@ -168,19 +188,24 @@ export const diodeIvFigure = figure(['curves'], (ctx, t) => {
 const LED_RS = e12(47, 4700);
 
 export const ledResistorFigure = figure(['design'], (ctx, t) => {
-  const f = frame(400, 220, 4);
+  const f = LOOK.frame(400, 236, 4);
   const bat = { id: 'bat', kind: 'source' as const, a: 'v9', b: 'gnd', volts: 9, ohms: 1 };
-  const r = { id: 'r', kind: 'resistor' as const, a: 'v9', b: 'l', ohms: 47 };
+  const w1 = wire('w1', 'v9', 'r-in');
+  const r = { id: 'r', kind: 'resistor' as const, a: 'r-in', b: 'l', ohms: 47 };
   const led = { id: 'led', kind: 'diode' as const, a: 'l', b: 'lb', model: 'led-red' as DiodeKind };
   const w2 = wire('w2', 'lb', 'gnd');
-  const parts: Part[] = [bat, r, led, w2];
+  const parts: Part[] = [bat, w1, r, led, w2];
   const sch = schematic(ctx, [
-    { part: bat, path: [[50, 90], [50, 150]], tag: '9 V', tagSide: 'left' },
-    { part: r, path: [[50, 90], [50, 40], [150, 40], [230, 40], [230, 80]], tag: 'R', tagSide: 'left' },
-    { part: led, path: [[230, 80], [230, 160]], tag: 'Red LED', tagSide: 'left' },
-    { part: w2, path: [[230, 160], [230, 195], [50, 195], [50, 150]] },
-  ], { topVolts: 9, typicalAmps: 0.015, grounds: [[50, 195]] });
-  f.svg.append(sch.node);
+    { part: bat, path: [[30, 94], [30, 154]], tag: '9 V', tagSide: 'left' },
+    { part: w1, path: [[30, 94], [30, 42], [150, 42]] },
+    { part: r, path: [[150, 42], [230, 42], [306, 42], [306, 84]] },
+    { part: led, path: [[306, 84], [306, 164]] },
+    { part: w2, path: [[306, 164], [306, 206], [30, 206], [30, 154]] },
+  ], { topVolts: 9, typicalAmps: 0.015, grounds: [[30, 206]], dress: VELLUM });
+  // Where the current falls against the 10 to 20 mA the LED wants.
+  const scale = gauge({ x0: 84, x1: 254, y: 138, from: 0.001, to: 0.2, unit: 'mA', marks: [1, 5, 10, 20, 50, 100].map((a) => [a / 1000, `${a}`] as const), zone: { from: 0.01, to: 0.02, key: 'good' } });
+  const live = svg('g');
+  f.svg.append(sch.node, scale.node, live);
   const earned = el('div');
   let best: { got: boolean }[] | null = null;
   let k = 0;
@@ -192,6 +217,12 @@ export const ledResistorFigure = figure(['design'], (ctx, t) => {
     const i = s.i.led;
     const vf = s.v.l - s.v.lb;
     const pr = s.p.r;
+    scale.show(i, amps(i));
+    redraw(live,
+      LOOK.ink(190, 24, ohms(r.ohms), { anchor: 'middle', color: deep('resistance') }),
+      LOOK.ink(190, 70, `drops ${volts(i * r.ohms)}`, { anchor: 'middle', color: deep('voltage') }),
+      LOOK.ink(320, 156, 'Red LED'),
+      LOOK.ink(320, 172, `drops ${volts(vf)}`, { color: deep('voltage') }));
     const ok = i >= 0.01 && i <= 0.02;
     f.readout.textContent =
       `${ohms(r.ohms)}: ${amps(i)} through the LED, which drops ${volts(vf)}; the resistor drops ${volts(i * r.ohms)} and turns ${watts(pr)} into heat. ` +
@@ -218,37 +249,55 @@ export const ledResistorFigure = figure(['design'], (ctx, t) => {
 type Guard = 'none' | 'silicon' | 'schottky';
 
 export const reverseFigure = figure(['protect'], (ctx, t) => {
-  const f = frame(400, 220, 4);
+  const f = LOOK.frame(400, 236, 4);
   const bat = { id: 'bat', kind: 'source' as const, a: 'v9', b: 'gnd', volts: 9 };
-  const dGuard: Extract<Part, { kind: 'diode' }> = { id: 'guard', kind: 'diode', a: 'v9', b: 'p', model: 'silicon' };
-  const wGuard = wire('guard', 'v9', 'p');
+  const w1 = wire('w1', 'v9', 'g-in');
+  const dGuard: Extract<Part, { kind: 'diode' }> = { id: 'guard', kind: 'diode', a: 'g-in', b: 'p', model: 'silicon' };
+  const wGuard = wire('guard', 'g-in', 'p');
   const pedal = { id: 'pedal', kind: 'resistor' as const, a: 'p', b: 'pb', ohms: 1000 };
   const w2 = wire('w2', 'pb', 'gnd');
   let kind: Guard = 'none';
   let backwards = false;
   const holder = svg('g');
-  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.009 });
+  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.009, dress: VELLUM });
   const build = () => {
     const g = kind === 'none' ? wGuard : dGuard;
     sch = schematic(ctx, [
-      { part: bat, path: [[50, 90], [50, 150]], tag: backwards ? 'backwards' : '9 V', tagSide: 'left' },
-      { part: g, path: [[50, 90], [50, 40], [120, 40], [200, 40], [280, 40], [280, 80]], tag: kind === 'none' ? undefined : NAMES[kind], tagSide: 'right' },
-      { part: pedal, path: [[280, 80], [280, 160]], tag: 'Pedal', tagSide: 'left' },
-      { part: w2, path: [[280, 160], [280, 195], [50, 195], [50, 150]] },
-    ], { topVolts: 9, typicalAmps: 0.009, grounds: [[50, 195]] });
+      // Turned round, its long plate, +, is at the bottom.
+      { part: backwards ? { ...bat, a: 'gnd', b: 'v9', volts: 9 } : bat, path: backwards ? [[60, 154], [60, 94]] : [[60, 94], [60, 154]] },
+      { part: w1, path: [[60, 94], [60, 44], [110, 44]] },
+      { part: g, path: [[110, 44], [200, 44], [282, 44], [282, 84]] },
+      { part: pedal, path: [[282, 84], [282, 154]] },
+      { part: w2, path: [[282, 154], [282, 206], [60, 206], [60, 154]] },
+    ], { topVolts: 9, typicalAmps: 0.009, grounds: [[60, 206]], dress: VELLUM });
     holder.replaceChildren(sch.node);
   };
-  f.svg.append(holder);
+  const box = svg('rect', { x: 252, y: 76, width: 60, height: 86, rx: 7, stroke: INK, 'stroke-width': 1.6 });
+  const live = svg('g');
+  f.svg.append(box, holder, live);
   const seen = new Set<string>();
 
   const paint = () => {
     bat.volts = backwards ? -9 : 9;
     if (kind !== 'none') dGuard.model = kind;
     build();
-    const s = solve([bat, kind === 'none' ? wGuard : dGuard, pedal, w2]);
-    sch.show(s);
+    const s = solve([bat, w1, kind === 'none' ? wGuard : dGuard, pedal, w2]);
+    sch.show({ ...s, i: { ...s.i, bat: backwards ? -s.i.bat : s.i.bat } });
     const vp = Math.abs(s.v.p - s.v.pb) < 1e-3 ? 0 : s.v.p - s.v.pb;
     seen.add(`${kind}:${backwards}`);
+    const dead = vp < -1;
+    const lost = Math.abs((backwards ? -9 : 9) - vp);
+    box.setAttribute('fill', dead ? '#eeb3a4' : '#f8fbf1');
+    const minus = (v: number) => volts(v).replace('-', '−');
+    redraw(live,
+      LOOK.ink(78, 121, '9 V'), ...(backwards ? [LOOK.ink(78, 137, 'backwards')] : []),
+      LOOK.ink(322, 104, 'Pedal'),
+      LOOK.ink(322, 122, `gets ${minus(vp)}`, { color: deep(dead ? 'power' : 'voltage') }),
+      ...(dead ? [LOOK.ink(322, 140, 'destroyed', { color: deep('power') })] : []),
+      ...(kind === 'none' ? [LOOK.soft(156, 28, 'no diode', { anchor: 'middle' })] : [
+        LOOK.ink(156, 24, NAMES[kind], { anchor: 'middle' }),
+        LOOK.ink(156, 74, backwards ? 'blocks all 9 V' : `takes ${volts(lost)}`, { anchor: 'middle', color: deep('voltage') }),
+      ]));
     f.readout.textContent = backwards
       ? kind === 'none'
         ? `With the battery in backwards, the pedal gets ${volts(vp)}. Its chips and electrolytic capacitors are built for one way round only, and this kills them.`

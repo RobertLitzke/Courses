@@ -1,0 +1,409 @@
+{
+ "title": "Money That Lasts",
+ "intro": "The rest of the course in the banknote and ledger look: money is solid, tax is engraved, and the closer the lines, the higher the rate.",
+ "items": [
+  {
+   "course": "finance",
+   "lesson": "savings-rate",
+   "id": "income",
+   "title": "The size of the income drops out",
+   "purpose": "Work out that a bigger income moves the savings and the target together, so only the share saved changes the date.",
+   "now": "Every income you try now leaves its own crossing behind, and they all stand over the same year, so the point can be seen instead of only read. The scale is taller, so big incomes no longer run off the chart without a word.",
+   "states": [
+    "set(0,120000);set(0,40000);set(0,160000)",
+    "set(0,300000);set(1,0.1)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "savings-rate",
+   "id": "years",
+   "title": "Years until savings cover spending",
+   "purpose": "Work out that ten more points of saving buy fewer years the more is saved already, and that the return matters less.",
+   "now": "The curve stops at 50 percent until the guess is in, because it used to show the answer. Same curve and sliders in the new look.",
+   "states": [
+    "click('About four years');click('Lock it in')",
+    "click('About four years');click('Lock it in');set(1,0.03);set(0,0.1);set(2,0.035)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "four-percent",
+   "id": "success-grid",
+   "title": "Which rates lasted",
+   "purpose": "See how far a rate can rise before starts begin to fail, and how the mix moves that line.",
+   "now": "The red ink on a cell is the share of starts that ran out, so bare paper means none did. It used four traffic-light colors with cut-offs that were not explained.",
+   "states": []
+  },
+  {
+   "course": "finance",
+   "lesson": "sequence",
+   "id": "order",
+   "title": "The same returns in another order",
+   "purpose": "Work out that losses early in retirement, not the average, empty the account.",
+   "now": "Same picture in the new look. The end of the line now carries its number, and the yearly returns have a scale.",
+   "states": [
+    "click('Ends with about three times the start');click('Lock it in')",
+    "click('Ends with about three times the start');click('Lock it in');click('Backwards')",
+    "click('Ends with about three times the start');click('Lock it in');click('Shuffled');set(0,0.05)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "sequence",
+   "id": "window",
+   "title": "How soon it is decided",
+   "purpose": "Work out which years of a retirement decide how much it could have spent.",
+   "now": "A dashed line of best fit was added, so closeness to a line is something you see and not only a number.",
+   "states": [
+    "set(0,10)",
+    "set(0,3)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "long-retirement",
+   "id": "horizon",
+   "title": "Thirty years or fifty",
+   "purpose": "Work out how little a longer retirement takes off the worst start, and that the poor starts stay the same ones.",
+   "now": "One engraved line for each start year, and the worst named with a leader. Same data and sliders.",
+   "states": [
+    "click('About 3.3 percent');click('Lock it in');set(0,50)",
+    "click('About 3.3 percent');click('Lock it in');set(0,40);set(1,0.25)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "long-retirement",
+   "id": "cape",
+   "title": "Dear shares at the start",
+   "purpose": "Work out that dear shares at the start went with low rates, and how few such starts there are.",
+   "now": "Same chart. The band you move is now lit paper with edges, and its dots are bigger than the rest.",
+   "states": [
+    "set(0,23)",
+    "set(0,36)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "flexible-spending",
+   "id": "rules",
+   "title": "Rules that bend",
+   "purpose": "Compare what each rule asks of you in the bad years with what it leaves in the account.",
+   "now": "The spending of the rule in question stays hidden until the guess is in; it used to show the answer. The lowest year is now marked on the chart.",
+   "states": [
+    "click('About $15,000');click('Lock it in')",
+    "click('About $15,000');click('Lock it in');click('Guardrails')",
+    "click('About $15,000');click('Lock it in');click('Fixed')"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "flexible-spending",
+   "id": "rules-table",
+   "title": "Every rule, every start",
+   "purpose": "Compare the rules by how often they failed and how low spending fell.",
+   "now": "Same table as a ledger page, with larger type.",
+   "states": []
+  },
+  {
+   "course": "finance",
+   "lesson": "allocation",
+   "id": "glide",
+   "title": "What the mix could stand",
+   "purpose": "Work out that the average share in shares, not the path to it, sets what a retirement could spend, and that bonds alone did worst.",
+   "now": "A new marquee. Each ridge is one fixed mix, from all bonds in front to all shares behind, and red is where 4 percent failed. Your own path runs through the land in gold, standing at its average mix, and lies along the ridge there. No guess.",
+   "states": [
+    "set(0,0);set(1,0)",
+    "set(0,0.2);set(1,1)",
+    "set(0,1);set(1,0.2)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "finance",
+   "lesson": "brackets",
+   "id": "marginal",
+   "title": "The next dollar",
+   "purpose": "Work out where a dollar of ordinary income costs more than its bracket, because it pushes gains out of the 0 percent band.",
+   "now": "The space under the line is engraved by its rate, as in the figure above it, so the raised stretch is also the darkest.",
+   "states": [
+    "set(1,60000);set(0,100000)",
+    "set(1,150000);set(0,250000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "accounts",
+   "id": "buckets",
+   "title": "Four buckets",
+   "purpose": "Work out that pre-tax and Roth differ only by the rate in against the rate out.",
+   "now": "Each bar now also shows, engraved, what tax took from the untaxed total, so the four can be compared by what they lost. The amounts are hidden until the guess is in.",
+   "states": [
+    "click('Pre-tax, by about an eighth');click('Lock it in')",
+    "click('Pre-tax, by about an eighth');click('Lock it in');set(1,0.22)",
+    "click('Pre-tax, by about an eighth');click('Lock it in');set(0,0.37);set(1,0);set(2,5)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "accounts",
+   "id": "rate-out",
+   "title": "The rate on the way out",
+   "purpose": "Work out that a withdrawal is taxed at an average rate well under the 22 percent saved going in.",
+   "now": "Same curve. Fine lines from each marked amount up to 22 percent show the gap.",
+   "states": []
+  },
+  {
+   "course": "finance",
+   "lesson": "early-access",
+   "id": "bridge",
+   "title": "The bridge to 60",
+   "purpose": "Work out how much other money is needed before the first conversion can be spent.",
+   "now": "Every conversion is now drawn, with a line to the year it can be spent five years on, which was only in the text before. The guess no longer has its answer in the drawing.",
+   "states": [
+    "click('Five');click('Lock it in')",
+    "click('Five');click('Lock it in');set(2,400000)",
+    "click('Five');click('Lock it in');set(0,42);set(1,90000);set(2,0)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "filling-brackets",
+   "id": "fill",
+   "title": "What a conversion costs",
+   "purpose": "Work out how gains and a conversion compete for the same low brackets.",
+   "now": "The lower chart is engraved by its rate. The cost curve is hidden until the guess is in.",
+   "states": [
+    "click('About $9,000');click('Lock it in')",
+    "click('About $9,000');click('Lock it in');set(1,100000);set(0,60000)",
+    "click('About $9,000');click('Lock it in');set(1,0);set(0,250000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "filling-brackets",
+   "id": "lifetime",
+   "title": "Three plans over 36 years",
+   "purpose": "See that filling the low brackets early pays a level tax for years to avoid a high one later.",
+   "now": "It gave totals only. Each plan now shows its tax year by year, so you can see where the total comes from. All the old numbers are still there.",
+   "states": []
+  },
+  {
+   "course": "finance",
+   "lesson": "aca",
+   "id": "aca",
+   "title": "The cliff at 400 percent",
+   "purpose": "Work out what a little more income costs a couple on a marketplace plan, before and at the 400 percent line.",
+   "now": "A new marquee. Each ridge is a plan at one price, and what the couple pays climbs gently with income, then steps up to the full price where the credit ends. The rate on the next $1,000 is still there underneath. No guess; the lesson now asks its question of the figure.",
+   "states": [
+    "set(0,84000)",
+    "set(0,85000)",
+    "set(0,27000);set(1,14000)",
+    "set(0,110000);set(1,36000)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "finance",
+   "lesson": "withdrawal-order",
+   "id": "withdraw",
+   "title": "Tax year by year",
+   "purpose": "Compare when each order pays its tax, and what is left at the end.",
+   "now": "Same chart. Tax is engraved and premiums are solid.",
+   "states": [
+    "click('Pre-tax accounts first');click('Lock it in')",
+    "click('Pre-tax accounts first');click('Lock it in');click('Fill 22%')",
+    "click('Pre-tax accounts first');click('Lock it in');click('ACA, then 12%');set(0,3000000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "withdrawal-order",
+   "id": "torpedo",
+   "title": "The Social Security hump",
+   "purpose": "Find where an extra dollar costs more than its bracket because it also makes benefits taxable.",
+   "now": "The extra rate that Social Security adds is engraved, so its size and place stand out from the plain brackets.",
+   "states": [
+    "set(0,60000);set(1,30000)",
+    "set(1,90000);set(0,75000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "social-security",
+   "id": "formula",
+   "title": "The benefit formula",
+   "purpose": "Work out why the last working years of a high earner add little to the benefit.",
+   "now": "The three tiers are a strip on the same scale as earnings, inked by how much of each dollar they pay. The answer is hidden until the guess is in.",
+   "states": [
+    "click('About a quarter lower');click('Lock it in')",
+    "click('About a quarter lower');click('Lock it in');set(0,50000);set(1,12)",
+    "click('About a quarter lower');click('Lock it in');set(1,40);set(0,250000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "social-security",
+   "id": "claim",
+   "title": "When to claim",
+   "purpose": "Work out how long you must live for waiting to pay.",
+   "now": "Same lines, with the crossing marked by a dot.",
+   "states": [
+    "set(1,62)",
+    "set(1,65);set(0,5000)",
+    "set(1,70)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "capstone",
+   "id": "capstone",
+   "title": "The whole plan, every start",
+   "purpose": "See which plans run short, in which start years, and what moves them back from the edge.",
+   "now": "A marquee in the manner of the cycling figure. Each start year is a ridge, and you can drag along the strip to follow one, which was not possible before. Large balances now rescale instead of being cut off at $8 million.",
+   "states": [
+    "set(1,70000)",
+    "set(1,120000)",
+    "set(0,60);set(2,3000000)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "finance",
+   "lesson": "portugal-residency",
+   "id": "pt-tax",
+   "title": "Portugal beside the US",
+   "purpose": "Work out how much more Portugal takes from the same pension income.",
+   "now": "The ink on a bar is the share of income it takes. The amounts are hidden until the guess is in.",
+   "states": [
+    "click('About three times as much');click('Lock it in')",
+    "click('About three times as much');click('Lock it in');click('Single');set(0,200000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "portugal-two-countries",
+   "id": "two-countries",
+   "title": "One year, two countries",
+   "purpose": "Work out which kinds of income make a year in Portugal dearer.",
+   "now": "Each bar is now split into tax on pensions and tax on gains, so you can see which one makes the difference.",
+   "states": [
+    "set(1,100000)",
+    "set(0,150000);set(1,0);set(2,80000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "wa-taxes",
+   "id": "wa-gains",
+   "title": "Washington’s part",
+   "purpose": "Work out that Washington taxes only what is above its deduction, so its share of the whole gain is small.",
+   "now": "A strip shows the gain itself, with the deducted part left bare. The amounts are hidden until the guess is in.",
+   "states": [
+    "click('About $8,500');click('Lock it in')",
+    "click('About $8,500');click('Lock it in');set(0,100000)",
+    "click('About $8,500');click('Lock it in');set(0,2000000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "wa-estate",
+   "id": "wa-estate",
+   "title": "Two exclusions or one",
+   "purpose": "Work out that leaving everything to the survivor wastes the first exclusion.",
+   "now": "It compared two tax totals. It now shows the estate at each death, bare where an exclusion covers it and engraved where it is taxed, so the reason can be seen.",
+   "states": [
+    "click('About $390,000');click('Lock it in')",
+    "click('About $390,000');click('Lock it in');click('Trust at first death')",
+    "click('About $390,000');click('Lock it in');click('Trust at first death');set(0,15000000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "asset-location",
+   "id": "location",
+   "title": "Where the bonds go",
+   "purpose": "Compare the two placements by what is left after tax.",
+   "now": "The difference between the two bars is bracketed and has its amount. The amounts are hidden until the guess is in.",
+   "states": [
+    "click('About $250,000');click('Lock it in')",
+    "click('About $250,000');click('Lock it in');click('12% bracket');set(0,10)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "giving-heirs",
+   "id": "heirs",
+   "title": "A million, four ways",
+   "purpose": "Work out which accounts are worth most to an heir, and which to leave to charity.",
+   "now": "The part lost to income tax is engraved at the end of each bar.",
+   "states": [
+    "click('12%')",
+    "click('37%')"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "rsus-espp",
+   "id": "rsu-gap",
+   "title": "Withheld and owed",
+   "purpose": "Work out how far the flat 22 percent falls short of the tax a vest adds.",
+   "now": "The part still owed is a solid block on the end of the tax, on the same scale as what was withheld.",
+   "states": [
+    "set(0,60000);set(1,20000)",
+    "click('Married');set(1,600000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "options",
+   "id": "amt",
+   "title": "The second tax",
+   "purpose": "Work out how large a spread can be exercised before the minimum tax passes the regular one.",
+   "now": "A strip under the bars shows how much spread has no AMT at these wages, with your own spread marked on it. The amounts are hidden until the guess is in.",
+   "states": [
+    "click('About $18,000');click('Lock it in')",
+    "click('About $18,000');click('Lock it in');set(1,20000)",
+    "click('About $18,000');click('Lock it in');set(0,800000);set(1,500000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "filing-status",
+   "id": "survivor",
+   "title": "The survivor’s tax",
+   "purpose": "Work out that a survivor with less income can owe more tax, because the single brackets are half as wide.",
+   "now": "The ink on each bar is the share of income that goes in tax, so the survivor’s is darker as well as longer.",
+   "states": [
+    "set(0,150000)",
+    "set(0,20000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "medicare",
+   "id": "irmaa",
+   "title": "Medicare’s steps",
+   "purpose": "Work out what one dollar over a step costs.",
+   "now": "The cost of the next step is now marked on the chart. The steps are hidden until the guess is in.",
+   "states": [
+    "click('About $2,300');click('Lock it in')",
+    "click('About $2,300');click('Lock it in');set(0,218000)",
+    "click('About $2,300');click('Lock it in');set(0,800000)"
+   ]
+  },
+  {
+   "course": "finance",
+   "lesson": "coast",
+   "id": "part-time",
+   "title": "A few years of part-time pay",
+   "purpose": "Work out how much a few years of small pay raise what can be spent for life.",
+   "now": "The part that work adds is its own color. The amounts are hidden until the guess is in.",
+   "states": [
+    "click('About $7,000');click('Lock it in')",
+    "click('About $7,000');click('Lock it in');set(0,50000);set(1,20)"
+   ]
+  }
+ ]
+}

@@ -4,9 +4,13 @@
 // to keep the echo in its acoustic fovea, and two bats jamming each other.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { animate, COL, figure, frame, guessFirst, pick, player, slider, tint, toggles, wrapped, type FigureFactory } from './kit';
-import { batShape, mothShape, SOUND } from './buzz';
+import { redraw } from 'didactics/draw';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { COL, figure, guessFirst, pick, player, slider, toggles, type FigureFactory } from './kit';
+import { SOUND } from './buzz';
+import { chirp, DEEP, LOOK, NIGHT } from './look';
+import { batSide, front, mothTop, para, tick } from './parts';
 
 const W = 400;
 
@@ -27,105 +31,96 @@ export const inFovea = (f: number) => Math.abs(f - FOVEA.centre) <= FOVEA.half;
 
 let clipIds = 0;
 
+/** An ear that listens, facing left or right, and what it hears. */
+function ear(x: number, y: number, name: string, khz: number): SVGElement {
+  return svg('g', {},
+    svg('path', { d: `M${x - 6},${y - 10} Q${x + 9},${y - 13} ${x + 7},${y + 1} Q${x + 4},${y + 8} ${x - 2},${y + 12} M${x - 2},${y - 4} Q${x + 3},${y - 5} ${x + 2},${y + 1}`, fill: 'none', stroke: LOOK.color.cream, 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+    LOOK.pale(x, y + 31, name, { anchor: 'middle', edge: LOOK.dusk[0] }),
+    LOOK.cream(x, y - 22, `${khz.toFixed(1)} kHz`, { anchor: 'middle', edge: LOOK.dusk[0] }),
+  );
+}
+
+// What the reader should be able to work out: movement changes pitch because
+// it changes how often crests arrive. They bunch ahead of a moving source, a
+// moving listener runs into them, and a bat's own echo gets both.
 export const wavesFigure = figure(['all'], (ctx, t) => {
-  const f = frame(W, 214, 4);
+  const f = LOOK.frame(W, 258, 4, LOOK.dusk);
   const g = svg('g');
   const id = `crowds-clip-${++clipIds}`;
-  const WALL = 340;
+  const WALL = 346;
+  const [TOP, FOOT] = [34, 224];
   f.svg.append(
     svg('defs', {},
-      svg('clipPath', { id: `${id}-out` }, svg('rect', { x: 0, y: 0, width: WALL, height: 190 })),
-      svg('clipPath', { id: `${id}-all` }, svg('rect', { x: 0, y: 0, width: W, height: 190 })),
+      svg('clipPath', { id: `${id}-out` }, svg('rect', { x: 0, y: TOP, width: WALL, height: FOOT - TOP })),
+      svg('clipPath', { id: `${id}-all` }, svg('rect', { x: 0, y: TOP, width: W, height: FOOT - TOP })),
     ),
     g,
   );
   let mode = 0;
   let share = 0.3; // speed as a share of the speed of sound
-  let phase = 0;
+  let phase = 0.4;
   const seen = [false, false, false];
-  const C = 34; // pixels per period: the wavelength when nothing moves
+  const C = 34; // units per period: the wavelength when nothing moves
   const paint = () => {
-    const v = share * C; // pixels per period
-    const circles: SVGElement[] = [];
+    const v = share * C; // units per period
+    const Y = 130;
+    const N = 13;
+    const x0 = [206, 70, 118][mode];
+    const drift = mode === 1 ? 0 : v;
+    const rings: SVGElement[] = [];
     const echoes: SVGElement[] = [];
-    const Y = 100;
-    const N = 14;
-    let who: SVGElement[] = [];
-    let ratio = 1;
-    if (mode === 0) {
-      const x0 = 200;
-      for (let k = 0; k < N; k++) {
-        const age = k + phase;
-        circles.push(svg('circle', { cx: x0 - v * age, cy: Y, r: C * age, fill: 'none', stroke: COL.call, 'stroke-width': 1.3, opacity: 1 - k / N }));
-      }
-      ratio = 1 / (1 - share);
-      who = [batShape(x0, Y), small(x0, Y + 22, 'moving →', { anchor: 'middle', soft: true }), ear(370, Y, 'ahead'), ear(30, Y, 'behind')];
-    } else if (mode === 1) {
-      const x0 = 60;
-      for (let k = 0; k < N; k++) {
-        const age = k + phase;
-        circles.push(svg('circle', { cx: x0, cy: Y, r: C * age, fill: 'none', stroke: COL.call, 'stroke-width': 1.3, opacity: 1 - k / N }));
-      }
-      ratio = 1 + share;
-      who = [batShape(x0, Y, 1, COL.soft), small(x0, Y + 22, 'still', { anchor: 'middle', soft: true }), ear(300, Y, '← listener moving')];
-    } else {
-      const x0 = 120;
-      for (let k = 0; k < N; k++) {
-        const age = k + phase;
-        const cx = x0 - v * age;
-        const r = C * age;
-        circles.push(svg('circle', { cx, cy: Y, r, fill: 'none', stroke: COL.call, 'stroke-width': 1.3, opacity: 1 - k / N }));
-        // Past the wall, the crest comes back as if from the bat's mirror image.
-        if (cx + r > WALL) echoes.push(svg('circle', { cx: 2 * WALL - cx, cy: Y, r, fill: 'none', stroke: COL.echo, 'stroke-width': 1.6, opacity: 1 - k / N }));
-      }
-      ratio = (1 + share) / (1 - share);
-      who = [
-        svg('rect', { x: WALL, y: 20, width: 14, height: 160, fill: COL.rock }),
-        small(WALL + 7, 196, 'wall', { anchor: 'middle', soft: true }),
-        batShape(x0, Y), small(x0, Y + 22, 'moving →', { anchor: 'middle', soft: true }),
-      ];
+    for (let k = 0; k < N; k++) {
+      const age = k + phase;
+      const [cx, r] = [x0 - drift * age, C * age];
+      if (r < 2) continue;
+      const a = Math.max(0.12, 1 - age / N);
+      rings.push(svg('circle', { cx: cx.toFixed(1), cy: Y, r: r.toFixed(1), fill: 'none', stroke: NIGHT.call, 'stroke-width': 1.9, opacity: a.toFixed(2) }));
+      // Past the wall, the crest comes back as if from the bat's mirror image.
+      if (mode === 2 && cx + r > WALL) echoes.push(svg('circle', { cx: (2 * WALL - cx).toFixed(1), cy: Y, r: r.toFixed(1), fill: 'none', stroke: NIGHT.echo, 'stroke-width': 2.2, opacity: a.toFixed(2) }));
     }
-    redraw(g,
-      svg('g', { 'clip-path': `url(#${id}-${mode === 2 ? 'out' : 'all'})` }, ...circles),
-      svg('g', { 'clip-path': `url(#${id}-out)` }, ...echoes),
-      ...who,
-      small(8, 14, `speed: ${Math.round(share * 100)}% of the speed of sound`, { bold: true }),
-      small(392, 14, mode === 2 ? 'call violet, echo teal' : 'crests of the call', { anchor: 'end', soft: true }),
-    );
+    const ratio = [1 / (1 - share), 1 + share, (1 + share) / (1 - share)][mode];
+    const mover = (words: string) => [batSide(x0 + 10, Y, 0.8, { dusk: true }), LOOK.cream(x0 - 4, Y + 28, words, { anchor: 'middle', edge: LOOK.dusk[0] })];
     if (share > 0.05) seen[mode] = true;
-    const left = seen.filter((v) => !v);
-    g.append(small(8, 208, `tried: ${['source', 'listener', 'wall'].map((n, k) => `${seen[k] ? '✓' : '○'} ${n}`).join('   ')}`, { soft: !seen.every(Boolean), bold: true, fill: seen.every(Boolean) ? COL.good : undefined }));
+    const all = seen.every(Boolean);
+    redraw(g,
+      svg('g', { 'clip-path': `url(#${id}-${mode === 2 ? 'out' : 'all'})` }, ...rings),
+      svg('g', { 'clip-path': `url(#${id}-out)` }, ...echoes),
+      ...(mode === 0 ? [...mover('moving →'), ear(362, Y, 'ahead', 40 * ratio), ear(38, Y, 'behind', 40 / (1 + share))]
+        : mode === 1 ? [...mover('still'), ear(296, Y, '← moving', 40 * ratio)]
+          : [
+            svg('rect', { x: WALL, y: TOP, width: 14, height: FOOT - TOP, fill: '#a596b8' }),
+            LOOK.pale(WALL + 18, Y + 4, 'wall'),
+            ...mover('moving →'),
+            LOOK.cream(x0 - 4, Y - 40, `echo ${(40 * ratio).toFixed(1)} kHz`, { anchor: 'middle', color: NIGHT.echo, edge: LOOK.dusk[0] }),
+          ]),
+      LOOK.cream(12, 22, 'calls at 40 kHz', { color: NIGHT.call }),
+      LOOK.pale(388, 22, mode === 2 ? 'call violet, echo teal' : 'each ring is one crest', { anchor: 'end' }),
+      LOOK.pale(12, 246, 'tried:'),
+      ...['source', 'listener', 'wall'].map((n, k) => (seen[k] ? LOOK.cream : LOOK.pale)(56 + [0, 74, 150][k], 246, `${tick(seen[k])} ${n}`, all ? { color: LOOK.lit(COL.good) } : {})),
+    );
     const heard = (r: number) => `a 40 kHz call heard at ${(40 * r).toFixed(1)} kHz`;
     f.readout.textContent = [
       `The bat chases its own crests ahead and leaves them behind, so they bunch up in front. Ahead: ${heard(ratio)}. Behind: ${heard(1 / (1 + share))}.`,
       `The crests are evenly spaced, but a listener running into them meets them more often than they were sent: ${heard(ratio)}.`,
       `The wall hears bunched crests and sends them back; the bat then runs into the echo. Shifted twice: ${heard(ratio)}, ${Math.round((ratio - 1) * 100)}% higher.`,
-    ][mode] + (share <= 0.05 ? ' Raise the speed to see the crests bunch.' : left.length ? '' : ' A real bat at 5 m/s goes 1.5% of the speed of sound.');
-    if (seen.every(Boolean)) t.done();
+    ][mode] + (share <= 0.05 ? ' Raise the speed to see the crests bunch.' : !all ? '' : ' A real bat at 5 m/s goes 1.5% of the speed of sound.');
+    if (all) t.done();
   };
-  const chips = pick(['Moving source', 'Moving listener', 'Echo from a wall'], 0, (i) => { mode = i; paint(); });
-  const s = slider('Speed', 0, 50, 1, share * 100, (v) => `${v}% of sound`, (v) => { share = v / 100; paint(); }, 'bat');
+  const run = stir(f.node, ctx, (dt) => { phase = (phase + dt * 0.8) % 1; paint(); }, 7);
+  const chips = pick(['Moving source', 'Moving listener', 'Echo from a wall'], 0, (i) => { mode = i; paint(); run.wake(); });
+  const s = slider('Speed', 0, 50, 1, share * 100, (v) => `${v}% of sound`, (v) => { share = v / 100; paint(); run.wake(); }, 'bat');
   f.controls.append(chips.node, s.node);
-  animate(f.svg, ctx, (dt) => {
-    phase = (phase + dt * 0.8) % 1;
-    paint();
-  });
   paint();
   return f.node;
 });
 
-/** An ear, drawn as a small listening mark with its words. */
-function ear(x: number, y: number, words: string): SVGElement {
-  return svg('g', {},
-    svg('path', { d: `M${x - 5},${y - 8} Q${x + 7},${y - 10} ${x + 5},${y} Q${x + 3},${y + 6} ${x - 2},${y + 9}`, fill: 'none', stroke: COL.ink, 'stroke-width': 2 }),
-    small(x, y + 24, words, { anchor: 'middle', soft: true }),
-  );
-}
-
 // ---- Doppler compensation -------------------------------------------------------
 
+// What the reader should be able to work out: the bat hears one narrow band
+// far better than any other, so it lowers its call by as much as flying
+// raises the echo, and the echo lands back in the band.
 export const compensationFigure = figure(['fovea'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 254, 3);
   const g = svg('g');
   f.svg.append(g);
   let speed = 5;
@@ -133,33 +128,37 @@ export const compensationFigure = figure(['fovea'], (_ctx, t) => {
   let sawMiss = false;
   const LO = 78000;
   const HI = 88000;
-  const X = (hz: number) => 20 + ((hz - LO) / (HI - LO)) * 360;
-  const BASE = 150;
+  const X = (hz: number) => 18 + ((hz - LO) / (HI - LO)) * 364;
+  const BASE = 204;
   // How sharply the ear is tuned: a broad low hump, and the fovea's tall narrow peak.
-  const ear = (hz: number) => 0.18 * Math.exp(-(((hz - 82000) / 5000) ** 2)) + 0.82 * Math.exp(-(((hz - FOVEA.centre) / (FOVEA.half * 1.2)) ** 2));
-  const curve: string[] = [];
-  for (let hz = LO; hz <= HI; hz += 25) curve.push(`${X(hz).toFixed(1)},${(BASE - ear(hz) * 100).toFixed(1)}`);
+  const keen = (hz: number) => 0.18 * Math.exp(-(((hz - 82000) / 5000) ** 2)) + 0.82 * Math.exp(-(((hz - FOVEA.centre) / (FOVEA.half * 1.2)) ** 2));
+  const curve: [number, number][] = [];
+  for (let hz = LO; hz <= HI; hz += 25) curve.push([X(hz), BASE - keen(hz) * 122]);
   const paint = () => {
     const call = lower ? compensatedCall(FOVEA.centre, speed) : FOVEA.centre;
     const echo = echoPitch(call, speed);
     const hit = inFovea(echo);
-    const mark = (hz: number, color: string, words: string, y: number) => [
-      line(X(hz), BASE, X(hz), y, color, 2.5),
-      small(X(hz), y - 5, words, { anchor: hz > 86500 ? 'end' : hz < 79500 ? undefined : 'middle', fill: color, bold: true }),
-    ];
+    const good = LOOK.deep(COL.good);
+    const bad = LOOK.deep(COL.bad);
+    const [a, b] = [X(call), X(echo)];
+    const [low, high] = [X(FOVEA.centre - FOVEA.half), X(FOVEA.centre + FOVEA.half)];
     redraw(g,
-      svg('rect', { x: X(FOVEA.centre - FOVEA.half), y: 30, width: X(FOVEA.centre + FOVEA.half) - X(FOVEA.centre - FOVEA.half), height: BASE - 30, fill: tint(COL.echo, 0.15) }),
-      svg('polyline', { points: curve.join(' '), fill: 'none', stroke: COL.soft, 'stroke-width': 1.5 }),
-      small(X(FOVEA.centre) + 6, 40, 'fovea', { soft: true }),
-      line(20, BASE, 380, BASE, COL.ink, 1.2),
-      ...[78, 80, 82, 84, 86, 88].map((k) => small(X(k * 1000), BASE + 14, `${k}`, { anchor: 'middle', soft: true })),
-      small(380, BASE + 28, 'kHz', { anchor: 'end', soft: true }),
-      small(20, 22, 'how keenly the bat hears each pitch', { soft: true }),
+      svg('rect', { x: low - 1, y: 62, width: high - low + 2, height: BASE - 62, fill: COL.echo, opacity: 0.28 }),
+      svg('path', { d: `${pathOf(curve)}L${X(HI)},${BASE}L${X(LO)},${BASE}Z`, fill: COL.bat, opacity: 0.1 }),
+      svg('path', { d: pathOf(curve), fill: 'none', stroke: LOOK.color.soft, 'stroke-width': 1.8 }),
+      svg('path', { d: `M18,${BASE} H382`, stroke: LOOK.color.ink, 'stroke-width': 1.3 }),
+      ...[78, 80, 82, 84, 86, 88].flatMap((k) => [svg('path', { d: `M${X(k * 1000)},${BASE} v5`, stroke: LOOK.color.ink, 'stroke-width': 1.2 }), LOOK.soft(X(k * 1000), BASE + 19, `${k}`, { anchor: 'middle' })]),
+      LOOK.soft(382, BASE + 36, 'pitch, kHz', { anchor: 'end' }),
+      LOOK.ink(12, 22, 'how keenly the bat hears each pitch'),
+      LOOK.ink((low + high) / 2, 56, 'fovea', { anchor: 'middle', color: DEEP.echo }),
       ...(open() ? [
-        ...mark(call, COL.call, `call ${(call / 1000).toFixed(1)}`, 112),
-        ...mark(echo, hit ? COL.echo : COL.bad, `echo ${(echo / 1000).toFixed(2)}`, 76),
+        chirp([[a, BASE - 2], [a, 132]], COL.call, 3.4),
+        LOOK.ink(a - 9, 140, `call ${(call / 1000).toFixed(1)}`, { anchor: a < 70 ? 'start' : 'end', color: DEEP.call, edge: LOOK.paper[0] }),
+        chirp([[b, BASE - 2], [b, 100]], hit ? COL.echo : COL.bad, 3.4),
+        LOOK.ink(b + 10, 106, `echo ${(echo / 1000).toFixed(2)}`, { color: hit ? DEEP.echo : bad, edge: LOOK.paper[0], anchor: b > 320 ? 'middle' : 'start' }),
+        speed > 0 ? svg('path', { d: `M${a + 5},${BASE - 26} H${b - 6} m-6,-4.5 l6,4.5 l-6,4.5`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.6 }) : null,
+        LOOK.ink(388, 42, hit ? '✓ echo in the fovea' : '✕ echo misses the fovea', { anchor: 'end', color: hit ? good : bad }),
       ] : []),
-      label(380, 22, open() ? (hit ? 'echo in the fovea' : 'echo misses the fovea') : '', { anchor: 'end', bold: true, fill: hit ? COL.good : COL.bad }),
     );
     if (!open()) return;
     if (!hit && speed >= 2) sawMiss = true;
@@ -194,8 +193,11 @@ export const BAND = 2000;
 /** How much of bat A's listening band (centred on `a`) a neighbour calling at `b` covers, 0 to 1. */
 export const overlap = (a: number, b: number, band = BAND) => Math.max(0, Math.min(1, 1 - Math.abs(a - b) / band));
 
+// What the reader should be able to work out: a loud neighbor calling inside
+// the band a bat listens in hides its faint echo, and moving the call moves
+// the band, so two bats a few kilohertz apart can hunt side by side.
 export const jamFigure = figure(['clear'], (_ctx, t) => {
-  const f = frame(W, 220, 4);
+  const f = LOOK.frame(W, 290, 4);
   const g = svg('g');
   f.svg.append(g);
   let A = 26400;
@@ -204,43 +206,39 @@ export const jamFigure = figure(['clear'], (_ctx, t) => {
   let cleared = false;
   const LO = 18000;
   const HI = 36000;
-  const X = (hz: number) => 20 + ((hz - LO) / (HI - LO)) * 360;
-  const BASE = 196;
+  const X = (hz: number) => 14 + ((hz - LO) / (HI - LO)) * 372;
+  const [TOP, BASE] = [138, 254];
+  const noise = LOOK.deep(COL.noise);
   const paint = () => {
     const o = jamCall ? 1 : overlap(A, b);
     const jammed = o > 0;
     // Labels beside each band, on the side away from the other bat's, so they never overlap.
     const aRight = A >= b;
-    const beside = (centre: number, right: boolean, y: number, words: string, color: string, bold = true) =>
-      small(right ? X(centre + BAND / 2) + 4 : X(centre - BAND / 2) - 4, y, words, { anchor: right ? undefined : 'end', fill: color, bold });
-    const bandRect = (centre: number, color: string, top: number, words: string, right: boolean) => [
-      svg('rect', { x: X(centre - BAND / 2), y: top, width: X(centre + BAND / 2) - X(centre - BAND / 2), height: BASE - top, fill: tint(color, 0.35), stroke: color, 'stroke-width': 1.2 }),
-      beside(centre, right, top + 12, words, color),
-    ];
+    const beside = (centre: number, right: boolean, y: number, words: string, color: string) =>
+      LOOK.ink(right ? X(centre + BAND / 2) + 7 : X(centre - BAND / 2) - 7, y, words, { anchor: right ? 'start' : 'end', color });
+    const bar = (centre: number, color: string, top: number, a: number) => svg('rect', { x: X(centre - BAND / 2), y: top, width: X(centre + BAND / 2) - X(centre - BAND / 2), height: BASE - top, fill: color, opacity: a });
     // B's jamming call: a wavering sweep across A's band.
-    const sweep: string[] = [];
-    for (let k = 0; k <= 60; k++) {
-      const hz = A - 4000 + 8000 * (k / 60);
-      sweep.push(`${X(hz).toFixed(1)},${(118 + 10 * Math.sin(k * 0.9)).toFixed(1)}`);
-    }
+    const sweep: [number, number][] = [];
+    for (let k = 0; k <= 160; k++) sweep.push([X(A - 4000 + 8000 * (k / 160)), 176 + 11 * Math.sin((k * 60 * 0.9) / 160)]);
+    const verdict = jamCall ? 'B sends its jamming call into A’s buzz' : jammed ? 'B’s call lands in the band A listens in' : 'Each bat hears its own echoes clearly';
     redraw(g,
       // The scene: A chasing a moth, B close by.
-      batShape(70, 40), small(70, 62, 'bat A', { anchor: 'middle', soft: true }), mothShape(170, 34),
-      batShape(110, 76, 0.9), small(110, 96, 'bat B, 2 m away', { anchor: 'middle', soft: true }),
-      svg('path', { d: 'M86,34 Q96,26 86,18', fill: 'none', stroke: COL.call, 'stroke-width': 1.5 }),
-      svg('path', { d: 'M160,40 Q150,32 160,24', fill: 'none', stroke: COL.echo, 'stroke-width': 1.5 }),
-      svg('path', { d: 'M124,72 Q134,64 124,56', fill: 'none', stroke: COL.noise, 'stroke-width': 1.5 }),
-      ...wrapped(214, 26, jamCall ? 'B sends its jamming call into A’s buzz' : jammed ? 'B’s call lands in the band A listens in' : 'Each bat hears its own echoes clearly', 26, { bold: true, fill: jamCall || jammed ? COL.bad : COL.good }),
+      front(60, 42, 28, COL.call, 1.5, 0, 0.6, 1), front(168, 42, 24, COL.echo, 1.5, Math.PI, 0.6, 1), front(100, 100, 28, COL.noise, 1.5, 0, 0.6, 1),
+      batSide(56, 42, 0.74), mothTop(178, 42, 0.8), batSide(96, 100, 0.74),
+      LOOK.ink(36, 64, 'bat A', { anchor: 'middle' }), LOOK.ink(12, 124, 'bat B, 2 m away'),
+      ...para(224, 28, `${jamCall || jammed ? '✕' : '✓'} ${verdict}`, 25, { strong: true, step: 17, color: LOOK.deep(jamCall || jammed ? COL.bad : COL.good) }),
+      LOOK.soft(388, 126, 'what A hears, by pitch', { anchor: 'end' }),
       // The spectrum: what A hears, by pitch.
-      line(20, BASE, 380, BASE, COL.ink, 1.2),
-      ...[18, 22, 26, 30, 34].map((k) => small(X(k * 1000), BASE + 13, `${k}`, { anchor: 'middle', soft: true })),
-      small(392, BASE + 13, 'kHz', { anchor: 'end', soft: true }),
-      svg('rect', { x: X(A - BAND / 2), y: 100, width: X(A + BAND / 2) - X(A - BAND / 2), height: BASE - 100, fill: 'none', stroke: COL.call, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }),
-      beside(A, aRight, 108, 'A listens here', COL.call, false),
-      ...bandRect(A, COL.echo, 176, 'A’s echo', aRight),
+      svg('rect', { x: X(A - BAND / 2), y: TOP, width: X(A + BAND / 2) - X(A - BAND / 2), height: BASE - TOP, fill: COL.call, 'fill-opacity': 0.09, stroke: COL.call, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }),
+      beside(A, jamCall ? false : aRight, jamCall ? 158 : TOP + 12, 'A listens here', DEEP.call),
       ...(jamCall
-        ? [svg('polyline', { points: sweep.join(' '), fill: 'none', stroke: COL.noise, 'stroke-width': 3 }), small(X(Math.min(A + 5000, 33000)), 92, 'B’s jamming call', { anchor: 'middle', fill: COL.noise, bold: true })]
-        : bandRect(b, COL.noise, 128, 'B’s call', !aRight)),
+        ? [chirp(sweep, COL.noise, 2.8), LOOK.ink(X(A + BAND / 2) + 7, 158, 'B’s jamming call', { color: noise, anchor: 'start' })]
+        : [bar(b, COL.noise, 170, 0.62), beside(b, !aRight, 186, 'B’s call', noise)]),
+      bar(A, COL.echo, 234, 0.95),
+      beside(A, aRight, 248, 'A’s echo', DEEP.echo),
+      svg('path', { d: `M14,${BASE} H386`, stroke: LOOK.color.ink, 'stroke-width': 1.3 }),
+      ...[18, 22, 26, 30, 34].flatMap((k) => [svg('path', { d: `M${X(k * 1000)},${BASE} v5`, stroke: LOOK.color.ink, 'stroke-width': 1.2 }), LOOK.soft(X(k * 1000), BASE + 19, `${k}`, { anchor: 'middle' })]),
+      LOOK.soft(388, BASE + 19, 'kHz', { anchor: 'end' }),
     );
     if (!jamCall && o === 0) cleared = true;
     f.readout.textContent = jamCall
@@ -271,34 +269,43 @@ export const emerged = (m: number) => (m <= 0 ? 0 : m >= EMERGE_MINUTES ? 1 : (1
 /** How dense the bats are, in the model, `km` from the cave at minute `m`: those that left `km / SPREAD` minutes ago, spread round a ring. */
 export const density = (km: number, m: number) => emergeRate(m - km / SPREAD) / Math.max(km, 2);
 
+// What the reader should be able to work out: a blot that grows from one
+// point, opens into a ring and thins is a colony leaving one cave and
+// spreading out, which rain would not do.
 export const radarFigure = figure(['end'], (ctx, t) => {
-  const f = frame(W, 250, 2);
+  const H = 296;
+  const f = LOOK.frame(W, H, 2);
   const g = svg('g');
   f.svg.append(g);
-  const CAVE: [number, number] = [170, 130];
-  const PX = 1.6; // pixels a kilometre
+  const CAVE: [number, number] = [172, 160];
+  const PX = 1.6; // units a kilometer
   const RADAR: [number, number] = [CAVE[0] + 31 * PX, CAVE[1] - 1 * PX];
   const CITY: [number, number] = [CAVE[0] - 13 * PX, CAVE[1] + 30 * PX];
   const PEAK = density(2, EMERGE_MINUTES / 2 + 4);
+  const EDGE = LOOK.paper[0];
   let minute = 0;
   const paint = () => {
     const rings: SVGElement[] = [];
-    for (let km = 120; km >= 0; km -= 3) {
+    for (let km = 0; km <= 120; km += 3) {
       const a = Math.min(0.85, density(km + 1.5, minute) / PEAK);
-      if (a < 0.02) continue;
-      rings.push(svg('circle', { cx: CAVE[0], cy: CAVE[1], r: (km + 3) * PX, fill: tint(COL.bat, a), stroke: 'none' }));
+      if (a >= 0.012) rings.push(svg('circle', { cx: CAVE[0], cy: CAVE[1], r: (km + 1.5) * PX, fill: 'none', stroke: COL.bat, 'stroke-width': 3 * PX + 0.3, opacity: (0.8 * a ** 0.6).toFixed(3) }));
     }
+    const reach = Math.min(minute * SPREAD, 120);
     redraw(g,
-      svg('rect', { x: 0, y: 0, width: W, height: 250, fill: tint(COL.plant, 0.06) }),
-      ...[40, 80].map((km) => svg('circle', { cx: RADAR[0], cy: RADAR[1], r: km * PX, fill: 'none', stroke: COL.grid, 'stroke-dasharray': '3 3' })),
+      ...[40, 80].flatMap((km) => [
+        svg('circle', { cx: RADAR[0], cy: RADAR[1], r: km * PX, fill: 'none', stroke: LOOK.color.soft, 'stroke-width': 1, 'stroke-dasharray': '3 5', opacity: 0.75 }),
+        LOOK.soft(RADAR[0] + km * PX * 0.72, RADAR[1] - km * PX * 0.72, `${km} km`, { edge: EDGE, anchor: 'middle' }),
+      ]),
       ...rings,
-      svg('circle', { cx: CITY[0], cy: CITY[1], r: 4, fill: COL.ink }), small(CITY[0] + 7, CITY[1] + 4, 'San Antonio'),
-      svg('circle', { cx: CAVE[0], cy: CAVE[1], r: 3.5, fill: '#fff', stroke: COL.ink }), small(CAVE[0] - 6, CAVE[1] - 6, 'Bracken Cave', { anchor: 'end', bold: true, halo: '#fff' }),
-      svg('path', { d: `M${RADAR[0]},${RADAR[1] - 7} L${RADAR[0] - 5},${RADAR[1] + 4} L${RADAR[0] + 5},${RADAR[1] + 4} Z`, fill: COL.ink }),
-      small(RADAR[0] + 8, RADAR[1] + 4, 'radar, New Braunfels', { halo: '#fff' }),
-      line(300, 236, 300 + 40 * PX, 236, COL.ink, 2), small(300 + 20 * PX, 230, '40 km', { anchor: 'middle' }),
-      label(10, 20, `${Math.floor(minute / 60)} h ${String(Math.round(minute % 60)).padStart(2, '0')} min`, { bold: true }),
-      small(10, 34, `${Math.round(emerged(minute) * 100)}% of the colony out`, { soft: true }),
+      reach > 8 ? svg('circle', { cx: CAVE[0], cy: CAVE[1], r: reach * PX, fill: 'none', stroke: COL.bat, 'stroke-width': 1.3, opacity: 0.6 }) : null,
+      reach > 25 && reach < 88 ? LOOK.ink(CAVE[0], CAVE[1] + reach * PX + 15, `first bats, ${Math.round(reach)} km out`, { anchor: 'middle', edge: EDGE }) : null,
+      svg('circle', { cx: CITY[0], cy: CITY[1], r: 4, fill: LOOK.color.ink }), LOOK.soft(CITY[0] - 8, CITY[1] + 4, 'San Antonio', { edge: EDGE, anchor: 'end' }),
+      svg('circle', { cx: CAVE[0], cy: CAVE[1], r: 5, fill: '#fff', stroke: LOOK.color.ink, 'stroke-width': 2 }), LOOK.ink(CAVE[0] - 9, CAVE[1] - 9, 'Bracken Cave', { anchor: 'end', edge: EDGE }),
+      svg('path', { d: `M${RADAR[0]},${RADAR[1] - 8} l-6.5,12 h13 Z`, fill: LOOK.color.ink, stroke: EDGE, 'stroke-width': 1.2 }),
+      LOOK.soft(RADAR[0] + 10, RADAR[1] + 4, 'radar, New Braunfels', { edge: EDGE }),
+      svg('path', { d: `M${388 - 40 * PX},${H - 12} v-5 v2.5 h${40 * PX} v-2.5 v5`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.6 }), LOOK.soft(388 - 20 * PX, H - 22, '40 km', { anchor: 'middle', edge: EDGE }),
+      LOOK.ink(12, 26, `${Math.floor(minute / 60)} h ${String(Math.round(minute % 60)).padStart(2, '0')} min`, { as: 'title', edge: EDGE }),
+      LOOK.soft(12, 44, `${Math.round(emerged(minute) * 100)}% of the colony out`, { edge: EDGE }),
     );
     const front = Math.min(minute * SPREAD, 120);
     f.readout.textContent = minute === 0

@@ -4,8 +4,11 @@
 // waves until they break, as at Point Wilson.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, animate, figure, frame, guessFirst, slider, tint } from './kit';
+import { arrow, redraw } from 'didactics/draw';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { COL, figure, guessFirst, slider } from './kit';
+import { INK, LOOK, NIGHT, type Pt } from './look';
+import { box, patch, rule, run } from './pieces';
 
 const W = 400;
 export const G = 9.81;
@@ -61,40 +64,49 @@ export function orbit(k: number, h: number, z: number): [number, number] {
   return [Math.cosh(k * (h - z)) / s, Math.sinh(k * (h - z)) / s];
 }
 
+/** Water seen from the side, `top` to `base`, in flat steps of wash at the depths `steps` (drawing units). */
+const sea = (surf: readonly Pt[], base: number, steps: readonly number[]): SVGElement[] => [
+  patch([...surf, [W, base], [0, base]], '#3a93a3'),
+  ...steps.filter((y) => y < base).map((y, i) => box(0, y, W, base - y, ['#2b7c8e', '#206678', '#174f61'][i % 3])),
+  run(surf, '#f4fbf4', 2.4),
+];
+const EDGE = { edge: 'rgba(6, 34, 46, 0.62)' };
+
 const m1 = (v: number) => (v < 10 ? v.toFixed(1) : String(Math.round(v)));
 
 export const orbitsFigure = figure(['reach', 'shallow'], (ctx, t) => {
-  const f = frame(W, 226, 3);
+  const f = LOOK.frame(W, 306, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale } = LOOK;
   let T = 6;
   let h = 80;
   let phase = 0;
-  const top = 58;
-  const room = 140;
-  const AMP = 11;
+  const top = 78;
+  const room = 184;
+  const AMP = 13;
   const paint = () => {
     const k = waveNumber(T, h);
     const L = TAU / k;
     const c = waveSpeed(T, h);
     const s = 300 / L; // one wavelength across 300 px
-    // Shallow water is drawn deeper than true (at least 60 px), so the layer and its loops can be seen.
-    const v = Math.min(8, Math.max(1, 60 / (h * s)));
+    // Shallow water is drawn deeper than true (at least 125 units), so the layer and its loops can be seen.
+    const v = Math.min(16, Math.max(1, 125 / (h * s)));
     const sv = s * v;
     const floor = top + h * sv;
     const amp = Math.min(AMP, 0.3 * h * sv);
     const showFloor = floor < top + room + 8;
-    const parts: SVGElement[] = [];
-    // The surface, and the water under it.
-    const surf: P[] = [];
-    for (let x = 0; x <= W; x += 4) surf.push([x, top - amp * Math.cos((TAU * x) / 300 - phase)]);
-    const bottomY = showFloor ? floor : top + room + 12;
-    parts.push(svg('path', { d: `M0,${bottomY} L${surf.map((p) => p.join(',')).join(' L')} L${W},${bottomY} Z`, fill: tint(COL.salt, 0.13) }));
-    parts.push(polyline(surf, COL.salt, 2));
-    if (showFloor) parts.push(svg('rect', { x: 0, y: floor, width: W, height: 230 - floor, fill: tint(COL.sediment, 0.45) }), line(0, floor, W, floor, COL.sediment, 2));
-    // Water parcels: each goes round its own small loop.
-    for (let zp = 0; zp <= room; zp += 20) {
-      if (showFloor && top + zp > floor - 4) break;
+    const base = showFloor ? floor : 306;
+    const half = top + (L / 2) * sv;
+    const surf: Pt[] = Array.from({ length: 101 }, (_, i) => [i * 4, top - amp * Math.cos((TAU * i * 4) / 300 - phase)]);
+    const parts: SVGElement[] = [
+      // The wash darkens an eighth, a quarter and half a wavelength down; below the last the wave is not felt.
+      ...sea(surf, base, [top + (L / 8) * sv, top + (L / 4) * sv, half]),
+      ...(showFloor ? [box(0, floor, W, 306 - floor, '#48605f'), rule(0, floor, W, floor, '#dbe8d6', 1.4)] : []),
+    ];
+    // Water parcels: each goes round its own small loop, a tail showing which way.
+    for (let zp = 0; zp <= room; zp += 25) {
+      if (showFloor && top + zp > floor - 5) break;
       const [a, b] = orbit(k, h, zp / sv);
       const A = Math.min(3 * amp, amp * a);
       const B = amp * b;
@@ -102,8 +114,11 @@ export const orbitsFigure = figure(['reach', 'shallow'], (ctx, t) => {
         if (x0 === 225 && zp === 0) continue;
         const th = (TAU * x0) / 300 - phase;
         const y0 = top + zp;
-        if (A > 0.6) parts.push(svg('ellipse', { cx: x0, cy: y0, rx: A, ry: Math.max(0.3, B), fill: 'none', stroke: tint(COL.salt, 0.35), 'stroke-width': 0.8 }));
-        parts.push(svg('circle', { cx: x0 - A * Math.sin(th), cy: y0 - B * Math.cos(th), r: 3, fill: COL.salt }));
+        const at = (q: number): Pt => [x0 - A * Math.sin(q), y0 - B * Math.cos(q)];
+        if (A > 0.6) parts.push(svg('ellipse', { cx: x0, cy: y0, rx: A, ry: Math.max(0.3, B), fill: 'none', stroke: INK.cream, 'stroke-width': 1, opacity: 0.45 }));
+        if (A > 2) parts.push(run(Array.from({ length: 9 }, (_, i) => at(th + (i / 8) * 1.5)), '#ffffff', 2.4, { opacity: 0.75 }));
+        const [x, y] = at(th);
+        parts.push(svg('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.6, fill: A > 0.6 ? NIGHT.salt : '#7fa3a8', stroke: '#eafaf6', 'stroke-width': 1.2 }));
       }
     }
     // The bottle rides the surface at x = 225.
@@ -111,17 +126,17 @@ export const orbitsFigure = figure(['reach', 'shallow'], (ctx, t) => {
     const [ba] = orbit(k, h, 0);
     const bx = 225 - Math.min(3 * amp, amp * ba) * Math.sin(th);
     const by = top - amp * Math.cos(th);
+    const halfSeen = half < base - 6 && half < 296;
     parts.push(
-      svg('rect', { x: bx - 4, y: by - 13, width: 8, height: 15, rx: 3, fill: COL.paper, stroke: COL.ink, 'stroke-width': 1.3 }),
-      svg('rect', { x: bx - 2, y: by - 17, width: 4, height: 4, fill: COL.ink }),
-      small(bx + 10, by - 16, 'bottle', { soft: true }),
-      arrow(260, 14, 330, 14, COL.flow, 2),
-      small(336, 18, `${m1(c)} m/s`, { fill: COL.flow, bold: true }),
-      small(254, 18, 'the wave moves', { anchor: 'end', fill: COL.flow }),
-      small(6, 18, `period ${T} s, wavelength ${m1(L)} m`, { soft: true }),
+      svg('rect', { x: bx - 6, y: by - 17, width: 12, height: 21, rx: 4, fill: '#eef6ea', stroke: INK.ink, 'stroke-width': 1.3 }),
+      svg('rect', { x: bx - 2.6, y: by - 23, width: 5.2, height: 6, fill: '#b98a49', stroke: INK.ink, 'stroke-width': 1 }),
+      cream(12, 21, `Every ${T} seconds, ${m1(L)} m crest to crest`, { as: 'title' }),
+      cream(12, 40, `the wave moves at ${m1(c)} m/s`, { color: NIGHT.flow }), arrow(190, 36, 250, 36, NIGHT.flow, 2.8),
+      pale(388, 40, 'a floating bottle', { anchor: 'end' }), rule(290, 41, bx + 8, Math.max(46, by - 18), INK.pale, 1),
+      ...(halfSeen ? [rule(0, half, W, half, '#ffe3c2', 1.4, { 'stroke-dasharray': '6 4' }), cream(388, half - 6, `half a wavelength, ${m1(L / 2)} m down`, { anchor: 'end', color: '#ffe3c2', ...EDGE })] : []),
       showFloor
-        ? small(W - 6, floor + 14, `sea floor ${h} m down`, { anchor: 'end' })
-        : small(W - 6, top + room + 24, `sea floor ${h} m down, far below`, { anchor: 'end', soft: true }),
+        ? cream(388, Math.min(300, floor + 17), `sea floor, ${h} m down${v > 1.05 ? `, drawn ${v.toFixed(v < 3 ? 1 : 0)}× too deep` : ''}`, { anchor: 'end', ...EDGE })
+        : pale(388, 299, `sea floor ${h} m down, far below`, { anchor: 'end', ...EDGE }),
     );
     redraw(g, ...parts);
     const shallow = h < L / 20;
@@ -134,14 +149,13 @@ export const orbitsFigure = figure(['reach', 'shallow'], (ctx, t) => {
     if (t.goal === 'reach' && !deep) t.done();
     if (t.goal === 'shallow' && shallow) t.done();
   };
-  const period = slider('Wave period', 2, 14, 1, T, (v) => `${v} s`, (v) => { T = v; paint(); }, 'wind');
-  const depth = slider('Water depth', { min: 1, max: 100, step: 1, scale: 'log', value: h, show: (v) => `${v} m`, onInput: (v) => { h = v; paint(); }, color: 'sediment' });
+  // The wave runs while the reader is at it, and again at a tap on the water.
+  const waves = stir(f.node, ctx, (dt) => { phase = (phase + (TAU * dt) / (1.6 + T * 0.18)) % TAU; paint(); }, 9);
+  f.svg.addEventListener('pointerdown', () => waves.wake());
+  const period = slider('Wave period', 2, 14, 1, T, (v) => `${v} s`, (v) => { T = v; paint(); waves.wake(); }, 'wind');
+  const depth = slider('Water depth', { min: 1, max: 100, step: 1, scale: 'log', value: h, show: (v) => `${v} m`, onInput: (v) => { h = v; paint(); waves.wake(); }, color: 'sediment' });
   f.controls.append(period.node, depth.node);
   paint();
-  animate(f.node, ctx, (dt) => {
-    phase = (phase + (TAU * dt) / (1.2 + T * 0.18)) % TAU;
-    paint();
-  });
   return f.node;
 });
 
@@ -185,7 +199,7 @@ export function windSea(wind: number, fetchKm: number, hours: number): Sea {
 }
 
 const ft = (m: number) => Math.round(m * 3.281);
-const mft = (m: number) => `${m < 1 ? m.toFixed(2) : m.toFixed(1)} m (${ft(m)} ft)`;
+const mft = (m: number) => `${m < 1 ? m.toFixed(2) : m.toFixed(1)} m (${m < 0.15 ? 'under 1' : ft(m)} ft)`;
 
 const WHAT: Record<Limit, string> = {
   fetch: 'Fetch',
@@ -194,54 +208,64 @@ const WHAT: Record<Limit, string> = {
 };
 
 export const fetchFigure = figure(['every'], (_ctx, t) => {
-  const f = frame(W, 196, 3);
+  const f = LOOK.frame(W, 296, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, cream, pale, deep } = LOOK;
   let kn = 30;
   let km = 40;
   let hours = 12;
   const seen = new Set<Limit>();
   const paint = () => {
-    const sea = windSea(kn * KNOT, km, hours);
-    const L = deepLength(sea.period);
-    // The waves to scale across (250 m wide), three times taller than true.
-    const sx = 388 / 250;
+    const sea1 = windSea(kn * KNOT, km, hours);
+    const L = deepLength(sea1.period);
+    // The waves to scale across (250 m wide), heights three times too big.
+    const sx = W / 250;
     const sy = sx * 3;
-    const mid = 52;
-    const pts: P[] = [];
-    for (let x = 6; x <= 394; x += 2) pts.push([x, mid - (sea.height / 2) * sy * Math.cos((TAU * (x - 6)) / sx / L)]);
-    const wave = [
-      svg('path', { d: `M6,98 L${pts.map((p) => p.join(',')).join(' L')} L394,98 Z`, fill: tint(COL.salt, 0.15) }),
-      polyline(pts, COL.salt, 2),
-      small(6, 112, 'Across: 250 m, to scale. Up and down: three times true size.', { soft: true }),
-    ];
-    // Three bars: the height each limit alone would allow, on a ratio scale from 0.1 m to 20 m.
-    const X = (m: number) => 120 + (Math.log(Math.max(0.1, Math.min(20, m)) / 0.1) / Math.log(200)) * 210;
+    const [mid, base] = [96, 164];
+    const surf: Pt[] = Array.from({ length: 201 }, (_, i) => [i * 2, mid - (sea1.height / 2) * sy * Math.cos((TAU * i * 2) / sx / L)]);
+    // Three bars: the height each limit alone would allow, on a ratio scale from 0.1 m to 30 m.
+    const [x0, x1] = [92, 388];
+    const X = (m: number) => x0 + (Math.log(Math.max(0.1, Math.min(30, m)) / 0.1) / Math.log(300)) * (x1 - x0);
     const bars: SVGElement[] = [];
     (['full', 'fetch', 'duration'] as Limit[]).forEach((k, i) => {
-      const y = 126 + i * 22;
-      const on = k === sea.limit;
+      const y = 194 + i * 25;
+      const on = k === sea1.limit;
       const col = k === 'full' ? COL.wind : k === 'fetch' ? COL.salt : COL.soft;
+      const v = `${sea1.allows[k] < 1 ? sea1.allows[k].toFixed(2) : sea1.allows[k].toFixed(1)} m${on ? ', the limit' : ''}`;
+      const inside = X(sea1.allows[k]) > 290;
       bars.push(
-        small(114, y + 10, k === 'full' ? 'Wind speed allows' : k === 'fetch' ? 'Fetch allows' : 'Duration allows', { anchor: 'end', bold: on }),
-        svg('rect', { x: 120, y, width: Math.max(2, X(sea.allows[k]) - 120), height: 13, rx: 2, fill: on ? col : tint(col, 0.35) }),
-        small(X(sea.allows[k]) + 4, y + 10, `${sea.allows[k] < 1 ? sea.allows[k].toFixed(2) : sea.allows[k].toFixed(1)} m${on ? '  ← the limit' : ''}`, { bold: on }),
+        (on ? ink : soft)(x0 - 8, y + 13, WHAT[k], { anchor: 'end', color: deep(col) }),
+        box(x0, y, Math.max(2, X(sea1.allows[k]) - x0), 18, col, { opacity: on ? 1 : 0.4 }),
+        (on ? ink : soft)(X(sea1.allows[k]) + (inside ? -7 : 7), y + 13, v, { anchor: inside ? 'end' : 'start', ...(inside && on ? { color: '#ffffff' } : inside ? { color: INK.ink } : {}) }),
       );
     });
-    redraw(g, ...wave, ...(open() ? bars : [small(120, 150, 'The three limits show once you have guessed.', { soft: true })]), label(6, 14, `Waves ${mft(sea.height)} high, period ${sea.period.toFixed(1)} s, ${Math.round(L)} m from crest to crest`, { bold: true }));
+    redraw(g,
+      box(0, 0, W, base, LOOK.dusk[0]),
+      ...sea(surf, base, [mid + 24, mid + 46]),
+      cream(12, 21, `${mft(sea1.height)} high`, { as: 'title' }),
+      pale(388, 21, `${sea1.period.toFixed(1)} s apart, ${Math.round(L)} m crest to crest`, { anchor: 'end' }),
+      pale(12, 157, '250 m of sea. Heights are drawn three times too big.', EDGE),
+      ...(open() ? [
+        ...[0.1, 1, 10].flatMap((m) => [rule(X(m), 184, X(m), 270, INK.ink, 0.8, { opacity: 0.25 }), soft(X(m), 287, `${m} m`, { anchor: 'middle' })]),
+        ...bars,
+        rule(X(sea1.height), 182, X(sea1.height), 270, INK.ink, 1.6, { 'stroke-dasharray': '4 3' }),
+        soft(12, 180, 'The waves each would allow by itself'),
+      ] : [soft(W / 2, 226, 'What each of the three would allow alone', { anchor: 'middle' }), soft(W / 2, 242, 'shows here once you have guessed.', { anchor: 'middle' })]),
+    );
     if (!open()) return;
-    seen.add(sea.limit);
-    const which = sea.limit === 'fetch'
-      ? `The fetch: ${km} km of water is not enough room for this wind to build bigger waves, however long it blows.`
-      : sea.limit === 'duration'
-        ? `The duration: in ${hours} hours the waves have not had time to grow across all ${km} km. They would keep growing if the wind held.`
+    seen.add(sea1.limit);
+    const which = sea1.limit === 'fetch'
+      ? `The fetch: ${km.toLocaleString('en-US')} km of water is not enough room for this wind to build bigger waves, however long it blows.`
+      : sea1.limit === 'duration'
+        ? `The duration: in ${hours} ${hours === 1 ? 'hour' : 'hours'} the waves have not had time to grow across all ${km.toLocaleString('en-US')} km. They would keep growing if the wind held.`
         : `The wind speed: the sea is fully developed. The waves move about as fast as the wind and take no more from it, so more fetch or time adds nothing.`;
     const left = (['fetch', 'duration', 'full'] as Limit[]).filter((l) => !seen.has(l)).map((l) => WHAT[l].toLowerCase());
     f.readout.textContent = `${which}${left.length ? ` Still to find a setting where it is ${left.join(' or ')}.` : ''}`;
     if (seen.size === 3) t.done();
   };
   const wind = slider('Wind', 5, 60, 1, kn, (v) => `${v} kn (${Math.round(v * KNOT)} m/s)`, (v) => { kn = v; paint(); }, 'wind');
-  const fetch = slider('Fetch', { min: 1, max: 2000, step: 1, scale: 'log', value: km, show: (v) => `${v} km`, onInput: (v) => { km = v; paint(); }, color: 'salt' });
+  const fetch = slider('Fetch', { min: 1, max: 2000, step: 1, scale: 'log', value: km, show: (v) => `${v.toLocaleString('en-US')} km`, onInput: (v) => { km = v; paint(); }, color: 'salt' });
   const dur = slider('Duration', { min: 1, max: 72, step: 1, scale: 'log', value: hours, show: (v) => `${v} h`, onInput: (v) => { hours = v; paint(); }, color: 'soft' });
   f.controls.append(wind.node, fetch.node, dur.node);
   const open = guessFirst(t, f, {
@@ -287,10 +311,14 @@ export function ebbSteepness(U: number): number {
   return (EBB_WAVE.height * r.height) / (deepLength(EBB_WAVE.period) * r.length);
 }
 
+/** The wind, on the dark ground. */
+const WIND = '#cdebc2';
+
 export const ebbFigure = figure(['break'], (ctx, t) => {
-  const f = frame(W, 176, 3);
+  const f = LOOK.frame(W, 292, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale } = LOOK;
   let ebb = 0;
   let phase = 0;
   const L0 = deepLength(EBB_WAVE.period);
@@ -299,53 +327,61 @@ export const ebbFigure = figure(['break'], (ctx, t) => {
     const r = onCurrent(EBB_WAVE.period, U);
     const steep = ebbSteepness(U);
     const breaking = steep >= BREAK_STEEPNESS;
-    const H = EBB_WAVE.height * Math.min(r.height, 4);
     const L = L0 * Math.max(r.length, 0.2);
+    // Breaking holds a wave to the steepest it can stand.
+    const H = breaking ? L * BREAK_STEEPNESS : EBB_WAVE.height * r.height;
     // 400 px for 100 m across; up and down drawn four times true size.
     const sx = 4;
     const sy = sx * 4;
-    const mid = 80;
-    const pts: P[] = [];
+    const mid = 92;
+    const base = 204;
+    const pts: Pt[] = [];
     for (let x = 0; x <= W; x += 2) {
       const th = (TAU * x) / (L * sx) - phase;
       // A crest sharpens as the wave steepens (a second harmonic, as real crests do).
       const sharp = Math.min(0.45, steep * 3);
       pts.push([x, mid - (H / 2) * sy * (Math.cos(th) + sharp * Math.cos(2 * th))]);
     }
-    const parts: SVGElement[] = [
-      svg('path', { d: `M0,150 L${pts.map((p) => p.join(',')).join(' L')} L${W},150 Z`, fill: tint(COL.salt, 0.15) }),
-      polyline(pts, COL.salt, 2),
-    ];
+    const parts: SVGElement[] = [...sea(pts, base, [142, 174])];
     if (breaking) {
-      for (let x = 0; x <= W; x += 2) {
-        const th = (TAU * x) / (L * sx) - phase;
-        const k = Math.round(th / TAU);
-        if (Math.abs(th - k * TAU) < (TAU * 2) / (L * sx)) {
-          const y = pts[x / 2][1];
-          parts.push(svg('path', { d: `M${x - 7},${y + 2} Q${x},${y - 7} ${x + 7},${y + 3}`, fill: 'none', stroke: COL.paper, 'stroke-width': 3 }), svg('path', { d: `M${x - 7},${y + 2} Q${x},${y - 7} ${x + 7},${y + 3}`, fill: 'none', stroke: COL.ink, 'stroke-width': 1 }));
-        }
+      // A crest past its limit topples forward.
+      for (let n = Math.floor(-phase / TAU) - 1; n < 60; n++) {
+        const x = ((phase + n * TAU) * L * sx) / TAU;
+        if (x < -10 || x > W + 10) continue;
+        const y = pts[Math.max(0, Math.min(200, Math.round(x / 2)))][1];
+        parts.push(svg('path', { d: `M${x - 10},${y + 7}Q${x - 4},${y - 6} ${x + 7},${y - 2}Q${x + 13},${y + 2} ${x + 10},${y + 8}Q${x + 6},${y + 3} ${x},${y + 4}Z`, fill: '#ffffff', stroke: LOOK.dusk[0], 'stroke-width': 1 }));
       }
     }
-    // The wind from the west, the ebb from the east.
-    parts.push(arrow(10, 16, 70, 16, COL.wind, 2), small(76, 20, 'westerly wind, waves moving east', { fill: COL.wind }));
+    // The wind from the west, the ebb from the east: one arrow for every half knot.
+    parts.push(cream(12, 24, 'wind and waves, east', { color: WIND }), arrow(152, 20, 212, 20, WIND, 2.8), pale(388, 24, '100 m of water', { anchor: 'end' }));
     const n = Math.round(ebb * 2);
+    const long = 30 + ebb * 12;
     for (let i = 0; i < n; i++) {
-      const y = 116 + (i % 3) * 12;
-      const x = 360 - Math.floor(i / 3) * 70 - (i % 3) * 18;
-      parts.push(arrow(x, y, x - 22 - ebb * 6, y, COL.flow, 1.8));
+      const [x, y] = [386 - Math.floor(i / 2) * 84 - (i % 2) * 30, 158 + (i % 2) * 17];
+      parts.push(arrow(x, y, x - long, y, NIGHT.flow, 2.6));
     }
-    parts.push(small(W - 6, 170, ebb === 0 ? 'slack water' : `ebb ${ebb.toFixed(1)} knots, running west`, { anchor: 'end', fill: COL.flow, bold: true }));
-    parts.push(small(6, 170, `height ${H.toFixed(1)} m, length ${Math.round(L)} m, 1 in ${Math.round(1 / Math.min(steep, 1))}`, { soft: true }));
+    parts.push(cream(12, 196, ebb === 0 ? 'slack water, no current' : `ebb, ${ebb.toFixed(1)} knots west`, { color: NIGHT.flow, ...EDGE }));
+    // How steep the waves are, against the steepness at which they break.
+    const [g0, g1] = [12, 388];
+    const S = (v: number) => g0 + ((g1 - g0) * Math.min(v, 0.2)) / 0.2;
+    parts.push(
+      cream(12, 227, `${breaking ? 'breaking at ' : ''}${H.toFixed(1)} m high, ${Math.round(L)} m long`), pale(12, 285, 'flat'), pale(388, 285, 'steeper', { anchor: 'end' }),
+      cream(388, 227, `${breaking ? 'would be' : 'steepness'} 1 in ${Math.round(1 / Math.min(steep, 1))}`, { anchor: 'end', color: breaking ? '#ffb199' : INK.cream }),
+      box(g0, 238, g1 - g0, 16, '#000000', { opacity: 0.25 }), box(g0, 238, S(steep) - g0, 16, breaking ? NIGHT.flow : NIGHT.salt),
+      ...(open() ? [rule(S(BREAK_STEEPNESS), 232, S(BREAK_STEEPNESS), 262, INK.cream, 1.8, { 'stroke-dasharray': '4 3' }), cream(S(BREAK_STEEPNESS), 276, '1 in 7: waves break', { anchor: 'middle' })] : []),
+    );
     redraw(g, ...parts);
     if (!open()) return;
     f.readout.textContent = ebb === 0
       ? `Slack water: a 4-second sea ${EBB_WAVE.height} m high and ${Math.round(L0)} m long, one in ${Math.round(1 / steep)} steep. Run the ebb against it.`
       : breaking
-        ? `Against ${ebb.toFixed(1)} knots of ebb the waves are ${r.height.toFixed(1)} times higher and ${Math.round(r.length * 100)}% as long: steeper than about one in seven, so the crests topple. The same wind on slack water made an easy sea.`
+        ? `Against ${ebb.toFixed(1)} knots of ebb the waves are ${Math.round(r.length * 100)}% as long and would grow ${r.height.toFixed(1)} times higher: steeper than about one in seven, so the crests topple first. The same wind on slack water made an easy sea.`
         : `Against ${ebb.toFixed(1)} knots of ebb the waves keep their period but shorten to ${Math.round(r.length * 100)}% of their length, and grow ${r.height.toFixed(1)} times higher to carry the same energy. One in ${Math.round(1 / steep)} steep.`;
     if (breaking) t.done();
   };
-  const cur = slider('Ebb current', 0, 3, 0.1, 0, (v) => `${v.toFixed(1)} kn`, (v) => { ebb = Math.round(v * 10) / 10; paint(); }, 'flow');
+  const waves = stir(f.node, ctx, (dt) => { phase = (phase + (TAU * dt) / 2.8) % TAU; paint(); }, 9);
+  f.svg.addEventListener('pointerdown', () => waves.wake());
+  const cur = slider('Ebb current', 0, 3, 0.1, 0, (v) => `${v.toFixed(1)} kn`, (v) => { ebb = Math.round(v * 10) / 10; paint(); waves.wake(); }, 'flow');
   f.controls.append(cur.node);
   const open = guessFirst(t, f, {
     ask: 'A 4-second sea, 0.8 m high, runs into an ebb flowing against it. How fast must the ebb run before the waves begin to break?',
@@ -355,10 +391,6 @@ export const ebbFigure = figure(['break'], (ctx, t) => {
     after: () => paint(),
   });
   paint();
-  animate(f.node, ctx, (dt) => {
-    phase = (phase + (TAU * dt) / 2.4) % TAU;
-    paint();
-  });
   return f.node;
 });
 

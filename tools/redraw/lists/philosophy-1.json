@@ -1,0 +1,94 @@
+{
+  "title": "Philosophy",
+  "intro": "Black figures and black writing on pale fired clay. The answer the reader commits to, and whatever a rule picks, is reversed onto a black slab, as conclusions are in the argument maps.",
+  "items": [
+    {
+      "course": "philosophy",
+      "lesson": "cave",
+      "id": "verdict",
+      "nth": 0,
+      "title": "The verdict, with a survey",
+      "purpose": "Take a side before the argument, then see who stands with you and how far philosophers agree.",
+      "states": [
+        "click('Yes: they are there to be discovered')",
+        "click('Not sure'); click('Lock it in')"
+      ],
+      "now": "Each answer is a row to tap. The one you lock in turns black, and the survey's percentages run along the foot of the same rows, so the answers are no longer listed twice. All 80 verdicts take this drawing."
+    },
+    {
+      "course": "philosophy",
+      "lesson": "hume",
+      "id": "verdict",
+      "nth": 1,
+      "title": "The verdict, asked again",
+      "purpose": "See whether the argument moved you, and which way.",
+      "states": [
+        "localStorage.setItem('philosophy.save', JSON.stringify({ v: 1, verdicts: { relativism: { before: 1 } } })); window.dispatchEvent(new StorageEvent('storage', { key: 'philosophy.save' })); f.dispatchEvent(new CustomEvent('fresh', { detail: 1 })); click('Yes: it is opinion or custom'); click('Lock it in')"
+      ],
+      "now": "The answer you gave before the argument is now marked on its own row, beside the one you give now, so a change of mind shows at a glance."
+    },
+    {
+      "course": "philosophy",
+      "lesson": "hobbes",
+      "id": "dilemma",
+      "title": "The prisoner's dilemma, played again and again",
+      "purpose": "Work out why the same players turn on each other when they meet once and work together when they expect to meet again.",
+      "states": [
+        "click('Always defect'); click('Lock it in')",
+        "click('Always defect'); click('Lock it in'); set(0,4)",
+        "click('Always defect'); click('Lock it in'); set(0,7); set(1,5)"
+      ],
+      "now": "The chart keeps its lines and gains a starting mix and a scale of generations. Under it is the cause: a table of points for each pairing, where the best score turns black and moves from the defector to tit for tat as meetings rise."
+    },
+    {
+      "course": "philosophy",
+      "lesson": "kant",
+      "id": "dialogue",
+      "title": "A dialogue",
+      "purpose": "See how each reply that sounds right runs into trouble.",
+      "states": [
+        "f.querySelectorAll('.fig-controls button')[0].click()",
+        "f.querySelectorAll('.fig-controls button')[0].click(); f.querySelectorAll('.fig-controls button')[1].click()"
+      ],
+      "now": "The two speakers face each other as black vase heads in the dress of their own time. Lines keep to their speaker's side, and the box stops at the start of the answer you have just drawn out."
+    },
+    {
+      "course": "philosophy",
+      "lesson": "heap",
+      "id": "heap",
+      "title": "The heap",
+      "purpose": "Work out what each theory has to say about the step nobody can find.",
+      "states": [
+        "click('Around 100 grains'); click('Lock it in')",
+        "click('Around 100 grains'); click('Lock it in'); click('Degrees of truth'); set(0,8)",
+        "click('Around 100 grains'); click('Lock it in'); click('Supervaluation'); set(0,8)",
+        "click('Around 100 grains'); click('Lock it in'); click('Epistemicism'); set(0,6)"
+      ],
+      "now": "All 10,000 grains are drawn, where only 400 were, and small heaps are shown close up as well. The three theories now look different in the middle of the chart: a slope, many possible lines, or one line behind a black cover."
+    },
+    {
+      "course": "philosophy",
+      "lesson": "rawls",
+      "id": "veil",
+      "title": "The veil of ignorance",
+      "purpose": "Work out what choosing blind does to a choice, and why two people behind the same veil can still pick different societies.",
+      "states": [
+        "click('Wide')",
+        "click('Wide'); click('Lift the veil'); click('Rawls: the best worst-off')",
+        "click('Wide'); click('Lift the veil'); click('Harsanyi: the best average')"
+      ],
+      "now": "Each rule marks what it compares in all five societies, the poorest fifths or the averages, and the society it picks turns black. The two rules now stay hidden until the veil is lifted, as was intended."
+    },
+    {
+      "course": "philosophy",
+      "lesson": "gadfly",
+      "id": "ledger",
+      "title": "Your verdicts, read back",
+      "purpose": "See the pattern in your own answers: how often you stand with most philosophers, where you moved, and which answers pull apart.",
+      "states": [
+        "localStorage.setItem('philosophy.save', JSON.stringify({ v: 1, verdicts: { euthyphro: { before: 0 }, ring: { before: 0 }, 'ring-happier': { before: 0 }, relativism: { before: 1, after: 0 }, theism: { before: 1 }, mind: { before: 0, after: 1 }, freewill: { before: 0 }, libet: { before: 0 }, switch: { before: 0 }, footbridge: { before: 0 }, surgeon: { before: 1 }, machine: { before: 0 }, room: { before: 1 }, teletransporter: { before: 0 }, cave: { before: 0 }, forms: { before: 1 } } })); window.dispatchEvent(new StorageEvent('storage', { key: 'philosophy.save' })); f.dispatchEvent(new CustomEvent('fresh', { detail: 1 }))"
+      ],
+      "now": "A row of pebbles counts how often you agreed with most philosophers. Where you differed, your answer and the most common one stand together with their shares, and each pair that pulls apart names its lessons."
+    }
+  ]
+}

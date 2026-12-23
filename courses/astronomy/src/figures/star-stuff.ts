@@ -1,10 +1,11 @@
-// Lesson 17, Star stuff: a heavy star's last years as an onion of burning
-// shells, each stage faster than the last; and the periodic table coloured by
-// where each element was made, one source at a time.
+// Lesson 17, Star stuff: the periodic table colored by where each element was
+// made, one source at a time. The heavy star's last years, an onion of burning
+// shells, are painted in onion.ts.
 
 import { svg } from 'didactics/dom';
-import { note, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, sig, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { figure, guessFirst, sig, toggles } from './kit';
+import { INKS, LOOK } from './look';
 
 const W = 400;
 
@@ -29,69 +30,8 @@ export function stagesBegun(left: number): number {
   return Math.max(1, n);
 }
 
-const say = (y: number) =>
-  y >= 1e6 ? `${sig(y / 1e6, 2)} million years` : y >= 2 ? `${sig(y, 2)} years` : y >= 2 / 365 ? `${sig(y * 365, 2)} days` : y >= 2 / 8760 ? `${sig(y * 8760, 2)} hours` : `${sig(y * 31.5e6, 2)} seconds`;
-
-// ---- The onion (live) -----------------------------------------------------------------------
-
-export const onionFigure = figure(['collapse'], (_ctx, t) => {
-  const H = 240;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  // The slider runs over the log of the time left, from 10 million years to a second.
-  let logLeft = 7;
-  let guessed = false;
-  const paint = () => {
-    const left = 10 ** logLeft;
-    const end = logLeft <= -7.4;
-    const n = stagesBegun(left);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    const cx = 120;
-    const cy = 124;
-    if (!end) {
-      parts.push(svg('circle', { cx, cy, r: 100, fill: '#2a3150' }));
-      // The newest fire is innermost; each older one burns on in a shell around it.
-      for (let i = 0; i < n; i++) parts.push(svg('circle', { cx, cy, r: 92 - i * 14, fill: STAGES[i].colour, opacity: 0.9 }));
-      parts.push(svg('circle', { cx, cy, r: 92 - n * 14, fill: n === STAGES.length ? '#8d8a84' : '#2a3150' }));
-      if (n === STAGES.length) parts.push(small(cx, cy + 4, 'iron', { anchor: 'middle', fill: COL.ink, bold: true }));
-    } else {
-      parts.push(svg('circle', { cx, cy, r: 100, fill: '#ffe6b0', opacity: 0.25 }), svg('circle', { cx, cy, r: 6, fill: '#c9b8ff' }), small(cx, cy + 22, 'core collapses', { anchor: 'middle', fill: '#ece6d8', bold: true }));
-    }
-    parts.push(note(14, 20, 'Inside a star of 20 Suns', { bold: true, fill: '#ece6d8' }));
-    // The key: each fuel, and how long it lasts.
-    STAGES.forEach((s, i) => {
-      const y = 50 + i * 26;
-      const on = i < n && !end;
-      parts.push(svg('rect', { x: 236, y: y - 9, width: 12, height: 12, fill: s.colour, opacity: on ? 1 : 0.25 }), small(254, y + 1, `${s.fuel} → ${s.ash}`, { fill: on ? '#ece6d8' : '#6b7090' }), small(254, y + 12, say(s.years), { fill: on ? '#a9adc2' : '#4f5574' }));
-    });
-    redraw(g, ...parts);
-    if (!guessed) return;
-    if (end) {
-      f.readout.textContent = 'Iron won’t burn: fusing it takes energy instead of giving it. With nothing holding it up, the iron core, about the mass of the Sun, collapses in under a second to a neutron star, and the rest of the star is blasted outwards: a supernova.';
-      if (t.goal === 'collapse') t.done();
-      return;
-    }
-    const s = STAGES[n - 1];
-    f.readout.textContent = `${say(left)} to go. The core is burning ${s.fuel} into ${s.ash}, and every older fuel burns on in a shell around it. Each new fuel gives less energy and must burn hotter, so each stage is shorter than the last.`;
-  };
-  // Dragged rightwards, towards the end: the slider holds minus the log of the time left.
-  const s = slider('Time left before the end', -7, 7.5, 0.01, -logLeft, (v) => say(10 ** -v), (v) => { logLeft = -v; paint(); }, 'light');
-  f.controls.append(s.node);
-  paint();
-  guessFirst(t, f, {
-    ask: 'A star of 20 Suns burns hydrogen for about 8 million years. How long does its last fuel, silicon, last? Guess first.',
-    options: ['About a million years', 'About a thousand years', 'About a day'],
-    answer: 2,
-    sliders: [s],
-    after: (guess) => {
-      guessed = true;
-      paint();
-      f.readout.textContent = `${guess === 2 ? 'Right. ' : ''}Run the clock down to the end, and watch the fires stack up in the core.`;
-    },
-  });
-  return f.node;
-});
+export const say = (y: number) =>
+  y >= 1e6 ? `${sig(y / 1e6, 2)} million years` : y >= 2 ? `${sig(y, 2)} years` : y > 0.95 ? `${sig(y, 2)} year${y >= 1.05 ? 's' : ''}` : y >= 2 / 365 ? `${sig(y * 365, 2)} days` : y >= 2 / 8760 ? `${sig(y * 8760, 2)} hours` : y * 31.5e6 < 1.05 ? '1 second' : `${sig(y * 31.5e6, 2)} seconds`;
 
 // ---- The periodic table by origin (live) -----------------------------------------------------
 
@@ -100,7 +40,7 @@ export const SOURCES = [
   { key: 'B', name: 'Big Bang', colour: '#7fa7e0' },
   { key: 'L', name: 'Dying light stars', colour: '#7fc79a' },
   { key: 'M', name: 'Exploding heavy stars', colour: '#e8ad5c' },
-  { key: 'W', name: 'Exploding white dwarfs', colour: '#e8e2c8' },
+  { key: 'W', name: 'Exploding white dwarfs', colour: '#f1e48f' },
   { key: 'N', name: 'Merging neutron stars', colour: '#c77fb6' },
   { key: 'R', name: 'Cosmic rays', colour: '#df6f5f' },
 ] as const;
@@ -139,30 +79,33 @@ export function madeBy(z: number, on: readonly boolean[]): string | null {
 }
 
 export const originsFigure = figure(['all'], (_ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, 244, 4);
   const g = svg('g');
   f.svg.append(g);
   let on = SOURCES.map(() => false);
   let guessed = false;
+  const all = TABLE.filter((e) => e.src).length;
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    const cw = 21.6;
-    const ch = 21;
+    const parts: SVGElement[] = [];
+    const [cw, ch] = [21.4, 24.6];
     let made = 0;
     for (const e of TABLE) {
       const [c, r] = cell(e.z);
-      const x = 6 + c * cw;
-      const y = 8 + r * ch + (r >= 7 ? 8 : 0);
-      const k = madeBy(e.z, on);
-      const src = SOURCES.find((s) => s.key === k);
-      if (k) made++;
-      parts.push(svg('rect', { x, y, width: cw - 1.5, height: ch - 1.5, rx: 2, fill: src ? src.colour : e.src ? '#ece6d8' : '#d6d2c6', stroke: e.sym === 'Au' ? COL.ink : 'none', 'stroke-width': 1.5 }));
-      parts.push(small(x + cw / 2 - 0.7, y + 13.5, e.sym, { anchor: 'middle', fill: e.src ? COL.ink : '#9a968c', attrs: { 'font-size': 8.5 } }));
+      const [x, y] = [7.5 + c * cw, 8 + r * ch + (r >= 7 ? 6 : 0)];
+      const src = SOURCES.find((s) => s.key === madeBy(e.z, on));
+      if (src) made++;
+      parts.push(svg('rect', { x, y, width: cw - 1.4, height: ch - 1.4, fill: src ? src.colour : '#ffffff', 'fill-opacity': src ? 1 : e.src ? 0.55 : 0.12, stroke: INKS.ink, 'stroke-width': 0.6, 'stroke-opacity': src ? 0.6 : 0.3 }));
+      if (!e.src) parts.push(svg('path', { d: `M${x},${y + 8}l8,-8M${x},${y + 16}l16,-16M${x + 4},${y + ch - 1.4}l16,-16M${x + 12},${y + ch - 1.4}l8,-8`, stroke: INKS.soft, 'stroke-width': 0.6, opacity: 0.35 }));
+      parts.push((e.src ? LOOK.ink : LOOK.soft)(x + cw / 2 - 0.7, y + 16, e.sym, { anchor: 'middle', as: 'note', color: e.src ? INKS.ink : INKS.soft }));
     }
-    const all = TABLE.filter((e) => e.src).length;
-    parts.push(small(394, 240, `${made} of ${all} elements accounted for`, { anchor: 'end', soft: true }));
-    parts.push(small(6, 240, 'grey: only from radioactive decay', { soft: true, attrs: { 'font-size': 8.5 } }));
+    const [gx, gy] = cell(79);
+    parts.push(
+      svg('rect', { x: 7.5 + gx * cw - 1, y: 8 + gy * ch - 1, width: cw + 0.6, height: ch + 0.6, fill: 'none', stroke: INKS.ink, 'stroke-width': 2.4 }),
+      // In the table's own gap: the count, and what the marks mean.
+      LOOK.ink(168, 34, `${made} of ${all}`, { as: 'figure', anchor: 'middle' }), LOOK.soft(168, 51, 'elements accounted for', { anchor: 'middle' }),
+      svg('rect', { x: 66, y: 59, width: 12, height: 12, fill: 'none', stroke: INKS.ink, 'stroke-width': 2.4 }), LOOK.soft(83, 70, 'gold'),
+      svg('path', { d: 'M126,59h12v12h-12ZM126,67l8,-8M130,71l8,-8', fill: 'none', stroke: INKS.soft, 'stroke-width': 0.8 }), LOOK.soft(143, 70, 'radioactive decay'),
+    );
     redraw(g, ...parts);
     if (!guessed) return;
     f.readout.textContent = made === all

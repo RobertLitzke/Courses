@@ -4,9 +4,12 @@
 // from the flowers at your feet to the hills.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../../models/diagram-art/src/axes';
 import { APERTURE_STEPS, P950, apertureLabel, blurCircle, depthOfField, diffraction, fromEquivalent, hyperfocal, sharpEnough, widestAperture } from '../../core/camera';
-import { COL, apertureSlider, distance, figure, frame, slider, tint, zoomSlider } from './kit';
+import { COL, apertureSlider, distance, figure, slider, zoomSlider } from './kit';
+import { CARD, LOOK } from './look';
+import { rule } from './strips';
 
 /** The P950's pixel pitch, mm: 6.17 mm over 4608 pixels, 1.34 µm. */
 const PITCH = P950.sensor.w / P950.pixelsAcross;
@@ -20,11 +23,8 @@ const PITCH = P950.sensor.w / P950.pixelsAcross;
  */
 export const diffractionFigure = figure(['sweet'], (ctx, t) => {
   const units = ctx.save.units;
-  const W = 400;
-  const H = 230;
-  const f = frame(W, H, 4);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(400, 262, 4);
+  const { ink, soft } = LOOK;
 
   const eq = 100;
   const focal = fromEquivalent(P950, eq);
@@ -41,48 +41,47 @@ export const diffractionFigure = figure(['sweet'], (ctx, t) => {
     return { defocus, diff, total: Math.hypot(defocus, diff) };
   };
 
-  // The graph: f-number across, blur (µm) up.
-  const GX = 196;
-  const GW = 190;
-  const GY = 30;
-  const GH = 150;
-  const xN = (N: number) => GX + (GW * Math.log(N / stops[0])) / Math.log(8 / stops[0]);
-  const yB = (b: number) => GY + GH - (GH * Math.min(b, 24)) / 24;
+  const a = axes(LOOK, {
+    x: 186, y: 32, w: 200, h: 176,
+    across: { from: stops[0], to: 8, log: true, marks: [[stops[0], apertureLabel(stops[0])], [5.6, 'f/5.6'], [8, 'f/8']], name: 'narrower aperture' },
+    up: { from: 0, to: 20, marks: [0, 5, 10, 15, 20], name: 'blur, µm' },
+  });
+  const g = svg('g');
+  f.svg.append(...a.ground, g);
+  const across = Array.from({ length: 41 }, (_, i) => stops[0] * (8 / stops[0]) ** (i / 40));
+  const enough = sharpEnough(P950) * 1000;
 
   const paint = () => {
     const b = blurs(n);
-    const best = stops.reduce((a, c) => (blurs(c).total < blurs(a).total ? c : a));
-    const px = 9; // drawn pixels, per sensor pixel
-    const cell = (x: number, y: number) => svg('rect', { x, y, width: px, height: px, fill: 'none', stroke: tint(COL.sensor, 0.35), 'stroke-width': 0.6 });
-    const cells = [];
-    for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) cells.push(cell(20 + i * px, 40 + j * px));
-    const scale = px / (PITCH * 1000); // drawn px per µm
-    const curve = (fn: (N: number) => number, color: string, w: number) => svg('polyline', {
-      points: Array.from({ length: 41 }, (_, i) => { const N = stops[0] * (8 / stops[0]) ** (i / 40); return `${xN(N).toFixed(1)},${yB(fn(N)).toFixed(1)}`; }).join(' '),
-      fill: 'none', stroke: color, 'stroke-width': w,
-    });
+    const best = stops.reduce((m, c) => (blurs(c).total < blurs(m).total ? c : m));
+    // The sensor, 14 pixels each way, with one point of the bed's front edge on it.
+    const px = 9;
+    const [cx, cy] = [80, 95];
+    const scale = px / (PITCH * 1000); // drawn units per µm
+    const r = (um: number) => Math.min(62, (um * scale) / 2);
+    const run = (fn: (N: number) => number) => across.map((N) => [N, Math.min(20, fn(N))] as const);
     redraw(
       g,
-      label(83, 26, 'on the sensor', { anchor: 'middle', size: 'small', soft: true }),
-      ...cells,
-      svg('circle', { cx: 83, cy: 103, r: (b.diff * scale) / 2, fill: tint(COL.light, 0.35), stroke: COL.light, 'stroke-width': 1.2 }),
-      svg('circle', { cx: 83, cy: 103, r: Math.min(63, (b.total * scale) / 2), fill: 'none', stroke: COL.soften, 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }),
-      note(83, 186, 'squares: the P950\'s pixels', { anchor: 'middle', fill: COL.sensor }),
-      note(83, 202, 'gold: diffraction · dashed: total', { anchor: 'middle', fill: COL.soft }),
-      // The graph.
-      line(GX, GY + GH, GX + GW, GY + GH, COL.grid, 1),
-      line(GX, GY, GX, GY + GH, COL.grid, 1),
-      line(GX, yB(sharpEnough(P950) * 1000), GX + GW, yB(sharpEnough(P950) * 1000), COL.sharp, 1, { 'stroke-dasharray': '4 3' }),
-      note(GX + GW, yB(sharpEnough(P950) * 1000) - 4, 'sharp enough', { anchor: 'end', fill: COL.sharp }),
-      curve((N) => blurs(N).defocus, COL.focus, 1.4),
-      curve((N) => blurs(N).diff, COL.light, 1.4),
-      curve((N) => blurs(N).total, COL.ink, 2),
-      line(xN(n), GY, xN(n), GY + GH, COL.aperture, 1.2),
-      svg('circle', { cx: xN(n), cy: yB(b.total), r: 4, fill: COL.aperture }),
-      note(GX, GY + GH + 16, apertureLabel(stops[0]), { fill: COL.soft }),
-      note(GX + GW, GY + GH + 16, 'f/8', { anchor: 'end', fill: COL.soft }),
-      note(GX + GW / 2, GY + GH + 30, 'aperture', { anchor: 'middle', fill: COL.aperture }),
-      note(GX - 4, GY + 6, 'blur', { anchor: 'end', fill: COL.soft }),
+      soft(cx, 22, 'on the sensor', { anchor: 'middle' }),
+      svg('rect', { x: 17, y: 32, width: 126, height: 126, fill: COL.sensor, opacity: 0.16 }),
+      ...Array.from({ length: 15 }, (_, i) => [rule(17 + i * px, 32, 17 + i * px, 158, COL.sensor, 0.8, 0.45), rule(17, 32 + i * px, 143, 32 + i * px, COL.sensor, 0.8, 0.45)]).flat(),
+      svg('circle', { cx, cy, r: r(b.total), fill: COL.ink, opacity: 0.16 }),
+      svg('circle', { cx, cy, r: r(b.total), fill: 'none', stroke: COL.ink, 'stroke-width': 1.8 }),
+      svg('circle', { cx, cy, r: r(b.diff), fill: COL.light, 'fill-opacity': 0.4, stroke: CARD.light, 'stroke-width': 1.5 }),
+      svg('circle', { cx, cy, r: r(b.defocus), fill: 'none', stroke: CARD.focus, 'stroke-width': 1.8 }),
+      soft(17, 178, 'a square is a pixel', { color: CARD.sensor }),
+      // Which line is which, in its own color, beside its ring.
+      ...([['out of focus', CARD.focus, b.defocus], ['diffraction', CARD.light, b.diff], ['both together', COL.ink, b.total]] as const).flatMap(([name, color, v], i) => [
+        rule(17, 197 + i * 19, 33, 197 + i * 19, color, i === 2 ? 2.8 : 2.2), ink(39, 201 + i * 19, name, { color }), soft(156, 201 + i * 19, v.toFixed(1), { anchor: 'end', color }),
+      ]),
+      // The chart.
+      a.curve([[stops[0], enough], [8, enough]], CARD.focus, 1.2, '4 4'),
+      a.curve(run((N) => blurs(N).defocus), CARD.focus, 1.8),
+      a.curve(run((N) => blurs(N).diff), CARD.light, 1.8),
+      a.curve(run((N) => blurs(N).total), COL.ink, 2.6),
+      rule(a.X(n), 32, a.X(n), 208, CARD.aperture, 1.3),
+      a.dot(n, Math.min(20, b.defocus), CARD.focus, 3.4), a.dot(n, Math.min(20, b.diff), CARD.light, 3.4), a.dot(n, Math.min(20, b.total), COL.ink, 5),
+      soft(384, a.Y(enough) + 16, 'fine seen whole', { anchor: 'end', color: CARD.focus, edge: 'rgba(238,239,240,0.9)' }),
     );
     f.readout.textContent = `At ${apertureLabel(n)} the front of a ${distance(depth, units)}-deep flower bed is blurred by ${b.defocus.toFixed(1)} µm from focus and ${b.diff.toFixed(1)} µm from diffraction, ` +
       `about ${(b.total / (PITCH * 1000)).toFixed(0)} pixels in all. ` +
@@ -109,21 +108,18 @@ const FAR = 2000;
  */
 export const hyperfocalFigure = figure(['boots-to-hills'], (ctx, t) => {
   const units = ctx.save.units;
-  const W = 400;
-  const H = 150;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 214, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
 
   let eq = 50;
   let n = 5.6;
   let focusAt = 30;
 
-  const L = 30;
-  const R = 360;
-  const Y = 86;
+  const [L, R, Y] = [44, 340, 118];
   const lo = 0.3;
-  const x = (m: number) => (m >= FAR ? R + 22 : L + ((R - L) * Math.log(m / lo)) / Math.log(FAR / lo));
+  const x = (m: number) => (m >= FAR ? R + 26 : L + ((R - L) * Math.log(m / lo)) / Math.log(FAR / lo));
 
   const paint = () => {
     const focal = fromEquivalent(P950, eq);
@@ -131,24 +127,36 @@ export const hyperfocalFigure = figure(['boots-to-hills'], (ctx, t) => {
     const s = focusAt >= FAR ? 1e7 : focusAt;
     const d = depthOfField(P950, focal, N, s);
     const h = hyperfocal(P950, focal, N);
-    const farX = isFinite(d.far) && d.far < FAR ? x(d.far) : R + 22;
+    const farX = isFinite(d.far) && d.far < FAR ? x(d.far) : 394;
     const ok = d.near <= 1.0 && !isFinite(d.far);
+    const near = x(Math.max(lo, d.near));
+    const at = x(Math.min(focusAt, FAR));
+    const hx = Math.min(R, x(h));
     redraw(
       g,
-      line(L, Y, R + 30, Y, COL.grid, 1),
-      svg('rect', { x: x(Math.max(lo, d.near)), y: Y - 46, width: Math.max(2, farX - x(Math.max(lo, d.near))), height: 52, fill: tint(COL.sharp, 0.18), stroke: COL.sharp, 'stroke-width': 1 }),
-      line(x(Math.min(focusAt, FAR)), Y - 52, x(Math.min(focusAt, FAR)), Y + 8, COL.focus, 1.6, { 'stroke-dasharray': '4 3' }),
-      note(x(Math.min(focusAt, FAR)), Y - 56, 'focus', { anchor: 'middle', fill: COL.focus }),
-      // The camera, the flowers, the tree, the hills.
-      svg('rect', { x: 6, y: Y - 12, width: 16, height: 12, rx: 2, fill: COL.subject }),
-      ...[0, 8, 16].map((k) => svg('circle', { cx: x(1) - 8 + k, cy: Y - 6 - (k % 16 ? 4 : 0), r: 3.5, fill: '#c25a8a' })),
-      note(x(1), Y + 18, 'flowers, 1 m', { anchor: 'middle', fill: COL.soft }),
-      svg('path', { d: `M${x(30)} ${Y - 34} l9 34 h-18Z`, fill: '#3d6b4f' }),
-      note(x(30), Y + 18, 'tree, 30 m', { anchor: 'middle', fill: COL.soft }),
-      svg('path', { d: `M${R + 4} ${Y} q 14 -26 30 -8 v8Z`, fill: '#9fb3bd' }),
-      note(R + 20, Y + 18, 'hills', { anchor: 'middle', fill: COL.soft }),
-      line(x(h), Y + 26, x(h), Y + 34, COL.aperture, 2),
-      note(x(h), Y + 46, `hyperfocal ${distance(h, units)}`, { anchor: x(h) > 300 ? 'end' : 'middle', fill: COL.aperture }),
+      // The hills, far and pale, then the ground.
+      svg('path', { d: `M${R - 34} ${Y}C${R - 14} ${Y - 26} ${R + 2} ${Y - 40} ${R + 18} ${Y - 36}C${R + 32} ${Y - 32} ${R + 42} ${Y - 50} 400 ${Y - 46}V${Y}Z`, fill: '#9aa5ab' }),
+      svg('rect', { x: 0, y: Y, width: 400, height: 7, fill: '#a9ab9f' }),
+      // The sharp band.
+      svg('rect', { x: near, y: 40, width: Math.max(2.5, farX - near), height: Y - 40, fill: COL.focus, opacity: 0.24 }),
+      rule(near, 40, near, Y, CARD.focus, 1.6), farX < 394 && rule(farX, 40, farX, Y, CARD.focus, 1.6),
+      rule(at, 40, at, Y + 6, CARD.focus, 1.6, 1, '4 4'),
+      ink(Math.min(364, Math.max(30, at)), 30, 'focused here', { anchor: at > 340 ? 'end' : at < 60 ? 'start' : 'middle', color: CARD.focus }),
+      // The camera on its legs, the flowers, the tree.
+      svg('path', { d: `M20 ${Y - 30}L11 ${Y}M20 ${Y - 30}V${Y}M20 ${Y - 30}L29 ${Y}`, stroke: COL.ink, 'stroke-width': 1.8 }),
+      svg('rect', { x: 8, y: Y - 43, width: 20, height: 14, rx: 2, fill: COL.subject }), svg('rect', { x: 27, y: Y - 41, width: 9, height: 10, rx: 1, fill: COL.aperture }),
+      ...[-13, -4, 5, 14].map((k, i) => svg('g', {}, rule(x(1) + k, Y, x(1) + k, Y - 12 - (i % 2) * 6, '#5b7a4d', 1.8), svg('path', { d: `M${x(1) + k - 4} ${Y - 10 - (i % 2) * 6}l4 -15l4 15Z`, fill: '#7a5fb5' }))),
+      svg('path', { d: `M${x(30)} ${Y}V${Y - 14}`, stroke: '#5d4a3b', 'stroke-width': 4 }),
+      svg('path', { d: `M${x(30)} ${Y - 64}l10 20h-5l9 17h-6l8 15h-32l8 -15h-6l9 -17h-5Z`, fill: '#3b5a4d' }),
+      soft(x(1), Y + 24, `flowers, ${distance(1, units)}`, { anchor: 'middle', color: LOOK.color.ink }),
+      soft(x(30), Y + 24, `tree, ${distance(30, units)}`, { anchor: 'middle', color: LOOK.color.ink }),
+      soft(392, Y + 24, 'hills', { anchor: 'end', color: LOOK.color.ink }),
+      // The hyperfocal distance, and the half of it where the band would begin.
+      rule(x(Math.max(lo, h / 2)), 164, Math.max(hx, x(Math.max(lo, h / 2))), 164, CARD.aperture, 2.4), svg('path', { d: `M${hx} 164h${392 - hx}`, stroke: CARD.aperture, 'stroke-width': 2.4, 'stroke-dasharray': '2 5' }),
+      svg('path', { d: `M${hx} 157l7 7l-7 7l-7 -7Z`, fill: COL.aperture, stroke: LOOK.paper[0], 'stroke-width': 1 }),
+      rule(x(Math.max(lo, h / 2)), 158, x(Math.max(lo, h / 2)), 170, CARD.aperture, 2),
+      ink(Math.min(hx, 300), 190, `focus at ${distance(h, units)}: hyperfocal`, { anchor: hx > 280 ? 'end' : hx < 110 ? 'start' : 'middle', color: CARD.aperture }),
+      soft(Math.min(hx, 300), 205, `sharp from ${distance(h / 2, units)} to the hills`, { anchor: hx > 280 ? 'end' : hx < 110 ? 'start' : 'middle', color: CARD.aperture }),
     );
     f.readout.textContent = `${Math.round(eq)} mm at ${apertureLabel(N)}: sharp from ${distance(d.near, units)} to ${distance(d.far, units)}. ` +
       (ok ? 'From the flowers to the hills.' : !isFinite(d.far) ? 'The hills are sharp but the flowers are not.' : 'The hills are soft: focus farther, or narrow the aperture.');

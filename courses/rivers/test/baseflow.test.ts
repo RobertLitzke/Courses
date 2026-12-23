@@ -58,9 +58,8 @@ describe('the figures reach their goals', () => {
     expect(await f.done()).toBe(true);
   });
 
-  it('baseflow-valley: guess, then pump the creek into losing', async () => {
+  it('baseflow-valley: pump the creek into losing', async () => {
     const f = build('baseflow-valley', 'losing');
-    guess(f.node, 'About 20 L/s');
     setSlider(f.node, 1, 25);
     expect(await f.done()).toBe(true);
   });

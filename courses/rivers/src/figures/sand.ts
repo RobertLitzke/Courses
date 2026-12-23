@@ -1,14 +1,15 @@
 // The sand table (models/sandtable) in this course's colours: fresh and salt
 // water, sediment, land and rock, and people's works keep their meaning.
 
-import { sandLapse as lapse, mixHex, type LapseOptions, type SandLapse } from 'sandtable/lapse';
+import { sandLapse as lapse, type LapseOptions, type SandLapse } from 'sandtable/lapse';
 import { COL, slider, type FigureContext } from './kit';
 
 export { laidDown, type SandLapse } from 'sandtable/lapse';
 
+/** The look's land: pale sheet green low down to a cool gray green on the heights, never brown, so sand is the only brown there is. */
 export const SAND_COLORS = {
-  low: mixHex(COL.land, COL.paper, 0.45),
-  high: mixHex(COL.rock, COL.ink, 0.2),
+  low: '#e8eee1',
+  high: '#bccabb',
   sand: COL.sediment,
   water: COL.water,
   salt: COL.salt,

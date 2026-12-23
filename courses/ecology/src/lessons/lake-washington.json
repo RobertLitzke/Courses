@@ -36,7 +36,7 @@
       "blocks": [
         { "type": "text", "text": "Metro built the pipes and plants, and between 1963 and 1968 the sewage was diverted from the lake. The lake's water is replaced by its rivers in about two and a half years, so the phosphorus washed out quickly. The algae fell with it, and by the early 1970s the Secchi disk, which had disappeared about a metre down at the worst, could be seen three metres down or more. Edmondson had predicted the recovery, and it came about as he said." },
         { "type": "text", "text": "Then, in 1976, the lake cleared further, and nobody had predicted that. The water flea *Daphnia*, a grazer of algae, suddenly became abundant. Edmondson and his colleagues worked out why: a small shrimp-like predator, *Neomysis*, which had kept the *Daphnia* down, had declined as the longfin smelt that eat it increased. With *Daphnia* grazing hard, the algae fell further and summer clarity reached six metres or more. Lesson 8's cascade had happened in a lake: fish to shrimp to water flea to algae." },
-        { "type": "interactive_diagram", "id": "lakewa", "caption": "Phosphorus, algae and clarity in Lake Washington from 1940 to 1990, as sewage plants were built and then diverted, and as Daphnia returned. A model.", "task": "Divert the sewage, then bring back the Daphnia", "goal": "clear", "aspect_ratio": 1.81 }
+        { "type": "interactive_diagram", "id": "lakewa", "caption": "Phosphorus, algae and clarity in Lake Washington from 1940 to 1990, as sewage plants were built and then diverted, and as Daphnia returned. The lower chart looks down from the surface. A model.", "task": "Divert the sewage, then bring back the Daphnia", "goal": "clear", "aspect_ratio": 1.81 }
       ]
     },
     {

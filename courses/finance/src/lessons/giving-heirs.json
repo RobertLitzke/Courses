@@ -11,7 +11,7 @@
       "blocks": [
         { "type": "text", "text": "Most plans in this course end with money left over, often a lot of it: lesson 14's typical estate at 95 was several million dollars. Who gets it, and from which account, decides how much tax is paid on it after the owner has stopped caring about their own brackets." },
         { "type": "text", "text": "Three rules do most of the work. Shares in a taxable account get a new basis at death equal to their value, so the gain built up in a lifetime is never taxed. A pre-tax account carries its income tax with it: the heir pays it on withdrawal, at the heir's rates. And a charity pays no income tax at all, so to a charity every dollar is worth a dollar, whichever account it comes from." },
-        { "type": "interactive_diagram", "id": "heirs", "caption": "What $1 million is worth to an heir after income tax, by the kind of account it was left in, for heirs in different federal brackets.", "task": "Compare an heir in a low bracket with one in a high one", "goal": "heirs", "aspect_ratio": 1.69 }
+        { "type": "interactive_diagram", "id": "heirs", "caption": "What $1 million is worth to an heir after income tax, by the kind of account it was left in, for heirs in different federal brackets.", "task": "Compare an heir in a low bracket with one in a high one", "goal": "heirs", "aspect_ratio": 1.53 }
       ]
     },
     {

@@ -1,55 +1,60 @@
 // Lesson 12, Foxfire: the fungal light cycle (a still), and the decoy
 // experiment, fake mushrooms lit green or left dark on a forest floor,
 // counted night by night.
+//
+// The decoys are for: work out how many nights of counting it takes before
+// the lit one's lead is more than chance. A marquee: the reader runs the
+// nights, and every insect stays on the mushroom it stuck to.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { frame } from 'didactics/figure';
+import { fade } from '../../../../models/diagram-art/src/paint';
+import { stage, stir, type Ctx, type Stage } from '../../../../models/diagram-art/src/stage';
+import { COL, figure, player, slider } from './kit';
+import { DARK_X, LIT_X, paintDecoys, paintNight } from './glow-art';
+import { INK, LOOK } from './look';
+import { notes } from './pieces';
 
 const W = 400;
 
 // ---- The light cycle (still) -----------------------------------------------------------------------
 
 export const cycleLightStill = () => {
-  const s = still(W, 220);
-  const parts: SVGElement[] = [];
-  const cx = 200;
-  const cy = 112;
-  const r = 60;
-  const nodes = [
-    { a: -90, name: 'caffeic acid', body: 'a common plant and fungus chemical' },
-    { a: 0, name: 'hispidin', body: '' },
-    { a: 90, name: 'luciferin', body: 'the molecule that will glow' },
-    { a: 180, name: 'spent luciferin', body: '' },
-  ];
+  const s = LOOK.still(W, 306, LOOK.dusk);
+  const [cx, cy, r] = [200, 150, 74];
   const at = (a: number, rr = r) => [cx + rr * Math.cos((a * Math.PI) / 180), cy + rr * Math.sin((a * Math.PI) / 180)] as const;
-  for (let i = 0; i < 4; i++) {
-    const a0 = nodes[i].a + 22;
-    const a1 = nodes[(i + 1) % 4].a + (i === 3 ? 360 : 0) - 22;
-    const steps = 8;
-    const pts = Array.from({ length: steps + 1 }, (_, k) => at(a0 + ((a1 - a0) * k) / steps));
-    parts.push(svg('polyline', { points: pts.map((p) => p.join(',')).join(' '), stroke: COL.hypha, 'stroke-width': 2, fill: 'none' }));
-    const [x1, y1] = pts[steps - 1];
-    const [x2, y2] = pts[steps];
-    parts.push(arrow(x1, y1, x2, y2, COL.hypha, 2));
-  }
-  for (const n of nodes) {
-    const [x, y] = at(n.a);
-    parts.push(svg('circle', { cx: x, cy: y, r: 5, fill: n.name === 'luciferin' ? COL.glow : COL.hypha }));
-    const anchor = n.a === 0 ? undefined : n.a === 180 ? ('end' as const) : ('middle' as const);
-    const dx = n.a === 0 ? 10 : n.a === 180 ? -10 : 0;
-    const dy = n.a === -90 ? -24 : n.a === 90 ? 22 : 4;
-    parts.push(label(x + dx, y + dy, n.name, { anchor, bold: true }));
-    if (n.body) parts.push(small(x + dx, y + dy + 12, n.body, { anchor, soft: true }));
-  }
-  // The flash, between luciferin and spent luciferin.
-  const [lx, ly] = at(135, r + 6);
-  parts.push(
-    svg('circle', { cx: lx, cy: ly, r: 14, fill: COL.glow, opacity: 0.25 }),
-    svg('circle', { cx: lx, cy: ly, r: 7, fill: COL.glow, opacity: 0.6 }),
-    small(lx - 6, ly + 26, 'with oxygen: green light', { anchor: 'end', fill: '#2c8a5a', bold: true }),
+  const green = LOOK.lit(COL.glow);
+  const arc = (from: number, to: number, color: string, w: number) => {
+    const [[x1, y1], [x2, y2], [hx, hy]] = [at(from), at(to), at(to - 7)];
+    const a = Math.atan2(y2 - hy, x2 - hx);
+    const wing = (k: number) => `M${x2},${y2}l${-11 * Math.cos(a + k)},${-11 * Math.sin(a + k)}`;
+    return svg('path', { d: `M${x1},${y1}A${r},${r} 0 0 1 ${x2},${y2}${wing(0.5)}${wing(-0.5)}`, stroke: color, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' });
+  };
+  // One molecule, drawn as a ring with what the enzymes have changed on it.
+  const molecule = (a: number, fill: string, extra: SVGElement[] = []) => {
+    const [x, y] = at(a);
+    const hex = (q: number) => Array.from({ length: 6 }, (_, i) => `${i ? 'L' : 'M'}${(x + q * Math.sin((i * Math.PI) / 3)).toFixed(1)},${(y - q * Math.cos((i * Math.PI) / 3)).toFixed(1)}`).join('') + 'Z';
+    return svg('g', {}, svg('path', { d: hex(13), fill, stroke: '#fbefe2', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }), ...extra);
+  };
+  const [lx, ly] = at(135, r);
+  const id = 'fungi-foxfire';
+  const [ox, oy] = at(90);
+  s.svg.append(
+    svg('defs', {}, svg('radialGradient', { id }, svg('stop', { offset: 0, 'stop-color': '#d9ffe6' }), svg('stop', { offset: 0.25, 'stop-color': COL.glow, 'stop-opacity': 0.75 }), svg('stop', { offset: 1, 'stop-color': COL.glow, 'stop-opacity': 0 }))),
+    svg('circle', { cx: lx, cy: ly, r: 62, fill: `url(#${id})` }),
+    arc(-66, -24, COL.hypha, 3), arc(24, 66, COL.hypha, 3), arc(114, 156, green, 3.6), arc(204, 246, COL.hypha, 3),
+    molecule(-90, '#8d7355'), molecule(0, '#b9975b'),
+    molecule(90, COL.glow, [svg('circle', { cx: ox + 13, cy: oy - 9, r: 5.5, fill: '#fbefe2' })]),
+    molecule(180, '#6b5a5e'),
+    LOOK.cream(cx, 30, 'caffeic acid', { as: 'title', anchor: 'middle' }), LOOK.pale(cx, 46, 'found in many plants and fungi', { anchor: 'middle' }),
+    LOOK.cream(296, 155, 'hispidin', { as: 'title' }),
+    LOOK.cream(cx + 24, 246, 'luciferin', { as: 'title', color: green }), ...notes(cx + 24, 262, ['the molecule', 'that will glow'], { dusk: true }),
+    LOOK.cream(104, 148, 'spent', { as: 'title', anchor: 'end' }), LOOK.cream(104, 165, 'luciferin', { as: 'title', anchor: 'end' }),
+    LOOK.cream(12, 262, 'with oxygen from', { color: green }), LOOK.cream(12, 277, 'the air: green light', { color: green }),
+    ...notes(274, 206, ['an oxygen atom', 'goes on'], { dusk: true }),
+    LOOK.pale(cx, cy - 4, 'four steps,', { anchor: 'middle' }), LOOK.pale(cx, cy + 11, 'four enzymes', { anchor: 'middle' }),
   );
-  s.svg.append(...parts);
   return { node: s.node };
 };
 
@@ -75,35 +80,55 @@ export function clearWin(litNights: readonly number[], darkNights: readonly numb
   return wins - n / 2 > 1.96 * Math.sqrt(n) / 2;
 }
 
-export const decoyFigure = figure(['nights'], (_ctx, t) => {
-  const f = frame(W, 190, 3);
-  const g = svg('g');
-  f.svg.append(g);
+/** Nights one decoy beat the other, how many of those the lit one won, and the wins chance alone would give 19 times in 20. */
+function record(lit: readonly number[], dark: readonly number[]): { wins: number; n: number; from: number; to: number } {
+  const told = lit.map((l, i) => l - dark[i]).filter((d) => d !== 0);
+  const n = told.length;
+  const half = (1.96 * Math.sqrt(n)) / 2;
+  return { wins: told.filter((d) => d > 0).length, n, from: Math.max(0, Math.ceil(n / 2 - half)), to: Math.min(n, Math.floor(n / 2 + half)) };
+}
+
+export const decoyFigure = figure(['nights'], (ctx, t) => {
   let nights = 1;
+  let run = 0;
+  const H = 344;
+  const art: Stage = stage(W, H, (c: Ctx) => {
+    art.still(c, 'night', (s) => paintNight(s, W, H));
+    const d = decoys(nights);
+    paintDecoys(c, d.lit, d.dark, run);
+    c.fillStyle = fade('#170c14', 0.84);
+    c.beginPath(); c.roundRect(8, 214, 384, 122, 8); c.fill();
+  }, 0.5);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+  const moths = stir(art.node, ctx, (dt) => { run += dt; art.flow(); });
+  const green = LOOK.lit(COL.glow);
   const paint = () => {
     const d = decoys(nights);
     const win = clearWin(d.litNights, d.darkNights);
-    const mush = (x: number, lit: boolean): SVGElement[] => [
-      ...(lit ? [svg('ellipse', { cx: x, cy: 70, rx: 30, ry: 20, fill: COL.glow, opacity: 0.22 })] : []),
-      svg('rect', { x: x - 4, y: 68, width: 8, height: 22, fill: lit ? '#bff0cf' : '#b9b0a2' }),
-      svg('path', { d: `M${x - 20},70 Q${x},40 ${x + 20},70 Z`, fill: lit ? COL.glow : '#8d8478' }),
-    ];
-    const bar = (x: number, n: number, col: string) => {
-      const h = Math.min(110, n * 2);
-      return [svg('rect', { x, y: 170 - h, width: 34, height: h, fill: col }), small(x + 17, 164 - h, `${n}`, { anchor: 'middle', bold: true })];
-    };
+    const r = record(d.litNights, d.darkNights);
+    // Night by night: one square an insect, the lit decoy's up and the dark one's down.
+    const mid = 276;
+    const X = (i: number) => 60 + i * 16.4;
+    const squares = (list: readonly number[], up: boolean, fill: string) => list.flatMap((n, i) => Array.from({ length: n }, (_, k) => svg('rect', { x: X(i), y: up ? mid - 8 - k * 7 : mid + 2 + k * 7, width: 11, height: 5.6, rx: 1.4, fill })));
+    const Q = (n: number) => 206 + (n * 170) / 20;
     redraw(g,
-      svg('rect', { x: 0, y: 90, width: 200, height: 100, fill: '#2e2a26' }),
-      svg('rect', { x: 0, y: 0, width: 200, height: 90, fill: '#14161f' }),
-      ...mush(60, true), ...mush(140, false),
-      small(60, 110, 'lit green', { anchor: 'middle', fill: '#bff0cf', bold: true }),
-      small(140, 110, 'dark', { anchor: 'middle', fill: '#d8d0c4', bold: true }),
-      small(100, 140, 'sticky glue on each', { anchor: 'middle', fill: '#d8d0c4' }),
-      label(300, 20, `Insects caught in ${nights} night${nights === 1 ? '' : 's'}`, { anchor: 'middle', bold: true }),
-      ...bar(250, d.lit, COL.glow), ...bar(316, d.dark, '#8d8478'),
-      small(267, 184, 'lit', { anchor: 'middle' }), small(333, 184, 'dark', { anchor: 'middle' }),
+      LOOK.cream(12, 32, nights === 1 ? '1 night' : `${nights} nights`, { as: 'figure' }),
+      LOOK.cream(LIT_X, 207, `lit: ${d.lit} caught`, { anchor: 'middle', color: green, edge: '#160c13' }),
+      LOOK.cream(DARK_X, 207, `dark: ${d.dark} caught`, { anchor: 'middle', edge: '#160c13' }),
+      LOOK.pale(388, 24, 'sticky glue on each', { anchor: 'end' }),
+      LOOK.cream(18, mid - 18, 'lit', { color: green }), LOOK.cream(18, mid + 16, 'dark'),
+      ...squares(d.litNights, true, green), ...squares(d.darkNights, false, '#cdb6c0'),
+      svg('path', { d: `M${X(0) - 4},${mid}H${X(20) - 2}`, stroke: INK.pale, 'stroke-width': 1.2 }),
+      // The lit decoy's wins against what chance alone would give.
+      LOOK.cream(18, 326, `lit won ${r.wins}, dark ${r.n - r.wins}, tied ${nights - r.n}`),
+      svg('path', { d: `M${Q(0)},322H${Q(20)}`, stroke: INK.pale, 'stroke-width': 1, opacity: 0.6 }),
+      svg('rect', { x: Q(r.from) - 4, y: 315, width: Q(r.to) - Q(r.from) + 8, height: 14, rx: 7, fill: '#8d7580', opacity: 0.75 }),
+      LOOK.pale((Q(r.from) + Q(r.to)) / 2 < 236 ? 206 : (Q(r.from) + Q(r.to)) / 2, 311, 'by chance', { anchor: (Q(r.from) + Q(r.to)) / 2 < 236 ? 'start' : 'middle', edge: '#170c14' }),
+      svg('circle', { cx: Q(r.wins), cy: 322, r: 6, fill: win ? green : '#fbefe2', stroke: '#170c14', 'stroke-width': 1.5 }),
     );
-    if (!open()) return;
+    art.paint();
     f.readout.textContent = nights < 3
       ? 'One or two nights prove nothing: a moth that happened past, or a gust of wind, decides the count.'
       : win
@@ -111,15 +136,9 @@ export const decoyFigure = figure(['nights'], (_ctx, t) => {
         : `After ${nights} nights the lit decoy is ahead, but not yet by more than chance could give. Keep counting.`;
     if (win && nights >= 10) t.done();
   };
-  const ns = slider('Nights', 1, 20, 1, nights, (v) => `${v}`, (v) => { nights = v; paint(); }, 'glow');
-  f.controls.append(ns.node);
-  const open = guessFirst(t, f, {
-    ask: 'Fake mushrooms, some lit with a green light and some dark, are set out on a forest floor at night. Will more insects land on the lit ones?',
-    options: ['Yes', 'No, the same', 'Fewer: insects avoid light'],
-    answer: 0,
-    sliders: [ns],
-    after: () => paint(),
-  });
+  const ns = slider('Nights', 1, 20, 1, nights, (v) => `${v}`, (v) => { nights = v; paint(); moths.wake(); }, 'glow');
+  const play = player(ns, ctx, { seconds: 12 });
+  f.controls.append(play.node, ns.node);
   paint();
   return f.node;
 });

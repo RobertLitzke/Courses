@@ -4,8 +4,12 @@
 // night (an estimate, live).
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
-import { COL, animate, figure, frame, guessFirst, named, pick, player, slider, tint, big, count, type FigureFactory } from './kit';
+import { redraw } from 'didactics/draw';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, frame, guessFirst, named, pick, player, slider, big, count, type FigureFactory } from './kit';
+import { FOOT, H as DUSK_H, paintDusk, ROW, TX } from './dusk-art';
+import { LOOK } from './look';
 
 const W = 400;
 
@@ -46,75 +50,35 @@ export const skyLight = (minute: number): number => Math.max(0, Math.min(1, 1 - 
 /** Insects over the water, 0 to 1: midges and caddisflies rise from the lake around dusk. */
 export const hatch = (month: number, minute: number): number => (month === 3 ? 0 : Math.max(0, Math.min(1, (minute + 10) / 40))) * [0.6, 1, 0.6, 0][month];
 
-/** Where each kind flies in the drawing: high sky, along the far tree tops, low over the near water. */
-const HEIGHT: Record<Where, [number, number]> = { sky: [28, 40], trees: [58, 84], water: [150, 182] };
-const SHORE = 120;
-
-/** A bat in flight, wings up or down, `s` times normal size. */
-function batGlyph(x: number, y: number, flap: number, s: number, color: string): SVGElement {
-  const up = 4 * flap * s;
-  return svg('path', {
-    d: `M${x - 8 * s},${y - up} Q${x - 4 * s},${y - 2 * s} ${x},${y} Q${x + 4 * s},${y - 2 * s} ${x + 8 * s},${y - up} Q${x + 4 * s},${y + 1 * s} ${x},${y + 2 * s} Q${x - 4 * s},${y + 1 * s} ${x - 8 * s},${y - up} Z`,
-    fill: color,
-  });
-}
-
+// What the reader should be able to work out: which bat to expect from when
+// it is and where it flies: along the trees first, low over the water next,
+// high and late last. A marquee: a playground, and a record of the evening.
 export const duskFigure = figure(['hoary'], (ctx, t) => {
-  const f = frame(W, 232, 3);
-  const back = svg('g');
-  const front = svg('g');
-  f.svg.append(back, front);
   let month = 1;
   let minute = -5;
   let clock = 0;
+  const art: Stage = stage(W, DUSK_H, (c) => paintDusk(c, art, { minute, month, light: skyLight(minute), hatch: hatch(month, minute), clock, out: flying(month, minute), all: FLYERS }));
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
 
-  const paintBack = () => {
-    const light = skyLight(minute);
-    const trees: SVGElement[] = [];
-    for (let i = 0; i < 18; i++) {
-      const x = i * 23 + (i % 3) * 5;
-      const h = 26 + ((i * 37) % 19);
-      trees.push(svg('path', { d: `M${x - 12},${SHORE} Q${x - 7},${SHORE - h * 0.6} ${x},${SHORE - h} Q${x + 7},${SHORE - h * 0.6} ${x + 12},${SHORE} Z`, fill: COL.plant, opacity: 0.6 + 0.4 * (1 - light) }));
-    }
-    const soft = light > 0.5 ? COL.soft : COL.paper;
-    redraw(back,
-      svg('rect', { x: 0, y: 0, width: W, height: SHORE, fill: COL.paper }),
-      svg('rect', { x: 0, y: SHORE - 50, width: W, height: 50, fill: COL.fat, opacity: 0.35 * light }),
-      svg('rect', { x: 0, y: 0, width: W, height: SHORE, fill: COL.ink, opacity: 0.85 * (1 - light) }),
-      ...trees,
-      svg('rect', { x: 0, y: SHORE, width: W, height: 232 - SHORE, fill: COL.water, opacity: 0.55 + 0.35 * (1 - light) }),
-      label(6, 16, minute < 0 ? `${-minute} min before sunset` : `${minute} min after sunset`, { bold: true, fill: light > 0.5 ? COL.ink : COL.paper }),
-      small(6, 30, MONTHS[month], { fill: soft }),
-      small(W - 6, 136, 'a metre over the water', { anchor: 'end', fill: COL.paper }),
+  const paint = () => {
+    const out = flying(month, minute);
+    const is = (n: string) => out.some((b) => b.name === n);
+    const [cream, pale] = [LOOK.color.cream, LOOK.color.pale];
+    redraw(g,
+      words(12, 24, minute < 0 ? `${-minute} min before sunset` : `${minute} min after sunset`, { as: 'title' }),
+      words(12, 42, MONTHS[month]),
+      is('Hoary') ? words(388, 24, 'hoary: high and fast', { anchor: 'end' }) : null,
+      out.some((b) => b.where === 'trees') ? words(388, 78, 'big brown and silver-haired', { anchor: 'end' }) : null,
+      is('Yuma myotis') ? words(12, FOOT - 9, 'Yuma and little brown, a meter over the water') : null,
+      ...FLYERS.flatMap((b, i) => {
+        const on = is(b.name);
+        return [words(12, ROW(i), `${b.name}, ${b.call.replace('about ', '').replace(' to ', '–')}`, { as: on ? 'name' : 'note', edge: 'none', color: on ? cream : pale })];
+      }),
+      ...[0, 30, 60].map((m) => words(TX(m), DUSK_H - 4, m ? `+${m} min` : 'sunset', { as: 'note', anchor: 'middle', edge: 'none', color: pale })),
     );
-  };
-
-  const paintFront = () => {
-    const light = skyLight(minute);
-    const ink = light > 0.45 ? COL.bat : COL.paper;
-    const parts: SVGElement[] = [];
-    const bugs = Math.round(40 * hatch(month, minute));
-    for (let i = 0; i < bugs; i++) {
-      const x = (i * 97 + 13) % W + 3 * Math.sin(clock * 3 + i);
-      const y = 142 + ((i * 53) % 44) + 2 * Math.cos(clock * 4 + i * 2);
-      parts.push(svg('circle', { cx: x, cy: y, r: 1.1, fill: COL.moth }));
-    }
-    for (const b of flying(month, minute)) {
-      const [y0, y1] = HEIGHT[b.where];
-      const speed = b.where === 'sky' ? 0.5 : b.where === 'trees' ? 0.3 : 0.45;
-      const size = b.where === 'sky' ? 1.3 : b.where === 'trees' ? 1.05 : 0.75;
-      for (let k = 0; k < b.count; k++) {
-        const seed = b.name.length * 31 + k * 71;
-        const x = W / 2 + (W / 2 - 24) * Math.sin(clock * speed + seed);
-        const y = y0 + ((seed * 7) % Math.max(1, y1 - y0)) + 3 * Math.sin(clock * 1.7 + seed);
-        parts.push(batGlyph(x, y, Math.sin(clock * 14 + seed), size, ink));
-      }
-      const lx = b.where === 'sky' ? W - 6 : b.name === 'Big brown' || b.name === 'Yuma myotis' ? 8 : 200;
-      const ly = b.where === 'sky' ? 16 : b.where === 'trees' ? 52 : 224;
-      const over = b.where === 'water' ? COL.paper : ink;
-      parts.push(small(lx, ly, `${b.name}, ${b.call}`, { anchor: b.where === 'sky' ? 'end' : undefined, fill: over }));
-    }
-    redraw(front, ...parts);
+    art.paint();
   };
 
   const say = () => {
@@ -131,14 +95,14 @@ export const duskFigure = figure(['hoary'], (ctx, t) => {
     if (has('Hoary')) t.done();
   };
 
-  const months = named(pick(MONTHS, month, (i) => { month = i; paintBack(); paintFront(); say(); }), 'Month:');
-  const time = slider('Minutes after sunset', -10, 70, 1, minute, (v) => `${v}`, (v) => { minute = v; paintBack(); paintFront(); say(); }, 'ink');
+  const air = stir(art.node, ctx, (dt) => { clock += dt; art.flow(); }, 8);
+  const months = named(pick(MONTHS, month, (i) => { month = i; paint(); say(); air.wake(); }), 'Month:');
+
+  const time = slider('Minutes after sunset', -10, 70, 1, minute, (v) => `${v}`, (v) => { minute = v; paint(); say(); air.wake(); }, 'ink');
   const play = player(time, ctx, { seconds: 16 });
   f.controls.append(months.node, play.node, time.node);
-  paintBack();
-  paintFront();
+  paint();
   say();
-  animate(f.node, ctx, (dt) => { clock += dt; paintFront(); });
   return f.node;
 });
 
@@ -159,26 +123,35 @@ export const DIET: Record<string, readonly number[]> = {
 
 const LEVEL = ['rarely', 'a little', 'often', 'most'];
 
+// What the reader should be able to work out: bats eat what flies where they
+// hunt. Over the lake that is midges and caddisflies, not mosquitoes; higher
+// up, a bigger bat takes harder prey.
 export const dietFigure = figure(['diet'], (_ctx, t) => {
-  const f = frame(W, 186, 3);
+  const f = LOOK.frame(W, 226, 3);
   const g = svg('g');
   f.svg.append(g);
   let bat = 0;
   const seen = new Set<number>();
   const names = Object.keys(DIET);
+  const [x0, w] = [108, 212];
   const paint = () => {
-    const rows = PREY.map((p, i) => {
-      const y = 22 + i * 26;
-      const v = open() ? DIET[names[bat]][i] : -1;
-      return [
-        label(98, y + 12, p, { anchor: 'end' }),
-        svg('rect', { x: 106, y, width: 240, height: 16, fill: tint(COL.ink, 0.05) }),
-        ...(v >= 0
-          ? [svg('rect', { x: 106, y, width: Math.max(4, (v / 3) * 240), height: 16, fill: COL.moth, opacity: 0.4 + 0.2 * v }), small(352, y + 12, LEVEL[v], { soft: true })]
-          : [small(226, y + 12, '?', { anchor: 'middle', soft: true })]),
-      ];
-    }).flat();
-    redraw(g, small(4, 12, open() ? `${names[bat]}: what turns up in its droppings` : 'What the bats over the water eat', { bold: true }), ...rows);
+    const vals = open() ? DIET[names[bat]] : null;
+    redraw(g,
+      LOOK.ink(12, 25, vals ? `${names[bat]}: what turns up in its droppings` : 'What the bats over the water eat'),
+      ...[1, 2, 3].map((v) => svg('path', { d: `M${x0 + (v / 3) * w},38 V212`, stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.18 })),
+      ...PREY.flatMap((p, i) => {
+        const y = 42 + i * 29;
+        const v = vals?.[i] ?? -1;
+        return [
+          LOOK.ink(x0 - 10, y + 15, p, { anchor: 'end' }),
+          svg('rect', { x: x0, y, width: w, height: 20, fill: '#ffffff', opacity: 0.45 }),
+          ...(v >= 0
+            ? [svg('rect', { x: x0, y, width: Math.max(5, (v / 3) * w), height: 20, fill: COL.moth, opacity: 0.55 + 0.15 * v }), (v === 3 ? LOOK.ink : LOOK.soft)(388, y + 15, LEVEL[v], { anchor: 'end' })]
+            : [LOOK.soft(x0 + w / 2, y + 15, '?', { anchor: 'middle' })]),
+        ];
+      }),
+      svg('path', { d: `M${x0},38 V212`, stroke: LOOK.color.ink, 'stroke-width': 1.3 }),
+    );
   };
   const bats = named(pick(names, 0, (i) => {
     bat = i;
@@ -212,43 +185,46 @@ export const dietFigure = figure(['diet'], (_ctx, t) => {
 /** Rough fresh masses of single insects, milligrams. */
 export const INSECT_MG: Record<string, number> = { Midge: 2, Mosquito: 2.5, Caddisfly: 10, Moth: 40 };
 
+const plural = (name: string): string => ({ Mosquito: 'mosquitoes', Caddisfly: 'caddisflies' })[name] ?? `${name.toLowerCase()}s`;
+
 /** Insects eaten in a night by `bats` bats of `grams` each, each eating `share` (0 to 1) of its weight in insects of `mg` milligrams. */
 export const insectsPerNight = (bats: number, grams: number, share: number, mg: number): number => (bats * grams * share * 1000) / mg;
 
+// What the reader should be able to work out: the count follows from three
+// things, the weight of bats, the share of it they eat, and how little one
+// insect weighs. A million takes only a few hundred bats on midges.
 export const colonyFigure = figure(['million'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 244, 3);
   const g = svg('g');
   f.svg.append(g);
   let bats = 100;
   let share = 0.5;
   let prey = 'Midge';
   const grams = 8;
+  const good = LOOK.deep(COL.good);
   const paint = () => {
     const n = insectsPerNight(bats, grams, share, INSECT_MG[prey]);
     const perBat = n / bats;
     const filled = Math.min(100, Math.floor(n / 10000));
-    const cells: SVGElement[] = [];
-    for (let i = 0; i < 100; i++) {
-      const x = 200 + (i % 10) * 18;
-      const y = 24 + Math.floor(i / 10) * 14;
-      cells.push(svg('rect', { x, y, width: 15, height: 11, rx: 2, fill: i < filled ? COL.moth : tint(COL.ink, 0.06) }));
-    }
-    const barMax = 120;
+    const [foot, tall] = [174, 122];
     redraw(g,
-      small(8, 14, 'One little brown bat', { bold: true }),
-      svg('rect', { x: 20, y: 160 - barMax * 0.8, width: 40, height: barMax * 0.8, fill: COL.bat }),
-      small(40, 176, `${grams} g bat`, { anchor: 'middle' }),
-      svg('rect', { x: 80, y: 160 - barMax * 0.8 * share, width: 40, height: barMax * 0.8 * share, fill: COL.fat }),
-      small(100, 176, `${(grams * share).toFixed(1)} g food`, { anchor: 'middle' }),
-      small(8, 192, `about ${big(perBat)} ${prey.toLowerCase()}s a night`, { soft: true }),
-      small(200, 14, 'The colony: each square is 10,000 insects', { bold: true }),
-      ...cells,
-      label(200, 176, `${count(n)} a night`, { bold: true, fill: n >= 1e6 ? COL.good : COL.ink }),
-      small(200, 192, `${count(n * 150)} over 150 summer nights`, { soft: true }),
+      LOOK.ink(12, 25, 'One little brown bat'),
+      ...[0, 2, 4, 6, 8].map((q) => svg('path', { d: `M30,${foot - (q / 8) * tall} H154`, stroke: LOOK.color.ink, 'stroke-width': q ? 0.8 : 1.3, opacity: q ? 0.17 : 0.8 })),
+      ...[0, 4, 8].map((q) => LOOK.soft(25, foot - (q / 8) * tall + 4, `${q}`, { anchor: 'end' })),
+      svg('rect', { x: 42, y: foot - tall, width: 42, height: tall, fill: COL.bat }),
+      svg('rect', { x: 102, y: foot - tall * share, width: 42, height: tall * share, fill: COL.fat }),
+      LOOK.ink(63, foot + 19, `${grams} g bat`, { anchor: 'middle' }),
+      LOOK.ink(128, foot + 19, `${(grams * share).toFixed(1)} g food`, { anchor: 'middle' }),
+      LOOK.soft(12, 220, 'about'), LOOK.ink(48, 220, `${big(perBat)} ${plural(prey)}`),
+      LOOK.soft(12, 235, 'a night'),
+      LOOK.ink(200, 25, 'The colony'), LOOK.soft(200, 41, 'a square is 10,000 insects'),
+      ...Array.from({ length: 100 }, (_, i) => svg('rect', { x: 200 + (i % 10) * 18.9, y: 50 + Math.floor(i / 10) * 14, width: 16.4, height: 11.5, rx: 2, fill: i < filled ? COL.moth : '#ffffff', opacity: i < filled ? 1 : 0.55 })),
+      LOOK.ink(200, 216, `${n >= 1e6 ? '✓ ' : ''}${count(n)} a night`, { as: 'title', color: n >= 1e6 ? good : LOOK.color.ink }),
+      LOOK.soft(200, 235, `${count(n * 150)} in 150 summer nights`),
     );
     f.readout.textContent = n >= 1e6
-      ? `${big(bats)} bats eating ${Math.round(share * 100)}% of their weight in ${prey.toLowerCase()}s: ${count(n)} insects, ${sig1(bats * grams * share / 1000)} kg, in one night.`
-      : `${big(bats)} bats, each eating ${(grams * share).toFixed(1)} g of ${prey.toLowerCase()}s: ${count(n)} insects in a night. ${prey === 'Moth' ? 'A moth weighs as much as twenty midges, so the count falls.' : 'Raise the colony or what each eats to fill all 100 squares.'}`;
+      ? `${big(bats)} bats eating ${Math.round(share * 100)}% of their weight in ${plural(prey)}: ${count(n)} insects, ${sig1(bats * grams * share / 1000)} kg, in one night.`
+      : `${big(bats)} bats, each eating ${(grams * share).toFixed(1)} g of ${plural(prey)}: ${count(n)} insects in a night. ${prey === 'Moth' ? 'A moth weighs as much as twenty midges, so the count falls.' : 'Raise the colony or what each eats to fill all 100 squares.'}`;
     if (n >= 1e6) t.done();
   };
   const sig1 = (v: number) => (v < 10 ? v.toFixed(1) : String(Math.round(v)));

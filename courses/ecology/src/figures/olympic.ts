@@ -3,8 +3,11 @@
 // and kelp growing where they arrive.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, legend, player, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { block, chart, key, path, spot } from './chart';
+import { COL, figure, player, slider } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -49,39 +52,56 @@ export function otters(years = LAST - FIRST): number[][] {
 export const urchinsFor = (n: number) => 30 / (1 + n / 25);
 export const kelpFor = (n: number) => 100 / (1 + urchinsFor(n) / 6);
 
+/** Otters to one drawn. */
+const EACH = 50;
+
+/**
+ * What the reader should be able to work out: the kelp grows back stretch by
+ * stretch as the otters reach it, not all at once. The map has the sea on the
+ * west, as it is, with otters offshore, then the kelp, and the urchins
+ * grazing it; the chart checks the model against the counts.
+ */
 export const coastFigure = figure(['spread'], (ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 290, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const run = otters();
   let year = FIRST;
+  const URCHIN = '#a8448f';
   const paint = () => {
     const i = Math.round(year) - FIRST;
     const now = run[i];
     const total = now.reduce((a, b) => a + b, 0);
-    const rows = now.map((n, k) => {
-      const y = 22 + k * 15;
-      const kelp = kelpFor(n);
-      const urchins = urchinsFor(n);
+    const [top, step, shore] = [30, 18, 138];
+    const rows = now.flatMap((n, k) => {
+      const y = top + k * step + step / 2;
+      const kelp = (kelpFor(n) / 100) * 72;
+      const pods = Math.max(n >= 2 ? 1 : 0, Math.round(n / EACH));
       return [
-        svg('rect', { x: 86, y, width: kelp * 0.8, height: 11, fill: COL.plant, opacity: 0.8, rx: 2 }),
-        ...Array.from({ length: Math.min(8, Math.round(urchins / 4)) }, (_, j) => svg('circle', { cx: 90 + j * 8, cy: y + 5.5, r: 2.4, fill: COL.rose })),
-        n >= 2 ? svg('circle', { cx: 74, cy: y + 5.5, r: 1.5 + Math.sqrt(n) * 0.3, fill: COL.predator }) : null,
+        block(shore - kelp, y - 6, kelp, 12, COL.plant, { opacity: 0.85, rx: 2 }),
+        ...Array.from({ length: Math.min(8, Math.round(urchinsFor(n) / 4)) }, (_, j) => shape('urchin', shore - 7 - j * 8.6, y, 9.5, URCHIN)),
+        ...Array.from({ length: pods }, (_, j) => shape('otter', 10 + j * 12, y + 2, 14, COL.predator)).map((m) => { if (n < EACH / 2) m.setAttribute('opacity', '0.5'); return m; }),
       ];
-    }).flat();
-    const a = axes({ x: 196, y: 22, w: 190, h: 150, xmin: 1970, xmax: LAST, ymin: 0, ymax: 3000, xticks: [1970, 1990, 2010], yticks: [0, 1000, 2000, 3000], yfmt: (v) => v.toLocaleString('en-US'), xlabel: 'year', ylabel: 'sea otters in Washington', ink: COL.ink, grid: COL.grid });
+    });
+    const a = chart({ x: 262, y: 52, w: 124, h: 154, across: { from: 1970, to: LAST, marks: [1970, 1990, 2010].map((y): [number, string] => [y, String(y)]) }, up: { from: 0, to: 3000, marks: [0, 1000, 2000, 3000] } });
+    const edge = Array.from({ length: 13 }, (_, k) => `${(shore + 3 + Math.sin(k * 2.1) * 2.4).toFixed(1)},${top + k * step}`);
     redraw(g,
-      svg('rect', { x: 4, y: 18, width: 60, height: STRETCHES * 15 + 2, fill: '#e2d6b8' }),
-      small(34, 14, 'land', { anchor: 'middle', soft: true }),
-      small(8, 22 + 8, 'C. Flattery'),
-      small(8, 22 + 6 * 15 + 8, 'La Push'),
-      small(8, 22 + 11 * 15 + 8, 'Pt Grenville'),
+      block(0, top - 4, shore + 6, STRETCHES * step + 8, COL.water, { opacity: 0.26 }),
+      path(`M${shore + 3},${top - 4} L${edge.join(' L')} V${top + STRETCHES * step + 4} H218 V${top - 4} Z`, '#c5cfa4'),
+      ink(6, 19, 'Pacific'), ink(214, 19, 'Washington', { anchor: 'end' }),
       ...rows,
-      ...a.parts,
-      a.path(run.slice(0, i + 1).map((n, k) => [FIRST + k, n.reduce((p, q) => p + q, 0)] as [number, number]), COL.predator, 2),
-      ...a.dots(COUNTS.map((c) => [c[0], c[1]] as [number, number]), COL.data, 3.2),
-      ...legend(10, 226, [{ text: 'otters', color: COL.predator, dot: true }, { text: 'urchins', color: COL.rose, dot: true }, { text: 'kelp', color: COL.plant }, { text: 'counted', color: COL.data, dot: true }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      ...([['C. Flattery', 0], ['La Push', 6], ['Pt Grenville', 11]] as const).map(([w, k]) => soft(shore + 9, top + k * step + 13, w, { color: LOOK.color.ink })),
+      ink(226, 19, 'Sea otters'),
+      soft(226, 34, 'in Washington'),
+      ...a.ground,
+      ...a.ridge(run.slice(0, i + 1).map((n, k) => [FIRST + k, n.reduce((p, q) => p + q, 0)] as const), COL.predator),
+      a.dot(Math.round(year), total, COL.predator),
+      ...COUNTS.map((c) => spot(a.X(c[0]), a.Y(c[1]), 4, COL.data, { stroke: '#ffffff', 'stroke-width': 1.2 })),
+      ...key(226, 246, [{ text: 'counted', color: COL.data, as: 'dot' }, { text: 'model', color: COL.predator }]),
+      shape('otter', 14, 278, 16, COL.predator), soft(25, 280, `= ${EACH} otters`),
+      shape('urchin', 118, 276, 10, URCHIN), soft(128, 280, 'urchins'),
+      ...key(188, 280, [{ text: 'kelp: a longer bar, more of it', color: COL.plant, as: 'patch' }]),
     );
     const reached = now.filter((n) => n >= 20).length;
     f.readout.textContent = `${Math.round(year)}: about ${Math.round(total).toLocaleString('en-US')} otters, settled along ${reached} of ${STRETCHES} stretches of coast. ${reached ? 'Where they live, urchins are few and kelp grows thick; elsewhere urchins still graze it short.' : 'Too few yet to change anything.'}`;

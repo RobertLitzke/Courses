@@ -3,21 +3,30 @@
 // first few years of a retirement predict how much it could have spent.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng, shuffle } from 'didactics/rng';
 import { averages, realSeries, safeRate, simulate, starts } from '../engine/history';
-import { axes, COL, figure, frame, guessFirst, pct, slider, tint } from './kit';
+import { COL, figure, guessFirst, pct, slider } from './kit';
+import { chart, LEFT, RIGHT, rule } from './ledger';
+import { INK, LOOK } from './look';
 import { pick } from './plot';
 
 const W = 400;
+const { ink, soft, deep } = LOOK;
+const edge = LOOK.paper[0];
 export const ORDER_START = 1969;
 const YEARS = 30;
 const STOCKS = 0.6;
 
 const ORDERS = ['As it happened', 'Backwards', 'Shuffled'] as const;
 
+/**
+ * What the reader should be able to work out: the same thirty returns give
+ * different ends because a loss early, on a full balance, is spent past
+ * before the good years come.
+ */
 export const orderFigure = figure(['order'], (_ctx, t) => {
-  const f = frame(W, 262, 3);
+  const f = LOOK.frame(W, 300, 4);
   const g = svg('g');
   f.svg.append(g);
   const real = realSeries(ORDER_START, YEARS, STOCKS);
@@ -32,26 +41,29 @@ export const orderFigure = figure(['order'], (_ctx, t) => {
   const paint = () => {
     const rs = series();
     const p = simulate({ start: ORDER_START, years: YEARS, stocks: STOCKS, rule: { kind: 'constant', rate }, returns: rs });
-    const top = 4;
-    const a = axes({ x: 40, y: 18, w: 344, h: 140, xmin: 0, xmax: YEARS, ymin: 0, ymax: top, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [0, 1, 2, 3, 4], yfmt: (v) => `${v}×`, ylabel: 'balance, in starting balances (after inflation)', ink: COL.ink, grid: COL.grid });
+    const top = 5;
+    const [x0, w] = [42, 340];
+    const a = chart({ x: x0, y: 34, w, h: 134, xmin: 0, xmax: YEARS, ymin: 0, ymax: top, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [0, 1, 2, 3, 4, 5], xfmt: (v) => (v ? String(v) : 'year 0'), yfmt: (v) => `${v}×`, ylabel: 'Balance, in starting balances, after inflation' });
     // Each year's return as a bar under the chart, in the order used.
-    const bw = 344 / YEARS;
-    const mid = 222;
+    const bw = w / YEARS;
+    const mid = 250;
     const bars = rs.map((r, i) => {
-      const h = Math.min(34, Math.abs(r) * 140);
-      return svg('rect', { x: 40 + i * bw + 0.8, y: r >= 0 ? mid - h : mid, width: bw - 1.6, height: h, fill: r >= 0 ? tint(COL.good, 0.7) : COL.bad, opacity: 0.85 });
+      const h = Math.min(36, Math.abs(r) * 140);
+      return svg('rect', { x: x0 + i * bw + 1.2, y: r >= 0 ? mid - h : mid, width: bw - 2.4, height: h, fill: r >= 0 ? COL.balance : COL.bad });
     });
     const out = p.ranOut;
+    const red = deep(COL.bad);
     redraw(g,
-      line(40, a.Y(1), 384, a.Y(1), COL.ink, 0.8, { 'stroke-dasharray': '2 3' }),
       ...a.parts,
-      a.path(p.balance.map((b, i) => [i, Math.min(top + 0.1, b / 1e6)] as const), out >= 0 ? COL.bad : COL.balance, 2.4),
-      ...(out >= 0 ? [svg('circle', { cx: a.X(out), cy: a.Y(0), r: 4.5, fill: COL.bad }), label(a.X(out), a.Y(0) - 10, `empty in year ${out + 1}`, { anchor: 'middle', fill: COL.bad, bold: true })] : []),
-      line(40, mid, 384, mid, COL.ink, 0.8),
+      rule(a.X(0), a.Y(1), a.X(YEARS), a.Y(1), INK),
+      a.path(p.balance.slice(0, out >= 0 ? out + 2 : undefined).map((b, i) => [i, b / 1e6] as const), out >= 0 ? COL.bad : COL.balance),
+      ...(out >= 0 ? [a.dot(out + 1, 0, COL.bad, 5), ink(Math.min(326, a.X(out + 1)), a.Y(0) - 13, `empty in year ${out + 1}`, { anchor: 'middle', color: red, edge })] : []),
+      ...(out < 0 ? [a.dot(YEARS, Math.min(top, p.balance[YEARS] / 1e6), COL.balance), ink(RIGHT - 6, a.Y(Math.min(top, p.balance[YEARS] / 1e6)) + 22, `${(p.balance[YEARS] / 1e6).toFixed(1)}×`, { as: 'title', anchor: 'end', color: deep(COL.balance), edge })] : []),
+      rule(x0, mid, x0 + w, mid, INK, '', 1),
       ...bars,
-      note(40, 184, `Each year’s real return, ${pct(STOCKS, 0)} shares and ${pct(1 - STOCKS, 0)} bonds, in this order`, { soft: true }),
-      small(40, 254, 'first year', { soft: true }),
-      small(384, 254, 'thirtieth year', { anchor: 'end', soft: true }),
+      ink(LEFT, 208, 'Each year’s real return, in this order', { edge }),
+      ...[10, -10].map((v) => soft(x0 - 4, mid - v * 1.4 + 4, `${v > 0 ? '+' : '−'}${Math.abs(v)}%`, { anchor: 'end' })),
+      soft(LEFT, 295, `${pct(STOCKS, 0)} shares, ${pct(1 - STOCKS, 0)} bonds; the best year ${pct(Math.max(...rs), 0)}, the worst ${pct(Math.min(...rs), 0).replace('-', '−')}`),
     );
     if (!open()) return;
     const end = p.balance[YEARS] / 1e6;
@@ -104,8 +116,12 @@ export function correlation(xs: readonly number[], ys: readonly number[]): numbe
   return sxy / Math.sqrt(sxx * syy);
 }
 
+/**
+ * What the reader should be able to work out: which stretch of a retirement
+ * decides how much it could have spent, by when the dots draw in to a line.
+ */
 export const windowFigure = figure(['window'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
   const safe = starts(YEARS).map((s) => safeRate(s, YEARS, STOCKS));
@@ -118,15 +134,26 @@ export const windowFigure = figure(['window'], (_ctx, t) => {
   const seen = new Set<number>();
   const paint = () => {
     const pts = at(n);
-    const a = axes({ x: 44, y: 20, w: 330, h: 170, xmin: -0.08, xmax: 0.16, ymin: 0.03, ymax: 0.11, xticks: [-0.08, -0.04, 0, 0.04, 0.08, 0.12, 0.16], yticks: [0.04, 0.06, 0.08, 0.1], xfmt: (v) => pct(v, 0), yfmt: (v) => pct(v, 0), xlabel: `average real return of the first ${n} years`, ylabel: 'highest rate that lasted 30 years', ink: COL.ink, grid: COL.grid });
-    const r = correlation(pts.map((p) => p.first), pts.map((p) => p.safe));
-    const dots = pts.map((p) => svg('circle', { cx: a.X(Math.max(-0.085, Math.min(0.165, p.first))), cy: a.Y(p.safe), r: p.start === 1966 || p.start === 1982 ? 4.2 : 2.6, fill: p.start === 1966 ? COL.bad : p.start === 1982 ? COL.good : tint(COL.balance, 0.6) }));
+    const a = chart({ x: 36, y: 34, w: 336, h: 186, xmin: -0.08, xmax: 0.16, ymin: 0.03, ymax: 0.11, xticks: [-0.08, -0.04, 0, 0.04, 0.08, 0.12, 0.16], yticks: [0.04, 0.06, 0.08, 0.1], xfmt: (v) => pct(v, 0).replace('-', '−'), yfmt: (v) => pct(v, 0), xlabel: `average real return of the first ${n} years`, ylabel: 'Highest rate that lasted 30 years' });
+    const xs = pts.map((p) => p.first);
+    const r = correlation(xs, pts.map((p) => p.safe));
+    const held = (v: number) => Math.max(-0.08, Math.min(0.16, v));
+    const big = (y: number) => y === 1966 || y === 1982;
+    const dots = [...pts].sort((p, q) => Number(big(p.start)) - Number(big(q.start)))
+      .map((p) => a.dot(held(p.first), p.safe, p.start === 1966 ? COL.bad : p.start === 1982 ? COL.gains : COL.balance, big(p.start) ? 5 : 3.2));
+    // The line the dots are compared with: least squares.
+    const mean = (v: readonly number[]) => v.reduce((s, x) => s + x, 0) / v.length;
+    const [mx, my] = [mean(xs), mean(pts.map((p) => p.safe))];
+    const slope = pts.reduce((s, p) => s + (p.first - mx) * (p.safe - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0);
+    const [lo, hi] = [Math.max(Math.min(...xs), -0.08, mx + (0.031 - my) / slope), Math.min(Math.max(...xs), 0.16, mx + (0.109 - my) / slope)];
     const p66 = pts.find((p) => p.start === 1966);
     const p82 = pts.find((p) => p.start === 1982);
-    redraw(g, ...a.parts, ...dots,
-      ...(p66 ? [small(a.X(p66.first) + 6, a.Y(p66.safe) + 4, '1966', { fill: COL.bad, bold: true })] : []),
-      ...(p82 ? [small(a.X(Math.min(0.16, p82.first)) - 8, a.Y(p82.safe) + 4, '1982', { fill: COL.good, bold: true, anchor: 'end' })] : []),
-      note(44, 232, `How closely the dots follow a line (correlation): ${r.toFixed(2)}`, { fill: COL.ink }),
+    redraw(g, ...a.parts,
+      a.path([[lo, my + slope * (lo - mx)], [hi, my + slope * (hi - mx)]], INK, 1.3, '5 4'),
+      ...dots,
+      ...(p66 ? [ink(a.X(held(p66.first)) + 8, a.Y(p66.safe) + 11, '1966', { color: deep(COL.bad), edge })] : []),
+      ...(p82 ? [ink(a.X(held(p82.first)) - 8, a.Y(p82.safe) - 1, '1982', { color: deep(COL.gains), edge, anchor: 'end' })] : []),
+      ink(LEFT, 283, `Correlation ${r.toFixed(2)}`, { as: 'title' }), soft(RIGHT, 283, '1 would put every dot on one line', { anchor: 'end' }),
     );
     seen.add(n);
     f.readout.textContent = n === 30

@@ -6,16 +6,21 @@
 // ridges raise the sea.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { line as rule, redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, player, slider } from './kit';
+import { INK, LOOK, SOFT } from './look';
+import { FILL } from './pieces';
 import {
   AHEAD, OLDEST, PALEOMAP_CREDIT, anchor, between, carried, centreAt, drawn, globeView, km, land, onPlateModel, plateOf,
   rotationAt, worldClip, worldView, WORLD_ASPECT, xyz, type V3,
 } from './paleomap';
 
-const SEA = '#dfeaf0';
-const SHELF_FILL = '#e9dfc9';
-const LAND_FILL = '#bfa982';
+const SEA = '#cddfe4';
+const SHELF_FILL = '#eae4d6';
+const LAND_FILL = '#bba27a';
+const BLUE = LOOK.deep(COL.water);
+const RED = LOOK.deep(COL.heat);
+const PURPLE = LOOK.deep(COL.old);
 
 // ---- Grouping plates by how they moved -------------------------------------------------------
 
@@ -38,7 +43,7 @@ function movedWith(p: number, ref: number, t1: number, t2: number, tol = 10): bo
 const SIDES = [
   { name: 'Laurentia', ref: 'gros_morne', color: COL.young },
   { name: 'Avalonia', ref: 'wales', color: COL.old },
-  { name: 'Baltica', ref: 'scania', color: '#8a7fb8' },
+  { name: 'Baltica', ref: 'scania', color: '#b7a9e0' },
 ] as const;
 const sideCache = new Map<number, string | null>();
 function sideOf(p: number): string | null {
@@ -55,13 +60,17 @@ const PARADOXIDES = ['newfoundland_e', 'boston', 'wales', 'scania'];
 
 export const iapetusFigure = figure(['iapetus'], (ctx, t) => {
   const W = 400;
-  const H = 300;
-  const f = frame(W, H, 4);
+  const H = 256;
+  const END_H = 304;
+  const f = LOOK.frame(W, END_H, 4);
+  f.svg.setAttribute('aria-label', 'The North Atlantic region on a globe, its lands colored by the side of the old Iapetus Ocean they moved with, and marks where two kinds of trilobites are found.');
   return onPlateModel(t, f, () => {
     const g = svg('g');
     const clipId = `iapetus-clip-${Math.random().toString(36).slice(2, 8)}`;
     f.svg.append(svg('defs', {}, svg('clipPath', { id: clipId }, svg('rect', { x: 0, y: 0, width: W, height: H }))), g);
     g.setAttribute('clip-path', `url(#${clipId})`);
+    const over = svg('g');
+    f.svg.append(over);
     const START = 0;
     const END = 500;
     let ma = 0;
@@ -69,6 +78,7 @@ export const iapetusFigure = figure(['iapetus'], (ctx, t) => {
       const mid = between(anchor('gros_morne', ma), anchor('newfoundland_e', ma), 0.5);
       const view = globeView(W / 2, H / 2 + 6, 300, mid);
       const parts: SVGElement[] = [svg('rect', { x: 0, y: 0, width: W, height: H, fill: SEA })];
+      const names: SVGElement[] = [];
       // Lines of latitude, every 15°.
       for (let lat = -75; lat <= 75; lat += 15) {
         const pts: V3[] = [];
@@ -79,7 +89,7 @@ export const iapetusFigure = figure(['iapetus'], (ctx, t) => {
         parts.push(svg('path', { d, fill: 'none', stroke: lat === 0 ? '#9fb7c6' : '#fff', 'stroke-width': lat === 0 ? 1.2 : 0.8, 'stroke-dasharray': lat === 0 ? '5 3' : '' }));
         if (lat === 0) {
           const vis = ps.filter((p) => p[2] && p[0] > 10 && p[0] < W - 60 && p[1] > 20 && p[1] < H - 10);
-          if (vis.length) parts.push(small(vis[vis.length - 1][0], vis[vis.length - 1][1] - 4, 'equator', { soft: true, halo: SEA }));
+          if (vis.length) names.push(LOOK.soft(vis[vis.length - 1][0], vis[vis.length - 1][1] - 5, 'equator', { edge: SEA }));
         }
       }
       // Shelf, then land, coloured by the side of Iapetus each piece was on.
@@ -90,43 +100,44 @@ export const iapetusFigure = figure(['iapetus'], (ctx, t) => {
       };
       for (const s of carried(land(), ma)) add(sideOf(s.p) ?? LAND_FILL, 'land', s.pts);
       for (const [key, v] of groups) {
-        parts.push(svg('path', { d: view.rings(v.land), fill: key, stroke: COL.ink, 'stroke-width': 0.4, 'stroke-opacity': 0.5, 'fill-opacity': key === LAND_FILL ? 0.8 : 0.85 }));
+        parts.push(svg('path', { d: view.rings(v.land), fill: key, stroke: INK, 'stroke-width': 0.4, 'stroke-opacity': 0.5, 'fill-opacity': key === LAND_FILL ? 0.75 : 0.95 }));
       }
+      parts.push(...names);
       // The trilobites.
       const mark = (name: string, kind: 'o' | 'p') => {
         const [x, y, front] = view.at(anchor(name, ma));
         if (!front) return [];
         return kind === 'o'
-          ? [svg('circle', { cx: x, cy: y, r: 4.5, fill: '#fff', stroke: COL.ink, 'stroke-width': 1.6 })]
-          : [svg('rect', { x: x - 4, y: y - 4, width: 8, height: 8, fill: COL.ink, stroke: '#fff', 'stroke-width': 1, transform: `rotate(45 ${x} ${y})` })];
+          ? [svg('circle', { cx: x, cy: y, r: 6, fill: '#fff', stroke: INK, 'stroke-width': 2 })]
+          : [svg('rect', { x: x - 5, y: y - 5, width: 10, height: 10, fill: INK, stroke: '#fff', 'stroke-width': 1.4, transform: `rotate(45 ${x} ${y})` })];
       };
       for (const n of OLENELLUS) parts.push(...mark(n, 'o'));
       for (const n of PARADOXIDES) parts.push(...mark(n, 'p'));
       // Names that move with their land.
       const name = (where: string, text: string, color: string, dy = 0) => {
         const [x, y, front] = view.at(anchor(where, ma));
-        return front && x > 30 && x < W - 30 && y > 30 && y < H - 30 ? [small(x, y + dy, text, { bold: true, anchor: 'middle', fill: color, halo: '#fff' })] : [];
+        return front && x > 30 && x < W - 30 && y > 30 && y < H - 30 ? [LOOK.ink(x, y + dy, text, { anchor: 'middle', color, edge: '#fffaf0' })] : [];
       };
       parts.push(
-        ...name('laurentia', ma > 300 ? 'Laurentia' : 'North America', COL.ink),
-        ...name('baltica', ma > 300 ? 'Baltica' : 'Europe', COL.ink, 14),
-        ...name('africa', ma > 300 ? 'Gondwana' : 'Africa', COL.ink),
+        ...name('laurentia', ma > 300 ? 'Laurentia' : 'North America', INK),
+        ...name('baltica', ma > 300 ? 'Baltica' : 'Europe', INK, 18),
+        ...name('africa', ma > 300 ? 'Gondwana' : 'Africa', INK),
       );
       if (ma > 445) {
         const [x, y, front] = view.at(between(anchor('gros_morne', ma), anchor('newfoundland_e', ma)));
-        if (front) parts.push(label(x, y, 'Iapetus Ocean', { anchor: 'middle', fill: COL.water, bold: true, halo: SEA, attrs: { 'font-style': 'italic' } }));
+        if (front) parts.push(LOOK.ink(x, y, 'Iapetus Ocean', { as: 'title', anchor: 'middle', color: BLUE, edge: SEA }));
       } else if (ma < 170) {
         const [x, y, front] = view.at(between(anchor('newfoundland_e', ma), anchor('wales', ma)));
-        if (front) parts.push(label(x, y + 30, 'Atlantic', { anchor: 'middle', fill: COL.water, bold: true, halo: SEA, attrs: { 'font-style': 'italic' } }));
+        if (front) parts.push(LOOK.ink(x, y + 34, 'Atlantic', { as: 'title', anchor: 'middle', color: BLUE, edge: SEA }));
       }
-      // The key.
-      parts.push(
-        svg('rect', { x: 6, y: H - 50, width: 176, height: 44, rx: 4, fill: '#fff', opacity: 0.85 }),
-        svg('circle', { cx: 16, cy: H - 38, r: 4.5, fill: '#fff', stroke: COL.ink, 'stroke-width': 1.6 }),
-        small(26, H - 35, 'Olenellus trilobites', { bold: true }),
-        svg('rect', { x: 12, y: H - 22, width: 8, height: 8, fill: COL.ink, transform: `rotate(45 16 ${H - 18})` }),
-        small(26, H - 15, 'Paradoxides trilobites', { bold: true }),
-        label(W - 8, 18, ma < 0.5 ? 'Today' : `${Math.round(ma)} million years ago`, { anchor: 'end', bold: true, halo: SEA }),
+      const [ky, ky2] = [H + 21, H + 41];
+      const box = (x: number, y: number, fill: string, text: string) => [svg('rect', { x, y: y - 10, width: 14, height: 11, rx: 2, fill }), LOOK.soft(x + 19, y, text, { color: INK })];
+      over.replaceChildren(
+        rule(0, H, W, H, INK, 1.2),
+        svg('circle', { cx: 18, cy: ky - 4, r: 6, fill: '#fff', stroke: INK, 'stroke-width': 2 }), LOOK.soft(31, ky, 'Olenellus trilobites', { color: INK }),
+        svg('rect', { x: 13, y: ky2 - 9, width: 10, height: 10, fill: INK, transform: `rotate(45 18 ${ky2 - 4})` }), LOOK.soft(31, ky2, 'Paradoxides trilobites', { color: INK }),
+        ...box(190, ky, SIDES[0].color, 'Laurentia'), ...box(296, ky, SIDES[1].color, 'Avalonia'), ...box(190, ky2, SIDES[2].color, 'Baltica'),
+        LOOK.ink(12, 24, ma < 0.5 ? 'Today' : `${Math.round(ma)} million years ago`, { as: 'title', edge: SEA }),
       );
       redraw(g, ...parts);
       const width = km(anchor('gros_morne', ma), anchor('newfoundland_e', ma));
@@ -170,13 +181,15 @@ const DECCAN_DIP = Math.round(dipAt(DECCAN_THEN));
 export const dipFigure = figure(['deccan'], (ctx, t) => {
   void ctx;
   const W = 400;
-  const H = 250;
-  const f = frame(W, H, 3);
+  const H = 268;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'Left, the globe with its magnetic field lines and a compass needle at a chosen latitude. Right, the same needle against the level ground, beside the direction frozen into the Deccan lavas.');
   const g = svg('g');
-  f.svg.append(g);
-  const cx = 120;
-  const cy = 125;
-  const R = 78;
+  const field = svg('g', { 'clip-path': 'url(#dip-left)' });
+  f.svg.append(svg('defs', {}, svg('clipPath', { id: 'dip-left' }, svg('rect', { x: 0, y: 0, width: 208, height: H }))), field, g);
+  const cx = 96;
+  const cy = 134;
+  const R = 66;
   let lat = DECCAN_NOW;
   // Field lines of a dipole: r = L cos² latitude.
   const lines: SVGElement[] = [];
@@ -190,16 +203,17 @@ export const dipFigure = figure(['deccan'], (ctx, t) => {
         const y = cy - r * Math.sin((a * Math.PI) / 180);
         d += `${d ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
       }
-      lines.push(svg('path', { d, fill: 'none', stroke: COL.pressure, 'stroke-width': 0.9, opacity: 0.55 }));
+      lines.push(svg('path', { d, fill: 'none', stroke: LOOK.deep(COL.pressure), 'stroke-width': 1, opacity: 0.5 }));
     }
   }
+  field.append(...lines);
   const needle = (x: number, y: number, len: number, dip: number, tilt: number, color: string, w = 3) => {
     // Along the ground (tilted by `tilt` radians, the local horizontal), north to the left as drawn on the globe's right side.
     const a = tilt + (dip * Math.PI) / 180;
     const dx = Math.cos(a) * len;
     const dy = Math.sin(a) * len;
     return [
-      svg('line', { x1: x, y1: y, x2: x - dx, y2: y - dy, stroke: '#9aa3ab', 'stroke-width': w, 'stroke-linecap': 'round' }),
+      svg('line', { x1: x, y1: y, x2: x - dx, y2: y - dy, stroke: '#a3a7aa', 'stroke-width': w, 'stroke-linecap': 'round' }),
       svg('line', { x1: x + dx, y1: y + dy, x2: x, y2: y, stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' }),
     ];
   };
@@ -209,44 +223,42 @@ export const dipFigure = figure(['deccan'], (ctx, t) => {
     const px = cx + R * Math.cos(a);
     const py = cy - R * Math.sin(a);
     // Big dial on the right: the ground level, the needle now, and the lava's needle.
-    const bx = 300;
-    const by = 118;
+    const bx = 304;
+    const by = 140;
     const L = 62;
     const match = Math.abs(lat - DECCAN_THEN) <= 2;
     redraw(g,
-      ...lines,
-      svg('circle', { cx, cy, r: R, fill: '#e8dcc4', stroke: COL.ink, 'stroke-width': 1.2 }),
-      svg('line', { x1: cx, y1: cy - R - 12, x2: cx, y2: cy + R + 12, stroke: COL.soft, 'stroke-width': 0.8, 'stroke-dasharray': '3 3' }),
-      small(cx, cy - R - 16, 'N', { anchor: 'middle', bold: true }),
-      small(cx, cy + R + 24, 'S', { anchor: 'middle', bold: true }),
-      svg('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: COL.soft, 'stroke-width': 0.8 }),
-      small(cx - R + 4, cy - 4, 'equator', { soft: true }),
-      svg('circle', { cx: px, cy: py, r: 4, fill: COL.heat }),
+      svg('circle', { cx, cy, r: R, fill: '#e6e2d8', stroke: INK, 'stroke-width': 1.3 }),
+      svg('line', { x1: cx, y1: cy - R - 12, x2: cx, y2: cy + R + 12, stroke: SOFT, 'stroke-width': 1, 'stroke-dasharray': '3 3' }),
+      LOOK.ink(cx, cy - R - 17, 'N', { anchor: 'middle' }),
+      LOOK.ink(cx, cy + R + 26, 'S', { anchor: 'middle' }),
+      svg('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: SOFT, 'stroke-width': 1 }),
+      LOOK.soft(cx - R + 5, cy - 5, 'equator'),
+      svg('circle', { cx: px, cy: py, r: 4.6, fill: COL.heat, stroke: '#fff', 'stroke-width': 1.2 }),
       ...(() => {
         // The needle beside the point: north end along the field, north and (in the north) down.
         const ii = (I * Math.PI) / 180;
         const ux = Math.cos(ii) * -Math.sin(a) + Math.sin(ii) * -Math.cos(a);
         const uy = Math.cos(ii) * -Math.cos(a) + Math.sin(ii) * Math.sin(a);
-        const nx = px + Math.cos(a) * 16;
-        const ny = py - Math.sin(a) * 16;
+        const nx = px + Math.cos(a) * 20;
+        const ny = py - Math.sin(a) * 20;
         return [
-          svg('line', { x1: nx, y1: ny, x2: nx - ux * 11, y2: ny - uy * 11, stroke: '#9aa3ab', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
-          svg('line', { x1: nx, y1: ny, x2: nx + ux * 11, y2: ny + uy * 11, stroke: COL.heat, 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+          svg('line', { x1: nx, y1: ny, x2: nx - ux * 14, y2: ny - uy * 14, stroke: '#a3a7aa', 'stroke-width': 3.4, 'stroke-linecap': 'round' }),
+          svg('line', { x1: nx, y1: ny, x2: nx + ux * 14, y2: ny + uy * 14, stroke: COL.heat, 'stroke-width': 3.4, 'stroke-linecap': 'round' }),
         ];
       })(),
-      // The dial.
-      svg('line', { x1: bx - L - 14, y1: by, x2: bx + L + 14, y2: by, stroke: COL.mud, 'stroke-width': 2 }),
-      svg('rect', { x: bx - L - 14, y: by, width: 2 * L + 28, height: 10, fill: '#e8dcc4' }),
-      small(bx + L + 14, by + 22, 'ground', { anchor: 'end', soft: true }),
-      small(bx - L - 14, by - 6, '← north', { soft: true }),
-      small(bx, by + 88, 'coloured end: the end that points north', { anchor: 'middle', soft: true }),
-      ...needle(bx, by, L, -DECCAN_DIP, Math.PI, COL.old, 5).map((n) => { n.setAttribute('opacity', '0.55'); return n; }),
-      ...needle(bx, by, L, -I, Math.PI, COL.heat, 3),
-      svg('circle', { cx: bx, cy: by, r: 3.5, fill: COL.ink }),
-      small(bx, 30, `Needle here: dips ${Math.abs(Math.round(I))}° ${I >= 0 ? 'down' : 'up'}`, { anchor: 'middle', bold: true, fill: COL.heat }),
-      small(bx, 44, `Deccan lava: ${Math.abs(DECCAN_DIP)}° up`, { anchor: 'middle', bold: true, fill: COL.old }),
-      small(bx, by + 60, `${Math.abs(lat)}° ${lat >= 0 ? 'N' : 'S'}`, { anchor: 'middle', bold: true }),
-      small(bx, by + 74, 'tan(dip) = 2 × tan(latitude)', { anchor: 'middle', soft: true }),
+      // The dial: the ground at that place, laid level.
+      svg('rect', { x: 214, y: by, width: 180, height: 84, fill: COL.landCrust, opacity: 0.45 }),
+      rule(214, by, 394, by, INK, 1.6),
+      LOOK.soft(218, by - 7, '← north'),
+      LOOK.soft(390, by + 16, 'ground', { anchor: 'end' }),
+      ...needle(bx, by, L, -DECCAN_DIP, Math.PI, COL.old, 9).map((n) => { n.setAttribute('opacity', '0.5'); return n; }),
+      ...needle(bx, by, L, -I, Math.PI, COL.heat, 4),
+      svg('circle', { cx: bx, cy: by, r: 4, fill: INK }),
+      LOOK.ink(212, 24, `${Math.abs(lat)}°${lat === 0 ? '' : lat > 0 ? ' N' : ' S'}: needle ${Math.abs(I) < 1 ? 'is level' : `dips ${Math.abs(Math.round(I))}° ${I > 0 ? 'down' : 'up'}`}`, { color: RED }),
+      LOOK.ink(212, 42, `Deccan lava: ${Math.abs(DECCAN_DIP)}° up`, { color: PURPLE }),
+      LOOK.soft(304, by + 100, 'colored end: points north', { anchor: 'middle' }),
+      LOOK.soft(304, by + 116, 'tan(dip) = 2 × tan(latitude)', { anchor: 'middle' }),
     );
     f.readout.textContent = match
       ? `At ${Math.abs(lat)}° S the north end of the needle points ${Math.abs(Math.round(I))}° up, as it does in the lava. The Deccan lavas cooled about ${Math.abs(DECCAN_THEN)}° south of the equator, some ${Math.round(((DECCAN_NOW - DECCAN_THEN) * 111.2) / 100) * 100} km south of where they are now.`
@@ -316,10 +328,10 @@ const BARS: { row: number; from: number; to: number; text: string; color: string
   { row: 0, from: 1000, to: 750, text: 'Rodinia', color: COL.old },
   { row: 0, from: 330, to: 175, text: 'Pangaea', color: COL.heat },
   { row: 1, from: 560, to: 175, text: 'Gondwana', color: COL.young },
-  { row: 2, from: 717, to: 635, text: 'Snowball', color: '#7fa7c4' },
-  { row: 2, from: 450, to: 440, text: '', color: '#7fa7c4' },
-  { row: 2, from: 340, to: 260, text: 'ice', color: '#7fa7c4' },
-  { row: 2, from: 34, to: 0, text: '', color: '#7fa7c4' },
+  { row: 2, from: 717, to: 635, text: 'Snowball', color: '#8fbad4' },
+  { row: 2, from: 450, to: 440, text: '', color: '#8fbad4' },
+  { row: 2, from: 340, to: 260, text: '', color: '#8fbad4' },
+  { row: 2, from: 34, to: 0, text: '', color: '#8fbad4' },
 ];
 /** The five great mass extinctions, million years ago. */
 const EXTINCTIONS = [445, 372, 252, 201, 66];
@@ -353,14 +365,15 @@ const storyAt = (ma: number) => STORY.find(([from], i) => ma <= from && (i === S
 
 export const supercontinentsFigure = figure(['played'], (ctx, t) => {
   const W = 400;
-  const MAPW = 392;
+  const MAPW = 388;
   const MAPH = MAPW / WORLD_ASPECT;
-  const TOP = 24;
+  const TOP = 34;
   const TL = TOP + MAPH + 12;
-  const H = TL + 74;
-  const f = frame(W, H, 4);
+  const H = TL + 98;
+  const f = LOOK.frame(W, H, 5);
+  f.svg.setAttribute('aria-label', 'A world map of the continents moving through a billion years, over a timeline of the supercontinents, the times of ice and the five great mass extinctions.');
   return onPlateModel(t, f, () => {
-    const clipView = worldView(4, TOP, MAPW, 0);
+    const clipView = worldView(6, TOP, MAPW, 0);
     const clip = worldClip(f.svg, clipView);
     const landClipId = `land-clip-${Math.random().toString(36).slice(2, 8)}`;
     const landClipPath = svg('path', { d: '' });
@@ -373,26 +386,25 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
     const span = START + AHEAD;
     let ma = START;
     // The timeline's scale.
-    const tx0 = 46;
-    const tx1 = W - 10;
+    const tx0 = 78;
+    const tx1 = W - 12;
     const tx = (a: number) => tx0 + ((START - a) / span) * (tx1 - tx0);
-    const rowY = (r: number) => TL + 12 + r * 12;
+    const rowY = (r: number) => TL + 8 + r * 16;
     const timeline: SVGElement[] = [
-      small(4, rowY(0) + 3, 'Land', { soft: true }),
-      small(4, rowY(2) + 3, 'Ice', { soft: true }),
-      small(4, rowY(3) + 6, 'Extinctions', { soft: true, attrs: { 'font-size': 8 } }),
+      ...['Land', '', 'Ice', 'Extinctions'].map((text, r) => LOOK.soft(8, rowY(r) + 4, text)),
+      ...[0, 1, 2, 3].map((r) => rule(tx0, rowY(r) + 8, tx1, rowY(r) + 8, INK, 0.8, { opacity: 0.18 })),
       ...BARS.flatMap((b) => [
-        svg('rect', { x: tx(b.from), y: rowY(b.row) - 4, width: Math.max(2, tx(b.to) - tx(b.from)), height: 8, rx: 2, fill: b.color, opacity: 0.8 }),
-        b.text ? small(tx(b.from) + 3, rowY(b.row) + 3, b.text, { fill: b.row === 2 ? COL.ink : '#fff', bold: true, attrs: { 'font-size': 8 } }) : null,
-      ].filter((x): x is SVGElement => !!x)),
-      ...EXTINCTIONS.map((e) => svg('path', { d: `M${tx(e) - 3},${rowY(3) - 1}l6,6m0,-6l-6,6`, stroke: COL.bad, 'stroke-width': 1.6 })),
-      svg('line', { x1: tx0, y1: rowY(3) + 12, x2: tx1, y2: rowY(3) + 12, stroke: COL.soft, 'stroke-width': 0.8 }),
-      ...[1000, 750, 500, 250, 0].map((a) => small(tx(a), rowY(3) + 22, a === 0 ? 'today' : `${a}`, { anchor: 'middle', soft: true })),
-      svg('rect', { x: tx(0), y: rowY(0) - 6, width: tx1 - tx(0), height: rowY(3) + 6 - rowY(0) + 6, fill: COL.paper, opacity: 0.0, stroke: COL.soft, 'stroke-dasharray': '2 2', 'stroke-width': 0.6 }),
+        svg('rect', { x: tx(b.from), y: rowY(b.row) - 7, width: Math.max(3, tx(b.to) - tx(b.from)), height: 14, rx: 2, fill: b.color, opacity: 0.55 }),
+        ...(b.text ? [LOOK.ink(tx(b.from) + 4, rowY(b.row) + 4, b.text, { color: INK })] : []),
+      ]),
+      ...EXTINCTIONS.map((e) => svg('path', { d: `M${tx(e) - 4},${rowY(3) - 4}l8,8m0,-8l-8,8`, stroke: COL.bad, 'stroke-width': 2.4 })),
+      rule(tx0, rowY(3) + 10, tx1, rowY(3) + 10, INK, 1.3),
+      ...[1000, 750, 500, 250, 0].flatMap((a) => [rule(tx(a), rowY(3) + 10, tx(a), rowY(3) + 15, INK, 1.2), LOOK.soft(tx(a), rowY(3) + 28, a === 0 ? 'today' : `${a}`, { anchor: 'middle' })]),
+      LOOK.soft(8, rowY(3) + 28, 'Myr ago'),
     ];
     const paint = () => {
       const lon0 = centreAt(ma);
-      const view = worldView(4, TOP, MAPW, lon0);
+      const view = worldView(6, TOP, MAPW, lon0);
       const { shelf, land } = drawn(view.rings, ma);
       landClipPath.setAttribute('d', land);
       const ice = ICE.filter((i) => ma <= i.from && ma >= i.to);
@@ -412,7 +424,7 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
       redraw(map,
         svg('path', { d: view.outline, fill: SEA }),
         ...[-60, -30, 30, 60].map((lat) => svg('path', { d: view.parallel(lat), stroke: '#fff', 'stroke-width': 0.8, fill: 'none' })),
-        svg('path', { d: view.parallel(0), stroke: '#9fb7c6', 'stroke-width': 1, 'stroke-dasharray': '5 3', fill: 'none' }),
+        svg('path', { d: view.parallel(0), stroke: '#7f9fae', 'stroke-width': 1.2, 'stroke-dasharray': '5 3', fill: 'none' }),
         svg('path', { d: shelf, fill: SHELF_FILL }),
         svg('path', { d: land, fill: LAND_FILL }),
         ...iceParts,
@@ -428,26 +440,27 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
         if (x < 8 || x > W - 8 || y < TOP + 4 || y > TOP + MAPH - 2) continue;
         if (tag.kind === 'event') {
           tags.push(
-            svg('path', { d: `M${x},${y - 5}l5,8h-10z`, fill: COL.heat, stroke: '#fff', 'stroke-width': 1 }),
-            small(x, y + 14, tag.text, { anchor: 'middle', bold: true, fill: COL.heat, halo: '#fff' }),
+            svg('path', { d: `M${x},${y - 7}l7,11h-14z`, fill: COL.heat, stroke: '#fff', 'stroke-width': 1.2 }),
+            LOOK.ink(Math.max(64, Math.min(W - 64, x)), y + 18, tag.text, { anchor: 'middle', color: RED, edge: '#fffaf0' }),
           );
         } else if (tag.kind === 'sea') {
-          tags.push(small(x, y, tag.text, { anchor: 'middle', bold: true, fill: COL.water, halo: SEA, attrs: { 'font-style': 'italic' } }));
+          tags.push(LOOK.soft(Math.max(40, Math.min(W - 40, x)), y, tag.text, { anchor: 'middle', color: BLUE, edge: SEA }));
         } else {
-          tags.push(label(x, y, tag.text, { anchor: 'middle', bold: true, halo: '#fff' }));
+          tags.push(LOOK.ink(x, y, tag.text, { anchor: 'middle', edge: '#fffaf0' }));
         }
       }
       const iceName = ice.length ? ice[ice.length - 1].name : '';
       redraw(over,
-        svg('path', { d: view.outline, fill: 'none', stroke: COL.soft, 'stroke-width': 0.8 }),
+        svg('path', { d: view.outline, fill: 'none', stroke: SOFT, 'stroke-width': 1 }),
         ...tags,
-        label(W - 6, 15, ma < -0.5 ? `${Math.round(-ma)} million years ahead` : ma < 0.5 ? 'Today' : `${Math.round(ma)} million years ago`, { anchor: 'end', bold: true }),
-        iceName ? small(6, 15, iceName, { bold: true, fill: COL.water }) : null as unknown as SVGElement,
+        LOOK.ink(12, 24, ma < -0.5 ? `${Math.round(-ma)} million years ahead` : ma < 0.5 ? 'Today' : `${Math.round(ma)} million years ago`, { as: 'title' }),
+        iceName ? LOOK.ink(W - 12, 24, iceName, { anchor: 'end', color: BLUE }) : null,
       );
       redraw(line,
         ...timeline,
-        svg('line', { x1: tx(ma), y1: rowY(0) - 8, x2: tx(ma), y2: rowY(3) + 12, stroke: COL.ink, 'stroke-width': 1.5 }),
-        svg('path', { d: `M${tx(ma) - 4},${rowY(0) - 12}h8l-4,5z`, fill: COL.ink }),
+        svg('line', { x1: tx(ma), y1: rowY(0) - 9, x2: tx(ma), y2: rowY(3) + 10, stroke: '#ffffff', 'stroke-width': 4 }),
+        svg('line', { x1: tx(ma), y1: rowY(0) - 9, x2: tx(ma), y2: rowY(3) + 10, stroke: INK, 'stroke-width': 2 }),
+        svg('path', { d: `M${tx(ma) - 6},${rowY(0) - 17}h12l-6,9z`, fill: INK }),
       );
       f.readout.textContent = storyAt(ma);
       if (ma <= 0 && t.goal === 'played') t.done();
@@ -474,41 +487,39 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
 // ---- The Wilson cycle ---------------------------------------------------------------------------
 
 export const wilsonStill = () => {
-  const W = 400;
-  const H = 300;
-  const { node, svg: s } = still(W, H);
+  const { node, svg: s } = LOOK.still(400, 424);
   const PW = 124;
-  const PH = 118;
   const C = COL.landCrust;
   const OC = COL.oceanCrust;
   // In each panel's own coordinates y is sea level + 8: land tops sit at y - 8, the crust ends by
   // y + 24, the stiff mantle lid that makes up the rest of the plate ends at y + 34, and the hot,
   // solid, slowly creeping mantle fills only what lies below that. Nothing hot shows above ground.
-  const panel = (i: number, title: string, where: string, draw: (x: number, y: number) => SVGElement[]) => {
-    const x = 6 + (i % 3) * (PW + 8);
-    const y = 6 + Math.floor(i / 3) * (PH + 30);
-    const g = y + 50;
+  // Two panels to a row, so every word can be read on a phone.
+  const panel = (i: number, title: string, where: string, draw: (x: number, y: number) => SVGElement[], words: readonly [number, number, string, string?][] = []) => {
+    const [x, y] = [10 + (i % 2) * 194, 24 + Math.floor(i / 2) * 140];
+    const [sx, sy] = [1.5, 1.08];
+    const art = svg('g', { transform: `translate(${x} ${y + 46}) scale(${sx} ${sy})` },
+      svg('clipPath', { id: 'wilson-panel' }, svg('rect', { x: 0, y: -40, width: PW, height: 100 })),
+      svg('rect', { x: 0, y: 34, width: PW, height: 26, fill: COL.mantle }),
+      svg('rect', { x: 0, y: 22, width: PW, height: 12, fill: COL.lid }),
+      svg('g', { 'clip-path': 'url(#wilson-panel)' }, ...draw(0, 0)));
     return [
-      svg('rect', { x, y: g + 34, width: PW, height: PH - 84, fill: COL.mantle }),
-      svg('rect', { x, y: g + 22, width: PW, height: 12, fill: COL.lid }),
-      ...draw(x, g),
-      small(x, y + 8, `${i + 1}. ${title}`, { bold: true }),
-      small(x, y + PH + 12, where, { soft: true }),
+      art,
+      ...words.map(([wx, wy, text, color]) => LOOK.ink(x + wx * sx, y + 46 + wy * sy, text, { color: color ?? INK })),
+      LOOK.ink(x, y - 6, `${i + 1}. ${title}`), LOOK.soft(x, y + 10, where),
     ];
   };
-  const sea = (x: number, y: number, x1: number, x2: number, depth = 26) => svg('rect', { x: x + x1, y: y - 8, width: x2 - x1, height: depth, fill: SEA });
-  const block = (pts: [number, number][], fill: string, stroke: string = COL.ink) => svg('path', { d: `M${pts.map((p) => p.join(',')).join('L')}Z`, fill, stroke, 'stroke-width': 0.6 });
+  const sea = (x: number, y: number, x1: number, x2: number, depth = 26) => svg('rect', { x: x + x1, y: y - 8, width: x2 - x1, height: depth, fill: FILL.water });
+  const block = (pts: [number, number][], fill: string, stroke: string = '#fff4dc') => svg('path', { d: `M${pts.map((p) => p.join(',')).join('L')}Z`, fill, stroke, 'stroke-width': 0.6 });
   /** Hot mantle welling up into the thinned lid under a rift or ridge at x + cx, never above the crust's base. */
   const upwell = (x: number, y: number, cx: number, half: number, top: number) => block([[x + cx - half, y + 34], [x + cx, y + top], [x + cx + half, y + 34]], COL.mantle, 'none');
   s.append(
     ...panel(0, 'A continent rifts', 'East Africa today', (x, y) => [
-      upwell(x, y, 60, 24, 24),
+      upwell(x, y, 60, 24, 19),
       block([[x, y - 8], [x + 52, y - 8], [x + 58, y + 2], [x + 62, y + 2], [x + 66, y - 8], [x + PW, y - 8], [x + PW, y + 24], [x + 72, y + 24], [x + 60, y + 20], [x + 48, y + 24], [x, y + 24]], C),
-      svg('path', { d: `M${x + 55},${y - 8}l5,-9l5,9z`, fill: COL.heat }),
-      svg('path', { d: `M${x + 60},${y + 64}V${y + 30}`, stroke: COL.heat, 'stroke-width': 3, fill: 'none', opacity: 0.6 }),
-      small(x + PW - 3, y + 31, 'plate', { anchor: 'end', fill: '#fff' }),
-      small(x + 3, y + 64, 'mantle', { soft: true }),
-    ]),
+      svg('path', { d: `M${x + 56},${y + 2}l4,-8l4,8z`, fill: COL.heat }),
+      svg('path', { d: `M${x + 60},${y + 56}V${y + 28}`, stroke: COL.heat, 'stroke-width': 3, fill: 'none', opacity: 0.6 }),
+    ], [[3, 10, 'crust'], [3, 32.5, 'stiff lid', '#ffffff'], [3, 52, 'hot mantle']]),
     ...panel(1, 'A narrow sea', 'The Red Sea', (x, y) => [
       upwell(x, y, 62, 18, 22),
       sea(x, y, 44, 80),
@@ -523,30 +534,28 @@ export const wilsonStill = () => {
       block([[x, y - 8], [x + 18, y - 8], [x + 24, y + 16], [x + 24, y + 24], [x, y + 24]], C),
       block([[x + PW - 18, y - 8], [x + PW, y - 8], [x + PW, y + 24], [x + PW - 24, y + 24], [x + PW - 24, y + 16]], C),
       block([[x + 24, y + 16], [x + 58, y + 10], [x + 62, y + 8], [x + 66, y + 10], [x + PW - 24, y + 16], [x + PW - 24, y + 22], [x + 24, y + 22]], OC),
-      svg('path', { d: `M${x + 50},${y + 50}h-14m0,0l4,-3m-4,3l4,3M${x + 74},${y + 50}h14m0,0l-4,-3m4,3l-4,3`, stroke: COL.ink, 'stroke-width': 1, fill: 'none' }),
+      svg('path', { d: `M${x + 50},${y + 50}h-14m0,0l4,-3m-4,3l4,3M${x + 74},${y + 50}h14m0,0l-4,-3m4,3l-4,3`, stroke: INK, 'stroke-width': 1.8, fill: 'none' }),
     ]),
-    ...panel(3, 'Old floor sinks', 'The Andes, the Pacific rim', (x, y) => [
+    ...panel(3, 'Old floor sinks', 'The Andes, round the Pacific', (x, y) => [
       sea(x, y, 0, 86),
       block([[x + 74, y + 22], [x + 102, y + 64], [x + 95, y + 68], [x + 86, y + 68], [x + 67, y + 34], [x, y + 34], [x, y + 22]], COL.lid, 'none'),
       block([[x + 86, y - 8], [x + PW, y - 8], [x + PW, y + 24], [x + 84, y + 24], [x + 80, y + 14]], C),
       block([[x, y + 16], [x + 78, y + 16], [x + 110, y + 60], [x + 102, y + 64], [x + 74, y + 22], [x, y + 22]], OC),
       svg('path', { d: `M${x + 95},${y - 8}l5,-9l5,9z`, fill: COL.heat }),
-      small(x + 72, y + 12, 'trench', { anchor: 'end', soft: true }),
-    ]),
+    ], [[40, 11, 'trench', BLUE]]),
     ...panel(4, 'The ocean closes', 'The Mediterranean', (x, y) => [
       sea(x, y, 34, 86),
       block([[x + 74, y + 22], [x + 92, y + 60], [x + 82, y + 66], [x + 67, y + 34], [x + 40, y + 34], [x + 40, y + 22]], COL.lid, 'none'),
       block([[x, y - 8], [x + 34, y - 8], [x + 40, y + 16], [x + 40, y + 24], [x, y + 24]], C),
       block([[x + 86, y - 8], [x + PW, y - 8], [x + PW, y + 24], [x + 84, y + 24], [x + 80, y + 14]], C),
       block([[x + 40, y + 16], [x + 78, y + 16], [x + 100, y + 56], [x + 92, y + 60], [x + 74, y + 22], [x + 40, y + 22]], OC),
-      svg('path', { d: `M${x + 22},${y + 50}h12m0,0l-4,-3m4,3l-4,3`, stroke: COL.ink, 'stroke-width': 1, fill: 'none' }),
+      svg('path', { d: `M${x + 22},${y + 50}h12m0,0l-4,-3m4,3l-4,3`, stroke: INK, 'stroke-width': 1.8, fill: 'none' }),
     ]),
     ...panel(5, 'Continents collide', 'The Himalaya', (x, y) => [
       block([[x, y - 8], [x + 44, y - 8], [x + 52, y - 26], [x + 62, y - 34], [x + 72, y - 24], [x + 82, y - 12], [x + PW, y - 10], [x + PW, y + 34], [x + 60, y + 40], [x, y + 24]], C),
-      svg('path', { d: `M${x + 50},${y - 18}C${x + 56},${y} ${x + 60},${y + 20} ${x + 62},${y + 38}`, stroke: COL.ink, 'stroke-width': 1.2, 'stroke-dasharray': '3 2', fill: 'none' }),
-      small(x + 66, y + 16, 'suture', { soft: true }),
+      svg('path', { d: `M${x + 50},${y - 18}C${x + 56},${y} ${x + 60},${y + 20} ${x + 62},${y + 38}`, stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '3 2', fill: 'none' }),
       block([[x + 70, y + 44], [x + 96, y + 48], [x + 98, y + 64], [x + 92, y + 66]], OC),
-    ]),
+    ], [[68, 14, 'suture']]),
   );
   s.setAttribute('aria-label', 'The Wilson cycle in six cross-sections. In each, the plates (crust on a stiff mantle lid) lie on top and the hot but solid mantle lies below them. 1: a continent stretches and cracks along a rift valley, as in East Africa today, and hot mantle rises under the thinned plate. 2: the sea floods in and a narrow strip of new ocean floor forms, as in the Red Sea. 3: the ocean widens, with a spreading ridge in the middle and continents on either side, as in the Atlantic. 4: the old, cold ocean floor at one edge sinks down a trench under the continent, as along the Andes. 5: the ocean narrows as it is swallowed, as in the Mediterranean. 6: the continents collide, the ocean is gone, and a mountain range rises over the join, or suture, as in the Himalaya.');
   return { node };
@@ -571,19 +580,20 @@ const CRETACEOUS = 200;
 
 export const seaLevelFigure = figure(['flooded'], (_ctx, t) => {
   const W = 400;
-  const H = 250;
-  const f = frame(W, H, 3);
+  const H = 262;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'Left, the ocean floor from a ridge to its far edge, deepening with age, with today\u2019s shape dashed. Right, the edge of a continent with the sea standing against it and the Cretaceous shore marked.');
   const g = svg('g');
   f.svg.append(g);
   let rate = TODAY_RATE;
   // Left: the ocean floor from the ridge out, depth to 6.5 km. Right: the continent's edge, heights to 600 m.
-  const ox0 = 8;
-  const ox1 = 190;
-  const oy0 = 40;
-  const oy = (m: number) => oy0 + (m / 6500) * 150;
-  const cx0 = 212;
-  const cx1 = W - 8;
-  const cy = (m: number) => 150 - (m / 600) * 100;
+  const ox0 = 12;
+  const ox1 = 192;
+  const oy0 = 60;
+  const oy = (m: number) => oy0 + (m / 6500) * 164;
+  const cx0 = 210;
+  const cx1 = W - 12;
+  const cy = (m: number) => 166 - (m / 600) * 106;
   /** The continent's height, m, from its coast (0) inland (1). */
   const ground = (k: number) => -60 + 560 * k ** 1.15;
   const paint = () => {
@@ -600,7 +610,7 @@ export const seaLevelFigure = figure(['flooded'], (_ctx, t) => {
     };
     let land = `M${cx0},${cy(-150)}`;
     for (let i = 0; i <= 50; i++) land += `L${(cx0 + (i / 50) * (cx1 - cx0)).toFixed(1)},${cy(ground(i / 50)).toFixed(1)}`;
-    land += `L${cx1},${H - 30}L${cx0},${H - 30}Z`;
+    land += `L${cx1},${oy(6500)}L${cx0},${oy(6500)}Z`;
     // Where the shore stands now.
     let k = 0;
     while (k < 1 && ground(k) < rise) k += 0.002;
@@ -611,25 +621,29 @@ export const seaLevelFigure = figure(['flooded'], (_ctx, t) => {
     const flooded = Math.round((k * 2000) / 50) * 50;
     const match = Math.abs(rise - CRETACEOUS) <= 25;
     redraw(g,
-      small(ox0, 14, 'Ocean floor, ridge to far edge', { bold: true }),
-      small(ox0, 26, `3,000 km wide, down to 6.5 km deep`, { soft: true }),
-      svg('rect', { x: ox0, y: oy(0) - 1, width: ox1 - ox0, height: oy(6500) - oy(0), fill: SEA }),
-      svg('path', { d: `${floor(rate)}L${ox1},${oy(6500)}L${ox0},${oy(6500)}Z`, fill: '#4a4a5a' }),
-      svg('path', { d: floor(TODAY_RATE), fill: 'none', stroke: '#fff', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }),
-      small(ox0 + 4, oy(6500) - 6, `oldest floor ${Math.round(T)} Myr`, { fill: '#fff' }),
-      small(ox1 - 4, oy(2600) - 4, 'dashed: today’s rate', { anchor: 'end', soft: true }),
-      small(ox0 + 2, oy(2600) - 4, 'ridge', { soft: true }),
+      LOOK.ink(ox0, 22, 'The ocean floor'),
+      LOOK.soft(ox0, 38, 'ridge to edge, 3,000 km'),
+      svg('rect', { x: ox0, y: oy(0), width: ox1 - ox0, height: oy(6500) - oy(0), fill: FILL.water }),
+      svg('path', { d: `${floor(rate)}L${ox1},${oy(6500)}L${ox0},${oy(6500)}Z`, fill: COL.oceanCrust }),
+      svg('path', { d: floor(TODAY_RATE), fill: 'none', stroke: '#fff', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }),
+      rule(ox0, oy(0), ox1, oy(0), BLUE, 1.6),
+      LOOK.ink(ox0 + 8, oy(6500) - 9, `oldest ${Math.round(T)} million years`, { color: '#ffffff' }),
+      LOOK.soft(ox1 - 6, oy(1500), 'dashed: today’s', { anchor: 'end', color: INK }),
+      LOOK.soft(ox1 - 6, oy(1500) + 14, `${TODAY_RATE} cm a year`, { anchor: 'end', color: INK }),
+      LOOK.ink(ox0 + 5, oy(2600) - 7, 'ridge'),
+      LOOK.soft(ox0, H - 16, '0 to 6.5 km deep'),
       // The continent, zoomed.
-      small(cx0, 14, 'The continent’s edge, heights × 10', { bold: true }),
-      small(cx0, 26, '2,000 km inland', { soft: true }),
-      svg('rect', { x: cx0, y: cy(rise), width: cx1 - cx0, height: H - 30 - cy(rise), fill: SEA }),
-      svg('path', { d: land, fill: LAND_FILL }),
-      svg('line', { x1: cx0, y1: cy(0), x2: cx1, y2: cy(0), stroke: COL.soft, 'stroke-width': 0.8, 'stroke-dasharray': '3 3' }),
-      small(cx1, cy(0) + 12, 'today’s sea level', { anchor: 'end', soft: true }),
-      svg('line', { x1: cretX, y1: cy(CRETACEOUS) - 14, x2: cretX, y2: cy(CRETACEOUS) + 4, stroke: COL.fossil, 'stroke-width': 1.5 }),
-      small(cretX, cy(CRETACEOUS) - 18, 'Cretaceous shore', { anchor: 'middle', bold: true, fill: COL.fossil }),
-      svg('line', { x1: cx0, y1: cy(rise), x2: shoreX, y2: cy(rise), stroke: COL.water, 'stroke-width': 1.5 }),
-      label(cx0 + 4, H - 10, `Sea level ${rise >= 0 ? '+' : '−'}${Math.abs(Math.round(rise / 5) * 5)} m`, { bold: true, fill: COL.water }),
+      LOOK.ink(cx0, 22, 'The continent’s edge'),
+      LOOK.soft(cx0, 38, '2,000 km, heights × 10'),
+      svg('rect', { x: cx0, y: cy(rise), width: cx1 - cx0, height: Math.max(0, oy(6500) - cy(rise)), fill: FILL.water }),
+      svg('path', { d: land, fill: COL.landCrust }),
+      svg('path', { d: land.slice(land.indexOf('L') + 1).replace(/^/, 'M').split('L').slice(0, 51).join('L'), fill: 'none', stroke: INK, 'stroke-width': 1.6 }),
+      rule(cx0, cy(0), cx1, cy(0), INK, 1.2, { 'stroke-dasharray': '4 4' }),
+      LOOK.soft(cx1 - 5, cy(0) + 16, 'today’s sea level', { anchor: 'end', color: INK }),
+      rule(cretX, cy(CRETACEOUS) - 26, cretX, cy(CRETACEOUS), LOOK.deep(COL.fossil), 2.4),
+      LOOK.ink(cretX, cy(CRETACEOUS) - 32, 'Cretaceous shore', { anchor: 'middle', color: LOOK.deep(COL.fossil), edge: LOOK.paper[0] }),
+      rule(cx0, cy(rise), shoreX, cy(rise), BLUE, 2.4),
+      LOOK.ink(cx0, H - 16, `sea level ${rise >= 0 ? '+' : '−'}${Math.abs(Math.round(rise / 5) * 5)} m`, { as: 'title', color: BLUE }),
     );
     f.readout.textContent = match
       ? `At ${rate} cm a year the young, swollen floor makes the ocean basin ${Math.round(meanDepth(TODAY_RATE) - meanDepth(rate))} m shallower on average, and the sea rises about ${Math.round(rise / 10) * 10} m, flooding the continent ${flooded} km inland to the Cretaceous shoreline.`

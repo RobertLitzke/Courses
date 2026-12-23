@@ -1,15 +1,18 @@
-// Lesson 10: where England's wool went in the 14th century. A still map:
-// the wool regions, the export ports, the Calais staple, the Flemish cloth
-// towns, and the routes to Florence overland through France and by sea in
-// Italian galleys. Line width shows roughly how much went each way.
+// Lesson 10: where England's wool went in the 14th century. The reader should
+// be able to see how close the best wool was to the cloth towns, and how far
+// the finest went on. A still map: the wool regions, the export ports, the
+// Calais staple, the Flemish cloth towns, and the routes to Florence overland
+// through France and by sea in Italian galleys. The thickness of a yarn shows
+// roughly how much went each way.
 
 import { svg } from 'didactics/dom';
-import { label, still } from 'didactics/draw';
 import { COL } from './kit';
-import { place, route, worldMap, type LonLat } from './world';
+import { LOOK, strand } from './look';
+import { LAND, place, route, worldMap, type LonLat, type PlaceOptions } from './world';
 
-const W = 520;
-const MAP = worldMap({ lon: [-8, 16], lat: [42, 55] }, W);
+const W = 400;
+const MAP = worldMap({ lon: [-8, 15], lat: [42.6, 54.4] }, W);
+const H = MAP.h + 50;
 
 const AT = {
   cotswolds: [-1.9, 51.8], lincs: [-0.4, 53.2], marches: [-2.9, 52.3], london: [-0.1, 51.5], boston: [0.0, 53.0],
@@ -17,35 +20,32 @@ const AT = {
   dordrecht: [4.67, 51.81], troyes: [4.07, 48.3], florence: [11.25, 43.77], genoa: [8.93, 44.4],
 } satisfies Record<string, LonLat>;
 
+const NAMES: [keyof typeof AT, string, PlaceOptions][] = [
+  ['london', 'London', { dx: -7, dy: 1, anchor: 'end' }], ['boston', 'Boston', { dx: 6, dy: -7 }], ['southampton', 'Southampton', { dx: -7, dy: 9, anchor: 'end' }],
+  ['calais', 'Calais', { dx: -16, dy: 25, anchor: 'end', lead: true, sub: 'the staple' }],
+  ['dordrecht', 'Dordrecht', { dx: 7, dy: -3 }], ['bruges', 'Bruges', { dx: 48, dy: 3, lead: true }], ['ghent', 'Ghent', { dx: 50, dy: 16, lead: true }], ['ypres', 'Ypres', { dx: 40, dy: 29, lead: true }],
+  ['troyes', 'Troyes', { dx: 9 }], ['florence', 'Florence', { dx: -4, dy: 18, anchor: 'middle' }], ['genoa', 'Genoa', { dx: -8, dy: 10, anchor: 'end' }],
+];
+
 export function woolMapStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, MAP.h);
+  const { node, svg: s } = LOOK.still(W, H);
   s.append(MAP.base);
-  // Wool country.
-  for (const k of ['cotswolds', 'lincs', 'marches'] as const) {
-    const [x, y] = MAP.xy(AT[k]);
-    s.append(svg('ellipse', { cx: x, cy: y, rx: 22, ry: 14, fill: COL.fibre, opacity: 0.5 }));
-  }
+  const country = (x: number, y: number, rx: number, ry: number) => svg('ellipse', { cx: x, cy: y, rx, ry, fill: COL.fibre, opacity: 0.42 });
+  for (const k of ['cotswolds', 'lincs', 'marches'] as const) s.append(country(...MAP.xy(AT[k]), 19, 13));
   s.append(
-    route(MAP, [AT.boston, [1.5, 52.6], [2.6, 51.6], AT.bruges], COL.fibre, 6),
-    route(MAP, [AT.london, [1.2, 51.5], AT.calais], COL.fibre, 7),
-    route(MAP, [AT.calais, [2.6, 51.0], AT.bruges], COL.fibre, 4),
-    route(MAP, [AT.london, [2.2, 51.9], AT.dordrecht], COL.fibre, 2.5, true),
-    route(MAP, [AT.bruges, [4.2, 49.8], AT.troyes, [6.5, 46.5], [9.2, 45.5], AT.genoa, AT.florence], COL.overland, 2.5),
-    route(MAP, [AT.southampton, [-3, 50.2], [-5.6, 49.4], [-7, 47.8], [-7.8, 45.5]], COL.bysea, 2.5, true),
+    route(MAP, [AT.london, [2.2, 52.1], AT.dordrecht], COL.fibre, 2.6, { thin: true }),
+    route(MAP, [AT.calais, [2.6, 51.0], AT.bruges], COL.fibre, 4.5),
+    route(MAP, [AT.boston, [1.6, 52.7], [2.8, 51.9], AT.bruges], COL.fibre, 7),
+    route(MAP, [AT.london, [1.0, 51.5], AT.calais], COL.fibre, 8),
+    route(MAP, [AT.bruges, [4.2, 49.8], AT.troyes, [6.5, 46.5], [9.2, 45.5], AT.genoa, AT.florence], COL.overland, 4),
+    route(MAP, [AT.southampton, [-3, 50.2], [-5.6, 49.4], [-6.6, 47.8], [-7, 45.6]], COL.bysea, 3, { thin: true, arrow: true }),
   );
-  const names: [keyof typeof AT, string, { left?: boolean; up?: boolean }][] = [
-    ['london', 'London', { left: true }], ['boston', 'Boston', { up: true }], ['southampton', 'Southampton', { left: true, up: true }],
-    ['calais', 'Calais (staple)', { left: true }], ['bruges', 'Bruges', { up: true }], ['ghent', 'Ghent', {}], ['ypres', 'Ypres', {}],
-    ['dordrecht', 'Dordrecht', { up: true }], ['troyes', 'Troyes', {}], ['florence', 'Florence', {}], ['genoa', 'Genoa', { left: true }],
-  ];
-  for (const [k, name, o] of names) s.append(place(MAP, AT[k], name, o));
-  const [gx, gy] = MAP.xy([-7.8, 45.3]);
-  s.append(label(gx, gy + 16, 'Italian galleys', { size: 'small', halo: COL.sea }), label(gx, gy + 28, 'to Italy', { size: 'small', halo: COL.sea }));
-  const [wx, wy] = MAP.xy([-5.6, 54.6]);
-  s.append(
-    svg('ellipse', { cx: wx + 8, cy: wy, rx: 9, ry: 6, fill: COL.fibre, opacity: 0.5 }), label(wx + 22, wy + 4, 'best wool country', { size: 'small' }),
-    svg('line', { x1: wx, y1: wy + 18, x2: wx + 16, y2: wy + 18, stroke: COL.fibre, 'stroke-width': 5 }), label(wx + 22, wy + 22, 'raw wool shipped', { size: 'small' }),
-    svg('line', { x1: wx, y1: wy + 36, x2: wx + 16, y2: wy + 36, stroke: COL.overland, 'stroke-width': 2.5 }), label(wx + 22, wy + 40, 'overland to Italy', { size: 'small' }),
-  );
+  for (const [k, name, o] of NAMES) s.append(place(MAP, AT[k], name, o));
+  const [, gy] = MAP.xy([-7, 45.2]);
+  s.append(LOOK.ink(12, gy + 14, 'Italian galleys', { edge: LAND }), LOOK.soft(12, gy + 28, 'round Spain to Italy', { edge: LAND }));
+  // The key, under the map.
+  const [y, y2] = [MAP.h + 19, MAP.h + 38];
+  s.append(country(26, y - 4, 11, 7), LOOK.soft(46, y, 'best wool country'), strand(`M196,${y - 4} h24`, 7, COL.fibre), LOOK.soft(230, y, 'raw wool shipped'),
+    strand(`M16,${y2 - 4} h22`, 4, COL.overland), LOOK.soft(46, y2, 'overland to Italy'), LOOK.soft(196, y2, 'thicker yarn: more wool'));
   return { node };
 }

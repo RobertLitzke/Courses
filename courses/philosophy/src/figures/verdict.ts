@@ -5,6 +5,11 @@
 // how professional philosophers answered. There is no right answer, so
 // nothing is marked right or wrong.
 //
+// Purpose: take a side before the argument, then see who stands with you and
+// how far philosophers agree. The answers are rows on the clay, tapped where
+// they stand (ballot.ts); the one locked in is reversed onto a black slab, and
+// each answer's share runs along the foot of its own row.
+//
 // { "type": "interactive_diagram", "id": "verdict", "goal": "answer",
 //   "task": "Give your verdict",
 //   "options": { "key": "euthyphro", "ask": "…", "choices": ["…", "…"],
@@ -13,7 +18,9 @@
 //     "again": false } }
 
 import { el } from 'didactics/dom';
-import { choices as chipRow, figure, frame, lockIn, type Options } from './kit';
+import { answerRow, source } from './ballot';
+import { figure, frame, lockIn, type Options } from './kit';
+import { clay, LOOK, styled } from './look';
 import { giveVerdict, store } from '../store';
 
 export interface VerdictOptions {
@@ -44,70 +51,72 @@ export function verdictProblems(o: Options | undefined): string[] {
   return out;
 }
 
-/** The poll's bars, with the reader's choice picked out. */
-function bars(o: VerdictOptions, mine: number): HTMLElement | null {
-  if (!o.poll) return null;
-  const rows = o.choices.map((c, i) => {
-    const s = o.poll!.shares[i];
-    if (s === null || s === undefined) return null;
-    return el(`div.verdict-bar${i === mine ? '.mine' : ''}`, {},
-      el('span', {}, c),
-      el('span.track', {}, el('span.fill', { style: `width: ${Math.max(0, Math.min(100, s))}%` })),
-      el('span', {}, `${Math.round(s)}%`));
-  });
-  return el('div', {},
-    el('div.verdict-bars', { role: 'list', 'aria-label': 'How professional philosophers answered' }, ...rows.filter((r): r is HTMLElement => !!r)),
-    el('p.verdict-source', {}, o.poll.source));
-}
-
 export const verdictFigure = figure<VerdictOptions & Options>(['answer'], (_ctx, t, o) => {
   const opts = o as VerdictOptions;
   const when = opts.again ? 'after' : 'before';
-  const drawing = el('div');
-  const f = frame({ drawing, lines: 4 });
   const saved = store.get().verdicts[opts.key];
-  const earlier = opts.again && saved?.before !== undefined ? opts.choices[saved.before] : undefined;
-  const after = el('div');
-  drawing.append(
-    el('p.verdict-ask', {}, opts.ask),
-    ...(earlier ? [el('p.verdict-earlier', {}, `Before the argument you said: ${earlier}`)] : []),
-  );
-
+  const earlier = opts.again ? saved?.before : undefined;
   const kept = t.kept as { pick?: number } | undefined;
   const start = kept?.pick ?? saved?.[when];
-  const row = chipRow(opts.choices, () => (lock.disabled = false));
-  const lock = lockIn('Lock it in', () => settle(row.picked(), true));
-  lock.disabled = true;
+  let picked = -1;
+  let locked = false;
+
+  const rows = opts.choices.map((c, i) => answerRow(c, !!opts.poll, () => pick(i)));
+  const list = el('div', { role: 'group', 'aria-label': opts.ask }, ...rows.map((r) => r.node));
+  const from = opts.poll ? source(`Philosophers: ${opts.poll.source}`) : null;
+  const drawing = clay(styled('p', `margin:0;padding:14px 14px 10px;font:700 1.02rem/1.4 var(--font);color:${LOOK.color.ink}`, opts.ask), list, ...(from ? [from] : []));
+  drawing.style.paddingBottom = '12px';
+  const f = frame({ drawing, lines: 4 });
+  const lock = lockIn('Lock it in', () => settle(picked, true));
   const change = el('button.btn.btn-small', { type: 'button', onclick: () => reopen() }, 'Change my answer') as HTMLButtonElement;
-  change.hidden = true;
-  row.node.classList.add('verdict-row');
-  drawing.append(row.node, after);
   f.controls.append(lock, change);
   f.readout.textContent = opts.again ? 'Answer again, now that you have read the argument.' : 'Pick the answer closest to yours. There is no wrong one.';
+
+  function paint() {
+    rows.forEach((r, i) => {
+      const mine = i === picked;
+      r.mark({
+        mine, slab: mine && locked, before: i === earlier, share: locked ? opts.poll?.shares[i] : undefined,
+        note: i !== earlier ? undefined : mine && locked ? 'You said this before the argument too' : 'You said this before the argument',
+      });
+      const b = r.words as HTMLButtonElement;
+      b.disabled = locked;
+      b.style.cursor = locked ? 'default' : 'pointer';
+      b.setAttribute('aria-pressed', String(mine));
+      if (mine && locked) b.setAttribute('aria-label', `Your answer: ${opts.choices[i]}`);
+      else b.removeAttribute('aria-label');
+    });
+    if (from) from.style.display = locked ? '' : 'none';
+    lock.style.display = locked ? 'none' : '';
+    lock.disabled = picked < 0;
+    change.style.display = locked ? '' : 'none';
+  }
+
+  function pick(i: number) {
+    if (locked) return;
+    picked = i;
+    paint();
+  }
 
   function settle(i: number, fresh: boolean) {
     if (i < 0) return;
     if (fresh) giveVerdict(opts.key, when, i);
     t.keep({ pick: i });
-    row.freeze(true);
-    lock.hidden = true;
-    change.hidden = false;
+    picked = i;
+    locked = true;
+    paint();
     const said = [opts.who?.[i], opts.then].filter(Boolean).join(' ');
-    f.readout.textContent = said || 'Your answer is kept on the Verdicts page.';
-    after.replaceChildren(...[bars(opts, i)].filter((n): n is HTMLElement => !!n));
+    // *Titles* are set in italics, as in the lesson.
+    f.readout.replaceChildren(...(said || 'Your answer is kept on the Verdicts page.').split('*').map((x, k) => (k % 2 ? el('em', {}, x) : document.createTextNode(x))));
     t.done();
   }
 
   function reopen() {
-    row.freeze(false);
-    lock.hidden = false;
-    lock.disabled = row.picked() < 0;
-    change.hidden = true;
+    locked = false;
+    paint();
   }
 
-  if (start !== undefined && start >= 0 && start < opts.choices.length) {
-    row.pick(start);
-    settle(start, false);
-  }
+  paint();
+  if (start !== undefined && start >= 0 && start < opts.choices.length) settle(start, false);
   return f.node;
 }, { options: verdictProblems });

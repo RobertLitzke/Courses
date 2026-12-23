@@ -4,6 +4,9 @@
 import { svg } from 'didactics/dom';
 import { label, line, small, still } from 'didactics/draw';
 import { COL, wrapped } from './kit';
+import { GLYPHS } from './family-art';
+import { LOOK } from './look';
+import { broken, lines } from './plate';
 
 const W = 400;
 const GREEN = '#7fae5c';
@@ -16,49 +19,6 @@ const petal = (x: number, y: number, a: number, rx: number, ry: number, fill: st
 const ring = (x: number, y: number, n: number, rx: number, ry: number, fill: string, d: number, turn = -Math.PI / 2) =>
   Array.from({ length: n }, (_, k) => petal(x, y, turn + (k / n) * Math.PI * 2, rx, ry, fill, d));
 
-/** A small drawing of each family's signature, centred on x, y. */
-export const GLYPHS: Record<string, (x: number, y: number) => SVGElement[]> = {
-  rose: (x, y) => [...ring(x, y, 5, 9, 6, '#f4c4d0', 9), ...Array.from({ length: 14 }, (_, k) => svg('circle', { cx: x + Math.cos(k) * 4.5, cy: y + Math.sin(k * 1.7) * 4.5, r: 1.2, fill: '#c9a227' }))],
-  pea: (x, y) => [
-    svg('ellipse', { cx: x, cy: y - 8, rx: 11, ry: 9, fill: '#b4a0e0', stroke: COL.soft, 'stroke-width': 0.4 }),
-    svg('ellipse', { cx: x - 6, cy: y + 5, rx: 6, ry: 5, fill: '#9c86d6' }),
-    svg('ellipse', { cx: x + 6, cy: y + 5, rx: 6, ry: 5, fill: '#9c86d6' }),
-    svg('path', { d: `M${x - 4},${y + 4} q4,10 8,0 Z`, fill: '#7a64b8' }),
-    svg('path', { d: `M${x + 18},${y + 12} q14,-2 22,-14 q-10,6 -22,8 Z`, fill: GREEN, stroke: COL.leaf, 'stroke-width': 0.6 }),
-  ],
-  mint: (x, y) => [
-    svg('ellipse', { cx: x - 4, cy: y - 6, rx: 5, ry: 7, fill: '#b48ad8' }),
-    svg('ellipse', { cx: x - 2, cy: y + 6, rx: 9, ry: 4, fill: '#b48ad8' }),
-    svg('rect', { x: x + 16, y: y - 7, width: 14, height: 14, fill: '#e8efd8', stroke: COL.leaf }),
-    small(x + 23, y + 20, 'stem', { anchor: 'middle', soft: true }),
-  ],
-  aster: (x, y) => [...ring(x, y, 14, 7, 2.6, '#f2c94c', 11), svg('circle', { cx: x, cy: y, r: 7, fill: '#8a5a2a' })],
-  carrot: (x, y) => {
-    const out: SVGElement[] = [];
-    for (let k = 0; k < 7; k++) {
-      const a = Math.PI + 0.35 + (k / 6) * (Math.PI - 0.7);
-      const ex = x + Math.cos(a) * 18;
-      const ey = y + 10 + Math.sin(a) * 18;
-      out.push(line(x, y + 12, ex, ey, COL.leaf, 0.8));
-      for (let j = 0; j < 3; j++) out.push(svg('circle', { cx: ex + (j - 1) * 2.5, cy: ey - 1, r: 1.6, fill: '#f6f2e6', stroke: COL.soft, 'stroke-width': 0.3 }));
-    }
-    out.push(line(x, y + 12, x, y + 22, COL.leaf, 1.2));
-    return out;
-  },
-  mustard: (x, y) => [...ring(x, y, 4, 8, 5, '#f2dc4c', 8, -Math.PI / 4), svg('circle', { cx: x, cy: y, r: 2.4, fill: COL.leaf }), line(x + 18, y + 10, x + 34, y - 10, COL.leaf, 2.2)],
-  buttercup: (x, y) => [...ring(x, y, 5, 8, 6, '#f6d33c', 8), ...Array.from({ length: 7 }, (_, k) => svg('circle', { cx: x + Math.cos(k) * 2.6, cy: y + Math.sin(k) * 2.6, r: 1.6, fill: '#7fae5c' }))],
-  heath: (x, y) => [
-    svg('path', { d: `M${x - 18},${y - 12} q18,-8 36,0`, fill: 'none', stroke: COL.wood, 'stroke-width': 1.2 }),
-    ...[-12, 0, 12].map((dx) => svg('path', { d: `M${x + dx - 5},${y - 6} q5,-4 10,0 l-1,12 q-4,3 -8,0 Z`, fill: '#f4d4dc', stroke: COL.soft, 'stroke-width': 0.5 })),
-  ],
-  grass: (x, y) => [
-    line(x, y + 18, x, y - 16, '#a8b86a', 1.4),
-    ...[-12, -4, 4, 12].flatMap((dy, i) => [svg('ellipse', { cx: x + (i % 2 ? 5 : -5), cy: y + dy, rx: 5, ry: 2.4, fill: '#c9cf8a', transform: `rotate(${i % 2 ? -30 : 30} ${x + (i % 2 ? 5 : -5)} ${y + dy})` })]),
-    svg('circle', { cx: x + 26, cy: y + 4, r: 6, fill: '#e8efd8', stroke: COL.leaf }),
-  ],
-  lily: (x, y) => [...ring(x, y, 3, 11, 4.5, '#f0a060', 10), ...ring(x, y, 3, 9, 4, '#f4b880', 8, Math.PI / 2), svg('circle', { cx: x, cy: y, r: 2.4, fill: COL.leaf })],
-};
-
 export const FAMILIES: { id: keyof typeof GLYPHS; name: string; sign: string }[] = [
   { id: 'rose', name: 'Rose', sign: '5 petals, many stamens; toothed leaves with small flaps at the base' },
   { id: 'pea', name: 'Pea', sign: 'banner, wings and keel; seeds in a pod; often compound leaves' },
@@ -66,28 +26,23 @@ export const FAMILIES: { id: keyof typeof GLYPHS; name: string; sign: string }[]
   { id: 'aster', name: 'Aster', sign: 'a head of many tiny flowers that looks like one flower' },
   { id: 'carrot', name: 'Carrot', sign: 'tiny flowers in an umbrella; hollow stems; finely cut leaves' },
   { id: 'mustard', name: 'Mustard', sign: '4 petals in a cross, 6 stamens (4 long, 2 short); thin pods' },
-  { id: 'buttercup', name: 'Buttercup', sign: 'many stamens and many separate carpels in a knob at the centre' },
+  { id: 'buttercup', name: 'Buttercup', sign: 'many stamens and many separate carpels in a knob at the center' },
   { id: 'heath', name: 'Heath', sign: 'hanging urn- or bell-shaped flowers; woody, often evergreen' },
   { id: 'grass', name: 'Grass', sign: 'hollow, round, jointed stems; tiny green flowers in spikelets' },
   { id: 'lily', name: 'Lily-like', sign: 'parts in threes; parallel veins; many grow from bulbs' },
 ];
 
+/** What the reader should work out: each family gives itself away by one or two parts, so look at those first. */
 export const familiesStill = () => {
-  const s = still(W, 410);
-  const parts: SVGElement[] = [];
+  const s = LOOK.still(W, 474);
   FAMILIES.forEach((fam, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const x0 = 6 + col * 198;
-    const y0 = 6 + row * 80;
-    parts.push(
-      svg('rect', { x: x0, y: y0, width: 190, height: 74, rx: 6, fill: COL.grid, opacity: 0.3 }),
-      ...GLYPHS[fam.id](x0 + 30, y0 + 38),
-      label(x0 + 70, y0 + 18, fam.name, { bold: true }),
-      ...wrapped(x0 + 70, y0 + 33, fam.sign, 22, { soft: true, size: 'note' }, 11),
+    const [x, y] = [6 + (i % 2) * 197, 6 + Math.floor(i / 2) * 93];
+    s.svg.append(
+      svg('rect', { x, y, width: 191, height: 87, rx: 7, fill: '#ffffff', opacity: 0.32 }),
+      ...GLYPHS[fam.id](x + 34, y + 44),
+      LOOK.ink(x + 72, y + 17, fam.name), ...lines(x + 72, y + 32, broken(fam.sign, 18), LOOK.soft, {}, 13.4),
     );
   });
-  s.svg.append(...parts);
   return { node: s.node };
 };
 

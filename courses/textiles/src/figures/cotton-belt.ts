@@ -5,17 +5,22 @@
 // with latitude and with height (the Appalachians and the high plains), and
 // rain falls off westward from the Gulf. Overlays show, roughly, where cotton
 // was grown in 1860 and where it is grown today.
+// The reader should be able to compare what climate allowed with where cotton
+// was grown. The climate cells answer the guess, so they come only after it.
 // Goal 'overlay': the reader has seen both overlays.
 
 import { svg } from 'didactics/dom';
-import { label, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import land from '../data/land110.json';
-import { COL, choices, figure, frame, guessFirst, tint } from './kit';
-import { worldMap, type LonLat } from './world';
+import { COL, figure, guessFirst, pills } from './kit';
+import { linen, LOOK, stitch, woven } from './look';
+import { LAND, worldMap, type LonLat } from './world';
 
 const CROP = { lon: [-104, -74] as const, lat: [25, 40] as const };
-const W = 540;
-const MAP = worldMap(CROP, W);
+const W = 400;
+const MAP = worldMap(CROP, W, undefined, 36);
+const H = MAP.top + MAP.h + 52;
+const [WARM, DRY] = ['#7fa36b', '#d9b65a'];
 const STEP = 0.5;
 
 /** Frost-free days a year, from a smooth model of the South's climate. */
@@ -57,50 +62,54 @@ const onLand = (lon: number, lat: number) => RINGS.some((r) => inside([lon, lat]
 const poly = (pts: readonly LonLat[], attrs: Record<string, string | number>) => svg('polygon', { points: pts.map((p) => MAP.xy(p).map((v) => v.toFixed(1)).join(',')).join(' '), ...attrs });
 
 export const cottonBeltFigure = figure(['overlay'], (_ctx, t) => {
-  const f = frame(W, MAP.h + 30, 3);
+  const f = LOOK.frame(W, H, 4);
+  const cloth = woven(COL.cloth, 3);
   const cells = svg('g');
   const top = svg('g');
-  f.svg.append(MAP.base, cells, top);
+  f.svg.append(linen(W, H), cloth.defs, MAP.base, cells, top);
   const [x0, y0] = MAP.xy([CROP.lon[0], CROP.lat[1]]);
   const [x1, y1] = MAP.xy([CROP.lon[0] + STEP, CROP.lat[1] - STEP]);
   const cw = x1 - x0;
   const ch = y1 - y0;
-  for (let lon = CROP.lon[0]; lon < CROP.lon[1]; lon += STEP) {
-    for (let lat = CROP.lat[0]; lat < CROP.lat[1]; lat += STEP) {
-      const c = [lon + STEP / 2, lat + STEP / 2] as const;
-      if (!onLand(c[0], c[1])) continue;
-      const [x, y] = MAP.xy([lon, lat + STEP]);
-      const ok = grows(c[0], c[1]);
-      const dry = frostFree(c[0], c[1]) >= COTTON_DAYS && !ok;
-      cells.append(svg('rect', { x, y, width: cw + 0.3, height: ch + 0.3, fill: ok ? tint(COL.good, 0.45) : dry ? tint(COL.gold, 0.35) : tint(COL.soft, 0.12) }));
+  /** The answer to the guess, so it is laid on only once that is in. */
+  const lay = () => {
+    for (let lon = CROP.lon[0]; lon < CROP.lon[1]; lon += STEP) {
+      for (let lat = CROP.lat[0]; lat < CROP.lat[1]; lat += STEP) {
+        const c = [lon + STEP / 2, lat + STEP / 2] as const;
+        if (!onLand(c[0], c[1]) || frostFree(c[0], c[1]) < COTTON_DAYS) continue;
+        const [x, y] = MAP.xy([lon, lat + STEP]);
+        cells.append(svg('rect', { x, y, width: cw + 0.3, height: ch + 0.3, fill: grows(c[0], c[1]) ? WARM : DRY, opacity: 0.62 }));
+      }
     }
-  }
+  };
   let view = 0;
+  let guessed = false;
   const seen = new Set<number>();
-  const states: [LonLat, string][] = [[[-99, 31.5], 'Texas'], [[-92.5, 31], 'Louisiana'], [[-89.7, 32.8], 'Miss.'], [[-86.8, 32.8], 'Ala.'], [[-83.4, 32.8], 'Ga.'], [[-81, 34], 'S.C.'], [[-79, 35.6], 'N.C.'], [[-86.5, 35.8], 'Tennessee'], [[-85.5, 37.6], 'Kentucky'], [[-92.5, 34.8], 'Ark.'], [[-92.5, 38.3], 'Missouri'], [[-78.6, 37.6], 'Virginia']];
+  const states: [LonLat, string][] = [[[-98.6, 32.6], 'Texas'], [[-92.4, 31.2], 'La.'], [[-89.7, 32.6], 'Miss.'], [[-86.8, 32.6], 'Ala.'], [[-83.4, 32.6], 'Ga.'], [[-81, 33.8], 'S.C.'], [[-79, 35.4], 'N.C.'], [[-86.5, 35.6], 'Tenn.'], [[-85.3, 37.4], 'Ky.'], [[-92.5, 34.7], 'Ark.'], [[-92.5, 38.1], 'Mo.'], [[-78.6, 37.4], 'Va.'], [[-97.3, 35.4], 'Okla.'], [[-98.4, 38.4], 'Kans.'], [[-81.6, 28.2], 'Fla.']];
 
   const paint = () => {
-    const parts: SVGElement[] = states.map(([p, n]) => { const [x, y] = MAP.xy(p); return label(x, y, n, { size: 'small', anchor: 'middle', soft: true }); });
-    if (view === 1) parts.push(poly(SOUTH_1860, { fill: 'none', stroke: COL.enslaved, 'stroke-width': 2.5, 'stroke-dasharray': '5 3' }));
-    if (view === 2) for (const r of TODAY) parts.push(poly(r, { fill: tint(COL.cloth, 0.35), stroke: COL.cloth, 'stroke-width': 1.5 }));
-    const ky = MAP.h + 18;
-    parts.push(
-      svg('rect', { x: 10, y: ky - 9, width: 12, height: 10, fill: tint(COL.good, 0.45) }), label(26, ky, `${COTTON_DAYS}+ frost-free days and enough rain`, { size: 'small' }),
-      svg('rect', { x: 250, y: ky - 9, width: 12, height: 10, fill: tint(COL.gold, 0.35) }), label(266, ky, 'warm enough but too dry', { size: 'small' }),
-    );
-    if (view === 1) parts.push(label(W - 8, 16, 'Cotton South, 1860 (rough outline)', { size: 'note', bold: true, anchor: 'end', fill: COL.enslaved, halo: COL.sea }));
-    if (view === 2) parts.push(label(W - 8, 16, 'Main cotton areas today (rough)', { size: 'note', bold: true, anchor: 'end', fill: COL.cloth, halo: COL.sea }));
+    const parts: SVGElement[] = [];
+    if (view === 1) parts.push(poly(SOUTH_1860, { fill: COL.enslaved, 'fill-opacity': 0.16 }), stitch(SOUTH_1860.map(MAP.xy), LOOK.deep(COL.enslaved), { wide: 2.6, closed: true }));
+    if (view === 2) for (const r of TODAY) parts.push(poly(r, { fill: cloth.url, 'fill-opacity': 0.85, stroke: LOOK.deep(COL.cloth), 'stroke-width': 1.3 }));
+    parts.push(...states.map(([p, n]) => { const [x, y] = MAP.xy(p); return LOOK.ink(x, y, n, { anchor: 'middle', edge: LAND }); }));
+    parts.push(LOOK.ink(16, 25, [guessed ? 'Where the climate allows it' : 'How far north will it grow?', 'The Cotton South, 1860', 'The main cotton areas today'][view], { as: 'title', ...(view ? { color: LOOK.deep(view === 1 ? COL.enslaved : COL.cloth) } : {}) }),
+      LOOK.soft(384, 25, view ? 'rough outlines' : guessed ? 'a simplified model' : '', { anchor: 'end' }));
+    const ky = MAP.top + MAP.h + 20;
+    if (guessed) parts.push(
+      svg('rect', { x: 16, y: ky - 10, width: 13, height: 12, fill: WARM, opacity: 0.7 }), LOOK.soft(36, ky, `${COTTON_DAYS} or more frost-free days and enough rain`),
+      svg('rect', { x: 16, y: ky + 9, width: 13, height: 12, fill: DRY, opacity: 0.7 }), LOOK.soft(36, ky + 19, 'warm enough, but too dry without irrigation'));
+    else parts.push(LOOK.soft(16, ky, `Cotton needs about ${COTTON_DAYS} days a year without frost.`));
     redraw(top, ...parts);
+    if (!guessed) return;
     f.readout.textContent = [
-      'Green cells have the long warm season and the rain upland cotton needs. Climate sets where it can grow; it does not decide who grows it.',
+      'Green marks the long warm season and the rain upland cotton needs. Climate sets where it can grow; it does not decide who grows it.',
       "In 1860 cotton filled most of the land the climate allowed, from the Carolinas to east Texas, on land taken from Native nations and worked by about four million enslaved people.",
       'Today much of the crop grows in places the climate model calls too dry, on the high plains of west Texas, using irrigation from groundwater. The old cotton South grows far less.',
     ][view];
     seen.add(view);
     if (seen.has(1) && seen.has(2)) t.done();
   };
-  const views = choices(['Climate', 'Add 1860', 'Add today'], (i) => { view = i; paint(); });
-  views.pick(0);
+  const views = pills('Show', { options: ['Climate', 'Add 1860', 'Add today'], value: 0, color: COL.cloth, onInput: (i) => { view = i; paint(); } });
   f.controls.append(views.node);
   guessFirst(t, f, {
     ask: 'Upland cotton needs about 200 days without frost. How far north in the eastern United States can it be grown?',
@@ -108,7 +117,8 @@ export const cottonBeltFigure = figure(['overlay'], (_ctx, t) => {
     answer: 1,
     sliders: [],
     hidden: [views.node],
-    after: () => paint(),
+    after: () => { guessed = true; lay(); paint(); },
   });
+  paint();
   return f.node;
 });

@@ -3,9 +3,11 @@
 // often the master is asked), and the memory the metadata needs.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small, still } from 'didactics/draw';
-import { liveDiagram, type PartSpec } from './diagram';
-import { COL, figure, frame, guessFirst, slider, toggles } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { block } from 'sysdiagram/block';
+import { DIAGRAM, liveDiagram, type PartSpec } from './diagram';
+import { COL, figure, guessFirst, slider, tint, toggles } from './kit';
+import { card, code, deep, LOOK, TONE } from './look';
 import { Busy } from './slashdot';
 
 /** Bytes of master memory per chunk: the GFS paper's "less than 64 bytes". */
@@ -20,7 +22,6 @@ export function metadata(bytes: number, block: number) {
 /** Requests a second at the master when clients read `readsPerSec` 1 MB pieces and ask once per chunk of `chunkMB`. */
 export const masterLoad = (readsPerSec: number, chunkMB: number) => readsPerSec / chunkMB;
 
-const W = 440;
 const READS = 10_000;
 const MASTER_CAP = 2_000;
 
@@ -36,26 +37,29 @@ const BLOCKS = [4e3, 64e3, 1e6, 16e6, 64e6, 256e6];
 
 export const FIGS = {
   'gfs-tables': () => {
-    const s = still(W, 290);
-    const mono = { attrs: { style: 'font-family: ui-monospace, Menlo, Consolas, monospace' } };
+    const s = LOOK.still(400, 404);
     const p: SVGElement[] = [
-      svg('rect', { x: 8, y: 8, width: W - 16, height: 196, rx: 6, fill: 'none', stroke: COL.leader, 'stroke-width': 2 }),
-      small(18, 26, 'The master, all in memory', { bold: true, fill: COL.leader }),
-      small(18, 48, '1  Names: a sorted table of full paths', { bold: true }),
-      small(36, 64, '/crawl/2003-04/part-00417  →  file', mono),
-      small(18, 88, '2  Each file\'s chunks, in order', { bold: true }),
-      small(36, 104, '/crawl/2003-04/part-00417  →  [2f1a, 2f1b, 2f1c, …]', mono),
-      small(18, 128, '3  Where each chunk is (not saved: asked of the chunkservers)', { bold: true }),
-      small(36, 144, '2f1a  →  version 7, on cs17, cs42, cs88', mono),
-      small(18, 170, 'Tables 1 and 2 are also written to an operation log on disk,', { soft: true }),
-      small(18, 186, 'copied to other machines before a change is acknowledged.', { soft: true }),
-      small(18, 226, 'Chunkservers: ordinary Linux files of up to 64 MB each', { bold: true, fill: COL.data }),
+      svg('rect', { x: 12, y: 10, width: 376, height: 262, fill: tint(COL.leader, 0.07), stroke: COL.leader, 'stroke-width': 2 }),
+      LOOK.ink(24, 32, 'The master, all in memory', { as: 'title', color: deep('leader') }),
+      LOOK.ink(24, 56, '1  Names: a sorted table of full paths'),
+      card(24, 63, 352, 22, 'leader'), code(32, 78, '/crawl/2003-04/part-00417  →  file'),
+      LOOK.ink(24, 107, '2  Each file\'s chunks, in order'),
+      card(24, 114, 352, 22, 'leader'), code(32, 129, '…/part-00417  →  [2f1a, 2f1b, 2f1c, …]'),
+      LOOK.ink(24, 158, '3  Where each chunk is'),
+      card(24, 165, 352, 22, 'leader'), code(32, 180, '2f1a  →  version 7, on cs17, cs42, cs88'),
+      LOOK.soft(24, 203, 'Not saved: the master asks the chunkservers.'),
+      LOOK.soft(24, 238, 'Tables 1 and 2 also go to an operation log on disk,'),
+      LOOK.soft(24, 254, 'copied to other machines before a change is confirmed.'),
+      // From the row to the three machines it names.
+      svg('path', { d: 'M200,272V290M72,302V290H328V302M200,290V302', fill: 'none', stroke: COL.data, 'stroke-width': 1.3 }),
     ];
     ['cs17', 'cs42', 'cs88'].forEach((n, i) => {
-      const x = 24 + i * 140;
-      p.push(svg('rect', { x, y: 236, width: 120, height: 42, rx: 4, fill: COL.paper, stroke: COL.data, 'stroke-width': 1.3 }));
-      p.push(small(x + 8, 252, n, { ...mono, bold: true, fill: COL.data }), small(x + 8, 270, 'chunk 2f1a, v7', { ...mono, soft: true }));
+      const x = 72 + i * 128;
+      const drum = block('store', 92, 42, 0, DIAGRAM, DIAGRAM.fill!.store).node;
+      drum.setAttribute('transform', `translate(${x} 328)`);
+      p.push(drum, code(x, 333, 'chunk 2f1a', { anchor: 'middle' }), code(x, 346, 'v7', { anchor: 'middle', color: deep('data') }), code(x, 372, n, { anchor: 'middle', bold: true, color: deep('data') }));
     });
+    p.push(LOOK.soft(12, 393, 'Chunkservers: ordinary Linux files of up to 64 MB each'));
     s.svg.append(...p);
     return { node: s.node };
   },
@@ -63,24 +67,27 @@ export const FIGS = {
   'gfs-flow': figure(['overload'], (ctx, t) => {
     let chunk = 64;
     let through = false;
-    const SCALE = READS / 60;
-    const cs = Array.from({ length: 6 }, (_, i) => `cs${i}`);
+    /** The drawing runs at 1/250 of the real rate. */
+    const SCALE = READS / 40;
+    const cs = Array.from({ length: 4 }, (_, i) => `cs${i}`);
     const spec = () => {
+      const client = { kind: 'client', x: 38, y: 200, timeoutMs: 6000 } as const;
       const parts: PartSpec[] = [
-        { id: 'client', kind: 'client', label: 'Clients', x: 50, y: 150, rps: READS / SCALE, keys: 64_000, timeoutMs: 6000 },
-        { id: 'master', kind: 'master', label: 'Master', x: 210, y: 40, serviceMs: 1000 / (MASTER_CAP / SCALE), queue: 40,
-          policy: through ? { type: 'spread' } : { type: 'serve' } },
-        ...cs.map((id, i): PartSpec => ({ id, kind: 'store', label: `Chunk ${i + 1}`, x: 370, y: 70 + i * 42, serviceMs: 30 })),
+        { id: 'client', label: 'Clients', ...client, rps: READS / SCALE, ...(through ? {} : { policy: { type: 'spread', mode: 'random' } }) },
+        // The same clients asking the master where a chunk is: once a chunk, beside the reads themselves.
+        ...(through ? [] : [{ id: 'asks', label: '', ...client, rps: masterLoad(READS, chunk) / SCALE } as PartSpec]),
+        { id: 'master', kind: 'master', label: 'Master', x: 196, y: 60, servers: 1, serviceMs: 1000 / (MASTER_CAP / SCALE), queue: 40, policy: through ? { type: 'spread' } : { type: 'serve' } },
+        ...cs.map((id, i): PartSpec => ({ id, kind: 'store', label: `Server ${i + 1}`, x: 306, y: 122 + i * 52, servers: 2, serviceMs: 60 })),
       ];
       const links = through
-        ? [{ from: 'client', to: 'master', ms: 20 }, ...cs.map((id) => ({ from: 'master', to: id, ms: 15 }))]
-        : [{ from: 'client', to: 'master', ms: 20 }, ...cs.map((id) => ({ from: 'client', to: id, ms: 20 }))];
-      if (!through) parts[0].policy = { type: 'hash', ring: (k: number) => (k % chunk === 0 ? 'master' : cs[k % 6]) };
+        ? [{ from: 'client', to: 'master', ms: 90, turn: 92 }, ...cs.map((id) => ({ from: 'master', to: id, ms: 90 }))]
+        : [{ from: 'asks', to: 'master', ms: 90, turn: 92 }, ...cs.map((id) => ({ from: 'client', to: id, ms: 120, turn: 92 }))];
       return { parts, links, seed: 9 };
     };
     let busy = new Busy(3000);
     const d = liveDiagram(ctx, spec(), {
-      w: W, h: 310, lines: 3, speed: 120,
+      w: 400, h: 314, lines: 5, speed: 80, warm: 2500,
+      names: (p) => (p.kind === 'store' ? 'right' : p.kind === 'master' ? 'above' : 'below'),
       onFrame: (sys) => {
         const u = busy.sample(sys).get('master') ?? 0;
         const load = through ? READS : masterLoad(READS, chunk);
@@ -90,6 +97,7 @@ export const FIGS = {
         if (u > 0.9 && t.goal === 'overload') t.done();
       },
     });
+    d.f.svg.append(LOOK.cream(394, 96, 'Chunkservers', { anchor: 'end' }));
     const cs1 = slider('Chunk size', { steps: [1, 4, 16, 64, 256], value: chunk, show: (v) => `${v} MB`, onInput: (v) => { chunk = v; d.rebuild(spec()); busy = new Busy(3000); }, color: 'data' });
     const tg = toggles(['Data through the master'], [false], ([on]) => { through = on; d.rebuild(spec()); busy = new Busy(3000); });
     d.f.controls.append(cs1.node, tg.node);
@@ -97,36 +105,33 @@ export const FIGS = {
   }),
 
   'gfs-estimate': figure(['guess'], (_ctx, t) => {
-    const f = frame(W, 236, 3);
+    const f = LOOK.frame(400, 262, 4);
     const g = svg('g');
     f.svg.append(g);
     let data = 1e15;
-    const x0 = 96;
-    const x1 = W - 16;
-    const lo = 6;
-    const hi = 15;
+    const [x0, x1, lo, hi] = [62, 386, 6, 16];
     const X = (b: number) => x0 + ((Math.log10(b) - lo) / (hi - lo)) * (x1 - x0);
     const paint = () => {
-      const parts: SVGElement[] = [small(x0, 14, `Master memory for ${say(data)}, by block size`, { bold: true })];
-      for (const [v, s] of [[1e6, '1 MB'], [1e9, '1 GB'], [1e12, '1 TB'], [1e15, '1 PB']] as const) {
-        parts.push(line(X(v), 22, X(v), 190, COL.grid, 1), small(X(v), 204, s, { anchor: 'middle', soft: true }));
-      }
+      const parts: SVGElement[] = [LOOK.ink(12, 18, `Master memory for ${say(data)}, by block size`), svg('rect', { x: x0, y: 44, width: x1 - x0, height: 174, fill: '#ffffff', opacity: 0.4 })];
+      for (const [v, s] of [[1e6, '1 MB'], [1e9, '1 GB'], [1e12, '1 TB'], [1e15, '1 PB']] as const) parts.push(line(X(v), 44, X(v), 218, TONE.ink, 0.8, { opacity: 0.2 }), LOOK.soft(X(v), 235, s, { anchor: 'middle' }));
+      for (const [v, s] of [[4e9, 'a 2003 server'], [1e12, 'a big 2026 server']] as const) parts.push(line(X(v), 40, X(v), 218, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.soft(X(v) + (v < 1e11 ? 12 : -12), 37, s, { anchor: v < 1e11 ? 'end' : 'start' }));
       BLOCKS.forEach((b, i) => {
-        const y = 26 + i * 27;
+        const y = 48 + i * 28;
         const m = metadata(data, b).memory;
-        parts.push(small(x0 - 8, y + 12, say(b), { anchor: 'end', bold: b === 64e6 }));
-        if (!open() && b === 64e6) {
-          parts.push(small(x0 + 4, y + 12, '?', { bold: true, fill: COL.leader }));
+        const own = b === 64e6;
+        parts.push(LOOK.ink(x0 - 8, y + 16, say(b), { anchor: 'end', as: own ? 'name' : 'note', color: own ? deep('leader') : TONE.soft }));
+        // The larger blocks would give the guess away: each is a quarter of the one before.
+        if (!open() && b >= 16e6) {
+          parts.push(LOOK.ink(x0 + 6, y + 17, '?', { as: 'title', color: deep('leader') }));
           return;
         }
         const w = Math.max(2, X(Math.max(m, 1e6)) - x0);
-        parts.push(svg('rect', { x: x0, y: y + 3, width: w, height: 14, rx: 2, fill: COL.leader, opacity: b === 64e6 ? 0.95 : 0.55 }));
-        parts.push(small(x0 + w + 4, y + 14, say(m), { bold: b === 64e6, fill: COL.leader }));
+        const inside = w > 270;
+        parts.push(
+          svg('rect', { x: x0, y: y + 3, width: w, height: 18, fill: own ? COL.leader : tint(COL.leader, 0.5) }),
+          LOOK.ink(x0 + w + (inside ? -6 : 6), y + 16.5, say(m), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : deep('leader'), edge: inside ? 'none' : '#eef3f7' }));
       });
-      parts.push(
-        line(X(4e9), 22, X(4e9), 190, COL.soft, 1.5, { 'stroke-dasharray': '4 3' }), small(X(4e9) + 3, 224, 'a 2003 server', { fill: COL.soft }),
-        line(X(1e12), 22, X(1e12), 190, COL.soft, 1.5, { 'stroke-dasharray': '4 3' }), small(X(1e12) + 3, 224, 'a big 2026 server', { fill: COL.soft }),
-      );
+      parts.push(LOOK.soft(x1, 254, 'memory, each line 1,000 times the last', { anchor: 'end' }));
       redraw(g, ...parts);
       if (open()) {
         const m = metadata(data, 64e6);

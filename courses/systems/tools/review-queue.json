@@ -326,5 +326,37 @@
     "notes": [
       "Change nothing else in the lesson. Keep the number of summary points; each lead stays a short claim ending in a full stop inside the bold."
     ]
+  },
+  {
+    "lesson": "replicas",
+    "added": "2026-12-23",
+    "what": "two captions only: 'A primary and its read replicas' and '8,000 writes a second partitioned by user'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "memcached",
+    "added": "2026-12-23",
+    "what": "two captions only: 'Cache-aside at 20,000 reads a second' and 'Keys hashed onto a circle'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "chunks",
+    "added": "2026-12-23",
+    "what": "one caption only: '150 chunks, three copies each'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "tail",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Two ways to split an index over four shards' (Left and Right became Above and Below)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
   }
 ]

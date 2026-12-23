@@ -1,10 +1,15 @@
 // Branch M2, Names written in DNA: barcode reads from a spoonful of soil,
 // grouped into kinds by how alike they must be, and how many of the kinds
 // have a name.
+//
+// For: work out how the rule for being alike sets the count of kinds: too
+// strict splits them, too loose lumps them.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { COL, figure, frame, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { span } from '../../../../models/diagram-art/src/type';
+import { figure, slider } from './kit';
+import { INK, LOOK } from './look';
 
 const W = 400;
 
@@ -15,7 +20,7 @@ const rnd = (i: number, salt: number) => {
 
 /**
  * The true kinds in the sample: where each sits on a map where one unit is
- * one per cent difference in the barcode, how many reads it gave, and whether
+ * one percent difference in the barcode, how many reads it gave, and whether
  * a reference collection has it under a name.
  */
 export const KINDS: readonly { x: number; y: number; reads: number; named: boolean }[] = [
@@ -29,7 +34,7 @@ export const KINDS: readonly { x: number; y: number; reads: number; named: boole
   { x: 27, y: 22.5, reads: 4, named: false }, { x: 34, y: 21, reads: 6, named: false },
 ];
 
-/** Every read: its kind and its place, scattered up to about a per cent from its kind's centre. */
+/** Every read: its kind and its place, scattered up to about a percent from its kind's centre. */
 export const READS: readonly { kind: number; x: number; y: number }[] = KINDS.flatMap((k, ki) =>
   Array.from({ length: k.reads }, (_, j) => {
     const i = ki * 20 + j;
@@ -39,7 +44,7 @@ export const READS: readonly { kind: number; x: number; y: number }[] = KINDS.fl
   }),
 );
 
-/** Group the reads: two reads join a group if they differ by less than (100 - similarity) per cent. Returns a group id per read. */
+/** Group the reads: two reads join a group if they differ by less than (100 - similarity) percent. Returns a group id per read. */
 export function cluster(similarity: number): number[] {
   const cut = 100 - similarity;
   const parent = READS.map((_, i) => i);
@@ -62,42 +67,51 @@ export function tally(similarity: number): { groups: number; named: number } {
 
 const PALETTE = ['#a8643a', '#7a4e8a', '#3d7ea6', '#4f8a3c', '#c98a2e', '#d0507a', '#3156a8', '#5e4130', '#6f9f5a', '#b9975b', '#3f9a9a', '#8b6f4e'];
 
+/** The joins that hold the groups together: for each group, the fewest and shortest that reach every read in it. */
+export function joins(similarity: number): [number, number][] {
+  const cut = 100 - similarity;
+  const parent = READS.map((_, i) => i);
+  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const near: [number, number, number][] = [];
+  for (let i = 0; i < READS.length; i++) for (let j = i + 1; j < READS.length; j++) { const d = Math.hypot(READS[i].x - READS[j].x, READS[i].y - READS[j].y); if (d < cut) near.push([d, i, j]); }
+  return near.sort((a, b) => a[0] - b[0]).flatMap(([, i, j]) => { const [a, b] = [find(i), find(j)]; if (a === b) return []; parent[a] = b; return [[i, j] as [number, number]]; });
+}
+
 export const barcodeFigure = figure(['groups'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 330, 3);
   const g = svg('g');
   f.svg.append(g);
   let sim = 97;
   let sawSplit = false;
   let sawLump = false;
-  const X = (u: number) => 16 + u * 6.4;
-  const Y = (u: number) => 20 + u * 6.2;
+  const U = 9; // drawing units to one percent of difference
+  const X = (u: number) => 16 + u * U;
+  const Y = (u: number) => 6 + u * U;
   const paint = () => {
     const ids = cluster(sim);
     const order = [...new Set(ids)];
+    const color = (i: number) => PALETTE[order.indexOf(ids[i]) % PALETTE.length];
     const { groups, named } = tally(sim);
-    const parts: SVGElement[] = [svg('rect', { x: 6, y: 8, width: 262, height: 176, fill: COL.paper, stroke: COL.grid, rx: 4 })];
-    READS.forEach((r, i) => {
-      const c = PALETTE[order.indexOf(ids[i]) % PALETTE.length];
-      parts.push(svg('circle', { cx: X(r.x), cy: Y(r.y), r: 2.6, fill: c }));
-    });
-    KINDS.forEach((k) => { if (k.named) parts.push(svg('circle', { cx: X(k.x), cy: Y(k.y), r: 9, fill: 'none', stroke: COL.ink, 'stroke-width': 1, 'stroke-dasharray': '2 2' })); });
-    parts.push(
-      small(137, 196, 'each dot one read; colour shows its group', { anchor: 'middle', fill: COL.soft }),
-      small(282, 40, `${groups} groups`, { bold: true }),
-      small(282, 56, `true kinds in the soil: ${KINDS.length}`, {}),
-      small(282, 84, `with a name: ${named}`, { bold: true }),
-      svg('circle', { cx: 287, cy: 100, r: 6, fill: 'none', stroke: COL.ink, 'stroke-dasharray': '2 2' }),
-      small(298, 104, 'a named kind', {}),
-      small(282, 132, `without a name: ${groups - named}`, { bold: true }),
+    const cut = 100 - sim;
+    const cell = (x: number, value: number, words: readonly string[], c: string = INK.ink) => [LOOK.ink(x, 290, `${value}`, { as: 'figure', color: c }), ...words.map((w, i) => LOOK.soft(x, 306 + i * 14, w))];
+    redraw(g,
+      svg('rect', { x: 8, y: 8, width: 384, height: 218, rx: 6, fill: '#ffffff', opacity: 0.42 }),
+      ...joins(sim).map(([i, j]) => svg('path', { d: `M${X(READS[i].x)},${Y(READS[i].y)}L${X(READS[j].x)},${Y(READS[j].y)}`, stroke: color(i), 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.3 })),
+      ...READS.map((r, i) => svg('circle', { cx: X(r.x).toFixed(1), cy: Y(r.y).toFixed(1), r: 3.4, fill: color(i), stroke: '#fffaf2', 'stroke-width': 0.7 })),
+      ...KINDS.filter((k) => k.named).map((k) => svg('circle', { cx: X(k.x), cy: Y(k.y), r: 14.5, fill: 'none', stroke: INK.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 3' })),
+      // The rule itself, to the map's own scale.
+      ...(cut > 0 ? [span(14, 244, 14 + cut * U, 244, INK.ink)] : []),
+      LOOK.ink(cut > 0 ? 22 + cut * U : 14, 248, cut > 0 ? `closer than ${cut}% join` : 'no two reads may differ'),
+      svg('circle', { cx: 302, cy: 244, r: 7, fill: 'none', stroke: INK.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 3' }), LOOK.soft(313, 248, 'a named kind'),
+      ...cell(14, groups, [groups === 1 ? 'group' : 'groups', '= kinds counted']), ...cell(142, KINDS.length, ['true kinds', 'in the soil'], INK.soft), ...cell(238, named, ['with a', 'name']), ...cell(312, groups - named, ['without', 'a name']),
     );
-    redraw(g, ...parts);
     if (sim >= 99.5) sawSplit = true;
     if (sim <= 91) sawLump = true;
     f.readout.textContent = sim >= 99
       ? 'Asking for near-identical barcodes splits every kind into many groups, because reads differ a little within a kind and through reading errors.'
       : sim <= 93
         ? 'A loose rule lumps closely related kinds together, and the count falls below the truth.'
-        : 'Around 97 per cent, the usual rule of thumb for fungal barcodes, the groups match the true kinds fairly well. Most of them have no name.';
+        : 'Around 97 percent, the usual rule of thumb for fungal barcodes, the groups match the true kinds fairly well. Most of them have no name.';
     if (sawSplit && sawLump) t.done();
   };
   const ss = slider('Alike enough to be one kind', 88, 100, 0.5, sim, (v) => `${v}%`, (v) => { sim = v; paint(); }, 'spore');

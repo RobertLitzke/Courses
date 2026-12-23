@@ -24,7 +24,7 @@
       "title": "Grafting",
       "blocks": [
         {"type": "text", "text": "So apples are copied, not grown from seed. A **graft** joins a short length of shoot from the tree to be copied, the **scion**, onto the roots and lower stem of another young tree, the **rootstock**. People have done this for well over two thousand years. What makes it work is the cambium, lesson 16's thin layer under the bark that makes new wood on its inside and new phloem on its outside. It is the only layer of a woody stem whose cells are still dividing."},
-        {"type": "interactive_diagram", "id": "graft", "caption": "A scion set on a rootstock's cut end, seen from above.", "task": "Guess, then line the cambium up", "goal": "take", "aspect_ratio": 1.82},
+        {"type": "interactive_diagram", "id": "graft", "caption": "A scion set on a rootstock's cut end, seen from above and from the side. A model.", "task": "Guess, then line the cambium up", "goal": "take", "aspect_ratio": 1.82},
         {"type": "text", "text": "The grafter cuts both pieces so their cambium meets along at least one edge, and binds them tight. Within weeks the cambium cells on each side grow into the gap, mingle, and make new xylem and phloem that join the two. From then on the scion's leaves feed the roots and the roots water the scion. The branches that grow from the scion carry its genes and its apples faithfully, apart from the rare mutation described below. A tree in your garden labelled Gala is a Gala scion on someone else's roots."}
       ]
     },
@@ -39,7 +39,8 @@
       "title": "Washington's apples",
       "blocks": [
         {"type": "text", "text": "Washington grows most of the fresh apples sold in the United States, in irrigated valleys east of the Cascades around Wenatchee, Yakima and the Okanogan, where dry sunny summers mean few fungal diseases and cold nights colour the fruit. For most of the twentieth century its main apple was Red Delicious. It has since given way to newer varieties, including Cosmic Crisp, bred at Washington State University from a 1997 cross of Enterprise and Honeycrisp: one of thousands of seedlings tested, and the rare good one, now grafted onto millions of trees."},
-        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."},
+        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."}
+,
         {"type": "diagram", "id": "photo", "caption": "A wild apple, *Malus sieversii*, picked in the Tarbagatai mountains of Kazakhstan.", "options": {"photo": "wild-apple", "aspect": 1.35}}
       ]
     },

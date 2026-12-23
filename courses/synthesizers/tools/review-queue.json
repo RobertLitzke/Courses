@@ -238,5 +238,37 @@
     "notes": [
       "Change nothing else in the lesson. Keep the number of summary points; each lead stays a short claim ending in a full stop inside the bold."
     ]
+  },
+  {
+    "lesson": "echo",
+    "added": "2026-12-23",
+    "what": "the wall figure's task, now that it has no guess: “Move the wall until you hear two claps”; its readout",
+    "notes": [
+      "The figure is a scene to play with, and no longer asks for a guess."
+    ]
+  },
+  {
+    "lesson": "beats",
+    "added": "2026-12-23",
+    "what": "one typo in the text after the beats figure: “half abeat cycle later” is now “half a beat later”",
+    "notes": [
+      "Check the sentence reads well; nothing else in the lesson changed."
+    ]
+  },
+  {
+    "lesson": "organ",
+    "added": "2026-12-23",
+    "what": "the drawbars figure's readout: how to pull a bar, and what the bottom row of numbers is",
+    "notes": [
+      "The reader now drags the bars in the drawing; the nine sliders are gone from view."
+    ]
+  },
+  {
+    "lesson": "rooms",
+    "added": "2026-12-23",
+    "what": "the room figure's labels (share lost at each bounce, meters between bounces, bounces to 60 dB) and its readout",
+    "notes": [
+      "Check the new numbers: 4V/S between bounces, and 13.8 divided by the share lost for the count."
+    ]
   }
 ]

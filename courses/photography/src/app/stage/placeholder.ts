@@ -510,7 +510,9 @@ const DRAW: Record<string, Painter> = {
     g.moveTo(0, h);
     g.lineTo(0, h * 0.25);
     for (let x = 0; x <= edge; x += w * 0.012) g.lineTo(x, h * (0.12 + 0.18 * rng()));
-    g.lineTo(edge, h);
+    // The last trees' boughs, half a metre in and out down the open side.
+    for (let y = 0.2; y < 1; y += 0.012) g.lineTo(edge - w * 0.006 * rng(), h * y);
+    g.lineTo(edge - w * 0.003, h);
     g.fill();
     for (let i = 0; i < 160; i++) {
       const x = rng() * edge;
@@ -550,51 +552,57 @@ const DRAW: Record<string, Painter> = {
   },
 
   deer(g, w, h) {
-    // A mule deer side-on, facing left and looking at the camera: body, neck,
-    // big ears, legs to the hooves. Drawn in metres: 2.4 × 1.8 m, middle on the axis.
-    const X = (m: number) => ((m + 1.2) / 2.4) * w;
-    const Y = (m: number) => ((0.75 - m) / 1.8) * h;
-    const R = (m: number) => (m / 2.4) * w;
-    g.fillStyle = '#8a6e52';
-    g.beginPath();
-    g.ellipse(X(0.1), Y(0.0), R(0.62), R(0.27), 0, 0, Math.PI * 2);
-    g.fill();
-    g.beginPath();
-    g.moveTo(X(-0.38), Y(0.12));
-    g.lineTo(X(-0.55), Y(0.52));
-    g.lineTo(X(-0.36), Y(0.56));
-    g.lineTo(X(-0.2), Y(0.16));
-    g.fill();
-    g.beginPath();
-    g.ellipse(X(-0.5), Y(0.58), R(0.12), R(0.09), 0.2, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = '#7a5f46';
-    for (const [x, r] of [[-0.62, -0.5], [-0.38, 0.5]] as const) {
-      g.beginPath();
-      g.ellipse(X(x), Y(0.72), R(0.1), R(0.045), r, 0, Math.PI * 2);
-      g.fill();
-    }
-    g.fillStyle = '#efe6d6';
-    g.beginPath();
-    g.ellipse(X(0.68), Y(0.02), R(0.1), R(0.14), 0, 0, Math.PI * 2);
-    g.fill();
-    g.beginPath();
-    g.ellipse(X(-0.52), Y(0.52), R(0.05), R(0.03), 0, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = '#1b1b1b';
-    g.beginPath();
-    g.arc(X(-0.6), Y(0.56), R(0.018), 0, Math.PI * 2);
-    g.arc(X(-0.47), Y(0.6), R(0.014), 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = '#6e563f';
+    // A mule deer side-on, facing left and looking at the camera, one ear
+    // turned. Drawn in metres: 2.4 × 1.8 m, middle on the axis, up positive.
+    g.save();
+    g.translate(w / 2, (0.75 / 1.8) * h);
+    g.scale(w / 2.4, -h / 1.8);
     g.lineCap = 'round';
-    g.lineWidth = R(0.06);
-    for (const x of [-0.3, -0.18, 0.38, 0.52]) {
-      g.beginPath();
-      g.moveTo(X(x), Y(-0.15));
-      g.lineTo(X(x + 0.02), Y(-0.98));
-      g.stroke();
+    g.lineJoin = 'round';
+    const fill = (color: string | CanvasGradient, d: string) => { g.fillStyle = color; g.fill(new Path2D(d)); };
+    const coat = g.createLinearGradient(0, 0.2, 0, -0.42);
+    coat.addColorStop(0, '#a58a6c'); coat.addColorStop(0.45, '#8d7257'); coat.addColorStop(1, '#6d5642');
+    // The far legs, in shade.
+    fill('#54422f', 'M-0.33 -0.2L-0.2 -0.2L-0.22 -0.52L-0.245 -0.93L-0.24 -0.99L-0.3 -0.99L-0.29 -0.92L-0.285 -0.55Z');
+    fill('#54422f', 'M0.4 -0.1L0.6 -0.12L0.55 -0.42L0.585 -0.56L0.56 -0.93L0.55 -0.99L0.49 -0.99L0.51 -0.92L0.52 -0.57L0.45 -0.42Z');
+    // Tail and rump, then the body and neck in one.
+    fill('#efe8da', 'M0.63 0.06C0.76 0.04 0.79 -0.12 0.72 -0.26C0.66 -0.26 0.6 -0.18 0.58 -0.06Z');
+    fill(coat, 'M-0.52 0.34C-0.5 0.2 -0.52 0.02 -0.5 -0.1C-0.48 -0.26 -0.34 -0.36 -0.16 -0.36C0.02 -0.38 0.2 -0.36 0.36 -0.28C0.42 -0.4 0.5 -0.44 0.58 -0.4C0.68 -0.28 0.74 -0.1 0.69 0.03C0.62 0.14 0.48 0.16 0.34 0.13C0.16 0.09 -0.04 0.1 -0.18 0.13C-0.28 0.18 -0.32 0.28 -0.34 0.4Z');
+    // Belly and chest catch light from the grass.
+    fill('rgba(214,190,150,0.5)', 'M-0.36 -0.32C-0.12 -0.38 0.16 -0.38 0.36 -0.28C0.16 -0.31 -0.12 -0.31 -0.36 -0.24Z');
+    fill('rgba(86,66,48,0.28)', 'M-0.28 0.1C-0.18 -0.02 -0.18 -0.2 -0.26 -0.33L-0.36 -0.3C-0.28 -0.18 -0.28 -0.02 -0.28 0.1Z');
+    fill('rgba(86,66,48,0.25)', 'M0.4 0.1C0.34 -0.04 0.34 -0.2 0.42 -0.33L0.36 -0.28C0.27 -0.18 0.3 0 0.4 0.1Z');
+    // Rough winter hair along the back and side.
+    g.lineWidth = 0.004;
+    for (let i = 0; i < 260; i++) {
+      const [a, b] = [(i * 0.618) % 1, (i * 0.755) % 1];
+      const [x, y] = [-0.42 + a * 1, -0.28 + b * 0.36];
+      g.strokeStyle = i % 2 ? 'rgba(70,54,40,0.3)' : 'rgba(196,172,140,0.3)';
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 0.035, y - 0.012); g.stroke();
     }
+    // The near legs.
+    fill('#7d644b', 'M-0.46 -0.16L-0.27 -0.18L-0.32 -0.46L-0.315 -0.56L-0.345 -0.92L-0.33 -0.99L-0.41 -0.99L-0.4 -0.92L-0.395 -0.56L-0.41 -0.46Z');
+    fill('#846a50', 'M0.42 -0.08L0.69 -0.04C0.71 -0.2 0.67 -0.32 0.62 -0.42L0.67 -0.55L0.65 -0.92L0.64 -0.99L0.56 -0.99L0.58 -0.92L0.59 -0.57L0.52 -0.42C0.45 -0.32 0.4 -0.2 0.42 -0.08Z');
+    for (const x of [-0.37, -0.27, 0.6, 0.52]) fill('#241d17', `M${x - 0.04} -0.99L${x - 0.03} -0.945L${x + 0.03} -0.945L${x + 0.04} -0.99Z`);
+    // Ears: a mule deer's are most of the length of its head.
+    for (const [x, dir] of [[-0.51, -1], [-0.37, 1]] as const) {
+      g.save(); g.translate(x, 0.5); g.scale(dir, 1); g.rotate(dir < 0 ? 0.16 : 0.02);
+      fill('#6b533d', 'M-0.03 -0.01C0 0.1 0.07 0.17 0.2 0.2C0.22 0.1 0.15 -0.02 0.05 -0.05Z');
+      fill('#d9c7ae', 'M0 0.005C0.03 0.08 0.09 0.14 0.18 0.18C0.18 0.1 0.12 0.01 0.05 -0.02Z');
+      g.restore();
+    }
+    // The head, straight on: dark forehead, pale round the eyes, white muzzle and throat.
+    fill('#e6dccb', 'M-0.51 0.27C-0.46 0.19 -0.4 0.2 -0.36 0.3L-0.38 0.36H-0.5Z');
+    fill('#94785b', 'M-0.54 0.48C-0.52 0.55 -0.36 0.55 -0.34 0.48C-0.33 0.42 -0.36 0.37 -0.385 0.28C-0.4 0.225 -0.48 0.225 -0.495 0.28C-0.52 0.37 -0.55 0.42 -0.54 0.48Z');
+    fill('#4b3929', 'M-0.515 0.5C-0.49 0.54 -0.39 0.54 -0.365 0.5C-0.39 0.45 -0.42 0.42 -0.44 0.42C-0.46 0.42 -0.49 0.45 -0.515 0.5Z');
+    fill('#efe8da', 'M-0.488 0.3C-0.47 0.33 -0.41 0.33 -0.392 0.3C-0.4 0.235 -0.48 0.235 -0.488 0.3Z');
+    fill('#17120f', 'M-0.468 0.305C-0.46 0.32 -0.42 0.32 -0.412 0.305C-0.42 0.28 -0.43 0.272 -0.44 0.272C-0.45 0.272 -0.46 0.28 -0.468 0.305Z');
+    for (const x of [-0.505, -0.375]) {
+      g.fillStyle = '#d3bfa3'; g.beginPath(); g.ellipse(x, 0.425, 0.027, 0.02, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#120e0b'; g.beginPath(); g.ellipse(x, 0.425, 0.018, 0.014, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x - 0.005, 0.43, 0.0038, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
   },
 
   grass(g, w, h, rng) {

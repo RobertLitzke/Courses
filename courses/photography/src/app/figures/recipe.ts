@@ -5,11 +5,12 @@
 // flying overhead in sun, want two different recipes.
 
 import { el, svg } from 'didactics/dom';
-import { label, note, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import {
   APERTURE_STEPS, P950, SHUTTER_STEPS, apertureLabel, fromEquivalent, isoFor, motionBlur, safeShutter, shutterLabel, widestAperture,
 } from '../../core/camera';
-import { COL, choices, figure, frame, slider, tint } from './kit';
+import { COL, choices, figure, slider } from './kit';
+import { CARD, LOOK } from './look';
 
 interface Situation {
   name: string;
@@ -61,9 +62,7 @@ export function score(s: Situation, r: Recipe): Check[] {
 }
 
 export const recipeFigure = figure(['both'], (_ctx, t) => {
-  const W = 400;
-  const H = 200;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 202, 3);
   const g = svg('g');
   f.svg.append(g);
   let which = 0;
@@ -83,14 +82,17 @@ export const recipeFigure = figure(['both'], (_ctx, t) => {
     if (all) solved.add(which);
     redraw(
       g,
-      label(12, 22, `${s.name}: ${s.eqFocal} mm, ${s.at} m away`, { bold: true, fill: COL.ink }),
+      LOOK.ink(16, 26, s.name, { as: 'title' }),
+      LOOK.soft(384, 26, `${s.eqFocal} mm, ${s.at} m away${s.speed ? `, ${s.speed} m/s` : ''}`, { anchor: 'end' }),
       ...checks.flatMap((c, i) => {
-        const y = 46 + i * 24;
+        const y = 40 + i * 26;
+        const color = c.ok ? CARD.focus : CARD.time;
         return [
-          svg('rect', { x: 10, y: y - 14, width: 380, height: 20, rx: 4, fill: c.ok ? tint(COL.sharp, 0.12) : tint(COL.time, 0.12) }),
-          label(20, y, c.ok ? '✓' : '✗', { bold: true, fill: c.ok ? COL.sharp : COL.time }),
-          note(40, y, c.name, { fill: COL.ink }),
-          note(160, y, c.say, { fill: c.ok ? COL.soft : COL.time }),
+          svg('rect', { x: 14, y, width: 372, height: 23, rx: 2, fill: '#ffffff', opacity: c.ok ? 0.4 : 0.75 }),
+          svg('rect', { x: 14, y, width: 25, height: 23, rx: 2, fill: c.ok ? COL.sharp : COL.time }),
+          svg('path', { d: c.ok ? `M20.5 ${y + 12}l4.5 5l8 -11` : `M21 ${y + 6}l11 11M32 ${y + 6}l-11 11`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.6 }),
+          LOOK.ink(48, y + 16, c.name),
+          LOOK.ink(166, y + 16, c.say, { color }),
         ];
       }),
     );

@@ -4,8 +4,11 @@
 // adding at new and full moon and partly cancelling at the quarters.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still, type P } from 'didactics/draw';
-import { COL, axes, figure, frame, guessFirst, pick, player, slider, tint } from './kit';
+import { arrow, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, pick, player, slider } from './kit';
+import { INK, LOOK, type Pt } from './look';
+import { box, DASH, key, patch, rule, run } from './pieces';
 
 const W = 400;
 const TAU = 2 * Math.PI;
@@ -74,74 +77,94 @@ export function tideAt(hours: number, s = sunShare()): number {
 
 // ---- A difference in pull ---------------------------------------------------------------------
 
-const VIEWS = ['The Moon’s pull', 'Minus the pull at the centre', 'What is left'] as const;
+const TWELVE = [...Array(12).keys()].map((i) => (i * TAU) / 12);
+
+/** The Earth seen from over the North Pole: plain land under a chart's own graticule. */
+function polar(cx: number, cy: number, r: number): SVGElement {
+  const spokes = TWELVE.map((a) => `M${cx},${cy}L${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`).join('');
+  return svg('g', {},
+    svg('circle', { cx, cy, r, fill: '#d3dccb' }),
+    ...[1 / 3, 2 / 3].map((k) => svg('circle', { cx, cy, r: r * k, fill: 'none', stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.22 })),
+    svg('path', { d: spokes, stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.16 }),
+    svg('circle', { cx, cy, r, fill: 'none', stroke: INK.ink, 'stroke-width': 1.3 }));
+}
+
+/** A line round (cx, cy) whose distance out is `out(angle)`. */
+const round = (cx: number, cy: number, out: (a: number) => number): Pt[] =>
+  Array.from({ length: 97 }, (_, i) => { const a = (i * TAU) / 96; return [cx + out(a) * Math.cos(a), cy - out(a) * Math.sin(a)] as const; });
+
+/** Water round the Earth: a wash, darker where it stands above its undisturbed level, and that level dashed. */
+function shell(cx: number, cy: number, level: number, out: (a: number) => number): SVGElement[] {
+  return [
+    patch(round(cx, cy, out), COL.salt, 0.24),
+    patch([...round(cx, cy, (a) => Math.max(level, out(a))), ...round(cx, cy, () => level).reverse()], COL.salt, 0.3),
+    run(round(cx, cy, () => level), INK.ink, 0.9, { 'stroke-dasharray': '3 3', opacity: 0.55 }),
+    run(round(cx, cy, out), COL.salt, 2.4),
+  ];
+}
+
+/** The Moon, lit from the left where the Sun is. */
+const moonDisc = (x: number, y: number, r: number): SVGElement => svg('g', {},
+  svg('circle', { cx: x, cy: y, r, fill: '#4b4766' }),
+  svg('path', { d: `M${x},${y - r} A${r} ${r} 0 0 0 ${x},${y + r} Z`, fill: '#fbf8ea' }),
+  svg('circle', { cx: x, cy: y, r, fill: 'none', stroke: COL.moon, 'stroke-width': 1.5 }));
+
+const VIEWS = ['The Moon’s pull', 'Minus the pull at the center', 'What is left'] as const;
 
 export const pullFigure = figure(['left'], (_ctx, t) => {
-  const f = frame(W, 228, 3);
+  const f = LOOK.frame(W, 236, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
+  const violet = LOOK.deep(COL.moon);
   let view = 0;
-  const cx = 150;
-  const cy = 112;
-  const R = 70;
-  const D = 60.3;
+  const [cx, cy, R, D] = [156, 130, 68, 60.3];
   const paint = () => {
-    const parts: SVGElement[] = [];
-    // The water shell: round until the leftover is shown, then stretched toward and away from the Moon.
-    if (view === 2) parts.push(svg('ellipse', { cx, cy, rx: R + 14, ry: R - 6, fill: tint(COL.salt, 0.3), stroke: COL.salt, 'stroke-width': 1.5 }));
-    else parts.push(svg('circle', { cx, cy, r: R + 5, fill: tint(COL.salt, 0.3), stroke: COL.salt, 'stroke-width': 1.5 }));
-    parts.push(svg('circle', { cx, cy, r: R, fill: tint(COL.land, 0.55), stroke: COL.land, 'stroke-width': 1 }));
-    parts.push(
-      svg('circle', { cx: 356, cy, r: 12, fill: tint(COL.moon, 0.35), stroke: COL.moon, 'stroke-width': 1.5 }),
-      small(W - 8, cy + 28, 'Moon', { anchor: 'end', fill: COL.moon, bold: true }),
-      small(W - 8, cy + 40, '60 Earth radii away,', { anchor: 'end', soft: true }),
-      small(W - 8, cy + 52, 'not to scale', { anchor: 'end', soft: true }),
-    );
+    const left = view === 2;
+    const parts: SVGElement[] = [
+      ...shell(cx, cy, R + 12, (a) => R + 12 + (left ? 9 * Math.cos(2 * a) : 0)),
+      polar(cx, cy, R),
+      svg('circle', { cx: 366, cy, r: 13, fill: '#e4def3', stroke: COL.moon, 'stroke-width': 1.5 }),
+      ink(392, cy + 32, 'Moon', { anchor: 'end', color: violet }),
+      soft(392, cy + 47, '60 Earth radii away,', { anchor: 'end' }), soft(392, cy + 61, 'not to scale', { anchor: 'end' }),
+    ];
     const pullLen = 46;
     const centre = 1 / (D * D);
     // The biggest leftover, under the Moon, sets the scale of the leftover arrows.
-    const most = leftover(0, D).x;
-    const scale = 34 / most;
-    for (let i = 0; i < 12; i++) {
-      const th = (i * TAU) / 12;
+    const scale = 36 / leftover(0, D).x;
+    for (const th of TWELVE) {
       const x = cx + R * Math.cos(th);
       const y = cy - R * Math.sin(th);
       const lo = leftover(th, D);
       // The pull itself, toward the Moon: almost the same everywhere.
       const px = (lo.x + centre) * D * D;
       const py = lo.y * D * D;
-      if (view === 0) parts.push(arrow(x, y, x + pullLen * px, y - pullLen * py, COL.moon, 1.8));
-      else if (view === 1) {
-        parts.push(
-          arrow(x, y, x + pullLen * px, y - pullLen * py, tint(COL.moon, 0.45), 1.6),
-          arrow(x, y, x - pullLen, y, COL.ink, 1.4),
-        );
-      } else {
-        const ex = x + scale * lo.x;
-        const ey = y - scale * lo.y;
-        parts.push(arrow(x, y, ex, ey, COL.moon, 2));
+      if (left) parts.push(arrow(x, y, x + scale * lo.x, y - scale * lo.y, violet, 2.6));
+      else {
+        parts.push(arrow(x, y, x + pullLen * px, y - pullLen * py, view ? '#ab9bd3' : violet, 2.2));
+        if (view) parts.push(arrow(x, y, x - pullLen, y, INK.ink, 1.8));
       }
-      parts.push(svg('circle', { cx: x, cy: y, r: 2.4, fill: COL.ink }));
+      parts.push(svg('circle', { cx: x, cy: y, r: 2.8, fill: INK.ink }));
     }
-    parts.push(svg('circle', { cx, cy, r: 3, fill: COL.ink }));
-    if (view === 0) parts.push(arrow(cx, cy, cx + pullLen, cy, COL.moon, 1.8), small(cx - 8, cy + 16, 'centre', { soft: true }));
-    if (view === 1) parts.push(arrow(cx, cy, cx + pullLen, cy, COL.moon, 1.8), small(cx - 8, cy + 16, 'centre', { soft: true }));
-    parts.push(label(6, 16, VIEWS[view], { bold: true, fill: COL.moon }));
-    if (view === 1) parts.push(small(6, 30, 'Black: the centre’s pull, taken away at every point', { soft: true }));
-    if (view === 2) parts.push(small(6, 30, `Drawn ${Math.round((scale * centre) / pullLen)} times longer than the pull arrows`, { soft: true }));
+    if (!left) parts.push(arrow(cx, cy, cx + pullLen, cy, violet, 2.2), soft(cx - 8, cy + 18, 'center', { anchor: 'middle' }));
+    parts.push(svg('circle', { cx, cy, r: 3.2, fill: INK.ink }), ink(12, 24, VIEWS[view], { as: 'title', color: violet }));
+    const more = Math.round(100 * (D * D / (D - 1) ** 2 - 1));
+    if (view === 0 && open()) parts.push(ink(266, 84, `${more}% stronger`), soft(266, 99, 'on the near side'), ink(12, 214, `${more}% weaker`), soft(12, 229, 'on the far side'));
+    if (view === 1) parts.push(soft(12, 42, 'Black: the center’s pull, taken away at every point'));
+    if (left) parts.push(soft(12, 42, `Drawn ${Math.round((scale * centre) / pullLen)} times longer than the pull arrows`), soft(12, 229, 'dashed: the water with no Moon'));
     redraw(g, ...parts);
     if (!open()) return;
     f.readout.textContent = view === 0
       ? 'The Moon pulls every point toward it, a little harder on the near side (closer) and a little less on the far side. The differences are only about 3% either way, too small to see at this scale.'
       : view === 1
-        ? 'The whole Earth falls round the Moon as if pulled at its centre. Take that shared pull (black) away from each point, and only the differences remain.'
-        : 'What is left points away from the Earth’s centre on both the near and the far side, and inward round the middle. The ocean is stretched into two bulges, one under the Moon and one opposite it.';
-    if (view === 2) t.done();
+        ? 'The whole Earth falls round the Moon as if pulled at its center. Take that shared pull (black) away from each point, and only the differences remain.'
+        : 'What is left points away from the Earth’s center on both the near and the far side, and inward round the middle. The ocean is stretched into two bulges, one under the Moon and one opposite it.';
+    if (left) t.done();
   };
   const views = pick(VIEWS, 0, (i) => { view = i; paint(); });
   f.controls.append(views.node);
   const open = guessFirst(t, f, {
-    ask: 'Take away the pull the whole Earth feels at its centre. On the side of the Earth facing away from the Moon, which way is the water left being pulled?',
+    ask: 'Take away the pull the whole Earth feels at its center. On the side of the Earth facing away from the Moon, which way is the water left being pulled?',
     options: ['Toward the Moon, a little', 'Away from the Moon', 'Nowhere: it all cancels'],
     answer: 1,
     sliders: [],
@@ -155,44 +178,36 @@ export const pullFigure = figure(['left'], (_ctx, t) => {
 // ---- The Earth turns under the bulges (a still) -----------------------------------------------
 
 export const turnStill = () => {
-  const s = still(W, 258);
-  const cx = 196;
-  const cy = 128;
-  const R = 62;
-  const pts: P[] = [];
-  for (let i = 0; i <= 72; i++) {
-    const a = (i * TAU) / 72;
-    const r = R + 8 + 12 * Math.cos(2 * a);
-    pts.push([cx + r * Math.cos(a), cy - r * Math.sin(a)]);
-  }
-  const city = (a: number, text: string, sub: string, anchor: 'start' | 'middle' | 'end', dx: number, dy: number) => {
-    const x = cx + R * Math.cos(a);
-    const y = cy - R * Math.sin(a);
-    const at = anchor === 'start' ? undefined : anchor;
-    return [
-      svg('circle', { cx: x, cy: y, r: 4.5, fill: COL.ink, stroke: COL.paper, 'stroke-width': 1.5 }),
-      small(x + dx, y + dy, text, { anchor: at, bold: true }),
-      small(x + dx, y + dy + 12, sub, { anchor: at, soft: true }),
-    ];
-  };
+  const s = LOOK.still(W, 286);
+  const { ink, soft } = LOOK;
+  const violet = LOOK.deep(COL.moon);
+  const [cx, cy, R] = [190, 152, 62];
+  const place = (a: number, name: string, when: string, x: number, y: number, anchor: 'start' | 'middle' | 'end'): SVGElement[] => [
+    svg('circle', { cx: cx + R * Math.cos(a), cy: cy - R * Math.sin(a), r: 5, fill: INK.ink, stroke: '#ffffff', 'stroke-width': 1.5 }),
+    ink(x, y, name, { anchor }), soft(x, y + 15, when, { anchor }),
+  ];
   // The Earth turns anticlockwise seen from above the North Pole.
-  const turn: P[] = [];
-  for (let a = -0.9; a <= 3.5; a += 0.1) turn.push([cx + 24 * Math.cos(a), cy - 24 * Math.sin(a)]);
+  const turn: Pt[] = [];
+  for (let a = -0.9; a <= 3.5; a += 0.1) turn.push([cx + 34 * Math.cos(a), cy - 34 * Math.sin(a)]);
   const [p1, p2] = turn.slice(-2);
+  // A day on, the Moon has moved about 13 degrees round its orbit.
+  const [far, on] = [178, (13 * Math.PI) / 180];
+  const later: Pt = [cx + far * Math.cos(on), cy - far * Math.sin(on)];
   s.svg.append(
-    svg('path', { d: `M${pts.map((p) => p.join(',')).join(' L')} Z`, fill: tint(COL.salt, 0.3), stroke: COL.salt, 'stroke-width': 1.5 }),
-    svg('circle', { cx, cy, r: R, fill: tint(COL.land, 0.55), stroke: COL.land }),
-    svg('polyline', { points: turn.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }),
-    arrow(p1[0], p1[1], p2[0], p2[1], COL.ink, 1.5),
-    small(cx, cy + 4, 'turns', { anchor: 'middle', soft: true }),
-    svg('circle', { cx: 376, cy, r: 11, fill: tint(COL.moon, 0.35), stroke: COL.moon, 'stroke-width': 1.5 }),
-    small(W - 6, cy + 26, 'to the Moon', { anchor: 'end', fill: COL.moon, bold: true }),
-    ...city(0, 'High water', '0 h', 'start', 26, -14),
-    ...city(Math.PI / 2, 'Low water', '6 h 12 min', 'middle', 0, -32),
-    ...city(Math.PI, 'High water', '12 h 25 min', 'end', -26, -14),
-    ...city(-Math.PI / 2, 'Low water', '18 h 37 min', 'middle', 0, 30),
-    label(6, 14, 'Looking down on the North Pole', { bold: true }),
-    small(6, 252, 'Back to high water after 24 h 50 min, as the Moon has moved on', { soft: true }),
+    ...shell(cx, cy, R + 11, (a) => R + 11 + 9 * Math.cos(2 * a)),
+    polar(cx, cy, R),
+    run(turn, INK.ink, 1.8), arrow(p1[0], p1[1], p2[0], p2[1], INK.ink, 1.8),
+    soft(cx, cy + 5, 'turns', { anchor: 'middle' }),
+    svg('circle', { cx: later[0], cy: later[1], r: 11, fill: 'none', stroke: COL.moon, 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }),
+    soft(394, later[1] - 20, 'a day later', { anchor: 'end' }),
+    svg('circle', { cx: cx + far, cy, r: 12, fill: '#e4def3', stroke: COL.moon, 'stroke-width': 1.5 }),
+    ink(394, cy + 30, 'to the Moon', { anchor: 'end', color: violet }),
+    ...place(0, 'High water', '0 h', cx + R + 27, cy - 26, 'start'),
+    ...place(Math.PI / 2, 'Low water', '6 h 12 min', cx, cy - R - 34, 'middle'),
+    ...place(Math.PI, 'High water', '12 h 25 min', cx - R - 27, cy - 6, 'end'),
+    ...place(-Math.PI / 2, 'Low water', '18 h 37 min', cx, cy + R + 26, 'middle'),
+    ink(12, 24, 'Looking down on the North Pole', { as: 'title' }),
+    soft(12, 276, 'Back to high water after 24 h 50 min: the Moon has moved on'),
   );
   return { node: s.node };
 };
@@ -211,71 +226,58 @@ const phaseName = (day: number): string => {
   return 'Waning crescent';
 };
 
+/** The Moon's face as we see it at a share of the month: new, first quarter (lit on the right), full, last quarter. */
+const face = (x: number, y: number, quarter: number): SVGElement => svg('g', {},
+  svg('circle', { cx: x, cy: y, r: 6, fill: quarter === 2 ? '#fbf8ea' : '#4b4766' }),
+  ...(quarter % 2 ? [svg('path', { d: `M${x},${y - 6} A6 6 0 0 ${quarter === 1 ? 1 : 0} ${x},${y + 6} Z`, fill: '#fbf8ea' })] : []),
+  svg('circle', { cx: x, cy: y, r: 6, fill: 'none', stroke: INK.ink, 'stroke-width': 1 }));
+
 export const monthFigure = figure(['month'], (ctx, t) => {
-  const f = frame(W, 268, 3);
+  const f = LOOK.frame(W, 330, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
+  const [violet, gold, sea] = [LOOK.deep(COL.moon), LOOK.deep(COL.sun), LOOK.deep(COL.salt)];
   let day = 0;
   const s = sunShare();
-  const A = axes({ x: 34, y: 160, w: 356, h: 80, xmin: 0, xmax: MONTH, ymin: -1.6, ymax: 1.6, xticks: [0, 7, 14, 21, 28], xlabel: 'days after new moon', ink: COL.ink, grid: COL.grid });
+  const A = axes(LOOK, { x: 34, y: 218, w: 350, h: 72, across: { from: 0, to: MONTH, marks: [0, 7, 14, 21, 28], name: 'days after new moon' }, up: { from: -1.6, to: 1.6, marks: [[-1, '−1'], [0, '0'], [1, '1']] } });
   const paint = () => {
-    const parts: SVGElement[] = [];
-    const cx = 150;
-    const cy = 74;
-    const R = 26;
+    const [cx, cy, R, orbit] = [116, 88, 38, 76];
     const phi = elongation(day);
     // The Sun is far to the left; the Moon starts between us and it (new moon) and goes round anticlockwise.
-    const lamS = Math.PI;
-    const lamM = Math.PI + phi;
-    const shape = (fn: (a: number) => number): string => {
-      const pts: string[] = [];
-      for (let i = 0; i <= 90; i++) {
-        const a = (i * TAU) / 90;
-        const r = fn(a);
-        pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy - r * Math.sin(a)).toFixed(1)}`);
-      }
-      return `M${pts.join(' L')} Z`;
-    };
-    const k = 9;
-    parts.push(
-      svg('path', { d: shape((a) => R + 14 + k * (Math.cos(2 * (a - lamM)) + s * Math.cos(2 * (a - lamS)))), fill: tint(COL.salt, 0.35), stroke: COL.salt, 'stroke-width': 1.5 }),
-      svg('path', { d: shape((a) => R + 14 + k * Math.cos(2 * (a - lamM))), fill: 'none', stroke: COL.moon, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }),
-      svg('path', { d: shape((a) => R + 14 + k * s * Math.cos(2 * (a - lamS))), fill: 'none', stroke: COL.sun, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }),
-      svg('circle', { cx, cy, r: R, fill: tint(COL.land, 0.55), stroke: COL.land }),
-    );
-    // The Moon on its orbit, lit on the side toward the Sun.
-    const mx = cx + 60 * Math.cos(lamM);
-    const my = cy - 60 * Math.sin(lamM);
-    parts.push(
-      svg('circle', { cx, cy, r: 60, fill: 'none', stroke: COL.grid, 'stroke-dasharray': '2 3' }),
-      svg('circle', { cx: mx, cy: my, r: 8, fill: tint(COL.ink, 0.75) }),
-      svg('path', { d: `M${mx},${my - 8} A 8 8 0 0 0 ${mx},${my + 8} Z`, fill: '#f4f1e4' }),
-      svg('circle', { cx: mx, cy: my, r: 8, fill: 'none', stroke: COL.moon, 'stroke-width': 1.5 }),
-      arrow(46, 16, 10, 16, COL.sun, 2),
-      small(50, 20, 'to the Sun', { fill: COL.sun, bold: true }),
-    );
+    const [lamS, lamM] = [Math.PI, Math.PI + phi];
+    const [mean, k] = [R + 15, 9.5];
+    const ofMoon = (a: number) => k * Math.cos(2 * (a - lamM));
+    const ofSun = (a: number) => k * s * Math.cos(2 * (a - lamS));
+    const parts: SVGElement[] = [
+      svg('circle', { cx, cy, r: orbit, fill: 'none', stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.35 }),
+      ...shell(cx, cy, mean, (a) => mean + ofMoon(a) + ofSun(a)),
+      polar(cx, cy, R),
+      run(round(cx, cy, (a) => mean + ofMoon(a)), violet, 1.6, DASH), run(round(cx, cy, (a) => mean + ofSun(a)), gold, 1.6, DASH),
+      moonDisc(cx + orbit * Math.cos(lamM), cy - orbit * Math.sin(lamM), 9),
+      arrow(38, 164, 10, 164, gold, 2.4), ink(10, 183, 'to the Sun', { color: gold }),
+    ];
     const ratio = springNeap(day, s);
     const kind = ratio > 1.3 ? 'spring tides' : ratio < 0.7 ? 'neap tides' : ratio > 1 ? 'toward springs' : 'toward neaps';
-    if (open()) parts.push(
-      label(250, 40, phaseName(day), { bold: true }),
-      small(250, 56, `day ${day.toFixed(1)}`, { soft: true }),
-      label(250, 80, `Range ${ratio.toFixed(2)} ×`, { bold: true, fill: COL.salt }),
-      small(250, 94, 'the Moon’s alone', { soft: true }),
-      label(250, 116, kind, { bold: ratio > 1.3 || ratio < 0.7 }),
-      line(250, 128, 262, 128, COL.moon, 1.5, { 'stroke-dasharray': '4 3' }),
-      small(266, 131, 'Moon’s bulge', { fill: COL.moon }),
-      line(330, 128, 342, 128, COL.sun, 1.5, { 'stroke-dasharray': '4 3' }),
-      small(346, 131, 'Sun’s', { fill: COL.sun }),
-    );
+    const seen = open();
+    if (seen) {
+      const per = 100;
+      parts.push(
+        ink(222, 28, phaseName(day), { as: 'title' }), soft(222, 45, `day ${day.toFixed(1)}`),
+        ink(222, 70, `Range ${ratio.toFixed(2)} ×`, { color: sea }), ink(384, 70, kind, { anchor: 'end' }), soft(222 + per, 107, 'the Moon’s alone', { anchor: 'middle' }),
+        box(222, 78, 1.5 * per, 10, '#ffffff', { opacity: 0.6 }), box(222, 78, ratio * per, 10, sea), rule(222 + per, 74, 222 + per, 94, violet, 1.6, { 'stroke-dasharray': '3 2' }),
+        ...key(222, 143, 'Moon’s bulge', violet, { dash: true }), ...key(222, 160, 'Sun’s bulge', gold, { dash: true }), ...key(222, 177, 'the two added', sea, { line: true }),
+      );
+    }
     // The tide at one place through the month, drawn up to today.
-    parts.push(...A.parts, small(34, 152, 'Tide at one place on the equator (the Moon’s alone reaches the dashed lines)', { soft: true }));
-    parts.push(line(A.X(0), A.Y(1), A.X(MONTH), A.Y(1), COL.moon, 1, { 'stroke-dasharray': '3 3' }), line(A.X(0), A.Y(-1), A.X(MONTH), A.Y(-1), COL.moon, 1, { 'stroke-dasharray': '3 3' }));
-    const curve: [number, number][] = [];
+    parts.push(...A.ground, soft(384, 197, 'Tide on the equator', { anchor: 'end' }), ...[0, 1, 2, 3, 4].map((q) => face(A.X((q * MONTH) / 4), 209, q % 4)),
+      ...[1, -1].map((v) => rule(A.X(0), A.Y(v), A.X(MONTH), A.Y(v), violet, 1.2, { 'stroke-dasharray': '3 3' })));
+    const curve: Pt[] = [];
     for (let h = 0; h <= day * 24; h += 0.75) curve.push([h / 24, tideAt(h, s)]);
-    if (curve.length > 1) parts.push(A.path(curve, COL.salt, 1));
-    parts.push(line(A.X(day), A.o.y, A.X(day), A.o.y + A.o.h, COL.ink, 1));
+    if (curve.length > 1) parts.push(A.curve(curve, sea, 1.3));
+    parts.push(rule(A.X(day), 218, A.X(day), 290, INK.ink, 1.2), A.dot(day, tideAt(day * 24, s), sea, 4));
     redraw(g, ...parts);
-    if (!open()) return;
+    if (!seen) return;
     const name = phaseName(day);
     f.readout.textContent = name === 'New moon'
       ? `New moon: the Moon and the Sun lie on the same line, so their bulges line up and add. The range is ${ratio.toFixed(2)} times the Moon's alone: spring tides.`

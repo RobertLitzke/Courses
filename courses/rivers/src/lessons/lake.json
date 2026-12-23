@@ -82,8 +82,8 @@
         {
           "type": "interactive_diagram",
           "id": "lake-year",
-          "caption": "Lake Washington through a year: the lake cut open and colored by temperature, blue for cold and orange for warm. The string of thermometers under the buoy gives the temperature at each depth, drawn as a line. Play runs the months; the lower slider sets the wind. A model, calibrated roughly to the lake's measured temperatures: the surface follows the season, and the wind mixes down as far as its strength and the layers' difference in density allow.",
-          "task": "Guess when the lake next mixes, then play the year",
+          "caption": "Lake Washington cut open: blue is cold, orange is warm, and each flat band of color is 2 degrees. The line from the buoy is the temperature at each depth, and the chart in the lakebed follows the top and the bottom through the year. A model, calibrated roughly to measured temperatures: the wind mixes as deep as its strength and the layers' difference in density allow.",
+          "task": "Play on from August until the lake mixes again",
           "goal": "mixed",
           "aspect_ratio": 1.15
         },
@@ -157,7 +157,7 @@
         {
           "type": "interactive_diagram",
           "id": "lake-seiche",
-          "caption": "A summer lake cut along its length: orange warm water over blue cold, with the thermocline the boundary between them. The buttons choose the first 3 hours or the first 4 days; the sliders set the wind that blew for a day and the time since it dropped. The surface's tilt is drawn 200 times larger than it is; the thermocline's is drawn true. A model of a box 35 km long and 33 m deep, with a warm layer 10 m thick.",
+          "caption": "A summer lake cut along its length: orange warm water over blue cold, with the thermocline the boundary between them. The chart follows the downwind end. The surface's tilt is drawn 200 times larger than it is; the thermocline's is not. A model of a box 35 km long and 33 m deep, with a warm layer 10 m thick.",
           "task": "Guess, then watch the thermocline swing back over four days",
           "goal": "slosh",
           "aspect_ratio": 1.74

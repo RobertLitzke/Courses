@@ -1,0 +1,435 @@
+{
+ "title": "Fabric & Form, part 1",
+ "intro": "",
+ "items": [
+  {
+   "course": "textiles",
+   "lesson": "string",
+   "id": "twist",
+   "title": "Twist and grip",
+   "purpose": "See why some twist makes loose fibers hold a weight, and why too much makes the yarn snarl and weaken.",
+   "now": "A real twisted strand now hangs with a weight, beside a strength chart that fills in as you try each twist and a slack length that shows the snarl. The opening guess is gone.",
+   "states": [
+    "set(0,5)",
+    "set(0,12)",
+    "click('Two plied together'); set(0,8)",
+    "set(0,2)",
+    "click('S twist'); set(0,15)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "textiles",
+   "lesson": "fibres",
+   "id": "fibres",
+   "title": "Four fibres up close",
+   "purpose": "Compare the length, surface and shape that make four fibers behave differently.",
+   "now": "The four are drawn as lit strands in the same light, so their surfaces can be compared directly.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "structure",
+   "id": "weave",
+   "title": "A four-shaft loom",
+   "purpose": "Work out how threading and lifting order make the pattern in the cloth.",
+   "now": "The cloth is woven yarn, and each warp thread is numbered with the shaft that lifts it.",
+   "states": [
+    "click('The lifted threads shift one place sideways each pick'); click('Lock it in'); click('Shift one right'); f.querySelector('[aria-label=\"Shaft 2\"]').dispatchEvent(new MouseEvent('click'))"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "dye",
+   "id": "wash",
+   "title": "Washing madder",
+   "purpose": "See that the metal salt decides both the shade and whether it survives washing.",
+   "now": "All three mordants stay on show as rows of dyed cloth, so they can be compared without switching.",
+   "states": [
+    "set(0,6)",
+    "click('Alum'); set(0,6)",
+    "click('Iron'); set(0,10)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "dye",
+   "id": "vat",
+   "title": "The indigo vat",
+   "purpose": "See that indigo goes on yellow-green, turns blue in air and deepens with each dip.",
+   "now": "The cloth now goes down into the vat and comes out, and a swatch is kept after each dip.",
+   "states": [
+    "click('Dip and lift out'); await wait(300)",
+    "for (let i=0;i<4;i++) click('Dip and lift out'); await wait(3500)",
+    "click('Plain water and indigo'); click('Dip and lift out')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "silk",
+   "id": "sericulture",
+   "title": "The silk farmer's year",
+   "purpose": "Follow one silkworm from egg to thread, and see why most never become moths.",
+   "now": "Each stage is drawn so you can recognize it, and the split between reeling and breeding is easy to follow.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "silk",
+   "id": "silk-routes",
+   "title": "Silk routes over 3,800 years",
+   "purpose": "See silk travel farther over time, and where people had learned to make it.",
+   "now": "Routes are strands of yarn on a pale map, with names clear of the lines.",
+   "states": [
+    "set(0,1)",
+    "set(0,2)",
+    "set(0,3)",
+    "set(0,4)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "pattern",
+   "id": "pattern-loom",
+   "title": "How a loom stores a pattern",
+   "purpose": "See why a free-form motif outgrows a shaft loom and needs a drawloom.",
+   "now": "The motif is woven in yarn you can edit, beside the shafts it needs or the cords the drawboy pulls for each pick.",
+   "states": [
+    "click('Bird')",
+    "click('Bird'); click('Drawloom')"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "textiles",
+   "lesson": "words",
+   "id": "cloth-words",
+   "title": "Cloth words on the map",
+   "purpose": "Notice how many English cloth words came from Asian cities and languages.",
+   "now": "The same map on the pale ground, with city words on dots and borrowed words on sewn labels.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "wool",
+   "id": "wool-map",
+   "title": "Where English wool went",
+   "purpose": "See how far English wool traveled to be made into cloth.",
+   "now": "The map is on linen and the wool routes are strands of yarn, with every place name kept.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "inca",
+   "id": "inca-map",
+   "title": "Inca roads and storehouses",
+   "purpose": "See how roads and storehouses moved cloth across the empire.",
+   "now": "Roads are drawn as yarn, and the storehouses carry the counts given in the lesson.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "inca",
+   "id": "khipu",
+   "title": "Numbers in knots",
+   "purpose": "Read a number from knots by their place on the cord, then tie one.",
+   "now": "The cords and knots look like cord now, and there is a fifth cord to tie yourself, with its number read out as you go.",
+   "states": [
+    "const tie=(p,n)=>{for(let i=0;i<n;i++)f.querySelector('[aria-label=\"Tie a knot in the '+p+'\"]').dispatchEvent(new MouseEvent('click'))}; tie('hundreds',9); tie('units',1)",
+    "const tie=(p,n)=>{for(let i=0;i<n;i++)f.querySelector('[aria-label=\"Tie a knot in the '+p+'\"]').dispatchEvent(new MouseEvent('click'))}; tie('thousands',2); tie('tens',9); tie('units',9)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "textiles",
+   "lesson": "calico",
+   "id": "hours",
+   "title": "Hours in ten metres of chintz",
+   "purpose": "See which step takes the time in ten meters of chintz.",
+   "now": "Bars now show each step at its true share, and a strip below sets this one beside the other cloths in the course.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "calico",
+   "id": "monsoon",
+   "title": "Waiting for the wind",
+   "purpose": "Work out why the wind, and not the distance, set how long the money was tied up.",
+   "now": "The wind seasons sit over the ship's own months, so you can see why it waits. No voyage is shown until you guess.",
+   "states": [
+    "click('January'); click('Lock it in'); set(0,1)",
+    "click('January'); click('Lock it in'); click('Malacca'); set(0,8)",
+    "click('January'); click('Lock it in'); set(0,4)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "africa",
+   "id": "trade-flows",
+   "title": "Cloth in the Atlantic trade",
+   "purpose": "See what moved on each leg of the Atlantic trade.",
+   "now": "The legs are numbered, with a list beside them. Goods are yarn; the enslaved people are a plain line, not yarn.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "bottleneck",
+   "id": "workshop",
+   "title": "The bottleneck workshop",
+   "purpose": "See that speeding up one step only moves the queue to another.",
+   "now": "The steps are three rows of the same week on one scale, so the slowest row stands out as the bottleneck.",
+   "states": [
+    "click('Cloth output doubles'); click('Lock it in')",
+    "click('Cloth output doubles'); click('Lock it in'); click('Mule')",
+    "click('Cloth output doubles'); click('Lock it in'); click('Mule'); click('Carding engine'); click('Move workers to keep pace')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "mill",
+   "id": "workshop",
+   "title": "The power loom arrives",
+   "purpose": "See what a faster loom does to the hand weavers.",
+   "now": "The same three-row picture as the workshop lesson, so the two can be compared.",
+   "states": [
+    "click('Nothing changes for them'); click('Lock it in')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "why-britain",
+   "id": "jenny-pays",
+   "title": "Did a jenny pay?",
+   "purpose": "Judge whether a jenny paid where wages were high and where they were low.",
+   "now": "The yearly saving now sits above what the jenny must earn back, and places you have tried stay marked on the scale.",
+   "states": [
+    "click('Lancashire (Humphries and Schneider)')",
+    "click('France')",
+    "click('Bengal')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "gin",
+   "id": "cotton-belt",
+   "title": "Where cotton could grow",
+   "purpose": "See how far the length of the summer let cotton spread.",
+   "now": "The answer is now hidden until you guess, and more states are named.",
+   "states": [
+    "click('Only near the Gulf coast'); click('Lock it in')",
+    "click('Only near the Gulf coast'); click('Lock it in'); click('Add 1860')",
+    "click('Only near the Gulf coast'); click('Lock it in'); click('Add today')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "gin",
+   "id": "series",
+   "title": "Cotton and slavery",
+   "purpose": "See slavery grow along with the cotton crop.",
+   "now": "The same figures on pale linen. The enslaved people are shown in a plain tint, not as cloth.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "jacquard",
+   "id": "jacquard-head",
+   "title": "Inside a Jacquard head",
+   "purpose": "Follow a hole in the card to the thread it raises.",
+   "now": "This was a still. You can now work one pick from card to shuttle, and punch the card yourself.",
+   "states": [
+    "set(0,0)",
+    "set(0,36)",
+    "set(0,60)",
+    "f.querySelector('[aria-label=\"Hole 2\"]').dispatchEvent(new MouseEvent('click')); f.querySelector('[aria-label=\"Hole 1\"]').dispatchEvent(new MouseEvent('click'))"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "textiles",
+   "lesson": "jacquard",
+   "id": "pattern-loom",
+   "title": "One row, one card",
+   "purpose": "Match one card to one row of the cloth.",
+   "now": "The woven motif sits beside its cards, and changing a square changes the hole.",
+   "states": [
+    "click('Bird'); f.querySelector('[aria-label=\"Warp 3, pick 3\"]').dispatchEvent(new MouseEvent('click'))"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "textiles",
+   "lesson": "king-cotton",
+   "id": "series",
+   "title": "The cotton famine",
+   "purpose": "See American cotton vanish from British imports in the war, and what came in its place.",
+   "now": "The same figures on pale linen, with each line named beside it in place of a separate key.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "mauve",
+   "id": "series",
+   "title": "Two indigos",
+   "purpose": "See synthetic indigo rise as the plant dye fell.",
+   "now": "The same figures on pale linen, with each line named beside it in place of a separate key.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "khadi",
+   "id": "series",
+   "title": "Cloth in India",
+   "purpose": "See Indian mill cloth overtake imports.",
+   "now": "The same figures on pale linen, with each line named beside it in place of a separate key.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "toyoda",
+   "id": "looms",
+   "title": "How many looms can one weaver mind?",
+   "purpose": "Work out why a loom that stops itself lets one weaver mind many more.",
+   "now": "A curve of cloth against number of looms fills in as you try each one, so you can find the peak.",
+   "states": [
+    "set(0,10)",
+    "click('Automatic loom'); set(0,24)",
+    "click('Automatic loom'); set(0,40)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "toyoda",
+   "id": "series",
+   "title": "Britain and Japan",
+   "purpose": "See Japan pass Britain in cotton cloth exports.",
+   "now": "The same figures on pale linen, with each line named beside it in place of a separate key.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "synthetics",
+   "id": "polymers",
+   "title": "Three ways to a long chain",
+   "purpose": "Compare where the long chain comes from in cotton, rayon and nylon.",
+   "now": "Three questions now run across the top, so you can see that cotton and rayon share one chain.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "synthetics",
+   "id": "series",
+   "title": "Fiber made worldwide",
+   "purpose": "See when synthetics passed cotton.",
+   "now": "The same figures on pale linen, with each line named beside it in place of a separate key.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "sizes",
+   "id": "bodies",
+   "title": "One number cannot size a body",
+   "purpose": "See that people with the same bust size have very different hips.",
+   "now": "The band of one size is marked, its people are in orange, and the range of their hips is written beside them.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "sizes",
+   "id": "hours",
+   "title": "A shirt sewn by hand",
+   "purpose": "See that sewing was most of the work of a shirt.",
+   "now": "Bars now show each step at its true share, and a strip below sets this one beside the other cloths in the course.",
+   "states": [],
+   "nth": 0
+  },
+  {
+   "course": "textiles",
+   "lesson": "sizes",
+   "id": "hours",
+   "title": "A shirt sewn by machine",
+   "purpose": "See what the sewing machine saved.",
+   "now": "Drawn the same way as the hand-sewn shirt, so the two can be compared.",
+   "states": [],
+   "nth": 1
+  },
+  {
+   "course": "textiles",
+   "lesson": "fast",
+   "id": "hours",
+   "title": "A T-shirt in minutes",
+   "purpose": "See that sewing is most of the work left in a T-shirt.",
+   "now": "Bars now show each step at its true share, and a strip below sets this one beside the other cloths in the course.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "fast",
+   "id": "series",
+   "title": "Clothing and everything else",
+   "purpose": "See clothing prices stay flat while other prices rose.",
+   "now": "The same figures on pale linen, with each line named beside it in place of a separate key.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "resources",
+   "id": "series",
+   "title": "The Aral Sea",
+   "purpose": "See how much of the Aral Sea was lost, and how fast.",
+   "now": "The same figures on pale linen, with the first and last values written on the chart.",
+   "states": [],
+   "nth": 0
+  },
+  {
+   "course": "textiles",
+   "lesson": "resources",
+   "id": "series",
+   "title": "Who grows the cotton",
+   "purpose": "See who grows the world's cotton.",
+   "now": "The same figures on pale linen, with each line named beside it in place of a separate key.",
+   "states": [],
+   "nth": 1
+  },
+  {
+   "course": "textiles",
+   "lesson": "navajo",
+   "id": "hours",
+   "title": "A rug from her own wool",
+   "purpose": "See how much of the work in a rug comes before weaving.",
+   "now": "Bars now show each step at its true share, and a strip below sets this one beside the other cloths in the course.",
+   "states": [],
+   "nth": 0
+  },
+  {
+   "course": "textiles",
+   "lesson": "navajo",
+   "id": "hours",
+   "title": "The same rug from bought yarn",
+   "purpose": "See what bought yarn saves.",
+   "now": "Drawn the same way as the first rug, so the two can be compared.",
+   "states": [],
+   "nth": 1
+  },
+  {
+   "course": "textiles",
+   "lesson": "paisley",
+   "id": "hours",
+   "title": "A kani shawl",
+   "purpose": "See why a kani shawl cost so much.",
+   "now": "Bars now show each step at its true share, and a strip below sets this one beside the other cloths in the course.",
+   "states": [],
+   "nth": 0
+  },
+  {
+   "course": "textiles",
+   "lesson": "paisley",
+   "id": "hours",
+   "title": "A Paisley shawl",
+   "purpose": "See what the Jacquard loom saved on a shawl.",
+   "now": "Drawn the same way as the kani shawl, so the two can be compared.",
+   "states": [],
+   "nth": 1
+  }
+ ]
+}

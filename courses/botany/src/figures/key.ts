@@ -3,8 +3,10 @@
 // until one plant is left. The drawn plants are reused in later K lessons.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { button, COL, figure, frame, pick } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { button, COL, figure, pick } from './kit';
+import { INK, LOOK } from './look';
+import { blade, broken, leaf, lines, petals, shape, soil, stem } from './plate';
 
 const W = 400;
 
@@ -59,79 +61,60 @@ export function walk(p: Specimen): { path: string[]; name: string } {
   return { path, name: at };
 }
 
-/** A drawn plant standing on `base`, centred on `cx`, `s` times full size (full is about 150 high). */
+/** A drawn plant standing on `base`, centered on `cx`, `s` times full size (full is about 150 high). */
 export function drawPlant(p: Specimen, cx: number, base: number, s = 1): SVGElement[] {
   const out: SVGElement[] = [];
-  const green = '#7fae5c';
   const top = base - 150 * s;
-  const leaf = (x: number, y: number, dir: number) => {
-    if (p.leaf === 'simple') {
-      const lx = x + dir * 18 * s;
-      out.push(svg('ellipse', { cx: lx, cy: y - 4 * s, rx: 16 * s, ry: 6.5 * s, fill: green, stroke: COL.leaf, 'stroke-width': 0.8, transform: `rotate(${-dir * 18} ${lx} ${y - 4 * s})` }));
-    } else if (p.leaf === 'pinnate') {
-      const ex = x + dir * 36 * s;
-      const ey = y - 10 * s;
-      out.push(line(x, y, ex, ey, COL.leaf, 1));
-      for (const f of [0.35, 0.65]) {
-        const px = x + (ex - x) * f;
-        const py = y + (ey - y) * f;
-        for (const side of [-1, 1]) out.push(svg('ellipse', { cx: px + dir * 2 * s, cy: py + side * 6 * s, rx: 6 * s, ry: 3.2 * s, fill: green, stroke: COL.leaf, 'stroke-width': 0.6 }));
-      }
-      out.push(svg('ellipse', { cx: ex + dir * 4 * s, cy: ey, rx: 6 * s, ry: 3.2 * s, fill: green, stroke: COL.leaf, 'stroke-width': 0.6 }));
+  const w = 0.6 + 0.7 * s;
+  const leafAt = (x: number, y: number, dir: number) => {
+    const deg = dir > 0 ? -22 : -158;
+    if (p.leaf === 'simple') out.push(...leaf(x, y, 40 * s, 17 * s, deg, { w, veins: s > 0.8 ? 4 : 0 }));
+    else if (p.leaf === 'pinnate') {
+      const at = (k: number): P => [x + dir * 44 * s * k, y - 15 * s * k];
+      out.push(svg('path', { d: `M${x},${y} L${at(1).map((v) => v.toFixed(1)).join(',')}`, stroke: INK, 'stroke-width': w }));
+      for (const k of [0.38, 0.72]) for (const side of [-1, 1]) out.push(...leaf(...at(k), 15 * s, 8 * s, deg + side * 62, { w: w * 0.8 }));
+      out.push(...leaf(...at(1), 17 * s, 9 * s, deg, { w: w * 0.8 }));
     } else if (p.leaf === 'palmate') {
-      const hx = x + dir * 22 * s;
-      const hy = y - 8 * s;
-      out.push(line(x, y, hx, hy, COL.leaf, 1));
-      for (let k = 0; k < 7; k++) {
-        const a = (-90 + (k - 3) * 30) * (Math.PI / 180);
-        const lx = hx + Math.cos(a) * 9 * s;
-        const ly = hy + Math.sin(a) * 9 * s;
-        out.push(svg('ellipse', { cx: lx, cy: ly, rx: 9 * s, ry: 2.6 * s, fill: green, stroke: COL.leaf, 'stroke-width': 0.5, transform: `rotate(${(a * 180) / Math.PI} ${lx} ${ly})` }));
-      }
+      const [hx, hy] = [x + dir * 24 * s, y - 11 * s];
+      out.push(svg('path', { d: `M${x},${y} L${hx},${hy}`, stroke: INK, 'stroke-width': w }));
+      for (let k = 0; k < 7; k++) out.push(...leaf(hx, hy, 19 * s, 6 * s, -90 + (k - 3) * 36, { w: w * 0.8, full: 0.6 }));
     }
   };
   const flower = (x: number, y: number, r: number) => {
-    if (p.lipped) {
-      out.push(
-        svg('ellipse', { cx: x, cy: y - 5 * r, rx: 5 * r, ry: 7 * r, fill: p.color, stroke: COL.soft, 'stroke-width': 0.5 }),
-        svg('ellipse', { cx: x, cy: y + 5 * r, rx: 9 * r, ry: 4.5 * r, fill: p.color, stroke: COL.soft, 'stroke-width': 0.5 }),
-      );
-      return;
-    }
-    for (let k = 0; k < p.petals; k++) {
-      const a = (k / p.petals) * Math.PI * 2 - Math.PI / 2;
-      const px = x + Math.cos(a) * 8 * r;
-      const py = y + Math.sin(a) * 8 * r;
-      out.push(svg('ellipse', { cx: px, cy: py, rx: 7 * r, ry: 4 * r, fill: p.color, stroke: COL.soft, 'stroke-width': 0.5, transform: `rotate(${(a * 180) / Math.PI} ${px} ${py})` }));
-    }
-    out.push(svg('circle', { cx: x, cy: y, r: 2.6 * r, fill: COL.light }));
+    if (p.lipped) out.push(...shape(blade(x, y + r, 15 * r, 12 * r, -90, 0.6, true), p.color, 0.6, w), ...[-34, 0, 34].flatMap((d) => shape(blade(x, y, 14 * r, 8 * r, 90 + d, 0.66, true), p.color, 0.6, w)));
+    else out.push(...petals(x, y, p.petals, 15 * r, (p.petals > 5 ? 8.5 : 13) * r, p.color, { from: 1.5 * r, w, alpha: 0.6 }), svg('circle', { cx: x, cy: y, r: 3 * r, fill: COL.light, stroke: INK, 'stroke-width': w * 0.6 }));
   };
   if (p.leaves === 'basal') {
-    for (const k of [-2, -1, 0, 1, 2]) {
-      out.push(svg('path', { d: `M${cx},${base} q${k * 14 * s},${-40 * s} ${k * 26 * s + 4},${-(80 - Math.abs(k) * 12) * s}`, fill: 'none', stroke: green, 'stroke-width': 3.2 * s + 0.8, 'stroke-linecap': 'round' }));
+    for (const k of [-2, -1, 1, 2, 0]) {
+      const mid = Array.from({ length: 7 }, (_, i): P => { const u = i / 6; return [cx + k * 24 * s * u ** 1.4, base - (84 - Math.abs(k) * 13) * s * u + Math.abs(k) * 9 * s * u ** 3]; });
+      out.push(...stem(mid, 5.5 * s + 0.6, 1.4, COL.leaf, 0.55, w * 0.9));
     }
-    out.push(line(cx, base, cx, top, COL.leaf, 1.6));
-    flower(cx, top, s);
-    flower(cx - 9 * s, top + 22 * s, s);
-    flower(cx + 9 * s, top + 44 * s, s);
+    out.push(...stem([[cx, base], [cx + 1, base - 75 * s], [cx, top]], 3 * s + 0.6, 2.2 * s + 0.4, COL.leaf, 0.6, w * 0.9));
+    flower(cx - 12 * s, top + 44 * s, s * 0.95);
+    flower(cx + 12 * s, top + 24 * s, s * 0.95);
+    flower(cx, top + 2, s);
     return out;
   }
-  out.push(line(cx, base, cx, top + 8 * s, COL.leaf, 1.8));
-  [0.28, 0.5, 0.72].forEach((f, i) => {
-    const y = base - 150 * s * f;
+  out.push(...stem([[cx, base], [cx + 1.2 * s, base - 70 * s], [cx, top + 8 * s]], 4.2 * s + 0.6, 2.4 * s + 0.4, COL.leaf, 0.6, w));
+  [0.24, 0.45, 0.66].forEach((q, i) => {
+    const y = base - 150 * s * q;
     if (p.leaves === 'opposite') {
-      leaf(cx, y, -1);
-      leaf(cx, y, 1);
-    } else leaf(cx, y, i % 2 ? -1 : 1);
+      leafAt(cx, y, -1);
+      leafAt(cx, y, 1);
+    } else leafAt(cx, y, i % 2 ? -1 : 1);
   });
-  flower(cx, top, s * 1.15);
+  flower(cx, top + 2, s * 1.2);
   return out;
 }
 
 // ---- Walking the key ---------------------------------------------------------------------------------
 
+/** Where each couplet and each name stands in the drawing of the key: across in eighths, down in steps. */
+const PLACE: Record<string, P> = { 1: [2.2, 0], camas: [0, 1], 2: [4.2, 1], 3: [2.1, 2], 5: [5.6, 2], elderberry: [1, 3], 4: [2.6, 3], 6: [4.6, 3], 7: [6.6, 3], selfheal: [2, 4], snowberry: [3, 4], lupine: [4, 4], rose: [5, 4], fireweed: [6, 4], currant: [7, 4] };
+
+/** What the reader should work out: one either-or question after another about what can be seen brings any of eight plants to its name in a few steps. */
 export const keyFigure = figure(['keyed'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 258, 3);
   const g = svg('g');
   f.svg.append(g);
   const order = ['rose', 'selfheal', 'fireweed', 'elderberry', 'lupine', 'camas', 'currant', 'snowberry'];
@@ -143,6 +126,8 @@ export const keyFigure = figure(['keyed'], (_ctx, t) => {
   const b = button('', () => choose('b'), false);
   const again = button('Start again', () => { at = 1; path = []; paint(); });
   const next = button('Another plant', () => { which = (which + 1) % order.length; at = 1; path = []; paint(); });
+  // A long lead wraps inside its button.
+  for (const lead of [a, b]) lead.style.cssText = 'white-space:normal;text-align:left;max-width:100%;box-sizing:border-box;font-size:0.86rem';
   const choose = (side: 'a' | 'b') => {
     if (typeof at !== 'number') return;
     const c = KEY.find((k) => k.n === at)!;
@@ -152,16 +137,29 @@ export const keyFigure = figure(['keyed'], (_ctx, t) => {
   };
   const paint = () => {
     const p = plant(order[which]);
-    const parts: SVGElement[] = [...drawPlant(p, 90, 200, 1.05)];
-    parts.push(small(90, 214, 'Drawn simply. What is it?', { anchor: 'middle', soft: true }));
-    parts.push(label(190, 24, 'The key', { bold: true }));
-    parts.push(small(190, 42, path.length ? `Leads taken: ${path.join(', ')}` : 'Start at couplet 1.', { soft: true }));
+    const { ink, soft, deep } = LOOK;
+    const spot = (id: number | string): P => [204 + PLACE[id][0] * 25.4, 62 + PLACE[id][1] * 33];
+    const good = walk(p).path;
+    // The first lead that does not fit the plant, once the key has given its wrong name.
+    const slip = typeof at === 'string' && at !== p.id ? path.findIndex((x, i) => x !== good[i]) : -1;
+    const parts: SVGElement[] = [
+      ...drawPlant(p, 92, 236, 1.24), ...soil(20, 236, 144, 7),
+      ink(388, 20, 'The key, as a path', { anchor: 'end' }),
+      ...KEY.flatMap((c) => (['a', 'b'] as const).flatMap((side) => {
+        const [[x1, y1], [x2, y2]] = [spot(c.n), spot(c[side].to)];
+        const step = path.indexOf(`${c.n}${side}`);
+        const taken = step >= 0;
+        const wrong = slip >= 0 && step >= slip;
+        const d = `M${x1.toFixed(1)},${y1} L${x2.toFixed(1)},${y2}`;
+        return [svg('path', { d, stroke: INK, 'stroke-width': taken ? 5.4 : 1.1, opacity: taken ? 1 : 0.45 }), ...(taken ? [svg('path', { d, stroke: wrong ? COL.bad : COL.leaf, 'stroke-width': 3.4, ...(wrong ? { 'stroke-dasharray': '5 3' } : {}) })] : [])];
+      })),
+      ...KEY.flatMap((c) => { const [x, y] = spot(c.n); const now = at === c.n; return [svg('circle', { cx: x, cy: y, r: 10.5, fill: now ? COL.light : '#f6f8ea', stroke: INK, 'stroke-width': now ? 2.4 : 1.2 }), ink(x, y + 4.5, `${c.n}`, { anchor: 'middle' })]; }),
+      ...PLANTS.map((q) => { const [x, y] = spot(q.id); const here = at === q.id; return svg('rect', { x: x - 6, y: y - 6, width: 12, height: 12, rx: 2.5, fill: here ? (slip >= 0 ? COL.bad : COL.good) : named.has(q.id) ? '#bcd6a4' : '#f6f8ea', stroke: INK, 'stroke-width': here ? 2.2 : 1.1 }); }),
+      typeof at === 'number' ? ink(388, 226, `Couplet ${at}: which fits the plant?`, { anchor: 'end' }) : ink(388, 226, `The key says: ${plant(at).name}`, { anchor: 'end', color: deep(slip >= 0 ? COL.bad : COL.good) }),
+      soft(388, 243, path.length ? `leads taken: ${path.join(', ')}` : 'squares: the eight names', { anchor: 'end' }),
+    ];
     if (typeof at === 'number') {
       const c = KEY.find((k) => k.n === at)!;
-      parts.push(
-        small(190, 72, `Couplet ${c.n}. Which is true`, { bold: true }),
-        small(190, 88, 'of this plant? Choose below.', { bold: true }),
-      );
       a.textContent = c.a.text;
       b.textContent = c.b.text;
       a.disabled = b.disabled = false;
@@ -169,15 +167,12 @@ export const keyFigure = figure(['keyed'], (_ctx, t) => {
     } else {
       const name = plant(at).name;
       const right = at === p.id;
-      parts.push(label(190, 84, `The key says: ${name}`, { bold: true, fill: right ? COL.good : COL.bad }));
       a.disabled = b.disabled = true;
       if (right) {
         named.add(p.id);
         f.readout.textContent = `${name}, keyed in ${path.length} steps. ${named.size >= 2 ? 'A key never needs a picture of every plant, only the right questions in the right order.' : 'Try another plant.'}`;
       } else {
-        const good = walk(p).path;
-        const wrong = path.findIndex((x, i) => x !== good[i]);
-        f.readout.textContent = `A wrong turn at couplet ${path[wrong].slice(0, -1)}: look again at the plant and compare ${path[wrong].slice(0, -1)}a with ${path[wrong].slice(0, -1)}b. A key can only be as right as each answer. Start again.`;
+        f.readout.textContent = `A wrong turn at couplet ${path[slip].slice(0, -1)}: look again at the plant and compare ${path[slip].slice(0, -1)}a with ${path[slip].slice(0, -1)}b. A key can only be as right as each answer. Start again.`;
       }
     }
     redraw(g, ...parts);
@@ -204,8 +199,9 @@ export function fits(t: Ticks): Specimen[] {
     && (t.petals === 'any' || p.petals === t.petals));
 }
 
+/** What the reader should work out: any features the reader can see, in any order, cross plants off until one is left. */
 export const multiFigure = figure(['one'], (_ctx, t) => {
-  const f = frame(W, 250, 2);
+  const f = LOOK.frame(W, 304, 2);
   const g = svg('g');
   f.svg.append(g);
   const ticks: Ticks = { leaves: 'any', leaf: 'any', flower: 'any', petals: 'any' };
@@ -214,11 +210,12 @@ export const multiFigure = figure(['one'], (_ctx, t) => {
     const parts: SVGElement[] = [];
     PLANTS.forEach((p, i) => {
       const cx = 50 + (i % 4) * 100;
-      const base = 112 + Math.floor(i / 4) * 120;
+      const base = 126 + Math.floor(i / 4) * 150;
       const on = left.has(p.id);
-      const grp = svg('g', { opacity: on ? 1 : 0.15 });
-      grp.append(...drawPlant(p, cx, base - 6, 0.55));
-      parts.push(grp, small(cx, base + 8, p.name, { anchor: 'middle', bold: on, soft: !on }));
+      const grp = svg('g', { opacity: on ? 1 : 0.16 });
+      grp.append(...drawPlant(p, cx, base - 10, 0.66));
+      if (on) parts.push(svg('rect', { x: cx - 47, y: base - 122, width: 94, height: 145, rx: 6, fill: '#ffffff', opacity: 0.36 }));
+      parts.push(grp, ...lines(cx, base + 5, broken(p.name, 11), on ? LOOK.ink : LOOK.soft, { anchor: 'middle' }, 13));
     });
     redraw(g, ...parts);
     f.readout.textContent = left.size === 1

@@ -1,23 +1,35 @@
 // Lesson 5, Counting beats: two tones a few hertz apart drift in and out of
 // step, and the sum swells and fades that many times a second. A piano tuner
 // turns a peg until the beating stops.
+//
+// For: working out why there is a swell at all: the two tones go in and out of
+// step as many times a second as they are hertz apart.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { sounder } from '../audio/tone';
-import { COL, figure, frame, guessFirst, slider, trace } from './kit';
+import { figure, guessFirst, slider, trace } from './kit';
+import { beamLine, LIT, LOOK, TONE } from './look';
+import { ink } from './parts';
 
 const W = 400;
-const H = 220;
+const H = 282;
 const A = 440;
 /** One second across the drawing. */
 const SECONDS = 1;
+/** Cycles of the first tone drawn, in place of 440: the difference between the two is kept, so the beats are true. */
+const DRAWN = 24;
+const X0 = 18;
+const WIDE = 364;
+const MID = 204;
+/** The height of one tone. */
+const TALL = 19;
 
 /** How loud the sum is at time `s`: the slow swell the ear hears, between 0 and 1. */
 export const beatEnvelope = (a: number, b: number, s: number) => Math.abs(Math.cos(Math.PI * (a - b) * s));
 
 export const beatsFigure = figure(['tuned'], (ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   let off = 3;
@@ -35,23 +47,41 @@ export const beatsFigure = figure(['tuned'], (ctx, t) => {
     return { update: set, stop: () => { one.stop(); two.stop(); } };
   });
   const paint = () => {
-    // The waves themselves are far too fast to draw over a whole second, so
-    // the drawing shows the swell the ear hears.
+    // 440 cycles are too many to draw across a phone, so each tone is drawn
+    // with fewer, and still gains the same number on the other.
     const env = (x: number) => beatEnvelope(A, A + off, x * SECONDS);
+    const tone = (x: number, more: number) => Math.sin(2 * Math.PI * (DRAWN + more) * x);
+    const line = (at: (x: number) => number, mid: number, tall: number) => trace(at, X0, mid, WIDE, tall, 900);
+    const { cream, pale } = LOOK;
+    const known = open();
+    // Where the two are in step.
+    const swells = off ? Array.from({ length: Math.floor(off) + 1 }, (_, i) => i / off) : [];
+    const px = (x: number) => X0 + x * WIDE;
     redraw(g,
-      label(20, 18, `${A} Hz and ${A + off} Hz together, over one second`, { bold: true }),
-      svg('path', { d: `${trace(env, 20, 110, 360, 70)} ${trace((x) => -env(1 - x), 380, 110, -360, 70).replace(/^M/, 'L')} Z`, fill: COL.wave, opacity: 0.25 }),
-      svg('path', { d: trace(env, 20, 110, 360, 70), fill: 'none', stroke: COL.wave, 'stroke-width': 2 }),
-      svg('path', { d: trace((x) => -env(x), 20, 110, 360, 70), fill: 'none', stroke: COL.wave, 'stroke-width': 2 }),
-      svg('line', { x1: 20, y1: 110, x2: 380, y2: 110, stroke: COL.grid }),
-      small(20, 200, '0 s', { soft: true }),
-      small(380, 200, '1 s', { soft: true, anchor: 'end' }),
-      open() ? small(200, 200, off === 0 ? 'one steady tone' : `${off} swell${off === 1 ? '' : 's'} a second`, { anchor: 'middle', bold: true, fill: COL.second }) : null,
+      cream(X0, 24, `${A} Hz`, { color: LIT.wave }),
+      cream(X0, 84, `${A + off} Hz`, { color: LIT.second }),
+      ...(known ? swells.map((x) => svg('path', { d: `M${px(x).toFixed(1)},30v36m0,24v36m0,30v96`, stroke: TONE.cream, 'stroke-width': 1.2, 'stroke-dasharray': '3 4', opacity: 0.6 })) : []),
+      beamLine(line((x) => tone(x, 0), 48, TALL * 0.8), LIT.wave, 1.7),
+      beamLine(line((x) => tone(x, off), 108, TALL * 0.8), LIT.second, 1.7),
+      pale(X0 + WIDE, 24, `one second, drawn with ${DRAWN} cycles for ${A}`, { anchor: 'end' }),
+      cream(X0, 148, 'Together'),
+      ...(known ? [
+        ink(line(env, MID, TALL * 2 + 3), TONE.cream, 1.3, '5 4', 0.8),
+        ink(line((x) => -env(x), MID, TALL * 2 + 3), TONE.cream, 1.3, '5 4', 0.8),
+        beamLine(line((x) => tone(x, 0) + tone(x, off), MID, TALL), TONE.cream, 1.7),
+        pale(X0 + WIDE, 148, off === 0 ? 'in step all the way' : 'dotted lines: the two in step', { anchor: 'end' }),
+      ] : [
+        svg('rect', { x: X0, y: 158, width: WIDE, height: 92, rx: 7, fill: '#000000', opacity: 0.28 }),
+        cream(X0 + WIDE / 2, MID + 7, '?', { anchor: 'middle', as: 'figure' }),
+      ]),
+      pale(X0, 271, '0 s'),
+      pale(X0 + WIDE, 271, '1 s', { anchor: 'end' }),
+      ...(known ? [cream(X0 + WIDE / 2, 271, off === 0 ? 'one steady tone' : `${off} swell${off === 1 ? '' : 's'} a second`, { anchor: 'middle', color: LIT.second })] : []),
     );
     // Until the guess is in, the readout holds the question.
     if (!open()) return;
     f.readout.textContent = off === 0
-      ? 'In tune: the two stay in step for ever, and you hear one steady note, louder than either. This is what a tuner listens for.'
+      ? 'In tune: the two stay in step forever, and you hear one steady note, louder than either. This is what a tuner listens for.'
       : `${off} hertz apart, the second tone gains one whole cycle on the first ${off === 1 ? 'every second' : `${off} times a second`}. Each time they line up the sound swells; half a cycle later they cancel and it fades.`;
     sound.update();
     if (off !== 0) wasOff = true;

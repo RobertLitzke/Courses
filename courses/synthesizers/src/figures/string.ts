@@ -5,18 +5,29 @@
 // after a chosen number of trips, with the sound's level over time below, and
 // plays the same string computed here sample by sample (worklets.ts runs the
 // same loop in the synth).
+//
+// For: working out how averaging, trip after trip, turns noise into a tone:
+// the sharp wiggles go first, and the sound gets rounder and quieter together.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { sounder } from '../audio/tone';
-import { COL, figure, frame, slider } from './kit';
+import { COL, figure, slider } from './kit';
+import { beamLine, group, LIT, LOOK, scope, TONE } from './look';
+import { rule } from './parts';
 
 const W = 400;
-const H = 250;
+const H = 284;
 const N = 120;
 const TRIPS = 80;
 const F0 = 196;
 const LOSE = 0.996;
+const X0 = 20;
+const WIDE = 360;
+const FOOT = 252;
+const LEVEL = 58;
+/** The averaging, printed as a box in the loop. */
+const BOX = { x: 74, w: 254 };
 
 /** A deterministic burst of noise, the same every time. */
 function burst(n: number, seed = 7): Float32Array {
@@ -48,7 +59,7 @@ export function runString(period: number, b: number, samples: number, lose = LOS
 const damp = (v: number) => 0.05 + 0.6 * v;
 
 export const stringFigure = figure(['string-settled'], (ctx, t) => {
-  const f = frame(W, H, 1.6);
+  const f = LOOK.frame(W, H, 3);
   const g = svg('g');
   f.svg.append(g);
   let trips = 0;
@@ -85,25 +96,36 @@ export const stringFigure = figure(['string-settled'], (ctx, t) => {
     // Drawn at full height whatever its level: the strip below shows the level.
     const shown = Math.max(1e-6, ...Array.from(now, Math.abs));
     let d = '';
-    now.forEach((v, i) => (d += `${i ? 'L' : 'M'}${(20 + (i / (N - 1)) * 360).toFixed(1)},${(70 - (v / shown) * 42).toFixed(1)}`));
+    now.forEach((v, i) => (d += `${i ? 'L' : 'M'}${(X0 + (i / (N - 1)) * WIDE).toFixed(1)},${(75 - (v / shown) * 38).toFixed(1)}`));
     // The level, trip by trip: the line's loudness, in a strip below.
+    const step = WIDE / (TRIPS + 1);
     const bars = Array.from({ length: TRIPS + 1 }, (_, k) => {
       const seg = all.subarray(k * N, (k + 1) * N);
       const rms = Math.sqrt(seg.reduce((a, v) => a + v * v, 0) / N) / (peak * 0.6);
-      const h = Math.min(60, rms * 60);
-      return svg('rect', { x: 20 + k * (360 / (TRIPS + 1)), y: 220 - h, width: 360 / (TRIPS + 1) - 1, height: h, fill: k === trips ? COL.harmonic : COL.soft, opacity: k === trips ? 1 : 0.35 });
+      const h = Math.min(LEVEL, rms * LEVEL);
+      const on = k === trips;
+      return svg('rect', { x: (X0 + k * step).toFixed(1), y: (FOOT - h).toFixed(1), width: (step - 0.8).toFixed(1), height: h.toFixed(1), fill: on ? COL.harmonic : TONE.soft, opacity: on ? 1 : k < trips ? 0.6 : 0.3 });
     });
+    const at = X0 + (trips + 0.5) * step;
     redraw(g,
-      label(20, 16, trips === 0 ? 'In the line at the pluck: noise' : `In the line after ${trips} trip${trips > 1 ? 's' : ''} round`, { bold: true }),
-      svg('line', { x1: 20, y1: 70, x2: 380, y2: 70, stroke: COL.grid }),
-      svg('path', { d, fill: 'none', stroke: COL.wave, 'stroke-width': 1.8 }),
-      svg('line', { x1: 20, y1: 220, x2: 380, y2: 220, stroke: COL.ink }),
+      group(X0, 14, WIDE, trips === 0 ? 'In the line at the pluck: noise' : `In the line after ${trips} trip${trips > 1 ? 's' : ''} round, at full height`, '#176f80'),
+      scope(X0, 31, WIDE, 88, [beamLine(d, LIT.wave, 2)]),
+      // The way round: out of the line, through the averaging, and back in.
+      svg('path', { d: `M${X0 + WIDE + 3},75h9v65h-58`, fill: 'none', stroke: TONE.ink, 'stroke-width': 1.4 }),
+      svg('path', { d: `M${BOX.x},140H7V75h7m-4.5,-4.5l4.5,4.5l-4.5,4.5`, fill: 'none', stroke: TONE.ink, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }),
+      svg('path', { d: `M${BOX.x + BOX.w + 5},135.5l-4.5,4.5l4.5,4.5`, fill: 'none', stroke: TONE.ink, 'stroke-width': 1.4 }),
+      svg('rect', { x: BOX.x, y: 128, width: BOX.w, height: 24, fill: '#ffffff', 'fill-opacity': 0.5, stroke: TONE.ink, 'stroke-width': 1.4 }),
+      LOOK.ink(BOX.x + BOX.w / 2, 144.5, 'average each with the one before', { anchor: 'middle' }),
+      group(X0, 174, WIDE, 'Level, trip by trip'),
       ...bars,
-      small(20, 236, 'level, trip by trip', { soft: true }),
-      small(380, 236, `${TRIPS} trips ≈ ${Math.round((TRIPS / F0) * 1000)} ms at ${F0} Hz`, { anchor: 'end', soft: true }),
+      rule(X0, FOOT, X0 + WIDE, FOOT),
+      LOOK.ink(at + (trips > 60 ? -6 : 6), 202, trips === 0 ? 'the pluck' : `trip ${trips}`, { anchor: trips > 60 ? 'end' : 'start', color: '#a8480c' }),
+      rule(at, 192, at, FOOT, COL.harmonic, 1.3),
+      LOOK.soft(X0, FOOT + 17, '0'),
+      LOOK.soft(X0 + WIDE, FOOT + 17, `${TRIPS} trips: ${Math.round((TRIPS / F0) * 1000)} ms at ${F0} Hz`, { anchor: 'end' }),
     );
     f.readout.textContent = trips === 0
-      ? 'A burst of noise, one period long. Every trip round, each sample is averaged a little with its neighbour.'
+      ? 'A burst of noise, one period long. Every trip round, each sample is averaged a little with its neighbor.'
       : trips < 10
         ? 'The sharpest wiggles go first: averaging smooths the high harmonics away fastest.'
         : 'What is left repeats every trip, so it is a tone at the line’s pitch, getting rounder and quieter.';
@@ -112,7 +134,7 @@ export const stringFigure = figure(['string-settled'], (ctx, t) => {
     if (sawLate) t.done();
   };
   const st = slider('Trips round', 0, TRIPS, 1, trips, (v) => String(v), (v) => { trips = v; paint(); }, 'wave');
-  const sd = slider('Timbre', 0, 10, 1, 5, (v) => `${v * 10} %`, (v) => { timbre = v / 10; paint(); }, 'harmonic');
+  const sd = slider('Timbre', 0, 10, 1, 5, (v) => `${v * 10}%`, (v) => { timbre = v / 10; paint(); }, 'harmonic');
   f.controls.append(st.node, sd.node, sound.button);
   paint();
   return f.node;

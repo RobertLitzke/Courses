@@ -2,14 +2,17 @@
 
 import type { FigureId } from '../../core/lessons';
 import { biasFigure, bridgedEmitterFigure, followerFigure, gainFigure, opampGainFigure } from './amplifiers';
+import { bjtSwitchFigure } from './bjt-switch';
+import { blinkerFigure } from './blinker';
 import { couplingFigure, decouplingFigure, kickbackFigure, lowpassFigure, rcChargeFigure, shortedCapFigure } from './capacitors';
 import { checkFigure } from './check';
 import { deadLedFigure, dryJointFigure, twoViewsFigure, wrongRcFigure } from './dead-circuit';
 import { backwardsLedFigure, clipperFigure, diodeIvFigure, ledResistorFigure, rectifierFigure, reverseFigure } from './diodes';
 import type { FigureFactory } from './kit';
+import { heatFigure } from './heat';
 import { loopFigure } from './loop';
-import { badJointFigure, batteryTimeFigure, fuseFigure, heatFigure, longWireFigure, matchingFigure } from './power';
-import { bjtSwitchFigure, blinkerFigure, mosfetSwitchFigure, relayFigure, shortedTransistorFigure } from './switches';
+import { badJointFigure, batteryTimeFigure, fuseFigure, longWireFigure, matchingFigure } from './power';
+import { mosfetSwitchFigure, relayFigure, shortedTransistorFigure } from './switches';
 import { offsetFigure, sineFigure, stuckBiasFigure } from './signals';
 import { dividerFigure, mysteryBoxFigure, potFigure, sagFigure, wrongValueFigure } from './sources';
 import { brokenWireFigure, cellsFigure, junctionFigure, parallelBulbsFigure, rankingFigure } from './series-parallel';

@@ -1,9 +1,9 @@
 # sysdiagram
 
-System diagrams for live lesson figures: boxes for clients, balancers,
-servers, caches, databases, queues and workers joined by links, with
-requests that move along the links as dots, queues that back up under
-load, and parts and links that the reader can fail with a tap. Beside it,
+System diagrams for live lesson figures: machines with a window for each
+request they work on at once, joined by square-cornered roads, requests big
+enough to follow going out in one lane and back in the other, queues that
+can be counted, and parts and links that the reader can fail with a tap. Beside it,
 a message timeline for protocols between nodes, a consistent-hashing ring,
 queueing formulas, the numbers for estimates, and a small live line chart.
 Used by Systems at Scale; it names no course, and a course passes in its
@@ -26,17 +26,35 @@ own colours.
   `stats(windowMs)` gives goodput, error share and p50/p99 latency;
   `hooks.serve` and `hooks.done` let a course count what it needs (writes
   per replica, stale reads).
-- `view.ts`: `systemView(sys, svgOrGroup, { colors, tap, groups, sub, fixed })`
-  draws it and returns `draw()`; shapes by kind (cylinders for stores,
-  slotted boxes for queues, dashed boxes for caches, a heavy box for a
-  master, pills for clients and edges), a bar for how busy each part is and
-  dots for its queue. `tap: 'parts' | 'links' | 'both'` lets a tap fail and
-  restore. `animateSystem` steps and redraws while the figure is on screen,
-  in slow motion (`speed`, ms of system time per second on screen).
+- `view.ts`: `systemView(sys, svgOrGroup, { colors, … })` draws it and
+  returns `draw()`. `colors` is a palette for a light ground, or a dark one
+  (`dark: true`), with `fill` for what a kind of machine is made of.
+  `names` puts a part's name below, above, left or right; `sub` adds a line
+  to it, in a colour if wanted; `mark` colours a request by what it carries;
+  `absent` leaves a part as an empty plot until it is built; `tap: 'parts' |
+  'links' | 'both'` lets a tap fail and restore. `animateSystem` steps and
+  redraws while the figure is on screen, in slow motion.
+- `block.ts`: the machines (blocks, drums for stores, a ring for a balancer,
+  two blank blocks for clients). `route.ts`: the roads and their lanes.
+
+Laying one out (400 wide):
+
+- A machine is 46 by 30 round its `x`, `y` unless it has a `w` and `h`. Rows
+  with names to the right stand 52 apart; with a name and a line below, 78.
+- Leave 45 or more between machines along a road, and 60 or more before one
+  whose queue matters: squares stand in rows beside the last stretch, nearest
+  the door first, and past what fits the number is written.
+- A road turns near the part it fans out from or gathers into. `turn` moves
+  the corner, `via` gives every corner. Two roads side by side: turns 22
+  apart, so they run as one wide street.
+- Requests are 16 long, so keep 5 or fewer on a road at once: lower the rate
+  and say the scale in the caption. `paceOf(links)` is the pace at which the
+  shortest road takes a second to cross.
 - `sequence.ts`: `sequenceView` draws lanes for nodes and messages as
   arrows down the page in time, drawn up to a moment `now`, so a protocol
   plays out step by step; lost messages stop half way with a cross; marks
-  note what a node did. The course works out the messages (Raft, two-phase
+  note what a node did. A label or a mark's words that land on another line
+  move with `at` and `side`. The course works out the messages (Raft, two-phase
   commit, a quorum read); this only draws them.
 - `ring.ts`: `Ring` (consistent hashing with virtual nodes: `owner`,
   `replicas`, `shares`), `moved` and `modulo` to compare how many keys move.

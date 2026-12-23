@@ -12,7 +12,8 @@ import { BODIES, escapeShare, horizon } from '../src/figures/dark-stars';
 import { cepheidSuns, looks, V1 } from '../src/figures/island';
 import { ageFromRate, HUBBLE_1929, TODAY } from '../src/figures/running';
 import { flicker, period, QUASAR_SIZE, S2 } from '../src/figures/quasars';
-import { covered, glowTemp } from '../src/figures/dark-night';
+import { glowTemp } from '../src/figures/dark-night';
+import { covered } from '../src/figures/olbers';
 import { ripplesToday, seenSpeed, totalSpeed } from '../src/figures/missing-mass';
 import { brightnessVsCoasting, history } from '../src/figures/speeding';
 import { sizeAt } from '../src/figures/beginning';
@@ -78,7 +79,6 @@ describe('trunk lessons', () => {
     setSlider(c.node, 0, 0.87);
     await expect(c.done).resolves.toBeUndefined();
     const m = FIGURES['muon-rain'](context(), 'count');
-    guess(m.node, 'About 30');
     click(m.node, 'Moving clocks slow');
     setSlider(m.node, 0, 0.995);
     await expect(m.done).resolves.toBeUndefined();
@@ -130,7 +130,6 @@ describe('trunk lessons', () => {
     expect(cell(79)).toEqual([10, 5]);
     expect(madeBy(79, SOURCES.map((s) => s.key === 'N'))).toBe('N');
     const o = FIGURES.onion(context(), 'collapse');
-    guess(o.node, 'About a day');
     setSlider(o.node, 0, 7.5);
     await expect(o.done).resolves.toBeUndefined();
     const p = FIGURES.origins(context(), 'all');
@@ -195,7 +194,6 @@ describe('trunk lessons', () => {
     expect(glowTemp(380000)).toBeCloseTo(3000, -2);
     expect(glowTemp(13.8e9)).toBeCloseTo(2.725, 3);
     const o = FIGURES.olbers(context(), 'dark');
-    guess(o.node, 'As bright as the Sun’s surface, everywhere');
     setSlider(o.node, 0, 24.5);
     setSlider(o.node, 0, Math.log10(13.8e9));
     await expect(o.done).resolves.toBeUndefined();

@@ -3,61 +3,64 @@
 // River watershed, with a warm winter like 2015's that turns the snow to rain.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, redraw, small, still } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
 import { Replay, Table, noise } from 'sandtable/table';
 import { sandLapse, type SandLapse } from './sand';
-import { COL, type FigureFactory, figure, frame, guessFirst, player, slider, tint, toggles } from './kit';
+import { big, COL, type FigureFactory, figure, guessFirst, player, slider, toggles } from './kit';
+import { INK, LOOK, tints, type Pt } from './look';
+import { box, conifer, contours, DASH, panel, patch, rule, run, soil } from './pieces';
 
 const W = 400;
 
 // ---- Where rain goes (still) ----------------------------------------------------------------------
 
 export const pathsStill = () => {
-  const s = still(W, 236);
-  const ground = (x: number) => 66 + x * 0.24; // the hillside falls to the right, to a stream at 368
-  const table = (x: number) => 156 + x * 0.03;
-  const parts: SVGElement[] = [];
-  const top = [...Array.from({ length: 18 }, (_, i) => [i * 20, ground(i * 20)] as const), [344, 149], [356, 168], [380, 168], [392, 150], [400, 150]] as const;
-  parts.push(
-    svg('path', { d: `M0,236 L${top.map(([x, y]) => `${x},${y}`).join(' L')} L400,236 Z`, fill: tint(COL.land, 0.35) }),
-    svg('path', { d: `M0,236 L0,${table(0)} L340,${table(340)} L400,${table(400)} L400,236 Z`, fill: tint(COL.ground, 0.35) }),
-    svg('path', { d: 'M347,158 L356,168 L380,168 L389,158 Z', fill: COL.water }),
-    svg('polyline', { points: top.map(([x, y]) => `${x},${y}`).join(' '), fill: 'none', stroke: COL.land, 'stroke-width': 2 }),
-    line(0, table(0), 340, table(340), COL.ground, 1, { 'stroke-dasharray': '4 3' }),
+  const H = 296;
+  const s = LOOK.still(W, H);
+  const { ink, soft, deep } = LOOK;
+  const ground = (x: number) => (x < 342 ? 84 + x * 0.28 : x < 356 ? 179.8 + (x - 342) * 1.5 : x < 382 ? 200.5 : Math.max(180, 200.5 - (x - 382) * 1.5));
+  const table = (x: number) => (x < 345 ? 176 + x * 0.05 : 193);
+  const under = (x0: number, x1: number, top: (x: number) => number, base: number): Pt[] => {
+    const pts: Pt[] = [];
+    for (let x = x0; x <= x1; x += 4) pts.push([x, top(x)]);
+    return [...pts, [x1, base], [x0, base]];
+  };
+  const gr = deep(COL.ground);
+  const wa = deep(COL.water);
+  const rain = Array.from({ length: 22 }, (_, k) => { const [x, y] = [18 + k * 18, 8 + ((k * 7) % 5) * 5]; return `M${x},${y}l-4,14`; }).join('');
+  // Back to the air: three dashed threads going up.
+  const up = (x: number, y: number) => svg('g', {},
+    svg('path', { d: `M${x},${y}q-6,-8 0,-16q6,-8 0,-16`, fill: 'none', stroke: INK.soft, 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }),
+    svg('path', { d: `M${x - 4},${y - 31}l4,-6l4,6`, fill: 'none', stroke: INK.soft, 'stroke-width': 1.6 }));
+  s.svg.append(
+    svg('path', { d: rain, stroke: COL.rain, 'stroke-width': 1.5, 'stroke-linecap': 'round' }),
+    ...soil(ground, 0, W, H),
+    // Damp ground above the water table, full ground below it, a step darker again further down.
+    patch(under(0, W, (x) => Math.max(ground(x), table(x)), H), COL.ground, 0.32),
+    patch(under(0, W, () => 226, H), COL.ground, 0.16),
+    rule(0, table(0), 345, table(345), gr, 1.4, DASH),
+    patch([[349, 190], [356, 200], [382, 200], [389, 190]], COL.water, 0.9),
+    rule(349, 190, 389, 190, deep(COL.salt), 1.4),
+    ...[[26, 46], [92, 58], [122, 44]].map(([x, h]) => conifer(x, ground(x) + 1, h, COL.leaf)),
+    svg('path', { d: `M92,${ground(92)}l-13,20M92,${ground(92)}l11,22M92,${ground(92)}v24`, fill: 'none', stroke: INK.ink, 'stroke-width': 1.2, opacity: 0.6 }),
+    up(58, 84), up(150, 100), up(184, 116),
+    ink(200, 50, 'back to the air'),
+    soft(200, 65, 'from wet leaves, soil and trees'),
+    arrow(262, ground(262) - 6, 324, ground(324) - 6, wa, 1.4),
+    ink(262, 118, 'over the top', { color: wa }),
+    soft(262, 133, 'only when the soil', {}),
+    soft(262, 148, 'is full', {}),
+    // Three ways underground, the soil's the widest.
+    arrow(162, ground(162) + 3, 162, ground(162) + 23, gr, 2.4),
+    ink(154, ground(162) + 17, 'soaks in', { color: gr, anchor: 'end' }),
+    arrow(170, ground(170) + 23, 343, ground(343) + 8, gr, 4),
+    ink(84, 174, 'through the soil', { color: gr }),
+    arrow(30, 238, 346, 214, gr, 2.4),
+    ink(30, 262, 'groundwater', { color: gr }),
+    soft(30, 277, 'weeks to years on the way (lesson 3)', {}),
+    ink(6, table(0) - 7, 'water table', { color: gr }),
+    ink(369, 222, 'stream', { anchor: 'middle', color: wa }),
   );
-  // Rain.
-  for (let k = 0; k < 14; k++) {
-    const x = 14 + k * 27;
-    parts.push(line(x, 6 + (k % 3) * 5, x - 5, 22 + (k % 3) * 5, COL.rain, 1.5));
-  }
-  // A tree, its crown catching rain, and water going back to the air.
-  const tx = 70;
-  parts.push(
-    line(tx, ground(tx), tx, ground(tx) - 40, COL.rock, 4),
-    svg('path', { d: `M${tx - 24},${ground(tx) - 34} L${tx},${ground(tx) - 86} L${tx + 24},${ground(tx) - 34} Z`, fill: COL.leaf }),
-    svg('path', { d: `M${tx},${ground(tx)} l-14,18 M${tx},${ground(tx)} l12,20 M${tx},${ground(tx) + 4} l0,22`, stroke: COL.rock, 'stroke-width': 1.5, fill: 'none' }),
-  );
-  const up = (x: number, y: number) => svg('path', { d: `M${x},${y} q-5,-8 0,-16 q5,-8 0,-16`, fill: 'none', stroke: COL.soft, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' });
-  parts.push(up(tx - 32, 62), up(tx + 32, 60), up(134, ground(134) - 6));
-  parts.push(small(146, 46, 'back to the air, from', { soft: true }), small(146, 57, 'wet leaves, soil and trees', { soft: true }));
-  // Over the surface: rare under forest, the rule on pavement.
-  parts.push(
-    arrow(236, ground(236) - 6, 300, ground(300) - 6, COL.water, 2),
-    small(262, ground(262) - 28, 'over the top, only', { fill: COL.water, anchor: 'middle' }),
-    small(262, ground(262) - 17, 'when the soil is full', { fill: COL.water, anchor: 'middle' }),
-  );
-  // Into the soil, through it to the stream, and down to the groundwater.
-  parts.push(
-    arrow(150, ground(150) + 4, 150, ground(150) + 26, COL.ground, 1.5),
-    small(144, ground(150) + 20, 'soaks in', { fill: COL.ground, bold: true, anchor: 'end' }),
-    arrow(196, ground(196) + 12, 334, ground(334) + 6, COL.ground, 1.5),
-    small(112, ground(150) + 40, 'flows through the soil', { fill: COL.ground }),
-    arrow(40, table(40) + 26, 340, table(340) + 10, COL.ground, 1.5),
-    small(40, table(40) + 44, 'groundwater: weeks to years (lesson 3)', { fill: COL.ground }),
-    small(4, table(4) - 4, 'water table', { soft: true }),
-    small(368, 182, 'stream', { anchor: 'middle', bold: true, fill: COL.water }),
-  );
-  s.svg.append(...parts);
   return { node: s.node };
 };
 
@@ -169,72 +172,72 @@ const season = (m: number, warm: boolean) => {
 };
 
 export const yearFigure = figure(['warm'], (ctx, t) => {
-  const f = frame(W, 262, 4);
+  const f = LOOK.frame(W, 304, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   const years = { normal: waterYear(false), warm: waterYear(true) };
   let week = 0;
   let warm = false;
-  const x0 = 34;
-  const x1 = 266;
+  const x0 = 38;
+  const x1 = 280;
   const X = (w: number) => x0 + ((x1 - x0) * w) / 52;
-  const panel = (top: number, h: number, max: number) => (v: number) => top + h - (Math.min(v, max) / max) * h;
-  const P1 = { top: 26, h: 40, max: 90 };
-  const P2 = { top: 92, h: 48, max: 700 };
-  const P3 = { top: 166, h: 52, max: 50 };
-  const y1 = panel(P1.top, P1.h, P1.max);
-  const y2 = panel(P2.top, P2.h, P2.max);
-  const y3 = panel(P3.top, P3.h, P3.max);
+  const P1 = { top: 28, h: 46, max: 90, grid: 80, title: 'Falling, mm a week' };
+  const P2 = { top: 102, h: 58, max: 700, grid: 600, title: 'Lying as snow, mm of water' };
+  const P3 = { top: 188, h: 62, max: 55, grid: 40, title: 'The river, m³ a second' };
+  const in_ = (p: typeof P1) => (v: number) => p.top + p.h - (Math.min(v, p.max) / p.max) * p.h;
+  const [y1, y2, y3] = [in_(P1), in_(P2), in_(P3)];
   const paint = () => {
     const yr = warm ? years.warm : years.normal;
     const other = warm ? years.normal : years.warm;
     const shown = yr.slice(0, Math.max(1, week));
-    const parts: (SVGElement | null)[] = [];
-    // Frames and titles.
-    for (const [p, title] of [[P1, 'Falling, mm a week'], [P2, 'Lying as snow, mm of water'], [P3, 'The river, m³ a second']] as const) {
-      parts.push(line(x0, p.top + p.h, x1, p.top + p.h, COL.ink, 1), small(x0, p.top - 5, title, { bold: true }));
+    const floor = P3.top + P3.h;
+    const last = shown[shown.length - 1];
+    const parts: SVGElement[] = [];
+    for (const p of [P1, P2, P3]) {
+      const y = in_(p)(p.grid);
+      parts.push(panel(x0, p.top, x1 - x0, p.h), rule(x0, y, x1, y, INK.ink, 0.8, { opacity: 0.2 }), soft(x0 - 5, y + 4, `${p.grid}`, { anchor: 'end' }), ink(x0, p.top - 6, p.title));
     }
-    parts.push(small(x0 - 3, y2(600) + 3, '600', { anchor: 'end', soft: true }), line(x0, y2(600), x1, y2(600), COL.grid, 1));
-    parts.push(small(x0 - 3, y3(40) + 3, '40', { anchor: 'end', soft: true }), line(x0, y3(40), x1, y3(40), COL.grid, 1));
-    parts.push(small(x0 - 3, y1(80) + 3, '80', { anchor: 'end', soft: true }), line(x0, y1(80), x1, y1(80), COL.grid, 1));
-    // Rain and snow falling, as bars.
-    shown.forEach((w, i) => {
-      const bw = (x1 - x0) / 52 - 1;
-      parts.push(
-        svg('rect', { x: X(i) + 0.5, y: y1(w.rain), width: bw, height: P1.top + P1.h - y1(w.rain), fill: COL.rain }),
-        svg('rect', { x: X(i) + 0.5, y: y1(w.rain + w.snowfall), width: bw, height: y1(w.rain) - y1(w.rain + w.snowfall), fill: COL.snow, stroke: COL.rain, 'stroke-width': 0.3 }),
-      );
-    });
-    // The other year, faint, for comparison.
-    parts.push(
-      svg('polyline', { points: other.map((w, i) => `${X(i + 0.5)},${y2(w.snow)}`).join(' '), fill: 'none', stroke: COL.soft, 'stroke-width': 1, 'stroke-dasharray': '3 3' }),
-      svg('polyline', { points: other.map((w, i) => `${X(i + 0.5)},${y3(flowOf(w.river))}`).join(' '), fill: 'none', stroke: COL.soft, 'stroke-width': 1, 'stroke-dasharray': '3 3' }),
+    // Rain and snow falling, as bars: snow stands on top of the rain, white with a blue edge.
+    const bw = (x1 - x0) / 52 - 0.8;
+    shown.forEach((w, i) => parts.push(
+      box(X(i) + 0.4, y1(w.rain), bw, P1.top + P1.h - y1(w.rain), COL.rain),
+      box(X(i) + 0.4, y1(w.rain + w.snowfall), bw, y1(w.rain) - y1(w.rain + w.snowfall), '#ffffff', { stroke: COL.cold, 'stroke-width': 0.7 }),
+    ));
+    // The other year, dashed, once the reader has made a guess.
+    if (open()) parts.push(
+      run(other.map((w, i) => [X(i + 0.5), y2(w.snow)] as const), INK.soft, 1.3, { 'stroke-dasharray': '4 3' }),
+      run(other.map((w, i) => [X(i + 0.5), y3(flowOf(w.river))] as const), INK.soft, 1.3, { 'stroke-dasharray': '4 3' }),
     );
-    // This year: the snow as an area, the river as a line.
+    const at = (y: (v: number) => number, v: (w: Week) => number) => shown.map((w, i) => [X(i + 0.5), y(v(w))] as const);
     parts.push(
-      svg('path', { d: `M${X(0.5)},${y2(0)} ${shown.map((w, i) => `L${X(i + 0.5)},${y2(w.snow)}`).join(' ')} L${X(shown.length - 0.5)},${y2(0)} Z`, fill: COL.snow, stroke: COL.rain, 'stroke-width': 1 }),
-      svg('polyline', { points: shown.map((w, i) => `${X(i + 0.5)},${y3(flowOf(w.river))}`).join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 2.2 }),
+      patch([[X(0.5), y2(0)], ...at(y2, (w) => w.snow), [X(shown.length - 0.5), y2(0)]], '#ffffff'),
+      patch([[X(0.5), y2(0)], ...at(y2, (w) => w.snow), [X(shown.length - 0.5), y2(0)]], COL.snow, 0.45),
+      run(at(y2, (w) => w.snow), COL.cold, 2.2),
+      tints(at(y3, (w) => flowOf(w.river)), floor, [y3(10), y3(20), y3(30), y3(40)]),
     );
-    // Months along the bottom, and where we are.
-    MONTHS.forEach((m, i) => parts.push(small(X((i * 52) / 12 + 2.2), 232, m[0], { anchor: 'middle', soft: true })));
-    parts.push(line(X(week), 20, X(week), 222, COL.ink, 1, { opacity: 0.5 }));
-    parts.push(small(x0, 250, warm ? 'Warm winter, like 2015 (dashed: an ordinary year)' : 'An ordinary year (dashed: a warm winter like 2015)', { soft: true }));
+    for (const p of [P1, P2, P3]) parts.push(rule(x0, p.top + p.h, x1, p.top + p.h));
+    // June, the month the question asks about, is marked along the bottom.
+    parts.push(box(X((8 * 52) / 12), floor + 2, (x1 - x0) / 12, 17, COL.sun, { opacity: 0.4, rx: 3 }));
+    MONTHS.forEach((m, i) => parts.push(soft(X((i * 52) / 12 + 2.2), floor + 15, m[0], { anchor: 'middle', ...(i === 8 ? { color: INK.ink } : {}) })));
+    parts.push(rule(X(week), P1.top, X(week), floor, INK.ink, 1, { opacity: 0.55 }));
+    parts.push(run([[x0, 286], [x0 + 18, 286]], COL.water), soft(x0 + 23, 290, warm ? 'warm winter, like 2015' : 'an ordinary year'));
+    if (open()) parts.push(rule(218, 286, 236, 286, INK.soft, 1.3, { 'stroke-dasharray': '4 3' }), soft(241, 290, warm ? 'an ordinary year' : 'warm winter, like 2015'));
     // Where the water that has fallen since 1 October is now.
     const fell = shown.reduce((s, w) => s + w.rain + w.snowfall, 0);
     const gone = { air: shown.reduce((s, w) => s + w.air, 0), river: shown.reduce((s, w) => s + w.river, 0) };
-    const last = shown[shown.length - 1];
     const held = { snow: last.snow, ground: Math.max(0, last.ground - 70) };
-    const bx = 284;
-    const scale = 196 / 2500;
-    let y = 222;
-    parts.push(small(bx - 4, 14, 'Since 1 October:', { bold: true }));
-    for (const [v, col, name] of [[gone.river, COL.water, 'river'], [gone.air, COL.soft, 'air'], [held.ground, COL.ground, 'ground'], [held.snow, COL.snow, 'snow']] as const) {
+    const bx = 300;
+    const scale = 190 / 2500;
+    let y = floor;
+    parts.push(ink(bx, 22, 'Since October'), soft(bx, 37, `${big(fell)} mm fell,`), soft(bx, 51, 'now in the'), rule(bx - 4, floor, bx + 24, floor));
+    for (const [v, col, name] of [[gone.river, COL.water, 'river'], [gone.air, COL.soft, 'air'], [held.ground, COL.ground, 'ground'], [held.snow, '#ffffff', 'snow']] as const) {
       const h = v * scale;
       y -= h;
-      parts.push(svg('rect', { x: bx, y, width: 16, height: h, fill: col, stroke: col === COL.snow ? COL.rain : 'none', 'stroke-width': 0.5 }));
-      if (h > 9) parts.push(small(bx + 20, y + h / 2 + 3, `${Math.round(v)} ${name}`, { fill: col === COL.snow ? COL.ink : col }));
+      if (h < 0.5) continue;
+      parts.push(box(bx, y, 18, h, col, name === 'snow' ? { stroke: COL.cold, 'stroke-width': 1 } : {}));
+      if (h > 10) parts.push(ink(bx + 24, y + h / 2 + 4, `${Math.round(v)} ${name}`, { color: name === 'snow' ? INK.ink : deep(col) }));
     }
-    parts.push(small(bx - 4, 26, `${Math.round(fell)} mm fell, now in`, { soft: true }));
     redraw(g, ...parts);
     if (!open()) return;
     const m = last.month;
@@ -306,6 +309,9 @@ export function showerGoes(i: number, j: number, to: number = RANGE.end): { west
   return { west: t.totals.dye / RANGE.rain, east: t.totals.outDye / RANGE.rain };
 }
 
+/** The range's contour lines, traced once. */
+let LINES = '';
+
 export const rangeFigure = figure(['both'], (ctx, t) => {
   let drop: [number, number] = [30, 18];
   let west = false;
@@ -320,16 +326,20 @@ export const rangeFigure = figure(['both'], (ctx, t) => {
     const v = lapse.view;
     const [dx, dy] = v.xy(drop[0], drop[1]);
     const [px, py] = v.xy(Math.round(crestAt(PASS_ROW)), PASS_ROW);
-    const crest: [number, number][] = Array.from({ length: RANGE.ny }, (_, j) => v.xy(crestAt(j), j));
+    const crest = Array.from({ length: RANGE.ny }, (_, j) => v.xy(crestAt(j), j) as Pt);
+    const { ink } = LOOK;
+    const edge = { edge: 'rgba(246, 250, 245, 0.85)' };
     redraw(marks,
-      west && east ? svg('polyline', { points: crest.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }) : null,
-      west && east ? small(crest[6][0] + 6, crest[6][1], 'the divide', { bold: true, halo: COL.paper }) : null,
-      small(6, v.h / 2 - 8, 'Puget', { bold: true, fill: COL.paper }),
-      small(6, v.h / 2 + 4, 'Sound', { bold: true, fill: COL.paper }),
-      small(v.w - 6, v.h / 2 - 8, 'toward the', { anchor: 'end', halo: COL.paper }),
-      small(v.w - 6, v.h / 2 + 4, 'Columbia', { anchor: 'end', bold: true, halo: COL.paper }),
-      small(px, py + 16, 'the pass', { anchor: 'middle', halo: COL.paper }),
-      svg('circle', { cx: dx, cy: dy, r: 6, fill: 'none', stroke: COL.flow, 'stroke-width': 2 }),
+      // Contour lines, so high ground can be told from low: the shore, then every step up.
+      svg('path', { d: LINES ||= contours(RANGE.nx, RANGE.ny, rangeBed, [0.8, 1.4, 2, 2.6, 3.2], v.xy), fill: 'none', stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.32 }),
+      ...(west && east ? [run(crest, LOOK.paper[0], 4.5, { opacity: 0.8 }), run(crest, INK.ink, 2, { 'stroke-dasharray': '7 4' }), ink(crest[7][0] + 9, crest[7][1], 'the divide', edge)] : []),
+      ink(6, v.h / 2 - 8, 'Puget', { color: '#ffffff', edge: COL.salt }),
+      ink(6, v.h / 2 + 7, 'Sound', { color: '#ffffff', edge: COL.salt }),
+      ink(v.w - 6, v.h / 2 - 8, 'to the', { anchor: 'end', ...edge }),
+      ink(v.w - 6, v.h / 2 + 7, 'Columbia', { anchor: 'end', ...edge }),
+      ink(px + 4, py + 24, 'the pass', { anchor: 'middle', ...edge }),
+      svg('circle', { cx: dx, cy: dy, r: 8, fill: 'none', stroke: '#ffffff', 'stroke-width': 4.5 }),
+      svg('circle', { cx: dx, cy: dy, r: 8, fill: 'none', stroke: COL.flow, 'stroke-width': 2.4 }),
     );
     const now = lapse.now();
     lapse.readout.textContent = now < 1

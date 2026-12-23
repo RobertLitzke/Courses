@@ -14,7 +14,7 @@
 // stand, the bird, the bushes and the trees, and the band that looks sharp.
 
 import { el, svg } from 'didactics/dom';
-import { line, note, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import {
   P950, apertureLabel, blurCircle, depthOfField, fromEquivalent, sharpEnough, widestAperture,
 } from '../../core/camera';
@@ -22,7 +22,10 @@ import { shoot, settingsLine } from '../../core/shot';
 import { BEHIND_RANGE, PERCHED, place, standFor, type Placed } from '../../core/stage';
 import { stagePictures } from '../stage/pictures';
 import { stageRenderer } from '../stage/render';
-import { COL, apertureSlider, distance, figure, frame, slider, tint } from './kit';
+import { COL, apertureSlider, distance, figure, frame, slider } from './kit';
+import { CARD, LOOK } from './look';
+import { print } from './print';
+import { rule } from './strips';
 
 /** The picture's size in canvas pixels: the P950 sensor's proportions. */
 const W = 760;
@@ -42,10 +45,8 @@ export const apertureFigure = figure(['blur-background', 'all-sharp', 'in-place'
   const stage = PERCHED;
 
   const canvas = el('canvas.shot', { width: W, height: H, role: 'img' }) as HTMLCanvasElement;
-  const caption = el('p.shot-settings');
-  const side = svg('svg', { viewBox: '0 0 400 64', class: 'fig-svg dof-strip', role: 'img' }) as SVGSVGElement;
-  const drawing = el('figure.photo.shot-figure', {}, canvas, caption, side);
-  const f = frame({ drawing, lines: 5 });
+  const { node, caption, strip: g } = print(canvas, { strip: 88 });
+  const f = frame({ drawing: node, lines: 5 });
   f.node.classList.add('shot-body');
 
   const renderer = stageRenderer(canvas);
@@ -59,8 +60,6 @@ export const apertureFigure = figure(['blur-background', 'all-sharp', 'in-place'
 
   let frameId = 0;
   let latest: Placed[] = [];
-  const g = svg('g');
-  side.append(g);
 
   const paint = () => {
     const focal = fromEquivalent(P950, eqFocal);
@@ -141,33 +140,34 @@ function drawSide(
   g: SVGElement,
   o: { stand: number; focusAt: number; near: number; far: number; behind: number; units: Parameters<typeof distance>[1] },
 ): void {
-  const L = 34;
-  const R = 386;
-  const Y = 34;
-  const lo = 1;
-  const hi = 1000;
+  const { ink, soft } = LOOK;
+  const [L, R, Y] = [46, 386, 56];
+  const [lo, hi] = [3, 1000];
   const x = (m: number) => L + ((R - L) * Math.log(Math.min(hi, Math.max(lo, m)) / lo)) / Math.log(hi / lo);
-  const bird = o.stand;
-  const bushes = o.stand + o.behind;
-  const trees = o.stand + (PERCHED.planes.find((p) => p.id === 'trees')?.behind ?? 80);
-  const far = isFinite(o.far) ? o.far : hi;
+  const bird = x(o.stand);
+  const bushes = x(o.stand + o.behind);
+  const trees = x(o.stand + (PERCHED.planes.find((p) => p.id === 'trees')?.behind ?? 80));
+  const [near, far] = [x(o.near), x(isFinite(o.far) ? o.far : hi)];
+  const mid = Math.min(R - 40, Math.max(L + 40, (near + far) / 2));
   redraw(
     g,
-    line(L, Y, R, Y, COL.grid, 1),
+    rule(L - 14, Y, R + 6, Y, COL.ink, 1, 0.5),
+    ...[10, 100, 1000].map((m) => rule(x(m), Y, x(m), Y + 4, COL.ink, 1, 0.6)),
     // You, with the camera.
-    svg('rect', { x: L - 22, y: Y - 7, width: 14, height: 10, rx: 2, fill: COL.subject }),
-    svg('circle', { cx: L - 8, cy: Y - 2, r: 3.4, fill: COL.aperture }),
-    note(L - 15, Y + 20, 'you', { anchor: 'middle', fill: COL.subject }),
+    svg('rect', { x: 8, y: Y - 22, width: 20, height: 15, rx: 2.5, fill: COL.subject }),
+    svg('rect', { x: 27, y: Y - 19, width: 9, height: 9, rx: 1, fill: COL.aperture }),
+    soft(8, Y + 21, 'you'),
     // The band that looks sharp, and where the lens is focused.
-    svg('rect', { x: x(o.near), y: Y - 14, width: Math.max(1.5, x(far) - x(o.near)), height: 28, fill: tint(COL.sharp, 0.2), stroke: COL.sharp, 'stroke-width': 1 }),
-    line(x(o.focusAt), Y - 18, x(o.focusAt), Y + 14, COL.focus, 1.4, { 'stroke-dasharray': '3 2' }),
-    // The bird, the bushes and the trees.
-    svg('circle', { cx: x(bird), cy: Y - 4, r: 4, fill: '#3d6fb6' }),
-    note(x(bird), Y + 26, `bird ${distance(bird, o.units)}`, { anchor: 'middle', fill: COL.subject }),
-    svg('ellipse', { cx: x(bushes), cy: Y - 2, rx: 6, ry: 9, fill: '#4c7d4f' }),
-    note(Math.min(R - 30, x(bushes) + 4), Y - 18, 'bushes', { fill: COL.soft }),
-    svg('path', { d: `M${x(trees)} ${Y - 22} l7 22 h-14Z`, fill: '#2f4f43' }),
-    note(Math.min(R, x(trees)), Y + 26, 'trees', { anchor: 'end', fill: COL.soft }),
+    svg('rect', { x: near, y: Y - 34, width: Math.max(2.5, far - near), height: 34, fill: COL.focus, opacity: 0.28 }),
+    rule(near, Y - 34, near, Y, CARD.focus, 1.3), rule(Math.max(near + 2.5, far), Y - 34, Math.max(near + 2.5, far), Y, CARD.focus, 1.3),
+    rule(x(o.focusAt), Y - 38, x(o.focusAt), Y + 3, CARD.focus, 1.3, 1, '3 3'),
+    ink(mid, Y - 42, 'looks sharp', { anchor: 'middle', color: CARD.focus }),
+    // The trees, the bushes and the bird.
+    svg('path', { d: `M${trees - 7} ${Y}l7 -27l7 27ZM${trees + 3} ${Y}l5 -20l5 20Z`, fill: '#3b5a4d' }),
+    svg('path', { d: `M${bushes - 11} ${Y}c-3 -9 3 -13 7 -12c1 -7 9 -7 10 0c5 -1 8 5 5 12Z`, fill: '#6c8f55' }),
+    svg('path', { d: `M${bird + 7} ${Y - 1}l-4 -9c0 -7 -5 -10 -9 -9c-3 0 -4 2 -4 4l-3 1.5l3 1c0 6 3 9 8 10Z`, fill: '#3d6fb6' }),
+    soft(bird, Y + 21, `bird ${distance(o.stand, o.units)}`, { anchor: 'middle', color: LOOK.color.ink }),
+    bushes - bird > 62 && soft(Math.min(trees - 52, bushes), Y + 21, 'bushes', { anchor: 'middle' }),
+    soft(R + 6, Y + 21, 'pines', { anchor: 'end' }),
   );
 }
-

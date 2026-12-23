@@ -2,9 +2,14 @@
 // with mussels taking over when the sea stars go; and Connell's barnacles.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, player, slider, toggles, wrapped } from './kit';
+import { stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { block, chart, deep, para, path, rule } from './chart';
+import { COL, figure, frame, player, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { KINDS_LIT, MUSSEL_LIT, paintRock, ROCK, type RockScene } from './pool-art';
 
 const W = 400;
 const COLS = 24;
@@ -75,107 +80,118 @@ export function shore(s: Shore, years: number, seed = 1963): number[][] {
 /** How many kinds are on the rock: those holding space, and the sea star itself. */
 export const kindsOn = (cells: readonly number[], stars: boolean) => new Set(cells.filter((c) => c > 0)).size + (stars ? 1 : 0);
 
-const starPath = (cx: number, cy: number, r: number) => {
-  const pts: string[] = [];
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    const rr = i % 2 ? r * 0.42 : r;
-    pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`);
-  }
-  return svg('polygon', { points: pts.join(' '), fill: '#d9772f', stroke: '#8a3f17', 'stroke-width': 0.8 });
-};
-
+/**
+ * A marquee and a playground. What the reader should be able to work out: the
+ * sea star keeps many kinds on the rock by eating the one kind that would
+ * cover it. So the rock itself is painted, the row under it shows which kinds
+ * are left, and the chart sets the count of kinds against the mussels' share.
+ */
 export const poolFigure = figure(['fewer'], (ctx, t) => {
-  const f = frame(W, 236, 3);
-  const g = svg('g');
-  f.svg.append(g);
   const s: Shore = { stars: true, strongMussels: true };
   let year = 0;
-  const cw = 15;
-  const ox = 20;
-  const oy = 14;
+  const YEARS = 15;
+  const kept = shore(s, YEARS);
+  let runs = kept;
+  const scene: RockScene = { cells: runs[0], stars: true, key: '' };
+  const art = stage(W, ROCK.high, (c) => paintRock(c, art, scene), 0.45);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { pale } = LOOK;
+  const cover = (cells: readonly number[]) => cells.filter((c) => c === 1).length / cells.length;
+  const TOP = 16;
+  const a = chart({ x: 40, y: 280, w: 300, h: 58, dusk: true, across: { from: 0, to: YEARS, marks: [0, 5, 10, 15] }, up: { from: 0, to: TOP, marks: [0, 8, 16] } });
   const paint = () => {
-    const runs = shore(s, 15);
     const cells = runs[year];
     const n = kindsOn(cells, s.stars);
-    const cover = cells.filter((c) => c === 1).length / cells.length;
-    const rects = cells.map((c, k) => svg('rect', { x: ox + (k % COLS) * cw, y: oy + Math.floor(k / COLS) * cw, width: cw - 1, height: cw - 1, fill: KINDS[c].color, rx: 2 }));
-    const stars = s.stars ? [starPath(ox + 4.5 * cw, oy + 3 * cw, 11), starPath(ox + 15 * cw, oy + 8.5 * cw, 12), starPath(ox + 20.5 * cw, oy + 2.5 * cw, 10)] : [];
+    const mussels = Math.round(cover(cells) * 100);
+    Object.assign(scene, { cells, stars: s.stars, key: `${year} ${s.stars} ${s.strongMussels}` });
+    art.paint();
+    const line = (r: readonly number[][], stars: boolean) => r.map((c, i) => [i, kindsOn(c, stars)] as const);
+    const dark = { edge: 'none', color: COL.ink };
+    const changed = !s.stars || !s.strongMussels;
     redraw(g,
-      ...rects, ...stars,
-      label(ox, 214, `Year ${year}`, { bold: true }),
-      label(ox + 70, 214, `${n} kinds`, { bold: true, fill: n <= 9 ? COL.bad : COL.good }),
-      label(ox + 150, 214, `mussels cover ${Math.round(cover * 100)}%`, { fill: KINDS[1].color }),
-      small(ox, 230, s.stars ? 'Orange: ochre sea stars, which eat mussels.' : 'The sea stars have been thrown out.', { soft: true }),
+      words(12, 33, String(n), { as: 'figure', ...dark }),
+      words(n > 9 ? 52 : 36, 32, `kinds on the rock, year ${year}`, dark),
+      words(W - 12, 33, `${mussels}%`, { as: 'figure', anchor: 'end', ...dark }),
+      words(W - (mussels > 9 ? 86 : 64), 32, 'under mussels', { anchor: 'end', ...dark }),
+      ...a.ground,
+      pale(40, 272, 'kinds'),
+      pale(a.X(YEARS), 372, 'years', { anchor: 'end' }),
+      ...['mussels', '100%'].map((w, i) => pale(346, a.Y(TOP) + 4 + i * 14, w, { color: MUSSEL_LIT })),
+      pale(346, a.Y(0) + 4, '0%', { color: MUSSEL_LIT }),
+      ...(changed ? [a.curve(line(kept, true), LOOK.color.cream, 1.2, '3 3'), pale(a.X(YEARS) - 3, a.Y(TOP) - 3, 'dashes: with sea stars', { anchor: 'end' })] : []),
+      ...a.ridge(line(runs.slice(0, year + 1), s.stars), KINDS_LIT, { fill: 0.4 }),
+      a.curve(runs.slice(0, year + 1).map((c, i) => [i, cover(c) * TOP] as const), MUSSEL_LIT, 2, '6 3'),
+      a.dot(year, n, KINDS_LIT),
     );
-    if (!open()) return;
     f.readout.textContent = year === 0
-      ? `A stretch of rock with ${n} kinds on it${s.stars ? ', sea stars included' : ''}. Press Play.`
+      ? `A stretch of rock with ${n} kinds on it${s.stars ? ', sea stars included' : ''}. The row under it shows each kind; a faint one is gone. Press Play.`
       : !s.stars && n <= 9 && s.strongMussels
-        ? `Year ${year}: mussels have spread over ${Math.round(cover * 100)}% of the rock, smothering barnacles, algae and anemones. Without the sea stars, ${n} kinds are left.`
+        ? `Year ${year}: mussels have spread over ${mussels}% of the rock, smothering barnacles and seaweeds. Without the sea stars, ${n} kinds are left.`
         : !s.stars && !s.strongMussels
-          ? `Year ${year}: with mussels that can’t overgrow their neighbours, losing the sea stars changes little: ${n} kinds.`
+          ? `Year ${year}: with mussels that can’t overgrow their neighbors, losing the sea stars changes little: ${n} kinds.`
           : `Year ${year}: ${n} kinds. ${s.stars ? 'The sea stars keep opening gaps in the mussel beds, and other kinds settle in them.' : 'The mussels are spreading.'}`;
     if (!s.stars && s.strongMussels && year >= 8 && n <= 9) t.done();
   };
-  const years = slider('Year', 0, 15, 1, 0, (v) => `${v}`, (v) => { year = v; paint(); }, 'sea');
-  const play = player(years, ctx, { seconds: 8 });
+  const years = slider('Year', 0, YEARS, 1, 0, (v) => `${v}`, (v) => { year = v; paint(); }, 'sea');
+  const play = player(years, ctx, { seconds: 9 });
   const sw = toggles(['Throw out the sea stars', 'Mussels can’t overgrow others'], [false, false], (on) => {
     s.stars = !on[0];
     s.strongMussels = !on[1];
+    runs = shore(s, YEARS);
     years.set(0);
+    paint();
   });
   f.controls.append(sw.node, play.node, years.node);
-  const open = guessFirst(t, f, {
-    ask: 'Pry every sea star off this rock and keep them off. After ten years, will the rock hold more kinds or fewer?',
-    options: ['More: their prey are spared', 'Fewer', 'About the same'],
-    answer: 1,
-    reveal: 'done',
-    sliders: [years],
-    buttons: sw.buttons,
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });
 
 // ---- Connell's barnacles ---------------------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: the top edge of each barnacle's
+ * band is set by drying out, and the bottom edge of the small one's by the big
+ * one. So each edge carries its cause, and the dashes show the band the small
+ * one had room for.
+ */
 export const barnacleStill = () => {
-  const s = still(W, 230);
-  // The rock face slopes from top left to bottom right; the bands lie along its surface.
-  const x0 = 20;
-  const y0 = 20;
-  const x1 = 220;
-  const y1 = 215;
-  const at = (f: number): [number, number] => [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
-  // Outward from the rock face, at right angles to it.
+  const s = LOOK.still(W, 292);
+  const { ink, soft } = LOOK;
+  // The rock face runs down to the right; the bands lie along it.
+  const [x0, y0, x1, y1] = [26, 36, 214, 284];
   const len = Math.hypot(x1 - x0, y1 - y0);
-  const nx = (y1 - y0) / len;
-  const ny = -(x1 - x0) / len;
-  const band = (f0: number, f1: number, fill: string, lift = 0, extra: Record<string, string | number> = {}) => {
-    const [ax, ay] = at(f0);
-    const [bx, by] = at(f1);
-    const p = (x: number, y: number, d: number) => `${(x + nx * d).toFixed(1)},${(y + ny * d).toFixed(1)}`;
-    return svg('polygon', { points: [p(ax, ay, lift), p(bx, by, lift), p(bx, by, lift + 7), p(ax, ay, lift + 7)].join(' '), fill, ...extra });
+  const [nx, ny] = [(y1 - y0) / len, -(x1 - x0) / len];
+  const turn = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+  const at = (k: number, out = 0): [number, number] => [x0 + (x1 - x0) * k + nx * out, y0 + (y1 - y0) * k + ny * out];
+  const shell = (k: number, size: number, fill: string, edge: string) => {
+    const [x, y] = at(k);
+    return svg('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${size})` },
+      path('M-7,1 L-3.6,-8 L3.6,-8 L7,1 Z', fill, { stroke: edge, 'stroke-width': 0.9 / size, 'stroke-linejoin': 'round' }),
+      path('M-3.4,1 L-1.6,-8 M3.4,1 L1.6,-8', 'none', { stroke: edge, 'stroke-width': 0.7 / size }));
   };
-  const high = 66;
-  const low = 150;
+  const [SMALL, BIG] = ['#6b4f16', '#3c4a68'];
+  const [high, mid, foot] = [0.13, 0.45, 0.82];
+  const share = (y: number) => y0 + (y1 - y0) * y;
   s.svg.append(
-    svg('rect', { width: W, height: 230, fill: COL.paper }),
-    svg('rect', { x: 0, y: low, width: 236, height: 80, fill: COL.water, opacity: 0.15 }),
-    svg('polygon', { points: `${x0},${y0} ${x1},${y1} ${x0},${y1}`, fill: COL.rock }),
-    line(0, high, 236, high, COL.water, 1, { 'stroke-dasharray': '5 4' }), small(4, high - 4, 'high tide', { fill: COL.water }),
-    line(0, low, 236, low, COL.water, 1, { 'stroke-dasharray': '5 4' }), small(4, low - 4, 'low tide', { fill: COL.water }),
-    band(0.14, 0.4, '#f3ead2', 0, { stroke: '#8a6d2b', 'stroke-width': 0.8 }),
-    band(0.4, 0.68, '#7d8aa3', 0),
-    band(0.4, 0.6, 'none', 10, { stroke: '#c98a2e', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }),
-    label(250, 40, 'Chthamalus', { bold: true, fill: '#8a6d2b' }),
-    ...wrapped(250, 54, 'Small barnacle, high on the rock. Its upper edge is set by drying out at low tide.', 28, { soft: true }),
-    label(250, 116, 'Balanus', { bold: true, fill: '#4b5a78' }),
-    ...wrapped(250, 130, 'Bigger and faster-growing, lower down. It crowds Chthamalus out, and can’t stand the drying higher up.', 28, { soft: true }),
-    line(250, 196, 266, 196, '#c98a2e', 1.6, { 'stroke-dasharray': '3 3' }),
-    ...wrapped(270, 200, 'Where Chthamalus lived once Balanus was scraped away', 24, { fill: '#8a6d2b' }),
+    block(0, share(0.7), 236, 292 - share(0.7), COL.water, { opacity: 0.16 }),
+    path(`M0,${y0 - 6} L${x0 - 6},${y0 - 5} L${x0},${y0} L${x1},${y1} L${x1 + 5},292 L0,292 Z`, COL.rock, { opacity: 0.85 }),
+    ...[[0.08, 'high tide'], [0.7, 'low tide']].flatMap(([k, words]) => [rule(0, share(k as number), 236, share(k as number), deep(COL.water), 1.2, '5 4'), soft(232, share(k as number) - 6, words as string, { anchor: 'end', color: deep(COL.water) })]),
+    ...Array.from({ length: 11 }, (_, i) => shell(high + 0.012 + i * 0.0285, 0.66, '#f5eccf', SMALL)),
+    ...Array.from({ length: 8 }, (_, i) => shell(mid + 0.022 + i * 0.046, 1.12, '#9aa7c2', BIG)),
+    // The room the small one had once the big one was scraped off.
+    path(`M${at(mid, 15).join(',')} L${at(0.72, 15).join(',')}`, 'none', { stroke: SMALL, 'stroke-width': 2.4, 'stroke-dasharray': '5 4' }),
+    path(`M${at(high, 15).join(',')} L${at(mid, 15).join(',')}`, 'none', { stroke: SMALL, 'stroke-width': 2.4 }),
+    path(`M${at(mid, 22).join(',')} L${at(foot, 22).join(',')}`, 'none', { stroke: BIG, 'stroke-width': 2.4 }),
+    ...LOOK.tag(at(high, 15), [246, 26], 'Too dry above here'),
+    ...LOOK.tag(at(mid, 22), [246, 132], 'Too dry for Balanus'),
+    ink(246, 52, 'Chthamalus', { color: SMALL }),
+    ...para(246, 68, 'Small. It can stand hours out of water. Balanus crowds it out lower down.', 23),
+    ink(246, 158, 'Balanus', { color: BIG }),
+    ...para(246, 174, 'Bigger and faster growing. It dries out higher up.', 23),
+    rule(246, 232, 268, 232, SMALL, 2.4, '5 4'),
+    ...para(246, 250, 'Where Chthamalus lived with Balanus scraped away', 23, { color: SMALL }),
   );
   return { node: s.node };
 };

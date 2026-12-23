@@ -3,8 +3,11 @@
 // seeds under red and far-red flashes; and seedlings under a canopy.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, button, COL, figure, frame, guessFirst, pick, slider, toggles, wrapped } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { words } from '../../../../models/diagram-art/src/type';
+import { button, COL, figure, guessFirst, pick, slider, toggles } from './kit';
+import { INK, LOOK } from './look';
+import { bar, blade, leaf, lines, shape, soil, stem } from './plate';
 
 const W = 400;
 
@@ -55,28 +58,45 @@ function runs(on: boolean[]): [number, number][] {
   return out;
 }
 
+/** What the reader should work out: these plants time the unbroken dark, since a flash that splits the night changes who flowers and leaves the days as they were. */
 export const photoperiodFigure = figure(['nightbreak'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 312, 5);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, cream, deep } = LOOK;
   let lat = 48;
   let flash = false;
+  const [X0, X1, TOP, LOW] = [66, 388, 38, 176];
+  const X = (d: number) => X0 + (d / 365) * (X1 - X0);
+  // Noon at the top, midnight in the middle, noon again at the foot, so a night is one dark band.
+  const Y = (h: number) => TOP + (h / 24) * (LOW - TOP);
   const paint = () => {
     const shown = open();
-    const a = axes({ x: 40, y: 20, w: 340, h: 130, xmin: 0, xmax: 365, ymin: 0, ymax: 24, yticks: [0, 6, 12, 18, 24], ylabel: 'hours of daylight', ink: COL.ink, grid: COL.grid });
-    const curve = Array.from({ length: 73 }, (_, i) => [i * 5, dayLength(lat, i * 5)] as const);
     const fl = flowering(lat, flash);
-    const band = (on: boolean[], y: number, color: string) => runs(on).map(([s, e]) => svg('rect', { x: a.X(s), y, width: Math.max(1, a.X(e + 1) - a.X(s)), height: 10, fill: color, rx: 2 }));
+    const days = Array.from({ length: 74 }, (_, i) => Math.min(364, i * 5));
+    const dusk = days.map((d): P => [X(d), Y(dayLength(lat, d) / 2)]);
+    const dawn = days.map((d): P => [X(d), Y(24 - dayLength(lat, d) / 2)]);
+    const darks = days.map((d) => longestDark(24 - dayLength(lat, d), flash));
+    const line = (pts: P[]) => pts.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' L');
+    const band = (on: boolean[], y: number, color: string) => [
+      svg('rect', { x: X0, y, width: X1 - X0, height: 14, fill: INK, opacity: 0.09 }),
+      ...runs(on).map(([s, e]) => svg('rect', { x: X(s).toFixed(1), y, width: Math.max(1.5, X(e + 1) - X(s)).toFixed(1), height: 14, fill: color, 'fill-opacity': 0.85, stroke: INK, 'stroke-width': 1 })),
+      ...(on.some(Boolean) ? [] : [ink((X0 + X1) / 2, y + 11.5, 'no flowers all year', { anchor: 'middle' })]),
+    ];
     redraw(g,
-      ...a.parts,
-      ...MONTHS.map((m, i) => small(a.X(i * 30.4 + 15), 164, m, { anchor: 'middle', soft: true })),
-      a.path(curve, COL.light, 2.5),
-      small(40, 186, 'Short-day plant in flower', { fill: COL.autumn }),
-      ...(shown ? band(fl.shortDay, 190, COL.autumn) : []),
-      small(40, 214, 'Long-day plant in flower', { fill: COL.leaf }),
-      ...(shown ? band(fl.longDay, 218, COL.leaf) : []),
-      label(380, 36, `${lat}° N`, { anchor: 'end', bold: true }),
-      flash ? small(380, 52, 'flash of light at midnight', { anchor: 'end', fill: COL.light }) : null,
+      ink(12, 20, 'A year of days and nights'), words(388, 21, `${lat}° N`, { as: 'title', anchor: 'end', color: INK, edge: 'none' }),
+      svg('rect', { x: X0, y: TOP, width: X1 - X0, height: LOW - TOP, fill: COL.light, opacity: 0.38 }),
+      svg('path', { d: `M${line(dusk)} L${line([...dawn].reverse())} Z`, fill: LOOK.dusk[0] }),
+      ...([[0, 'noon'], [6, '6 pm'], [12, 'midnight'], [18, '6 am'], [24, 'noon']] as const).flatMap(([h, s]) => [soft(X0 - 6, Y(h) + 4, s, { anchor: 'end' }), svg('path', { d: `M${X0 - 3},${Y(h)} h3`, stroke: INK, 'stroke-width': 1.2 })]),
+      svg('path', { d: `M${X0},${TOP} V${LOW} H${X1}`, stroke: INK, 'stroke-width': 1.3, fill: 'none' }),
+      ...(flash ? [svg('path', { d: `M${X0},${Y(12)} H${X1}`, stroke: '#fff3b8', 'stroke-width': 3.4 }), cream(X(182), Y(12) - 7, 'a minute of light at midnight', { anchor: 'middle' })] : [cream(X(182), Y(12) + 4, 'night', { anchor: 'middle' })]),
+      ink(X(182), Y(1.2) + 8, 'day', { anchor: 'middle' }),
+      ...MONTHS.map((m, i) => soft(X(i * 30.4 + 15), LOW + 16, m, { anchor: 'middle' })),
+      ...(shown ? [ink(12, 212, 'Longest unbroken dark'), ink(388, 212, `${Math.min(...darks).toFixed(1)} to ${Math.max(...darks).toFixed(1)} hours`, { anchor: 'end' })] : []),
+      ink(12, 238, 'Short-day plant', { color: deep(COL.autumn) }), soft(388, 238, shown ? `flowers over ${SHORT_DAY_NIGHT} hours of dark` : 'flowers in autumn', { anchor: 'end' }),
+      ...(shown ? band(fl.shortDay, 244, COL.autumn) : [soft((X0 + X1) / 2, 256, '?', { anchor: 'middle' })]),
+      ink(12, 280, 'Long-day plant', { color: deep(COL.leaf) }), soft(388, 280, shown ? `flowers under ${LONG_DAY_NIGHT} hours of dark` : 'flowers in summer', { anchor: 'end' }),
+      ...(shown ? band(fl.longDay, 286, COL.leaf) : [soft((X0 + X1) / 2, 298, '?', { anchor: 'middle' })]),
     );
     if (!open()) return;
     const sd = fl.shortDay.some(Boolean);
@@ -110,30 +130,43 @@ export function lettuce(flashes: string): number {
   return last === 'R' ? 0.9 : 0.05;
 }
 
+/** What the reader should work out: red and far-red light each undo the other, so only the last flash decides whether the seeds sprout. */
 export const lettuceFigure = figure(['last'], (_ctx, t) => {
-  const f = frame(W, 170, 3);
+  const f = LOOK.frame(W, 262, 3, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale, color, lit } = LOOK;
   let flashes = '';
   let endedR = false;
   let endedF = false;
+  const [RED, FAR] = ['#e2503c', '#6f2434'];
   const paint = () => {
     const share = flashes ? lettuce(flashes) : 0.05;
+    const awake = flashes.endsWith('R');
     const seeds: SVGElement[] = [];
     for (let i = 0; i < 20; i++) {
-      const x = 30 + (i % 10) * 34;
-      const y = 104 + Math.floor(i / 10) * 34;
-      const up = i / 20 < share;
-      seeds.push(svg('ellipse', { cx: x, cy: y, rx: 6, ry: 4, fill: '#d8c08a', stroke: '#a8822e' }));
-      if (up) seeds.push(svg('path', { d: `M${x},${y - 3} q2,-10 6,-14`, stroke: COL.leaf, 'stroke-width': 2, fill: 'none' }), svg('ellipse', { cx: x + 8, cy: y - 18, rx: 4, ry: 2.5, fill: COL.leaf }));
+      const x = 32 + (i % 10) * 37;
+      const y = 186 + Math.floor(i / 10) * 56;
+      if (i / 20 < share) seeds.push(...stem([[x, y - 2], [x + 1, y - 12], [x + 5, y - 22]], 3.4, 2.6, '#9ed06a', 0.9, 1), ...[-8, -140].flatMap((d) => shape(blade(x + 5, y - 22, 13, 8, d, 0.55), '#9ed06a', 0.9, 1, color.cream)));
+      seeds.push(...shape(blade(x - 10, y, 20, 9, 4, 0.5), '#cdb27a', 0.95, 1.2, '#fff3d2'));
     }
-    const chips = [...flashes].map((c, i) => svg('rect', { x: 20 + i * 22, y: 34, width: 18, height: 18, rx: 4, fill: c === 'R' ? COL.red : '#6b1d1d' }));
+    const form = (x: number, name: string, says: string, on: boolean) => [
+      svg('rect', { x, y: 84, width: 150, height: 44, rx: 8, fill: on ? '#9ed06a' : '#000000', 'fill-opacity': on ? 0.26 : 0.15, stroke: color.cream, 'stroke-width': on ? 2 : 0.8, 'stroke-opacity': on ? 1 : 0.4 }),
+      (on ? cream : pale)(x + 75, 102, name, { anchor: 'middle' }), pale(x + 75, 118, says, { anchor: 'middle' }),
+    ];
     redraw(g,
-      label(20, 24, 'Flashes so far, in order', { bold: true }),
-      ...chips,
-      flashes ? null : small(20, 48, 'none yet: seeds kept in the dark', { soft: true }),
-      ...seeds,
-      label(390, 24, `${Math.round(share * 100)}% sprout`, { anchor: 'end', bold: true }),
+      cream(12, 22, 'Flashes so far, in order'),
+      ...(flashes ? [...flashes].flatMap((c, i) => {
+        const x = 12 + i * 27;
+        const last = i === flashes.length - 1;
+        return [svg('rect', { x, y: 32, width: 23, height: 23, rx: 4, fill: c === 'R' ? RED : FAR, stroke: last ? '#ffffff' : color.cream, 'stroke-width': last ? 2.4 : 0.9 }), cream(x + 11.5, 48, c === 'R' ? 'R' : 'FR', { anchor: 'middle' }), ...(last ? [svg('path', { d: `M${x + 11.5},58 l-4,7 h8 Z`, fill: '#ffffff' })] : [])];
+      }) : [pale(12, 48, 'none yet: seeds kept in the dark')]),
+      // The pigment the flashes switch, in whichever form it is now.
+      ...form(12, 'resting form', 'seeds stay asleep', !awake), ...form(238, 'active form', 'seeds sprout', awake),
+      svg('path', { d: 'M168,97 H230 m-8,-5 l8,5 l-8,5', stroke: lit(RED), 'stroke-width': 2, fill: 'none' }), svg('path', { d: 'M232,115 H170 m8,-5 l-8,5 l8,5', stroke: lit(FAR), 'stroke-width': 2, fill: 'none' }),
+      cream(200, 91, 'red', { anchor: 'middle', color: lit(RED) }), cream(200, 131, 'far-red', { anchor: 'middle', color: lit(FAR) }),
+      pale(12, 148, 'the pigment phytochrome'),
+      ...seeds, words(388, 149, `${Math.round(share * 100)}% sprout`, { as: 'title', anchor: 'end', edge: 'none' }),
     );
     f.readout.textContent = !flashes
       ? 'Damp lettuce seeds in the dark hardly sprout. Give them flashes of red and far-red light in any order.'
@@ -168,43 +201,44 @@ export function stretch(ratio: number): { avoider: number; tolerant: number } {
   return { avoider: 1 + 2.2 * shade, tolerant: 1 + 0.15 * shade };
 }
 
+/** What the reader should work out: leaves overhead take the red and pass the far-red, and a plant that reads that as shade spends its food on height. */
 export const canopyFigure = figure(['stretch'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 292, 5);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let at = 0;
+  const FAR = '#7d3346';
   const paint = () => {
     const c = CANOPY[at];
-    const s = stretch(c.ratio);
-    const ground = 200;
-    const seedling = (x: number, h: number, leafSize: number, name: string) => [
-      line(x, ground, x, ground - h, COL.leaf, 2.5),
-      svg('ellipse', { cx: x - leafSize, cy: ground - h, rx: leafSize, ry: leafSize / 2.4, fill: COL.leaf }),
-      svg('ellipse', { cx: x + leafSize, cy: ground - h, rx: leafSize, ry: leafSize / 2.4, fill: COL.leaf }),
-      small(x, ground + 14, name, { anchor: 'middle', soft: true }),
-    ];
-    const leaves: SVGElement[] = [];
-    if (at >= 1) for (let i = 0; i < 9; i++) leaves.push(svg('ellipse', { cx: 20 + i * 30, cy: 20 + (i % 2) * 8, rx: 22, ry: 9, fill: COL.leaf, opacity: 0.55 }));
-    if (at >= 2) for (let i = 0; i < 9; i++) leaves.push(svg('ellipse', { cx: 34 + i * 30, cy: 34 + (i % 2) * 6, rx: 22, ry: 9, fill: '#3c6e2c', opacity: 0.7 }));
+    const s = open() ? stretch(c.ratio) : { avoider: 1, tolerant: 1 };
+    const GROUND = 256;
+    const young = (x: number, times: number, big: number, name: string) => {
+      const h = 50 * times;
+      return [
+        ...stem([[x, GROUND], [x + 1.5, GROUND - h * 0.5], [x, GROUND - h]], times > 1.5 ? 4.5 : 6, 4, COL.leaf, 0.5, 1.5),
+        ...[-14, -166].flatMap((d) => leaf(x, GROUND - h, big * 1.5, big * 0.85, d, { alpha: 0.6, w: 1.5, veins: 3, full: 0.55 })), ...[-62, -118].flatMap((d) => leaf(x, GROUND - h, big * 0.6, big * 0.36, d, { alpha: 0.6, w: 1.1 })),
+        ink(x, GROUND + 30, name, { anchor: 'middle' }),
+      ];
+    };
+    const roof = (y: number, n: number, seed: number) => Array.from({ length: n }, (_, i) => leaf((i % 2 ? -6 : 46) + (i * 214) / (n - 1) + ((i * seed) % 7), y + ((i * seed) % 9), 50, 23, (i % 2 ? 14 : 158) + ((i * 13 * seed) % 17), { alpha: 0.5, w: 1.3, veins: 4 })).flat();
+    const pale = (v: number) => Math.max(0.03, v);
     redraw(g,
-      svg('rect', { x: 0, y: 0, width: 280, height: ground, fill: COL.light, opacity: 0.05 + 0.3 * c.light }),
-      ...leaves,
-      ...seedling(80, 50 * (open() ? s.avoider : 1), 9, 'shade-avoider'),
-      ...seedling(200, 50 * (open() ? s.tolerant : 1), 12, 'shade-tolerant'),
-      svg('rect', { x: 0, y: ground, width: 280, height: 20, fill: COL.soil, opacity: 0.3 }),
-      label(296, 30, c.name, { bold: true }),
-      small(296, 60, 'light at the ground', { soft: true }),
-      svg('rect', { x: 296, y: 66, width: 90, height: 9, fill: COL.grid, rx: 2 }),
-      svg('rect', { x: 296, y: 66, width: 90 * c.light, height: 9, fill: COL.light, rx: 2 }),
-      small(386, 88, `${Math.round(c.light * 100)}%`, { anchor: 'end', soft: true }),
-      small(296, 110, 'red : far-red', { soft: true }),
-      label(296, 130, c.ratio.toFixed(2), { bold: true, fill: COL.red }),
-      ...wrapped(296, 156, 'Leaves above soak up red and pass far-red. A model.', 18, { soft: true }),
+      svg('rect', { x: 0, y: 0, width: 262, height: GROUND, fill: at ? INK : COL.light, opacity: [0.22, 0.08, 0.2][at] }),
+      ...(at >= 1 ? roof(16, 9, 5) : []), ...(at >= 2 ? [...roof(4, 10, 11), ...roof(30, 9, 3), ...roof(42, 10, 8)] : []),
+      svg('path', { d: `M6,${GROUND - 50} H256`, stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: 0.6 }), soft(129, GROUND - 32, 'height in', { anchor: 'middle' }), soft(129, GROUND - 17, 'the open', { anchor: 'middle' }),
+      ...soil(0, GROUND, 262, 10), ...young(52, s.avoider, 19, 'shade-avoider'), ...young(206, s.tolerant, 26, 'shade-tolerant'),
+      ...lines(276, 22, [['Open sky'], ['Under one', 'layer of leaves'], ['Under a dense', 'canopy']][at], ink),
+      soft(276, 66, 'reaching the ground'),
+      ink(276, 90, 'red', { color: deep(COL.red) }), ink(388, 90, `${Math.round(c.light * 100)}%`, { anchor: 'end' }), ...bar(276, 96, 112, pale(c.light), COL.red, 13),
+      ink(276, 132, 'far-red', { color: FAR }), ...bar(276, 138, 112, pale(c.light / c.ratio), FAR, 13),
+      soft(276, 182, 'red for each far-red'), words(276, 212, c.ratio.toFixed(2), { as: 'figure', color: INK, edge: 'none' }),
+      ...lines(276, 240, ['leaves soak up red', 'and pass far-red']),
     );
     if (!open()) return;
     f.readout.textContent = at === 0
       ? 'In the open, red and far-red come in about equal amounts, and both seedlings grow short and sturdy.'
-      : `Leaves overhead have taken most of the red and let the far-red through. The shade-avoider reads that as a neighbour above it and puts its food into a long stem, ${s.avoider.toFixed(1)} times its length in the open. The shade-tolerant one barely changes.`;
+      : `Leaves overhead have taken most of the red and let the far-red through. The shade-avoider reads that as a neighbor above it and puts its food into a long stem, ${s.avoider.toFixed(1)} times its length in the open. The shade-tolerant one barely changes.`;
     if (at === 2) t.done();
   };
   const where = pick(CANOPY.map((c) => c.name), 0, (i) => { at = i; paint(); });

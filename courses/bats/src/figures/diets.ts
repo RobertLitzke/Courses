@@ -3,9 +3,12 @@
 // sharing over a year, and fruit bats' seeds regrowing a cleared patch.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small, still } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
 import { makeRng, shuffle } from 'didactics/rng';
-import { axes, COL, figure, frame, guessFirst, legend, named, pick, player, slider, tint, toggles, wrapped, type FigureFactory } from './kit';
+import { COL, figure, guessFirst, named, pick, player, slider, toggles, type FigureFactory } from './kit';
+import { LOOK } from './look';
+import { chart, key } from './parts';
+import { seedFigure } from './seeds';
 
 const W = 400;
 
@@ -40,29 +43,52 @@ export function gift(donorH: number, takerH: number, grams = 5): { lost: number;
   return { lost, gained };
 }
 
+/**
+ * What the reader should be able to work out: the same 5 g is worth more time
+ * to a hungry bat than it costs a fed one, because weight falls fast after a
+ * meal and slowly later. Each gift is drawn as a step: 5 g up or down, then
+ * across to where the curve is that weight.
+ */
 export const hoursStill = () => {
-  const s = still(W, 230);
-  const ax = axes({ x: 46, y: 26, w: 330, h: 150, xmin: 0, xmax: 66, ymin: 22, ymax: 44, xticks: [0, 12, 24, 36, 48, 60], yticks: [25, 30, 35, 40], xlabel: 'hours since its last meal', ylabel: 'weight, grams', ink: COL.ink, grid: COL.grid });
-  const curve = Array.from({ length: 67 }, (_, h) => [h, weightAt(h)] as const);
-  const donor = 2;
-  const taker = 48;
+  const s = LOOK.still(W, 270);
+  const ax = chart({
+    x: 38, y: 34, w: 350, h: 180,
+    across: { from: 0, to: 66, marks: [0, 12, 24, 36, 48, 60], name: 'hours since its last meal' },
+    up: { from: 23, to: 44, marks: [25, 30, 35, 40], name: 'weight, grams' },
+  });
+  const [donor, taker, grams] = [2, 48, 5];
   const g = gift(donor, taker);
-  const dAfter = donor + g.lost;
-  const tAfter = taker - g.gained;
+  const cost = LOOK.deep(COL.cost);
+  /** 5 g up or down from the curve at `h`, then across to the curve again, with an arrowhead there. */
+  const step = (h: number, to: number, color: string) => {
+    const [y0, y1] = [ax.Y(weightAt(h)), ax.Y(weightAt(to))];
+    const way = to > h ? 1 : -1;
+    const x = ax.X(to);
+    return [
+      svg('path', { d: `M${ax.X(h)},${y0} V${y1} H${x - way * 6}`, fill: 'none', stroke: color, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }),
+      svg('path', { d: `M${x - way * 11},${y1 - 5.5} L${x - way * 2},${y1} L${x - way * 11},${y1 + 5.5} Z`, fill: color }),
+      ax.dot(h, weightAt(h), COL.bat, 5.5),
+    ];
+  };
+  const mid = (a: number, b: number) => ax.X((a + b) / 2);
+  const [dTo, tTo] = [donor + g.lost, taker - g.gained];
   s.svg.append(
-    ...ax.parts,
-    ax.path(curve, COL.blood, 2.4),
-    line(ax.X(60), ax.Y(44), ax.X(60), ax.Y(22), COL.bad, 1, { 'stroke-dasharray': '3 3' }),
-    small(ax.X(60) - 3, ax.Y(43), 'starves', { anchor: 'end', fill: COL.bad }),
+    ...ax.ground,
+    svg('rect', { x: ax.X(60), y: 34, width: ax.X(66) - ax.X(60), height: 180, fill: COL.bad, opacity: 0.18 }),
+    LOOK.ink(388, 26, 'starves', { anchor: 'end', color: LOOK.deep(COL.bad) }),
+    ax.curve(Array.from({ length: 133 }, (_, h) => [h / 2, weightAt(h / 2)] as const), COL.blood, 3),
+    ...step(donor, dTo, COL.cost),
+    ...step(taker, tTo, LOOK.deep(COL.fat)),
     // The donor, just fed, on the steep part: 5 g moves it a few hours on.
-    svg('circle', { cx: ax.X(donor), cy: ax.Y(weightAt(donor)), r: 4, fill: COL.bat }),
-    arrow(ax.X(donor) + 3, ax.Y(weightAt(donor)) + 4, ax.X(dAfter), ax.Y(weightAt(dAfter)) - 3, COL.cost, 1.6),
-    small(ax.X(dAfter) + 6, ax.Y(weightAt(dAfter)) + 2, `donor gives 5 g: ${Math.round(g.lost)} hours nearer starving`, { fill: COL.cost }),
+    LOOK.ink(ax.X(donor) + 40, ax.Y(weightAt(donor)) - 2, 'donor, just fed, gives 5 g:'),
+    LOOK.ink(ax.X(donor) + 40, ax.Y(weightAt(donor)) + 14, `${Math.round(g.lost)} hours nearer starving`, { color: cost }),
+    LOOK.ink(mid(donor, dTo), ax.Y(weightAt(dTo)) + 17, `${Math.round(g.lost)} h`, { anchor: 'middle', color: cost }),
     // The hungry bat, on the flat part: the same 5 g moves it back most of a day.
-    svg('circle', { cx: ax.X(taker), cy: ax.Y(weightAt(taker)), r: 4, fill: COL.bat }),
-    arrow(ax.X(taker) - 2, ax.Y(weightAt(taker)) - 4, ax.X(tAfter) + 3, ax.Y(weightAt(tAfter)) + 3, COL.blood, 1.6),
-    ...wrapped(ax.X(tAfter) - 64, ax.Y(weightAt(tAfter)) - 30, `hungry bat takes 5 g: ${Math.round(g.gained)} hours further from starving`, 30, { fill: COL.blood }),
-    ...wrapped(46, 214, 'An illustrative curve with the shape Wilkinson measured: a fed bat loses weight fast, a hungry one slowly.', 76, { soft: true }),
+    LOOK.ink(ax.X(58), ax.Y(weightAt(tTo)) - 30, `hungry bat takes ${grams} g:`, { anchor: 'end' }),
+    LOOK.ink(ax.X(58), ax.Y(weightAt(tTo)) - 14, `${Math.round(g.gained)} hours further from starving`, { anchor: 'end', color: LOOK.deep(COL.fat) }),
+    LOOK.ink(mid(taker, tTo) + 26, ax.Y(weightAt(tTo)) + 17, `${Math.round(g.gained)} h`, { anchor: 'middle', color: LOOK.deep(COL.fat) }),
+    LOOK.ink(ax.X(taker) + 7, ax.Y((weightAt(taker) + weightAt(tTo)) / 2) + 4, '5 g', { color: LOOK.deep(COL.fat) }),
+    LOOK.soft(38, 262, 'an illustrative curve'),
   );
   return { node: s.node };
 };
@@ -168,8 +194,15 @@ export function survival(rule: ShareRule, cheats: boolean, runs = 40): { honest:
   return { honest: h / hn, cheats: cn ? c / cn : 0, young: y / yn };
 }
 
+/** A roosting bat, wings folded, hanging head down with its middle at (x, y). */
+const roosting = (x: number, y: number, k: number, fill: string, edge: string, w: number): SVGElement =>
+  svg('path', { d: 'M0,-10 C6,-9 8,0 5,6 L5.4,12 L1.8,9.4 Q0,10.2 -1.8,9.4 L-5.4,12 L-5,6 C-8,0 -6,-9 0,-10 Z', transform: `translate(${x} ${y}) scale(${k})`, fill, stroke: edge, 'stroke-width': w / k, 'stroke-linejoin': 'round' });
+
+// What the reader should be able to work out: sharing keeps nearly every bat
+// alive, and only a rule that remembers who gave can share without feeding
+// the cheats.
 export const shareFigure = figure(['cheats'], (ctx, t) => {
-  const f = frame(W, 250, 4);
+  const f = LOOK.frame(W, 286, 4);
   const g = svg('g');
   f.svg.append(g);
   let rule: ShareRule = 'never';
@@ -177,17 +210,22 @@ export const shareFigure = figure(['cheats'], (ctx, t) => {
   let night = 0;
   const runs = new Map<string, Night[]>();
   const means = new Map<string, ReturnType<typeof survival>>();
-  const key = () => `${rule}${cheats}`;
+  const key2 = () => `${rule}${cheats}`;
   const run = () => {
-    if (!runs.has(key())) runs.set(key(), year(rule, cheats, 7919));
-    return runs.get(key())!;
+    if (!runs.has(key2())) runs.set(key2(), year(rule, cheats, 7919));
+    return runs.get(key2())!;
   };
   const mean = () => {
-    if (!means.has(key())) means.set(key(), survival(rule, cheats));
-    return means.get(key())!;
+    if (!means.has(key2())) means.set(key2(), survival(rule, cheats));
+    return means.get(key2())!;
   };
+  const ax = chart({
+    x: 224, y: 52, w: 156, h: 158,
+    across: { from: 0, to: 365, marks: [0, 120, 240, 365], name: 'nights' },
+    up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']], name: 'adults alive' },
+  });
   // The roost: a row for each family, the young bat at the end of its row.
-  const at = (i: number) => [22 + (i % 5) * 30, 40 + Math.floor(i / 5) * 30] as const;
+  const at = (i: number) => [24 + (i % 5) * 33, 56 + Math.floor(i / 5) * 31] as const;
   const paint = () => {
     const nights = run();
     const now = nights[night];
@@ -195,39 +233,36 @@ export const shareFigure = figure(['cheats'], (ctx, t) => {
     const honest = bats.map((b, i) => (!b.cheat && !b.young ? i : -1)).filter((i) => i >= 0);
     const cheatIds = bats.map((b, i) => (b.cheat ? i : -1)).filter((i) => i >= 0);
     const share = (ids: number[], k: number) => (ids.length ? ids.filter((i) => nights[k].alive[i]).length / ids.length : 0);
-    const ax = axes({ x: 200, y: 32, w: 186, h: 150, xmin: 0, xmax: 365, ymin: 0, ymax: 1, xticks: [0, 120, 240, 365], yticks: [0, 0.5, 1], yfmt: (v) => `${Math.round(v * 100)}%`, xlabel: 'nights', ylabel: 'adults alive', ink: COL.ink, grid: COL.grid });
     const upTo = nights.slice(0, night + 1);
     const pts = (ids: number[]) => upTo.map((_, k) => [k, share(ids, k)] as const).filter((_, k) => k % 3 === 0 || k === night);
-    const dots: SVGElement[] = [];
-    bats.forEach((b, i) => {
-      const [x, y] = at(i);
-      const r = b.young ? 6 : 9;
-      if (!now.alive[i]) {
-        dots.push(line(x - 5, y - 5, x + 5, y + 5, COL.soft, 1.5), line(x - 5, y + 5, x + 5, y - 5, COL.soft, 1.5));
-        return;
-      }
-      dots.push(svg('circle', { cx: x, cy: y, r, fill: b.cheat ? COL.paper : COL.bat, stroke: now.hungry[i] ? COL.cost : COL.bat, 'stroke-width': now.hungry[i] ? 2.5 : 1.5 }));
-    });
     const gifts = now.gifts.map(([a, b]) => {
       const [x1, y1] = at(a);
       const [x2, y2] = at(b);
       const d = Math.hypot(x2 - x1, y2 - y1) || 1;
-      return arrow(x1 + ((x2 - x1) / d) * 9, y1 + ((y2 - y1) / d) * 9, x2 - ((x2 - x1) / d) * 10, y2 - ((y2 - y1) / d) * 10, COL.blood, 1.6);
+      return arrow(x1 + ((x2 - x1) / d) * 10, y1 + ((y2 - y1) / d) * 10, x2 - ((x2 - x1) / d) * 12, y2 - ((y2 - y1) / d) * 12, COL.blood, 2.6);
     });
     redraw(g,
-      small(10, 16, `Night ${night}`, { bold: true }),
-      small(10, 214, 'a row is a family; small = young', { soft: true }),
-      ...dots,
+      LOOK.ink(12, 25, `Night ${night}`, { as: 'title' }),
+      LOOK.soft(176, 25, `${now.alive.filter(Boolean).length} of 30 alive`, { anchor: 'end' }),
+      // The beam each family hangs from.
+      ...[0, 1, 2, 3, 4, 5].map((r) => svg('path', { d: `M12,${44.5 + r * 31} H172`, stroke: COL.rock, 'stroke-width': 2, opacity: 0.55, 'stroke-linecap': 'round' })),
+      ...bats.map((b, i) => {
+        const [x, y] = at(i);
+        if (!now.alive[i]) return svg('path', { d: `M${x - 5},${y - 5} l10,10 m0,-10 l-10,10`, stroke: LOOK.color.soft, 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0.75 });
+        const k = b.young ? 0.72 : 1;
+        return roosting(x, y - (b.young ? 2 : 0), k, b.cheat ? LOOK.paper[0] : COL.bat, now.hungry[i] ? COL.cost : COL.bat, now.hungry[i] ? 3.4 : 1.6);
+      }),
       ...gifts,
-      ...ax.parts,
-      ax.path(pts(honest), COL.bat, 2.2),
-      cheats ? ax.path(pts(cheatIds), COL.bat, 2, { 'stroke-dasharray': '4 3' }) : null,
-      ...legend(10, 240, [
+      ...ax.ground,
+      ax.curve(pts(honest), COL.bat, 2.8),
+      cheats ? ax.curve(pts(cheatIds), COL.noise, 2.6, '6 4') : null,
+      LOOK.soft(12, 243, 'a row is a family, the'), LOOK.soft(12, 257, 'small one its young'),
+      ...key(12, 278, [
         { text: 'honest', color: COL.bat },
-        ...(cheats ? [{ text: 'cheats (hollow)', color: COL.bat, dash: true }] : []),
-        { text: 'unfed tonight', color: COL.cost, dot: true },
+        ...(cheats ? [{ text: 'cheats, hollow', color: COL.noise, as: 'dash' as const }] : []),
+        { text: 'unfed', color: COL.cost, as: 'ring' },
         { text: 'gift of blood', color: COL.blood },
-      ]),
+      ], { gap: 7 }),
     );
     if (!open()) return;
     const m = mean();
@@ -259,88 +294,7 @@ export const shareFigure = figure(['cheats'], (ctx, t) => {
   return f.node;
 });
 
-// ---- Seeds dropped in flight ----------------------------------------------------------------------
-
-/** The patch: 300 m of cleared pasture beyond the forest edge. */
-export const PATCH = 300;
-
-/**
- * Pioneer plants a year taking root at `d` metres from the forest edge, in
- * a cell of the patch (an illustrative model). Birds drop seeds mostly near
- * the edge or under a perch, because they fly from tree to tree and rarely
- * cross open ground; fruit bats drop seeds in flight, thinly but far out.
- */
-export function seedRate(d: number, o: { bats: boolean; birds: boolean; tree: boolean }): { bats: number; birds: number } {
-  const bats = o.bats ? 0.12 * Math.exp(-d / 250) : 0;
-  let birds = o.birds ? 0.5 * Math.exp(-d / 30) : 0;
-  if (o.birds && o.tree) birds += 0.4 * Math.exp(-Math.abs(d - 210) / 18);
-  return { bats, birds };
-}
-
-/** The share of ground covered by pioneers at `d` metres after `years`. */
-export const cover = (d: number, years: number, o: Parameters<typeof seedRate>[1]): number => {
-  const r = seedRate(d, o);
-  return 1 - Math.exp(-(r.bats + r.birds) * years);
-};
-
-export const seedFigure = figure(['far'], (ctx, t) => {
-  const f = frame(W, 214, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  let years = 0;
-  let on = { bats: true, birds: true, tree: false };
-  let sawWith = false;
-  let sawWithout = false;
-  const cols = 20;
-  const rows = 8;
-  const cell = 15;
-  const x0 = 70;
-  const y0 = 30;
-  // Each cell's own threshold, so a cell, once green, stays green as years pass.
-  const rng = makeRng(42);
-  const u = Array.from({ length: cols * rows }, () => rng());
-  const paint = () => {
-    const cells: SVGElement[] = [];
-    for (let c = 0; c < cols; c++) {
-      const d = (c + 0.5) * cell;
-      const p = cover(d, years, on);
-      for (let r = 0; r < rows; r++) {
-        const green = u[c * rows + r] < p;
-        cells.push(svg('rect', { x: x0 + c * cell, y: y0 + r * cell, width: cell - 1, height: cell - 1, fill: green ? COL.plant : tint(COL.rock, 0.25) }));
-      }
-    }
-    const trees: SVGElement[] = [];
-    for (let k = 0; k < 6; k++) trees.push(svg('circle', { cx: 18 + (k % 2) * 22, cy: y0 + 10 + k * 20, r: 12, fill: COL.plant }));
-    const tx = x0 + (210 / cell) * cell;
-    if (on.tree) trees.push(line(tx, y0 + 66, tx, y0 + 80, COL.rock, 3), svg('circle', { cx: tx, cy: y0 + 58, r: 9, fill: COL.plant, stroke: COL.ink, 'stroke-width': 0.8 }));
-    const near = cover(30, years, on);
-    const mid = cover(150, years, on);
-    const far = cover(285, years, on);
-    const r = seedRate(250, on);
-    redraw(g,
-      ...trees,
-      small(28, y0 + rows * cell + 16, 'forest', { anchor: 'middle', fill: COL.plant }),
-      ...cells,
-      ...[0, 100, 200, 300].map((m) => small(x0 + (m / cell) * cell, y0 + rows * cell + 16, `${m} m`, { anchor: 'middle', soft: true })),
-      small(x0, 18, `Year ${years}`, { bold: true }),
-      small(x0 + cols * cell, 18, 'cleared pasture, seen from above', { anchor: 'end', soft: true }),
-      ...legend(x0, 186, [{ text: 'pioneer plants', color: COL.plant, dot: true }, { text: 'bare pasture', color: tint(COL.rock, 0.6), dot: true }]),
-      note(x0, 204, `Seeds landing 250 m out: ${r.bats + r.birds > 0 ? Math.round((r.bats / (r.bats + r.birds)) * 100) : 0}% from bats`, { soft: true }),
-    );
-    f.readout.textContent = years === 0
-      ? `A strip of forest cleared for pasture and then left alone. Press Play to watch twenty years${on.bats ? ' with the bats' : ' without the bats'}.`
-      : `Year ${years}: ${Math.round(near * 100)}% of the ground covered 30 m from the edge, ${Math.round(mid * 100)}% at 150 m, ${Math.round(far * 100)}% at the far side.${!on.bats && years >= 15 ? ' Without bats the far side stays almost bare: birds seldom cross open ground.' : on.bats && years >= 15 ? ` The far side fills from seeds bats dropped in flight.${sawWithout ? '' : ' Now tap Fruit bats off and play again.'}` : ''}`;
-    if (years >= 15 && on.bats) sawWith = true;
-    if (years >= 15 && !on.bats) sawWithout = true;
-    if (sawWith && sawWithout) t.done();
-  };
-  const ys = slider('Years since clearing', 0, 20, 1, years, (v) => `${v}`, (v) => { years = v; paint(); }, 'plant');
-  const play = player(ys, ctx, { seconds: 8 });
-  const who = toggles(['Fruit bats', 'Birds', 'A lone tree left'], [true, true, false], (s) => { on = { bats: s[0], birds: s[1], tree: s[2] }; paint(); });
-  f.controls.append(who.node, play.node, ys.node);
-  paint();
-  return f.node;
-});
+export { cover, PATCH, seedRate } from './seeds';
 
 export const FIGS: Record<string, FigureFactory> = {
   'vampire-hours': hoursStill,

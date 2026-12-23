@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { System } from '../src/model';
-import { boxEdge, systemView } from '../src/view';
+import { panes } from '../src/block';
+import { along, lane, road } from '../src/route';
+import { paceOf, systemView } from '../src/view';
 import { progress, sequenceView } from '../src/sequence';
 import { lineChart } from '../src/chart';
 
 const colors = { ink: '#111111', soft: '#666666', paper: '#ffffff', request: '#2255aa', answer: '#22aa55', error: '#cc2222', busy: '#aa8822' };
 
 describe('the system view', () => {
-  it('draws a part for each part and a dot for each message on a wire, and a tap fails a part', () => {
+  it('draws each part and a mark for each message on a wire, and a tap fails a part', () => {
     const sys = new System({
       parts: [
         { id: 'c', kind: 'client', x: 40, y: 50, rps: 200 },
@@ -28,7 +30,7 @@ describe('the system view', () => {
     const v = systemView(sys, host, { colors, tap: 'parts', onTap: (w) => (tapped = `${w.part}:${w.up}`) });
     sys.run(100);
     v.draw();
-    expect(host.querySelectorAll('circle').length).toBeGreaterThan(0);
+    expect(host.querySelectorAll('.mark').length).toBeGreaterThan(0);
     const parts = host.querySelectorAll('g[role=button]');
     expect(parts.length).toBe(3); // the client can't be tapped
     (parts[0] as SVGElement).dispatchEvent(new Event('click'));
@@ -36,9 +38,50 @@ describe('the system view', () => {
     expect(sys.part('lb').up).toBe(false);
   });
 
-  it('finds where a line leaves a box', () => {
-    expect(boxEdge(0, 0, 20, 10, 100, 0)).toEqual([10, 0]);
-    expect(boxEdge(0, 0, 20, 10, 0, -50)).toEqual([0, -5]);
+  it('counts a queue: a square for each request waiting, and the number when there is no room', () => {
+    const sys = new System({
+      parts: [{ id: 'c', kind: 'client', x: 40, y: 50, rps: 0 }, { id: 's', kind: 'server', x: 200, y: 50, queue: 40 }],
+      links: [{ from: 'c', to: 's', ms: 1 }],
+    });
+    const host = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const v = systemView(sys, host, { colors: { ...colors, dark: true } });
+    const wait = sys.part('s').waiting;
+    wait.length = 5;
+    v.draw();
+    expect(host.querySelectorAll('.waiting').length).toBe(5);
+    wait.length = 39;
+    v.draw();
+    expect(host.textContent).toContain('39 of 40');
+    wait.length = 40;
+    v.draw();
+    expect(host.textContent).toContain('full, 40');
+  });
+});
+
+describe('roads', () => {
+  const box = (x: number, y: number) => ({ x, y, w: 40, h: 20 });
+  it('turn once, square, or not at all', () => {
+    expect(road(box(0, 0), box(100, 0))).toEqual([[20, 0], [80, 0]]);
+    expect(road(box(0, 0), box(100, 50), 30)).toEqual([[20, 0], [30, 0], [30, 50], [80, 50]]);
+    expect(road(box(0, 0), box(0, 100))).toEqual([[0, 10], [0, 90]]);
+  });
+
+  it('keep a lane on each side, square at the corners', () => {
+    expect(lane([[0, 0], [10, 0], [10, 20]], 2)).toEqual([[0, -2], [12, -2], [12, 20]]);
+    expect(along([[0, 0], [10, 0], [10, 10]], 0.75)).toEqual({ x: 10, y: 5, angle: 90 });
+  });
+
+  it('are crossed in a second at the pace of the shortest', () => {
+    expect(paceOf([{ ms: 20 }, { ms: 12 }])).toBe(12);
+  });
+
+  it('every window fits on its machine', () => {
+    for (const n of [1, 2, 4, 8, 16]) for (const [x, y, w, h] of panes(n, 46, 30)) {
+      expect(x).toBeGreaterThan(-23);
+      expect(x + w).toBeLessThan(23);
+      expect(y + h).toBeLessThan(15);
+      expect(Math.min(w, h)).toBeGreaterThan(3);
+    }
   });
 });
 

@@ -65,7 +65,8 @@ describe('figures', () => {
     await expect(rules.done).resolves.toBeUndefined();
 
     const gl = FIGURES.glide(context(), 'glide');
-    guess(gl.node, 'About half');
+    setSlider(gl.node, 0, 0);
+    setSlider(gl.node, 1, 0);
     expect(gl.node.textContent).toContain('63 of 123');
     setSlider(gl.node, 0, 0.3);
     setSlider(gl.node, 1, 0.7);
@@ -111,8 +112,10 @@ describe('figures', () => {
     await expect(fl.done).resolves.toBeUndefined();
 
     const ac = FIGURES.aca(context(), 'aca');
-    guess(ac.node, 'It rises by about $16,000');
-    setSlider(ac.node, 0, 90_000);
+    setSlider(ac.node, 0, 84_000);
+    expect(ac.node.textContent).toContain('$8,366');
+    setSlider(ac.node, 0, 85_000);
+    expect(ac.node.textContent).toContain('pays the full $24,000');
     setSlider(ac.node, 0, 60_000);
     await expect(ac.done).resolves.toBeUndefined();
 
@@ -186,6 +189,7 @@ describe('figures', () => {
     const a = FIGURES.amt(context(), 'amt');
     guess(a.node, 'About $18,000');
     setSlider(a.node, 1, 20_000);
+    expect(a.node.textContent).toContain('no AMT up to $30k');
     await expect(a.done).resolves.toBeUndefined();
   });
   it('branches C, H and S: survivor, IRMAA, part-time work', async () => {

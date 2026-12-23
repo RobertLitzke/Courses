@@ -93,7 +93,7 @@
         {
           "type": "interactive_diagram",
           "id": "opamp-gain",
-          "caption": "A non-inverting op-amp stage on 9 V, centred on 4.5 V",
+          "caption": "A non-inverting op-amp stage on 9 V, centered on 4.5 V",
           "task": "Set a gain of about ten",
           "goal": "ten"
         },

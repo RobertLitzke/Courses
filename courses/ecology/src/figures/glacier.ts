@@ -2,8 +2,15 @@
 // with plants filling in behind it, and a plot of bare till with or without alder.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { stage } from '../../../../models/diagram-art/src/stage';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { words } from '../../../../models/diagram-art/src/type';
+import { block, chart, key, path, rule, spot } from './chart';
+import { BAY, paintBay, place } from './glacier-art';
+import { COL, figure, frame, guessFirst, player, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -40,70 +47,68 @@ export const STAGES = [
   { from: 0, name: 'Bare till', plants: 'rock flour and gravel; a little moss', color: '#cfc8b6' },
   { from: 5, name: 'Pioneers', plants: 'fireweed, horsetail, mats of mountain avens (Dryas)', color: '#c7c98f' },
   { from: 25, name: 'Alder thicket', plants: 'Sitka alder and willow, head high and dense', color: '#8fb36a' },
-  { from: 70, name: 'Young spruce', plants: 'Sitka spruce through the alder, cottonwood', color: '#4f8a3c' },
-  { from: 140, name: 'Spruce-hemlock forest', plants: 'tall spruce, western hemlock coming in, deep moss', color: '#2f5f2c' },
+  { from: 70, name: 'Young spruce', plants: 'Sitka spruce through the alder, cottonwood', color: '#5f9a4a' },
+  { from: 140, name: 'Spruce-hemlock forest', plants: 'tall spruce, western hemlock coming in, deep moss', color: '#3f7a3b' },
 ] as const;
 
 export const stageAt = (age: number) => [...STAGES].reverse().find((s) => age >= s.from) ?? STAGES[0];
 
-// The bay drawn as a long channel running north from Icy Strait, bending at its head.
-const bayPath = (km: number): [number, number] => {
-  // Mouth at the bottom, head at the top left; 106 km of bay along a gentle S.
-  const t = km / 106;
-  return [150 - 70 * Math.sin(t * Math.PI * 0.9) + 40 * t, 214 - t * 190];
-};
-
+/**
+ * A marquee and a playground. What the reader should be able to work out:
+ * places along the bay are as old as the years since the ice left them, so a
+ * walk up the bay is a walk back in time. The scene shows the ice drawing back
+ * and the shores greening behind it; the strip under it lays the bay out to
+ * scale, with the dates of the ice front.
+ */
 export const glacierFigure = figure(['walk'], (ctx, t) => {
-  const f = frame(W, 240, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let year = 1760;
   let at = 20;
+  const KM = 106;
+  const age = (km: number) => year - freed(km);
+  const stageOf = (km: number) => (km > front(year) ? -1 : STAGES.indexOf(stageAt(age(km))));
+  const scene = { key: '', ice: 0, stage: stageOf };
+  const art = stage(W, BAY.h, (c) => paintBay(c, art, scene), 0.45);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { cream, pale } = LOOK;
   const seen = new Set<string>();
+  const X = (km: number) => 14 + (km / KM) * 372;
   const paint = () => {
     const ice = front(year);
-    const steps = Array.from({ length: 107 }, (_, i) => i);
-    const segs = steps.slice(0, -1).map((k) => {
-      const [x0, y0] = bayPath(k);
-      const [x1, y1] = bayPath(k + 1);
-      const age = year - freed(k + 0.5);
-      const colour = k + 0.5 > ice ? '#e8f1f6' : stageAt(age).color;
-      return [
-        line(x0, y0, x1, y1, colour, 34, { 'stroke-linecap': 'round' }),
-      ];
-    }).flat();
-    const water = steps.slice(0, -1).filter((k) => k + 0.5 <= ice).map((k) => {
-      const [x0, y0] = bayPath(k);
-      const [x1, y1] = bayPath(k + 1);
-      return line(x0, y0, x1, y1, COL.water, 12, { 'stroke-linecap': 'round', opacity: 0.8 });
-    });
-    const [ix, iy] = bayPath(Math.min(ice, 106));
-    const [px, py] = bayPath(at);
-    const age = year - freed(at);
-    const here = at > ice ? null : stageAt(age);
+    Object.assign(scene, { ice, key: `${year}` });
+    art.paint();
+    const here = at > ice ? null : stageAt(age(at));
+    const p = place(at);
+    const pin = p.x + p.half + 7 * p.near + 3;
+    const dark = { edge: 'none', color: COL.ink };
+    // The strip, one block for each kilometer.
+    const runs: { from: number; to: number; k: number }[] = [];
+    for (let km = 0; km < KM; km++) {
+      const k = stageOf(km + 0.5);
+      const last = runs[runs.length - 1];
+      if (last?.k === k) last.to = km + 1;
+      else runs.push({ from: km, to: km + 1, k });
+    }
+    const fronts = ([[1794, 'Vancouver 1794', 'start'], [1879, 'Muir 1879', 'end'], [1916, 'Cooper 1916', 'end']] as const).filter(([y]) => year >= y);
     redraw(g,
-      svg('rect', { x: 0, y: 0, width: W, height: 240, fill: '#f4f1e6' }),
-      ...segs,
-      ...water,
-      ice < 106 ? line(ix - 22, iy, ix + 22, iy, COL.ink, 2) : null,
-      ice < 106 ? small(ix + 26, iy + 4, `ice front, ${year}`, { bold: true }) : null,
-      ...[[1794, 'Vancouver, 1794'], [1879, 'Muir, 1879'], [1916, 'Cooper, 1916']].filter(([y]) => year >= (y as number)).map(([y, words]) => {
-        const [x, yy] = bayPath(front(y as number));
-        return small(x + 22, yy + 3, words as string, { soft: true });
-      }),
-      svg('circle', { cx: px, cy: py, r: 6, fill: 'none', stroke: COL.heat, 'stroke-width': 2.5 }),
-      label(150, 234, 'Icy Strait', { anchor: 'middle', size: 'small', soft: true }),
-      ...STAGES.map((s, i) => [
-        svg('rect', { x: 274, y: 30 + i * 30, width: 14, height: 14, fill: s.color, rx: 2 }),
-        small(292, 41 + i * 30, s.name),
-      ]).flat(),
-      small(274, 20, 'Years free of ice:', { bold: true }),
-      small(392, 210, 'Distances simplified;', { anchor: 'end', soft: true }),
-      small(392, 222, 'stages after Cooper and Chapin', { anchor: 'end', soft: true }),
+      words(12, 34, String(year), { as: 'figure', ...dark }),
+      ...(here ? [words(W - 12, 33, `${Math.round(age(at))} years`, { as: 'title', anchor: 'end', ...dark }), words(W - 12, 49, 'free of ice here', { anchor: 'end', ...dark })] : [words(W - 12, 33, 'under ice here', { as: 'title', anchor: 'end', ...dark })]),
+      svg('path', { d: `M${pin},${p.y + 3} V${p.y - 30}`, stroke: COL.ink, 'stroke-width': 2 }),
+      svg('path', { d: `M${pin},${p.y - 31} l19,5.5 l-19,5.5 Z`, fill: '#e2553c', stroke: '#fff6e2', 'stroke-width': 1 }),
+      words(pin < 250 ? pin + 23 : pin - 6, p.y - 21, here ? here.name : 'ice', { anchor: pin < 250 ? 'start' : 'end' }),
+      ...runs.map((r) => block(X(r.from), 278, X(r.to) - X(r.from) + 0.3, 16, r.k < 0 ? '#e8f1f6' : STAGES[r.k].color)),
+      ...fronts.flatMap(([y, who, anchor], i) => [rule(X(front(y)), 269, X(front(y)), 278, LOOK.color.cream, 1.3), pale(i === 1 ? X(front(y)) + 4 : i === 2 ? 392 : X(front(y)) - 4, 265, who, { anchor: i === 1 ? 'end' : anchor, color: LOOK.color.cream })]),
+      svg('path', { d: `M${X(at)},276 l-6,-9 h12 Z M${X(at)},276 V297`, fill: '#ff7a5c', stroke: '#ff7a5c', 'stroke-width': 2 }),
+      pale(14, 309, 'mouth'),
+      pale(386, 309, `${KM} km up`, { anchor: 'end' }),
+      cream(200, 309, `${Math.round(at)} km`, { anchor: 'middle', color: '#ff9a80' }),
+      ...key(14, 330, [{ text: 'ice', color: '#e8f1f6', as: 'patch' }, { text: 'bare till', color: STAGES[0].color, as: 'patch' }, { text: 'pioneers 5 yr', color: STAGES[1].color, as: 'patch' }, { text: 'alder 25 yr', color: STAGES[2].color, as: 'patch' }], { dark: true, gap: 7 }),
+      ...key(14, 349, [{ text: 'young spruce 70 yr', color: STAGES[3].color, as: 'patch' }, { text: 'spruce and hemlock 140 yr', color: STAGES[4].color, as: 'patch' }], { dark: true }),
     );
     if (here) seen.add(here.name);
     f.readout.textContent = here
-      ? `${Math.round(at)} km up the bay, ${year}: free of ice since about ${Math.round(freed(at))}, ${Math.round(age)} years. ${here.name}: ${here.plants}.`
+      ? `${Math.round(at)} km up the bay, ${year}: free of ice since about ${Math.round(freed(at))}, ${Math.round(age(at))} years. ${here.name}: ${here.plants}.`
       : `${Math.round(at)} km up the bay, ${year}: still under ice.`;
     if (seen.size >= 4) t.done();
   };
@@ -160,32 +165,42 @@ export function till(o: Till): Plot[] {
   return out;
 }
 
+/**
+ * What the reader should be able to work out: alder holds young spruce back by
+ * shading it and brings it on by feeding its soil, and over a century the soil
+ * wins. The plot on the right is drawn to scale, with the soil darker as its
+ * nitrogen builds up; the other plot is dashed once the guess is in.
+ */
 export const alderFigure = figure(['grown'], (ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 280, 4);
   const g = svg('g');
   f.svg.append(g);
   const o: Till = { alder: true, seedNear: true };
   let year = 0;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const run = till(o);
     const other = till({ ...o, alder: !o.alder });
     const now = run[Math.round(year)];
-    const a = axes({ x: 40, y: 20, w: 200, h: 170, xmin: 0, xmax: 150, ymin: 0, ymax: 30, xticks: [0, 50, 100, 150], yticks: [0, 10, 20, 30], xlabel: 'years since the ice left', ylabel: 'tallest spruce, m', ink: COL.ink, grid: COL.grid });
-    const upto = run.slice(0, Math.round(year) + 1);
-    // A cartoon of the plot now: alder bushes and a spruce.
-    const ground = 196;
-    const bushes = Array.from({ length: 8 }, (_, i) => svg('ellipse', { cx: 268 + i * 16, cy: ground - 10 * now.alderCover, rx: 9, ry: 12 * now.alderCover, fill: COL.lichen, opacity: now.alderCover > 0.02 ? 0.9 : 0 }));
-    const sh = now.spruce * 5.6;
+    const a = chart({ x: 32, y: 32, w: 184, h: 176, across: { from: 0, to: 150, marks: [0, 50, 100, 150], name: 'years since the ice left' }, up: { from: 0, to: 30, marks: [0, 10, 20, 30], name: 'Tallest spruce, meters' } });
+    const up = run.slice(0, Math.round(year) + 1).map((p) => [p.year, p.spruce] as const);
+    const floor = a.Y(0);
+    // The plot is to the chart's own scale, so its spruce stands level with the curve.
+    const tall = (m: number) => (m / 30) * 176;
+    const rich = Math.min(1, now.nitrogen / 2200);
+    const lump = [[246, 0.92], [270, 1], [292, 0.86], [334, 0.94], [356, 1], [380, 0.9]];
     redraw(g,
-      ...a.parts,
-      a.path(other.map((p) => [p.year, p.spruce]), COL.grid, 1.6),
-      a.path(upto.map((p) => [p.year, p.spruce]), COL.plant, 2.4),
-      line(256, ground, 396, ground, COL.soil, 3),
-      ...bushes,
-      sh > 1 ? svg('polygon', { points: `326,${ground - sh} ${326 - Math.max(3, sh / 5)},${ground} ${326 + Math.max(3, sh / 5)},${ground}`, fill: '#2f5f2c' }) : null,
-      small(326, 212, `${Math.round(now.nitrogen)} kg N/ha in the soil`, { anchor: 'middle' }),
-      ...legend(40, 228, [{ text: o.alder ? 'with alder' : 'without alder', color: COL.plant }, { text: o.alder ? 'without' : 'with', color: COL.grid }]),
-      label(396, 24, 'A model', { anchor: 'end', size: 'small', soft: true }),
+      ...a.ground,
+      ...(open() ? [a.curve(other.map((p) => [p.year, p.spruce] as const), LOOK.color.soft, 1.3, '4 3'), o.alder ? soft(a.X(150) - 2, a.Y(other[150].spruce) + 34, 'no alder', { anchor: 'end' }) : soft(a.X(88), a.Y(other[88].spruce) - 9, 'with alder', { anchor: 'end' })] : []),
+      ...a.ridge(up, COL.plant),
+      a.dot(Math.round(year), now.spruce, COL.plant),
+      path(`M232,${floor} H392 V${floor + 26} H232 Z`, blend('#cdc6b2', '#4a3524', rich)),
+      ...Array.from({ length: 9 }, (_, i) => spot(240 + i * 18, floor + 9 + (i % 3) * 6, 2.4, '#a9a08a', { opacity: 1 - rich * 0.6 })),
+      ...(now.spruce > 0.15 ? [shape('spruce', 314, floor, tall(now.spruce), '#2f5f2c')] : []),
+      ...(now.alderCover > 0.02 ? lump.map(([x, k]) => shape('bush', x, floor + 1, tall(5) * k * (0.35 + 0.65 * now.alderCover) * 1.15, '#8fa345', { tall: 1 })) : []),
+      ink(312, 24, 'The plot now', { anchor: 'middle' }),
+      ink(312, floor + 42, `${Math.round(now.nitrogen).toLocaleString('en-US')} kg of nitrogen`, { anchor: 'middle' }),
+      soft(312, floor + 57, 'in a hectare of soil', { anchor: 'middle' }),
     );
     if (!open()) return;
     const at100 = run[100].spruce;

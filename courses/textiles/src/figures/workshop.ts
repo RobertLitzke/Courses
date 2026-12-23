@@ -5,15 +5,17 @@
 // workers at the other stages stand idle for part of the week. The reader
 // adds inventions in any order, each cutting the hours one stage needs, and
 // can then move workers between stages so that no stage waits, which is what
-// happened over years as people changed trades.
+// happened over years as people changed trades. An everyday figure: the reader
+// should be able to work out that speeding one stage only moves the wait.
 //
 // The numbers are round and illustrative: 60-hour weeks, and hand work in
 // the ratio of lesson 3 (about five spinners to each weaver). Each machine's
 // speed-up is a rough figure for its early decades.
 
 import { el, svg } from 'didactics/dom';
-import { label, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst } from './kit';
+import { linen, LOOK, stitch, threads, woven } from './look';
 
 export type StageId = 'prep' | 'spin' | 'weave';
 export const STAGES: readonly { id: StageId; name: string; hours: number; workers: number }[] = [
@@ -64,16 +66,17 @@ export function rebalance(shop: Shop): Record<StageId, number> {
   return w;
 }
 
-const W = 540;
-const H = 250;
-const BOX = 150;
-const GAP = 30;
-const X = (i: number) => 15 + i * (BOX + GAP);
+const [W, H] = [400, 322];
+const [X0, X1] = [16, 384];
+/** Yards a week the cloth bar runs to: a little past the most the figure can reach. */
+const TOP = 12000;
+const yards = (v: number) => `${Math.round(v).toLocaleString('en-US')} yards`;
 
 export const workshopFigure = figure(['tenfold', 'loom'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 3);
+  const [busyFill, neckFill, cloth] = [threads('#6f8fb0', 5), threads(COL.madder, 5), woven(COL.cloth)];
   const g = svg('g');
-  f.svg.append(g);
+  f.svg.append(linen(W, H), busyFill.defs, neckFill.defs, cloth.defs, g);
   // Lesson 15 starts in the 1800s: spinning and carding in mills, weaving still by hand, workers already moved.
   const loomGoal = t.goal === 'loom';
   const START = loomGoal ? ['mule', 'carding'] : [];
@@ -87,30 +90,34 @@ export const workshopFigure = figure(['tenfold', 'loom'], (_ctx, t) => {
     const shop: Shop = { hours: hoursWith(used), workers };
     const out = output(shop);
     const parts: SVGElement[] = [];
+    const red = LOOK.deep(COL.madder);
     STAGES.forEach((s, i) => {
-      const x = X(i);
-      const cap = capacity(shop, s.id);
+      const y = 12 + i * 72;
       const busy = 1 - idle(shop, s.id);
       const neck = busy > 0.999;
+      const h = shop.hours[s.id];
+      if (neck) parts.push(svg('rect', { x: 8, y, width: W - 16, height: 62, rx: 5, fill: '#ffffff', opacity: 0.6 }), svg('rect', { x: 8, y, width: 4, height: 62, fill: COL.madder }));
       parts.push(
-        svg('rect', { x, y: 20, width: BOX, height: 150, rx: 6, fill: COL.paper, stroke: neck ? COL.bad : COL.grid, 'stroke-width': neck ? 2.5 : 1 }),
-        label(x + BOX / 2, 40, s.name, { bold: true, anchor: 'middle' }),
-        label(x + BOX / 2, 58, `${workers[s.id]} workers`, { size: 'note', anchor: 'middle' }),
-        label(x + BOX / 2, 74, `${shop.hours[s.id] < 1 ? shop.hours[s.id].toFixed(2) : shop.hours[s.id].toFixed(1)} h a yard`, { size: 'small', anchor: 'middle', soft: true }),
-        // Busy and idle share of the week.
-        svg('rect', { x: x + 15, y: 90, width: BOX - 30, height: 18, rx: 3, fill: COL.grid }),
-        svg('rect', { x: x + 15, y: 90, width: (BOX - 30) * busy, height: 18, rx: 3, fill: neck ? COL.bad : COL.good }),
-        label(x + BOX / 2, 124, neck ? 'busy all week: the bottleneck' : `idle ${Math.round((1 - busy) * 100)}% of the week`, { size: 'small', anchor: 'middle', fill: neck ? COL.bad : undefined }),
-        label(x + BOX / 2, 150, `could do ${Math.round(cap).toLocaleString('en-GB')} yd`, { size: 'small', anchor: 'middle', soft: true }),
-      );
-      if (i < STAGES.length - 1) parts.push(svg('path', { d: `M${x + BOX + 4} 95 l${GAP - 10} 0 m-6 -5 l6 5 l-6 5`, fill: 'none', stroke: COL.soft, 'stroke-width': 2 }));
+        LOOK.ink(X0 + 4, y + 18, s.name, { as: 'title' }),
+        LOOK.soft(X1 - 4, y + 18, `${workers[s.id]} workers, ${h < 1 ? h.toFixed(2) : h.toFixed(1)} hours a yard`, { anchor: 'end' }),
+        // The stage's week: working, then waiting.
+        svg('rect', { x: X0 + 4, y: y + 25, width: 360, height: 15, fill: '#ffffff', opacity: 0.55 }),
+        svg('rect', { x: X0 + 4, y: y + 25, width: Math.max(2, 360 * busy), height: 15, fill: neck ? neckFill.url : busyFill.url, stroke: neck ? red : '#3f5f82', 'stroke-width': 1 }),
+        ...(neck ? [] : [stitch([[X0 + 4 + 360 * busy, y + 25], [X0 + 364, y + 25], [X0 + 364, y + 40], [X0 + 4 + 360 * busy, y + 40]], LOOK.color.soft, { wide: 1.2 })]),
+        neck ? LOOK.ink(X0 + 4, y + 55, 'Busy all week: the bottleneck', { color: red }) : LOOK.ink(X0 + 4, y + 55, busy > 0.995 ? 'Hardly waiting' : `Waiting ${Math.round((1 - busy) * 100)}% of the week`),
+        LOOK.soft(X1 - 4, y + 55, `could do ${yards(capacity(shop, s.id))}`, { anchor: 'end' }));
+      if (i < 2) parts.push(svg('path', { d: `M${W / 2 - 6},${y + 64} h12 l-6,6.5 Z`, fill: LOOK.color.soft }));
     });
     const total = STAGES.reduce((a, s) => a + workers[s.id], 0);
     const perYard = (total * WEEK) / out;
+    const x = (v: number) => X0 + 4 + (360 * v) / TOP;
     parts.push(
-      label(W / 2, 200, `Cloth: ${Math.round(out).toLocaleString('en-GB')} yards a week`, { bold: true, anchor: 'middle' }),
-      label(W / 2, 220, `${(out / base).toFixed(1)} times the start, from ${total} workers: ${perYard < 1 ? perYard.toFixed(2) : perYard.toFixed(1)} working hours a yard`, { size: 'note', anchor: 'middle', soft: true }),
-    );
+      LOOK.ink(X0 + 4, 247, `Cloth: ${yards(out)} a week`, { as: 'title' }),
+      LOOK.ink(X1 - 4, 247, `${(out / base).toFixed(1)} times the start`, { anchor: 'end' }),
+      svg('rect', { x: x(0), y: 256, width: 360, height: 19, fill: '#ffffff', opacity: 0.55 }),
+      svg('rect', { x: x(0), y: 256, width: x(out) - x(0), height: 19, fill: cloth.url, stroke: '#1f3f61', 'stroke-width': 1 }));
+    for (const [v, name] of [[base, 'by hand'], [base * 10, 'ten times']] as const) parts.push(stitch([[x(v), 252], [x(v), 280]], LOOK.color.ink), LOOK.soft(x(v), 293, name, { anchor: v === base ? 'start' : 'middle' }));
+    parts.push(LOOK.soft(X0 + 4, 312, `${total} workers, ${perYard < 1 ? perYard.toFixed(2) : perYard.toFixed(1)} working hours in each yard`));
     redraw(g, ...parts);
     for (const [id, b] of buttons) b.classList.toggle('on', used.has(id));
     if (!guessed) return;
@@ -118,7 +125,7 @@ export const workshopFigure = figure(['tenfold', 'loom'], (_ctx, t) => {
     const idleOnes = STAGES.filter((s) => idle(shop, s.id) > 0.05);
     f.readout.textContent = used.size === 0
       ? 'Hand work: about five spinners for every weaver, and only the fibre preparers wait for part of the week. Add an invention to see where the work piles up.'
-      : `${neck.name} is the bottleneck. ${idleOnes.length ? `${idleOnes.map((s) => s.name.toLowerCase()).join(' and ')} ${idleOnes.length > 1 ? 'stand' : 'stands'} idle part of the week, waiting.` : 'No stage is waiting.'} Moving workers to the bottleneck would raise output, but in reality it took years for people to change trades.`;
+      : `${neck.name} is the bottleneck. ${idleOnes.length ? `${idleOnes.map((s, i) => (i ? s.name.toLowerCase() : s.name)).join(' and ')} ${idleOnes.length > 1 ? 'stand' : 'stands'} idle part of the week, waiting. Moving workers to the bottleneck would raise output, but in reality it took years for people to change trades.` : 'It holds the other two up by very little, so hardly anyone waits. In reality it took years for people to change trades.'}`;
     if (loomGoal ? used.has('loom') && idle(shop, 'weave') > 0.5 : out >= base * 10) t.done();
   };
 

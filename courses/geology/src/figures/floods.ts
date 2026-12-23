@@ -388,8 +388,15 @@ interface Berg { from: [number, number]; to: [number, number]; draft: number }
 const BERGS: Berg[] = Array.from({ length: 24 }, (_, k) => {
   const a = (k * 0.618) % 1;
   const b = (k * 0.381 + 0.17) % 1;
-  return { from: along([[-122.78, 45.3], [-123.02, 44.95]], (k % 8) / 8), to: [-123.4 + a * 0.75, 44.85 + b * 0.45], draft: 15 + ((k * 7) % 30) };
+  // Most drift out toward the valley's sides, west and east in turn; every sixth stays over the middle.
+  const to: [number, number] = k % 6 === 5 ? [-123.1 + a * 0.2, 44.95 + b * 0.3] : k % 2 ? [-123.5 + a * 0.12, 44.86 + b * 0.5] : [-122.62 - a * 0.14, 44.86 + b * 0.42];
+  return { from: along([[-122.78, 45.3], [-123.02, 44.95]], (k % 8) / 8), to, draft: 15 + ((k * 7) % 30) };
 });
+/** The map's place names, large enough to read on a phone. */
+const bigger = (names: SVGElement[]) => {
+  for (const n of names) if (n.tagName === 'text') n.style.fontSize = '13px';
+  return names;
+};
 /** Highest water at Portland during the largest floods, metres above today's sea level. */
 export const FLOOD_TOP = 120;
 
@@ -435,13 +442,13 @@ export const bergsFigure = figure(['stranded'], (ctx, t) => {
     redraw(marks, ...where.filter((w) => w.afloat).flatMap((w) => {
       const [x, y] = view!.xy(w.at[0], w.at[1]);
       return [w.stuck
-        ? svg('circle', { cx: x, cy: y, r: 3.4, fill: COL.fossil, stroke: COL.paper, 'stroke-width': 1 })
-        : svg('polygon', { points: `${x - 4},${y + 2} ${x},${y - 4} ${x + 4},${y + 2}`, fill: '#f6fbff', stroke: '#6f9fbf', 'stroke-width': 1 })];
-    }), ...mapLabels(view, [
+        ? svg('path', { d: `M${x - 6},${y + 4} L${x - 4.5},${y - 3} L${x + 1},${y - 5.5} L${x + 6},${y - 1} L${x + 5},${y + 4}Z`, fill: '#4b3238', stroke: '#fff4dc', 'stroke-width': 1.4, 'stroke-linejoin': 'round' })
+        : svg('path', { d: `M${x - 8},${y + 4} L${x - 3},${y - 7} L${x + 1},${y - 2} L${x + 4},${y - 5} L${x + 8},${y + 4}Z`, fill: '#ffffff', stroke: '#2d5a78', 'stroke-width': 1.4, 'stroke-linejoin': 'round' })];
+    }), ...bigger(mapLabels(view, [
       { lon: -122.68, lat: 45.52, text: 'Portland', side: 'right' },
       { lon: -123.03, lat: 44.94, text: 'Salem', side: 'right' },
-      { lon: -123.36, lat: 45.11, text: 'Erratic Rock', side: 'left' },
-    ]));
+      { lon: -123.36, lat: 45.11, text: 'Erratic Rock', side: 'right' },
+    ])));
   };
   const ts = slider('Flood', 0, 100, 1, 0, (v) => (v === 0 ? 'before' : v <= 50 ? 'rising' : v < 100 ? 'draining' : 'over'), (v) => { pos = v; paint(); }, 'water');
   guessFirst(t, f, {
@@ -461,7 +468,11 @@ export const bergsFigure = figure(['stranded'], (ctx, t) => {
       ramp = heightRamp(r);
       view = mapView(r, { alt: 'A shaded relief map of the northern Willamette Valley from Portland to south of Salem, between the Coast Range and the Cascades. Floodwater fills the valley floor and then drains; icebergs drift in from Portland and run aground around the valley edges.' });
       view.svg.append(marks);
-      holder.replaceChildren(view.node, el('p.map-credit', {}, `Heights: ${r.meta.credit}. Water level and icebergs simplified.`));
+      // The far north and south of the map are cut away, so that it and its controls fit one screen.
+      const cut = el('div', {}, view.node);
+      cut.style.cssText = 'overflow: hidden; aspect-ratio: 390 / 372;';
+      view.node.style.cssText += '; margin-top: -29%;';
+      holder.replaceChildren(cut, mapKey([{ text: 'Iceberg afloat', color: '#c3dcea' }, { text: 'Aground, with its rocks', color: '#4b3238' }, { text: 'Flood', color: '#4f8fc0' }]), el('p.map-credit', {}, `Heights: ${r.meta.credit}. Water level and icebergs simplified.`));
       paint();
     }).catch(() => holder.replaceChildren(el('p.map-note', {}, 'The map could not be loaded here.'))),
   );

@@ -1,0 +1,369 @@
+{
+  "title": "Geology, part 1",
+  "intro": "Twenty-nine figures of the geology course, redrawn on its pale limestone ground, with three painted scenes.",
+  "items": [
+    {
+      "course": "geology",
+      "lesson": "kettles",
+      "id": "ice-sheets",
+      "title": "The last 130,000 years of ice",
+      "purpose": "See that ice sheets and sea level move together: as the ice grows the sea falls and dries out shelves, slowly down and quickly back.",
+      "now": "The map is joined by a strip of sea level over the same 130,000 years, and shelves laid dry turn orange.",
+      "states": [
+        "set(0,109)",
+        "set(0,122)",
+        "set(0,130)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "kettles",
+      "id": "sun",
+      "title": "Drumlins under a moving sun",
+      "purpose": "Work out which way the ice moved from the shape of the hills, and see that light across the hills shows them while light along them hides them.",
+      "now": "The hills are lit only by the angle you set, and an arrow shows the ice's path once you have guessed.",
+      "states": [
+        "click('From north to south'); click('Lock it in'); ",
+        "click('From north to south'); click('Lock it in'); set(0,75)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "kettles",
+      "id": "kettle",
+      "title": "How a kettle forms",
+      "purpose": "Follow a block of ice from stranded, to buried and melting, to a hollow with groundwater in it.",
+      "now": "Three cut blocks of outwash in a row, each with two short lines under it.",
+      "states": []
+    },
+    {
+      "course": "geology",
+      "lesson": "kettles",
+      "id": "rebound",
+      "title": "Crust under an ice sheet",
+      "purpose": "See that ice presses the crust down about 0.3 times its own thickness, and that after it melts the crust rises fast at first and then ever slower.",
+      "now": "The ice and the sinking crust are drawn to one scale, with a graph of the rise below.",
+      "states": [
+        "set(0,3000)",
+        "set(0,3000); set(1,8)",
+        "set(0,3000); set(1,20)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "faults",
+      "id": "fence",
+      "title": "A fence across a locked fault",
+      "purpose": "Work out that a locked fault bends the rock beside it and that the slip straightens the rock and leaves the fence broken and offset.",
+      "now": "The Pacific side now moves north, small arrows show how fast each marker goes, and the offset is measured in red.",
+      "states": [
+        "click('Broken at the fault, each side straight again but shifted'); click('Lock it in'); set(0,140)",
+        "click('Broken at the fault, each side straight again but shifted'); click('Lock it in'); set(0,151)",
+        "click('Broken at the fault, each side straight again but shifted'); click('Lock it in'); set(0,320)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "faults",
+      "id": "stick-slip",
+      "title": "Stick and slip",
+      "purpose": "See that how hard a fault sticks sets how big and how rare its earthquakes are, while the long-run slip always keeps up with the plates.",
+      "now": "The block and spring sit above one chart, plates in blue and fault in red.",
+      "states": [
+        "set(0,2); set(1,400)",
+        "set(0,6); set(1,400)",
+        "set(0,8); set(1,600)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "faults",
+      "id": "shaking",
+      "title": "One earthquake, three kinds of ground",
+      "purpose": "Work out that a building sways hardest when its own period matches the period of the ground under it.",
+      "now": "Every number waits for the guess, and a scale under the ground compares the building's swing with each soil's.",
+      "states": [
+        "click('On the old lake mud'); click('Lock it in'); ",
+        "click('On the old lake mud'); click('Lock it in'); set(0,20)",
+        "click('On the old lake mud'); click('Lock it in'); set(0,30)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "barnacles",
+      "id": "barnacles",
+      "title": "The barnacle ruler",
+      "purpose": "See that the height of the dead band above the new barnacle line is the uplift.",
+      "now": "Two rock faces side by side with one measured arrow, and no label cut off.",
+      "states": []
+    },
+    {
+      "course": "geology",
+      "lesson": "smith",
+      "id": "correlate",
+      "title": "Matching layers by their fossils",
+      "purpose": "Work out that two rocks that look the same are told apart by their fossils, and that three short columns tie into one longer order.",
+      "now": "Three columns of flat, brushed beds with their fossils, tied by lines as you match them.",
+      "states": [
+        "const k = (a) => f.querySelector(`[aria-label=\"${a}\"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })); k('Canal cutting: cream limestone with sea lily stems')",
+        "const k = (a) => f.querySelector(`[aria-label=\"${a}\"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })); k('Canal cutting: cream limestone with sea lily stems'); k('Hill quarry: cream limestone with lamp shells')",
+        "const k = (a) => f.querySelector(`[aria-label=\"${a}\"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })); for (const [p, q] of [['Canal cutting', 'blue clay with no fossils'], ['Canal cutting', 'cream limestone with sea lily stems'], ['Well shaft', 'blue clay with ammonites'], ['Well shaft', 'cream limestone with lamp shells']]) { k(`${p}: ${q}`); k(`Hill quarry: ${q}`); }"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "smith",
+      "id": "vees",
+      "title": "The rule of Vs",
+      "purpose": "See that the V a tilted layer makes across a valley points the way the layer slopes, once it slopes more steeply than the river.",
+      "now": "The valley is seen from above with the cut below it, and the cut is no longer blank when the layers stand on end.",
+      "states": [
+        "click('A V pointing upstream'); click('Lock it in'); set(0,0)",
+        "click('A V pointing upstream'); click('Lock it in'); set(0,20)",
+        "click('A V pointing upstream'); click('Lock it in'); set(0,90)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "age",
+      "id": "cooling",
+      "title": "Kelvin’s cooling Earth",
+      "purpose": "Find the age at which the heat near the surface matches the mines, and see that better-flowing deep rock or radioactivity breaks the answer.",
+      "now": "A chart of heat against depth, over a scale that sets your answer beside the mines.",
+      "states": [
+        "set(0,2)",
+        "set(0,3.3); set(1,1)",
+        "set(0,3); click('Radioactive')"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "age",
+      "id": "decay",
+      "title": "Two hundred uranium atoms",
+      "purpose": "See that each half-life takes half of what is left, and that the ratio of lead to uranium gives an age.",
+      "now": "The atoms sit in a crystal, with a curve of the uranium left below.",
+      "states": [
+        "click('50'); click('Lock it in'); set(0,4.45)",
+        "click('50'); click('Lock it in'); set(0,8.95)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "age",
+      "id": "lead-line",
+      "title": "The line that dated the Earth",
+      "purpose": "See that rocks of one age lie on one line whatever their uranium, and that the line gets steeper with age until it meets Patterson’s measurements.",
+      "now": "One wide chart whose rings and line wait for the guess, with each rock named once they spread apart.",
+      "states": [
+        "click('Twice as far out along the same line'); click('Lock it in'); set(0,2)",
+        "click('Twice as far out along the same line'); click('Lock it in'); set(0,4.5)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "quakes",
+      "id": "plates",
+      "title": "The plate boundaries",
+      "purpose": "See where the plates meet, and which kind of edge each is.",
+      "now": "The same map with stronger lines, so the four kinds of edge can be told apart.",
+      "states": []
+    },
+    {
+      "course": "geology",
+      "lesson": "quakes",
+      "id": "slab",
+      "title": "A slab sinking under a continent",
+      "marquee": true,
+      "purpose": "Work out that the volcanoes stand above the place where the slab is 100 km down, so a steeper slab brings them nearer the trench.",
+      "now": "A painted scene with no guess: one slider bends the slab, and the volcanoes move with it.",
+      "states": [
+        "set(0,12)",
+        "set(0,50)",
+        "set(0,70)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "crater-ages",
+      "id": "crater-count",
+      "title": "Dating a plain by its craters",
+      "purpose": "Read an age from a crater count, and see that the count climbs slowly with age and then very steeply before about 3.5 billion years.",
+      "now": "The patch of Moon and the curve stand side by side, and the curve waits for the guess.",
+      "states": [
+        "click('Only a few hundred million years older'); click('Lock it in'); set(0,3)",
+        "click('Only a few hundred million years older'); click('Lock it in'); set(0,3.8)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "supercontinents",
+      "id": "iapetus",
+      "title": "The ocean before the Atlantic",
+      "purpose": "See that the Atlantic closes going back, and that an older ocean then opens between the two kinds of trilobite.",
+      "now": "The globe fills the width, with a key of the three old lands and two trilobites under it.",
+      "states": [
+        "click('An older ocean opens'); click('Lock it in'); set(0,300)",
+        "click('An older ocean opens'); click('Lock it in'); set(0,490)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "supercontinents",
+      "id": "dip",
+      "title": "A compass frozen in lava",
+      "purpose": "Work out the latitude a lava cooled at from the angle of its frozen needle.",
+      "now": "Earth and its field on the left, the needle against the frozen direction on the right.",
+      "states": [
+        "click('South of the equator'); click('Lock it in'); set(0,0)",
+        "click('South of the equator'); click('Lock it in'); set(0,-28)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "supercontinents",
+      "id": "supercontinents",
+      "title": "A billion years of continents",
+      "purpose": "See that supercontinents have formed and broken up more than once, with ice and extinctions set against the same clock.",
+      "now": "One map over one strip of time, with every supercontinent, ice age and extinction on the same clock.",
+      "states": [
+        "const o=[...f.querySelectorAll('button')].map((b)=>b.textContent.trim()); click(o.find((x)=>/supercontinent/i.test(x)) ?? o[2]); click('Lock it in'); set(0,300)",
+        "const o=[...f.querySelectorAll('button')].map((b)=>b.textContent.trim()); click(o.find((x)=>/supercontinent/i.test(x)) ?? o[2]); click('Lock it in'); set(0,750)",
+        "const o=[...f.querySelectorAll('button')].map((b)=>b.textContent.trim()); click(o.find((x)=>/supercontinent/i.test(x)) ?? o[2]); click('Lock it in'); set(0,1000)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "supercontinents",
+      "id": "wilson",
+      "title": "The Wilson cycle",
+      "purpose": "Follow one ocean from a rift to a collision, with a place on Earth now for each stage.",
+      "now": "Six cuts in two columns, each named with its place on Earth now.",
+      "states": []
+    },
+    {
+      "course": "geology",
+      "lesson": "supercontinents",
+      "id": "sea-level",
+      "title": "Fast ridges, high seas",
+      "purpose": "See that fast spreading leaves more young, high sea floor, so the same water stands higher and floods the land.",
+      "now": "The ocean floor and the edge of the continent stand side by side, with today's level dashed.",
+      "states": [
+        "const b=[...f.querySelectorAll('button')].map((x)=>x.textContent.trim()); click(b[0]); click('Lock it in'); set(0,1)",
+        "const b=[...f.querySelectorAll('button')].map((x)=>x.textContent.trim()); click(b[0]); click('Lock it in'); set(0,7)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "blast",
+      "id": "blast",
+      "title": "The bulge and the blast",
+      "marquee": true,
+      "purpose": "See that the magma was held in by the rock on top, so when the landslide took that rock away its gas swelled at once and it burst out sideways.",
+      "now": "A painted scene with no guess: one slider runs the weeks, then the minute after the earthquake, while the gas share climbs.",
+      "states": [
+        "set(0,45)",
+        "set(0,64)",
+        "set(0,71)",
+        "set(0,77)",
+        "set(0,84)",
+        "set(0,109)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "montana-rocks",
+      "id": "icebergs",
+      "title": "Icebergs in the Willamette Valley",
+      "purpose": "Work out that a berg runs aground where the water is shallower than its keel, so the boulders end up round the edges.",
+      "now": "The map is cropped to the valley, the icebergs and boulders are larger, and most now drift to the valley's sides.",
+      "states": [
+        "click('Around the edges and up the sides, where the water was shallow'); click('Lock it in'); set(0,50)",
+        "click('Around the edges and up the sides, where the water was shallow'); click('Lock it in'); set(0,80)",
+        "click('Around the edges and up the sides, where the water was shallow'); click('Lock it in'); set(0,100)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "prairie",
+      "id": "soil-water",
+      "title": "A dry month in two soils",
+      "purpose": "See that gravel holds far less water than till, so a seedling on it runs out weeks sooner.",
+      "now": "Two soils side by side fill with the water they hold, over one chart of both drying out.",
+      "states": [
+        "click('The one on outwash gravel'); click('Lock it in'); set(0,5)",
+        "click('The one on outwash gravel'); click('Lock it in'); set(0,12)",
+        "click('The one on outwash gravel'); click('Lock it in'); set(0,26)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "ebey",
+      "id": "bluff-builder",
+      "title": "The bluff, built layer by layer",
+      "marquee": true,
+      "purpose": "Work out that the lowest layer is the oldest, and that each layer records whether river, ice or sea stood here at the time.",
+      "now": "A painted scene with no guess: the layers pile up under ice and sea, and a gauge compares the ground with the sea.",
+      "states": [
+        "set(0,18)",
+        "set(0,56)",
+        "set(0,63)",
+        "set(0,70)",
+        "set(0,77)",
+        "set(0,100)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "petrified",
+      "id": "cells",
+      "title": "Wood cells filling with silica",
+      "purpose": "See that silica fills the cell spaces first and only later replaces the walls, faster where the water carries more.",
+      "now": "Seventy-two large cells that fill and then change, over two bars that count both steps.",
+      "states": [
+        "set(0,300)",
+        "set(0,1000)",
+        "set(0,2000)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "petrified",
+      "id": "fossilize",
+      "title": "What burial leaves",
+      "purpose": "Work out which burial, oxygen and water keep every detail of a log and turn it to quartz.",
+      "now": "Three bodies in one bed, each with its fate written beside it and its lost outline dashed.",
+      "states": [
+        "click('Volcanic ash'); click('Lock it in'); ",
+        "click('Volcanic ash'); click('Lock it in'); click('Buried fast'); click('No oxygen'); click('Silica')",
+        "click('Volcanic ash'); click('Lock it in'); click('Buried fast'); click('No oxygen'); click('Iron + sulfate')"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "drowned",
+      "id": "seattle-fault",
+      "title": "The Seattle fault slips",
+      "purpose": "See that the south side rides up the sloping fault, and that one slip explains the raised beach, the wave and the drowned forest.",
+      "now": "The south side slides up along the fault itself, and a dashed line keeps the ground as it was.",
+      "states": [
+        "click('The south side, riding up the slope of the fault'); click('Lock it in'); set(0,8)",
+        "click('The south side, riding up the slope of the fault'); click('Lock it in'); set(0,30)",
+        "click('The south side, riding up the slope of the fault'); click('Lock it in'); set(0,60)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "whidbey-fault",
+      "id": "trench",
+      "title": "Counting earthquakes in a trench",
+      "purpose": "Count earthquakes by which layers each one broke and which lie across the fault unbroken.",
+      "now": "The wall fills the drawing, and each layer on the raised side says how often it was lifted once you have guessed.",
+      "states": [
+        "click('Three'); click('Lock it in'); set(0,2)",
+        "click('Three'); click('Lock it in'); set(0,5)",
+        "click('Three'); click('Lock it in'); set(0,7)"
+      ]
+    }
+  ]
+}

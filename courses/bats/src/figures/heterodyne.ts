@@ -5,8 +5,12 @@
 // block diagram (a still).
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, polyline, redraw, small, still, type P } from 'didactics/draw';
-import { COL, animate, figure, type FigureFactory, frame, guessFirst, named, pick, slider, tint, wrapped } from './kit';
+import { arrow, redraw, type P } from 'didactics/draw';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { COL, figure, type FigureFactory, guessFirst, named, pick, slider } from './kit';
+import { chirp, LOOK } from './look';
+import { para } from './parts';
 import { playButton, type Call } from './sound';
 
 const W = 400;
@@ -83,78 +87,88 @@ export const DETECTOR_BATS: readonly { name: string; sweep: Sweep; every: number
 
 // ---- The detector, live ---------------------------------------------------------------------------
 
-const AX = { x0: 34, x1: 384, f0: 10, f1: 110 };
+const AX = { x0: 18, x1: 384, f0: 10, f1: 110 };
 const X = (f: number) => AX.x0 + ((f - AX.f0) / (AX.f1 - AX.f0)) * (AX.x1 - AX.x0);
 
 /** The mixer's output on its own scale, from 0 kHz. */
 const X2 = (f: number) => AX.x0 + (Math.max(0, f) / 100) * (AX.x1 - AX.x0);
 
 const freqAxis = (y: number, ticks: readonly number[], at: (f: number) => number = X): SVGElement[] => [
-  line(AX.x0, y, AX.x1, y, COL.ink, 1.2),
-  ...ticks.flatMap((v) => [line(at(v), y, at(v), y + 4, COL.ink, 1), small(at(v), y + 14, `${v}`, { anchor: 'middle', soft: true })]),
+  svg('path', { d: `M${AX.x0},${y} H${AX.x1}${ticks.map((v) => `M${at(v)},${y} v5`).join('')}`, stroke: LOOK.color.ink, 'stroke-width': 1.3 }),
+  ...ticks.map((v) => LOOK.soft(at(v), y + 19, `${v}`, { anchor: 'middle' })),
 ];
 
 /** A short trace of the speaker's output, a sine at `khz` across 2 ms, `amp` 0 to 1. */
 function scope(x0: number, x1: number, y: number, khz: number, amp: number, color: string): SVGElement {
   const pts: P[] = [];
-  const n = 160;
+  const n = 200;
   for (let i = 0; i <= n; i++) {
     const tms = (i / n) * 2;
-    pts.push([x0 + ((x1 - x0) * i) / n, y - amp * 13 * Math.sin(2 * Math.PI * khz * tms)]);
+    pts.push([x0 + ((x1 - x0) * i) / n, y - amp * 14 * Math.sin(2 * Math.PI * khz * tms)]);
   }
-  return polyline(pts, color, 1.6);
+  return svg('path', { d: pathOf(pts), fill: 'none', stroke: color, 'stroke-width': 2.4, 'stroke-linejoin': 'round' });
 }
 
+// What the reader should be able to work out: a detector plays the difference
+// between the call and its dial, and only a small difference gets through. So
+// the place to tune is where the call spends longest, near its end.
 export const detectorFigure = figure(['myotis'], (ctx, t) => {
-  const f = frame(W, 262, 4);
+  const f = LOOK.frame(W, 306, 4);
   const base = svg('g');
   const live = svg('g');
   f.svg.append(base, live);
   let bat = 0;
   let lo = 30;
-  let clock = 0;
+  let clock = 0.5;
+  const good = LOOK.deep(COL.good);
   const sweepOf = () => DETECTOR_BATS[bat].sweep;
+  const [ROW1, ROW2, WAVE] = [92, 196, 272];
 
   const paintBase = () => {
     const s = sweepOf();
+    // The call's path along the scale, thicker where it lingers.
+    const linger = Array.from({ length: 41 }, (_, i) => X(freqAt(s, i / 40)));
     redraw(base,
-      small(4, 14, 'Into the microphone: the call, kHz', { bold: true }),
-      line(X(s.end), 52, X(s.start), 52, tint(COL.call, 0.35), 6, { 'stroke-linecap': 'round' }),
-      svg('rect', { x: X(lo - BAND), y: 26, width: X(lo + BAND) - X(lo - BAND), height: 40, fill: tint(COL.good, 0.18) }),
-      line(X(lo), 22, X(lo), 70, COL.ink, 1.5, { 'stroke-dasharray': '4 3' }),
-      small(X(lo), 20, `dial ${lo}`, { anchor: lo > 95 ? 'end' : lo < 22 ? undefined : 'middle' }),
-      ...freqAxis(70, [20, 40, 60, 80, 100]),
-      small(4, 112, 'Out of the mixer: difference and sum, kHz', { bold: true }),
-      svg('rect', { x: X2(0), y: 122, width: X2(BAND) - X2(0), height: 34, fill: tint(COL.good, 0.25) }),
-      small(X2(BAND) + 4, 132, 'the filter lets through 0 to 5 kHz', { soft: true }),
-      ...freqAxis(156, [0, 20, 40, 60, 80, 100], X2),
-      small(4, 196, 'To the speaker', { bold: true }),
-      line(AX.x0, 230, AX.x1, 230, COL.grid, 1),
-      small(AX.x1, 256, '2 milliseconds of sound', { anchor: 'end', soft: true }),
+      LOOK.ink(12, 22, 'Into the microphone: the call, kHz'),
+      svg('rect', { x: X(lo - BAND), y: 44, width: X(lo + BAND) - X(lo - BAND), height: ROW1 - 44, fill: COL.good, opacity: 0.24 }),
+      svg('path', { d: `M${X(s.end)},70 H${X(s.start)}`, stroke: COL.call, 'stroke-width': 7, opacity: 0.22, 'stroke-linecap': 'round' }),
+      ...linger.map((x) => svg('path', { d: `M${x.toFixed(1)},64 v12`, stroke: COL.call, 'stroke-width': 1.2, opacity: 0.55 })),
+      svg('path', { d: `M${X(lo)},44 V${ROW1}`, stroke: LOOK.color.ink, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }),
+      LOOK.ink(X(lo), 39, `dial ${lo}`, { anchor: lo > 98 ? 'end' : lo < 20 ? 'start' : 'middle' }),
+      ...freqAxis(ROW1, [20, 40, 60, 80, 100]),
+      LOOK.ink(12, 134, 'Out of the mixer, kHz'),
+      LOOK.soft(388, 134, 'the filter lets through 0 to 5', { anchor: 'end', color: good }),
+      svg('rect', { x: X2(0), y: 160, width: X2(BAND) - X2(0), height: ROW2 - 160, fill: COL.good, opacity: 0.32 }),
+      ...freqAxis(ROW2, [0, 20, 40, 60, 80, 100], X2),
+      LOOK.ink(12, 240, 'To the speaker'),
+      LOOK.soft(388, 240, '2 ms of sound', { anchor: 'end' }),
+      svg('path', { d: `M${AX.x0},${WAVE} H${AX.x1}`, stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.35 }),
     );
   };
 
   const paintLive = () => {
     const s = sweepOf();
-    // One call drawn slowed right down: 1.4 s of sweep, then 0.6 s quiet.
-    const cycle = 2;
-    const ph = clock % cycle;
-    const calling = ph < 1.4;
-    const fNow = calling ? freqAt(s, ph / 1.4) : NaN;
+    // One call drawn slowed right down: 2.2 s of sweep, then 0.5 s quiet.
+    const ph = clock % 2.7;
+    const calling = ph < 2.2;
+    const fNow = calling ? freqAt(s, ph / 2.2) : NaN;
     const inside = calling && Math.abs(fNow - lo) <= BAND;
+    const quiet = (text: string) => LOOK.soft(W / 2, WAVE - 9, text, { anchor: 'middle', edge: LOOK.paper[1] });
     const parts: SVGElement[] = [];
     if (calling) {
       const { difference, sum } = products(fNow, lo);
+      const color = inside ? good : LOOK.color.soft;
+      const bar = (x: number, c: string, w: number) => svg('path', { d: `M${x},162 V${ROW2 - 1}`, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' });
+      const word = `difference ${difference.toFixed(0)}`;
       parts.push(
-        svg('circle', { cx: X(fNow), cy: 52, r: 6, fill: COL.call, stroke: inside ? COL.ink : 'none', 'stroke-width': 1.5 }),
-        line(X2(difference), 124, X2(difference), 154, inside ? COL.good : COL.soft, 3),
-        small(Math.max(AX.x0 + 14, X2(difference)), 184, `difference ${difference.toFixed(0)}`, { anchor: 'middle', fill: inside ? COL.good : COL.soft }),
+        svg('circle', { cx: X(fNow), cy: 70, r: 9, fill: COL.call, stroke: inside ? LOOK.color.ink : '#ffffff', 'stroke-width': 2 }),
+        bar(X2(difference), color, 5),
+        LOOK.ink(Math.max(AX.x0 - 4 + word.length * 3.4, X2(difference)), 154, word, { anchor: 'middle', color }),
       );
-      if (sum <= 100) parts.push(line(X2(sum), 124, X2(sum), 154, COL.soft, 2), small(X2(sum), 120, `sum ${sum.toFixed(0)}`, { anchor: 'middle', soft: true }));
-      else parts.push(arrow(AX.x1 - 30, 140, AX.x1, 140, COL.soft, 1.5), small(AX.x1, 120, `sum ${sum.toFixed(0)}, off the scale`, { anchor: 'end', soft: true }));
-      if (inside) parts.push(scope(AX.x0, AX.x1, 230, difference, 1, COL.good));
-      else parts.push(small(W / 2, 234, 'silence: the difference is too high for the filter', { anchor: 'middle', soft: true }));
-    } else parts.push(small(W / 2, 234, 'silence between calls', { anchor: 'middle', soft: true }));
+      if (sum <= 100) parts.push(bar(X2(sum), LOOK.color.soft, 3.4), LOOK.soft(Math.min(X2(sum), 366), 154, `sum ${sum.toFixed(0)}`, { anchor: 'middle' }));
+      else parts.push(arrow(AX.x1 - 34, 178, AX.x1, 178, LOOK.color.soft, 2), LOOK.soft(388, 154, `sum ${sum.toFixed(0)}`, { anchor: 'end' }));
+      parts.push(inside ? scope(AX.x0, AX.x1, WAVE, difference, 1, good) : quiet('silence: too high for the filter'));
+    } else parts.push(quiet('silence between calls'));
     redraw(live, ...parts);
   };
 
@@ -171,8 +185,10 @@ export const detectorFigure = figure(['myotis'], (ctx, t) => {
     if (bat === 0 && d >= 0.45) t.done();
   };
 
-  const species = named(pick(DETECTOR_BATS.map((b) => b.name), 0, (i) => { bat = i; paintBase(); say(); }), 'Bat:');
-  const dial = slider('Dial', 15, 100, 1, lo, (v) => `${v} kHz`, (v) => { lo = v; paintBase(); say(); }, 'ink');
+  const run = stir(f.node, ctx, (dt) => { clock += dt; paintLive(); }, 9);
+  const tune = () => { paintBase(); paintLive(); say(); run.wake(); };
+  const species = named(pick(DETECTOR_BATS.map((b) => b.name), 0, (i) => { bat = i; tune(); }), 'Bat:');
+  const dial = slider('Dial', 15, 100, 1, lo, (v) => `${v} kHz`, (v) => { lo = v; tune(); }, 'ink');
   const listen = playButton('Listen, real time', () => {
     const b = DETECTOR_BATS[bat];
     return Array.from({ length: 10 }, (_, k) => heterodyned(b.sweep, lo, k * b.every)).flat();
@@ -181,7 +197,6 @@ export const detectorFigure = figure(['myotis'], (ctx, t) => {
   paintBase();
   paintLive();
   say();
-  animate(f.node, ctx, (dt) => { clock += dt; paintLive(); });
   return f.node;
 });
 
@@ -193,39 +208,41 @@ export const HORSESHOE = { cf: 83, dur: 50, tailTo: 68, tail: 3 } as const;
 /** What a detector set to `lo` plays for a steady call at `cf`: a tone of the difference, or nothing outside the window. */
 export const cfTone = (cf: number, lo: number, band = BAND): number | null => (beat(cf, lo) <= band ? beat(cf, lo) : null);
 
+// What the reader should be able to work out: a steady call comes out as a
+// steady whistle as high as the call is far from the dial, so it sinks to
+// nothing when the two match.
 export const steadyFigure = figure(['zero'], (_ctx, t) => {
-  const f = frame(W, 214, 4);
+  const f = LOOK.frame(W, 282, 4);
   const g = svg('g');
   f.svg.append(g);
   let lo = 80;
-  const T0 = 40;
-  const T1 = 380;
+  const [T0, T1, top, h] = [40, 372, 46, 112];
   const tx = (ms: number) => T0 + (ms / 60) * (T1 - T0);
-  const fy = (k: number) => 100 - ((k - 60) / 40) * 80;
+  const fy = (k: number) => top + h - ((k - 60) / 40) * h;
+  const good = LOOK.deep(COL.good);
+  const rule = (d: string, a: number, w = 0.8) => svg('path', { d, stroke: LOOK.color.ink, 'stroke-width': w, opacity: a });
   const paint = () => {
     const tone = cfTone(HORSESHOE.cf, lo);
     const call: P[] = [[tx(2), fy(78)], [tx(4), fy(HORSESHOE.cf)], [tx(4 + HORSESHOE.dur), fy(HORSESHOE.cf)], [tx(4 + HORSESHOE.dur + HORSESHOE.tail), fy(HORSESHOE.tailTo)]];
+    const [hi, low] = [fy(Math.min(100, lo + BAND)), fy(Math.max(60, lo - BAND))];
+    const WAVE = 238;
+    const under = Math.abs(lo - HORSESHOE.cf) < 4 ? lo < HORSESHOE.cf : lo < 94;
+    const say = (text: string, color = LOOK.color.soft) => LOOK.ink(206, WAVE - 9, text, { anchor: 'middle', color });
     redraw(g,
-      small(4, 14, 'The call on a sonogram: kHz against milliseconds', { bold: true }),
-      svg('rect', { x: T0, y: fy(Math.min(100, lo + BAND)), width: T1 - T0, height: fy(Math.max(60, lo - BAND)) - fy(Math.min(100, lo + BAND)), fill: tint(COL.good, 0.18) }),
-      line(T0, fy(lo), T1, fy(lo), COL.ink, 1.5, { 'stroke-dasharray': '4 3' }),
-      small(T1, fy(lo) - 4, `dial ${lo}`, { anchor: 'end' }),
-      polyline(call, COL.call, 3.5),
-      line(T0, 100, T1, 100, COL.ink, 1.2),
-      line(T0, 20, T0, 100, COL.ink, 1.2),
-      ...[60, 70, 80, 90, 100].map((k) => small(T0 - 4, fy(k) + 3, `${k}`, { anchor: 'end', soft: true })),
-      ...[0, 20, 40, 60].map((ms) => small(tx(ms), 114, `${ms}`, { anchor: 'middle', soft: true })),
-      small(T1, 126, 'ms', { anchor: 'end', soft: true }),
-      small(4, 146, 'Out of the speaker, 2 ms of it', { bold: true }),
-      line(T0, 180, T1, 180, COL.grid, 1),
-      !open()
-        ? small(W / 2, 184, '? make your guess first', { anchor: 'middle', soft: true })
-        : tone === null
-        ? small(W / 2, 184, 'silence: the call is outside the window', { anchor: 'middle', soft: true })
-        : tone < 0.25
-          ? small(W / 2, 184, 'almost nothing: zero beat', { anchor: 'middle', fill: COL.good })
-          : scope(T0, T1, 180, tone, 1, COL.good),
-      ...(open() && tone !== null && tone >= 0.25 ? [small(T1, 206, `a steady whistle at ${tone.toFixed(1)} kHz`, { anchor: 'end', fill: COL.good })] : []),
+      LOOK.ink(12, 26, 'The call on a sonogram, kHz'),
+      svg('rect', { x: T0, y: top, width: T1 - T0, height: h, fill: '#ffffff', opacity: 0.4 }),
+      svg('rect', { x: T0, y: hi, width: T1 - T0, height: low - hi, fill: COL.good, opacity: 0.24 }),
+      ...[60, 70, 80, 90, 100].flatMap((k) => [rule(`M${T0},${fy(k)} H${T1}`, k === 60 ? 0.8 : 0.16, k === 60 ? 1.3 : 0.8), LOOK.soft(T0 - 6, fy(k) + 4, `${k}`, { anchor: 'end' })]),
+      ...[0, 20, 40, 60].flatMap((ms) => [rule(`M${tx(ms)},${top + h} v5`, 0.8, 1.2), LOOK.soft(tx(ms), top + h + 19, ms === 60 ? '60 ms' : `${ms}`, { anchor: 'middle' })]),
+      svg('path', { d: `M${T0},${fy(lo)} H${T1}`, stroke: LOOK.color.ink, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }),
+      chirp(call, COL.call, 4),
+      LOOK.ink(T0 + 34, fy(lo) + (under ? 16 : -6), `dial ${lo}`, { edge: LOOK.paper[0] }),
+      LOOK.ink(12, 208, 'Out of the speaker'), LOOK.soft(388, 208, '2 ms of it', { anchor: 'end' }),
+      svg('path', { d: `M${T0},${WAVE} H${T1}`, stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.3 }),
+      ...(!open() ? [say('? make your guess first')]
+        : tone === null ? [say('silence: the call is outside the window')]
+          : tone < 0.25 ? [say('almost nothing: zero beat', good)]
+            : [scope(T0, T1, WAVE, tone, 1, good), LOOK.ink(T1, 272, `a steady whistle at ${tone.toFixed(1)} kHz`, { anchor: 'end', color: good })]),
     );
     if (!open()) return;
     f.readout.textContent = tone === null
@@ -262,37 +279,46 @@ export const steadyFigure = figure(['zero'], (_ctx, t) => {
 
 // ---- The detector, block by block (still) ---------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: where in the box a call nobody
+ * can hear becomes a sound. Each part is a box, and between the boxes runs the
+ * signal as it is there, drawn as a wave.
+ */
 export const blocksStill = () => {
-  const s = still(W, 250);
-  const box = (x: number, y: number, w: number, title: string, part: string, color: string = COL.ink): SVGElement[] => [
-    svg('rect', { x, y, width: w, height: 34, rx: 6, fill: COL.paper, stroke: color, 'stroke-width': 1.5 }),
-    label(x + w / 2, y + 15, title, { anchor: 'middle', bold: true }),
-    small(x + w / 2, y + 28, part, { anchor: 'middle', soft: true }),
+  const s = LOOK.still(W, 316);
+  const good = LOOK.deep(COL.good);
+  const call = LOOK.deep(COL.call);
+  const BW = 118;
+  const box = (x: number, y: number, title: string, part: string, color: string): SVGElement[] => [
+    svg('rect', { x, y, width: BW, height: 44, rx: 7, fill: '#ffffff', 'fill-opacity': 0.75, stroke: color, 'stroke-width': 1.8 }),
+    LOOK.ink(x + BW / 2, y + 19, title, { anchor: 'middle' }),
+    LOOK.soft(x + BW / 2, y + 35, part, { anchor: 'middle' }),
   ];
-  const sig = (x: number, y: number, text: string, color: string = COL.soft, anchor: 'middle' | 'end' | undefined = 'middle') => small(x, y, text, { anchor, fill: color });
+  /** `n` waves `amp` high over `w` units: the signal at a step. */
+  const sig = (x: number, y: number, w: number, n: number, amp: number, color: string) =>
+    svg('path', { d: pathOf(Array.from({ length: n * 10 + 1 }, (_, i) => [x + (w * i) / (n * 10), y - amp * Math.sin((i / 10) * 2 * Math.PI)] as const)), fill: 'none', stroke: color, 'stroke-width': 1.6, 'stroke-linejoin': 'round' });
+  const [A, B, C] = [6, 141, 276];
   s.svg.append(
-    // Row one: microphone, preamp, mixer.
-    ...box(8, 30, 110, 'Microphone', 'MEMS or electret'),
-    ...box(145, 30, 100, 'Preamp', 'op-amp, ×100'),
-    ...box(272, 30, 120, 'Mixer', 'NE602 or CD4066'),
-    arrow(118, 47, 143, 47, COL.call, 2),
-    arrow(245, 47, 270, 47, COL.call, 2),
-    sig(63, 20, '45 kHz call, millivolts', COL.call),
-    sig(195, 20, 'the same, louder', COL.call),
+    // Along the top: the call comes in, is made louder, and meets the mixer.
+    LOOK.ink(12, 22, '45 kHz call, faint', { color: call }), sig(A + 6, 38, 100, 14, 2, call),
+    LOOK.ink(B + 4, 22, 'the same, louder', { color: call }), sig(B + 6, 38, 100, 14, 7, call),
+    ...box(A, 54, 'Microphone', 'MEMS or electret', COL.call), arrow(A + BW, 76, B - 3, 76, call, 2.4),
+    ...box(B, 54, 'Preamp', 'op-amp, ×100', COL.call), arrow(B + BW, 76, C - 3, 76, call, 2.4),
+    ...box(C, 54, 'Mixer', 'NE602 or CD4066', LOOK.color.ink),
     // The local oscillator under the mixer.
-    ...box(272, 112, 120, 'Oscillator', '555 or CD4046'),
-    arrow(332, 112, 332, 66, COL.ink, 2),
-    sig(332, 160, 'the dial sets it: 48 kHz', COL.ink),
-    // Row two: filter, amplifier, speaker.
-    arrow(300, 64, 230, 112, COL.good, 2),
-    sig(226, 92, '3 kHz and 93 kHz', COL.good, 'end'),
-    ...box(130, 112, 110, 'Low-pass filter', 'resistor, capacitor'),
-    ...box(8, 192, 110, 'Amplifier', 'LM386'),
-    arrow(130, 138, 80, 190, COL.good, 2),
-    sig(96, 160, '3 kHz only', COL.good, 'end'),
-    ...box(145, 192, 100, 'Speaker', 'or headphones'),
-    arrow(118, 209, 143, 209, COL.good, 2),
-    ...wrapped(256, 202, 'Out comes a 3 kHz tone that starts and stops with each call.', 26, { soft: true }),
+    arrow(C + 82, 168, C + 82, 101, LOOK.color.ink, 2.4),
+    ...box(C, 168, 'Oscillator', '555 or CD4046', LOOK.color.ink),
+    LOOK.ink(C + BW, 230, 'the dial sets it:', { anchor: 'end' }), LOOK.ink(C + BW, 246, '48 kHz', { anchor: 'end' }),
+    // Back along the middle: only the low tone gets through the filter.
+    arrow(C + 26, 98, B + 72, 165, good, 2.4),
+    LOOK.ink(B + 84, 122, '3 kHz and 93 kHz', { anchor: 'end', color: good }), sig(B - 18, 138, 100, 2, 6, good), sig(B - 18, 138, 100, 20, 3.4, good),
+    ...box(B, 168, 'Low-pass filter', 'resistor, capacitor', COL.good), arrow(B, 190, A + BW + 3, 190, good, 2.4),
+    ...box(A, 168, 'Amplifier', 'LM386', COL.good),
+    LOOK.ink(12, 158, '3 kHz only', { color: good }),
+    arrow(A + 56, 212, A + 56, 249, good, 2.4),
+    sig(A + 70, 231, 100, 2, 7, good),
+    ...box(A, 252, 'Speaker', 'or headphones', COL.good),
+    ...para(B, 270, 'Out comes a 3 kHz tone that starts and stops with each call.', 38, { step: 16 }),
   );
   return { node: s.node };
 };

@@ -16,8 +16,9 @@
 // 9. Later thinkers get the same drawing: people of any century are silhouettes in
 //    their own dress. Avoid temples, columns and laurels as decoration.
 
-import { svg } from 'didactics/dom';
+import { el, svg } from 'didactics/dom';
 import { look, type Ground } from '../../../../models/diagram-art/src/look';
+import { grain } from '../../../../models/diagram-art/src/paint';
 import type { Voice } from '../../../../models/diagram-art/src/type';
 
 /** The potter's colors: the glaze, and clay as fired, in light, and in the dark. */
@@ -68,4 +69,30 @@ export function wrap(text: string, width: number, as: Extract<Voice, 'name' | 'n
     } else line = next;
   }
   return [...lines, line];
+}
+
+let film: string | undefined;
+/** The film of grain as a tile, for a clay panel of any height. */
+function grit(): string {
+  if (film !== undefined) return film;
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 160;
+  const c = tile.getContext?.('2d');
+  if (!c) return (film = '');
+  grain(c, 160, 160, LOOK.grain * 1.7);
+  return (film = `url(${tile.toDataURL()})`);
+}
+
+/** The light ground under words the reader taps, scrolls or reads at length: HTML on clay, as tall as it needs. */
+export function clay(...inside: (Node | string)[]): HTMLElement {
+  const node = el('div', {}, ...inside);
+  node.style.cssText = `background:${grit() ? `${grit()} 0 0/80px 80px,` : ''}linear-gradient(${paper[0]},${paper[1]});color:${LOOK.color.ink};font-family:var(--font)`;
+  return node;
+}
+
+/** An element with its styles beside it, since these panels are drawn on pages that load no style sheet of the course. */
+export function styled(tag: string, css: string, ...inside: (Node | string)[]): HTMLElement {
+  const node = el(tag, {}, ...inside);
+  node.style.cssText = css;
+  return node;
 }

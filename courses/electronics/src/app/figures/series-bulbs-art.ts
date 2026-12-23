@@ -107,7 +107,7 @@ export function stream(c: Ctx, run: number, moving: boolean): void {
 }
 
 /** A nine-volt battery on its side, its two snaps to the right. */
-function battery(c: Ctx): void {
+export function battery(c: Ctx): void {
   const [x, y, w, d, h] = [-8, 182, 76, 80, 26];
   c.fillStyle = 'rgba(2,16,11,0.55)';
   c.beginPath();
@@ -147,7 +147,7 @@ function battery(c: Ctx): void {
 }
 
 /** A bulb standing in its socket at `x`, `k` how bright. */
-function bulb(c: Ctx, x: number, k: number): void {
+export function bulb(c: Ctx, x: number, k: number): void {
   const [gy, r, neck] = [102, 34, 146];
   const light = mix(...hot(k));
   // The socket: a black collar on the board, with a tab to the copper either side.

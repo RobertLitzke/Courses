@@ -1,0 +1,438 @@
+{
+ "title": "Bats",
+ "intro": "Every other diagram of the course in its settled look.",
+ "items": [
+  {
+   "course": "bats",
+   "lesson": "dark",
+   "id": "dark-echo",
+   "title": "A call and its echo",
+   "purpose": "Work out why an echo is so faint: most of the call goes past a wire, and only a sliver comes back.",
+   "now": "The call and its echo are seen from above at dusk, with the wire a bright point that most of the call passes.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "hand",
+   "id": "hand-wing",
+   "title": "A hand and a wing",
+   "purpose": "See that a bat's wing is a hand: the same bones in the same order, with four fingers stretched to hold skin.",
+   "now": "The hand and the wing share the course's paper, with the same finger in the same color in both.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "hand",
+   "id": "wing-shape",
+   "title": "Build a wing",
+   "purpose": "Work out how wing loading and aspect ratio set where a bat can hunt: light and broad turns between trunks, heavy and narrow crosses open sky cheaply.",
+   "now": "The wing, the turning circle between tree trunks and the chart of real bats sit together, so one slider shows in all three.",
+   "states": [
+    "set(0,6);set(1,6)",
+    "set(0,9);set(1,16)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "ultrasound",
+   "id": "ultra-waves",
+   "title": "Waves past a midge",
+   "purpose": "Work out why a small insect needs a high pitch: waves longer than the insect wash past it, and waves about its size bounce.",
+   "now": "Violet waves pass over a magnified midge or moth at dusk, and the teal echo brightens as the pitch rises.",
+   "states": [
+    "set(0,110)",
+    "click('Moth')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "ultrasound",
+   "id": "ultra-tradeoff",
+   "title": "High finds small, low reaches far",
+   "purpose": "Work out that pitch is a trade: low calls miss small prey, high calls are soaked up by the air, so each insect has a best pitch.",
+   "now": "The curves stay hidden until you guess, and dashed lines mark the two distances the bat has to reach.",
+   "states": [
+    "click('About 50 kHz');click('Lock it in');set(0,50)",
+    "click('About 50 kHz');click('Lock it in');set(0,25)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "buzz",
+   "id": "buzz-rate",
+   "title": "How fast can it call?",
+   "purpose": "Work out that the wait for each echo sets the fastest a bat can call, so the rate climbs steeply only in the last meter.",
+   "now": "The curve draws itself as the moth comes nearer, with search, approach and buzz marked along the top.",
+   "states": [
+    "click('In the last metre');click('Lock it in');set(0,5)",
+    "click('In the last metre');click('Lock it in');set(0,0.4)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "buzz",
+   "id": "buzz-approach",
+   "title": "The hunt, call by call",
+   "purpose": "See the calls crowd together as the moth nears, because each waits only for its own echo.",
+   "now": "No change: this one was already in the settled look.",
+   "states": [
+    "set(1,0.7)",
+    "set(1,2)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "buzz",
+   "id": "buzz-delay-map",
+   "title": "A map of distance",
+   "purpose": "Work out how a row of cells, each tuned to one delay, turns distance into a place in the brain.",
+   "now": "The bat, its targets and the strip of cells are lined up, so each echo's delay can be followed to the cell that fires.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "crowds",
+   "id": "crowds-radar",
+   "title": "Twenty million on the radar",
+   "purpose": "Work out why the colony shows on weather radar as a ring that grows and thins from one point.",
+   "now": "The ring of bats is stronger, and the distance of the first bats out is written on it.",
+   "states": [
+    "set(0,75)",
+    "set(0,200)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "crowds",
+   "id": "crowds-waves",
+   "title": "Crests bunched by speed",
+   "purpose": "Work out why movement changes pitch: crests bunch ahead of a moving source, a moving listener meets them more often, and an echo does both.",
+   "now": "The crests are easy to follow, and the pitch heard on each side is printed at the ear that hears it.",
+   "states": [
+    "click('Moving listener')",
+    "click('Echo from a wall')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "crowds",
+   "id": "crowds-compensation",
+   "title": "Keeping the echo in the fovea",
+   "purpose": "Work out why a horseshoe bat lowers its call as it flies faster: so the shifted echo lands in the one narrow band it hears best.",
+   "now": "An arrow shows how far the bat has lowered its call to bring the echo back into the shaded band.",
+   "states": [
+    "click('About 85.4 kHz');click('Lock it in')",
+    "click('About 85.4 kHz');click('Lock it in');click('Lower the call')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "crowds",
+   "id": "crowds-jam",
+   "title": "Two bats, one band",
+   "purpose": "Work out why bats hunting together move their calls apart: a neighbor's call inside your band drowns your own faint echo.",
+   "now": "The chase is on top and what bat A hears is below, with each call in one color in both.",
+   "states": [
+    "set(0,29500)",
+    "click('Show B’s jamming call')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "moths",
+   "id": "moths-cells",
+   "title": "Two cells in an ear",
+   "purpose": "Work out what two cells can tell a moth: one firing means far, so turn; both firing means close, so drop.",
+   "now": "The recording of the two ear cells runs above a bat and a moth that you can see close in.",
+   "states": [
+    "click('Turn away from the sound');click('Lock it in');set(0,20)",
+    "click('Turn away from the sound');click('Lock it in');set(0,3)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "moths",
+   "id": "moths-game",
+   "title": "Be the moth",
+   "marquee": true,
+   "purpose": "Feel why the right escape depends on whether the bat has found you: turning works early, diving works late.",
+   "now": "The hunt is now a painted night scene, with the spikes of the two ear cells recorded underneath as you play.",
+   "states": [
+    "click('Start');await wait(5200)",
+    "click('Start');await wait(11200);click('Dive');await wait(300)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "winter",
+   "id": "torpor-still",
+   "title": "Awake and in torpor",
+   "purpose": "See how much torpor saves: a body near cave temperature, a heart twenty times slower, about 2% of the energy.",
+   "now": "The bat awake and the bat in torpor sit side by side, with body heat, heartbeats and energy in matching rows.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "winter",
+   "id": "fat-budget",
+   "title": "A winter on two grams",
+   "purpose": "Work out that waking, not sleeping, spends the fat, so a fungus that wakes the bat more often starves it before spring.",
+   "now": "Each waking is a spike in body heat right above the step it takes out of the fat.",
+   "states": [
+    "click('In February');click('Lock it in')",
+    "click('In February');click('Lock it in');click('White-nose')",
+    "click('In February');click('Lock it in');set(0,60)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "lives",
+   "id": "lifespan",
+   "title": "Too old for its size",
+   "purpose": "See that a bat lives many times longer than its size predicts, and that birds do too.",
+   "now": "A bar from the line up to Brandt's bat shows how many times longer it lives than its size suggests.",
+   "states": [
+    "click('About 40 years');click('Lock it in')",
+    "click('About 40 years');click('Lock it in');click('Add birds');click('Add two odd ones out')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "lives",
+   "id": "colony-recovery",
+   "title": "One pup a year",
+   "purpose": "Work out why bats recover so slowly: at one pup a year growth is capped near 10%, and a few extra deaths a year cancel it.",
+   "now": "The bats and the mice are two clear lines, labeled where they run.",
+   "states": [
+    "click('Several decades');click('Lock it in')",
+    "click('Several decades');click('Lock it in');set(2,0.12)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "lives",
+   "id": "rabies-numbers",
+   "title": "Rabies in plain numbers",
+   "purpose": "See why a bat you can catch is riskier than a bat in the sky: the ones handed in are the sick ones.",
+   "now": "The two groups of 200 bats are side by side, and the filled dots stand out.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "diets",
+   "id": "vampire-hours",
+   "title": "What five grams is worth",
+   "purpose": "Work out why sharing blood pays: the same gift costs a fed bat a few hours and gives a hungry one most of a day.",
+   "now": "The gift is drawn as steps on the curve, so the few hours lost and the many gained can be compared by eye.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "diets",
+   "id": "vampire-share",
+   "title": "A roost that shares",
+   "purpose": "Work out which rule for sharing keeps honest bats alive and does not feed cheats.",
+   "now": "The roost shows every bat by family, with gifts of blood drawn between them and the count of survivors beside it.",
+   "states": [
+    "click('Fewer than one in five');click('Lock it in');set(0,365)",
+    "click('Fewer than one in five');click('Lock it in');click('Pay back');click('Add six cheats');set(0,365)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "diets",
+   "id": "seed-rain",
+   "title": "Seeds dropped in flight",
+   "marquee": true,
+   "purpose": "Work out why a clearing far from the forest fills only when fruit bats fly over it.",
+   "now": "A painted patch of pasture fills with young trees as the years play, over a chart of cover by distance from the forest.",
+   "states": [
+    "set(0,20)",
+    "click('Fruit bats');set(0,20)",
+    "click('Fruit bats');click('A lone tree left');set(0,20)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "home",
+   "id": "fruitbat-gps",
+   "title": "Let go in the desert",
+   "purpose": "Work out that fruit bats hold a map: moved to a strange place they still head home, unless they cannot see distant landmarks.",
+   "now": "A round inset shows the crater four times closer, so the loops the bats flew inside it can be seen.",
+   "states": [
+    "click('Fly in loops, then head home');click('Lock it in');set(0,60)",
+    "click('Fly in loops, then head home');click('Lock it in');set(0,100)",
+    "click('Fly in loops, then head home');click('Lock it in');click('Crater rim');set(0,100)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "home",
+   "id": "sunset-compass",
+   "title": "A compass set at sunset",
+   "purpose": "Work out that the bat sets its compass by the sunset: a field turned then sends it off course by the same angle, and turned after dark does nothing.",
+   "now": "The box at sunset and the flight later that night are side by side, with the needle as the bat felt it.",
+   "states": [
+    "click('East');click('Lock it in');click('Let it go');await wait(1900)",
+    "click('East');click('Lock it in');click('After dark');click('Let it go');await wait(1900)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "home",
+   "id": "turbine-cutin",
+   "title": "Let the calm nights go",
+   "purpose": "Work out why starting blades later saves most bats for little power: bats fly in light winds, and light winds make almost no electricity.",
+   "now": "The bats at risk are shaded, and the bats saved and power lost are written above the chart.",
+   "states": [
+    "click('About 1%');click('Lock it in')",
+    "click('About 1%');click('Lock it in');set(0,6.5)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "heterodyne",
+   "id": "het-detector",
+   "title": "Tuning in a call",
+   "purpose": "Work out how a detector makes a call audible: it plays the difference between the call and the dial, and only when that is small.",
+   "now": "Three rows follow one call through the detector: at the microphone, out of the mixer, and at the speaker.",
+   "states": [
+    "await wait(1100)",
+    "set(0,46);await wait(250)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "heterodyne",
+   "id": "het-steady",
+   "title": "The whistle that stops",
+   "purpose": "Work out that a steady call gives a steady whistle whose pitch is its distance from the dial, so it falls silent when they match.",
+   "now": "The dial's window lies over the call on the sonogram, with the sound that comes out drawn below.",
+   "states": [
+    "click('A steady whistle, about 3 kHz');click('Lock it in')",
+    "click('A steady whistle, about 3 kHz');click('Lock it in');set(0,83)",
+    "click('A steady whistle, about 3 kHz');click('Lock it in');set(0,74)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "heterodyne",
+   "id": "het-blocks",
+   "title": "Inside the detector",
+   "purpose": "Follow a 45 kHz call through six parts and see where it becomes a sound you can hear.",
+   "now": "The six blocks are laid out in the order the signal runs, with the shape of the sound at each step.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "sonograms",
+   "id": "sono-methods",
+   "title": "One call, three detectors",
+   "purpose": "See what each kind of detector keeps of a call and what it throws away.",
+   "now": "The three recordings of one call are stacked on the same scale, so what each detector loses is plain.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "sonograms",
+   "id": "sono-anatomy",
+   "title": "Reading a sonogram",
+   "purpose": "Learn the four things to measure on a call: start, end, length and its flattest part.",
+   "now": "Each measurement is marked on the call itself, in larger type.",
+   "states": []
+  },
+  {
+   "course": "bats",
+   "lesson": "sonograms",
+   "id": "sono-build",
+   "title": "Build a call",
+   "purpose": "Work out how a call's start, end and length make its shape, and which bat it would pass for.",
+   "now": "The call you build stands out in violet against the pale panel, with its readings beside it.",
+   "states": [
+    "set(0,92);set(1,50);set(2,5)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "sonograms",
+   "id": "sono-drill",
+   "title": "Name that bat",
+   "purpose": "Practice telling bats apart by a call's pitch, length, slope and rhythm.",
+   "now": "One call and a second of calls sit side by side, with dots that fill as you name each group.",
+   "states": [
+    "click('Hoary bat')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "green-lake",
+   "id": "gl-dusk",
+   "title": "Dusk at Green Lake",
+   "marquee": true,
+   "purpose": "Work out who to expect by the time and the place: big browns along the trees first, Myotis low over the water next, a hoary bat high and late.",
+   "now": "A painted lake darkens as the evening plays, bats come out at their own heights, and bars below record when each kind arrived.",
+   "states": [
+    "set(0,20)",
+    "set(0,55)",
+    "click('January');set(0,40)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "green-lake",
+   "id": "gl-diet",
+   "title": "What they eat",
+   "purpose": "See that the bats over the water eat what rises from it, midges and caddisflies, and that a bigger bat eats harder prey.",
+   "now": "The bars are heavier for food that turns up more, and stay as question marks until you guess.",
+   "states": [
+    "click('Midges and caddisflies');click('Lock it in')",
+    "click('Midges and caddisflies');click('Lock it in');click('Big brown')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "green-lake",
+   "id": "gl-colony",
+   "title": "A million a night",
+   "purpose": "Work out how a count of insects follows from a bat's weight, what it eats and how small the insect is.",
+   "now": "One bat and its night's food are on the left, and the squares on the right fill as the colony eats.",
+   "states": [
+    "set(0,6);set(1,80)",
+    "click('Moth')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "washington",
+   "id": "wa-house",
+   "title": "A warm enough box",
+   "purpose": "Work out what makes a bat house warm enough for pups without cooking them: paint, sun and what it hangs on, for the town it is in.",
+   "now": "The box hangs in a small scene at its real height, beside the day's temperature inside it.",
+   "states": [
+    "click('Black');click('House wall');set(0,6);set(1,4)",
+    "click('Yakima');click('Black');set(0,10)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "people",
+   "id": "bridge-insects",
+   "title": "The bridge through a season",
+   "purpose": "Work out why the biggest catch comes in August: the nursing mothers' appetites are falling, but the young have started hunting.",
+   "now": "The catch is shaded in two parts, the mothers' and the young's, so you can see why it peaks in August.",
+   "states": [
+    "click('August, once the young fly');click('Lock it in');set(0,120)",
+    "click('August, once the young fly');click('Lock it in');set(0,175)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "people",
+   "id": "exclusion",
+   "title": "Shutting bats out",
+   "purpose": "Work out how a one-way door empties a roost, and why it must wait until the pups can fly.",
+   "now": "The one-way door is drawn on the wall of a house, over a strip of the year that says when to use it.",
+   "states": []
+  }
+ ]
+}

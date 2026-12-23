@@ -2,8 +2,10 @@
 // one cut, and a nitrogen cycle the reader can break at a step.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { block, chart, flow, key, path, rule, spot } from './chart';
+import { COL, figure, guessFirst, player, slider, toggles } from './kit';
+import { LIT, LOOK } from './look';
 
 const W = 400;
 
@@ -49,54 +51,69 @@ export const uncutValley = (year: number): Valley => {
   return { plants: 1, nitrate: BASE_NITRATE, runoff, lost: kgN(BASE_NITRATE, runoff) };
 };
 
-/** A small valley seen from above: ridges, a stream, a weir at its foot, and trees standing or felled. */
-function valleyDrawing(x: number, name: string, standing: number, felled: boolean): SVGElement[] {
+/** A small valley seen from above: a bowl of hardwoods, its stream as wide as the water it carries, and the weir at its foot. */
+function valleyDrawing(x: number, name: string, standing: number, felled: boolean, runoff: number): SVGElement[] {
+  const c = x + 86;
+  const wide = 1.4 + (runoff - 70) / 9;
   const out: SVGElement[] = [
-    svg('path', { d: `M${x} 18 Q${x + 80} 4 ${x + 160} 18 L${x + 120} 100 L${x + 40} 100 Z`, fill: '#eef0e3', stroke: COL.rock, 'stroke-width': 1 }),
-    svg('path', { d: `M${x + 80} 16 Q${x + 74} 60 ${x + 80} 100`, fill: 'none', stroke: COL.water, 'stroke-width': 2 }),
-    svg('rect', { x: x + 70, y: 98, width: 20, height: 6, fill: COL.rock }),
-    small(x + 96, 105, 'weir', { soft: true }),
-    label(x + 80, 120, name, { anchor: 'middle', bold: true, size: 'small' }),
+    path(`M${x},22 Q${c},2 ${x + 172},22 Q${x + 164},74 ${c + 26},112 L${c - 26},112 Q${x + 8},74 ${x},22 Z`, '#c3cda9'),
+    path(`M${x + 8},25 Q${c},8 ${x + 164},25 Q${x + 154},72 ${c + 18},110 L${c - 18},110 Q${x + 18},72 ${x + 8},25 Z`, '#d7dec0'),
+    path(`M${c},22 Q${c - 7},64 ${c},112 V126`, 'none', { stroke: COL.water, 'stroke-width': wide }),
+    block(c - 14, 112, 28, 7, LOOK.color.ink, { rx: 1 }),
+    LOOK.soft(c + 20, 124, 'weir'),
+    LOOK.ink(c, 145, name, { anchor: 'middle' }),
   ];
   let k = 0;
   for (let row = 0; row < 5; row++) {
-    for (let col = 0; col < 7 - row; col++) {
-      const tx = x + 30 + row * 8 + col * 17 + (row % 2) * 6;
-      const ty = 26 + row * 15;
-      if (Math.abs(tx - x - 80) < 6) continue;
+    for (let col = 0; col < 8 - row; col++) {
+      const tx = x + 24 + row * 9 + col * 17.4 + (row % 2) * 3;
+      const ty = 30 + row * 16;
+      if (Math.abs(tx - c + 3) < 9) continue;
       k++;
       const up = (k * 37) % 100 < standing * 100;
-      out.push(up
-        ? svg('circle', { cx: tx, cy: ty, r: 5.5, fill: COL.plant, opacity: 0.9 })
-        : felled ? line(tx - 5, ty + 3, tx + 5, ty - 2, COL.soil, 2.2) : svg('circle', { cx: tx, cy: ty, r: 2, fill: COL.lichen }));
+      if (up) out.push(spot(tx, ty, 8, COL.plant), spot(tx - 2, ty - 2.4, 4, '#76ab5c'));
+      else if (felled) out.push(rule(tx - 7, ty + 4, tx + 7, ty - 3, COL.soil, 3), rule(tx - 7, ty + 3.2, tx + 7, ty - 3.8, '#b89a72', 0.9));
     }
   }
   return out;
 }
 
+/**
+ * What the reader should be able to work out: with no trees to drink it, more
+ * water leaves the valley, and with no roots to hold it, the nitrogen goes with
+ * it. The uncut valley is the control that takes the weather out.
+ */
 export const weirFigure = figure(['cut'], (ctx, t) => {
-  const f = frame(W, 300, 3);
+  const f = LOOK.frame(W, 330, 4);
   const g = svg('g');
   f.svg.append(g);
   let year = 1963;
   let herbicide = true;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const cut = cutValley(year, herbicide);
     const ctl = uncutValley(year);
-    const a = axes({ x: 44, y: 150, w: 150, h: 104, xmin: 1963, xmax: 1975, ymin: 0, ymax: 60, xticks: [1965, 1970, 1975], yticks: [0, 20, 40, 60], ylabel: 'nitrate, mg per litre', ink: COL.ink, grid: COL.grid });
-    const b = axes({ x: 236, y: 150, w: 150, h: 104, xmin: 1963, xmax: 1975, ymin: 60, ymax: 140, xticks: [1965, 1970, 1975], yticks: [60, 100, 140], ylabel: 'stream water, cm a year', ink: COL.ink, grid: COL.grid });
+    const across = { from: 1963, to: 1975, marks: [1963, 1969, 1975].map((y): [number, string] => [y, String(y)]) };
+    const a = chart({ x: 34, y: 198, w: 138, h: 84, across, up: { from: 0, to: 60, marks: [0, 30, 60] } });
+    const b = chart({ x: 240, y: 198, w: 138, h: 84, across, up: { from: 60, to: 140, marks: [60, 100, 140] } });
     const ys = Array.from({ length: year - 1963 + 1 }, (_, i) => 1963 + i);
+    const at = (pick: (y: number) => number) => ys.map((y) => [y, pick(y)] as const);
     redraw(g,
-      ...valleyDrawing(30, 'Left standing', 1, false),
-      ...valleyDrawing(210, year >= 1966 ? 'Cut, winter 1965–66' : 'To be cut', year < 1966 ? 1 : cut.plants, year >= 1966),
-      ...a.parts,
-      a.path(ys.map((y) => [y, uncutValley(y).nitrate]), COL.plant, 2),
-      a.path(ys.map((y) => [y, cutValley(y, herbicide).nitrate]), COL.deaths, 2),
-      ...b.parts,
-      b.path(ys.map((y) => [y, uncutValley(y).runoff]), COL.plant, 2),
-      b.path(ys.map((y) => [y, cutValley(y, herbicide).runoff]), COL.water, 2),
-      ...legend(44, 294, [{ text: 'uncut valley', color: COL.plant }, { text: 'cut valley', color: COL.deaths }, { text: 'cut valley’s water', color: COL.water }]),
-      label(386, 140, 'A model', { anchor: 'end', size: 'small', soft: true }),
+      ...valleyDrawing(14, 'Left standing', 1, false, ctl.runoff),
+      ...valleyDrawing(214, year >= 1966 ? 'Cut, winter 1965–66' : 'To be cut', year < 1966 ? 1 : cut.plants, year >= 1966, cut.runoff),
+      ink(8, 168, 'Nitrate in the stream'),
+      soft(8, 183, 'mg per liter'),
+      ink(210, 168, 'Water in the stream'),
+      soft(210, 183, 'cm a year, from 60 up'),
+      ...a.ground, ...b.ground,
+      ...(year >= 1966 ? [a.moment(1966, LOOK.color.ink), b.moment(1966, LOOK.color.ink), soft(a.X(1966) - 4, 211, 'cut', { anchor: 'end' }), soft(b.X(1966) - 4, 211, 'cut', { anchor: 'end' })] : []),
+      a.curve(at((y) => uncutValley(y).nitrate), COL.plant),
+      a.curve(at((y) => cutValley(y, herbicide).nitrate), COL.deaths),
+      b.curve(at((y) => uncutValley(y).runoff), COL.plant),
+      b.curve(at((y) => cutValley(y, herbicide).runoff), COL.water),
+      a.dot(year, ctl.nitrate, COL.plant), a.dot(year, cut.nitrate, COL.deaths),
+      b.dot(year, ctl.runoff, COL.plant), b.dot(year, cut.runoff, COL.water),
+      ...key(34, 321, [{ text: 'uncut', color: COL.plant }, { text: 'cut: nitrate', color: COL.deaths }, { text: 'cut: water', color: COL.water }], { gap: 18 }),
     );
     if (!open()) return;
     const times = cut.nitrate / ctl.nitrate;
@@ -176,40 +193,55 @@ export function soil(b: Breaks, years = 25): Soil {
 
 const BREAKS = ['No nitrogen fixers', 'No decomposers', 'Waterlogged soil', 'No plants'];
 
+/**
+ * What the reader should be able to work out: nitrogen goes round, and each
+ * step that breaks makes it pile up in the store before it and leak from
+ * there. Arrows are as wide as the flows, and a store says how far it has
+ * moved from the unbroken forest's.
+ */
 export const ncycleFigure = figure(['leak'], (_ctx, t) => {
-  const f = frame(W, 270, 4);
+  const f = LOOK.frame(W, 312, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale } = LOOK;
   const tried = new Set<number>();
   let on = [false, false, false, false];
+  const AMBER = LOOK.lit(COL.prey);
+  const RUST = LOOK.lit(COL.deaths);
+  const EARTH = LOOK.lit(COL.soil);
   const paint = () => {
     const b: Breaks = { fixers: !on[0], decomposers: !on[1], waterlogged: on[2], plants: !on[3] };
     const s = soil(b);
     const n = soil({ fixers: true, decomposers: true, waterlogged: false, plants: true });
-    const box = (x: number, y: number, name: string, v: number, was: number, color: string) => [
-      svg('rect', { x, y, width: 96, height: 40, rx: 6, fill: color, opacity: 0.16, stroke: color, 'stroke-width': 1.4 }),
-      label(x + 48, y + 16, name, { anchor: 'middle', bold: true, size: 'small' }),
-      small(x + 48, y + 31, `${v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1)} kg/ha${Math.abs(v - was) / was > 0.25 ? (v > was ? ' ▲' : ' ▼') : ''}`, { anchor: 'middle' }),
-    ];
-    const flow = (x1: number, y1: number, x2: number, y2: number, v: number, color: string, words: string, lx: number, ly: number, anchor?: 'end' | 'middle') => [
-      v > 0.3 ? arrow(x1, y1, x2, y2, color, Math.min(7, 1 + Math.sqrt(v) * 0.7)) : line(x1, y1, x2, y2, COL.grid, 1, { 'stroke-dasharray': '3 3' }),
-      small(lx, ly, `${words} ${v < 0.05 ? 0 : v < 10 ? v.toFixed(1) : Math.round(v)}`, { anchor, fill: v > 0.3 ? color : COL.soft }),
+    const say = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1));
+    const box = (x: number, y: number, name: string, v: number, was: number, color: string) => {
+      const moved = Math.abs(v - was) / was > 0.25;
+      return [
+        block(x, y, 112, 58, color, { rx: 5, 'fill-opacity': 0.2, stroke: color, 'stroke-width': moved ? 2.4 : 1.3 }),
+        cream(x + 56, y + 18, name, { anchor: 'middle' }),
+        cream(x + 56, y + 34, `${say(v)} kg`, { anchor: 'middle', color }),
+        pale(x + 56, y + 50, moved ? `${v > was ? '▲' : '▼'} from ${say(was)}` : 'as unbroken', { anchor: 'middle' }),
+      ];
+    };
+    const go = (x1: number, y1: number, x2: number, y2: number, v: number, color: string, words: string, lx: number, ly: number, anchor: 'start' | 'end' | 'middle' = 'start') => [
+      v > 0.3 ? flow(x1, y1, x2, y2, Math.min(15, 1.6 + Math.sqrt(v) * 1.25), color, { opacity: 0.9 }) : rule(x1, y1, x2, y2, LOOK.color.pale, 1, '3 4'),
+      pale(lx, ly, `${words} ${v < 0.05 ? 0 : v < 10 ? v.toFixed(1) : Math.round(v)}`, { anchor, color: v > 0.3 ? color : LOOK.color.pale }),
     ];
     redraw(g,
-      svg('rect', { x: 150, y: 6, width: 100, height: 26, rx: 6, fill: COL.water, 'fill-opacity': 0.12, stroke: COL.water, 'stroke-width': 1 }),
-      label(200, 23, 'Nitrogen gas in the air', { anchor: 'middle', size: 'small', bold: true }),
-      ...box(20, 80, 'Living plants', s.plants, n.plants, COL.plant),
-      ...box(284, 80, 'Dead matter', s.dead, n.dead, COL.soil),
-      ...box(20, 180, 'Nitrate', s.nitrate, n.nitrate, COL.deaths),
-      ...box(284, 180, 'Ammonium', s.ammonium, n.ammonium, COL.prey),
-      ...flow(228, 34, 286, 178, s.fixed, COL.births, 'fixed', 262, 150, 'end'),
-      ...flow(118, 100, 282, 100, (b.plants ? 0.12 : 0.4) * s.plants, COL.plant, 'leaves fall', 200, 94, 'middle'),
-      ...flow(332, 122, 332, 178, s.rotted, COL.soil, 'rot', 338, 154),
-      ...flow(282, 200, 118, 200, 2 * s.ammonium, COL.prey, 'bacteria', 200, 194, 'middle'),
-      ...flow(68, 178, 68, 122, s.taken, COL.plant, 'roots take up', 74, 154),
-      ...flow(120, 178, 172, 34, s.toAir, COL.water, 'to air', 138, 166),
-      ...flow(68, 222, 68, 256, s.leached, COL.water, 'washed out to the stream', 76, 244),
-      small(392, 266, 'kg a hectare a year, after 25 years. A model.', { anchor: 'end', soft: true }),
+      block(116, 8, 168, 26, LIT.water, { rx: 5, 'fill-opacity': 0.14, stroke: LIT.water, 'stroke-width': 1 }),
+      cream(200, 26, 'Nitrogen gas in the air', { anchor: 'middle' }),
+      ...box(8, 70, 'Living plants', s.plants, n.plants, LIT.plant),
+      ...box(280, 70, 'Dead matter', s.dead, n.dead, EARTH),
+      ...box(8, 190, 'Nitrate', s.nitrate, n.nitrate, RUST),
+      ...box(280, 190, 'Ammonium', s.ammonium, n.ammonium, AMBER),
+      ...go(124, 90, 276, 90, (b.plants ? 0.12 : 0.4) * s.plants, LIT.plant, 'leaves fall', 202, 113, 'middle'),
+      ...go(352, 131, 352, 187, s.rotted, EARTH, 'rot', 338, 163, 'end'),
+      ...go(276, 226, 124, 226, 2 * s.ammonium, AMBER, 'bacteria', 200, 246, 'middle'),
+      ...go(38, 187, 38, 131, s.taken, LIT.plant, 'roots', 52, 155),
+      ...go(120, 187, 166, 38, s.toAir, LIT.water, 'to air', 143, 140),
+      ...go(234, 38, 288, 187, s.fixed, LOOK.lit(COL.births), 'fixed', 268, 168, 'end'),
+      ...go(38, 251, 38, 292, s.leached, LIT.water, 'washed out to the stream', 54, 280),
+      pale(392, 304, 'flows in kg a year', { anchor: 'end' }),
     );
     const leak = s.leached;
     const what = on[3] ? 'With no plants, nothing takes up the nitrate the bacteria keep making, and it washes out.'

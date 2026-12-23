@@ -4,11 +4,14 @@
 // the White River valley; and Mount St Helens' bulge, landslide and blast.
 
 import { el, svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small } from 'didactics/draw';
+import { line, note, redraw, small } from 'didactics/draw';
 import { cellSize, heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapLines, mapView, reliefFor, rgb, type Relief } from 'didactics/maps';
 import { slider as logSlider } from 'didactics/figure';
 import { asset } from '../asset';
 import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { leader, words } from '../../../../models/diagram-art/src/type';
+import { before, BODY, frontAt, H as BLAST_H, HOT, paintBlast, SLIP, uncovered, W as BLAST_W } from './blast-art';
 import { cellOf, Heap } from './mapkit';
 import { FRAGMENTS, gasShare } from './volcano';
 
@@ -354,63 +357,65 @@ export const SLIDE_DAY = 59;
 /** Water in the 1980 magma, weight %. */
 const HELENS_WATER = 4.6;
 
+/** The steps of the slider past 18 May, and the seconds each stands for: 50 of them make a minute. */
+const STEP_S = 1.2;
+const END = SLIDE_DAY + 50;
+/** Depth of the magma's roof, km. */
+const ROOF = 0.9;
+const shareAt = (sec: number) => gasShare(HELENS_WATER, ROOF * (1 - uncovered(sec)));
+/** The second at which the gas passes the share where the magma breaks up. */
+const BURST = Array.from({ length: 600 }, (_, i) => i / 10).find((s) => shareAt(s) >= FRAGMENTS) ?? 20;
+
+// What it is for: watching the gas share sit still for weeks while rock presses
+// on the magma, then leap past 75% in the seconds after that rock slides away.
 export const blastFigure = figure(['blasted'], (ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  f.svg.setAttribute('aria-label', 'A cross-section of Mount St Helens from south to north. A body of magma pushes into the volcano and the north flank bulges outward over weeks. Then the bulge slides away as a huge landslide, the magma under it is suddenly unloaded, and it explodes sideways to the north.');
-  let day = 0;
-  const paint = () => {
-    const slid = day >= SLIDE_DAY;
-    const grow = Math.max(0, Math.min(1, (day - 7) / (SLIDE_DAY - 7)));
-    const out = grow * 26; // px of bulge, greatly exaggerated
-    const base = 230;
-    const peak = 60;
-    const parts: (SVGElement | null)[] = [svg('rect', { width: W, height: H, fill: '#e6eef3' })];
-    // The cone: south flank left, north flank right, bulging.
-    const north = slid
-      ? `L200,${peak + 70} Q230,${peak + 110} 250,${peak + 130} L290,${base - 50} L${W},${base - 10}`
-      : `Q${240 + out},${peak + 40 - out * 0.3} ${270 + out},${peak + 100} L${W},${base - 10}`;
-    parts.push(svg('path', { d: `M0,${base} L120,${base - 70} L200,${peak} ${north} L${W},${H} L0,${H} Z`, fill: '#a8968a' }));
-    // The magma body.
-    const mx = 215 + out * 0.4;
-    parts.push(svg('ellipse', { cx: mx, cy: peak + 85, rx: 22 + grow * 6, ry: 16, fill: COL.heat, opacity: 0.9 }));
-    parts.push(line(200, base + 20, mx - 4, peak + 100, COL.heat, 6));
-    if (slid) {
-      // The landslide, the blast spreading north along the ground.
-      parts.push(svg('path', { d: `M270,${base - 30} q40,10 120,18`, fill: 'none', stroke: '#7d6a58', 'stroke-width': 14, opacity: 0.6 }));
-      for (let k = 0; k < 8; k++) parts.push(svg('circle', { cx: 250 + k * 20, cy: peak + 70 + k * 8, r: 12 + k * 2, fill: '#6f6a66', opacity: 0.55 }));
-      parts.push(small(330, peak + 30, 'lateral blast', { anchor: 'middle', bold: true, fill: COL.bad }));
-      parts.push(small(330, base - 36, 'landslide', { anchor: 'middle', bold: true, fill: '#5d4535' }));
-    } else if (grow > 0) {
-      parts.push(arrow(260 + out, peak + 60, 285 + out, peak + 56, COL.heat, 1.6));
-      parts.push(small(292 + out, peak + 52, 'the bulge', { fill: COL.heat, bold: true }));
-    }
-    parts.push(small(10, 18, 'south', { soft: true }), small(W - 10, 18, 'north', { soft: true, anchor: 'end' }));
-    // The pressure on the magma and its gas share.
-    const depthKm = slid ? 0 : 0.9;
-    const share = gasShare(HELENS_WATER, depthKm);
-    parts.push(note(8, 38, slid ? 'Rock on the magma: gone' : `Rock on the magma: about ${Math.round(24.5 * depthKm)} MPa`, { bold: true }));
-    parts.push(note(8, 54, `Gas share of the magma: ${Math.round(share * 100)}%`, { bold: true, fill: share >= FRAGMENTS ? COL.bad : COL.ink }));
-    redraw(g, ...parts);
-    if (!isOpen()) return;
-    f.readout.textContent = !slid
-      ? day < 7
-        ? `March 1980: small earthquakes and steam explosions. Magma is pushing up into the volcano from below, but it has not broken through. Play the weeks.`
-        : `Day ${Math.round(day)}: the magma is forcing its way in under the north flank, which bulges outward about 1.5 to 2.5 m a day, ${Math.round(grow * 140)} m so far. The rock above holds the gas in the magma under pressure.`
-      : `18 May, 8:32 a.m.: an earthquake shook the bulge loose, and the whole north flank slid away, the largest landslide ever recorded. With the rock gone, the pressure on the magma fell almost at once, the gas expanded to ${Math.round(share * 100)}% of the volume, and the magma blasted out sideways through the gap, flattening forest over 600 km².`;
-    if (slid && t.goal === 'blasted') t.done();
+  let at = 0;
+  let run = 0;
+  const now = () => {
+    const sec = at >= SLIDE_DAY ? (at - SLIDE_DAY) * STEP_S : null;
+    return { sec, grow: Math.max(0, Math.min(1, (at - 7) / (SLIDE_DAY - 7))), share: shareAt(sec ?? 0), burst: BURST, run };
   };
-  const ds = slider('Days from 20 March 1980', 0, SLIDE_DAY, 1, 0, (v) => (v >= SLIDE_DAY ? '18 May' : `${v}`), (v) => { day = v; paint(); }, 'old');
-  const isOpen = guessFirst(t, f, {
-    ask: 'Magma full of dissolved gas sits under the bulging north flank, held in by the rock on top of it. If a landslide suddenly takes that rock away, what will the magma do? Guess first.',
-    options: ['Explode, sideways through the gap', 'Ooze out slowly as lava', 'Nothing: it is still too deep'],
-    answer: 0, reveal: 'done',
-    sliders: [ds],
-    after: () => paint(),
-  });
-  f.controls.append(player(ds, ctx, { seconds: 12 }).node, ds.node);
+  const art: Stage = stage(BLAST_W, BLAST_H, (c) => paintBlast(c, art, now()), 0.5);
+  const f = frame({ drawing: art.node, lines: 5 });
+  const g = svg('g');
+  art.svg.append(g);
+  art.svg.setAttribute('aria-label', 'A cross-section of Mount St Helens from south to north. A body of magma pushes into the volcano and the north flank bulges outward over weeks. Then the bulge slides away as a huge landslide, the magma under it is suddenly unloaded, and it explodes sideways to the north, knocking down the forest.');
+  const paint = () => {
+    const { sec, grow, share } = now();
+    const front = sec === null ? null : frontAt(sec, BURST);
+    const press = Math.round(24.5 * ROOF * (1 - uncovered(sec ?? 0)));
+    const burst = share >= FRAGMENTS;
+    const [bx, by] = [240, before(240, grow)];
+    redraw(g,
+      words(14, 36, `${Math.round(share * 100)}%`, { as: 'figure', color: burst ? '#ffc2a0' : undefined }),
+      words(15, 55, 'of the magma is gas'),
+      words(15, 73, burst ? 'past 75%: it bursts into ash' : 'at 75% it bursts into ash', { as: 'note' }),
+      words(386, 26, sec === null ? `day ${Math.round(at)}` : 'May 18, 8:32 a.m.', { anchor: 'end' }),
+      sec === null ? null : words(386, 44, `${Math.round(sec)} s after the quake`, { anchor: 'end', as: 'note' }),
+      words(10, BLAST_H - 12, '← south'), words(390, BLAST_H - 12, 'north →', { anchor: 'end' }),
+      words(232, 292, 'magma', { color: HOT }), leader(230, 286, BODY[0] + 8, BODY[1] + 14, HOT),
+      words(232, 309, press > 0 ? `rock on it: about ${press} MPa` : 'rock on it: gone', { as: 'note' }),
+      sec === null && grow > 0.08 ? words(262, 118, `the bulge: ${Math.round(grow * 140)} m`) : null,
+      sec === null && grow > 0.08 ? leader(272, 124, bx + 4, by - 2) : null,
+      sec !== null && sec < SLIP ? words(262, 118, 'an earthquake') : null,
+      sec !== null && sec >= SLIP && (front === null || front < 262) ? words(388, 150, 'landslide', { anchor: 'end' }) : null,
+      front !== null && front >= 262 ? words(388, 130, 'sideways blast', { anchor: 'end', color: '#ffd9bd' }) : null,
+    );
+    art.paint();
+    f.readout.textContent = sec === null
+      ? at < 7
+        ? 'March 1980: small earthquakes and steam explosions. Magma is pushing up into the volcano from below, but it has not broken through. Play the weeks.'
+        : `Day ${Math.round(at)}: the magma is forcing its way in under the north flank, which bulges outward about 1.5 to 2.5 m a day, ${Math.round(grow * 140)} m so far. The rock above holds the gas in the magma under pressure.`
+      : sec < SLIP
+        ? 'May 18, 8:32 a.m.: an earthquake shakes the bulge loose. Play on through the next minute.'
+        : !burst
+          ? 'The whole north flank slides away, the largest landslide ever recorded. With less rock on the magma, the pressure in it drops and its gas swells.'
+          : `The largest landslide ever recorded has taken the rock off the magma. The pressure fell almost at once, the gas swelled to ${Math.round(share * 100)}% of the volume, and the magma blasted out sideways through the gap, flattening forest over 600 km².`;
+    if (at >= END && t.goal === 'blasted') t.done();
+  };
+  const motion = stir(art.node, ctx, (dt) => { run += dt; art.flow(); }, 3);
+  const ds = slider('Time', 0, END, 0.5, 0, (v) => (v < SLIDE_DAY ? `${Math.round(v)} days after March 20` : v > SLIDE_DAY ? `${Math.round((v - SLIDE_DAY) * STEP_S)} s after the quake` : 'May 18, 8:32 a.m.'), (v) => { at = v; motion.wake(); paint(); }, 'heat');
+  f.controls.append(player(ds, ctx, { seconds: 20 }).node, ds.node);
   paint();
   return f.node;
 });

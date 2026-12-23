@@ -1,0 +1,78 @@
+{
+ "title": "Kitchen Theory, the other figures",
+ "intro": "The course's remaining four drawings, in the look of its two pilots.",
+ "items": [
+  {
+   "course": "cooking",
+   "lesson": "salt",
+   "id": "salt-bench",
+   "title": "Salt into a slice",
+   "marquee": false,
+   "purpose": "Work out that salt needs four times as long to reach the middle of a slice twice as thick, because it only comes in by the two faces.",
+   "was": "Every slice was drawn the same width, so a 4 cm slab looked like a thin one, and the square law was only in the text box.",
+   "now": "The slice is drawn to scale with its saltiness in line under it. A small chart sets the reader's thickness and time against the hours each thickness needs; its curve appears only after the guess.",
+   "states": [
+    "click('About 10 hours'); click('Lock it in'); await wait(1100); set(0, 2)",
+    "click('About 10 hours'); click('Lock it in'); await wait(1100); set(0, 2); set(1, 800)",
+    "click('About 10 hours'); click('Lock it in'); await wait(1100); set(0, 4); set(1, 900)"
+   ]
+  },
+  {
+   "course": "cooking",
+   "lesson": "acid",
+   "id": "ph-ladder",
+   "title": "The pH ladder",
+   "marquee": false,
+   "purpose": "Work out how far apart two foods are in acidity, when every step is ten times, and that most food sits between 4 and 7.",
+   "was": "A flat axis with stacked names, the cabbage colors in a separate strip, and nothing to say how big a step is.",
+   "now": "The scale stands up, acid at the bottom, and is itself a glass of cabbage juice in the color it turns at each pH. Each food sits at its height, and the left edge counts the hydrogen ions against pure water.",
+   "states": []
+  },
+  {
+   "course": "cooking",
+   "lesson": "emulsions",
+   "id": "split-rescue",
+   "title": "Oil into one yolk",
+   "marquee": true,
+   "purpose": "Work out why the first oil has to go in by drops and the rest can go in a stream: the whisk takes up oil only so fast, and faster as the sauce thickens.",
+   "was": "Two lines on a chart, one of them hugging the floor, with no bowl or whisk. Nothing showed how fast the whisk could work, which is what decides the split.",
+   "now": "The bowl is cut open and the pour can be played: a jug, a whisk, a lens on the oil drops. The chart of oil in the bowl stays, beside a new one that sets your pour against what the whisk can take. The guess is gone.",
+   "states": [
+    "set(2, 1000)",
+    "set(0, 280); set(1, 790); set(2, 300)",
+    "set(0, 280); set(1, 790); set(2, 1000)",
+    "set(0, 280); set(1, 1000); set(2, 990)"
+   ]
+  },
+  {
+   "course": "cooking",
+   "lesson": "weeknight",
+   "id": "kitchen-timeline",
+   "title": "One cook, three dishes",
+   "marquee": false,
+   "purpose": "Work out that the longest dish has to start first, because hands do one job at a time while pots look after themselves.",
+   "was": "The chart was empty until the guess, so the guess had nothing to go on, and the start order chosen was not shown.",
+   "now": "Before the guess each dish's own times are drawn side by side. After it the bars slide into one cook's evening, the start order is numbered beside the names, and a dashed line keeps the last finish to beat.",
+   "states": [
+    "click('About 32 minutes'); click('Lock it in'); await wait(900)",
+    "click('About 32 minutes'); click('Lock it in'); await wait(900); click('Egg curry'); click('Kachumber'); click('Rice'); await wait(900)",
+    "click('About 32 minutes'); click('Lock it in'); await wait(900); click('Onion masala ready: no'); click('Rice'); click('Egg curry'); click('Kachumber'); await wait(900)"
+   ]
+  },
+  {
+   "course": "cooking",
+   "lesson": "meal-prep",
+   "id": "kitchen-timeline",
+   "title": "A Sunday session",
+   "marquee": false,
+   "purpose": "Work out which of five dishes set the pace, and that the short ones fit into their cooking time.",
+   "was": "The same empty chart before the guess.",
+   "now": "The same drawing as in the weeknight lesson, with five dishes.",
+   "states": [
+    "click('About 56 minutes'); click('Lock it in'); await wait(900)",
+    "click('About 56 minutes'); click('Lock it in'); await wait(900); click('Black beans'); click('Roast squash')",
+    "click('About 56 minutes'); click('Lock it in'); await wait(900); for (const d of ['Black beans','Roast squash','Pickled onions','Rice','Tahini sauce']) click(d); await wait(900)"
+   ]
+  }
+ ]
+}

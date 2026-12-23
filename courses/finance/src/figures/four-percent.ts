@@ -3,13 +3,13 @@
 // controls), and a grid of success rates in the manner of the Trinity study.
 
 import { svg } from 'didactics/dom';
-import { label, note, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
 import { glide } from '../../../../models/diagram-art/src/sheet';
 import { cycle, starts, type Plan, type Rule } from '../engine/history';
 import { FRONT, H, paintLand, place, W, type Row } from './cycling-art';
-import { COL, figure, frame, pct, placeable, slider, tint } from './kit';
-import { GOLD, LOOK, NOTE, PALE, SPENT } from './look';
+import { COL, figure, frame, pct, placeable, slider } from './kit';
+import { engrave, GOLD, INK, LOOK, NOTE, PALE, SPENT } from './look';
 
 export interface CycleView {
   years: number;
@@ -154,25 +154,30 @@ export function successGrid(years = 30): { rates: number[]; shares: number[]; ce
   return { rates, shares, cells };
 }
 
+/**
+ * What the reader should be able to work out: how far a rate can rise before
+ * starts begin to fail, and how the mix moves that line. The ink on a cell is
+ * the share of starts that ran out, so bare paper never did.
+ */
 export const gridStill = () => {
-  const s = still(W, 220);
+  const s = LOOK.still(W, 252);
+  const { ink, soft } = LOOK;
   const { rates, shares, cells } = successGrid(30);
-  const x0 = 96;
-  const y0 = 34;
-  const cw = 48;
-  const ch = 30;
-  const parts: SVGElement[] = [note(x0, 16, 'Share of 30-year starts that lasted, 1871 to 1993', { bold: true })];
-  rates.forEach((r, j) => parts.push(small(x0 + j * cw + cw / 2, y0 - 4, pct(r, 1), { anchor: 'middle' })));
+  const [x0, y0, cw, ch] = [94, 62, 49, 32];
+  const parts: SVGElement[] = [ink(12, 22, 'Share of 30-year starts that lasted, 1871 to 1993'), soft(12, 50, 'withdrawal')];
+  rates.forEach((r, j) => parts.push(ink(x0 + j * cw + cw / 2, 50, pct(r, 1), { anchor: 'middle' })));
   shares.forEach((sh, i) => {
-    parts.push(small(x0 - 8, y0 + i * ch + ch / 2 + 3, `${pct(sh, 0)} shares`, { anchor: 'end' }));
+    parts.push(ink(12, y0 + i * ch + ch / 2 + 4.5, pct(sh, 0)), soft(12 + (sh >= 1 ? 40 : sh ? 33 : 25), y0 + i * ch + ch / 2 + 4.5, 'shares'));
     rates.forEach((_, j) => {
       const v = cells[i][j];
-      const color = v >= 0.999 ? COL.good : v >= 0.9 ? tint(COL.good, 0.55) : v >= 0.7 ? COL.health : COL.bad;
-      parts.push(svg('rect', { x: x0 + j * cw + 1, y: y0 + i * ch + 1, width: cw - 2, height: ch - 2, rx: 3, fill: color, opacity: 0.85 }));
-      parts.push(label(x0 + j * cw + cw / 2, y0 + i * ch + ch / 2 + 4, `${Math.round(v * 100)}%`, { anchor: 'middle', fill: v >= 0.9 || v < 0.7 ? '#fff' : COL.ink, bold: true }));
+      const [x, y] = [x0 + j * cw, y0 + i * ch];
+      parts.push(svg('rect', { x, y, width: cw, height: ch, fill: '#ffffff', opacity: 0.45 }));
+      if (v < 1) parts.push(engrave(x, y, cw, ch, COL.bad, 1 - v, 0.9));
+      parts.push(svg('rect', { x, y, width: cw, height: ch, fill: 'none', stroke: INK, 'stroke-width': 0.8 }));
+      parts.push(ink(x + cw / 2, y + ch / 2 + 4.5, `${Math.round(v * 100)}%`, { anchor: 'middle', edge: LOOK.paper[0] }));
     });
   });
-  parts.push(small(x0 + (rates.length * cw) / 2, y0 + shares.length * ch + 16, 'starting withdrawal, raised with prices each year', { anchor: 'middle', soft: true }));
+  parts.push(soft(12, 244, 'Red lines: the closer they stand, the more starts ran out'));
   s.svg.append(...parts);
   return { node: s.node };
 };

@@ -40,7 +40,7 @@
         {
           "type": "interactive_diagram",
           "id": "split-rescue",
-          "caption": "Oil poured into one egg yolk while whisking by hand: oil held in the sauce as coated drops (gold) and free oil not yet taken up (line). A simple rate model with rough coefficients.",
+          "caption": "Oil poured into one egg yolk while whisking by hand: oil held in the sauce as coated drops, and free oil not yet taken up. The bowl fills to scale; the close-up is not to scale. A simple rate model with rough coefficients.",
           "task": "Get all the oil in, finishing with a stream",
           "goal": "hold"
         },

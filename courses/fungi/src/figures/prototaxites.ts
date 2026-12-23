@@ -1,44 +1,40 @@
 // Lesson 15, The trunk with no tree: Prototaxites to scale beside a person and
 // the land plants of its day (a still). The board of clues is a clue-board
 // block in the lesson's JSON (didactics/live-charts).
+//
+// For: judge how strange an 8 m trunk was in a world whose tallest plants
+// stood a few tens of centimeters. Everything is to one scale.
 
 import { svg } from 'didactics/dom';
-import { line, small, still } from 'didactics/draw';
-import { COL } from './kit';
-
-const W = 400;
-
-// ---- To scale (still) ---------------------------------------------------------------------------------
+import { INK, LOOK, stipple } from './look';
+import { floor } from './pieces';
 
 export const scaleStill = () => {
-  const s = still(W, 220);
-  const ground = 200;
-  const m = 21; // px per metre
-  const parts: SVGElement[] = [
-    line(10, ground, 390, ground, COL.ink, 1.5),
-    svg('rect', { x: 10, y: ground, width: 380, height: 14, fill: COL.soil, opacity: 0.5 }),
-  ];
-  // Prototaxites: a tall smooth column, slightly tapering.
-  parts.push(svg('path', { d: `M190,${ground} L194,${ground - 8 * m} Q208,${ground - 8.3 * m} 222,${ground - 8 * m} L226,${ground} Z`, fill: '#9b8a6e' }));
-  for (let k = 1; k < 8; k++) parts.push(line(196, ground - k * m, 222, ground - k * m + 3, '#857558', 0.8));
-  parts.push(small(234, ground - 8 * m + 8, 'Prototaxites: up to 8 m tall', { bold: true }), small(234, ground - 8 * m + 20, 'and a metre wide', { bold: true }));
-  // A person.
-  const px = 290;
-  const h = 1.7 * m;
-  parts.push(
-    svg('circle', { cx: px, cy: ground - h + 4, r: 4, fill: COL.ink }),
-    line(px, ground - h + 8, px, ground - h * 0.45, COL.ink, 2),
-    line(px, ground - h * 0.45, px - 5, ground, COL.ink, 2),
-    line(px, ground - h * 0.45, px + 5, ground, COL.ink, 2),
-    line(px, ground - h * 0.8, px - 7, ground - h * 0.55, COL.ink, 2),
-    line(px, ground - h * 0.8, px + 7, ground - h * 0.55, COL.ink, 2),
-    small(px + 12, ground - h + 8, 'a person, for scale'),
+  const s = LOOK.still(400, 274);
+  const ground = 238;
+  const m = 25; // drawing units to a meter
+  const Y = (meters: number) => ground - meters * m;
+  // Early land plants: bare stems that fork, 10 to 40 cm tall.
+  const plant = (x: number, h: number, k: number) => svg('path', { d: `M${x},${ground} V${Y(h * 0.55)} L${x - 2.4},${Y(h)} M${x},${Y(h * 0.55)} L${x + 2.6},${Y(h * 0.94)}${k % 2 ? ` M${x + 1.3},${Y(h * 0.75)} l3,-2` : ''}`, stroke: '#4f8a3c', 'stroke-width': 1.5, fill: 'none', 'stroke-linecap': 'round' });
+  const xs = [58, 66, 73, 84, 92, 101, 110, 121, 130, 139, 148, 222, 230, 240, 249, 330, 339, 347, 356, 366, 375, 384];
+  const px = 286;
+  const [head, hip] = [Y(1.7), Y(0.85)];
+  s.svg.append(
+    ...floor(ground, 14),
+    // The scale, in meters.
+    ...[0, 2, 4, 6, 8].flatMap((v) => [svg('path', { d: `M36,${Y(v)}H392`, stroke: INK.ink, 'stroke-width': 0.8, opacity: v ? 0.16 : 0 }), LOOK.soft(30, Y(v) + 4, v === 8 ? '8 m' : `${v}`, { anchor: 'end' })]),
+    // The trunk: smooth, with no branch or root, a meter wide and hardly tapering.
+    svg('path', { d: `M172,${ground + 2} C175,${Y(3)} 175,${Y(6)} 176,${Y(7.7)} Q187,${Y(8.3)} 198,${Y(7.7)} C199,${Y(6)} 199,${Y(3)} 202,${ground + 2} Z`, fill: '#b19a7c' }),
+    stipple([172, Y(7.8), 30, 7.8 * m], (x, y) => (Math.abs(x - 187) < 11 + (y - 40) / 90 ? 0.08 + 0.75 * Math.max(0, (x - 184) / 15) : 0), '#4a3524', { size: 1.2, gap: 2, opacity: 0.6 }),
+    ...[0.9, 1.7, 2.6, 3.7, 4.5, 5.6, 6.5, 7.2].map((v, i) => svg('path', { d: `M${177 + (i % 3)},${Y(v)} q8,3 ${13 + (i % 2) * 4},1`, stroke: '#7d6448', 'stroke-width': 1, fill: 'none', opacity: 0.7 })),
+    ...xs.map((x, i) => plant(x, 0.14 + 0.26 * Math.abs(Math.sin(i * 2.3)), i)),
+    // A person, 1.7 m tall.
+    svg('circle', { cx: px, cy: head + 3.6, r: 3.8, fill: INK.ink }),
+    svg('path', { d: `M${px},${head + 9} V${hip} M${px},${hip} L${px - 4.5},${ground} M${px},${hip} L${px + 4.5},${ground} M${px},${head + 12} L${px - 7},${hip + 2} M${px},${head + 12} L${px + 7},${hip + 2}`, stroke: INK.ink, 'stroke-width': 3.4, 'stroke-linecap': 'round', fill: 'none' }),
+    ...LOOK.tag([197, Y(6.7)], [222, Y(7) + 4], 'Prototaxites', ['up to 8 m tall', 'and a meter wide']),
+    LOOK.ink(px + 14, Y(1.5), 'a person,'), LOOK.soft(px + 14, Y(1.5) + 15, 'for scale'),
+    LOOK.ink(48, Y(1.75), 'the land plants:'), LOOK.soft(48, Y(1.75) + 15, 'a few tens of cm'),
+    LOOK.soft(200, 268, 'early Devonian, about 400 million years ago', { anchor: 'middle' }),
   );
-  // Early land plants: tiny forked stems.
-  for (const x of [30, 46, 60, 74, 340, 356, 370, 384]) {
-    parts.push(line(x, ground, x, ground - 0.3 * m, '#5f8f4a', 1.6), line(x, ground - 0.3 * m, x - 3, ground - 0.45 * m, '#5f8f4a', 1.2), line(x, ground - 0.3 * m, x + 3, ground - 0.45 * m, '#5f8f4a', 1.2));
-  }
-  parts.push(small(14, ground - 0.6 * m - 18, 'the tallest land'), small(14, ground - 0.6 * m - 6, 'plants: ankle-high'));
-  s.svg.append(...parts);
   return { node: s.node };
 };

@@ -4,10 +4,11 @@
 // jumps where that dollar pushes gains out of the 0 percent band.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { RULES } from '../engine/rules';
 import { federalTax, marginalRate, type Status } from '../engine/tax';
-import { axes, COL, figure, frame, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { chart, key, LEFT, runsOf, stepsOf } from './ledger';
 import { engrave, INK, LOOK } from './look';
 import { pick } from './plot';
 
@@ -132,8 +133,13 @@ export function marginalCurve(gains: number, status: Status, max: number, step =
   return out;
 }
 
+/**
+ * What the reader should be able to work out: where the next dollar costs more
+ * than its bracket, because it also pushes a dollar of gains out of the 0
+ * percent band. The engraving is the rate, as in the figure above it.
+ */
 export const marginalFigure = figure(['marginal'], (_ctx, t) => {
-  const f = frame(W, 226, 3);
+  const f = LOOK.frame(W, 276, 4);
   const g = svg('g');
   f.svg.append(g);
   let gains = 0;
@@ -142,19 +148,19 @@ export const marginalFigure = figure(['marginal'], (_ctx, t) => {
   const status: Status = 'joint';
   const max = 300_000;
   const paint = () => {
-    const a = axes({ x: 40, y: 20, w: 344, h: 160, xmin: 0, xmax: max, ymin: 0, ymax: 0.4, xticks: [0, 50_000, 100_000, 150_000, 200_000, 250_000], yticks: [0, 0.1, 0.2, 0.3, 0.4], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'ordinary income (a couple, filing jointly)', ylabel: 'tax on the next dollar of ordinary income', ink: COL.ink, grid: COL.grid });
-    const curve = marginalCurve(gains, status, max, 1000);
-    const step = curve.flatMap(([x, y], i) => (i + 1 < curve.length ? [[x, y], [curve[i + 1][0], y]] : [[x, y]]) as [number, number][]);
-    const base = marginalCurve(0, status, max, 1000);
-    const baseStep = base.flatMap(([x, y], i) => (i + 1 < base.length ? [[x, y], [base[i + 1][0], y]] : [[x, y]]) as [number, number][]);
+    const a = chart({ x: 38, y: 34, w: 348, h: 178, xmin: 0, xmax: max, ymin: 0, ymax: 0.4, xticks: [0, 50_000, 100_000, 150_000, 200_000, 250_000], yticks: [0, 0.1, 0.2, 0.3, 0.4], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'ordinary income, a couple filing jointly', ylabel: 'Federal tax on the next dollar of ordinary income' });
+    const runs = runsOf(marginalCurve(gains, status, max - 1000, 1000), 1000);
     const m = marginalRate({ pretax: at, gains }, 'pretax', { status }, 1000);
+    const low = at > 230_000;
     redraw(g, ...a.parts,
-      ...(gains ? [a.path(baseStep, COL.soft, 1.2, { 'stroke-dasharray': '4 3' })] : []),
-      a.path(step, COL.tax, 2.2),
-      line(a.X(at), a.Y(0), a.X(at), a.Y(m), COL.pretax, 1, { 'stroke-dasharray': '2 2' }),
-      svg('circle', { cx: a.X(at), cy: a.Y(m), r: 4.5, fill: COL.pretax }),
-      label(a.X(at) + (at > 220_000 ? -8 : 8), a.Y(m) - 8, pct(m, 1), { ...(at > 220_000 ? { anchor: 'end' as const } : {}), fill: COL.pretax, bold: true }),
-      note(40, 218, gains ? `With ${k(gains)} of long-term gains on top; dashed: no gains` : 'No gains on top: just the brackets, after the deduction', { soft: true }),
+      ...a.inked(runs, COL.tax),
+      a.path(stepsOf(runs), COL.tax),
+      ...(gains ? [a.path(stepsOf(runsOf(marginalCurve(0, status, max - 1000, 1000), 1000)), INK, 1.3, '4 3')] : []),
+      a.drop(at, m, LOOK.deep(COL.pretax)),
+      a.dot(at, m, COL.pretax, 5),
+      LOOK.ink(a.X(at) + (low ? -8 : 8), a.Y(Math.max(...runs.filter(([p, q]) => q > at - (low ? 50_000 : 4_000) && p < at + (low ? 4_000 : 50_000)).map((q) => q[2]))) - 9, pct(m, 1), { as: 'title', anchor: low ? 'end' : 'start', color: LOOK.deep(COL.pretax), edge: LOOK.paper[0] }),
+      ...(gains ? [...key(268, [[LEFT, { text: `with ${k(gains)} of gains on top`, color: COL.tax }]]), ...key(268, [[274, { text: 'no gains', color: INK, dash: true }]])]
+        : [LOOK.soft(LEFT, 268, 'No gains on top: the deduction, then the brackets')]),
     );
     const bump = gains > 0 && m > 0.25 && at < 150_000;
     if (bump) sawBump = true;

@@ -4,18 +4,18 @@
 // slope and sediment supply, and an avulsion (a still).
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, pick, player, slider, tint, wrapped, type FigureFactory } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, pick, player, slider, type FigureFactory } from './kit';
+import { hachures, INK, LOOK, type Pt } from './look';
+import { avulsionStill, pushesStill, sectionStill } from './meanders-stills';
+import { BANKS, BOTTOM, sinuosity, startChannel, stepChannel, TOP, visibleOxbows, YEARS, type Channel } from './meanders-model';
+import { box, key, patch, rule, run } from './pieces';
+
+export * from './meanders-model';
 
 const W = 400;
-
-/** A colour part way between two hex colours, `k` from 0 (a) to 1 (b). */
-function mix(a: string, b: string, k: number): string {
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const [x, y] = [p(a), p(b)];
-  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * Math.max(0, Math.min(1, k)))).join(',')})`;
-}
 
 // ---- The teacup ---------------------------------------------------------------------------------
 
@@ -37,9 +37,10 @@ export function leafRadius(stir: number, t: number): number {
 }
 
 export const teacupFigure = figure(['gather'], (ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let stir = 1;
   let time = 0;
   const rng = makeRng(7);
@@ -49,71 +50,57 @@ export const teacupFigure = figure(['gather'], (ctx, t) => {
     const shrink = leafRadius(stir, time);
     // How far the leaves have been carried round: the bottom water turns at a third of the swirl.
     const turned = stir * SPIN_DOWN * (1 - Math.exp(-time / SPIN_DOWN)) * 0.9;
-    const cx = 100;
-    const cy = 120;
-    const R = 78;
+    const [cx, cy, R] = [100, 128, 78];
+    // Tea in three steps of wash, darker toward the middle of the cup, and the swirl's arrows, thinner and paler as it dies.
+    const at = (r: number, a: number): Pt => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const strong = (k: number) => ({ width: 1.2 + 3 * k, fade: Math.max(0.18, Math.min(1, 0.3 + k)) });
+    const lash = (pts: Pt[], k: number) => {
+      const { width, fade } = strong(k);
+      const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]];
+      const far = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      return svg('g', { opacity: fade }, run(pts, COL.flow, width), arrow(a[0], a[1], b[0] + ((b[0] - a[0]) / far) * 5, b[1] + ((b[1] - a[1]) / far) * 5, COL.flow, width));
+    };
     const top: SVGElement[] = [
-      svg('circle', { cx, cy, r: R + 8, fill: '#fbf8ef', stroke: COL.soft, 'stroke-width': 2 }),
-      svg('circle', { cx, cy, r: R, fill: tint(COL.sediment, 0.28), stroke: COL.soft, 'stroke-width': 1 }),
+      svg('circle', { cx, cy, r: R + 9, fill: '#ffffff', stroke: INK.ink, 'stroke-width': 1.4 }),
+      ...[[R, '#ecd9b4'], [R * 0.7, '#e3cb9d'], [R * 0.36, '#d8bb85']].map(([r, c]) => svg('circle', { cx, cy, r, fill: c })),
+      svg('circle', { cx, cy, r: R, fill: 'none', stroke: INK.ink, 'stroke-width': 1.2 }),
+      svg('path', { d: `M${cx + R + 8},${cy - 14}q26,2 24,16q-2,16 -25,14`, fill: 'none', stroke: INK.ink, 'stroke-width': 1.4 }),
+      ...[0, 1, 2].map((k) => { const a0 = (k * 2 * Math.PI) / 3 + turned * 0.3; return lash(Array.from({ length: 12 }, (_, i) => at(R * 0.84, a0 + i * 0.1)), w); }),
+      ...leaves.map((lf) => { const a = lf.a + turned; const [x, y] = at(lf.r * shrink * (R - 6), a); return svg('ellipse', { cx: x, cy: y, rx: 5, ry: 2.6, fill: '#3b2a1a', stroke: '#fff6e0', 'stroke-width': 0.6, transform: `rotate(${(a * 180) / Math.PI + 90} ${x} ${y})` }); }),
+      ink(cx, 22, 'From above', { anchor: 'middle', as: 'title' }),
     ];
-    // Swirl arrows round the cup, fading as the swirl dies.
-    for (let k = 0; k < 3; k++) {
-      const a0 = (k * 2 * Math.PI) / 3 + turned * 0.3;
-      const rr = R * 0.78;
-      const p = (a: number) => `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)}`;
-      top.push(svg('path', { d: `M${p(a0)} A${rr},${rr} 0 0 1 ${p(a0 + 0.9)}`, fill: 'none', stroke: COL.flow, 'stroke-width': 2, opacity: Math.max(0.08, w), 'marker-end': '' }));
-      const ae = a0 + 0.9;
-      const ex = cx + rr * Math.cos(ae);
-      const ey = cy + rr * Math.sin(ae);
-      top.push(arrow(ex - 6 * Math.cos(ae + Math.PI / 2), ey - 6 * Math.sin(ae + Math.PI / 2), ex + 2 * Math.cos(ae + Math.PI / 2), ey + 2 * Math.sin(ae + Math.PI / 2), mix('#ffffff', COL.flow, Math.max(0.15, w)), 2));
-    }
-    for (const lf of leaves) {
-      const r = lf.r * shrink * (R - 6);
-      const a = lf.a + turned;
-      top.push(svg('ellipse', { cx: cx + r * Math.cos(a), cy: cy + r * Math.sin(a), rx: 4, ry: 2.2, fill: '#3b2a1a', transform: `rotate(${(a * 180) / Math.PI + 90} ${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)})` }));
-    }
-    top.push(small(cx, 24, 'From above', { anchor: 'middle', bold: true }));
     // The cup cut in half: the surface a dish, and the slow loop.
-    const x0 = 220;
-    const x1 = 384;
+    const [x0, x1, bottom, rim] = [228, 386, 206, 62];
     const mid = (x0 + x1) / 2;
-    const bottom = 196;
-    const rim = 60;
-    const dip = 22 * w * w;
-    const level = 74;
-    const surf = (x: number) => level + dip * (1 - ((x - mid) / ((x1 - x0) / 2)) ** 2) - dip * 0.5;
-    const pts = Array.from({ length: 21 }, (_, i) => x0 + ((x1 - x0) * i) / 20);
-    const loop = Math.min(1, w * w * 1.4);
+    const dip = 30 * w * w;
+    const surf = (x: number) => 80 + dip * (1 - ((x - mid) / ((x1 - x0) / 2)) ** 2) - dip * 0.5;
+    const line: Pt[] = Array.from({ length: 25 }, (_, i) => [x0 + ((x1 - x0) * i) / 24, surf(x0 + ((x1 - x0) * i) / 24)]);
+    const loop = w * w;
+    const cup: Pt[] = [[x0 - 4, rim], [x0 - 4, bottom + 4], [x1 + 4, bottom + 4], [x1 + 4, rim]];
     const side: SVGElement[] = [
-      svg('path', { d: `M${x0},${surf(x0)} ${pts.map((x) => `L${x},${surf(x)}`).join(' ')} L${x1},${bottom} L${x0},${bottom} Z`, fill: tint(COL.sediment, 0.28) }),
-      svg('path', { d: `M${x0 - 6},${rim} L${x0 - 6},${bottom + 6} L${x1 + 6},${bottom + 6} L${x1 + 6},${rim}`, fill: 'none', stroke: COL.soft, 'stroke-width': 3 }),
-      svg('polyline', { points: pts.map((x) => `${x},${surf(x)}`).join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 2 }),
+      patch([...line, [x1, bottom], [x0, bottom]], '#ecd9b4'), box(x0, 124, x1 - x0, bottom - 124, '#d8bb85', { opacity: 0.4 }), box(x0, 166, x1 - x0, bottom - 166, '#d8bb85', { opacity: 0.4 }),
+      run(cup, INK.ink, 5), run(cup, '#ffffff', 2.4),
+      rule(x0, 80, x1, 80, INK.ink, 1, { 'stroke-dasharray': '4 3', opacity: 0.7 }),
+      run(line, COL.water),
+      // Two loops, one each side of the middle: out at the top, down the wall, in along the bottom, up the middle.
+      ...[-1, 1].flatMap((d) => {
+        const [xin, xout] = [mid + d * 13, mid + d * 66];
+        return [
+          lash([[xin + d * 2, surf(xin) + 14], [xout - d * 9, surf(xout) + 15]], loop), lash([[xout, surf(xout) + 22], [xout, bottom - 24]], loop),
+          lash([[xout - d * 8, bottom - 14], [xin + d * 6, bottom - 14]], loop), lash([[xin, bottom - 24], [xin, surf(xin) + 24]], loop),
+        ];
+      }),
+      ...leaves.map((lf) => svg('ellipse', { cx: mid + Math.cos(lf.a + turned) * lf.r * shrink * ((x1 - x0) / 2 - 6), cy: bottom - 3, rx: 4.6, ry: 2.6, fill: '#3b2a1a', stroke: '#fff6e0', 'stroke-width': 0.6 })),
+      ink(mid, 22, 'Cut in half', { anchor: 'middle', as: 'title' }), soft(mid, 40, w > 0.25 ? 'surface higher at the rim' : 'surface nearly level', { anchor: 'middle' }),
     ];
-    // Two loops, one each side of the middle: out at the top, down the wall, in along the bottom, up the middle.
-    for (const s of [-1, 1]) {
-      const xin = mid + s * 12;
-      const xout = mid + s * 70;
-      const op = Math.max(0.1, loop);
-      const c = mix('#ffffff', COL.flow, op);
-      side.push(
-        arrow(xin, surf(xin) + 12, xout - s * 8, surf(xout) + 12, c, 2),
-        arrow(xout, surf(xout) + 18, xout, bottom - 18, c, 2),
-        arrow(xout - s * 8, bottom - 10, xin + s * 4, bottom - 10, c, 2),
-        arrow(xin, bottom - 18, xin, surf(xin) + 22, c, 2),
-      );
-    }
-    for (const lf of leaves) {
-      const r = lf.r * shrink;
-      const x = mid + Math.cos(lf.a + turned) * r * ((x1 - x0) / 2 - 6);
-      side.push(svg('ellipse', { cx: x, cy: bottom - 2.5, rx: 3.5, ry: 2, fill: '#3b2a1a' }));
-    }
-    side.push(small(mid, 24, 'Cut in half', { anchor: 'middle', bold: true }), small(mid, 40, 'higher at the rim', { anchor: 'middle', soft: true }));
-    redraw(g, ...top, ...side, small(W / 2, 222, `${time.toFixed(1)} s after the spoon comes out; swirl at ${Math.round(w * 100)}% of a hard stir`, { anchor: 'middle', soft: true }));
+    redraw(g, ...top, ...side,
+      soft(12, 250, `${time.toFixed(1)} s after the spoon comes out`),
+      soft(388, 250, `swirl at ${Math.round(w * 100)}% of a hard stir`, { anchor: 'end' }));
     const spread = shrink;
     f.readout.textContent = time < 0.5
       ? 'The swirl is at its fastest. The surface is a dish, higher at the rim, and the slow loop runs out at the top, down the wall, in along the bottom and up the middle.'
       : spread < 0.3
-        ? 'The leaves have been swept into a heap in the middle. The water at the bottom, slowed by rubbing on the cup, was pushed inward by the higher water at the rim; the leaves were too heavy to follow it up the middle.'
+        ? 'The leaves have been swept into a heap in the middle. The slow water at the bottom was pushed inward by the higher water at the rim; the leaves were too heavy to follow it up the middle.'
         : w < 0.15
           ? `The swirl has nearly stopped, and the leaves have only moved ${Math.round((1 - spread) * 100)}% of the way in. A gentle stir drives a much weaker loop: it goes with the square of the swirl's speed.`
           : 'The swirl is dying away. Along the bottom, where friction slows it, the inward push of the dish wins and the bottom water creeps toward the middle, carrying the leaves.';
@@ -127,270 +114,23 @@ export const teacupFigure = figure(['gather'], (ctx, t) => {
   return f.node;
 });
 
-// ---- A bend, from above and cut across (still) ----------------------------------------------------
-
-export const sectionStill = () => {
-  const s = still(W, 250);
-  const parts: SVGElement[] = [];
-  // From above: a bend turning right, with the outside bank on the left.
-  parts.push(
-    svg('rect', { x: 0, y: 0, width: 150, height: 120, fill: tint(COL.land, 0.18) }),
-    svg('path', { d: 'M40,118 Q40,40 140,40 L140,78 Q78,78 78,118 Z', fill: tint(COL.sediment, 0.45) }),
-    svg('path', { d: 'M14,118 Q14,14 140,14 L140,52 Q52,52 52,118 Z', fill: tint(COL.water, 0.55), stroke: COL.water, 'stroke-width': 1 }),
-    arrow(34, 112, 34, 70, COL.flow, 2),
-    arrow(60, 32, 120, 30, COL.flow, 2),
-    line(26, 74, 64, 60, COL.ink, 1, { 'stroke-dasharray': '3 2' }),
-    small(66, 58, 'cut', { soft: true }),
-    small(6, 10, 'From above', { bold: true }),
-    small(98, 70, 'point bar', { soft: true }),
-    small(4, 132, 'outside bank', { soft: true }),
-  );
-  // Cut across, looking downstream: outside bank on the left.
-  const X0 = 170;
-  const ground = 60;
-  const surface = 82;
-  const bed = (x: number) => {
-    // Deep pool at the outside (left), shallow point bar sloping up to the right.
-    const u = (x - 196) / (390 - 196);
-    return surface + 4 + 92 * Math.pow(1 - u, 1.6) * (u < 0 ? 0 : 1);
-  };
-  const xs = Array.from({ length: 41 }, (_, i) => 196 + (194 * i) / 40);
-  const bedPts = xs.map((x) => `${x},${Math.min(bed(x), 190)}`).join(' ');
-  parts.push(
-    small(X0, 10, 'Cut across, looking downstream', { bold: true }),
-    // Land: steep cut bank at left, the point bar rising gently at right.
-    svg('path', { d: `M${X0},${ground} L196,${ground} L196,190 L${X0},190 Z`, fill: tint(COL.land, 0.45) }),
-    svg('path', { d: `M196,190 L${bedPts.split(' ').join(' L')} L396,${surface - 6} L396,200 L196,200 Z`, fill: tint(COL.sediment, 0.5) }),
-    svg('path', { d: `M196,${surface - 3} L396,${surface + 3} L${xs.slice().reverse().map((x) => `${x},${Math.min(bed(x), 190)}`).join(' L')} Z`, fill: tint(COL.water, 0.55) }),
-    line(196, surface - 3, 380, surface + 2.5, COL.water, 2),
-    // The loop: surface toward the outside, down the cut bank, back along the bed, up over the bar.
-    arrow(330, surface + 10, 220, surface + 8, COL.flow, 2),
-    arrow(208, surface + 16, 208, 160, COL.flow, 2),
-    arrow(222, 176, 300, 128, COL.flow, 2),
-    arrow(318, 118, 336, surface + 16, COL.flow, 2),
-    small(176, 52, 'cut bank', { soft: true }),
-    small(200, 204, 'deep pool', { soft: true }),
-    small(320, 204, 'point bar', { soft: true }),
-    small(392, surface - 10, 'surface higher at the outside', { anchor: 'end', soft: true }),
-    ...wrapped(196, 234, 'Sand and gravel ride the bed flow to the inside.', 44, { soft: true }),
-  );
-  s.svg.append(...parts);
-  return { node: s.node };
-};
-
-// ---- The two pushes in a stirred cup (still) ------------------------------------------------------
-
-export const pushesStill = () => {
-  const s = still(W, 200);
-  const parts: SVGElement[] = [];
-  const x0 = 160;
-  const x1 = 296;
-  const bottom = 180;
-  const surf = (x: number) => 40 + 18 * (1 - ((x - 228) / 68) ** 2);
-  const xs = Array.from({ length: 21 }, (_, i) => x0 + (6.8 * i));
-  parts.push(
-    svg('path', { d: `M${x0},${surf(x0)} ${xs.map((x) => `L${x},${surf(x)}`).join(' ')} L${x1},${bottom} L${x0},${bottom} Z`, fill: tint(COL.water, 0.25) }),
-    svg('polyline', { points: xs.map((x) => `${x},${surf(x)}`).join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 2 }),
-    svg('path', { d: `M${x0 - 5},28 L${x0 - 5},${bottom + 5} L${x1 + 5},${bottom + 5} L${x1 + 5},28`, fill: 'none', stroke: COL.soft, 'stroke-width': 3 }),
-    small(x1 + 10, 44, 'higher at the rim', { soft: true }),
-  );
-  // At the top and at the bottom, near the right-hand wall: inward push (same) and outward swirl push (strong, then weak).
-  const row = (y: number, out: number, name: string, net: string) => {
-    const x = 250;
-    parts.push(
-      arrow(x, y - 6, x - 45, y - 6, COL.soft, 2.5),
-      arrow(x, y + 6, x + out, y + 6, COL.flow, 2.5),
-      small(14, y - 2, name, { bold: true }),
-      small(14, y + 12, net, { soft: true }),
-    );
-  };
-  row(78, 40, 'Near the top', 'out wins: water moves out');
-  row(160, 12, 'At the bottom', 'in wins: water moves in');
-  parts.push(
-    small(x1 + 10, 72, 'grey: push toward', { fill: COL.soft }),
-    small(x1 + 10, 84, 'the middle', { fill: COL.soft }),
-    small(x1 + 10, 102, 'red: the swirl’s', { fill: COL.flow }),
-    small(x1 + 10, 114, 'outward push', { fill: COL.flow }),
-  );
-  s.svg.append(...parts);
-  return { node: s.node };
-};
-
 // ---- A meander migrating across its floodplain ----------------------------------------------------
 
-/** What holds the banks, and how fast each lets the river move (bare banks = 1). */
-export const BANKS = [
-  { name: 'Forest roots', rate: 0.5 },
-  { name: 'Bare banks', rate: 1 },
-  { name: 'Riprap', rate: 0 },
-] as const;
-
-/** One state of the channel: its centreline, and the oxbow lakes it has left. */
-export interface Channel {
-  x: number[];
-  y: number[];
-  oxbows: { x: number[]; y: number[]; year: number }[];
-}
-
-/** How far a bank moves in a year for a given bend, in drawing units (bare banks). */
-export const GAIN = { k: 3, reach: 3 };
-
-/** Channel width in the model, in drawing units (drawn 5 wide, for about 50 metres). */
-export const WIDTH = 3.5;
-const DS = WIDTH * 0.5;
-const TOP = 26;
-const BOTTOM = 256;
-
-/** The starting wiggle's height and length, in drawing units. */
-export const START = { amp: 5, wave: 75 };
-
-/** The starting channel: nearly straight, with gentle wiggles a few widths high. */
-export function startChannel(): Channel {
-  const rng = makeRng(31);
-  const x: number[] = [];
-  const y: number[] = [];
-  for (let px = -300; px <= W + 40; px += DS) {
-    x.push(px);
-    y.push(141 + START.amp * (1 + 0.5 * Math.sin((2 * Math.PI * px) / 330)) * Math.sin((2 * Math.PI * px) / START.wave + 0.6) + (rng() - 0.5) * 0.6);
-  }
-  return { x, y, oxbows: [] };
-}
-
-/** Signed curvature at each node (1/units), positive turning left. */
-export function curvature(x: number[], y: number[]): number[] {
-  const n = x.length;
-  const c = new Array<number>(n).fill(0);
-  for (let i = 1; i < n - 1; i++) {
-    const ax = x[i] - x[i - 1];
-    const ay = y[i] - y[i - 1];
-    const bx = x[i + 1] - x[i];
-    const by = y[i + 1] - y[i];
-    const turn = Math.atan2(ax * by - ay * bx, ax * bx + ay * by);
-    c[i] = turn / (0.5 * (Math.hypot(ax, ay) + Math.hypot(bx, by)));
-  }
-  return c;
-}
-
-/**
- * One year of migration, after Howard and Knutson (1984): each stretch of bank
- * moves outward at a rate set by the curvature just upstream of it (a weighted
- * sum, so erosion peaks downstream of each bend's apex), times the banks'
- * strength. Then the line is respaced, and any neck narrower than a channel
- * width is cut off, leaving an oxbow.
- */
-export function stepChannel(ch: Channel, rate: number, year: number): Channel {
-  let { x, y } = ch;
-  const oxbows = ch.oxbows.slice();
-  if (rate > 0) {
-    const n = x.length;
-    const c = curvature(x, y).map((v) => v * WIDTH);
-    let sm = c;
-    for (let pass = 0; pass < 3; pass++) sm = sm.map((v, i) => (i > 0 && i < n - 1 ? (sm[i - 1] + 2 * v + sm[i + 1]) / 4 : v));
-    const decay = Math.exp(-DS / (GAIN.reach * WIDTH));
-    const nx = x.slice();
-    const ny = y.slice();
-    for (let i = 2; i < n - 2; i++) {
-      let sum = 0;
-      let wsum = 0;
-      let wgt = 1;
-      for (let j = 0; j < 40 && i - j >= 0; j++) {
-        sum += sm[i - j] * wgt;
-        wsum += wgt;
-        wgt *= decay;
-      }
-      const r1 = -1 * sm[i] + 2.5 * (sum / wsum);
-      const tx = x[i + 1] - x[i - 1];
-      const ty = y[i + 1] - y[i - 1];
-      const len = Math.hypot(tx, ty) || 1;
-      // Outward is to the right of the direction of travel when turning left.
-      const m = Math.max(-0.8, Math.min(0.8, GAIN.k * rate * r1));
-      nx[i] = x[i] + (ty / len) * m;
-      ny[i] = Math.max(TOP - 60, Math.min(BOTTOM + 60, y[i] - (tx / len) * m));
-    }
-    // A light smoothing of the line, which stands for the banks' resistance to sharp kinks.
-    x = nx.map((v, i) => (i > 0 && i < n - 1 ? v + 0.1 * rate * (nx[i - 1] - 2 * v + nx[i + 1]) : v));
-    y = ny.map((v, i) => (i > 0 && i < n - 1 ? v + 0.1 * rate * (ny[i - 1] - 2 * v + ny[i + 1]) : v));
-    // Respace: split long steps, drop short ones.
-    const rx = [x[0]];
-    const ry = [y[0]];
-    for (let i = 1; i < x.length; i++) {
-      const d = Math.hypot(x[i] - rx[rx.length - 1], y[i] - ry[ry.length - 1]);
-      if (d < DS * 0.5 && i < x.length - 1) continue;
-      if (d > DS * 1.5) {
-        rx.push((x[i] + rx[rx.length - 1]) / 2);
-        ry.push((y[i] + ry[ry.length - 1]) / 2);
-      }
-      rx.push(x[i]);
-      ry.push(y[i]);
-    }
-    x = rx;
-    y = ry;
-    // Neck cutoffs: the first pair of points far apart along the channel but closer than a width and a quarter across.
-    const near = WIDTH * 1.25;
-    const gap = Math.ceil((6 * WIDTH) / DS);
-    let cut = true;
-    while (cut) {
-      cut = false;
-      const grid = new Map<string, number[]>();
-      const key = (cx: number, cy: number) => `${cx},${cy}`;
-      x.forEach((v, i) => {
-        const k = key(Math.floor(v / near), Math.floor(y[i] / near));
-        const b = grid.get(k);
-        if (b) b.push(i);
-        else grid.set(k, [i]);
-      });
-      search: for (let i = 0; i < x.length; i++) {
-        const cx = Math.floor(x[i] / near);
-        const cy = Math.floor(y[i] / near);
-        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
-          for (const j of grid.get(key(cx + dx, cy + dy)) ?? []) {
-            if (j < i + gap || Math.hypot(x[i] - x[j], y[i] - y[j]) >= near) continue;
-            oxbows.push({ x: x.slice(i, j + 1), y: y.slice(i, j + 1), year });
-            x = [...x.slice(0, i + 1), ...x.slice(j)];
-            y = [...y.slice(0, i + 1), ...y.slice(j)];
-            cut = true;
-            break search;
-          }
-        }
-      }
-    }
-  }
-  return { x, y, oxbows };
-}
-
-/** Channel length over valley length, between the drawing's edges. */
-export function sinuosity(ch: Channel): number {
-  let len = 0;
-  let first = -1;
-  let last = -1;
-  for (let i = 1; i < ch.x.length; i++) {
-    if (ch.x[i - 1] < 0 || ch.x[i] > W) continue;
-    if (first < 0) first = i - 1;
-    last = i;
-    len += Math.hypot(ch.x[i] - ch.x[i - 1], ch.y[i] - ch.y[i - 1]);
-  }
-  return first < 0 ? 1 : len / Math.max(1, ch.x[last] - ch.x[first]);
-}
-
-export const YEARS = 400;
-
-/** The oxbows inside the drawing that have not yet filled in (younger than `age` years at `year`). */
-export const visibleOxbows = (ch: Channel, year: number, age = 160) =>
-  ch.oxbows.filter((o) => year - o.year < age && o.x.some((v, i) => v > 10 && v < W - 10 && o.y[i] > TOP && o.y[i] < BOTTOM));
-
-/** The river after `years` years with banks of the given kind, every year kept. */
-export function history(bank: number, years = YEARS): Channel[] {
-  const out = [startChannel()];
-  for (let yr = 1; yr <= years; yr++) out.push(stepChannel(out[yr - 1], BANKS[bank].rate, yr));
-  return out;
-}
+/** Firs across the floodplain, for banks held by roots. */
+const FOREST = (() => {
+  const rng = makeRng(17);
+  let d = '';
+  for (let y = TOP + 16; y < BOTTOM + 6; y += 13) for (let x = 6 + rng() * 10; x < W; x += 15 + rng() * 6) d += `M${(x - 3).toFixed(1)},${(y + rng() * 5).toFixed(1)}l3,-9l3,9Z`;
+  return d;
+})();
 
 export const migrateFigure = figure(['cutoff'], (ctx, t) => {
-  const f = frame(W, 280, 3);
+  const f = LOOK.frame(W, 300, 4);
   const clip = `mclip${Math.floor(Math.random() * 1e9)}`;
-  f.svg.append(svg('defs', {}, svg('clipPath', { id: clip }, svg('rect', { x: 0, y: TOP - 8, width: W, height: BOTTOM - TOP + 16 }))));
+  f.svg.append(svg('defs', {}, svg('clipPath', { id: clip }, svg('rect', { x: 0, y: TOP + 2, width: W, height: BOTTOM - TOP + 6 }))));
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let bank = 1;
   let year = 0;
   // Each kind of bank's years, worked out only as far as the reader has gone.
@@ -406,33 +146,37 @@ export const migrateFigure = figure(['cutoff'], (ctx, t) => {
     const scrolls: SVGElement[] = [];
     for (let yr = Math.max(25, Math.floor((year - 100) / 25) * 25); yr < year; yr += 25) {
       const old = at(yr);
-      scrolls.push(svg('path', { d: path(old.x, old.y), fill: 'none', stroke: COL.sediment, 'stroke-width': 1.2, opacity: 0.3 + 0.5 * (1 - (year - yr) / 100) }));
+      scrolls.push(svg('path', { d: path(old.x, old.y), fill: 'none', stroke: deep(COL.sediment), 'stroke-width': 1.3, opacity: 0.35 + 0.5 * (1 - (year - yr) / 100) }));
     }
     const lakes = visibleOxbows(ch, year);
     const sin = sinuosity(ch);
+    const [first, now] = [cache[bank][0], path(ch.x, ch.y)];
+    const [t0, t1] = [TOP + 2, BOTTOM + 8];
     redraw(g,
-      svg('rect', { x: 0, y: TOP - 8, width: W, height: BOTTOM - TOP + 16, fill: tint(bank === 0 ? COL.leaf : COL.land, 0.22) }),
+      box(0, t0, W, t1 - t0, bank === 0 ? '#d3e0c4' : '#e6ebdc'),
+      ...(bank === 0 ? [svg('path', { d: FOREST, fill: COL.leaf, opacity: 0.35 })] : []),
       svg('g', { 'clip-path': `url(#${clip})` },
         ...scrolls,
-        ...lakes.map((o) => svg('path', { d: path(o.x, o.y), fill: 'none', stroke: mix(COL.water, COL.leaf, (year - o.year) / 160), 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: 1 - (year - o.year) / 200 })),
-        svg('path', { d: path(ch.x, ch.y), fill: 'none', stroke: COL.water, 'stroke-width': 5, 'stroke-linejoin': 'round' }),
-        ...(bank === 2 ? [svg('path', { d: path(ch.x, ch.y), fill: 'none', stroke: COL.works, 'stroke-width': 10, opacity: 0.4 })] : []),
+        // An oxbow greens as it fills with mud and plants.
+        ...lakes.flatMap((o) => { const age = (year - o.year) / 160; const d = path(o.x, o.y); return [svg('path', { d, fill: 'none', stroke: INK.ink, 'stroke-width': 7, opacity: 0.5 * (1 - age) }), svg('path', { d, fill: 'none', stroke: '#8dbbd9', 'stroke-width': 5 }), svg('path', { d, fill: 'none', stroke: COL.leaf, 'stroke-width': 5, opacity: 0.25 + 0.6 * age })]; }),
+        ...(bank === 2 ? [svg('path', { d: now, fill: 'none', stroke: COL.works, 'stroke-width': 13, opacity: 0.55 })] : []),
+        svg('path', { d: now, fill: 'none', stroke: deep(COL.water), 'stroke-width': 7.6, 'stroke-linejoin': 'round' }),
+        svg('path', { d: now, fill: 'none', stroke: '#8dbbd9', 'stroke-width': 4.8, 'stroke-linejoin': 'round' }),
+        ...(year > 0 ? [svg('path', { d: path(first.x, first.y), fill: 'none', stroke: INK.ink, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' })] : []),
       ),
-      line(0, TOP - 8, W, TOP - 8, COL.land, 2),
-      line(0, BOTTOM + 8, W, BOTTOM + 8, COL.land, 2),
-      arrow(8, 10, 44, 10, COL.flow, 2),
-      small(50, 13, 'flow', { soft: true }),
-      small(W - 8, 13, `year ${year}`, { anchor: 'end', bold: true }),
-      small(W - 8, 276, `sinuosity ${sin.toFixed(2)}`, { anchor: 'end', soft: true }),
-      line(8, 273, 8 + 40, 273, COL.ink, 2),
-      small(54, 276, '400 m', { soft: true }),
+      rule(0, t0, W, t0), hachures(() => t1, 3, W - 3, { every: 7 }), rule(0, t1, W, t1),
+      arrow(12, 14, 50, 14, deep(COL.flow), 2.4), ink(57, 18, 'downstream', { color: deep(COL.flow) }),
+      ink(388, 19, `Year ${year}`, { anchor: 'end', as: 'title' }),
+      rule(12, 285, 52, 285, INK.ink, 2.4), soft(58, 289, '400 m'),
+      ...(year > 0 ? key(114, 289, 'where it began', INK.ink, { dash: true }) : []),
+      ink(388, 289, `sinuosity ${sin.toFixed(1)}`, { anchor: 'end' }),
     );
     if (!open()) return;
     const cut = lakes.length;
     f.readout.textContent = BANKS[bank].rate === 0
       ? 'With riprap on every bank, nothing moves however long you wait. The bends stay as they started, and the river spends its energy scouring its bed along the rock instead.'
       : cut > 0
-        ? 'A neck cutoff: a loop grew until the river broke through the narrow neck of land at its base. The old loop is left as an oxbow lake (green as it fills with mud and plants), and the channel is shorter again.'
+        ? 'A neck cutoff: a loop grew until the river broke through the neck of land at its base. The old loop is left as an oxbow lake, greener as it fills, and the channel is shorter.'
         : year === 0
           ? 'A nearly straight river with small wiggles. Play the years and watch which bank of each bend moves.'
           : `The outside of each bend is eaten away and the inside builds out as point bars (the pale lines are where the channel ran). The loops grow, lean and creep downstream${bank === 0 ? ', slowly, because roots hold the banks' : ''}.`;
@@ -476,10 +220,17 @@ export const pattern = (i: number) => (i < -0.2 ? 'meandering' : i > 0.2 ? 'brai
 const SLOPES = [0.0002, 0.0003, 0.0005, 0.0007, 0.001, 0.0015, 0.002, 0.003, 0.005, 0.007, 0.01, 0.015, 0.02];
 const SUPPLIES = [0.25, 0.35, 0.5, 0.7, 1, 1.4, 2, 2.8, 4];
 
+/** Specks of gravel over the bars. */
+const GRAVEL = (cy: number, wide: number) => {
+  const rng = makeRng(3);
+  return Array.from({ length: 170 }, () => `M${(rng() * W).toFixed(1)},${(cy + (rng() - 0.5) * (wide + 6)).toFixed(1)}h1.6v1.6h-1.6Z`).join('');
+};
+
 export const braidFigure = figure(['both'], (_ctx, t) => {
-  const f = frame(W, 260, 3);
+  const f = LOOK.frame(W, 330, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let slope = 0.001;
   let supply = 1;
   let sawBraid = false;
@@ -488,58 +239,50 @@ export const braidFigure = figure(['both'], (_ctx, t) => {
     const bi = braidIndex(slope, supply);
     const kind = pattern(bi);
     const parts: SVGElement[] = [];
-    // Plan view strip.
-    const top = 8;
-    const h = 120;
+    // The river from above.
+    const [top, h] = [30, 118];
     const cy = top + h / 2;
-    parts.push(svg('rect', { x: 0, y: top, width: W, height: h, fill: tint(COL.leaf, 0.2) }));
     const k = Math.max(0, Math.min(1, (bi + 0.6) / 1.4));
-    const bedW = 14 + 76 * k;
-    parts.push(svg('rect', { x: 0, y: cy - bedW / 2, width: W, height: bedW, fill: tint(COL.sediment, kind === 'meandering' ? 0 : 0.5) }));
+    const bedW = 26 + 78 * k;
     const rng = makeRng(5);
-    const thread = (phase: number, amp: number, wave: number, width: number, off: number) => {
-      const pts: string[] = [];
-      for (let x = 0; x <= W; x += 4) pts.push(`${x},${(cy + off + amp * Math.sin((2 * Math.PI * x) / wave + phase)).toFixed(1)}`);
-      return svg('polyline', { points: pts.join(' '), fill: 'none', stroke: COL.water, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
-    };
+    const threads: { pts: Pt[]; w: number }[] = [];
     if (kind === 'meandering') {
-      const amp = 22 + 22 * Math.min(1, (-0.2 - bi) / 0.8);
-      parts.push(svg('rect', { x: 0, y: cy - amp - 6, width: W, height: 2 * amp + 12, fill: tint(COL.land, 0.12) }));
-      parts.push(thread(0.4, amp, 120, 7, 0));
+      // A sine-generated curve, the shape real bends take: the gentler the slope, the tighter the loops.
+      const turn = 1.15 + 0.7 * Math.min(1, (-0.2 - bi) / 0.8);
+      let [x, y] = [-60, cy];
+      const pts: Pt[] = [];
+      for (let u = 0; x < W + 20 && u < 4000; u += 2) { const a = turn * Math.cos((2 * Math.PI * u) / 190); x += 2 * Math.cos(a); y += 2 * Math.sin(a); pts.push([x, y]); }
+      const mid = (Math.max(...pts.map((p) => p[1])) + Math.min(...pts.map((p) => p[1]))) / 2;
+      threads.push({ pts: pts.map(([a, b]) => [a, b - mid + cy]), w: 9 });
     } else {
       const n = kind === 'wandering' ? 2 : 3 + Math.round(3 * Math.min(1, (bi - 0.2) / 0.8));
       for (let i = 0; i < n; i++) {
-        const off = (i - (n - 1) / 2) * (bedW / n) * 0.8;
-        parts.push(thread(rng() * 6, bedW / (n + 1), 50 + 40 * rng(), kind === 'wandering' ? 5 : 3.2, off));
+        const [off, phase, wave] = [(i - (n - 1) / 2) * (bedW / n) * 0.8, rng() * 6, 80 + 50 * rng()];
+        threads.push({ pts: Array.from({ length: 101 }, (_, j) => [j * 4, cy + off + (bedW / (n + 1)) * Math.sin((2 * Math.PI * j * 4) / wave + phase)] as Pt), w: kind === 'wandering' ? 7 : 5 });
       }
     }
-    parts.push(small(6, top + 12, kind === 'braided' ? 'Braided' : kind === 'wandering' ? 'Wandering: between the two' : 'Meandering', { bold: true }));
-    // The chart: slope (up) against sediment supply (across), with the dividing line.
-    const ax = { x: 70, y: 150, w: 300, h: 80 };
-    const sx = (s: number) => ax.x + ((Math.log10(s) + Math.log10(4)) / Math.log10(16)) * ax.w;
-    const sy = (s: number) => ax.y + ax.h - ((Math.log10(s) - Math.log10(0.0002)) / 2) * ax.h;
-    const lineAt = (i: number) => {
-      const pts: string[] = [];
-      for (let k2 = 0; k2 <= 20; k2++) {
-        const sup = 0.25 * Math.pow(16, k2 / 20);
-        const s = braidSlope(BRAID_Q) * Math.pow(10, i - 0.7 * Math.log10(sup));
-        pts.push(`${sx(sup).toFixed(1)},${Math.max(ax.y, Math.min(ax.y + ax.h, sy(s))).toFixed(1)}`);
-      }
-      return pts.join(' ');
-    };
+    const wa = deep(COL.water);
+    const se = deep(COL.sediment);
     parts.push(
-      svg('rect', { x: ax.x, y: ax.y, width: ax.w, height: ax.h, fill: 'none', stroke: COL.ink, 'stroke-width': 1 }),
-      svg('polyline', { points: lineAt(0.2), fill: 'none', stroke: COL.sediment, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }),
-      svg('polyline', { points: lineAt(-0.2), fill: 'none', stroke: COL.water, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }),
-      small(ax.x + 6, ax.y + 12, 'braided', { fill: COL.sediment, bold: true }),
-      small(ax.x + ax.w - 6, ax.y + ax.h - 4, 'meandering', { anchor: 'end', fill: COL.water, bold: true }),
-      small(ax.x - 4, ax.y + 8, 'steep', { anchor: 'end', soft: true }),
-      small(ax.x - 4, ax.y + ax.h, 'gentle', { anchor: 'end', soft: true }),
-      small(ax.x - 4, ax.y + ax.h / 2 + 4, 'slope', { anchor: 'end' }),
-      small(ax.x, ax.y + ax.h + 14, 'little sediment', { soft: true }),
-      small(ax.x + ax.w, ax.y + ax.h + 14, 'a lot', { anchor: 'end', soft: true }),
-      small(ax.x + ax.w / 2, ax.y + ax.h + 14, 'sediment supply', { anchor: 'middle' }),
-      svg('circle', { cx: sx(supply), cy: sy(slope), r: 5, fill: COL.flow, stroke: '#fff', 'stroke-width': 1.5 }),
+      box(0, top, W, h, '#dfe6d6'),
+      ...(kind === 'meandering' ? [] : [box(0, cy - bedW / 2 - 5, W, bedW + 10, '#e3cfa6'), svg('path', { d: GRAVEL(cy, bedW), fill: se, opacity: 0.55 })]),
+      ...threads.map((c) => run(c.pts, wa, c.w + 3)), ...threads.map((c) => run(c.pts, '#8dbbd9', c.w)),
+      rule(0, top, W, top), rule(0, top + h, W, top + h),
+      ink(12, 20, kind === 'braided' ? 'Braided' : kind === 'wandering' ? 'Wandering, between the two' : 'Meandering', { as: 'title' }),
+      arrow(330, 15, 388, 15, deep(COL.flow), 2.4),
+    );
+    // The chart: slope against sediment supply, by equal ratios, with the zone between the two kinds of river.
+    const a = axes(LOOK, { x: 56, y: 184, w: 328, h: 104, across: { from: 0.25, to: 4, log: true, marks: [[0.25, 'little'], [1, 'ordinary'], [4, '']], name: 'sand and gravel supplied' }, up: { from: 0.2, to: 20, log: true, marks: [0.2, 1, 5, 20], name: 'slope, meters down in a kilometer' } });
+    const edge = (i: number) => Array.from({ length: 21 }, (_, j) => { const sup = 0.25 * 16 ** (j / 20); return [sup, Math.max(0.2, Math.min(20, 1000 * braidSlope(BRAID_Q) * 10 ** (i - 0.7 * Math.log10(sup))))] as const; });
+    const all = (v: number) => [[0.25, v], [4, v]] as const;
+    parts.push(
+      a.between(all(20), edge(0.2), COL.sediment, 0.3), a.between(edge(-0.2), all(0.2), COL.water, 0.26),
+      ...a.ground.slice(1),
+      a.curve(edge(0.2), se, 1.6, '5 3'), a.curve(edge(-0.2), wa, 1.6, '5 3'),
+      ink(a.X(3.7), 202, 'braided', { anchor: 'end', color: se }), ink(64, 281, 'meandering', { color: wa }),
+      soft(a.X(0.3), a.Y(1000 * braidSlope(BRAID_Q) * 10 ** (-0.7 * Math.log10(0.39))) + 4, 'wandering'),
+      soft(384, 306, 'a glacier’s worth', { anchor: 'end' }),
+      a.dot(supply, slope * 1000, COL.flow, 7),
     );
     redraw(g, ...parts);
     if (kind === 'braided') sawBraid = true;
@@ -558,44 +301,6 @@ export const braidFigure = figure(['both'], (_ctx, t) => {
   paint();
   return f.node;
 });
-
-// ---- An avulsion (still) --------------------------------------------------------------------------
-
-export const avulsionStill = () => {
-  const s = still(W, 240);
-  const parts: SVGElement[] = [];
-  const strip = (y0: number, title: string, note: string, stage: number) => {
-    // Valley floor sloping down to the right; the river on a low ridge at left-centre.
-    const ground = (x: number) => y0 + 50 + (x / W) * 14 - (stage < 2 ? 12 * Math.exp(-(((x - 130) / 34) ** 2)) : 12 * Math.exp(-(((x - 130) / 34) ** 2)));
-    const pts = Array.from({ length: 41 }, (_, i) => (W * i) / 40);
-    parts.push(svg('path', { d: `M0,${y0 + 76} ${pts.map((x) => `L${x},${ground(x).toFixed(1)}`).join(' ')} L${W},${y0 + 76} Z`, fill: tint(COL.land, 0.45) }));
-    // The old channel cut into the ridge.
-    const rc = 130;
-    const chTop = ground(rc);
-    parts.push(svg('path', { d: `M${rc - 16},${chTop} Q${rc},${chTop + 14} ${rc + 16},${chTop} Z`, fill: stage < 2 ? tint(COL.water, 0.8) : tint(COL.water, 0.25) }));
-    if (stage === 1) {
-      parts.push(
-        line(rc - 8, chTop - 2, rc + 8, chTop + 4, '#5e4130', 4),
-        line(rc - 6, chTop + 5, rc + 10, chTop - 1, '#5e4130', 4),
-        svg('path', { d: `M${rc + 16},${chTop} Q${rc + 60},${chTop - 2} ${rc + 120},${ground(rc + 140) - 2}`, fill: 'none', stroke: COL.water, 'stroke-width': 5, opacity: 0.8 }),
-        arrow(rc + 70, chTop - 8, rc + 130, ground(rc + 130) - 10, COL.flow, 2),
-        small(rc - 30, chTop - 14, 'jam', { anchor: 'end', bold: true }),
-      );
-    }
-    if (stage === 2) {
-      const nx = 300;
-      parts.push(svg('path', { d: `M${nx - 16},${ground(nx)} Q${nx},${ground(nx) + 14} ${nx + 16},${ground(nx)} Z`, fill: tint(COL.water, 0.8) }));
-      parts.push(small(nx, ground(nx) - 8, 'new channel', { anchor: 'middle', bold: true }), small(rc, chTop - 8, 'old channel, abandoned', { anchor: 'middle', soft: true }));
-    }
-    if (stage === 0) parts.push(small(rc, chTop - 18, 'river on its own ridge', { anchor: 'middle', soft: true }), small(320, ground(320) - 8, 'lower ground', { anchor: 'middle', soft: true }));
-    parts.push(label(6, y0 + 12, title, { bold: true }), small(W - 6, y0 + 12, note, { anchor: 'end', soft: true }));
-  };
-  strip(0, '1. Building up', 'gravel on its bed, sand on its banks', 0);
-  strip(80, '2. A flood and a jam', 'water spills over the side', 1);
-  strip(160, '3. Avulsion', 'the river takes the low ground', 2);
-  s.svg.append(...parts);
-  return { node: s.node };
-};
 
 export const figures: Record<string, FigureFactory> = {
   'meanders-teacup': teacupFigure,

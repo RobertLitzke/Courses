@@ -2,9 +2,12 @@
 // species against disturbance, and a fire regime with and without suppression.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider, toggles } from './kit';
+import { block, chart, deep, key, path, rule } from './chart';
+import { COL, figure, guessFirst, player, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -21,7 +24,7 @@ export const WEEDS = [
   { name: 'Gigartina', arrive: 2, gone: Infinity, color: '#5e2140' },
 ] as const;
 
-/** The seaweeds' arrival and exclusion times, with or without the trade-off between colonising fast and competing well. */
+/** The seaweeds' arrival and exclusion times, with or without the trade-off between colonizing fast and competing well. */
 const weeds = (tradeoff: boolean) => tradeoff
   ? WEEDS
   : WEEDS.map((w, i) => (i === WEEDS.length - 1 ? { ...w, arrive: 0.1 } : i === 0 ? { ...w, gone: 0.3 } : { ...w, gone: w.arrive }));
@@ -41,39 +44,60 @@ export const kindsAt = (age: number, tradeoff = true) => weeds(tradeoff).filter(
 
 const RATES = Array.from({ length: 61 }, (_, i) => 0.02 * 10 ** (i / 20));
 
+/** A boulder and the weeds on it, each kind a band of its own over the top. */
+function boulder(x: number, y: number, kinds: readonly { color: string }[]): SVGElement[] {
+  const wide = 42 / Math.max(1, kinds.length);
+  return [
+    path(`M${x - 24},${y + 11} Q${x - 25},${y - 13} ${x - 5},${y - 16} Q${x + 21},${y - 17} ${x + 24},${y + 3} Q${x + 24},${y + 11} ${x + 18},${y + 11} Z`, COL.rock),
+    ...kinds.flatMap((w, k) => [0, 1, 2].map((j) => {
+      const px = x - 21 + (k + 0.2 + j * 0.3) * wide;
+      const top = y - 13 + Math.abs(px - x + 2) ** 2 * 0.022;
+      return path(`M${px.toFixed(1)},${(top + 13 - j * 2).toFixed(1)} q${-3 - j},-7 ${j - 1},-15 q${4 - j},7 ${2 - j},15 Z`, w.color, { stroke: w.color, 'stroke-width': Math.min(4, wide * 0.2).toFixed(1), 'stroke-linejoin': 'round' });
+    })),
+  ];
+}
+
+/**
+ * What the reader should be able to work out: a boulder left alone fills up
+ * with the best competitor, one flipped all the time holds only the fastest
+ * arrival, and in between both sorts share. The field shows it boulder by
+ * boulder; the curve, drawn once the guess is in, gives the average.
+ */
 export const bouldersFigure = figure(['hump'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 278, 4);
   const g = svg('g');
   f.svg.append(g);
   let rate = 0.03;
   let tradeoff = true;
   const tried = new Set<string>();
   const paint = () => {
-    // A field of 18 boulders, each flipped at random: ages drawn from the same seed every time.
+    const { ink, soft } = LOOK;
+    // A field of 12 boulders, each flipped at random: ages drawn from the same seed every time.
     const rng = makeRng(1979);
-    const boulders = Array.from({ length: 18 }, (_, i) => {
-      const age = -Math.log(1 - rng()) / rate;
-      const kinds = kindsAt(age, tradeoff);
-      const x = 22 + (i % 6) * 36;
-      const y = 40 + Math.floor(i / 6) * 58;
-      return [
-        svg('ellipse', { cx: x, cy: y, rx: 15, ry: 11, fill: COL.rock }),
-        ...kinds.map((w, k) => svg('circle', { cx: x - 9 + k * 4.5, cy: y - 3 + (k % 2) * 5, r: 3.4, fill: w.color })),
-        small(x, y + 24, String(kinds.length), { anchor: 'middle', soft: true }),
-      ];
+    const field = Array.from({ length: 12 }, (_, i) => {
+      const kinds = kindsAt(-Math.log(1 - rng()) / rate, tradeoff);
+      const [x, y] = [32 + (i % 4) * 55, 48 + Math.floor(i / 4) * 62];
+      return [...boulder(x, y, kinds), soft(x, y + 26, String(kinds.length), { anchor: 'middle' })];
     }).flat();
-    const a = axes({ x: 250, y: 22, w: 140, h: 150, xmin: 0, xmax: 60, ymin: 0, ymax: 4, xticks: [], yticks: [0, 1, 2, 3, 4], ylabel: 'kinds a boulder', ink: COL.ink, grid: COL.grid });
-    const xOf = (r: number) => (Math.log10(r / 0.02) / 3) * 60;
+    const a = chart({
+      x: 250, y: 42, w: 120, h: 146,
+      across: { from: 0.02, to: 20, log: true, marks: [[0.02, '50 yr'], [1, '1 yr'], [20, '18 days']], name: 'time between flips' },
+      up: { from: 0, to: 4, marks: [0, 1, 2, 3, 4] },
+    });
     redraw(g,
-      ...boulders,
-      ...a.parts,
-      a.path(RATES.map((r) => [xOf(r), richness(r, tradeoff)]), COL.model, 2.2),
-      svg('circle', { cx: a.X(xOf(rate)), cy: a.Y(richness(rate, tradeoff)), r: 4.5, fill: COL.heat }),
-      small(250, 186, 'flipped rarely', { soft: true }),
-      small(390, 198, 'often', { anchor: 'end', soft: true }),
-      ...legend(10, 212, WEEDS.slice(0, 3).map((w) => ({ text: w.name, color: w.color, dot: true }))),
-      ...legend(10, 228, WEEDS.slice(3).map((w) => ({ text: w.name, color: w.color, dot: true }))),
-      small(392, 228, 'A model', { anchor: 'end', soft: true }),
+      ink(8, 20, 'Kinds of seaweed on each'),
+      ...field,
+      ink(230, 20, 'Average on a boulder'),
+      ...a.ground,
+      ...(open() ? [
+        ...a.ridge(RATES.map((r) => [r, richness(r, tradeoff)] as const), COL.model, { fill: 0.35 }),
+        a.dot(rate, richness(rate, tradeoff), COL.heat, 5),
+        ink(a.X(rate) + (rate > 0.6 ? -9 : 9), a.Y(richness(rate, tradeoff)) - 9, richness(rate, tradeoff).toFixed(1), { anchor: rate > 0.6 ? 'end' : 'start' }),
+      ] : [soft(a.X(0.63), 118, 'after your guess', { anchor: 'middle' })]),
+      soft(8, 246, 'First to arrive'),
+      ...key(94, 246, WEEDS.slice(0, 3).map((w) => ({ text: w.name, color: w.color, as: 'patch' as const })), { gap: 8 }),
+      soft(8, 266, 'and last'),
+      ...key(94, 266, WEEDS.slice(3).map((w) => ({ text: w.name === 'Gigartina' ? 'Gigartina, best competitor' : w.name, color: w.color, as: 'patch' as const })), { gap: 8 }),
     );
     if (!open()) return;
     const r = richness(rate, tradeoff);
@@ -85,7 +109,7 @@ export const bouldersFigure = figure(['hump'], (_ctx, t) => {
       : level === 'low'
         ? `Boulders flipped once in ${Math.round(1 / rate)} years: Gigartina has crowded out nearly everything. ${r.toFixed(1)} kinds a boulder.`
         : level === 'high'
-          ? `Flipped about ${rate.toFixed(0)} times a year: only sea lettuce, the fastest coloniser, gets a hold. ${r.toFixed(1)} kinds a boulder.`
+          ? `Flipped about ${rate.toFixed(0)} times a year: only sea lettuce, the fastest colonizer, gets a hold. ${r.toFixed(1)} kinds a boulder.`
           : `Flipped every ${rate >= 1 ? `${Math.round(12 / rate)} months` : `${Math.round(1 / rate)} years`} or so: boulders of every age, and early and late kinds together. ${r.toFixed(1)} kinds a boulder${r > best - 0.15 ? ', near the most' : ''}.`;
     if (tried.size === 3) t.done();
   };
@@ -146,33 +170,65 @@ export function fireYears(o: Fires): { fuel: number[]; burns: Burn[] } {
 /** Fuel above which a fire climbs into the crowns and kills the old trees. */
 export const CROWN = 25;
 
+/** A tongue of flame, `size` tall, its foot at (x, y). */
+const flame = (x: number, y: number, size: number, color: string) => svg('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / 20).toFixed(3)})` },
+  path('M0,0 C-9,-1 -9,-9 -4,-13 C-4,-9 -1,-10 -1,-14 C-1,-17 0,-19 2,-21 C2,-14 9,-12 7,-5 C6,-1 4,0 0,0 Z', color),
+  path('M0,-1 C-4,-2 -3,-7 0,-10 C1,-7 4,-6 3,-3 C2,-1 1,-1 0,-1 Z', '#f7dc8c'));
+
+/**
+ * What the reader should be able to work out: a fire's harm is set by the fuel
+ * it meets, so putting out the small ones saves up for one that nobody can.
+ * The stand on top is the forest in the chosen year, its brush as deep as the
+ * fuel; the hill below is the fuel, and each flame a fire.
+ */
 export const fireFigure = figure(['suppress'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 296, 3);
   const g = svg('g');
   f.svg.append(g);
   const o: Fires = { suppress: false, growth: 1 };
   let year = 0;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const run = fireYears(o);
-    const a = axes({ x: 40, y: 20, w: 346, h: 150, xmin: 0, xmax: 200, ymin: 0, ymax: 60, xticks: [0, 50, 100, 150, 200], yticks: [0, 20, 40, 60], xlabel: 'years', ylabel: 'fuel on the ground, tonnes per hectare', ink: COL.ink, grid: COL.grid });
+    const a = chart({ x: 34, y: 120, w: 350, h: 128, across: { from: 0, to: 200, marks: [0, 50, 100, 150, 200], name: 'years' }, up: { from: 0, to: 60, marks: [0, 20, 40, 60] } });
     const upto = Math.round(year);
     const burns = run.burns.filter((b) => b.year <= upto);
+    const now = burns.find((b) => b.year === upto);
+    const crown = burns.filter((b) => b.fuel > CROWN).pop();
+    const since = crown ? upto - crown.year : Infinity;
+    const floor = 80;
+    const deepAs = Math.max(1, run.fuel[upto] * 0.42);
+    const rng = makeRng(4);
+    const stand = Array.from({ length: 13 }, (_, i) => {
+      const x = 22 + i * 29.7 + (rng() - 0.5) * 8;
+      const tall = 60 + rng() * 10;
+      return crown
+        ? [rule(x, floor, x + 1, floor - tall * 0.78, '#3a332c', 2.6), rule(x, floor - tall * 0.5, x + 6, floor - tall * 0.58, '#3a332c', 1.4), shape('spruce', x + 12, floor, Math.min(34, 3 + since * 0.5), COL.plant)]
+        : [shape('spruce', x, floor, tall, '#3c6b34', { tall: 1 })];
+    }).flat();
     redraw(g,
-      ...a.parts,
-      svg('rect', { x: a.X(0), y: a.Y(60), width: a.X(200) - a.X(0), height: a.Y(CROWN) - a.Y(60), fill: COL.heat, opacity: 0.07 }),
-      small(a.X(4), a.Y(CROWN) - 4, 'crown fire: the old trees die', { fill: COL.heat }),
-      o.suppress ? line(a.X(100), a.Y(0), a.X(100), a.Y(60), COL.ink, 1, { 'stroke-dasharray': '4 3' }) : null,
-      o.suppress ? small(a.X(100) + 4, a.Y(56), 'fires put out from here', { soft: true }) : null,
-      a.path(run.fuel.slice(0, upto + 1).map((v, i) => [i, v]), COL.soil, 1.8),
-      ...burns.map((b) => svg('circle', { cx: a.X(b.year), cy: a.Y(Math.min(60, b.fuel)), r: 2 + Math.sqrt(b.fuel) * 0.9, fill: b.fuel > CROWN ? COL.heat : COL.sun, opacity: 0.85 })),
-      ...legend(40, 212, [{ text: 'fuel', color: COL.soil }, { text: 'ground fire', color: COL.sun, dot: true }, { text: 'crown fire', color: COL.heat, dot: true }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      ...stand,
+      path(`M0,${floor} ${Array.from({ length: 41 }, (_, i) => `L${i * 10},${(floor - deepAs * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7)))).toFixed(1)}`).join(' ')} L400,${floor} Z`, COL.soil, { opacity: 0.85 }),
+      rule(0, floor, W, floor, '#5e4a33', 2),
+      ...(now ? Array.from({ length: 14 }, (_, i) => flame(14 + i * 28.6, floor, now.fuel > CROWN ? 58 : 12 + now.fuel * 0.6, now.fuel > CROWN ? COL.heat : '#d98a2b')) : []),
+      ink(34, 111, 'Fuel on the ground, tonnes per hectare'),
+      ...a.ground,
+      block(34, a.Y(60), 350, a.Y(CROWN) - a.Y(60), COL.heat, { opacity: 0.1 }),
+      a.level(CROWN, COL.heat),
+      soft(40, a.Y(CROWN) - 6, 'crown fire: the old trees die', { color: deep(COL.heat) }),
+      ...(o.suppress ? [a.moment(100, LOOK.color.ink), soft(a.X(100) - 5, a.Y(60) + 14, 'fires put out from here', { anchor: 'end' })] : []),
+      ...a.ridge(run.fuel.slice(0, upto + 1).map((v, i) => [i, Math.min(60, v)] as const), COL.soil),
+      ...burns.map((b) => flame(a.X(b.year), a.Y(Math.min(60, b.fuel)) + 3, 9 + Math.sqrt(b.fuel) * 2.6, b.fuel > CROWN ? COL.heat : '#d98a2b')),
+      flame(40, 291, 14, '#d98a2b'), soft(52, 288, 'ground fire'),
+      flame(138, 291, 18, COL.heat), soft(152, 288, 'crown fire'),
     );
     const before = run.burns.filter((b) => b.year < 100 && b.year <= upto);
     const after = run.burns.filter((b) => b.year >= 100 && b.year <= upto);
     const big = after.filter((b) => b.fuel > CROWN).length;
-    f.readout.textContent = upto < 100
-      ? `Year ${upto}: ${before.length} fires so far, each small, every ${before.length ? Math.round(upto / before.length) : '?'} years or so. Fuel never builds up far.`
+    f.readout.textContent = !before.length || upto < 10
+      ? `Year ${upto}: dead needles, branches and young trees are building up as fuel. Press Play.`
+      : upto < 100
+      ? `Year ${upto}: ${before.length} fire${before.length === 1 ? '' : 's'} so far, each small, every ${Math.round(upto / before.length)} years or so. Fuel never builds up far.`
       : `Year ${upto}: since year 100, ${after.length} fire${after.length === 1 ? '' : 's'}${o.suppress ? `, against ${run.burns.filter((b) => b.year < 100).length} in the first century` : ''}; ${big} of them crown fire${big === 1 ? '' : 's'}. ${o.suppress ? 'Putting fires out lets fuel pile up until one can’t be stopped.' : 'Frequent small fires keep the fuel down.'}`;
     if (o.suppress && upto >= 190) t.done();
   };

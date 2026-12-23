@@ -4,8 +4,10 @@
 // timeline and the "I found a bat" key are live charts in the lesson's JSON.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, count, figure, type FigureFactory, frame, guessFirst, player, slider, tint, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, count, figure, type FigureFactory, guessFirst, player, slider } from './kit';
+import { LOOK } from './look';
+import { chart, key, para } from './parts';
 
 const W = 400;
 
@@ -67,38 +69,45 @@ const phase = (day: number) =>
           : day < 245 ? 'The colony is leaving for Mexico.'
             : 'Nearly all have gone south.';
 
+// What the reader should be able to work out: the catch peaks in August, after
+// the nursing mothers' hungriest weeks, because by then the young hunt too:
+// more mouths, not bigger appetites.
 export const bridgeFigure = figure(['peak'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 266, 3);
   const g = svg('g');
   f.svg.append(g);
   let mothers = 750_000;
   let now = 0;
   let passed = false;
+  const firsts = [0, 31, 61, 92, 122, 153, 184, 214, 245];
+  const ax = chart({
+    x: 40, y: 38, w: 322, h: 160,
+    across: { from: 0, to: SEASON_DAYS, marks: ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((m, i) => [firsts[i], m] as const) },
+    up: { from: 0, to: 12, marks: [[0, '0'], [4, '4 t'], [8, '8 t'], [12, '12 t']], name: 'insects eaten a night' },
+  });
+  const days = Array.from({ length: SEASON_DAYS + 1 }, (_, d) => d);
+  const bat = COL.call;
+  const word = LOOK.deep(bat);
   const paint = () => {
-    const ax = axes({
-      x: 44, y: 24, w: 316, h: 150, xmin: 0, xmax: SEASON_DAYS, ymin: 0, ymax: 12,
-      xticks: [0, 31, 61, 92, 122, 153, 184, 214, 245], xfmt: (d) => ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'][[0, 31, 61, 92, 122, 153, 184, 214, 245].indexOf(d)] ?? '',
-      yticks: [0, 4, 8, 12], yfmt: (v) => `${v} t`, ylabel: 'insects eaten a night', ink: COL.ink, grid: COL.grid,
-    });
-    const days = Array.from({ length: SEASON_DAYS + 1 }, (_, d) => d);
     const nights = days.map((d) => bridgeNight(mothers, d));
     const shown = days.filter((d) => d <= now);
-    const batY = (n: number) => ax.Y((n / 2_000_000) * 12);
-    const area = shown.length > 1
-      ? svg('path', { d: `M${ax.X(0)},${ax.Y(0)} ${shown.map((d) => `L${ax.X(d)},${ax.Y(nights[d].kg / 1000)}`).join(' ')} L${ax.X(now)},${ax.Y(0)} Z`, fill: tint(COL.moth, 0.35) })
-      : null;
     const tonight = nights[Math.round(now)];
+    const eaten = shown.map((d) => [d, nights[d].kg / 1000] as const);
+    // The young's share of the catch, on top of the mothers'.
+    const byMothers = shown.map((d) => [d, (nights[d].kg - nights[d].young * BRIDGE.youngGrams / 1000) / 1000] as const);
+    const label = now > 215 ? 'end' : 'start';
     redraw(g,
-      ...ax.parts,
-      area,
-      ax.path(shown.map((d) => [d, nights[d].kg / 1000] as const), COL.moth, 2.2),
-      ax.path(shown.map((d) => [d, (nights[d].bats / 2_000_000) * 12] as const), COL.bat, 1.6, { 'stroke-dasharray': '4 3' }),
-      small(ax.X(SEASON_DAYS) + 4, batY(2_000_000) + 3, '2M', { fill: COL.bat }),
-      small(ax.X(SEASON_DAYS) + 4, batY(1_000_000) + 3, '1M', { fill: COL.bat }),
-      small(ax.X(SEASON_DAYS) + 4, ax.Y(0) + 3, '0', { fill: COL.bat }),
-      small(ax.X(SEASON_DAYS), 14, 'bats (dashed)', { anchor: 'end', fill: COL.bat }),
-      line(ax.X(now), ax.Y(0), ax.X(now), ax.Y(12), COL.soft, 1, { 'stroke-dasharray': '2 3' }),
-      ...wrapped(44, 208, 'A model: arrivals, births and appetites in round numbers.', 70, { soft: true }),
+      ...ax.ground,
+      ax.between(byMothers, [[0, 0], [now, 0]], COL.moth, 0.32),
+      ax.between(eaten, byMothers, COL.moth, 0.72),
+      ax.curve(eaten, LOOK.deep(COL.moth), 2.8),
+      ax.curve(shown.map((d) => [d, (nights[d].bats / 2_000_000) * 12] as const), bat, 2.2, '6 4'),
+      ...[[2, '2M'], [1, '1M'], [0, '0']].map(([v, s]) => LOOK.soft(368, ax.Y(Number(v) * 6) + 4, String(s), { color: word })),
+      LOOK.ink(388, 30, 'bats', { anchor: 'end', color: word }),
+      svg('path', { d: `M${ax.X(now)},${ax.Y(0)} V${ax.Y(12)}`, stroke: LOOK.color.ink, 'stroke-width': 1.3, opacity: 0.6 }),
+      ...(open() && now > 0 ? [ax.dot(now, tonight.kg / 1000, COL.moth, 5.5), LOOK.ink(ax.X(now) + (label === 'end' ? -10 : 8), 54, `${(tonight.kg / 1000).toFixed(1)} t`, { as: 'title', anchor: label, edge: LOOK.paper[0] })] : []),
+      ...key(12, 239, [{ text: 'eaten by mothers', color: '#e0bf93', as: 'box' }, { text: 'by the young', color: '#cf9a4c', as: 'box' }, { text: 'bats', color: bat, as: 'dash' }]),
+      LOOK.soft(12, 257, 'A model: arrivals, births, appetites in round numbers.'),
     );
     if (!open()) return;
     const tonnes = tonight.kg / 1000;
@@ -125,48 +134,55 @@ export const bridgeFigure = figure(['peak'], (ctx, t) => {
 
 // ---- Shutting bats out (still) -------------------------------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: a one-way door lets bats leave
+ * and not come back, so it must not go up while pups that cannot fly are
+ * inside, nor while bats are asleep for the winter.
+ */
 export const exclusionStill = () => {
-  const s = still(W, 250);
-  const parts: SVGElement[] = [];
-  // A wall and the eave above it, with a gap the bats use.
-  parts.push(
-    svg('rect', { x: 20, y: 30, width: 150, height: 150, fill: tint(COL.rock, 0.25), stroke: COL.soft, 'stroke-width': 1 }),
-    svg('path', { d: 'M10,30 L180,30 L180,22 L10,22 Z', fill: COL.rock }),
-    line(20, 48, 170, 48, COL.ink, 1),
-    small(26, 44, 'gap under the eave', { soft: true }),
-    // The one-way tube: open at the bottom, bats drop out but cannot climb back.
-    svg('path', { d: 'M110,48 L130,48 L136,120 L104,120 Z', fill: 'none', stroke: COL.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }),
-    small(140, 84, 'netting', { soft: true }),
-    small(140, 96, 'or a tube', { soft: true }),
-    arrow(120, 108, 120, 150, COL.good, 2),
-    svg('ellipse', { cx: 120, cy: 160, rx: 9, ry: 4, fill: COL.bat }),
-    small(40, 140, 'out at dusk', { fill: COL.good, bold: true }),
-    arrow(62, 70, 100, 56, COL.bad, 1.6),
-    label(76, 66, '✕', { fill: COL.bad, bold: true }),
-    small(28, 82, 'no way back in', { fill: COL.bad }),
-    ...wrapped(20, 198, 'A one-way door over the gap. Leave it a week, then seal every gap.', 30, { soft: true }),
+  const s = LOOK.still(W, 326);
+  const [good, bad, cold] = [LOOK.deep(COL.good), LOOK.deep(COL.bad), LOOK.deep(COL.cold)];
+  const flat = (x: number, y: number, k = 1) => svg('path', { d: 'M0,-3 C3,-9 6,-9 8,-6 C12,-12 20,-12 26,-3 C20,-4 17,-1 15,3 C11,0 7,2 4,6 L0,9 L-4,6 C-7,2 -11,0 -15,3 C-17,-1 -20,-4 -26,-3 C-20,-12 -12,-12 -8,-6 C-6,-9 -3,-9 0,-3 Z', transform: `translate(${x} ${y}) scale(${k})`, fill: COL.bat });
+  const arrowTo = (d: string, color: string, head: string) => [svg('path', { d, fill: 'none', stroke: color, 'stroke-width': 2.6, 'stroke-linecap': 'round' }), svg('path', { d: head, fill: 'none', stroke: color, 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })];
+  // The door, from the side of the house: a wall, the eave over it, and the gap the bats use.
+  s.svg.append(
+    svg('rect', { x: 20, y: 40, width: 172, height: 150, fill: '#b9adc0', opacity: 0.55 }),
+    svg('path', { d: Array.from({ length: 8 }, (_, i) => `M20,${70 + i * 16} H192`).join(''), stroke: '#8f8299', 'stroke-width': 0.8, opacity: 0.6 }),
+    svg('rect', { x: 20, y: 40, width: 172, height: 15, fill: '#1c1330' }),
+    svg('path', { d: 'M8,40 L20,20 H192 L204,40 Z', fill: '#6f6380' }),
+    LOOK.cream(26, 52, 'gap under the eave'),
+    // Netting, fixed at the top and sides and open at the bottom.
+    svg('path', { d: 'M142,48 H178 L184,142 H136 Z', fill: '#ffffff', 'fill-opacity': 0.45, stroke: LOOK.color.ink, 'stroke-width': 1.6 }),
+    svg('path', { d: 'M140,64 H179 M140,80 H180 M139,96 H181 M138,112 H182 M137,128 H183 M151,48 L148,142 M160,48 V142 M169,48 L172,142', stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.45 }),
+    ...arrowTo('M160,74 V162', good, 'M153,155 L160,163 L167,155'),
+    flat(160, 178, 0.9),
+    LOOK.ink(128, 166, 'out at dusk', { anchor: 'end', color: good }),
+    LOOK.soft(130, 118, 'netting or a tube,', { anchor: 'end', color: LOOK.color.ink }), LOOK.soft(130, 132, 'open below', { anchor: 'end', color: LOOK.color.ink }),
+    ...arrowTo('M78,96 Q104,90 118,64', bad, 'M109,69 L119,62 L121,74'),
+    svg('path', { d: 'M94,75 l14,14 m0,-14 l-14,14', stroke: bad, 'stroke-width': 3, 'stroke-linecap': 'round' }),
+    LOOK.ink(26, 74, 'no way', { color: bad }), LOOK.ink(26, 89, 'back in', { color: bad }),
+    ...para(216, 40, 'A one-way door over the gap. Leave it a week, then seal every gap.', 25, { strong: true, step: 17 }),
+    ...para(216, 122, 'Once the net hangs over the gap, a bat can drop out below it but cannot find its way back up.', 27),
   );
   // When to do it: a year in Washington.
-  const x0 = 200;
-  const w = 190;
-  const mw = w / 12;
-  parts.push(label(x0, 40, 'When to shut them out', { bold: true }));
+  const [x0, mw] = [12, 31.4];
   const not = [5, 6, 7];
   const winter = [10, 11, 0, 1, 2];
+  s.svg.append(LOOK.ink(12, 216, 'When to shut them out', { as: 'title' }));
   for (let m = 0; m < 12; m++) {
-    const fill = not.includes(m) ? COL.bad : winter.includes(m) ? COL.cold : COL.good;
-    parts.push(
-      svg('rect', { x: x0 + m * mw, y: 54, width: mw - 1, height: 22, fill: tint(fill, 0.55) }),
-      small(x0 + m * mw + mw / 2, 90, 'JFMAMJJASOND'[m], { anchor: 'middle' }),
+    const [fill, mark] = not.includes(m) ? [COL.bad, '✕'] : winter.includes(m) ? [COL.cold, '✕'] : [COL.good, '✓'];
+    s.svg.append(
+      svg('rect', { x: x0 + m * mw, y: 226, width: mw - 2, height: 24, rx: 2, fill, opacity: 0.8 }),
+      LOOK.ink(x0 + (m + 0.5) * mw - 1, 242.5, mark, { anchor: 'middle', color: '#ffffff' }),
+      LOOK.soft(x0 + (m + 0.5) * mw - 1, 265, 'JFMAMJJASOND'[m], { anchor: 'middle' }),
     );
   }
-  parts.push(
-    svg('rect', { x: x0, y: 110, width: 10, height: 10, fill: tint(COL.good, 0.55) }), small(x0 + 16, 119, 'yes: no pups, bats active'),
-    svg('rect', { x: x0, y: 130, width: 10, height: 10, fill: tint(COL.bad, 0.55) }), small(x0 + 16, 139, 'no: pups that cannot fly yet'),
-    svg('rect', { x: x0, y: 150, width: 10, height: 10, fill: tint(COL.cold, 0.55) }), small(x0 + 16, 159, 'no: bats may be hibernating'),
-    ...wrapped(x0, 186, 'Roughly June to mid August in Washington; check local advice, since the dates shift with the climate.', 36, { soft: true }),
+  s.svg.append(
+    LOOK.ink(12, 284, '✓ no pups, bats active', { color: good }),
+    LOOK.ink(166, 284, '✕ summer: pups cannot fly yet', { color: bad }),
+    LOOK.ink(12, 300, '✕ winter: may be hibernating', { color: cold }),
+    LOOK.soft(12, 317, 'No in Washington from June to mid August; check local advice.'),
   );
-  s.svg.append(...parts);
   return { node: s.node };
 };
 

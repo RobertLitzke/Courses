@@ -2,8 +2,11 @@
 // share passed up at each step, and the ocean's upside-down pyramid of mass.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { big, COL, figure, frame, guessFirst, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { block, deep, path, rule } from './chart';
+import { big, COL, figure, guessFirst, slider, toggles } from './kit';
+import { LIT, LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -20,30 +23,48 @@ export const levels = (share: number) => NAMES.map((_, i) => PLANTS * share ** i
 /** How many levels get enough energy to live on. */
 export const supported = (share: number) => levels(share).filter((e) => e >= ENOUGH).length;
 
+const amount = (v: number) => (v >= 10 ? big(v) : v < 0.1 ? 'under 0.1' : v.toFixed(1));
+
+/**
+ * What the reader should be able to work out: why chains stop at four or five
+ * levels. Each step's pale wedge is the share that leaves as heat, so the bar
+ * above it is all that is left to live on. Until the guess is in, only the two
+ * levels the question gives are drawn.
+ */
 export const pyramidFigure = figure(['five'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
   let share = 0.1;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const e = levels(share);
     const n = supported(share);
-    const cx = 130;
-    const rows = e.map((v, i) => {
-      const y = 190 - i * 40;
-      const w = Math.max(2, (v / PLANTS) * 220);
-      const alive = v >= ENOUGH;
-      return [
-        svg('rect', { x: cx - w / 2, y, width: w, height: 26, fill: COLORS[i], opacity: alive ? 0.9 : 0.25, rx: 2 }),
-        small(cx + Math.max(w / 2, 4) + 6, y + 11, NAMES[i], { bold: true, fill: alive ? COL.ink : COL.soft }),
-        small(cx + Math.max(w / 2, 4) + 6, y + 23, alive ? `${v >= 10 ? big(v) : v.toFixed(1)} units` : `${v < 0.1 ? '<0.1' : v.toFixed(1)}: too little to live on`, { soft: true }),
-        i < e.length - 1 && alive ? small(392, y + 18, `heat ${big(v * (1 - share))}`, { anchor: 'end', fill: COL.heat }) : null,
-      ];
-    }).flat();
+    const known = open();
+    const cx = 122;
+    const wide = (v: number) => Math.max(2.4, (v / PLANTS) * 224);
+    const high = 25;
     redraw(g,
-      ...rows,
-      label(392, 22, 'lost as heat each year', { anchor: 'end', fill: COL.heat, size: 'small', bold: true }),
-      small(10, 230, `Widths to scale. A level needs ${ENOUGH} units to keep its animals alive. A model.`, { soft: true }),
+      soft(392, 20, 'lost as heat each year', { anchor: 'end', color: deep(COL.heat) }),
+      ...e.flatMap((v, i) => {
+        const y = 204 - i * 45;
+        const w = wide(v);
+        const alive = v >= ENOUGH;
+        const x = cx + w / 2 + 8;
+        if (!known && i > 1) return [ink(x - w / 2 + 8, y + 17, `${NAMES[i]}: ?`, { color: LOOK.color.soft })];
+        const next = e[i + 1];
+        return [
+          ...(next !== undefined && alive && (known || i === 0) ? [
+            path(`M${cx - w / 2},${y} L${cx + w / 2},${y} L${cx + wide(next) / 2},${y - 20} L${cx - wide(next) / 2},${y - 20} Z`, COL.heat, { opacity: 0.16 }),
+            soft(392, y - 5, big(v - next), { anchor: 'end', color: deep(COL.heat) }),
+          ] : []),
+          block(cx - w / 2, y, w, high, COLORS[i], { rx: 1.5, opacity: alive ? 0.92 : 0.3 }),
+          ink(x, y + (i ? 10 : 5), NAMES[i], alive ? {} : { color: LOOK.color.soft }),
+          soft(x, y + (i ? 24 : 19), alive ? `${amount(v)} units` : `${amount(v)}: too little to live on`),
+        ];
+      }),
+      rule(10, 229.5, 392, 229.5, LOOK.color.ink, 1.2),
+      soft(10, 250, `Widths to scale. A level needs ${ENOUGH} units to live on.`),
     );
     if (!open()) return;
     f.readout.textContent = `With ${Math.round(share * 100)}% passed up at each step, ${big(PLANTS)} units of plant become ${e.slice(1, 4).map((v) => (v >= 10 ? big(v) : v.toFixed(1))).join(', then ')}. ${n} level${n === 1 ? '' : 's'} can live on it; the rest leaves as heat.`;
@@ -74,30 +95,43 @@ const SEA = [
 /** The mass standing in the water at any moment: what each level makes in a year times how long it lasts. */
 export const standing = (algaeDays: number) => SEA.map((l, i) => l.made * (i === 0 ? algaeDays / 365 : l.life!));
 
+/**
+ * What the reader should be able to work out: a level that is eaten as fast as
+ * it grows can weigh less than its eaters at any moment, and still feed them,
+ * because what is made in a year always shrinks upward.
+ */
 export const standingFigure = figure(['flip'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 236, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale } = LOOK;
+  const COLORS_LIT = [LIT.plant, LIT.prey, LIT.water];
   let days = 365;
   let flows = false;
   const paint = () => {
     const mass = standing(days);
-    const top = Math.max(...mass, 1);
-    const side = (cx: number, values: number[], title: string, unit: string, scale: number) => [
-      label(cx, 20, title, { anchor: 'middle', bold: true }),
-      ...values.map((v, i) => {
-        const y = 160 - i * 50;
-        const w = Math.max(2, (v / scale) * 170);
-        return [
-          svg('rect', { x: cx - w / 2, y, width: w, height: 30, fill: SEA[i].color, opacity: 0.88, rx: 2 }),
-          small(cx, y + 44, `${SEA[i].name}: ${v >= 10 ? big(v) : v.toFixed(1)} ${unit}`, { anchor: 'middle' }),
-        ];
-      }).flat(),
-    ];
+    const side = (cx: number, values: number[], title: string) => {
+      const top = Math.max(...values);
+      return [
+        cream(cx, 24, title, { anchor: 'middle' }),
+        ...values.flatMap((v, i) => {
+          const y = 168 - i * 58;
+          const w = Math.max(2.4, (v / top) * 178);
+          const words = `${SEA[i].name}: ${v >= 10 ? big(v) : v.toFixed(1)} t`;
+          return [
+            block(cx - w / 2, y, w, 26, COLORS_LIT[i], { rx: 1.5 }),
+            pale(cx, y + 41, words, { anchor: 'middle', color: LOOK.color.cream }),
+          ];
+        }),
+      ];
+    };
     redraw(g,
-      ...(flows
-        ? [...side(100, mass, 'Mass in the water now', 't', top), ...side(300, SEA.map((l) => l.made), 'Made each year', 't', 1000), line(200, 30, 200, 210, COL.grid, 1)]
-        : side(200, mass, 'Mass in the water now', 'tonnes', top)),
+      ...side(flows ? 100 : 200, mass, 'In the water at any moment'),
+      ...(flows ? [rule(200, 34, 200, 212, LOOK.color.pale, 0.8), ...side(300, SEA.map((l) => l.made), 'Made in a year')] : [
+        ...Array.from({ length: 9 }, (_, i) => block(46 + (i % 3) * 9 - 2.6, 178 + Math.floor(i / 3) * 8 - 6, 5.2, 5.2, LIT.plant, { rx: 2.6 })),
+        shape('flea', 56, 122, 19, LIT.prey), shape('fish', 56, 65, 30, LIT.water),
+      ]),
+      pale(200, 228, 'Tonnes in one patch of sea. The widest bar fills the width.', { anchor: 'middle' }),
     );
     const flipped = mass[0] < mass[1];
     f.readout.textContent = flipped

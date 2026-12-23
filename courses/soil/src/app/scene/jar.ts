@@ -5,7 +5,10 @@
 
 import { svg } from 'didactics/dom';
 import { settled, type Mix } from '../../core/soil';
+import { makeRng } from 'didactics/rng';
 import { COL, tint } from '../figures/kit';
+import { grain, pathOf } from '../figures/look';
+import { glass } from '../figures/texture';
 
 export interface JarBox {
   x: number;
@@ -37,27 +40,21 @@ export function drawJar(box: JarBox, mix: Mix, t: number): SVGElement {
   const siltShare = mix.silt * (1 - settled('silt', t));
   const murk = clayShare > siltShare ? COL.clay : COL.mineral;
   const water = y + 16;
+  // Straight tops: a layer in a jar settles level.
+  const rng = makeRng(7);
+  const specks = (y0: number, y1: number, n: number, r: number) => Array.from({ length: n }, () => pathOf(grain(x + 7 + rng() * (w - 14), y0 + 2 + rng() * Math.max(0, y1 - y0 - 4), r * (0.6 + rng() * 0.7), rng))).join('');
+  const wide = { x: x + 3, width: w - 6 };
   const g = svg('g', {},
-    // Water, then the murk in it.
-    svg('rect', { x: x + 4, y: water, width: w - 8, height: floor - water, fill: COL.waterPale }),
-    svg('rect', { x: x + 4, y: water, width: w - 8, height: tops.clay - water, fill: tint(murk, Math.min(0.85, 0.12 + hanging * 1.6)) }),
-    svg('rect', { x: x + 4, y: tops.sand, width: w - 8, height: floor - tops.sand, fill: COL.sand }),
-    svg('rect', { x: x + 4, y: tops.silt, width: w - 8, height: tops.sand - tops.silt, fill: COL.silt }),
-    svg('rect', { x: x + 4, y: tops.clay, width: w - 8, height: tops.silt - tops.clay, fill: COL.clay }),
+    svg('rect', { ...wide, y: water, height: floor + 3 - water, fill: COL.waterPale }),
+    svg('rect', { ...wide, y: water, height: Math.max(0, tops.clay - water), fill: tint(murk, Math.min(0.85, 0.12 + hanging * 1.6)) }),
+    svg('rect', { ...wide, y: tops.sand, height: floor + 3 - tops.sand, fill: COL.sand }),
+    svg('rect', { ...wide, y: tops.silt, height: tops.sand - tops.silt, fill: COL.silt }),
+    svg('rect', { ...wide, y: tops.clay, height: tops.silt - tops.clay, fill: COL.clay }),
   );
-  // Grit in the sand layer.
-  for (let i = 0; i < 26; i++) {
-    const gx = x + 8 + ((i * 37) % (w - 16));
-    const gy = tops.sand + 2 + ((i * 13) % Math.max(1, floor - tops.sand - 3));
-    if (gy < floor - 1) g.append(svg('circle', { cx: gx, cy: gy, r: 1.1, fill: '#e5bd6a' }));
-  }
+  if (floor - tops.sand > 6) g.append(svg('path', { d: specks(tops.sand, floor, 34, 2.4), fill: '#e8c273' }));
+  if (tops.sand - tops.silt > 6) g.append(svg('path', { d: specks(tops.silt, tops.sand, 46, 0.9), fill: '#a5ae7e' }));
   // A few bits of leaf floating at the top.
-  for (const [dx, dw] of [[0.2, 8], [0.55, 6], [0.75, 9]]) g.append(svg('rect', { x: x + w * dx, y: water - 1, width: dw, height: 2.2, rx: 1, fill: COL.organic }));
-  // The glass: a lid, the walls, and a shine.
-  g.append(
-    svg('rect', { x: x + 6, y: y - 2, width: w - 12, height: 10, rx: 2, fill: '#8a8f7a' }),
-    svg('path', { d: `M${x + 2},${y + 10} L${x + 2},${y + h - 8} Q${x + 2},${y + h} ${x + 10},${y + h} L${x + w - 10},${y + h} Q${x + w - 2},${y + h} ${x + w - 2},${y + h - 8} L${x + w - 2},${y + 10}`, fill: 'none', stroke: COL.ink, 'stroke-width': 2, 'stroke-linejoin': 'round' }),
-    svg('line', { x1: x + 12, y1: y + 22, x2: x + 12, y2: y + h - 20, stroke: '#fff', 'stroke-width': 3, opacity: 0.55, 'stroke-linecap': 'round' }),
-  );
+  for (const [dx, dw] of [[0.2, 8], [0.55, 6], [0.75, 9]]) g.append(svg('rect', { x: x + w * dx, y: water - 1, width: dw, height: 2.4, rx: 1, fill: COL.organic }));
+  g.append(...glass(x, y, w, h));
   return g;
 }

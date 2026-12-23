@@ -1,0 +1,329 @@
+{
+ "title": "Systems at Scale, part 1",
+ "intro": "The first ten lessons, from the nanosecond to the web's table.",
+ "items": [
+  {
+   "course": "systems",
+   "lesson": "nanosecond",
+   "id": "nanosecond-ladder",
+   "title": "The ladder of latencies",
+   "purpose": "Work out how many powers of ten lie between memory, flash, a trip across the building and a trip across an ocean, and which of them hardware has moved since 2009.",
+   "now": "The bars and their names are larger, and 2026 now carries a ghost mark where each 2009 bar ended, so you can see what moved.",
+   "states": [
+    "click('2026')",
+    "click('Human scale')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "nanosecond",
+   "id": "nanosecond-estimate",
+   "title": "From a daily count to a rate",
+   "purpose": "Work out the rate a server must carry from a daily count: divide by 100,000, then multiply by the peak.",
+   "now": "The daily count is now a curve over one day, with the average and the peak as two marked levels, so the peak factor has a picture.",
+   "states": [
+    "click('About 100');click('Lock it in');await wait(300)",
+    "click('About 10');click('Lock it in');set(2,8);set(1,60);await wait(300)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "slashdot",
+   "id": "slashdot-request",
+   "title": "Where 252 ms go",
+   "purpose": "Work out where the time of one web request goes: three trips across the country, and very little work.",
+   "now": "The names now sit beside their bars at a readable size, and a new bar underneath adds the parts up to 252 ms.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "tinyurl",
+   "id": "tinyurl-api",
+   "title": "Two calls and one table",
+   "purpose": "See that the whole service is two calls and one table, and that a redirect is one lookup by key.",
+   "now": "The two calls and the table are now three framed cards with larger type, and the key column is picked out in the table.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "tinyurl",
+   "id": "tinyurl-keys",
+   "title": "When random codes collide",
+   "purpose": "Work out how soon random codes repeat: after about the square root of the number of codes, not half of them.",
+   "now": "The chart is larger and its even-chance point is marked with a dot and its number, clear of the other labels.",
+   "states": [
+    "click('About 2 billion');click('Lock it in');await wait(1300)",
+    "click('About 2 million');click('Lock it in');set(0,5);set(1,30);await wait(500)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "tinyurl",
+   "id": "tinyurl-flow",
+   "title": "Reads and writes take different roads",
+   "purpose": "Follow a redirect and a new link through the same machines, and see which machines each needs.",
+   "now": "Machines are blocks with windows and requests are marks big enough to follow, so the two roads can be told apart at a glance.",
+   "states": [
+    "await wait(3000)",
+    "click('New links');await wait(5000)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "replicas",
+   "id": "replicas-flow",
+   "title": "Replicas repeat every write",
+   "purpose": "Work out why added replicas help with reads and not with writes: each one must apply every write.",
+   "now": "Writes can be seen copied to every replica, and adding a replica now keeps the backlog instead of starting again.",
+   "states": [
+    "set(0,19);await wait(7000)",
+    "set(0,19);await wait(5000);set(1,6);await wait(3000)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "replicas",
+   "id": "replicas-seq",
+   "title": "The comment that was not there",
+   "purpose": "Work out that a page read from a replica is missing your write whenever the lag outlasts your reload, and what each fix costs.",
+   "now": "The timeline is roomier, with writes in orange, reads in blue and the missing comment in red.",
+   "states": [
+    "set(0,130)",
+    "click('Wait for my write')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "replicas",
+   "id": "replicas-shards",
+   "title": "Writes split over clusters",
+   "purpose": "Work out how many clusters it takes to fit a write rate that no number of replicas could carry.",
+   "now": "Each cluster has its own countable line, so you can see the lines shrink as clusters are added.",
+   "states": [
+    "set(0,2);await wait(2500)",
+    "set(0,4);await wait(2500)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "memcached",
+   "id": "memcached-wire",
+   "title": "What memcached says and keeps",
+   "purpose": "Read a conversation with a cache, and see how it finds an item and which one it drops first.",
+   "now": "The conversation is set as typed text beside the hash table and the drop order, so all three can be read without zooming.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "memcached",
+   "id": "memcached-flow",
+   "title": "One miss in ten, one in a hundred",
+   "purpose": "Work out that the database feels the misses and not the hits, so 90% to 99% cuts its load tenfold.",
+   "now": "Hits turn back at the cache and misses go on to the database in their own color, because the old dots were too small to follow.",
+   "states": [
+    "click('It falls to a tenth');click('Lock it in');await wait(4000)",
+    "click('It halves');click('Lock it in');set(0,60);await wait(6000)",
+    "click('It halves');click('Lock it in');set(0,99);await wait(5000)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "memcached",
+   "id": "memcached-race",
+   "title": "A late set wins",
+   "purpose": "Work out how a paused writer leaves an old value in the cache, and why deleting is safe in either order.",
+   "now": "The value left in the cache is marked where each write lands, so the stale one stands out in red.",
+   "states": [
+    "set(0,60)",
+    "click('Delete on write');await wait(9500)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "memcached",
+   "id": "memcached-ring",
+   "title": "Which keys move",
+   "purpose": "Work out why adding a server moves nearly every key by mod n, and only the keys on one arc of a ring.",
+   "now": "The ring is now a painted centerpiece: every key is a light, the ones that move turn amber, and the share that moved is in the middle.",
+   "states": [
+    "click('Add a server');await wait(2500)",
+    "click('Ring');click('Add a server');await wait(2500)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "systems",
+   "lesson": "gfs",
+   "id": "gfs-tables",
+   "title": "What the master knows",
+   "purpose": "See how a path leads to chunks and a chunk to three machines, and that the master holds no file contents.",
+   "now": "The path, the chunk numbers and the three machines are linked step by step on one page, with real type sizes.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "gfs",
+   "id": "gfs-flow",
+   "title": "Ask once, then read for a while",
+   "purpose": "Work out what keeps one master from being the bottleneck: large chunks, and data that never passes through it.",
+   "now": "Questions to the master and reads from the chunkservers are now both shown at every chunk size; the old one sent only questions at 1 MB.",
+   "states": [
+    "await wait(3000)",
+    "set(0,0);await wait(6000)",
+    "click('Data through the master');await wait(6000)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "gfs",
+   "id": "gfs-estimate",
+   "title": "Memory for the names of things",
+   "purpose": "Work out that the size of a block decides whether the metadata fits in one machine.",
+   "now": "The two server marks now run through the bars, and the rows near the answer stay hidden until you guess; before, the rows above and below gave it away.",
+   "states": [
+    "click('About 1 GB');click('Lock it in')",
+    "click('About 10 TB');click('Lock it in');set(0,1e17)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "chunks",
+   "id": "chunks-fault",
+   "title": "A rack goes dark",
+   "purpose": "Work out why copies belong on different racks, and why the chunks down to one copy are repaired first.",
+   "now": "Three racks of lit machines, where every light is one copy: it was the clearest place to spend a showpiece, since the loss is a pattern across racks.",
+   "states": [
+    "[...f.querySelectorAll('text')].find(x=>x.textContent.startsWith('Rack 2')).dispatchEvent(new Event('click',{bubbles:true}));await wait(1200)",
+    "click('Rack-aware placement');[...f.querySelectorAll('text')].find(x=>x.textContent.startsWith('Rack 2')).dispatchEvent(new Event('click',{bubbles:true}));await wait(1000)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "systems",
+   "lesson": "chunks",
+   "id": "chunks-seq",
+   "title": "An append, and its retry",
+   "purpose": "Follow a record from the lease to three copies, and work out why a retry leaves duplicates.",
+   "now": "Lease, data and append each keep one color down the timeline, and the duplicate and the gap are marked where they land.",
+   "states": [
+    "set(0,60)",
+    "click('B fails to apply it');await wait(11500)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "chunks",
+   "id": "chunks-cost",
+   "title": "Copies against codes",
+   "purpose": "Compare what copies and codes cost: space on one side, reads to rebuild on the other.",
+   "now": "Copies and codes are drawn as blocks at the same scale, so the space each takes can be compared by eye.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "mapreduce",
+   "id": "mapreduce-index",
+   "title": "Three documents become an index",
+   "purpose": "Follow each word from its document, through the shuffle, to the one reduce task that gathers it.",
+   "now": "The lines of the shuffle now run square to two reduce tasks in separate lanes, so you can trace which task each word goes to.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "mapreduce",
+   "id": "mapreduce-job",
+   "title": "One slow machine holds up two hundred tasks",
+   "purpose": "Work out that a job ends when its last task does, so one slow machine doubles it and a few spare copies win the time back.",
+   "now": "The same bars with clearer colors for a slow machine, a lost task and a backup copy, and the finish time written on its line.",
+   "states": [
+    "set(0,60)",
+    "set(0,125)",
+    "click('A worker dies at 25 s');click('Backup tasks');set(0,125)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "tail",
+   "id": "tail-fan",
+   "title": "A hundred chances to be slow",
+   "purpose": "Work out that a query waiting on 100 leaves is usually slow, though each leaf rarely is.",
+   "now": "The leaves light up on the night stage so the late ones stand out, and the strip of finished queries fills in only after you guess.",
+   "states": [
+    "click('About 63%');click('Lock it in');await wait(3000)",
+    "click('About 1%');click('Lock it in');set(0,20);await wait(9000)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "tail",
+   "id": "tail-curve",
+   "title": "The tail of a histogram",
+   "purpose": "See how little the median and the mean say about the slowest requests.",
+   "now": "The median and mean no longer print over each other, and the slowest one percent has its own shaded band.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "tail",
+   "id": "tail-partition",
+   "title": "Split by document or by word",
+   "purpose": "Compare what each split asks of the shards and the network for one two-word query.",
+   "now": "The two splits are stacked instead of side by side, and the width of each line shows how much it carries.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "tail",
+   "id": "tail-hedge",
+   "title": "Ask twice, a little late",
+   "purpose": "Work out how long to wait before a second copy: long enough to cost little, short enough to beat the slow leaf.",
+   "now": "The late leaves stand out on the night stage, and the leaves sent a second copy carry a clearer mark.",
+   "states": [
+    "await wait(3000)",
+    "click('Hedged requests');await wait(3000)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "bigtable",
+   "id": "bigtable-webtable",
+   "title": "One row of the Webtable",
+   "purpose": "See that a value is found by row, column and time, and that the pages of a site sort side by side.",
+   "now": "One row is opened up with its versions stacked by time, and its neighbors stay visible to show the sort order.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "bigtable",
+   "id": "bigtable-sstable",
+   "title": "Inside one SSTable",
+   "purpose": "See how a filter and an index in memory bring a lookup down to one read from disk.",
+   "now": "The lookup is numbered 1, 2, 3 through the filter, the index and the block, because the old one left the order to small type.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "bigtable",
+   "id": "bigtable-lsm",
+   "title": "Files pile up, and are merged",
+   "purpose": "Work out what compaction and Bloom filters each save a read, and what compaction costs in writes.",
+   "now": "Files are drawn wider when they are larger, and each disk read is a square you can count.",
+   "states": [
+    "set(0,70)",
+    "click('Compaction');click('Bloom filters');set(0,120)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "bigtable",
+   "id": "bigtable-hotspot",
+   "title": "Every write to one server",
+   "purpose": "Work out why a row key that starts with the time sends all new rows to one server, and what each cure costs a scan.",
+   "now": "The server taking every write has a line you can count while the other three stand dark.",
+   "states": [
+    "await wait(5000)",
+    "click('Sensor, then time');await wait(3000)"
+   ]
+  }
+ ]
+}

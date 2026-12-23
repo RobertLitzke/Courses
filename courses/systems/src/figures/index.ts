@@ -15,7 +15,7 @@ import { COL } from './kit';
 import { photoFigure } from './photo';
 
 /** Every lesson's figures file (src/figures/<lesson id>.ts), each exporting FIGS. */
-const lessonFigures = import.meta.glob<Record<string, FigureFactory>>(['./*.ts', '!./index.ts', '!./kit.ts', '!./plot.ts', '!./check.ts', '!./photo.ts', '!./diagram.ts', '!./look.ts', '!./*-art.ts'], { eager: true, import: 'FIGS' });
+const lessonFigures = import.meta.glob<Record<string, FigureFactory>>(['./*.ts', '!./index.ts', '!./kit.ts', '!./plot.ts', '!./check.ts', '!./photo.ts', '!./diagram.ts', '!./look.ts', '!./*-art.ts', '!./*-model.ts'], { eager: true, import: 'FIGS' });
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),

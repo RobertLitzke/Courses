@@ -1,13 +1,18 @@
 // Lesson 1, The clarinet and the flute: a wave built from its harmonics, one
 // at a time (Fourier's series), drawn and played.
+//
+// For: working out that the shape of a wave is a list of harmonics and their
+// sizes, and which harmonics each of the four shapes needs.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { harmonicWave, sounder } from '../audio/tone';
-import { choices, COL, figure, frame, guessFirst, slider, trace } from './kit';
+import { choices, COL, figure, guessFirst, slider, trace } from './kit';
+import { beamLine, group, LIT, LOOK, scope } from './look';
+import { bar, ink, rule } from './parts';
 
 const W = 400;
-const H = 230;
+const H = 268;
 const F0 = 196;
 
 /** The four shapes, as harmonic amplitudes: harmonic n (from 1) has amplitude amp(n), signed. */
@@ -33,7 +38,7 @@ export function sumAt(amps: readonly number[], x: number): number {
 }
 
 export const harmonicsFigure = figure(['square'], (ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
   f.svg.append(g);
   let shape: Shape = 'Square';
@@ -50,19 +55,25 @@ export const harmonicsFigure = figure(['square'], (ctx, t) => {
   });
   const paint = () => {
     const a = amps();
-    const bars = a.map((v, i) => {
-      const h = Math.abs(v) * 70;
-      return svg('rect', { x: 34 + i * 21, y: 210 - h, width: 13, height: Math.max(h, v ? 1 : 0), fill: COL.harmonic, rx: 2 });
-    });
+    const S = { x: 18, y: 32, w: 364, h: 106 };
+    // The saw stands about twice as tall as the others.
+    const big = shape === 'Saw' ? 50 : 84;
+    const mid = S.y + S.h / 2;
+    const xBar = (i: number) => 24 + i * 22.4;
     redraw(g,
-      svg('line', { x1: 20, y1: 70, x2: 380, y2: 70, stroke: COL.grid }),
-      svg('path', { d: trace((x) => sumAt(a, x * 2), 20, 70, 360, 52), fill: 'none', stroke: COL.wave, 'stroke-width': 2.5 }),
-      label(20, 16, `${shape}, built from ${count} harmonic${count > 1 ? 's' : ''}`, { bold: true }),
-      svg('line', { x1: 26, y1: 210, x2: 380, y2: 210, stroke: COL.ink }),
-      ...bars,
-      small(26, 226, `${F0} Hz`, { soft: true }),
-      small(380, 226, `${F0 * 16} Hz`, { soft: true, anchor: 'end' }),
-      small(200, 226, 'harmonics, low to high', { anchor: 'middle', soft: true }),
+      group(S.x, 14, S.w, `${shape}, built from ${count} harmonic${count > 1 ? 's' : ''}`, '#176f80'),
+      // The sines being added, faint, and their sum. A sine of size 1 is drawn on the sum's scale.
+      scope(S.x, S.y, S.w, S.h, [
+        ...(count > 1 ? a.map((v, i) => (v ? ink(trace((x) => (v * Math.sin(4 * Math.PI * (i + 1) * x)) / 1.9, S.x, mid, S.w, big), LIT.harmonic, 1, '', 0.42) : null)).filter((n): n is SVGElement => n !== null) : []),
+        beamLine(trace((x) => sumAt(a, x * 2), S.x, mid, S.w, big, 480), LIT.wave, 2.4),
+      ]),
+      LOOK.soft(S.x, 153, count > 1 ? 'orange: its harmonics; blue: their sum, as you hear it' : 'blue: the wave as you hear it, two cycles'),
+      group(S.x, 172, S.w, 'Size of each harmonic', '#a8480c'),
+      ...Array.from({ length: 16 }, (_, i) => bar(xBar(i), 232, 14, 48, Math.abs(a[i] ?? 0), COL.harmonic)),
+      rule(S.x, 232, S.x + S.w, 232),
+      ...[0, 2, 4, 6, 8, 10, 12, 14].map((i) => LOOK.soft(xBar(i) + 7, 246, String(i + 1), { anchor: 'middle' })),
+      LOOK.soft(S.x + 4, 262, `${F0} Hz`),
+      LOOK.soft(S.x + S.w, 262, `16th: ${(F0 * 16).toLocaleString('en-US')} Hz`, { anchor: 'end' }),
     );
     // Until the guess is in, the readout holds the question.
     if (!open()) return;

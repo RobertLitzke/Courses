@@ -69,8 +69,8 @@ const flowFigure = figure(['database'], (ctx, t) => {
     const webLine = Math.max(...each.map((_, i) => sys.part(`w${i}`).waiting.length));
     const s = sys.stats(WINDOW);
     const full = isFull();
-    // Room to spare is judged by what is asked of them, not by a few seconds' chance: they can do more than comes in, and hold no crowd.
-    const spare = rate < webs * 100 && webLine < 30;
+    // Room to spare is what the percentages on screen say, with no crowd left from before, and more asked than the database can do (else its line is only a passing burst).
+    const spare = web < 0.93 && webLine < 30 && rate > 500;
     const { cream, pale } = LOOK;
     const edge = 'rgba(14, 22, 40, 0.75)';
     redraw(g,
@@ -81,17 +81,17 @@ const flowFigure = figure(['database'], (ctx, t) => {
       ...each.map((v, i) => cream(plotX(i) - 25, 262, pct(v), { edge, color: v > 0.9 ? LIT.busy : TONE.cream })),
       cream(12, 306, 'Database'), pale(12, 322, 'can handle'), pale(12, 336, '500 a second'),
       cream(12, 372, pct(db), { as: 'figure', color: db > 0.9 ? LIT.busy : TONE.cream }), pale(12, 388, 'busy'),
-      cream(388, 306, full ? 'Line is full' : 'In line', { anchor: 'end', color: full ? LIT.error : TONE.cream }),
-      pale(388, 322, `${line} of ${DB_QUEUE}`, { anchor: 'end', color: line ? LIT.busy : TONE.pale }),
+      cream(388, 306, full ? 'Line fills up' : 'In line', { anchor: 'end', color: full ? LIT.error : TONE.cream }),
+      pale(388, 322, `${line} of ${DB_QUEUE}${full ? ' now' : ''}`, { anchor: 'end', color: line ? LIT.busy : TONE.pale }),
       ...(full ? [pale(388, 372, 'new requests', { anchor: 'end', color: LIT.error }), pale(388, 388, 'turned away', { anchor: 'end', color: LIT.error })] : []),
       ...(idle > REST ? [pale(200, 401, 'at rest: tap to run it again', { anchor: 'middle' })] : []));
 
     const inside = Number.isFinite(s.mean) ? ` Inside at once: ${round(s.goodput, 2)} a second × ${duration(s.mean)} ≈ ${Math.round(inFlight(s.goodput, s.mean / 1000))}.` : '';
     const failed = s.errors > 0.005 ? ` ${pct(s.errors)} of requests fail.` : '';
     f.readout.textContent = (full && spare
-      ? `The database is the bottleneck: its line is full, ${DB_QUEUE} of ${DB_QUEUE}, so it turns requests away. The web servers (${pct(web)} busy) can do ${webs * 100} a second, so adding more would not help.`
+      ? `The database is the bottleneck: its line keeps reaching ${DB_QUEUE} of ${DB_QUEUE}, so it turns requests away. The web servers (${pct(web)} busy) can do ${webs * 100} a second, so adding more would not help.`
       : full
-        ? `The database's line is full, ${DB_QUEUE} of ${DB_QUEUE}, so it turns requests away. The web servers are ${pct(web)} busy too.`
+        ? `The database's line keeps reaching ${DB_QUEUE} of ${DB_QUEUE}, so it turns requests away. The web servers are ${pct(web)} busy too${rate > webs * 93 ? ': ask for fewer requests and see which line stays full' : ''}.`
         : (web > 0.88 || webLine > 15) && db < 0.88 && line < 13
           ? `The web servers are the bottleneck: ${pct(web)} busy, with ${webLine} of 60 waiting at the longest line. The database is ${pct(db)} busy.${webs < WEBS ? ' Another web server would help.' : ''}`
           : db > 0.88 || line > 12

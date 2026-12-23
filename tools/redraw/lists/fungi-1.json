@@ -1,0 +1,423 @@
+{
+  "title": "Fungi, part 1",
+  "items": [
+    {
+      "course": "fungi",
+      "lesson": "rings",
+      "id": "meadow",
+      "title": "Two rings in a lawn",
+      "purpose": "Work out that one rule, a fungus cannot grow into used soil, makes both the ring and the bare line where two rings meet.",
+      "now": "The rings are smooth, sized against a 10 m bar and labeled with their width, and once they meet the line where both stop is drawn. The old one was a grid of colored squares with words too small to read.",
+      "states": [
+        "click('Both stop where they meet'); click('Lock it in')",
+        "click('Both stop where they meet'); click('Lock it in'); set(0, 45)",
+        "click('Both stop where they meet'); click('Lock it in'); click('A second fungus nearby'); set(0, 70)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "rings",
+      "id": "fruit",
+      "title": "The hidden body",
+      "purpose": "See that a mushroom is to its fungus what an apple is to its tree, and that the fungus itself is the part you never see.",
+      "now": "Same picture, with the soil dark so that the pale threads show how wide the fungus really is. Roots and apples are named too."
+    },
+    {
+      "course": "fungi",
+      "lesson": "kingdom",
+      "id": "cells",
+      "title": "Three cells",
+      "purpose": "Compare a plant, an animal and a fungus on wall, food and store, and see that the fungus shares its store with animals and its wall with neither.",
+      "now": "The three cells now stand over a small table of wall, food and store, so they compare row by row. A band marks the store that animals and fungi share."
+    },
+    {
+      "course": "fungi",
+      "lesson": "tips",
+      "id": "digest",
+      "title": "A tip eating its way in",
+      "purpose": "Work out that a tip can grow only into food its enzymes can cut, and that wood needs two kinds because lignin seals the cellulose.",
+      "now": "The food is drawn as strands: starch, bare cellulose, or cellulose sealed in lignin. Each enzyme has its own shape, and you see which one opens which strand.",
+      "states": [
+        "click('Lignin breakers')",
+        "click('Bread')",
+        "click('A dead leaf')"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "spores",
+      "id": "fall",
+      "title": "How far a spore drifts",
+      "purpose": "Work out why halving a spore’s width sends it four times as far: it falls four times slower, so the wind has it four times longer.",
+      "now": "The squeezed distance scale has marks now, from 1 m to 1 km, and a dashed 10 µm spore to compare with. The spore in hand is shown magnified.",
+      "states": [
+        "set(0, 2)",
+        "set(0, 30)",
+        "set(0, 5); set(1, 3)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "spores",
+      "id": "launch",
+      "title": "Buller’s drop",
+      "purpose": "Follow how two drops merging shifts the weight along the spore and throws it off, with no muscle and no spring.",
+      "now": "Same three steps, larger, with the two drops named, the shift of weight drawn as an arrow and the 0.1 mm jump measured."
+    },
+    {
+      "course": "fungi",
+      "lesson": "spores",
+      "id": "gills",
+      "title": "Gills that must hang straight",
+      "purpose": "Work out why a tilt of a few degrees is enough to catch most spores in a slot that is deep and narrow.",
+      "now": "The gap and the depth are measured on the drawing, spores that hit a gill are crossed, and the share that falls clear is the big number.",
+      "states": [
+        "click('A few degrees'); click('Lock it in')",
+        "click('A few degrees'); click('Lock it in'); set(0, 3)",
+        "click('A few degrees'); click('Lock it in'); set(0, 12)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "sexes",
+      "id": "mating",
+      "title": "A hundred strangers",
+      "purpose": "Work out why more mating types make strangers better mates and leave siblings where they were.",
+      "now": "Same grid and bars, easier to read, with a dashed mark at one half so you see the sibling bar stay or drop while the stranger bar climbs.",
+      "states": [
+        "set(0, 12)",
+        "click('Two genes'); set(0, 300)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "sexes",
+      "id": "cycle",
+      "title": "A mushroom’s life",
+      "purpose": "Follow the two parents’ nuclei round the cycle and see that they share a cell for years and fuse only at the end, on the gills.",
+      "now": "The same cycle, larger, with the two nuclei followed in their two colors all the way round and the one fused cell in violet."
+    },
+    {
+      "course": "fungi",
+      "lesson": "groups",
+      "id": "makers",
+      "title": "Four ways to make spores",
+      "purpose": "Tell the four groups apart by the cell that makes the spores and how many it makes.",
+      "now": "Four cards in place of four narrow columns, with the number of spores first, since that is how to tell them apart."
+    },
+    {
+      "course": "fungi",
+      "lesson": "yeast",
+      "id": "flask",
+      "title": "One flask, two eaters of sugar",
+      "purpose": "Work out why wasting sugar as alcohol wins: it takes the sugar first and poisons the rival.",
+      "now": "Each line is named where it ends, so nothing has to be looked up in a key, and yeast and bacteria are the heavier pair.",
+      "states": [
+        "set(0, 24)",
+        "click('Burn sugar fully')",
+        "click('Air in the flask')"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "yeast",
+      "id": "budding",
+      "title": "A bud and its scar",
+      "purpose": "See the steps of budding and why the scars on a cell count its daughters.",
+      "now": "Same four stages, with a scale bar and scars large enough to count."
+    },
+    {
+      "course": "fungi",
+      "lesson": "rot",
+      "id": "rots",
+      "title": "Two ways to rot a block",
+      "marquee": true,
+      "purpose": "Work out from a block’s color and cracks which part of the wood was eaten: white rot takes everything, brown rot leaves the lignin.",
+      "now": "A painted block that goes pale and stringy or dark and cracked as the months run. The three bars stay, with their numbers. The guess is gone, since this one is for playing with.",
+      "states": [
+        "set(0, 12)",
+        "set(0, 24)",
+        "click('Brown rot'); set(0, 12)",
+        "click('Brown rot'); set(0, 24)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "rot",
+      "id": "coal",
+      "title": "Two ways to a lot of coal",
+      "purpose": "Compare the two explanations: no fungus to break lignin, or so much swamp that wood was buried before it could rot.",
+      "now": "The coal bar is split by where it came from, swamp or dry ground, so the two explanations can be compared. The land above shows logs sunk, rotted or left lying.",
+      "states": [
+        "click('White rot fungi exist')",
+        "set(0, 0.4)",
+        "click('White rot fungi exist'); set(0, 0.6)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "network",
+      "id": "roots",
+      "title": "Two kinds of root fungus",
+      "purpose": "Tell the two partnerships apart by where the fungus stops: between the root’s cells, or inside them.",
+      "now": "Same two roots, clearer: thread between green cells on the left, inside them on the right, with that difference written under each."
+    },
+    {
+      "course": "fungi",
+      "lesson": "network",
+      "id": "transfer",
+      "title": "Birch, fir and a mesh",
+      "purpose": "Work out from eight scattered plots whether carbon really crossed, and how much of it went through the fungus rather than the soil.",
+      "now": "The chart is unchanged in its numbers and larger. The mesh now visibly cuts the threads and lets water by.",
+      "states": [
+        "click('More'); click('Lock it in')",
+        "click('More'); click('Lock it in'); set(0, 0.8)",
+        "click('More'); click('Lock it in'); set(0, 0.8); click('Fine mesh between them')"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "lichens",
+      "id": "layers",
+      "title": "A slice through a lichen",
+      "purpose": "See that the fungus builds every layer and keeps its algae in the one band where the light still reaches.",
+      "now": "Each layer is built of thread, dense or loose, with the algae held in one band under the light. Brackets show how deep each layer goes."
+    },
+    {
+      "course": "fungi",
+      "lesson": "lichens",
+      "id": "day",
+      "title": "A lichen’s day",
+      "purpose": "Work out that a lichen earns only while it is wet and lit, and pays whenever it is wet, so the hour of the rain decides.",
+      "now": "The curve is hidden until the guess, because the old one showed the answer. Sun, wet hours and carbon share one row of hours.",
+      "states": [
+        "click('It loses'); click('Lock it in')",
+        "click('It loses'); click('Lock it in'); set(0, 7)",
+        "click('It loses'); click('Lock it in'); set(0, 5); set(1, 12)",
+        "click('It loses'); click('Lock it in'); set(1, 0)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "mould",
+      "id": "zone",
+      "title": "The clear ring",
+      "purpose": "Work out why the bacteria die in a ring: penicillin thins out with distance, and the ring ends where it is too weak to stop them.",
+      "now": "The edge of the clear ring is marked on the dish and on the penicillin curve, so you see that it falls where the curve meets the line.",
+      "states": [
+        "click('A clear ring with no bacteria'); click('Lock it in')",
+        "click('A clear ring with no bacteria'); click('Lock it in'); set(0, 2)",
+        "click('A clear ring with no bacteria'); click('Lock it in'); set(0, 6)",
+        "click('A clear ring with no bacteria'); click('Lock it in'); set(0, 6); click('E. coli')"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "glow",
+      "id": "luciferin",
+      "title": "The cycle that makes light",
+      "purpose": "Follow one molecule round four steps and see which step gives the light and why the fungus never runs out.",
+      "now": "The same cycle on the dark ground, with the one step that gives light glowing and the oxygen steps named."
+    },
+    {
+      "course": "fungi",
+      "lesson": "glow",
+      "id": "decoys",
+      "title": "Which mushroom do insects choose?",
+      "marquee": true,
+      "purpose": "Work out how many nights of counting it takes before the lit mushroom’s lead is more than chance.",
+      "now": "A painted night. Each insect stays stuck where it landed, every night is counted underneath, and the lit mushroom’s wins are set against what chance would give. No guess: you run the nights.",
+      "states": [
+        "set(0, 3)",
+        "set(0, 8)",
+        "set(0, 20)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "hunters",
+      "id": "traps",
+      "title": "Three traps for a worm",
+      "purpose": "Compare the ways a fungus can catch a moving animal: glue on a net, glue on knobs, or a ring that shuts.",
+      "now": "The same three traps on dark soil, with the glue lit, the worm large enough to see held, and the ring open and shut."
+    },
+    {
+      "course": "fungi",
+      "lesson": "hunters",
+      "id": "ant",
+      "title": "The height where an ant is left",
+      "purpose": "Work out why the best height is in between: low enough to stay damp, high enough to be left alone.",
+      "now": "The two chances are now curves against the same height scale as the plant, and the heights you try stay on the chart, so you find the peak yourself. Hidden until the guess, because the old one gave part of it away.",
+      "states": [
+        "click('A little above the ground'); click('Lock it in')",
+        "click('A little above the ground'); click('Lock it in'); set(0, 2)",
+        "click('A little above the ground'); click('Lock it in'); set(0, 25)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "individual",
+      "id": "pairing",
+      "title": "The pairing test",
+      "purpose": "Read from the line between two colonies whether they are one individual or two.",
+      "now": "Real threads in both dishes: they run on across the middle in one, and stop at a dark line in the other."
+    },
+    {
+      "course": "fungi",
+      "lesson": "individual",
+      "id": "genotypes",
+      "title": "How many individuals?",
+      "purpose": "Work out why one matching marker proves little and many matching markers prove one individual.",
+      "now": "Beside the map, each group now shows its version at every marker compared, so you see what splits it off. Dots are numbered as well as colored.",
+      "states": [
+        "click('Not necessarily'); click('Lock it in')",
+        "click('Not necessarily'); click('Lock it in'); set(0, 3)",
+        "click('Not necessarily'); click('Lock it in'); set(0, 6)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "prototaxites",
+      "id": "tallest",
+      "title": "Eight meters, before trees",
+      "purpose": "Judge how strange an eight-meter trunk was in a world whose tallest plants came up to an ankle.",
+      "now": "To scale against a grid of meters. The old plants were drawn and labeled ankle-high; they now follow the lesson, a few tens of centimeters."
+    },
+    {
+      "course": "fungi",
+      "lesson": "log",
+      "id": "afterlife",
+      "title": "A log’s afterlife",
+      "marquee": true,
+      "purpose": "Work out why different fungi take the log in turn: each group follows how much wood is gone, so a slower rot stretches every stage.",
+      "now": "A painted log that sinks, softens and grows moss, with crusts, brackets, mushrooms and seedlings as each group takes over. The chart keeps every line. No guess: you pick the log and run the years.",
+      "states": [
+        "set(0, 6)",
+        "set(0, 40)",
+        "click('Douglas-fir'); set(0, 100)",
+        "click('Lying on the ground'); set(0, 60)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "log",
+      "id": "territories",
+      "title": "Territories in a cut log",
+      "purpose": "Read a cut log as a map: each shade one fungus’s ground, each dark line a wall where two met.",
+      "now": "The same cut log, larger, with wavering dark walls and each fungus named beside its shade."
+    },
+    {
+      "course": "fungi",
+      "lesson": "bark",
+      "id": "city",
+      "title": "A tree in the smoke",
+      "purpose": "Work out why the lichens came back in order: each kind needs the sulfur below its own limit, then years to return.",
+      "now": "The guess no longer has its answer on the trunk above it. Each kind shows the sulphur it can bear and whether the air is clean enough yet, so the order of return makes sense.",
+      "states": [
+        "click('Only a few flat crusts, or none'); click('Lock it in')",
+        "click('Only a few flat crusts, or none'); click('Lock it in'); set(0, 1985)",
+        "click('Only a few flat crusts, or none'); click('Lock it in'); set(0, 1998)",
+        "click('Only a few flat crusts, or none'); click('Lock it in'); set(0, 2015)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "lichenometry",
+      "id": "dating",
+      "title": "Reading a date off a lichen",
+      "purpose": "Work out a rock’s age from its largest lichen by way of stones whose age is known, and how far off the date may be.",
+      "now": "Same chart and boulder. The lichen is to scale, with its width measured, and the date it gives is written large.",
+      "states": [
+        "click('It is probably the first to have settled'); click('Lock it in')",
+        "click('It is probably the first to have settled'); click('Lock it in'); set(0, 40)",
+        "click('It is probably the first to have settled'); click('Lock it in'); set(0, 110)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "canopy",
+      "id": "canopy",
+      "title": "When the lettuce lichen comes back",
+      "purpose": "Work out that a cut forest waits over a century for its lichen because the lichen must arrive, and that a few old trees shorten the wait.",
+      "now": "The curve is hidden until the guess, because the old one showed the answer. Once you have tried both forests, the other one stays as a dashed line.",
+      "states": [
+        "click('Well over a century'); click('Lock it in')",
+        "click('Well over a century'); click('Lock it in'); set(0, 300)",
+        "click('Well over a century'); click('Lock it in'); click('Old trees left standing when cut'); set(0, 100)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "pumice",
+      "id": "pumice",
+      "title": "A day of gophers",
+      "purpose": "Work out from two plots, alike but for one day of digging, that what the seedlings lacked was root fungi.",
+      "now": "The reach of the root fungi around each mound is drawn, which is what the plants follow. Lupines look different from the rest by shape as well as color.",
+      "states": [
+        "click('No root fungi in the pumice'); click('Lock it in')",
+        "click('No root fungi in the pumice'); click('Lock it in'); set(0, 3)",
+        "click('No root fungi in the pumice'); click('Lock it in'); set(0, 10)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "truffles",
+      "id": "truffles",
+      "title": "The squirrel and the gap",
+      "marquee": true,
+      "purpose": "Work out why the spores reach new roots only when the animal that eats truffles ranges as far as the gap.",
+      "now": "A painted forest from above. The squirrel’s last round is traced, every dropping stays where it fell, and each seedling that gains a fungus lights up and is counted. No guess: you pick the animal.",
+      "states": [
+        "set(0, 6)",
+        "set(0, 30)",
+        "click('Red-backed vole'); set(0, 30)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "spore-print",
+      "id": "prints",
+      "title": "Four spore prints",
+      "purpose": "See that a print gives both the spore color and gills or pores, and why white spores need dark paper.",
+      "now": "Prints laid down as fine dots, the way spores fall, on the two papers."
+    },
+    {
+      "course": "fungi",
+      "lesson": "spore-print",
+      "id": "measure",
+      "title": "How many spores to measure",
+      "purpose": "Work out why one spore cannot tell two lookalikes apart and twenty can: the range for the mean narrows until only one fits.",
+      "now": "The mean of each species runs down through the pile of spores, so you see the grey bar narrow until only one line is left in it. The verdict waits for the guess.",
+      "states": [
+        "click('Twenty or more'); click('Lock it in')",
+        "click('Twenty or more'); click('Lock it in'); set(0, 10)",
+        "click('Twenty or more'); click('Lock it in'); set(0, 30)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "barcode",
+      "id": "reads",
+      "title": "Sorting the reads",
+      "purpose": "Work out how the rule for being alike sets the count of kinds, too strict splitting them and too loose lumping them.",
+      "now": "The reads that join are now tied together, and the rule is drawn as a length to the map’s own scale. The counts are the large numbers.",
+      "states": [
+        "set(0, 100)",
+        "set(0, 89)"
+      ]
+    },
+    {
+      "course": "fungi",
+      "lesson": "how-many",
+      "id": "tally",
+      "title": "Named, and still to name",
+      "purpose": "Work out how few fungi have names, from a ratio to plants, and how long the rest would take.",
+      "now": "The number named is hidden until the guess, because the old one printed the answer. The share named and the years left are now the large numbers.",
+      "states": [
+        "click('About 150,000'); click('Lock it in')",
+        "click('About 150,000'); click('Lock it in'); set(0, 1)",
+        "click('About 150,000'); click('Lock it in'); set(0, 11); set(1, 7000)"
+      ]
+    }
+  ]
+}

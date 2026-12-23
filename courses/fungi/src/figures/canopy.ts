@@ -3,8 +3,11 @@
 // left standing when the forest was cut.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, slider, toggles } from './kit';
+import { INK, LOOK } from './look';
+import { floor, notes } from './pieces';
 
 const W = 400;
 const AGES = 500;
@@ -18,33 +21,56 @@ export function lichenMass(age: number, kept: boolean): number {
 /** Kilograms of nitrogen added per hectare per year by that lichen. */
 export const nitrogenAdded = (tonnes: number) => 2.5 * tonnes;
 
+/** A Douglas-fir `h` tall standing on (x, y), with `clumps` of lettuce lichen in its crown. */
+function fir(x: number, y: number, h: number, clumps: number, old: boolean): SVGElement {
+  const w = Math.max(6, h * (old ? 0.17 : 0.15));
+  const from = h * (old ? 0.36 : 0.16);
+  const tiers = Math.max(3, Math.round(h / 17));
+  const step = (h - from) / tiers;
+  const at = (k: number) => y - from - (k + 0.5) * step;
+  const wide = (k: number) => w * (old ? 1 - 0.75 * (k / tiers) ** 1.6 : 1 - k / tiers) * (0.9 + 0.16 * ((k * 7) % 3));
+  return svg('g', {},
+    svg('path', { d: `M${x - (old ? 4 : 2)},${y + 2} L${x - 1},${y - h} h2 L${x + (old ? 4 : 2)},${y + 2} Z`, fill: old ? '#7a5a45' : COL.wood }),
+    ...Array.from({ length: tiers }, (_, k) => svg('path', { d: `M${x},${at(k) - step * 1.05} L${x - wide(k)},${at(k) + step * 0.55} Q${x},${at(k) + step * 0.15} ${x + wide(k)},${at(k) + step * 0.55} Z`, fill: old ? '#3a6149' : '#5b8a62' })),
+    // The lichen lies along the branches, pale green and leafy.
+    ...Array.from({ length: clumps }, (_, i) => { const k = (i * 5) % tiers; const side = i % 2 ? 1 : -1; const cx = x + side * wide(k) * (0.3 + 0.5 * ((i * 0.37) % 1)); return svg('path', { d: `M${(cx - 4.5).toFixed(1)},${(at(k) + step * 0.3).toFixed(1)} q2,-5 4.5,-2 q3,-4 5,1 q-1,5 -5,3 q-4,2 -4.5,-2Z`, fill: '#cfe39a', stroke: '#7f9c52', 'stroke-width': 0.7 }); }));
+}
+
 export const canopyFigure = figure(['old'], (_ctx, t) => {
-  const f = frame(W, 210, 3);
+  const f = LOOK.frame(W, 270, 3);
   const g = svg('g');
   f.svg.append(g);
   let age = 40;
   let kept = false;
   let sawOld = false;
   let sawKept = false;
+  let tried = false;
+  const ground = 214;
   const paint = () => {
+    if (kept) tried = true;
+    const show = open();
     const m = lichenMass(age, kept);
     const n = nitrogenAdded(m);
-    // A stand of trees at this age.
-    const h = 30 + 120 * (1 - Math.exp(-age / 120));
-    const parts: SVGElement[] = [svg('rect', { x: 10, y: 186, width: 170, height: 10, fill: COL.soil, opacity: 0.6 })];
-    const trees = kept ? [[40, true], [95, false], [150, true]] as const : [[40, false], [95, false], [150, false]] as const;
-    for (const [x, old] of trees) {
-      const th = old ? Math.max(h, 150) : h;
-      parts.push(line(x, 186, x, 186 - th, '#6b4a2e', old ? 5 : 3), svg('path', { d: `M${x},${186 - th - 6} L${x - 16},${186 - th * 0.45} L${x + 16},${186 - th * 0.45} Z`, fill: '#2f5d3f' }));
-      // Lichen clumps in the crown, by mass.
-      const clumps = Math.round((old ? 1.6 : m) * 6);
-      for (let k = 0; k < clumps; k++) parts.push(svg('ellipse', { cx: x + (k % 2 ? 8 : -8), cy: 186 - th * (0.55 + 0.06 * (k % 6)), rx: 4, ry: 2.6, fill: '#9cc28a' }));
-    }
-    parts.push(small(95, 206, `a forest ${age} years old`, { anchor: 'middle', bold: true }));
-    const ax = axes({ x: 226, y: 24, w: 158, h: 120, xmin: 0, xmax: AGES, ymin: 0, ymax: 1.8, xticks: [0, 250, 500], yticks: [0, 1], xlabel: 'forest age, years', ylabel: 'lettuce lichen, tonnes per hectare', ink: COL.ink, grid: COL.grid });
-    const curve = Array.from({ length: 101 }, (_, i) => [i * 5, lichenMass(i * 5, kept)] as [number, number]);
-    parts.push(...ax.parts, ax.path(curve, '#6f9f5a', 2.2), ...ax.dots([[age, m]], COL.cap, 4.5), small(226, 186, `Nitrogen added: about ${n.toFixed(1)} kg`, { bold: true }), small(226, 200, 'per hectare each year', {}));
-    redraw(g, ...parts);
+    const h = 24 + 142 * (1 - Math.exp(-age / 120));
+    const ax = axes(LOOK, { x: 232, y: 54, w: 144, h: 128, across: { from: 0, to: AGES, marks: [0, 100, 250, 500], name: 'forest age, years' }, up: { from: 0, to: 1.8, marks: [0, 0.5, 1, 1.5] } });
+    const run = (k: boolean) => Array.from({ length: 101 }, (_, i) => [i * 5, lichenMass(i * 5, k)] as const);
+    const green = LOOK.deep(COL.leaf);
+    const xs = [26, 54, 82, 110, 138, 166];
+    redraw(g,
+      ...floor(ground, 14, 10, 176),
+      ...xs.map((x, i) => { const old = kept && (i === 1 || i === 4); return fir(x, ground, old ? Math.max(h, 164) : h * (0.93 + 0.07 * Math.sin(i * 2.6)), show ? Math.round((old ? 1.6 : m) * 7) : 0, old || age > 180); }),
+      LOOK.ink(98, 24, `a forest ${age} years old`, { anchor: 'middle' }),
+      LOOK.soft(98, ground + 32, kept ? 'two old trees were left' : 'cut bare, then replanted', { anchor: 'middle' }),
+      LOOK.ink(210, 22, 'lettuce lichen,', { color: green }), LOOK.soft(210, 37, 'tonnes in each hectare'),
+      ...ax.ground,
+      ...(show ? [
+        ...(tried ? [ax.curve(run(!kept), INK.soft, 1.6, '5 4')] : []),
+        ax.curve(run(kept), green, 2.6), ax.dot(age, m, COL.cap, 6),
+        LOOK.ink(210, 240, `nitrogen added: ${n.toFixed(1)} kg`), LOOK.soft(210, 255, 'a hectare each year'),
+        ...(tried ? [LOOK.soft(374, 176, kept ? 'dashed: cut bare' : 'dashed: old trees left', { anchor: 'end' })] : []),
+      ] : notes(304, 108, ['when is it', 'common again?'], { anchor: 'middle' })),
+      ...(show && m > 0.12 ? [svg('path', { d: 'M15,257 q2,-5 4.5,-2 q3,-4 5,1 q-1,5 -5,3 q-4,2 -4.5,-2Z', fill: '#cfe39a', stroke: '#7f9c52' }), LOOK.soft(30, 260, 'lettuce lichen')] : []),
+    );
     if (!open()) return;
     if (!kept && age >= 250) sawOld = true;
     if (kept && age <= 120) sawKept = true;

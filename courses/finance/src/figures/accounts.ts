@@ -3,9 +3,11 @@
 // way out; and the average rate on pre-tax withdrawals for a couple.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { federalTax } from '../engine/tax';
-import { axes, COL, figure, frame, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { chart, key, LEFT, rows, rule } from './ledger';
+import { LOOK } from './look';
 
 const W = 400;
 const PAY = 10_000;
@@ -42,14 +44,19 @@ export function buckets(now: number, later: number, years: number, r = 0.05, gai
 }
 
 const ROWS: readonly { key: keyof Buckets; name: string; color: string; how: string }[] = [
-  { key: 'pretax', name: 'Pre-tax (traditional 401(k), IRA)', color: COL.pretax, how: 'no tax in, taxed out' },
+  { key: 'pretax', name: 'Pre-tax 401(k) or IRA', color: COL.pretax, how: 'no tax in, taxed out' },
   { key: 'roth', name: 'Roth 401(k) or IRA', color: COL.roth, how: 'taxed in, free out' },
   { key: 'taxable', name: 'Taxable brokerage', color: COL.taxable, how: 'taxed in, gains taxed' },
   { key: 'hsa', name: 'HSA, spent on health care', color: COL.hsa, how: 'free in, free out' },
 ];
 
+/**
+ * What the reader should be able to work out: that pre-tax and Roth differ
+ * only by the rate in against the rate out. Solid is what is left to spend;
+ * the engraved rest, up to the untaxed total, is what tax took.
+ */
 export const bucketsFigure = figure(['buckets'], (_ctx, t) => {
-  const f = frame(W, 214, 3);
+  const f = LOOK.frame(W, 276, 5);
   const g = svg('g');
   f.svg.append(g);
   let now = 0.22;
@@ -60,19 +67,19 @@ export const bucketsFigure = figure(['buckets'], (_ctx, t) => {
   const paint = () => {
     const b = buckets(now, later, years);
     const max = Math.max(30_000, Math.ceil(b.hsa / 10_000) * 10_000);
-    const a = axes({ x: 150, y: 16, w: 230, h: 160, xmin: 0, xmax: max, ymin: 0, ymax: 4, xticks: [0, max / 2, max], yticks: [], xfmt: k, ink: COL.ink, grid: COL.grid });
-    const parts: SVGElement[] = [...a.parts];
-    ROWS.forEach((row, i) => {
-      const y = 22 + i * 40;
-      parts.push(small(144, y + 10, row.name, { anchor: 'end', bold: true }));
-      parts.push(small(144, y + 22, row.how, { anchor: 'end', soft: true }));
-      parts.push(svg('rect', { x: 150, y, width: a.X(b[row.key]) - 150, height: 22, rx: 3, fill: row.color }));
-      parts.push(label(a.X(b[row.key]) + 4, y + 15, k(b[row.key]), { bold: true, fill: row.color }));
-    });
-    parts.push(line(a.X(b.roth), 16, a.X(b.roth), 176, COL.roth, 1, { 'stroke-dasharray': '2 3' }));
-    parts.push(note(10, 206, `$10,000 of pay, ${years} years at 5% after inflation, then spent`, { soft: true }));
-    redraw(g, ...parts);
-    if (!open()) return;
+    const known = open();
+    // How the other three stand against the Roth, without crossing their names.
+    const line = (x: number) => [0, 2, 3].map((i) => rule(x, 25 + i * 46, x, 51 + i * 46, LOOK.deep(COL.roth), '3 2', 1.6));
+    redraw(g,
+      ...rows(ROWS.map((r) => ({
+        name: r.name, sub: r.how, say: '', inside: k(b[r.key]),
+        slips: [{ value: b[r.key], color: r.color }, { value: b.hsa - b[r.key], color: COL.tax, rate: 1 - b[r.key] / b.hsa }],
+      })), { top: 20, max, step: 46, wide: 360, open: known }),
+      ...(known ? line(LEFT + (b.roth / max) * 360) : []),
+      ...(known ? key(243, [[LEFT, { text: 'lost to tax, with its growth', color: COL.tax, lines: true }], [246, { text: 'the Roth’s end', color: LOOK.deep(COL.roth), dash: true }]]) : []),
+      LOOK.soft(LEFT, 265, `$10,000 of pay, ${years} years at 5% after inflation, then spent`),
+    );
+    if (!known) return;
     const ratio = b.pretax / b.roth;
     f.readout.textContent = `${pct(now, 0)} on the way in, ${pct(later, 0)} on pre-tax money on the way out: pre-tax leaves ${usd(b.pretax)} to spend, Roth ${usd(b.roth)}. `
       + (Math.abs(ratio - 1) < 0.005 ? 'Equal rates, equal results: the growth is the same in both, and so is the tax, just paid at a different time.'
@@ -103,17 +110,18 @@ export function averageOut(max = 200_000, step = 2_000): [number, number][] {
   return out;
 }
 
+/** What the reader should be able to work out: how far the average rate out stays under the 22 percent saved going in. */
 export const rateOutStill = () => {
-  const f = still(W, 222);
-  const a = axes({ x: 40, y: 20, w: 344, h: 140, xmin: 0, xmax: 200_000, ymin: 0, ymax: 0.25, xticks: [0, 50_000, 100_000, 150_000], yticks: [0, 0.05, 0.1, 0.15, 0.2, 0.25], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'pre-tax withdrawals in a year (a couple, no other income)', ylabel: 'federal tax as a share of the withdrawal', ink: COL.ink, grid: COL.grid });
-  const pts = averageOut();
+  const f = LOOK.still(W, 256);
+  const a = chart({ x: 38, y: 34, w: 348, h: 162, xmin: 0, xmax: 200_000, ymin: 0, ymax: 0.25, xticks: [0, 50_000, 100_000, 150_000], yticks: [0, 0.05, 0.1, 0.15, 0.2, 0.25], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'pre-tax withdrawals in a year, a couple with no other income', ylabel: 'Federal tax as a share of the withdrawal' });
+  const [violet, green] = [LOOK.deep(COL.pretax), LOOK.deep(COL.roth)];
   const mark = (x: number) => {
     const r = federalTax({ pretax: x }, { status: 'joint' }).total / x;
-    return [svg('circle', { cx: a.X(x), cy: a.Y(r), r: 4, fill: COL.pretax }), small(a.X(x) + 4, a.Y(r) + 16, `${k(x)}: ${pct(r, 1)}`, { fill: COL.pretax, bold: true })];
+    return [rule(a.X(x), a.Y(0.22), a.X(x), a.Y(r), green, '', 1), a.dot(x, r, COL.pretax, 5), LOOK.ink(a.X(x) + 5, a.Y(r) + 19, `${k(x)}: ${pct(r, 1)}`, { color: violet, edge: LOOK.paper[0] })];
   };
-  f.svg.append(...a.parts, a.path(pts, COL.pretax, 2.4), ...mark(60_000), ...mark(100_000), ...mark(150_000),
-    line(a.X(0), a.Y(0.22), a.X(200_000), a.Y(0.22), COL.roth, 1.2, { 'stroke-dasharray': '4 3' }),
-    small(a.X(200_000), a.Y(0.22) - 5, 'a 22% rate saved on the way in', { anchor: 'end', fill: COL.roth }),
-    note(40, 218, 'Federal income tax only, 2026 rules, standard deduction', { soft: true }));
+  f.svg.append(...a.parts, a.path([[0, 0.22], [200_000, 0.22]], green, 1.4, '4 3'), a.path(averageOut(), COL.pretax),
+    ...mark(60_000), ...mark(100_000), ...mark(150_000),
+    LOOK.ink(a.X(200_000) - 4, a.Y(0.22) - 6, 'a 22% rate saved on the way in', { anchor: 'end', color: green, edge: LOOK.paper[0] }),
+    LOOK.soft(LEFT, 248, 'Federal income tax only, 2026 rules, standard deduction'));
   return { node: f.node };
 };

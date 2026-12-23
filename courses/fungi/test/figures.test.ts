@@ -169,7 +169,6 @@ describe('figures', () => {
     expect(buried(0.05, false) / buried(0.05, true)).toBeGreaterThan(2.5);
     expect(buried(0.3, true) / buried(0.05, true)).toBeGreaterThan(4);
     const r = FIGURES.rots(context(), 'cubes');
-    guess(r.node, 'Lignin');
     click(r.node, 'Brown rot');
     setSlider(r.node, 0, 20);
     await expect(r.done).resolves.toBeUndefined();
@@ -220,7 +219,6 @@ describe('figures', () => {
     expect(clearWin(few.litNights, few.darkNights)).toBe(false);
     expect(clearWin(many.litNights, many.darkNights)).toBe(true);
     const f = FIGURES.decoys(context(), 'nights');
-    guess(f.node, 'Yes');
     setSlider(f.node, 0, 16);
     await expect(f.done).resolves.toBeUndefined();
   });
@@ -259,7 +257,6 @@ describe('figures', () => {
     expect(woodLeft(1, 40)).toBeGreaterThan(woodLeft(0, 40));
     expect(woodLeft(0, 40, false)).toBeGreaterThan(woodLeft(0, 40, true));
     const f = FIGURES.afterlife(context(), 'decades');
-    guess(f.node, 'Fungi already living inside the tree');
     setSlider(f.node, 0, 50);
     click(f.node, 'Douglas-fir');
     await expect(f.done).resolves.toBeUndefined();
@@ -304,7 +301,6 @@ describe('figures', () => {
     setSlider(pu.node, 0, 8);
     await expect(pu.done).resolves.toBeUndefined();
     const tr = FIGURES.truffles(context(), 'spread');
-    guess(tr.node, 'Animals eat it and leave the spores in droppings');
     setSlider(tr.node, 0, 20);
     click(tr.node, 'Red-backed vole');
     await expect(tr.done).resolves.toBeUndefined();

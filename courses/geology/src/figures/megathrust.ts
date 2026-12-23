@@ -8,10 +8,12 @@
 // still of how a barnacle line measures uplift.
 
 import { el, svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
 import { leader, words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, player, slider } from './kit';
+import { bed, INK, LOOK, SOFT } from './look';
+import { FILL, measure, shape } from './pieces';
 import { groundAt, H as ART_H, KMX, MPX, paintMargin, SEA, slabTop } from './megathrust-art';
 
 const W = 400;
@@ -157,32 +159,48 @@ export const megathrustFigure = figure(['wave'], (ctx, t) => {
 
 // ---- The barnacle line: a still -----------------------------------------------------------------
 
+// What it is for: seeing that the band was lifted with the rock, so the height
+// from the top of the dead band down to where barnacles grow now is the uplift.
 export const barnacleStill = () => {
-  const { node, svg: s } = still(W, 200);
-  const panel = (x0: number, title: string, lift: number): SVGElement[] => {
-    const w = 180;
-    const hi = 70;
-    const lo = 120;
-    const out: SVGElement[] = [
-      svg('rect', { x: x0, y: 20, width: w, height: 150, fill: '#e6eef3' }),
-      svg('rect', { x: x0, y: hi + 10, width: w, height: 150 - hi + 10, fill: COL.water, opacity: 0.18 }),
-      svg('polygon', { points: `${x0 + 70},20 ${x0 + w},20 ${x0 + w},170 ${x0 + 40},170`, fill: '#8e8378' }),
-      line(x0, hi + 10, x0 + w, hi + 10, COL.water, 1.2, { 'stroke-dasharray': '4 3' }),
-      line(x0, lo, x0 + w, lo, COL.water, 1.2, { 'stroke-dasharray': '4 3' }),
-      small(x0 + 4, hi + 6, 'high tide', { fill: COL.water }),
-      small(x0 + 4, lo - 4, 'low tide', { fill: COL.water }),
+  const H = 226;
+  const { node, svg: s } = LOOK.still(W, H);
+  const FOOT = 184;
+  const HIGH = 104;
+  const LOW = 146;
+  const LIFT = 42;
+  const blue = LOOK.deep(COL.water);
+  const panel = (x0: number, titles: [string, string], lift: number): SVGElement[] => {
+    const w = 188;
+    /** The shore's face: how far along the rock starts at a height, carried up with the lift. */
+    const face = (y: number) => x0 + 84 - (y + lift - 104) * 0.5 + 3 * Math.sin((y + lift) / 7);
+    const steps = Array.from({ length: Math.round((FOOT - 62 + lift) / 3) + 1 }, (_, i) => 62 - lift + i * 3);
+    const rock = steps.map((y): [number, number] => [face(y), y]);
+    /** Barnacles up the face from `top` down: rows of small cones. */
+    const cones = (top: number, base: number, fill: string, edge: string, r: number) => Array.from({ length: Math.floor((base - top) / 5) + 1 }, (_, i) => top + i * 5)
+      .flatMap((y, i) => [0, 1, 2].map((k) => svg('path', { d: `M${(face(y) + k * r * 2.1 - 3 + (i % 2) * r).toFixed(1)},${y + r}l${r * 0.55},${-r * 1.7}h${r * 0.7}l${r * 0.55},${r * 1.7}Z`, fill, stroke: edge, 'stroke-width': 0.8 })));
+    return [
+      bed([[face(62 - lift), 62 - lift], [x0 + w, 62 - lift]], [[x0 + 108, FOOT], [x0 + w, FOOT]], FILL.rock, x0 + 3),
+      shape([...rock, [x0 + 110, FOOT], [x0 + 110, 62 - lift]], FILL.rock),
+      shape([[x0, HIGH], ...rock.filter(([, y]) => y >= HIGH), [x0, FOOT]], FILL.water),
+      line(x0, HIGH, x0 + w, HIGH, blue, 1.2, { 'stroke-dasharray': '4 3' }),
+      line(x0, LOW, x0 + w, LOW, blue, 1.2, { 'stroke-dasharray': '4 3' }),
+      LOOK.soft(x0 + 4, HIGH - 6, 'high tide', { color: blue }),
+      LOOK.soft(x0 + 4, LOW - 6, 'low tide', { color: INK }),
+      ...(lift ? cones(HIGH + 4 - lift, HIGH + 34 - lift, '#ffffff', SOFT, 3.4) : cones(HIGH + 4, HIGH + 34, '#e9dfc4', INK, 3.4)),
+      ...(lift ? cones(HIGH + 4, HIGH + 10, '#e9dfc4', INK, 2.2) : []),
+      LOOK.ink(x0, FOOT + 17, titles[0]), LOOK.soft(x0, FOOT + 32, titles[1]),
     ];
-    const top = hi + 10 - lift;
-    out.push(svg('rect', { x: x0 + 60, y: top, width: 14, height: 22, fill: lift ? '#f3efe6' : '#d8cfb8', stroke: COL.soft, 'stroke-width': 0.6 }));
-    out.push(small(x0 + 80, top + 10, lift ? 'barnacles, dead and bleached' : 'barnacles live here', { bold: true }));
-    if (lift) {
-      out.push(arrow(x0 + 150, hi + 10, x0 + 150, top + 2, COL.good, 1.6));
-      out.push(small(x0 + 154, (hi + 10 + top) / 2 + 3, 'uplift', { fill: COL.good, bold: true }));
-    }
-    out.push(note(x0 + w / 2, 190, title, { anchor: 'middle', bold: true }));
-    return out;
   };
-  s.append(svg('rect', { width: W, height: 200, fill: COL.paper }), ...panel(10, 'Before the earthquake', 0), ...panel(210, 'After: the top of the band, lifted', 34));
-  s.setAttribute('aria-label', 'Two panels of a rocky shore. Before: a band of barnacles grows on the rock just below high tide. After the earthquake: the whole rock has been lifted, and the band of dead white barnacles stands above the new high tide; the height of its top above where barnacles now grow measures the uplift.');
+  const X2 = 206;
+  s.append(
+    ...panel(8, ['Before the earthquake', 'they grow up to high tide'], 0),
+    LOOK.ink(122, HIGH + 22, 'barnacles'),
+    ...panel(X2, ['After it', 'the rock and its band have risen'], LIFT),
+    LOOK.ink(X2 + 112, HIGH - 14 - LIFT + 24, 'dead, white'),
+    LOOK.ink(X2 + 108, HIGH + 20, 'young ones'),
+    measure(X2 + 92, HIGH + 2 - LIFT, HIGH + 2, LOOK.deep(COL.good), 2.4),
+    LOOK.ink(X2 + 102, HIGH - 8, '▲ uplift', { color: LOOK.deep(COL.good), edge: FILL.rock }),
+  );
+  s.setAttribute('aria-label', 'Two panels of a rocky shore. Before: a band of barnacles grows on the rock just below high tide. After the earthquake: the whole rock has been lifted, and the band of dead white barnacles stands above the high tide; young barnacles have settled below it. The height from the top of the dead band to the top of the young one is the uplift.');
   return { node };
 };

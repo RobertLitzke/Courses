@@ -12,7 +12,8 @@ import { boardView } from '../circuit/board';
 import { schematic, type Placement, type SchematicOptions } from '../circuit/schematic';
 import { volts } from '../circuit/units';
 import { meterFace, placeTip, probeTip, stars } from './guess';
-import { frame, type FigureContext, type Task } from './kit';
+import { type FigureContext, type Task } from './kit';
+import { LOOK, VELLUM } from './look';
 
 export interface HuntOptions {
   /** The circuit as it really is, fault and all. */
@@ -37,7 +38,7 @@ export interface HuntOptions {
 }
 
 export function hunt(ctx: FigureContext, t: Task, o: HuntOptions) {
-  const f = frame(o.size[0], o.size[1], 4);
+  const f = LOOK.frame(o.size[0], o.size[1], 4);
   const s: Solution = solve(o.parts);
   let red: string | null = null;
   let black: string | null = null;
@@ -77,7 +78,7 @@ export function hunt(ctx: FigureContext, t: Task, o: HuntOptions) {
   };
   const sch = o.board
     ? boardView(ctx, o.places, { size: o.size, typicalAmps: o.schematic.typicalAmps, grounds: o.schematic.grounds, onProbe })
-    : schematic(ctx, o.places, { ...o.schematic, onProbe });
+    : schematic(ctx, o.places, { dress: VELLUM, ...o.schematic, onProbe });
   sch.cover({ colour: true, dots: true });
   f.svg.append(sch.node, redTip, blackTip, face.node);
 
@@ -121,7 +122,7 @@ export function hunt(ctx: FigureContext, t: Task, o: HuntOptions) {
         ? 'Now tap another wire for the red probe. The meter reads how much higher red is than black.'
         : `The meter reads ${volts(reading)} from black to red. When you know where the fault is, mark it.`;
   };
-  f.controls.append(el('div.fig-buttons', {}, markBtn, hintBtn), hintText, earned);
+  f.controls.append(el('div.fig-buttons', { style: 'display: flex; flex-wrap: wrap; gap: 10px' }, markBtn, hintBtn), hintText, earned);
   paint();
   return f.node;
 }

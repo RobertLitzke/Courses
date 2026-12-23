@@ -4,20 +4,28 @@
 // amounts of filling.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { runHousehold, type Household, type Strategy } from '../engine/household';
 import { RULES } from '../engine/rules';
 import { federalTax } from '../engine/tax';
-import { axes, COL, figure, frame, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { chart, LEFT, RIGHT, rule, runsOf, stepsOf } from './ledger';
+import { engrave, INK, LOOK } from './look';
 
 const W = 400;
+const { ink, soft, deep } = LOOK;
+const edge = LOOK.paper[0];
 const J = { status: 'joint' as const };
 
 /** The extra federal tax a conversion of `c` adds to a year with `gains` of long-term gains. */
 export const conversionCost = (c: number, gains: number) => federalTax({ pretax: c, gains }, J).total - federalTax({ gains }, J).total;
 
+/**
+ * What the reader should be able to work out: gains and a conversion compete
+ * for the same low brackets, so the same conversion costs more on top of more gains.
+ */
 export const fillFigure = figure(['fill'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 306, 5);
   const g = svg('g');
   f.svg.append(g);
   let c = 100_000;
@@ -26,29 +34,31 @@ export const fillFigure = figure(['fill'], (_ctx, t) => {
   let highGains = false;
   const max = 250_000;
   const paint = () => {
-    const a = axes({ x: 44, y: 18, w: 340, h: 100, xmin: 0, xmax: max, ymin: 0, ymax: 60_000, xticks: [], yticks: [0, 20_000, 40_000, 60_000], yfmt: k, ylabel: 'federal tax the conversion adds', ink: COL.ink, grid: COL.grid });
-    const b = axes({ x: 44, y: 146, w: 340, h: 60, xmin: 0, xmax: max, ymin: 0, ymax: 0.4, xticks: [0, 50_000, 100_000, 150_000, 200_000], yticks: [0, 0.2, 0.4], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'Roth conversion this year', ylabel: 'rate on the next $1,000 converted', ink: COL.ink, grid: COL.grid });
+    const known = open();
+    const a = chart({ x: 42, y: 34, w: 332, h: 96, xmin: 0, xmax: max, ymin: 0, ymax: 60_000, xticks: [], yticks: [0, 20_000, 40_000, 60_000], yfmt: k, ylabel: 'Federal tax the conversion adds' });
+    const b = chart({ x: 42, y: 166, w: 332, h: 76, xmin: 0, xmax: max, ymin: 0, ymax: 0.4, xticks: [0, 50_000, 100_000, 150_000, 200_000, 250_000], yticks: [0, 0.2, 0.4], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'Roth conversion this year', ylabel: 'Rate on the next $1,000 converted' });
     const pts: [number, number][] = [];
     const rate: [number, number][] = [];
     for (let x = 0; x <= max; x += 1000) {
       pts.push([x, conversionCost(x, gains)]);
-      const r = (conversionCost(x + 1000, gains) - conversionCost(x, gains)) / 1000;
-      rate.push([x, r], [x + 1000, r]);
+      if (x < max) rate.push([x, (conversionCost(x + 1000, gains) - conversionCost(x, gains)) / 1000]);
     }
     const cost = conversionCost(c, gains);
     const now = (conversionCost(c + 1000, gains) - cost) / 1000;
     const top12 = RULES.federal.brackets.joint[2][0] + RULES.federal.standardDeduction.joint;
+    const runs = runsOf(rate, 1000);
+    const plum = deep(COL.spending);
     redraw(g, ...a.parts, ...b.parts,
-      a.path(pts, COL.tax, 2.4),
-      b.path(rate, COL.pretax, 1.8),
-      line(a.X(top12), 18, a.X(top12), 206, COL.ink, 0.8, { 'stroke-dasharray': '2 3' }),
-      small(a.X(top12) + 3, 28, 'top of 12%', { soft: true }),
-      line(a.X(c), a.Y(0), a.X(c), a.Y(cost), COL.spending, 1, { 'stroke-dasharray': '2 2' }),
-      svg('circle', { cx: a.X(c), cy: a.Y(Math.min(60_000, cost)), r: 4.5, fill: COL.spending }),
-      label(a.X(c) + (c > 180_000 ? -6 : 6), a.Y(Math.min(60_000, cost)) - 6, usd(cost), { bold: true, fill: COL.spending, ...(c > 180_000 ? { anchor: 'end' as const } : {}) }),
-      note(44, 246, `A couple living on ${k(gains)} of long-term gains, plus the conversion`, { soft: true }),
+      ...(known ? [...b.inked(runs, COL.tax), b.path(stepsOf(runs), COL.tax, 2), a.path(pts, COL.tax)] : [ink(a.X(c) + 8, a.Y(0) - 14, '?', { as: 'title', color: plum })]),
+      a.post(top12), b.post(top12),
+      ink(a.X(top12) + 5, 48, 'top of the 12% bracket', { edge }),
+      ...(known ? [
+        a.drop(c, cost, plum), b.drop(c, now, plum), a.dot(c, cost, COL.spending, 5), b.dot(c, now, COL.spending, 4),
+        ink(Math.max(46, a.X(c) - 8), Math.max(64, a.Y(cost) - 9), usd(cost), { as: 'title', anchor: a.X(c) > 100 ? 'end' : 'start', color: plum, edge }),
+      ] : [a.post(c, plum)]),
+      soft(LEFT, 298, `A couple living on ${k(gains)} of long-term gains, plus the conversion`),
     );
-    if (!open()) return;
+    if (!known) return;
     if (gains <= 10_000) lowGains = true;
     if (gains >= 80_000) highGains = true;
     f.readout.textContent = `Converting ${k(c)} with ${k(gains)} of gains: ${usd(cost)} of extra tax, ${pct(c ? cost / c : 0, 1)} of the conversion. The next $1,000 would cost ${usd(now * 1000)}`
@@ -57,10 +67,10 @@ export const fillFigure = figure(['fill'], (_ctx, t) => {
     if (lowGains && highGains) t.done();
   };
   const sC = slider('Conversion', 0, max, 5_000, c, k, (v) => { c = v; paint(); }, 'pretax');
-  const sG = slider('Gains realised', 0, 120_000, 5_000, gains, k, (v) => { gains = v; paint(); }, 'gains');
+  const sG = slider('Gains realized', 0, 120_000, 5_000, gains, k, (v) => { gains = v; paint(); }, 'gains');
   f.controls.append(sC.node, sG.node);
   const open = guessFirst(t, f, {
-    ask: 'A married couple lives on sales from a taxable account that realise $40,000 of long-term gains. They also convert $100,000 from an IRA to a Roth. How much federal tax does the conversion add?',
+    ask: 'A married couple lives on sales from a taxable account that realize $40,000 of long-term gains. They also convert $100,000 from an IRA to a Roth. How much federal tax does the conversion add?',
     options: ['About $7,600', 'About $9,000', 'About $12,000'],
     answer: 1,
     sliders: [sC, sG],
@@ -83,21 +93,31 @@ export const FILL_PLANS: readonly { name: string; strategy: Strategy }[] = [
   { name: 'Fill to the top of 22%', strategy: { kind: 'fill', top: RULES.federal.brackets.joint[3][0] } },
 ];
 
+/**
+ * What the reader should be able to work out: where each plan's total comes
+ * from. Filling pays a level tax early; not filling pays nothing at first and
+ * most of it late. A column is one year, all three plans to one scale.
+ */
 export const lifetimeStill = () => {
-  const s = still(W, 222);
+  const s = LOOK.still(W, 374);
   const runs = FILL_PLANS.map((p) => ({ ...p, run: runHousehold(SAMPLE, p.strategy) }));
-  const max = 400_000;
-  const X = (v: number) => 20 + (v / max) * 330;
-  const parts: SVGElement[] = [note(20, 16, 'Federal tax over 36 years, ages 60 to 95, in today’s dollars', { bold: true })];
+  const high = Math.max(...runs.flatMap((r) => r.run.rows.map((row) => row.tax)));
+  const parts: SVGElement[] = [ink(LEFT, 21, 'Federal tax each year, ages 60 to 95, today’s dollars')];
+  const wide = (RIGHT - LEFT) / 36;
   runs.forEach((r, i) => {
-    const y = 30 + i * 56;
-    parts.push(small(20, y + 8, r.name, { bold: true }));
-    parts.push(svg('rect', { x: 20, y: y + 13, width: X(r.run.lifetimeTax) - 20, height: 18, rx: 3, fill: i ? COL.roth : COL.tax }));
-    parts.push(label(X(r.run.lifetimeTax) + 5, y + 27, k(r.run.lifetimeTax), { bold: true }));
+    const y = 44 + i * 94;
+    const foot = y + 58;
+    parts.push(ink(LEFT, y, r.name, { edge }), ink(RIGHT, y, k(r.run.lifetimeTax), { as: 'title', anchor: 'end', color: deep(COL.tax), edge }));
+    r.run.rows.forEach((row, j) => {
+      const h = (row.tax / high) * 48;
+      if (h > 0.3) parts.push(engrave(LEFT + j * wide + 1, foot - h, wide - 2, h, COL.tax, 0.6), svg('rect', { x: LEFT + j * wide + 1, y: foot - h, width: wide - 2, height: h, fill: 'none', stroke: deep(COL.tax), 'stroke-width': 0.8 }));
+    });
+    parts.push(rule(LEFT, foot, RIGHT, foot, INK, '', 1.2));
     const peak = Math.max(...r.run.rows.map((row) => row.tax));
-    parts.push(small(20, y + 43, `largest single year ${k(peak)}; left at 95 after tax ${k(r.run.afterTaxEnd)}`, { soft: true }));
+    parts.push(soft(LEFT, foot + 15, `largest year ${k(peak)}; left at 95 after tax ${k(r.run.afterTaxEnd)}`));
   });
-  parts.push(small(20, 202, 'Sample couple: $600k taxable, $1.2M pre-tax, $200k Roth,', { soft: true }), small(20, 215, '$80k spending, $50k Social Security at 67, 4% real return', { soft: true }));
+  parts.push(...[60, 67, 75, 95].map((a) => soft(LEFT + (a - 60 + 0.5) * wide, 323, a === 60 ? 'age 60' : String(a), { anchor: a === 60 ? 'start' : a === 95 ? 'end' : 'middle' })));
+  parts.push(soft(LEFT, 346, 'Sample couple: $600k taxable, $1.2M pre-tax, $200k Roth,'), soft(LEFT, 361, '$80k spending, $50k Social Security at 67, 4% real return'));
   s.svg.append(...parts);
   return { node: s.node };
 };

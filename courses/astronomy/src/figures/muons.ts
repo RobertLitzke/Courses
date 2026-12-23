@@ -1,10 +1,14 @@
 // Lesson 13, Muons that live too long: a clock made of light, seen from the
-// train and from the ground; muons falling down Mount Washington, counted with
-// and without slow clocks; and the light cone, a map of place against time.
+// train and from the ground; and the light cone, a map of place against time.
+// The muons falling down Mount Washington are painted in muon-rain.ts.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, sig, slider, toggles } from './kit';
+import { arrow, line, redraw } from 'didactics/draw';
+import { smooth, type Pt } from '../../../../models/diagram-art/src/lines';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { bar } from './atlas';
+import { COL, figure, guessFirst, sig, slider } from './kit';
+import { BRASS, edge, INKS, LOOK } from './look';
 
 const W = 400;
 
@@ -25,63 +29,74 @@ export function survivors(v: number, einstein: boolean): number {
   return SUMMIT * Math.exp(-travel / (MUON_LIFE * (einstein ? slowing(v) : 1)));
 }
 
-/** Pick exactly one of a row of chips. */
-function oneOf(names: string[], first: number, onPick: (i: number) => void) {
-  let at = first;
-  const row = toggles(names, names.map((_, i) => i === first), (on) => {
-    const k = on.findIndex((v, i) => v && i !== at);
-    at = k >= 0 ? k : at;
-    names.forEach((_, i) => row.set(i, i === at));
-    onPick(at);
-  });
-  return row;
-}
-
 // ---- The light clock (live) ---------------------------------------------------------------
 
-export const lightClockFigure = figure(['clock'], (_ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 3);
+export const lightClockFigure = figure(['clock'], (ctx, t) => {
+  const f = LOOK.frame(W, 322, 5);
   const g = svg('g');
-  f.svg.append(g);
+  /** The two mirrors of each clock, one above the other. */
+  const [m0, m1] = [58, 108];
+  const [n0, n1] = [148, 198];
+  const [x0, x1] = [24, 376];
+  f.svg.append(
+    LOOK.ink(14, 24, 'The platform’s own clock', { as: 'title' }),
+    LOOK.soft(14, 41, 'Light goes straight up and down, as riders see on the train.'),
+    LOOK.ink(14, 138, 'The train’s clock, from the platform', { as: 'title' }),
+    LOOK.ink(14, 226, 'Ticks while the platform’s clock ticks 10 times'),
+    edge(100, 330, 283, 23),
+    LOOK.soft(14, 301, 'Each traveler’s own watch ticks normally. Only the comparison'),
+    LOOK.soft(14, 316, 'differs. One tick is one trip up and down.'),
+    g,
+  );
   let v = 0.3;
   let guessed = false;
+  /** How far the light has gone since the two set off together, in the drawing's units. */
+  let gone = 75;
+  const tall = m1 - m0;
+  /** Height of light that has gone `d`, on a leg `leg` long, between mirrors 1 (low) and 0 (high). */
+  const high = (d: number, leg: number) => { const k = (d / leg) % 2; return k < 1 ? k : 2 - k; };
+  const pulse = (x: number, y: number) => svg('g', {}, svg('circle', { cx: x, cy: y, r: 10, fill: COL.light, opacity: 0.28 }), svg('circle', { cx: x, cy: y, r: 5.5, fill: COL.light, stroke: INKS.ink, 'stroke-width': 1.2 }));
+  const mirrors = (x: number, a: number, b: number, half: number, on = 1) => svg('path', { d: `M${x - half},${a - 3}h${half * 2}M${x - half},${b + 3}h${half * 2}`, stroke: INKS.ink, 'stroke-width': 4, opacity: on });
   const paint = () => {
     const k = slowing(v);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    // Riding along: light goes straight up and down.
-    parts.push(note(16, 18, 'On the train', { bold: true }), small(16, 31, 'light goes up and down', { soft: true }));
-    const mx = 70;
-    parts.push(line(mx - 22, 46, mx + 22, 46, COL.ink, 3), line(mx - 22, 116, mx + 22, 116, COL.ink, 3), arrow(mx - 5, 113, mx - 5, 50, COL.light, 2), arrow(mx + 5, 50, mx + 5, 113, COL.light, 2));
-    parts.push(small(16, 132, 'one tick: one trip up and down', { soft: true }));
-    // From the platform: the mirrors move on while the light travels, so its path is a zigzag.
-    const x0 = 150;
-    const x1 = 388;
-    const legs = 4;
-    parts.push(note(x0, 18, 'From the platform', { bold: true }), small(x0, 31, `the clock moves on at ${Math.round(v * 100)}% of light’s speed`, { soft: true }));
-    // Each leg covers 70 up and 70·v/√(1−v²) along, scaled to fit the width.
-    const along = (70 * v) / Math.sqrt(1 - v * v);
-    const scale = Math.min(1, (x1 - x0) / Math.max(1, along * legs));
-    const pts: P[] = [];
-    for (let i = 0; i <= legs; i++) pts.push([x0 + along * scale * i, i % 2 ? 46 : 116]);
-    const ticksShown = Math.min(legs, Math.floor((x1 - x0) / Math.max(1e-6, along * scale)));
-    parts.push(polyline(pts.slice(0, ticksShown + 1), COL.light, 2));
-    for (let i = 0; i <= ticksShown; i += 2) {
-      const x = pts[i][0];
-      parts.push(line(x - 14, 46, x + 14, 46, COL.soft, 2, { opacity: 0.45 }), line(x - 14, 116, x + 14, 116, COL.soft, 2, { opacity: 0.45 }));
-    }
-    if (scale < 1) parts.push(small(x1, 132, `(squeezed sideways ${sig(1 / scale, 2)} times to fit)`, { anchor: 'end', soft: true }));
-    // Ticks counted against the platform's clock.
-    const by = 172;
-    parts.push(note(16, by, 'Ticks while the platform clock ticks 10 times', { bold: true }));
-    const bar = (y: number, n: number, colour: string, text: string) => {
-      parts.push(svg('rect', { x: 16, y, width: 300, height: 14, fill: COL.grid }), svg('rect', { x: 16, y, width: (300 * n) / 10, height: 14, fill: colour }));
-      for (let i = 1; i < 10; i++) parts.push(line(16 + i * 30, y, 16 + i * 30, y + 14, COL.paper, 1));
-      parts.push(small(324, y + 11, text, {}));
+    // Each leg climbs `tall` and runs tall·v/√(1−v²) along: true shapes, so the slant is the real slant.
+    const along = tall * v * k;
+    const leg = tall * k;
+    const parts: SVGElement[] = [];
+    // The clock at rest, and the ticks it has made since the two lights set off.
+    const cx = 60;
+    parts.push(line(cx, m0, cx, m1, BRASS, 1.8, { 'stroke-dasharray': '2 4' }), mirrors(cx, m0, m1, 24), pulse(cx, m1 - tall * high(gone, tall)));
+    const ticks = (y: number, d: number, l: number) => {
+      const n = Math.floor(d / (2 * l) + 1e-6);
+      return Array.from({ length: Math.min(n, 11) }, (_, i) => svg('circle', { cx: 216 + i * 16, cy: y, r: 6, fill: COL.light, stroke: INKS.ink, 'stroke-width': 1.2 }));
     };
-    bar(by + 10, 10, COL.ink, 'platform: 10');
-    bar(by + 34, 10 / k, COL.light, `train: ${sig(10 / k, 3)}`);
-    parts.push(small(16, H - 6, 'Each traveller’s own watch ticks normally. Only the comparison differs.', { soft: true }));
+    parts.push(
+      LOOK.ink(108, 76, 'its ticks so far'), ...ticks(72, gone, tall),
+      LOOK.ink(108, 100, 'the train’s'), ...ticks(96, gone, leg),
+    );
+    // The moving clock: where the light has been, and where it will go.
+    const legs = Math.max(1, Math.floor((x1 - x0 - 12) / Math.max(along, 1e-6)));
+    const pts: Pt[] = [];
+    for (let i = 0; i <= Math.min(legs, 40); i++) pts.push([x0 + 6 + along * i, i % 2 ? n0 : n1]);
+    const way = (list: readonly Pt[], width: number, dash = '') => svg('path', { d: `M${list.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L')}`, fill: 'none', stroke: BRASS, 'stroke-width': width, 'stroke-linejoin': 'round', ...(dash ? { 'stroke-dasharray': dash } : {}) });
+    const nowX = x0 + 6 + (gone * along) / leg;
+    const nowY = n1 - tall * high(gone, leg);
+    const done = Math.floor(gone / leg + 1e-6);
+    parts.push(
+      line(x0 - 10, n1 + 6, x1 + 12, n1 + 6, INKS.soft, 1),
+      way(pts, 1.4, '2 4'),
+      ...pts.filter((_, i) => i % 2 === 0).map(([x]) => mirrors(x, n0, n1, 11, 0.22)),
+      way([...pts.slice(0, done + 1), [nowX, nowY]], 2.6),
+      mirrors(nowX, n0, n1, 16), pulse(nowX, nowY),
+      arrow(316, 133, 316 + 14 + 50 * v, 133, INKS.ink, 1.6),
+    );
+    // Ticks counted against the platform's clock.
+    const [bx, bw] = [100, 230];
+    const tick = (y: number) => svg('path', { d: Array.from({ length: 9 }, (_, i) => `M${bx + (i + 1) * (bw / 10)},${y}v15`).join(''), stroke: LOOK.paper[0], 'stroke-width': 1.2 });
+    parts.push(
+      LOOK.ink(14, 247, 'platform'), bar(bx, 235, bw, 15, 1, INKS.soft), tick(235), LOOK.ink(bx + bw + 8, 247, '10'),
+      LOOK.ink(14, 269, 'train'), bar(bx, 257, bw, 15, 1 / k, COL.light), tick(257), LOOK.ink(bx + bw + 8, 269, sig(10 / k, 3)),
+    );
     redraw(g, ...parts);
     if (!guessed) return;
     f.readout.textContent = `At ${Math.round(v * 100)}% of light’s speed the light’s slanted path is ${sig(k, 3)} times as long as the straight one, and light’s speed is the same for both watchers. So the platform sees the train’s clock tick once for every ${sig(k, 3)} of its own.`;
@@ -90,7 +105,21 @@ export const lightClockFigure = figure(['clock'], (_ctx, t) => {
       t.done();
     }
   };
-  const s = slider('Train’s speed, share of light’s', 0, 0.99, 0.01, v, (x) => `${Math.round(x * 100)}%`, (x) => { v = x; paint(); }, 'light');
+  const s = slider('Train’s speed, share of light’s', 0, 0.99, 0.01, v, (x) => `${Math.round(x * 100)}%`, (x) => {
+    v = x;
+    gone = 0;
+    if (!run.wake()) gone = 75;
+    paint();
+  }, 'light');
+  // Both lights go at the same speed, side by side in time, until the train's reaches the end of the strip.
+  const run = stir(f.node, ctx, (dt) => {
+    const k = slowing(v);
+    const end = Math.min(tall * 23, ((x1 - x0 - 12) / Math.max(1e-6, v * k)) * k);
+    if (gone >= end) return;
+    gone = Math.min(end, gone + dt * 95);
+    run.wake();
+    paint();
+  });
   f.controls.append(s.node);
   paint();
   guessFirst(t, f, {
@@ -107,94 +136,37 @@ export const lightClockFigure = figure(['clock'], (_ctx, t) => {
   return f.node;
 });
 
-// ---- Muons down a mountain (live) -----------------------------------------------------------
-
-export const muonRainFigure = figure(['count'], (_ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let v = 0.95;
-  let einstein = false;
-  let guessed = false;
-  const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    // The mountain, summit at 40, sea at 210.
-    parts.push(svg('path', { d: 'M0 214 L120 214 L190 44 L215 40 L240 46 L330 214 L400 214 L400 250 L0 250 Z', fill: '#2c3350', opacity: 0.6 }), svg('rect', { x: 0, y: 214, width: W, height: 36, fill: '#25456a' }), line(0, 40, W, 40, '#a9adc2', 1, { 'stroke-dasharray': '3 3' }));
-    parts.push(small(392, 34, `summit, ${big(DROP)} m: ${SUMMIT} an hour`, { anchor: 'end', fill: '#ece6d8' }), small(8, 232, `sea level: about ${Math.round(survivors(v, einstein))} an hour`, { fill: '#ece6d8' }));
-    const n = survivors(v, einstein);
-    // Twenty tracks: each one reaches the sea, or stops where its muon decayed.
-    const share = n / SUMMIT;
-    for (let i = 0; i < 20; i++) {
-      const x = 196 + (i - 9.5) * 9;
-      const reaches = ((i * 7) % 20) / 20 < share;
-      const y1 = reaches ? 214 : 40 + 174 * ((i * 37) % 20) / 20 * (einstein ? 1 : 0.35) + 6;
-      parts.push(line(x, 40, x, y1, reaches ? COL.light : '#8a8fa8', 1.5, { opacity: reaches ? 1 : 0.7 }));
-      if (!reaches) parts.push(svg('circle', { cx: x, cy: y1, r: 2.2, fill: COL.planet }));
-    }
-    parts.push(small(392, 120, 'each line: a muon', { anchor: 'end', fill: '#a9adc2' }), small(392, 133, 'red dot: it decayed', { anchor: 'end', fill: '#a9adc2' }));
-    parts.push(note(8, 18, einstein ? 'Moving clocks slowed' : 'Every clock ticking alike', { bold: true, fill: '#ece6d8' }));
-    redraw(g, ...parts);
-    if (!guessed) return;
-    const travel = DROP / (v * 299.792458);
-    const close = Math.abs(n - SEA) / SEA < 0.08;
-    f.readout.textContent = `The fall takes ${sig(travel, 2)} millionths of a second, ${sig(travel / MUON_LIFE, 2)} of a muon’s lifetimes${einstein ? `, but its clock runs ${sig(slowing(v), 2)} times slow, so it ages only ${sig(travel / slowing(v), 2)}` : ''}. About ${Math.round(n)} of the ${SUMMIT} should reach the sea; Frisch and Smith counted about ${SEA}.${close ? ' A match.' : ''}`;
-    if (close && einstein && t.goal === 'count') t.done();
-  };
-  const s = slider('Muons’ speed, share of light’s', 0.9, 0.999, 0.0005, v, (x) => `${sig(x * 100, 3)}%`, (x) => { v = x; paint(); }, 'light');
-  const clocks = oneOf(['Clocks all alike', 'Moving clocks slow'], 0, (i) => { einstein = i === 1; paint(); });
-  f.controls.append(s.node, clocks.node);
-  paint();
-  guessFirst(t, f, {
-    ask: 'Of 563 muons an hour passing the summit, how many should reach sea level, 1.9 km below, if their clocks tick like ours? Guess first.',
-    options: ['Nearly all of them', 'About 30', 'None at all'],
-    answer: 1,
-    sliders: [s],
-    buttons: clocks.buttons,
-    after: (guess) => {
-      guessed = true;
-      paint();
-      f.readout.textContent = `${guess === 1 ? 'Right. ' : ''}With clocks all alike, only a few dozen survive. Now let moving clocks run slow, and find the speed that matches the count at sea level.`;
-    },
-  });
-  return f.node;
-});
-
-const big = (n: number) => Math.round(n).toLocaleString('en-US');
-
 // ---- The light cone (a still) ---------------------------------------------------------------
 
 export const lightConeStill = () => {
-  const H = 260;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig-svg', role: 'img' });
-  const cx = 200;
-  const cy = 136;
-  const r = 104;
-  s.append(
-    svg('rect', { width: W, height: H, fill: COL.paper }),
-    svg('path', { d: `M${cx} ${cy} L${cx - r} ${cy - r} L${cx + r} ${cy - r} Z`, fill: COL.light, opacity: 0.22 }),
-    svg('path', { d: `M${cx} ${cy} L${cx - r} ${cy + r} L${cx + r} ${cy + r} Z`, fill: COL.hot, opacity: 0.18 }),
-    line(cx - r, cy - r, cx + r, cy + r, COL.light, 2),
-    line(cx - r, cy + r, cx + r, cy - r, COL.light, 2),
-    arrow(cx, cy + r + 8, cx, cy - r - 12, COL.ink, 1.5),
-    arrow(cx - r - 40, cy, cx + r + 46, cy, COL.soft, 1.2),
-    small(cx + 6, cy - r - 4, 'time', { bold: true }),
-    small(cx + r + 46, cy - 6, 'place', { anchor: 'end', soft: true }),
-    svg('circle', { cx, cy, r: 4.5, fill: COL.ink }),
-    small(cx + 8, cy + 14, 'here, now', { bold: true }),
-    note(cx, cy - 62, 'the future you can reach', { anchor: 'middle', halo: COL.paper }),
-    note(cx, cy + 70, 'the past that can reach you', { anchor: 'middle', halo: COL.paper }),
-    small(cx - r - 34, cy - 30, 'elsewhere:', { anchor: 'middle', soft: true }),
-    small(cx - r - 34, cy - 18, 'too far to', { anchor: 'middle', soft: true }),
-    small(cx - r - 34, cy - 6, 'reach in time', { anchor: 'middle', soft: true }),
-    small(cx + r + 30, cy + 22, 'elsewhere', { anchor: 'middle', soft: true }),
-    small(cx - r + 14, cy - r - 4, 'a flash of light', { fill: '#a87b0c', bold: true }),
-    note(14, 18, 'A map of place against time. Light runs at 45°.', { bold: true }),
+  const s = LOOK.still(W, 316);
+  const [cx, cy, r] = [200, 172, 112];
+  const cone = (up: 1 | -1, color: string) => {
+    const y = cy - up * r;
+    // Drawn as the flash makes it, a ring that widens; its far side is dashed.
+    const ring = (k: number, w: number) => [
+      svg('path', { d: `M${cx - r * k},${cy - up * r * k}a${r * k},${r * k * 0.13} 0 0 0 ${2 * r * k},0`, fill: 'none', stroke: color, 'stroke-width': w, opacity: k === 1 ? 1 : 0.55 }),
+      svg('path', { d: `M${cx - r * k},${cy - up * r * k}a${r * k},${r * k * 0.13} 0 0 1 ${2 * r * k},0`, fill: 'none', stroke: color, 'stroke-width': w, opacity: k === 1 ? 0.7 : 0.4, 'stroke-dasharray': '3 3' }),
+    ];
+    return [svg('path', { d: `M${cx},${cy}L${cx - r},${y}a${r},${r * 0.13} 0 0 ${up > 0 ? 1 : 0} ${2 * r},0Z`, fill: color, opacity: 0.2 }), ...[1, 0.75, 0.5, 0.25].flatMap((k) => ring(k, k === 1 ? 1.4 : 0.8))];
+  };
+  const [gold, blue] = [BRASS, LOOK.deep(COL.hot)];
+  s.svg.append(
+    LOOK.ink(14, 24, 'A map of place and time', { as: 'title' }),
+    ...cone(1, gold), ...cone(-1, blue),
+    line(cx - r, cy - r, cx + r, cy + r, BRASS, 1.8), line(cx - r, cy + r, cx + r, cy - r, BRASS, 1.8),
+    arrow(22, 270, 22, 218, INKS.soft, 1.5), LOOK.soft(30, 228, 'time'),
+    arrow(22, 270, 70, 270, INKS.soft, 1.5), LOOK.soft(22, 288, 'place'),
+    LOOK.ink(cx - 6, cy - 78, 'the future', { anchor: 'middle', edge: '#e9e6dc' }), LOOK.ink(cx - 6, cy - 63, 'you can reach', { anchor: 'middle', edge: '#e9e6dc' }),
+    LOOK.ink(cx, cy + 72, 'the past that', { anchor: 'middle', edge: '#cfdaf0' }), LOOK.ink(cx, cy + 87, 'can reach you', { anchor: 'middle', edge: '#cfdaf0' }),
+    LOOK.ink(58, cy - 8, 'elsewhere', { anchor: 'middle' }), LOOK.soft(58, cy + 8, 'too far to', { anchor: 'middle' }), LOOK.soft(58, cy + 23, 'reach in time', { anchor: 'middle' }),
+    LOOK.ink(342, cy - 8, 'elsewhere', { anchor: 'middle' }),
+    LOOK.ink(cx - r - 14, cy - r - 4, 'a flash of', { anchor: 'end', color: BRASS }), LOOK.ink(cx - r - 14, cy - r + 11, 'light: 45°', { anchor: 'end', color: BRASS }),
+    // A slower traveler's path stays inside.
+    svg('path', { d: smooth([[cx, cy], [cx + 20, cy - 38], [cx + 42, cy - 66], [cx + 47, cy - 94], [cx + 44, cy - 126]]), fill: 'none', stroke: LOOK.deep(COL.planet), 'stroke-width': 2.4 }),
+    LOOK.ink(cx + 46, cy - 132, 'you, traveling', { color: LOOK.deep(COL.planet) }),
+    svg('circle', { cx, cy, r: 5, fill: INKS.ink, stroke: '#ffffff', 'stroke-width': 1.4 }),
+    LOOK.ink(cx + 14, cy + 5, 'here, now', { edge: LOOK.paper[0] }),
   );
-  // A slower traveller's path stays inside the cone.
-  s.append(polyline([[cx, cy], [cx + 18, cy - 40], [cx + 26, cy - 80], [cx + 22, cy - r]], COL.planet, 2), small(cx + 30, cy - 86, 'you, travelling', { fill: COL.planet }));
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  return { node: s.node };
 };

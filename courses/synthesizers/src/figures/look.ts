@@ -72,7 +72,7 @@ export function scope(x: number, y: number, w: number, h: number, traces: readon
 
 /** A printed bracket over a group of parts, its name set into the line, as on a synth's front panel. */
 export function group(x: number, y: number, w: number, name: string, color: string = TONE.ink): SVGElement {
-  const gap = name.length * 6.9 + 9;
+  const gap = name.length * 7 + 12;
   return svg('g', {},
     svg('path', { d: `M${x},${y + 7} v-7 h8 M${x + 8 + gap},${y} H${x + w} v7`, fill: 'none', stroke: TONE.soft, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }),
     print(x + 15, y + 4.5, name, { color }));

@@ -3,9 +3,12 @@
 // species-area rule on the islands of the West Indies.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider } from './kit';
+import { block, chart, deep, key, path, rule, spot, thread } from './chart';
+import { COL, figure, guessFirst, player, slider } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -37,42 +40,55 @@ export function refill(km: number, size: number, years = 40): { count: number[];
   return { count, present };
 }
 
+/**
+ * What the reader should be able to work out: a far island is reached less
+ * often, so it settles at fewer kinds, and the count holds while the kinds
+ * change. Each insect drawn is one kind in a place of its own; the green ones
+ * were not there ten years before.
+ */
 export const islandFigure = figure(['farther'], (ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 268, 3);
   const g = svg('g');
   f.svg.append(g);
   let km = 0.1;
   let size = 1;
   let year = 0;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const run = refill(km, size);
     const y = Math.round(year);
     const now = run.present[y];
-    // The island: a dot per kind present, in a fixed grid so a kind keeps its place.
-    const r = 30 + 18 * Math.sqrt(size);
-    const dots = now.map((on, i) => {
-      const a = (i / POOL) * Math.PI * 2 * 3;
-      const d = (0.25 + 0.7 * ((i * 7) % POOL) / POOL) * (r - 6);
-      return on ? svg('circle', { cx: 70 + Math.cos(a) * d, cy: 96 + Math.sin(a) * d * 0.7, r: 2.6, fill: COL.prey }) : null;
-    });
-    const a = axes({ x: 186, y: 20, w: 200, h: 150, xmin: 0, xmax: 40, ymin: 0, ymax: POOL, xticks: [0, 10, 20, 30, 40], yticks: [0, 25, 50], xlabel: 'years after the island was emptied', ylabel: 'kinds on the island', ink: COL.ink, grid: COL.grid });
-    const eq = balance(km, size);
-    // Turnover: kinds present now that were absent ten years ago.
+    const r = 40 + 22 * Math.sqrt(size);
     const before = run.present[Math.max(0, y - 10)];
     const newcomers = y >= 20 ? now.filter((v, i) => v && !before[i]).length : 0;
+    const shore = 236;
+    const ry = r * 0.62;
+    const cx = 92;
+    const cy = shore - 12 - ry - km * (shore - 12 - 2 * ry - 26);
+    const low = cy + ry;
+    const a = chart({ x: 220, y: 46, w: 166, h: 158, across: { from: 0, to: 40, marks: [0, 20, 40], name: 'years' }, up: { from: 0, to: POOL, marks: [0, 25, 50] } });
+    const eq = balance(km, size);
     redraw(g,
-      svg('rect', { x: 0, y: 190, width: 180, height: 18, fill: COL.plant, opacity: 0.5 }),
-      small(90, 203, 'mainland', { anchor: 'middle' }),
-      svg('rect', { x: 0, y: 10, width: 180, height: 180, fill: COL.water, opacity: 0.18 }),
-      svg('ellipse', { cx: 70, cy: 96, rx: r, ry: r * 0.7, fill: '#d9e8c4', stroke: COL.plant, 'stroke-width': 1.2 }),
-      ...dots,
-      line(70, 96 + r * 0.7, 70, 190, COL.soft, 1, { 'stroke-dasharray': '3 3' }),
-      small(76, 96 + r * 0.7 + 14, `${km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km'} offshore`, { soft: true }),
-      ...a.parts,
-      line(a.X(0), a.Y(eq), a.X(40), a.Y(eq), COL.model, 1.4, { 'stroke-dasharray': '5 3' }),
-      a.path(run.count.slice(0, y + 1).map((c, i) => [i, c]), COL.prey, 2.2),
-      ...legend(186, 244, [{ text: 'kinds present', color: COL.prey }, { text: 'arrivals = losses', color: COL.model, dash: true }]),
-      small(392, 230, 'A model', { anchor: 'end', soft: true }),
+      block(0, 0, 188, shore, COL.water, { opacity: 0.3 }),
+      path(`M0,${shore} q24,-7 48,-2 t48,0 t48,-2 t44,3 V268 H0 Z`, '#a9bf84'),
+      ink(cx, 258, 'mainland, 50 kinds', { anchor: 'middle' }),
+      path(`M${cx - r},${cy} C${cx - r},${cy - ry * 1.15} ${cx - r * 0.3},${cy - ry * 1.08} ${cx + r * 0.1},${cy - ry} C${cx + r * 0.75},${cy - ry * 0.95} ${cx + r},${cy - ry * 0.4} ${cx + r},${cy + ry * 0.1} C${cx + r},${cy + ry * 1.1} ${cx - r},${cy + ry * 1.15} ${cx - r},${cy} Z`, '#dfe8c2', { stroke: '#8da566', 'stroke-width': 1.6 }),
+      // A place for each kind, the same all the time, spread like seeds in a sunflower.
+      ...now.flatMap((on, i) => {
+        if (!on) return [];
+        const k = (i * 7) % POOL;
+        const [d, w] = [Math.sqrt((k + 0.5) / POOL) * 0.86, k * 2.39996];
+        return [shape('ant', cx + Math.cos(w) * d * r, cy + Math.sin(w) * d * ry, 9 + r * 0.045, y >= 10 && !before[i] ? COL.births : COL.prey, { turn: (i * 47) % 360 })];
+      }),
+      rule(cx, low + 2, cx, shore - 5, LOOK.color.ink, 1.2, '3 3'),
+      soft(cx + 8, Math.min(shore - 8, (low + shore) / 2 + 4), km < 1 ? `${Math.round(km * 1000)} m` : '1 km', { color: LOOK.color.ink }),
+      ink(196, 20, `${run.count[y]} kinds on the island`),
+      soft(196, 36, `year ${y}`),
+      ...a.ground,
+      ...a.ridge(run.count.slice(0, y + 1).map((c, i) => [i, c] as const), COL.prey),
+      ...(open() ? [a.level(eq, COL.model, '5 4'), soft(385, a.Y(eq) - 6, 'arrivals = losses', { anchor: 'end', color: deep(COL.model), edge: LOOK.paper[0] })] : []),
+      a.dot(y, run.count[y], COL.prey),
+      ...(y >= 10 ? key(196, 258, [{ text: 'new in the last ten years', color: COL.births, as: 'dot' }]) : []),
     );
     if (!open()) return;
     f.readout.textContent = y < 2
@@ -125,22 +141,42 @@ export const misfit = (z: number) => {
   return Math.sqrt(DARLINGTON.reduce((n, d) => n + Math.log10(s(d.area) / d.kinds) ** 2, 0) / DARLINGTON.length);
 };
 
+/** Where each island's name goes, from its dot: across, down, and which end is at the dot. */
+const NAME_AT: Record<string, readonly [number, number, 'start' | 'end']> = {
+  'Puerto Rico': [-9, -5, 'end'], Hispaniola: [-9, -5, 'end'],
+};
+
+/**
+ * What the reader should be able to work out: ten times the area always buys
+ * about the same multiple of kinds, about double, and that multiple is what the
+ * steepness z means. The step under the line shows it for one tenfold.
+ */
 export const areaFigure = figure(['fit'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 268, 3);
   const g = svg('g');
   f.svg.append(g);
   let z = 0.1;
   const paint = () => {
-    const a = axes({ x: 44, y: 18, w: 340, h: 170, xmin: 0, xmax: 6, ymin: 1, ymax: 200, ylog: true, xticks: [0, 1, 2, 3, 4, 5, 6], yticks: [1, 10, 100], xfmt: (v) => (v < 3 ? String(10 ** v) : `10${'⁰¹²³⁴⁵⁶'[v]}`), xlabel: 'island area, km² (each step ten times the last)', ylabel: 'kinds of amphibians and reptiles', ink: COL.ink, grid: COL.grid });
+    const { ink, soft } = LOOK;
+    const a = chart({
+      x: 38, y: 30, w: 346, h: 184,
+      across: { from: 1, to: 1e6, log: true, marks: [[1, '1'], [10, '10'], [100, '100'], [1000, '1,000'], [1e4, '10,000'], [1e5, '100,000']], name: 'island area, km²' },
+      up: { from: 1, to: 200, log: true, marks: [1, 10, 100], name: 'Kinds of amphibians and reptiles' },
+    });
     const s = fitLine(z);
-    const pts = Array.from({ length: 31 }, (_, i) => [i / 5, s(10 ** (i / 5))] as [number, number]);
-    redraw(g,
-      ...a.parts,
-      a.path(pts, COL.model, 2),
-      ...a.dots(DARLINGTON.map((d) => [Math.log10(d.area), d.kinds] as [number, number]), COL.data, 3.2),
-      ...DARLINGTON.filter((d) => ['Redonda', 'Montserrat', 'Jamaica', 'Cuba'].includes(d.name)).map((d) => small(a.X(Math.log10(d.area)) + 6, a.Y(d.kinds) + 12, d.name, { soft: true })),
-    );
     const times = 10 ** z;
+    const [lo, hi] = [s(100), s(1000)];
+    redraw(g,
+      ...a.ground,
+      a.curve([[1, s(1)], [1e6, s(1e6)]], COL.model),
+      thread([[a.X(100), a.Y(lo)], [a.X(100), a.Y(hi)], [a.X(1000), a.Y(hi)]], LOOK.color.ink, 1.3),
+      soft(a.X(316), a.Y(hi) - 7, '10 × the area', { anchor: 'middle' }),
+      ink(a.X(100) - 7, (a.Y(lo) + a.Y(hi)) / 2 + 2, `${times.toFixed(1)} × the kinds`, { anchor: 'end', color: deep(COL.model) }),
+      ...DARLINGTON.flatMap((d) => {
+        const [dx, dy, anchor] = NAME_AT[d.name] ?? [8, 14, 'start'];
+        return [spot(a.X(d.area), a.Y(d.kinds), 4.6, COL.data, { stroke: LOOK.paper[0], 'stroke-width': 1.4 }), soft(a.X(d.area) + dx, a.Y(d.kinds) + dy, d.name, { anchor })];
+      }),
+    );
     const good = misfit(z) < 0.12;
     f.readout.textContent = `With z = ${z.toFixed(2)}, every tenfold increase in area multiplies the kinds by ${times.toFixed(2)}. ${good ? 'The line runs through the islands: about double the kinds for ten times the area.' : misfit(z) < 0.2 ? 'Close. Fit the line to the dots.' : 'The line misses the dots. Tilt it.'}`;
     if (good) t.done();

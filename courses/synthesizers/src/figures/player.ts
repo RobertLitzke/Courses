@@ -7,7 +7,10 @@ import { GAME_STAGES } from '../core/params';
 import { claim, release } from '../audio/claim';
 import type { Sound } from '../core/params';
 import type { Riff } from '../core/riffs/types';
-import { createScope, type Scope } from '../game/components/scope';
+import type { Scope } from '../game/components/scope';
+import { createScreen } from './screen';
+import '../game/styles/app.css';
+import '../styles/faceplate.css';
 import { updateSave } from '../game/store';
 
 export interface Player {
@@ -16,6 +19,8 @@ export interface Player {
   play(sound: Sound): void;
   stop(): void;
   playing(): boolean;
+  /** How far the loop has got as it is heard, in seconds from its top, or null when it is not playing here. */
+  place(): number | null;
   /** Play one note from a keyboard (null lifts it). The loop stops; the keyboard has the synth until another figure takes it. */
   key(sound: Sound, midi: number | null, vel?: number): void;
   /** How hard the held key is leaned on. */
@@ -33,8 +38,8 @@ export interface Player {
 }
 
 /** `stage`: playing counts that PatchMatch stage's lesson as read in the game (the course's later stages are not the game's). */
-export function player(closed: AbortSignal, riff: Riff, stage?: number): Player {
-  const scope = createScope();
+export function player(closed: AbortSignal, riff: Riff, stage?: number, idle = 'Press ▶ and the sound shows here'): Player {
+  const scope = createScreen(idle);
   let mine = false;
   let custom: Loop | null = null;
   const read = () => {
@@ -44,6 +49,7 @@ export function player(closed: AbortSignal, riff: Riff, stage?: number): Player 
     scope,
     onChange: () => {},
     playing: () => mine && peekEngine()?.playing === true,
+    place: () => (mine ? peekEngine()?.place ?? null : null),
     owns: () => mine,
     update: (sound) => {
       if (mine) peekEngine()?.setSound(0, sound);

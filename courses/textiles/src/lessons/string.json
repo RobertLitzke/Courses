@@ -116,7 +116,7 @@
         {
           "type": "interactive_diagram",
           "id": "twist",
-          "caption": "A cotton yarn about a millimetre thick, hung with a weight. The bar shows the yarn's strength against the weight; on the right is a slack length of the same yarn.",
+          "caption": "A cotton yarn about a millimeter thick, magnified, hung with a weight. The chart fills in as you try each twist; below it is a slack length of the same yarn.",
           "task": "Find a twist at which a single yarn holds the weight and still lies straight when slack",
           "goal": "holds"
         },

@@ -2,23 +2,27 @@
 // the stretch the grains come from shaded and one second's grains drawn as
 // humps along a timeline below. Play it: the grains are scheduled live, so
 // every knob is heard as it is turned.
+//
+// For: seeing the three choices a grains engine makes: where in the sample the
+// grains come from, how long each one is, and how many overlap.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { grainSettings, scheduleGrains } from '../audio/grains';
 import { sounder } from '../audio/tone';
 import { SAMPLE_RATE, SAMPLE_SECONDS, sampleData } from '../core/sample';
-import { COL, figure, frame, slider } from './kit';
+import { COL, figure, slider } from './kit';
+import { group, LIT, LOOK, scope } from './look';
 
 const W = 400;
-const H = 240;
-const X0 = 20;
-const X1 = 380;
-const WAVE_Y = 70;
-const LANE_Y = 200;
+const H = 266;
+const X0 = 18;
+const X1 = 382;
+const WAVE_Y = 76;
+const LANE_Y = 232;
 
 export const grainsFigure = figure(['grains-cloud'], (ctx, t) => {
-  const f = frame(W, H, 1.65);
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
   f.svg.append(g);
   const k = { wave: 0.5, timbre: 0.6, shape: 0.2 };
@@ -69,17 +73,27 @@ export const grainsFigure = figure(['grains-cloud'], (ctx, t) => {
     for (let tt = 0, n = 0; tt < 1 && n < 200; tt += (1 / gs.density) * (0.7 + 0.6 * rnd()), n++) {
       const w = Math.max(1.5, gs.size * (X1 - X0));
       const x0 = X0 + tt * (X1 - X0);
-      lane.push(svg('path', { d: `M${x0},${LANE_Y} Q${x0 + w / 2},${LANE_Y - 44} ${x0 + w},${LANE_Y}`, fill: COL.harmonic, opacity: 0.35, stroke: COL.harmonic, 'stroke-width': 0.8 }));
+      const d = `M${x0.toFixed(1)},${LANE_Y}C${(x0 + w * 0.3).toFixed(1)},${LANE_Y} ${(x0 + w * 0.3).toFixed(1)},${LANE_Y - 46} ${(x0 + w / 2).toFixed(1)},${LANE_Y - 46}S${(x0 + w * 0.7).toFixed(1)},${LANE_Y} ${(x0 + w).toFixed(1)},${LANE_Y}`;
+      lane.push(svg('path', { d, fill: LIT.harmonic, 'fill-opacity': 0.2, stroke: LIT.harmonic, 'stroke-width': 1.2 }));
     }
     redraw(g,
-      label(X0, 16, 'The sample, and where the grains come from', { bold: true }),
-      svg('rect', { x: x(from), y: WAVE_Y - 44, width: Math.max(2, x(to) - x(from)), height: 88, fill: COL.filter, opacity: 0.18 }),
-      ...outline.map((m, c) => svg('rect', { x: X0 + c * cw, y: WAVE_Y - m * 40, width: Math.max(1, cw - 0.4), height: Math.max(0.8, m * 80), fill: COL.wave, opacity: 0.8 })),
-      label(X0, 136, 'One second of grains', { bold: true }),
-      svg('line', { x1: X0, y1: LANE_Y, x2: X1, y2: LANE_Y, stroke: COL.ink }),
-      ...lane,
-      small(X0, LANE_Y + 16, '0 s', { soft: true }),
-      small(X1, LANE_Y + 16, '1 s', { anchor: 'end', soft: true }),
+      group(X0, 14, X1 - X0, 'The sample', '#176f80'),
+      scope(X0, 31, X1 - X0, 90, [
+        ...outline.map((m, c) => {
+          const px = X0 + c * cw;
+          const on = px + cw >= x(from) && px <= x(to);
+          return svg('rect', { x: px.toFixed(1), y: (WAVE_Y - m * 40).toFixed(1), width: Math.max(1, cw - 0.4).toFixed(1), height: Math.max(0.8, m * 80).toFixed(1), fill: LIT.wave, opacity: on ? 1 : 0.42 });
+        }),
+        svg('rect', { x: x(from).toFixed(1), y: 31, width: Math.max(2, x(to) - x(from)).toFixed(1), height: 90, fill: LIT.filter, 'fill-opacity': 0.26, stroke: LIT.filter, 'stroke-width': 1.3 }),
+      ]),
+      LOOK.soft(X0, 138, '0 s'),
+      LOOK.ink(Math.max(X0 + 100, Math.min(X1 - 100, (x(from) + x(to)) / 2)), 138, 'grains come from here', { anchor: 'middle', color: LOOK.deep(COL.filter) }),
+      LOOK.soft(X1, 138, `${SAMPLE_SECONDS.toFixed(1)} s`, { anchor: 'end' }),
+      group(X0, 160, X1 - X0, 'One second of grains', '#a8480c'),
+      scope(X0, 177, X1 - X0, LANE_Y - 177 + 5, lane),
+      LOOK.soft(X0, LANE_Y + 23, '0 s'),
+      LOOK.soft((X0 + X1) / 2, LANE_Y + 23, 'each hump is one grain, fading in and out', { anchor: 'middle' }),
+      LOOK.soft(X1, LANE_Y + 23, '1 s', { anchor: 'end' }),
     );
     const ms = Math.round(gs.size * 1000);
     f.readout.textContent = `${Math.round(gs.density)} grains a second, each ${ms} ms long, ${gs.scatter > 0.01 ? `scattered over ${Math.round(gs.scatter * 2000)} ms of the sample` : 'all from one spot'}. ` +
@@ -88,9 +102,9 @@ export const grainsFigure = figure(['grains-cloud'], (ctx, t) => {
     sizes.add(ms < 30 ? 'short' : ms > 100 ? 'long' : 'mid');
     if (sizes.has('short') && sizes.has('long')) t.done();
   };
-  const sw = slider('Wave', 0, 10, 1, 5, (v) => `${v * 10} %`, (v) => { k.wave = v / 10; paint(); }, 'wave');
-  const st = slider('Timbre', 0, 10, 1, 6, (v) => `${v * 10} %`, (v) => { k.timbre = v / 10; paint(); }, 'harmonic');
-  const ss = slider('Shape', 0, 10, 1, 2, (v) => `${v * 10} %`, (v) => { k.shape = v / 10; paint(); }, 'second');
+  const sw = slider('Wave', 0, 10, 1, 5, (v) => `${v * 10}%`, (v) => { k.wave = v / 10; paint(); }, 'wave');
+  const st = slider('Timbre', 0, 10, 1, 6, (v) => `${v * 10}%`, (v) => { k.timbre = v / 10; paint(); }, 'harmonic');
+  const ss = slider('Shape', 0, 10, 1, 2, (v) => `${v * 10}%`, (v) => { k.shape = v / 10; paint(); }, 'second');
   f.controls.append(sw.node, st.node, ss.node, sound.button);
   paint();
   return f.node;

@@ -4,13 +4,15 @@
 // photons, and the count comes out rough.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { P950, SHUTTER_STEPS, apertureLabel, exposureValue, pixelNoise, shutterLabel } from '../../core/camera';
 import { shoot } from '../../core/shot';
 import { photoOptions, shotPhoto, type PhotoOptions } from '../picture';
-import { COL, apertureSlider, figure, frame, isoSlider, slider, tint } from './kit';
-import { CARD, LOOK, tone } from './look';
+import { makeRng } from 'didactics/rng';
+import { COL, apertureSlider, figure, isoSlider, seconds, slider } from './kit';
+import { CARD, GLOW, LOOK, tone } from './look';
 import { noPhoto, shotFrame } from './shot';
+import { grainOf, patch, pointer, rule } from './strips';
 
 /** The scene in the stops figure: a bright overcast day. */
 const OVERCAST = 12;
@@ -129,17 +131,24 @@ function picture(stops: number): SVGElement {
     d('M132 92 C133 70 130 56 126 44 M137 92 C138 66 141 52 146 40 M142 92 C143 76 148 66 154 58 M8 92 C9 76 6 66 2 58 M14 92 C14 74 17 64 21 54', 'none', { stroke: t(0.03), 'stroke-width': 2 }));
 }
 
+/** Grain by ISO, as the lessons judge it: clean up to 1600, plain past 3200 when you look close. */
+const CLEAN = 1600;
+const GRAINY = 3200;
+
 /**
- * Noise on a real photograph. The scene's light is fixed, so raising ISO
- * buys a faster shutter and pays in grain; the reader can see the trade
- * instead of being told about it.
+ * The reader should be able to work out that ISO buys a faster shutter and
+ * pays in grain, and that the two close in on a window between them. The
+ * scene's light is fixed and the lens wide open, so each step of ISO is a step
+ * off the shutter; the strip marks where the shutter gets quick enough to
+ * hold, where grain begins, and a patch of the sensor pixel for pixel.
  */
 export const isoFigure = figure<PhotoOptions>(['grain', 'enough-light'], (_ctx, t, options) => {
   const photo = shotPhoto('low-light', options?.photo) ?? shotPhoto('overcast-forest');
   if (!photo?.scene) return noPhoto('a bird after dark').node;
   const scene = photo.scene;
 
-  const f = shotFrame(photo, 3);
+  const f = shotFrame(photo, 3, 88);
+  const { ink, soft } = LOOK;
   let iso = 100;
   let ev = scene.ev ?? 9;
 
@@ -149,68 +158,90 @@ export const isoFigure = figure<PhotoOptions>(['grain', 'enough-light'], (_ctx, 
     const open = shoot(scene, { eqFocal: scene.eqFocal ?? 200, iso });
     const shutter = 1 / 2 ** (ev + Math.log2(iso / 100) - Math.log2(open.aperture * open.aperture));
     const shot = shoot({ ...scene, ev }, { eqFocal: scene.eqFocal ?? 200, iso, shutter, aperture: open.widest });
-    const say = `${shutterLabel(shot.shutter)} s at ISO ${iso}. ` +
-      (shot.render.noise > 0.02
-        ? 'The grain is in every flat area now: that is the sensor counting too few photons.'
-        : shot.shaky
-          ? 'Clean, but the shutter is too slow to hold by hand at this zoom.'
-          : 'Clean, and fast enough to hold.');
+    // The lowest ISO whose shutter a hand can hold.
+    const hold = 100 * 2 ** (Math.log2((open.widest * open.widest) / shot.safeShutter) - ev);
+    const shaky = shot.shutter > shot.safeShutter * 1.02;
+    const say = `${seconds(shot.shutter)} at ISO ${iso}. ` + (shaky
+      ? `Clean, but too slow to hold by hand: at this zoom it takes ${seconds(shot.safeShutter)}.`
+      : iso > GRAINY ? 'Fast enough to hold, but plainly grainy as soon as you crop or look close: the sensor counted too few photons.'
+        : iso > CLEAN ? 'Fast enough to hold, with grain you can find if you look for it.' : 'Clean, and fast enough to hold.');
     f.paint(shot, say);
-    if (t.goal === 'grain' && shot.render.noise > 0.02) t.done();
-    if (t.goal === 'enough-light' && !shot.shaky && shot.render.noise < 0.012) t.done();
+
+    const [x0, w] = [14, 282];
+    const stop = w / 6;
+    const x = (v: number) => x0 + stop * Math.min(6, Math.max(0, Math.log2(v / 100)));
+    const zone = (a: number, b: number, color: string, words: string, tint: string) => (b - a < 1 ? [] : [
+      svg('rect', { x: a, y: 24, width: b - a, height: 24, fill: color, opacity: 0.32 }),
+      b - a > words.length * 6 && soft((a + b) / 2, 40, words, { anchor: 'middle', color: tint }),
+    ]);
+    const [h, c] = [x(hold), x(CLEAN)];
+    redraw(
+      f.view.strip,
+      soft(x0, 82, 'ISO'),
+      ...zone(x0, h, COL.time, h - x0 > 110 ? 'too slow to hold' : 'too slow', CARD.time),
+      ...zone(Math.min(h, c), c, COL.focus, c - h > 90 ? 'clean and steady' : 'both', CARD.focus),
+      ...zone(Math.max(h, c), x0 + w, COL.sensor, x0 + w - Math.max(h, c) > 60 ? 'grain shows' : 'grain', CARD.sensor),
+      h > c + 1 && rule(c, 21, c, 51, CARD.sensor, 1.5, 1, '3 3'),
+      ...Array.from({ length: 7 }, (_, i) => [rule(x0 + i * stop, 48, x0 + i * stop, 53, COL.ink, 1.2), soft(x0 + i * stop, 67, String(100 * 2 ** i), { anchor: i ? 'middle' : 'start' })]).flat(),
+      rule(x0, 48, x0 + w, 48, COL.ink, 1.3),
+      pointer(x(iso), 24),
+      ink(Math.min(270, Math.max(60, x(iso))), 12, seconds(shot.shutter), { anchor: 'middle', color: shaky ? CARD.time : CARD.focus }),
+      ...patch(330, 8, 11, 5, grainOf(121, pixelNoise(P950, iso, 0.18).sigma, 3)),
+      soft(357, 78, 'pixels', { anchor: 'middle' }),
+    );
+    if (t.goal === 'grain' && iso > GRAINY) t.done();
+    if (t.goal === 'enough-light' && !shaky && iso <= CLEAN) t.done();
   };
 
   f.controls.append(
     isoSlider(iso, (v) => { iso = v; paint(); }).node,
-    slider('The light', 5, 15, 0.5, ev, (v) => (v >= 14 ? 'bright sun' : v >= 12 ? 'overcast' : v >= 9 ? 'under trees' : v >= 7 ? 'dusk' : 'almost dark'), (v) => { ev = v; paint(); }, 'light').node,
+    slider('The light', 4, 15, 0.5, ev, (v) => (v >= 14 ? 'bright sun' : v >= 12 ? 'overcast' : v >= 9 ? 'under trees' : v >= 7 ? 'dusk' : 'almost dark'), (v) => { ev = v; paint(); }, 'light').node,
   );
   f.start(t, paint);
   return f.node;
 }, { options: photoOptions('low-light') });
 
 /**
- * Why grain is counting: a patch of sensor shown as the photons that land on
- * it. Raising ISO does not add light; it multiplies a smaller count, and the
- * roughness of a small count is what grain is.
+ * The reader should be able to work out that raising ISO means a smaller
+ * count, and that a smaller count is a rougher one. On the left, the light one
+ * pixel catches, a dot for every four photons; in the middle, what the camera
+ * multiplies it by; on the right, a patch of an even gray card made from
+ * counts that size, each pixel out by about the square root of its own.
  */
 export const photonsDiagram = figure(['count'], (_ctx, t) => {
-  const W = 400;
-  const H = 180;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 234, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale } = LOOK;
   let iso = 100;
+  const EACH = 4;
+  // The dots come in one order, so a higher ISO keeps the first of them where they were.
+  const rng = makeRng(1234);
+  const drops = Array.from({ length: 220 }, () => [26 + rng() * 128, 46 + rng() * 128] as const);
 
   const paint = () => {
     const { electrons, sigma } = pixelNoise(P950, iso, 0.18, 1);
-    // One dot stands for a fixed number of electrons, so the dots thin out as
-    // ISO rises: the same brightness, counted from less light.
-    const dots = Math.max(1, Math.round(electrons / 18));
-    const rng = mulberry(1234);
+    const count = Math.round(electrons);
+    const out = Math.sqrt(count);
     redraw(
       g,
-      svg('rect', { x: 20, y: 20, width: 170, height: 120, fill: tint(COL.sensor, 0.1), stroke: COL.sensor, 'stroke-width': 1.4 }),
-      ...Array.from({ length: Math.min(600, dots) }, () =>
-        svg('circle', { cx: 24 + rng() * 162, cy: 24 + rng() * 112, r: 1.5, fill: COL.light }),
-      ),
-      note(105, 156, `${Math.round(electrons)} photons caught`, { anchor: 'middle', soft: true }),
-      // The same patch, amplified to the same brightness, with its roughness.
-      ...Array.from({ length: 36 }, (_, i) => {
-        const v = Math.min(1, Math.max(0, 0.45 + gaussish(rng) * sigma * 2.2));
-        return svg('rect', {
-          x: 230 + (i % 6) * 22,
-          y: 24 + Math.floor(i / 6) * 19,
-          width: 22,
-          height: 19,
-          fill: `rgb(${Math.round(v * 255)},${Math.round(v * 250)},${Math.round(v * 240)})`,
-        });
-      }),
-      svg('rect', { x: 230, y: 24, width: 132, height: 114, fill: 'none', stroke: COL.sensor, 'stroke-width': 1.4 }),
-      note(296, 156, 'as the picture shows it', { anchor: 'middle', soft: true }),
-      line(196, 80, 224, 80, COL.soft, 1.2),
-      label(210, 72, `×${Math.round(iso / 100)}`, { anchor: 'middle', size: 'small', soft: true }),
+      cream(90, 28, 'one pixel’s light', { anchor: 'middle' }),
+      svg('rect', { x: 20, y: 40, width: 140, height: 140, rx: 3, fill: '#1a1822', stroke: COL.sensor, 'stroke-width': 3 }),
+      ...drops.slice(0, Math.max(1, Math.round(count / EACH))).flatMap(([x, y]) => [
+        svg('circle', { cx: x, cy: y, r: 6, fill: COL.light, opacity: 0.2 }), svg('circle', { cx: x, cy: y, r: 2.3, fill: '#ffe2a6' }),
+      ]),
+      cream(90, 201, `${count} photons`, { anchor: 'middle', color: GLOW.light }),
+      pale(90, 218, `a dot is ${EACH}`, { anchor: 'middle' }),
+      svg('path', { d: 'M174 104H214v-7l14 13l-14 13v-7H174Z', fill: COL.sensor }),
+      cream(200, 88, iso === 100 ? 'as it is' : `times ${Number((iso / 100).toFixed(1))}`, { anchor: 'middle', color: GLOW.sensor }),
+      pale(200, 142, `ISO ${iso}`, { anchor: 'middle' }),
+      cream(310, 28, 'an even gray card', { anchor: 'middle' }),
+      ...patch(240, 40, 14, 10, grainOf(196, sigma)),
+      cream(310, 201, `each out by about ${out < 10 ? out.toFixed(1) : Math.round(out)}`, { anchor: 'middle', color: GLOW.light }),
+      pale(310, 218, `that is 1 in ${(count / out) < 10 ? (count / out).toFixed(1) : Math.round(count / out)}`, { anchor: 'middle' }),
     );
-    f.readout.textContent = `At ISO ${iso} a mid-grey is made from about ${Math.round(electrons)} photons a pixel. The count is out by about its own square root every time, which is ${(sigma * 100).toFixed(1)}% of white: that is the grain.`;
+    f.svg.setAttribute('aria-label', `At ISO ${iso} a pixel catches about ${count} photons for a mid-gray, and each pixel is out by about ${Math.round(out)}.`);
+    f.readout.textContent = `At ISO ${iso} a mid-gray is made from about ${count} photons a pixel. The count is out by about its own square root every time, which is ${(sigma * 100).toFixed(1)}% of white: that is the grain.`;
     if (t.goal === 'count' && iso >= 1600) t.done();
   };
 
@@ -218,19 +249,3 @@ export const photonsDiagram = figure(['count'], (_ctx, t) => {
   paint();
   return f.node;
 });
-
-/** A small deterministic generator, so the dots stay put between redraws. */
-function mulberry(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Roughly normal, from three uniforms: enough for a drawing. */
-const gaussish = (rng: () => number) => rng() + rng() + rng() - 1.5;
-

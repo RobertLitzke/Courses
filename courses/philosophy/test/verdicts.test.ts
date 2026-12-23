@@ -7,6 +7,7 @@ import { FIGURES } from '../src/figures';
 import { WRITTEN } from '../src/lessons';
 import { emptySave, migrate, store } from '../src/store';
 import { FIRE, WALL, magnify } from '../src/figures/cave-art';
+import { COUNTS, rowsOf } from '../src/figures/heap';
 import { TENSIONS } from '../src/tensions';
 import { askedVerdicts, triggered, verdictsView } from '../src/verdicts-page';
 import { click, context, setSlider } from './helpers';
@@ -37,6 +38,7 @@ describe('verdicts', () => {
     const h = FIGURES.verdict(context(), 'answer', o as never);
     await expect(h.done).resolves.toBeUndefined();
     expect(h.node.textContent).toContain('Change my answer');
+    expect(h.node.querySelector('[aria-pressed="true"]')?.textContent).toBe(o.choices[0]);
   });
 
   it('survive a broken save', () => {
@@ -63,6 +65,16 @@ describe('verdicts', () => {
     expect(root.textContent).toContain('pull against each other');
     click(root, 'Forget all my verdicts');
     expect(store.get().verdicts).toEqual({});
+  });
+});
+
+describe('the heap', () => {
+  it('draws every grain it says it does, each row narrower than the one under it', () => {
+    for (const n of COUNTS) {
+      const rows = rowsOf(n);
+      expect(rows.reduce((a, b) => a + b, 0)).toBe(n);
+      for (let i = 1; i < rows.length; i++) expect(rows[i]).toBeLessThan(rows[i - 1]);
+    }
   });
 });
 

@@ -3,12 +3,16 @@
 // rule did over every start.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { cycle, simulate, starts, type Path, type Rule } from '../engine/history';
-import { axes, COL, figure, frame, guessFirst, k, slider } from './kit';
+import { COL, figure, guessFirst, k, slider } from './kit';
+import { chart, key, LEFT, RIGHT, rule } from './ledger';
+import { INK, LOOK } from './look';
 import { pick } from './plot';
 
 const W = 400;
+const { ink, soft, deep } = LOOK;
+const edge = LOOK.paper[0];
 const YEARS = 30;
 const STOCKS = 0.6;
 const START = 1_000_000;
@@ -24,8 +28,12 @@ export const RULES: readonly { name: string; short: string; rule: Rule; says: st
 const lowest = (p: Path) => Math.min(...p.spending);
 const mean = (xs: readonly number[]) => xs.reduce((s, x) => s + x, 0) / xs.length;
 
+/**
+ * What the reader should be able to work out: what each rule asks in the lean
+ * years, and what it leaves in the account for asking it.
+ */
 export const rulesFigure = figure(['rules'], (_ctx, t) => {
-  const f = frame(W, 290, 3);
+  const f = LOOK.frame(W, 318, 4);
   const g = svg('g');
   f.svg.append(g);
   let which = 1;
@@ -35,19 +43,26 @@ export const rulesFigure = figure(['rules'], (_ctx, t) => {
     const r = RULES[which];
     const p = simulate({ start, years: YEARS, stocks: STOCKS, rule: r.rule }, START);
     const fixed = simulate({ start, years: YEARS, stocks: STOCKS, rule: RULES[0].rule }, START);
-    const top = axes({ x: 48, y: 18, w: 336, h: 100, xmin: 0, xmax: YEARS, ymin: 0, ymax: 100_000, xticks: [], yticks: [0, 50_000, 100_000], yfmt: k, ylabel: 'spending this year, today’s dollars', ink: COL.ink, grid: COL.grid });
-    const bot = axes({ x: 48, y: 152, w: 336, h: 100, xmin: 0, xmax: YEARS, ymin: 0, ymax: 3_000_000, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [0, 1_000_000, 2_000_000, 3_000_000], yfmt: k, xlabel: `years from January ${start}`, ylabel: 'balance', ink: COL.ink, grid: COL.grid });
+    const known = open();
+    const top = chart({ x: 46, y: 34, w: 340, h: 94, xmin: 0, xmax: YEARS, ymin: 0, ymax: 100_000, xticks: [], yticks: [0, 50_000, 100_000], yfmt: k, ylabel: 'Spending this year, today’s dollars' });
+    const bot = chart({ x: 46, y: 164, w: 340, h: 94, xmin: 0, xmax: YEARS, ymin: 0, ymax: 3_000_000, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [0, 1_000_000, 2_000_000, 3_000_000], yfmt: k, xlabel: `years from January ${start}`, ylabel: 'Balance' });
     const step = (vals: readonly number[]) => vals.flatMap((v, i) => [[i, v], [i + 1, v]] as const);
-    redraw(g, ...top.parts, ...bot.parts,
-      ...(which ? [top.path(step(fixed.spending), COL.soft, 1.2, { 'stroke-dasharray': '4 3' }), bot.path(fixed.balance.map((b, i) => [i, b] as const), COL.soft, 1.2, { 'stroke-dasharray': '4 3' })] : []),
-      top.path(step(p.spending), COL.spending, 2.2),
-      bot.path(p.balance.map((b, i) => [i, Math.min(3_050_000, b)] as const), p.ranOut >= 0 ? COL.bad : COL.balance, 2.2),
-      ...(p.ranOut >= 0 ? [label(bot.X(p.ranOut), bot.Y(0) - 8, 'empty', { anchor: 'middle', fill: COL.bad, bold: true })] : []),
-      note(48, 284, which ? `${r.name}; dashed: fixed 4%` : r.name, { fill: COL.ink }),
-    );
-    if (!open()) return;
-    seen.add(which);
     const low = lowest(p);
+    const lean = p.spending.indexOf(low) + 0.5;
+    const plum = deep(COL.spending);
+    redraw(g, ...top.parts, ...bot.parts,
+      ...(which ? [top.path(step(fixed.spending), COL.soft, 1.4, '4 3'), bot.path(fixed.balance.map((b, i) => [i, b] as const), COL.soft, 1.4, '4 3')] : []),
+      ...(known ? [
+        top.path(step(p.spending), COL.spending),
+        bot.path(p.balance.map((b, i) => [i, b] as const), p.ranOut >= 0 ? COL.bad : COL.balance),
+        top.dot(lean, low, COL.spending),
+        ink(Math.max(78, Math.min(354, top.X(lean))), low > 22_000 ? top.Y(low) + 17 : top.Y(low) - 11, `lowest ${k(low)}`, { anchor: 'middle', color: plum, edge }),
+        ...(p.ranOut >= 0 ? [bot.dot(p.ranOut + 1, 0, COL.bad, 5), ink(Math.min(348, bot.X(p.ranOut + 1)), bot.Y(0) - 11, `empty in year ${p.ranOut + 1}`, { anchor: 'middle', color: deep(COL.bad), edge })] : []),
+      ] : [ink(top.X(15), top.Y(18_000), '?', { as: 'title', color: plum })]),
+      ...key(309, [[LEFT, { text: known ? r.name : `${r.name}: hidden until you guess`, color: COL.spending }], ...(which && known ? [[250, { text: 'fixed 4%', color: COL.soft, dash: true }] as const] : [])]),
+    );
+    if (!known) return;
+    seen.add(which);
     f.readout.textContent = `${r.name} (${r.says}), from ${start}: first year ${k(p.spending[0])}, lowest ${k(low)}, average ${k(mean(p.spending))}`
       + (p.ranOut >= 0 ? `, and the money ran out in year ${p.ranOut + 1}.` : `, ending with ${k(p.balance[YEARS])}.`);
     if (seen.size >= 4) t.done();
@@ -97,25 +112,27 @@ export function ruleTable(years = YEARS): RuleRow[] {
 }
 
 export const rulesTableStill = () => {
-  const s = still(W, 214);
-  const rows = ruleTable();
+  const s = LOOK.still(W, 256);
+  const list = ruleTable();
   const n = starts(YEARS).length;
-  const cols = [
-    { head: 'first year', x: 150, val: (r: RuleRow) => k(r.first * START) },
-    { head: 'ran out', x: 205, val: (r: RuleRow) => (r.fails ? `${r.fails} of ${n}` : 'never') },
-    { head: 'worst year', x: 262, val: (r: RuleRow) => k(r.worst * START) },
-    { head: 'typical avg', x: 324, val: (r: RuleRow) => k(r.medianAverage * START) },
-    { head: 'typical end', x: 386, val: (r: RuleRow) => k(r.medianEnd * START) },
+  const cols: readonly { head: readonly [string, string]; x: number; val: (r: RuleRow) => string; bad?: (r: RuleRow) => boolean }[] = [
+    { head: ['first', 'year'], x: 166, val: (r) => k(r.first * START) },
+    { head: ['ran', 'out'], x: 229, val: (r) => (r.fails ? `${r.fails} of ${n}` : 'never'), bad: (r) => r.fails > 0 },
+    { head: ['worst', 'year'], x: 279, val: (r) => k(r.worst * START) },
+    { head: ['typical', 'year'], x: 334, val: (r) => k(r.medianAverage * START) },
+    { head: ['typical', 'end'], x: RIGHT, val: (r) => k(r.medianEnd * START) },
   ];
-  const parts: SVGElement[] = [note(10, 16, `Every 30-year start, ${starts(YEARS)[0]} to ${starts(YEARS)[n - 1]}: $1,000,000 in 60/40`, { bold: true })];
-  cols.forEach((c) => parts.push(small(c.x, 40, c.head, { anchor: 'end', soft: true })));
-  rows.forEach((r, i) => {
-    const y = 64 + i * 26;
-    parts.push(line(10, y + 9, 390, y + 9, COL.grid, 1));
-    parts.push(label(10, y, r.name, { bold: true, fill: i === 0 ? COL.ink : COL.spending }));
-    cols.forEach((c) => parts.push(label(c.x, y, c.val(r), { anchor: 'end', fill: c.head === 'ran out' && r.fails ? COL.bad : COL.ink })));
+  const parts: SVGElement[] = [ink(LEFT, 22, `$1,000,000 in 60/40, every start ${starts(YEARS)[0]} to ${starts(YEARS)[n - 1]}`)];
+  cols.forEach((c) => c.head.forEach((h, i) => parts.push(soft(c.x, 46 + i * 14, h, { anchor: 'end' }))));
+  parts.push(rule(LEFT, 67, RIGHT, 67, INK, '', 1.2));
+  list.forEach((r, i) => {
+    const y = 87 + i * 28;
+    parts.push(rule(LEFT, y + 9, RIGHT, y + 9, INK, '', i === list.length - 1 ? 1.2 : 0.4));
+    parts.push(ink(LEFT, y, r.name));
+    cols.forEach((c) => parts.push(c.bad?.(r) ? ink(c.x, y, c.val(r), { anchor: 'end', color: deep(COL.bad) }) : soft(c.x, y, c.val(r), { anchor: 'end', color: INK })));
   });
-  parts.push(small(10, 206, 'Typical: the median start. Worst year: the lowest year in any start.', { soft: true }));
+  parts.push(rule(LEFT, 87 + 4 * 28 + 12, RIGHT, 87 + 4 * 28 + 12, INK, '', 0.6));
+  parts.push(soft(LEFT, 233, 'Typical: the middle start. Worst year: the lowest'), soft(LEFT, 248, 'single year of spending in any start.'));
   s.svg.append(...parts);
   return { node: s.node };
 };

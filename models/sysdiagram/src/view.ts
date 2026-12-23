@@ -1,19 +1,26 @@
-// Drawing a running System (model.ts) in an SVG: each part a shape by its
-// kind with its name, links as arrows, requests as dots moving along the
-// links and answers as dots coming back, a bar for how busy each part is and
-// dots for its queue. A failed part is greyed and crossed; a cut link is
-// dashed. Tapping a part or a link can fail it and bring it back. The colours
-// come from the course, so they keep their meaning there.
+// Drawing a running System (model.ts) in an SVG. A machine is a block with a
+// window for each request it works on at once, lit while it works (block.ts);
+// a request is a pointed mark big enough to follow, going out on one side of
+// the road and coming back answered on the other (route.ts); what waits
+// stands in rows beside the road at the machine's door, so a queue is a crowd
+// that can be counted. A failed part goes dark and is crossed; a cut road is
+// dashed and crossed. Tapping a part or a road can fail it and bring it back.
+// The colours come from the course, so they keep their meaning there.
 
 import { svg } from 'didactics/dom';
 import type { FigureContext } from 'didactics/figure';
 import { animate } from 'didactics/figure';
+import { readable } from '../../diagram-art/src/tone';
+import { words, type Voice } from '../../diagram-art/src/type';
+import { block, type Block, type Skin } from './block';
 import type { Kind, Link, Part, System } from './model';
+import { along, lane, road, type Pt } from './route';
 
-export interface DiagramColors {
+export interface DiagramColors extends Skin {
+  /** Words and outlines, and quieter words. */
   ink: string;
   soft: string;
-  /** The page behind the drawing, used for the inside of shapes. */
+  /** The ground the drawing stands on. */
   paper: string;
   /** A request on its way. */
   request: string;
@@ -23,7 +30,7 @@ export interface DiagramColors {
   error: string;
   /** How busy a part is, and its queue. */
   busy: string;
-  /** Fill for a part, by kind; default the paper. */
+  /** What a kind of machine is made of, when not steel. */
   fill?: Partial<Record<Kind, string>>;
 }
 
@@ -37,104 +44,80 @@ export interface Group {
   color?: string;
 }
 
+/** Which side of a part its name stands on. */
+export type Side = 'below' | 'above' | 'left' | 'right';
+/** A line under a name, in the quiet voice or a colour of its own; a line break starts another. */
+export type Sub = string | { text: string; color: string } | undefined;
+
 export interface ViewOptions {
   colors: DiagramColors;
-  /** A part's box size, drawing units. Default 74 by 34. */
+  /** A machine's front, drawing units. Default 46 by 30; a part's own `w` and `h` win. */
   boxW?: number;
   boxH?: number;
   groups?: Group[];
+  /** Where a part's name goes. Default below. */
+  names?: Side | ((p: Part) => Side);
   /** What a tap does: fail a part (and bring it back), cut a link (and mend it), both, or nothing (default). */
   tap?: 'parts' | 'links' | 'both' | 'none';
   /** Called after a tap changes something. */
   onTap?: (what: { part?: string; link?: [string, string]; up: boolean }) => void;
   /** Parts that can't be tapped (clients, say). */
   fixed?: readonly string[];
-  /** A second line under a part's name, redrawn each frame (a count of keys, a version). */
-  sub?: (p: Part) => string | undefined;
-  /** Show each part's busy bar and queue. Default true. */
+  /** A second line with a part's name, redrawn each frame (a count of keys, a version). */
+  sub?: (p: Part) => Sub;
+  /** Parts not built yet: an empty plot stands in their place, with no roads. The model should have them down. */
+  absent?: (p: Part) => boolean;
+  /** Show the windows at work and the queues. Default true. */
   load?: boolean;
-  /** Most moving dots drawn at once; the rest are not drawn. Default 80. */
+  /** Rows a queue stands in beside the road. Default 2. */
+  rows?: number;
+  /** Colour of a mark on the road, when it is not the request's, the answer's or the error's own (a write, say). */
+  mark?: (w: { from: string; to: string; what: 'request' | 'answer' | 'error'; key: number }) => string | undefined;
+  /** Most moving marks drawn at once; the rest are not drawn. Default 80. */
   maxDots?: number;
 }
 
 export interface SystemView {
   /** The group the diagram is drawn in. */
   node: SVGGElement;
-  /** Redraw what changes: dots, bars, queues, failures. */
+  /** Redraw what changes: marks, windows, queues, failures. */
   draw: () => void;
   /** Where a part sits, for a course's own marks over the diagram. */
   at: (id: string) => { x: number; y: number };
 }
 
-/** The point where a line from a box's centre toward (tx, ty) leaves the box. */
-export function boxEdge(cx: number, cy: number, w: number, h: number, tx: number, ty: number): [number, number] {
-  const dx = tx - cx;
-  const dy = ty - cy;
-  if (dx === 0 && dy === 0) return [cx, cy];
-  const sx = dx !== 0 ? w / 2 / Math.abs(dx) : Infinity;
-  const sy = dy !== 0 ? h / 2 / Math.abs(dy) : Infinity;
-  const s = Math.min(sx, sy);
-  return [cx + dx * s, cy + dy * s];
+/** How far each lane lies from the middle of its road. */
+const LANE = 5.6;
+/** The size of a place in a queue, and the step from one to the next. */
+const PLACE = 7;
+const STEP = 9.4;
+
+/** Words in the diagram, in the quiet voice or, with `bold`, as a name. */
+export function text(x: number, y: number, s: string, o: { anchor?: 'start' | 'middle' | 'end'; fill: string; bold?: boolean; edge?: string }): SVGElement {
+  const as: Voice = o.bold ? 'name' : 'note';
+  return words(x, y, s, { as, anchor: o.anchor, color: o.fill, edge: o.edge ?? 'none' });
 }
 
-/** A point a fraction `f` along a quadratic curve from a through control c to b. */
-export function along(a: [number, number], c: [number, number], b: [number, number], f: number): [number, number] {
-  const u = 1 - f;
-  return [u * u * a[0] + 2 * u * f * c[0] + f * f * b[0], u * u * a[1] + 2 * u * f * c[1] + f * f * b[1]];
+/** A request on its way: 15 long and pointed where it goes (`angle` in degrees, 0 to the right). One turned away carries a cross. */
+export function mark(x: number, y: number, angle: number, color: string, o: { edge: string; glow?: boolean; cross?: boolean; k?: number }): SVGElement {
+  const d = 'M-7.5,-5H3L8.5,0L3,5H-7.5Z';
+  const g = svg('g', { class: 'mark', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(0)}) scale(${o.k ?? 1})` });
+  if (o.glow) g.append(svg('path', { d, fill: 'none', stroke: color, 'stroke-width': 6, 'stroke-opacity': 0.24, 'stroke-linejoin': 'round' }));
+  g.append(svg('path', { d, fill: color, stroke: o.edge, 'stroke-width': 1.2, 'stroke-linejoin': 'round' }));
+  if (o.cross) g.append(svg('path', { d: 'M-4.6,-2.6L1,2.6M1,-2.6L-4.6,2.6', stroke: o.edge, 'stroke-width': 1.6 }));
+  return g;
 }
 
-/** A link's ends and control point, between box edges, bent sideways by `bend`. */
-export function linkPath(a: Part, b: Part, bend: number, w: number, h: number) {
-  const mx = (a.x + b.x) / 2;
-  const my = (a.y + b.y) / 2;
-  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-  const nx = -(b.y - a.y) / len;
-  const ny = (b.x - a.x) / len;
-  const c: [number, number] = [mx + nx * bend, my + ny * bend];
-  const p0 = boxEdge(a.x, a.y, w + 6, h + 6, c[0], c[1]);
-  const p1 = boxEdge(b.x, b.y, w + 6, h + 6, c[0], c[1]);
-  return { a: p0, c, b: p1 };
-}
-
-const NS = 'http://www.w3.org/2000/svg';
-
-function shape(kind: Kind, w: number, h: number, fill: string, stroke: string): SVGElement {
-  const x = -w / 2;
-  const y = -h / 2;
-  const base = { fill, stroke, 'stroke-width': 1.5 };
-  switch (kind) {
-    case 'client':
-    case 'user':
-      return svg('rect', { x, y, width: w, height: h, rx: h / 2, ...base });
-    case 'db':
-    case 'replica':
-    case 'shard':
-    case 'store': {
-      const e = 5;
-      const d = `M${x},${y + e} a${w / 2},${e} 0 0 0 ${w},0 a${w / 2},${e} 0 0 0 ${-w},0 v${h - 2 * e} a${w / 2},${e} 0 0 0 ${w},0 v${-(h - 2 * e)}`;
-      return svg('path', { d, ...base });
-    }
-    case 'queue': {
-      const g = svg('g', {});
-      g.append(svg('rect', { x, y, width: w, height: h, rx: 3, ...base }));
-      for (let i = 1; i < 4; i++) g.append(svg('line', { x1: x + w - i * 9, y1: y + 3, x2: x + w - i * 9, y2: y + h - 3, stroke, 'stroke-width': 1, opacity: 0.5 }));
-      return g;
-    }
-    case 'lb':
-    case 'dns': {
-      const k = 9;
-      return svg('path', { d: `M${x + k},${y} H${x + w - k} L${x + w},${y + h / 2} L${x + w - k},${y + h} H${x + k} L${x},${y + h / 2} Z`, ...base });
-    }
-    case 'cache':
-      return svg('rect', { x, y, width: w, height: h, rx: 3, ...base, 'stroke-dasharray': '5 2' });
-    case 'cdn':
-    case 'region':
-      return svg('rect', { x, y, width: w, height: h, rx: 12, ...base });
-    case 'master':
-      return svg('rect', { x, y, width: w, height: h, rx: 3, ...base, 'stroke-width': 2.5 });
-    default:
-      return svg('rect', { x, y, width: w, height: h, rx: 3, ...base });
-  }
+/** Where a road turns by itself: near its start when it fans out from one part, near its end when it gathers into one, else half way. */
+function turnOf(sys: System, l: Link, a: Part, b: Part, aw: number, bw: number): number | undefined {
+  if (l.turn !== undefined) return l.turn;
+  if (Math.abs(b.x - a.x) < (aw + bw) / 2) return undefined;
+  const d = Math.sign(b.x - a.x);
+  const [x0, x1] = [a.x + (d * aw) / 2, b.x - (d * bw) / 2];
+  const near = Math.min(28, Math.abs(x1 - x0) / 2);
+  const fans = sys.links.filter((m) => m.from === l.from).length > 1;
+  const gathers = sys.links.filter((m) => m.to === l.to).length > 1;
+  return (l.bend ?? 0) + (fans === gathers ? (x0 + x1) / 2 : fans ? x0 + d * near : x1 - d * near);
 }
 
 /**
@@ -142,168 +125,218 @@ function shape(kind: Kind, w: number, h: number, fill: string, stroke: string): 
  * each step of the model; `animateSystem` does both.
  */
 export function systemView(sys: System, into: SVGElement, o: ViewOptions): SystemView {
-  const W = o.boxW ?? 74;
-  const H = o.boxH ?? 34;
   const C = o.colors;
   const tap = o.tap ?? 'none';
   const showLoad = o.load ?? true;
   const maxDots = o.maxDots ?? 80;
+  const rows = o.rows ?? 2;
+  const [red, amber] = [readable(C.error, [C.paper], C.ink), readable(C.busy, [C.paper], C.ink)];
   const root = svg('g', { class: 'sysdiagram' }) as SVGGElement;
   into.append(root);
+  const size = (p: Part): [number, number] => [p.w ?? o.boxW ?? 46, p.h ?? o.boxH ?? 30];
+  const box = (p: Part) => ({ x: p.x, y: p.y, w: size(p)[0], h: size(p)[1] });
 
   for (const g of o.groups ?? []) {
     root.append(
-      svg('rect', { x: g.x, y: g.y, width: g.w, height: g.h, rx: 8, fill: 'none', stroke: g.color ?? C.soft, 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }),
-      text(g.x + 8, g.y + 13, g.label, { fill: g.color ?? C.soft, size: 11 }),
-    );
+      svg('rect', { x: g.x, y: g.y, width: g.w, height: g.h, fill: g.color ?? C.ink, 'fill-opacity': 0.06, stroke: g.color ?? C.soft, 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }),
+      text(g.x + 8, g.y + 15, g.label, { fill: g.color ? readable(g.color, [C.paper], C.ink) : C.soft }));
   }
 
-  // Links: one path each, under the parts.
-  const linkLayer = svg('g', {});
-  const linkEls = new Map<Link, SVGElement>();
+  // Roads, under the parts: every edge, then every bed, so where two meet they run into each other.
+  const path = (pts: readonly Pt[]) => `M${pts.map((p) => p.join(',')).join('L')}`;
+  const roads = new Map<Link, { mid: Pt[]; out: Pt[]; back: Pt[]; g: SVGElement; bed: SVGElement[]; edge: SVGElement[]; cut: SVGElement }>();
+  const [edges, beds, lines, hits] = [0, 1, 2, 3].map(() => svg('g', { fill: 'none', 'stroke-linejoin': 'miter' }));
   for (const l of sys.links) {
-    const p = linkPath(sys.part(l.from), sys.part(l.to), l.bend, W, H);
-    const d = `M${p.a[0]},${p.a[1]} Q${p.c[0]},${p.c[1]} ${p.b[0]},${p.b[1]}`;
-    const path = svg('path', { d, fill: 'none', stroke: C.soft, 'stroke-width': 1.4 });
-    const ang = Math.atan2(p.b[1] - p.c[1], p.b[0] - p.c[0]);
-    const k = 7;
-    const head = svg('path', {
-      d: `M${p.b[0]},${p.b[1]} L${p.b[0] - k * Math.cos(ang - 0.4)},${p.b[1] - k * Math.sin(ang - 0.4)} L${p.b[0] - k * Math.cos(ang + 0.4)},${p.b[1] - k * Math.sin(ang + 0.4)} Z`,
-      fill: C.soft,
-    });
-    const g = svg('g', {}, path, head);
+    const [a, b] = [sys.part(l.from), sys.part(l.to)];
+    const mid = road(box(a), box(b), turnOf(sys, l, a, b, size(a)[0], size(b)[0]), l.via);
+    const [out, back] = [lane(mid, LANE), lane(mid, -LANE).reverse()];
+    const { angle } = along(mid, 1);
+    const g = svg('g', {});
+    const bed: SVGElement[] = [];
+    const edge: SVGElement[] = [];
+    if (C.dark) {
+      const verge = svg('path', { d: path(mid), stroke: C.ink, 'stroke-opacity': 0.13, 'stroke-width': 25 });
+      edges.append(verge);
+      edge.push(verge);
+      const lay = svg('path', { d: path(mid), stroke: '#131d33', 'stroke-width': 22.4 });
+      beds.append(lay);
+      bed.push(lay);
+    } else {
+      for (const w of [out, back]) {
+        const thread = svg('path', { d: path(w), stroke: C.ink, 'stroke-opacity': 0.38, 'stroke-width': 1 });
+        g.append(thread);
+        bed.push(thread);
+      }
+    }
+    // Which way it is asked.
+    g.append(svg('path', { d: 'M-9,-3.4L-4,0L-9,3.4', transform: `translate(${lane(mid, LANE)[mid.length - 1].join(' ')}) rotate(${angle})`, stroke: C.ink, 'stroke-opacity': 0.55, 'stroke-width': 1.3 }));
+    const c = along(mid, 0.5);
+    const cut = svg('path', { d: `M${c.x - 7},${c.y - 7}l14,14m0,-14l-14,14`, stroke: red, 'stroke-width': 2.6, display: 'none' });
+    lines.append(g);
+    hits.append(cut);
     if (tap === 'links' || tap === 'both') {
-      const hit = svg('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 16, style: 'cursor:pointer' });
+      const hit = svg('path', { d: path(mid), stroke: 'transparent', 'stroke-width': 26, 'pointer-events': 'stroke', style: 'cursor:pointer', role: 'button', 'aria-label': `${a.label} to ${b.label}: tap to cut or mend` });
       hit.addEventListener('click', () => {
         sys.setLink(l.from, l.to, !l.up);
         o.onTap?.({ link: [l.from, l.to], up: l.up });
         draw();
       });
-      g.append(hit);
+      hits.append(hit);
     }
-    linkEls.set(l, g);
-    linkLayer.append(g);
+    roads.set(l, { mid, out, back, g, bed, edge, cut });
   }
-  root.append(linkLayer);
+  root.append(edges, beds, lines);
 
-  const dotLayer = svg('g', {});
+  // Where each part's queue stands: beside the last stretch of the first road in, nearest the door first.
+  const yards = new Map<string, { place: (i: number) => Pt; cols: number; tail: (n: number) => Pt; level: boolean; back: number }>();
+  for (const [l, r] of roads) {
+    if (yards.has(l.to)) continue;
+    const [p, q] = r.mid.slice(-2);
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    const u: Pt = [(q[0] - p[0]) / len, (q[1] - p[1]) / len];
+    const n: Pt = [u[1], -u[0]];
+    const cols = Math.max(2, Math.floor((len - (r.mid.length > 2 ? 14 : 4)) / STEP));
+    const at = (c: number, k: number): Pt => [q[0] - u[0] * (8 + c * STEP) + n[0] * (18 + k * STEP), q[1] - u[1] * (8 + c * STEP) + n[1] * (18 + k * STEP)];
+    yards.set(l.to, { cols, place: (i) => at(Math.floor(i / rows), i % rows), tail: (k) => at(Math.ceil(k / rows), (rows - 1) / 2), level: Math.abs(u[0]) > 0.5, back: Math.sign(u[0]) || 1 });
+  }
 
-  // Parts.
-  const partEls = new Map<string, { g: SVGGElement; bar: SVGElement; queue: SVGGElement; cross: SVGElement; sub: SVGElement }>();
-  const partLayer = svg('g', {});
+  const [crowds, dots, partLayer, namesLayer] = [0, 1, 2, 3].map(() => svg('g', {}));
+  interface Drawn { b: Block; plot: SVGElement; name: SVGElement; g: SVGGElement; cross: SVGElement; sub: SVGElement; crowd: SVGGElement; lit: number[]; key: string; said: string }
+  const parts = new Map<string, Drawn>();
   for (const p of sys.parts.values()) {
-    const g = svg('g', { transform: `translate(${p.x},${p.y})` }) as SVGGElement;
-    g.append(shape(p.kind, W, H, C.fill?.[p.kind] ?? C.paper, C.ink));
-    g.append(text(0, 4, p.label, { anchor: 'middle', fill: C.ink, size: 11.5 }));
-    const sub = text(0, H / 2 + 12, '', { anchor: 'middle', fill: C.soft, size: 10 });
-    const bar = svg('rect', { x: -W / 2 + 3, y: H / 2 - 4, width: 0, height: 3, fill: C.busy });
-    const queue = svg('g', {}) as SVGGElement;
-    const cross = svg('path', { d: `M${-W / 2},${-H / 2} L${W / 2},${H / 2} M${W / 2},${-H / 2} L${-W / 2},${H / 2}`, stroke: C.error, 'stroke-width': 2.5, display: 'none' });
-    g.append(bar, queue, cross, sub);
-    const fixed = o.fixed?.includes(p.id) || p.kind === 'client' || p.kind === 'user';
-    if ((tap === 'parts' || tap === 'both') && !fixed) {
+    const [w, h] = size(p);
+    const client = p.kind === 'client' || p.kind === 'user';
+    const b = block(p.kind, w, h, showLoad && !client ? Math.min(24, p.servers) : 0, C, C.fill?.[p.kind]);
+    const cross = svg('path', { d: `M${-w / 2 + 3},${-h / 2} L${w / 2 - 3},${h / 2} M${w / 2 - 3},${-h / 2} L${-w / 2 + 3},${h / 2}`, stroke: C.error, 'stroke-width': 3.2, 'stroke-linecap': 'round', display: 'none' });
+    const plot = svg('rect', { x: -w / 2, y: -h / 2, width: w, height: h, fill: 'none', stroke: C.ink, 'stroke-opacity': 0.35, 'stroke-width': 1.2, 'stroke-dasharray': '4 4', display: 'none' });
+    const g = svg('g', { transform: `translate(${p.x},${p.y})` }, plot, b.node, cross) as SVGGElement;
+    if ((tap === 'parts' || tap === 'both') && !client && !o.fixed?.includes(p.id)) {
       g.setAttribute('style', 'cursor:pointer');
       g.setAttribute('role', 'button');
       g.setAttribute('aria-label', `${p.label}: tap to fail or restore`);
+      g.prepend(svg('rect', { x: -w / 2 - 6, y: -h / 2 - 9, width: w + 18, height: h + 18, fill: 'transparent' }));
       g.addEventListener('click', () => {
         sys.setUp(p.id, !p.up);
         o.onTap?.({ part: p.id, up: p.up });
         draw();
       });
     }
-    partEls.set(p.id, { g, bar, queue, cross, sub });
+    const side = typeof o.names === 'function' ? o.names(p) : o.names ?? 'below';
+    const ring = p.kind === 'lb' || p.kind === 'dns';
+    const [nx, ny, anchor] = ({
+      below: [p.x, p.y + (ring ? 12 : h / 2) + 17, 'middle'],
+      above: [p.x, p.y - (ring ? 10 : h / 2 + 7) - (o.sub ? 20 : 6), 'middle'],
+      left: [p.x - w / 2 - 8, p.y + (o.sub ? -2 : 4), 'end'],
+      right: [p.x + w / 2 + 15, p.y + (o.sub ? -2 : 4), 'start'],
+    } as const)[side];
+    const sub = svg('g', { transform: `translate(${nx},${ny + 14})` });
+    sub.dataset.anchor = anchor;
+    const crowd = svg('g', {}) as SVGGElement;
+    const name = text(nx, ny, p.label, { anchor, fill: C.ink, bold: true, edge: C.paper });
+    namesLayer.append(name, sub);
+    crowds.append(crowd);
     partLayer.append(g);
+    parts.set(p.id, { b, plot, name, g, cross, sub, crowd, lit: Array.from({ length: p.servers }, () => 0), key: '', said: '' });
   }
-  root.append(dotLayer, partLayer);
+  namesLayer.setAttribute('pointer-events', 'none');
+  // Taps on a road lie under the machines, so a machine wins where they meet.
+  root.append(crowds, dots, hits, partLayer, namesLayer);
 
-  const paths = new Map<string, ReturnType<typeof linkPath>>();
-  const pathOf = (from: string, to: string) => {
-    const k = `${from}>${to}`;
-    let p = paths.get(k);
-    if (!p) {
-      const l = sys.link(from, to);
-      if (l) p = linkPath(sys.part(from), sys.part(to), l.bend, W, H);
-      else {
-        // An answer travels back along its request's link.
-        const back = sys.link(to, from);
-        const q = linkPath(sys.part(to), sys.part(from), back?.bend ?? 0, W, H);
-        p = { a: q.b, c: q.c, b: q.a };
-      }
-      paths.set(k, p);
+  /** The queue as it stands now; empty places are marked when it has a limit few enough to show. */
+  function crowd(p: Part, e: Drawn) {
+    const n = p.waiting.length;
+    const limit = Number.isFinite(p.queue) ? p.queue : 0;
+    const key = `${n}/${p.up}`;
+    if (key === e.key) return;
+    e.key = key;
+    e.crowd.replaceChildren();
+    const yard = yards.get(p.id);
+    if (!yard || !p.up) return;
+    const room = yard.cols * rows;
+    const full = limit > 0 && n >= limit;
+    const square = (i: number, lit: boolean) => {
+      const [x, y] = yard.place(i);
+      return svg('rect', { x: (x - PLACE / 2).toFixed(1), y: (y - PLACE / 2).toFixed(1), width: PLACE, height: PLACE, ...(lit ? { class: 'waiting', fill: C.busy } : { fill: 'none', stroke: C.ink, 'stroke-opacity': 0.3, 'stroke-width': 0.8 }) });
+    };
+    if (limit && limit <= room) for (let i = n; i < limit; i++) e.crowd.append(square(i, false));
+    for (let i = 0; i < Math.min(n, room); i++) e.crowd.append(square(i, true));
+    const words = full ? `full, ${n}` : n > room ? (limit ? `${n} of ${limit}` : `${n}`) : '';
+    if (!words) return;
+    const [x, y] = yard.tail(Math.min(room, Math.max(n, limit <= room ? limit : 0)));
+    // Past the end of the line, or over it when the line runs up the drawing.
+    e.crowd.append(text(x + (yard.level ? yard.back * 3 : 0), y + 4, words, { anchor: yard.back > 0 ? 'end' : 'start', fill: full ? red : amber, bold: true, edge: C.paper }));
+  }
+
+  /** The plots and roads there are: laid again when a part is built or taken away. */
+  let laid = '';
+  function lay() {
+    const gone = new Set([...sys.parts.values()].filter((p) => o.absent?.(p)).map((p) => p.id));
+    const key = [...gone].join();
+    if (key === laid) return;
+    laid = key;
+    for (const [l, r] of roads) for (const e of [r.g, ...r.bed, ...r.edge]) e.setAttribute('display', gone.has(l.from) || gone.has(l.to) ? 'none' : '');
+    for (const [id, e] of parts) {
+      const no = gone.has(id);
+      for (const x of [e.b.node, e.name]) x.setAttribute('display', no ? 'none' : '');
+      e.plot.setAttribute('display', no ? '' : 'none');
     }
-    return p;
-  };
+  }
 
   function draw() {
-    for (const [l, g] of linkEls) {
-      g.setAttribute('opacity', l.up ? '1' : '0.45');
-      (g.firstChild as SVGElement).setAttribute('stroke-dasharray', l.up ? '' : '4 4');
+    if (o.absent) lay();
+    for (const [l, r] of roads) {
+      r.cut.setAttribute('display', l.up ? 'none' : '');
+      r.g.setAttribute('opacity', l.up ? '1' : '0.5');
+      for (const b of r.bed) l.up ? b.removeAttribute('stroke-dasharray') : b.setAttribute('stroke-dasharray', '5 5');
     }
     for (const p of sys.parts.values()) {
-      const e = partEls.get(p.id)!;
-      e.g.setAttribute('opacity', p.up ? '1' : '0.5');
-      e.cross.setAttribute('display', p.up ? 'none' : '');
-      const s = o.sub?.(p);
-      e.sub.textContent = s ?? '';
-      if (showLoad && p.kind !== 'client' && p.kind !== 'user') {
-        e.bar.setAttribute('width', String(Math.max(0, (W - 6) * Math.min(1, p.busy / p.servers))));
-        const n = p.waiting.length;
-        while (e.queue.firstChild) e.queue.firstChild.remove();
-        if (Number.isFinite(p.queue)) {
-          // A line with a limit: a meter against the limit, red when full (the next arrival is turned away).
-          const full = n >= p.queue;
-          const mw = W - 6;
-          e.queue.append(
-            svg('rect', { x: -W / 2 + 3, y: -H / 2 - 9, width: mw, height: 4, rx: 2, fill: 'none', stroke: C.soft, 'stroke-width': 0.8 }),
-            svg('rect', { x: -W / 2 + 3, y: -H / 2 - 9, width: mw * Math.min(1, n / p.queue), height: 4, rx: 2, fill: full ? C.error : C.busy }),
-          );
-          // The count only once the line is half full, so a row of lightly loaded boxes stays quiet.
-          if (n * 2 >= p.queue) e.queue.append(text(W / 2 - 3, -H / 2 - 12, full ? `full ${n}/${p.queue}` : `${n}/${p.queue}`, { anchor: 'end', fill: full ? C.error : C.soft, size: 9, bold: full }));
-        } else {
-          const shown = Math.min(n, 8);
-          for (let i = 0; i < shown; i++) e.queue.append(svg('circle', { cx: -W / 2 + 5 + i * 7, cy: -H / 2 - 6, r: 2.6, fill: C.busy }));
-          if (n > shown) e.queue.append(text(-W / 2 + 5 + shown * 7, -H / 2 - 3, `+${n - shown}`, { fill: C.busy, size: 9 }));
-        }
+      const e = parts.get(p.id)!;
+      e.b.node.setAttribute('opacity', p.up ? '1' : '0.42');
+      const gone = !!o.absent?.(p);
+      e.cross.setAttribute('display', p.up || gone ? 'none' : '');
+      const said = gone ? undefined : o.sub?.(p);
+      const line = said === undefined ? '' : typeof said === 'string' ? said : said.text;
+      const color = said && typeof said === 'object' ? readable(said.color, [C.paper], C.ink) : C.soft;
+      if (`${line}${color}` !== e.said) {
+        e.said = `${line}${color}`;
+        e.sub.replaceChildren(...line.split('\n').filter(Boolean).map((s, i) => text(0, i * 14, s, { anchor: e.sub.dataset.anchor as 'start', fill: color, edge: C.paper })));
       }
+      if (!showLoad) continue;
+      // A window goes on at once and off slowly, so short work can be seen.
+      e.lit.forEach((v, i) => (e.lit[i] = p.up && i < p.busy ? Math.min(1, v + 0.5) : v * 0.86));
+      // More at once than windows: each window stands for several.
+      const shown = Math.min(24, p.servers);
+      e.b.light(shown === p.servers ? e.lit : Array.from({ length: shown }, (_, i) => e.lit[Math.floor((i * p.servers) / shown)]));
+      crowd(p, e);
     }
-    while (dotLayer.firstChild) dotLayer.firstChild.remove();
     const wires = sys.wires;
     const step = Math.max(1, Math.ceil(wires.length / maxDots));
-    for (let i = 0; i < wires.length; i += step) {
-      const w = wires[i];
-      const f = Math.min(1, Math.max(0, (sys.now - w.sent) / Math.max(1e-9, w.arrive - w.sent)));
-      const p = pathOf(w.from, w.to);
-      const [x, y] = along(p.a, p.c, p.b, f);
-      const fill = w.what === 'request' ? C.request : w.what === 'answer' ? C.answer : C.error;
-      dotLayer.append(svg('circle', { cx: x, cy: y, r: 3.4, fill, stroke: C.paper, 'stroke-width': 0.8 }));
-    }
+    dots.replaceChildren(...wires.filter((_, i) => i % step === 0).flatMap((w) => {
+      const l = sys.link(w.from, w.to);
+      const r = l ? roads.get(l)! : roads.get(sys.link(w.to, w.from)!);
+      if (!r) return [];
+      const f = (sys.now - w.sent) / Math.max(1e-9, w.arrive - w.sent);
+      const p = along(l ? r.out : r.back, f);
+      const color = o.mark?.(w) ?? (w.what === 'request' ? C.request : w.what === 'answer' ? C.answer : C.error);
+      return [mark(p.x, p.y, p.angle, color, { edge: C.dark ? '#0f1830' : '#ffffff', glow: C.dark, cross: w.what === 'error' })];
+    }));
   }
 
   draw();
   return { node: root, draw, at: (id) => ({ x: sys.part(id).x, y: sys.part(id).y }) };
 }
 
-/** Text in the diagram's own small sizes. */
-export function text(x: number, y: number, s: string, o: { anchor?: 'start' | 'middle' | 'end'; fill: string; size?: number; bold?: boolean }): SVGElement {
-  const t = document.createElementNS(NS, 'text');
-  t.setAttribute('x', String(x));
-  t.setAttribute('y', String(y));
-  t.setAttribute('fill', o.fill);
-  t.setAttribute('font-size', String(o.size ?? 11));
-  if (o.anchor) t.setAttribute('text-anchor', o.anchor);
-  if (o.bold) t.setAttribute('font-weight', '600');
-  t.textContent = s;
-  return t;
-}
-
 export interface LiveOptions {
-  /** Milliseconds of the system's clock per second on screen: 1000 is real time; 100 is slow motion, so dots can be followed. */
+  /** Milliseconds of the system's clock per second on screen: 1000 is real time; 100 is slow motion. A road should take a second to cross (`paceOf`). */
   speed: number;
   /** Called each frame after the model steps and the view redraws (to update a readout). */
   onFrame?: () => void;
   /** Paused while this returns true. */
   paused?: () => boolean;
 }
+
+/** The fastest pace, ms of the system's clock a second, at which every road takes `seconds` to cross, so the eye can follow a request along it. */
+export const paceOf = (links: readonly { ms?: number }[], seconds = 1): number => Math.min(...links.map((l) => l.ms ?? 1)) / seconds;
 
 /** Runs `sys` while the figure is on screen and redraws `view` each frame. */
 export function animateSystem(node: Element, ctx: FigureContext, sys: System, view: SystemView, o: LiveOptions): void {
@@ -314,4 +347,3 @@ export function animateSystem(node: Element, ctx: FigureContext, sys: System, vi
     o.onFrame?.();
   });
 }
-

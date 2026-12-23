@@ -1,0 +1,132 @@
+/* The live synth in a lesson (figures/synth, sound and seq): the course's cool
+   gray faceplate (figures/look.ts), with the controls printed on it and the
+   sound on a dark screen set into it. PatchMatch's controls take their colors
+   from its tokens, so most of this is those tokens in the faceplate's inks.
+   Imported by figures/player.ts, so the figures carry their own look. */
+
+.synth-fig.pm {
+  --bg: #f6f7f9;
+  --panel: rgba(255, 255, 255, 0.34);
+  --panel-2: #fafbfc;
+  --hair: #4f576b;
+  --hair-dim: #a3aab8;
+  --text: #1a2033;
+  --muted: #4f576b;
+  --cyan: #176f80; /* yours, and where a dial is set */
+  --cyan-dim: #a7c9d1;
+  --orange: #a8480c; /* the sound to make */
+  --amber: #176f80;
+  --amber-dim: #a7c9d1;
+  --title: #a8480c;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --knob: 68px;
+  color-scheme: light;
+  background: linear-gradient(#e8eaed, #d4d8de);
+  border-radius: 10px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+
+.synth-fig .synth-head { display: flex; align-items: center; gap: 10px; }
+.synth-fig .synth-head .note { flex: 1; margin: 0; line-height: 1.4; }
+.synth-fig .btn { background: rgba(255, 255, 255, 0.45); box-shadow: none; }
+.synth-fig .btn:hover:not(:disabled) { background: #ffffff; }
+.synth-fig .btn-small { font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; min-height: 36px; padding: 5px 12px; }
+.synth-fig .btn-primary, .synth-fig .btn-primary:hover:not(:disabled) { background: var(--cyan); color: #ffffff; }
+.synth-fig .btn.hear { color: var(--orange); border-color: var(--orange); }
+.synth-fig .btn.on, .synth-fig .btn.on:hover:not(:disabled) { background: var(--cyan); border-color: var(--cyan); color: #ffffff; outline: 0; }
+.synth-fig .btn.hear.on, .synth-fig .btn.hear.on:hover:not(:disabled) { background: var(--orange); border-color: var(--orange); }
+
+/* The screen: phosphor on the dark, with its scale printed under it. */
+.synth-fig .screen-box { display: grid; gap: 5px; }
+.synth-fig .screen { position: relative; height: 112px; background: #15132a; border: 2.5px solid #b9bec8; border-radius: 9px; overflow: hidden; }
+.synth-fig .screen-canvas { display: block; width: 100%; height: 100%; }
+.synth-fig .screen-idle { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 0 10px; max-width: none; white-space: nowrap; font-size: 14px; line-height: 1.5; color: #f1f3fa; background: #15132a; }
+.synth-fig .screen-names { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.synth-fig .screen-name { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; line-height: 1.1; color: var(--cyan); }
+.synth-fig .screen-name.spectrum { color: var(--orange); }
+/* A name set into a printed bracket, as look.ts draws it. */
+.synth-fig .screen-name::before, .synth-fig .screen-name::after,
+.synth-fig h3.module-title::before, .synth-fig h3.module-title::after { content: ''; height: 6px; border-top: 1.4px solid var(--hair); align-self: flex-end; margin-bottom: 1px; }
+.synth-fig .screen-name::before, .synth-fig h3.module-title::before { flex: 0 0 7px; border-left: 1.4px solid var(--hair); }
+.synth-fig .screen-name::after, .synth-fig h3.module-title::after { flex: 1; border-right: 1.4px solid var(--hair); }
+.synth-fig .screen-scale { position: relative; height: 15px; font-size: 11.5px; line-height: 15px; color: var(--muted); }
+.synth-fig .screen-mark.at { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.synth-fig .screen-mark.at:last-child { transform: translateX(-72%); }
+
+/* The controls. */
+.synth-fig .part-controls { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: flex-start; justify-content: center; --knob: 76px; }
+.synth-fig .examples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.synth-fig .caps { font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+.synth-fig .knob-label { font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+.synth-fig .knob-value { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.synth-fig .knob-body { stroke-width: 1.4; }
+.synth-fig .knob-pointer { stroke-width: 3; }
+.synth-fig .knob-sign { font-weight: 700; }
+.synth-fig .sel-option { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.synth-fig .sel-option.on { font-weight: 700; }
+.synth-fig .sel-led { width: 9px; height: 9px; background: transparent; border: 1.4px solid var(--hair); }
+.synth-fig .sel-option.on .sel-led { background: var(--cyan); border-color: var(--cyan); box-shadow: none; }
+.synth-fig .pad-grid { background: #15132a; border: 2.5px solid #b9bec8; border-radius: 9px; }
+.synth-fig .pad-cell { background: rgba(185, 184, 214, 0.17); }
+.synth-fig .pad-cell.on { background: #5fdfee; box-shadow: 0 0 10px #5fdfee; }
+.synth-fig .pad-readout { font-size: 13px; font-weight: 600; }
+
+/* The whole panel: each module a bracket with its name in the line. */
+.synth-fig .panel { background: none; border: 0; border-radius: 0; gap: 10px 12px; overflow: visible; }
+.synth-fig .module { --knob: 50px; border: 0; margin: 0; padding: 0; flex-basis: 45%; }
+.synth-fig .module .module-controls { gap: 6px 5px; justify-content: space-between; }
+.synth-fig .module .module-controls::after { content: ''; flex: 1; }
+.synth-fig .module .knob.selector { min-width: 46px; }
+.synth-fig .module .knob-sign { font-size: 17px; }
+.synth-fig .module .sel-option { height: 24px; gap: 5px; }
+.synth-fig h3.module-title { font-family: var(--font); display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); margin-bottom: 7px; }
+.synth-fig .module.unlit { opacity: 0.55; }
+.synth-fig .module.unlit .module-title { color: var(--muted); }
+.synth-fig .knob.locked .knob-label, .synth-fig .knob.locked .knob-value, .synth-fig .knob.locked .sel-name { color: var(--muted); }
+.synth-fig .knob.inactive .knob-value, .synth-fig .knob.inactive .sel-option.on { color: var(--muted); }
+
+/* The matrix. */
+.synth-fig .matrix { justify-content: center; }
+.synth-fig .mx-dest, .synth-fig .mx-src { font-size: 11.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+.synth-fig .mx-cell { font-size: 11.5px; background: rgba(255, 255, 255, 0.5); height: 30px; }
+.synth-fig .mx-cell.pos { background: var(--cyan); border-color: var(--cyan); color: #ffffff; }
+.synth-fig .mx-cell.neg { background: #f3e2d6; border: 1.4px dashed var(--orange); color: #8a3a08; font-weight: 700; }
+.synth-fig .mx-picked { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 700; }
+
+/* The signal's way through: the chain, and lesson 10's strip, which is a row of meters. */
+.synth-fig .flow { justify-content: center; }
+.synth-fig .flow-box, .synth-fig .part-controls .flow-box { font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; padding: 5px 11px; border: 1.4px solid var(--hair); background: rgba(255, 255, 255, 0.5); }
+.synth-fig .flow-box.flow-drive { background: #c0392b; border-color: #c0392b; color: #ffffff; }
+.synth-fig .flow-box.bypassed { background: transparent; border: 1.4px dashed var(--hair-dim); color: var(--muted); }
+.synth-fig .flow-arrow { font-size: 17px; line-height: 1; color: var(--hair); }
+.synth-fig .strip { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.synth-fig .strip-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.synth-fig .strip-box { display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 5px 9px 9px; border: 1.4px solid var(--hair); color: var(--text);
+  background: linear-gradient(to right, var(--cyan) var(--level, 100%), rgba(26, 32, 51, 0.13) 0) left bottom / 100% 5px no-repeat, rgba(255, 255, 255, 0.5); transition: background 0.2s, opacity 0.2s; }
+.synth-fig .strip-box.faint { border-style: dashed; }
+.synth-fig .strip-box.dark { border-style: dashed; border-color: var(--hair-dim); background-color: transparent; color: var(--muted); }
+.synth-fig .strip-name { font-size: 13px; font-weight: 700; }
+.synth-fig .strip-db { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.synth-fig .strip-arrow { font-size: 17px; line-height: 1; color: var(--hair); }
+.synth-fig .strip-say { margin: 0; font-size: 14px; color: var(--text); text-align: center; }
+
+/* The keyboard. */
+.synth-fig .keys-wrap { position: static; border-top: 0; padding: 0; background: transparent; }
+.synth-fig .keys { height: 80px; border: 1.4px solid var(--hair); background: #fafbfc; }
+.synth-fig .key.white.down { background: #a7d9e2; }
+.synth-fig .key.black { background: #1a2033; border-color: #1a2033; }
+.synth-fig .key.black.down { background: var(--cyan); }
+.synth-fig .key-hint { font-size: 11px; }
+
+/* The sounds a lesson is after, and the line that says a target is matched. */
+.synth-fig .sounds { display: flex; flex-wrap: wrap; gap: 8px; }
+.synth-fig .matched { margin: 0; color: #1f6b45; font-weight: 700; text-align: center; }
+
+/* Lesson 20's step sequencer (figures/seq.ts draws it). */
+.seq-fig .seq-grid { display: block; width: 100%; max-width: 470px; margin: 0 auto; height: auto; touch-action: manipulation; }
+.seq-fig .seq-grid [data-tap] { cursor: pointer; }
+.seq-fig .seq-grid .seq-lane { cursor: ns-resize; }

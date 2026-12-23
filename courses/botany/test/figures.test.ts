@@ -228,7 +228,6 @@ describe('figures', () => {
     setSlider(tr.node, 0, 0.95);
     await expect(tr.done).resolves.toBeUndefined();
     const tc = FIGURES.tracer(context(), 'pinesap');
-    guess(tc.node, 'In the pinesap too');
     setSlider(tc.node, 0, 14);
     await expect(tc.done).resolves.toBeUndefined();
   });
@@ -467,7 +466,6 @@ describe('figures', () => {
     for (let k = 0; k < 5; k++) s = touch(s, 5);
     expect(s.digesting).toBe(true);
     const f = FIGURES.flytrap(context(), 'digest');
-    guess(f.node, 'A second touch, soon after');
     click(f.node, 'Touch a trigger hair');
     click(f.node, 'Touch a trigger hair');
     setSlider(f.node, 0, 5);

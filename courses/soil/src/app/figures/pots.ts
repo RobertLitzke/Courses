@@ -3,91 +3,70 @@
 // height of pot, and with or without a layer of gravel underneath.
 
 import { el, svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
-import { drained, MIX_IDS, MIXES, waterAt } from '../../core/pots';
+import { redraw } from 'didactics/draw';
 import { guessFirst, startRng } from 'didactics/figure';
 import { between } from 'didactics/rng';
-import { choices, COL, figure, frame, slider } from './kit';
+import { glide } from '../../../../../models/diagram-art/src/sheet';
+import { stage, type Stage } from '../../../../../models/diagram-art/src/stage';
+import { drained, MIX_IDS, MIXES } from '../../core/pots';
+import { choices, figure, frame, slider } from './kit';
+import { LOOK } from './look';
+import { f1 } from './pieces';
+import { BASE, CM, MID, paintPot, POT_H, POT_W, topWidth, type PotState } from './pot-art';
 
-const f1 = (n: number) => n.toFixed(1);
+/** The blue of water's words on the dark ground. */
+const BLUE = '#8cc4ea';
 
-/** An opaque blend from paper (0) to water blue (1), so stacked slices show no seams. */
-function wetness(share: number): string {
-  const a = [0xfb, 0xf7, 0xec];
-  const b = [0x3a, 0x7f, 0xb4];
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * share)).join(', ')})`;
-}
-
-/** A pot in cross-section, shaded by how much of its pore space holds water at each height. */
+/**
+ * For: working out why a short pot of fine mix drowns roots, and why gravel at
+ * the bottom does not help. A marquee: a pot cut open (painted in pot-art.ts),
+ * watered at every change and left to drain down to the layer that stays.
+ */
 export const potFigure = figure(['air'], (_ctx, t) => {
-  const W = 400;
-  const H = 250;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }), g);
   // A flash card starts on a mix and a pot of its own.
   const rnd = t.card ? startRng(t) : null;
   let mixAt = rnd ? between(rnd, 0, MIX_IDS.length - 1, 1) : 0;
   let height = rnd ? between(rnd, 25, 40, 5) : 15;
   let gravel = 0;
+  let run = 1;
+  const state = (): PotState => ({ mix: MIX_IDS[mixAt], height, gravel, drained: run });
+  const art: Stage = stage(POT_W, POT_H, (c) => paintPot(c, art, state()), 0.5);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const over = svg('g');
+  art.svg.append(over);
+  const drain = glide((k) => { run = k; art.paint(); }, 1.5);
 
-  const paint = () => {
+  const paint = (water = true) => {
     const id = MIX_IDS[mixAt];
     const mix = MIXES[id];
     const d = drained(id, height, gravel);
-    // The pot: 40 cm drawn 200 units tall, standing on the ground at y = 226.
-    const cm = 5;
-    const base = 226;
-    const cx = 120;
-    const bottomW = 90;
-    const topW = 90 + height * 1.6;
-    const ytop = base - height * cm;
+    const deep = Math.min(mix.perched, d.depth);
+    const wetTop = BASE - (gravel + deep) * CM;
+    const edge = MID + (topWidth(height) / 2) * ((gravel + deep) / height) + 46 * (1 - (gravel + deep) / height);
+    const lx = 262;
+    const at = Math.min(wetTop + 4, BASE - 30);
     const shapes: SVGElement[] = [];
-    // The mix, as one shape shaded from the bottom up by its water: full blue where saturated, paler where air has come in.
-    const yMixTop = base - height * cm;
-    const yMixBase = base - gravel * cm;
-    const stops: SVGElement[] = [];
-    for (let i = 0; i <= 40; i++) {
-      const z = (i / 40) * d.depth;
-      stops.push(svg('stop', { offset: f1((i / 40) * 100) + '%', 'stop-color': z <= mix.perched ? COL.water : wetness(0.1 + (0.55 * waterAt(mix, z)) / mix.pores) }));
-    }
-    const at = (y: number) => bottomW + (topW - bottomW) * ((base - y) / (height * cm));
+    for (let v = 0; v <= 40; v += 10) shapes.push(svg('path', { d: `M0,${BASE - v * CM}h8`, stroke: LOOK.color.pale, 'stroke-width': 1.3 }), LOOK.pale(12, BASE - v * CM + 4, v ? `${v} cm` : '0'));
     shapes.push(
-      svg('defs', {}, svg('linearGradient', { id: 'pot-wet', gradientUnits: 'userSpaceOnUse', x1: 0, y1: yMixBase, x2: 0, y2: yMixTop }, ...stops)),
-      svg('path', { d: `M${f1(cx - at(yMixBase) / 2)},${f1(yMixBase)} L${f1(cx - topW / 2)},${f1(yMixTop)} H${f1(cx + topW / 2)} L${f1(cx + at(yMixBase) / 2)},${f1(yMixBase)} z`, fill: 'url(#pot-wet)' }),
+      LOOK.cream(lx, 28, `${height} cm pot`, { as: 'title' }),
+      LOOK.cream(lx, 64, `${Math.round(d.air * 100)}%`, { as: 'figure' }), LOOK.cream(lx, 82, 'of the mix is air'),
+      svg('path', { d: `M${f1(edge + 4)},${f1(wetTop)}L${f1(edge + 14)},${f1(wetTop)}L${lx - 6},${f1(at - 4)}`, stroke: BLUE, 'stroke-width': 1.3, fill: 'none' }),
+      LOOK.cream(lx, at, 'soaked to here', { color: BLUE }), LOOK.pale(lx, at + 15, `${f1(deep)} cm of mix`, { color: BLUE }),
     );
-    if (gravel > 0) {
-      for (let z = 0.4; z < gravel; z += 0.8) {
-        const w = bottomW + (topW - bottomW) * (z / height);
-        const n = Math.round(w / 9);
-        for (let k = 0; k < n; k++) shapes.push(svg('circle', { cx: f1(cx - w / 2 + 5 + (k * (w - 10)) / (n - 1)), cy: f1(base - z * cm), r: 2.6, fill: '#9a9486', stroke: '#6f6a5e', 'stroke-width': 0.6 }));
-      }
-    }
-    shapes.push(svg('path', { d: `M${f1(cx - topW / 2 - 4)},${f1(ytop)} L${f1(cx - bottomW / 2)},${base} H${f1(cx + bottomW / 2)} L${f1(cx + topW / 2 + 4)},${f1(ytop)}`, fill: 'none', stroke: COL.clay, 'stroke-width': 5, 'stroke-linejoin': 'round' }));
-    // The perched layer, labelled at its top.
-    const wetTop = base - (gravel + Math.min(mix.perched, d.depth)) * cm;
-    const lx = 250;
-    shapes.push(
-      svg('line', { x1: f1(cx + topW / 2 + 8), y1: f1(wetTop), x2: lx - 6, y2: f1(wetTop), stroke: COL.water, 'stroke-dasharray': '4 3' }),
-      label(lx, wetTop - 2, 'top of the perched water', { fill: COL.water, bold: true }),
-      small(lx, wetTop + 12, `${f1(Math.min(mix.perched, d.depth))} cm of saturated mix`, { fill: COL.water }),
-      label(lx, 30, `${height} cm pot`, { bold: true }),
-      small(lx, 44, `${Math.round(d.air * 100)}% of the mix is air`, { bold: true }),
-    );
-    if (gravel > 0) shapes.push(small(lx, base - gravel * cm / 2 + 3, `${gravel} cm of gravel`, { soft: true }));
-    shapes.push(svg('line', { x1: 0, y1: base, x2: W, y2: base, stroke: COL.soft }));
-    redraw(g, ...shapes);
-    const wet = Math.round(d.soaked * 100);
+    if (gravel) shapes.push(LOOK.pale(lx, BASE + 2, `${gravel} cm of gravel`));
+    redraw(over, ...shapes);
     f.readout.textContent = d.soaked >= 1
-      ? `${mix.name} in this pot holds water ${mix.perched} cm up from its base, so after watering the whole ${d.depth} cm of mix stays saturated and the roots have no air at all.`
-      : `${mix.name} holds a saturated layer ${mix.perched} cm deep at the bottom of the mix, which is ${wet}% of this pot's ${d.depth} cm of mix. Above it, air fills ${Math.round(d.air * 100)}% of the mix on average.${gravel ? ' The gravel does not drain the mix any better, because the wet layer simply forms on top of it instead of on the bottom of the pot.' : ''}`;
+      ? `${mix.name} holds water ${mix.perched} cm up from the bottom, so after watering all ${d.depth} cm of mix in this pot stays saturated and the roots have no air at all.`
+      : `${mix.name} stays saturated ${mix.perched} cm deep, ${Math.round(d.soaked * 100)}% of this pot’s ${d.depth} cm of mix. ${gravel ? 'Gravel does not drain it any better: the wet layer simply forms on top of the gravel.' : `Averaged over the pot, air fills ${Math.round(d.air * 100)}% of the mix.`}`;
     if (t.goal === 'air' && d.air >= 0.15) t.done();
+    if (water) drain();
+    else art.paint();
   };
 
   const mixes = choices(MIX_IDS.map((m) => MIXES[m].name), (i) => { mixAt = i; paint(); });
-  const layer = choices(['No gravel', '5 cm of gravel underneath'], (i) => { gravel = i ? 5 : 0; paint(); });
+  const layer = choices(['No gravel', '5 cm of gravel under it'], (i) => { gravel = i ? 5 : 0; paint(); });
   mixes.node.prepend(el('span.chip-label', {}, 'Mix:'));
-  const tall = slider('Pot height', 10, 40, 5, height, (v) => `${v} cm`, (v) => { height = v; paint(); }, 'clay');
+  const tall = slider('Pot height', 10, 40, 5, height, (v) => `${v} cm`, (v) => { height = v; run = 1; paint(false); }, 'clay');
   f.controls.append(mixes.node, tall.node, layer.node);
   mixes.pick(mixAt);
   layer.pick(0);

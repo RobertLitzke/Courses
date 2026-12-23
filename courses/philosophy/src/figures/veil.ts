@@ -6,9 +6,10 @@
 // with the highest average). Goal 'compare': placed, and both rules seen.
 
 import { el, svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { oneOf } from 'didactics/rng';
-import { COL, choices, figure, frame, lockIn, startRng, tint } from './kit';
+import { COL, choices, figure, lockIn, startRng } from './kit';
+import { CLAY, GLAZE, LOOK, onGlaze } from './look';
 
 export interface Society { name: string; fifths: readonly number[] }
 
@@ -30,14 +31,14 @@ export const HARSANYI = best(average);
 
 const FIFTHS = ['poorest', 'second', 'middle', 'fourth', 'richest'];
 const W = 400;
-const H = 220;
-const TOP = 26;
-const BASE = 172;
+const H = 258;
+const TOP = 68;
+const BASE = 214;
 const MAX = 180;
 const PW = 76;
 
 export const veilFigure = figure(['compare'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
   f.svg.append(g);
   const rng = startRng(t);
@@ -51,20 +52,35 @@ export const veilFigure = figure(['compare'], (_ctx, t) => {
 
   const paint = () => {
     const ruled = rule === 0 ? RAWLS : rule === 1 ? HARSANYI : -1;
-    const ruleCol = rule === 0 ? COL.rawls : COL.harsanyi;
-    const parts: SVGElement[] = [line(4, BASE, W - 4, BASE, COL.grid, 1)];
+    const hue = rule === 0 ? COL.rawls : COL.harsanyi;
+    const you = LOOK.deep(COL.you);
+    const parts: SVGElement[] = [LOOK.ink(8, 20, 'Income of each fifth, thousands a year'), LOOK.soft(8, 37, rule === 0 ? 'Rawls compares the poorest fifths' : rule === 1 ? 'Harsanyi compares the averages (dashed)' : 'poorest on the left, richest on the right', rule < 0 ? {} : { as: 'name', color: LOOK.deep(hue) })];
     SOCIETIES.forEach((s, i) => {
       const x0 = px(i);
-      if (i === ruled) parts.push(svg('rect', { x: x0, y: 8, width: PW, height: BASE + 36, rx: 5, fill: tint(ruleCol, 0.12), stroke: ruleCol, 'stroke-width': 2 }));
-      else if (i === pick) parts.push(svg('rect', { x: x0, y: 8, width: PW, height: BASE + 36, rx: 5, fill: 'none', stroke: COL.you, 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+      const dark = i === ruled;
+      const [name, note] = dark ? [LOOK.cream, LOOK.pale] : [LOOK.ink, LOOK.soft];
+      const strong = dark ? onGlaze(hue) : LOOK.deep(hue);
+      if (dark) parts.push(svg('rect', { x: x0, y: 46, width: PW, height: H - 52, fill: GLAZE }));
+      if (i === pick) parts.push(svg('rect', { x: x0 + 1, y: 47, width: PW - 2, height: H - 54, fill: 'none', stroke: dark ? COL.you : you, 'stroke-width': 2, ...(place < 0 ? { 'stroke-dasharray': '5 4' } : {}) }));
       s.fifths.forEach((v, k) => {
-        const bx = x0 + 6 + k * 13.4;
+        const bx = x0 + 6 + k * 13.2;
         const mine = i === pick && k === place;
-        parts.push(svg('rect', { x: bx, y: yv(v), width: 11, height: BASE - yv(v), fill: mine ? COL.you : i === pick ? tint(COL.you, 0.45) : tint(COL.ink, 0.28) }));
-        if (k === 0 || k === 4) parts.push(label(bx + 5.5, yv(v) - 3, `${v}`, { size: 'small', anchor: 'middle', soft: !mine, bold: mine }));
+        const looked = rule === 0 && k === 0;
+        parts.push(svg('rect', { x: bx, y: yv(v), width: 11.2, height: BASE - yv(v), fill: mine ? COL.you : looked ? strong : dark ? CLAY.pale : LOOK.color.ink, opacity: mine || looked || rule < 0 ? 1 : 0.42 }));
       });
-      parts.push(label(x0 + PW / 2, BASE + 15, s.name, { size: 'small', anchor: 'middle', bold: i === pick || i === ruled }));
-      parts.push(label(x0 + PW / 2, BASE + 28, `average ${Math.round(average(s))}`, { size: 'small', anchor: 'middle', soft: true }));
+      if (rule === 1) parts.push(svg('path', { d: `M${x0 + 3},${yv(average(s))} H${x0 + PW - 3}`, stroke: strong, 'stroke-width': 2.4, 'stroke-dasharray': '5 3' }));
+      s.fifths.forEach((v, k) => {
+        const mine = i === pick && k === place;
+        const looked = rule === 0 && k === 0;
+        if (!mine && k !== 0 && k !== 4) return;
+        // The reader's own number keeps clear of the ones at the ends.
+        const lift = mine && k === 1 ? Math.max(0, 12 - (yv(s.fifths[0]) - yv(v))) : 0;
+        const by = mine && k === 3;
+        parts.push((mine || looked ? name : note)(x0 + 6 + k * 13.2 + (by ? 11 : 5.6), yv(v) - 4 - lift, `${v}`, { anchor: by ? 'end' : 'middle', edge: dark ? GLAZE : LOOK.paper[1], ...(mine ? { color: dark ? COL.you : you } : looked ? { color: strong } : {}) }));
+      });
+      parts.push(svg('line', { x1: x0 + 3, x2: x0 + PW - 3, y1: BASE, y2: BASE, stroke: dark ? CLAY.pale : LOOK.color.ink, 'stroke-width': 1.3 }),
+        name(x0 + PW / 2, BASE + 16, s.name, { anchor: 'middle' }),
+        note(x0 + PW / 2, BASE + 32, `average ${Math.round(average(s))}`, { anchor: 'middle', ...(rule === 1 ? { as: 'name', color: strong } : {}) }));
     });
     redraw(g, ...parts);
     if (pick < 0) f.readout.textContent = 'Incomes in thousands a year, poorest fifth on the left of each society. You do not know which fifth you will be born into. Pick the society you would choose.';
@@ -88,20 +104,22 @@ export const veilFigure = figure(['compare'], (_ctx, t) => {
     lift.disabled = true;
     lift.textContent = 'Veil lifted';
     stop();
-    rules.node.hidden = false;
+    rules.node.style.display = '';
     paint();
   });
   lift.disabled = true;
   const rules = choices(['Rawls: the best worst-off', 'Harsanyi: the best average'], (i) => { rule = i; seen.add(i); paint(); });
-  rules.node.hidden = true;
+  rules.node.style.display = 'none';
   f.controls.append(societies.node, el('div', {}, lift), rules.node);
   if (pick >= 0) societies.pick(pick);
   if (pick >= 0 && place >= 0) {
     stop();
     lift.disabled = true;
     lift.textContent = 'Veil lifted';
-    rules.node.hidden = false;
+    rules.node.style.display = '';
   }
+  // Under the controls, so they stay where they are as the words change.
+  f.readout.style.cssText += ';order:3;font-weight:400;margin-top:12px';
   paint();
   return f.node;
 });

@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "lesson": "muons",
+    "added": "2026-12-23",
+    "what": "the muon rain figure redrawn as a playground: its task and caption changed",
+    "notes": [
+      "Figure muon-rain has no guess now; the task says to let moving clocks run slow and match the count.",
+      "The caption says each line stands for about twenty muons."
+    ]
+  },
+  {
+    "lesson": "star-stuff",
+    "added": "2026-12-23",
+    "what": "the onion figure redrawn as a playground: its task changed",
+    "notes": [
+      "Figure onion has no guess now; the task is only to run the clock down to the end."
+    ]
+  },
+  {
+    "lesson": "dark-night",
+    "added": "2026-12-23",
+    "what": "the night sky figure redrawn as a playground: its task changed",
+    "notes": [
+      "Figure olbers has no guess now; the task is to see out until the sky fills, then come back to our universe's age."
+    ]
+  }
+]

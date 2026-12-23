@@ -3,12 +3,17 @@
 // take off automatic when the guess goes wrong (snow, shade, dawn).
 
 import { el, svg } from 'didactics/dom';
-import { label, line, note, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
+import { ramp } from '../../../../../models/diagram-art/src/paint';
+import { stage, type Stage } from '../../../../../models/diagram-art/src/stage';
 import { lightColor } from '../../core/camera';
 import { shoot } from '../../core/shot';
 import { photoOptions, shotPhoto, type PhotoOptions } from '../picture';
-import { COL, choices, figure, frame, slider, tint } from './kit';
+import { choices, figure, frame, slider } from './kit';
+import { CARD, GLOW, LOOK } from './look';
 import { noPhoto, shotFrame } from './shot';
+import { pointer, rule } from './strips';
+import { FALL, FIR, H, SCALE, SCENE, W, paintSun } from './sun-art';
 
 /** What a light of `kelvin` looks like, as a CSS colour, normalised so the brightest channel is full. */
 function swatch(kelvin: number): string {
@@ -16,10 +21,22 @@ function swatch(kelvin: number): string {
   const k = 1 / Math.max(r, g, b);
   const to8 = (v: number) => {
     const c = Math.min(1, Math.max(0, v * k));
-    return Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055));
+    return Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055)).toString(16).padStart(2, '0');
   };
-  return `rgb(${to8(r)},${to8(g)},${to8(b)})`;
+  return `#${to8(r)}${to8(g)}${to8(b)}`;
 }
+
+/** A scale of colors of light: where each temperature falls between x0 and x1, even steps for equal ratios. */
+const along = (k: number, lo: number, hi: number, x0: number, x1: number): number =>
+  x0 + (Math.log(Math.min(hi, Math.max(lo, k)) / lo) / Math.log(hi / lo)) * (x1 - x0);
+
+/** That scale as a row of cells. */
+const scale = (lo: number, hi: number, x0: number, x1: number, y: number, h: number, n = 40): SVGElement[] => [
+  ...Array.from({ length: n }, (_, i) => svg('rect', {
+    x: (x0 + ((x1 - x0) * i) / n).toFixed(1), y, width: ((x1 - x0) / n + 0.4).toFixed(1), height: h, fill: swatch(lo * (hi / lo) ** ((i + 0.5) / n)),
+  })),
+  svg('rect', { x: x0, y, width: x1 - x0, height: h, fill: 'none', stroke: '#fafaf9', 'stroke-width': 2.5 }),
+];
 
 const PLACES: readonly { k: number; name: string }[] = [
   { k: 1900, name: 'candle' },
@@ -36,28 +53,35 @@ const PLACES: readonly { k: number; name: string }[] = [
  * which is the thing everyone has to unlearn once.
  */
 export const kelvinDiagram = figure(['read-scale'], (_ctx, t) => {
-  const W = 400;
-  const H = 170;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 218, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let k = 5500;
-
-  const x = (kelvin: number) => 30 + ((Math.log(kelvin) - Math.log(1800)) / (Math.log(9000) - Math.log(1800))) * 340;
+  const x = (kelvin: number) => along(kelvin, 1800, 9000, 26, 374);
 
   const paint = () => {
+    const at = x(k);
+    const card = Math.min(346, Math.max(54, at));
     redraw(
       g,
-      ...Array.from({ length: 68 }, (_, i) => {
-        const kk = 1800 * (9000 / 1800) ** (i / 67);
-        return svg('rect', { x: 30 + i * 5, y: 34, width: 5.4, height: 40, fill: swatch(kk) });
+      // A white card held in this light, over its place on the scale.
+      svg('rect', { x: card - 40, y: 12, width: 80, height: 44, fill: swatch(k), stroke: '#fafaf9', 'stroke-width': 3 }),
+      ink(card, 40, `${Math.round(k)} K`, { anchor: 'middle', as: 'title' }),
+      pointer(at, 72),
+      ...scale(1800, 9000, 26, 374, 74, 38),
+      ...PLACES.flatMap((p, i) => {
+        const y = i % 2 ? 168 : 134;
+        const anchor = i === 0 ? 'start' : 'middle';
+        const tx = i === 0 ? 24 : Math.min(338, x(p.k));
+        return [
+          rule(x(p.k), 114, x(p.k), y - 12, LOOK.color.ink, 1, 0.6),
+          ink(tx, y, p.name, { anchor, edge: LOOK.paper[1] }),
+          soft(tx, y + 13, `${p.k} K`, { anchor, edge: LOOK.paper[1] }),
+        ];
       }),
-      svg('rect', { x: 30, y: 34, width: 340, height: 40, fill: 'none', stroke: COL.grid, 'stroke-width': 1 }),
-      ...PLACES.map((p) => note(x(p.k), 92, p.name, { anchor: 'end', soft: true, attrs: { transform: `rotate(-32 ${x(p.k)} 92)` } })),
-      line(x(k), 28, x(k), 80, COL.ink, 2),
-      label(x(k), 22, `${Math.round(k)} K`, { anchor: 'middle', bold: true }),
-      note(30, 150, 'warm light, low number', { soft: true }),
-      note(372, 150, 'cool light, high number', { anchor: 'end', soft: true }),
+      soft(24, 208, 'warm light, low number', { color: CARD.light }),
+      soft(376, 208, 'cool light, high number', { anchor: 'end', color: '#2d5688' }),
     );
     const near = PLACES.reduce((a, b) => (Math.abs(Math.log(b.k / k)) < Math.abs(Math.log(a.k / k)) ? b : a));
     f.readout.textContent = `${Math.round(k)} K is about ${near.name}. The number is the temperature a lump of iron would glow at to give that colour, which is why the warm end is the low one.`;
@@ -88,7 +112,7 @@ export const whiteBalanceFigure = figure<PhotoOptions>(['white-snow', 'warm-it',
   if (!photo?.scene) return noPhoto('snow').node;
   const scene = photo.scene;
 
-  const f = shotFrame(photo, 3);
+  const f = shotFrame(photo, 3, 66);
   let light: number = t.goal === 'keep-blue' ? 11000 : scene.kelvin ?? 5500;
   let setting = light;
   let touched = false;
@@ -103,6 +127,16 @@ export const whiteBalanceFigure = figure<PhotoOptions>(['white-snow', 'warm-it',
         : 'The camera is told the light was cooler than it was, so it warms the picture up: orange snow.';
     f.paint(shot, say);
     f.view.caption.textContent = `${Math.round(setting)} K set · the light was ${Math.round(light)} K`;
+    const x = (k: number) => along(k, 2500, 12000, 16, 384);
+    const word = (k: number) => Math.min(340, Math.max(60, x(k)));
+    redraw(
+      f.view.strip,
+      ...scale(2500, 12000, 16, 384, 26, 14),
+      pointer(x(setting), 24),
+      LOOK.ink(word(setting), 12, `you set ${Math.round(setting)} K`, { anchor: 'middle' }),
+      pointer(x(light), 42, LOOK.color.soft, -1),
+      LOOK.soft(word(light), 62, `the light ${Math.round(light)} K`, { anchor: 'middle' }),
+    );
     if (!touched) return;
     if (t.goal === 'white-snow' && Math.abs(off) < 0.06) t.done();
     if (t.goal === 'warm-it' && setting > light * 1.25) t.done();
@@ -126,6 +160,9 @@ export function sunKelvin(elevation: number): number {
   return Math.min(5600, 2000 + 3600 * (1 - Math.exp(-elevation / 12)));
 }
 
+/** The light of the open blue sky, which is all a shadow gets: roughly, kelvin. */
+const SKY_K = 11000;
+
 /**
  * The sun's height and the light it gives: low sun is warm and throws long
  * shadows; high sun is white and the shadows are short; under the horizon
@@ -133,38 +170,41 @@ export function sunKelvin(elevation: number): number {
  * sunlit snow, because the sky fills them in.
  */
 export const sunFigure = figure(['golden'], (_ctx, t) => {
-  const W = 400;
-  const H = 200;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let elevation = 40;
   let touched = false;
+  const art: Stage = stage(W, H, (c) => {
+    c.fillStyle = ramp(c, 0, SCENE, 0, H, [[0, LOOK.dusk[0]], [1, LOOK.dusk[1]]]);
+    c.fillRect(0, SCENE, W, H - SCENE);
+    paintSun(c, { elevation, sun: swatch(sunKelvin(elevation)), shade: swatch(SKY_K) });
+  }, LOOK.grain);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { cream, pale } = LOOK;
 
   const paint = () => {
     const up = elevation > 0;
-    const k = up ? sunKelvin(elevation) : 11000;
-    const ground = 150;
-    const skyTop = up ? (elevation > 15 ? '#6f9fd6' : '#8aa8d0') : '#3a4a80';
-    const skyLow = up ? (elevation > 15 ? '#cfe1f2' : swatch(Math.max(2600, k - 600))) : '#9a8bb4';
-    const grad = 'sunsky';
-    const tree = { x: 270, h: 50 };
-    const len = up ? Math.min(400, tree.h / Math.tan((elevation * Math.PI) / 180)) : 0;
-    const sunX = 372;
-    const sunY = ground - Math.max(-12, Math.min(120, elevation * 2.2));
+    const k = up ? sunKelvin(elevation) : SKY_K;
+    const heights = up ? 1 / Math.tan((elevation * Math.PI) / 180) : 0;
+    const x = (kelvin: number) => along(kelvin, 1800, 14000, SCALE.x, SCALE.x + SCALE.w);
+    const edge = 'rgba(20,26,44,0.55)';
+    const mark = (n: number) => [FIR.x + FALL.x * FIR.tall * n, FIR.y + FALL.y * FIR.tall * n + 20] as const;
+    const end = Math.min(heights, 4);
+    const [ex, ey] = mark(end);
+    art.paint();
     redraw(
       g,
-      svg('defs', {}, svg('linearGradient', { id: grad, x1: 0, y1: 0, x2: 0, y2: 1 },
-        svg('stop', { offset: '0', 'stop-color': skyTop }), svg('stop', { offset: '1', 'stop-color': skyLow }))),
-      svg('rect', { x: 0, y: 0, width: W, height: ground, fill: `url(#${grad})` }),
-      ...(elevation > -2 ? [svg('circle', { cx: sunX, cy: sunY, r: 12, fill: swatch(up ? k : 2000) })] : []),
-      // Snow, lit by the sun's colour where it reaches, and by the sky in the shadow.
-      svg('rect', { x: 0, y: ground, width: W, height: H - ground, fill: up ? swatch(Math.min(6500, k + 1400)) : swatch(11000), opacity: up ? 1 : 0.85 }),
-      ...(up ? [svg('path', { d: `M${tree.x - 4} ${ground} L${tree.x - 4 - len} ${ground + 10} L${tree.x - len} ${ground + 18} L${tree.x + 4} ${ground}Z`, fill: swatch(16000), opacity: 0.95 })] : []),
-      svg('rect', { x: tree.x - 3, y: ground - tree.h, width: 6, height: tree.h, fill: '#4a3a30' }),
-      svg('path', { d: `M${tree.x} ${ground - tree.h - 14} l16 34 h-32Z M${tree.x} ${ground - tree.h + 4} l20 36 h-40Z`, fill: '#2f4f43' }),
-      note(8, 16, up ? `sun ${Math.round(elevation)}° up` : `sun ${Math.round(-elevation)}° below the horizon`, { fill: COL.ink }),
-      note(8, H - 8, up ? `sunlight about ${Math.round(k / 100) * 100} K; shade lit by blue sky` : 'no sunlight: only the sky, about 11000 K', { fill: COL.soft }),
+      cream(12, 24, up ? `sun ${Math.round(elevation)}° up` : `sun ${Math.round(-elevation)}° below the horizon`, { as: 'title', edge }),
+      // The shadow measured in trees, on the snow in front of it.
+      up && svg('path', { d: `M${mark(0).join(' ')}L${ex.toFixed(1)} ${ey.toFixed(1)}`, stroke: '#23304f', 'stroke-width': 1.5 }),
+      ...(up ? Array.from({ length: Math.floor(end + 0.02) + 1 }, (_, n) => { const [mx, my] = mark(n); return rule(mx, my - 5, mx, my + 5, '#23304f', 1.5); }) : []),
+      up && LOOK.ink(276, 262, 'its shadow:', { color: '#1b2540', edge: 'rgba(255,255,255,0.5)' }),
+      up && LOOK.ink(276, 278, `${heights.toFixed(1)} tree heights`, { color: '#1b2540', edge: 'rgba(255,255,255,0.5)' }),
+      ...scale(1800, 14000, SCALE.x, SCALE.x + SCALE.w, SCALE.y, SCALE.h),
+      up && pointer(x(k), SCALE.y - 1, GLOW.light),
+      up && cream(Math.max(70, x(k)), SCALE.y - 11, `sunlight ${Math.round(k / 100) * 100} K`, { anchor: 'middle', color: GLOW.light, edge: 'none' }),
+      pointer(x(SKY_K), SCALE.y + SCALE.h + 1, '#b9cdf5', -1),
+      pale(384, SCALE.y + SCALE.h + 25, up ? `shade, lit by the blue sky: about ${SKY_K} K` : `only the sky's light: about ${SKY_K} K`, { anchor: 'end', color: '#cbd9f6' }),
     );
     const name = !up ? (elevation >= -6 ? 'Blue hour' : 'Nearly dark') : elevation <= 6 ? 'Golden hour' : elevation <= 20 ? 'Low sun' : 'High sun';
     f.readout.textContent = `${name}. ` + (!up
@@ -176,69 +216,5 @@ export const sunFigure = figure(['golden'], (_ctx, t) => {
 
   f.controls.append(slider('Sun height', { min: -8, max: 60, step: 1, value: elevation, show: (v) => `${v}°`, onInput: (v) => { elevation = v; touched = true; paint(); }, color: 'warm' }).node);
   paint();
-  return f.node;
-});
-
-/**
- * A polariser on a lake scene with the sun low and to one side. The sky's
- * light is partly polarised, most strongly 90° from the sun; glare off the
- * water is polarised across the other way. Turning the filter darkens one
- * or cuts the other, and facing toward the sun leaves the sky as it was.
- */
-export const polariserFigure = figure(['both-ways'], (_ctx, t) => {
-  const W = 400;
-  const H = 210;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let facing = 90; // degrees from the sun
-  let turn = 0; // the filter's axis, degrees from horizontal
-  let darkSky = false;
-  let clearWater = false;
-
-  const paint = () => {
-    const th = (facing * Math.PI) / 180;
-    const p = (0.75 * Math.sin(th) ** 2) / (1 + Math.cos(th) ** 2); // how polarised the sky is
-    const a = (turn * Math.PI) / 180;
-    const sky = (1 - p) + 2 * p * Math.sin(a) ** 2; // against no filter (both halved by the filter anyway)
-    const glare = (0.2 + 1.6 * Math.cos(a) ** 2) / 1.8;
-    // The sky: its blue darkens as less of it gets through.
-    const mix = (c: [number, number, number], k: number) => `rgb(${c.map((v) => Math.round(Math.min(255, v * k))).join(',')})`;
-    const skyCol = mix([120, 168, 220], 0.45 + 0.55 * Math.min(1.2, sky));
-    const sx = 20;
-    const sw = 250;
-    redraw(
-      g,
-      svg('rect', { x: sx, y: 10, width: sw, height: 100, fill: skyCol }),
-      svg('path', { d: `M${sx} 110 q40 -26 80 -8 q50 -22 100 -4 q40 -14 70 2 V112 H${sx}Z`, fill: '#5d7a6a' }),
-      // The lake: rocks under the water, seen when the glare is cut.
-      svg('rect', { x: sx, y: 110, width: sw, height: 90, fill: '#2f5a5e' }),
-      ...[[60, 160, 18], [120, 178, 14], [190, 150, 20], [230, 182, 12]].map(([x, y, r]) => svg('ellipse', { cx: sx + x, cy: y, rx: r, ry: r * 0.5, fill: '#8a7a5a' })),
-      svg('rect', { x: sx, y: 110, width: sw, height: 90, fill: '#eef3f6', opacity: 0.85 * glare }),
-      // The compass: you, the sun, and which way you face.
-      svg('circle', { cx: 336, cy: 60, r: 40, fill: 'none', stroke: COL.grid, 'stroke-width': 1 }),
-      svg('circle', { cx: 336, cy: 20, r: 7, fill: COL.warm }),
-      note(336, 10, 'sun', { anchor: 'middle', fill: COL.warm }),
-      line(336, 60, 336 + 36 * Math.sin(th), 60 - 36 * Math.cos(th), COL.ink, 2),
-      note(336, 116, 'you face', { anchor: 'middle', fill: COL.soft }),
-      // The filter ring with its axis.
-      svg('circle', { cx: 336, cy: 160, r: 26, fill: tint(COL.cool, 0.12), stroke: COL.cool, 'stroke-width': 2 }),
-      line(336 - 24 * Math.cos(a), 160 + 24 * Math.sin(a), 336 + 24 * Math.cos(a), 160 - 24 * Math.sin(a), COL.cool, 2),
-      note(336, 202, 'the filter', { anchor: 'middle', fill: COL.cool }),
-    );
-    const skySays = sky < 0.6 ? 'the sky is a deep blue' : sky > 1.15 ? 'the sky is paler than without the filter' : 'the sky is about as it was';
-    const waterSays = glare < 0.3 ? 'the glare is gone and you can see the rocks on the bottom' : glare > 0.8 ? 'the water is a sheet of reflected light' : 'the glare is partly cut';
-    f.readout.textContent = `Facing ${Math.round(facing)}° from the sun, the filter turned ${Math.round(turn)}°: ${skySays}, and ${waterSays}.`;
-    if (sky < 0.6) darkSky = true;
-    if (glare < 0.3) clearWater = true;
-    if (t.goal === 'both-ways' && darkSky && clearWater) t.done();
-  };
-
-  f.controls.append(
-    slider('Facing, from the sun', { min: 0, max: 180, step: 5, value: facing, show: (v) => `${v}°`, onInput: (v) => { facing = v; paint(); }, color: 'warm' }).node,
-    slider('Turn the filter', { min: 0, max: 90, step: 5, value: turn, show: (v) => `${v}°`, onInput: (v) => { turn = v; paint(); }, color: 'cool' }).node,
-  );
-  paint();
-  darkSky = false;
   return f.node;
 });

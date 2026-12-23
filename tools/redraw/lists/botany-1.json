@@ -1,0 +1,370 @@
+{
+ "title": "Botany, part 1",
+ "intro": "The first half of Botany's figures in the course's look.",
+ "items": [
+  {
+   "course": "botany",
+   "lesson": "orchid",
+   "id": "parts",
+   "title": "The parts of a flower",
+   "purpose": "Match each of a flower's four rings of parts to its job, and see that the ovary becomes the fruit and the ovules its seeds.",
+   "now": "The flower is cut open, and each name now says what the part does. The ovary is drawn again below as the fruit it becomes, with its ovules as the seeds.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "orchid",
+   "id": "bee",
+   "title": "A flower as a bee sees it",
+   "purpose": "See that petals plain to us can carry a dark target that points a bee to the nectar.",
+   "now": "A band of light under the flower shows what we see and what a bee sees, so the reader can tell why the dark target is hidden from us.",
+   "states": [
+    "click('As a bee sees it')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "orchid",
+   "id": "race",
+   "title": "Spur and tongue",
+   "purpose": "Work out why the spur and the tongue both keep lengthening, by stopping one and watching the other stop too.",
+   "now": "The moth now hovers at the flower with its tongue down the spur. With the spur held fixed, the spare tongue keeps its head off the pollen, which is why the race stops.",
+   "states": [
+    "click('They reach the nectar, then stop'); click('Lock it in'); set(0,300)",
+    "click('They reach the nectar, then stop'); click('Lock it in'); click('Hold the spur fixed'); set(0,300)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "bending",
+   "id": "darwin",
+   "title": "What makes a seedling bend",
+   "purpose": "Work out from what each treatment does that the tip sees the light and sends a chemical down the shaded side.",
+   "now": "Every treatment tried stays in a row at the foot, so results can be compared. Bars show how much of the growth chemical comes down each side.",
+   "states": [
+    "click('No, it grows straight'); click('Lock it in')",
+    "click('No, it grows straight'); click('Lock it in'); click('Nothing')",
+    "click('No, it grows straight'); click('Lock it in'); click('Nothing'); click('Collar below the tip'); click('Tip cut off'); click('Mica, shaded side'); click('Mica, lit side'); click('Tip on agar, put back')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "bending",
+   "id": "gravity",
+   "title": "A seedling on its side",
+   "purpose": "Work out why the same hormone on the lower side turns a shoot up and a root down.",
+   "now": "The pot is cut open. A close-up of the root cap shows its heavy grains lying on the low side, which is how the root feels which way is down.",
+   "states": [
+    "click('Down'); click('Lock it in'); set(0,8)",
+    "click('Down'); click('Lock it in'); set(0,20)",
+    "click('Down'); click('Lock it in'); click('Cut off the root cap'); set(0,20)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "heat",
+   "id": "lotus-heat",
+   "title": "A flower with a thermostat",
+   "purpose": "Work out that a flower holding one temperature must burn more starch the colder the air is.",
+   "now": "The flower glows by how hard it is burning. The gap between flower and air is marked on the chart, and the curve waits until the guess is in. It used to give the answer away.",
+   "states": [
+    "click('Burns more and stays warm'); click('Lock it in'); set(0,8)",
+    "click('Burns more and stays warm'); click('Lock it in'); set(0,32)",
+    "click('Burns more and stays warm'); click('Lock it in'); click('Turn the thermostat off'); set(0,8)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "abominable",
+   "id": "two",
+   "title": "Monocot and eudicot",
+   "purpose": "Learn the four things to look at that tell a monocot from a eudicot.",
+   "now": "The same four things to look at, redrawn large enough to tell apart.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "rings",
+   "id": "trunk",
+   "title": "Inside a trunk",
+   "purpose": "Place the growing layer: new wood goes on inside it and new bark outside it, so the oldest wood is in the middle.",
+   "now": "The layers are redrawn so that none is too thin to see, and a line says which side of the growing layer wood and bark are added to.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "rings",
+   "id": "grow",
+   "title": "A ring for each year",
+   "purpose": "Work out how a dry or a wet year is written into a ring's width.",
+   "now": "A painted trunk. The same rings are laid out flat under it, with the rain that made each ring standing over it, so width can be read against rain.",
+   "marquee": true,
+   "states": [
+    "for (const v of [30,34,8,12,50,55,28,40]) { set(0,v); click('Grow a year'); }",
+    "for (const v of [30,34,8,12,50,55,28,40,10,30,44,6,20,60,33,12,38]) { set(0,v); click('Grow a year'); }"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "rings",
+   "id": "crossdate",
+   "title": "Dating an old beam",
+   "purpose": "Work out a beam's date by finding the one place where its thin rings line up with the dated series.",
+   "now": "Thin rings are joined by lines between the beam and the dated series. Every place tried stays on a small chart, so it is plain that only one fits.",
+   "states": [
+    "set(0,1240)",
+    "set(0,1258)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "stomata",
+   "id": "woodward",
+   "title": "Fewer pores in richer air",
+   "purpose": "See how far pore counts fell while carbon dioxide rose.",
+   "now": "Pores look like pores and can be counted, and bars set the fall in pores against the rise in carbon dioxide. The later figure now matches the lesson, 345 parts per million.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "traps",
+   "id": "flytrap",
+   "title": "A trap that counts",
+   "purpose": "Work out that the trap keeps a fading count of touches, so two touches shut it only if they come close together.",
+   "now": "A painted trap lit from behind. A touch sends a pulse across the leaf, a quick second touch swings it shut, and the fly shows as a shadow. The guess is gone, since trying it is the point.",
+   "marquee": true,
+   "states": [
+    "set(0,60); click('Touch a trigger hair'); click('Touch a trigger hair')",
+    "set(0,8); click('Touch a trigger hair'); click('Touch a trigger hair')",
+    "set(0,8); for (let i=0;i<5;i++) click('Touch a trigger hair')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "pale",
+   "id": "kinds",
+   "title": "Two kinds of fungus-root",
+   "purpose": "Tell a sheath of fungus outside the root's cells from fungus branching inside them.",
+   "now": "Both roots are cut the same way, so it is plain that one fungus stays between the cells and the other goes in.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "pale",
+   "id": "trade",
+   "title": "Paying for phosphate",
+   "purpose": "Work out when paying a fungus in sugar is worth it: only when the soil within the roots' own reach is poor.",
+   "now": "Two plants side by side in the same soil, one alone and one with a fungus, each with the patch of soil it can reach.",
+   "states": [
+    "set(0,0.1)",
+    "set(0,1)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "pale",
+   "id": "tracer",
+   "title": "Following the sugar",
+   "purpose": "Follow sugar from a tree through a shared fungus into a plant that makes none, and see that cutting the threads stops it.",
+   "now": "A painted forest floor at night. The sugar glows as it goes from tree to fungus to pinesap, and four bars show where all of it is. The guess is gone; the trench is there to test the idea.",
+   "marquee": true,
+   "states": [
+    "set(0,3)",
+    "set(0,14)",
+    "click('Cut a trench between them'); set(0,14)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "apples",
+   "id": "seedlings",
+   "title": "A hundred trees from one apple",
+   "purpose": "Work out why good apples are grafted: seeds mix the genes again, and grafts copy them.",
+   "now": "Every tree is one apple to count. The results wait until the guess is in; they used to show before it.",
+   "states": [
+    "click('Hardly any'); click('Lock it in')",
+    "click('Hardly any'); click('Lock it in'); click('Graft instead')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "apples",
+   "id": "graft",
+   "title": "Lining up a graft",
+   "purpose": "Work out where on the stock a thin twig must sit: where cambium touches cambium.",
+   "now": "The stretch where the two growing layers meet lights up, and a side view shows the twig live or die. The old drawing said 2 cm across; by its own scale it is about 6.",
+   "states": [
+    "click('At one side, bark edge to bark edge'); click('Lock it in'); set(0,8)",
+    "click('At one side, bark edge to bark edge'); click('Lock it in'); set(0,13)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "spiral",
+   "id": "root",
+   "title": "Where a root grows",
+   "purpose": "Work out from ink marks that a root lengthens only just behind its tip.",
+   "now": "Bars over the root give the gap between each pair of marks. The zones are named only after the guess.",
+   "states": [
+    "click('Just behind the tip'); click('Lock it in'); set(0,12)",
+    "click('Just behind the tip'); click('Lock it in'); set(0,24)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "spiral",
+   "id": "phyllotaxis",
+   "title": "Where the next leaf goes",
+   "purpose": "Work out how one rule, form where it is least crowded, gives either two straight ranks or spirals.",
+   "now": "A dial shows the turn from one leaf to the next. The angle and the pattern wait for the guess; they used to show before it.",
+   "states": [
+    "click('An odd angle, near 137.5°'); click('Lock it in')",
+    "click('An odd angle, near 137.5°'); click('Lock it in'); click('Join 13 apart')",
+    "click('An odd angle, near 137.5°'); click('Lock it in'); set(0,1.1)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "mendel",
+   "id": "cross",
+   "title": "Crossing peas",
+   "purpose": "Work out why two tall hybrids give one short plant in four, and why big batches come closer to that.",
+   "now": "A square of the four ways the copies can meet stands beside the plants, so one in four can be worked out as well as counted.",
+   "states": [
+    "click('About a quarter'); click('Lock it in'); set(0,400)",
+    "click('About a quarter'); click('Lock it in'); click('Pure tall')",
+    "click('About a quarter'); click('Lock it in'); click('Short'); click('× short')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "corn",
+   "id": "corn",
+   "title": "From teosinte to maize",
+   "purpose": "See how a few changes turn a bushy grass with stony kernels into maize.",
+   "now": "The plants and the ear are redrawn so that each change can be seen, including the ear that falls apart.",
+   "states": [
+    "click('Four or five'); click('Lock it in')",
+    "click('Four or five'); click('Lock it in'); click('One main stalk'); click('Naked kernels')",
+    "click('Four or five'); click('Lock it in'); click('One main stalk'); click('Naked kernels'); click('Ear stays whole'); click('Many rows')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "rhynie",
+   "id": "dry",
+   "title": "Dried out, then rained on",
+   "purpose": "See that a moss shuts down as it dries and starts again when wet, while a lettuce leaf dies.",
+   "now": "A chart follows how well each leaf works through the sun and the rain, so the moss coming back can be seen against the lettuce that does not.",
+   "states": [
+    "click('Only the moss'); click('Lock it in'); set(0,12)",
+    "click('Only the moss'); click('Lock it in'); set(0,24)",
+    "click('Only the moss'); click('Lock it in'); set(0,34)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "rhynie",
+   "id": "cycle",
+   "title": "Two generations",
+   "purpose": "Compare which of the two generations is the plant you see in a moss, a fern and a pine, and which still needs water.",
+   "now": "The plants themselves replace the plain circles, with a tint on the one you would see on a walk.",
+   "states": [
+    "click('Fern')",
+    "click('Pine')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "air",
+   "id": "mint",
+   "title": "Mint in a sealed jar",
+   "purpose": "Work out that a plant mends the air only in light, and in the dark uses oxygen as an animal does.",
+   "now": "The gauges became two lines by day with the candle's limit marked. The run in light stays on the chart while the reader tries the dark.",
+   "states": [
+    "click('Makes it worse'); click('Lock it in'); set(0,10)",
+    "click('Makes it worse'); click('Lock it in'); click('Keep it dark'); set(0,10)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "cupboard",
+   "id": "photoperiod",
+   "title": "Timing the night",
+   "purpose": "Work out that a plant times the unbroken night, not the day, since a flash at midnight changes what flowers.",
+   "now": "Nights are now a dark band across the year, and the flash cuts it in two, so the length of unbroken dark can be seen.",
+   "states": [
+    "click('No, never'); click('Lock it in')",
+    "click('No, never'); click('Lock it in'); click('Flash of light at midnight')",
+    "click('No, never'); click('Lock it in'); set(0,5)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "cupboard",
+   "id": "lettuce",
+   "title": "The last flash counts",
+   "purpose": "Work out that red and far-red undo each other, so only the last flash matters.",
+   "now": "A two-way switch shows the form the pigment is in after each flash, which is why only the last one counts.",
+   "states": [
+    "click('Red flash'); click('Far-red flash'); click('Red flash')",
+    "click('Red flash'); click('Red flash'); click('Far-red flash')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "cupboard",
+   "id": "canopy",
+   "title": "Reading the shade",
+   "purpose": "Work out that a seedling reads the color of shade, and that only some kinds answer it with a long stem.",
+   "now": "Bars show how much red and far-red reach the ground, and a dashed line marks each seedling's height in the open.",
+   "states": [
+    "click('The shade-avoider, a sunflower'); click('Lock it in'); click('Under one layer of leaves')",
+    "click('The shade-avoider, a sunflower'); click('Lock it in'); click('Under a dense canopy')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "key",
+   "id": "key",
+   "title": "Walking a key",
+   "purpose": "Name a plant by answering one either-or question after another about what can be seen on it.",
+   "now": "The key is drawn as a branching path that lights up with each answer. A wrong turn shows in red where it was taken.",
+   "states": [
+    "click('Leaves net-veined, on a leafy stem')",
+    "click('Leaves net-veined, on a leafy stem'); click('Leaves alternate, one at each node'); click('Leaves compound'); click('Leaflets in two rows along a stalk')",
+    "click('Leaves net-veined, on a leafy stem'); click('Leaves opposite, in pairs'); click('Leaves simple, in one piece'); click('Flower two-lipped')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "key",
+   "id": "multi",
+   "title": "A key you can enter anywhere",
+   "purpose": "Work out that any features, in any order, narrow eight plants to one.",
+   "now": "The same eight plants, redrawn so the features to tick can be seen.",
+   "states": [
+    "click('opposite')",
+    "click('opposite'); click('compound')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "families",
+   "id": "ten",
+   "title": "Ten families",
+   "purpose": "Know ten families each by the parts that give it away.",
+   "now": "Each family's sign is redrawn larger.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "cam",
+   "id": "kranz",
+   "title": "A wheat leaf and a corn leaf",
+   "purpose": "See where corn keeps its second set of green cells: in a ring round each vein.",
+   "now": "Both leaves are cut across as real tissue, so corn's dark ring of cells stands out against wheat.",
+   "states": []
+  }
+ ]
+}

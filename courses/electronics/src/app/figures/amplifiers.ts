@@ -4,7 +4,7 @@
 // bridged with solder.
 
 import { el, svg } from 'didactics/dom';
-import { small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { e12, type Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { wire } from '../circuit/build';
@@ -14,14 +14,17 @@ import { hunt } from './bench';
 import { guess, stars } from './guess';
 import { oneOf, shuffle } from 'didactics/rng';
 import { startRng } from 'didactics/figure';
-import { COL, figure, frame, slider } from './kit';
-import { capture, scope } from './scope';
+import { COL, figure, slider } from './kit';
+import { ladder } from './ladder';
+import { deep, LOOK, VELLUM } from './look';
+import { capture, sample, scope } from './scope';
 
-const IN = '#5b9bd5';
+/** The input beside the output it is compared with. */
+const IN = LOOK.color.soft;
 
 /** A row of chips, one picked, which calls `pick` with the chosen value. */
 function chipRow<T>(values: readonly T[], show: (v: T) => string, at: () => T, pick: (v: T) => void): HTMLElement {
-  const row = el('div.chips');
+  const row = el('div.chips', { style: 'margin: 4px 0 8px' });
   const paint = () => row.replaceChildren(...values.map((v) => el('button.chip', { type: 'button', className: v === at() ? 'chip on' : 'chip', onclick: () => { pick(v); paint(); } }, show(v))));
   paint();
   return row;
@@ -82,11 +85,12 @@ export function commonEmitter(signal: boolean) {
 const R2S = e12(2200, 47000);
 
 export const biasFigure = figure(['centre'], (ctx, t) => {
-  const f = frame(400, 200, 4);
+  const f = LOOK.frame(400, 204, 5);
   const amp = commonEmitter(false);
-  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds });
+  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds, dress: VELLUM });
   const tags = svg('g');
-  f.svg.append(sch.node, tags);
+  const column = ladder({ x: 34, y: 34, h: 146, top: 9, marks: [0, 3, 6, 9], name: 'collector' });
+  f.svg.append(sch.node, column.node, tags);
   const earned = el('div');
   let done = false;
 
@@ -94,11 +98,9 @@ export const biasFigure = figure(['centre'], (ctx, t) => {
     const s = solve(amp.parts);
     sch.show(s);
     const vc = s.v.c;
-    tags.replaceChildren(
-      small(160, 112, volts(s.v.b), { bold: true, fill: COL.voltage }),
-      small(298, 150, volts(s.v.e), { bold: true, fill: COL.voltage }),
-      small(298, 62, volts(vc), { bold: true, fill: COL.voltage }),
-    );
+    const at = (x: number, y: number, v: number) => LOOK.ink(x, y, volts(v), { color: deep('voltage'), edge: LOOK.paper[0] });
+    redraw(tags, at(167, 116, s.v.b), at(300, 137, s.v.e), at(300, 78, vc), LOOK.ink(303, 49, amps(s.i.re)));
+    column.show([{ volts: 5, dashed: true }, { volts: 4, dashed: true }, { volts: vc }]);
     const mid = vc > 4 && vc < 5;
     f.readout.textContent =
       `R2 = ${ohms(amp.r2.ohms)} holds the base at ${volts(s.v.b)}; the emitter sits a diode's drop below, so ${volts(s.v.e)} across Re sets ${amps(s.i.re)} through it. Nearly all of that current comes through Rc, pulling the collector down to ${volts(vc)}. ` +
@@ -121,11 +123,11 @@ export const biasFigure = figure(['centre'], (ctx, t) => {
 const WINDOW_AMP = 0.003;
 
 export const gainFigure = figure(['clip'], (ctx, t) => {
-  const f = frame(400, 320, 4);
+  const f = LOOK.frame(400, 330, 4);
   const amp = commonEmitter(true);
-  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds });
-  const scr = scope({ x: 14, y: 198, w: 372, h: 110, vmin: -5, vmax: 5, window: WINDOW_AMP });
-  f.svg.append(sch.node, scr.node, small(346, 92, 'out', { fill: COL.current, bold: true }), small(60, 92, 'in', { fill: IN, bold: true }));
+  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds, dress: VELLUM });
+  const scr = scope({ x: 4, y: 204, w: 386, h: 122, vmin: -5, vmax: 5, window: WINDOW_AMP });
+  f.svg.append(sch.node, scr.node, LOOK.ink(344, 62, 'out', { color: deep('voltage') }));
   let guessed = false;
   let fresh = false;
   let clipped = false;
@@ -150,7 +152,7 @@ export const gainFigure = figure(['clip'], (ctx, t) => {
     }
     scr.hide(null);
     const [vin, vout] = capture(amp.parts, [(s) => s.v.in, (s) => s.v.out], { window: WINDOW_AMP, n: 240, settled: true, settle: 0.002 });
-    scr.draw([{ volts: vout, colour: COL.current, label: 'out' }, { volts: vin, colour: IN, ghost: true }]);
+    scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true, label: 'in' }]);
     sch.show(solve(amp.parts));
     const gain = swing(vout) / swing(vin);
     // Clipped: well short of the gain the stage gives a small signal, Rc over Re plus the transistor's own 26 Ω or so.
@@ -207,19 +209,19 @@ export const gainFigure = figure(['clip'], (ctx, t) => {
 const WINDOW_FOL = 0.003;
 
 export const followerFigure = figure(['both'], (ctx, t) => {
-  const f = frame(400, 300, 4);
+  const f = LOOK.frame(400, 314, 5);
   // A pickup-like source: a 1 V wiggle on 4.5 V, behind 10 kΩ.
   const sig = { id: 'sig', kind: 'source' as const, a: 'src', b: 'gnd', volts: 4.5, ohms: 10000, wave: { shape: 'sine' as const, amp: 1, hz: 1000 } };
   const bat = { id: 'bat', kind: 'source' as const, a: 'v9', b: 'gnd', volts: 9 };
   const mid = { id: 'mid', kind: 'source' as const, a: 'm', b: 'gnd', volts: 4.5 };
   const q = { id: 'q', kind: 'bjt' as const, type: 'npn' as const, c: 'v9', b: 'src', e: 'e', beta: 200 };
-  const re = { id: 're', kind: 'resistor' as const, a: 'e', b: 'gnd', ohms: 2200 };
+  const re = { id: 're', kind: 'resistor' as const, a: 'e', b: 'gnd', ohms: 1000 };
   const direct = wire('link', 'src', 'out');
   const fromEmitter = wire('link', 'e', 'out');
   const load = { id: 'load', kind: 'resistor' as const, a: 'out', b: 'm', ohms: 1000 };
   let buffered = false;
   const holder = svg('g');
-  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.001 });
+  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.001, dress: VELLUM });
   const build = () => {
     const places: Placement[] = [
       { part: sig, path: [[50, 80], [50, 140]], tag: 'Pickup', tagSide: 'left' },
@@ -232,18 +234,19 @@ export const followerFigure = figure(['both'], (ctx, t) => {
       ] as Placement[]),
       { part: load, path: [[300, 120], [300, 170]], tag: '1 kΩ load', tagSide: 'right' },
     ];
-    sch = schematic(ctx, places, { topVolts: 9, typicalAmps: 0.001, grounds: [[50, 140], ...(buffered ? [[180, 160]] as [number, number][] : [])] });
-    holder.replaceChildren(sch.node, ...(buffered ? [small(186, 22, '+9 V', { soft: true })] : []), small(300, 185, 'to 4.5 V', { anchor: 'middle', soft: true }));
+    sch = schematic(ctx, places, { topVolts: 9, typicalAmps: 0.001, dress: VELLUM, grounds: [[50, 140], ...(buffered ? [[180, 160]] as [number, number][] : [])] });
+    holder.replaceChildren(sch.node, ...(buffered ? [LOOK.soft(186, 24, '+9 V')] : []), LOOK.soft(300, 187, 'to 4.5 V', { anchor: 'middle' }));
   };
-  const scr = scope({ x: 14, y: 200, w: 372, h: 88, vmin: 2, vmax: 7, window: WINDOW_FOL });
+  const scr = scope({ x: 4, y: 198, w: 386, h: 112, vmin: 2, vmax: 6, window: WINDOW_FOL });
   f.svg.append(holder, scr.node);
   const seen = new Set<boolean>();
 
   const paint = () => {
     build();
     const parts: Part[] = buffered ? [sig, bat, mid, q, re, fromEmitter, load] : [sig, mid, direct, load];
-    const [vout] = capture(parts, [(s) => s.v.out], { window: WINDOW_FOL, n: 200 });
-    scr.draw([{ volts: vout, colour: COL.current, label: 'at the load' }]);
+    const [vout] = capture(parts, [(s) => s.v.out], { window: WINDOW_FOL, n: 200, settled: true });
+    const pickup = sample((x) => 4.5 + Math.sin(2 * Math.PI * 1000 * x), WINDOW_FOL, 200);
+    scr.draw([{ volts: vout, colour: COL.voltage, label: 'at the load' }, { volts: pickup, colour: IN, ghost: true, label: 'alone' }]);
     sch.show(solve(parts, { t: 0.00025 }));
     seen.add(buffered);
     f.readout.textContent = buffered
@@ -263,7 +266,7 @@ const WINDOW_OP = 0.003;
 const RFS = [1000, 4700, 10000, 47000, 100000];
 
 export const opampGainFigure = figure(['ten'], (ctx, t) => {
-  const f = frame(400, 300, 4);
+  const f = LOOK.frame(400, 304, 5);
   const sig = { id: 'sig', kind: 'source' as const, a: 'in', b: 'm', volts: 0, wave: { shape: 'sine' as const, amp: 0.1, hz: 1000 } };
   const mid = { id: 'mid', kind: 'source' as const, a: 'm', b: 'gnd', volts: 4.5 };
   const bat = { id: 'bat', kind: 'source' as const, a: 'v9', b: 'gnd', volts: 9 };
@@ -279,22 +282,22 @@ export const opampGainFigure = figure(['ten'], (ctx, t) => {
     { part: op, at: [190, 62], leads: { minus: [[152, 48], [120, 48]], out: [[230, 62], [330, 62]] } },
     { part: rf, path: [[330, 62], [330, 20], [120, 20], [120, 48]], tag: 'Rf', tagSide: 'right' },
     { part: rg, path: [[120, 48], [66, 48]] },
-  ], { topVolts: 9, typicalAmps: 0.0005, grounds: [] });
-  const scr = scope({ x: 14, y: 185, w: 372, h: 100, vmin: 0, vmax: 9, window: WINDOW_OP });
-  f.svg.append(sch.node, scr.node, small(40, 156, 'on 4.5 V', { anchor: 'middle', soft: true }), small(40, 34, 'Rg 1 kΩ, to 4.5 V', { soft: true }), small(300, 54, 'out', { fill: COL.current, bold: true }), small(190, 110, 'on 0 to 9 V', { anchor: 'middle', soft: true }));
+  ], { topVolts: 9, typicalAmps: 0.0005, grounds: [], dress: VELLUM });
+  const scr = scope({ x: 4, y: 180, w: 386, h: 120, vmin: 0, vmax: 9, window: WINDOW_OP });
+  f.svg.append(sch.node, scr.node, LOOK.soft(40, 158, 'on 4.5 V', { anchor: 'middle' }), LOOK.ink(8, 30, 'Rg 1 kΩ'), LOOK.soft(62, 52, 'to 4.5 V', { anchor: 'end' }), LOOK.ink(340, 66, 'out', { color: deep('voltage') }), LOOK.soft(196, 112, 'runs on 0 to 9 V', { anchor: 'middle' }));
   const earned = el('div');
   let found = false;
 
   const paint = () => {
     const [vin, vout] = capture(parts, [(s) => s.v.in, (s) => s.v.out], { window: WINDOW_OP, n: 240 });
-    scr.draw([{ volts: vout, colour: COL.current, label: 'out' }, { volts: vin, colour: IN, ghost: true }]);
+    scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true, label: 'in' }]);
     sch.show(solve(parts));
     const gain = swing(vout) / swing(vin);
     const ideal = 1 + rf.ohms / rg.ohms;
     const clips = gain < ideal * 0.95;
     f.readout.textContent =
       `With Rf = ${ohms(rf.ohms)} and Rg = 1 kΩ, the ideal formula 1 + Rf / Rg gives ${ideal.toFixed(1)}, and the measured gain is ${gain.toFixed(1)}. ` +
-      (clips ? 'With Rf set this high, the amplified signal exceeds the op-amp\'s output voltage range and clips hard against the rails.' : 'The op-amp slews its output until the divider formed by Rf and Rg feeds a copy of the + input\'s wiggle back to the - input. That forces the overall voltage gain to follow 1 + Rf / Rg regardless of the op-amp\'s exact open-loop gain.');
+      (clips ? 'With Rf set this high, the amplified signal exceeds the op-amp\'s output voltage range and clips hard against the rails.' : 'The op-amp drives its output until Rf and Rg feed a copy of the + input\'s wiggle back to the - input, so the gain follows 1 + Rf / Rg whatever the op-amp\'s own gain is.');
     if (Math.abs(gain - 11) < 1 && !found) {
       found = true;
       t.done();
@@ -318,7 +321,7 @@ export const bridgedEmitterFigure = figure(['find'], (ctx, t) => {
     places: amp.places,
     schematic: { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds },
     size: [400, 240],
-    face: [170, 186],
+    face: [4, 84],
     brief: 'This stage should sit with its base at 1.6 V and its collector near 4.5 V. R1 is 47 kΩ, R2 10 kΩ, Rc 4.7 kΩ and Re 1 kΩ. The signal comes out tiny and badly distorted.',
     culprit: 're',
     found: 'Found it: Re is bridged by a blob of solder, holding the emitter at 0 V so the base cannot rise above a single diode drop. With no voltage drop across Re to limit the current, the base divider drives the transistor hard into saturation and pulls the collector down near 0.1 V with no room to swing. The meter confirms the short by reading 0 V across a resistor that should drop about 0.9 V.',

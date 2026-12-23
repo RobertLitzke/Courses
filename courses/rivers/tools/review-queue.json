@@ -178,9 +178,9 @@
   {
     "lesson": "lake",
     "added": "2026-12-23",
-    "what": "the caption of the 'lake-year' figure",
+    "what": "the captions of the 'lake-year' and 'lake-seiche' figures, and the task of 'lake-year'",
     "notes": [
-      "Only the words of the redrawn figure changed. Keep the facts as they stand."
+      "Only the words of the redrawn figures changed. Keep the facts as they stand, and match what the figures show."
     ]
   },
   {
@@ -194,9 +194,49 @@
   {
     "lesson": "floods",
     "added": "2026-12-23",
-    "what": "the caption of the hydrograph figure and the paragraph after it",
+    "what": "the captions of the rating, dice and hydrograph figures, the hydrograph's task, and the paragraph after the hydrograph",
     "notes": [
-      "Only the words around the redrawn figure changed. Keep the facts as they stand, and match what the figure shows."
+      "Only the words of the redrawn figures changed. Keep the facts as they stand, and match what the figures show."
+    ]
+  },
+  {
+    "lesson": "baseflow",
+    "added": "2026-12-23",
+    "what": "the caption and task of the 'baseflow-valley' figure",
+    "notes": [
+      "Only the words of the redrawn figures changed. Keep the facts as they stand, and match what the figures show."
+    ]
+  },
+  {
+    "lesson": "meanders",
+    "added": "2026-12-23",
+    "what": "the captions of the redrawn figures",
+    "notes": [
+      "Only the words of the redrawn figures changed. Keep the facts as they stand, and match what the figures show."
+    ]
+  },
+  {
+    "lesson": "waves",
+    "added": "2026-12-23",
+    "what": "the captions of the 'waves-orbits', 'waves-fetch' and 'waves-ebb' figures",
+    "notes": [
+      "Only the words of the redrawn figures changed. Keep the facts as they stand, and match what the figures show."
+    ]
+  },
+  {
+    "lesson": "tides",
+    "added": "2026-12-23",
+    "what": "the caption of the 'tides-pull' figure",
+    "notes": [
+      "Only the words of the redrawn figures changed. Keep the facts as they stand, and match what the figures show."
+    ]
+  },
+  {
+    "lesson": "inequality",
+    "added": "2026-12-23",
+    "what": "the captions of the 'inequality-tilt', 'inequality-beat' and 'inequality-sum' figures",
+    "notes": [
+      "Only the words of the redrawn figures changed. Keep the facts as they stand, and match what the figures show."
     ]
   }
 ]

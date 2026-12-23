@@ -2,10 +2,12 @@
 // mint, in light and dark, and a leaf's light curve for sun and shade leaves.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, type P } from 'didactics/draw';
+import { line, redraw, type P } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import { words } from '../../../../models/diagram-art/src/type';
-import { COL, figure, frame, guessFirst, player, slider, toggles } from './kit';
+import { COL, figure, guessFirst, player, slider, toggles } from './kit';
 import { cell, curve, INK, inked, LOOK, through, wash } from './look';
+import { leaf, plot, shape, stem } from './plate';
 
 const W = 400;
 const f1 = (v: number) => v.toFixed(1);
@@ -28,39 +30,53 @@ export function mintJar(light: boolean, days: number): { o2: number; co2: number
   return out;
 }
 
+/** What the reader should work out: the same sprig mends the air in light and spoils it in the dark, so it is light, not the plant alone, that restores air. */
 export const mintFigure = figure(['both'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 290, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep, cream } = LOOK;
   let light = true;
   let day = 0;
   let sawLight = false;
   let sawDark = false;
   const DAYS = 10;
+  /** How many days of each run the reader has seen. */
+  const seen = { light: 0, dark: 0 };
+  const across = { from: 0, to: DAYS, marks: [0, 5, 10] };
+  const o2 = axes(LOOK, { x: 216, y: 52, w: 166, h: 92, across: { ...across, marks: [] }, up: { from: 14, to: 20, marks: [14, 16, 18, 20] } });
+  const co2 = axes(LOOK, { x: 216, y: 184, w: 166, h: 62, across: { ...across, name: 'days' }, up: { from: 0, to: 5, marks: [0, 5] } });
   const paint = () => {
-    const now = mintJar(light, DAYS)[day];
+    const run = mintJar(light, DAYS);
+    const now = run[day];
     const burns = now.o2 >= CANDLE;
-    const gauge = (x: number, name: string, v: number, max: number, color: string, mark?: number) => [
-      label(x, 30, name, { bold: true, fill: color }),
-      svg('rect', { x, y: 40, width: 22, height: 130, fill: COL.grid, rx: 3 }),
-      svg('rect', { x, y: 170 - (v / max) * 130, width: 22, height: (v / max) * 130, fill: color, rx: 3 }),
-      small(x + 11, 186, `${v.toFixed(1)}%`, { anchor: 'middle', bold: true }),
-      ...(mark !== undefined ? [line(x - 5, 170 - (mark / max) * 130, x + 27, 170 - (mark / max) * 130, COL.heat, 1.4, { 'stroke-dasharray': '3 2' }), small(x + 30, 174 - (mark / max) * 130, 'candle burns', { fill: COL.heat })] : []),
-    ];
+    if (open()) seen[light ? 'light' : 'dark'] = Math.max(seen[light ? 'light' : 'dark'], day);
+    const other = seen[light ? 'dark' : 'light'];
+    const past = mintJar(!light, DAYS).slice(0, other + 1);
+    const line2 = light ? INK : '#dfe9cf';
+    const sprig = [[0, 98], [-3, 82], [3, 65], [-1, 48], [0, 34]] as const;
     redraw(g,
-      svg('rect', { width: 170, height: 220, fill: light ? '#fbf3d6' : '#2c3138' }),
-      ...(light ? [svg('circle', { cx: 150, cy: 22, r: 12, fill: COL.light })] : [small(150, 26, 'night', { anchor: 'middle', fill: '#c9d2dc' })]),
-      svg('path', { d: 'M30,190 L30,70 Q30,46 54,46 L106,46 Q130,46 130,70 L130,190', fill: '#ffffff', 'fill-opacity': 0.25, stroke: '#7fa7b8', 'stroke-width': 2 }),
-      svg('rect', { x: 20, y: 190, width: 120, height: 10, fill: COL.wood }),
+      svg('rect', { x: 0, y: 0, width: 178, height: 290, fill: light ? COL.light : LOOK.dusk[0], opacity: light ? 0.2 : 1 }),
+      ...(light ? [svg('circle', { cx: 152, cy: 30, r: 13, fill: COL.light, stroke: INK, 'stroke-width': 1.3 }), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => svg('path', { d: 'M18,0 h6', stroke: '#a97b12', 'stroke-width': 1.8, 'stroke-linecap': 'round', transform: `translate(152 30) rotate(${i * 45 + 20})` })), ink(12, 26, 'daylight')] : [svg('path', { d: 'M150,18 a13,13 0 1 0 12,18 a11,11 0 0 1 -12,-18 Z', fill: '#e8ecd2' }), cream(12, 26, 'kept dark')]),
+      // The jar on its board.
+      ...shape([[12, 252], [12, 252], [166, 250], [166, 250], [166, 264], [166, 264], [12, 265], [12, 265]], COL.wood, 0.75, 1.5, line2),
+      svg('path', { d: 'M28,251 V104 Q28,66 66,66 H112 Q150,66 150,104 V251', fill: '#ffffff', 'fill-opacity': light ? 0.35 : 0.08, stroke: line2, 'stroke-width': 1.8 }), svg('circle', { cx: 89, cy: 59, r: 7, fill: '#ffffff', 'fill-opacity': 0.3, stroke: line2, 'stroke-width': 1.5 }), svg('path', { d: 'M39,230 V112 Q39,92 50,84', stroke: '#ffffff', 'stroke-width': 3, opacity: light ? 0.8 : 0.25, fill: 'none', 'stroke-linecap': 'round' }),
       // The candle, and a sprig of mint in water.
-      svg('rect', { x: 48, y: 158, width: 10, height: 32, fill: '#efe6d0' }),
-      burns && day > 0 ? svg('path', { d: 'M53,156 q-5,-8 0,-16 q5,8 0,16', fill: COL.light }) : line(53, 158, 53, 152, COL.ink, 1),
-      svg('rect', { x: 88, y: 170, width: 20, height: 20, fill: COL.water, opacity: 0.4 }),
-      line(98, 172, 98, 110, COL.leaf, 2),
-      ...[120, 134, 148].flatMap((y, i) => [svg('ellipse', { cx: 98 - 8, cy: y + i, rx: 8, ry: 3.5, fill: COL.leaf }), svg('ellipse', { cx: 98 + 8, cy: y - 3, rx: 8, ry: 3.5, fill: COL.leaf })]),
-      ...gauge(200, 'Oxygen', now.o2, 22, COL.o2, CANDLE),
-      ...gauge(310, 'CO₂', now.co2, 4, COL.co2),
-      small(200, 212, `Day ${day}`, { soft: true }),
+      ...shape([[50, 204], [50, 204], [66, 203], [66, 203], [67, 250], [67, 250], [49, 250], [49, 250]], '#f0e6c8', 0.95, 1.3, line2), svg('path', { d: 'M58,203 v-8', stroke: line2, 'stroke-width': 1.6 }),
+      ...(burns && day > 0 ? shape([[58, 197], [52, 188], [58, 170], [58, 170], [64, 188]], COL.light, 0.95, 1.2, line2) : []),
+      ...shape([[96, 222], [96, 222], [126, 222], [126, 222], [124, 250], [124, 250], [98, 250], [98, 250]], COL.water, 0.4, 1.3, line2),
+      ...stem(sprig.map(([x, y]): P => [111 + x, 140 + y + 6]), 4.5, 3, COL.leaf, 0.8, 1.1),
+      ...[[-3, 226 - 14, 30], [3, 192, 31], [-1, 172, 27], [0, 154, 21]].flatMap(([x, y, len]) => [-24, -156].flatMap((deg) => leaf(111 + x, y, len, len * 0.52, deg, { alpha: 0.75, veins: 3, w: 1.2 }))),
+      ...(day > 0 ? [(light ? ink : cream)(89, 282, burns ? 'a candle burns' : 'no candle will burn', { anchor: 'middle' })] : []),
+      // What it does to the air, day by day.
+      words(386, 24, `day ${day}`, { as: 'title', color: INK, anchor: 'end', edge: 'none' }),
+      ink(190, 24, 'oxygen', { color: deep(COL.o2) }), ink(190, 41, `${now.o2.toFixed(1)}%`),
+      ink(190, 176, 'carbon dioxide', { color: deep(COL.co2) }), ink(386, 176, `${now.co2.toFixed(1)}%`, { anchor: 'end' }),
+      ...o2.ground, ...co2.ground,
+      o2.curve([[0, CANDLE], [DAYS, CANDLE]], deep(COL.heat), 1.5, '5 4'), soft(o2.X(DAYS) - 3, o2.Y(CANDLE) + (light ? 14 : -6), 'a candle needs this', { anchor: 'end', color: deep(COL.heat), edge: '#ebf1da' }),
+      ...(other ? [o2.curve(past.map((r, d) => [d, r.o2] as const), INK, 1.4, '2 4'), co2.curve(past.map((r, d) => [d, r.co2] as const), INK, 1.4, '2 4'), soft(o2.X(other) - 3, o2.Y(past[other].o2) + (light ? -7 : 16), light ? 'in the dark' : 'in light', { anchor: 'end' })] : []),
+      ...(day ? [...plot(o2, run.slice(0, day + 1).map((r, d) => [d, r.o2] as const), COL.o2), ...plot(co2, run.slice(0, day + 1).map((r, d) => [d, r.co2] as const), COL.co2)] : []),
+      o2.dot(day, now.o2, COL.o2, 5), co2.dot(day, now.co2, COL.co2, 5),
     );
     if (!open()) return;
     f.readout.textContent = day === 0

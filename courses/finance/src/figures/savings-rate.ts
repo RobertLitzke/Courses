@@ -3,10 +3,13 @@
 // withdrawal rate change; and why the size of the income drops out.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, k, legend, pct, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, k, pct, slider } from './kit';
+import { chart, key, LEFT, named, rule } from './ledger';
+import { INK, LOOK } from './look';
 
 const W = 400;
+const { ink, deep } = LOOK;
 
 /**
  * Years of saving `s` of take-home pay (spending the rest) until the pile can pay
@@ -34,8 +37,13 @@ export function pile(s: number, r: number, years: number): number[] {
 
 const yearsText = (n: number) => (n === Infinity ? 'never' : n < 1 ? 'under a year' : `${n.toFixed(1)} years`);
 
+/**
+ * What the reader should be able to work out: that ten more points of saving
+ * buy fewer years the more is saved already, and that the return moves the
+ * curve less than saving moves you along it.
+ */
 export const yearsFigure = figure(['sooner'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 272, 4);
   const g = svg('g');
   f.svg.append(g);
   let s = 0.5;
@@ -43,24 +51,28 @@ export const yearsFigure = figure(['sooner'], (_ctx, t) => {
   let w = 0.04;
   let moved = false;
   const paint = () => {
-    const a = axes({ x: 44, y: 26, w: 330, h: 170, xmin: 0, xmax: 0.9, ymin: 0, ymax: 60, xticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], yticks: [0, 10, 20, 30, 40, 50, 60], xfmt: (v) => `${Math.round(v * 100)}%`, xlabel: 'share of take-home pay saved', ylabel: 'years until savings cover spending', ink: COL.ink, grid: COL.grid });
+    const known = open();
+    const a = chart({ x: 34, y: 34, w: 338, h: 178, xmin: 0, xmax: 0.9, ymin: 0, ymax: 60, xticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], yticks: [0, 10, 20, 30, 40, 50, 60], xfmt: (v) => `${Math.round(v * 100)}%`, xlabel: 'share of take-home pay saved', ylabel: 'Years until savings cover spending' });
+    // Until the guess is in, the curve stops at the half the question gives.
     const curve = (rr: number, ww: number) => {
       const pts: [number, number][] = [];
-      for (let x = 0.03; x <= 0.9001; x += 0.01) pts.push([x, Math.min(61, yearsToEnough(x, rr, ww))]);
+      for (let x = 0.03; x <= (known ? 0.9001 : 0.5001); x += 0.01) if (yearsToEnough(x, rr, ww) <= 61) pts.push([x, yearsToEnough(x, rr, ww)]);
       return pts;
     };
     const n = yearsToEnough(s, r, w);
     const base = r !== 0.05 || w !== 0.04;
+    const y = a.Y(Math.min(60, n));
     redraw(g,
       ...a.parts,
-      ...(base ? [a.path(curve(0.05, 0.04), COL.soft, 1.4, { 'stroke-dasharray': '4 3' })] : []),
-      a.path(curve(r, w), COL.balance, 2.4),
-      line(a.X(s), a.Y(0), a.X(s), a.Y(Math.min(60, n)), COL.spending, 1, { 'stroke-dasharray': '2 2' }),
-      svg('circle', { cx: a.X(s), cy: a.Y(Math.min(60, n)), r: 5, fill: COL.spending }),
-      label(a.X(s) + 8, a.Y(Math.min(60, n)) - 8, yearsText(n), { bold: true, fill: COL.spending }),
-      ...legend(44, 232, [{ text: `${pct(r, 0)} real return, ${pct(w, 1)} withdrawals`, color: COL.balance }, ...(base ? [{ text: '5% and 4%', color: COL.soft, dash: true }] : [])]),
+      ...(base ? [a.path(curve(0.05, 0.04), COL.soft, 1.4, '4 3')] : []),
+      a.path(curve(r, w), COL.balance),
+      a.drop(s, n, deep(COL.spending)),
+      ...(known ? [] : [rule(a.X(0.6), 34, a.X(0.6), a.Y(0), INK), ink(a.X(0.6) + 7, a.Y(12) + 5, '?', { as: 'title' })]),
+      a.dot(s, Math.min(60, n), COL.spending, 5),
+      ink(a.X(s) + (s < 0.12 ? 12 : 7), Math.max(50, y - 9), yearsText(n), { as: 'title', color: deep(COL.spending), edge: LOOK.paper[0] }),
+      ...key(264, [[LEFT, { text: `${pct(r, r * 1000 % 10 ? 1 : 0)} real return, ${pct(w, 2)} withdrawals`, color: COL.balance }], ...(base ? [[282, { text: '5% and 4%', color: COL.soft, dash: true }] as const] : [])]),
     );
-    if (!open()) return;
+    if (!known) return;
     const a50 = yearsToEnough(0.5, r, w);
     const a60 = yearsToEnough(0.6, r, w);
     const a10 = yearsToEnough(0.1, r, w);
@@ -85,8 +97,13 @@ export const yearsFigure = figure(['sooner'], (_ctx, t) => {
   return f.node;
 });
 
+/**
+ * What the reader should be able to work out: that the size of the income
+ * drops out. Each income tried leaves its own crossing, and they all stand
+ * over the same year.
+ */
 export const incomeFigure = figure(['income'], (_ctx, t) => {
-  const f = frame(W, 230, 2);
+  const f = LOOK.frame(W, 272, 3);
   const g = svg('g');
   f.svg.append(g);
   let pay = 80_000;
@@ -94,21 +111,29 @@ export const incomeFigure = figure(['income'], (_ctx, t) => {
   const r = 0.05;
   const w = 0.04;
   const firstPay = pay;
+  /** The incomes tried, $40,000 apart or more, to leave their crossings behind. */
+  const tried = [pay];
   const paint = () => {
+    if (tried.every((p) => Math.abs(p - pay) >= 40_000)) tried.push(pay);
     const n = yearsToEnough(s, r, w);
     const span = 45;
     const p = pile(s, r, span).map((v) => v * pay);
     const target = ((1 - s) * pay) / w;
-    const top = 5_000_000;
-    const a = axes({ x: 54, y: 22, w: 320, h: 160, xmin: 0, xmax: span, ymin: 0, ymax: top, xticks: [0, 10, 20, 30, 40], yticks: [0, top / 2, top], yfmt: k, xlabel: 'years of saving', ylabel: 'savings, today’s dollars', ink: COL.ink, grid: COL.grid });
-    const cut = Math.min(span, Math.ceil(n));
+    const top = 7_000_000;
+    const a = chart({ x: 42, y: 34, w: 340, h: 164, xmin: 0, xmax: span, ymin: 0, ymax: top, xticks: [0, 10, 20, 30, 40], yticks: [0, 2_000_000, 4_000_000, 6_000_000], yfmt: k, xlabel: 'years of saving', ylabel: 'Savings, today’s dollars' });
+    const cut = Math.min(span, Math.floor(n));
+    const run = (list: readonly number[], end: number) => [...list.slice(0, cut + 1).map((v, i) => [i, v] as const), ...(n <= span ? [[n, end] as const] : [])];
+    const plum = deep(COL.spending);
+    const others = tried.filter((v) => v !== pay && n <= span && ((1 - s) * v) / w <= top);
     redraw(g,
       ...a.parts,
-      line(a.X(0), a.Y(target), a.X(span), a.Y(target), COL.spending, 1.6, { 'stroke-dasharray': '5 3' }),
-      small(a.X(span) - 2, a.Y(target) - 5, `enough: ${k(target)}`, { anchor: 'end', fill: COL.spending }),
-      a.path(p.slice(0, cut + 1).map((v, i) => [i, v] as const), COL.balance, 2.4),
-      ...(n <= span ? [svg('circle', { cx: a.X(n), cy: a.Y(target), r: 4.5, fill: COL.spending })] : []),
-      note(60, 214, `Take-home ${k(pay)}: saves ${k(pay * s)} a year, spends ${k(pay * (1 - s))}`, { fill: COL.ink }),
+      // Every income tried, as a fine line up to its own crossing.
+      ...others.flatMap((v) => [a.path(run(pile(s, r, span).map((x) => x * v), ((1 - s) * v) / w), COL.balance, 0.9), a.dot(n, ((1 - s) * v) / w, COL.spending, 3)]),
+      ...(target <= top ? [rule(a.X(0), a.Y(target), a.X(span), a.Y(target), plum, '5 3', 1.4)] : []),
+      a.path(run(p, target), COL.balance),
+      ...(n <= span ? [a.drop(n, Math.max(target, ...others.map((v) => ((1 - s) * v) / w)), plum), ...(target <= top ? [a.dot(n, target, COL.spending, 5)] : []), ink(a.X(n) + 7, a.Y(0) - 8, yearsText(n), { as: 'title', color: plum, edge: LOOK.paper[0] })] : []),
+      ink(a.X(0) + 6, target > top ? 50 : a.Y(target) < 54 ? a.Y(target) + 16 : a.Y(target) - 6, `enough: ${k(target)}${target > top ? ', off the top' : ''}`, { color: plum, edge: LOOK.paper[0] }),
+      named(LEFT, 256, `Take-home ${k(pay)}`, `saves ${k(pay * s)}, spends ${k(pay * (1 - s))} a year`),
     );
     f.readout.textContent = `Enough after ${yearsText(n)}. `
       + (Math.abs(pay - firstPay) >= 40_000 ? 'A bigger or smaller income moves both lines by the same factor, so where they cross stays put: only the share saved changes the date.' : 'Change the income and watch where the lines cross.');

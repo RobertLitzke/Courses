@@ -3,8 +3,10 @@
 // rung, why squeezing electrons into less room makes them push back.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { arrow, line, redraw } from 'didactics/draw';
+import { bar, sky } from './atlas';
+import { COL, figure, guessFirst, sig, slider } from './kit';
+import { edge, GOLD, INKS, LOOK, orb } from './look';
 
 const W = 400;
 
@@ -41,32 +43,46 @@ export function electronSpeed(m: number): number {
 // ---- Heavier is smaller (live) --------------------------------------------------------------
 
 export const dwarfFigure = figure(['limit'], (_ctx, t) => {
-  const H = 240;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, 304, 4, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(g);
   let m = 0.6;
   let guessed = false;
+  /** The Earth's radius on the page; everything in the top half is to this scale. */
+  const unit = 33;
+  const [dx, ex, cy] = [130, 326, 122];
+  const [b0, long] = [14, 372];
+  f.svg.append(
+    sky(W, 304, 8, 22),
+    LOOK.cream(14, 24, 'A cold white dwarf, and the Earth', { as: 'title' }),
+    svg('circle', { cx: ex, cy, r: unit + 3, fill: 'none', stroke: '#9fd0ff', 'stroke-width': 3, opacity: 0.25 }), orb(ex, cy, unit, COL.earth, -50),
+    LOOK.cream(ex, cy + unit + 20, 'the Earth', { anchor: 'middle' }), LOOK.pale(ex, cy + unit + 35, 'to the same scale', { anchor: 'middle' }),
+    LOOK.cream(14, 240, 'Its fastest electrons'),
+    edge(b0, b0 + long, 264, long / 10),
+    LOOK.pale(b0, 285, 'still'), LOOK.pale(b0 + long / 2, 285, 'half light’s speed', { anchor: 'middle' }), LOOK.pale(b0 + long, 285, 'light’s speed', { anchor: 'end' }),
+    g,
+  );
   const paint = () => {
     const r = dwarfRadius(m);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    // The Earth, for scale, and the white dwarf.
-    const unit = 40;
-    parts.push(svg('circle', { cx: 300, cy: 112, r: unit, fill: COL.earth, opacity: 0.85 }), small(300, 112 + unit + 16, 'the Earth, for size', { anchor: 'middle', fill: '#a9adc2' }));
-    if (r > 0) {
-      parts.push(svg('circle', { cx: 120, cy: 112, r: r * unit, fill: '#dfe8ff' }), svg('circle', { cx: 120, cy: 112, r: r * unit + 6, fill: 'none', stroke: '#dfe8ff', opacity: 0.25, 'stroke-width': 6 }));
-      parts.push(small(120, 112 + Math.max(r * unit, 8) + 18, `white dwarf, ${sig(m, 2)} Suns`, { anchor: 'middle', fill: '#ece6d8' }));
-    } else {
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2;
-        parts.push(line(120 + 10 * Math.cos(a), 112 + 10 * Math.sin(a), 120 + 3 * Math.cos(a), 112 + 3 * Math.sin(a), COL.light, 2));
-      }
-      parts.push(svg('circle', { cx: 120, cy: 112, r: 2, fill: COL.light }), small(120, 140, 'collapsing', { anchor: 'middle', fill: COL.light, bold: true }));
-    }
-    // How fast the top electrons move.
     const v = electronSpeed(m);
-    parts.push(note(14, 204, 'Fastest electrons, share of light’s speed', { fill: '#ece6d8' }), svg('rect', { x: 14, y: 212, width: 280, height: 10, fill: '#2c3350' }), svg('rect', { x: 14, y: 212, width: 280 * v, height: 10, fill: v > 0.9 ? COL.cool : COL.light }), line(294, 208, 294, 226, '#ece6d8', 1.5), small(300, 221, 'light', { fill: '#ece6d8' }));
-    parts.push(note(14, 22, 'A cold white dwarf, and the Earth', { bold: true, fill: '#ece6d8' }));
+    const parts: SVGElement[] = [];
+    // The size it began at, kept to compare.
+    if (m > 0.62) parts.push(svg('circle', { cx: dx, cy, r: dwarfRadius(0.6) * unit, fill: 'none', stroke: INKS.pale, 'stroke-width': 1.1, 'stroke-dasharray': '4 3' }), LOOK.pale(dx, cy + dwarfRadius(0.6) * unit + 15, 'at 0.6 Suns', { anchor: 'middle' }));
+    if (r > 0) {
+      const R = r * unit;
+      parts.push(svg('circle', { cx: dx, cy, r: R + 9, fill: '#dfe8ff', opacity: 0.1 }), svg('circle', { cx: dx, cy, r: R + 4, fill: '#dfe8ff', opacity: 0.2 }), orb(dx, cy, R, '#dfe8ff', -50));
+      if (m < 0.58) parts.push(svg('circle', { cx: dx, cy, r: dwarfRadius(0.6) * unit, fill: 'none', stroke: INKS.soft, 'stroke-width': 1.1, 'stroke-dasharray': '4 3' }), LOOK.ink(dx, cy + dwarfRadius(0.6) * unit - 7, 'at 0.6 Suns', { anchor: 'middle', as: 'note' }));
+    } else {
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        parts.push(arrow(dx + 40 * Math.cos(a), cy + 40 * Math.sin(a), dx + 13 * Math.cos(a), cy + 13 * Math.sin(a), GOLD, 1.8));
+      }
+      parts.push(svg('circle', { cx: dx, cy, r: 9, fill: GOLD, opacity: 0.4 }), svg('circle', { cx: dx, cy, r: 3.4, fill: '#ffffff' }));
+    }
+    parts.push(
+      LOOK.cream(dx, 216, r > 0 ? `white dwarf of ${sig(m, 3)} Suns` : 'collapsing', { anchor: 'middle', edge: LOOK.dusk[1], ...(r > 0 ? {} : { color: GOLD }) }),
+      bar(b0, 247, long, 14, v, v > 0.9 ? LOOK.lit(COL.cool) : GOLD, true),
+      LOOK.cream(b0 + long, 240, `${v >= 1 ? 100 : Math.round(v * 100)}% of light’s speed`, { anchor: 'end' }),
+    );
     redraw(g, ...parts);
     if (!guessed) return;
     if (r === 0) {
@@ -96,26 +112,30 @@ export const dwarfFigure = figure(['limit'], (_ctx, t) => {
 // ---- Two to a rung (a still) ----------------------------------------------------------------
 
 export const twoPerRungStill = () => {
-  const H = 210;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig-svg', role: 'img' });
-  s.append(svg('rect', { width: W, height: H, fill: COL.paper }), note(14, 18, 'Eight electrons, two to a rung', { bold: true }));
-  // In a roomy box the rungs are close together; in a tight one they spread out, so the top pair is much faster.
-  const box = (x: number, w: number, gap: number, title: string) => {
-    const base = 172;
-    s.append(svg('rect', { x, y: 34, width: w, height: base - 34, fill: 'none', stroke: COL.soft, 'stroke-width': 1.2 }), small(x + w / 2, base + 14, title, { anchor: 'middle', bold: true }));
-    for (let k = 0; k < 4; k++) {
-      const y = base - 12 - k * k * gap - k * gap;
-      if (y < 40) continue;
-      s.append(line(x + 6, y, x + w - 6, y, COL.orbit, 1.5));
-      for (const dx of [-7, 7]) s.append(svg('circle', { cx: x + w / 2 + dx, cy: y - 4, r: 3.2, fill: COL.hot }));
+  const s = LOOK.still(W, 286);
+  const floor = 222;
+  const blue = LOOK.deep(COL.hot);
+  s.svg.append(LOOK.ink(14, 24, 'Eight electrons, two to a rung', { as: 'title' }), arrow(20, floor, 20, 48, INKS.soft, 1.4), LOOK.soft(28, 56, 'energy'));
+  // Rungs as in a box with hard walls: the energy goes as the rung's number squared over the width squared.
+  const box = (x: number, w: number, name: string, sub: string) => {
+    s.svg.append(
+      svg('rect', { x, y: 62, width: w, height: floor - 62, fill: '#ffffff', opacity: 0.45 }),
+      svg('path', { d: `M${x},62V${floor}H${x + w}V62`, fill: 'none', stroke: INKS.ink, 'stroke-width': 2.4 }),
+      LOOK.ink(x + w / 2, floor + 19, name, { anchor: 'middle' }), LOOK.soft(x + w / 2, floor + 34, sub, { anchor: 'middle' }),
+    );
+    for (let n = 1; n <= 4; n++) {
+      const y = floor - 9.2 * n * n * (90 / w) ** 2;
+      s.svg.append(line(x + 4, y, x + w - 4, y, n === 4 ? INKS.ink : '#7f8fb0', n === 4 ? 1.8 : 1.2));
+      for (const k of [-1, 1]) s.svg.append(svg('circle', { cx: x + w / 2 + k * 9, cy: y - 1, r: 4.2, fill: n === 4 ? COL.planet : blue, stroke: '#ffffff', 'stroke-width': 1 }));
     }
+    return floor - 9.2 * 16 * (90 / w) ** 2;
   };
-  box(40, 130, 5, 'roomy: low rungs, slow');
-  box(250, 60, 9.5, 'squeezed');
-  s.append(small(318, 52, 'top pair:', { soft: true }), small(318, 64, 'much faster', { soft: true }));
-  s.append(small(14, 204, 'Height shows energy. No third electron fits on a rung, so squeezing pushes them up.', { soft: true }));
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  const [a, b] = [box(56, 162, 'roomy', 'low rungs, slow'), box(272, 90, 'squeezed', 'rungs spread apart')];
+  s.svg.append(
+    svg('path', { d: `M220,${a}L270,${b}`, stroke: LOOK.deep(COL.planet), 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }),
+    LOOK.ink(137, a - 14, 'top pair', { anchor: 'middle', color: LOOK.deep(COL.planet) }),
+    LOOK.ink(317, b - 21, 'top pair: much faster', { anchor: 'middle', color: LOOK.deep(COL.planet) }),
+    LOOK.soft(14, 278, 'No third electron fits on a rung, so squeezing pushes them up.'),
+  );
+  return { node: s.node };
 };

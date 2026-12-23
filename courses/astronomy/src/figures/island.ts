@@ -3,9 +3,13 @@
 // faint as Hubble's star in Andromeda.
 
 import { svg } from 'didactics/dom';
-import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import type { Pt } from '../../../../models/diagram-art/src/lines';
+import { galaxy, sky } from './atlas';
+import { COL, figure, guessFirst, sig, slider } from './kit';
+import { GOLD, INKS, LOOK, plate, sunHalo } from './look';
 
 const W = 400;
 
@@ -33,10 +37,16 @@ const big = (n: number) => Number(n.toPrecision(2)).toLocaleString('en-US');
 // ---- A standard candle (live) ----------------------------------------------------------------
 
 export const cepheidFigure = figure(['distance'], (_ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
-  f.svg.append(g);
+  const a = axes(LOOK, { x: 14, y: 50, w: 372, h: 84, across: { from: 0, to: 90, marks: [0, 30, 60, 90], name: 'days' }, up: { from: 0, to: 1.15, marks: [] } });
+  f.svg.append(
+    LOOK.ink(14, 24, 'Brightness through the cycle', { as: 'title' }),
+    svg('circle', { cx: 240, cy: 38, r: 3.4, fill: INKS.ink }), LOOK.soft(248, 42, 'Hubble’s star, V1'),
+    line(120, 38, 142, 38, LOOK.deep(COL.planet), 2.4), LOOK.soft(148, 42, 'your star'),
+    ...a.ground, plate(14, 184, 372, 94, 62, 14, 19), g,
+    LOOK.ink(14, 177, 'How bright they look'),
+  );
   let days = 5;
   let logLy = 4;
   let guessed = false;
@@ -48,27 +58,18 @@ export const cepheidFigure = figure(['distance'], (_ctx, t) => {
   });
   const paint = () => {
     const ly = 10 ** logLy;
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    // The light curve: 90 days across 30..390, brightness 0..1 over 112..40.
-    const dx = (d: number) => 30 + (d / 90) * 360;
-    const by = (b: number) => 112 - b * 66;
-    parts.push(note(14, 20, 'Brightness through the cycle: your star (line), Hubble’s V1 (dots)', { bold: true }));
-    parts.push(line(30, 116, 390, 116, COL.soft, 1));
-    for (let d = 0; d <= 90; d += 10) parts.push(small(dx(d), 128, `${d}`, { anchor: 'middle', soft: true }));
-    parts.push(small(390, 140, 'days', { anchor: 'end', soft: true }));
-    const curve: P[] = [];
-    for (let d = 0; d <= 90; d += 0.25) curve.push([dx(d), by(wave(d / days + 0.3))]);
-    parts.push(polyline(curve, COL.planet, 2));
-    for (const [d, b] of marks) parts.push(svg('circle', { cx: dx(d), cy: by(b), r: 2.6, fill: COL.ink }));
+    const curve: Pt[] = [];
+    for (let d = 0; d <= 90; d += 0.25) curve.push([d, wave(d / days + 0.3)]);
+    const parts: SVGElement[] = [a.curve(curve, LOOK.deep(COL.planet)), ...marks.map(([d, b]) => a.dot(d, b, INKS.ink, 3.6))];
     // How bright it looks, against V1 on Hubble's plate: two stars side by side.
     const rel = looks(cepheidSuns(days), ly);
-    parts.push(svg('rect', { x: 14, y: 156, width: 372, height: 74, fill: COL.sky, rx: 4 }));
-    const dot = (x: number, b: number, text: string) => {
-      const r = Math.max(0.6, Math.min(16, 3.2 * Math.sqrt(b)));
-      parts.push(svg('circle', { cx: x, cy: 186, r: r + 3, fill: '#fff6dc', opacity: Math.min(0.3, 0.12 * b) }), svg('circle', { cx: x, cy: 186, r, fill: '#fff6dc' }), small(x, 222, text, { anchor: 'middle', fill: '#ece6d8' }));
+    const dot = (x: number, b: number, name: string, sub: string) => {
+      const r = Math.max(0.7, Math.min(14, 2.8 * Math.sqrt(b)));
+      parts.push(...[2.6, 1.8, 1.3].map((k) => svg('circle', { cx: x, cy: 220, r: r * k, fill: '#fff3cf', opacity: 0.14 })), svg('circle', { cx: x, cy: 220, r, fill: '#fff8e6' }),
+        LOOK.cream(x, 257, name, { anchor: 'middle', edge: LOOK.dusk[1] }), LOOK.pale(x, 271, sub, { anchor: 'middle', edge: LOOK.dusk[1] }));
     };
-    dot(110, 1, 'V1 on Hubble’s plate');
-    dot(290, rel, `your star, ${sayLy(ly)} away`);
+    dot(107, 1, 'V1', 'on Hubble’s plate');
+    dot(293, rel, 'your star', `${sayLy(ly)} away`);
     redraw(g, ...parts);
     if (!guessed) return;
     const periodOk = Math.abs(days / V1.days - 1) < 0.06;
@@ -102,25 +103,28 @@ export const cepheidFigure = figure(['distance'], (_ctx, t) => {
 // ---- Shapley's clusters (a still) ------------------------------------------------------------
 
 export const shapleyStill = () => {
-  const H = 220;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig-svg', role: 'img' });
-  s.append(svg('rect', { width: W, height: H, fill: COL.sky }));
-  // The galaxy's disc from above, the Sun off to one side, the clusters round the true centre.
-  const cx = 230;
-  const cy = 112;
-  s.append(svg('ellipse', { cx, cy, rx: 150, ry: 150 * 0.55, fill: '#2c3350' }), svg('ellipse', { cx, cy, rx: 40, ry: 22, fill: '#4a4f73' }));
+  const s = LOOK.still(W, 306, LOOK.dusk);
+  const [cx, cy] = [228, 152];
+  const sx = cx - 96;
   const rnd = makeRng(1918);
-  for (let i = 0; i < 70; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = 60 * Math.sqrt(-Math.log(1 - rnd() * 0.97)) * 0.9;
-    s.append(svg('circle', { cx: cx + r * Math.cos(a), cy: cy + r * Math.sin(a) * 0.8, r: 2.2, fill: COL.light }));
-  }
-  const sx = cx - 100;
-  s.append(svg('circle', { cx: sx, cy: cy + 8, r: 4, fill: COL.sun }), small(sx, cy + 26, 'the Sun', { anchor: 'middle', fill: '#ece6d8', bold: true }), small(cx, cy + 4, 'centre', { anchor: 'middle', fill: '#ece6d8' }));
-  s.append(line(sx + 6, cy + 8, cx - 42, cy + 2, '#a9adc2', 1, { 'stroke-dasharray': '3 3' }), small((sx + cx) / 2 - 6, cy - 4, '26,000 ly', { anchor: 'middle', fill: '#a9adc2' }));
-  s.append(note(14, 20, 'Globular clusters (yellow) swarm round the galaxy’s centre, not round us', { bold: true, fill: '#ece6d8' }), small(14, 212, 'Seen from the Sun, most of them lie in one half of the sky, towards Sagittarius.', { fill: '#a9adc2' }));
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  const swarm = Array.from({ length: 70 }, () => {
+    const [a, r] = [rnd() * Math.PI * 2, 56 * Math.sqrt(-Math.log(1 - rnd() * 0.97))];
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.8] as Pt;
+  });
+  s.svg.append(
+    sky(W, 306, 19, 0), LOOK.cream(14, 24, 'Our galaxy from above, and its swarm', { as: 'title' }),
+    svg('g', { opacity: 0.5 }, galaxy(cx, cy, 158, '#7f95cf', 0.6, 0, 0.055)),
+    ...swarm.map(([x, y]) => svg('g', {}, svg('circle', { cx: x, cy: y, r: 5, fill: GOLD, opacity: 0.16 }), svg('circle', { cx: x, cy: y, r: 2.5, fill: GOLD }))),
+    // The sky split in two at the Sun: which way the clusters lie.
+    svg('path', { d: `M${sx},52V252`, stroke: INKS.cream, 'stroke-width': 1.2, 'stroke-dasharray': '5 4', opacity: 0.8 }),
+    svg('path', { d: `M${sx + 8},242h44l-7,-4m7,4l-7,4M${sx - 8},242h-44l7,-4m-7,4l7,4`, fill: 'none', stroke: INKS.cream, 'stroke-width': 1.4 }),
+    LOOK.cream(sx + 58, 246, 'nearly all of them', { edge: LOOK.dusk[1] }), LOOK.cream(sx - 58, 246, 'hardly any', { anchor: 'end', edge: LOOK.dusk[1] }),
+    line(sx, cy, cx, cy, INKS.cream, 1.3), svg('path', { d: `M${cx},${cy - 6}v12`, stroke: INKS.cream, 'stroke-width': 2 }),
+    LOOK.cream(sx + 9, cy - 9, '26,000 light years', { edge: LOOK.dusk[0] }),
+    LOOK.cream(cx, cy + 21, 'the center', { anchor: 'middle', edge: LOOK.dusk[0] }),
+    sunHalo(sx, cy, 5), svg('circle', { cx: sx, cy, r: 5, fill: COL.sun, stroke: LOOK.dusk[0], 'stroke-width': 1.2 }), LOOK.cream(sx - 12, cy + 4, 'the Sun', { anchor: 'end', edge: LOOK.dusk[0] }),
+    svg('circle', { cx: 20, cy: 278, r: 3, fill: GOLD }), LOOK.cream(30, 282, 'a globular cluster'),
+    LOOK.pale(14, 298, 'Seen from the Sun, most lie toward Sagittarius.'),
+  );
+  return { node: s.node };
 };

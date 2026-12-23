@@ -42,7 +42,7 @@
       "title": "Playing the moth",
       "blocks": [
         {"type": "text", "text": "In the game below you are the moth. Each round a different bat comes for you, and each round starts the moment your A1 cell first hears it. Watch your two cells, decide, and move in time. The shaded zone is how close the bat must be to find you. Later rounds bring bats that break the rules: one swings round late, and one calls so quietly that you hear it only when it is near. The tiger moth switch lets you click back; the next part explains how that works."},
-        {"type": "interactive_diagram", "id": "moths-game", "caption": "You are the moth. A1 and A2 light up as your two ear cells fire. Turn away, dive, or, as a tiger moth, click back. The game runs at half speed; a real bat closes at about 5 metres a second.", "task": "Escape three bats", "goal": "escape", "aspect_ratio": 1.87}
+        {"type": "interactive_diagram", "id": "moths-game", "caption": "You are the moth. A1 and A2 light up as your two ear cells fire. Turn away, dive, or, as a tiger moth, click back. The strip below records their spikes. The game runs at half speed; a real bat closes at about 5 metres a second.", "task": "Escape three bats", "goal": "escape", "aspect_ratio": 1.87}
       ]
     },
     {

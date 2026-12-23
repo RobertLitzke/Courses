@@ -20,14 +20,27 @@ import { look } from '../../../../models/diagram-art/src/look';
 import { courier } from '../../../../models/diagram-art/src/lines';
 import { fade, mix, ramp } from '../../../../models/diagram-art/src/paint';
 import type { Ctx } from '../../../../models/diagram-art/src/stage';
-import { COL, tint } from './kit';
+import { COL, tint, type ColorKey } from './kit';
+
+/** What a machine or a person types: code, a key, a path. In fixed-width letters, which run wide: 50 of them cross a drawing. */
+export function code(x: number, y: number, text: string, o: { color?: string; bold?: boolean; anchor?: 'start' | 'middle' | 'end' } = {}): SVGElement {
+  const t = LOOK.ink(x, y, text, { color: o.color ?? TONE.ink, anchor: o.anchor });
+  t.style.cssText = `font:${o.bold ? 700 : 500} calc(12px * var(--type, 1)) ui-monospace, Menlo, Consolas, monospace; white-space: pre`;
+  return t;
+}
+
+/** A palette color for words and thin lines on paper. */
+export const deep = (key: ColorKey): string => LOOK.deep(COL[key]);
+/** A sheet laid on the paper for a table or a list to stand on. */
+export const card = (x: number, y: number, w: number, h: number, key: ColorKey = 'soft'): SVGElement =>
+  svg('rect', { x, y, width: w, height: h, fill: '#f7fafc', 'fill-opacity': 0.8, stroke: COL[key], 'stroke-width': 1.3 });
 
 /** The inks as colors, for lines and fills (LOOK.ink and the rest write words). */
 export const TONE = { ink: '#1d2a3d', soft: '#4c5d73', cream: '#eef3fa', pale: '#b4c3d8' } as const;
 export const LOOK = look({ paper: ['#e9f0f5', '#d7e2eb'], dusk: ['#1b2942', '#2a3b57'], grain: 0.36, ...TONE });
 
 /** COL's colors as light: the same meanings on the dark ground. */
-export const LIT = { request: '#7dbdff', answer: '#7ee2b0', error: '#ff8a78', busy: '#ffbf5a', data: '#a99be8', cache: '#6fd6d8', leader: '#e39bd2' } as const;
+export const LIT = { request: '#7dbdff', answer: '#7ee2b0', error: '#ff8a78', busy: '#ffbf5a', data: '#a99be8', cache: '#6fd6d8', leader: '#e39bd2', write: '#f0a27e' } as const;
 export type LitKey = keyof typeof LIT;
 
 /** How far a block's roof runs back: right and up, for each unit of depth. */

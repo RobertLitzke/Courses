@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { pour } from '../src/figures/split-rescue';
-import { context, guess, setSlider } from './helpers';
+import { context, setSlider } from './helpers';
 
 describe('split and rescue', () => {
   it('holds a slow start and splits a fast one', () => {
@@ -15,9 +15,8 @@ describe('split and rescue', () => {
     expect(pour(0.3, 3).splitAt).toBe(-1);
     expect(pour(0.3, 8).splitAt).toBeGreaterThan(30);
   });
-  it('is done after a guess, a slow start and a faster finish', async () => {
+  it('is done after a slow start and a faster finish, poured to the end', async () => {
     const h = FIGURES['split-rescue'](context(), 'hold');
-    guess(h.node, 'It splits within the first spoonful');
     const inputs = h.node.querySelectorAll('input[type=range]');
     const pos = (v: number, input: HTMLInputElement) => {
       // log slider: position runs 0..max between 0.05 and 8
@@ -26,6 +25,7 @@ describe('split and rescue', () => {
     };
     setSlider(h.node, 0, pos(0.25, inputs[0] as HTMLInputElement));
     setSlider(h.node, 1, pos(2.5, inputs[1] as HTMLInputElement));
+    setSlider(h.node, 2, 1000);
     await expect(h.done).resolves.toBeUndefined();
   });
 });

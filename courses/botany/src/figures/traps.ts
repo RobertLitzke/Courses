@@ -1,9 +1,15 @@
 // Lesson O1, Snap traps and sticky leaves: a Venus flytrap counting touches
-// on its trigger hairs, with a memory that fades.
+// on its trigger hairs, with a memory that
+// fades. The painting is in trap-art.ts.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, button, COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { leader, words } from '../../../../models/diagram-art/src/type';
+import { button, COL, figure, frame, slider } from './kit';
+import { LOOK } from './look';
+import { H, paintTrap, type TrapView } from './trap-art';
 
 const W = 400;
 
@@ -33,41 +39,34 @@ export function touch(s: Trap, gap: number): Trap {
   return { t, charge, shut, touches, digesting: shut && touches >= DIGEST, trace };
 }
 
-export const flytrapFigure = figure(['digest'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
-  const g = svg('g');
-  f.svg.append(g);
+/** What the reader should work out: the leaf's memory of a touch fades, so a second touch shuts the trap only if it comes while enough of the first is left. */
+export const flytrapFigure = figure(['digest'], (ctx, t) => {
   let gap = 45;
   let s = fresh();
   let sawFade = false;
+  const v: TrapView = { shut: 0, juice: 0, pulse: 1, charge: 0 };
+  const art: Stage = stage(W, H, (c) => paintTrap(c, v), 0.4);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const rose = LOOK.lit(COL.hormone);
   const paint = () => {
-    const shown = open();
     const tmax = Math.max(120, Math.ceil((s.t + 10) / 60) * 60);
-    const a = axes({ x: 170, y: 30, w: 210, h: 120, xmin: 0, xmax: tmax, ymin: 0, ymax: 3, xticks: [0, tmax / 2, tmax], yticks: [0, 1, 2, 3], xlabel: 'seconds', ylabel: 'touches remembered', ink: COL.ink, grid: COL.grid });
-    // The trap: two lobes, open or shut.
-    const cx = 80;
-    const cy = 110;
-    const open_ = !s.shut;
-    const lobe = (side: number) => svg('path', {
-      d: open_
-        ? `M${cx},${cy} q${side * 30},-50 ${side * 60},-40 q${-side * 20},40 ${-side * 60},40 Z`
-        : `M${cx},${cy} q${side * 10},-50 ${side * 4},-70 q${-side * 4},40 ${-side * 4},70 Z`,
-      fill: s.digesting ? '#b5503a' : '#9fbf5a', stroke: COL.leaf,
-    });
+    const a = axes(LOOK, { x: 34, y: 232, w: 262, h: 68, dusk: true, across: { from: 0, to: tmax, marks: [0, tmax / 2, [tmax, `${tmax} seconds`]] }, up: { from: 0, to: 3, marks: [0, 1, 2, 3], name: 'touches it still remembers' } });
     redraw(g,
-      line(cx, cy, cx, 200, COL.leaf, 3),
-      lobe(-1),
-      lobe(1),
-      ...(open_ ? [-1, 1].flatMap((d) => [line(cx + d * 22, cy - 22, cx + d * 26, cy - 34, COL.ink, 1), line(cx + d * 34, cy - 26, cx + d * 38, cy - 38, COL.ink, 1)]) : []),
-      label(cx, 222, s.digesting ? 'Digesting' : s.shut ? 'Shut' : 'Open', { anchor: 'middle', bold: true, fill: s.digesting ? COL.red : COL.ink }),
-      ...a.parts,
-      svg('line', { x1: a.X(0), y1: a.Y(SHUT), x2: a.X(tmax), y2: a.Y(SHUT), stroke: COL.red, 'stroke-dasharray': '4 3' }),
-      small(a.X(tmax), a.Y(SHUT) - 4, 'shuts above this', { anchor: 'end', fill: COL.red }),
-      a.path(s.trace.map(([x, y]) => [x, Math.min(3, y)] as const), COL.hormone, 2),
-      small(170, 186, `Touches so far: ${s.touches}`, { bold: true }),
-      small(170, 204, 'A model of the leaf’s electrical memory.', { soft: true }),
+      words(14, 26, s.digesting ? 'Digesting' : s.shut ? 'Shut' : 'Open', { as: 'title' }),
+      ...(s.shut ? [] : [words(312, 26, 'trigger hair'), leader(330, 32, 237, 74)]),
+      ...(s.digesting ? [words(388, 26, 'juice floods in', { anchor: 'end', color: '#ffd98a' })] : []),
+      ...a.ground,
+      a.curve([[0, SHUT], [tmax, SHUT]], LOOK.color.cream, 1.6, '5 4'),
+      a.curve(s.trace.map(([x, y]) => [x, Math.min(3, y)] as const), rose, 3),
+      ...(s.touches ? [a.dot(s.t, Math.min(3, s.charge), rose, 5)] : []),
+      words(302, a.Y(SHUT) + 1, 'enough to', { as: 'note', edge: 'none' }), words(302, a.Y(SHUT) + 15, 'shut it', { as: 'note', edge: 'none' }),
+      // Touches in all, counted toward the five that start it digesting.
+      words(302, 224, `touches: ${s.touches}`, { edge: 'none' }),
+      ...Array.from({ length: DIGEST }, (_, i) => svg('circle', { cx: 308 + i * 17, cy: 239, r: 5.6, fill: i < s.touches ? rose : 'none', stroke: rose, 'stroke-width': 1.5 })),
     );
-    if (!shown) return;
+    art.paint();
     f.readout.textContent = s.touches === 0
       ? 'An open trap. Set the wait, then touch a trigger hair.'
       : s.digesting
@@ -80,19 +79,23 @@ export const flytrapFigure = figure(['digest'], (_ctx, t) => {
     if (!s.shut && s.touches >= 2) sawFade = true;
     if (s.digesting && sawFade) t.done();
   };
-  const gs = slider('Wait before each touch', 2, 60, 1, gap, (v) => `${v} s`, (v) => { gap = v; }, 'hormone');
-  const go = button('Touch a trigger hair', () => { s = touch(s, gap); paint(); }, false);
-  const reset = button('Reset the trap', () => { s = fresh(); paint(); });
+  // A touch: its signal crosses the leaf, and then the lobes swing.
+  const move = stir(art.node, ctx, (dt) => {
+    v.pulse = Math.min(1, v.pulse + dt * 1.4);
+    if (s.shut && v.pulse > 0.35) v.shut = Math.min(1, v.shut + dt * 4);
+    if (s.digesting) v.juice = Math.min(1, v.juice + dt * 0.9);
+    art.flow();
+  }, 2.6);
+  const settle = (touched: boolean) => {
+    v.pulse = touched ? 0 : 1;
+    if (!s.shut) v.shut = v.juice = 0;
+    if (!move.wake()) Object.assign(v, { pulse: 1, shut: s.shut ? 1 : 0, juice: s.digesting ? 1 : 0 });
+    paint();
+  };
+  const gs = slider('Wait before each touch', 2, 60, 1, gap, (x) => `${x} s`, (x) => { gap = x; }, 'hormone');
+  const go = button('Touch a trigger hair', () => { s = touch(s, gap); settle(true); }, false);
+  const reset = button('Reset the trap', () => { s = fresh(); settle(false); });
   f.controls.append(gs.node, go, reset);
-  const open = guessFirst(t, f, {
-    ask: 'Touch one trigger hair of a Venus flytrap and nothing happens. What does it take to shut the trap?',
-    options: ['A second touch, soon after', 'A heavier touch', 'One touch held for a minute'],
-    answer: 0,
-    reveal: 'done',
-    sliders: [gs],
-    buttons: [go, reset],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

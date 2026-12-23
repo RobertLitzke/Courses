@@ -3,9 +3,12 @@
 // rungs gives light of one colour; and the notes that fit on a string.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { glowLine, smooth, type Pt } from '../../../../models/diagram-art/src/lines';
+import { spectrum } from './atlas';
+import { COL, figure, guessFirst, sig, slider } from './kit';
 import { wavelengthColour } from './light';
+import { edge, INKS, LOOK } from './look';
 
 const W = 400;
 
@@ -21,92 +24,123 @@ export const fallNm = (from: number, to: number) => 1239.84 / (rungEnergy(from) 
 /** What a wavelength is called. */
 export const band = (nm: number) => (nm < 380 ? 'ultraviolet' : nm > 750 ? 'infrared' : 'visible');
 
-/** A strip of spectrum from `a` to `b` nm, at x0..x1, y, h high. */
-function strip(x0: number, x1: number, y: number, h: number, a: number, b: number): SVGElement[] {
-  const out: SVGElement[] = [];
-  const n = 60;
-  for (let i = 0; i < n; i++) {
-    const nm = a + ((b - a) * (i + 0.5)) / n;
-    out.push(svg('rect', { x: x0 + ((x1 - x0) * i) / n, y, width: (x1 - x0) / n + 0.5, height: h, fill: wavelengthColour(nm), opacity: 0.22 }));
-  }
-  return out;
-}
-
 // ---- Balmer's lines (a still) ---------------------------------------------------------
 
 export const balmerStill = () => {
-  const H = 170;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig-svg', role: 'img' });
-  const x0 = 20;
-  const x1 = 385;
-  const a = 350;
-  const b = 680;
+  const s = LOOK.still(W, 226);
+  const [x0, x1, top, h] = [14, 386, 74, 52];
+  const [a, b] = [352, 672];
   const x = (nm: number) => x0 + ((nm - a) / (b - a)) * (x1 - x0);
-  s.append(svg('rect', { width: W, height: H, fill: COL.paper }), svg('rect', { x: x0, y: 50, width: x1 - x0, height: 46, fill: COL.sky }), ...strip(x0, x1, 50, 46, a, b));
-  for (let n = 3; n <= 30; n++) {
-    const nm = balmerLine(n);
-    const known = n <= 6;
-    s.append(line(x(nm), 50, x(nm), 96, known ? wavelengthColour(nm) : '#b7b2c9', known ? 2.5 : 1));
-    if (n <= 6) s.append(small(x(nm), 112, `${sig(nm, 4)}`, { anchor: 'middle', soft: !known }));
-  }
-  s.append(
-    line(x(BALMER), 40, x(BALMER), 104, COL.ink, 1, { 'stroke-dasharray': '3 2' }),
-    small(x(BALMER) - 4, 36, 'the limit, 364.56', { bold: true }),
-    note(x0, 18, 'Ångström measured four lines. Balmer’s rule gave them all, and more.', { bold: true }),
-    small(x(656.3), 128, '× 9/5', { anchor: 'middle' }),
-    small(x(486.1), 128, '× 4/3', { anchor: 'middle' }),
-    small(x(434), 128, '× 25/21', { anchor: 'middle' }),
-    small(x(410.2), 144, '× 9/8', { anchor: 'middle' }),
-    small(x1, 164, 'wavelength, nanometres; pale lines are those his rule predicted', { anchor: 'end', soft: true }),
+  s.svg.append(
+    LOOK.ink(x0, 24, 'Four lines measured, the rest predicted', { as: 'title' }),
+    ...spectrum(x0, x1, top, h, a, b),
+    edge(x0, x1, top + h, (x1 - x0) / 32),
   );
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  // Balmer's own predictions, crowding toward the limit; then Ångström's four, alight.
+  for (let n = 30; n >= 7; n--) s.svg.append(line(x(balmerLine(n)), top + 2, x(balmerLine(n)), top + h - 2, '#cfd8f2', n === 7 ? 1.4 : 1, { 'stroke-linecap': 'butt', opacity: 0.85 }));
+  for (let n = 3; n <= 6; n++) s.svg.append(glowLine(`M${x(balmerLine(n))},${top + 3}V${top + h - 3}`, wavelengthColour(balmerLine(n)), 2.4));
+  const lim = x(BALMER);
+  s.svg.append(
+    line(lim, top - 9, lim, top + h + 5, COL.light, 1.6, { 'stroke-dasharray': '4 3' }),
+    LOOK.ink(x0, top - 15, 'the limit, 364.56', { color: LOOK.deep(COL.light) }),
+    line(x(balmerLine(7)), top - 9, x(balmerLine(7)), top - 1, INKS.soft, 1.2),
+    line(x(balmerLine(7)), top - 9, 146, top - 13, INKS.soft, 1.2),
+    LOOK.soft(150, top - 10, 'his fifth, 397'),
+  );
+  // Under each measured line: its wavelength, and what Balmer multiplied the limit by.
+  const says: [number, string, number][] = [[3, '9/5', 0], [4, '4/3', 0], [5, '25/21', 10], [6, '9/8', -8]];
+  for (const [n, by, dx] of says) {
+    const nm = balmerLine(n);
+    const y = top + h + 5;
+    s.svg.append(
+      svg('path', { d: `M${x(nm)},${y}v7L${x(nm) + dx},${y + 14}`, fill: 'none', stroke: INKS.ink, 'stroke-width': 1.2 }),
+      LOOK.ink(x(nm) + dx, y + 28, sig(nm, 4), { anchor: 'middle' }),
+      LOOK.soft(x(nm) + dx, y + 44, `× ${by}`, { anchor: 'middle' }),
+    );
+  }
+  s.svg.append(
+    LOOK.soft(x0, 197, 'Each is the limit times a simple fraction.'),
+    LOOK.soft(x0, 214, 'Wavelengths in nanometers; each length of the edge is 10.'),
+  );
+  return { node: s.node };
 };
 
 // ---- The ladder (live) --------------------------------------------------------------------
 
 const VISIBLE = [3, 4, 5, 6].map((n) => `${n}-2`);
+/** Each fall's own column on the ladder, gathered by the rung it lands on. */
+const COLUMNS = [1, 2, 3, 4, 5].flatMap((to) => [2, 3, 4, 5, 6].filter((from) => from > to).map((from) => ({ from, to })));
 
 export const rungsFigure = figure(['balmer'], (_ctx, t) => {
-  const H = 270;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, 312, 4);
   const g = svg('g');
-  f.svg.append(g);
   let from = 2;
   let to = 1;
   const found = new Set<string>();
-  const ey = (e: number) => 34 + (-e / 13.6) * 166;
+  /** Every fall tried since the guess: they stay on the ladder. */
+  const tried = new Set<string>();
+  const [l0, l1] = [14, 246];
+  const ey = (e: number) => 44 + (-e / 13.6) * 176;
+  const X = (k: string) => {
+    const i = COLUMNS.findIndex((c) => `${c.from}-${c.to}` === k);
+    return l0 + 12 + i * 12.6 + (COLUMNS[i].to - 1) * 7.5;
+  };
+  const tint = (nm: number) => (band(nm) === 'visible' ? wavelengthColour(nm) : band(nm) === 'ultraviolet' ? '#7466a8' : '#8f5a5a');
+  // The names of the rungs, fanned out where the rungs crowd.
+  const NAMES: [string, number, number][] = [['free', 0, 32], ['rung 6', rungEnergy(6), 47], ['rung 5', rungEnergy(5), 62], ['rung 4', rungEnergy(4), 77], ['rung 3', rungEnergy(3), 92], ['rung 2', rungEnergy(2), 107], ['rung 1, the bottom', rungEnergy(1), 224]];
+  const [s0, s1, sy] = [14, 386, 262];
+  const xs = (v: number) => s0 + ((v - 380) / 320) * (s1 - s0);
+  f.svg.append(
+    LOOK.ink(14, 24, 'Energy of the electron, to scale', { as: 'title' }),
+    line(l0, ey(0), l1, ey(0), INKS.soft, 1.3, { 'stroke-dasharray': '4 3' }),
+    ...NAMES.map(([, e, y]) => svg('path', { d: `M${l1 + 2},${ey(e)}L${l1 + 16},${y - 4}h4`, fill: 'none', stroke: INKS.soft, 'stroke-width': 0.9 })),
+    ...spectrum(s0, s1, sy, 24, 380, 700),
+    edge(s0, s1, sy + 24, (s1 - s0) / 32),
+    LOOK.ink(s0, sy - 7, 'Visible lines you have made'),
+    LOOK.soft(s0, sy + 43, '380 nm'), LOOK.soft(s1, sy + 43, '700 nm', { anchor: 'end' }),
+    g,
+  );
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    parts.push(line(30, ey(0), 200, ey(0), COL.soft, 1, { 'stroke-dasharray': '3 3' }), small(205, ey(0) - 5, 'free (the atom is ionised)', { soft: true }));
-    for (let n = 1; n <= 6; n++) {
-      const y = ey(rungEnergy(n));
-      parts.push(line(30, y, 200, y, n === from || n === to ? COL.ink : COL.orbit, n === from || n === to ? 2.5 : 1.5));
-      if (n <= 3) parts.push(small(205, y + 4, n === 1 ? 'rung 1, the bottom' : `rung ${n}`, { soft: n !== from && n !== to }));
-    }
     const ok = from > to;
     const nm = ok ? fallNm(from, to) : 0;
-    if (ok && band(nm) === 'visible') found.add(`${from}-${to}`);
-    if (ok) {
-      const c = band(nm) === 'visible' ? wavelengthColour(nm) : COL.soft;
-      parts.push(line(110, ey(rungEnergy(from)), 110, ey(rungEnergy(to)) - 6, c, 3), svg('path', { d: `M104 ${ey(rungEnergy(to)) - 9} L110 ${ey(rungEnergy(to))} L116 ${ey(rungEnergy(to)) - 9}`, fill: c }));
-      const wy = (ey(rungEnergy(from)) + ey(rungEnergy(to))) / 2;
-      const wave = Array.from({ length: 30 }, (_, i) => `${i ? 'L' : 'M'}${120 + i * 2.2} ${wy + 5 * Math.sin(i * (band(nm) === 'ultraviolet' ? 1.6 : band(nm) === 'infrared' ? 0.45 : 0.9))}`).join(' ');
-      parts.push(svg('path', { d: wave, fill: 'none', stroke: c, 'stroke-width': 2 }));
+    const now = `${from}-${to}`;
+    if (ok) tried.add(now);
+    if (ok && band(nm) === 'visible') found.add(now);
+    const parts: SVGElement[] = [];
+    for (let n = 1; n <= 6; n++) {
+      const y = ey(rungEnergy(n));
+      const on = n === from || n === to;
+      parts.push(line(l0, y, l1, y, on ? INKS.ink : '#7f8fb0', on ? 2.4 : 1.3, { 'stroke-linecap': 'butt' }));
     }
-    // What has been seen so far, on a strip of the visible band.
-    const x0 = 30;
-    const x1 = 385;
-    const xs = (v: number) => x0 + ((v - 380) / (700 - 380)) * (x1 - x0);
-    parts.push(svg('rect', { x: x0, y: 226, width: x1 - x0, height: 22, fill: COL.sky }), ...strip(x0, x1, 226, 22, 380, 700), small(x0, 220, 'Visible lines you have made', { bold: true }));
+    for (const [i, [name, , y]] of NAMES.entries()) {
+      const n = i ? 7 - i : 0;
+      const on = n === from || n === to;
+      parts.push((on ? LOOK.ink : LOOK.soft)(l1 + 24, y, n ? name : 'free: atom ionized'));
+    }
+    for (const k of tried) {
+      const [a, b] = k.split('-').map(Number);
+      const [y0, y1] = [ey(rungEnergy(a)), ey(rungEnergy(b))];
+      const c = tint(fallNm(a, b));
+      const live = k === now;
+      const head = Math.min(live ? 9 : 5, (y1 - y0) * 0.6);
+      parts.push(svg('g', { opacity: live ? 1 : 0.6 },
+        line(X(k), y0, X(k), y1 - head * 0.7, c, live ? 3.2 : 1.6, { 'stroke-linecap': 'butt' }),
+        ...(live && y1 - y0 < 9 ? [svg('circle', { cx: X(k), cy: (y0 + y1) / 2, r: 8, fill: 'none', stroke: c, 'stroke-width': 1.6 })] : []),
+        svg('path', { d: `M${X(k) - head * 0.6},${y1 - head}h${head * 1.2}L${X(k)},${y1}Z`, fill: c })));
+    }
+    // The packet of light this fall gives out: the longer the fall, the shorter its waves.
+    if (ok) {
+      const c = tint(nm);
+      const step = Math.max(5, Math.min(34, 20 * (nm / 500) ** 0.62));
+      const wave: Pt[] = Array.from({ length: 101 }, (_, i) => [276 + i * 1.08, 146 + 15 * Math.sin((Math.PI * i) / 100) ** 0.8 * Math.sin((i * 1.08 * 2 * Math.PI) / step)]);
+      parts.push(svg('path', { d: smooth(wave), fill: 'none', stroke: c, 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+        LOOK.ink(330, 183, `${sig(nm, 3)} nm`, { as: 'title', anchor: 'middle' }), LOOK.soft(330, 199, band(nm), { anchor: 'middle' }));
+    }
     for (const k of found) {
       const [a, b] = k.split('-').map(Number);
       const v = fallNm(a, b);
-      parts.push(line(xs(v), 226, xs(v), 248, wavelengthColour(v), 2.5));
+      parts.push(glowLine(`M${xs(v)},${sy + 2}v20`, wavelengthColour(v), 2.4));
     }
-    parts.push(small(x0, 262, '380 nm', { soft: true }), small(x1, 262, '700 nm', { anchor: 'end', soft: true }));
     redraw(g, ...parts);
     if (!ok) {
       f.readout.textContent = 'An electron gives out light when it falls. Pick a lower rung to fall to.';
@@ -138,24 +172,29 @@ export const rungsFigure = figure(['balmer'], (_ctx, t) => {
 // ---- Notes on a string (a still) ----------------------------------------------------------
 
 export const stringsStill = () => {
-  const H = 200;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig-svg', role: 'img' });
-  s.append(svg('rect', { width: W, height: H, fill: COL.paper }), note(20, 18, 'A string held at both ends can only wave in whole half-waves', { bold: true }));
+  const s = LOOK.still(W, 250);
+  const [x0, x1] = [26, 292];
+  const at = (k: number, amp: number, y: number, to = 1): Pt[] => Array.from({ length: 49 }, (_, i) => [x0 + (i / 48) * to * (x1 - x0), y - amp * Math.sin((i / 48) * to * Math.PI * k)]);
+  const wave = (k: number, y: number, amp: number, color: string, width: number, o: Record<string, string | number> = {}) => svg('path', { d: smooth(at(k, amp, y)), fill: 'none', stroke: color, 'stroke-width': width, ...o });
+  s.svg.append(LOOK.ink(14, 24, 'What fits on a string held at both ends', { as: 'title' }));
+  const blue = LOOK.deep(COL.hot);
   for (let k = 1; k <= 4; k++) {
-    const y = 28 + k * 38;
-    const pts = Array.from({ length: 81 }, (_, i) => `${i ? 'L' : 'M'}${40 + i * 3.5} ${y - 13 * Math.sin((i / 80) * Math.PI * k)}`).join(' ');
-    const pts2 = Array.from({ length: 81 }, (_, i) => `${i ? 'L' : 'M'}${40 + i * 3.5} ${y + 13 * Math.sin((i / 80) * Math.PI * k)}`).join(' ');
-    s.append(
-      svg('path', { d: pts, fill: 'none', stroke: COL.hot, 'stroke-width': 2 }),
-      svg('path', { d: pts2, fill: 'none', stroke: COL.hot, 'stroke-width': 1, opacity: 0.35 }),
-      svg('circle', { cx: 40, cy: y, r: 3, fill: COL.ink }),
-      svg('circle', { cx: 320, cy: y, r: 3, fill: COL.ink }),
-      small(332, y + 4, `${k} half-wave${k > 1 ? 's' : ''}`, {}),
+    const y = 20 + k * 38;
+    // The string at moments of one swing: finest where it only passes through.
+    s.svg.append(
+      ...[0.7, 0.35, -0.35, -0.7, -1].map((m) => wave(k, y, 13 * m, blue, m === -1 ? 1.2 : 0.7, { opacity: m === -1 ? 0.7 : 0.4 })),
+      wave(k, y, 13, blue, 2.4),
+      ...[x0, x1].map((x) => svg('path', { d: `M${x},${y - 13}v26`, stroke: INKS.ink, 'stroke-width': 3 })),
+      LOOK.ink(x1 + 12, y + 4, `${k} half-wave${k > 1 ? 's' : ''}`),
     );
   }
-  s.append(small(20, 194, 'Nothing in between fits. An electron held by its nucleus is a wave held in, so it too has only certain patterns.', { soft: true }));
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  const y = 212;
+  s.svg.append(
+    wave(2.5, y, 13, LOOK.deep(COL.model), 1.8, { 'stroke-dasharray': '5 4' }),
+    svg('path', { d: `M${x0},${y - 13}v26M${x1},${y - 13}v26`, stroke: INKS.ink, 'stroke-width': 3 }),
+    svg('circle', { cx: x1, cy: y - 13, r: 4.4, fill: LOOK.paper[0], stroke: LOOK.deep(COL.model), 'stroke-width': 1.8 }),
+    LOOK.ink(x1 + 12, y - 3, '2½ misses', { color: LOOK.deep(COL.model) }), LOOK.ink(x1 + 12, y + 12, 'the end', { color: LOOK.deep(COL.model) }),
+    LOOK.soft(14, 242, 'An electron held in by its nucleus is a wave held in, too.'),
+  );
+  return { node: s.node };
 };

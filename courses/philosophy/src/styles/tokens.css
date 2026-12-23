@@ -32,30 +32,10 @@
 .photo .credit { margin: 4px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
 .photo .credit a { color: inherit; }
 
-/* The verdict figure and the ledger page. */
-.verdict-ask { margin: 10px 14px 6px; font-weight: 600; color: var(--ink); }
-.verdict-earlier { margin: 0 14px 6px; font-size: 0.86rem; color: var(--ink-soft); }
-.verdict-bars { margin: 6px 14px 4px; display: grid; gap: 6px; }
-.verdict-bar { display: grid; grid-template-columns: minmax(7em, 40%) 1fr 3.2em; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--ink); }
-.verdict-bar .track { display: block; height: 10px; border-radius: 5px; background: var(--panel-2); overflow: hidden; }
-.verdict-bar .fill { display: block; height: 100%; background: var(--teal); }
-.verdict-bar.mine { font-weight: 600; }
-.verdict-bar.mine .fill { background: var(--sun); }
-.verdict-source { margin: 2px 14px 8px; font-size: 0.72rem; color: var(--ink-soft); }
-.dialogue-line { margin: 8px 14px; line-height: 1.45; color: var(--ink); }
-.dialogue-line b { color: var(--ember); }
-.dialogue-line.reader b { color: var(--teal); }
+/* The Verdicts page. */
 .ledger { max-width: 680px; margin: 0 auto; padding: 16px; }
 .ledger h2 { font-family: var(--display); color: var(--title); }
 .ledger .entry { background: var(--paper); color: var(--ink); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
 .ledger .entry .lesson { font-size: 0.78rem; color: var(--ink-soft); }
 .ledger .entry .changed { font-size: 0.85rem; color: var(--ember); }
 .ledger .tension { border-left: 4px solid var(--sun); }
-.ledger-fig { padding: 10px 14px; color: var(--ink); line-height: 1.45; }
-.ledger-fig h4 { margin: 14px 0 6px; font-size: 0.9rem; }
-.ledger-row { display: grid; gap: 2px; padding: 8px 10px; margin: 6px 0; border-radius: 8px; background: var(--panel-2); font-size: 0.92rem; }
-.ledger-lesson { font-size: 0.76rem; color: var(--ink-soft); }
-.ledger-tension { border-left: 4px solid var(--sun); }
-/* The chips line up with the question, and the margin leaves room for the ring round the chosen answer. */
-.fig-choices.verdict-row { margin: 6px 14px 10px; }
-.fig-choices.verdict-row.frozen .chip.on::before { content: 'Your answer: '; }

@@ -5,8 +5,10 @@
 // the lesson's JSON.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, type FigureFactory, frame, guessFirst, player, slider, tint, toggles, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, type FigureFactory, guessFirst, player, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { chart, key } from './parts';
 
 const W = 400;
 
@@ -110,50 +112,52 @@ export function dateOf(day: number): string {
 /** The first of each month from November to April, in days after 15 October. */
 const MONTH_STARTS: readonly (readonly [number, string])[] = [[17, 'Nov'], [47, 'Dec'], [78, 'Jan'], [109, 'Feb'], [137, 'Mar'], [168, 'Apr']];
 
+// What the reader should be able to work out: it is waking that spends the
+// fat, not sleeping. A fungus that only wakes the bat more often is enough to
+// starve it before spring.
 export const fatFigure = figure(['starve'], (ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 286, 3);
   const g = svg('g');
   f.svg.append(g);
   let temp = 7;
   let interval = 14;
   let wns = false;
   let now: number = BUDGET.days;
+  const [cold, heat, cost] = [LOOK.deep(COL.cold), LOOK.deep(COL.heat), LOOK.deep(COL.cost)];
+  const ax = chart({
+    x: 46, y: 106, w: 342, h: 124,
+    across: { from: 0, to: BUDGET.days, marks: MONTH_STARTS },
+    up: { from: 0, to: 2, marks: [[0, '0 g'], [1, '1 g'], [2, '2 g']], name: 'fat left' },
+  });
+  // Body temperature: a strip over the chart, near the cave's temperature, with a spike for each waking.
+  const T = (c: number) => 80 - (c / 40) * 50;
   const paint = () => {
     const run = winter(temp, interval, wns);
     const healthy = wns ? winter(temp, interval, false) : null;
-    const ax = axes({
-      x: 44, y: 86, w: 340, h: 112, xmin: 0, xmax: BUDGET.days, ymin: 0, ymax: 2,
-      xticks: MONTH_STARTS.map(([d]) => d), xfmt: (d) => MONTH_STARTS.find(([x]) => x === d)?.[1] ?? '',
-      yticks: [0, 1, 2], yfmt: (v) => `${v} g`, ylabel: 'fat left', ink: COL.ink, grid: COL.grid,
-    });
     const shown = run.days.filter((d) => d.day <= now);
     const last = shown[shown.length - 1];
     const pts = shown.map((d) => [d.day, d.fat / 1000] as const);
-    // Body temperature: a strip over the chart, near the cave's temperature, with a spike for each waking.
-    const T = (c: number) => 62 - (c / 40) * 40;
-    const body: SVGElement[] = [
-      line(ax.X(0), T(temp), ax.X(Math.min(now, run.diedOn ?? now)), T(temp), COL.cold, 1.6),
-      ...shown.filter((d) => d.woke).map((d) => line(ax.X(d.day), T(temp), ax.X(d.day), T(37), COL.heat, 1.6)),
-      small(4, T(37) + 3, '37 °C', { fill: COL.heat }),
-      small(4, T(temp) + 3, `${temp} °C`, { fill: COL.cold }),
-      small(ax.X(BUDGET.days), 14, 'body temperature', { anchor: 'end', soft: true }),
-    ];
-    const area = pts.length > 1
-      ? svg('path', { d: `M${ax.X(0)},${ax.Y(0)} ${pts.map(([x, y]) => `L${ax.X(x)},${ax.Y(y)}`).join(' ')} L${ax.X(last.day)},${ax.Y(0)} Z`, fill: tint(COL.fat, 0.35) })
-      : null;
+    const woken = shown.filter((d) => d.woke);
     const dead = run.diedOn !== null && now >= run.diedOn;
+    const stop = Math.min(now, run.diedOn ?? now);
+    const spring = healthy ? healthy.days[healthy.days.length - 1].fat / 1000 : 0;
     redraw(g,
-      ...ax.parts,
-      ...body,
-      healthy ? ax.path(healthy.days.map((d) => [d.day, d.fat / 1000] as const), COL.soft, 1.2, { 'stroke-dasharray': '4 3' }) : null,
-      healthy ? small(ax.X(BUDGET.days) - 2, ax.Y(healthy.days[healthy.days.length - 1].fat / 1000) - 6, 'healthy', { anchor: 'end', soft: true }) : null,
-      area,
-      ax.path(pts, COL.fat, 2.2),
-      ...shown.filter((d) => d.woke).map((d) => svg('circle', { cx: ax.X(d.day), cy: ax.Y(d.fat / 1000), r: 1.8, fill: COL.cost })),
-      line(ax.X(last.day), ax.o.y, ax.X(last.day), ax.o.y + ax.o.h, COL.soft, 1, { 'stroke-dasharray': '2 3' }),
-      dead ? label(ax.X(run.diedOn!), ax.Y(0) - 8, '✕', { anchor: 'middle', bold: true, fill: COL.cost }) : null,
-      dead ? small(Math.min(ax.X(run.diedOn!) + 8, 300), ax.Y(0) - 22, `out of fat, ${dateOf(run.diedOn!)}`, { bold: true, fill: COL.cost }) : null,
-      ...wrapped(44, 226, wns ? 'Dots: each waking. Dashed: the same bat without the fungus.' : 'Each step down is a waking; dots mark them.', 70, { soft: true }),
+      LOOK.ink(46, 22, 'body temperature'),
+      LOOK.soft(40, T(37) + 4, '37 °C', { anchor: 'end', color: heat }),
+      LOOK.soft(40, T(temp) + 4, `${temp} °C`, { anchor: 'end', color: cold }),
+      svg('path', { d: `M46,${T(37)} H388`, stroke: heat, 'stroke-width': 0.8, opacity: 0.35 }),
+      svg('path', { d: woken.map((d) => `M${ax.X(d.day).toFixed(1)},${T(temp)} V${T(37)}`).join('') || 'M0,0', stroke: COL.heat, 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+      svg('path', { d: `M46,${T(temp)} H${ax.X(stop).toFixed(1)}`, stroke: COL.cold, 'stroke-width': 3, 'stroke-linecap': 'round' }),
+      ...ax.ground,
+      ax.between(pts, [[0, 0], [last.day, 0]], COL.fat, 0.42),
+      healthy ? ax.curve(healthy.days.map((d) => [d.day, d.fat / 1000] as const), LOOK.color.soft, 1.6, '5 4') : null,
+      healthy ? LOOK.soft(388, ax.Y(spring) - 30, 'healthy', { anchor: 'end' }) : null,
+      ax.curve(pts, LOOK.deep(COL.fat), 2.6),
+      ...woken.map((d) => ax.dot(d.day, d.fat / 1000, COL.cost, 3.2)),
+      svg('path', { d: `M${ax.X(last.day)},${T(temp) + 6} V${ax.Y(0)}`, stroke: LOOK.color.ink, 'stroke-width': 1.3, opacity: 0.6 }),
+      dead ? svg('path', { d: `M${ax.X(run.diedOn!) - 6},${ax.Y(0) - 6} l12,12 m0,-12 l-12,12`, stroke: cost, 'stroke-width': 3, 'stroke-linecap': 'round' }) : null,
+      dead ? LOOK.ink(Math.min(ax.X(run.diedOn!) + 8, 240), ax.Y(2) + 13, `out of fat, ${dateOf(run.diedOn!)}`, { color: cost, edge: LOOK.paper[0] }) : null,
+      ...key(46, 274, wns ? [{ text: 'a waking', color: COL.cost, as: 'dot' }, { text: 'the same bat without the fungus', color: LOOK.color.soft, as: 'dash' }] : [{ text: 'a waking: each one a step down', color: COL.cost, as: 'dot' }]),
     );
     if (!open()) return;
     const share = Math.round(run.wakingShare * 100);
@@ -191,44 +195,57 @@ export const STATES = [
   { name: 'In torpor, cave at 5 °C', body: 6, beats: 15, energy: 2 },
 ] as const;
 
+/** A bat hanging by its feet, wings folded, `k` times 40 high; its feet are at (x, y). */
+const hanging = (x: number, y: number, k: number, fill: string): SVGElement => svg('g', { transform: `translate(${x} ${y}) scale(${k})` },
+  svg('path', { d: 'M-3,0 L-2.4,7 M3,0 L2.4,7', stroke: COL.bat, 'stroke-width': 1.6, 'stroke-linecap': 'round' }),
+  svg('path', { d: 'M0,4 C9,6 12,17 8,28 C6,33 3,34 0,34 C-3,34 -6,33 -8,28 C-12,17 -9,6 0,4 Z', fill }),
+  svg('path', { d: 'M-1,7 C-8,12 -9,22 -6,30 M1,7 C8,12 9,22 6,30', fill: 'none', stroke: '#cdbfe0', 'stroke-width': 1, opacity: 0.8 }),
+  svg('path', { d: 'M-5,30 L-7,41 L-1.5,37 Q0,39 1.5,37 L7,41 L5,30 Q0,26 -5,30 Z', fill: COL.bat }));
+
+/**
+ * What the reader should be able to work out: how much a bat saves by letting
+ * its body cool. Three readings of the same animal, awake above and torpid
+ * below, each pair on one scale.
+ */
 export const torporStill = () => {
-  const s = still(W, 232);
-  const parts: SVGElement[] = [];
+  const s = LOOK.still(W, 298);
   STATES.forEach((st, i) => {
-    const y0 = 20 + i * 106;
+    const y0 = 8 + i * 146;
     const warm = i === 0;
-    const colour = warm ? COL.heat : COL.cold;
-    parts.push(label(10, y0, st.name, { bold: true, fill: colour }));
-    // A thermometer: 0 to 40 °C.
-    const tx = 24;
-    const top = y0 + 12;
-    const h = 70;
-    parts.push(
-      svg('rect', { x: tx - 5, y: top, width: 10, height: h, rx: 5, fill: 'none', stroke: COL.soft, 'stroke-width': 1 }),
-      svg('rect', { x: tx - 3, y: top + h - (st.body / 40) * h, width: 6, height: (st.body / 40) * h, rx: 3, fill: colour }),
-      small(tx + 10, top + h - (st.body / 40) * h + 4, `${st.body} °C`, { bold: true }),
-    );
+    const color = warm ? COL.heat : COL.cold;
+    const deep = LOOK.deep(color);
+    if (i) s.svg.append(svg('path', { d: `M12,${y0 - 3} H388`, stroke: LOOK.color.soft, 'stroke-width': 0.8, opacity: 0.5 }));
+    // The bat on its perch, and a thermometer, 0 to 40 °C.
+    const [tx, top, h] = [74, y0 + 34, 84];
+    const mercury = (st.body / 40) * h;
     // Ten seconds of heartbeats.
-    const hx = 92;
-    const hw = 200;
+    const [hx, hw] = [124, 158];
     const beats = Math.round((st.beats / 60) * 10);
-    const pulse: SVGElement[] = [line(hx, top + 30, hx + hw, top + 30, COL.grid, 1)];
+    const base = top + 38;
+    let pulse = `M${hx},${base}`;
     for (let k = 0; k < beats; k++) {
       const x = hx + ((k + 0.5) / beats) * hw;
-      pulse.push(line(x, top + 30, x, top + 12, COL.blood, warm ? 0.9 : 1.6));
+      const w = warm ? 1.2 : 3;
+      pulse += ` H${(x - w).toFixed(2)} L${x.toFixed(2)},${base - 30} L${(x + w).toFixed(2)},${base}`;
     }
-    parts.push(...pulse, small(hx, top + 46, `heart: about ${st.beats} beats a minute`, { soft: false }), small(hx, top + 58, '(ten seconds shown)', { soft: true }));
+    pulse += ` H${hx + hw}`;
     // Energy used, against the awake bat at rest.
-    const ex = 310;
-    const ew = 80;
-    parts.push(
-      svg('rect', { x: ex, y: top + 16, width: ew, height: 14, fill: 'none', stroke: COL.soft, 'stroke-width': 0.8 }),
-      svg('rect', { x: ex, y: top + 16, width: Math.max(1.5, (st.energy / 100) * ew), height: 14, fill: COL.cost }),
-      small(ex, top + 46, warm ? 'energy use: 100' : 'energy use: about 2', { soft: false }),
-      small(ex, top + 58, '(awake at rest = 100)', { soft: true }),
+    const [ex, ew] = [302, 86];
+    s.svg.append(
+      LOOK.ink(12, y0 + 18, st.name, { as: 'title', color: deep }),
+      svg('path', { d: `M14,${top} h40`, stroke: COL.rock, 'stroke-width': 5, 'stroke-linecap': 'round' }),
+      hanging(34, top + 1, 1.7, warm ? '#8d6f94' : '#7d8fb4'),
+      svg('rect', { x: tx - 6, y: top, width: 12, height: h, rx: 6, fill: '#ffffff', 'fill-opacity': 0.6, stroke: LOOK.color.soft, 'stroke-width': 1.3 }),
+      svg('rect', { x: tx - 4, y: top + h - mercury + (warm ? 2 : -2), width: 8, height: mercury, rx: 4, fill: color }),
+      LOOK.ink(tx + 11, top + h - mercury + 5, `${st.body} °C`, { color: deep }),
+      svg('path', { d: pulse, fill: 'none', stroke: COL.blood, 'stroke-width': warm ? 1.2 : 2, 'stroke-linejoin': 'round' }),
+      LOOK.ink(hx, base + 22, `heart: about ${st.beats}`), LOOK.ink(hx, base + 37, 'beats a minute'), LOOK.soft(hx, base + 52, '(ten seconds shown)'),
+      svg('rect', { x: ex, y: base - 24, width: ew, height: 24, fill: '#ffffff', 'fill-opacity': 0.5, stroke: LOOK.color.soft, 'stroke-width': 0.8 }),
+      svg('rect', { x: ex, y: base - 24, width: Math.max(1.8, (st.energy / 100) * ew), height: 24, fill: COL.cost }),
+      LOOK.ink(ex, base + 22, 'energy use:'), LOOK.ink(ex, base + 37, warm ? '100' : 'about 2'),
+      LOOK.soft(ex, base + 52, warm ? '' : 'awake = 100'),
     );
   });
-  s.svg.append(...parts);
   return { node: s.node };
 };
 

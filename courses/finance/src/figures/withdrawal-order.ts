@@ -3,15 +3,19 @@
 // tax on the next dollar once Social Security starts being taxed.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { runHousehold, type Strategy } from '../engine/household';
 import { RULES } from '../engine/rules';
 import { marginalRate } from '../engine/tax';
-import { axes, COL, figure, frame, guessFirst, k, pct, slider } from './kit';
-import { legend, pick } from './plot';
+import { COL, figure, guessFirst, k, pct, slider } from './kit';
+import { chart, key, LEFT, runsOf, stepsOf } from './ledger';
+import { engrave, LOOK } from './look';
+import { pick } from './plot';
 import { SAMPLE } from './filling';
 
 const W = 400;
+const { ink, soft, deep } = LOOK;
+const edge = LOOK.paper[0];
 const top12 = RULES.federal.brackets.joint[2][0];
 const top22 = RULES.federal.brackets.joint[3][0];
 const cliff = RULES.aca.povertyLine['2'] * RULES.aca.cliff;
@@ -24,8 +28,9 @@ export const ORDERS: readonly { name: string; short: string; strategy: Strategy 
   { name: 'under the ACA cliff until 65, then fill 12%', short: 'ACA, then 12%', strategy: { kind: 'aca', magi: cliff - 500, top: top12 } },
 ];
 
+/** What the reader should be able to work out: when each order pays its tax, and that a smaller bill is not always more left at the end. */
 export const orderOfWithdrawalFigure = figure(['withdraw'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 280, 5);
   const g = svg('g');
   f.svg.append(g);
   let which = 0;
@@ -34,23 +39,26 @@ export const orderOfWithdrawalFigure = figure(['withdraw'], (_ctx, t) => {
   const paint = () => {
     const h = { ...SAMPLE, accounts: { ...SAMPLE.accounts, pretax } };
     const run = runHousehold(h, ORDERS[which].strategy);
-    const a = axes({ x: 44, y: 20, w: 340, h: 160, xmin: 60, xmax: 96, ymin: 0, ymax: 60_000, xticks: [60, 65, 70, 75, 80, 85, 90, 95], yticks: [0, 20_000, 40_000, 60_000], yfmt: k, xlabel: 'age', ylabel: 'federal tax and income-linked health premiums, each year', ink: COL.ink, grid: COL.grid });
-    const bw = 340 / 36;
+    const a = chart({ x: 42, y: 34, w: 346, h: 168, xmin: 60, xmax: 96, ymin: 0, ymax: 60_000, xticks: [], yticks: [0, 20_000, 40_000, 60_000], yfmt: k, ylabel: 'Federal tax and income-linked premiums, each year' });
+    const bw = 346 / 36;
     const bars: SVGElement[] = [];
     for (const r of run.rows) {
-      const x = a.X(r.age) + 0.6;
+      const x = a.X(r.age) + 1;
       const tx = Math.min(60_000, r.tax);
       const hl = Math.min(60_000 - tx, r.health);
-      bars.push(svg('rect', { x, y: a.Y(tx), width: bw - 1.2, height: a.Y(0) - a.Y(tx), fill: COL.tax }));
-      if (hl > 0) bars.push(svg('rect', { x, y: a.Y(tx + hl), width: bw - 1.2, height: a.Y(tx) - a.Y(tx + hl), fill: COL.health }));
+      const h = a.Y(0) - a.Y(tx);
+      if (h > 0.3) bars.push(engrave(x, a.Y(tx), bw - 2, h, COL.tax, 0.6), svg('rect', { x, y: a.Y(tx), width: bw - 2, height: h, fill: 'none', stroke: deep(COL.tax), 'stroke-width': 0.8 }));
+      if (hl > 0) bars.push(svg('rect', { x, y: a.Y(tx + hl), width: bw - 2, height: a.Y(tx) - a.Y(tx + hl), fill: COL.health }));
+      if (r.tax + r.health > 60_000) bars.push(svg('path', { d: `M${x} 33l${bw / 2 - 1} -7l${bw / 2 - 1} 7z`, fill: deep(COL.tax) }));
     }
+    const over = run.rows.some((r) => r.tax + r.health > 60_000);
     redraw(g, ...a.parts, ...bars,
-      line(a.X(75), a.Y(60_000), a.X(75), a.Y(0), COL.ink, 0.8, { 'stroke-dasharray': '2 3' }),
-      small(a.X(75) + 3, a.Y(56_000), 'required withdrawals start', { soft: true }),
-      line(a.X(67), a.Y(60_000), a.X(67), a.Y(0), COL.ink, 0.8, { 'stroke-dasharray': '2 3' }),
-      small(a.X(67) + 3, a.Y(50_000), 'Social Security', { soft: true }),
-      ...legend(44, 216, [{ text: 'federal tax', color: COL.tax }, { text: 'ACA premium or Medicare surcharge', color: COL.health }]),
-      note(44, 234, `${pretax === SAMPLE.accounts.pretax ? 'The sample couple from lesson 10' : `The sample couple with ${k(pretax)} pre-tax`}, 4% real, today’s dollars`, { soft: true }),
+      a.post(67), a.post(75),
+      ...[60, 67, 75, 80, 85, 90, 95].map((v) => soft(a.X(v + 0.5), 220, String(v), { anchor: 'middle' })),
+      soft(a.X(67) + 4, 47, 'Social', { edge }), soft(a.X(67) + 4, 61, 'Security', { edge }),
+      soft(a.X(75) + 4, 47, 'required withdrawals start', { edge }),
+      ...key(248, [[LEFT, { text: 'federal tax', color: COL.tax, lines: true }], [122, { text: 'ACA premium or Medicare surcharge', color: COL.health, box: true }]]),
+      soft(LEFT, 271, `${pretax === SAMPLE.accounts.pretax ? 'The couple from lesson 10' : `That couple with ${k(pretax)} pre-tax`}, by age; ${over ? 'arrows: over $60k' : '4% real, today’s dollars'}`),
     );
     if (!open()) return;
     seen.add(which);
@@ -73,8 +81,13 @@ export const orderOfWithdrawalFigure = figure(['withdraw'], (_ctx, t) => {
   return f.node;
 });
 
+/**
+ * What the reader should be able to work out: where an extra dollar costs more
+ * than its bracket, because it also makes up to 85 cents of benefits taxable.
+ * The engraved part is what Social Security adds.
+ */
 export const torpedoFigure = figure(['torpedo'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 276, 5);
   const g = svg('g');
   f.svg.append(g);
   let ss = 50_000;
@@ -83,23 +96,30 @@ export const torpedoFigure = figure(['torpedo'], (_ctx, t) => {
   const max = 150_000;
   const who = { status: 'joint' as const, over65: 2 };
   const paint = () => {
-    const a = axes({ x: 40, y: 20, w: 344, h: 150, xmin: 0, xmax: max, ymin: 0, ymax: 0.45, xticks: [0, 25_000, 50_000, 75_000, 100_000, 125_000], yticks: [0, 0.1, 0.2, 0.3, 0.4], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'other income: pre-tax withdrawals, pensions, interest', ylabel: 'federal tax on the next dollar of that income', ink: COL.ink, grid: COL.grid });
-    const curve = (s: number) => {
-      const out: [number, number][] = [];
-      for (let x = 0; x <= max; x += 1000) {
-        const m = marginalRate({ pretax: x, ss: s }, 'pretax', who, 1000);
-        out.push([x, m], [x + 1000, m]);
-      }
-      return out;
-    };
+    const a = chart({ x: 38, y: 34, w: 348, h: 178, xmin: 0, xmax: max, ymin: 0, ymax: 0.5, xticks: [0, 25_000, 50_000, 75_000, 100_000, 125_000], yticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'other income: pre-tax withdrawals, pensions, interest', ylabel: 'Federal tax on the next dollar of that income' });
+    const rates = (s: number) => Array.from({ length: max / 1000 }, (_, i): [number, number] => [i * 1000, marginalRate({ pretax: i * 1000, ss: s }, 'pretax', who, 1000)]);
+    const [none, some] = [rates(0), rates(ss)];
     const m = marginalRate({ pretax: at, ss }, 'pretax', who, 1000);
+    const violet = deep(COL.pretax);
+    // The reading goes on the side where the line stands lower.
+    const near = (from: number, to: number) => Math.max(...[...some, ...none].filter(([x]) => x >= from && x <= to).map((p) => p[1]), m);
+    const [before, after] = [near(at - 20_000, at), near(at, at + 20_000)];
+    const left = at > 115_000 || (at > 22_000 && before < after);
+    // Cut where either line steps, so each patch has one rate above and one below.
+    const extra = some.map(([x, r], i): [number, number, number, number] => [x, x + 1000, r, none[i][1]]).reduce<[number, number, number, number][]>((out, p) => {
+      const q = out[out.length - 1];
+      if (q && Math.abs(q[2] - p[2]) < 0.002 && Math.abs(q[3] - p[3]) < 0.002) q[1] = p[1];
+      else out.push(p);
+      return out;
+    }, []);
     redraw(g, ...a.parts,
-      a.path(curve(0), COL.soft, 1.2, { 'stroke-dasharray': '4 3' }),
-      a.path(curve(ss), COL.ss, 2.2),
-      line(a.X(at), a.Y(0), a.X(at), a.Y(m), COL.pretax, 1, { 'stroke-dasharray': '2 2' }),
-      svg('circle', { cx: a.X(at), cy: a.Y(m), r: 4.5, fill: COL.pretax }),
-      small(a.X(at) + 6, a.Y(m) - 6, pct(m, 1), { bold: true, fill: COL.pretax }),
-      note(40, 214, `A couple over 65 with ${k(ss)} of Social Security; dashed: none`, { soft: true }),
+      ...extra.filter(([, , hi, lo]) => hi > lo + 0.002).map(([p, q, hi, lo]) => engrave(a.X(p), a.Y(hi), a.X(q) - a.X(p), a.Y(lo) - a.Y(hi), COL.tax, Math.min(0.8, hi * 1.6), 0.8)),
+      a.path(stepsOf(runsOf(none, 1000)), COL.ink, 1.3, '4 3'),
+      a.path(stepsOf(runsOf(some, 1000)), COL.ss),
+      a.drop(at, m, violet),
+      a.dot(at, m, COL.pretax, 5),
+      ink(a.X(at) + (left ? -8 : 8), a.Y(left ? before : after) - 9, pct(m, 1), { as: 'title', anchor: left ? 'end' : 'start', color: violet, edge }),
+      ...key(268, [[LEFT, { text: `${k(ss)} of Social Security, both over 65`, color: COL.ss }], [292, { text: 'none', color: COL.ink, dash: true }]]),
     );
     const dashed = marginalRate({ pretax: at }, 'pretax', who, 1000);
     if (ss > 0 && m > dashed + 0.05) found = true;

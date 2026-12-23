@@ -148,7 +148,6 @@ describe('branch M', () => {
     const alive = (m: number) => blast.filter(([, i]) => cover(m, 0)[i] > 0.05).length;
     expect(alive(4)).toBeGreaterThan(alive(7) * 1.5);
     const f = FIGURES.snow(context(), 'season');
-    guess(f.node, 'Fewer');
     setSlider(f.node, 0, 7);
     await expect(f.done).resolves.toBeUndefined();
   });

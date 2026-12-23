@@ -5,7 +5,8 @@
 import { moved, modulo } from 'sysdiagram/ring';
 import { sequenceView, type Mark, type Message } from 'sysdiagram/sequence';
 import { liveDiagram, SEQUENCE, type PartSpec, type System } from './diagram';
-import { COL, figure, frame, named, pick, player, slider } from './kit';
+import { LIT, LOOK } from './look';
+import { COL, figure, named, pick, player, slider } from './kit';
 
 /**
  * Load on each read replica when `q` queries a second, a share `w` of them
@@ -24,11 +25,11 @@ export const maxQueries = (w: number, n: number, cap: number) => cap / (w + (1 -
 /** The share of users who move when going from `a` clusters to `b` with `user mod n`. */
 export const modMoves = (a: number, b: number, users = 10_000) => moved(users, modulo(Array.from({ length: a }, (_, i) => `c${i}`)), modulo(Array.from({ length: b }, (_, i) => `c${i}`)));
 
-const W = 440;
 const Q = 10_000;
 const CAP = 3_000;
-/** The live diagram runs at a hundredth of the real rates. */
-const SCALE = 100;
+/** The live diagrams run at a two-hundredth of the real rates. */
+const SCALE = 200;
+const MOST = 6;
 
 export const FIGS = {
   'replicas-flow': figure(['lag'], (ctx, t) => {
@@ -41,34 +42,35 @@ export const FIGS = {
     let over = -1;
     let behind = false;
     let added = false;
-    const spec = () => {
-      const ids = Array.from({ length: n }, (_, i) => `r${i}`);
-      const top = 160 - ((n - 1) * 50) / 2;
-      const parts: PartSpec[] = [
-        { id: 'writes', kind: 'client', label: 'Writes', x: 50, y: 50, rps: (Q * w) / SCALE, timeoutMs: 4000, keys: 1 },
-        { id: 'reads', kind: 'client', label: 'Reads', x: 50, y: 270, rps: (Q * (1 - w)) / SCALE, timeoutMs: 4000 },
-        { id: 'primary', kind: 'master', label: 'Primary', x: 190, y: 50, serviceMs: (1000 * SCALE) / CAP, policy: { type: 'fanout', need: 0 } },
-        { id: 'lb', kind: 'lb', label: 'Balancer', x: 190, y: 270, servers: 8, policy: { type: 'spread', mode: 'least' } },
-        ...ids.map((id, i): PartSpec => ({ id, kind: 'replica', label: `Replica ${i + 1}`, x: 370, y: top + i * 50, serviceMs: (1000 * SCALE) / CAP })),
-      ];
-      const links = [
-        { from: 'writes', to: 'primary', ms: 20 },
-        { from: 'reads', to: 'lb', ms: 20 },
-        ...ids.map((id) => ({ from: 'primary', to: id, ms: 15 })),
-        ...ids.map((id) => ({ from: 'lb', to: id, ms: 15 })),
-      ];
-      return { parts, links, seed: 6 };
-    };
+    const ids = Array.from({ length: MOST }, (_, i) => `r${i}`);
+    const parts: PartSpec[] = [
+      { id: 'writes', kind: 'client', label: 'Writes', x: 34, y: 44, rps: (Q * w) / SCALE, timeoutMs: 4000, keys: 1 },
+      { id: 'reads', kind: 'client', label: 'Reads', x: 34, y: 256, rps: (Q * (1 - w)) / SCALE, timeoutMs: 4000 },
+      { id: 'primary', kind: 'master', label: 'Primary', x: 142, y: 44, serviceMs: (1000 * SCALE) / CAP, policy: { type: 'fanout', need: 0 } },
+      { id: 'lb', kind: 'lb', label: 'Balancer', x: 142, y: 256, servers: 8, health: true, policy: { type: 'spread', mode: 'least' } },
+      // All six stand from the start, so one can open beside the rest while they are behind.
+      ...ids.map((id, i): PartSpec => ({ id, kind: 'replica', label: `Replica ${i + 1}`, x: 290, y: 44 + i * 53, w: 40, serviceMs: (1000 * SCALE) / CAP, down: i >= n })),
+    ];
+    const TRIP = [90, 100] as const;
+    const links = [
+      { from: 'writes', to: 'primary', ms: TRIP[0] },
+      { from: 'reads', to: 'lb', ms: TRIP[0] },
+      ...ids.map((id) => ({ from: 'primary', to: id, ms: TRIP[1], turn: 188 })),
+      ...ids.map((id) => ({ from: 'lb', to: id, ms: TRIP[1], turn: 210 })),
+    ];
     // How far behind each replica is: the age of the last write it applied, less its trip there.
     const attach = (sys: System) => {
-      lag.clear();
       sys.hooks.serve = (p, call, now) => {
-        if (p.kind === 'replica' && call.root.at === 'writes') lag.set(p.id, Math.max(0, now - call.root.born - 35 - (1000 * SCALE) / CAP));
+        if (p.kind === 'replica' && call.root.at === 'writes') lag.set(p.id, Math.max(0, now - call.root.born - TRIP[0] - TRIP[1] - (1000 * SCALE) / CAP));
       };
     };
-    const d = liveDiagram(ctx, spec(), {
-      w: W, h: 310, lines: 3, speed: 150, tap: 'parts', fixed: ['lb', ...Array.from({ length: 6 }, (_, i) => `r${i}`)],
-      sub: (p) => (p.kind === 'replica' && (lag.get(p.id) ?? 0) > 300 ? `${((lag.get(p.id) ?? 0) / 1000).toFixed(1)} s behind` : undefined),
+    const d = liveDiagram(ctx, { parts, links, seed: 6 }, {
+      w: 400, h: 340, lines: 4, warm: 900, tap: 'parts', fixed: ['lb', ...ids],
+      absent: (p) => p.kind === 'replica' && Number(p.id[1]) >= n,
+      names: (p) => (p.kind === 'replica' ? 'right' : 'below'),
+      sub: (p) => (p.kind !== 'replica' ? undefined : (lag.get(p.id) ?? 0) > 300 ? { text: `lag ${((lag.get(p.id) ?? 0) / 1000).toFixed(1)} s`, color: LIT.busy } : 'keeping up'),
+      mark: (m) => (m.what === 'request' && (m.from === 'writes' || m.from === 'primary') ? LIT.write : undefined),
+      onBuild: attach,
       onFrame: (sys) => {
         const l = replicaLoad(Q, w, n, CAP);
         const worst = Math.max(0, ...lag.values());
@@ -83,8 +85,7 @@ export const FIGS = {
         if (behind && (added || n === 6) && t.goal === 'lag') t.done();
       },
     });
-    attach(d.sys);
-    const ws = slider('Share of queries that are writes', 0, 40, 1, w * 100, (v) => `${v}% (${(Q * v / 100).toLocaleString('en-US')} writes a second of 10,000)`, (v) => {
+    const ws = slider('Writes', 0, 40, 1, w * 100, (v) => `${v}% (${(Q * v / 100).toLocaleString('en-US')} of 10,000 a second)`, (v) => {
       w = v / 100;
       d.sys.setRate('writes', (Q * w) / SCALE);
       d.sys.setRate('reads', (Q * (1 - w)) / SCALE);
@@ -93,15 +94,18 @@ export const FIGS = {
       if (behind && v > n) added = true;
       n = v;
       over = -1;
-      d.rebuild(spec());
-      attach(d.sys);
+      ids.forEach((id, i) => {
+        if (d.sys.part(id).up === i < n) return;
+        d.sys.setUp(id, i < n);
+        lag.delete(id);
+      });
     }, 'ink');
     d.f.controls.append(ws.node, rs.node);
     return d.f.node;
   }),
 
   'replicas-seq': figure(['fixed'], (ctx, t) => {
-    const f = frame(W, 330, 3);
+    const f = LOOK.frame(400, 352, 3);
     const lanes = [
       { id: 'you', label: 'You' },
       { id: 'web', label: 'Web server' },
@@ -109,7 +113,7 @@ export const FIGS = {
       { id: 'replica', label: 'Replica' },
     ];
     const T = 440;
-    const view = sequenceView(f.svg, { x: 0, y: 4, w: W, h: 322, lanes, tMax: T, colors: SEQUENCE });
+    const view = sequenceView(f.svg, { x: 0, y: 6, w: 400, h: 342, lanes, tMax: T, colors: SEQUENCE });
     let lagMs = 250;
     let fix = 0;
     let now = T;
@@ -141,23 +145,24 @@ export const FIGS = {
     let k = 1;
     const RATE = 8_000;
     const spec = () => {
-      const top = 140 - ((k - 1) * 56) / 2;
       const parts: PartSpec[] = [
-        { id: 'users', kind: 'client', label: 'Users', x: 50, y: 140, rps: RATE / SCALE, keys: 1000, timeoutMs: 4000 },
-        { id: 'web', kind: 'server', label: 'Web', x: 160, y: 140, servers: 8, serviceMs: 2 },
-        { id: 'dir', kind: 'service', label: 'Directory', x: 270, y: 140, servers: 8, serviceMs: 1, policy: { type: 'hash' } },
-        ...Array.from({ length: k }, (_, i): PartSpec => ({ id: `c${i}`, kind: 'db', label: `Cluster ${i + 1}`, x: 385, y: top + i * 56, serviceMs: (1000 * SCALE) / CAP })),
+        { id: 'users', kind: 'client', label: 'Users', x: 116, y: 48, rps: RATE / SCALE, keys: 1000, timeoutMs: 4000 },
+        { id: 'web', kind: 'server', label: 'Web', x: 116, y: 148, servers: 4, serviceMs: 10 },
+        { id: 'dir', kind: 'service', label: 'Directory', x: 116, y: 248, servers: 4, serviceMs: 10, policy: { type: 'hash' } },
+        ...Array.from({ length: k }, (_, i): PartSpec => ({ id: `c${i}`, kind: 'db', label: `Cluster ${i + 1}`, x: 296, y: 248 - i * 50, w: 40, serviceMs: (1000 * SCALE) / CAP })),
       ];
       const links = [
-        { from: 'users', to: 'web', ms: 20 },
-        { from: 'web', to: 'dir', ms: 12 },
-        ...Array.from({ length: k }, (_, i) => ({ from: 'dir', to: `c${i}`, ms: 15 })),
+        { from: 'users', to: 'web', ms: 60 },
+        { from: 'web', to: 'dir', ms: 60 },
+        ...Array.from({ length: k }, (_, i) => ({ from: 'dir', to: `c${i}`, ms: 90 })),
       ];
       return { parts, links, seed: 7 };
     };
     const d = liveDiagram(ctx, spec(), {
-      w: W, h: 280, lines: 3, speed: 150,
-      sub: (p) => (p.kind === 'db' ? `${Math.round(RATE / k).toLocaleString('en-US')} a second` : undefined),
+      w: 400, h: 290, lines: 5, warm: 1200,
+      names: (p) => (p.kind === 'db' ? 'right' : 'left'),
+      sub: (p) => (p.kind === 'db' ? { text: `${Math.round((RATE / k / CAP) * 100)}% busy`, color: RATE / k / CAP > 0.8 ? LIT.busy : LOOK.color.pale } : p.id === 'dir' ? 'by user' : undefined),
+      mark: (m) => (m.what === 'request' ? LIT.write : undefined),
       onFrame: () => {
         const util = RATE / k / CAP;
         const move = k > 1 ? ` Going from ${k - 1} to ${k} clusters by user number mod ${k} moved ${Math.round(modMoves(k - 1, k) * 100)}% of users; a directory moves only the ones you pick.` : '';
@@ -196,7 +201,7 @@ export function readAfterWrite(lagMs: number, fix: number): ReadAfterWrite {
     { from: 'web', to: 'primary', send: 20, arrive: 30, label: 'INSERT', color: COL.write },
     { from: 'primary', to: 'web', send: 40, arrive: 50, label: 'ok', color: COL.answer },
     { from: 'web', to: 'you', send: 50, arrive: 70, label: 'saved', color: COL.answer },
-    { from: 'primary', to: 'replica', send: commit, arrive: applied, label: 'change', color: COL.write },
+    { from: 'primary', to: 'replica', send: commit, arrive: applied, label: 'change', at: 0.2, color: COL.write },
     { from: 'you', to: 'web', send: 150, arrive: 170, label: 'reload', color: COL.request },
   ];
   const marks: Mark[] = [
@@ -209,7 +214,7 @@ export function readAfterWrite(lagMs: number, fix: number): ReadAfterWrite {
   const stale = fix === 0 && applied > asked;
   messages.push(
     { from: 'web', to: target, send: 170, arrive: asked, label: fix === 2 ? 'SELECT after my write' : 'SELECT', color: COL.request },
-    { from: target, to: 'web', send: answered, arrive: answered + 10, label: stale ? 'no comment' : 'with comment', color: stale ? COL.error : COL.answer },
+    { from: target, to: 'web', send: answered, arrive: answered + 10, label: stale ? 'no comment' : 'with comment', at: fix === 1 ? 0.5 : 0.68, color: stale ? COL.error : COL.answer },
     { from: 'web', to: 'you', send: answered + 10, arrive: answered + 30, label: stale ? 'where is it?' : 'page', color: stale ? COL.error : COL.answer },
   );
   return { messages, marks, stale, end: answered + 30, waited: answered - asked - 12 };

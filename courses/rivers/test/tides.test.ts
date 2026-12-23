@@ -60,7 +60,7 @@ describe('tides: the goals', () => {
     let done = false;
     void f.done?.then(() => (done = true));
     guess(f.node, 'Away from the Moon');
-    click(f.node, 'Minus the pull at the centre');
+    click(f.node, 'Minus the pull at the center');
     await tick();
     expect(done).toBe(false);
     click(f.node, 'What is left');

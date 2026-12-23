@@ -17,6 +17,9 @@ import { beatEnvelope } from '../src/figures/beats';
 import { bessel, fmSpectrum } from '../src/figures/sidebands';
 import { clipHarmonics, room } from '../src/figures/clip';
 import { echoDelay, FUSE } from '../src/figures/echo';
+import { between, bounces } from '../src/figures/room';
+import { cutoffAt, lowpass } from '../src/figures/sh';
+import { sabine } from '../src/core/reverb';
 
 globalThis.IntersectionObserver ??= class { observe() {} disconnect() {} } as unknown as typeof IntersectionObserver;
 
@@ -66,6 +69,31 @@ describe('the vowel figure', () => {
     await Promise.resolve();
     expect(done).toBe(false);
     pills(h.node)[0].click();
+    await h.done;
+  });
+});
+
+describe('figures that are played, not guessed', () => {
+  const ranges = (node: HTMLElement) => [...node.querySelectorAll<HTMLInputElement>('input[type=range]')];
+  const set = (input: HTMLInputElement, v: number) => {
+    input.value = String(v);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  it('the echo is met by moving the wall back', async () => {
+    const h = FIGURES.echo(context(), 'separate');
+    let done = false;
+    void h.done!.then(() => (done = true));
+    set(ranges(h.node)[0], 8);
+    await Promise.resolve();
+    expect(done).toBe(false);
+    set(ranges(h.node)[0], 20);
+    await h.done;
+  });
+  it('the drawbars keep a slider each behind the bars, and meet the registration', async () => {
+    const h = FIGURES.drawbars(context(), 'drawbars-888');
+    expect(ranges(h.node)).toHaveLength(9);
+    set(ranges(h.node)[0], 8);
+    set(ranges(h.node)[1], 8);
     await h.done;
   });
 });
@@ -159,6 +187,18 @@ describe('the sums', () => {
     expect(room(4, false)).toEqual({ ceiling: 0.25, floor: -0.25 });
     expect(room(4, true).ceiling - room(4, true).floor).toBeCloseTo(0.5);
     expect(room(4, true).ceiling + room(4, true).floor).toBeCloseTo(-0.7);
+  });
+
+  it('count bounces that agree with Sabine', () => {
+    // A lecture hall of 2,000 m³ and 1,000 m² with 0.3 of the sound lost at each bounce.
+    expect(between(2000)).toBeCloseTo(8);
+    expect((bounces(0.3) * between(2000)) / 343).toBeCloseTo(sabine(2000, 300), 1);
+  });
+
+  it('swing the filter two octaves either way, with its peak at the cutoff', () => {
+    expect([cutoffAt(-1), cutoffAt(0), cutoffAt(1)]).toEqual([200, 800, 3200]);
+    expect(20 * Math.log10(lowpass(800, 800))).toBeCloseTo(12);
+    expect(lowpass(8000, 800)).toBeLessThan(0.02);
   });
 
   it('time an echo there and back', () => {

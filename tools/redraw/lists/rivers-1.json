@@ -1,0 +1,410 @@
+{
+ "title": "Rivers and the Salish Sea, lessons 1 to 9",
+ "intro": "The figures of the first nine lessons in the settled look: a hydrographic chart tinted by hand.",
+ "items": [
+  {
+   "course": "rivers",
+   "lesson": "watershed",
+   "id": "watershed-table",
+   "title": "A shower on the divide",
+   "marquee": false,
+   "purpose": "Find that a line along the high ground, the divide, decides which sea a shower's water reaches, by sending showers to both sides.",
+   "now": "The same sand table in pale chart colors with contour lines, so the divide shows as a line of high ground before any rain falls.",
+   "states": [
+    "click('Play'); await wait(3000)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "watershed",
+   "id": "watershed-paths",
+   "title": "Where the rain goes",
+   "marquee": false,
+   "purpose": "See that rain on a forest slope leaves three ways, and that nearly all of what reaches the stream goes through the ground, not over it.",
+   "now": "The slope is now a cut-open hillside in the chart's look, and the main path, through the soil, has the heaviest arrow.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "watershed",
+   "id": "watershed-year",
+   "title": "A year of water on the Cedar",
+   "marquee": false,
+   "purpose": "Work out why a warm winter with the same rain leaves less water in June: what falls as rain runs off in winter instead of waiting as snow.",
+   "now": "June is marked on the chart and the other winter is dashed behind the one you pick, so the missing summer water can be seen.",
+   "states": [
+    "click('Less water than usual'); click('Lock it in'); set(0, 26)",
+    "click('Less water than usual'); click('Lock it in'); click('Warm winter, like 2015'); set(0, 52)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "floods",
+   "id": "floods-discharge",
+   "title": "The block of water that passes in a second",
+   "marquee": false,
+   "purpose": "See why discharge is width times depth times speed, so that rises in depth and speed multiply.",
+   "now": "The river is drawn as the block of water that passes in one second, and the block grows as you widen, deepen or speed it.",
+   "states": [
+    "click('About 7 or 8 times'); click('Lock it in'); set(1, 3); set(2, 2.5)",
+    "click('About 7 or 8 times'); click('Lock it in'); set(0, 120); set(1, 6); set(2, 4)",
+    "click('About 7 or 8 times'); click('Lock it in'); set(0, 10); set(1, 0.5); set(2, 0.2)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "floods",
+   "id": "floods-rating",
+   "title": "The gauge and its rating curve",
+   "marquee": false,
+   "purpose": "See how a height read in a well becomes a flow, and why a foot of rise near flood stage adds far more water than a foot near the bottom.",
+   "now": "The gauge house is cut open beside its curve, and the curve now marks how much water one foot adds low down and high up.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "floods",
+   "id": "floods-dice",
+   "title": "A century of 1-in-100 years",
+   "marquee": false,
+   "purpose": "Work out that a 1-in-100 chance each year adds up to about one in four over a 30-year mortgage, and that floods keep no schedule.",
+   "now": "Each row is now 30 years, one mortgage, and the 26 percent answer stays hidden until you have guessed.",
+   "states": [
+    "click('About 1 in 4'); click('Lock it in'); set(0, 64)",
+    "click('About 1 in 4'); click('Lock it in'); set(0, 100); click('Roll 1,000 centuries')"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "baseflow",
+   "id": "baseflow-pores",
+   "title": "Water between the grains",
+   "marquee": false,
+   "purpose": "See that groundwater sits in the pores between grains, and that how much a ground holds and how freely it lets water move are two different things.",
+   "now": "The grains are larger and flatter, so the space between them and the paths water takes through it are easier to compare.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "baseflow",
+   "id": "baseflow-darcy",
+   "title": "Darcy's column",
+   "marquee": false,
+   "purpose": "Find that flow through a sand rises in step with the drop in head, and that the grain sets how much flow each meter of drop gives.",
+   "now": "The column and its drop in head are now drawn to one scale, so twice the drop looks like twice the drop.",
+   "states": [
+    "click('It doubles'); click('Lock it in'); set(0, 2)",
+    "click('It doubles'); click('Lock it in'); click('Clay'); set(0, 3)",
+    "click('It doubles'); click('Lock it in'); click('Gravel'); set(0, 0.2)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "baseflow",
+   "id": "baseflow-valley",
+   "title": "A creek, its aquifer and a well",
+   "marquee": true,
+   "purpose": "Work out when a well turns a creek that gains water from the ground into one that loses it: when it pumps more than the ground is feeding the creek.",
+   "now": "Marquee: a painted slice through the creek, the ground and the well. Each line is 2.5 liters a second, and a chart in the rock sets what the ground gives against what the well takes. No guess: you pump and watch.",
+   "states": [
+    "set(1, 12)",
+    "set(0, 14); set(1, 40)",
+    "set(0, 0); set(1, 20)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "sediment",
+   "id": "sediment-loads",
+   "title": "A river's three loads",
+   "marquee": false,
+   "purpose": "Tell the three loads apart by where they travel: dissolved everywhere, suspended thickest near the bed, bed load only along the bottom.",
+   "now": "The river is cut open on the dark ground, with the three loads told apart by where they travel.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "sediment",
+   "id": "sediment-hjulstrom",
+   "title": "Hjulstrom's chart",
+   "marquee": false,
+   "purpose": "Read from the chart why clay needs a faster current to start it than sand does, and why a grain already moving keeps going in a slower one.",
+   "now": "The three zones are flat washes with firm edges, and your grain and current stand on them as one dot.",
+   "states": [
+    "click('No, clay needs a faster current'); click('Lock it in'); await wait(900)",
+    "click('No, clay needs a faster current'); click('Lock it in'); click('Clay'); set(0, 2)",
+    "click('No, clay needs a faster current'); click('Lock it in'); click('Cobble'); set(0, 5)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "sediment",
+   "id": "sediment-table",
+   "title": "A dam on a river that carries sand",
+   "marquee": false,
+   "purpose": "See where a river's sand settles with no dam, with a dam, and after the dam comes out: where the water slows.",
+   "now": "Pale sand with contour lines and the first shoreline kept dashed, so you can see where sand has built up or gone.",
+   "states": [
+    "set(0, 120)",
+    "click('No dam'); set(0, 120)",
+    "click('Dam comes out'); set(0, 90)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "sediment",
+   "id": "sediment-delta",
+   "title": "The Elwha's delta",
+   "marquee": false,
+   "purpose": "Work out that a delta is a race between what the river brings and what the waves carry off, and so why it wore back under the dams and grew within years once they went.",
+   "now": "Two bars now show the race between what the river brings and what the waves take, and the other choice stays dashed on the chart.",
+   "states": [
+    "click('A few years'); click('Lock it in'); set(0, 1990)",
+    "click('A few years'); click('Lock it in'); set(0, 2014)",
+    "click('A few years'); click('Lock it in'); set(0, 2030); click('Dams stay in')"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "meanders",
+   "id": "meanders-teacup",
+   "title": "Tea leaves in a stirred cup",
+   "marquee": false,
+   "purpose": "See that the leaves gather in the middle because the slow bottom water is pushed inward, by a loop that hard stirring drives and gentle stirring hardly does.",
+   "now": "The slow loop across the cup is drawn in arrows long enough to read, and weakens visibly with a gentle stir.",
+   "states": [
+    "set(1, 2)",
+    "set(1, 20)",
+    "set(0, 0.2); set(1, 6)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "meanders",
+   "id": "meanders-pushes",
+   "title": "Two pushes, top and bottom",
+   "marquee": false,
+   "purpose": "See why only the bottom water goes inward: the pressure's push is the same at both depths, and the swirl's outward push is weak where friction slows the water.",
+   "now": "The two pushes are arrows to one scale at two depths, so the one that wins at the bottom is plain.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "meanders",
+   "id": "meanders-section",
+   "title": "A bend, from above and cut across",
+   "marquee": false,
+   "purpose": "Connect the teacup's loop to a river bend: fast water dives at the outside bank and cuts it, slow water at the bed carries sand to the inside.",
+   "now": "The bend from above and its cut face share colors and arrows, so fast water can be followed from one to the other.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "meanders",
+   "id": "meanders-migrate",
+   "title": "A river wandering over centuries",
+   "marquee": false,
+   "purpose": "Work out which way loops travel, and how the banks' strength sets how fast they move and when a loop is cut off.",
+   "now": "Old channels stay as fading brown lines and the first course is dashed, so the way the loops travel can be read off the map.",
+   "states": [
+    "click('Downstream'); click('Lock it in'); set(0, 120)",
+    "click('Downstream'); click('Lock it in'); set(0, 300)",
+    "click('Downstream'); click('Lock it in'); click('Forest roots'); set(0, 160)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "meanders",
+   "id": "meanders-braid",
+   "title": "Braid or meander",
+   "marquee": false,
+   "purpose": "Find that a steeper slope or more sediment pushes a river over the line from meandering to braiding.",
+   "now": "The river from above sits over the chart that sorts braided from meandering, with one orange dot linking them.",
+   "states": [
+    "set(0, 12); set(1, 7)",
+    "set(0, 1); set(1, 3)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "meanders",
+   "id": "meanders-avulsion",
+   "title": "A river jumps its channel",
+   "marquee": false,
+   "purpose": "See the cause of an avulsion: a river that has built its bed above the land beside it needs only a jam to send it to the low ground.",
+   "now": "Three cuts across the same valley in one scale show the raised bed, the jam and the new low channel.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "lake",
+   "id": "lake-density",
+   "title": "The weight of a liter of water",
+   "marquee": false,
+   "purpose": "Read why summer's warm top will not mix down: near 4 degrees water is heaviest, and each degree of warming makes more difference the warmer it is.",
+   "now": "Two one-degree steps are marked on the curve, to show that a degree matters more in warm water than in cold.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "lake",
+   "id": "lake-year",
+   "title": "Lake Washington through a year",
+   "marquee": true,
+   "purpose": "Work out when the lake mixes top to bottom: only when the top has cooled to the temperature of the bottom, late in the fall.",
+   "now": "Marquee: the lake cut open, its water in flat bands of 2 degrees, with a chart in the lakebed that follows the top and the bottom until they meet. No guess: you play the year and watch.",
+   "states": [
+    "set(0, 9.6)",
+    "set(0, 12)",
+    "set(1, 12); set(0, 6.5)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "lake",
+   "id": "lake-seiche",
+   "title": "The thermocline swings",
+   "marquee": false,
+   "purpose": "Work out which end the thermocline is pushed down at, and see it swing back and forth for days after the wind drops, far more than the surface does.",
+   "now": "Now on the dark ground with a record of the downwind end underneath, so the slow swings can be counted.",
+   "states": [
+    "click('Deeper downwind'); click('Lock it in')",
+    "click('Deeper downwind'); click('Lock it in'); set(1, 0.45)",
+    "click('Deeper downwind'); click('Lock it in'); click('The first 3 hours'); set(0, 12); set(1, 0.6)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "waves",
+   "id": "waves-orbits",
+   "title": "Under a passing wave",
+   "marquee": false,
+   "purpose": "See that water under a wave goes round and round, not along, that the loops die out by half a wavelength down, and that a wave feels the bottom only in water shallower than that.",
+   "now": "The loops are larger and the depth of half a wavelength is marked. The water now comes to rest after a few seconds, and a tap runs it again.",
+   "states": [
+    "set(1, 500); await wait(500)",
+    "set(1, 150); await wait(500)",
+    "set(0, 14); set(1, 1000)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "waves",
+   "id": "waves-fetch",
+   "title": "Wind, fetch and duration",
+   "marquee": false,
+   "purpose": "Work out that the smallest of three limits sets the waves: how hard the wind blows, over how much water and for how long.",
+   "now": "The three limits are bars on one scale and the shortest is picked out, so what holds the waves back is seen at once.",
+   "states": [
+    "click('The fetch'); click('Lock it in')",
+    "click('The fetch'); click('Lock it in'); set(0, 60); set(1, 1000); set(2, 1000)",
+    "click('The fetch'); click('Lock it in'); set(0, 10); set(1, 900); set(2, 100)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "waves",
+   "id": "waves-ebb",
+   "title": "Waves meeting an ebb",
+   "marquee": false,
+   "purpose": "See why an opposing current makes waves shorter and steeper until they break.",
+   "now": "A steepness bar under the waves fills toward the 1 in 7 where they break. Breaking waves no longer grow past what water can hold.",
+   "states": [
+    "click('Two or three knots'); click('Lock it in'); set(0, 1.5)",
+    "click('Two or three knots'); click('Lock it in'); set(0, 2.6)",
+    "click('Two or three knots'); click('Lock it in'); set(0, 3)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "tides",
+   "id": "tides-pull",
+   "title": "What is left of the Moon's pull",
+   "marquee": false,
+   "purpose": "Work out why there are two bulges: take the pull at the center from the pull everywhere, and what is left points outward on both sides.",
+   "now": "The leftover pull is drawn against a dashed ring for the water with no Moon, and the first view says how small the difference is: 3 percent.",
+   "states": [
+    "click('Away from the Moon'); click('Lock it in')",
+    "click('Away from the Moon'); click('Lock it in'); click('Minus the pull at the center')",
+    "click('Away from the Moon'); click('Lock it in'); click('What is left')"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "tides",
+   "id": "tides-turn",
+   "title": "Turning under two bulges",
+   "marquee": false,
+   "purpose": "See why the turning Earth gives a coast two high waters and two low ones each time round.",
+   "now": "The four hours of the tide stand round a chart of the pole, and a dashed Moon shows where it has got to a day later.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "tides",
+   "id": "tides-month",
+   "title": "Springs and neaps",
+   "marquee": false,
+   "purpose": "Work out when the Moon's and Sun's tides add and when they work against each other, and so why big tides come at new and full moon.",
+   "now": "The Moon's phases stand along the top of the chart, and a bar sets today's range against the Moon's tide alone.",
+   "states": [
+    "click('New moon and full moon'); click('Lock it in'); set(0, 7.5)",
+    "click('New moon and full moon'); click('Lock it in'); set(0, 14.75)",
+    "click('New moon and full moon'); click('Lock it in'); set(0, 29.53)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "inequality",
+   "id": "inequality-tilt",
+   "title": "The bulges tilt",
+   "marquee": true,
+   "purpose": "See why a place far from the equator gets one big high tide and one small one a day when the Moon stands north or south of the equator.",
+   "now": "Marquee: a painted Earth turns under the leaning bulges. The water over Seattle's circle is marked 1 and 2, and the same marks stand on the chart below.",
+   "states": [
+    "set(0, 24)",
+    "set(0, 24); set(1, 12.4)",
+    "set(0, -28); set(1, 19)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "inequality",
+   "id": "inequality-beat",
+   "title": "Two waves, nearly in step",
+   "marquee": false,
+   "purpose": "See how two waves of slightly different periods swell and shrink together, and how the difference sets the days between big swings.",
+   "now": "A mark stands over each day the two waves are back in step, so the days between big swings can be counted.",
+   "states": [
+    "set(0, 12.42)",
+    "set(0, 12)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "inequality",
+   "id": "inequality-sum",
+   "title": "Four waves make a day",
+   "marquee": false,
+   "purpose": "Work out how adding once-a-day waves to twice-a-day ones splits the two lows until only one is left.",
+   "now": "The higher low of each day is now a hollow dot, so you can follow it climbing until it is gone, and days with one low are shaded.",
+   "states": [
+    "click('One deepens, the other climbs until it vanishes'); click('Lock it in'); click('Seattle')",
+    "click('One deepens, the other climbs until it vanishes'); click('Lock it in'); click('Seattle'); set(2, 2); set(3, 1.6)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "inequality",
+   "id": "inequality-machine",
+   "title": "The tide machine",
+   "marquee": false,
+   "purpose": "See how a machine adds waves: each wheel turns at its own rate and one wire passes on the sum.",
+   "now": "Each wheel now shows the height it adds, and the four add up beside the pen, so the machine can be checked by hand.",
+   "states": [
+    "set(0, 30)",
+    "set(0, 96)"
+   ]
+  }
+ ]
+}

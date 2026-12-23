@@ -99,6 +99,14 @@ export class Engine {
     return this.timer != null;
   }
 
+  /** How far the loop has got as it is heard, in seconds from its top, or null when nothing plays. For a picture to follow. */
+  get place(): number | null {
+    if (!this.playing || !this.loop) return null;
+    const { duration } = this.loop;
+    const gone = this.now - this.latency - this.passStart;
+    return ((gone % duration) + duration) % duration;
+  }
+
   get current(): number {
     return this.selected;
   }

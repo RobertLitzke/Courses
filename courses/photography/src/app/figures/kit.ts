@@ -52,6 +52,9 @@ export type ColorKey = keyof typeof COL;
 /** The slider coloured by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
 export const { slider, prose, tint } = courseKit(COL);
 
+/** A shutter time in words: 1/250 s, 0.5 s, 2 s. */
+export const seconds = (t: number): string => (t >= 0.3 ? `${Number(t.toFixed(1))} s` : `${shutterLabel(t)} s`);
+
 /** A slider over the settings the camera really offers, one stop at a time. */
 const stepSlider = (label: string, steps: readonly number[], value: number, show: (v: number) => string, onInput: (v: number) => void, color: ColorKey): Slider =>
   slider(label, { steps, value, show, onInput, color });
@@ -60,7 +63,7 @@ export const apertureSlider = (value: number, onInput: (v: number) => void) =>
   stepSlider('Aperture', APERTURE_STEPS, value, apertureLabel, onInput, 'aperture');
 
 export const shutterSlider = (value: number, onInput: (v: number) => void) =>
-  stepSlider('Shutter', SHUTTER_STEPS, value, (t) => `${shutterLabel(t)} s`, onInput, 'time');
+  stepSlider('Shutter', SHUTTER_STEPS, value, seconds, onInput, 'time');
 
 export const isoSlider = (value: number, onInput: (v: number) => void) =>
   stepSlider('ISO', ISO_STEPS, value, (v) => String(v), onInput, 'sensor');

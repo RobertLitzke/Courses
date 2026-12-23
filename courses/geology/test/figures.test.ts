@@ -188,7 +188,6 @@ describe('figures', () => {
 
   it('lesson 11: a steeper slab brings the volcanoes nearer the trench', async () => {
     const slab = FIGURES.slab(context(), 'close');
-    guess(slab.node, 'Closer to the trench');
     setSlider(slab.node, 0, 60);
     await expect(slab.done).resolves.toBeUndefined();
   });
@@ -275,7 +274,7 @@ describe('figures', () => {
   });
   it('lesson 16: no landform pops up when the ice melts, and the ice is gone after', () => {
     const rebound = FIGURES.rebound(context(), 'raised');
-    const crust = () => rebound.node.querySelectorAll('polygon[fill="#c9a98a"]').length;
+    const crust = () => rebound.node.querySelectorAll('polygon[fill="#cdb07f"]').length;
     const ice = () => rebound.node.querySelectorAll('polygon[fill="#e3f0f7"]').length;
     const before = crust();
     setSlider(rebound.node, 0, 2200);
@@ -490,8 +489,9 @@ describe('figures', () => {
     setSlider(marsh.node, 0, 2000);
     await expect(marsh.done).resolves.toBeUndefined();
     const blast = FIGURES.blast(context(), 'blasted');
-    guess(blast.node, 'Explode, sideways through the gap');
     setSlider(blast.node, 0, 59);
+    expect(blast.node.textContent).toContain('62%');
+    setSlider(blast.node, 0, 109);
     await expect(blast.done).resolves.toBeUndefined();
     expect(blast.node.textContent).toContain('largest landslide');
   });
@@ -514,7 +514,6 @@ describe('figures', () => {
     setSlider(liq.node, 1, 30);
     await expect(liq.done).resolves.toBeUndefined();
     const built = FIGURES['bluff-builder'](context(), 'built');
-    guess(built.node, 'The sand and peat at the bottom');
     setSlider(built.node, 0, 70);
     expect(built.node.textContent).toContain('sea stands about');
     setSlider(built.node, 0, 100);

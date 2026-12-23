@@ -5,12 +5,13 @@
 // lesson's JSON.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
 import { span, words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, pills, player, slider, type FigureFactory } from './kit';
-import { NIGHT } from './look';
+import { LOOK, NIGHT } from './look';
+import { batAbove, front, glowDot } from './parts';
 import { COLS, H, HALF, paintRecord, paintRoom, ROOM, W, WIRES, X0, X1 } from './wire-room-art';
 
 const CREAM = '#f6eeff';
@@ -173,32 +174,28 @@ export const wireRoomFigure = figure(['senses'], (ctx, t) => {
 
 // ---- A call and its echo (still) ------------------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: an echo is faint because nearly
+ * all of the call goes past the wire, and the little that bounces spreads out
+ * again on its way back.
+ */
 export const darkEchoStill = () => {
-  const s = still(W, 170);
-  const bx = 60;
-  const by = 90;
-  const wx = 300;
-  const parts: SVGElement[] = [];
-  // The call spreads out from the bat as rings of sound.
-  for (let i = 1; i <= 6; i++) {
-    const r = i * 34;
-    parts.push(svg('path', { d: `M${bx + r * 0.8},${by - r * 0.6} A${r},${r} 0 0 1 ${bx + r * 0.8},${by + r * 0.6}`, fill: 'none', stroke: COL.call, 'stroke-width': 1.6, opacity: 1 - i * 0.12 }));
-  }
-  // A little of it comes back from the wire.
-  for (let i = 1; i <= 3; i++) {
-    const r = i * 30;
-    parts.push(svg('path', { d: `M${wx - r * 0.8},${by - r * 0.5} A${r},${r} 0 0 0 ${wx - r * 0.8},${by + r * 0.5}`, fill: 'none', stroke: COL.echo, 'stroke-width': 1.6, 'stroke-dasharray': '4 3', opacity: 0.9 - i * 0.2 }));
-  }
-  parts.push(
-    line(wx, 14, wx, 160, COL.ink, 1.5),
-    small(wx + 6, 26, 'a wire', { bold: true }),
-    small(wx + 6, 38, 'about 1 mm thick', { soft: true }),
-    svg('path', { d: `M${bx - 18},${by - 3} Q${bx - 8},${by - 16} ${bx},${by - 3} Q${bx + 8},${by - 16} ${bx + 18},${by - 3} L${bx + 8},${by + 6} L${bx},${by + 2} L${bx - 8},${by + 6} Z`, fill: COL.bat }),
-    label(bx + 110, 22, 'the call goes out', { fill: COL.call, bold: true, size: 'small' }),
-    label(wx - 60, 150, 'a faint echo comes back', { fill: COL.echo, bold: true, size: 'small', anchor: 'middle' }),
-    small(10, 164, 'Seen from above. Most of the call passes the wire by.', { soft: true }),
+  const s = LOOK.still(W, 222, LOOK.dusk);
+  const [bx, wx, y] = [62, 292, 104];
+  s.svg.append(
+    // The call: one wavefront, drawn at five moments, wider and weaker each time, and on past the wire.
+    ...[34, 82, 134, 186].map((r, i) => front(bx, y, r, NIGHT.call, 1.5 - i * 0.22, 0, 0.66 - i * 0.1, 1)),
+    ...[286, 322].map((r, i) => front(bx, y, r, NIGHT.call, 0.75 - i * 0.2, 0, 0.23, 1)),
+    // What comes back, from the wire alone.
+    ...[24, 56, 92, 132].map((r, i) => front(wx, y, r, NIGHT.echo, 1.05 - i * 0.24, Math.PI, 0.5, 0)),
+    glowDot(wx, y, 3.4, NIGHT.echo),
+    batAbove(bx - 14, y, 1.05),
+    LOOK.cream(58, 27, 'the call goes out', { color: NIGHT.call }),
+    ...LOOK.tag([wx, y - 6], [wx + 8, 27], 'a wire', ['about 1 mm thick'], { dusk: true, anchor: 'middle' }).slice(3),
+    svg('path', { d: `M${wx},${y - 10} V48`, stroke: LOOK.color.cream, 'stroke-width': 1.3, opacity: 0.8 }),
+    LOOK.cream(wx - 100, 184, 'a faint echo comes back', { color: NIGHT.echo, anchor: 'middle' }),
+    LOOK.pale(200, 208, 'Most of the call passes the wire by.', { anchor: 'middle' }),
   );
-  s.svg.append(...parts);
   return { node: s.node };
 };
 

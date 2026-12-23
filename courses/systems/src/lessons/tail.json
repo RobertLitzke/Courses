@@ -114,7 +114,7 @@
         {
           "type": "diagram",
           "id": "tail-partition",
-          "caption": "Two ways to split an index over four shards, for the query \"rain coffee\". Left, by document: each shard holds every word for a quarter of the pages, so the query goes to all four shards and each sends back a few results. Right, by word: each shard holds the full lists for some of the words, so the query goes to two shards, which must send their entire lists over the network."
+          "caption": "Two ways to split an index over four shards, for the query \"rain coffee\". Above, by document: each shard holds every word for a quarter of the pages, so the query goes to all four shards and each sends back a few results. Below, by word: each shard holds the full lists for some of the words, so the query goes to two shards, which must send their entire lists over the network."
         },
         {
           "type": "text",

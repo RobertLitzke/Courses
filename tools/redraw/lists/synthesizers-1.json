@@ -1,0 +1,347 @@
+{
+ "title": "Synthesizers",
+ "intro": "Phosphor and front panel. Waves and spectra glow as beams on a dark instrument screen. Everything else is printed on a cool gray faceplate.",
+ "items": [
+  {
+   "course": "synthesizers",
+   "lesson": "timbre",
+   "id": "harmonics",
+   "title": "Built from harmonics",
+   "states": [
+    "click('Only the odd ones');click('Lock it in');",
+    "click('Only the odd ones');click('Lock it in');set(0,9);",
+    "click('Only the odd ones');click('Lock it in');click('Saw');set(0,16);"
+   ],
+   "purpose": "Work out that a wave's shape is a list of harmonics and their sizes, and which ones each of the four shapes needs.",
+   "now": "The sines being added now show faintly behind their sum, so you can see the corners being built. The bars and the guess are unchanged, and empty slots mark the harmonics a shape leaves out."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "beats",
+   "id": "beats",
+   "title": "Two tones beating",
+   "states": [
+    "click('One note that swells 3 times a second');click('Lock it in');",
+    "click('One note that swells 3 times a second');click('Lock it in');set(0,0);",
+    "click('One note that swells 3 times a second');click('Lock it in');set(0,8);"
+   ],
+   "purpose": "Work out why there is a swell at all: the two tones go in and out of step as many times a second as they are hertz apart.",
+   "now": "Both tones are drawn above their sum, with dotted lines where they fall in step, so the cause of each swell is visible. The sum stays hidden until the guess is in; before, it gave the answer away."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "bells",
+   "id": "sidebands",
+   "title": "FM’s sidebands",
+   "states": [
+    "set(0,3);",
+    "click('×3.5');set(0,2);",
+    "click('×1.4');set(0,6);"
+   ],
+   "purpose": "Work out why one ratio sounds like a note and another like a bell: whether the new lines land on the note's harmonics or between them.",
+   "now": "The wave itself is drawn above its spectrum, an arrow measures the spacing of the lines, and a line folded back from below zero is named."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "echo",
+   "id": "echo",
+   "title": "A clap and a wall",
+   "marquee": true,
+   "states": [
+    "set(0,9);",
+    "set(0,40);",
+    "click('▶ Clap');set(0,100);await wait(2600);"
+   ],
+   "purpose": "Work out that an echo is only a delay, set by the distance there and back, and that a short enough one is not heard as an echo.",
+   "now": "Now a scene to play with, and no guess. The clap spreads to the wall and comes back seven times slower than life, and lands on the line of time below as a wave you can compare with the 50 ms window."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "random",
+   "id": "sh",
+   "marquee": true,
+   "title": "Sample and hold",
+   "states": [
+    "set(0,1);",
+    "click('▶ Hear it on a filter');set(0,5);await wait(700);"
+   ],
+   "purpose": "Work out that a held random value becomes a held filter setting, so the clock's speed decides whether you hear blips or a gargle.",
+   "now": "The filter the staircase moves is now drawn under it, jumping at every tick in time with the sound. Before, only the staircase was shown."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "cycle",
+   "id": "cycle",
+   "title": "The envelope that repeats",
+   "states": [
+    "click('Loop');",
+    "click('Run free');set(2,4);"
+   ],
+   "purpose": "Tell the three modes apart by where each cycle starts: at a note, or wherever it happens to be.",
+   "now": "Same chart. Dashed lines join each note to the cycle it starts, and the notes turn hollow when the envelope ignores them."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "pressure",
+   "id": "curve",
+   "title": "The velocity curve",
+   "states": [
+    "click('Soft');",
+    "click('Hard');set(1,5);"
+   ],
+   "purpose": "See that one strike gives three different numbers depending on the curve, and so a dull or a bright note.",
+   "now": "Same chart. The strike now runs up to the curve, across to its number and on to the brightness bar in one line."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "glide",
+   "id": "slide",
+   "title": "Glide and legato",
+   "states": [
+    "set(1,4);",
+    "click('Legato');set(1,3);"
+   ],
+   "purpose": "See that glide and a new start are two separate things, and that in Legato mode the way a note is played decides both.",
+   "now": "Same two charts. Marks under the loudness show every new start, so the one that goes missing in Legato is easy to find."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "arp",
+   "id": "roll",
+   "title": "What an arpeggiator plays",
+   "states": [
+    "click('Order');set(2,2);",
+    "click('Random');set(1,3);set(2,2);"
+   ],
+   "purpose": "Work out what each setting does to the same three held keys: which comes next, how high it climbs and how fast it goes.",
+   "now": "Same piano roll, with the held keys' rows colored, a line through the order of the notes, and notes that stay readable at three octaves. Random used to leave some notes off the drawing."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "macros",
+   "id": "engines",
+   "title": "Three engines, three knobs",
+   "states": [
+    "set(0,5);set(2,6);",
+    "click('Fold');set(0,6);",
+    "click('Supersaw');set(0,7);set(1,8);set(2,10);"
+   ],
+   "purpose": "Work out what job each knob has in the engine that is on, from what it does to the wave and its harmonics.",
+   "now": "Same wave and bars, the wave on a scope and the harmonics on a ruled chart, with the octave below and the extra saws named."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "tables",
+   "id": "table",
+   "marquee": true,
+   "title": "A wavetable, scanned",
+   "states": [
+    "set(0,10);",
+    "set(0,28);"
+   ],
+   "purpose": "Work out that a table is a path through many recipes of harmonics, and that the knob is a place on that path.",
+   "now": "The eight frames are now a surface of light, with the real blends between them drawn in. The wave that is playing burns brightest and slides up the table as you turn the knob."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "organ",
+   "id": "drawbars",
+   "title": "Nine drawbars",
+   "states": [
+    "set(0,8);set(1,8);",
+    "set(3,6);set(6,4);set(8,8);"
+   ],
+   "purpose": "Mix a sound the organist's way, one sine a bar, and read the registration off the bars.",
+   "now": "You pull the bars themselves instead of nine sliders under a picture, so it fits one screen. A new row gives each bar's pitch against the note's. The keyboard still works them."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "pluck",
+   "id": "string",
+   "title": "A string from a delay line",
+   "states": [
+    "set(0,6);",
+    "set(0,45);"
+   ],
+   "purpose": "Work out how averaging, trip after trip, turns noise into a tone that gets rounder and quieter.",
+   "now": "The loop is printed round the scope: out of the line, through the averaging and back in. The wave and the level chart are kept."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "vocoder",
+   "id": "vocoder",
+   "title": "A voice in bands",
+   "states": [
+    "set(0,0);",
+    "set(0,2);click('ee');",
+    "set(0,3);click('Noise');"
+   ],
+   "purpose": "Work out how many bands it takes before a vowel's two formants can be seen in the levels, and so heard in the synth.",
+   "now": "The formants are named, and the voice's shape is dashed over what comes out, so you can see how closely it follows."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "samples",
+   "id": "alias",
+   "title": "Sampled too slowly",
+   "states": [
+    "set(0,7);",
+    "set(0,13);"
+   ],
+   "purpose": "Work out that the dots are all a recording keeps, so a tone above half the sample rate comes back as a lower one.",
+   "now": "A new scale under the wave shows where the tone goes in and where it lands, folded back at half the sample rate. Frequencies are now exact, so the two add up."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "grains",
+   "id": "grains",
+   "title": "A cloud of grains",
+   "states": [
+    "set(1,0);set(2,10);",
+    "set(1,10);"
+   ],
+   "purpose": "See the three choices a grains engine makes: where the grains come from, how long each is and how many overlap.",
+   "now": "Same two charts on scopes. The part of the sample in use lights up, and grains no longer run off the edge."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "rooms",
+   "id": "room",
+   "marquee": true,
+   "title": "Sabine’s law",
+   "states": [
+    "set(0,0);click('Curtains and cushions');",
+    "set(0,4);click('Tile and plaster');"
+   ],
+   "purpose": "Work out why size and softness set how long a room rings: how far a sound goes between bounces, and how much each one takes.",
+   "now": "The room is drawn, with a person for scale, and one path of the clap fades a little at every wall while the decay plays out below. The sum in the text is now right for the largest and smallest rooms."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "timbre",
+   "id": "sound",
+   "title": "Sounds to compare",
+   "states": [
+    "click('▶ Bright buzz');await wait(900);"
+   ],
+   "purpose": "Hear two or three sounds side by side, and see how their waves and spectra differ, before there is anything to turn.",
+   "now": "The buttons sit on the faceplate and the scope is a proper screen: a teal wave, orange harmonics, and a scale under each."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "timbre",
+   "id": "synth",
+   "title": "The live synth: one control",
+   "states": [
+    "click('Play yours');await wait(900);"
+   ],
+   "purpose": "Turn one control and see what it did to the wave and its harmonics as you hear it.",
+   "now": "The live synth is now a light faceplate with a dark screen set in it. Every control, sound and saved patch is as before. The screen has names and scales, which it never had."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "vowels",
+   "id": "synth",
+   "nth": 2,
+   "title": "The live synth: a pad",
+   "states": [
+    "click('Play yours');await wait(900);"
+   ],
+   "purpose": "Find two settings at once by dragging, and see and hear the peak move.",
+   "now": "The pad is a small dark screen with the spot you are on lit."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "order",
+   "id": "synth",
+   "nth": 1,
+   "title": "The live synth: the signal chain",
+   "states": [
+    "click('First');await wait(700);"
+   ],
+   "purpose": "Work out that the same boxes in another order make another sound.",
+   "now": "The chain is printed as boxes on the faceplate, the drive in red where it always means clipping."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "order",
+   "id": "synth",
+   "nth": 4,
+   "title": "The live synth: the whole panel",
+   "states": [
+    "click('▶ The wash');await wait(700);"
+   ],
+   "purpose": "Find which knobs differ from a sound you can hear.",
+   "now": "The modules are grouped by printed brackets, as on a real panel, and the knobs sit closer, so the panel is about a fifth shorter."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "silent",
+   "id": "synth",
+   "nth": 3,
+   "title": "The live synth: the signal strip",
+   "states": [
+    "click('Play yours');await wait(900);"
+   ],
+   "purpose": "Work out where a silent sound dies: at the sources, the filter or the amplifier.",
+   "now": "Each box in the strip now has a level meter as well as its number."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "matrix",
+   "id": "synth",
+   "title": "The live synth: the matrix",
+   "states": [
+    "const turn=(k,n)=>{for(let i=0;i<n;i++)f.querySelector('.knob-control').dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));};const at=(i)=>f.querySelectorAll('.mx-cell')[i].click();at(8);turn('ArrowRight',2);at(9);turn('ArrowRight',3);at(1);turn('ArrowLeft',2);"
+   ],
+   "purpose": "Route a source to a destination and hear it, with the direction and the amount in the square.",
+   "now": "Squares in use are filled, and negative ones are orange with a dashed edge as well as a minus sign."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "macros",
+   "id": "synth",
+   "title": "The live synth: engines",
+   "states": [
+    "f.querySelectorAll('.knob-control')[0].dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await wait(900);"
+   ],
+   "purpose": "Try the same three knobs in another engine.",
+   "now": "As the other live synths."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "sequencer",
+   "id": "seq",
+   "title": "The step sequencer",
+   "states": [
+    "const t=f.querySelectorAll('[data-tap]');t[13*8+2].dispatchEvent(new MouseEvent('click',{bubbles:true}));await wait(50);const u=f.querySelectorAll('[data-tap]');u[128+32+13].dispatchEvent(new MouseEvent('click',{bubbles:true}));",
+    "click('Play');await wait(1500);"
+   ],
+   "purpose": "See a line of notes as sixteen places to fill, and hear what an accent, a slide or a tie does to its note.",
+   "now": "A light now follows the step you hear. Beats are numbered and notes named with their octave, a slide is a line into the next note, a tie draws the note on, and each mark has a sign as well as a color."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "lanes",
+   "id": "seq",
+   "title": "The sequencer with a cutoff lane",
+   "states": [
+    "const lane=f.querySelector('.seq-lane');const r=lane.getBoundingClientRect();const go=(t,k,v)=>lane.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:1,clientX:r.left+r.width*k,clientY:r.top+r.height*v}));f.querySelector('.seq-grid').setPointerCapture=()=>{};go('pointerdown',0.03,0.9);for(let i=0;i<16;i++)f.querySelector('.seq-grid').dispatchEvent(new PointerEvent('pointermove',{pointerId:1,clientX:r.left+r.width*(i+0.5)/16,clientY:r.top+r.height*(0.9-i*0.05)}));"
+   ],
+   "purpose": "Draw the filter's moves step by step and hear them follow.",
+   "now": "The lane has a scale in octaves, and its bars are the filter's violet."
+  },
+  {
+   "course": "synthesizers",
+   "lesson": "lanes",
+   "id": "seq",
+   "nth": 1,
+   "title": "The sequencer with spice and dice",
+   "states": [
+    "click('50%');click('⚂ Dice');"
+   ],
+   "purpose": "Hear a pattern vary a little without being rewritten.",
+   "now": "As the sequencer."
+  }
+ ]
+}

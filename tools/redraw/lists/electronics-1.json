@@ -1,0 +1,295 @@
+{
+  "title": "Circuitry, part 1",
+  "intro": "Sources, power, diodes, switches and amplifiers in the Circuitry look.",
+  "items": [
+    {
+      "course": "electronics",
+      "lesson": "sources",
+      "id": "divider",
+      "title": "Make 3 V from 9 V",
+      "purpose": "Work out that two resistors in a line share the battery in the ratio of their resistances, so 2 kΩ over 1 kΩ gives a third.",
+      "now": "The same circuit in the new look, with each resistor's volts printed beside it and a column of volts that shows the 9 V being split, with 3 V marked as the target.",
+      "states": [
+        "set(0, 10); set(1, 2)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "sources",
+      "id": "pot",
+      "title": "A divider you can turn",
+      "purpose": "Work out that a pot is one divider whose tap slides: the total stays 10 kΩ and only the share below the wiper changes.",
+      "now": "The pot is now drawn as one strip with an arrow that slides along it, and a knob that turns with it. Before, it was two fixed resistors and nothing seemed to move. Turning it up now raises the voltage, as a volume knob does.",
+      "states": [
+        "set(0, 50)",
+        "set(0, 90)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "sources",
+      "id": "sag",
+      "title": "The divider sags",
+      "purpose": "Work out that a load pulls a divider down unless its own resistors are small, and that small ones cost current from the battery.",
+      "now": "Same circuit, with a column that marks the output both with and without the load, so the sag is a gap you can see instead of two numbers in the text.",
+      "states": [
+        "f.querySelector('.switch').dispatchEvent(new MouseEvent('click'))",
+        "set(0, 8); set(1, 4); f.querySelector('.switch').dispatchEvent(new MouseEvent('click'))"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "sources",
+      "id": "mystery-box",
+      "title": "What is in the box?",
+      "purpose": "Work out what is inside a sealed source from two readings: open gives the volts, shorted gives the current that the inside resistance allows.",
+      "now": "The chart has a proper scale, the latest reading is ringed, and the box shows what is joined across it: nothing, a wire or a load.",
+      "states": [
+        "click('Short it'); click('Load it'); set(1, 9); set(2, 20)",
+        "click('Box 3'); click('Short it'); set(0, 20); set(0, 14); set(0, 10)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "sources",
+      "id": "wrong-value",
+      "title": "A wrong resistor",
+      "purpose": "Work out from three voltage drops in series which resistor does not have the value printed beside it.",
+      "now": "The same fault hunt in the new look, with the meter and the labels clear of each other.",
+      "states": [
+        "const h=f.querySelectorAll('polyline[stroke=transparent]'); click('Hint (costs a probe)'); h[1].dispatchEvent(new MouseEvent('click')); h[3].dispatchEvent(new MouseEvent('click'))"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "power",
+      "id": "heat",
+      "title": "A resistor past its rating",
+      "marquee": true,
+      "purpose": "Work out why twice the volts makes four times the heat, and how soon a small resistor passes its rating.",
+      "now": "A painted board with a resistor that glows, chars and smokes. The guess is gone: a square as wide as the volts and as tall as the amps shows the heat as its area, with the quarter that half the volts would make and the rating dashed on it.",
+      "states": [
+        "set(0, 5)",
+        "set(0, 9)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "power",
+      "id": "battery-time",
+      "title": "How long will it run?",
+      "purpose": "Work out running time: volts times amp-hours is the energy stored, and the load says how fast it goes.",
+      "now": "The stored energy is cut into what the load takes each hour, one slice for each cell of the clock, so 84 divided by 20 can be counted. Before, the tank was a plain green block whichever load was picked.",
+      "states": [
+        "click('About 4 hours'); click('Lock it in')",
+        "click('About 4 hours'); click('Lock it in'); click('LED lights')",
+        "click('About 4 hours'); click('Lock it in'); click('Fridge')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "power",
+      "id": "long-wire",
+      "title": "A pump at the end of a long cable",
+      "purpose": "Work out why a long thin cable starves a pump, and why raising the voltage beats buying copper.",
+      "now": "The cable is drawn thicker for a thicker gauge and reddens as it heats, and the volts lost each way are printed on it. A bug kept the colors on the 48 V scale, so at 12 V everything looked blue.",
+      "states": [
+        "click('6 mm²')",
+        "click('48 V system'); click('1.5 mm²')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "power",
+      "id": "fuse",
+      "title": "What a fuse protects",
+      "purpose": "Work out that a fuse has to sit above the running current and at or below what the cable can carry.",
+      "now": "A scale of amps in the middle of the circuit shows the current, the fuse and the cable's 20 A limit side by side, which is what the choice turns on.",
+      "states": [
+        "click('Motor jams')",
+        "click('15 A fuse'); click('Cable shorts')",
+        "click('5 A fuse')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "power",
+      "id": "matching",
+      "title": "The load that gets the most power",
+      "purpose": "Work out that the most power reaches a load equal to the resistance inside the source, and that half is wasted there.",
+      "now": "Both curves now have a scale, and both are marked at the chosen load, so the peak and the half that is wasted can be read off.",
+      "states": [
+        "set(0, 4)",
+        "set(0, 16)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "power",
+      "id": "bad-joint",
+      "title": "A lamp that glows dull",
+      "purpose": "Work out from voltage drops along the cable which short stretch is taking volts it should not.",
+      "now": "The same fault hunt in the new look.",
+      "states": [
+        "const h=f.querySelectorAll('polyline[stroke=transparent]'); h[1].dispatchEvent(new MouseEvent('click')); h[3].dispatchEvent(new MouseEvent('click')); click('Mark the fault'); h[2].dispatchEvent(new MouseEvent('click'))"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "diodes",
+      "id": "diode-iv",
+      "title": "The bent curve of a diode",
+      "purpose": "Work out that a diode passes almost nothing until its knee and then a great deal, and that the knee sits at a different voltage for each kind and moves as it warms.",
+      "now": "Each kind you have tried stays on the chart and is named in a key; before, the older curves were faint lines with no names. A reading off the top of the chart is now an arrow.",
+      "states": [
+        "click('stays near zero, then shoots up'); click('Lock it in')",
+        "click('stays near zero, then shoots up'); click('Lock it in'); click('Germanium'); click('Red LED'); click('Blue LED'); set(0, 3.2)",
+        "click('stays near zero, then shoots up'); click('Lock it in'); click('Schottky'); click('Log scale'); set(1, 80)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "diodes",
+      "id": "led-resistor",
+      "title": "A resistor for an LED",
+      "purpose": "Work out the resistor from what is left over: the LED keeps about 2 V, the resistor takes the other 7, and its size sets the current.",
+      "now": "The volts each part takes are printed beside it, and a scale of milliamps shows where the current falls against the 10 to 20 mA the LED wants.",
+      "states": [
+        "set(0, 12)",
+        "set(0, 24)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "diodes",
+      "id": "reverse",
+      "title": "A battery in backwards",
+      "purpose": "Work out that a diode in series saves a pedal from a backwards battery and what it costs in volts the rest of the time.",
+      "now": "The battery is really drawn turned round, the volts the diode takes and the pedal gets are printed beside them, and the pedal shows when it would be destroyed.",
+      "states": [
+        "click('Battery in backwards')",
+        "click('Battery in backwards'); click('Silicon diode')",
+        "click('Schottky diode')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "switches",
+      "id": "bjt-switch",
+      "title": "A small current steers a big one",
+      "marquee": true,
+      "purpose": "Work out that a small base current lets through a much larger one until the lamp can take no more, and that a transistor left half on is the one that gets hot.",
+      "now": "A painted board: the lamp, a transistor that glows red when it is half on, and a base resistor whose color bands change with its value. Both currents are printed on their own copper.",
+      "states": [
+        "click('1 MΩ')",
+        "click('22 kΩ')",
+        "click('4.7 kΩ')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "switches",
+      "id": "mosfet-switch",
+      "title": "A pump from 3.3 V",
+      "purpose": "Work out that a MOSFET answers to the voltage on its gate, and that 3.3 V only half opens a standard one, which then burns the difference.",
+      "now": "A chart beside the circuit shows how much each kind lets through at every gate voltage, once the guess is in, so 3.3 V can be seen landing on the slope of one and the flat of the other.",
+      "states": [
+        "click('runs fully'); click('Lock it in')",
+        "click('runs fully'); click('Lock it in'); click('Logic-level MOSFET')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "switches",
+      "id": "relay",
+      "title": "The kick when a relay lets go",
+      "purpose": "Work out why a coil switched off suddenly drives the collector to hundreds of volts, and how a diode gives its current a way round.",
+      "now": "The scope marks when the relay is switched off and the 40 V the transistor is rated for, so the kick can be judged against it. The current through the diode now shows; a bug had hidden it.",
+      "states": [
+        "click('Switch the relay off')",
+        "click('Flyback diode'); click('Switch the relay off')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "switches",
+      "id": "blinker",
+      "title": "Two transistors taking turns",
+      "purpose": "Work out how a capacitor passes one collector's fall to the other base and holds that transistor off, so the capacitor sets the time.",
+      "now": "In the new look, with the two capacitors on sliders instead of ten buttons, so the drawing and its controls fit one phone screen, and a shorter explanation.",
+      "states": [
+        "click('drops 7 V with it, to well below ground'); click('Lock it in'); await wait(2500)",
+        "click('drops 7 V with it, to well below ground'); click('Lock it in'); set(0, 1); set(1, 3); await wait(2800)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "switches",
+      "id": "shorted-transistor",
+      "title": "A lamp that will not go out",
+      "purpose": "Work out from the base and collector voltages that the transistor is on with nothing telling it to be.",
+      "now": "The same fault hunt in the new look. The control's battery no longer has a wire drawn through it.",
+      "states": [
+        "const h=f.querySelectorAll('polyline[stroke=transparent]'); h[2].dispatchEvent(new MouseEvent('click')); h[5].dispatchEvent(new MouseEvent('click'))"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "amplifiers",
+      "id": "bias",
+      "title": "Halfway on",
+      "purpose": "Work out how the base voltage sets the current through Re, and that current through Rc sets where the collector rests.",
+      "now": "A column beside the circuit shows where the collector sits between 0 and 9 V, with the target marked, and the current through Rc is printed beside it.",
+      "states": [
+        "set(0, 8)",
+        "set(0, 15)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "amplifiers",
+      "id": "gain",
+      "title": "A small wiggle in, a bigger one out",
+      "purpose": "Work out that the same current through a larger resistor makes a larger, upside-down swing, set by Rc over Re, until it runs out of supply.",
+      "now": "The scope is now a graph on the drafting sheet, with the input dashed and both lines named in a key.",
+      "states": [
+        "click('About 0.47 V each way, upside down'); click('Lock it in')",
+        "click('About 0.47 V each way, upside down'); click('Lock it in'); set(0, 1)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "amplifiers",
+      "id": "follower",
+      "title": "A stage that only buys current",
+      "purpose": "Work out why a weak source loses most of its signal into a heavy load, and what a follower between them saves.",
+      "now": "The pickup's own signal is dashed behind the one that reaches the load, so what is lost can be seen. The follower's reading was wrong (2.5 V from a 1 V signal, a start-up blip) and its wave was clipped; both are fixed.",
+      "states": [
+        "click('Through a follower')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "amplifiers",
+      "id": "opamp-gain",
+      "title": "Two resistors set the gain",
+      "purpose": "Work out that the op-amp drives its output until the feedback matches the input, so 1 + Rf / Rg sets the gain until the output runs out of supply.",
+      "now": "In the new look, with the input and output named under the graph and a shorter explanation.",
+      "states": [
+        "click('Rf 10 kΩ')",
+        "click('Rf 100 kΩ')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "amplifiers",
+      "id": "bridged-emitter",
+      "title": "An amplifier that barely works",
+      "purpose": "Work out from the base, emitter and collector voltages which resistor has been bridged.",
+      "now": "The same fault hunt in the new look, with the meter moved off the circuit.",
+      "states": [
+        "const h=f.querySelectorAll('polyline[stroke=transparent]'); h[7].dispatchEvent(new MouseEvent('click')); h[8].dispatchEvent(new MouseEvent('click'))"
+      ]
+    }
+  ]
+}

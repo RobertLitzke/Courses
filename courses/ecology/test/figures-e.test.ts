@@ -34,7 +34,6 @@ describe('part E', () => {
     expect(name(PLACES[2])).toBe('Temperate grassland or desert');
     expect(name(PLACES[4])).toBe('Tropical seasonal forest');
     const m = FIGURES.mountain(context(), 'shift');
-    guess(m.node, 'About 550 m');
     setSlider(m.node, 0, 3);
     await expect(m.done).resolves.toBeUndefined();
     const b = FIGURES.biomes(context(), 'three');

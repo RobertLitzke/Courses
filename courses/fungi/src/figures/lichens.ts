@@ -3,46 +3,52 @@
 // gaining in the light and losing in the dark.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, slider, wrapped } from './kit';
+import { arrow, line, redraw } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { fade } from '../../../../models/diagram-art/src/paint';
+import { COL, figure, guessFirst, slider } from './kit';
+import { INK, LOOK, stipple } from './look';
 
 const W = 400;
 
 // ---- The layers (still) ----------------------------------------------------------------------------
 
 export const layersStill = () => {
-  const s = still(W, 196);
+  const s = LOOK.still(W, 312);
   const parts: SVGElement[] = [];
-  const x0 = 20;
-  const x1 = 250;
-  // Upper skin: tightly packed fungal threads.
-  parts.push(svg('rect', { x: x0, y: 30, width: x1 - x0, height: 22, fill: '#c9b48a' }));
-  for (let x = x0 + 4; x < x1; x += 7) parts.push(line(x, 32, x + 3, 50, '#a38c5f', 1));
-  // Algal layer: green cells among threads.
-  let k = 0;
-  for (let x = x0 + 8; x < x1 - 4; x += 13) {
-    for (const y of [62, 74]) {
-      parts.push(svg('circle', { cx: x + ((k++ % 3) - 1) * 2, cy: y, r: 4.2, fill: COL.leaf }));
-    }
+  const [x0, x1] = [12, 232];
+  const rng = makeRng(12);
+  const fungus = (d: string, w: number, color: string = COL.hypha) => svg('path', { d, stroke: color, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' });
+  // Light from above, spent by the time it is through the algae.
+  parts.push(...[48, 118, 188].map((x) => arrow(x, 26, x, 48, '#c98a2e', 2)), LOOK.soft(200, 40, 'light'));
+  parts.push(svg('path', { d: `M${x0},58 Q70,51 122,57 T${x1},55 V240 H${x0} Z`, fill: '#fbf1df' }));
+  // Skin: threads packed so tight that they look like cells.
+  for (let r = 0; r < 3; r++) for (let x = x0 + 6 + (r % 2) * 5; x < x1 - 3; x += 10.4) parts.push(svg('ellipse', { cx: x, cy: 64 + r * 9.4 + Math.sin(x / 30) * 2, rx: 5.6, ry: 5, fill: r ? '#d3b684' : '#b9975b', stroke: '#8a6c3c', 'stroke-width': 0.9 }));
+  // The core: loose threads with air between, running up among the algae.
+  for (let i = 0; i < 30; i++) {
+    const x = x0 + 5 + rng() * (x1 - x0 - 10);
+    const y = 122 + rng() * 60;
+    parts.push(fungus(`M${x.toFixed(1)},${y.toFixed(1)} q${(rng() * 30 - 15).toFixed(1)},${(8 + rng() * 14).toFixed(1)} ${(rng() * 44 - 22).toFixed(1)},${(20 + rng() * 18).toFixed(1)}`, 2.2));
   }
-  // Medulla: loose threads.
-  for (let i = 0; i < 26; i++) {
-    const x = x0 + 6 + i * 9;
-    parts.push(svg('path', { d: `M${x},86 q${i % 2 ? 8 : -6},14 ${i % 3 ? 3 : -4},28 t${i % 2 ? -3 : 5},18`, stroke: COL.hypha, 'stroke-width': 1.2, fill: 'none' }));
+  for (let i = 0; i < 16; i++) { const x = x0 + 8 + i * 13.6; parts.push(fungus(`M${x},90 q${i % 2 ? 7 : -7},16 ${i % 3 ? 4 : -4},30 t${i % 2 ? -5 : 6},22`, 1.8)); }
+  // The algae in their one band, each held by a thread.
+  for (let r = 0; r < 2; r++) for (let x = x0 + 10 + r * 8; x < x1 - 6; x += 17) {
+    const [cx, cy] = [x + rng() * 3, 102 + r * 15 + rng() * 3];
+    parts.push(svg('circle', { cx, cy, r: 6.8, fill: COL.leaf }), svg('circle', { cx: cx - 2, cy: cy - 2, r: 2, fill: '#fff', opacity: 0.45 }), fungus(`M${cx - 7.6},${cy + 3} a8,8 0 0 0 11,4.4`, 1.8));
   }
-  // Lower skin and anchoring threads.
-  parts.push(svg('rect', { x: x0, y: 134, width: x1 - x0, height: 12, fill: '#6e5a3e' }));
-  for (let x = x0 + 20; x < x1; x += 44) parts.push(line(x, 146, x + 2, 170, '#6e5a3e', 2), line(x + 2, 170, x - 4, 176, '#6e5a3e', 1.2), line(x + 2, 170, x + 8, 175, '#6e5a3e', 1.2));
-  parts.push(svg('rect', { x: x0 - 6, y: 172, width: x1 - x0 + 12, height: 14, fill: '#8a8178', rx: 3 }));
-  // Labels on the right.
-  const tag = (y: number, name: string, body: string) => {
-    parts.push(line(x1 + 2, y, x1 + 14, y, COL.soft, 1), label(x1 + 18, y + 4, name, { bold: true }), ...wrapped(x1 + 18, y + 17, body, 22, { soft: true }, 11));
-  };
-  tag(40, 'Skin', 'tightly packed threads');
-  tag(70, 'Algae', 'make sugar from light');
-  tag(108, 'Core', 'loose threads hold air and water');
-  tag(150, 'Holdfasts', 'grip bark or rock');
-  parts.push(small(x0, 20, 'A slice through a leafy lichen, about a fifth of a millimetre thick', { soft: true }));
+  // The under skin, its holdfasts, and the bark they grip.
+  for (let r = 0; r < 2; r++) for (let x = x0 + 5 + r * 5; x < x1 - 2; x += 10.4) parts.push(svg('ellipse', { cx: x, cy: 226 + r * 8, rx: 5.6, ry: 4.4, fill: '#7a5a3a', stroke: '#4d3524', 'stroke-width': 0.8 }));
+  for (const x of [36, 82, 128, 174, 216]) parts.push(fungus(`M${x},238 q3,12 0,26 M${x},260 q-4,6 -10,9 M${x},260 q4,6 9,10`, 3.2, '#6e4f33'));
+  parts.push(svg('path', { d: `M${x0},270 q30,-6 60,0 t60,0 t60,-2 t40,2 V292 H${x0} Z`, fill: '#a99a8c' }), stipple([x0, 270, x1 - x0, 21], () => 0.4, INK.ink, { size: 1.2, gap: 3.4, opacity: 0.5 }));
+  const tag = (y: number, from: number, to: number, name: string, body: readonly string[], color?: string) => parts.push(
+    svg('path', { d: `M${x1 + 5},${from}h5V${to}h-5 M${x1 + 10},${y - 4}h7`, stroke: INK.ink, 'stroke-width': 1.3, fill: 'none' }),
+    LOOK.ink(x1 + 22, y, name, color ? { color } : {}), ...body.map((t, i) => LOOK.soft(x1 + 22, y + 15 + i * 15, t)));
+  tag(72, 57, 88, 'Skin', ['tightly packed threads']);
+  tag(112, 94, 126, 'Algae', ['make sugar from light'], LOOK.deep(COL.leaf));
+  tag(168, 130, 218, 'Core', ['loose threads hold', 'air and water']);
+  tag(244, 222, 268, 'Holdfasts', ['threads that grip', 'bark or rock']);
+  parts.push(LOOK.ink(12, 18, 'A slice through a leafy lichen'), LOOK.soft(12, 306, 'about a fifth of a millimeter thick'));
   s.svg.append(...parts);
   return { node: s.node };
 };
@@ -68,7 +74,7 @@ export function lichenDay(from: number, hours: number): number[] {
 }
 
 export const dayFigure = figure(['timing'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
   let from = 20;
@@ -78,22 +84,27 @@ export const dayFigure = figure(['timing'], (_ctx, t) => {
   const paint = () => {
     const day = lichenDay(from, hours);
     const net = day[24];
-    const ax = axes({ x: 44, y: 46, w: 336, h: 110, xmin: 0, xmax: 24, ymin: -8, ymax: 16, xticks: [0, 6, 12, 18, 24], yticks: [-8, 0, 8, 16], xlabel: 'hour of the day', ylabel: 'carbon gained since midnight', ink: COL.ink, grid: COL.grid });
-    const bands: SVGElement[] = [];
-    // Daylight strip and the hours the lichen is wet.
-    for (let h = 0; h < 24; h++) {
-      const l = light(h + 0.5);
-      bands.push(svg('rect', { x: ax.X(h), y: 18, width: ax.X(1) - ax.X(0) + 0.5, height: 8, fill: l > 0 ? '#f0c95a' : '#3a3550', opacity: l > 0 ? 0.3 + 0.7 * l : 0.8 }));
-      if (((h - from + 24) % 24) < hours) bands.push(svg('rect', { x: ax.X(h), y: 46, width: ax.X(1) - ax.X(0) + 0.5, height: 110, fill: COL.water, opacity: 0.18 }));
-    }
+    const ax = axes(LOOK, { x: 44, y: 78, w: 344, h: 124, across: { from: 0, to: 24, marks: [0, 6, 12, 18, 24], name: 'hour of the day' }, up: { from: -8, to: 16, marks: [-8, 0, 8, 16] } });
+    const hour = ax.X(1) - ax.X(0);
+    const spells = [[from, Math.min(24, from + hours)], [0, from + hours - 24]].filter(([a, b]) => b > a).flatMap(([a, b]) => [
+      svg('rect', { x: ax.X(a), y: 78, width: ax.X(b) - ax.X(a), height: 124, fill: fade(COL.water, 0.24) }),
+      svg('path', { d: `M${ax.X(a)},78V202M${ax.X(b)},78V202`, stroke: COL.water, 'stroke-width': 1.3 }),
+    ]);
+    // The day's light, as a strip of sky: dark at night, brightest at noon.
+    const sky = Array.from({ length: 24 }, (_, h) => svg('rect', { x: ax.X(h), y: 26, width: hour + 0.5, height: 14, fill: light(h + 0.5) > 0 ? '#ffc45e' : LOOK.dusk[1], opacity: light(h + 0.5) > 0 ? 0.3 + 0.7 * light(h + 0.5) : 1 }));
+    const pts = day.map((c, h) => [h, c] as const);
     redraw(g,
-      ...bands,
-      small(40, 25, 'sun', { anchor: 'end', soft: true }),
-      ...ax.parts,
-      line(44, ax.Y(0), 380, ax.Y(0), COL.ink, 1.2),
-      ax.path(day.map((c, h) => [h, c]), net >= 0 ? COL.good : COL.bad, 2.5),
-      small(380, 192, `Net for the day: ${net >= 0 ? '+' : ''}${net.toFixed(1)}`, { anchor: 'end', bold: true, fill: net >= 0 ? COL.good : COL.bad }),
-      small(44, 192, 'Blue: hours the lichen is wet', { fill: COL.water, bold: true }),
+      ...ax.ground, ...spells, ...sky,
+      LOOK.soft(38, 38, 'sun', { anchor: 'end' }),
+      LOOK.ink(44, 17, 'night'), LOOK.ink(ax.X(12), 17, 'day', { anchor: 'middle' }), LOOK.ink(388, 17, 'night', { anchor: 'end' }),
+      LOOK.ink(48, 71, 'carbon gained since midnight', { edge: '#f3e4da' }),
+      line(44, ax.Y(0), 388, ax.Y(0), INK.ink, 1.3),
+      ...(open()
+        ? [ax.between(pts, pts.map(([h]) => [h, 0] as const), net >= 0 ? COL.food : INK.ink, 0.3), ax.curve(pts, INK.ink, 2.6), ax.dot(24, net, INK.ink, 5),
+          LOOK.ink(388, 252, `net for the day: ${net > 0 ? '+' : net < 0 ? '−' : ''}${Math.abs(net).toFixed(1)}`, { anchor: 'end', as: 'title' })]
+        : [LOOK.soft(ax.X(12), ax.Y(5), 'how does the day end?', { anchor: 'middle' })]),
+      svg('rect', { x: 44, y: 242, width: 14, height: 11, fill: fade(COL.water, 0.35), stroke: COL.water }),
+      LOOK.soft(64, 252, 'the lichen is wet', { color: LOOK.deep(COL.water) }),
     );
     if (!open()) return;
     const lit = Array.from({ length: 24 }, (_, h) => h).filter((h) => ((h - from + 24) % 24) < hours && light(h + 0.5) > 0).length;

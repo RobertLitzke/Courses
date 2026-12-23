@@ -3,9 +3,14 @@
 // depends on the season, and recovery spreads out from the survivors.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, legend, player, slider } from './kit';
+import { stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { MAP, paintBlast, type BlastScene } from './blast-art';
+import { chart, key } from './chart';
+import { COL, figure, frame, player, slider } from './kit';
+import { LIT, LOOK } from './look';
 
 const W = 400;
 export const COLS = 36;
@@ -38,11 +43,14 @@ export const CELLS: readonly Cell[] = (() => {
   return out;
 })();
 
+/** How much snow lay on a cell in month `m`, 0 to 1: most on high ground and slopes that face north. */
+export const snowOn = (cell: Cell, m: number): number => (cell.north || cell.high > 0.6 ? SNOW[m] * (0.6 + 0.4 * cell.high) : SNOW[m] * 0.3);
+
 /** Chance that a cell's plants and burrowing animals came through, for an eruption in month `m` (0 = January). */
 export function survives(cell: Cell, m: number): number {
   if (cell.zone === 'forest') return 1;
   if (cell.zone === 'flow') return 0;
-  const snowed = cell.north || cell.high > 0.6 ? SNOW[m] * (0.6 + 0.4 * cell.high) : SNOW[m] * 0.3;
+  const snowed = snowOn(cell, m);
   const bare = cell.zone === 'removed' ? 0.03 : cell.zone === 'down' ? 0.12 : 0.4;
   return snowed * 0.45 + (1 - snowed) * bare;
 }
@@ -52,9 +60,13 @@ export function survives(cell: Cell, m: number): number {
  * Survivors regrow where they are; elsewhere seeds arrive slowly from
  * survivors and from the standing forest beyond. Seeded. A model.
  */
-export function cover(m: number, years: number): number[] {
+export const cover = (m: number, years: number): number[] => coverYears(m, years)[years];
+
+/** The same, kept for every year from the blast on. */
+export function coverYears(m: number, years: number): number[][] {
   const rng = makeRng(518);
   let now: number[] = CELLS.map((c) => (rng() < survives(c, m) ? (c.zone === 'forest' ? 1 : 0.15) : 0));
+  const out = [now];
   for (let y = 0; y < years; y++) {
     now = now.map((v, i) => {
       if (CELLS[i].zone === 'forest') return 1;
@@ -66,60 +78,78 @@ export function cover(m: number, years: number): number[] {
       const arrive = (CELLS[i].zone === 'flow' ? 0.02 : 0.06) * seeds;
       return Math.min(1, v + grow + arrive);
     });
+    out.push(now);
   }
-  return now;
+  return out;
 }
 
 const ZONE_NAME: Record<Zone, string> = { flow: 'pumice and flows', removed: 'trees blown away', down: 'trees flattened', scorched: 'trees killed standing', forest: 'forest' };
 
+const YEARS = 20;
+const BLAST = CELLS.map((c, i) => [c, i] as const).filter(([c]) => c.zone !== 'forest');
+const growing = (cov: readonly number[], of = BLAST) => of.filter(([, i]) => cov[i] > 0.05).length / of.length;
+
+/**
+ * A marquee and a playground. What the reader should be able to work out: snow
+ * decided what lived, so the month of the blast decided how the land came
+ * back, because plants spread from what lived. The snow of the month lies on
+ * the map, and the chart sets that month's recovery against the real one's.
+ */
 export const snowFigure = figure(['season'], (ctx, t) => {
-  const f = frame(W, 236, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let month = 4;
   let years = 0;
   const tried = new Set<number>();
-  const size = 10.4;
-  const x0 = (W - COLS * size) / 2;
+  const kept = new Map<number, number[][]>();
+  const run = (m: number) => {
+    if (!kept.has(m)) kept.set(m, coverYears(m, YEARS));
+    return kept.get(m)!;
+  };
+  const scene: BlastScene = { cells: CELLS, cols: COLS, rows: ROWS, cover: [], snow: [], key: '' };
+  const art = stage(W, MAP.h, (c) => paintBlast(c, art, scene), 0.45);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { pale } = LOOK;
+  const a = chart({ x: 46, y: 278, w: 244, h: 44, dusk: true, across: { from: 0, to: YEARS, marks: [0, 5, 10, 15, 20] }, up: { from: 0, to: 100, marks: [[0, '0'], [100, '100%']] } });
   const paint = () => {
-    const cov = cover(month, Math.round(years));
-    const cells = CELLS.map((cell, i) => {
-      const r = Math.floor(i / COLS);
-      const c = i % COLS;
-      const v = cov[i];
-      const fill = cell.zone === 'forest' ? '#2f5f2c' : v > 0.05 ? COL.plant : cell.zone === 'flow' ? '#cfc6b4' : '#9a8e7c';
-      return svg('rect', { x: x0 + c * size, y: 14 + r * size, width: size - 0.6, height: size - 0.6, fill, opacity: cell.zone === 'forest' ? 0.75 : v > 0.05 ? 0.3 + 0.7 * v : 1 });
-    });
-    const blast = CELLS.map((c, i) => [c, i] as const).filter(([c]) => c.zone !== 'forest');
-    const alive = blast.filter(([, i]) => cov[i] > 0.05).length / blast.length;
+    const y = Math.round(years);
+    const cov = run(month)[y];
+    // The snow is the snow of that day; it is gone in a year.
+    Object.assign(scene, { cover: cov, snow: CELLS.map((c) => (y ? 0 : snowOn(c, month))), key: `${month} ${y}` });
+    art.paint();
+    const alive = growing(cov);
+    const dark = { edge: 'none', color: COL.ink };
+    const line = (m: number, to = YEARS) => run(m).slice(0, to + 1).map((v, i) => [i, growing(v) * 100] as const);
     redraw(g,
-      ...cells,
-      svg('path', { d: `M ${W / 2 - 14} ${14 + ROWS * size} L ${W / 2} ${4 + ROWS * size} L ${W / 2 + 14} ${14 + ROWS * size} Z`, fill: COL.rock }),
-      small(W / 2, 14 + ROWS * size + 12, 'crater', { anchor: 'middle', soft: true }),
-      small(x0, 10, 'north ↑', { soft: true }),
-      ...legend(x0, 230, [{ text: 'forest', color: '#2f5f2c' }, { text: 'living plants', color: COL.plant }, { text: 'bare ash and logs', color: '#9a8e7c' }, { text: 'pumice', color: '#cfc6b4' }]),
+      words(12, 34, `${Math.round(alive * 100)}%`, { as: 'figure', ...dark }),
+      words(alive >= 0.095 ? 80 : 60, 33, 'with living plants', dark),
+      words(W - 12, 20, `A blast in ${MONTHS[month]}`, { anchor: 'end', ...dark }),
+      words(W - 12, 36, y ? `${y} year${y === 1 ? '' : 's'} on` : 'just after', { anchor: 'end', ...dark }),
+      words(10, 60, 'north ↑'),
+      words(W - 10, 60, 'forest', { anchor: 'end' }),
+      words(200, 91, 'trees killed standing', { anchor: 'middle' }),
+      words(200, 122, 'trees flattened', { anchor: 'middle' }),
+      words(116, 208, 'trees blown away', { anchor: 'middle' }),
+      words(200, 180, 'pumice', { anchor: 'middle' }),
+      words(236, 240, 'crater'),
+      pale(8, 264, 'Share of the blast zone with living plants'),
+      ...a.ground,
+      ...(month !== 4 ? [a.curve(line(4), LOOK.color.cream, 1.3, '3 3')] : []),
+      ...a.ridge(line(month, y), LIT.plant),
+      a.dot(y, alive * 100, LIT.plant),
+      pale(298, 326, 'years after'),
+      ...key(298, 284, [{ text: MONTHS[month], color: LIT.plant }], { dark: true }),
+      ...(month !== 4 ? key(298, 302, [{ text: 'May', color: LOOK.color.cream, as: 'dash' }], { dark: true }) : []),
     );
-    if (!open()) return;
     tried.add(month);
-    const zones = (['removed', 'down', 'scorched'] as Zone[]).map((z) => {
-      const cs = blast.filter(([c]) => c.zone === z);
-      return `${ZONE_NAME[z]} ${Math.round((100 * cs.filter(([, i]) => cov[i] > 0.05).length) / cs.length)}%`;
-    }).join(', ');
-    f.readout.textContent = `A blast in ${MONTHS[month]}, ${years < 1 ? 'just after' : `${Math.round(years)} years on`}: ${years < 1 ? 'survivors' : 'plants growing'} on ${Math.round(alive * 100)}% of the blast zone (${zones}). ${years < 1 ? (SNOW[month] > 0.5 ? 'Snow sheltered much of the high, north-facing ground.' : 'Little snow was left to shelter anything.') : ''}`;
+    const zones = (['removed', 'down', 'scorched'] as Zone[]).map((z) => `${ZONE_NAME[z]} ${Math.round(100 * growing(cov, BLAST.filter(([c]) => c.zone === z)))}%`).join(', ');
+    f.readout.textContent = `A blast in ${MONTHS[month]}, ${y < 1 ? 'just after' : `${y} year${y === 1 ? '' : 's'} on`}: ${y < 1 ? 'survivors' : 'plants growing'} on ${Math.round(alive * 100)}% of the blast zone (${zones}). ${y < 1 ? (SNOW[month] > 0.5 ? 'Snow sheltered much of the high, north-facing ground.' : 'Little snow was left to shelter anything.') : ''}`;
     if (tried.has(4) && [6, 7, 8].some((m) => tried.has(m))) t.done();
   };
   const ms = slider('Month of the blast', 0, 11, 1, month, (v) => MONTHS[v], (v) => { month = v; paint(); }, 'water');
-  const ys = slider('Years after', 0, 20, 1, 0, (v) => String(v), (v) => { years = v; paint(); }, 'plant');
+  const ys = slider('Years after', 0, YEARS, 1, 0, (v) => String(v), (v) => { years = v; paint(); }, 'plant');
   const play = player(ys, ctx, { seconds: 8 });
   f.controls.append(ms.node, play.node, ys.node);
-  const open = guessFirst(t, f, {
-    ask: 'The blast came on 18 May 1980, with late snow still lying on high and north-facing slopes. Had it come in August, after the snow had gone, how many plants would have come through it?',
-    options: ['More', 'About as many', 'Fewer'],
-    answer: 2,
-    sliders: [ms, ys],
-    buttons: [play.node],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

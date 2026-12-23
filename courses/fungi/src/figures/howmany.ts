@@ -3,8 +3,9 @@
 // would take at today's pace.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { big, COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { big, COL, figure, guessFirst, slider } from './kit';
+import { INK, LOOK, stipple } from './look';
 
 const W = 400;
 
@@ -21,29 +22,39 @@ export const estimate = (perPlant: number) => perPlant * PLANTS;
 export const yearsLeft = (total: number, perYear: number) => Math.max(0, (total - NAMED) / perYear);
 
 export const howManyFigure = figure(['estimate'], (_ctx, t) => {
-  const f = frame(W, 190, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
   let ratio = 6;
   let rate = 2500;
   const MAX = 5_000_000;
-  const X = (n: number) => 30 + (Math.min(n, MAX) / MAX) * 330;
+  const X = (n: number) => 14 + (Math.min(n, MAX) / MAX) * 366;
+  const violet = LOOK.deep(COL.spore);
   const paint = () => {
     const est = estimate(ratio);
     const yrs = yearsLeft(est, rate);
-    const parts: SVGElement[] = [
-      svg('rect', { x: X(RANGE[0]), y: 24, width: X(RANGE[1]) - X(RANGE[0]), height: 92, fill: COL.spore, opacity: 0.12 }),
-      small((X(RANGE[0]) + X(RANGE[1])) / 2, 20, 'the 2017 estimate', { anchor: 'middle', fill: COL.spore, bold: true }),
-      svg('rect', { x: 30, y: 40, width: X(NAMED) - 30, height: 22, fill: COL.cap }),
-      small(X(NAMED) + 6, 56, `named: about ${big(NAMED)}`, { bold: true }),
-      svg('rect', { x: 30, y: 80, width: X(est) - 30, height: 22, fill: COL.hypha }),
-      small(est > 3_400_000 ? X(est) - 6 : X(est) + 6, 96, `estimated: ${big(est)}`, { anchor: est > 3_400_000 ? 'end' : undefined, bold: true }),
-      ...[0, 1, 2, 3, 4, 5].map((m) => small(X(m * 1_000_000), 132, m ? `${m} million` : '0', { anchor: 'middle', fill: COL.soft })),
-      svg('line', { x1: 30, y1: 120, x2: 360, y2: 120, stroke: COL.ink }),
-      small(30, 160, `Named so far: ${Math.round((NAMED / est) * 100)}% of the estimate.`, { bold: true }),
-      small(30, 178, `At ${big(rate)} new kinds a year, the rest would take about ${big(Math.round(yrs / 10) * 10)} years.`, {}),
-    ];
-    redraw(g, ...parts);
+    const show = open();
+    const [top, floor] = [44, 168];
+    redraw(g,
+      svg('rect', { x: X(0), y: top, width: X(MAX) - X(0), height: floor - top, fill: '#ffffff', opacity: 0.4 }),
+      ...[1, 2, 3, 4, 5].map((m) => svg('path', { d: `M${X(m * 1e6)},${top}V${floor}`, stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.18 })),
+      svg('rect', { x: X(RANGE[0]), y: top, width: X(RANGE[1]) - X(RANGE[0]), height: floor - top, fill: COL.spore, opacity: 0.15 }),
+      svg('path', { d: `M${X(RANGE[0])},${top}V${floor}M${X(RANGE[1])},${top}V${floor}`, stroke: violet, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }),
+      LOOK.ink((X(RANGE[0]) + X(RANGE[1])) / 2, 20, 'the 2017 estimate', { anchor: 'middle', color: violet }), LOOK.soft((X(RANGE[0]) + X(RANGE[1])) / 2, 35, '2.2 to 3.8 million', { anchor: 'middle', color: violet }),
+      ...(show ? [svg('rect', { x: X(0), y: 58, width: X(NAMED) - X(0), height: 26, fill: COL.cap }), LOOK.ink(X(NAMED) + 7, 75, `named: about ${big(NAMED)}`, { edge: LOOK.paper[0] })] : [LOOK.ink(X(0) + 6, 75, 'named so far: ?')]),
+      // The estimate, with the named share of it set in at the start.
+      LOOK.ink(X(0) + 6, 108, `estimate: ${big(est)}`, { edge: LOOK.paper[0] }),
+      svg('rect', { x: X(0), y: 114, width: X(est) - X(0), height: 26, fill: COL.hypha }),
+      stipple([X(0), 115, X(est) - X(0), 24], () => 0.32, '#5d4720', { size: 1.2, gap: 3.4, opacity: 0.6 }),
+      ...(show ? [svg('rect', { x: X(0), y: 114, width: X(NAMED) - X(0), height: 26, fill: COL.cap })] : []),
+      LOOK.soft(X(0) + 6, 158, `${ratio} for each of ${big(PLANTS)} kinds of plant`, { edge: LOOK.paper[0] }),
+      svg('path', { d: `M${X(0)},${floor}H${X(MAX)}`, stroke: INK.ink, 'stroke-width': 1.3 }),
+      ...[0, 1, 2, 3, 4, 5].map((m) => LOOK.soft(m === 5 ? 388 : X(m * 1e6), floor + 18, m === 5 ? '5 million' : `${m}`, { anchor: m === 5 ? 'end' : m ? 'middle' : 'start' })),
+      ...(show ? [
+        LOOK.ink(14, 226, `${Math.round((NAMED / est) * 100)}%`, { as: 'figure' }), LOOK.soft(14, 243, 'of them named'),
+        LOOK.ink(158, 226, `${big(Math.round(yrs / 10) * 10)} years`, { as: 'figure' }), LOOK.soft(158, 243, `to name the rest at ${big(rate)} a year`),
+      ] : []),
+    );
     if (!open()) return;
     f.readout.textContent = ratio <= 2
       ? 'Even at two fungi for every plant, most fungi would still be unnamed.'

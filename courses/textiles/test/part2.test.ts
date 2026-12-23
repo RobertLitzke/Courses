@@ -5,8 +5,9 @@ import { FIGURES } from '../src/figures';
 import { PERIODS } from '../src/figures/silk-routes';
 import { cropHeight, worldMap } from '../src/figures/world';
 import { click, context, guess, setSlider } from './helpers';
+import { OTHERS } from '../src/figures/hours';
 import { MOTIFS, holesPunched, shaftsNeeded } from '../src/figures/pattern-loom';
-import { knotsFor } from '../src/figures/inca';
+import { knotsFor } from '../src/figures/khipu';
 import { ROUTES, voyage } from '../src/figures/monsoon';
 import { hoursProblems } from '../src/figures/hours';
 import { hoursWith, idle, output, startWorkers } from '../src/figures/workshop';
@@ -395,5 +396,21 @@ describe('the trickle figure', () => {
     setSlider(h.node, 0, 2);
     setSlider(h.node, 0, 0.25);
     await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('the hours figures', () => {
+  it('compare against the totals the lessons give', () => {
+    const totals = new Set<number>();
+    const walk = (v: unknown): void => {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') {
+        const o = v as { id?: string; options?: { stages?: { hours: number }[] } };
+        if (o.id === 'hours' && o.options?.stages) totals.add(Math.round(o.options.stages.reduce((a, x) => a + x.hours, 0) * 100) / 100);
+        Object.values(v).forEach(walk);
+      }
+    };
+    walk(Object.values(import.meta.glob('../src/lessons/*.json', { eager: true, import: 'default' })));
+    expect(OTHERS.map((o) => o.hours).sort((a, b) => a - b)).toEqual([...totals].sort((a, b) => a - b));
   });
 });

@@ -155,7 +155,6 @@ describe('figures', () => {
     expect(kindsOn(keep[10], true)).toBeGreaterThanOrEqual(12);
     expect(kindsOn(gone[10], false)).toBeLessThanOrEqual(8);
     const fig = FIGURES.pool(context(), 'fewer');
-    guess(fig.node, 'Fewer');
     click(fig.node, 'Throw out the sea stars');
     setSlider(fig.node, 0, 10);
     await expect(fig.done).resolves.toBeUndefined();

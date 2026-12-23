@@ -1,10 +1,21 @@
 // Lesson 16, A log's afterlife: the fungi that follow one another through a
 // fallen log, year by year, with the wood that is left, for an oak or a
 // Douglas-fir, lying on the ground or held off it.
+//
+// For: work out why different fungi take the log in turn. Each group follows
+// how much of the wood is gone, so a slower rot stretches every stage. A
+// marquee: the reader picks the log and runs the years.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { frame } from 'didactics/figure';
+import { fade } from '../../../../models/diagram-art/src/paint';
+import { stage, type Ctx, type Stage } from '../../../../models/diagram-art/src/stage';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { figure, pick, player, slider, toggles } from './kit';
+import { INK, LOOK, stipple } from './look';
+import { paintLog, paintWood } from './log-art';
+import { key } from './pieces';
 
 const W = 400;
 const YEARS = 120;
@@ -32,57 +43,53 @@ export function stages(tree: number, years: number, ground = true): { pioneers: 
   return { pioneers: pioneers / sum, rotters: rotters / sum, fighters: fighters / sum, late: late / sum };
 }
 
-const GROUP_COL = { pioneers: '#d0507a', rotters: '#a8643a', fighters: '#7a4e8a', late: '#3f9a9a' } as const;
+const GROUPS = [
+  { key: 'pioneers', name: 'already inside', color: '#ef7fa3' },
+  { key: 'rotters', name: 'first rotters', color: '#d98a55' },
+  { key: 'fighters', name: 'invaders', color: '#b48ccb' },
+  { key: 'late', name: 'soil and root fungi', color: '#5dbdba' },
+] as const;
 
 export const logFigure = figure(['decades'], (ctx, t) => {
-  const f = frame(W, 242, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let tree = 0;
   let year = 0;
   let ground = true;
   let sawOak = false;
   let sawFir = false;
+  const H = 372;
+  const art: Stage = stage(W, H, (c: Ctx) => {
+    art.still(c, 'wood', (s) => paintWood(s, W, H));
+    paintLog(c, { fir: tree === 1, ground, left: woodLeft(tree, year, ground), ...stages(tree, year, ground) });
+    c.fillStyle = fade('#1a0d15', 0.82);
+    c.beginPath(); c.roundRect(6, 192, 388, 174, 8); c.fill();
+  }, 0.5);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
   const paint = () => {
     const left = woodLeft(tree, year, ground);
-    const ax = axes({ x: 40, y: 92, w: 340, h: 90, xmin: 0, xmax: YEARS, ymin: 0, ymax: 1, xticks: [0, 30, 60, 90, 120], yticks: [0, 1], yfmt: (v) => (v ? 'all' : ''), xlabel: 'years since the tree fell', ink: COL.ink, grid: COL.grid });
-    // Stacked shares up to this year.
-    const keys = ['pioneers', 'rotters', 'fighters', 'late'] as const;
-    const cols: SVGElement[] = [];
-    for (let y = 0; y <= year; y += 1) {
-      const s = stages(tree, y, ground);
-      let base = 0;
-      for (const k of keys) {
-        const h = s[k];
-        cols.push(svg('rect', { x: ax.X(y), y: ax.Y(base + h), width: ax.X(1) - ax.X(0) + 0.4, height: ax.Y(base) - ax.Y(base + h), fill: GROUP_COL[k] }));
-        base += h;
-      }
-    }
-    const wood = Array.from({ length: year + 1 }, (_, y) => [y, woodLeft(tree, y, ground)] as [number, number]);
-    // The log itself, shrinking and darkening.
-    const len = 300;
-    const thick = 34 * Math.sqrt(left);
-    const shade = Math.round(150 - 70 * (1 - left));
+    const ax = axes(LOOK, { x: 44, y: 216, w: 340, h: 86, dusk: true, across: { from: 0, to: YEARS, marks: [0, 30, 60, 90, 120] }, up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']] } });
+    // Each group's share of the fungi at work, stacked, up to this year.
+    const upto = Array.from({ length: year + 1 }, (_, y) => ({ y, s: stages(tree, y, ground) }));
+    let base = upto.map(() => 0);
+    const bands = GROUPS.map(({ key: k, color }) => {
+      const next = upto.map(({ s }, i) => base[i] + s[k]);
+      const band = ax.between(upto.map(({ y }, i) => [y, next[i]] as const), upto.map(({ y }, i) => [y, base[i]] as const), color, 0.82);
+      base = next;
+      return band;
+    });
+    const wood = upto.map(({ y }) => [y, woodLeft(tree, y, ground)] as const);
     redraw(g,
-      svg('rect', { x: 0, y: 70, width: W, height: 8, fill: COL.soil, opacity: 0.6 }),
-      ...(ground ? [] : [line(70, 70, 70, 44, '#5e4130', 4), line(330, 70, 330, 44, '#5e4130', 4)]),
-      svg('rect', { x: 50, y: (ground ? 70 : 44) - thick, width: len, height: thick, rx: thick / 2, fill: `rgb(${shade}, ${Math.round(shade * 0.8)}, ${Math.round(shade * 0.55)})` }),
-      ...(left < 0.35 && ground ? [0, 1, 2].map((i) => svg('path', { d: `M${120 + i * 70},${70 - thick} l4,-14 l4,14 z`, fill: '#4f7a3a' })) : []),
-      small(50, 16, `${TREES[tree].name}, year ${year}: ${Math.round(left * 100)}% of the wood left`, { bold: true }),
-      ...cols,
-      ...ax.parts,
-      ax.path(wood, COL.ink, 2, { 'stroke-dasharray': '5 3' }),
-      ...legend(40, 222, [
-        { text: 'already inside', color: GROUP_COL.pioneers },
-        { text: 'first rotters', color: GROUP_COL.rotters },
-        { text: 'invaders', color: GROUP_COL.fighters },
-      ]),
-      ...legend(40, 236, [
-        { text: 'soil and root fungi', color: GROUP_COL.late },
-        { text: 'wood left', color: COL.ink, dash: true },
-      ]),
+      LOOK.cream(12, 33, `Year ${year}`, { as: 'figure' }),
+      LOOK.cream(388, 22, TREES[tree].name, { as: 'title', anchor: 'end' }), LOOK.pale(388, 38, ground ? 'on the ground' : 'held off the ground', { anchor: 'end' }),
+      ...ax.ground, ...bands,
+      ax.curve(wood, LOOK.dusk[0], 5), ax.curve(wood, '#ffffff', 2.4), ax.dot(year, left, '#ffffff', 5),
+      LOOK.cream(44, 208, 'share of the fungi at work'), LOOK.cream(384, 208, `wood left: ${Math.round(left * 100)}%`, { anchor: 'end', color: '#ffffff' }),
+      ...key(14, 341, [...GROUPS.slice(0, 3).map(({ name: text, color }) => ({ text, color, as: 'patch' as const }))], 16, true),
+      ...key(14, 358, [{ text: GROUPS[3].name, color: GROUPS[3].color, as: 'patch' }, { text: 'wood left', color: '#ffffff' }], 16, true),
+      LOOK.pale(384, 358, 'years since it fell', { anchor: 'end' }),
     );
-    if (!open()) return;
+    art.paint();
     if (tree === 0 && year >= 40) sawOak = true;
     if (tree === 1 && year >= 40) sawFir = true;
     const s = stages(tree, year, ground);
@@ -100,14 +107,6 @@ export const logFigure = figure(['decades'], (ctx, t) => {
   const tp = pick(TREES.map((x) => x.name), 0, (i) => { tree = i; paint(); });
   const gt = toggles(['Lying on the ground'], [true], (v) => { ground = v[0]; paint(); });
   f.controls.append(tp.node, gt.node, play.node, ys.node);
-  const open = guessFirst(t, f, {
-    ask: 'A healthy oak falls in a storm. Which fungi start rotting it first?',
-    options: ['Fungi already living inside the tree', 'Spores that land on it later', 'Mushroom fungi growing up from the soil'],
-    answer: 0,
-    sliders: [ys],
-    buttons: [...tp.buttons, ...gt.buttons],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });
@@ -115,29 +114,35 @@ export const logFigure = figure(['decades'], (ctx, t) => {
 // ---- Territories in a cut log (still) ----------------------------------------------------------------
 
 export const territoriesStill = () => {
-  const s = still(W, 190);
-  const cx = 110;
-  const cy = 96;
-  const r = 80;
-  const parts: SVGElement[] = [svg('circle', { cx, cy, r: r + 6, fill: '#6b4a2e' })];
-  const sectors = [
-    { a0: -100, a1: 10, fill: '#e6d3a6', name: 'a white rot fungus' },
-    { a0: 10, a1: 140, fill: '#d6b98a', name: 'a second white rot' },
-    { a0: 140, a1: 260, fill: '#a8774a', name: 'a brown rot fungus' },
-  ];
-  const pt = (a: number, rr: number) => `${cx + rr * Math.cos((a * Math.PI) / 180)},${cy + rr * Math.sin((a * Math.PI) / 180)}`;
-  for (const sct of sectors) {
-    parts.push(svg('path', { d: `M${cx},${cy} L${pt(sct.a0, r)} A${r},${r} 0 0 1 ${pt(sct.a1, r)} Z`, fill: sct.fill, stroke: '#2b1d14', 'stroke-width': 2.4 }));
-  }
-  // A late invader eating into the first sector.
-  parts.push(svg('path', { d: `M${pt(-60, r)} Q${cx + 30},${cy - 40} ${pt(-10, r)} A${r},${r} 0 0 0 ${pt(-60, r)} Z`, fill: '#efe6d0', stroke: '#2b1d14', 'stroke-width': 2.4 }));
-  for (let k = 1; k < 5; k++) parts.push(svg('circle', { cx, cy, r: (r * k) / 5, fill: 'none', stroke: '#000', 'stroke-opacity': 0.08 }));
-  const tag = (y: number, fill: string, text: string) => parts.push(svg('rect', { x: 226, y: y - 9, width: 12, height: 12, fill, stroke: '#2b1d14' }), small(244, y + 1, text));
-  tag(40, '#e6d3a6', 'a white rot fungus');
-  tag(62, '#d6b98a', 'a second white rot fungus');
-  tag(84, '#a8774a', 'a brown rot fungus');
-  tag(106, '#efe6d0', 'an invader taking over');
-  parts.push(line(226, 128, 238, 128, '#2b1d14', 2.4), small(244, 131, 'dark lines: walls where two meet'));
-  s.svg.append(...parts);
+  const s = LOOK.still(W, 226);
+  const [cx, cy, r] = [106, 113, 86];
+  const WALL = '#2b1712';
+  const polar = (a: number, q: number): [number, number] => [cx + q * Math.cos((a * Math.PI) / 180), cy + q * Math.sin((a * Math.PI) / 180)];
+  const pt = (a: number, q: number) => polar(a, q).map((v) => v.toFixed(1)).join(',');
+  // A wall wavers from the heart of the log to its edge.
+  const wall = (a: number) => Array.from({ length: 10 }, (_, i) => pt(a + (i ? 5 * Math.sin(i * 1.7 + a) : 0), (r * i) / 9));
+  const area = (a0: number, a1: number) => `M${wall(a0).join('L')}A${r},${r} 0 0 1 ${wall(a1)[9]}L${wall(a1).reverse().join('L')}Z`;
+  const [first, second, brown] = [[-100, 10], [10, 140], [140, 260]];
+  const invader = `M${pt(-72, r)} Q${cx + 12},${cy - 38} ${cx + 44},${cy - 28} T${pt(-6, r)} A${r},${r} 0 0 0 ${pt(-72, r)} Z`;
+  const shades = { first: '#e9d3a4', second: '#cfa97a', brown: '#93593a', invader: '#fbf0dc' };
+  const within = (a0: number, a1: number) => (x: number, y: number) => { const a = (Math.atan2(y - cy, x - cx) * 180) / Math.PI; const b = a < a0 ? a + 360 : a; return Math.hypot(x - cx, y - cy) < r - 4 && b > a0 + 6 && b < a1 - 6 ? 0.5 : 0; };
+  const box = [cx - r, cy - r, 2 * r, 2 * r] as const;
+  const tag = (y: number, fill: string, name: string, note: string) => [svg('rect', { x: 214, y: y - 11, width: 15, height: 15, rx: 3, fill, stroke: WALL, 'stroke-width': 1.4 }), LOOK.ink(236, y + 1, name), LOOK.soft(236, y + 15, note)];
+  s.svg.append(
+    svg('circle', { cx: cx + 2, cy: cy + 4, r: r + 10, fill: INK.ink, opacity: 0.15 }),
+    svg('path', { d: Array.from({ length: 60 }, (_, i) => pt(i * 6, r + 8 + 1.6 * Math.sin(i * 1.4) + 1.4 * Math.sin(i * 5.1))).reduce((d, p, i) => d + (i ? 'L' : 'M') + p, '') + 'Z', fill: '#5e4334' }),
+    ...([[first, shades.first], [second, shades.second], [brown, shades.brown]] as const).map(([[a, b], fill]) => svg('path', { d: area(a, b), fill })),
+    stipple(box, within(140, 260), '#3a1a10', { size: 1.3, gap: 3.4, opacity: 0.6 }), stipple(box, within(10, 140), '#7a5230', { size: 1.1, gap: 4.4, seed: 7, opacity: 0.6 }),
+    // The tree's own rings still show through.
+    ...[1, 2, 3, 4, 5, 6, 7].map((k) => svg('circle', { cx: cx - 3, cy: cy + 2, r: (r * k) / 8, fill: 'none', stroke: WALL, 'stroke-width': 0.9, opacity: 0.18 })),
+    svg('path', { d: invader, fill: shades.invader, stroke: WALL, 'stroke-width': 3.4, 'stroke-linejoin': 'round' }),
+    ...[-100, 10, 140].map((a) => svg('path', { d: `M${wall(a).join('L')}`, stroke: WALL, 'stroke-width': 3.4, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })),
+    LOOK.ink(214, 28, 'A cut log, end on', { as: 'title' }),
+    ...tag(56, shades.first, 'a white rot fungus', 'holds its ground here'),
+    ...tag(93, shades.second, 'a second white rot', 'a different fungus'),
+    ...tag(130, shades.brown, 'a brown rot fungus', 'leaves the lignin'),
+    ...tag(167, shades.invader, 'an invader', 'taking new ground'),
+    svg('path', { d: 'M212,203q5,-3 9,0t9,0', stroke: WALL, 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round' }), LOOK.ink(236, 207, 'walls where two meet'),
+  );
   return { node: s.node };
 };

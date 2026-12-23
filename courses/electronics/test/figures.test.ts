@@ -216,6 +216,18 @@ describe('lesson 4', () => {
     expect(fig.node.querySelectorAll('.star.got').length).toBe(3);
   });
 
+  it('makes four times the heat at twice the volts, and passes the rating above 5 V', async () => {
+    const fig = FIGURES.heat(ctx(), 'rating');
+    const input = fig.node.querySelector('input')!;
+    input.value = '5';
+    input.dispatchEvent(new Event('input'));
+    expect(fig.node.textContent).toContain('is 250 mW. At half the volts it would make 62.5 mW');
+    input.value = '5.5';
+    input.dispatchEvent(new Event('input'));
+    await expect(fig.done).resolves.toBeUndefined();
+    expect(fig.node.textContent).toContain('past its quarter-watt rating');
+  });
+
   it('protects the cable only with a 15 A fuse', async () => {
     const fig = FIGURES.fuse(ctx(), 'protect');
     const tryAll = () => ['Running', 'Motor jams', 'Cable shorts'].forEach((k) => click(chip(fig.node, k)));
@@ -420,11 +432,17 @@ describe('lesson 8', () => {
     click(chip(fig.node, 'drops 7 V with it, to well below ground'));
     click(button(fig.node, 'Lock it in'));
     expect(fig.node.textContent).toContain('Make it once a second');
-    click(chip(fig.node, 'C1 15 µF'));
-    click(chip(fig.node, 'C2 15 µF'));
+    // The sliders step through 4.7, 10, 15, 22 and 47 µF.
+    const [c1, c2] = fig.node.querySelectorAll('input');
+    const set = (input: HTMLInputElement, v: number) => {
+      input.value = String(v);
+      input.dispatchEvent(new Event('input'));
+    };
+    set(c1, 2);
+    set(c2, 2);
     await expect(fig.done).resolves.toBeUndefined();
-    click(chip(fig.node, 'C1 10 µF'));
-    click(chip(fig.node, 'C2 22 µF'));
+    set(c1, 1);
+    set(c2, 3);
     expect(fig.node.querySelectorAll('.star.got').length).toBe(3);
   });
 });

@@ -10,6 +10,7 @@ import type { Photo } from '../../core/photos';
 import type { Render } from '../../core/shot';
 import { asset } from '../asset';
 import { credit } from '../picture';
+import { print } from '../figures/print';
 import { develop, loadPhoto, type Loaded } from './film';
 
 export interface PhotoView {
@@ -20,18 +21,19 @@ export interface PhotoView {
   ready: Promise<Loaded>;
   /** The caption line under the picture, for the settings. */
   caption: HTMLElement;
+  /** The strip of gray card under the print, when it was given a height. */
+  strip: SVGElement;
 }
 
 /**
  * The picture as the figure's own drawing: `width` by `height` pixels of
  * canvas (the figure's own aspect, not the photo's; the photo is cropped to
- * fill it). `mirrored` flips it, never the credit.
+ * fill it). `strip` is the height of the strip of card under it (figures/print.ts).
  */
-export function photoView(photo: Photo, width = 760, mirrored = false): PhotoView {
+export function photoView(photo: Photo, strip = 0, width = 760): PhotoView {
   const height = Math.round((width * photo.height) / photo.width);
   const canvas = el('canvas.shot', { width, height }) as HTMLCanvasElement;
-  const caption = el('p.shot-settings');
-  const node = el('figure.photo.shot-figure', {}, canvas, caption, el('figcaption', {}, credit(photo)));
+  const { node, caption, strip: under } = print(canvas, { credit: credit(photo), strip });
 
   let loaded: Loaded | null = null;
   let pending: Render | null = null;
@@ -39,7 +41,7 @@ export function photoView(photo: Photo, width = 760, mirrored = false): PhotoVie
   const paint = () => {
     frame = 0;
     if (!loaded || !pending) return;
-    develop(canvas, loaded, pending, mirrored);
+    develop(canvas, loaded, pending);
   };
 
   const ready = loadPhoto(photo, asset).then((l) => {
@@ -54,6 +56,7 @@ export function photoView(photo: Photo, width = 760, mirrored = false): PhotoVie
   return {
     node,
     caption,
+    strip: under,
     ready,
     show: (render) => {
       pending = render;

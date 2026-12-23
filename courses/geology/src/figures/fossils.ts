@@ -3,9 +3,13 @@
 // then being replaced by it.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { makeRng } from 'didactics/rng';
+import { smooth } from '../../../../models/diagram-art/src/lines';
+import { figure, guessFirst, player, slider } from './kit';
+import { bed, INK, LOOK } from './look';
+import { FILL as WASH, keyBox } from './pieces';
 
 const W = 400;
 
@@ -88,56 +92,71 @@ export function explainBurial(fast: boolean, oxygen: boolean, water: Water): str
 }
 
 const FILL: Record<Kind, string> = {
-  gone: 'none', rotten: '#7a5a3a', petrified: '#c9a6c4', calcite: '#e8dcc2', pyrite: '#c8a43c', film: '#2f2a28', mould: 'none', kept: '#efe4cf',
+  gone: 'none', rotten: '#7a5a3a', petrified: '#c39cc0', calcite: '#f2ead8', pyrite: '#d0a52c', film: '#2f2a28', mould: 'none', kept: '#fbf3e2',
 };
 
+// What it is for: working out which burial, oxygen and water keep every detail
+// of a log and turn it to quartz. Each body has a row of its own, what is left
+// of it on the left and, beside it, what became of it and why it lost detail.
 export const fossilFigure = figure(['petrified'], (_ctx, t) => {
-  const f = frame(W, 200, 5);
+  const H = 262;
+  const f = LOOK.frame(W, H, 6);
+  f.svg.setAttribute('aria-label', 'Three bodies buried in sediment under water, a log, a shell and a soft-bodied worm, each drawn as what is left of it, with its outline when it was alive dashed.');
   const g = svg('g');
   f.svg.append(g);
   let fast = false;
   let oxygen = true;
   let water: Water = 'plain';
-  const shape = (body: Body, x: number, y: number, o: Outcome): SVGElement[] => {
+  const LOG = 'M-52,-15 Q-58,0 -52,15 L46,15 Q54,0 46,-15 Z';
+  const SHELL = 'M-34,15 Q-36,-6 -18,-15 Q0,-24 18,-15 Q36,-6 34,15 Q0,22 -34,15 Z';
+  const WORM = smooth(Array.from({ length: 25 }, (_, i) => [-50 + i * 4.2, 9 * Math.sin(i / 2.7)] as const));
+  const shape = (body: Body, x: number, y: number, o: Outcome): SVGElement => {
     const fill = FILL[o.kind];
-    const faint = o.kind === 'gone' || o.kind === 'mould' || o.detail !== 'full';
-    const dash: Record<string, string> = faint ? { 'stroke-dasharray': '3 3' } : {};
-    const stroke = o.kind === 'gone' ? COL.soft : COL.ink;
-    const op = o.kind === 'gone' ? 0.4 : 1;
-    if (body === 'log') {
-      // Rotted or worn: a shorter, ragged log.
-      const len = o.detail === 'full' ? 80 : 64;
-      const out: SVGElement[] = [svg('rect', { x: x - len / 2, y: y - 12, width: len, height: 24, rx: 10, fill, stroke, 'stroke-width': 1, opacity: op, ...dash })];
-      if (o.kind === 'petrified' || o.kind === 'calcite') for (let k = 1; k < (o.detail === 'full' ? 4 : 2); k++) out.push(svg('ellipse', { cx: x + len / 2 - 10, cy: y, rx: 3 + k * 2.5, ry: 3 + k * 2.5, fill: 'none', stroke: '#8a6a86', 'stroke-width': 0.6 }));
-      return out;
+    const there = o.kind !== 'gone' && o.kind !== 'mould';
+    const parts: (SVGElement | null)[] = [];
+    const outline = body === 'log' ? LOG : body === 'shell' ? SHELL : WORM;
+    if (body === 'worm') {
+      parts.push(there
+        ? svg('path', { d: WORM, fill: 'none', stroke: fill, 'stroke-width': o.kind === 'film' ? 4 : 9, 'stroke-linecap': 'round' })
+        : svg('path', { d: WORM, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }));
+    } else if (!there) parts.push(svg('path', { d: outline, fill: o.kind === 'mould' ? '#ffffff' : 'none', 'fill-opacity': 0.4, stroke: INK, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }));
+    else if (body === 'log') {
+      if (o.detail !== 'full') parts.push(svg('path', { d: LOG, fill: 'none', stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }));
+      const d = o.kind === 'film' ? 'M-52,8 Q-20,3 0,8 T50,8 L48,13 Q0,16 -52,13Z' : o.detail === 'full' ? LOG : o.kind === 'rotten' ? 'M-34,-4 L-20,-9 L-8,-5 L4,-10 L20,-4 L30,-7 L38,4 L24,10 L8,7 L-6,11 L-24,8 L-38,9Z' : 'M-42,-9 L-20,-10 L6,-8 L38,-10 L42,0 L38,10 L8,9 L-22,10 L-44,8 Q-48,0 -42,-9Z';
+      parts.push(svg('path', { d, fill, stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }));
+      if (o.kind === 'petrified' || o.kind === 'calcite' || o.kind === 'pyrite') {
+        const [end, r] = o.detail === 'full' ? [42, 11] : [34, 7];
+        parts.push(svg('ellipse', { cx: end, cy: 0, rx: r * 0.55, ry: r, fill: '#ffffff', 'fill-opacity': 0.4, stroke: INK, 'stroke-width': 0.9 }), svg('ellipse', { cx: end, cy: 0, rx: r * 0.3, ry: r * 0.55, fill: 'none', stroke: INK, 'stroke-width': 0.9 }));
+        // Bark and grain, only where they were kept.
+        if (o.detail === 'full') for (const dy of [-9, -3, 3, 9]) parts.push(svg('path', { d: `M-46,${dy} q14,-3 26,0 t26,0 t26,0`, fill: 'none', stroke: INK, 'stroke-width': 0.9, opacity: 0.6 }));
+      }
+    } else {
+      if (o.detail === 'worn') parts.push(svg('path', { d: SHELL, fill: 'none', stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }));
+      parts.push(svg('path', { d: o.detail === 'worn' ? 'M-30,14 Q-30,-4 -14,-11 L-8,-2 L2,-7 L8,3 L18,2 L22,12 Q0,20 -30,14Z' : SHELL, fill, stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }));
+      if (o.detail === 'full') for (let k = -3; k <= 3; k++) parts.push(svg('path', { d: `M${k * 1.5},17 Q${k * 7},2 ${k * 8.4},${-15 + Math.abs(k) * 3}`, fill: 'none', stroke: INK, 'stroke-width': 0.9, opacity: 0.7 }));
     }
-    if (body === 'shell') {
-      const d = o.detail === 'worn'
-        ? `M${x - 22},${y + 10} Q${x - 6},${y - 24} ${x + 6},${y - 6} L${x + 2},${y + 2} L${x + 12},${y + 10} Z`
-        : `M${x - 26},${y + 10} Q${x},${y - 30} ${x + 26},${y + 10} Z`;
-      const out: SVGElement[] = [svg('path', { d, fill: o.kind === 'mould' ? '#cbb994' : fill, stroke, 'stroke-width': 1, opacity: op, ...dash })];
-      if (o.kind !== 'gone' && o.kind !== 'mould' && o.detail === 'full') for (let k = -2; k <= 2; k++) out.push(svg('line', { x1: x, y1: y + 10, x2: x + k * 10, y2: y - 6 + Math.abs(k) * 4, stroke: COL.ink, 'stroke-width': 0.5, opacity: 0.5 }));
-      return out;
-    }
-    const d = `M${x - 34},${y} q8,-10 17,0 q8,10 17,0 q8,-10 17,0 q8,10 17,0`;
-    return [svg('path', { d, fill: 'none', stroke: o.kind === 'gone' ? COL.soft : fill, 'stroke-width': o.kind === 'film' ? 3 : 5, 'stroke-linecap': 'round', opacity: op, ...dash })];
+    return svg('g', { transform: `translate(${x} ${y})` }, ...parts.filter((p) => p !== null));
   };
+  const SOIL: Record<Water, string> = { plain: '#d6c8ab', silica: '#d9ccd6', pyrite: '#aba79f', lime: '#e4dcc8' };
   const paint = () => {
     const bodies = ['log', 'shell', 'worm'] as const;
-    const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 200, fill: COL.paper }),
-      svg('rect', { x: 0, y: 0, width: W, height: 40, fill: COL.water, opacity: oxygen ? 0.25 : 0.55 }),
-      small(8, 14, oxygen ? 'bottom water with oxygen' : 'bottom water with no oxygen', { bold: true, fill: COL.paper, halo: COL.water }),
-      small(W - 8, 14, fast ? 'buried within days' : 'uncovered for years', { bold: true, fill: COL.paper, halo: COL.water, anchor: 'end' }),
-      svg('rect', { x: 0, y: 40, width: W, height: 160, fill: water === 'silica' ? '#ddd3dc' : water === 'pyrite' ? '#8f8a80' : water === 'lime' ? '#e9e1cd' : '#cdb98f' }),
-      small(8, 192, { plain: 'plain groundwater', silica: 'water with silica from volcanic ash', pyrite: 'sea mud: iron and sulphate', lime: 'water with dissolved lime' }[water], { bold: true }),
+    const FLOOR = 50;
+    const parts: (SVGElement | null)[] = [
+      svg('rect', { x: 0, y: 0, width: W, height: FLOOR, fill: oxygen ? WASH.water : '#5d7f8e' }),
+      LOOK.ink(12, 21, oxygen ? 'bottom water with oxygen' : 'bottom water with no oxygen', { color: oxygen ? INK : '#ffffff' }),
+      LOOK.soft(12, 38, fast ? 'the bodies are buried within days' : 'the bodies lie uncovered for years', { color: oxygen ? INK : '#ffffff' }),
+      // Bubbles of oxygen, where there is any.
+      ...(oxygen ? [[300, 18], [322, 32], [346, 14], [368, 30], [384, 16]].map(([x, y]) => svg('circle', { cx: x, cy: y, r: 4, fill: '#ffffff', 'fill-opacity': 0.5, stroke: '#ffffff', 'stroke-width': 1.2 })) : []),
+      bed([[0, FLOOR], [W, FLOOR]], [[0, H], [W, H]], SOIL[water], 4),
+      line(0, FLOOR, W, FLOOR, INK, 1.6),
+      LOOK.soft(12, H - 10, { plain: 'plain groundwater', silica: 'groundwater with silica from volcanic ash', pyrite: 'sea mud: iron and sulfate in the water', lime: 'groundwater with dissolved lime' }[water], { color: INK }),
     ];
     bodies.forEach((b, i) => {
       const o = outcome(b, fast, oxygen, water);
-      const x = 70 + i * 130;
+      const y = 84 + i * 59;
       const [what, how] = sayOutcome(b, o);
-      parts.push(...shape(b, x, 100, o), label(x, 136, b === 'worm' ? 'soft worm' : b, { size: 'note', anchor: 'middle', bold: true }), small(x, 150, what, { anchor: 'middle' }));
-      if (how) parts.push(small(x, 162, how, { anchor: 'middle', soft: true }));
+      parts.push(i ? line(12, y - 30, W - 12, y - 30, '#ffffff', 1, { opacity: 0.6 }) : null, shape(b, 74, y, o),
+        LOOK.ink(148, y - 8, b === 'worm' ? 'Soft worm' : b === 'log' ? 'Log' : 'Shell', { as: 'title' }), LOOK.ink(148, y + 9, what), how ? LOOK.soft(148, y + 24, how, { color: INK }) : null);
     });
     redraw(g, ...parts);
     const log = outcome('log', fast, oxygen, water);
@@ -147,7 +166,7 @@ export const fossilFigure = figure(['petrified'], (_ctx, t) => {
   };
   const sBurial = segmented([{ value: 'slow', label: 'Buried slowly' }, { value: 'fast', label: 'Buried fast' }] as const, 'slow', (v) => { fast = v === 'fast'; paint(); });
   const sOxygen = segmented([{ value: 'yes', label: 'Oxygen' }, { value: 'no', label: 'No oxygen' }] as const, 'yes', (v) => { oxygen = v === 'yes'; paint(); });
-  const sWater = segmented([{ value: 'plain', label: 'Plain water' }, { value: 'silica', label: 'Silica' }, { value: 'pyrite', label: 'Iron + sulphate' }, { value: 'lime', label: 'Lime' }] as const, 'plain', (v) => { water = v; paint(); });
+  const sWater = segmented([{ value: 'plain', label: 'Plain water' }, { value: 'silica', label: 'Silica' }, { value: 'pyrite', label: 'Iron + sulfate' }, { value: 'lime', label: 'Lime' }] as const, 'plain', (v) => { water = v; paint(); });
   f.controls.append(sBurial, sOxygen, sWater);
   paint();
   guessFirst(t, f, {
@@ -179,29 +198,46 @@ export function petrify(kyr: number, silica: number): { filled: number; replaced
   return { filled, replaced };
 }
 
+// What it is for: seeing the order, spaces first and walls after, and that less
+// silica in the water makes both slower. The two bars carry the shares.
 export const cellsFigure = figure(['replaced'], (ctx, t) => {
-  const f = frame(W, 190, 3);
+  const H = 268;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'A slice of wood seen close up, its cells in rows. Quartz fills the cell spaces one by one, and later takes the place of the walls. Two bars show how much of each is done.');
   const g = svg('g');
   f.svg.append(g);
   let kyr = 0;
   let silica = 1;
   const COLS = 12;
   const ROWS = 6;
+  const [WOOD, QUARTZ, SPACE] = ['#9a6a3c', '#a86fa3', '#fffdf7'];
+  const FULL = '#e2c6df';
+  const rng = makeRng(12);
+  // Cells in rows, as they grow: walls shared, no two quite alike, smaller toward the end of a year's growth.
+  const cells = Array.from({ length: ROWS * COLS }, () => ({ dx: (rng() - 0.5) * 2.4, dy: (rng() - 0.5) * 2, r: 5 + rng() * 3 }));
   const paint = () => {
     const { filled, replaced } = petrify(kyr, silica);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 190, fill: COL.paper })];
+    const parts: SVGElement[] = [];
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      const x = 30 + c * 28;
-      const y = 14 + r * 26;
-      const k = (r * COLS + c) * 0.618 % 1;
-      const full = k < filled;
-      const swapped = k < replaced;
+      const [w, h] = [31.4, 28];
+      const x = 11.6 + c * w;
+      const y = 12 + r * h;
+      const i = r * COLS + c;
+      const k = (i * 0.618) % 1;
+      const cell = cells[i];
       parts.push(
-        svg('rect', { x, y, width: 26, height: 24, rx: 3, fill: swapped ? '#c9a6c4' : '#8a5a2b' }),
-        svg('rect', { x: x + 3, y: y + 3, width: 20, height: 18, rx: 2, fill: full ? '#e4cfe0' : '#f8f1e3' }),
+        svg('rect', { x: x.toFixed(1), y, width: w + 0.4, height: h + 0.4, fill: k < replaced ? QUARTZ : WOOD }),
+        svg('rect', { x: (x + 4.4 + cell.dx * 0.5).toFixed(1), y: (y + 4 + cell.dy * 0.5).toFixed(1), width: w - 8.8, height: h - 8, rx: cell.r.toFixed(1), fill: k < filled ? FULL : SPACE, stroke: k < replaced ? '#7e4a7a' : '#6f4722', 'stroke-width': 1 }),
       );
     }
-    parts.push(small(30, 180, `brown: wood cell walls; pale purple: quartz${replaced > 0 ? '; purple walls: wood replaced by quartz' : ''}`, { soft: true }));
+    const bar = (y: number, name: string, share: number, from: string, to: string) => [
+      LOOK.ink(12, y + 10, name),
+      svg('rect', { x: 152, y, width: 190, height: 12, fill: from, stroke: INK, 'stroke-width': 1 }),
+      svg('rect', { x: 152, y, width: 190 * share, height: 12, fill: to }),
+      LOOK.ink(388, y + 10, `${Math.round(share * 100)}%`, { anchor: 'end' }),
+    ];
+    parts.push(...bar(190, 'spaces filled', filled, SPACE, FULL), ...bar(211, 'walls replaced', replaced, WOOD, QUARTZ),
+      ...keyBox(12, 253, 'wood', WOOD), ...keyBox(82, 253, 'quartz in the spaces', FULL), ...keyBox(246, 253, 'quartz for the walls', QUARTZ));
     redraw(g, ...parts);
     f.readout.textContent = kyr === 0
       ? 'A slice of buried wood: walls of cellulose and lignin around empty cell spaces. Groundwater soaks in.'

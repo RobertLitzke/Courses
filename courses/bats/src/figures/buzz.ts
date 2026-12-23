@@ -4,12 +4,14 @@
 // Suga's map of delay-tuned cells.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { playButton, type Call } from './sound';
 import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
 import { CREAM, words } from '../../../../models/diagram-art/src/type';
 import { BUZZ, CALL, ECHO, FROM, H as ART_H, MID, MOTH_X, paintHunt, paintRecord, STRIP, TO, W as ART_W, WATERLINE, zoom, type Packet } from './approach-art';
-import { axes, COL, figure, frame, guessFirst, player, slider, tint, wrapped, type FigureFactory } from './kit';
+import { COL, figure, frame, guessFirst, player, slider, type FigureFactory } from './kit';
+import { LOOK, NIGHT } from './look';
+import { batSide, chart, front, glowDot, mothTop, para } from './parts';
 
 const W = 400;
 
@@ -78,51 +80,57 @@ export const approachCalls = (pulses: readonly Pulse[]): Call[] =>
   pulses.map((p) => ({ at: p.t, dur: p.dur, from: 70000, to: 35000, gain: p.d > DETECT ? 0.7 : 1 }));
 
 const ms = (s: number) => (s >= 0.01 ? `${Math.round(s * 1000)} ms` : `${(s * 1000).toFixed(1)} ms`);
-const metres = (d: number) => (d >= 1 ? `${d.toFixed(1)} m` : `${Math.round(d * 100)} cm`);
+const meters = (d: number) => (d >= 1 ? `${d.toFixed(1)} m` : `${Math.round(d * 100)} cm`);
 
 // ---- Call rate against distance (guess first) --------------------------------
 
+// What the reader should be able to work out: the wait for each echo is what
+// holds a bat's calls apart, so the rate can climb steeply only when the moth
+// is very near and the wait is very short.
 export const rateFigure = figure(['near'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
   let d = 10;
-  const ax = axes({
-    x: 46, y: 26, w: 330, h: 160, xmin: 10, xmax: 0, ymin: 0, ymax: 240,
-    xticks: [10, 8, 6, 4, 2, 0], yticks: [0, 50, 100, 150, 200], xlabel: 'metres to the moth', ylabel: 'calls a second, at most',
-    ink: COL.ink, grid: COL.grid,
+  const top = 34;
+  const h = 178;
+  const ax = chart({
+    x: 42, y: top, w: 344, h,
+    across: { from: 10, to: 0, marks: [10, 8, 6, 4, 2, 0], name: 'meters to the moth' },
+    up: { from: 0, to: 230, marks: [0, 50, 100, 150, 200], name: 'calls a second, at most' },
   });
   const curve: [number, number][] = [];
   for (let x = 10; x >= 0.15; x -= 0.02) curve.push([x, callRate(x)]);
   const paint = () => {
     const r = callRate(d);
     const p = phase(d);
-    const band = (from: number, to: number, name: string, color: string) => [
-      svg('rect', { x: ax.X(from), y: 26, width: ax.X(to) - ax.X(from), height: 160, fill: tint(color, 0.08) }),
-      small((ax.X(from) + ax.X(to)) / 2, 40, name, { anchor: 'middle', fill: color, bold: true }),
+    const band = (from: number, to: number, color: string, a: number) => [
+      svg('rect', { x: ax.X(from), y: top, width: ax.X(to) - ax.X(from), height: h, fill: color, opacity: a }),
     ];
+    const name = (from: number, to: number, name: string, color: string, end = false) => LOOK.ink(end ? ax.X(to) : (ax.X(from) + ax.X(to)) / 2, end ? top - 8 : top + 16, name, { anchor: end ? 'end' : 'middle', color: LOOK.deep(color) });
+    const right = ax.X(d) > 290;
     redraw(g,
-      ...band(10, DETECT, 'search', COL.soft),
-      ...band(DETECT, 0.8, 'approach', COL.call),
-      ...band(0.8, 0, 'buzz', COL.cost),
-      ...ax.parts,
+      ...band(10, DETECT, COL.soft, 0.07),
+      ...band(DETECT, 0.8, COL.call, 0.1),
+      ...band(0.8, 0, COL.cost, 0.22),
+      ...ax.ground,
+      name(10, DETECT, 'search', COL.soft), name(DETECT, 0.8, 'approach', COL.call), name(0.8, 0, 'buzz', COL.cost, true),
       // Traced only as far as the moth has come, so the guess is not given away.
-      open() ? ax.path(curve.filter(([x]) => x >= d), COL.model, 2.2) : null,
       ...(open() ? [
-        line(ax.X(d), ax.Y(0), ax.X(d), ax.Y(r), COL.moth, 1, { 'stroke-dasharray': '3 2' }),
-        svg('circle', { cx: ax.X(d), cy: ax.Y(r), r: 5, fill: COL.moth, stroke: COL.ink, 'stroke-width': 0.8 }),
-        ax.X(d) > 300
-          ? small(ax.X(d) - 9, Math.max(ax.Y(r) + 4, 60), `${Math.round(r)} a second`, { bold: true, anchor: 'end' })
-          : small(ax.X(d) + 8, Math.max(ax.Y(r) - 8, 60), `${Math.round(r)} a second`, { bold: true }),
+        ax.curve(curve.filter(([x]) => x >= d), COL.call, 2.8),
+        svg('path', { d: `M${ax.X(d)},${ax.Y(0)} V${ax.Y(r)}`, stroke: LOOK.deep(COL.moth), 'stroke-width': 1.3 }),
+        mothTop(ax.X(d), ax.Y(0) - 1, 0.75),
+        ax.dot(d, r, COL.call, 6),
+        LOOK.ink(ax.X(d) + (right ? -12 : 0), right ? Math.max(ax.Y(r) + 5, top + 36) : ax.Y(r) - 13, `${Math.round(r)} a second`, { as: 'title', anchor: right ? 'end' : ax.X(d) < 90 ? 'start' : 'middle' }),
       ] : []),
     );
     if (!open()) return;
     f.readout.textContent = p === 'search'
-      ? `At ${metres(d)} the bat has not found the moth yet. It calls once a wingbeat, about ${WINGBEAT} times a second. Drag the slider to bring the moth in.`
-      : `At ${metres(d)} each echo is back ${ms(roundTrip(d))} after its call, and the call itself lasts ${ms(callLength(d))}, so the bat can call at most ${Math.round(r)} times a second.${p === 'buzz' ? ' That is the buzz.' : d > 1 ? ' Keep going, to within a metre.' : ''}`;
+      ? `At ${meters(d)} the bat has not found the moth yet. It calls once a wingbeat, about ${WINGBEAT} times a second. Drag the slider to bring the moth in.`
+      : `At ${meters(d)} each echo is back ${ms(roundTrip(d))} after its call, and the call itself lasts ${ms(callLength(d))}, so the bat can call at most ${Math.round(r)} times a second.${p === 'buzz' ? ' That is the buzz.' : d > 1 ? ' Keep going, to within a meter.' : ''}`;
     if (d <= 1) t.done();
   };
-  const s = slider('Moth distance', 0.2, 10, 0.1, d, (v) => metres(v), (v) => { d = v; paint(); }, 'moth');
+  const s = slider('Moth distance', 0.2, 10, 0.1, d, (v) => meters(v), (v) => { d = v; paint(); }, 'moth');
   // Distance falls as the slider moves right, as the bat closes in.
   s.input.style.direction = 'rtl';
   f.controls.append(s.node);
@@ -185,7 +193,7 @@ export const approachFigure = figure(['catch'], (ctx, t) => {
     redraw(g,
       words(14, 34, isCaught() ? 'Caught' : `${Math.round(callRate(d))}`, { as: 'figure' }),
       words(15, 54, isCaught() ? `${pulses.length} calls in ${end.toFixed(1)} s` : 'calls a second'),
-      isCaught() ? null : words(15, 70, `${metres(d)} to go`),
+      isCaught() ? null : words(15, 70, `${meters(d)} to go`),
       // The view closes in with the bat, so say so.
       k / zoom(d0) >= 1.5 ? words(ART_W - 14, 100, `view ${Math.round(k / zoom(d0))}× closer`, { as: 'note', anchor: 'end' }) : null,
       ...marks.map((m) => words(MOTH_X - m * k, WATERLINE + 23, m ? `${m} m` : 'moth', { as: 'note', anchor: 'middle' })),
@@ -201,11 +209,11 @@ export const approachFigure = figure(['catch'], (ctx, t) => {
     art.paint();
     const p = phase(d);
     f.readout.textContent = now === 0
-      ? `The bat starts ${metres(d0)} from the moth. Press Play to run the hunt, or drag Time. Every call of the hunt is marked on the strip below.`
+      ? `The bat starts ${meters(d0)} from the moth. Press Play to run the hunt, or drag Time. Every call of the hunt is marked on the strip below.`
       : now >= end - 1e-6
-      ? `Caught. From ${metres(d0)} the hunt took ${end.toFixed(1)} seconds and ${pulses.length} calls; ${pulses.filter((q) => phase(q.d) === 'buzz').length} of them came in the last ${metres(0.8)}, the buzz.`
+      ? `Caught. From ${meters(d0)} the hunt took ${end.toFixed(1)} seconds and ${pulses.length} calls; ${pulses.filter((q) => phase(q.d) === 'buzz').length} of them came in the last ${meters(0.8)}, the buzz.`
       : p === 'search'
-        ? `Searching: the moth is ${metres(d)} away, too far to return an echo the bat can hear. One call a wingbeat, about ${WINGBEAT} a second.`
+        ? `Searching: the moth is ${meters(d)} away, too far to return an echo the bat can hear. One call a wingbeat, about ${WINGBEAT} a second.`
         : `${p === 'buzz' ? 'Buzz' : 'Approach'}: each echo is back ${ms(roundTrip(d))} after its call, so the next call can follow almost at once. Calls now ${ms(callLength(d))} long.`;
     if (now >= end - 1e-6) t.done();
   };
@@ -227,25 +235,6 @@ export const approachFigure = figure(['catch'], (ctx, t) => {
   return f.node;
 });
 
-/** A bat seen from the side, flying right. */
-export function batShape(x: number, y: number, scale = 1, color: string = COL.bat): SVGElement {
-  const s = scale;
-  return svg('g', { transform: `translate(${x} ${y}) scale(${s})` },
-    svg('path', { d: 'M-14,-2 Q-6,-16 0,-4 Q6,-16 14,-2 Q6,-6 0,0 Q-6,-6 -14,-2 Z', fill: COL.wing, opacity: 0.9 }),
-    svg('ellipse', { cx: 0, cy: 0, rx: 7, ry: 3.5, fill: color }),
-    svg('circle', { cx: 7, cy: -1, r: 2.6, fill: color }),
-    svg('path', { d: 'M7,-3 L8,-7 L9.5,-3 Z', fill: color }),
-  );
-}
-
-/** A moth from above, small; struck through when caught. */
-export function mothShape(x: number, y: number, caught = false): SVGElement {
-  return svg('g', { transform: `translate(${x} ${y})`, opacity: caught ? 0.35 : 1 },
-    svg('path', { d: 'M0,0 L-7,-6 L-8,2 Z M0,0 L7,-6 L8,2 Z', fill: COL.moth }),
-    svg('ellipse', { cx: 0, cy: 0, rx: 1.6, ry: 4.5, fill: COL.ink }),
-  );
-}
-
 // ---- Delay-tuned cells (still) -----------------------------------------------
 
 /** The best delays of the cells in the still, milliseconds, short to long (Suga's range runs about 0.4 to 18 ms). */
@@ -258,41 +247,52 @@ export const rangeOf = (delayMs: number) => (delayMs / 1000) * SOUND / 2;
 export const bestCell = (delayMs: number) =>
   BEST_DELAYS.reduce((best, b, i) => (Math.abs(Math.log(b / delayMs)) < Math.abs(Math.log(BEST_DELAYS[best] / delayMs)) ? i : best), 0);
 
+/**
+ * What the reader should be able to work out: a cell that fires only for one
+ * delay stands for one distance, so a row of them, short delays to long, is a
+ * ruler laid out in the brain.
+ */
 export const delayMapStill = () => {
-  const s = still(W, 232);
+  const s = LOOK.still(W, 296, LOOK.dusk);
   const targets = [{ d: 0.5, name: 'moth at 50 cm' }, { d: 2, name: 'leaf at 2 m' }];
   const lit = targets.map((tg) => bestCell(roundTrip(tg.d) * 1000));
-  const cellX = (i: number) => 40 + i * 32;
-  const parts: SVGElement[] = [];
-  // The scene: a bat and two targets, with their echo delays.
-  parts.push(batShape(34, 40), small(34, 62, 'call', { anchor: 'middle', fill: COL.call }));
-  const sx = (d: number) => 90 + d * 120;
-  targets.forEach((tg, k) => {
-    const x = sx(tg.d);
-    parts.push(
-      k === 0 ? mothShape(x, 40) : svg('path', { d: `M${x - 6},40 Q${x},28 ${x + 6},40 Q${x},48 ${x - 6},40 Z`, fill: COL.plant }),
-      small(x, 24 - k * 0, tg.name, { anchor: 'middle', soft: true }),
-      small(x, 62, `echo after ${(roundTrip(tg.d) * 1000).toFixed(1)} ms`, { anchor: 'middle', fill: COL.echo, bold: true }),
-      line(x, 68, cellX(lit[k]), 128, COL.echo, 1, { 'stroke-dasharray': '3 2' }),
-    );
-  });
-  // The strip of cortex: cells in a row by the delay they answer to.
-  parts.push(svg('rect', { x: 22, y: 116, width: 356, height: 34, rx: 17, fill: tint(COL.bat, 0.08), stroke: COL.grid }));
-  BEST_DELAYS.forEach((b, i) => {
-    const on = lit.includes(i);
-    parts.push(
-      svg('circle', { cx: cellX(i), cy: 133, r: on ? 10 : 8, fill: on ? COL.echo : '#fff', stroke: on ? COL.ink : COL.soft, 'stroke-width': on ? 1.4 : 0.8 }),
-      small(cellX(i), 166, b < 1 ? b.toFixed(1) : String(b), { anchor: 'middle', soft: !on, bold: on }),
-    );
-  });
-  parts.push(
-    small(22, 180, 'best delay, ms', { soft: true }),
-    small(22, 196, `near: ${Math.round(rangeOf(BEST_DELAYS[0]) * 100)} cm`, { bold: true }),
-    small(378, 196, `far: ${rangeOf(BEST_DELAYS[BEST_DELAYS.length - 1]).toFixed(1)} m`, { anchor: 'end', bold: true }),
-    ...wrapped(22, 214, 'Each cell fires only when an echo follows the bat’s own call by its own delay. Distance becomes a place along the strip.', 74, { soft: true }),
-    small(22, 108, 'a strip of auditory cortex', { soft: true }),
+  const cellX = (i: number) => 32 + i * 33.6;
+  const sx = (d: number) => 76 + d * 128;
+  const [y, strip] = [64, 188];
+  s.svg.append(
+    // The bat, its call going out, and what each target sends back.
+    batSide(54, y, 0.95, { dusk: true }),
+    front(58, y, 44, NIGHT.call, 1.2, 0, 0.5, 1), front(58, y, 176, NIGHT.call, 0.8, 0, 0.15, 1),
+    LOOK.cream(34, 98, 'call', { anchor: 'middle', color: NIGHT.call }),
+    ...targets.flatMap((tg, k) => {
+      const x = sx(tg.d);
+      const c = cellX(lit[k]);
+      return [
+        glowDot(x, y, 7, NIGHT.echo, 0.5),
+        k === 0 ? mothTop(x, y, 0.9, true) : svg('path', { d: `M${x - 13},${y + 8} Q${x - 10},${y - 14} ${x + 13},${y - 12} Q${x + 11},${y + 9} ${x - 13},${y + 8} L${x + 6},${y - 6}`, fill: LOOK.lit(COL.plant), stroke: '#2d5a22', 'stroke-width': 1 }),
+        front(x, y, 30, NIGHT.echo, 1.1, Math.PI, 0.45, 1),
+        LOOK.cream(x, 27, tg.name, { anchor: 'middle' }),
+        LOOK.cream(x, 98, `echo after ${(roundTrip(tg.d) * 1000).toFixed(1)} ms`, { anchor: 'middle', color: NIGHT.echo }),
+        svg('path', { d: `M${x},106 C${x},140 ${c},138 ${c},${strip - 17}`, fill: 'none', stroke: NIGHT.echo, 'stroke-width': 1.6, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round' }),
+        svg('path', { d: `M${c - 4},${strip - 22} L${c},${strip - 15} L${c + 4},${strip - 22}`, fill: 'none', stroke: NIGHT.echo, 'stroke-width': 1.6 }),
+      ];
+    }),
+    // The strip of cortex: cells in a row by the delay they answer to.
+    LOOK.pale(12, strip - 26, 'a strip of auditory cortex'),
+    svg('rect', { x: 10, y: strip - 18, width: 380, height: 36, rx: 18, fill: '#c7a8e8', opacity: 0.16 }),
+    ...BEST_DELAYS.flatMap((b, i) => {
+      const on = lit.includes(i);
+      return [
+        on ? glowDot(cellX(i), strip, 9, NIGHT.echo) : svg('circle', { cx: cellX(i), cy: strip, r: 9, fill: '#8a74ab', opacity: 0.55 }),
+        svg('circle', { cx: cellX(i), cy: strip, r: 3, fill: on ? '#173b45' : '#2a1d47' }),
+        (on ? LOOK.cream : LOOK.pale)(cellX(i), strip + 36, b < 1 ? b.toFixed(1) : String(b), { anchor: 'middle' }),
+      ];
+    }),
+    LOOK.cream(12, strip + 54, `near: ${Math.round(rangeOf(BEST_DELAYS[0]) * 100)} cm`),
+    LOOK.pale(200, strip + 54, 'best delay, ms', { anchor: 'middle' }),
+    LOOK.cream(388, strip + 54, `far: ${rangeOf(BEST_DELAYS[BEST_DELAYS.length - 1]).toFixed(1)} m`, { anchor: 'end' }),
+    ...para(12, strip + 80, 'Each cell fires only when an echo follows the bat’s own call by its own delay. Distance becomes a place along the strip.', 60, { dusk: true }),
   );
-  s.svg.append(...parts);
   return { node: s.node };
 };
 

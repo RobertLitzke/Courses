@@ -5,71 +5,65 @@
 // first, with Play).
 
 import { svg } from 'didactics/dom';
-import { arrow, curve, label, line, polyline, redraw, small, still, type P } from 'didactics/draw';
+import { arrow, curve, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { Replay, Table, noise } from 'sandtable/table';
 import { laidDown, sandLapse, type SandLapse } from './sand';
-import { animate, axes, COL, figure, frame, guessFirst, pick, player, sig, slider, tint, type FigureFactory } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { animate, COL, figure, guessFirst, pick, player, sig, slider, type FigureFactory } from './kit';
+import { hachures, INK, LOOK, NIGHT, type Pt } from './look';
+import { box, contours, rule, run, soil } from './pieces';
 
 const W = 400;
 
 // ---- What a river carries (a still) -------------------------------------------------------
 
 export function loadsStill() {
-  const H = 210;
-  const s = still(W, H);
+  const H = 284;
+  const s = LOOK.still(W, H, LOOK.dusk);
+  const { cream } = LOOK;
   const rng = makeRng(4);
-  const top = 40;
-  const bed = (x: number) => 150 + 34 * Math.sin(Math.PI * Math.min(1, Math.max(0, (x - 20) / 220)));
-  const bank: P[] = [];
-  for (let x = 20; x <= 240; x += 5) bank.push([x, bed(x)]);
+  const [top, right] = [58, 262];
+  const bed = (x: number) => 196 + 40 * Math.sin(Math.PI * Math.min(1, Math.max(0, (x - 14) / (right - 14))));
+  const land = (x: number) => (x < 14 ? 44 : x < 22 ? 44 + (x - 14) * 19 : x > right ? 44 : x > right - 8 ? 44 + (right - x) * 19 : bed(x));
+  const under: Pt[] = [];
+  for (let x = 14; x <= right; x += 4) under.push([x, bed(x)]);
   const parts: SVGElement[] = [
-    svg('polygon', { points: [[0, top], [20, top], ...bank, [240, top], [260, top], [260, H], [0, H]].map((p) => p.join(',')).join(' '), fill: tint(COL.land, 0.45) }),
-    svg('polygon', { points: [[20, top + 8], ...bank, [240, top + 8]].map((p) => p.join(',')).join(' '), fill: tint(COL.water, 0.3) }),
-    line(20, top + 8, 240, top + 8, COL.water, 2),
+    // The water, in flat steps of wash.
+    ...[[top, '#2f7f92'], [top + 50, '#276f83'], [top + 100, '#1f5f74']].map(([y, c]) => box(14, y as number, right - 14, H - (y as number), c as string)),
+    rule(16, top, right - 2, top, '#e9f7f2', 2),
+    ...soil(land, 0, right + 8, H, { fill: '#38504f', every: 6 }).map((n, i) => { if (i) n.setAttribute('stroke', '#dbe8d6'); return n; }),
   ];
   // Suspended grains, thickest toward the bed.
-  for (let i = 0; i < 160; i++) {
-    const x = 30 + rng() * 200;
-    const depth = rng() ** 0.6;
-    const y = top + 12 + depth * (bed(x) - top - 18);
-    parts.push(svg('circle', { cx: x, cy: y, r: 0.9 + rng() * 0.7, fill: COL.sediment, opacity: 0.8 }));
+  for (let i = 0; i < 190; i++) {
+    const x = 28 + rng() * (right - 42);
+    const y = top + 10 + rng() ** 0.55 * (bed(x) - top - 24);
+    if (Math.hypot(x - 66, y - 104) < 33 || ((x - 85) % 68 < 38 && x < 200 && y > bed(x) - 42)) continue;
+    parts.push(svg('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (1.1 + rng() * 0.9).toFixed(1), fill: SAND_LIT, opacity: 0.85 }));
   }
-  // Bed load: pebbles on the bottom, some on the move.
-  for (let i = 0; i < 9; i++) {
-    const x = 70 + i * 13 + rng() * 4;
-    parts.push(svg('circle', { cx: x, cy: bed(x) - 5, r: 4 + rng() * 2, fill: COL.sediment, stroke: COL.ink, 'stroke-width': 0.6 }));
+  // Bed load: stones on the bottom, some on the move.
+  for (let i = 0; i < 12; i++) {
+    const x = 62 + i * 14.5 + rng() * 4;
+    const r = 5 + rng() * 3;
+    parts.push(svg('circle', { cx: x, cy: bed(x) - r + 1, r, fill: '#c89a58', stroke: '#2b1f10', 'stroke-width': 0.9 }));
   }
   parts.push(
-    svg('path', { d: `M96 ${bed(96) - 10} q8 -16 16 -2`, fill: 'none', stroke: COL.flow, 'stroke-width': 1.2, 'stroke-dasharray': '2 2' }),
-    svg('path', { d: `M150 ${bed(150) - 10} q7 -12 14 -1`, fill: 'none', stroke: COL.flow, 'stroke-width': 1.2, 'stroke-dasharray': '2 2' }),
+    ...[90, 158].map((x) => svg('g', {}, svg('path', { d: `M${x},${bed(x) - 15}q12,-26 24,-3`, fill: 'none', stroke: NIGHT.flow, 'stroke-width': 2.4, 'stroke-dasharray': '4 3' }), svg('path', { d: `M${x + 18},${bed(x) - 22}l6.5,5l1,-8`, fill: 'none', stroke: NIGHT.flow, 'stroke-width': 2 }))),
     // The dissolved load, magnified: ions in the water, too small to see.
-    svg('circle', { cx: 62, cy: 82, r: 20, fill: COL.paper, stroke: COL.ink, 'stroke-width': 1.2 }),
-    ...[[54, 74, '+'], [68, 76, '−'], [60, 90, '+'], [72, 88, '−'], [50, 86, '−']].map(([x, y, c]) => small(x as number, y as number, c as string, { bold: true, fill: COL.salt })),
-    line(80, 92, 96, 104, COL.ink, 0.8),
-    svg('circle', { cx: 30, cy: 22, r: 7, fill: COL.paper, stroke: COL.flow, 'stroke-width': 1.5 }),
-    line(25, 17, 35, 27, COL.flow, 1.5),
-    line(35, 17, 25, 27, COL.flow, 1.5),
-    small(42, 26, 'the current flows away from you', { fill: COL.flow }),
-  );
-  const tx = 268;
-  parts.push(
-    label(tx, 50, 'Dissolved load', { bold: true }),
-    small(tx, 63, 'minerals in solution;'),
-    small(tx, 74, 'invisible'),
-    label(tx, 100, 'Suspended load', { bold: true, fill: COL.sediment }),
-    small(tx, 113, 'clay, silt, fine sand held'),
-    small(tx, 124, 'up by eddies; the brown'),
-    label(tx, 152, 'Bed load', { bold: true, fill: COL.sediment }),
-    small(tx, 165, 'sand, gravel, stones rolling,'),
-    small(tx, 176, 'sliding and bouncing'),
-    line(tx - 4, 60, 84, 78, tint(COL.ink, 0.35), 0.8),
-    line(tx - 4, 110, 200, 120, tint(COL.ink, 0.35), 0.8),
-    line(tx - 4, 162, 182, 170, tint(COL.ink, 0.35), 0.8),
+    svg('circle', { cx: 66, cy: 104, r: 30, fill: '#e9f3ee', stroke: '#ffffff', 'stroke-width': 2 }),
+    ...[[52, 94, '+'], [72, 92, '−'], [60, 111, '+'], [80, 110, '−'], [48, 116, '−'], [68, 126, '+']].map(([x, y, c]) => cream(x as number, y as number, c as string, { as: 'title', color: COL.salt })),
+    svg('circle', { cx: 24, cy: 22, r: 8, fill: 'none', stroke: NIGHT.flow, 'stroke-width': 2 }),
+    svg('path', { d: 'M18.5,16.5l11,11M29.5,16.5l-11,11', stroke: NIGHT.flow, 'stroke-width': 2 }),
+    cream(39, 26, 'the current flows away from you', { color: NIGHT.flow }),
+    ...LOOK.tag([97, 104], [284, 84], 'Dissolved', ['minerals in', 'solution, invisible'], { dusk: true }).slice(1),
+    ...LOOK.tag([236, 146], [284, 146], 'Suspended', ['clay, silt, fine', 'sand held up by', 'eddies: the brown'], { dusk: true, color: SAND_LIT }).slice(1),
+    ...LOOK.tag([232, bed(232) - 6], [284, 224], 'Bed load', ['sand and stones', 'rolling, sliding', 'and bouncing'], { dusk: true, color: '#e0b06a' }).slice(1),
   );
   s.svg.append(...parts);
   return { node: s.node };
 }
+/** Sediment on the dark ground. */
+const SAND_LIT = '#e8c48c';
 
 // ---- Hjulström's chart ----------------------------------------------------------------------
 
@@ -126,55 +120,60 @@ export function grainState(d: number, v: number, moving: boolean): GrainState {
 const speedWords = (v: number) => (v >= 1 ? `${sig(v, 2)} m/s` : `${sig(v * 100, 2)} cm/s`);
 
 export const hjulstromFigure = figure(['clay'], (ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 4);
+  const H = 322;
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
   const scene = svg('g');
   f.svg.append(g, scene);
+  const { ink, soft, cream, deep } = LOOK;
   let size = 2;
   let v = 0.3;
   let moving = grainState(SIZES[size].d, v, false) !== 'rest';
   let open = false;
   let settledNow = false;
-  const ax = axes({
-    x: 48, y: 16, w: 336, h: 124,
-    xmin: -3, xmax: 2, ymin: 0.001, ymax: 10, ylog: true,
-    xticks: [-3, -2, -1, 0, 1, 2], yticks: [0.001, 0.01, 0.1, 1, 10],
-    xfmt: (x) => `${Number((10 ** x).toPrecision(1))}${x === 2 ? ' mm' : ''}`,
-    ylabel: 'current (m/s)', ink: COL.ink, grid: COL.grid,
+  const ax = axes(LOOK, {
+    x: 46, y: 30, w: 334, h: 152,
+    across: { from: 0.001, to: 100, log: true, marks: [0.001, 0.01, 0.1, 1, [10, '10'], [100, '100']] },
+    up: { from: 0.001, to: 10, log: true, marks: [[0.001, '0.001'], 0.01, 0.1, 1, 10], name: 'current, m/s' },
   });
-  const trace = (fn: (d: number) => number): [number, number][] => Array.from({ length: 101 }, (_, i) => {
+  const trace = (fn: (d: number) => number): Pt[] => Array.from({ length: 101 }, (_, i) => {
     const lx = -3 + i * 0.05;
-    return [lx, fn(10 ** lx)] as [number, number];
+    return [10 ** lx, fn(10 ** lx)] as const;
   });
-  const bands = [[-3, Math.log10(0.004), 'clay'], [Math.log10(0.004), Math.log10(0.063), 'silt'], [Math.log10(0.063), Math.log10(2), 'sand'], [Math.log10(2), 2, 'gravel']] as const;
-  const sceneTop = 180;
-  const sceneBed = 238;
+  const bands = [[0.001, 0.004, 'clay'], [0.004, 0.063, 'silt'], [0.063, 2, 'sand'], [2, 100, 'gravel, cobbles']] as const;
+  const sceneTop = 232;
+  const sceneBed = 306;
   let gx = 40;
   let gy = sceneBed - 4;
   let phase = 0;
+  let drift = 0;
   const paint = () => {
     const d = SIZES[size].d;
     const state = grainState(d, v, moving);
-    const dotColor = state === 'rest' ? COL.sediment : COL.flow;
+    const [fl, se] = [deep(COL.flow), deep(COL.sediment)];
     redraw(g,
-      ...ax.parts,
-      ...bands.map(([a, b, n]) => small(ax.X((a + b) / 2), 168, n, { anchor: 'middle', soft: true })),
-      ...bands.slice(1).map(([a]) => line(ax.X(a), 160, ax.X(a), 170, COL.soft, 1)),
-      open ? ax.path(trace(startSpeed), COL.flow, 2.2) : null,
-      open ? ax.path(trace(settleSpeed), COL.sediment, 2, { 'stroke-dasharray': '5 3' }) : null,
-      open ? small(ax.X(1.1), ax.Y(startSpeed(12.6)) - 8, 'starts moving', { fill: COL.flow, bold: true, anchor: 'end' }) : null,
-      open ? small(ax.X(0.7), ax.Y(settleSpeed(5)) + 14, 'settles out', { fill: COL.sediment, bold: true }) : null,
-      open ? small(ax.X(-1), ax.Y(3), 'carried', { soft: true }) : null,
-      open ? small(ax.X(-1.6), ax.Y(0.04), 'kept moving if', { soft: true }) : null,
-      open ? small(ax.X(-1.6), ax.Y(0.04) + 11, 'already moving', { soft: true }) : null,
-      open ? small(ax.X(0.2), ax.Y(0.003), 'settles', { soft: true }) : null,
-      line(ax.X(Math.log10(d)), ax.Y(0.001), ax.X(Math.log10(d)), ax.Y(10), tint(COL.ink, 0.2), 1, { 'stroke-dasharray': '2 3' }),
-      svg('circle', { cx: ax.X(Math.log10(d)), cy: ax.Y(v), r: 5, fill: dotColor, stroke: COL.paper, 'stroke-width': 1.5 }),
-      // The river bed below the chart.
-      svg('rect', { x: 0, y: sceneTop, width: W, height: sceneBed - sceneTop, fill: tint(COL.water, 0.22) }),
-      svg('rect', { x: 0, y: sceneBed, width: W, height: H - sceneBed, fill: tint(COL.sediment, 0.6) }),
-      small(6, sceneTop + 12, `${SIZES[size].name}, ${d} mm, in a current of ${speedWords(v)}`, { bold: true }),
+      ...ax.ground,
+      // Two washes: where any grain is carried, and where only one already moving keeps going.
+      ...(open ? [ax.between(trace(() => 10), trace(startSpeed), COL.flow, 0.13), ax.between(trace(startSpeed), trace(settleSpeed).map(([x, y]) => [x, Math.max(0.001, y)] as const), COL.sediment, 0.14)] : []),
+      ...bands.map(([a, b, n]) => soft(ax.X(Math.sqrt(a * b)), 218, n, { anchor: 'middle', ...(SIZES[size].d >= a && SIZES[size].d < b + 1 ? { color: INK.ink } : {}) })),
+      ...bands.slice(1).map(([a]) => rule(ax.X(a), 206, ax.X(a), 222, INK.soft, 1)),
+      ...(open ? [
+        ax.curve(trace(startSpeed), fl), ax.curve(trace(settleSpeed).filter(([, y]) => y >= 0.001), se, 2.2, '6 4'),
+        ink(ax.X(1.2), ax.Y(startSpeed(1.2)) - 13, 'starts moving', { color: fl, anchor: 'middle' }),
+        ink(ax.X(3), ax.Y(settleSpeed(3)) + 17, 'settles out', { color: se }),
+        soft(ax.X(0.1), ax.Y(3.4), 'carried away', { anchor: 'middle' }),
+        soft(ax.X(0.0013), ax.Y(0.05), 'keeps going, but', {}), soft(ax.X(0.0013), ax.Y(0.05) + 15, 'would not start', {}),
+        soft(ax.X(9), ax.Y(0.004), 'lies still', {}),
+      ] : []),
+      rule(ax.X(d), 30, ax.X(d), 182, INK.ink, 1, { 'stroke-dasharray': '2 3', opacity: 0.6 }),
+      rule(46, ax.Y(v), ax.X(d), ax.Y(v), INK.ink, 1, { 'stroke-dasharray': '2 3', opacity: 0.6 }),
+      ax.dot(d, v, state === 'rest' ? COL.sediment : COL.flow, 6.5),
+      soft(380, 22, 'grain size, mm, along the bottom', { anchor: 'end' }),
+      // The river bed below the chart: a window under water.
+      box(0, sceneTop, W, H - sceneTop, LOOK.dusk[0]), box(0, sceneTop + 34, W, H - sceneTop - 34, LOOK.dusk[1], { opacity: 0.4 }),
+      ...soil(() => sceneBed, 0, W, H, { fill: '#6d5a3c', every: 6 }).slice(0, 1),
+      rule(0, sceneBed, W, sceneBed, SAND_LIT, 1.4),
+      cream(10, sceneTop + 18, `${SIZES[size].name}, ${d} mm, in a current of ${speedWords(v)}`),
     );
     if (!open) return;
     const name = SIZES[size].name;
@@ -203,9 +202,9 @@ export const hjulstromFigure = figure(['clay'], (ctx, t) => {
   animate(f.node, ctx, (dt) => {
     const d = SIZES[size].d;
     const state = grainState(d, v, moving);
-    const r = 1.6 + 1.6 * (Math.log10(d) + 3);
+    const r = 3.2 + 2 * (Math.log10(d) + 3);
     const floor = sceneBed - r;
-    const pace = Math.min(140, 30 + 40 * Math.log10(1 + v * 10));
+    const pace = Math.min(120, 30 + 36 * Math.log10(1 + v * 10));
     phase += dt * 6;
     if (state === 'rest') gy = Math.min(floor, gy + dt * 60);
     else if (state === 'bed') {
@@ -213,14 +212,22 @@ export const hjulstromFigure = figure(['clay'], (ctx, t) => {
       gy = floor - Math.abs(Math.sin(phase)) * Math.min(10, 3 + v * 4);
     } else {
       gx += dt * pace;
-      gy += (sceneTop + 30 + 8 * Math.sin(phase / 2) - gy) * Math.min(1, dt * 2);
+      gy += (sceneTop + 42 + 7 * Math.sin(phase / 2) - gy) * Math.min(1, dt * 2);
     }
     if (gx > W - 10) gx = 20;
-    const streaks = Array.from({ length: 5 }, (_, i) => {
-      const x = ((phase * pace * 0.15 + i * 90) % (W + 40)) - 20;
-      return line(x, sceneTop + 22 + i * 6, x + Math.min(30, 6 + v * 12), sceneTop + 22 + i * 6, COL.flow, 1, { opacity: v < 0.02 ? 0 : 0.35 });
+    // The current: a line for each lane, longer the faster it runs.
+    const long = 14 + Math.min(60, v * 24);
+    const streaks = v < 0.02 ? [] : Array.from({ length: 5 }, (_, i) => {
+      const x = ((drift + i * 97) % (W + 90)) - 10;
+      const y = sceneTop + 30 + i * 9;
+      return svg('g', { opacity: 0.75 }, rule(x - long, y, x, y, NIGHT.flow, 1.2), svg('path', { d: `M${x - 4},${y - 3}l5,3l-5,3`, fill: 'none', stroke: NIGHT.flow, 'stroke-width': 1.4 }));
     });
-    redraw(scene, ...streaks, svg('circle', { cx: gx, cy: gy, r, fill: COL.sediment, stroke: COL.ink, 'stroke-width': 0.8 }));
+    drift += dt * pace;
+    const look = { fill: '#d9a865', stroke: '#2b1f10', 'stroke-width': 1 };
+    redraw(scene, ...streaks, size === 0
+      // Clay comes as flakes that stick together.
+      ? svg('g', {}, ...[[-4, -1, 20], [3, 0, -14], [0, -4, 4]].map(([x, y, a]) => svg('ellipse', { cx: gx + x, cy: gy + y, rx: 5, ry: 1.7, transform: `rotate(${a} ${gx + x} ${gy + y})`, ...look })))
+      : svg('circle', { cx: gx, cy: gy, r, ...look }));
   });
   const grains = pick(SIZES.map((s) => s.name), size, (i) => {
     size = i;
@@ -274,17 +281,17 @@ export function deltaHistory(damsOut: boolean, to = 2030): number[] {
 }
 
 export const deltaFigure = figure(['grown'], (ctx, t) => {
-  const H = 230;
-  const f = frame(W, H, 3);
+  const H = 322;
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let year = 1900;
   let out = true;
   let open = false;
   const hist = { true: deltaHistory(true), false: deltaHistory(false) };
-  const coast = 104;
-  const mouth = 150;
-  const river = curve([mouth, coast + 2], [mouth + 30, 170], [mouth - 10, H], 30);
+  const [coast, mouth, foot] = [104, 150, 214];
+  const river = curve([mouth, coast + 2], [mouth + 30, 160], [mouth - 6, foot], 30);
   /** Where the river crosses height y. */
   const at = (y: number) => river.reduce((a, b) => (Math.abs(b[1] - y) < Math.abs(a[1] - y) ? b : a))[0];
   const paint = () => {
@@ -292,44 +299,50 @@ export const deltaFigure = figure(['grown'], (ctx, t) => {
     const size = h[year - 1900];
     const sup = supply(year, out);
     const dams = year >= 1913 && (!out || year < 2012);
-    const rx = 18 + 62 * size;
-    const ry = 6 + 30 * size;
-    const parts: (SVGElement | null)[] = [
-      svg('rect', { x: 0, y: 0, width: W, height: coast, fill: tint(COL.salt, 0.55) }),
-      svg('rect', { x: 0, y: coast, width: W, height: H - coast, fill: tint(COL.land, 0.35) }),
+    const lobe = (k: number, z = 0) => { const [rx, ry] = [18 + 62 * k + z * 1.6, 6 + 30 * k + z]; return `M${mouth - rx},${coast}A${rx},${ry} 0 0 1 ${mouth + rx},${coast}`; };
+    const [wo, sed, se] = [deep(COL.works), deep(COL.sediment), '#ffffff'];
+    const dam = (y: number, name: string) => [rule(at(y) - 13, y, at(y) + 13, y, '#ffffff', 8), rule(at(y) - 13, y, at(y) + 13, y, wo, 5), ink(at(y) - 19, y + 4, name, { color: wo, anchor: 'end' })];
+    const edge = { edge: '#3b6c86' };
+    const parts: SVGElement[] = [
+      // The Strait, a darker tint further out, with the delta's own shallows round it.
+      box(0, 0, W, coast, '#7fa9bb'), svg('path', { d: `${lobe(size, 22)}H${W}V0H0V${coast}Z`, fill: COL.salt, opacity: 0.32, 'fill-rule': 'evenodd' }), box(0, 0, W, 34, COL.salt, { opacity: 0.3 }),
       // The plume, while the river brings more than usual.
-      sup > 1.4 ? svg('ellipse', { cx: mouth + 40, cy: coast - 20 - 4 * sup, rx: 30 + 18 * sup, ry: 10 + 5 * sup, fill: COL.sediment, opacity: Math.min(0.55, 0.12 * sup) }) : null,
-      // The delta: a lobe of sand and gravel at the mouth.
-      svg('path', { d: `M${mouth - rx} ${coast} A${rx} ${ry} 0 0 1 ${mouth + rx} ${coast} Z`, fill: tint(COL.sediment, 0.85) }),
-      line(0, coast, W, coast, COL.land, 1.5),
+      ...(sup > 1.4 ? [1, 0.7, 0.42].map((k) => svg('ellipse', { cx: mouth + 40 * k, cy: coast - 14 - 4 * sup * k, rx: (30 + 18 * sup) * k, ry: (10 + 5 * sup) * k, fill: '#d2ab70', opacity: Math.min(0.42, 0.1 * sup) })) : []),
+      svg('path', { d: `${lobe(size)}Z`, fill: '#d9b67c', stroke: sed, 'stroke-width': 2.4 }),
+      box(0, coast, W, foot - coast, '#dfe6d6'),
+      hachures(() => coast, 4, mouth - 12, { every: 7 }), hachures(() => coast, mouth + 12, W - 4, { every: 7 }),
+      rule(0, coast, W, coast, INK.ink, 1.3),
       // The river, and the dams on it when they stand.
-      polyline(river, COL.water, 5),
-      dams ? line(at(150) - 12, 150, at(150) + 12, 150, COL.works, 5) : null,
-      dams && year >= 1927 ? line(at(205) - 12, 205, at(205) + 12, 205, COL.works, 5) : null,
-      dams ? small(at(150) + 18, 153, 'Elwha Dam', { fill: COL.works, bold: true }) : null,
-      dams && year >= 1927 ? small(at(205) + 18, 208, 'Glines Canyon Dam', { fill: COL.works, bold: true }) : null,
+      run(river, deep(COL.water), 7), run(river, '#8dbbd9', 4.4),
+      ...(dams ? dam(150, 'Elwha Dam') : []),
+      ...(dams && year >= 1927 ? dam(192, 'Glines Canyon Dam') : []),
       // Waves come in from the open Strait; the drift carries sand east.
-      ...[0, 1, 2, 3].map((i) => svg('path', { d: `M${20 + i * 22} ${30 + i * 16} q16 -12 34 -6`, fill: 'none', stroke: COL.wind, 'stroke-width': 1.8 })),
-      small(14, 96, 'waves from the Strait', { fill: COL.paper }),
-      arrow(250, coast - 8, 385, coast - 8, COL.flow, 1.5),
-      small(385, coast - 14, 'sand drifts east to Ediz Hook', { fill: COL.paper, anchor: 'end' }),
-      small(mouth, coast - ry - 6, 'delta', { anchor: 'middle', bold: true, halo: tint(COL.salt, 0.55), fill: COL.paper }),
-      label(10, 20 + 4, `${year}`, { bold: true, fill: COL.paper }),
+      ...[0, 1, 2].map((i) => svg('path', { d: `M${12 + i * 20},${46 + i * 14}q18,-13 38,-6`, fill: 'none', stroke: '#e4f3ea', 'stroke-width': 2 })),
+      ink(12, 93, 'waves', { color: se, ...edge }),
+      arrow(262, coast - 9, 388, coast - 9, NIGHT.flow, 2.4),
+      ink(388, coast - 18, 'sand drifts to Ediz Hook', { color: se, anchor: 'end', ...edge }),
+      ink(mouth, coast - 6, 'delta', { anchor: 'middle', edge: '#d9b67c' }),
+      ink(12, 24, `${year}`, { as: 'title', color: se, ...edge }),
     ];
-    // A small record of the delta's size so far.
-    const sx = 240, sy = 140, sw = 148, sh = 68;
-    const X = (y: number) => sx + ((y - 1900) / 130) * sw;
-    const Y = (v: number) => sy + sh - (v / 1.3) * sh;
-    const pts: [number, number][] = h.slice(0, year - 1900 + 1).map((v, i) => [X(1900 + i), Y(v)]);
+    // The race itself: what the river brings this year against what the waves take, both in the river's old yearly load.
+    const [bx, unit] = [236, 23];
     parts.push(
-      svg('rect', { x: sx - 6, y: sy - 16, width: sw + 12, height: sh + 30, rx: 4, fill: COL.paper, opacity: 0.9 }),
-      small(sx, sy - 5, 'size of the delta (model)', { soft: true }),
-      line(sx, sy + sh, sx + sw, sy + sh, COL.ink, 1),
-      line(X(1913), sy, X(1913), sy + sh, tint(COL.works, 0.5), 1, { 'stroke-dasharray': '2 2' }),
-      line(X(2012), sy, X(2012), sy + sh, tint(COL.works, 0.5), 1, { 'stroke-dasharray': '2 2' }),
-      small(X(1900), sy + sh + 10, '1900', { soft: true }),
-      small(X(2012), sy + sh + 10, '2012', { anchor: 'middle', soft: true }),
-      polyline(pts, COL.model, 2),
+      box(bx, 139, sup * unit, 13, '#d9b67c', { stroke: sed, 'stroke-width': 1.2 }), ink(bx, 134, 'the river brings', { color: sed }),
+      box(bx, 177, size * unit, 13, COL.salt), ink(bx, 172, 'the waves take', { color: COL.salt }),
+      soft(Math.min(372, bx + sup * unit + 6), 150, sup.toFixed(1), sup * unit > 140 ? { edge: '#d9b67c' } : {}), soft(bx + size * unit + 6, 188, size.toFixed(1)),
+      soft(bx, 206, '1 = before the dams'),
+    );
+    // The delta's size so far, and how the other choice went, dashed.
+    const a = axes(LOOK, { x: 46, y: 240, w: 330, h: 54, across: { from: 1900, to: 2030, marks: [[1900, '1900'], [1913, ''], [1927, ''], [1950, '1950'], [2012, '2012'], [2030, '2030']] }, up: { from: 0, to: 1.3, marks: [0, 1], name: 'size of the delta (1 = in 1900)' } });
+    const pts = h.slice(0, year - 1900 + 1).map((v, i) => [1900 + i, v] as const);
+    parts.push(
+      ...a.ground,
+      ...[1913, 1927].map((y) => rule(a.X(y), 240, a.X(y), 294, wo, 1.2, { 'stroke-dasharray': '3 3', opacity: 0.8 })),
+      soft(a.X(1927) + 5, 252, year < 1913 ? '' : 'two dams', { color: wo }),
+      rule(a.X(2012), 240, a.X(2012), 294, wo, 1.2, { 'stroke-dasharray': '3 3', opacity: 0.8 }),
+      ...(open && !out && year > 2012 ? [a.curve(hist.true.slice(112, year - 1899).map((v, i) => [2012 + i, v] as const), INK.soft, 1.3, '4 3')] : []),
+      ...(pts.length > 1 ? [a.between(pts, [[year, 0], [1900, 0]].slice(0).reverse() as [number, number][], COL.sediment, 0.3), a.curve(pts, sed)] : []),
+      a.dot(year, size, sed),
     );
     redraw(g, ...parts);
     if (!open) return;
@@ -425,6 +438,9 @@ export function damRun(c: DamCase, to: number = DAM.end): { behind: number; delt
   return damStock(r.to(to));
 }
 
+/** The valley's contour lines, traced once. */
+let DAM_LINES = '';
+
 export const damFigure = figure(['trap', 'release'], (ctx, t) => {
   let which: DamCase = t.goal === 'release' ? 'out' : 'stays';
   const bars = svg('g');
@@ -435,18 +451,25 @@ export const damFigure = figure(['trap', 'release'], (ctx, t) => {
     const top = 12;
     const full = 60;
     const scale = (v: number) => Math.min(full, (v / 30) * full);
-    const bx = 330;
+    const bx = 312;
     const dam = tb.works.some((w) => w > 0);
-    const [lx, ly] = lapse.view.xy(Math.round(valleyAt(DAM.row)) + 10, DAM.row);
+    const [lx, ly] = lapse.view.xy(Math.round(valleyAt(DAM.row)) + 11, DAM.row);
+    const shore = lapse.view.xy(0, DAM.shore)[1];
+    const { ink, soft, deep } = LOOK;
+    const wo = deep(COL.works);
     redraw(bars,
-      svg('rect', { x: bx - 8, y: top - 4, width: 78, height: full + 34, rx: 4, fill: COL.paper, opacity: 0.88 }),
-      svg('rect', { x: bx, y: top + full - scale(behind), width: 22, height: scale(behind), fill: COL.sediment }),
-      svg('rect', { x: bx + 38, y: top + full - scale(delta), width: 22, height: scale(delta), fill: COL.sediment }),
-      line(bx - 4, top + full, bx + 64, top + full, COL.ink, 1),
-      small(bx + 11, top + full + 11, 'lake', { anchor: 'middle' }),
-      small(bx + 49, top + full + 11, 'delta', { anchor: 'middle' }),
-      small(bx + 30, top + full + 22, 'sand laid down', { anchor: 'middle', soft: true }),
-      dam ? small(lx, ly + 3, 'dam', { bold: true, fill: COL.works, halo: COL.paper }) : null,
+      svg('path', { d: DAM_LINES ||= contours(DAM.nx, DAM.ny, damBed, [1.2, 1.9, 2.6, 3.3], lapse.view.xy), fill: 'none', stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.28 }),
+      rule(0, shore, W, shore, INK.ink, 1.2, { 'stroke-dasharray': '5 4', opacity: 0.7 }),
+      ink(8, shore - 7, 'first shoreline', { edge: 'rgba(246, 250, 245, 0.85)' }),
+      ink(8, lapse.view.h - 10, 'the sea', { color: '#ffffff', edge: COL.salt }),
+      box(bx - 10, top - 4, 92, full + 42, LOOK.paper[0], { rx: 4, opacity: 0.94 }),
+      box(bx, top + full - scale(behind), 28, scale(behind), COL.sediment),
+      box(bx + 44, top + full - scale(delta), 28, scale(delta), COL.sediment),
+      rule(bx - 4, top + full, bx + 76, top + full),
+      ink(bx + 14, top + full + 15, 'lake', { anchor: 'middle' }),
+      ink(bx + 58, top + full + 15, 'delta', { anchor: 'middle' }),
+      soft(bx + 36, top + full + 31, 'sand laid down', { anchor: 'middle' }),
+      ...(dam ? [ink(lx, ly + 4, 'dam', { color: wo, edge: LOOK.paper[0] })] : []),
     );
     const share = behind + delta > 0.5 ? behind / (behind + delta) : 0;
     lapse.readout.textContent = now < 2
@@ -457,7 +480,7 @@ export const damFigure = figure(['trap', 'release'], (ctx, t) => {
         ? `The dam is out. The river cuts down through the sand that filled the lake and carries it on, and the delta ${delta > 60 ? 'grows fast' : 'starts to grow'}.`
         : which === 'none'
           ? `With nothing in the way, the river lays its sand down where it slows, at the sea: a delta builds out from the shore.`
-          : `The river slows in the lake and drops its sand there (${Math.round(share * 100)}% of all the sand laid down so far). Below the dam it runs clear, and the delta ${delta < 5 ? 'gets almost nothing' : 'grows only slowly'}.`;
+          : `The river slows in the lake and drops its sand there (${Math.round(share * 100)}% of all the sand laid down so far). Below the dam it runs clear, and the delta ${delta < 5 ? 'gets far less than with no dam' : 'grows only slowly'}.`;
     if (now >= DAM.end - 0.5) {
       if (t.goal === 'trap' && which === 'stays') t.done();
       if (t.goal === 'release' && which === 'out') t.done();

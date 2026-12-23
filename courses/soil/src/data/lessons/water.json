@@ -30,7 +30,7 @@
       "title": "Rain on a bed",
       "blocks": [
         { "type": "text", "text": "Whenever rain falls faster than the soil surface can soak it up, the excess water pools in low spots or runs off downslope, washing away the finest, most fertile particles at the top. How quickly a bed drinks in a storm depends on having wide, connected pores leading down from the surface: coarse sand can swallow a summer cloudburst, whereas dense clay can puddle during a steady drizzle." },
-        { "type": "interactive_diagram", "id": "rain", "caption": "An hour of rain on a bed", "task": "Find a rain that makes a puddle", "goal": "puddle" },
+        { "type": "interactive_diagram", "id": "rain", "caption": "An hour of rain on a bed, cut open to 30 cm, with a lens on the pores inside", "task": "Find a rain that makes a puddle", "goal": "puddle" },
         { "type": "text", "text": "On a real garden bed, the condition of the very top millimetre often matters more than the soil underneath. Heavy raindrops slamming into bare dirt shatter surface crumbs into loose silt and clay, which wash into the surface pores and dry into a tight crust that sheds the next storm.[^raindrop] Keeping the bed covered with mulch or leafy crops breaks the fall of the rain so the surface stays open, while earthworm burrows and decayed root channels act as vertical drainpipes (a job covered in lesson 3)." },
         { "type": "text", "text": "The same limit applies when watering by hand or with a sprinkler. Flooding a bed faster than its pores can drink simply sends water running down the garden path, so slow-draining clay or crusted beds take water best through a drip line, a soaker hose, or a watering can poured in stages with a pause to let each pass soak in." }
       ]

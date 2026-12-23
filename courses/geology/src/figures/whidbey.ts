@@ -5,8 +5,15 @@
 // off and some welded on; and a trench wall broken by earthquakes.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, note, redraw, small } from 'didactics/draw';
+import { arrow, line, note, redraw, small } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { BASE, H as BLUFF_H, paintBluff } from './bluff-art';
 import { COL, figure, frame, guessFirst, pills, player, slider } from './kit';
+import { bed, INK, LOOK } from './look';
+import { arrow as pointer, FILL, tuck } from './pieces';
 
 const W = 400;
 
@@ -28,7 +35,7 @@ export function worldSea(ka: number): number {
 }
 /** How far the land at Whidbey was pressed down by the ice, metres (rough). */
 export function pressedDown(ka: number): number {
-  const pts: [number, number][] = [[125, 0], [82, 0], [72, -150], [62, -150], [55, 0], [19, 0], [17.5, -250], [16.2, -250], [15.2, -230], [13.5, -60], [11, 0], [0, 0]];
+  const pts: [number, number][] = [[125, 0], [82, 0], [72, -150], [62, -150], [55, 0], [19, 0], [17.8, -40], [17.5, -250], [16.2, -250], [15.2, -230], [13.5, -60], [11, 0], [0, 0]];
   return interp(pts, ka);
 }
 function interp(pts: readonly [number, number][], ka: number): number {
@@ -46,62 +53,66 @@ const BLUFF_TOP = 70;
 /** The slider: 0-40 is 125 to 20 thousand years ago, 40-90 is 20 to 13, 90-100 is 13 to now. */
 export const kaAt = (p: number) => (p <= 40 ? 125 - (p / 40) * 105 : p <= 90 ? 20 - ((p - 40) / 50) * 7 : 13 - ((p - 90) / 10) * 13);
 
+/** Heights of the layers in the painting: the bluff-figure px, a little larger. */
+const TALL = 1.12;
+
+// What it is for: seeing that each layer goes on top of the last, and that ice,
+// river or sea stood here when it was laid. The gauge explains the shells on
+// top: the ground was pressed so low that even a low sea covered it.
 export const bluffBuilderFigure = figure(['built'], (ctx, t) => {
-  const f = frame(W, 250, 4);
-  const g = svg('g');
-  f.svg.append(g);
   let p = 0;
-  let isOpen: () => boolean = () => false;
-  const paint = () => {
-    const ka = isOpen() ? kaAt(p) : 0;
-    const BASE = 228;
-    const X0 = 30;
-    const X1 = 200;
-    const parts: (SVGElement | null)[] = [svg('rect', { width: W, height: 250, fill: '#f3efe6' })];
-    let y = BASE;
-    for (const l of BLUFF_LAYERS) {
-      const frac = ka >= l.from ? 0 : ka <= l.to ? 1 : (l.from - ka) / (l.from - l.to);
-      const h = l.px * frac;
-      if (h > 0.5) {
-        parts.push(svg('rect', { x: X0, y: y - h, width: X1 - X0, height: h, fill: l.fill, stroke: '#00000022' }));
-        if (l.name.startsWith('Everson') && frac > 0.4) for (let k = 0; k < 6; k++) parts.push(svg('path', { d: `M${X0 + 16 + k * 26},${y - h / 2 + 2} a4,3 0 0 1 8,0 z`, fill: '#f7f2e8', stroke: '#6b5d4a', 'stroke-width': 0.6 }));
-        if (l.name.startsWith('Vashon') && frac > 0.4) for (let k = 0; k < 7; k++) parts.push(svg('circle', { cx: X0 + 12 + k * 24, cy: y - h / 2 + (k % 2) * 4 - 2, r: 3 + (k % 3), fill: '#5d5a54' }));
-        if (h > 10) parts.push(small(X0 + 6, y - h / 2 + 4, l.name, { fill: l.ink, bold: true }));
-      }
-      y -= h;
-    }
-    const top = y;
-    // ice and sea over the site
+  let run = 0;
+  const now = () => {
+    const ka = kaAt(p);
+    let foot = BASE;
+    const laid = BLUFF_LAYERS.flatMap((l) => {
+      const h = l.px * TALL * Math.max(0, Math.min(1, (l.from - ka) / (l.from - l.to)));
+      if (h < 0.5) return [];
+      foot -= h;
+      return [{ name: l.name, fill: l.fill, foot: foot + h, h }];
+    });
+    const ground = BLUFF_TOP + pressedDown(ka);
     const sea = worldSea(ka);
+    return { ka, laid, top: foot, iced: iced(ka), ground, sea, deep: Math.max(0, sea - ground), cut: Math.max(0, Math.min(1, (6 - ka) / 5)), bergs: ka < 16.6 && ka > 15, run };
+  };
+  const art: Stage = stage(W, BLUFF_H, (c) => paintBluff(c, art, now()), 0.5);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  art.svg.setAttribute('aria-label', 'The bluff at Ebey’s Landing built up layer by layer from the bottom, with the ice sheet or the sea over it when it was there. At the end waves cut the pile back to a bluff. A gauge on the right shows how high the ground and the sea stood, measured from today’s sea level.');
+  const paint = () => {
+    const { ka, laid, top, ground, sea, cut, bergs } = now();
     const down = pressedDown(ka);
-    const ground = BLUFF_TOP + down;
     const under = sea > ground;
-    if (iced(ka)) {
-      parts.push(svg('rect', { x: X0 - 10, y: 8, width: X1 - X0 + 20, height: top - 8, fill: '#e3f0f7', stroke: '#9cc0d6' }));
-      parts.push(label((X0 + X1) / 2, 30, 'ice sheet', { anchor: 'middle', bold: true, fill: '#4f7a94', size: 'note' }));
-    } else if (under) {
-      parts.push(svg('rect', { x: X0 - 10, y: Math.max(14, top - 60), width: X1 - X0 + 20, height: top - Math.max(14, top - 60), fill: '#a9c8dc', opacity: 0.8 }));
-      parts.push(small((X0 + X1) / 2, Math.max(14, top - 60) + 14, ka < 16.6 && ka > 15 ? 'sea, with floating ice dropping stones' : 'sea', { anchor: 'middle', fill: '#2f6385', bold: true }));
-    }
-    if (ka < 6) {
-      parts.push(svg('rect', { x: X1, y: 214, width: W - X1 - 160, height: 14, fill: '#a9c8dc' }), small(X1 + 4, 210, 'waves cut the bluff', { fill: '#2f6385' }));
-    }
-    // the gauge: the ground here and the sea, metres relative to today's sea
-    const GX = 262;
-    const yOf = (m: number) => 40 + ((100 - m) / 330) * 180;
-    parts.push(
-      line(GX, yOf(100), GX, yOf(-230), COL.ink, 1),
-      ...[100, 0, -100, -200].map((m) => small(GX - 4, yOf(m) + 3, `${m > 0 ? '+' : ''}${m} m`, { anchor: 'end', fill: COL.soft })),
-      line(GX - 2, yOf(0), GX + 50, yOf(0), COL.grid, 1, { 'stroke-dasharray': '3 3' }),
-      line(GX + 6, yOf(ground), GX + 50, yOf(ground), '#8b6b3e', 4),
-      small(GX + 54, yOf(ground) + 4 + (Math.abs(yOf(sea) - yOf(ground)) < 13 ? (yOf(sea) > yOf(ground) ? -7 : 7) : 0), 'the ground here', { fill: '#8b6b3e', bold: true }),
-      line(GX + 6, yOf(sea), GX + 50, yOf(sea), COL.water, 4),
-      small(GX + 54, yOf(sea) + 4 + (Math.abs(yOf(sea) - yOf(ground)) < 13 ? (yOf(sea) > yOf(ground) ? 7 : -7) : 0), 'the sea', { fill: COL.water, bold: true }),
+    const GX = 332;
+    const yOf = (m: number) => 88 + ((100 - m) / 330) * 172;
+    const [yg, ys] = [yOf(ground), yOf(sea)];
+    // The two names keep 15 apart, the higher one on top.
+    const gap = Math.max(0, 15 - Math.abs(yg - ys)) / 2;
+    const [ng, ns] = ground >= sea ? [yg - gap, ys + gap] : [yg + gap, ys - gap];
+    const [SAND, BLUE] = ['#f0c98a', '#9fd3ee'];
+    redraw(g,
+      words(14, 36, ka < 0.05 ? 'today' : ka >= 20 ? `${Math.round(ka)},000` : (Math.round(ka * 10) * 100).toLocaleString('en-US'), { as: 'figure' }),
+      ka < 0.05 ? null : words(15, 55, 'years ago'),
+      ...laid.flatMap((l) => {
+        if (l.h < 15) return [];
+        const [name, what] = l.name.replace(' and dropstones', '').split(': ');
+        const y = l.foot - l.h / 2 + 5;
+        return l.h > 36 && what ? [words(12, y - 7, name), words(12, y + 9, what, { as: 'note' })] : [words(12, y, what ? l.name : name)];
+      }),
+      iced(ka) ? words(140, 124, 'ice sheet', { anchor: 'middle' }) : null,
+      !iced(ka) && under ? words(140, top - 5, bergs ? 'sea: floating ice drops stones' : 'sea', { anchor: 'middle' }) : null,
+      cut > 0.5 ? words(392, BASE - 14, 'waves cut the bluff', { anchor: 'end' }) : null,
+      words(392, 52, 'height from today’s sea', { anchor: 'end', as: 'note' }),
+      ...[100, 0, -100, -200].flatMap((m) => [
+        words(323, yOf(m) + 4, m ? `${m > 0 ? '+' : '−'}${Math.abs(m)}` : '0 m', { anchor: 'end', as: 'note' }),
+        line(326, yOf(m), 392, yOf(m), '#fff4dc', 0.8, { opacity: 0.35 }),
+      ]),
+      under ? svg('rect', { x: GX, y: ys, width: 12, height: yg - ys, fill: BLUE, opacity: 0.55 }) : null,
+      line(GX - 4, yg, GX + 14, yg, SAND, 4), line(GX - 4, ys, GX + 14, ys, BLUE, 4),
+      words(GX + 17, ng + 4, 'ground', { color: SAND, as: 'note' }), words(GX + 17, ns + 4, 'sea', { color: BLUE, as: 'note' }),
     );
-    if (under) parts.push(svg('rect', { x: GX + 6, y: yOf(sea), width: 44, height: yOf(ground) - yOf(sea), fill: COL.water, opacity: 0.25 }));
-    parts.push(note(GX - 20, 22, `${ka >= 20 ? Math.round(ka) : ka.toFixed(1)} thousand years ago`, { bold: true }));
-    redraw(g, ...parts);
-    if (!isOpen()) return;
+    art.paint();
     const what = iced(ka)
       ? `Ice covers Whidbey${ka < 20 ? ', more than a kilometre thick' : ''}, pressing the land about ${-Math.round(down)} m down.`
       : under
@@ -114,18 +125,16 @@ export const bluffBuilderFigure = figure(['built'], (ctx, t) => {
               ? 'The Vashon ice is coming from the north. Its meltwater spreads sand ahead of it.'
               : ka < 13
                 ? `The land has sprung back up. The sea is ${sea < -1 ? 'still rising toward today’s level' : 'at today’s level'}, and waves cut into the stack of layers, opening the bluff you can walk under today.`
-                : 'The land rebounds as the sea falls away from it.';
+                : ka > 72
+                  ? 'The climate cools and the sea falls as ice sheets grow. An older one is on its way here.'
+                  : ka > 18.6
+                    ? 'It is cold, the sea is at its lowest, and the Vashon ice is growing in the north.'
+                    : 'The land rebounds as the sea falls away from it.';
     f.readout.textContent = what;
     if (ka <= 0.5 && t.goal === 'built') t.done();
   };
-  const ts = slider('Time', 0, 100, 0.25, 0, (v) => { const k = kaAt(v); return k >= 20 ? `${Math.round(k)},000 years ago` : k > 0.05 ? `${(Math.round(k * 10) * 100).toLocaleString('en-US')} years ago` : 'today'; }, (v) => { p = v; paint(); }, 'old');
-  isOpen = guessFirst(t, f, {
-    ask: 'This is the bluff at Ebey’s Landing, simplified, about 70 m from the beach to the top. Which layer was laid down first? Guess first, then build it.',
-    options: ['The sand and peat at the bottom', 'The clay with shells at the top', 'The till in the middle'],
-    answer: 0, reveal: 'done',
-    sliders: [ts],
-    after: () => paint(),
-  });
+  const motion = stir(art.node, ctx, (dt) => { run += dt; art.flow(); }, 3);
+  const ts = slider('Time', 0, 100, 0.25, 0, (v) => { const k = kaAt(v); return k >= 20 ? `${Math.round(k)},000 years ago` : k > 0.05 ? `${(Math.round(k * 10) * 100).toLocaleString('en-US')} years ago` : 'today'; }, (v) => { p = v; motion.wake(); paint(); }, 'old');
   f.controls.append(player(ts, ctx, { seconds: 24 }).node, ts.node);
   paint();
   return f.node;
@@ -138,31 +147,58 @@ export const HOLDS = { gravel: 30, till: 110 } as const;
 /** What a summer day draws out, mm. */
 const PER_DAY = 4;
 
+// What it is for: seeing that the gravel holds so little water that the same
+// thirst empties it weeks before the till. The graph under the two soils shows
+// them falling side by side, one from a far lower start.
 export const soilWaterFigure = figure(['dried'], (ctx, t) => {
-  const f = frame(W, 240, 3);
+  const H = 316;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'Two columns of soil, each with a young fir on it: coarse outwash gravel and fine till, with the water left in each. Under them a graph of the water left as the rainless days go by.');
   const g = svg('g');
   f.svg.append(g);
   let day = 0;
   let isOpen: () => boolean = () => false;
+  const [TOP, DEEP] = [84, 92];
+  const BLUE = LOOK.deep(COL.water);
+  const chart = axes(LOOK, { x: 44, y: 246, w: 342, h: 44, across: { from: 0, to: 35, marks: [0, 7, 14, 21, 28, [35, '35 days']] }, up: { from: 0, to: 110, marks: [0, [55, ''], 110], name: 'water left, mm' } });
+  tuck(chart.ground, 392, '35 days');
+  const left = (kind: 'gravel' | 'till', d: number) => Math.max(0, HOLDS[kind] - PER_DAY * d);
   const column = (x0: number, kind: 'gravel' | 'till'): (SVGElement | null)[] => {
     const full = HOLDS[kind];
-    const left = Math.max(0, full - PER_DAY * day);
-    const frac = left / full;
-    const wilted = left < 0.15 * full;
-    const out: (SVGElement | null)[] = [svg('rect', { x: x0, y: 80, width: 140, height: 120, fill: kind === 'gravel' ? '#d8c39b' : '#a99572', stroke: COL.ink })];
-    out.push(svg('rect', { x: x0, y: 80 + 120 * (1 - frac), width: 140, height: 120 * frac, fill: '#5d93bb', opacity: 0.45 }));
-    if (kind === 'gravel') for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) out.push(svg('circle', { cx: x0 + 10 + c * 20 + (r % 2) * 8, cy: 90 + r * 20, r: 7, fill: 'none', stroke: '#8a744b', 'stroke-width': 1 }));
-    else for (let r = 0; r < 12; r++) for (let c = 0; c < 14; c++) out.push(svg('circle', { cx: x0 + 5 + c * 10 + (r % 2) * 4, cy: 85 + r * 10, r: 1.6, fill: '#6e5d45' }));
-    const cx = x0 + 70;
-    const col = wilted ? '#a8875a' : '#3f6b45';
-    out.push(line(cx, 80, cx, 44, '#5a4632', 2));
-    for (let k = 0; k < 3; k++) out.push(svg('polygon', { points: `${cx - 14 + k * 3},${76 - k * 11} ${cx},${50 - k * 11} ${cx + 14 - k * 3},${76 - k * 11}`, fill: col, transform: wilted ? `rotate(12 ${cx} 80)` : '' }));
-    out.push(label(x0 + 70, 214, kind === 'gravel' ? 'outwash gravel (the prairie)' : 'till (the forest around it)', { anchor: 'middle', bold: true, size: 'note' }));
-    out.push(small(x0 + 70, 230, `${Math.round(left)} of ${full} mm left`, { anchor: 'middle', fill: wilted ? COL.bad : COL.soft, bold: wilted }));
+    const now = left(kind, day);
+    const wilted = now < 0.15 * full;
+    const w = 182;
+    const wet = isOpen() ? DEEP * (now / HOLDS.till) : 0;
+    const out: (SVGElement | null)[] = [bed([[x0, TOP], [x0 + w, TOP]], [[x0, TOP + DEEP], [x0 + w, TOP + DEEP]], kind === 'gravel' ? '#dccba6' : FILL.till, kind === 'gravel' ? 3 : 8)];
+    // Stones with wide gaps, or fine grains packed close.
+    const rng = makeRng(kind === 'gravel' ? 5 : 9);
+    if (kind === 'gravel') for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) out.push(svg('ellipse', { cx: (x0 + 12 + c * 20 + (r % 2) * 8 - (r % 2 && c === 8 ? 8 : 0)).toFixed(1), cy: TOP + 12 + r * 17, rx: (6 + rng() * 2.6).toFixed(1), ry: (5 + rng() * 2).toFixed(1), fill: rng() > 0.5 ? '#a9977a' : '#8f8676' }));
+    else for (let k = 0; k < 260; k++) out.push(svg('circle', { cx: (x0 + 3 + rng() * (w - 6)).toFixed(1), cy: (TOP + 6 + rng() * (DEEP - 9)).toFixed(1), r: (0.8 + rng() * 1.5).toFixed(1), fill: rng() > 0.5 ? '#6f675c' : '#c2b9a8' }));
+    // Water left, drawn to one scale in both: the till holds more than three times as much.
+    if (wet > 0) out.push(svg('rect', { x: x0, y: TOP + DEEP - wet, width: w, height: wet, fill: COL.water, opacity: 0.5 }), line(x0, TOP + DEEP - wet, x0 + w, TOP + DEEP - wet, BLUE, 2));
+    const cx = x0 + 140;
+    const tree = svg('g', { transform: wilted ? `rotate(14 ${cx} ${TOP})` : '' }, line(cx, TOP + 1, cx, 32, '#5a4632', 2.4),
+      ...[0, 1, 2].map((k) => svg('polygon', { points: `${cx - 17 + k * 4},${76 - k * 14} ${cx},${50 - k * 14} ${cx + 17 - k * 4},${76 - k * 14}`, fill: wilted ? '#b08a55' : '#3f6b45' })));
+    out.push(
+      svg('path', { d: `M${cx},${TOP} q-4,18 -16,30 M${cx},${TOP} q2,22 0,44 M${cx},${TOP} q5,16 16,26`, fill: 'none', stroke: '#5a4632', 'stroke-width': 1.8, 'stroke-linecap': 'round' }), tree,
+      line(x0, TOP, x0 + w, TOP, INK, 1.6),
+      LOOK.ink(x0, 24, kind === 'gravel' ? 'Outwash gravel' : 'Till', { as: 'title' }),
+      LOOK.soft(x0, 40, kind === 'gravel' ? 'the prairie' : 'the forest'),
+      kind === 'till' ? LOOK.soft(x0, 54, 'around it') : null,
+      isOpen() ? LOOK.ink(x0, TOP + DEEP + 17, wilted ? `${Math.round(now)} of ${full} mm left: it wilts` : `${Math.round(now)} of ${full} mm left`, { color: wilted ? LOOK.deep(COL.bad) : BLUE }) : LOOK.soft(x0, TOP + DEEP + 17, 'the top 60 cm'),
+    );
     return out;
   };
+  const run = (kind: 'gravel' | 'till', to: number) => Array.from({ length: to + 1 }, (_, d) => [d, left(kind, d)] as const);
   const paint = () => {
-    redraw(g, svg('rect', { width: W, height: 240, fill: '#f3efe6' }), ...column(30, 'gravel'), ...column(230, 'till'), note(200, 16, `${day} days without rain`, { anchor: 'middle', bold: true }));
+    const [gx, gy] = [chart.X(day), left('gravel', day)];
+    redraw(g, ...column(10, 'gravel'), ...column(208, 'till'), line(0, 212, W, 212, INK, 1.2), ...chart.ground, ...(isOpen() ? [
+      chart.curve(run('till', day), LOOK.deep('#7a6a55')), chart.curve(run('gravel', day), LOOK.deep(COL.young)),
+      chart.dot(day, left('till', day), '#7a6a55', 5), chart.dot(day, gy, COL.young, 5),
+      // Named beside the ends of the lines, or above each other once the two lines meet.
+      LOOK.ink(gx + 9, Math.min(chart.Y(left('till', day)) + 4, chart.Y(gy) - 18), 'till'), LOOK.ink(gx + 9, chart.Y(gy) - 5, 'gravel'),
+      LOOK.ink(388, 238, `${day} ${day === 1 ? 'day' : 'days'} without rain`, { anchor: 'end' }),
+    ] : []));
     if (!isOpen()) return;
     const gDry = HOLDS.gravel - PER_DAY * day < 0.15 * HOLDS.gravel;
     const tDry = HOLDS.till - PER_DAY * day < 0.15 * HOLDS.till;
@@ -364,18 +400,22 @@ export const TRENCH_STEPS: readonly Step[] = [
 export const TRENCH_QUAKES = TRENCH_STEPS.filter((s) => s.quake).length;
 const STEP_PX = 14;
 
+// What it is for: counting earthquakes by which layers each one broke. How far
+// each layer has been lifted is written on it, so the steps can be counted.
 export const trenchFigure = figure(['counted'], (ctx, t) => {
-  const f = frame(W, 230, 3);
+  const H = 262;
+  const f = LOOK.frame(W, H, 5);
+  f.svg.setAttribute('aria-label', 'The wall of a trench cut across a fault. Layers of gravel, silt, peaty soil, sand and topsoil lie on both sides; the older ones stand higher on the left, by a step for each earthquake since they were laid down.');
   const g = svg('g');
   f.svg.append(g);
   let n = 0;
   let isOpen: () => boolean = () => false;
   const paint = () => {
     const upTo = isOpen() ? n : TRENCH_STEPS.length - 1;
-    const FX = 200;
-    const BASE = 210;
-    // Each layer: base and top on the left (raised) and right sides.
-    const layers: { name: string; fill: string; lb: number; lt: number; rb: number; rt: number }[] = [];
+    const [X0, FX, X1] = [12, 206, 388];
+    const BASE = 236;
+    // Each layer: base and top on the left (raised) and right sides, and the earthquakes it has been through.
+    const layers: { name: string; fill: string; lb: number; lt: number; rb: number; rt: number; hit: number }[] = [];
     let L = 0;
     let R = 0;
     for (let i = 0; i <= upTo; i++) {
@@ -384,36 +424,51 @@ export const trenchFigure = figure(['counted'], (ctx, t) => {
         for (const l of layers) {
           l.lb += STEP_PX;
           l.lt += STEP_PX;
+          l.hit++;
         }
         L += STEP_PX;
       } else if (s.layer) {
         const top = Math.max(L, R) + s.layer.px;
-        layers.push({ name: s.layer.name, fill: s.layer.fill, lb: L, lt: top, rb: R, rt: top });
+        layers.push({ name: s.layer.name, fill: s.layer.fill, lb: L, lt: top, rb: R, rt: top, hit: 0 });
         L = top;
         R = top;
       }
     }
-    const lift = Math.max(0, ...layers.map((l) => l.lt)) - 150;
-    const y = (h: number) => BASE - h + Math.max(0, lift);
-    const parts: (SVGElement | null)[] = [svg('rect', { width: W, height: 230, fill: '#f3efe6' })];
-    for (const l of layers) {
-      parts.push(svg('rect', { x: 20, y: y(l.lt), width: FX - 20, height: Math.max(0, l.lt - l.lb), fill: l.fill, stroke: '#00000022' }));
-      parts.push(svg('rect', { x: FX, y: y(l.rt), width: 380 - FX, height: Math.max(0, l.rt - l.rb), fill: l.fill, stroke: '#00000022' }));
-      if (l.rt - l.rb > 12) parts.push(small(FX + 10, y((l.rt + l.rb) / 2) + 4, l.name, { fill: l.fill === '#6e5a45' || l.fill === '#8a7354' ? COL.paper : COL.ink, bold: true }));
-    }
-    const quakes = TRENCH_STEPS.slice(0, upTo + 1).filter((s) => s.quake).length;
-    parts.push(line(FX, y(0) + 6, FX, y(Math.max(L, R)) - 2, COL.heat, 2));
-    parts.push(small(FX - 6, y(0) + 16, 'fault', { anchor: 'end', fill: COL.heat, bold: true }));
-    parts.push(note(20, 20, isOpen() ? TRENCH_STEPS[upTo].when : 'The trench wall today', { bold: true }));
-    if (isOpen() && TRENCH_STEPS[upTo].quake) parts.push(label(FX + 6, 40, 'earthquake!', { fill: COL.heat, bold: true, size: 'note' }));
+    const y = (h: number) => BASE - h;
+    const parts: (SVGElement | null)[] = [];
+    // From the top down, so each layer's brushed edge lies over the one above it. The lowest goes on down out of sight.
+    layers.slice().reverse().forEach((l, k) => {
+      const lowest = k === layers.length - 1;
+      const seed = l.name.length + 3;
+      parts.push(bed([[X0, y(l.lt)], [FX, y(l.lt)]], [[X0, lowest ? BASE : y(l.lb)], [FX, lowest ? BASE : y(l.lb)]], l.fill, seed));
+      parts.push(bed([[FX, y(l.rt)], [X1, y(l.rt)]], [[FX, y(l.rb)], [X1, y(l.rb)]], l.fill, seed + 1));
+      const color = l.fill === '#6e5a45' || l.fill === '#8a7354' ? '#fff8ea' : INK;
+      parts.push(LOOK.ink(FX + 12, y((l.rt + l.rb) / 2) + 4, l.name, { color }));
+      if (isOpen()) parts.push(LOOK.soft(X0 + 8, (y(l.lt) + (lowest ? BASE : y(l.lb))) / 2 + 4, l.hit === 0 ? 'not lifted' : l.hit === 1 ? 'lifted once' : `lifted ${l.hit} steps`, { color }));
+    });
+    const top = Math.max(L, R);
+    const broken = layers.filter((l) => l.hit > 0).pop();
+    const RED = LOOK.deep(COL.heat);
+    const shaking = isOpen() && !!TRENCH_STEPS[upTo].quake;
+    parts.push(
+      // The fault stops at the first layer it has not broken.
+      line(FX, BASE + 4, FX, broken ? y(broken.lt) - (shaking ? 6 : 0) : y(0), '#fff4dc', shaking ? 7 : 4.4),
+      line(FX, BASE + 4, FX, broken ? y(broken.lt) - (shaking ? 6 : 0) : y(0), RED, shaking ? 3.4 : 2.4),
+      LOOK.ink(FX, BASE + 18, 'fault', { anchor: 'middle', color: RED }),
+      LOOK.ink(X0, 24, isOpen() ? TRENCH_STEPS[upTo].when.replace(/^./, (c) => c.toUpperCase()) : 'The trench wall today', { as: 'title' }),
+      shaking ? LOOK.ink(X1, 24, 'earthquake: up one step', { anchor: 'end', color: RED }) : null,
+      shaking ? pointer(X0 + 150, y(top) - 5, X0 + 150, y(top) - 28, RED, 2.4) : null,
+      LOOK.soft(X0, BASE + 18, 'raised side'), LOOK.soft(X1, BASE + 18, 'lower side', { anchor: 'end' }),
+    );
     redraw(g, ...parts);
     if (!isOpen()) return;
     const s = TRENCH_STEPS[upTo];
+    const quakes = TRENCH_STEPS.slice(0, upTo + 1).filter((q) => q.quake).length;
     f.readout.textContent = s.quake
-      ? `${s.when}: an earthquake. The fault slips about a metre, and every layer that exists now is broken and lifted on the left. ${quakes} so far.`
-      : `${s.when}: ${s.layer!.name} spreads across the ground, filling the low side first. ${quakes === 0 ? 'Nothing is broken yet.' : `It lies across the fault unbroken, so it is younger than earthquake ${quakes}.`}`;
+      ? `An earthquake. The fault slips about a meter, and every layer that exists now is broken and lifted on the left. ${quakes} so far.`
+      : `${s.layer!.name.replace(/^./, (c) => c.toUpperCase())} spreads across the ground, filling the low side first. ${quakes === 0 ? 'Nothing is broken yet.' : `It lies across the fault unbroken, so it is younger than earthquake ${quakes}.`}`;
     if (upTo === TRENCH_STEPS.length - 1) {
-      f.readout.textContent += ` The gravel at the bottom is lifted ${TRENCH_QUAKES} steps, the sand only one, and the topsoil none: ${TRENCH_QUAKES} earthquakes, each dated by the youngest layer it broke and the oldest one it did not.`;
+      f.readout.textContent = `The gravel at the bottom is lifted ${TRENCH_QUAKES} steps, the sand only one, and the topsoil none: ${TRENCH_QUAKES} earthquakes, each dated by the youngest layer it broke and the oldest one it did not.`;
       if (t.goal === 'counted') t.done();
     }
   };

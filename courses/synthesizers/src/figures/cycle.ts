@@ -3,17 +3,22 @@
 // note, it fires at each note and rests; looping, each note restarts a run of
 // cycles; running free, it ignores the notes and is an LFO with its up and its
 // down set apart.
+//
+// For: telling the three modes apart by where each cycle starts: at a note
+// (once, or over and over), or wherever it happens to be.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { COL, figure, frame, pills, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, pills, slider } from './kit';
+import { group, LOOK, TONE } from './look';
+import { ink, rule, run } from './parts';
 
 const W = 400;
-const H = 190;
-const X0 = 30;
-const X1 = 385;
+const H = 206;
+const X0 = 18;
+const X1 = 382;
 const TOP = 40;
-const BOT = 140;
+const BOT = 138;
 /** Two bars at 120 a minute. */
 const SPAN = 4;
 /** Note starts, in seconds: an uneven little rhythm, so the modes differ. */
@@ -36,7 +41,7 @@ export function env2At(t: number, rise: number, fall: number, mode: number): num
 }
 
 export const cycleFigure = figure(['loop-slow'], (_ctx, t) => {
-  const f = frame(W, H, 2);
+  const f = LOOK.frame(W, H, 3);
   const g = svg('g');
   f.svg.append(g);
   let rise = 3;
@@ -49,19 +54,21 @@ export const cycleFigure = figure(['loop-slow'], (_ctx, t) => {
   const paint = () => {
     const r = RISES[rise];
     const fl = FALLS[fall];
-    let d = '';
-    const n = 800;
-    for (let i = 0; i <= n; i++) {
-      const s = (i / n) * SPAN;
-      d += `${i ? 'L' : 'M'}${x(s).toFixed(1)},${y(env2At(s, r, fl, mode)).toFixed(1)}`;
-    }
+    const d = run((k) => [x(k * SPAN), y(env2At(k * SPAN, r, fl, mode))], 800);
+    const free = mode === 2;
     redraw(g,
-      svg('line', { x1: X0, y1: BOT, x2: X1, y2: BOT, stroke: COL.grid }),
-      ...NOTES.map((s) => svg('rect', { x: x(s) - 1, y: BOT + 8, width: 3, height: 12, fill: mode === 2 ? COL.soft : COL.ink, opacity: mode === 2 ? 0.4 : 1 })),
-      small(X0, BOT + 36, mode === 2 ? 'notes (ignored)' : 'notes', { soft: true }),
-      small(X1, BOT + 36, '2 bars', { soft: true, anchor: 'end' }),
-      svg('path', { d, fill: 'none', stroke: COL.filter, 'stroke-width': 2 }),
-      small(X0, TOP - 10, 'envelope 2', { bold: true, fill: COL.filter }),
+      group(X0, 14, X1 - X0, 'Envelope 2, over two bars', LOOK.deep(COL.filter)),
+      svg('rect', { x: X0, y: 28, width: X1 - X0, height: BOT - 28, fill: '#ffffff', opacity: 0.4 }),
+      // The beats, and where each note starts it again.
+      ...Array.from({ length: 7 }, (_, i) => rule(x((i + 1) / 2), 28, x((i + 1) / 2), BOT, TONE.soft, 0.8, '', 0.22)),
+      ...(free ? [] : NOTES.map((s) => rule(x(s), 28, x(s), BOT + 10, TONE.ink, 1.3, '4 3', 0.6))),
+      svg('path', { d: `${d}L${X1},${BOT}L${X0},${BOT}Z`, fill: COL.filter, opacity: 0.13 }),
+      ink(d, COL.filter, 2.4),
+      rule(X0, BOT, X1, BOT),
+      // The notes as played: solid where they start the envelope, hollow where it ignores them.
+      ...NOTES.map((s, i) => svg('rect', { x: (x(s) + 0.7).toFixed(1), y: BOT + 10, width: (x(Math.min((NOTES[i + 1] ?? 3.9), s + 0.6)) - x(s) - 4).toFixed(1), height: 13, fill: free ? 'none' : COL.ink, stroke: free ? TONE.soft : COL.ink, 'stroke-width': 1.4, ...(free ? { 'stroke-dasharray': '3 3' } : {}) })),
+      LOOK.ink(X0, BOT + 42, free ? 'notes: ignored' : 'notes: each starts it again'),
+      LOOK.soft(X1, BOT + 42, '2 bars, 4 s', { anchor: 'end' }),
     );
     const period = r + 3 * fl;
     f.readout.textContent =

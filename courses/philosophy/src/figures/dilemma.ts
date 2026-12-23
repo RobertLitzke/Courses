@@ -9,10 +9,17 @@
 // The reader first guesses who takes over when pairs meet only once, then
 // finds how often they must meet for tit for tat to win. Goal 'cooperate':
 // tit for tat ends with most of the population.
+//
+// Purpose: work out why the same players war when they meet once and work
+// together when they expect to meet again. The table of points is the cause,
+// beside its effect: the best score against each partner is reversed onto
+// black, and more meetings move it from the defector to tit for tat.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, slider } from './kit';
+import { GLAZE, LOOK } from './look';
 
 export type Strategy = 'coop' | 'defect' | 'tft';
 export const STRATEGIES: readonly Strategy[] = ['coop', 'defect', 'tft'];
@@ -58,34 +65,66 @@ export function evolve(start: Record<Strategy, number>, meetings: number, genera
 export const mixOf = (tft: number): Record<Strategy, number> => ({ tft: tft / 100, defect: DEFECTORS / 100, coop: (100 - DEFECTORS - tft) / 100 });
 
 const W = 400;
-const H = 210;
-const X0 = 36;
-const X1 = 262;
-const Y0 = 180;
-const Y1 = 16;
+const H = 330;
+const END = 240;
+/** The columns of the table: how each does against these partners. */
+const COLS = [196, 276, 356] as const;
+const AGAINST: Record<Strategy, string> = { coop: 'cooperator', defect: 'defector', tft: 'tit for tat' };
+const points = (v: number): string => `${Number(v.toFixed(2))}`;
 
 export const dilemmaFigure = figure(['cooperate'], (_ctx, t) => {
-  const f = frame(W, H, 3);
-  const grid = svg('g');
-  const lines = svg('g');
-  f.svg.append(grid, lines);
-  const x = (g: number) => X0 + ((X1 - X0) * g) / GENERATIONS;
-  const y = (s: number) => Y0 - (Y0 - Y1) * s;
-  for (const s of [0, 0.5, 1]) grid.append(line(X0, y(s), X1, y(s), COL.grid, 1), label(X0 - 4, y(s) + 4, `${s * 100}%`, { size: 'small', anchor: 'end', soft: true }));
-  grid.append(label((X0 + X1) / 2, H - 6, 'generations', { size: 'small', anchor: 'middle', soft: true }));
+  const f = LOOK.frame(W, H, 3);
+  const a = axes(LOOK, { x: 46, y: 30, w: 186, h: 150,
+    across: { from: 0, to: GENERATIONS, marks: [0, 10, 20, 30, 40], name: 'generations' },
+    up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']], name: 'Share of the hundred players' } });
+  const live = svg('g');
+  const color = (s: Strategy) => LOOK.deep(COL[s]);
+  f.svg.append(...a.ground, live);
 
   let meetings = 1;
   let tft = 30;
+  let open = false;
+
+  /** Names beside the marks they belong to, kept apart and above the floor. */
+  const names = (x: number, at: { s: Strategy; v: number }[], say: (s: Strategy, v: number) => string): SVGElement[] => {
+    const rows = at.map((e) => ({ ...e, y: a.Y(e.v) })).sort((p, q) => p.y - q.y);
+    for (let i = 1; i < rows.length; i++) rows[i].y = Math.max(rows[i].y, rows[i - 1].y + 16);
+    let floor = a.Y(0) + 2;
+    for (let i = rows.length - 1; i >= 0; i--) { rows[i].y = Math.min(rows[i].y, floor); floor = rows[i].y - 16; }
+    return rows.map((e) => LOOK.ink(x, e.y + 4, say(e.s, e.v), { color: color(e.s) }));
+  };
+
+  /** Average points a meeting: each strategy down the side, its partner across the top. */
+  const table = (): SVGElement[] => {
+    const out: SVGElement[] = [LOOK.ink(12, 244, 'Points a meeting'), ...(open ? [svg('rect', { x: 133, y: 234, width: 12, height: 12, fill: GLAZE }), LOOK.soft(150, 244, 'the best score against that partner')] : []),
+      LOOK.soft(12, 266, 'playing against a')];
+    STRATEGIES.forEach((b, i) => out.push(LOOK.ink(COLS[i], 266, AGAINST[b], { anchor: 'middle', color: color(b) })));
+    STRATEGIES.forEach((me, k) => {
+      const y = 286 + k * 18;
+      out.push(svg('line', { x1: 12, x2: W - 10, y1: y - 13.5, y2: y - 13.5, stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.25 }), LOOK.ink(12, y, NAMES[me], { color: color(me) }));
+      STRATEGIES.forEach((b, i) => {
+        const v = matchScore(me, b, meetings);
+        const best = open && v >= Math.max(...STRATEGIES.map((o) => matchScore(o, b, meetings))) - 1e-9;
+        if (best) out.push(svg('rect', { x: COLS[i] - 24, y: y - 12.5, width: 48, height: 16, fill: GLAZE }));
+        out.push((best ? LOOK.cream : LOOK.ink)(COLS[i], y, points(v), { anchor: 'middle' }));
+      });
+    });
+    return out;
+  };
+
   const paint = () => {
-    const run = evolve(mixOf(tft), meetings);
+    const mix = mixOf(tft);
+    const begin = STRATEGIES.map((s) => a.dot(0, mix[s], color(s), 4));
+    if (!open) {
+      redraw(live, ...names(a.X(0) + 10, STRATEGIES.map((s) => ({ s, v: mix[s] })), (s, v) => `${Math.round(v * 100)} ${NAMES[s]}`), ...begin, ...table());
+      return;
+    }
+    const run = evolve(mix, meetings);
     const last = run[run.length - 1];
-    const ends = STRATEGIES.map((s) => ({ s, y: y(last[s]) })).sort((a, b) => a.y - b.y);
-    // Keep the end labels apart.
-    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 12) ends[i].y = ends[i - 1].y + 12;
-    redraw(lines,
-      ...STRATEGIES.map((s) => polyline(run.map((r, g) => [x(g), y(r[s])] as [number, number]), COL[s], 2.5)),
-      ...ends.map((e) => label(X1 + 6, e.y + 4, `${NAMES[e.s]} ${Math.round(last[e.s] * 100)}%`, { size: 'small', fill: COL[e.s], bold: true })),
-    );
+    redraw(live,
+      ...STRATEGIES.map((s) => a.curve(run.map((r, g) => [g, r[s]] as const), color(s))), ...begin,
+      ...names(END, STRATEGIES.map((s) => ({ s, v: last[s] })), (s, v) => `${NAMES[s]} ${Math.round(v * 100)}%`),
+      ...table());
     f.readout.textContent = `With 40 defectors, ${tft} tit for tat players and ${60 - tft} cooperators, and each pair meeting ${meetings === 1 ? 'once' : `${meetings} times`}: after ${GENERATIONS} generations tit for tat is ${Math.round(last.tft * 100)}% of the population and always defect ${Math.round(last.defect * 100)}%.`;
     if (last.tft > 0.5) t.done();
   };
@@ -97,7 +136,8 @@ export const dilemmaFigure = figure(['cooperate'], (_ctx, t) => {
     options: ['Always defect', 'Always cooperate', 'Tit for tat', 'They stay mixed'],
     answer: 0,
     sliders: [meet, start],
-    after: () => paint(),
+    after: () => { open = true; paint(); },
   });
+  paint();
   return f.node;
 });

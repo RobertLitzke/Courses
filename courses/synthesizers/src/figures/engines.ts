@@ -7,21 +7,26 @@
 // an octave down; fold pushes a sine (or triangle) into a sine-shaped curve,
 // so past full height it folds back; supersaw adds detuned saws around the
 // note. The engines' constants are the voice's.
+//
+// For: working out what job each knob has in the engine that is on, from what
+// it does to the wave and to the harmonics.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { harmonicWave, sounder } from '../audio/tone';
 import { ENGINE_JOBS } from '../core/params';
-import { choices, COL, figure, frame, slider } from './kit';
+import { choices, COL, figure, slider } from './kit';
+import { beamLine, group, LIT, LOOK, scope, TONE } from './look';
+import { rule } from './parts';
 
 const W = 400;
-const H = 250;
-const X0 = 20;
-const X1 = 380;
-const WAVE_Y = 72;
-const WAVE_H = 44;
-const BASE = 222;
-const BAR_H = 70;
+const H = 252;
+const X0 = 18;
+const X1 = 382;
+const WAVE_Y = 77;
+const WAVE_H = 29;
+const BASE = 220;
+const BAR_H = 58;
 const F0 = 110;
 /** Samples over the two cycles drawn and analysed. */
 const N = 1024;
@@ -100,7 +105,7 @@ function spectrum(y: Float64Array): number[] {
 }
 
 export const enginesFigure = figure(['engines-tried'], (ctx, t) => {
-  const f = frame(W, H, 1.6);
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
   f.svg.append(g);
   const k: Knobs = { engine: 1, wave: 0, timbre: 0, shape: 0 };
@@ -167,38 +172,37 @@ export const enginesFigure = figure(['engines-tried'], (ctx, t) => {
         for (const c of cents) {
           const at = h * Math.pow(2, (SPREAD_DRAWN * c) / 1200);
           const a = amp * k.timbre;
-          if (a > 0.3) bars.push(svg('rect', { x: bx(at) - 0.8, y: BASE - a, width: 1.6, height: a, fill: COL.second, opacity: 0.85 }));
+          if (a > 0.3 && at <= SHOWN + 0.4) bars.push(svg('rect', { x: bx(at) - 0.8, y: BASE - a, width: 1.6, height: a, fill: COL.second, opacity: 0.85 }));
         }
       }
-      bars.push(small(X1, BASE - BAR_H - 6, 'detune drawn 4 × wider', { anchor: 'end', soft: true }));
     } else {
       const s = spectrum(y);
       bars = s.slice(0, SHOWN * 2).map((a, b) => {
         const h = Math.min(BAR_H, a * BAR_H * 1.6);
-        return svg('rect', { x: bx((b + 1) / 2) - 3, y: BASE - h, width: 6, height: h, fill: COL.harmonic, rx: 1.5 });
+        return svg('rect', { x: bx((b + 1) / 2) - 3, y: BASE - h, width: 6, height: h, fill: COL.harmonic });
       });
     }
     const jobs = ENGINE_JOBS[k.engine];
     redraw(g,
-      svg('line', { x1: X0, y1: WAVE_Y, x2: X1, y2: WAVE_Y, stroke: COL.grid }),
-      svg('path', { d: path, fill: 'none', stroke: COL.wave, 'stroke-width': 2 }),
-      label(X0, 16, k.engine === 3 ? 'Two cycles, a moment in' : 'Two cycles', { bold: true }),
-      svg('line', { x1: X0, y1: BASE, x2: X1, y2: BASE, stroke: COL.ink }),
+      group(X0, 14, X1 - X0, k.engine === 3 ? 'Two cycles, a moment in' : 'Two cycles', '#176f80'),
+      scope(X0, 31, X1 - X0, 92, [beamLine(path, LIT.wave, 2.2)]),
+      group(X0, 144, X1 - X0, 'Harmonics of the note', '#a8480c'),
+      ...Array.from({ length: SHOWN }, (_, i) => rule(bx(i + 1), BASE - BAR_H, bx(i + 1), BASE + 4, TONE.soft, 1, '', 0.25)),
       ...bars,
-      ...(k.engine === 1 && k.shape > 0 ? [small(bx(0.5), BASE + 15, '½', { anchor: 'middle', soft: true })] : []),
-      small(bx(1), BASE + 15, '1', { anchor: 'middle', soft: true }),
-      small(bx(8), BASE + 15, '8', { anchor: 'middle', soft: true }),
-      small(bx(16), BASE + 15, '16', { anchor: 'middle', soft: true }),
-      small((X0 + X1) / 2, BASE + 28, 'harmonics of the note', { anchor: 'middle', soft: true }),
+      rule(X0, BASE, X1, BASE),
+      ...(k.engine === 1 && k.shape > 0 ? [LOOK.soft(bx(0.5), BASE + 17, '½', { anchor: 'middle' })] : []),
+      ...[1, 2, 4, 6, 8, 10, 12, 14, 16].map((h) => LOOK.soft(bx(h), BASE + 17, String(h), { anchor: 'middle' })),
+      ...(k.engine === 3 ? [LOOK.soft(X1, BASE - BAR_H + 6, 'pink: the extra saws, detune drawn 4× wider', { anchor: 'end' })] : []),
+      ...(k.engine === 1 && k.shape > 0 ? [LOOK.soft(X1, BASE - BAR_H + 6, '½: the note an octave below', { anchor: 'end' })] : []),
     );
-    const pc = (v: number) => `${Math.round(v * 100)} %`;
+    const pc = (v: number) => `${Math.round(v * 100)}%`;
     f.readout.textContent = `${jobs.name}: Wave is ${jobs.wave} (${pc(k.wave)}), Timbre is ${jobs.timbre} (${pc(k.timbre)}), Shape is ${jobs.shape} (${pc(k.shape)}).`;
     sound.update();
     if (k.wave + k.timbre + k.shape > 0) tried.add(k.engine);
     if (tried.size >= 3) t.done();
   };
   const knob = (name: string, key: 'wave' | 'timbre' | 'shape', colour: 'wave' | 'harmonic' | 'second') =>
-    slider(name, 0, 10, 1, 0, (v) => `${v * 10} %`, (v) => { k[key] = v / 10; paint(); }, colour);
+    slider(name, 0, 10, 1, 0, (v) => `${v * 10}%`, (v) => { k[key] = v / 10; paint(); }, colour);
   const sw = knob('Wave', 'wave', 'wave');
   const st = knob('Timbre', 'timbre', 'harmonic');
   const ss = knob('Shape', 'shape', 'second');

@@ -4,10 +4,13 @@
 // split by document against one split by word.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng, type Rng } from 'didactics/rng';
+import { block } from 'sysdiagram/block';
 import { duration } from 'sysdiagram/numbers';
-import { animate, COL, figure, frame, guessFirst, named, slider, tint, toggles, type FigureContext, type Task } from './kit';
+import { DIAGRAM, NIGHT } from './diagram';
+import { card, deep, LIT, LOOK, TONE } from './look';
+import { animate, COL, figure, guessFirst, named, slider, tint, toggles, type FigureContext, type Task } from './kit';
 
 /** The chance a query that waits for n leaves meets at least one that is slow with chance p: 1 − (1 − p)ⁿ. */
 export const slowShare = (n: number, p: number) => 1 - Math.pow(1 - p, n);
@@ -84,8 +87,6 @@ export function simulateFan(o: FanSetup): FanResult {
   };
 }
 
-const W = 420;
-const H = 300;
 const pct = (v: number) => (v >= 0.995 ? `${Math.round(v * 1000) / 10}%` : v < 0.1 ? `${Math.round(v * 1000) / 10}%` : `${Math.round(v * 100)}%`);
 
 interface FanState {
@@ -99,8 +100,8 @@ interface FanState {
  * query at a time played in slow motion (each leaf turns green when it
  * answers, amber while it is late), and a strip of the last queries' times.
  */
-function fanDrawing(ctx: FigureContext, st: () => FanState, onQuery: (ms: number) => void) {
-  const f = frame(W, H, 3);
+function fanDrawing(ctx: FigureContext, st: () => FanState, strip: () => boolean) {
+  const f = LOOK.frame(400, 318, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   const rng = makeRng(11);
@@ -113,9 +114,7 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, onQuery: (ms: number
     clock = 0;
     pause = 0;
   };
-  const rootX = W / 2;
-  const rootY = 22;
-  const gridTop = 64;
+  const gridTop = 78;
   // Slow motion: 60 ms of the model per second on screen, faster once only slow leaves are left.
   animate(f.svg, ctx, (dt) => {
     const done = Math.max(...leaves.map((l) => l.t));
@@ -124,7 +123,6 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, onQuery: (ms: number
       if (pause > 0.9) {
         recent.push(done);
         if (recent.length > 40) recent.shift();
-        onQuery(done);
         restart();
       }
     } else {
@@ -134,47 +132,47 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, onQuery: (ms: number
     }
     paint();
   });
+  const root = block('server', 50, 26, 1, NIGHT);
+  root.node.setAttribute('transform', 'translate(200 32)');
+  /** A leaf: blue while asked, green once it has answered, amber and ringed while it is late. */
+  const leaf = (x: number, y: number, size: number, state: 'request' | 'answer' | 'busy') => svg('rect', {
+    x: x + 1.2, y: y + 1.2, width: size - 2.4, height: size - 2.4, fill: LIT[state], 'fill-opacity': state === 'request' ? 0.42 : state === 'answer' ? 0.8 : 1, ...(state === 'busy' ? { stroke: '#fff3cf', 'stroke-width': 1.6 } : {}),
+  });
   const paint = () => {
     const s = st();
     const n = leaves.length;
     const cols = Math.min(20, Math.max(1, Math.ceil(Math.sqrt(n * 2.2))));
     const rows = Math.ceil(n / cols);
-    const cell = Math.min(18, 330 / cols, 150 / Math.max(rows, 1));
-    const gx = W / 2 - (cols * cell) / 2;
+    const cell = Math.min(18, 350 / cols, 136 / Math.max(rows, 1));
+    const gx = 200 - (cols * cell) / 2;
     const parts: SVGElement[] = [];
     const done = Math.max(...leaves.map((l) => l.t));
     const finished = clock >= done;
-    parts.push(svg('rect', { x: rootX - 46, y: rootY - 15, width: 92, height: 30, rx: 4, fill: finished ? tint(COL.answer, 0.2) : COL.paper, stroke: COL.ink, 'stroke-width': 1.5 }));
-    parts.push(label(rootX, rootY - 1, 'Root', { anchor: 'middle', size: 'small', bold: true }));
-    parts.push(small(rootX, rootY + 10, finished ? `answered, ${duration(done)}` : `waiting, ${Math.round(clock)} ms`, { anchor: 'middle', fill: finished ? COL.answer : COL.ink }));
-    parts.push(line(rootX, rootY + 15, rootX, gridTop - 8, COL.soft, 1.2), line(gx, gridTop - 8, gx + cols * cell, gridTop - 8, COL.soft, 1.2));
+    const waiting = leaves.filter((l) => l.t > clock).length;
+    root.light([finished ? 0 : 1]);
+    // One road down from the root, a street along the top of the leaves.
+    parts.push(svg('path', { d: `M200,40V${gridTop - 9}M${Math.min(200, gx) - 4},${gridTop - 9}H${Math.max(200, gx + cols * cell) + 4}`, fill: 'none', stroke: '#131d33', 'stroke-width': 9 }), root.node);
+    parts.push(LOOK.cream(168, 30, 'Root', { anchor: 'end' }), LOOK.cream(240, 30, finished ? `answered in ${duration(done)}` : `waiting, ${Math.round(clock)} ms`, { color: finished ? LIT.answer : TONE.cream }));
+    parts.push(LOOK.pale(240, 45, finished ? 'every leaf is in' : `for ${waiting} of ${n} ${n === 1 ? 'leaf' : 'leaves'}`));
     leaves.forEach((l, i) => {
       const x = gx + (i % cols) * cell;
       const y = gridTop + Math.floor(i / cols) * cell;
       const answered = l.t <= clock;
-      const late = !answered && clock > 15;
-      parts.push(svg('rect', { x: x + 1, y: y + 1, width: cell - 2, height: cell - 2, rx: 1.5,
-        fill: answered ? COL.answer : late ? COL.busy : tint(COL.request, 0.55), stroke: 'none' }));
-      if (l.hedged && s.hedgeAfter !== null && clock >= s.hedgeAfter) parts.push(svg('circle', { cx: x + cell / 2, cy: y + cell / 2, r: Math.max(1.5, cell / 5), fill: COL.request, stroke: COL.paper, 'stroke-width': 0.8 }));
+      parts.push(leaf(x, y, cell, answered ? 'answer' : clock > 15 ? 'busy' : 'request'));
+      if (l.hedged && s.hedgeAfter !== null && clock >= s.hedgeAfter) parts.push(svg('circle', { cx: x + cell / 2, cy: y + cell / 2, r: Math.max(3, cell / 4), fill: LIT.request, stroke: '#0f1830', 'stroke-width': 1.4 }));
     });
-    // The last queries' times on a log strip.
-    const sy = 262;
-    const sx0 = 40;
-    const sx1 = W - 16;
-    const LX = (ms: number) => sx0 + (Math.log10(Math.max(4, Math.min(1000, ms)) / 4) / Math.log10(250)) * (sx1 - sx0);
-    parts.push(small(sx0, sy - 16, 'Each finished query:', { soft: true }));
-    parts.push(line(sx0, sy, sx1, sy, COL.ink, 1));
-    for (const v of [5, 10, 20, 50, 100, 200, 500, 1000]) parts.push(line(LX(v), sy, LX(v), sy + 3, COL.ink, 1), small(LX(v), sy + 13, v >= 1000 ? '1 s' : `${v}`, { anchor: 'middle', soft: true }));
-    parts.push(small(sx1, sy + 25, 'ms, log scale', { anchor: 'end', soft: true }));
-    recent.forEach((v, i) => parts.push(svg('circle', { cx: LX(v), cy: sy - 5, r: 3, fill: v >= 50 ? COL.busy : COL.answer, opacity: 0.35 + (0.65 * (i + 1)) / recent.length })));
     // Key.
-    const ky = gridTop + Math.ceil(n / cols) * cell + 14;
-    parts.push(
-      svg('rect', { x: 40, y: ky - 7, width: 8, height: 8, fill: tint(COL.request, 0.55) }), small(52, ky, 'asked'),
-      svg('rect', { x: 92, y: ky - 7, width: 8, height: 8, fill: COL.answer }), small(104, ky, 'answered'),
-      svg('rect', { x: 162, y: ky - 7, width: 8, height: 8, fill: COL.busy }), small(174, ky, 'late'),
-    );
-    if (s.hedgeAfter !== null) parts.push(svg('circle', { cx: 214, cy: ky - 3, r: 3, fill: COL.request }), small(220, ky, 'second copy sent'));
+    const ky = 238;
+    const key = (x: number, state: 'request' | 'answer' | 'busy', words: string) => [leaf(x, ky - 11, 13, state), LOOK.pale(x + 17, ky, words)];
+    parts.push(...key(16, 'request', 'asked'), ...key(78, 'answer', 'answered'), ...key(160, 'busy', 'late'));
+    if (s.hedgeAfter !== null) parts.push(svg('circle', { cx: 218, cy: ky - 4, r: 4.5, fill: LIT.request, stroke: '#0f1830', 'stroke-width': 1.4 }), LOOK.pale(228, ky, 'second copy sent'));
+    // The last queries' times on a log strip.
+    const [sy, sx0, sx1] = [284, 20, 384];
+    const LX = (ms: number) => sx0 + (Math.log10(Math.max(4, Math.min(1000, ms)) / 4) / Math.log10(250)) * (sx1 - sx0);
+    parts.push(LOOK.cream(sx0 - 4, sy - 18, 'Each finished query'), LOOK.pale(sx1, sy - 18, 'ms, log scale', { anchor: 'end' }), line(sx0, sy, sx1, sy, TONE.cream, 1.3));
+    for (const v of [5, 10, 20, 50, 100, 200, 500, 1000]) parts.push(line(LX(v), sy, LX(v), sy + 5, TONE.cream, 1.3), LOOK.pale(LX(v), sy + 19, v >= 1000 ? '1 s' : `${v}`, { anchor: 'middle' }));
+    if (strip()) recent.forEach((v, i) => parts.push(svg('circle', { cx: LX(v), cy: sy - 7, r: 4.4, fill: v >= 50 ? LIT.busy : LIT.answer, stroke: '#0f1830', 'stroke-width': 1, opacity: 0.35 + (0.65 * (i + 1)) / recent.length })));
+    else parts.push(LOOK.pale(sx1, sy - 5, 'shown after your guess', { anchor: 'end' }));
     redraw(g, ...parts);
   };
   paint();
@@ -184,8 +182,8 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, onQuery: (ms: number
 export const FIGS = {
   'tail-fan': figure(['guess'], (ctx, t: Task) => {
     const s: FanState = { n: 100, p: 0.01, hedgeAfter: null };
-    const d = fanDrawing(ctx, () => s, () => {});
     let guessed = false;
+    const d = fanDrawing(ctx, () => s, () => guessed);
     const tell = () => {
       if (!guessed) return;
       const share = slowShare(s.n, s.p);
@@ -219,7 +217,7 @@ export const FIGS = {
         : `Second copy after ${after} ms: 99th percentile ${duration(stats.p99)} (${duration(base.p99)} without), ${pct(stats.slow)} of queries take 50 ms or more, for ${pct(stats.extra)} more leaf requests.`;
       if (t.goal === 'hedge' && s.hedgeAfter !== null && stats.p99 < 50 && stats.extra < 0.05) t.done();
     };
-    const d = fanDrawing(ctx, () => s, () => {});
+    const d = fanDrawing(ctx, () => s, () => true);
     const recompute = () => {
       s.hedgeAfter = chips.state()[0] ? after : null;
       stats = simulateFan({ ...s });
@@ -234,9 +232,7 @@ export const FIGS = {
   }),
 
   'tail-curve': () => {
-    const w = 420;
-    const h = 220;
-    const s = still(w, h);
+    const s = LOOK.still(400, 268);
     const rng = makeRng(3);
     const times = Array.from({ length: 20000 }, () => {
       const e = -Math.log(1 - rng());
@@ -244,12 +240,8 @@ export const FIGS = {
       return r < 0.985 ? 4 + 6 * Math.exp(0.45 * (rng() + rng() + rng() - 1.5)) * (0.6 + 0.4 * e) : r < 0.998 ? 40 + 60 * e : 300 + 400 * e;
     }).sort((a, b) => a - b);
     const mean = times.reduce((a, b) => a + b, 0) / times.length;
-    const x0 = 34;
-    const x1 = w - 12;
-    const y0 = 30;
-    const y1 = 170;
-    const lo = 2;
-    const hi = 2000;
+    const [x0, x1, y0, y1] = [16, 384, 58, 212];
+    const [lo, hi] = [2, 2000];
     const X = (ms: number) => x0 + (Math.log10(Math.max(lo, Math.min(hi, ms)) / lo) / Math.log10(hi / lo)) * (x1 - x0);
     const bins = 60;
     const counts = Array(bins).fill(0);
@@ -257,57 +249,64 @@ export const FIGS = {
     const top = Math.max(...counts);
     const bw = (x1 - x0) / bins;
     const p99 = percentile(times, 0.99);
-    const parts: SVGElement[] = [];
+    const parts: SVGElement[] = [
+      svg('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: '#ffffff', opacity: 0.45 }),
+      svg('rect', { x: X(p99), y: y0, width: x1 - X(p99), height: y1 - y0, fill: tint(COL.busy, 0.12) }),
+    ];
     counts.forEach((c, i) => {
       if (!c) return;
-      const hh = Math.max(1, (c / top) * (y1 - y0));
+      const hh = Math.max(1.4, (c / top) * (y1 - y0 - 4));
       const x = x0 + i * bw;
-      parts.push(svg('rect', { x: x + 0.5, y: y1 - hh, width: bw - 1, height: hh, fill: x + bw / 2 > X(p99) ? COL.busy : tint(COL.request, 0.7) }));
+      parts.push(svg('rect', { x: x + 0.4, y: y1 - hh, width: bw - 0.8, height: hh, fill: x + bw / 2 > X(p99) ? COL.busy : COL.request }));
     });
-    parts.push(line(x0, y1, x1, y1, COL.ink, 1));
-    for (const v of [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]) parts.push(line(X(v), y1, X(v), y1 + 3, COL.ink, 1), small(X(v), y1 + 13, v >= 1000 ? `${v / 1000} s` : `${v}`, { anchor: 'middle', soft: true }));
-    parts.push(small(x1, y1 + 26, 'latency of one request, ms (log scale)', { anchor: 'end', soft: true }));
+    parts.push(line(x0, y1, x1, y1, TONE.ink, 1.3));
+    for (const v of [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]) parts.push(line(X(v), y1, X(v), y1 + 5, TONE.ink, 1.3), LOOK.soft(X(v), y1 + 18, v >= 1000 ? `${v / 1000} s` : `${v}`, { anchor: 'middle' }));
+    parts.push(LOOK.soft(x1, y1 + 38, 'time of one request, ms (log scale)', { anchor: 'end' }));
+    // Each named above the chart, the mean a step lower beside the median it sits close to.
     const marks: [string, number, number][] = [
-      ['median', percentile(times, 0.5), 0],
-      ['mean', mean, 1],
-      ['99th', p99, 0],
-      ['99.9th', percentile(times, 0.999), 1],
+      ['median', percentile(times, 0.5), 20],
+      ['mean', mean, 38],
+      ['99th', p99, 20],
+      ['99.9th', percentile(times, 0.999), 38],
     ];
-    for (const [name, v, row] of marks) {
-      const x = X(v);
-      parts.push(line(x, y0 - 4 + row * 14, x, y1, name === 'mean' ? COL.soft : COL.ink, 1.2, { 'stroke-dasharray': name === 'mean' ? '3 3' : '' }));
-      parts.push(small(x + 3, y0 + row * 14, `${name} ${duration(v)}`, { fill: name === 'mean' ? COL.soft : COL.ink }));
+    for (const [name, v, y] of marks) {
+      const soft = name === 'mean';
+      parts.push(line(X(v), y - 9, X(v), y1, soft ? TONE.soft : TONE.ink, soft ? 1.3 : 1.8, soft ? { 'stroke-dasharray': '4 3' } : {}));
+      parts.push(LOOK.ink(X(v) + (v > 200 ? -5 : 5), y, `${name} ${duration(v)}`, { anchor: v > 200 ? 'end' : 'start', ...(soft ? { color: TONE.soft } : {}) }));
     }
-    parts.push(small(X(170), y1 - 40, 'slowest 1%,', { anchor: 'middle', fill: COL.busy }), small(X(170), y1 - 28, 'too thin to see', { anchor: 'middle', fill: COL.busy }));
+    parts.push(LOOK.ink(X(p99) + 8, y1 - 40, 'slowest 1%,', { color: deep('busy') }), LOOK.ink(X(p99) + 8, y1 - 25, 'barely there', { color: deep('busy') }));
     redraw(s.svg, ...parts);
     return { node: s.node };
   },
 
   'tail-partition': () => {
-    const w = 420;
-    const h = 210;
-    const s = still(w, h);
+    const s = LOOK.still(400, 366);
     const parts: SVGElement[] = [];
-    const panel = (x: number, title: string, asked: boolean[], notes: string[], items: string[]) => {
-      parts.push(label(x + 100, 14, title, { bold: true, anchor: 'middle' }));
-      parts.push(svg('rect', { x: x + 60, y: 26, width: 80, height: 26, rx: 4, fill: COL.paper, stroke: COL.ink, 'stroke-width': 1.5 }), small(x + 100, 43, 'rain coffee', { anchor: 'middle' }));
+    const panel = (y: number, title: string, asked: boolean[], sent: number, notes: string[], items: [string, string][]) => {
+      parts.push(card(8, y, 384, 158), LOOK.ink(18, y + 20, title, { as: 'title' }));
+      const rx = 60;
+      const query = block('server', 52, 26, 1, DIAGRAM);
+      query.light([1]);
+      query.node.setAttribute('transform', `translate(${rx} ${y + 62})`);
+      parts.push(LOOK.ink(rx, y + 92, 'Root', { anchor: 'middle' }), LOOK.soft(rx, y + 107, '"rain coffee"', { anchor: 'middle' }));
       for (let i = 0; i < 4; i++) {
-        const sx = x + 8 + i * 48;
+        const x = 146 + i * 68;
         const on = asked[i];
-        parts.push(line(x + 100, 52, sx + 20, 92, on ? COL.request : COL.grid, on ? 1.4 : 1));
-        parts.push(svg('rect', { x: sx, y: 92, width: 40, height: 46, rx: 3, fill: on ? tint(COL.data, 0.14) : COL.paper, stroke: on ? COL.data : COL.soft }));
-        parts.push(small(sx + 20, 105, `shard ${i + 1}`, { anchor: 'middle', bold: true }));
-        parts.push(small(sx + 20, 119, items[i * 2], { anchor: 'middle', soft: true }), small(sx + 20, 131, items[i * 2 + 1], { anchor: 'middle', soft: true }));
+        // The question goes round by the street above the shards; the thicker the line under it, the more comes back.
+        parts.push(svg('path', { d: `M${rx + 26},${y + 54}H${x - 6}V${y + 66}`, fill: 'none', stroke: on ? COL.request : TONE.ink, 'stroke-opacity': on ? 1 : 0.18, 'stroke-width': 1.6 }));
+        const drum = block('shard', 46, 30, 1, DIAGRAM, on ? DIAGRAM.fill!.shard : undefined);
+        drum.light([on ? 1 : 0]);
+        drum.node.setAttribute('transform', `translate(${x} ${y + 88})`);
+        if (!on) drum.node.setAttribute('opacity', '0.55');
+        parts.push(drum.node, LOOK.ink(x, y + 121, `shard ${i + 1}`, { anchor: 'middle' }), LOOK.soft(x, y + 135, items[i][0], { anchor: 'middle' }), LOOK.soft(x, y + 148, items[i][1], { anchor: 'middle' }));
+        if (on) parts.push(svg('path', { d: `M${x + 6},${y + 74}V${y + 62}H${rx + 38}`, fill: 'none', stroke: COL.answer, 'stroke-width': sent }));
       }
-      notes.forEach((n, k) => parts.push(small(x + 100, 160 + k * 13, n, { anchor: 'middle' })));
+      parts.push(svg('path', { d: `M${rx + 40},${y + 62 - 7}l-10,7l10,7Z`, fill: COL.answer }), query.node);
+      notes.forEach((n, k) => parts.push(LOOK.soft(382, y + 18 + k * 14, n, { anchor: 'end', color: k ? TONE.soft : TONE.ink })));
     };
-    panel(4, 'Split by document', [true, true, true, true],
-      ['Every shard gets the query,', 'searches its quarter of the pages', 'and sends back its best few.', 'Small answers; fan-out to all.'],
-      ['25M', 'pages', '25M', 'pages', '25M', 'pages', '25M', 'pages']);
-    parts.push(line(212, 20, 212, h - 6, COL.grid, 1));
-    panel(216, 'Split by word', [true, false, true, false],
-      ['Two shards get the query, but', 'each sends a whole posting list', 'to be intersected, and a common', 'word makes its shard hot.'],
-      ['words', 'a to e', 'words', 'f to m', 'words', 'n to r', 'words', 's to z']);
+    panel(8, 'Split by document', [true, true, true, true], 2.4, ['Each searches its quarter and sends', 'a few results. Fan-out to all four.'], [['25M', 'pages'], ['25M', 'pages'], ['25M', 'pages'], ['25M', 'pages']]);
+    panel(176, 'Split by word', [true, false, true, false], 6, ['Two are asked, but each sends a', 'whole list. A common word: a hot shard.'], [['words', 'a to e'], ['words', 'f to m'], ['words', 'n to r'], ['words', 's to z']]);
+    parts.push(svg('path', { d: 'M12,350h26', stroke: COL.request, 'stroke-width': 1.6 }), LOOK.soft(44, 354, 'the query'), svg('path', { d: 'M122,350h26', stroke: COL.answer, 'stroke-width': 6 }), LOOK.soft(154, 354, 'what comes back, wider for more'));
     redraw(s.svg, ...parts);
     return { node: s.node };
   },

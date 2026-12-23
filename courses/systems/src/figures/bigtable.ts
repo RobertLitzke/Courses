@@ -5,9 +5,10 @@
 // with the time sends every write to one server.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { liveDiagram, statsLine, type PartSpec } from './diagram';
-import { COL, figure, frame, named, pick, player, slider, tint, toggles } from './kit';
+import { card, code, deep, LIT, LOOK, TONE } from './look';
+import { COL, figure, named, pick, player, slider, tint, toggles, type ColorKey } from './kit';
 
 /** Bits per key a Bloom filter needs for a false-positive rate p, with the best number of hashes: −ln p / (ln 2)². */
 export const bloomBits = (p: number) => -Math.log(p) / Math.LN2 ** 2;
@@ -79,93 +80,73 @@ export function lsmAt(t: number, rate: number, compaction: boolean): LsmState {
   return s;
 }
 
-const W = 420;
-const H = 250;
 const T_MAX = 120;
 
 export const FIGS = {
   'bigtable-webtable': () => {
-    const w = 420;
-    const h = 196;
-    const s = still(w, h);
-    const parts: SVGElement[] = [];
-    const cols = [
-      { x: 150, w: 120, name: '"contents:"' },
-      { x: 276, w: 140, name: '"anchor:cnnsi.com"' },
+    const s = LOOK.still(400, 324);
+    const parts: SVGElement[] = [
+      LOOK.soft(12, 18, 'row key'), code(140, 18, 'contents:', { color: deep('data'), bold: true }), code(268, 18, 'anchor:cnnsi.com', { color: deep('data'), bold: true }),
     ];
-    parts.push(small(8, 14, 'row key', { soft: true }), ...cols.map((c) => small(c.x + 4, 14, c.name, { fill: COL.data })));
-    const rows = [
-      { key: '"com.cnn.money"', dim: true },
-      { key: '"com.cnn.www"', dim: false },
-      { key: '"com.cnn.www/sports"', dim: true },
-      { key: '"com.example"', dim: true },
-    ];
-    const y0 = 22;
-    const rh = [26, 92, 26, 26];
-    let y = y0;
-    rows.forEach((r, i) => {
-      const hh = rh[i];
-      parts.push(svg('rect', { x: 4, y, width: w - 8, height: hh - 3, rx: 3, fill: r.dim ? COL.paper : tint(COL.data, 0.08), stroke: r.dim ? COL.grid : COL.data }));
-      parts.push(small(10, y + 15, r.key, { bold: !r.dim, soft: r.dim }));
-      if (!r.dim) {
-        const versions = [['t6', '"<html>…" newest'], ['t5', '"<html>…"'], ['t3', '"<html>…" oldest']];
-        versions.forEach(([ts, v], k) => {
-          const vy = y + 8 + k * 20;
-          parts.push(svg('rect', { x: cols[0].x + k * 4, y: vy, width: cols[0].w - 8, height: 18, rx: 2, fill: COL.paper, stroke: COL.soft }));
-          parts.push(small(cols[0].x + 6 + k * 4, vy + 12, `${ts}: ${v}`, { fill: k === 0 ? COL.ink : COL.soft }));
+    const rows: [string, number][] = [['com.cnn.money', 26], ['com.cnn.www', 126], ['com.cnn.www/sports', 26], ['com.example', 26]];
+    let y = 26;
+    rows.forEach(([key, h]) => {
+      const main = key === 'com.cnn.www';
+      parts.push(svg('rect', { x: 8, y, width: 384, height: h - 3, fill: main ? tint(COL.data, 0.14) : '#f7fafc', 'fill-opacity': main ? 1 : 0.7, stroke: main ? COL.data : tint(TONE.ink, 0.3), 'stroke-width': main ? 1.6 : 1 }));
+      parts.push(code(14, y + 16, key, { bold: main, color: main ? TONE.ink : TONE.soft }));
+      if (main) {
+        // The versions of one cell, a stack with the newest in front.
+        ['t6', 't5', 't3'].forEach((ts, k) => {
+          const [cx, cy] = [140 + k * 7, y + 26 + k * 31];
+          parts.push(card(cx, cy, 106, 27, k ? 'soft' : 'data'), code(cx + 7, cy + 17, `${ts}  <html>…`, { bold: !k }));
         });
-        parts.push(svg('rect', { x: cols[1].x, y: y + 8, width: cols[1].w - 4, height: 18, rx: 2, fill: COL.paper, stroke: COL.soft }));
-        parts.push(small(cols[1].x + 6, y + 20, 't9: "CNN"'));
-        parts.push(small(cols[1].x + 6, y + 46, '(text of a link to it', { soft: true }), small(cols[1].x + 6, y + 58, 'on the page cnnsi.com)', { soft: true }));
-      } else {
-        parts.push(small(cols[0].x + 4, y + 15, '…', { soft: true }));
-      }
-      y += hh;
+        parts.push(LOOK.soft(140, y + 19, 'newest first'));
+        parts.push(card(268, y + 26, 112, 27), code(275, y + 43, 't9  CNN'), LOOK.soft(268, y + 72, 'the text of a link'), LOOK.soft(268, y + 87, 'to this page, on'), LOOK.soft(268, y + 102, 'the site cnnsi.com'));
+      } else parts.push(LOOK.soft(160, y + 16, '…'), LOOK.soft(274, y + 16, '…'));
+      y += h;
     });
     parts.push(
-      small(8, y + 14, 'Rows sorted by key, so the pages of one site sit together.', { soft: true }),
-      small(8, y + 28, 'Each cell holds versions by timestamp, newest first.', { soft: true }),
-    );
+      LOOK.soft(12, y + 20, 'Rows are sorted by key, so the pages of one site sit'), LOOK.soft(12, y + 35, 'together: the host name is written back to front.'),
+      LOOK.ink(12, y + 62, 'One value ='), code(92, y + 62, 'row, column, time', { color: deep('data'), bold: true }), LOOK.soft(12, y + 82, 'Each cell keeps versions by timestamp, newest first.'));
     redraw(s.svg, ...parts);
     return { node: s.node };
   },
 
   'bigtable-sstable': () => {
-    const w = 420;
-    const h = 150;
-    const s = still(w, h);
-    const parts: SVGElement[] = [];
-    const blocks = [
-      ['aardvark', 'abacus'],
-      ['abalone', 'abbey'],
-      ['…', '…'],
-      ['zebra', 'zygote'],
-    ];
-    parts.push(label(8, 14, 'One SSTable file in GFS (immutable, sorted)', { bold: true, size: 'small' }));
-    let x = 8;
-    blocks.forEach((b, i) => {
-      const bw = i === 2 ? 36 : 72;
-      parts.push(svg('rect', { x, y: 24, width: bw - 4, height: 56, rx: 2, fill: tint(COL.data, 0.12), stroke: COL.data }));
-      if (i !== 2) parts.push(small(x + 4, 38, `block ${i === 3 ? 'n' : i + 1}, 64 KB`, { bold: true }), small(x + 4, 54, `${b[0]} …`), small(x + 4, 68, `… ${b[1]}`, { soft: true }));
-      else parts.push(small(x + 18, 54, '…', { soft: true }));
-      x += bw;
-    });
-    parts.push(svg('rect', { x, y: 24, width: 74, height: 56, rx: 2, fill: tint(COL.cache, 0.12), stroke: COL.cache }));
-    parts.push(small(x + 4, 38, 'block index', { bold: true }), small(x + 4, 54, 'last key of each', { soft: true }), small(x + 4, 66, 'block, and where', { soft: true }));
-    x += 78;
-    parts.push(svg('rect', { x, y: 24, width: w - x - 6, height: 56, rx: 2, fill: tint(COL.cache, 0.12), stroke: COL.cache }));
-    parts.push(small(x + 4, 38, 'Bloom filter', { bold: true }), small(x + 4, 54, 'about 10 bits', { soft: true }), small(x + 4, 66, 'per key', { soft: true }));
+    const s = LOOK.still(400, 338);
+    const parts: SVGElement[] = [LOOK.ink(12, 20, 'One SSTable, a file in GFS', { as: 'title' }), LOOK.soft(12, 37, 'sorted by key, and never changed once written')];
+    const cell = (x: number, w: number, key: ColorKey, name: string, subs: string[]) => {
+      parts.push(svg('rect', { x, y: 48, width: w, height: 58, fill: tint(COL[key], 0.16), stroke: COL[key], 'stroke-width': 1.3 }), LOOK.ink(x + 6, 65, name, { color: deep(key) }), ...subs.map((t, i) => LOOK.soft(x + 6, 81 + i * 15, t)));
+    };
+    cell(12, 72, 'data', 'block 1', ['aardvark', 'to abacus']);
+    cell(84, 72, 'data', 'block 2', ['abalone', 'to abbey']);
+    cell(156, 26, 'data', '…', []);
+    cell(182, 72, 'data', 'block n', ['zebra', 'to zygote']);
+    cell(254, 66, 'cache', 'index', []);
+    cell(320, 68, 'cache', 'filter', []);
+    parts.push(LOOK.soft(12, 122, 'blocks of about 64 KB'));
+    // Opening the file brings the last two into memory; a lookup goes to them before it goes to the disk.
     parts.push(
-      small(8, 100, 'Opening the file loads the index and the filter into memory. A lookup asks the filter', { soft: true }),
-      small(8, 113, '"could this key be here?"; if yes, a binary search of the index names one block,', { soft: true }),
-      small(8, 126, 'and one disk read fetches it. The file is never changed after it is written.', { soft: true }),
-    );
+      svg('path', { d: 'M354,106V158m-4,-6l4,6l4,-6M286,106V138H190V158m-4,-6l4,6l4,-6', fill: 'none', stroke: COL.cache, 'stroke-width': 1.6 }),
+      LOOK.soft(172, 134, 'loaded on opening', { color: deep('cache'), edge: '#e4ecf2' }),
+      svg('rect', { x: 100, y: 160, width: 292, height: 94, fill: tint(COL.cache, 0.1), stroke: COL.cache, 'stroke-width': 2 }),
+      LOOK.ink(108, 246, 'In memory', { as: 'title', color: deep('cache') }),
+      card(260, 168, 124, 58, 'cache'), LOOK.ink(268, 185, 'Bloom filter'), LOOK.soft(268, 201, 'about 10 bits'), LOOK.soft(268, 216, 'a key'),
+      card(108, 168, 124, 58, 'cache'), LOOK.ink(116, 185, 'Block index'), LOOK.soft(116, 201, 'each block\'s last'), LOOK.soft(116, 216, 'key, and where'));
+    // The lookup: filter, index, one block.
+    const step = (n: number, x: number, y: number) => [svg('circle', { cx: x, cy: y, r: 9, fill: COL.request, stroke: '#ffffff', 'stroke-width': 1.4 }), LOOK.ink(x, y + 4.5, `${n}`, { anchor: 'middle', color: '#ffffff' })];
+    parts.push(
+      svg('path', { d: 'M322,272V228M260,197H234m6,-4l-6,4l6,4M108,197H48V132m-4,6l4,-6l4,6', fill: 'none', stroke: COL.request, 'stroke-width': 2.4 }),
+      ...step(1, 322, 268), ...step(2, 247, 197), ...step(3, 48, 176),
+      LOOK.ink(12, 296, '1  Could the key be here?'), LOOK.soft(180, 296, 'If the filter says no, stop.'),
+      LOOK.ink(12, 312, '2  Which block?'), LOOK.soft(180, 312, 'A binary search of the index.'),
+      LOOK.ink(12, 328 - 1, '3  Fetch it.'), LOOK.soft(180, 327, 'One read from disk.'));
     redraw(s.svg, ...parts);
     return { node: s.node };
   },
 
   'bigtable-lsm': figure(['bloom'], (ctx, t) => {
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 326, 4);
     const g = svg('g');
     f.svg.append(g);
     let now = 0;
@@ -175,40 +156,44 @@ export const FIGS = {
     const paint = () => {
       const s = lsmAt(now, rate, compaction);
       const parts: SVGElement[] = [];
-      // Memory: the memtable.
-      parts.push(label(10, 16, 'Memory', { bold: true, size: 'small' }));
-      parts.push(svg('rect', { x: 10, y: 26, width: 110, height: 40, rx: 3, fill: COL.paper, stroke: COL.cache, 'stroke-dasharray': '5 2' }));
-      parts.push(svg('rect', { x: 12, y: 28, width: 106 * (s.memtable / MEMTABLE_MB), height: 36, fill: tint(COL.cache, 0.45) }));
-      parts.push(small(65, 44, 'memtable', { anchor: 'middle', bold: true }), small(65, 58, `${Math.round(s.memtable)} of ${MEMTABLE_MB} MB`, { anchor: 'middle' }));
+      // Memory: the memtable, filling from the bottom.
+      const fill = 62 * (s.memtable / MEMTABLE_MB);
+      parts.push(
+        LOOK.ink(12, 20, 'In memory', { as: 'title' }), LOOK.soft(12, 36, 'the memtable'),
+        svg('rect', { x: 12, y: 44, width: 112, height: 64, fill: '#f7fafc', stroke: COL.cache, 'stroke-width': 1.6 }),
+        svg('rect', { x: 13, y: 45 + 62 - fill, width: 110, height: fill, fill: tint(COL.cache, 0.45) }),
+        LOOK.ink(68, 81, `${Math.round(s.memtable)} of ${MEMTABLE_MB} MB`, { anchor: 'middle' }),
+        svg('path', { d: 'M126,76H158m-6,-4l6,4l-6,4', fill: 'none', stroke: TONE.ink, 'stroke-width': 1.6 }), LOOK.soft(142, 66, 'flush', { anchor: 'middle' }));
       // The commit log grows with every write.
-      parts.push(label(10, 88, 'Commit log in GFS', { bold: true, size: 'small' }));
-      const logW = Math.min(106, (s.written % 512) / 512 * 106);
-      parts.push(svg('rect', { x: 10, y: 96, width: 110, height: 12, rx: 2, fill: COL.paper, stroke: COL.write }), svg('rect', { x: 12, y: 98, width: logW, height: 8, fill: COL.write }));
-      parts.push(small(10, 122, 'appended in order;', { soft: true }), small(10, 134, 'replayed after a crash', { soft: true }));
-      parts.push(line(122, 46, 150, 46, COL.soft, 1.2), small(136, 40, 'flush', { anchor: 'middle', soft: true }));
+      parts.push(
+        LOOK.ink(12, 138, 'Commit log'), svg('rect', { x: 12, y: 146, width: 112, height: 13, fill: '#f7fafc', stroke: COL.write, 'stroke-width': 1.3 }), svg('rect', { x: 13, y: 147, width: ((s.written % 512) / 512) * 110, height: 11, fill: COL.write }),
+        LOOK.soft(12, 176, 'written in order,'), LOOK.soft(12, 191, 'replayed after'), LOOK.soft(12, 206, 'a crash'));
       // Disk: the SSTables, newest on top, width by log of size.
-      parts.push(label(156, 16, 'SSTables in GFS, newest first', { bold: true, size: 'small' }));
-      const shown = s.tables.slice(0, 9);
+      parts.push(LOOK.ink(164, 20, 'SSTables on disk', { as: 'title' }), LOOK.soft(164, 36, 'newest first, wider for a larger file'));
+      const shown = s.tables.slice(0, s.tables.length > 9 ? 8 : 9);
+      const span = (mb: number) => Math.min(46 + (34 * Math.log(mb / MEMTABLE_MB + 1)) / Math.LN2, 206);
       shown.forEach((mb, i) => {
-        const bw = 40 + 50 * Math.log(mb / MEMTABLE_MB + 1) / Math.log(2);
-        const y = 24 + i * 15;
+        const bw = span(mb);
+        const y = 44 + i * 18;
         const merged = s.merging > 0 && i === 0 && mb > MEMTABLE_MB;
-        parts.push(svg('rect', { x: 156, y, width: Math.min(bw, 250), height: 12, rx: 2, fill: merged ? tint(COL.busy, 0.5) : tint(COL.data, 0.25), stroke: merged ? COL.busy : COL.data }));
-        parts.push(small(160, y + 9.5, mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${mb} MB`));
-        if (bloom) parts.push(svg('rect', { x: 156 + Math.min(bw, 250) + 3, y: y + 2, width: 8, height: 8, rx: 1, fill: COL.cache }));
+        parts.push(svg('rect', { x: 164, y, width: bw, height: 15, fill: merged ? '#f6d8a2' : '#d5cfe8', stroke: merged ? COL.busy : COL.data, 'stroke-width': 1.3 }), LOOK.soft(169, y + 11.8, mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${mb} MB`, { color: TONE.ink }));
+        if (merged) parts.push(LOOK.ink(164 + bw + (bloom ? 24 : 7), y + 12, 'just merged', { color: deep('busy') }));
+        if (bloom) parts.push(svg('rect', { x: 164 + bw + 5, y: y + 2, width: 11, height: 11, fill: COL.cache }));
       });
-      if (s.tables.length > shown.length) parts.push(small(156, 24 + shown.length * 15 + 9, `and ${s.tables.length - shown.length} more`, { soft: true }));
-      if (bloom) parts.push(svg('rect', { x: 330, y: 8, width: 8, height: 8, rx: 1, fill: COL.cache }), small(342, 16, 'Bloom filter'));
-      // A read for a row that is in none of the files.
+      if (!shown.length) parts.push(LOOK.soft(164, 58, 'none yet'));
+      if (s.tables.length > shown.length) parts.push(LOOK.ink(164, 44 + shown.length * 18 + 12, `and ${s.tables.length - shown.length} more`));
+      if (bloom) parts.push(svg('rect', { x: 296, y: 200, width: 11, height: 11, fill: COL.cache }), LOOK.soft(312, 210, 'Bloom filter'));
+      // What a lookup costs: a square for each file read, a part of one when it is a matter of chance.
       const reads = readCost(s.tables.length, bloom, false);
       const readsHit = readCost(s.tables.length, bloom, true);
-      const by = 222;
-      parts.push(small(10, by - 16, 'Disk reads to look up one row that is not in memory:', { soft: true }));
-      const scale = 12;
-      parts.push(svg('rect', { x: 10, y: by - 8, width: Math.max(1, Math.min(400, readsHit * scale)), height: 10, fill: COL.request }));
-      parts.push(small(14 + Math.min(400, readsHit * scale), by + 1, `${readsHit < 2 ? readsHit.toFixed(2) : readsHit.toFixed(1)} on average`));
-      parts.push(svg('rect', { x: 10, y: by + 6, width: Math.max(1, Math.min(400, reads * scale)), height: 10, fill: tint(COL.request, 0.45) }));
-      parts.push(small(14 + Math.min(400, reads * scale), by + 15, `${reads < 2 ? reads.toFixed(2) : reads.toFixed(0)} for a row that isn't stored`));
+      parts.push(line(12, 226, 388, 226, tint(TONE.ink, 0.3), 1), LOOK.ink(12, 246, 'Disk reads to look up one row that is not in memory'));
+      ([['a row that is stored', readsHit, 1], ['a row that isn\'t stored', reads, 0.45]] as const).forEach(([what, n, a], i) => {
+        const y = 256 + i * 34;
+        const w = Math.max(n ? 1.5 : 0, n * 9.6);
+        parts.push(svg('rect', { x: 12, y, width: w, height: 12, fill: tint(COL.request, a), stroke: COL.request, 'stroke-width': 1 }));
+        for (let k = 1; k < n; k++) parts.push(line(12 + k * 9.6, y, 12 + k * 9.6, y + 12, '#ffffff', 1.4));
+        parts.push(LOOK.ink(18 + w, y + 11, n < 2 ? String(Number(n.toFixed(2))) : Number(n.toFixed(1)).toString(), { color: deep('request') }), LOOK.soft(12, y + 26, `${what}${i || n < 2 ? '' : ', on average'}`));
+      });
       redraw(g, ...parts);
       const amp = s.written ? s.diskWritten / s.written : 1;
       f.readout.textContent = `After ${Math.round(now)} s at ${rate} MB/s: ${s.tables.length} SSTable${s.tables.length === 1 ? '' : 's'} on disk, after ${s.flushes} flushes and ${s.compactions} compactions. Each MB written by clients has been written to disk ${amp.toFixed(1)} times.`;
@@ -233,9 +218,9 @@ export const FIGS = {
       return `t${((key * 2654435761) >>> 0) % 4 + 1}`;
     };
     const parts: PartSpec[] = [
-      { id: 'sensors', kind: 'client', label: 'Sensors', x: 52, y: 120, rps: 220, keys: 1000, timeoutMs: 1500 },
-      { id: 'map', kind: 'lb', label: 'Tablet map', x: 170, y: 120, policy: { type: 'hash', ring } },
-      ...[1, 2, 3, 4].map((i): PartSpec => ({ id: `t${i}`, kind: 'server', label: `Server ${i}`, x: 330, y: 30 + (i - 1) * 60, serviceMs: 12, servers: 1, queue: 25 })),
+      { id: 'sensors', kind: 'client', label: 'Sensors', x: 34, y: 175, rps: 220, keys: 1000, timeoutMs: 1500 },
+      { id: 'map', kind: 'lb', label: 'Tablet map', x: 142, y: 175, policy: { type: 'hash', ring } },
+      ...[1, 2, 3, 4].map((i): PartSpec => ({ id: `t${i}`, kind: 'server', label: `Server ${i}`, x: 312, y: 46 + (i - 1) * 86, serviceMs: 12, servers: 1, queue: 25 })),
     ];
     const links = [
       { from: 'sensors', to: 'map', ms: 25 },
@@ -252,7 +237,8 @@ export const FIGS = {
       'Both queries go to every tablet: the prefix scatters each sensor’s rows.',
     ];
     const d = liveDiagram(ctx, { parts, links, seed: 3 }, {
-      w: 420, h: 250, lines: 5, speed: 150,
+      w: 400, h: 358, lines: 6, warm: 3200,
+      mark: (w) => (w.what === 'request' ? LIT.write : undefined),
       sub: (p) => (p.id.startsWith('t') ? RANGES[scheme][Number(p.id[1]) - 1] : undefined),
       onFrame: (sys) => {
         const util = [1, 2, 3, 4].map((i) => sys.part(`t${i}`).served);

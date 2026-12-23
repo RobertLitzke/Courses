@@ -14,13 +14,13 @@
         },
         {
           "type": "text",
-          "text": "Here is an ordinary 100 Ω resistor rated for a quarter of a watt (0.25 W). The red glow shows its heat."
+          "text": "Here is an ordinary 100 Ω resistor rated for a quarter of a watt (0.25 W). The red glow shows its heat, and so does the red square: it is as wide as the volts and as tall as the amps, so its area is the watts."
         },
         {
           "type": "interactive_diagram",
           "id": "heat",
-          "caption": "An adjustable supply and a 1/4 W resistor",
-          "task": "Guess, then find the voltage where the resistor exceeds its power rating",
+          "caption": "An adjustable supply and a 1/4 W resistor on a circuit board, not to scale. The dashed square is the resistor's rating.",
+          "task": "Find the voltage where the resistor exceeds its power rating",
           "goal": "rating"
         }
       ]
@@ -85,7 +85,7 @@
         {
           "type": "interactive_diagram",
           "id": "long-wire",
-          "caption": "A battery and a 60 W pump 20 m away. The cable's colour fades as it drops volts.",
+          "caption": "A battery and a 60 W pump 20 m away. The cable's color fades as it drops volts, and it reddens as it heats.",
           "task": "Get the pump within 3% of the battery voltage",
           "goal": "pump"
         }

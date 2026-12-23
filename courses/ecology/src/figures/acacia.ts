@@ -2,9 +2,12 @@
 // ants over a year, and the trade between them with cheaters in it.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider, toggles } from './kit';
+import { chart, deep, key, path, rule, spot } from './chart';
+import { COL, figure, guessFirst, player, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -25,59 +28,83 @@ export function acacia(ants: boolean, months = 12): { leaf: number; vines: numbe
   return out;
 }
 
+const ANT = '#8a3f17';
+const BARK = '#7a5a3a';
+
+/** The tree on its ground, with `leaf` of a full crown and vines `vines` of the way up it. */
+function tree(leaf: number, vines: number, ants: boolean): SVGElement[] {
+  const rng = makeRng(1966);
+  const [cx, base, top] = [98, 212, 58];
+  const parts: SVGElement[] = [];
+  const front: SVGElement[] = [];
+  for (let b = 0; b < 6; b++) {
+    const y = base - 32 - b * 21;
+    const reach = 66 - b * 7;
+    for (const side of [-1, 1]) {
+      const at = (k: number): [number, number] => [cx + side * reach * k, y - 15 * k ** 1.3];
+      parts.push(path(`M${cx},${y + 3} Q${at(0.5)[0]},${y - 2} ${at(1).join(',')}`, 'none', { stroke: BARK, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+      // The swollen thorns, in pairs like horns, where the ants live.
+      const [hx, hy] = at(0.44);
+      front.push(path(`M${hx - 1.6},${hy + 1} q-7,-3 -9,-13 q6,4 9,9 q3,-5 9,-9 q-2,10 -9,13 Z`, '#b98f52', { stroke: BARK, 'stroke-width': 0.6 }));
+      for (let k = 0; k < 6; k++) {
+        const there = rng() < leaf * 1.2;
+        const chewed = !ants && rng() < 0.5;
+        if (!there) continue;
+        const [lx, ly] = at(0.24 + k * 0.155);
+        // A leaf of paired leaflets, as a comb on its stalk.
+        for (const up of [-1, 1]) parts.push(path(`M${lx},${ly} q${side * 4},${up * 7} ${side * 13},${up * (chewed ? 5 : 9) - 2} q${-side * 6},${-up * 7} ${-side * 13},${-up * 7 + 2} Z`, chewed ? COL.lichen : COL.plant, { opacity: 0.92 }));
+      }
+      if (ants) front.push(shape('ant', ...at(0.7 + rng() * 0.2), 11, ANT, { turn: side < 0 ? 20 : -20, flip: side < 0 }));
+    }
+  }
+  if (ants) for (const [y, turn] of [[196, -90], [150, 90], [92, -90]]) front.push(shape('ant', cx, y, 11, ANT, { turn }));
+  const climb = base - vines * (base - top + 10);
+  const vine = [22, 176].flatMap((vx, i) => {
+    const pts: [number, number][] = [];
+    for (let y = base; y >= climb; y -= 3) pts.push([vx + Math.sin(y / 8 + i) * 6 + ((base - y) / (base - top)) * (cx - vx) * 0.6, y]);
+    return pts.length < 2 ? [] : [
+      path(`M${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' L')}`, 'none', { stroke: '#566f22', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }),
+      ...pts.filter((_, k) => k % 4 === 2).map(([x, y], k) => path(`M${x},${y} q${k % 2 ? 7 : -7},-8 ${k % 2 ? 12 : -12},1 q${k % 2 ? -6 : 6},6 ${k % 2 ? -12 : 12},-1 Z`, '#7f9a35')),
+    ];
+  });
+  return [
+    path(`M${cx - 4},${base} L${cx - 1.4},${top - 4} L${cx + 1.4},${top - 4} L${cx + 4},${base} Z`, BARK),
+    ...parts, ...front, ...vine, rule(10, base, 188, base, COL.soil, 2),
+  ];
+}
+
+/**
+ * What the reader should be able to work out: the food the tree gives its ants
+ * costs it far less than the insects and vines they keep off. The tree and its
+ * leaf chart show one run; the other run is dashed, once the guess is in.
+ */
 export const guardsFigure = figure(['eaten'], (ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 254, 3);
   const g = svg('g');
   f.svg.append(g);
   let ants = true;
   let month = 0;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const run = acacia(ants)[month];
-    const other = acacia(!ants);
-    const rng = makeRng(1966);
-    const base = 214;
-    const top = 70;
-    const cx = 100;
-    // The tree: a trunk and six branch pairs; leaves on each in proportion to `leaf`.
-    const parts: (SVGElement | null)[] = [
-      line(20, base, 190, base, COL.soil, 2),
-      line(cx, base, cx, top, '#7a5a3a', 4),
-    ];
-    for (let b = 0; b < 6; b++) {
-      const y = base - 30 - b * 22;
-      const reach = 54 - b * 6;
-      for (const side of [-1, 1]) {
-        parts.push(line(cx, y, cx + side * reach, y - 10, '#7a5a3a', 2));
-        // Paired thorns, where the ants live.
-        parts.push(svg('path', { d: `M${cx + side * reach * 0.5},${y - 5} l${side * 4},-8 M${cx + side * reach * 0.5},${y - 5} l${side * -2},-9`, stroke: '#e8dcc0', 'stroke-width': 2, fill: 'none' }));
-        for (let k = 0; k < 6; k++) {
-          const there = rng() < run.leaf * 1.2;
-          if (!there) continue;
-          const lx = cx + side * reach * (0.3 + k * 0.12);
-          const ly = y - 10 * (0.3 + k * 0.12) - 4;
-          const chewed = !ants && rng() < 0.5;
-          parts.push(svg('ellipse', { cx: lx, cy: ly, rx: 5, ry: 2.4, fill: chewed ? '#a3b36a' : COL.plant, opacity: chewed ? 0.7 : 1 }));
-        }
-      }
-      if (ants) for (let a = 0; a < 2; a++) parts.push(svg('circle', { cx: cx + (rng() - 0.5) * reach * 1.6, cy: y - 6, r: 1.8, fill: '#8a3f17' }));
-    }
-    // Vines from the ground, climbing to `vines` of the height.
-    const vineTop = base - run.vines * (base - top + 20);
-    for (const vx of [30, 168]) {
-      const pts: string[] = [];
-      for (let y = base; y >= vineTop; y -= 4) pts.push(`${(vx + Math.sin(y / 9) * 6 + ((base - y) / (base - top)) * (cx - vx) * 0.55).toFixed(1)},${y}`);
-      if (pts.length > 1) parts.push(svg('polyline', { points: pts.join(' '), stroke: '#6f9a3a', 'stroke-width': 2.4, fill: 'none' }));
-    }
-    const ax = axes({ x: 236, y: 30, w: 150, h: 150, xmin: 0, xmax: 12, ymin: 0, ymax: 1, xticks: [0, 6, 12], yticks: [0, 0.5, 1], yfmt: (v) => `${Math.round(v * 100)}%`, xlabel: 'months', ylabel: 'leaf on the tree', ink: COL.ink, grid: COL.grid });
+    const a = chart({ x: 236, y: 46, w: 150, h: 148, across: { from: 0, to: 12, marks: [0, 6, 12], name: 'months' }, up: { from: 0, to: 1, marks: [[0, '0'], [0.5, '50%'], [1, '100%']] } });
     const mine = acacia(ants).slice(0, month + 1).map((s, i) => [i, s.leaf] as const);
+    const color = ants ? COL.plant : COL.bad;
+    const last = acacia(!ants)[12].leaf;
     redraw(g,
-      ...parts,
-      label(20, 20, ants ? 'Ants in the thorns' : 'Ants removed', { bold: true, fill: ants ? '#8a3f17' : COL.bad }),
-      small(20, 232, `Month ${month}`, { soft: true }),
-      ...ax.parts,
-      ax.path(other.map((s, i) => [i, s.leaf] as const), COL.soft, 1.4, { 'stroke-dasharray': '4 3' }),
-      ax.path(mine, ants ? COL.plant : COL.bad, 2.4),
-      ...legend(236, 224, [{ text: ants ? 'with ants' : 'without ants', color: ants ? COL.plant : COL.bad }, { text: ants ? 'without' : 'with', color: COL.soft, dash: true }]),
+      ...tree(run.leaf, run.vines, ants),
+      ink(10, 22, ants ? 'Ants in the thorns' : 'Ants taken away', { color: deep(ants ? ANT : COL.bad) }),
+      soft(188, 22, `month ${month}`, { anchor: 'end' }),
+      ...(run.vines > 0.3 ? [soft(10, 240, 'vines climb over it', { color: '#4c611f' })] : []),
+      ...a.ground,
+      ink(236, 22, 'Leaves on the tree'),
+      soft(236, 37, 'share of a full crown'),
+      ...a.ridge(mine, color),
+      ...(open() ? [
+        a.curve(acacia(!ants).map((s, i) => [i, s.leaf] as const), LOOK.color.soft, 1.3, '4 3'),
+        soft(383, a.Y(last) - (ants ? 20 : 7), ants ? 'without ants' : 'with ants', { anchor: 'end' }),
+      ] : []),
+      a.dot(month, run.leaf, color),
     );
     if (!open()) return;
     f.readout.textContent = month === 0
@@ -122,26 +149,38 @@ export function bestReward(cheaters: number): { reward: number; gain: number } {
   return best;
 }
 
+/**
+ * What the reader should be able to work out: guarding is worth a price, with
+ * a best one, and the more of the ants cheat, the less any price buys. The
+ * green between the curve and the dashed line is what paying gains the tree.
+ */
 export const tradeFigure = figure(['cheat'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
   let reward = 0.08;
   let cheaters = 0;
   const paint = () => {
-    const ax = axes({ x: 46, y: 18, w: 330, h: 160, xmin: 0, xmax: 0.3, ymin: 0, ymax: 1, xticks: [0, 0.1, 0.2, 0.3], yticks: [0, 0.5, 1], xfmt: (v) => `${Math.round(v * 100)}%`, yfmt: (v) => `${Math.round(v * 100)}%`, xlabel: 'share of its growth the tree spends feeding ants', ylabel: 'tree’s growth', ink: COL.ink, grid: COL.grid });
+    const { ink, soft } = LOOK;
+    const pc = (v: number): [number, string] => [v, `${Math.round(v * 100)}%`];
+    const a = chart({ x: 50, y: 28, w: 332, h: 156, across: { from: 0, to: 0.3, marks: [0, 0.1, 0.2, 0.3].map(pc), name: 'share of its growth the tree spends feeding ants' }, up: { from: 0, to: 1, marks: [0, 0.5, 1].map(pc), name: 'The tree’s growth, next to a tree nothing eats' } });
     const curve = Array.from({ length: 121 }, (_, i) => [i * 0.0025, treeGrowth(i * 0.0025, cheaters)] as const);
     const best = bestReward(cheaters);
     const here = treeGrowth(reward, cheaters);
+    const none = treeGrowth(0, cheaters);
+    const gain = curve.filter(([r, v]) => v >= none && (r <= best.reward || v > none));
+    const right = reward > 0.22;
     redraw(g,
-      ...ax.parts,
-      line(ax.X(0), ax.Y(treeGrowth(0, cheaters)), ax.X(0.3), ax.Y(treeGrowth(0, cheaters)), COL.soft, 1, { 'stroke-dasharray': '4 3' }),
-      small(ax.X(0.3), ax.Y(treeGrowth(0, cheaters)) - 5, 'paying nothing', { anchor: 'end', soft: true }),
-      ax.path(curve, COL.plant, 2.4),
-      svg('circle', { cx: ax.X(best.reward), cy: ax.Y(treeGrowth(best.reward, cheaters)), r: 4, fill: 'none', stroke: COL.ink, 'stroke-width': 1.4 }),
-      svg('circle', { cx: ax.X(reward), cy: ax.Y(here), r: 4.5, fill: '#8a3f17' }),
-      label(ax.X(reward) + 8, ax.Y(here) - 8, `${Math.round(here * 100)}%`, { bold: true, fill: '#8a3f17' }),
-      ...legend(46, 234, [{ text: 'the tree’s pay', color: '#8a3f17', dot: true }, { text: 'its best pay', color: COL.ink, dot: true }]),
+      ...a.ground,
+      ...(gain.length > 1 ? [a.between(gain, gain.map(([r]) => [r, none] as const), COL.plant, 0.24)] : []),
+      a.level(none, LOOK.color.ink),
+      soft(a.X(0) + 6, a.Y(none) + 17, 'paying nothing'),
+      a.curve(curve, COL.plant),
+      ...(best.gain > 0.05 ? [spot(a.X(best.reward), a.Y(treeGrowth(best.reward, cheaters)), 8, 'none', { stroke: LOOK.color.ink, 'stroke-width': 1.4 })] : []),
+      a.dot(reward, here, ANT, 5),
+      ink(a.X(reward) + (right ? 4 : 10), a.Y(here) + (here < none ? 18 : -11), `${Math.round(here * 100)}%`, { color: deep(ANT), anchor: right ? 'end' : 'start' }),
+      ...key(50, 252, [{ text: 'the tree’s pay', color: ANT, as: 'dot' }, { text: 'gained by paying', color: '#a9c79a', as: 'patch' }]),
+      ...(best.gain > 0.05 ? [spot(313, 248, 5, 'none', { stroke: LOOK.color.ink, 'stroke-width': 1.4 }), soft(323, 252, 'best pay')] : []),
     );
     const worth = best.gain >= 0.05;
     f.readout.textContent = !worth

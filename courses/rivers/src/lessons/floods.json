@@ -84,7 +84,7 @@
         {
           "type": "diagram",
           "id": "floods-rating",
-          "caption": "Left: a gauge house records the river's height in a well joined to it by a pipe. Right: the rating curve, with height (stage) up the side and discharge along the bottom. Each dot is one measurement made by hand. The numbers are made up but the shape is typical: near flood stage, each foot of rise adds far more water than a foot near the bottom."
+          "caption": "Left: a gauge house records the river's height in a well joined to it by a pipe. Right: the rating curve, with height (stage) up the side and discharge along the bottom. Each dot is one measurement made by hand. The numbers are made up but the shape is typical: high on the gauge, a foot of rise adds more than twice the water it adds near the bottom."
         },
         {
           "type": "text",
@@ -106,8 +106,8 @@
         {
           "type": "interactive_diagram",
           "id": "floods-hydrograph",
-          "caption": "A two-day storm on a model basin the size of the Snoqualmie's. The hillside's width is the basin's area, so the share below the freezing level is the share that gets rain. Fresh snow and paving lie on wet soil. A model: the numbers are about right for a river this size, but the flood stage is its own.",
-          "task": "Guess whether the warm storm floods the river, then push it over flood stage with the rain kept at 150 mm or less",
+          "caption": "A two-day storm on a model basin the size of the Snoqualmie's. The hillside's width is the basin's area. Snow and paving lie on wet soil. The flood stage is the model's own.",
+          "task": "Guess, then flood the river with 150 mm of rain or less",
           "goal": "flood",
           "aspect_ratio": 1.69
         },
@@ -148,7 +148,7 @@
         {
           "type": "interactive_diagram",
           "id": "floods-dice",
-          "caption": "A century of years at one river, each a roll of a 100-sided die: a 1 is a 100-year flood. The brackets mark three 30-year mortgages. Play one century, roll new ones, or roll a thousand at once to see the long-run share of mortgages with a flood.",
+          "caption": "A century of years at one river, each a roll of a 100-sided die: a 1 is a 100-year flood. Each of the first three rows is a 30-year mortgage. Play one century, roll new ones, or roll a thousand at once to see the long-run share of mortgages with a flood.",
           "task": "Guess the chance over a 30-year mortgage, then roll at least three centuries",
           "goal": "roll",
           "aspect_ratio": 1.69

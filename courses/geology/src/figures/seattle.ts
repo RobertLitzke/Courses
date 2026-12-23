@@ -5,10 +5,12 @@
 // and loose wet fill shaken until it liquefies.
 
 import { el, svg } from 'didactics/dom';
-import { arrow, label, line, note, redraw, small } from 'didactics/draw';
+import { arrow, label, line, redraw, small } from 'didactics/draw';
 import { heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapView, reliefFor, rgb, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
 import { COL, figure, frame, guessFirst, pills, player, slider } from './kit';
+import { bed, INK, LOOK } from './look';
+import { arrow as pointer, FILL, said } from './pieces';
 import { lonLats } from './mapkit';
 
 const W = 400;
@@ -95,76 +97,97 @@ const SEA = 110;
 const LIFT = 24;
 const FAULT_TOP: [number, number] = [150, 140];
 const FAULT_BOT: [number, number] = [92, 240];
-const southSurface: [number, number][] = [[0, 92], [40, 94], [46, SEA], [62, SEA], [76, 140], [FAULT_TOP[0], 140]];
+const southSurface: [number, number][] = [[-30, 90], [0, 92], [40, 94], [46, SEA], [62, SEA], [76, 140], [FAULT_TOP[0], 140]];
 const northSurface: [number, number][] = [[FAULT_TOP[0], 140], [214, 140], [232, SEA - 2], [250, 88], [292, 86], [302, 98], [306, 100]];
 /** The slope above the lake, and the slab of it that fails. */
 const LAKE = 102;
 const slopeEnd: [number, number][] = [[306, 100], [330, 152], [400, 152]];
+/** The time shown, seconds: the quake runs as it did, then the minutes the wave takes to cross go by faster. */
+const clockAt = (s: number) => (s <= 14 ? s : 14 + (s - 14) * 6);
+const sayClock = (s: number) => { const c = Math.round(clockAt(s)); return c < 60 ? `${c} s` : `${Math.floor(c / 60)} min${c % 60 ? ` ${c % 60} s` : ''}`; };
 
+// What it is for: seeing the south side ride up the sloping fault, and that the
+// one slip explains the raised beach, the wave and the drowned forest.
 export const seattleFaultFigure = figure(['raised'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
+  const DROP = 34;
+  const H = 282;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'A cross-section from Restoration Point in the south, across Puget Sound to Seattle and Lake Washington. The Seattle fault slopes down to the south. When it slips, the south side rides up it, lifting the shore and the sea floor; a wave spreads across the Sound and a wooded slab slides into the lake.');
+  const g = svg('g', { transform: `translate(0 ${DROP})` });
   f.svg.append(g);
   let s = 0;
   let isOpen: () => boolean = () => false;
-  const pts = (p: [number, number][], dy = 0, dx = 0) => p.map(([x, y]) => `${x + dx},${(y + dy).toFixed(1)}`).join(' ');
+  const [RED, BLUE] = [LOOK.deep(COL.heat), LOOK.deep(COL.water)];
+  const move = (p: [number, number][], dy = 0, dx = 0) => p.map(([x, y]): [number, number] => [x + dx, y + dy]);
   const paint = () => {
     const slip = Math.min(1, s / 12);
     const up = LIFT * slip;
+    // Along the fault, not straight up: the south side comes north over the other as it rises.
+    const over = (up * (FAULT_TOP[0] - FAULT_BOT[0])) / (FAULT_BOT[1] - FAULT_TOP[1]);
     const slide = Math.max(0, Math.min(1, (s - 14) / 18));
     const waveT = s - 10;
     const hump = (x: number) => {
       if (waveT <= 0) return 0;
-      const a = 9 * Math.min(1, waveT / 4);
+      const a = 11 * Math.min(1, waveT / 4);
       const c1 = 110 + waveT * 2.4;
       const c2 = 110 - waveT * 2.4;
       return a * (Math.exp(-(((x - c1) / 16) ** 2)) + (c2 > 40 ? Math.exp(-(((x - c2) / 16) ** 2)) : 0));
     };
-    const surf: string[] = [];
-    for (let x = 46; x <= 232; x += 3) surf.push(`${x},${(SEA - hump(x)).toFixed(1)}`);
+    const surf = Array.from({ length: 65 }, (_, i): [number, number] => [44 + i * 3, SEA - hump(44 + i * 3)]);
     const reached = waveT * 2.4 + 110 >= 226;
     const slabX = 34 * slide;
     const slabY = 44 * slide;
     const slab: [number, number][] = [[292, 86], [302, 98], [312, 112], [300, 112], [290, 98]];
-    const trees = [292, 298, 304].map((x, k) => {
+    const trees = [292, 299, 306].flatMap((x, k) => {
       const bx = x + slabX;
-      const by = (k === 0 ? 88 : k === 1 ? 94 : 102) + slabY;
-      return [line(bx, by, bx, by - 20, '#5a4632', 2), svg('polygon', { points: `${bx - 5},${by - 6} ${bx},${by - 24} ${bx + 5},${by - 6}`, fill: '#3f6b45' })];
-    }).flat();
+      const by = [88, 95, 103][k] + slabY;
+      return [line(bx, by, bx, by - 24, '#5a4632', 2), svg('polygon', { points: `${bx - 6},${by - 6} ${bx},${by - 28} ${bx + 6},${by - 6}`, fill: '#3f6b45' })];
+    });
+    const top: [number, number] = [FAULT_TOP[0] + over, FAULT_TOP[1] - up];
+    const FOOT = H - DROP;
+    // Where the fault line meets the foot of the drawing.
+    const footX = FAULT_TOP[0] - ((FOOT - FAULT_TOP[1]) * (FAULT_TOP[0] - FAULT_BOT[0])) / (FAULT_BOT[1] - FAULT_TOP[1]);
+    const south = move(southSurface, -up, over);
+    const wet = { fill: FILL.water };
+    const step = clockAt(s);
     const parts: (SVGElement | null)[] = [
-      svg('rect', { width: W, height: 250, fill: '#f3efe6' }),
-      svg('polygon', { points: `46,${SEA} ${surf.join(' ')} 232,${SEA} 232,160 46,160`, fill: '#a9c8dc' }),
-      svg('rect', { x: 300, y: LAKE, width: 100, height: 60, fill: '#a9c8dc' }),
-      svg('polygon', { points: `${FAULT_BOT[0]},250 ${pts(northSurface)} ${pts(slopeEnd)} 400,250`, fill: '#b9a68c' }),
-      svg('polygon', { points: `0,250 ${pts(southSurface, -up)} ${FAULT_TOP[0]},${FAULT_TOP[1] - up} ${FAULT_BOT[0]},${250 - up}`, fill: '#c9b18a' }),
-      line(FAULT_TOP[0], FAULT_TOP[1] - up, FAULT_BOT[0] + 4, 246, COL.heat, 2.5),
-      small(FAULT_BOT[0] + 10, 236, 'Seattle fault', { fill: COL.heat, bold: true }),
-      ...(slide > 0 ? [svg('polygon', { points: pts(slab, slabY, slabX), fill: '#a8916f' })] : []),
+      svg('polygon', { points: `${said([[44, 160], ...surf, [236, 160]])}`, ...wet }),
+      svg('polyline', { points: said(surf), fill: 'none', stroke: BLUE, 'stroke-width': 1.6 }),
+      svg('rect', { x: 300, y: LAKE, width: 100, height: 60, ...wet }), line(306, LAKE, W, LAKE, BLUE, 1.6),
+      bed([...northSurface, ...slopeEnd.slice(1)], [[footX, FOOT], [W, FOOT]], '#a9b0ae', 6),
+      ...(slide > 0 ? [svg('polygon', { points: said(move(slab, slabY, slabX)), fill: '#8b8f88' })] : []),
       ...trees,
-      line(46, SEA - up, 62, SEA - up, slip > 0.5 ? COL.water : 'none', 2),
-      small(4, 82 - up, 'Restoration Point', { bold: true }),
-      small(4, 70 - up, 'south side', { fill: COL.soft }),
-      small(236, 76, 'Seattle', { bold: true }),
-      small(372, 76, 'north', { fill: COL.soft, anchor: 'end' }),
-      small(340, LAKE - 4, 'Lake Washington', { fill: COL.water, anchor: 'middle' }),
-      small(190, SEA + 22, 'Puget Sound', { fill: '#2f6385', anchor: 'middle' }),
+      bed(south, [[-30, FOOT], [footX, FOOT], top], '#cdb795', 3),
+      // The fault, where the two sides touch: the rest of it is the south side's new nose.
+      line(footX, FOOT, ...top, '#fff4dc', 4.4), line(footX, FOOT, ...top, RED, 2.4),
+      slip > 0 ? svg('polyline', { points: said(southSurface), fill: 'none', stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }) : null,
+      slip > 0.5 ? line(46 + over, SEA - up, 62 + over, SEA - up, BLUE, 3.4) : null,
+      LOOK.ink(12, 24 - DROP, s === 0 ? 'Before' : s <= 14 ? `${step} seconds` : `${sayClock(s)} on`, { as: 'title' }),
+      LOOK.soft(12, 40 - DROP, '← south'), LOOK.soft(W - 12, 40 - DROP, 'north →', { anchor: 'end' }),
+      LOOK.ink(12, 80 - up, 'Restoration Point'),
+      LOOK.ink(262, 77, 'Seattle', { anchor: 'middle' }),
+      LOOK.ink(392, LAKE - 24, 'Lake', { anchor: 'end', color: BLUE }),
+      LOOK.ink(392, LAKE - 9, 'Washington', { anchor: 'end', color: BLUE }),
+      LOOK.ink(200, SEA + 16, 'Puget Sound', { anchor: 'middle' }),
+      LOOK.ink(footX + 44, 214, 'Seattle fault', { color: RED }),
+      LOOK.soft(W - 10, FOOT - 9, 'heights greatly exaggerated', { anchor: 'end', color: INK }),
     ];
-    if (slip > 0.5) parts.push(note(20, SEA - up + 18, `old beach, now ${Math.round(7 * slip)} m up`, { fill: COL.water, bold: true }));
-    if (slip > 0 && slip < 1) parts.push(arrow(70, 200, 82, 184, COL.heat, 2));
-    if (reached) parts.push(small(232, SEA + 12, 'sand washed ashore', { fill: COL.sand, bold: true }), svg('rect', { x: 226, y: SEA - 3, width: 22, height: 3, fill: COL.sand }));
-    parts.push(small(W - 4, 244, 'heights greatly exaggerated', { anchor: 'end', fill: COL.soft }));
+    if (slip > 0.5) parts.push(LOOK.ink(12, 154, 'old beach', { color: BLUE }), LOOK.ink(12, 169, `▲ ${Math.round(7 * slip)} m`, { color: BLUE }), svg('path', { d: `M44,142L${54 + over},${SEA - up + 3}`, stroke: BLUE, 'stroke-width': 1.3 }));
+    if (slip > 0 && slip < 1) parts.push(pointer(36, 214, 56, 180, RED, 2.8));
+    if (waveT > 2 && !reached) parts.push(LOOK.ink(Math.min(214, 110 + waveT * 2.4), SEA - 17, 'wave', { anchor: 'middle', color: BLUE, edge: LOOK.paper[0] }));
+    if (reached) parts.push(line(224, SEA - 2, 246, SEA - 14, '#fff4dc', 8), line(224, SEA - 2, 246, SEA - 14, COL.sand, 5), LOOK.ink(206, SEA - 18, 'sand', { anchor: 'end' }), svg('path', { d: `M208,${SEA - 21}L230,${SEA - 8}`, stroke: INK, 'stroke-width': 1.3 }));
     redraw(g, ...parts);
     if (!isOpen()) return;
     f.readout.textContent = s === 0
       ? 'Before: the fault is locked. Run the quake.'
       : s < 12
-        ? `${s} s. The fault slips. The south side rides up the fault over the north side, lifting the seafloor and the shore at Restoration Point.`
+        ? `The fault slips. The south side rides up the fault over the north side, lifting the seafloor and the shore at Restoration Point.`
         : !reached
-          ? `${s} s. The south side has risen about 7 m. The seafloor's jump has lifted the water above it into a wave. Shaking loosens a slab of hillside above Lake Washington${slide >= 1 ? ', which slid in with its trees still standing' : ''}.`
-          : `${s} s. The wave reaches the north shore of the Sound and leaves a sheet of sand. The old beach at Restoration Point now stands 7 m above the tide, and the slab with its forest rests on the lake floor, the trees still upright.`;
+          ? `The south side has risen about 7 m. The seafloor's jump has lifted the water above it into a wave. Shaking loosens a slab of hillside above Lake Washington${slide >= 1 ? ', which slid in with its trees still standing' : ''}.`
+          : `After about five minutes the wave reaches the north shore of the Sound and leaves a sheet of sand. The old beach at Restoration Point now stands 7 m above the tide, and the slab with its forest rests on the lake floor, the trees still upright.`;
     if (reached && slide >= 1 && t.goal === 'raised') t.done();
   };
-  const ss = slider('Seconds', 0, 60, 1, 0, (v) => `${v} s`, (v) => { s = v; paint(); }, 'heat');
+  const ss = slider('Time', 0, 60, 1, 0, sayClock, (v) => { s = v; paint(); }, 'heat');
   isOpen = guessFirst(t, f, {
     ask: 'The Seattle fault is a thrust: it slopes down to the south under the city. When it slips, which side goes up? Guess first, then run the quake.',
     options: ['The south side, riding up the slope of the fault', 'The north side, under downtown', 'Neither: the ground only shakes'],

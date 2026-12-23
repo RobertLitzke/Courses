@@ -3,18 +3,33 @@
 // zoom (a dimmer lens, a thinner slice of sharpness, and every wobble
 // magnified).
 
-import { svg } from 'didactics/dom';
-import { label, line, note, redraw } from 'didactics/draw';
+import { el, svg } from 'didactics/dom';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../../models/diagram-art/src/axes';
+import { stage, type Stage } from '../../../../../models/diagram-art/src/stage';
 import { P950, angleOfView, apertureLabel, fromEquivalent, widestAperture } from '../../core/camera';
-import { shoot } from '../../core/shot';
-import { photoOptions, shotPhoto, type PhotoOptions } from '../picture';
-import { COL, apertureSlider, distance, figure, frame, slider, tint, zoomSlider } from './kit';
+import { settingsLine, shoot } from '../../core/shot';
+import { asset } from '../asset';
+import { loadPhoto } from '../photo/film';
+import { credit, photoOptions, shotPhoto, type PhotoOptions } from '../picture';
+import { CAM, H, PRINT, W, paintAngle } from './angle-art';
+import { COL, apertureSlider, distance, figure, frame, slider, zoomSlider } from './kit';
+import { CARD, GLOW, LOOK } from './look';
+import { print } from './print';
 import { noPhoto, shotFrame } from './shot';
+import { cells, rule } from './strips';
+
+/** The zoom figure's canvas, the sensor's shape. */
+const [ZW, ZH] = [760, 570];
+/** How the heron's photo sits in the frame at 2000 mm: its height in frame heights, so that the bird is as tall as the arithmetic says. */
+const PHOTO_TALL = 1.28;
 
 /**
- * The zoom on a photograph: the same scene from 24 mm to 2000 mm, with what
- * the camera gives up on the way written under it. The task is to fill the
- * frame with the subject and notice what it cost.
+ * The reader should be able to work out what zooming gives (the same animal,
+ * from a speck to most of the frame) and what it costs (a narrower view and a
+ * dimmer lens). The photo was taken at 2000 mm, so at a shorter zoom it covers
+ * only the middle of the frame, outlined as the 2000 mm view; past its edges
+ * the canvas carries its colors on as a soft wash.
  */
 export const zoomFigure = figure<PhotoOptions>(['fill-frame'], (ctx, t, options) => {
   const units = ctx.save.units;
@@ -22,60 +37,112 @@ export const zoomFigure = figure<PhotoOptions>(['fill-frame'], (ctx, t, options)
   if (!photo?.scene) return noPhoto('an animal across a field').node;
   const scene = photo.scene;
 
-  const f = shotFrame(photo, 3);
-  let eqFocal = scene.eqFocal ?? 2000;
+  const canvas = el('canvas.shot', { width: ZW, height: ZH, role: 'img', 'aria-label': 'A heron on a dock' }) as HTMLCanvasElement;
+  const p = print(canvas, { credit: credit(photo), strip: 66 });
+  const f = frame({ drawing: p.node, lines: 3 });
+  f.node.classList.add('shot-body');
+  const c = canvas.getContext?.('2d') ?? null;
+  const { soft } = LOOK;
+  let image: HTMLImageElement | null = null;
+  let eqFocal = 200;
   const subjectTall = 0.5; // a heron-sized animal, metres
+
+  const draw = () => {
+    if (!c || !image) return;
+    const share = (PHOTO_TALL * eqFocal) / 2000;
+    const h = ZH * share;
+    const w = (h * image.naturalWidth) / image.naturalHeight;
+    const [x, y] = [(ZW - w) / 2, (ZH - h) / 2 - h * 0.02];
+    const [iw, ih] = [image.naturalWidth, image.naturalHeight];
+    // Water above and planks below, each a flat wash of the photo's own colors, then its side edges carried outward.
+    c.filter = 'none';
+    c.drawImage(image, iw * 0.3, 0, iw * 0.65, ih * 0.2, 0, 0, ZW, y + 2);
+    c.drawImage(image, iw * 0.3, ih * 0.82, iw * 0.65, ih * 0.18, 0, y + h - 2, ZW, ZH - y - h + 2);
+    c.drawImage(image, 0, 0, iw * 0.012, ih, 0, y, x + 2, h);
+    c.drawImage(image, iw * 0.985, 0, iw * 0.015, ih, x + w - 2, y, ZW - x - w + 2, h);
+    c.filter = 'blur(16px)';
+    c.drawImage(canvas, 0, 0);
+    c.filter = 'none';
+    c.drawImage(image, x, y, w, h);
+    // The whole frame of the same lens at 2000 mm, from the same place.
+    if (eqFocal < 1300) {
+      const [fw, fh] = [(ZW * eqFocal) / 2000, (ZH * eqFocal) / 2000];
+      c.strokeStyle = '#ffffff';
+      c.lineWidth = 3;
+      c.strokeRect((ZW - fw) / 2, (ZH - fh) / 2, fw, fh);
+      c.font = `600 ${Math.round(12.5 * (ZW / 390))}px sans-serif`;
+      c.textAlign = 'center';
+      c.lineWidth = 5;
+      c.strokeStyle = 'rgba(40,42,46,0.55)';
+      const ty = Math.min(ZH - 14, (ZH + fh) / 2 + 34);
+      c.strokeText('all that 2000 mm takes in', ZW / 2, ty);
+      c.fillStyle = '#ffffff';
+      c.fillText('all that 2000 mm takes in', ZW / 2, ty);
+    }
+  };
 
   const paint = () => {
     const shot = shoot(scene, { eqFocal });
     const fills = shot.subjectHeight(subjectTall);
-    const say = `${Math.round(shot.angle)}° of the world across the frame. Something ${distance(subjectTall, units)} tall at ${distance(scene.subjectAt, units)} fills ${Math.round(fills * 100)}% of the height. ` +
+    p.caption.textContent = settingsLine(shot);
+    draw();
+    const [x0, w] = [120, 262];
+    const stops = Math.log2((shot.widest / 2.8) ** 2);
+    redraw(
+      p.strip,
+      soft(x0 - 10, 21, 'heron fills', { anchor: 'end', color: LOOK.color.ink }),
+      svg('rect', { x: x0, y: 9, width: w, height: 15, fill: '#ffffff', opacity: 0.45 }),
+      svg('rect', { x: x0, y: 9, width: Math.max(1.5, w * Math.min(1, fills)), height: 15, rx: 1.5, fill: COL.subject }),
+      rule(x0 + w / 2, 5, x0 + w / 2, 28, COL.ink, 1.3, 1, '3 3'),
+      soft(x0 + w, 21, `${Math.round(fills * 100)}%`, { anchor: 'end', color: fills > 0.88 ? '#ffffff' : LOOK.color.ink }),
+      soft(x0 + w / 2 + 5, 21, fills < 0.5 ? 'half the height' : ''),
+      soft(x0 - 10, 51, 'light lost', { anchor: 'end', color: CARD.light }),
+      ...cells(x0, x0 + stops * 36, 39, 15, 36, COL.light),
+      soft(x0 + Math.max(0, stops * 36) + 7, 51, stops < 0.05 ? `none: ${apertureLabel(shot.widest)}` : `${stops.toFixed(1)} stops: ${apertureLabel(shot.widest)}, not f/2.8`, { color: CARD.light }),
+    );
+    f.readout.textContent = `${Math.round(shot.angle)}° of the world across the frame. Something ${distance(subjectTall, units)} tall at ${distance(scene.subjectAt, units)} fills ${Math.round(fills * 100)}% of the height. ` +
       `The lens opens no wider than ${apertureLabel(shot.widest)} here.`;
-    f.paint(shot, say);
     if (t.goal === 'fill-frame' && fills > 0.5) t.done();
   };
 
   f.controls.append(zoomSlider(eqFocal, (v) => { eqFocal = v; paint(); }).node);
-  f.start(t, paint);
+  t.waitFor(loadPhoto(photo, asset).then((l) => { image = l.image; paint(); }));
+  paint();
   return f.node;
 }, { options: photoOptions('distant-wildlife') });
 
 /**
- * What the lens takes in, drawn from above: the wedge of the world that lands
- * on the sensor. The same wedge is what the zoom number means, and seeing it
- * narrow makes the millimetres mean something.
+ * The reader should be able to work out that zooming throws away everything
+ * outside a narrower wedge, and that what is left fills the frame. A marquee:
+ * an evening lakeshore over the camera, the lens's wedge at its true angle,
+ * and below it the print, which is the lit part of the view and nothing else.
  */
 export const angleDiagram = figure(['narrow'], (_ctx, t) => {
-  const W = 400;
-  const H = 210;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let eqFocal = 24;
+  const half = () => Math.tan(((angleOfView(P950, fromEquivalent(P950, eqFocal)) / 2) * Math.PI) / 180);
+  const art: Stage = stage(W, H, (c) => paintAngle(c, art, half()));
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { cream, pale } = LOOK;
 
   const paint = () => {
-    const real = fromEquivalent(P950, eqFocal);
-    const angle = angleOfView(P950, real);
-    const half = ((angle / 2) * Math.PI) / 180;
-    const R = 160;
-    const camX = 200;
-    const camY = 186;
-    const dx = Math.sin(half) * R;
-    const dy = Math.cos(half) * R;
-
+    const angle = angleOfView(P950, fromEquivalent(P950, eqFocal));
+    const wide = 2 * half() * 100;
+    const times = eqFocal / 24;
     redraw(
       g,
-      // Trees across the far side, so the wedge takes in more or fewer of them.
-      ...Array.from({ length: 17 }, (_, i) => {
-        const x = 16 + i * 23;
-        return svg('circle', { cx: x, cy: 26, r: 7, fill: Math.abs(Math.atan2(x - camX, camY - 26)) <= half ? COL.subject : tint(COL.soft, 0.25) });
-      }),
-      svg('path', { d: `M${camX} ${camY} L${camX - dx} ${camY - dy} L${camX + dx} ${camY - dy}Z`, fill: tint(COL.aperture, 0.16), stroke: COL.aperture, 'stroke-width': 1.3 }),
-      svg('rect', { x: camX - 14, y: camY - 6, width: 28, height: 16, rx: 3, fill: COL.subject }),
-      label(camX, camY + 22, `${Math.round(eqFocal)} mm · ${Math.round(angle)}°`, { anchor: 'middle', bold: true, fill: COL.aperture }),
-      note(20, 46, 'what the frame takes in', { soft: true }),
+      cream(14, 116, `${angle < 10 ? angle.toFixed(1) : Math.round(angle)}°`, { as: 'figure', color: GLOW.light }),
+      pale(14, 134, 'of the world,'), pale(14, 149, 'side to side'),
+      cream(386, 116, `${Math.round(eqFocal)} mm`, { as: 'title', anchor: 'end' }),
+      pale(386, 134, times < 1.05 ? 'the wide end' : `everything ${times < 10 ? times.toFixed(1) : Math.round(times)}`, { anchor: 'end' }),
+      times >= 1.05 && pale(386, 149, 'times bigger', { anchor: 'end' }),
+      pale(PRINT.x + 8, PRINT.y + 17, 'the picture', { edge: 'rgba(16,20,28,0.6)' }),
+      pale(CAM.x + 34, CAM.y + 28, 'you'),
     );
-    f.readout.textContent = `At ${Math.round(eqFocal)} mm the frame holds ${Math.round(angle)}° of the world, ${(2 * Math.tan(half) * 100).toFixed(0)} m wide at 100 m. Zooming in does not bring you closer: it throws away everything outside the wedge.`;
+    art.paint();
+    art.svg.setAttribute('aria-label', `A lakeshore above a camera. At ${Math.round(eqFocal)} mm the lens takes in a wedge ${angle.toFixed(1)} degrees wide, and the picture below shows only that part.`);
+    f.readout.textContent = `At ${Math.round(eqFocal)} mm the frame holds ${angle < 10 ? angle.toFixed(1) : Math.round(angle)}° of the world, ${wide < 10 ? wide.toFixed(1) : wide.toFixed(0)} m wide at 100 m. Zooming in does not bring you closer: it throws away everything outside the wedge.${eqFocal > 900 ? ' The heron was there all along.' : ''}`;
     if (t.goal === 'narrow' && eqFocal > 800) t.done();
   };
 
@@ -85,41 +152,45 @@ export const angleDiagram = figure(['narrow'], (_ctx, t) => {
 });
 
 /**
- * The price of the long end, on one chart: as the zoom goes out, the widest
- * aperture closes from f/2.8 to f/6.5, so the shutter the camera can afford
- * gets slower at the very moment shake is worst.
+ * The reader should be able to work out how many stops the lens gives up on
+ * the way to 2000 mm. The widest aperture at each zoom, on a scale where every
+ * stop is the same height, under the f/2.8 it starts from; the drop between
+ * them is cut into cells of a stop.
  */
 export const longEndDiagram = figure(['price'], (_ctx, t) => {
-  const W = 400;
-  const H = 200;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 250, 4);
   const g = svg('g');
-  f.svg.append(g);
+  const at = (eq: number) => widestAperture(P950, fromEquivalent(P950, eq));
+  const a = axes(LOOK, {
+    x: 52, y: 34, w: 326, h: 164,
+    across: { from: 24, to: 2000, log: true, marks: [24, 100, 500, [2000, '2000']], name: 'zoom, mm' },
+    up: { from: 7.4, to: 2.55, log: true, marks: [[2.8, 'f/2.8'], [4, 'f/4'], [5.6, 'f/5.6'], [6.5, 'f/6.5']], name: 'widest the lens opens' },
+  });
+  const run = Array.from({ length: 60 }, (_, i) => 24 * (2000 / 24) ** (i / 59)).map((eq) => [eq, at(eq)] as const);
+  f.svg.append(...a.ground, g);
+  const { ink, soft } = LOOK;
   let eqFocal = 24;
 
-  const x = (eq: number) => 50 + (Math.log2(eq / 24) / Math.log2(2000 / 24)) * 310;
-  const y = (n: number) => 160 - ((n - 2.5) / 4.5) * 120;
-
   const paint = () => {
-    const widest = widestAperture(P950, fromEquivalent(P950, eqFocal));
+    const widest = at(eqFocal);
     const stops = Math.log2((widest * widest) / (2.8 * 2.8));
-    const curve = Array.from({ length: 60 }, (_, i) => {
-      const eq = 24 * (2000 / 24) ** (i / 59);
-      return `${i ? 'L' : 'M'}${x(eq).toFixed(1)} ${y(widestAperture(P950, fromEquivalent(P950, eq))).toFixed(1)}`;
-    }).join(' ');
-
+    const step = a.Y(2.8 * Math.SQRT2) - a.Y(2.8); // one stop down the scale
+    const x = a.X(eqFocal);
+    const n = Math.ceil(stops - 0.04);
     redraw(
       g,
-      line(50, 160, 360, 160, COL.grid, 1.2),
-      line(50, 40, 50, 160, COL.grid, 1.2),
-      ...[2.8, 4, 5.6, 6.5].map((n) => note(44, y(n) + 4, apertureLabel(n), { anchor: 'end', soft: true })),
-      ...[24, 100, 500, 2000].map((eq) => note(x(eq), 176, `${eq}`, { anchor: 'middle', soft: true })),
-      note(205, 194, 'zoom, mm', { anchor: 'middle', soft: true }),
-      svg('path', { d: curve, fill: 'none', stroke: COL.aperture, 'stroke-width': 2.4 }),
-      svg('circle', { cx: x(eqFocal), cy: y(widest), r: 5, fill: COL.aperture }),
-      label(x(eqFocal), y(widest) - 12, apertureLabel(widest), { anchor: 'middle', bold: true, fill: COL.aperture }),
+      a.curve([[24, 2.8], [2000, 2.8]], COL.ink, 1.3, '5 4'),
+      a.curve(run, COL.aperture),
+      ...Array.from({ length: Math.max(0, n) }, (_, k) => svg('rect', { x: x - 8, y: a.Y(2.8) + k * step + 0.8, width: 16, height: Math.max(1, Math.min(1, stops - k) * step - 1.6), rx: 1.5, fill: COL.light })),
+      a.dot(eqFocal, widest, COL.aperture, 5.5),
+      ink(x < 120 ? x + 12 : x - 14, a.Y(widest) + (x < 120 ? 32 : 18), apertureLabel(widest), { anchor: x < 120 ? 'start' : 'end', color: CARD.aperture }),
+      stops > 0.25 && ink(x > 250 ? x - 14 : x + 14, a.Y(2.8) + 18, `${stops.toFixed(1)} stops lost`, { anchor: x > 250 ? 'end' : 'start', color: CARD.light }),
+      stops <= 0.25 && soft(210, a.Y(2.8) + 18, 'as wide as at 24 mm'),
     );
-    f.readout.textContent = `At ${Math.round(eqFocal)} mm the lens opens no wider than ${apertureLabel(widest)}: ${stops.toFixed(1)} stops less light than at the wide end. The shutter has to be ${stops.toFixed(1)} stops slower, or the ISO that much higher, for the same picture.`;
+    f.svg.setAttribute('aria-label', `At ${Math.round(eqFocal)} mm the lens opens to ${apertureLabel(widest)}, ${stops.toFixed(1)} stops less light than f/2.8.`);
+    f.readout.textContent = stops < 0.05
+      ? 'At 24 mm the lens opens to f/2.8, the most light it ever lets in. Zoom in and watch what that costs.'
+      : `At ${Math.round(eqFocal)} mm the lens opens no wider than ${apertureLabel(widest)}: ${stops.toFixed(1)} stops less light than at the wide end. The shutter has to be ${stops.toFixed(1)} stops slower, or the ISO that much higher, for the same picture.`;
     if (t.goal === 'price' && eqFocal >= 1200) t.done();
   };
 
@@ -128,10 +199,14 @@ export const longEndDiagram = figure(['price'], (_ctx, t) => {
   return f.node;
 });
 
+/** How deep an insect is, front to back, metres: what the band has to hold. */
+const INSECT = 0.028;
+
 /**
- * Close up, the sharp band is millimetres thick. The same figure as the
- * aperture one, on a flower at half a metre, where the reader meets the other
- * end of depth of field.
+ * The reader should be able to work out that up close the sharp band is about
+ * as deep as the insect itself, so the aperture and the exact focus both
+ * matter. Under the picture is the same thing from the side, to scale: the
+ * insect, and the band sliding over it.
  */
 export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject'], (ctx, t, options) => {
   const units = ctx.save.units;
@@ -139,7 +214,8 @@ export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject']
   if (!photo?.scene) return noPhoto('a flower, close up').node;
   const scene = photo.scene;
 
-  const f = shotFrame(photo, 3);
+  const f = shotFrame(photo, 3, 92);
+  const { ink, soft } = LOOK;
   let n = 2.8;
   let focusAt = scene.subjectAt;
 
@@ -148,11 +224,32 @@ export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject']
     // the only way to be this close to a flower at all.
     const shot = shoot(scene, { eqFocal: scene.eqFocal ?? 100, aperture: n, focusAt, macro: true });
     const band = shot.depth.far - shot.depth.near;
+    const holds = shot.depth.near <= scene.subjectAt - INSECT / 2 + 0.002 && shot.depth.far >= scene.subjectAt + INSECT / 2 - 0.002;
     const clamped = shot.aperture > n + 0.05 ? ` The lens opens no wider than ${apertureLabel(shot.aperture)} at this zoom.` : '';
-    f.paint(shot, `Sharp from ${distance(shot.depth.near, units)} to ${distance(shot.depth.far, units)}: a band ${band < 0.1 ? `${Math.round(band * 1000)} mm` : distance(band, units)} thick. Up close, that band is thinner than the flower.${clamped}`);
+    f.paint(shot, `Sharp from ${distance(shot.depth.near, units)} to ${distance(shot.depth.far, units)}: a band ${band < 0.1 ? `${Math.round(band * 1000)} mm` : distance(band, units)} thick. ${holds ? 'The whole insect fits inside it.' : band >= INSECT ? 'It is thick enough for the insect, but in the wrong place.' : 'The insect is thicker than that.'}${clamped}`);
+    // From the side, 1 mm of the world to 3.6 units.
+    const mid = 200;
+    const x = (m: number) => Math.min(396, Math.max(4, mid + (m - scene.subjectAt) * 3600));
+    const [x1, x2] = [x(shot.depth.near), x(shot.depth.far)];
+    const half = INSECT * 1800;
+    const away = x1 > 392 ? 1 : x2 < 8 ? -1 : 0; // the band is off this end of the scale
+    const lx = Math.min(300, Math.max(60, (x1 + x2) / 2));
+    redraw(
+      f.view.strip,
+      ...(away ? [] : [
+        svg('rect', { x: x1, y: 22, width: Math.max(2, x2 - x1), height: 44, fill: COL.focus, opacity: 0.26 }),
+        rule(x1, 22, x1, 66, CARD.focus, 1.5), rule(x2, 22, x2, 66, CARD.focus, 1.5),
+        ink(lx, 15, `sharp: ${Math.round(band * 1000)} mm`, { anchor: 'middle', color: CARD.focus }),
+      ]),
+      away !== 0 && ink(away > 0 ? 392 : 8, 15, away > 0 ? 'the sharp band is behind it →' : '← the sharp band is in front', { anchor: away > 0 ? 'end' : 'start', color: CARD.focus }),
+      rule(8, 66, 392, 66, COL.ink, 1, 0.4),
+      insect(mid, 48, half),
+      soft(8, 84, 'nearer you'), soft(392, 84, 'farther', { anchor: 'end' }),
+      soft(mid, 84, holds ? 'all of it sharp' : `insect, ${Math.round(INSECT * 1000)} mm deep`, { anchor: 'middle', color: holds ? CARD.focus : LOOK.color.ink }),
+    );
     if (t.goal === 'thin-band' && band < 0.08) t.done();
     // An insect is a couple of centimetres front to back: the band has to hold all of it.
-    if (t.goal === 'whole-subject' && band >= 0.028 && focusAt >= shot.depth.near && focusAt <= shot.depth.far) t.done();
+    if (t.goal === 'whole-subject' && holds) t.done();
   };
 
   f.controls.append(
@@ -162,3 +259,15 @@ export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject']
   f.start(t, paint);
   return f.node;
 }, { options: (o) => (photoOptions('insect-close')(o).length ? photoOptions('flower-close')(o) : []) });
+
+/** An insect from the side, `half` its depth either way of (x, y): head toward the camera. */
+function insect(x: number, y: number, half: number): SVGElement {
+  const k = half / 50;
+  return svg('g', { transform: `translate(${x} ${y}) scale(${k.toFixed(3)})` },
+    svg('path', { d: 'M-6 -10C6 -30 34 -34 50 -24C44 -12 20 -4 0 -4Z', fill: '#ffffff', opacity: 0.75, stroke: COL.ink, 'stroke-width': 1 }),
+    svg('path', { d: 'M-2 0C10 -16 40 -12 50 0C40 13 10 14 -2 4Z', fill: '#d9a23a' }),
+    svg('path', { d: 'M12 -9V9M24 -11V10M36 -9V8', stroke: COL.ink, 'stroke-width': 5 }),
+    svg('ellipse', { cx: -14, cy: 0, rx: 17, ry: 12, fill: '#4b4436' }),
+    svg('circle', { cx: -38, cy: 1, r: 10.5, fill: '#6e2f26' }),
+    svg('path', { d: 'M-18 10L-24 18M-8 11L-8 18M4 9L10 18M-46 -6L-50 -12', stroke: COL.ink, 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }));
+}

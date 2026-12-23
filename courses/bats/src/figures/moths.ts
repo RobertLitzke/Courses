@@ -3,9 +3,14 @@
 // The sort of defences is a live chart from the lesson's JSON (groups).
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { animate, button, COL, figure, frame, guessFirst, slider, tint, toggles, type FigureFactory } from './kit';
-import { batShape, interval, mothShape } from './buzz';
+import { redraw } from 'didactics/draw';
+import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { animate, button, COL, figure, frame, guessFirst, slider, toggles, type FigureFactory } from './kit';
+import { interval } from './buzz';
+import { LOOK, NIGHT } from './look';
+import { GROUND, H as GAME_H, MOTH, paintGame, PER_M, ROWS, type Burst, type Ring } from './moth-game-art';
+import { batSide, front, mothTop } from './parts';
 
 const W = 400;
 
@@ -27,60 +32,69 @@ export const spikes = (db: number, threshold: number, max: number) => (db < thre
 /** What a moth does on what its two cells report. */
 export const response = (d: number): 'nothing' | 'turn' | 'dive' => (d <= A2_RANGE ? 'dive' : d <= A1_RANGE ? 'turn' : 'nothing');
 
+// What the reader should be able to work out: two cells are enough to tell
+// far from near. The keen one firing alone means there is still time to turn
+// away; both firing means the bat is on you, so drop.
 export const cellsFigure = figure(['both'], (_ctx, t) => {
-  const f = frame(W, 236, 4);
+  const f = LOOK.frame(W, 292, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   let d = 50;
   let sawTurn = false;
   let sawDive = false;
   const WINDOW = 0.3; // seconds of nerve recording shown
-  const ROW = { call: 30, a1: 62, a2: 92 };
-  const TX = (s: number) => 60 + (s / WINDOW) * 330;
+  const [L, R] = [68, 388];
+  const ROW = { call: 34, a1: 76, a2: 112 };
+  const TX = (s: number) => L + (s / WINDOW) * (R - L);
+  /** The squeezed scale of distance: equal steps are equal times over. */
+  const D = (m: number) => 262 - (Math.log10(m) / Math.log10(50)) * 214;
+  const FLY = 208;
   const paint = () => {
     const db = level(d);
     const every = interval(d);
-    const calls: number[] = [];
-    for (let s = 0.01; s < WINDOW; s += every) calls.push(s);
-    const ticks: SVGElement[] = [];
-    calls.forEach((c, k) => {
-      ticks.push(svg('rect', { x: TX(c), y: ROW.call - 8, width: Math.max(1.5, TX(c + 0.006) - TX(c)), height: 10, fill: COL.call }));
+    let calls = '';
+    let one = '';
+    let two = '';
+    let k = 0;
+    for (let c = 0.01; c < WINDOW; c += every, k++) {
+      const w = Math.max(1.8, TX(c + 0.006) - TX(c));
+      calls += `M${TX(c).toFixed(1)},${ROW.call - 12} L${(TX(c) + w).toFixed(1)},${ROW.call}`;
       const n1 = spikes(db, A1_THRESHOLD, 8);
       const n2 = spikes(db, A2_THRESHOLD, 5);
       // Louder sound: sooner and closer-packed spikes.
       const gap1 = Math.max(0.0015, 0.005 - (db - A1_THRESHOLD) * 0.0001);
-      for (let i = 0; i < n1; i++) {
-        const s = c + 0.003 + i * gap1 + ((k * 7 + i * 3) % 5) * 0.0002;
-        if (s < WINDOW) ticks.push(line(TX(s), ROW.a1 - 9, TX(s), ROW.a1 + 3, COL.moth, 1.4));
-      }
-      for (let i = 0; i < n2; i++) {
-        const s = c + 0.004 + i * 0.003 + ((k * 5 + i) % 3) * 0.0003;
-        if (s < WINDOW) ticks.push(line(TX(s), ROW.a2 - 9, TX(s), ROW.a2 + 3, COL.moth, 1.4));
-      }
-    });
+      const spike = (s: number, y: number) => (s < WINDOW ? `M${TX(s).toFixed(1)},${y} v-17` : '');
+      for (let i = 0; i < n1; i++) one += spike(c + 0.003 + i * gap1 + ((k * 7 + i * 3) % 5) * 0.0002, ROW.a1);
+      for (let i = 0; i < n2; i++) two += spike(c + 0.004 + i * 0.003 + ((k * 5 + i) % 3) * 0.0003, ROW.a2);
+    }
     const what = response(d);
     // The moth's path, seen from the side: on, away, or down in loops.
     const path = what === 'nothing'
-      ? 'M250,170 L380,170'
+      ? `M276,${FLY} H384`
       : what === 'turn'
-        ? 'M250,170 Q300,170 330,150 T390,128'
-        : 'M250,170 Q270,166 280,180 Q288,196 300,184 Q312,170 318,196 Q324,214 340,206 Q352,200 350,222';
-    const bx = 240 - Math.min(200, (Math.log10(d) / Math.log10(50)) * 200);
+        ? `M276,${FLY} Q318,${FLY} 344,${FLY - 22} T388,${FLY - 54}`
+        : `M276,${FLY + 2} Q296,${FLY - 2} 302,${FLY + 12} Q306,${FLY + 28} 316,${FLY + 14} Q326,${FLY + 2} 332,${FLY + 28} Q338,${FLY + 46} 350,${FLY + 34} Q362,${FLY + 28} 360,${FLY + 58}`;
+    const rest = (y: number) => svg('path', { d: `M${L},${y} H${R}`, stroke: LOOK.color.pale, 'stroke-width': 0.8, opacity: 0.45 });
+    const lines = (d2: string, color: string, w: number) => (d2 ? [svg('path', { d: d2, stroke: color, 'stroke-width': w * 2.6, opacity: 0.2, 'stroke-linecap': 'round' }), svg('path', { d: d2, stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' })] : []);
+    const db0 = `call at the moth: ${Math.round(db)} dB`;
     redraw(g,
-      small(8, ROW.call + 1, 'bat calls', { fill: COL.call }),
-      small(8, ROW.a1 + 1, 'cell A1', { fill: COL.moth, bold: true }),
-      small(8, ROW.a2 + 1, 'cell A2', { fill: COL.moth, bold: true }),
-      line(60, ROW.a1 + 4, 390, ROW.a1 + 4, COL.grid, 1),
-      line(60, ROW.a2 + 4, 390, ROW.a2 + 4, COL.grid, 1),
-      ...ticks,
-      small(390, 112, `${Math.round(WINDOW * 1000)} ms of recording`, { anchor: 'end', soft: true }),
-      line(10, 196, 240, 196, COL.grid, 1),
-      ...[1, 5, 10, 50].map((m) => small(240 - (Math.log10(m) / Math.log10(50)) * 200, 210, `${m} m`, { anchor: 'middle', soft: true })),
-      batShape(Math.max(24, bx), 176),
-      svg('path', { d: path, fill: 'none', stroke: COL.moth, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }),
-      mothShape(250, 170),
-      label(392, 150, open() ? { nothing: 'flies on', turn: 'turns away', dive: 'dives and loops' }[what] : '', { anchor: 'end', bold: true }),
-      small(392, 230, `call at the moth: ${Math.round(db)} dB`, { anchor: 'end', soft: true }),
+      svg('rect', { x: 0, y: 0, width: W, height: 142, fill: '#0c0720', opacity: 0.3 }),
+      LOOK.cream(12, ROW.call - 1, 'calls', { color: NIGHT.call }),
+      LOOK.cream(12, ROW.a1 - 4, 'cell A1', { color: NIGHT.moth }),
+      LOOK.cream(12, ROW.a2 - 4, 'cell A2', { color: NIGHT.moth }),
+      rest(ROW.a1), rest(ROW.a2),
+      ...lines(calls, NIGHT.call, 2), ...lines(one, NIGHT.moth, 1.5), ...lines(two, NIGHT.moth, 1.5),
+      LOOK.pale(R, 134, `${Math.round(WINDOW * 1000)} ms of recording`, { anchor: 'end' }), LOOK.pale(12, 134, db0),
+      // The bat, its distance on the scale below, and what the moth does about it.
+      svg('path', { d: `M${D(50) - 10},244 H262`, stroke: LOOK.color.pale, 'stroke-width': 1.2 }),
+      ...[1, 2, 5, 10, 20, 50].flatMap((m) => [svg('path', { d: `M${D(m)},244 v6`, stroke: LOOK.color.pale, 'stroke-width': 1.2 }), LOOK.pale(D(m), 265, `${m} m`, { anchor: 'middle' })]),
+      LOOK.pale(12, 285, 'from the moth, squeezed at the far end'),
+      ...[10, 20].map((r, i) => front(D(d) + 2, FLY, r + 6, NIGHT.call, 1.2 - i * 0.4, 0, 0.6, 0)),
+      batSide(D(d), FLY, 0.84, { dusk: true }),
+      open() ? svg('path', { d: path, fill: 'none', stroke: NIGHT.moth, 'stroke-width': 2, 'stroke-dasharray': '1 6', 'stroke-linecap': 'round' }) : null,
+      mothTop(278, FLY, 0.95, true),
+      open() ? LOOK.cream(388, 168 - (what === 'turn' ? 22 : 0) + (what === 'turn' ? 0 : 10), { nothing: 'flies on', turn: '', dive: 'dives and loops' }[what], { anchor: 'end' }) : null,
+      open() && what === 'turn' ? LOOK.cream(330, 172, 'turns away', { anchor: 'end' }) : null,
     );
     if (!open()) return;
     if (what === 'turn') sawTurn = true;
@@ -146,10 +160,16 @@ export function outcome(move: Move, d: number, b: Bat, tiger: boolean): { result
     : { result: 'none', why: 'Too early: clicks jam only a bat that is closing in. Keep listening.' };
 }
 
+/** Spikes the moth's two cells give to one call of bat `b` at `d` meters, for the recording under the game. */
+export const cellsAt = (d: number, b: Bat): [number, number] => [
+  d <= b.heard ? Math.min(8, 1 + Math.round(8 * (1 - d / b.heard))) : 0,
+  d <= b.loud ? Math.min(5, 1 + Math.round(5 * (1 - d / b.loud))) : 0,
+];
+
+// What the reader should be able to work out: whether to turn or to dive
+// depends on whether the bat has found you yet, and the ear's two cells are
+// all you have to judge it by. A marquee: a playground with no guess.
 export const gameFigure = figure(['escape'], (ctx, t) => {
-  const f = frame(W, 214, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let round = 0;
   let d = BATS[0].heard;
   let state: 'waiting' | 'flying' | 'escaped' | 'caught' = 'waiting';
@@ -158,32 +178,40 @@ export const gameFigure = figure(['escape'], (ctx, t) => {
   const results: boolean[] = [];
   const SLOW = 0.5; // game time runs at half speed
   const SPEED = 5;
-  const PX = 8;
   const bat = () => BATS[round % BATS.length];
+  const clock = { now: 0, over: 0, nextRing: 0, nextCall: 0 };
+  let last: Move | 'none' = 'none';
+  let rings: Ring[] = [];
+  let bursts: Burst[] = [];
+  const art: Stage = stage(W, GAME_H, (c) => paintGame(c, art, {
+    d, finds: bat().finds, state, move: last, over: clock.over, now: clock.now, rings, bursts, k: 1 + 0.12 * (round % BATS.length === 3 ? 2 : round % BATS.length === 2 ? -1 : 0),
+  }));
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+
   const paint = () => {
     const b = bat();
-    const x = 360 - Math.min(d, 40) * PX;
-    const a1 = d <= b.heard && state === 'flying';
-    const a2 = d <= b.loud && state === 'flying';
-    const lamp = (cx: number, on: boolean, words: string) => [
-      svg('circle', { cx, cy: 30, r: 8, fill: on ? COL.moth : '#fff', stroke: COL.moth, 'stroke-width': 1.5 }),
-      small(cx + 12, 34, words, { fill: COL.moth, bold: on }),
-    ];
+    const wins = results.filter(Boolean).length;
+    const flying = state === 'flying';
     redraw(g,
-      ...lamp(20, a1, 'A1'),
-      ...lamp(70, a2, 'A2'),
-      label(392, 34, `${b.name}`, { anchor: 'end', bold: true }),
-      small(392, 48, b.about, { anchor: 'end', soft: true }),
-      line(40, 120, 390, 120, COL.grid, 1),
-      ...[0, 10, 20, 30, 40].map((m) => small(360 - m * PX, 134, `${m} m`, { anchor: 'middle', soft: true })),
-      svg('rect', { x: 360 - b.finds * PX, y: 66, width: b.finds * PX, height: 54, fill: tint(COL.call, 0.08) }),
-      small(360 - b.finds * PX + 3, 78, 'it can find you', { fill: COL.call }),
-      batShape(Math.max(30, x), 98, 1.2),
-      ...(state === 'flying' && d <= b.finds ? [svg('path', { d: `M${x + 18},92 Q${x + 26},98 ${x + 18},104`, fill: 'none', stroke: COL.call, 'stroke-width': 1.5 })] : []),
-      mothShape(366, state === 'escaped' ? 112 : 98, state === 'caught'),
-      ...results.map((ok, i) => svg('circle', { cx: 20 + i * 16, cy: 196, r: 6, fill: ok ? COL.good : COL.bad })),
-      small(20 + results.length * 16 + 4, 200, `${results.filter(Boolean).length} of 3 escapes needed${results.length ? `, in ${results.length} round${results.length === 1 ? '' : 's'}` : ''}`, { soft: true }),
+      words(12, 25, b.name, { as: 'title' }),
+      words(12, 43, b.about, { as: 'note', color: LOOK.color.pale }),
+      ...(flying ? [words(388, 25, `${d >= 10 ? Math.round(d) : d.toFixed(1)} m away`, { as: 'title', anchor: 'end' })] : []),
+      ...[0, 10, 20, 30, 40].map((m) => words(MOTH - m * PER_M, GROUND + 19, m ? `${m} m` : 'you', { as: 'note', anchor: 'middle', color: LOOK.color.cream })),
+      words(MOTH - b.finds * PER_M + 4, 72, 'it can', { as: 'note', color: NIGHT.call }), words(MOTH - b.finds * PER_M + 4, 86, 'find you', { as: 'note', color: NIGHT.call }),
+      words(12, ROWS[0] + 1, 'A1', { edge: 'none', color: NIGHT.moth }), words(12, ROWS[1] + 1, 'A2', { edge: 'none', color: NIGHT.moth }),
+      ...[0, 1].map((i) => {
+        const on = flying && d <= [b.heard, b.loud][i];
+        return svg('circle', { cx: 43, cy: ROWS[i] - 4, r: 6.5, fill: on ? NIGHT.moth : 'none', stroke: NIGHT.moth, 'stroke-width': 1.6 });
+      }),
+      ...results.slice(-7).flatMap((ok, i) => [
+        svg('circle', { cx: 20 + i * 21, cy: 284, r: 8.5, fill: ok ? LOOK.lit(COL.good) : LOOK.lit(COL.bad) }),
+        words(20 + i * 21, 288.4, ok ? '✓' : '✕', { anchor: 'middle', edge: 'none', color: '#1a1136' }),
+      ]),
+      words(388, 288, results.length ? `${wins} of 3 escapes, ${results.length} round${results.length === 1 ? '' : 's'}` : '3 escapes needed', { as: 'note', anchor: 'end', edge: 'none', color: LOOK.color.pale }),
     );
+    art.paint();
     f.readout.textContent = state === 'waiting'
       ? `You are the moth. ${b.name} is coming. Press Start: your A1 cell hears it at ${b.heard} m. Then tap Turn away or Dive in time.`
       : state === 'flying'
@@ -192,8 +220,10 @@ export const gameFigure = figure(['escape'], (ctx, t) => {
     for (const m of [turnB, diveB, clickB]) m.disabled = state !== 'flying';
     next.disabled = state === 'flying';
   };
-  const end = (escaped: boolean, why: string) => {
+  const end = (escaped: boolean, why: string, move: Move | 'none') => {
     state = escaped ? 'escaped' : 'caught';
+    last = move;
+    clock.over = 0;
     note = (escaped ? 'Escaped. ' : 'Caught. ') + why;
     results.push(escaped);
     if (results.filter(Boolean).length >= 3) t.done();
@@ -206,14 +236,18 @@ export const gameFigure = figure(['escape'], (ctx, t) => {
     if (o.result === 'none') {
       note = o.why;
       paint();
-    } else end(o.result === 'escaped', o.why);
+    } else end(o.result === 'escaped', o.why, m);
   };
   const next = button('Start', () => {
     if (state === 'flying') return;
     if (state !== 'waiting') round++;
     d = bat().heard;
     note = '';
+    last = 'none';
     state = 'flying';
+    rings = [];
+    bursts = [];
+    clock.nextRing = clock.nextCall = clock.now;
     paint();
   }, false);
   const moves = document.createElement('div');
@@ -228,12 +262,32 @@ export const gameFigure = figure(['escape'], (ctx, t) => {
     clickB.style.display = tiger ? '' : 'none';
   });
   f.controls.append(moves, tig.node);
-  animate(f.svg, ctx, (dt) => {
-    if (state !== 'flying') return;
+  animate(art.node, ctx, (dt) => {
+    if (state !== 'flying') {
+      // The end of a round plays out, then the picture rests.
+      if (state === 'waiting' || clock.over >= 1.8) return;
+      clock.now += dt;
+      clock.over += dt;
+      art.flow();
+      return;
+    }
+    clock.now += dt;
     d -= SPEED * SLOW * dt;
+    // Sound is drawn far slower than it flies: a ring takes about two seconds to cross.
+    if (clock.now >= clock.nextRing) {
+      rings.push({ from: d, born: clock.now });
+      clock.nextRing = clock.now + (d > bat().finds ? 0.8 : d > 2 ? 0.42 : 0.2);
+    }
+    rings = rings.filter((r) => clock.now - r.born < 4);
+    while (clock.now >= clock.nextCall) {
+      const [a1, a2] = cellsAt(d, bat());
+      bursts.push({ at: clock.nextCall, a1, a2 });
+      clock.nextCall += Math.max(0.05, interval(d) / SLOW);
+    }
+    bursts = bursts.filter((b) => clock.now - b.at < 4.2);
     if (d <= 0.1) {
       d = 0.1;
-      end(false, 'The bat scooped you up at the end of its buzz.');
+      end(false, 'The bat scooped you up at the end of its buzz.', 'none');
       return;
     }
     paint();

@@ -3,13 +3,17 @@
 // stock options and holding the shares.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { RULES } from '../engine/rules';
 import { amt, federalTax } from '../engine/tax';
-import { COL, figure, frame, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { key, LEFT, RIGHT, rows, rule } from './ledger';
+import { INK, LOOK } from './look';
 import { pick } from './plot';
 
 const W = 400;
+const { ink, soft, deep } = LOOK;
+const edge = LOOK.paper[0];
 
 /** The federal income tax a vest of RSUs adds, what is withheld from it at the flat rates, and the shortfall. */
 export function rsuGap(salary: number, vest: number, joint: boolean): { owed: number; withheld: number; gap: number } {
@@ -20,21 +24,9 @@ export function rsuGap(salary: number, vest: number, joint: boolean): { owed: nu
   return { owed, withheld, gap: owed - withheld };
 }
 
-function twoBars(rows: [string, string, number, string][], max: number, left: number): SVGElement[] {
-  const X = (v: number) => left + (v / max) * (320 - left);
-  const out: SVGElement[] = [];
-  rows.forEach(([name, sub, v, c], i) => {
-    const y = 30 + i * 46;
-    out.push(small(left - 6, y + 10, name, { anchor: 'end', bold: true }), small(left - 6, y + 22, sub, { anchor: 'end', soft: true }));
-    out.push(svg('rect', { x: left, y, width: Math.max(1, X(v) - left), height: 24, rx: 3, fill: c }));
-    out.push(label(X(v) + 5, y + 17, usd(v), { bold: true, fill: c }));
-  });
-  out.push(line(left, 128, 320, 128, COL.ink, 1), small(left, 142, '$0', { anchor: 'middle', soft: true }), small(320, 142, k(max), { anchor: 'middle', soft: true }));
-  return out;
-}
-
+/** What the reader should be able to work out: how far the flat 22 percent falls short of the tax a vest adds, and when it is enough. */
 export const rsuFigure = figure(['rsu-gap'], (_ctx, t) => {
-  const f = frame(W, 176, 3);
+  const f = LOOK.frame(W, 226, 4);
   const g = svg('g');
   f.svg.append(g);
   let salary = 250_000;
@@ -44,13 +36,15 @@ export const rsuFigure = figure(['rsu-gap'], (_ctx, t) => {
   const paint = () => {
     const r = rsuGap(salary, vest, joint);
     const max = Math.max(50_000, Math.ceil(Math.max(r.owed, r.withheld) / 50_000) * 50_000);
+    const covered = Math.min(r.owed, r.withheld);
     redraw(g,
-      note(10, 16, `${usd(vest)} of shares vesting on a ${k(salary)} salary, ${joint ? 'married' : 'single'}`, { bold: true }),
-      ...twoBars([
-        ['Withheld', '22% flat', r.withheld, COL.soft],
-        ['Tax it adds', 'at the real brackets', r.owed, COL.tax],
-      ], max, 120),
-      small(10, 166, 'Federal income tax only; Social Security and Medicare are withheld separately.', { soft: true }),
+      ink(LEFT, 21, `${usd(vest)} of shares vest on a ${k(salary)} salary, ${joint ? 'married' : 'single'}`),
+      ...rows([
+        { name: 'Withheld', sub: '22% flat', color: COL.tax, slips: [{ value: r.withheld, color: COL.tax, rate: r.withheld / vest }], say: usd(r.withheld) },
+        { name: 'Tax it adds', sub: 'at the real brackets', color: COL.tax, slips: [{ value: covered, color: COL.tax, rate: r.owed / vest }, { value: r.owed - covered, color: COL.bad }], say: usd(r.owed) },
+      ], { top: 46, max, step: 52, wide: 304 }),
+      ...(r.gap > 0 ? key(192, [[LEFT, { text: `still owed in April: ${usd(r.gap)}`, color: COL.bad, box: true }]]) : [soft(LEFT, 192, 'The withholding covers it.')]),
+      soft(LEFT, 213, 'Federal income tax only, not Social Security or Medicare.'),
     );
     seen.add(r.gap > 5_000 ? 'gap' : 'none');
     f.readout.textContent = r.gap > 0
@@ -66,8 +60,24 @@ export const rsuFigure = figure(['rsu-gap'], (_ctx, t) => {
   return f.node;
 });
 
+/** The largest spread that adds no AMT at these wages, for a couple: where the minimum tax meets the regular one. */
+export function freeSpread(wages: number): number {
+  let [lo, hi] = [0, 1_000_000];
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (amt(wages, mid, 'joint').amt > 0) hi = mid;
+    else lo = mid;
+  }
+  return lo;
+}
+
+/**
+ * What the reader should be able to work out: how large a spread can be
+ * exercised before the minimum tax passes the regular one, which is the tax
+ * the household would otherwise pay.
+ */
 export const amtFigure = figure(['amt'], (_ctx, t) => {
-  const f = frame(W, 176, 3);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
   let wages = 300_000;
@@ -76,15 +86,28 @@ export const amtFigure = figure(['amt'], (_ctx, t) => {
   const paint = () => {
     const r = amt(wages, spread, 'joint');
     const max = Math.max(50_000, Math.ceil(Math.max(r.regular, r.tentative) / 50_000) * 50_000);
+    const known = open();
+    const free = freeSpread(wages);
+    const S = (v: number) => LEFT + (Math.min(v, 500_000) / 500_000) * (RIGHT - LEFT - 14);
+    const y = 218;
+    const over = r.amt > 0;
     redraw(g,
-      note(10, 16, `A couple earning ${k(wages)} exercise options with a ${k(spread)} spread`, { bold: true }),
-      ...twoBars([
-        ['Regular tax', 'the spread isn’t counted', r.regular, COL.taxable],
-        ['Minimum tax', 'the spread counted', r.tentative, r.amt > 0 ? COL.bad : COL.soft],
-      ], max, 140),
-      small(10, 166, 'They pay the larger. 2026 AMT exemption $140,200 for a couple, at 26 and 28 percent.', { soft: true }),
+      ink(LEFT, 21, `A couple earning ${k(wages)} exercise a ${k(spread)} spread`),
+      ...rows([
+        { name: 'Regular tax', sub: 'the spread isn’t counted', color: COL.tax, slips: [{ value: r.regular, color: COL.tax, rate: r.regular / wages }], say: usd(r.regular), hide: !known },
+        { name: 'Minimum tax', sub: 'the spread counted', color: COL.tax, slips: [{ value: Math.min(r.regular, r.tentative), color: COL.tax, rate: r.tentative / (wages + spread) }, { value: r.amt, color: COL.bad }], say: usd(r.tentative), hide: !known },
+      ], { top: 46, max, step: 52, wide: 304, scale: known }),
+      ...(known ? [
+        ink(LEFT, 201, 'Spread exercised', { edge }),
+        svg('rect', { x: S(0), y, width: S(free) - S(0), height: 14, fill: COL.gains }),
+        svg('rect', { x: S(0), y, width: S(500_000) - S(0), height: 14, fill: 'none', stroke: INK, 'stroke-width': 1 }),
+        ink(RIGHT, 201, `no AMT up to ${k(free)}`, { anchor: 'end', color: deep(COL.gains), edge }),
+        rule(S(spread), y - 5, S(spread), y + 19, over ? COL.bad : INK, '', 3),
+        ...[0, 250_000, 500_000].map((v) => soft(S(v), y + 32, k(v), { anchor: v === 0 ? 'start' : v === 500_000 ? 'end' : 'middle' })),
+      ] : []),
+      soft(LEFT, 268, 'They pay the larger. 2026 AMT exemption $140,200 for'), soft(LEFT, 283, 'a couple, then 26 and 28 percent.'),
     );
-    if (!open()) return;
+    if (!known) return;
     seen.add(r.amt > 0 ? 'amt' : 'none');
     f.readout.textContent = r.amt > 0
       ? `The AMT adds ${usd(r.amt)} this year, ${pct(r.amt / spread, 0)} of the spread, though no shares were sold. Much of it comes back later as a credit.`

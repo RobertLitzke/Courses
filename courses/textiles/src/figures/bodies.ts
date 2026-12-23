@@ -7,8 +7,9 @@
 // body unpredictable.
 
 import { svg } from 'didactics/dom';
-import { label, line, still } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import { COL, tint } from './kit';
+import { linen, LOOK, stitch } from './look';
 
 /** A fixed sequence of points so the picture is the same on every load. */
 export function bodies(n = 160): [number, number][] {
@@ -23,35 +24,31 @@ export function bodies(n = 160): [number, number][] {
 
 export const BAND: [number, number] = [88, 92];
 
-const W = 520;
-const H = 300;
-const X0 = 60;
-const X1 = 500;
-const Y0 = 250;
-const Y1 = 30;
+const [W, H] = [400, 330];
 const BX: [number, number] = [65, 120];
 const HY: [number, number] = [75, 130];
 
 export function bodiesStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, H);
-  const x = (v: number) => X0 + ((v - BX[0]) / (BX[1] - BX[0])) * (X1 - X0);
-  const y = (v: number) => Y0 - ((v - HY[0]) / (HY[1] - HY[0])) * (Y0 - Y1);
+  const { node, svg: s } = LOOK.still(W, H);
+  const a = axes(LOOK, {
+    x: 48, y: 62, w: 336, h: 214,
+    across: { from: BX[0], to: BX[1], marks: [70, 80, 90, 100, 110, 120], name: 'bust, cm' },
+    up: { from: HY[0], to: HY[1], marks: [80, 90, 100, 110, 120, 130], name: 'hips, cm' },
+  });
   const pts = bodies().filter(([b, h]) => b > BX[0] && b < BX[1] && h > HY[0] && h < HY[1]);
-  const inBand = pts.filter(([b]) => b >= BAND[0] && b <= BAND[1]).map(([, h]) => h);
-  const lo = Math.min(...inBand);
-  const hi = Math.max(...inBand);
-  s.append(svg('rect', { x: x(BAND[0]), y: Y1, width: x(BAND[1]) - x(BAND[0]), height: Y0 - Y1, fill: tint(COL.you, 0.15) }));
-  for (let v = 70; v <= 120; v += 10) s.append(line(x(v), Y0, x(v), Y0 + 4, COL.soft, 1), label(x(v), Y0 + 16, `${v}`, { size: 'small', anchor: 'middle', soft: true }));
-  for (let v = 80; v <= 130; v += 10) s.append(line(X0 - 4, y(v), X0, y(v), COL.soft, 1), label(X0 - 8, y(v) + 4, `${v}`, { size: 'small', anchor: 'end', soft: true }));
-  s.append(line(X0, Y0, X1, Y0, COL.soft, 1), line(X0, Y0, X0, Y1, COL.soft, 1));
-  for (const [b, h] of pts) {
-    const inside = b >= BAND[0] && b <= BAND[1];
-    s.append(svg('circle', { cx: x(b), cy: y(h), r: 3, fill: inside ? COL.you : COL.soft, opacity: inside ? 0.95 : 0.45 }));
-  }
-  s.append(line(x(BAND[1]) + 6, y(lo), x(BAND[1]) + 6, y(hi), COL.you, 2));
-  s.append(label(X0 + 10, Y1 + 12, `Shaded: one bust size, ${BAND[0]} to ${BAND[1]} cm.`, { size: 'small', fill: COL.you }));
-  s.append(label(X0 + 10, Y1 + 26, `Hips in that size: ${Math.round(lo)} to ${Math.round(hi)} cm.`, { size: 'small', fill: COL.you }));
-  s.append(label((X0 + X1) / 2, Y0 + 36, 'Bust (cm)', { size: 'note', anchor: 'middle' }));
-  s.append(label(X0, 18, 'Hips (cm)', { size: 'note' }));
+  const within = ([b]: readonly [number, number]) => b >= BAND[0] && b <= BAND[1];
+  const hips = pts.filter(within).map(([, h]) => h);
+  const [lo, hi] = [Math.min(...hips), Math.max(...hips)];
+  const [x0, x1] = BAND.map(a.X);
+  const dye = LOOK.deep(COL.you);
+  s.append(linen(W, H), LOOK.ink(16, 25, 'One bust size, many hips', { as: 'title' }), ...a.ground,
+    svg('rect', { x: x0, y: a.Y(HY[1]), width: x1 - x0, height: 214, fill: tint(COL.you, 0.2) }),
+    stitch([[x0, a.Y(HY[1])], [x0, a.Y(HY[0])]], dye, { wide: 1.3 }), stitch([[x1, a.Y(HY[1])], [x1, a.Y(HY[0])]], dye, { wide: 1.3 }));
+  for (const p of pts) s.append(svg('circle', { cx: a.X(p[0]).toFixed(1), cy: a.Y(p[1]).toFixed(1), r: within(p) ? 4 : 3.2, fill: within(p) ? COL.you : LOOK.color.soft, stroke: within(p) ? dye : 'none', 'stroke-width': 0.9, opacity: within(p) ? 1 : 0.42 }));
+  // The spread inside the one size, measured off.
+  const bx = x1 + 9;
+  s.append(svg('path', { d: `M${bx - 4},${a.Y(hi)} H${bx + 4} M${bx},${a.Y(hi)} V${a.Y(lo)} M${bx - 4},${a.Y(lo)} H${bx + 4}`, fill: 'none', stroke: dye, 'stroke-width': 2.4 }),
+    LOOK.ink(56, 80, `Bust ${BAND[0]} to ${BAND[1]} cm:`, { color: dye }), LOOK.ink(56, 95, 'one size', { color: dye }),
+    LOOK.ink(bx + 9, a.Y(lo) - 2, `Their hips: ${Math.round(lo)} to ${Math.round(hi)} cm`, { color: dye, edge: '#f4f6f2' }));
   return { node };
 }

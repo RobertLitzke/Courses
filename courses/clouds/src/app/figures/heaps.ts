@@ -486,51 +486,6 @@ export const thermalsFigure = figure(['clouds'], (ctx, t) => {
   return f.node;
 });
 
-// ---- Why a cloudy bubble keeps rising ---------------------------------------
-
-export const latentDiagram: FigureFactory = () => {
-  const d = still(400, 250);
-  const x0 = 40;
-  const y0 = 222;
-  const gx = (c: number) => x0 + (c + 2) * 9.5;
-  const gy = (km: number) => y0 - km * 64;
-  // The air around: well stirred below the base (10 °C per km), then 7 °C per km.
-  const env: [number, number][] = [[25, 0], [15, 1], [8, 2], [1, 3]];
-  const dry: [number, number][] = [[26, 0], [16, 1], [6, 2], [-2, 2.8]];
-  const wet: [number, number][] = [[16, 1], [11, 2], [6, 3]];
-  const pts = (a: [number, number][]) => a.map(([c, km]) => [gx(c), gy(km)] as [number, number]);
-  d.svg.append(
-    svg('rect', { x: 0, y: 0, width: 400, height: y0, fill: COL.air }),
-    svg('rect', { x: x0, y: gy(3), width: 400 - x0, height: gy(1) - gy(3), fill: '#ffffff', opacity: 0.7 }),
-    line(x0, gy(1), 400, gy(1), COL.dew, 1.2, { 'stroke-dasharray': '5 4' }),
-    small(396, gy(1) + 14, 'cloud base', { anchor: 'end', fill: COL.dew }),
-    ...[1, 2, 3].map((km) => small(x0 - 6, gy(km) + 4, `${km} km`, { soft: true, anchor: 'end' })),
-    small(x0 - 6, y0 + 4, 'ground', { soft: true, anchor: 'end' }),
-    line(x0, 10, x0, y0, COL.ink, 1),
-    line(x0, y0, 400, y0, COL.ink, 1),
-    small(398, y0 + 18, 'warmer →', { soft: true, anchor: 'end' }),
-    polyline(pts(env), COL.env, 2.6),
-    polyline(pts(dry.slice(1)), COL.parcel, 1.6, { 'stroke-dasharray': '4 4' }),
-    polyline(pts(dry.slice(0, 2)), COL.parcel, 2.6),
-    polyline(pts(wet), COL.parcel, 2.6),
-    small(gx(25) + 6, gy(0.15), 'air around', { fill: COL.env }),
-    svg('circle', { cx: gx(8), cy: gy(2), r: 4, fill: COL.env }),
-    svg('circle', { cx: gx(6), cy: gy(2), r: 4, fill: '#fff', stroke: COL.parcel, 'stroke-width': 2 }),
-    svg('circle', { cx: gx(11), cy: gy(2), r: 4, fill: COL.parcel }),
-    small(gx(20) + 6, gy(0.55), 'bubble: 10 °C per km', { fill: COL.parcel }),
-    small(gx(8) + 10, gy(2.6), 'in cloud: 5 °C per km', { fill: COL.parcel }),
-    small(gx(13) - 10, gy(1.3), 'if it stayed dry', { anchor: 'end', fill: COL.parcel }),
-    small(252, 62, 'At 2 km:', { bold: true }),
-    small(252, 78, 'cloudy bubble 11 °C', { bold: true, fill: COL.parcel }),
-    small(252, 92, 'air around 8 °C', { fill: COL.env }),
-    small(252, 106, 'dry bubble 6 °C', { fill: COL.parcel }),
-    small(252, 124, 'The cloudy one is 3° warmer'),
-    small(252, 137, 'and keeps rising; a dry one'),
-    small(252, 150, 'would be 2° colder and stop.'),
-  );
-  return { node: d.node };
-};
-
 // ---- Anatomy of a heap ------------------------------------------------------
 
 export const heapDiagram: FigureFactory = () => {

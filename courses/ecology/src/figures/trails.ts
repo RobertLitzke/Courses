@@ -3,8 +3,12 @@
 // double bridge. How fast the trail fades decides whether it can switch.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { chart, deep, path, spot, type Pt } from './chart';
+import { COL, figure, guessFirst, player, slider } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -27,10 +31,13 @@ export const MINUTES = 60;
  * the path it returns along; a short path is walked more often, so it is
  * marked faster. Each minute a share `fade` of the trail evaporates. A model.
  */
-export function shortShare(fade: number): number[] {
+export const shortShare = (fade: number): number[] => trails(fade).map((m) => m.share);
+
+/** The same run with the trail lying on each path. */
+export function trails(fade: number): { share: number; long: number; short: number }[] {
   let long = 0;
   let short = 0;
-  const out: number[] = [];
+  const out: { share: number; long: number; short: number }[] = [];
   for (let m = 0; m < MINUTES; m++) {
     let s = 0;
     if (m >= OPENS) {
@@ -40,36 +47,80 @@ export function shortShare(fade: number): number[] {
     }
     long = long * (1 - fade) + (ANTS * (1 - s)) / LONG;
     short = short * (1 - fade) + (ANTS * s) / SHORT;
-    out.push(s);
+    out.push({ share: s, long, short });
   }
   return out;
 }
 
+const NEST: Pt = [92, 126];
+const FOOD: Pt = [308, 126];
+/** A closed-up walk along a smooth way through points, as evenly spaced steps. */
+function steps(pts: readonly Pt[]): Pt[] {
+  const fine: Pt[] = [];
+  for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < 20; k++) {
+    const [p, a, b, q] = [pts[Math.max(0, i - 1)], pts[i], pts[i + 1], pts[Math.min(pts.length - 1, i + 2)]];
+    const t = k / 20;
+    const f = (d: 0 | 1) => 0.5 * (2 * a[d] + (b[d] - p[d]) * t + (2 * p[d] - 5 * a[d] + 4 * b[d] - q[d]) * t * t + (3 * a[d] - p[d] - 3 * b[d] + q[d]) * t ** 3);
+    fine.push([f(0), f(1)]);
+  }
+  fine.push(pts[pts.length - 1]);
+  const far = [0];
+  for (let i = 1; i < fine.length; i++) far.push(far[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]));
+  const n = Math.round(far[far.length - 1] / 3);
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const at = far.findIndex((d) => d >= (i / n) * far[far.length - 1] - 1e-6);
+    return fine[at];
+  });
+}
+/** Twice as long as the short one, to scale. */
+const LONG_WAY = steps([NEST, [50, 96], [58, 42], [200, 30], [342, 42], [350, 96], FOOD]);
+const SHORT_WAY = steps([NEST, FOOD]);
+
+/**
+ * What the reader should be able to work out: ants follow the stronger trail,
+ * so a colony can only change its mind if the old trail fades. Each path is as
+ * wide as the trail on it, and every ant out walking is drawn.
+ */
 export const trailFigure = figure(['switch'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 296, 3);
   const g = svg('g');
   f.svg.append(g);
   let fade = 0.02;
   let minute = 0;
   const paint = () => {
-    const run = shortShare(fade);
+    const { ink, soft } = LOOK;
+    const all = trails(fade);
+    const run = all.map((x) => x.share);
     const m = Math.min(MINUTES - 1, Math.round(minute));
     const s = run[m];
     const open = m >= OPENS;
-    const a = axes({ x: 210, y: 24, w: 176, h: 140, xmin: 0, xmax: MINUTES, ymin: 0, ymax: 100, xticks: [0, 15, 30, 45, 60], yticks: [0, 50, 100], xlabel: 'minutes', ylabel: 'ants on the short path, %', ink: COL.ink, grid: COL.grid });
+    const a = chart({ x: 40, y: 182, w: 344, h: 78, across: { from: 0, to: MINUTES, marks: [0, 15, 30, 45, 60] }, up: { from: 0, to: 100, marks: [0, 50, 100], name: '% on the short path' } });
+    const ants = (way: readonly Pt[], n: number) => Array.from({ length: Math.round(n) }, (_, i) => {
+      // Every other ant is on its way home.
+      const home = i % 2 === 1;
+      const k = ((i + 0.5) / Math.round(n) + m * 0.29) % 1;
+      const at = Math.min(way.length - 2, Math.max(1, Math.floor((home ? 1 - k : k) * (way.length - 1))));
+      const [[x0, y0], [x1, y1]] = [way[at - 1], way[at + 1]];
+      return shape('ant', way[at][0], way[at][1], 14, LOOK.color.ink, { turn: (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI + (home ? 180 : 0) });
+    });
+    const trail = (way: readonly Pt[], strength: number, color: string) => path(pathOf(way), 'none', { stroke: color, 'stroke-width': (1 + Math.min(17, Math.sqrt(strength) * 1.08)).toFixed(1), 'stroke-opacity': 0.55, 'stroke-linejoin': 'round' });
     redraw(g,
-      svg('path', { d: 'M 30 140 C 40 30, 160 30, 170 140', fill: 'none', stroke: COL.soil, 'stroke-width': 1 + 10 * (1 - s), 'stroke-linecap': 'round', opacity: 0.8 }),
-      open ? svg('path', { d: 'M 30 140 L 170 140', fill: 'none', stroke: COL.rose, 'stroke-width': 1 + 10 * s, 'stroke-linecap': 'round', opacity: 0.85 }) : null,
-      svg('circle', { cx: 30, cy: 140, r: 9, fill: COL.ink }),
-      small(30, 166, 'nest', { anchor: 'middle' }),
-      svg('circle', { cx: 170, cy: 140, r: 9, fill: COL.sun }),
-      small(170, 166, 'food', { anchor: 'middle' }),
-      small(100, 44, 'long path', { anchor: 'middle', soft: true }),
-      open ? small(100, 126, 'short path', { anchor: 'middle', soft: true }) : small(100, 126, `short path opens at minute ${OPENS}`, { anchor: 'middle', soft: true }),
-      ...a.parts,
-      a.path(run.slice(0, m + 1).map((v, i) => [i, v * 100] as [number, number]), COL.rose, 2),
-      ...legend(10, 212, [{ text: 'width of each path: ants using it', color: COL.soil }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      trail(LONG_WAY, all[m].long, '#b98f5e'),
+      ...(open ? [trail(SHORT_WAY, all[m].short, COL.rose)] : [path(`M${NEST.join(',')} L${FOOD.join(',')}`, 'none', { stroke: LOOK.color.soft, 'stroke-width': 1.2, 'stroke-dasharray': '3 5' })]),
+      ...ants(LONG_WAY, ANTS * (1 - s) * LONG),
+      ...(open ? ants(SHORT_WAY, ANTS * s * SHORT) : []),
+      spot(...NEST, 13, COL.soil), spot(...NEST, 5, LOOK.color.ink),
+      spot(...FOOD, 13, COL.sun), spot(FOOD[0] - 3, FOOD[1] - 2, 5, '#f6e3b0'),
+      ink(NEST[0], 156, 'nest', { anchor: 'middle' }),
+      ink(FOOD[0], 156, 'food', { anchor: 'middle' }),
+      soft(200, 58, 'long path', { anchor: 'middle' }),
+      soft(200, 112, open ? 'short path, half as long' : `a short path opens at minute ${OPENS}`, { anchor: 'middle' }),
+      ...a.ground,
+      a.moment(OPENS, LOOK.color.soft),
+      soft(384, 174, 'path width: strength of its trail', { anchor: 'end' }),
+      soft(40, 293, 'minutes'),
+      ...a.ridge(run.slice(0, m + 1).map((v, i) => [i, v * 100] as const), deep(COL.rose)),
+      a.dot(m, s * 100, deep(COL.rose)),
     );
     if (!opened()) return;
     f.readout.textContent = m < OPENS

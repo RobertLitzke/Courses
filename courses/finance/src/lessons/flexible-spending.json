@@ -34,7 +34,7 @@
           "caption": "A $1,000,000 portfolio in 60 percent shares and 40 percent bonds, spent by the rule you choose, for thirty years from the year you choose. Above: each year's spending. Below: the balance. Dashed: the fixed 4 percent rule from the same start.",
           "task": "Guess, then compare four of the rules",
           "goal": "rules",
-          "aspect_ratio": 1.38
+          "aspect_ratio": 1.26
         },
         {
           "type": "text",
@@ -65,7 +65,7 @@
           "type": "diagram",
           "id": "rules-table",
           "caption": "Each rule over every 30-year start from 1871 to 1993, in 60/40.",
-          "aspect_ratio": 1.87
+          "aspect_ratio": 1.56
         },
         {
           "type": "text",

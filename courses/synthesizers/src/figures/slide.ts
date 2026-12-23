@@ -3,20 +3,25 @@
 // Glide bends each jump into a curve. In Retrig mode every note glides and
 // every note starts its envelope again; in Legato mode only the joined pair
 // glides, and the third note carries on from the second without a new start.
+//
+// For: seeing that glide and a new start are two separate things, and that in
+// Legato mode the way a note is played decides both.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { COL, figure, frame, pills, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, pills, slider } from './kit';
+import { group, LOOK, TONE } from './look';
+import { ink, rule, run } from './parts';
 
 const W = 400;
-const H = 230;
-const X0 = 30;
-const X1 = 385;
+const H = 264;
+const X0 = 18;
+const X1 = 382;
 const SPAN = 2;
-const P_TOP = 22;
-const P_BOT = 110;
-const E_TOP = 140;
-const E_BOT = 192;
+const P_TOP = 42;
+const P_BOT = 124;
+const E_TOP = 176;
+const E_BOT = 230;
 
 /** On, off (seconds), pitch (semitones), and whether it was played over the note before. */
 const NOTES = [
@@ -50,7 +55,7 @@ export function slideAt(t: number, glide: number, mode: number): { p: number; le
 }
 
 export const slideFigure = figure(['legato-glide'], (_ctx, t) => {
-  const f = frame(W, H, 1.75);
+  const f = LOOK.frame(W, H, 3);
   const g = svg('g');
   f.svg.append(g);
   let glide = 2;
@@ -62,24 +67,26 @@ export const slideFigure = figure(['legato-glide'], (_ctx, t) => {
   const ey = (v: number) => E_BOT - v * (E_BOT - E_TOP);
   const paint = () => {
     const gl = GLIDES[glide];
-    let pitch = '';
-    let env = '';
-    const n = 600;
-    for (let i = 0; i <= n; i++) {
-      const s = (i / n) * SPAN;
-      const at = slideAt(s, gl, mode);
-      pitch += `${i ? 'L' : 'M'}${x(s).toFixed(1)},${py(at.p).toFixed(1)}`;
-      env += `${i ? 'L' : 'M'}${x(s).toFixed(1)},${ey(at.level).toFixed(1)}`;
-    }
+    const at = (k: number) => slideAt(k * SPAN, gl, mode);
+    const env = run((k) => [x(k * SPAN), ey(at(k).level)], 600);
+    const plate = (y: number, h: number) => svg('rect', { x: X0, y, width: X1 - X0, height: h, fill: '#ffffff', opacity: 0.4 });
     redraw(g,
+      group(X0, 14, X1 - X0, 'Pitch', LOOK.deep(COL.filter)),
+      plate(28, P_BOT + 10 - 28),
       // The keys as played: a bar per note, the joined pair drawn touching.
-      ...NOTES.map((note) => svg('rect', { x: x(note.on), y: py(note.p) - 3, width: x(note.off) - x(note.on) - 1, height: 6, fill: COL.soft, opacity: 0.35, rx: 2 })),
-      svg('path', { d: pitch, fill: 'none', stroke: COL.filter, 'stroke-width': 2.2 }),
-      small(X0, 12, 'pitch', { bold: true, fill: COL.filter }),
-      svg('line', { x1: X0, y1: E_BOT, x2: X1, y2: E_BOT, stroke: COL.grid }),
-      svg('path', { d: env, fill: 'none', stroke: COL.ink, 'stroke-width': 1.6 }),
-      small(X0, E_TOP - 8, 'loudness', { bold: true }),
-      small(x(1.0), E_BOT + 18, 'held into the next', { anchor: 'middle', soft: true }),
+      ...NOTES.map((note) => svg('rect', { x: (x(note.on) + 0.5).toFixed(1), y: py(note.p) - 6, width: (x(note.off) - x(note.on) - 1).toFixed(1), height: 12, fill: TONE.soft, opacity: 0.26 })),
+      ink(run((k) => [x(k * SPAN), py(at(k).p)], 600), COL.filter, 2.4),
+      LOOK.soft(x(1.26), 122, 'gray: the keys held'),
+      // Where the third key goes down over the second.
+      rule(x(1), 34, x(1), E_BOT, TONE.ink, 1.3, '4 3', 0.7),
+      group(X0, 156, X1 - X0, 'Loudness', '#176f80'),
+      plate(170, E_BOT - 170),
+      svg('path', { d: `${env}L${X1},${E_BOT}L${X0},${E_BOT}Z`, fill: COL.wave, opacity: 0.14 }),
+      ink(env, COL.wave, 2.4),
+      rule(X0, E_BOT, X1, E_BOT),
+      ...NOTES.map((note) => (mode === 1 && note.over ? null : svg('path', { d: `M${x(note.on) + 1},${E_BOT + 4}l5,9h-10z`, fill: TONE.ink }))),
+      LOOK.soft(X0, E_BOT + 28, '▲ a new start'),
+      LOOK.ink(X1, E_BOT + 28, mode === 1 ? 'third key: no new start' : 'third key: a new start too', { anchor: 'end' }),
     );
     f.readout.textContent =
       mode === 0

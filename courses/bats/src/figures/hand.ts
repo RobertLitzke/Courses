@@ -5,8 +5,10 @@
 // charts and charts from the lesson's JSON.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, slider, tint, wrapped, type FigureFactory } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, slider, type FigureFactory } from './kit';
+import { LOOK } from './look';
+import { batAbove, chart, para } from './parts';
 
 const W = 400;
 
@@ -14,69 +16,70 @@ const W = 400;
 
 type P = [number, number];
 
-/** A finger as a chain of bones from the wrist: thick lines with joints. */
-const finger = (pts: P[], width: number): SVGElement[] => {
-  const out: SVGElement[] = [];
-  for (let i = 1; i < pts.length; i++) out.push(line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], COL.ink, width, { 'stroke-linecap': 'round' }));
-  for (const p of pts.slice(1, -1)) out.push(svg('circle', { cx: p[0], cy: p[1], r: width * 0.55, fill: COL.paper, stroke: COL.ink, 'stroke-width': 1 }));
-  return out;
-};
+/** A finger as a chain of bones from the wrist: smooth lines with pale joints. */
+const finger = (pts: P[], width: number): SVGElement[] => [
+  svg('path', { d: `M${pts.map((p) => p.join(',')).join('L')}`, fill: 'none', stroke: COL.bat, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+  ...pts.slice(1, -1).map((p) => svg('circle', { cx: p[0], cy: p[1], r: width * 0.62, fill: LOOK.paper[0], stroke: COL.bat, 'stroke-width': 1.3 })),
+];
+/** The number at the tip of a finger, the same in both hands. */
+const number = (x: number, y: number, i: number): SVGElement[] => [
+  svg('circle', { cx: x, cy: y, r: 9, fill: COL.bat }),
+  LOOK.ink(x, y + 4.4, String(i + 1), { anchor: 'middle', color: LOOK.color.cream }),
+];
 
+/**
+ * What the reader should be able to work out: a wing is a hand. The same bones
+ * in the same order, thumb first, with four fingers drawn out long to hold skin.
+ */
 export const handWingStill = () => {
-  const s = still(W, 250);
-  const parts: SVGElement[] = [];
+  const s = LOOK.still(W, 292);
   // The human hand, palm up, wrist at the bottom.
-  const hw: P = [72, 200];
+  const hw: P = [72, 226];
   const human: P[][] = [
-    [hw, [44, 178], [30, 156], [22, 138]],
-    [hw, [58, 140], [54, 112], [52, 94], [51, 80]],
-    [hw, [70, 136], [70, 104], [70, 84], [70, 70]],
-    [hw, [82, 138], [86, 108], [88, 90], [89, 77]],
-    [hw, [94, 144], [102, 122], [106, 108], [108, 97]],
+    [hw, [44, 204], [30, 182], [22, 164]],
+    [hw, [58, 166], [54, 138], [52, 120], [51, 106]],
+    [hw, [70, 162], [70, 130], [70, 110], [70, 96]],
+    [hw, [82, 164], [86, 134], [88, 116], [89, 103]],
+    [hw, [94, 170], [102, 148], [106, 134], [108, 123]],
   ];
-  parts.push(svg('path', { d: 'M48,214 C24,190 10,150 20,132 C30,128 40,150 46,160 L48,90 C48,70 56,70 58,90 L62,80 C62,58 78,58 78,80 L82,86 C82,66 96,66 96,90 L100,100 C102,86 116,90 112,110 L108,160 C106,190 100,210 96,214 Z', fill: tint(COL.heat, 0.08), stroke: COL.grid }));
-  human.forEach((f) => parts.push(...finger(f, 3)));
-  human.forEach((f, i) => parts.push(small(f[f.length - 1][0], f[f.length - 1][1] - 6, String(i + 1), { anchor: 'middle', bold: true })));
-  parts.push(line(72, 200, 72, 240, COL.ink, 4), line(62, 202, 62, 240, COL.ink, 3), small(70, 248, 'a human hand', { anchor: 'middle', bold: true }));
-
   // The bat's wing, spread, seen from below: upper arm, forearm, wrist, then the fingers.
-  const sh: P = [140, 210];
-  const el: P = [186, 168];
-  const wr: P = [252, 104];
+  const sh: P = [146, 226];
+  const el: P = [190, 184];
+  const wr: P = [252, 124];
   const bat: P[][] = [
-    [wr, [248, 92], [242, 80]],
-    [wr, [308, 66], [340, 52]],
-    [wr, [312, 60], [356, 34], [384, 20]],
-    [wr, [320, 110], [358, 126], [380, 140]],
-    [wr, [296, 150], [316, 186], [328, 208]],
+    [wr, [246, 108], [238, 94]],
+    [wr, [306, 84], [338, 68]],
+    [wr, [310, 76], [352, 48], [378, 34]],
+    [wr, [320, 128], [356, 142], [378, 156]],
+    [wr, [298, 168], [318, 202], [330, 224]],
   ];
   const tips = bat.map((f) => f[f.length - 1]);
-  // The membrane: from the body to the leg and out between the fingers, and the narrow web in front of the arm.
-  parts.push(
+  const tag = (x: number, y: number, text: string, anchor?: 'end' | 'middle') => LOOK.soft(x, y, text, { anchor });
+  s.svg.append(
+    svg('path', { d: 'M46,244 C24,218 8,180 16,157 C28,150 38,170 45,184 L43,112 C43,96 58,96 59,110 L62,102 C62,84 78,84 79,100 L82,108 C82,92 97,92 97,112 L99,122 C102,112 118,114 115,132 L109,186 C107,216 100,236 97,244 Z', fill: COL.heat, 'fill-opacity': 0.13 }),
+    ...human.flatMap((f) => finger(f, 4)),
+    svg('path', { d: 'M72,228 V262 M61,231 V262', stroke: COL.bat, 'stroke-width': 4.4, 'stroke-linecap': 'round' }),
+    ...human.flatMap((f, i) => number(f[f.length - 1][0] + (i === 0 ? -5 : i === 4 ? 3 : 0), f[f.length - 1][1] - 13, i)),
+    LOOK.ink(68, 283, 'a human hand', { anchor: 'middle' }),
+    // The membrane: from the body to the leg and out between the fingers, and the narrow web in front of the arm.
     svg('path', {
-      d: `M${sh[0]},${sh[1]} L${el[0]},${el[1]} L${wr[0]},${wr[1]} L${tips[1][0]},${tips[1][1]} L${tips[2][0]},${tips[2][1]} Q356,96 ${tips[3][0]},${tips[3][1]} Q340,170 ${tips[4][0]},${tips[4][1]} Q250,214 180,240 L140,226 Z`,
-      fill: tint(COL.wing, 0.45), stroke: COL.wing, 'stroke-width': 1,
+      d: `M${sh} L${el} L${wr} L${tips[1]} L${tips[2]} Q352,112 ${tips[3]} Q340,190 ${tips[4]} Q254,232 184,262 L146,246 Z`,
+      fill: COL.wing, 'fill-opacity': 0.5,
     }),
-    svg('path', { d: `M${sh[0]},${sh[1] - 8} Q190,140 ${wr[0]},${wr[1] - 4} L${el[0]},${el[1]} Z`, fill: tint(COL.wing, 0.3) }),
-    svg('ellipse', { cx: 130, cy: 222, rx: 14, ry: 24, fill: COL.bat }),
+    // Faint bands of fibers across the skin.
+    svg('path', { d: 'M196,190 Q210,218 200,250 M218,170 Q240,206 234,240 M238,146 Q266,190 270,232 M330,76 Q318,100 330,130 M352,54 Q334,92 346,134 M314,152 Q322,176 322,204 M342,146 Q340,168 332,196', fill: 'none', stroke: COL.wing, 'stroke-width': 1.3, opacity: 0.6 }),
+    svg('path', { d: `M${sh[0]},${sh[1] - 8} Q188,156 ${wr[0]},${wr[1] - 4} L${el} Z`, fill: COL.wing, 'fill-opacity': 0.34 }),
+    svg('path', { d: 'M138,268 C122,262 122,226 130,212 C136,204 148,206 152,216 C158,236 152,262 138,268 Z', fill: COL.bat }),
+    ...finger([sh, el, wr], 5),
+    ...bat.flatMap((f) => finger(f, 3)),
+    svg('path', { d: 'M238,94 q-7,-3 -5,-11', fill: 'none', stroke: COL.bat, 'stroke-width': 2.6, 'stroke-linecap': 'round' }),
+    ...bat.flatMap((f, i) => { const [x, y] = f[f.length - 1]; return number(x + [-14, 2, 9, 12, 5][i], y + [2, -14, -7, 4, 14][i], i); }),
+    tag(196, 218, 'upper arm'),
+    tag(206, 152, 'forearm', 'end'),
+    tag(208, 80, 'thumb, free,', 'end'), tag(208, 94, 'with a claw', 'end'),
+    tag(392, 266, 'skin with muscles,', 'end'), tag(392, 281, 'nerves and hairs', 'end'),
+    LOOK.ink(262, 30, 'a bat’s wing', { anchor: 'middle' }),
   );
-  parts.push(...finger([sh, el, wr], 3.5));
-  bat.forEach((f) => parts.push(...finger(f, 2.4)));
-  parts.push(svg('path', { d: 'M242,80 q-6,-4 -4,-10', fill: 'none', stroke: COL.ink, 'stroke-width': 2 }));
-  bat.forEach((f, i) => {
-    const [x, y] = f[f.length - 1];
-    parts.push(small(x + (i === 0 ? -6 : i === 2 ? -4 : 6), y + (i === 0 ? -6 : i === 2 ? 12 : 3), String(i + 1), { anchor: i === 0 || i === 2 ? 'end' : undefined, bold: true }));
-  });
-  parts.push(
-    small(186, 196, 'upper arm', { soft: true, anchor: 'middle' }),
-    small(204, 126, 'forearm', { soft: true, anchor: 'end' }),
-    small(234, 64, 'thumb, free,', { soft: true, anchor: 'end' }),
-    small(234, 74, 'with a claw', { soft: true, anchor: 'end' }),
-    small(290, 232, 'skin with muscles,', { soft: true }),
-    small(290, 243, 'nerves and hairs', { soft: true }),
-    label(240, 16, "a bat's wing", { bold: true, anchor: 'middle' }),
-  );
-  s.svg.append(...parts);
   return { node: s.node };
 };
 
@@ -124,9 +127,9 @@ export const BATS = [
 ] as const;
 
 const NICHE = {
-  clutter: 'Among branches and leaves, gleaning insects off them',
-  edge: 'Along tree lines and over water, catching insects in the air',
-  open: 'High in open sky, fast and far',
+  clutter: 'Hunts among branches and leaves, gleaning insects off them',
+  edge: 'Hunts along tree lines and over water, catching insects in the air',
+  open: 'Hunts high in open sky, fast and far',
 };
 
 /** A bat of 12 grams: its wing area and span for a wing loading and aspect ratio, in square metres and metres. */
@@ -135,78 +138,78 @@ export const wingSize = (ar: number, wl: number) => {
   return { area, span: Math.sqrt(ar * area) };
 };
 
+// What the reader should be able to work out: a light, broad wing turns inside
+// the gap between two trunks and a heavy one cannot; a long, narrow wing pays
+// less for each kilometer. So wing shape sets where a bat hunts.
 export const wingShapeFigure = figure(['clutter', 'open', 'both'], (_ctx, t) => {
-  const f = frame(W, 250, 4);
+  const f = LOOK.frame(W, 302, 5);
   const g = svg('g');
   f.svg.append(g);
   let ar = 7;
   let wl = 10;
   const seen = new Set<Niche>();
+  const [plant, water] = [LOOK.deep(COL.plant), LOOK.deep(COL.water)];
   // The map: aspect ratio across, wing loading up.
-  const mx = 228, my = 16, mw = 160, mh = 176;
-  const X = (a: number) => mx + ((a - 5) / 5) * mw;
-  const Y = (w: number) => my + mh - ((w - 5) / 13) * mh;
+  const ax = chart({
+    x: 226, y: 40, w: 162, h: 174,
+    across: { from: 5, to: 10, marks: [5, 6, 7, 8, 9, 10], name: 'aspect ratio: long, narrow →' },
+    up: { from: 5, to: 18, marks: [5, 10, 15], name: 'wing loading, N/m²' },
+  });
 
   const paint = () => {
     const n = niche(ar, wl);
     seen.add(n);
     const { span, area } = wingSize(ar, wl);
-    // The bat from below, at 360 px a metre.
-    const cx = 105, cy = 52;
-    const half = (span / 2) * 360;
-    const chord = (area / span) * 360;
+    // The bat from below, at 420 units a meter.
+    const [cx, cy] = [96, 44];
+    const half = (span / 2) * 420;
+    const chord = (area / span) * 420;
     const wing = (sgn: number) => {
-      const x = (k: number) => cx + sgn * k;
-      return svg('path', {
-        d: `M${x(5)},${cy - 5} L${x(half * 0.45)},${cy - 9} L${x(half)},${cy - 3} Q${x(half * 0.85)},${cy + chord * 0.6} ${x(half * 0.7)},${cy + chord * 0.55} Q${x(half * 0.55)},${cy + chord * 1.1} ${x(half * 0.35)},${cy + chord * 1.05} Q${x(half * 0.2)},${cy + chord * 1.6} ${x(5)},${cy + chord * 1.5} Z`,
-        fill: tint(COL.wing, 0.6), stroke: COL.wing,
-      });
+      const x = (k: number) => (cx + sgn * k).toFixed(1);
+      const y = (k: number) => (cy + chord * k).toFixed(1);
+      return [
+        svg('path', { d: `M${x(4)},${cy - 5} L${x(half * 0.45)},${cy - 10} L${x(half)},${cy - 3} Q${x(half * 0.85)},${y(0.6)} ${x(half * 0.7)},${y(0.55)} Q${x(half * 0.55)},${y(1.1)} ${x(half * 0.35)},${y(1.05)} Q${x(half * 0.2)},${y(1.6)} ${x(4)},${y(1.5)} Z`, fill: '#93809f' }),
+        svg('path', { d: `M${x(4)},${cy - 4} L${x(half * 0.45)},${cy - 10} L${x(half)},${cy - 3} M${x(half * 0.45)},${cy - 10} L${x(half * 0.7)},${y(0.55)} M${x(half * 0.45)},${cy - 10} L${x(half * 0.35)},${y(1.05)}`, fill: 'none', stroke: '#5d4d70', 'stroke-width': 1.3 }),
+      ];
     };
-    // Turning: the circle it can fly round, between trunks a metre apart, at 60 px a metre.
+    // Turning, from above: the tightest circle, between trunks a meter apart, at 60 units a meter.
     const r = turnRadius(wl);
-    const tx = 105, ty = 178, px = 60;
+    const [tx, ty, px] = [96, 190, 60];
     const fits = 2 * r <= 1;
-    const parts: SVGElement[] = [
-      wing(-1), wing(1),
-      svg('ellipse', { cx, cy: cy + 4, rx: 5, ry: 11, fill: COL.bat }),
-      small(cx, 14, `span ${Math.round(span * 100)} cm for a 12 g bat`, { anchor: 'middle', soft: true }),
-      line(tx - px / 2, 118, tx - px / 2, 238, COL.plant, 4),
-      line(tx + px / 2, 118, tx + px / 2, 238, COL.plant, 4),
-      svg('circle', { cx: tx, cy: ty, r: r * px, fill: 'none', stroke: fits ? COL.bat : COL.bad, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }),
-      small(tx, 248, `tightest turn: ${(2 * r).toFixed(1)} m across`, { anchor: 'middle', bold: true, fill: fits ? COL.ink : COL.bad }),
-      small(tx, 114, 'trunks 1 m apart', { anchor: 'middle', soft: true }),
-    ];
-    // The map and its zones.
-    parts.push(
-      svg('rect', { x: X(5), y: Y(8), width: X(6.6) - X(5), height: Y(5) - Y(8), fill: tint(COL.plant, 0.22) }),
-      svg('rect', { x: X(7.5), y: Y(18), width: X(10) - X(7.5), height: Y(12) - Y(18), fill: tint(COL.water, 0.14) }),
-      line(mx, my + mh, mx + mw, my + mh, COL.ink, 1.2),
-      line(mx, my, mx, my + mh, COL.ink, 1.2),
-      small(X(5) + 3, Y(8) - 4, seen.has('clutter') ? 'clutter ✓' : 'clutter', { bold: true, fill: COL.plant }),
-      small(X(10) - 3, Y(18) + 11, seen.has('open') ? 'open sky ✓' : 'open sky', { bold: true, fill: COL.water, anchor: 'end' }),
-      small(X(8.7), Y(9), 'edges', { soft: true, anchor: 'middle' }),
-      small(mx + mw, my + mh + 14, 'aspect ratio: long, narrow →', { anchor: 'end', soft: true }),
-      small(mx - 4, my - 4, 'wing loading ↑', { soft: true }),
+    const bad = LOOK.deep(COL.bad);
+    const trunk = (x: number) => [svg('circle', { cx: x, cy: ty, r: 13, fill: '#8b7560' }), svg('circle', { cx: x, cy: ty, r: 8.5, fill: 'none', stroke: '#c9b69c', 'stroke-width': 1.2 }), svg('circle', { cx: x, cy: ty, r: 4, fill: 'none', stroke: '#c9b69c', 'stroke-width': 1.2 })];
+    redraw(g,
+      LOOK.ink(12, 22, `span ${Math.round(span * 100)} cm`), LOOK.soft(180, 22, 'a 12 g bat', { anchor: 'end' }),
+      ...wing(-1), ...wing(1),
+      svg('ellipse', { cx, cy: cy + 4, rx: 5, ry: 12, fill: COL.bat }),
+      LOOK.soft(tx, 122, 'trunks 1 m apart', { anchor: 'middle' }),
+      svg('path', { d: `M${tx - px / 2},${ty - 62} V${ty - 20} M${tx + px / 2},${ty - 62} V${ty - 20} M${tx - px / 2},${ty - 56} H${tx + px / 2}`, stroke: LOOK.color.soft, 'stroke-width': 0.8 }),
+      ...trunk(tx - px / 2 - 13), ...trunk(tx + px / 2 + 13),
+      svg('circle', { cx: tx, cy: ty, r: r * px, fill: 'none', stroke: fits ? COL.bat : COL.bad, 'stroke-width': 2.4 }),
+      batAbove(tx, ty + r * px, 0.62, 0, false),
+      // The map and its zones.
+      svg('rect', { x: ax.X(5), y: ax.Y(8), width: ax.X(6.6) - ax.X(5), height: ax.Y(5) - ax.Y(8), fill: COL.plant, opacity: 0.26 }),
+      svg('rect', { x: ax.X(7.5), y: ax.Y(18), width: ax.X(10) - ax.X(7.5), height: ax.Y(12) - ax.Y(18), fill: COL.water, opacity: 0.2 }),
+      ...ax.ground,
+      LOOK.ink(ax.X(5) + 4, ax.Y(8) - 5, seen.has('clutter') ? 'clutter ✓' : 'clutter', { color: plant }),
+      LOOK.ink(ax.X(10) - 4, ax.Y(18) + 15, seen.has('open') ? 'open sky ✓' : 'open sky', { color: water, anchor: 'end' }),
+      LOOK.soft(ax.X(8.7), ax.Y(9), 'edges', { anchor: 'middle' }),
+      ...BATS.map((b) => ax.dot(b.ar, b.wl, COL.data, 3.6)),
+      LOOK.soft(ax.X(BATS[1].ar) + 7, ax.Y(BATS[1].wl) + 10, 'long-eared myotis'),
+      LOOK.soft(ax.X(BATS[4].ar) - 7, ax.Y(BATS[4].wl) + 4, 'hoary', { anchor: 'end' }),
+      LOOK.soft(ax.X(BATS[3].ar) - 8, ax.Y(BATS[3].wl) - 8, 'big brown', { anchor: 'middle' }),
+      svg('circle', { cx: ax.X(ar), cy: ax.Y(wl), r: 7.5, fill: 'none', stroke: COL.call, 'stroke-width': 3 }),
+      LOOK.ink(12, 276, `tightest turn: ${(2 * r).toFixed(1)} m across`, { color: fits ? LOOK.color.ink : bad }),
+      LOOK.ink(12, 291, fits ? '✓ fits between the trunks' : '✕ too wide for the gap', { color: LOOK.deep(fits ? COL.good : COL.bad) }),
+      ...para(226, 266, NICHE[n], 28, { strong: true, step: 14 }).slice(0, 3),
     );
-    for (const b of BATS) {
-      parts.push(svg('circle', { cx: X(b.ar), cy: Y(b.wl), r: 3, fill: COL.data }));
-    }
-    parts.push(
-      small(X(BATS[1].ar) + 5, Y(BATS[1].wl) + 9, 'long-eared myotis', { soft: true }),
-      small(X(BATS[4].ar) - 5, Y(BATS[4].wl) + 3, 'hoary', { soft: true, anchor: 'end' }),
-      small(X(BATS[3].ar) + 5, Y(BATS[3].wl) + 3, 'big brown', { soft: true }),
-      svg('circle', { cx: X(ar), cy: Y(wl), r: 6, fill: 'none', stroke: COL.bat, 'stroke-width': 2.5 }),
-      svg('circle', { cx: X(ar), cy: Y(wl), r: 2, fill: COL.bat }),
-      ...wrapped(mx, my + mh + 30, `Your wing hunts: ${NICHE[n].toLowerCase()}.`, 32, { bold: true }),
-    );
-    redraw(g, ...parts);
     const c = costPerKm(ar);
     const next = !seen.has('clutter')
       ? 'Lower both sliders to move the ring into the green clutter box. '
       : !seen.has('open')
         ? `${n === 'clutter' ? 'That wing can hunt among branches. ' : ''}Now raise both to reach the blue open-sky box. `
         : n === 'open' ? 'That wing is built for open sky. ' : '';
-    f.readout.textContent = `${next}Slowest flight ${slowest(wl).toFixed(1)} m/s, best cruising ${cruise(ar, wl).toFixed(1)} m/s. A kilometre costs ${c <= 1.005 ? 'the least energy of any wing here' : `${Math.round((c - 1) * 100)}% more energy than the longest, narrowest wing`}.`;
+    f.readout.textContent = `${next}Slowest flight ${slowest(wl).toFixed(1)} m/s, best cruising ${cruise(ar, wl).toFixed(1)} m/s. A kilometer costs ${c <= 1.005 ? 'the least energy of any wing here' : `${Math.round((c - 1) * 100)}% more energy than the longest, narrowest wing`}.`;
     if (t.goal === 'clutter' && n === 'clutter') t.done();
     if (t.goal === 'open' && n === 'open') t.done();
     if (t.goal === 'both' && seen.has('clutter') && seen.has('open')) t.done();

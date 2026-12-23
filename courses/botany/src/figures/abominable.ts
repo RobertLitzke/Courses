@@ -4,85 +4,46 @@
 // lesson's JSON (didactics/live-charts).
 
 import { svg } from 'didactics/dom';
-import { label, line, small, still } from 'didactics/draw';
+import type { P } from 'didactics/draw';
 import { COL } from './kit';
+import { cell, INK, LOOK } from './look';
+import { blade, leaf, lines, petals, shape, soil, stem } from './plate';
 
 const W = 400;
 
 // ---- A monocot and a eudicot (still) -----------------------------------------------------------------
 
+/** What the reader should work out: any one of four things, from seed leaf to flower, can sort a plant into one of the two big groups. */
 export const twoStill = () => {
-  const s = still(W, 330);
-  const parts: SVGElement[] = [];
-  const cols = [140, 300];
-  parts.push(
-    label(cols[0], 20, 'Monocot', { anchor: 'middle', bold: true }),
-    small(cols[0], 34, 'grasses, lilies, palms, orchids', { anchor: 'middle', soft: true }),
-    label(cols[1], 20, 'Eudicot', { anchor: 'middle', bold: true }),
-    small(cols[1], 34, 'beans, roses, oaks, sunflowers', { anchor: 'middle', soft: true }),
+  const s = LOOK.still(W, 432);
+  const { ink, soft } = LOOK;
+  const [a, b] = [168, 316];
+  const PETAL = '#d98aa4';
+  const veil = (d: string, w = 0.7) => svg('path', { d, fill: 'none', stroke: INK, 'stroke-width': w, opacity: 0.75, 'stroke-linecap': 'round' });
+  const row = (y: number, name: readonly string[], left: string, right: string) => [
+    svg('path', { d: `M12,${y} H388`, stroke: INK, opacity: 0.22 }),
+    ...lines(12, y + 40, name, ink), soft(a, y + 87, left, { anchor: 'middle' }), soft(b, y + 87, right, { anchor: 'middle' }),
+  ];
+  const scatter: P[] = [[-14, -11], [4, -19], [15, 0], [-4, 3], [-19, 6], [3, 18], [18, -13], [-8, -22], [13, 13], [1, -7], [-10, 17], [22, 6]];
+  const bundle = (x: number, y: number, i: number) => shape(cell(x, y, 8.5, 8.5, i, 0, 0.05), COL.water, 0.75, 1.1);
+  s.svg.append(
+    ink(a, 20, 'Monocot', { anchor: 'middle' }), soft(a, 35, 'grasses, lilies, palms', { anchor: 'middle' }),
+    ink(b, 20, 'Eudicot', { anchor: 'middle' }), soft(b, 35, 'beans, roses, oaks', { anchor: 'middle' }),
+    ...row(46, ['seed leaves'], 'one', 'two'),
+    ...soil(a - 48, 112, 96, 8), ...soil(b - 48, 112, 96, 8),
+    ...stem([[a, 112], [a + 1, 96], [a, 82]], 5, 4), ...leaf(a, 84, 32, 9, -84, { w: 1.4 }),
+    ...stem([[b, 112], [b - 1, 98], [b, 84]], 5, 4), ...leaf(b, 85, 36, 21, -24, { w: 1.4, full: 0.6 }), ...leaf(b, 85, 36, 21, -156, { w: 1.4, full: 0.6 }),
+    ...row(142, ['leaf veins'], 'side by side', 'a branching net'),
+    ...shape(blade(a - 58, 184, 116, 32, 0), COL.leaf, 0.5, 1.8), ...[-10, -6, -2, 2, 6, 10].map((d) => veil(`M${a - 50},${184 + d * 0.25} Q${a},${184 + d * 2} ${a + 50},${184 + d * 0.25}`)),
+    ...shape(blade(b - 50, 184, 100, 58, 0, 0.42), COL.leaf, 0.5, 1.8), veil(`M${b - 50},184 H${b + 44}`, 1.3),
+    ...[-34, -18, -2, 14].flatMap((x, i) => [-1, 1].flatMap((d) => { const k = [15, 19, 15, 9][i]; return [veil(`M${b + x},184 L${b + x + 12},${184 + d * k}`, 0.9), veil(`M${b + x + 5},${184 + d * k * 0.42} L${b + x + 15},${184 + d * k * 0.42}`, 0.6), veil(`M${b + x + 9},${184 + d * k * 0.75} L${b + x + 17},${184 + d * k * 0.66}`, 0.6)]; })),
+    ...row(238, ['stem, cut', 'across'], 'pipes scattered', 'pipes in a ring'),
+    ...shape(cell(a, 281, 64, 64, 2, 0, 0.02), COL.leaf, 0.24, 1.8), ...scatter.flatMap(([x, y], i) => bundle(a + x, 281 + y, i)),
+    ...shape(cell(b, 281, 64, 64, 3, 0, 0.02), COL.leaf, 0.24, 1.8), ...Array.from({ length: 9 }, (_, i) => bundle(b + 21 * Math.cos((i / 9) * 6.283), 281 + 21 * Math.sin((i / 9) * 6.283), i + 20)).flat(),
+    ...row(334, ['flower parts'], 'in threes', 'in fours or fives'),
+    ...petals(a, 378, 3, 30, 19, PETAL, { turn: -30, from: 4 }), ...petals(a, 378, 3, 32, 22, PETAL, { from: 4, alpha: 0.6 }), ...shape(cell(a, 378, 11, 11, 1, 0), COL.light, 0.9, 1),
+    ...petals(b - 36, 378, 4, 27, 23, COL.light, { from: 3, turn: -45, alpha: 0.6 }), ...shape(cell(b - 36, 378, 9, 9, 1, 0), COL.leaf, 0.8, 1),
+    ...petals(b + 34, 378, 5, 28, 25, PETAL, { from: 4 }), ...shape(cell(b + 34, 378, 11, 11, 1, 0), COL.light, 0.9, 1),
   );
-  const rows = ['seed leaves', 'leaf veins', 'stem, cut across', 'flower parts'];
-  rows.forEach((r, i) => parts.push(small(12, 82 + i * 72, r, { bold: true })));
-  const green = '#8fbf6a';
-  // Seedlings.
-  {
-    const y = 96;
-    const [a, b] = cols;
-    parts.push(
-      line(a, y, a, y - 30, COL.leaf, 2),
-      svg('path', { d: `M${a},${y - 30} q4,-14 0,-26 q-4,12 0,26 Z`, fill: green, stroke: COL.leaf }),
-      small(a + 10, y - 40, 'one', { soft: true }),
-      line(b, y, b, y - 26, COL.leaf, 2),
-      svg('ellipse', { cx: b - 11, cy: y - 30, rx: 11, ry: 6, fill: green, stroke: COL.leaf }),
-      svg('ellipse', { cx: b + 11, cy: y - 30, rx: 11, ry: 6, fill: green, stroke: COL.leaf }),
-      small(b + 26, y - 26, 'two', { soft: true }),
-      line(a - 30, y, a + 30, y, COL.soil, 2),
-      line(b - 30, y, b + 30, y, COL.soil, 2),
-    );
-  }
-  // Leaves.
-  {
-    const y = 154;
-    const [a, b] = cols;
-    parts.push(svg('path', { d: `M${a - 50},${y} q50,-22 100,0 q-50,22 -100,0 Z`, fill: green, stroke: COL.leaf }));
-    for (const dy of [-8, -4, 0, 4, 8]) parts.push(svg('path', { d: `M${a - 46},${y} q46,${dy * 2.2} 92,0`, fill: 'none', stroke: COL.leaf, 'stroke-width': 0.8 }));
-    parts.push(svg('path', { d: `M${b - 40},${y} q40,-30 80,0 q-40,30 -80,0 Z`, fill: green, stroke: COL.leaf }), line(b - 40, y, b + 40, y, COL.leaf, 1.2));
-    for (const k of [-26, -12, 2]) {
-      parts.push(line(b + k, y, b + k + 12, y - 12, COL.leaf, 0.8), line(b + k, y, b + k + 12, y + 12, COL.leaf, 0.8));
-      parts.push(line(b + k + 6, y - 6, b + k + 14, y - 4, COL.leaf, 0.5), line(b + k + 6, y + 6, b + k + 14, y + 4, COL.leaf, 0.5));
-    }
-    parts.push(small(a, y + 30, 'parallel', { anchor: 'middle', soft: true }), small(b, y + 30, 'a branching net', { anchor: 'middle', soft: true }));
-  }
-  // Stems.
-  {
-    const y = 228;
-    const [a, b] = cols;
-    parts.push(svg('circle', { cx: a, cy: y, r: 22, fill: '#e8efd8', stroke: COL.leaf }), svg('circle', { cx: b, cy: y, r: 22, fill: '#e8efd8', stroke: COL.leaf }));
-    const scatter = [[-12, -8], [5, -14], [12, 2], [-4, 4], [-14, 9], [3, 14], [14, -9], [-6, -16], [8, 9], [-1, -4]];
-    for (const [dx, dy] of scatter) parts.push(svg('circle', { cx: a + dx, cy: y + dy, r: 2.6, fill: COL.wood }));
-    for (let k = 0; k < 8; k++) {
-      const ang = (k / 8) * Math.PI * 2;
-      parts.push(svg('circle', { cx: b + Math.cos(ang) * 14, cy: y + Math.sin(ang) * 14, r: 3, fill: COL.wood }));
-    }
-    parts.push(small(a + 30, y + 4, 'pipes scattered', { soft: true }), small(b + 30, y + 4, 'in a ring', { soft: true }));
-  }
-  // Flowers.
-  {
-    const y = 296;
-    const flower = (cx: number, n: number, colour: string) => {
-      for (let k = 0; k < n; k++) {
-        const ang = (k / n) * Math.PI * 2 - Math.PI / 2;
-        const px = cx + Math.cos(ang) * 14;
-        const py = y + Math.sin(ang) * 14;
-        parts.push(svg('ellipse', { cx: px, cy: py, rx: 10, ry: 6, fill: colour, transform: `rotate(${(ang * 180) / Math.PI} ${px} ${py})` }));
-      }
-      parts.push(svg('circle', { cx, cy: y, r: 5, fill: COL.light }));
-    };
-    flower(cols[0], 3, '#e8a0b8');
-    flower(cols[1] - 22, 4, '#f2c94c');
-    flower(cols[1] + 24, 5, '#e8a0b8');
-    parts.push(small(cols[0] + 28, y + 4, 'threes', { soft: true }), small(cols[1], y + 30, 'fours or fives', { anchor: 'middle', soft: true }));
-  }
-  s.svg.append(...parts);
   return { node: s.node };
 };

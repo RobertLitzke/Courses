@@ -49,7 +49,7 @@
         {
           "type": "interactive_diagram",
           "id": "chunks-fault",
-          "caption": "150 chunks, three copies each, on twelve machines in three racks. Each square is a copy: pale grey while its chunk has three copies, dark grey at two copies, and red at one copy. Tap a machine to fail it, or a rack's name to fail the whole rack; the master starts making new copies at once.",
+          "caption": "150 chunks, three copies each, on twelve machines in three racks. Each small light is a copy: violet while its chunk has three copies, amber at two, and red with a white edge at one. Tap a machine to fail it, or a rack's name to fail the whole rack; the master starts making new copies at once, and a new copy shines green for a moment.",
           "goal": "safe",
           "task": "Fail a rack with rack-aware placement off, then turn it on, fail a rack again, and let the repairs finish.",
           "aspect_ratio": 1.68

@@ -3,8 +3,10 @@
 // count into the rate a server must carry.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, named, pick, slider, toggles, type ColorKey } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { card, deep, LOOK, TONE } from './look';
+import { COL, figure, guessFirst, named, pick, slider, tint, toggles, type ColorKey } from './kit';
 
 export interface Rung {
   what: string;
@@ -61,47 +63,63 @@ export function dailyRate(users: number, perUser: number, peak: number): { perDa
   return { perDay, mean, peak: mean * peak };
 }
 
-const W = 440;
+/** A made-up day of traffic with an average of 1 and a busiest moment of `peak`: one hump in the afternoon. */
+export function dayCurve(peak: number, steps = 96): number[] {
+  const hump = (k: number) => {
+    const v = Array.from({ length: steps }, (_, i) => Math.exp(k * (Math.cos((2 * Math.PI * (i / steps - 0.62))) - 1)));
+    const mean = v.reduce((a, b) => a + b, 0) / steps;
+    return v.map((x) => x / mean);
+  };
+  let [lo, hi] = [0, 80];
+  for (let n = 0; n < 30; n++) {
+    const k = (lo + hi) / 2;
+    if (Math.max(...hump(k)) < peak) lo = k;
+    else hi = k;
+  }
+  const day = hump(lo);
+  return [...day, day[0]];
+}
 
 export const FIGS = {
   'nanosecond-ladder': figure(['human'], (_ctx, t) => {
-    const rowH = 25;
-    const top = 30;
-    const H = top + LADDER.length * rowH + 30;
-    const f = frame(W, H, 2);
+    const rowH = 29;
+    const top = 48;
+    const H = top + LADDER.length * rowH + 28;
+    const f = LOOK.frame(400, H, 4);
     const g = svg('g');
     f.svg.append(g);
     let year: 2009 | 2026 = 2009;
     let human = false;
-    // Log axis: 0.1 ns to 1 s.
-    const x0 = 196;
-    const x1 = W - 12;
-    const lo = -1;
-    const hi = 9;
+    // Log axis: 0.1 ns to 1 s, a line for each power of ten.
+    const [x0, x1, lo, hi] = [12, 380, -1, 9];
     const X = (ns: number) => x0 + ((Math.log10(ns) - lo) / (hi - lo)) * (x1 - x0);
     const paint = () => {
-      const parts: SVGElement[] = [];
+      const parts: SVGElement[] = [svg('rect', { x: x0, y: 28, width: x1 - x0, height: H - 50, fill: '#ffffff', opacity: 0.4 })];
       const ticks: readonly (readonly [number, string])[] = human
         ? [[100, '1 s'], [6000, '1 min'], [360_000, '1 hour'], [8.64e6, '1 day'], [1e9, '4 months']]
         : [[1, '1 ns'], [1e3, '1 µs'], [1e6, '1 ms'], [1e9, '1 s']];
-      for (const [v, s] of ticks) {
-        parts.push(line(X(v), top - 6, X(v), H - 22, COL.grid, 1), small(X(v), H - 8, s, { anchor: 'middle', soft: true }));
-      }
+      for (let k = lo; k <= hi; k++) parts.push(line(X(10 ** k), 28, X(10 ** k), H - 22, TONE.ink, 0.8, { opacity: 0.16 }));
+      for (const [v, s] of ticks) parts.push(line(X(v), H - 24, X(v), H - 18, TONE.ink, 1.3), LOOK.soft(Math.min(X(v), v === 1e9 ? 392 : 400), H - 5, s, { anchor: v === 1e9 ? 'end' : 'middle' }));
       LADDER.forEach((r, i) => {
         const y = top + i * rowH;
         const ns = year === 2009 ? r.y2009 : r.y2026;
-        parts.push(small(x0 - 8, y + 12, r.what, { anchor: 'end' }));
+        parts.push(LOOK.ink(x0 + 4, y, r.what, { edge: '#edf3f7' }));
         if (ns === undefined) {
-          parts.push(small(x0 + 4, y + 12, 'not in the 2009 table', { soft: true }));
+          parts.push(LOOK.soft(x0 + 4, y + 13, 'not in the 2009 table'));
           return;
         }
         const w = Math.max(2, X(ns) - x0);
-        parts.push(svg('rect', { x: x0, y: y + 3, width: w, height: 13, rx: 2, fill: COL[r.color], opacity: 0.85 }));
+        parts.push(svg('rect', { x: x0, y: y + 4, width: w, height: 11, fill: COL[r.color] }));
+        // Where it stood in 2009, when that is somewhere else.
+        const was = year === 2026 && r.y2009 !== undefined && Math.abs(Math.log10(r.y2009 / ns)) > 0.15 ? r.y2009 : undefined;
+        if (was) parts.push(svg('path', { d: `M${x0 + w},${y + 9.5}H${X(was)}`, stroke: COL[r.color], 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }), line(X(was), y + (was < ns ? 5 : 3), X(was), y + (was < ns ? 14 : 16), was < ns ? '#ffffff' : COL[r.color], 2.4));
         const say = human ? sayHuman((ns * HUMAN) / 1e9) : sayNs(ns);
-        const inside = w > 70;
-        parts.push(small(inside ? x0 + w - 4 : x0 + w + 4, y + 13, say, { anchor: inside ? 'end' : undefined, fill: inside ? COL.paper : COL.ink, bold: true }));
+        const right = Math.max(x0 + w, was ? X(was) : 0);
+        const over = right > 320;
+        parts.push(LOOK.ink(over ? x1 - 2 : right + 6, over ? y : y + 14, say, { anchor: over ? 'end' : 'start', color: LOOK.deep(COL[r.color]), edge: '#edf3f7' }));
       });
-      parts.push(small(x0, 16, human ? 'If a main memory reference took one second' : year === 2009 ? 'Dean\'s table, 2009 (each line ten times the last)' : 'Ordinary servers, 2026 (each line ten times the last)', { bold: true }));
+      parts.push(LOOK.ink(x0, 18, human ? 'If a main memory reference took one second' : year === 2009 ? 'Dean\'s table, 2009' : 'Ordinary servers, 2026', { as: 'title' }));
+      if (year === 2026 && !human) parts.push(line(300, 14, 300, 6, TONE.soft, 2.4), LOOK.soft(306, 15, 'was in 2009'));
       redraw(g, ...parts);
       const at = (what: string) => {
         const r = LADDER.find((x) => x.what === what)!;
@@ -125,7 +143,7 @@ export const FIGS = {
   }),
 
   'nanosecond-estimate': figure(['guess'], (_ctx, t) => {
-    const f = frame(W, 172, 3);
+    const f = LOOK.frame(400, 296, 3);
     const g = svg('g');
     f.svg.append(g);
     let users = 1e6;
@@ -141,12 +159,27 @@ export const FIGS = {
         ['÷ 10⁵ seconds (a day is 86,400)', `${big(r.mean)} a second`, 'request'],
         [`× peak over average (${peak})`, `${big(r.peak)} a second`, 'busy'],
       ];
-      const parts: SVGElement[] = [];
+      const parts: SVGElement[] = [card(12, 10, 376, 136)];
       rows.forEach(([a, b, c], i) => {
-        const y = 28 + i * 32;
-        parts.push(small(20, y, a, { soft: i < 2 }), small(W - 20, y, i >= 2 && !open() ? '?' : b, { anchor: 'end', bold: true, fill: COL[c] }));
-        if (i === 1 || i === 3) parts.push(line(20, y + 10, W - 20, y + 10, COL.grid, 1));
+        const y = 31 + i * 26;
+        parts.push(LOOK.soft(24, y, a, { color: TONE.ink }), LOOK.ink(376, y, i >= 2 && !open() ? '?' : b, { anchor: 'end', color: deep(c), as: i > 2 ? 'title' : 'name' }));
+        if (i === 1 || i === 2) parts.push(line(24, y + 8, 376, y + 8, tint(TONE.ink, 0.2), 1));
       });
+      // The same day as a curve: its average is the rate above, its top the peak. The shape is made up; its proportions are not.
+      const [x, y, w, h] = [24, 178, 352, 90];
+      const day = dayCurve(peak);
+      const Y = (v: number) => y + h - (v / Math.max(2, peak)) * (h - 6);
+      const pts = day.map((v, i): [number, number] => [x + (i / (day.length - 1)) * w, Y(v)]);
+      parts.push(
+        svg('rect', { x, y, width: w, height: h, fill: '#ffffff', opacity: 0.45 }),
+        svg('path', { d: `${pathOf(pts)}L${x + w},${y + h}L${x},${y + h}Z`, fill: tint(COL.busy, 0.22) }),
+        svg('path', { d: pathOf(pts), fill: 'none', stroke: COL.busy, 'stroke-width': 2.4 }),
+        line(x, Y(1), x + w, Y(1), COL.request, 1.6, { 'stroke-dasharray': '5 4' }),
+        line(x, y + h, x + w, y + h, TONE.ink, 1.3), line(x + 0.62 * w, Y(peak), x + w - (open() ? 76 : 36), Y(peak), COL.busy, 1.3),
+        LOOK.ink(x, y - 8, 'Requests a second over one day'),
+        LOOK.soft(x, y + h + 17, 'midnight'), LOOK.soft(x + w / 2, y + h + 17, 'noon', { anchor: 'middle' }), LOOK.soft(x + w, y + h + 17, 'midnight', { anchor: 'end' }),
+        LOOK.ink(x + 4, Y(1) - 6, open() ? `average ${big(r.mean)}` : 'average', { color: deep('request'), edge: '#eef3f7' }),
+        LOOK.ink(x + w - 4, Math.max(y + 11, Y(peak) + 4), open() ? `peak ${big(r.peak)}` : 'peak', { anchor: 'end', color: deep('busy') }));
       redraw(g, ...parts);
       if (open()) {
         f.readout.textContent = `${big(r.perDay)} requests a day is about ${big(r.mean)} a second on average. Build for the peak, about ${big(r.peak)} a second, not the average.`;

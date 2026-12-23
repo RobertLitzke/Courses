@@ -50,27 +50,27 @@ export function lineChart(into: SVGElement, o: ChartOptions): LineChart {
   into.append(node);
   const axes = svg('g', {});
   for (const v of o.yTicks ?? []) {
-    axes.append(svg('line', { x1: o.x, y1: py(v), x2: o.x + o.w, y2: py(v), stroke: o.colors.grid, 'stroke-width': 1 }));
-    axes.append(text(o.x - 4, py(v) + 3, fmt(v, 'y'), { anchor: 'end', fill: o.colors.soft, size: 9.5 }));
+    axes.append(svg('line', { x1: o.x, y1: py(v), x2: o.x + o.w, y2: py(v), stroke: o.colors.grid, 'stroke-width': 0.8 }));
+    axes.append(text(o.x - 6, py(v) + 4, fmt(v, 'y'), { anchor: 'end', fill: o.colors.soft }));
   }
-  for (const v of o.xTicks ?? []) axes.append(text(px(v), o.y + o.h + 12, fmt(v, 'x'), { anchor: 'middle', fill: o.colors.soft, size: 9.5 }));
-  axes.append(svg('path', { d: `M${o.x},${o.y} V${o.y + o.h} H${o.x + o.w}`, fill: 'none', stroke: o.colors.ink, 'stroke-width': 1.2 }));
-  if (o.xLabel) axes.append(text(o.x + o.w, o.y + o.h + 24, o.xLabel, { anchor: 'end', fill: o.colors.soft, size: 10 }));
-  if (o.yLabel) axes.append(text(o.x, o.y - 6, o.yLabel, { fill: o.colors.soft, size: 10 }));
+  for (const v of o.xTicks ?? []) axes.append(text(px(v), o.y + o.h + 17, fmt(v, 'x'), { anchor: 'middle', fill: o.colors.soft }));
+  axes.append(svg('path', { d: `M${o.x},${o.y} V${o.y + o.h} H${o.x + o.w}`, fill: 'none', stroke: o.colors.ink, 'stroke-width': 1.3 }));
+  if (o.xLabel) axes.append(text(o.x + o.w, o.y + o.h + 33, o.xLabel, { anchor: 'end', fill: o.colors.soft }));
+  if (o.yLabel) axes.append(text(o.x, o.y - 8, o.yLabel, { fill: o.colors.ink, bold: true }));
   const live = svg('g', {});
   node.append(axes, live);
 
   function draw(series: readonly Series[], marks: readonly { x: number; label?: string; color: string }[] = []) {
     while (live.firstChild) live.firstChild.remove();
     for (const m of marks) {
-      live.append(svg('line', { x1: px(m.x), y1: o.y, x2: px(m.x), y2: o.y + o.h, stroke: m.color, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
-      if (m.label) live.append(text(px(m.x) + 3, o.y + 10, m.label, { fill: m.color, size: 9.5 }));
+      live.append(svg('line', { x1: px(m.x), y1: o.y, x2: px(m.x), y2: o.y + o.h, stroke: m.color, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }));
+      if (m.label) live.append(text(px(m.x) + 3, o.y + 13, m.label, { fill: m.color }));
     }
     for (const s of series) {
       const pts = s.points.filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
       if (!pts.length) continue;
       const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' ');
-      live.append(svg('path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2, ...(s.dashed ? { 'stroke-dasharray': '5 3' } : {}) }));
+      live.append(svg('path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2.4, 'stroke-linejoin': 'round', ...(s.dashed ? { 'stroke-dasharray': '5 3' } : {}) }));
     }
   }
   return { node, draw, px, py };

@@ -4,8 +4,9 @@
 // the paper's terabyte sort as a JSON scale chart.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, named, player, slider, tint, toggles } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { card, deep, LOOK, TONE } from './look';
+import { COL, figure, named, player, slider, tint, toggles } from './kit';
 
 export interface JobSetup {
   workers?: number;
@@ -167,64 +168,59 @@ export function runJob(o: JobSetup = {}): Job {
   return { runs, finish: t, mapsDone, spent, wasted };
 }
 
-const W = 420;
-const H = 268;
 const AXIS_MAX = 125;
+const healthy = runJob().finish;
 
 export const FIGS = {
   'mapreduce-job': figure(['backup'], (ctx, t) => {
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 330, 4);
     const g = svg('g');
     f.svg.append(g);
     let now = 0;
     let set = { slow: true, kill: false, backups: false };
     let job = runJob({ slow: set.slow, killAt: set.kill ? 25 : null, backups: set.backups });
-    const x0 = 64;
-    const x1 = W - 12;
-    const top = 26;
-    const rowH = 10.5;
+    const [x0, x1, top, rowH] = [72, 388, 34, 11.4];
     const X = (s: number) => x0 + (Math.min(s, AXIS_MAX) / AXIS_MAX) * (x1 - x0);
+    const floor = top + 20 * rowH;
 
     const paint = () => {
-      const parts: SVGElement[] = [];
-      parts.push(small(x0 - 5, 12, 'Worker', { soft: true, anchor: 'end' }), small(x0 + 4, 12, `time ${Math.round(now)} s`));
+      const parts: SVGElement[] = [svg('rect', { x: x0, y: top, width: x1 - x0, height: 20 * rowH, fill: '#ffffff', opacity: 0.45 })];
+      for (let s = 20; s <= AXIS_MAX; s += 20) parts.push(line(X(s), top, X(s), floor, TONE.ink, 0.8, { opacity: 0.16 }));
       for (let w = 0; w < 20; w++) {
         const y = top + w * rowH;
-        const name = w === SLOW_WORKER && set.slow ? 'slow disk' : w === KILLED_WORKER && set.kill ? 'dies' : `${w + 1}`;
-        parts.push(small(x0 - 5, y + 8, name, { anchor: 'end', soft: !(w === SLOW_WORKER && set.slow) && !(w === KILLED_WORKER && set.kill), fill: (w === SLOW_WORKER && set.slow) || (w === KILLED_WORKER && set.kill) ? COL.error : undefined }));
-        parts.push(line(x0, y + rowH - 0.5, x1, y + rowH - 0.5, COL.grid, 0.6));
+        const odd = w === SLOW_WORKER && set.slow ? 'slow disk' : w === KILLED_WORKER && set.kill ? 'dies' : '';
+        // Every fifth row is numbered; the ones in trouble are named.
+        const near = (r: number, on: boolean) => on && Math.abs(r - w) < 2;
+        if (odd) parts.push(svg('rect', { x: x0, y, width: x1 - x0, height: rowH, fill: tint(COL.error, 0.1) }), LOOK.ink(x0 - 6, y + 10, odd, { anchor: 'end', color: deep('error') }));
+        else if ((w === 0 || w % 5 === 4) && !near(SLOW_WORKER, set.slow) && !near(KILLED_WORKER, set.kill)) parts.push(LOOK.soft(x0 - 6, y + 10, `${w ? '' : 'worker '}${w + 1}`, { anchor: 'end' }));
       }
       for (const r of job.runs) {
         if (r.start >= now) continue;
-        const y = top + r.worker * rowH + 1;
+        const y = top + r.worker * rowH + 1.4;
         const end = Math.min(r.end, now);
         const finished = r.end <= now;
         const col = r.kind === 'map' ? COL.request : COL.write;
         const bad = finished && (r.fate === 'killed' || r.fate === 'lost');
         const gone = finished && r.fate === 'cancelled';
-        const attrs: Record<string, string | number> = {
-          x: X(r.start) + 0.6, y, width: Math.max(0.8, X(end) - X(r.start) - 1.2), height: rowH - 3, rx: 1.5,
-          fill: gone ? COL.paper : bad ? tint(COL.error, 0.35) : r.backup ? tint(col, 0.45) : col,
-          stroke: bad ? COL.error : gone ? COL.soft : col, 'stroke-width': 0.8,
-        };
-        if (gone) attrs['stroke-dasharray'] = '2 1.5';
-        parts.push(svg('rect', attrs));
+        const [x, w] = [X(r.start) + 0.6, Math.max(0.8, X(end) - X(r.start) - 1.2)];
+        parts.push(svg('rect', {
+          x, y, width: w, height: rowH - 2.8,
+          fill: gone ? '#f7fafc' : bad ? '#f3d3ce' : r.backup ? tint(col, 0.35) : col,
+          stroke: bad ? COL.error : gone ? COL.soft : col, 'stroke-width': r.backup || bad || gone ? 1.2 : 0.6, ...(gone ? { 'stroke-dasharray': '3 2' } : {}),
+        }));
+        // Lost work is struck through, so it is not told by its color alone.
+        if (bad) parts.push(line(x, y + rowH - 2.8, x + w, y, COL.error, 1.3));
       }
-      // Time axis.
-      const ay = top + 20 * rowH + 4;
-      parts.push(line(x0, ay, x1, ay, COL.ink, 1));
-      for (let s = 0; s <= AXIS_MAX; s += 20) parts.push(line(X(s), ay, X(s), ay + 3, COL.ink, 1), small(X(s), ay + 13, `${s}`, { anchor: 'middle', soft: true }));
-      parts.push(small(x1, ay + 25, 'seconds', { anchor: 'end', soft: true }));
-      parts.push(line(X(now), top - 4, X(now), ay, COL.ink, 1, { 'stroke-dasharray': '2 2' }));
-      if (now >= job.finish) parts.push(line(X(job.finish), top - 8, X(job.finish), ay, COL.answer, 2), label(X(job.finish) + (job.finish > 90 ? -4 : 4), top - 10, `done at ${Math.round(job.finish)} s`, { fill: COL.answer, size: 'small', anchor: job.finish > 90 ? 'end' : undefined }));
-      // Key.
-      const ky = ay + 25;
+      parts.push(line(x0, floor, x1, floor, TONE.ink, 1.3));
+      for (let s = 0; s <= AXIS_MAX; s += 20) parts.push(line(X(s), floor, X(s), floor + 5, TONE.ink, 1.3), LOOK.soft(X(s), floor + 18, s ? `${s}` : '0 s', { anchor: 'middle' }));
+      if (now > 0 && now < job.finish) parts.push(line(X(now), top - 4, X(now), floor, TONE.ink, 1.3));
+      if (now >= healthy) parts.push(line(X(healthy), top - 4, X(healthy), floor, TONE.soft, 1.3, { 'stroke-dasharray': '4 3' }), LOOK.soft(X(healthy) - 5, 24, `healthy run ${Math.round(healthy)} s`, { anchor: 'end' }));
+      if (now >= job.finish) parts.push(line(X(job.finish), top - 8, X(job.finish), floor, COL.answer, 2.6), LOOK.ink(X(job.finish) + (job.finish > 90 ? -5 : 5), 24, `done at ${Math.round(job.finish)} s`, { color: deep('answer'), as: 'title', anchor: job.finish > 90 ? 'end' : 'start' }));
+      const key = (x: number, y: number, a: Record<string, string | number>, words: string) => [svg('rect', { x, y: y - 9, width: 13, height: 9, 'stroke-width': 1.2, ...a }), LOOK.soft(x + 18, y, words)];
+      const ky = floor + 38;
       parts.push(
-        svg('rect', { x: x0, y: ky - 7, width: 10, height: 7, fill: COL.request }), small(x0 + 14, ky, 'map'),
-        svg('rect', { x: x0 + 46, y: ky - 7, width: 10, height: 7, fill: COL.write }), small(x0 + 60, ky, 'reduce'),
-        svg('rect', { x: x0 + 104, y: ky - 7, width: 10, height: 7, fill: tint(COL.request, 0.45) }), small(x0 + 118, ky, 'backup copy'),
-        svg('rect', { x: x0 + 184, y: ky - 7, width: 10, height: 7, fill: tint(COL.error, 0.35), stroke: COL.error, 'stroke-width': 0.8 }), small(x0 + 198, ky, 'lost'),
-      );
+        ...key(12, ky, { fill: COL.request }, 'map'), ...key(66, ky, { fill: COL.write }, 'reduce'), ...key(136, ky, { fill: tint(COL.request, 0.35), stroke: COL.request }, 'backup'), ...key(210, ky, { fill: '#f7fafc', stroke: COL.soft, 'stroke-dasharray': '3 2' }, 'stopped'),
+        ...key(288, ky, { fill: '#f3d3ce', stroke: COL.error }, 'lost, redone'), line(288, ky, 301, ky - 9, COL.error, 1.3));
       redraw(g, ...parts);
 
       const maps = job.runs.filter((r) => r.kind === 'map' && r.fate === 'done' && r.end <= now).length;
@@ -249,55 +245,47 @@ export const FIGS = {
   }),
 
   'mapreduce-index': () => {
-    const w = 420;
-    const h = 250;
-    const s = still(w, h);
+    const s = LOOK.still(400, 330);
     const parts: SVGElement[] = [];
     const docs = [
-      { id: 'd1', text: 'rain in seattle', out: ['rain d1', 'in d1', 'seattle d1'] },
-      { id: 'd2', text: 'seattle coffee', out: ['seattle d2', 'coffee d2'] },
-      { id: 'd3', text: 'coffee in the rain', out: ['coffee d3', 'in d3', 'the d3', 'rain d3'] },
+      { id: 'd1', text: ['rain in', 'seattle'], out: ['rain', 'in', 'seattle'] },
+      { id: 'd2', text: ['seattle', 'coffee'], out: ['seattle', 'coffee'] },
+      { id: 'd3', text: ['coffee in', 'the rain'], out: ['coffee', 'in', 'the', 'rain'] },
     ];
     const reducers = [
-      { name: 'Reduce task 1', words: ['coffee  d2 d3', 'in  d1 d3'] },
-      { name: 'Reduce task 2', words: ['rain  d1 d3', 'seattle  d1 d2', 'the  d3'] },
+      { name: 'Reduce task 1', y: 58, trunk: 256, color: COL.write, words: [['coffee', 'd2 d3'], ['in', 'd1 d3']] },
+      { name: 'Reduce task 2', y: 176, trunk: 242, color: TONE.ink, words: [['rain', 'd1 d3'], ['seattle', 'd1 d2'], ['the', 'd3']] },
     ];
-    parts.push(
-      label(60, 14, 'Input', { bold: true, anchor: 'middle' }),
-      label(190, 14, 'Map', { bold: true, anchor: 'middle' }),
-      label(338, 14, 'Reduce', { bold: true, anchor: 'middle' }),
-    );
-    docs.forEach((d, i) => {
-      const y = 28 + i * 70;
-      parts.push(svg('rect', { x: 6, y, width: 108, height: 40, rx: 3, fill: tint(COL.data, 0.12), stroke: COL.data }));
-      parts.push(small(12, y + 14, d.id, { bold: true }), small(12, y + 29, `"${d.text}"`));
-      parts.push(line(116, y + 20, 132, y + 20, COL.soft, 1.2));
-      parts.push(svg('rect', { x: 134, y: y - 4, width: 112, height: 12 + d.out.length * 11, rx: 3, fill: COL.paper, stroke: COL.request }));
-      d.out.forEach((o, k) => parts.push(small(140, y + 7 + k * 11, o, { fill: COL.request })));
-    });
-    // Shuffle lines: each pair goes to the reduce task its word hashes to.
+    const heads: [number, string, string][] = [[12, 'Input', 'one page each'], [122, 'Map', 'word, page'], [276, 'Reduce', 'word, all its pages']];
+    for (const [x, a, b] of heads) parts.push(LOOK.ink(x, 20, a, { as: 'title' }), LOOK.soft(x, 36, b));
+    // Each pair goes to the reduce task its word hashes to, along that task's own road.
     const target = (word: string) => (['coffee', 'in'].includes(word) ? 0 : 1);
-    docs.forEach((d, i) => {
-      d.out.forEach((o, k) => {
-        const y = 28 + i * 70 + 4 + k * 11;
-        const r = target(o.split(' ')[0]);
-        const ty = 58 + r * 100 + 10;
-        parts.push(line(246, y, 280, ty, COL.soft, 0.7, { opacity: 0.8 }));
+    const ends: [number, number][] = [[1e9, 0], [1e9, 0]];
+    let y = 48;
+    docs.forEach((d) => {
+      const h = 8 + d.out.length * 18;
+      const mid = y + h / 2;
+      parts.push(card(12, mid - 24, 82, 48, 'data'), LOOK.ink(20, mid - 9, d.id, { color: deep('data') }), LOOK.soft(20, mid + 5, d.text[0]), LOOK.soft(20, mid + 18, d.text[1]));
+      parts.push(svg('path', { d: `M96,${mid}h22m-6,-4l6,4l-6,4`, fill: 'none', stroke: TONE.ink, 'stroke-width': 1.3 }), card(122, y, 92, h, 'request'));
+      d.out.forEach((word, k) => {
+        const ty = y + 17 + k * 18;
+        const r = target(word);
+        const to = reducers[r];
+        parts.push(LOOK.ink(130, ty, word, { color: deep('request') }), LOOK.soft(206, ty, d.id, { anchor: 'end' }));
+        parts.push(svg('path', { d: `M214,${ty - 4}H${to.trunk}`, fill: 'none', stroke: to.color, 'stroke-width': 1.6 }), svg('circle', { cx: to.trunk, cy: ty - 4, r: 2.8, fill: to.color }));
+        ends[r] = [Math.min(ends[r][0], ty - 4), Math.max(ends[r][1], ty - 4)];
       });
+      y += h + 14;
     });
     reducers.forEach((r, i) => {
-      const y = 46 + i * 100;
-      parts.push(svg('rect', { x: 280, y, width: 134, height: 22 + r.words.length * 12, rx: 3, fill: COL.paper, stroke: COL.write }));
-      parts.push(small(286, y + 13, r.name, { bold: true, fill: COL.write }));
-      r.words.forEach((x, k) => parts.push(small(286, y + 27 + k * 12, x)));
+      const at = r.y + 13;
+      parts.push(line(r.trunk, Math.min(ends[i][0], at), r.trunk, Math.max(ends[i][1], at), r.color, 1.6), svg('path', { d: `M${r.trunk},${at}H273m-6,-4l6,4l-6,4`, fill: 'none', stroke: r.color, 'stroke-width': 1.6 }));
+      parts.push(card(276, r.y - 4, 116, 30 + r.words.length * 18, 'write'), LOOK.ink(284, r.y + 13, r.name, { color: deep('write') }));
+      r.words.forEach(([a, b], k) => parts.push(LOOK.ink(284, r.y + 34 + k * 18, a), LOOK.soft(384, r.y + 34 + k * 18, b, { anchor: 'end' })));
     });
     parts.push(
-      small(190, 236, 'Map output: pairs on the worker’s own disk,', { anchor: 'middle', soft: true }),
-      small(190, 247, 'one file for each reduce task', { anchor: 'middle', soft: true }),
-      small(347, 236, 'Reduce output:', { anchor: 'middle', soft: true }),
-      small(347, 247, 'posting lists in GFS', { anchor: 'middle', soft: true }),
-      small(263, 30, 'shuffle', { anchor: 'middle', soft: true }),
-    );
+      LOOK.ink(12, 282, 'The shuffle'), LOOK.soft(84, 282, 'takes every pair for a word to one task.'),
+      LOOK.soft(12, 301, 'Map output waits on the worker\'s own disk, a file for each'), LOOK.soft(12, 315, 'reduce task. Reduce output, the posting lists, goes to GFS.'));
     redraw(s.svg, ...parts);
     return { node: s.node };
   },

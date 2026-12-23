@@ -1,0 +1,349 @@
+{
+ "title": "Astronomy, part 1",
+ "intro": "The settled star atlas look, carried through the second half of the course: charts on the pale blue sheet, the sky and bodies in space on the deep blue night.",
+ "items": [
+  {
+   "course": "astronomy",
+   "lesson": "ladder",
+   "id": "balmer-lines",
+   "title": "Balmer’s lines",
+   "purpose": "See that one number and a run of simple fractions gives the four measured lines, and that the same rule puts more lines beyond them, crowding to a limit.",
+   "now": "The four measured lines glow on a strip of spectrum against a marked edge, each with its fraction right below it. The fifth line, the one Balmer predicted, is now named.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "ladder",
+   "id": "rungs",
+   "title": "Hydrogen’s ladder",
+   "purpose": "Work out what the four visible lines have in common: they are falls of a middling size, and they all end on rung 2.",
+   "now": "Every fall you try now stays on the ladder, gathered by the rung it lands on, so the four colored ones line up on rung 2. All six rungs are named, and the packet of light shows its wavelength.",
+   "states": [
+    "click('They all end on the second rung');click('Lock it in');set(0,3);set(1,2);set(0,5);set(0,4)",
+    "click('They all end on the second rung');click('Lock it in');set(0,6);set(0,5);set(0,4);set(1,2);set(0,5);set(0,6);set(0,3)",
+    "click('They all end on the second rung');click('Lock it in');set(0,6);set(1,5)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "ladder",
+   "id": "strings",
+   "title": "Notes on a string",
+   "purpose": "See why only whole numbers of half-waves fit a string held at both ends, so only certain patterns are allowed.",
+   "now": "A fifth string shows two and a half half-waves missing the end, which is what the text says can’t happen. The others are drawn at several moments of one swing.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "clusters",
+   "id": "clusters",
+   "title": "A cluster ages",
+   "purpose": "Read a cluster’s age from where its main sequence stops: the heaviest stars leave first.",
+   "now": "The same diagram on the night sheet, with a pointer that shows where your cluster’s main sequence stops now, to bring to the dashed box.",
+   "states": [
+    "click('M67');click('Lock it in');set(0,8.04)",
+    "click('M67');click('Lock it in');set(0,8.04);click('Match M67');set(0,9.6)",
+    "click('M67');click('Lock it in');click('Match M67');set(0,8.9)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "clusters",
+   "id": "sun-life",
+   "title": "The Sun’s life",
+   "purpose": "Follow the Sun’s future across the diagram in order: swelling, settling, swelling again, shedding its layers, cooling.",
+   "now": "The stages are numbered 1 to 6 along the track, and the light scale it was missing is there.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "muons",
+   "id": "light-clock",
+   "title": "A clock made of light",
+   "purpose": "Work out why a moving clock runs slow: its light has a longer slanted path, and light goes at the same speed for everyone.",
+   "now": "The two clocks now run together: both lights move at the same speed, and you watch the train’s fall behind. The slant is true at every speed, where the old one was squeezed to fit.",
+   "states": [
+    "click('About half as fast');click('Lock it in');set(0,0.6);await wait(1500)",
+    "click('About half as fast');click('Lock it in');set(0,0.87);await wait(6000)",
+    "click('About half as fast');click('Lock it in');set(0,0.99);await wait(6000)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "muons",
+   "id": "muon-rain",
+   "title": "Muons down a mountain",
+   "marquee": true,
+   "purpose": "Work out that the count at the sea can’t be explained unless a fast clock runs slow.",
+   "now": "No guess: set the speed and the rule for clocks, and the rain falls. You can count the tracks that reach the sea, against the number Frisch and Smith really counted.",
+   "states": [
+    "await wait(3000)",
+    "set(0,0.98);await wait(300)",
+    "click('Moving clocks slow');await wait(900)",
+    "click('Moving clocks slow');set(0,0.995);await wait(2600)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "muons",
+   "id": "light-cone",
+   "title": "The light cone",
+   "purpose": "See what a flash can reach, what can have reached you, and why the rest can’t matter yet.",
+   "now": "The cones are drawn as the flash makes them, a ring that widens as time goes up. Same labels, larger.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "bending",
+   "id": "best-path",
+   "title": "The path the clock likes best",
+   "purpose": "Work out why a thrown ball takes the arc it does: height speeds its watch, speed slows it, and one arc has the best trade.",
+   "now": "The two effects are now drawn as bars, what height gives and what speed costs, with what is left over. The curve of totals no longer gives the answer before the guess: it is drawn as you try heights.",
+   "states": [
+    "click('About five metres up');click('Lock it in');set(0,3)",
+    "click('About five metres up');click('Lock it in');set(0,4.9)",
+    "click('About five metres up');click('Lock it in');set(0,3);set(0,9.5)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "bending",
+   "id": "eclipse-1919",
+   "title": "The eclipse of 1919",
+   "purpose": "See the pattern Eddington looked for: stars near the Sun pushed outward, and pushed more the closer they are.",
+   "now": "The same seven stars, larger, round an engraved corona, with a key you can read. The scale of the shifts is corrected to about 550 times.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "bending",
+   "id": "einstein-ring",
+   "title": "An Einstein ring",
+   "purpose": "See how bent light from one galaxy arrives from all round another, so it looks like a ring.",
+   "now": "The side view and what we see are now two clear parts, and the ring is large enough to look like the photographs.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "bending",
+   "id": "gps",
+   "title": "Clocks in orbit",
+   "purpose": "Work out that a satellite’s clock gains from height and loses from speed, and what the difference does to a map.",
+   "now": "The three amounts share one scale, with the distance your position would be out as the last line. The clock’s height is still to scale.",
+   "states": [
+    "click('About ten kilometres');click('Lock it in');set(0,20200)",
+    "click('About ten kilometres');click('Lock it in');set(0,20200);set(1,3.9)",
+    "click('About ten kilometres');click('Lock it in');set(0,36000);set(1,8)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "dead-stars",
+   "id": "two-per-rung",
+   "title": "Two to a rung",
+   "purpose": "See why squeezing electrons makes them push back: the rungs spread apart and the top pair has to move faster.",
+   "now": "The rungs are now spaced as physics says for a box this much narrower, and the top pair is picked out in both boxes.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "dead-stars",
+   "id": "dwarf",
+   "title": "Heavier is smaller",
+   "purpose": "Work out that a white dwarf shrinks as it gains mass, and why there is a mass at which it can’t hold.",
+   "now": "The size it started at stays as a dashed ring, so the shrinking shows, and the electrons’ speed runs along a marked edge up to light’s.",
+   "states": [
+    "click('It gets smaller');click('Lock it in');set(0,0.2)",
+    "click('It gets smaller');click('Lock it in');set(0,1.2)",
+    "click('It gets smaller');click('Lock it in');set(0,1.41)",
+    "click('It gets smaller');click('Lock it in');set(0,1.45)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "pulsars",
+   "id": "bell-chart",
+   "title": "Bell’s chart",
+   "purpose": "See what Bell saw: a smudge on the slow chart, and evenly spaced pulses when it was run fast.",
+   "now": "Same two traces, larger, with the time between two pulses measured on the chart.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "pulsars",
+   "id": "spin",
+   "title": "Spin them up",
+   "purpose": "Work out that something flashing thirty times a second must be far smaller and denser than a white dwarf.",
+   "now": "Both stars turn, and flash when a beam points our way. A line of spin rates below shows each one’s breaking point beside the Crab’s rate, but only after the guess, which the old one gave away.",
+   "states": [
+    "click('No, it would fly apart');click('Lock it in');set(0,-1.5);await wait(1200)",
+    "click('No, it would fly apart');click('Lock it in');set(0,0.2)",
+    "click('No, it would fly apart');click('Lock it in');set(0,1.48)",
+    "click('No, it would fly apart');click('Lock it in');set(0,3)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "star-stuff",
+   "id": "onion",
+   "title": "The last years of a heavy star",
+   "marquee": true,
+   "purpose": "Work out why a heavy star ends suddenly: each fuel lasts far less long than the one before, and iron gives nothing.",
+   "now": "No guess: run the clock down and watch the fires stack up inside the star, with how long each lasts beside it. At the end the iron core falls in and the rest is blown away.",
+   "states": [
+    "await wait(600)",
+    "set(0,-5.2);await wait(500)",
+    "set(0,2);await wait(500)",
+    "set(0,7.5);await wait(700)",
+    "set(0,7.5);await wait(3200)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "star-stuff",
+   "id": "origins",
+   "title": "Where the elements came from",
+   "purpose": "See which kinds of event made which elements, and that no single one made them all.",
+   "now": "The same table with letters large enough to read, gold ringed, and the count in the table’s own gap.",
+   "states": [
+    "click('Neutron stars colliding');click('Lock it in');click('Exploding heavy stars');click('Dying light stars')",
+    "click('Neutron stars colliding');click('Lock it in');click('Big Bang');click('Dying light stars');click('Exploding heavy stars');click('Exploding white dwarfs');click('Merging neutron stars');click('Cosmic rays')"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "dark-stars",
+   "id": "squash",
+   "title": "Squeeze it until light can’t leave",
+   "purpose": "Work out that any mass becomes a black hole if it is small enough, and how small that is for the Earth and the Sun.",
+   "now": "The radius now runs along a line past a city, a house and a marble. The answer, the size of the horizon, no longer shows before the guess.",
+   "states": [
+    "click('The size of a marble');click('Lock it in');set(0,2)",
+    "click('The size of a marble');click('Lock it in');set(0,-2.2)",
+    "click('The size of a marble');click('Lock it in');click('Squeeze the Sun');set(0,4.5)",
+    "click('The size of a marble');click('Lock it in');click('Squeeze the Sun')"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "dark-stars",
+   "id": "same-orbit",
+   "title": "Same mass, same orbit",
+   "purpose": "See that a black hole pulls no harder than a star of the same mass at the same distance.",
+   "now": "An arrow of the same length in both halves shows the pull on the Earth, which is why the orbits match.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "dark-stars",
+   "id": "tipping-cones",
+   "title": "Cones that tip",
+   "purpose": "See how light cones lean toward a black hole until, inside the horizon, every future leads in.",
+   "now": "The same five cones, larger, with the way to the center marked and the cone at the horizon explained.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "island",
+   "id": "shapley",
+   "title": "Shapley’s swarm",
+   "purpose": "Work out that the Sun is not at the middle: the clusters crowd to one side of our sky.",
+   "now": "A line through the Sun splits the sky in two, so the lopsidedness Shapley saw is in the drawing and not only in the words.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "island",
+   "id": "cepheid",
+   "title": "A standard candle",
+   "purpose": "Work out how far Andromeda is: the rhythm gives a star’s true brightness, and how faint it looks gives the distance.",
+   "now": "The same two steps, chart above and Hubble’s plate below, on the settled sheets with a key you can read.",
+   "states": [
+    "click('A quarter as bright');click('Lock it in');set(0,31.4)",
+    "click('A quarter as bright');click('Lock it in');set(0,31.4);set(1,6.4)",
+    "click('A quarter as bright');click('Lock it in');set(0,20);set(1,5)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "running",
+   "id": "expansion",
+   "title": "A patch that stretches",
+   "purpose": "Work out that when everything stretches evenly, every galaxy sees the rest moving away, so there is no center.",
+   "now": "The three homes are lettered on the patch, so you see where you are going to look from. The patch is larger and the galaxies look like galaxies.",
+   "states": [
+    "click('No: every galaxy would see the same');click('Lock it in');set(0,1)",
+    "click('No: every galaxy would see the same');click('Lock it in');click('Home: galaxy B')",
+    "click('No: every galaxy would see the same');click('Lock it in');click('Home: galaxy B');click('Home: galaxy C');set(0,1.6)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "running",
+   "id": "age",
+   "title": "From rate to age",
+   "purpose": "Work out that a slower expansion means an older universe, and that 1929’s rate made it younger than the Earth.",
+   "now": "The Earth’s age is carried up as a line the universe’s bar has to pass. The bars no longer stop at 16 billion years while the number goes on.",
+   "states": [
+    "click('Hubble’s distances to the galaxies');click('Lock it in');set(0,60)",
+    "click('Hubble’s distances to the galaxies');click('Lock it in');set(0,21.5)",
+    "click('Hubble’s distances to the galaxies');click('Lock it in');set(0,10)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "quasars",
+   "id": "flicker",
+   "title": "How big can it be?",
+   "purpose": "Work out that a source can’t flicker faster than light can cross it, so a quasar is tiny.",
+   "now": "How late the far side’s light arrives is now a length on the same days as the flickering, so you can see why a big source looks smooth.",
+   "states": [
+    "click('No more than a few light-days across');click('Lock it in');set(0,2.6)",
+    "click('No more than a few light-days across');click('Lock it in');set(0,1.4)",
+    "click('No more than a few light-days across');click('Lock it in');set(0,0.6)",
+    "click('No more than a few light-days across');click('Lock it in');set(0,0)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "quasars",
+   "id": "s2",
+   "title": "S2 round the center",
+   "purpose": "Work out the mass at the center of our galaxy from how fast one star goes round it.",
+   "now": "One year is picked out, with a line from where the star was to where your mass would put it, and Neptune’s orbit is drawn to the same scale.",
+   "states": [
+    "click('A few million Suns');click('Lock it in');set(0,2.5)",
+    "click('A few million Suns');click('Lock it in');set(0,4.3)",
+    "click('A few million Suns');click('Lock it in');set(0,9)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "dark-night",
+   "id": "olbers",
+   "title": "Why the night is dark",
+   "marquee": true,
+   "purpose": "Work out that a dark sky means a universe with a beginning: see out for ever and every line of sight ends on a star.",
+   "now": "No guess: one slider takes the whole sky from night to blazing. A line along the foot marks how far light has had time to come in our universe.",
+   "states": [
+    "set(0,10.14)",
+    "set(0,22.4)",
+    "set(0,23)",
+    "set(0,24.6)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "dark-night",
+   "id": "afterglow",
+   "title": "The afterglow cools",
+   "purpose": "Work out what became of the first light: the same glow curve, slid down to microwaves as the universe stretched.",
+   "now": "COBE’s dots, which gave the answer away, now appear after the guess. The bands are named above a larger curve.",
+   "states": [
+    "click('It has cooled into microwaves');click('Lock it in');set(0,7)",
+    "click('It has cooled into microwaves');click('Lock it in');set(0,8.5)",
+    "click('It has cooled into microwaves');click('Lock it in');set(0,10.14)"
+   ]
+  }
+ ]
+}

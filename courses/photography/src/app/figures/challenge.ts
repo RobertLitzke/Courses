@@ -26,6 +26,7 @@ import { stagePictures } from '../stage/pictures';
 import { stageRenderer } from '../stage/render';
 import { shoulder } from './after';
 import type { FigureContext, Options } from './kit';
+import { LOOK } from './look';
 
 export interface Panel extends Settings {
   label: string;
@@ -69,10 +70,18 @@ export const challengeDiagram = Object.assign(function challengeDiagram(_ctx: Fi
     const own = !stage ? PHOTOS.find((x) => x.id === (p.photo ?? options?.photo)) : undefined;
     const h = own ? Math.round((W * own.height) / own.width) : H;
     const canvas = el('canvas.shot', { width: W, height: h, role: 'img', 'aria-label': p.label }) as HTMLCanvasElement;
+    canvas.style.cssText = 'display:block;width:100%;height:auto;box-sizing:border-box;border:3px solid #fafaf9;box-shadow:0 1px 4px rgba(0,0,0,0.38);background:#8b8c8e';
     const settings = el('p.shot-settings');
-    return { p, canvas, settings, node: el('figure.challenge-panel', {}, el('p.challenge-label', {}, p.label), canvas, settings) };
+    settings.style.cssText = `margin:5px 0 0;font:600 0.72rem/1.35 var(--font);letter-spacing:0;color:${LOOK.color.soft};font-variant-numeric:tabular-nums`;
+    const name = el('p.challenge-label', {}, p.label);
+    name.style.cssText = `margin:0 0 5px;font:700 0.84rem/1.25 var(--font);letter-spacing:0;text-transform:none;color:${LOOK.color.ink}`;
+    const node = el('figure.challenge-panel', {}, name, canvas, settings);
+    node.style.margin = '0';
+    return { p, canvas, settings, node };
   });
-  const grid = el('div.challenge', {}, ...cells.map((c) => c.node));
+  // Side by side on the gray card, even on a phone: the comparison is the point.
+  const grid = el('div.challenge.fig-drawing', {}, ...cells.map((c) => c.node));
+  grid.style.cssText = `display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;padding:12px 10px 10px;margin:0;box-sizing:border-box;background:linear-gradient(${LOOK.paper[0]},${LOOK.paper[1]})`;
   const body = el('div.fig-body.challenge-body', {}, grid);
 
   if (stage) {
@@ -102,7 +111,7 @@ export const challengeDiagram = Object.assign(function challengeDiagram(_ctx: Fi
         c.settings.textContent = settingsLine(shot);
       }));
     }
-    const credits = [...used].map((id) => PHOTOS.find((p) => p.id === id)!).map((p) => el('p.challenge-credit', {}, credit(p)));
+    const credits = [...used].map((id) => PHOTOS.find((p) => p.id === id)!).map((p) => { const c = el('p.challenge-credit', {}, credit(p)); c.style.cssText = 'margin-top:6px;font-size:0.72rem'; return c; });
     body.append(...credits);
   }
   return { node: body, ready: Promise.all(waits).then(() => undefined) };

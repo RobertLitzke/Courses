@@ -1,0 +1,414 @@
+{
+ "title": "Clouds, part 1",
+ "intro": "Storms, wind, hurricanes, dust and the middle and high sky, redrawn in the gouache look.",
+ "items": [
+  {
+   "course": "clouds",
+   "lesson": "violent",
+   "id": "fuelSounding",
+   "title": "How much fuel the day has",
+   "purpose": "Work out that damper air near the ground, not only heat, multiplies a storm’s fuel, by comparing the area between the bubble’s curve and the air’s.",
+   "now": "Redrawn on the pale ground with the fuel as one orange area. The old numbers gave less than three times the fuel and contradicted the answer, so the damp air is now changed from 8 to 16 °C, which gives four times.",
+   "states": [
+    "click('Roughly doubles');click('Bring in the damp air')",
+    "click('Roughly doubles');click('Bring in the damp air');set(0,34);set(1,24)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "violent",
+   "id": "stormRecipe",
+   "title": "Three layers over the Plains",
+   "purpose": "See which three streams of air meet over the Plains, where each comes from, and which one lies on top of which.",
+   "now": "Redrawn with three broad strokes of air over the Plains, each in its own color and at its own height, so the order of the layers reads at once.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "violent",
+   "id": "capDay",
+   "title": "Breaking the cap",
+   "purpose": "Work out why a middling cap makes a worse storm than none or a strong one: it saves the day’s fuel and still gives way.",
+   "now": "Redrawn as one day under a painted lid. With no cap it now shows the showers its words speak of, and the task asks for a cap that holds and then breaks.",
+   "states": [
+    "click('A middling cap');click('Run the day');set(0,0)",
+    "click('A middling cap');click('Run the day');set(0,2)",
+    "click('A middling cap');click('Run the day');set(0,4)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "violent",
+   "id": "stormSorter",
+   "title": "What wind shear does to a storm",
+   "purpose": "Work out why the same fuel gives a short storm in still air and a long-lived one in sheared air, from where the rain falls against the updraft.",
+   "now": "Redrawn with painted storms whose rain falls beside or into the updraft. The wind arrows now sit at the heights they stand for.",
+   "states": [
+    "click('Much the same');click('Add the wind')",
+    "click('Much the same');click('Add the wind');set(1,45)",
+    "click('Much the same');click('Add the wind');set(0,1000);set(1,60)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "violent",
+   "id": "hailstone",
+   "title": "The biggest stone an updraft can hold",
+   "marquee": true,
+   "purpose": "Work out how the size of hail depends on the speed of the updraft: a stone grows until it falls faster than the air rises.",
+   "now": "A marquee: the storm’s side is taken off and a stone rides up and falls back, gaining a coat each trip, and stands cut in half on the right. It no longer asks for a guess.",
+   "states": [
+    "set(0,30);f.querySelector('.fig-controls').dispatchEvent(new Event('change'));await wait(1800)",
+    "set(0,45)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "hurricane",
+   "id": "tradeWinds",
+   "title": "The loop behind the trade winds",
+   "purpose": "Follow one loop of air from the rising belt at the equator to the sinking belt at 30° and back along the sea, and see that both halves of the Earth have one.",
+   "now": "Redrawn as one slice from 30° N to 30° S with broad strokes of air, so both loops can be followed right round.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "hurricane",
+   "id": "heatEngine",
+   "title": "The heat engine",
+   "marquee": true,
+   "purpose": "Work out the two things a hurricane needs, a hot sea and little change of wind with height, and see the storm tighten or come apart as either changes.",
+   "now": "A marquee: a storm seen from above that tightens or comes apart as the sea and the wind change. It no longer asks for a guess.",
+   "states": [
+    "set(0,30);set(1,5);await wait(900)",
+    "set(0,30);set(1,20);await wait(900)",
+    "set(0,30);set(1,45);await wait(900)",
+    "set(0,24);await wait(900)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "hurricane",
+   "id": "shipThrough",
+   "title": "A ship through the storm",
+   "purpose": "Work out the order in which a ship meets the storm: falling barometer, rising wind, calm, then the same wind from the other side.",
+   "now": "Redrawn with the ship under the storm and the barometer and wind on the same scale of distance below it.",
+   "states": [
+    "set(0,-35)",
+    "set(0,0)",
+    "set(0,90)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "hurricane",
+   "id": "hurricaneBelt",
+   "title": "Where they form and where they go",
+   "purpose": "Work out from a map why hurricanes start in two belts beside the equator but not on it, and which way they are steered.",
+   "now": "Redrawn on real coastlines, with the two belts beside the equator and broad arrows for the paths.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "hurricane",
+   "id": "surge",
+   "title": "Storm surge on two coasts",
+   "purpose": "Work out why the same wind piles the sea higher over a shallow shelf than a steep one.",
+   "now": "Redrawn with the sea piled against the shore and a house to scale, so the height of the surge can be judged.",
+   "states": [
+    "click('The same: it is the same wind');click('Send it to the shallow coast')",
+    "click('The same: it is the same wind');click('Send it to the shallow coast');set(0,76)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "latent",
+   "title": "Why a cloudy bubble keeps rising",
+   "purpose": "Compare three temperatures at one height, 2 km, to see that a bubble keeps rising only because it turned to cloud.",
+   "now": "Redrawn as one painted cloud with its three temperatures on the same level.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "tropopause",
+   "title": "The ceiling of the weather",
+   "purpose": "Work out why a storm’s top stops and spreads where the air stops getting colder with height.",
+   "now": "Redrawn with the storm’s flat top meeting the level where the air stops getting colder, on one scale of height.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "storm",
+   "title": "An hour in a storm’s life",
+   "purpose": "Work out what ends a thunderstorm by watching its own cold downdraft spread under the warm air that feeds it.",
+   "now": "Redrawn as one painted storm through its hour, with a Play button and the cold air spreading under it in blue.",
+   "states": [
+    "click('It rains out all its water');click('Run the storm');set(0,12)",
+    "click('It rains out all its water');click('Run the storm');set(0,30)",
+    "click('It rains out all its water');click('Run the storm');set(0,52)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "charge",
+   "title": "Where a storm keeps its charge",
+   "purpose": "See which charge ends up where in the cloud, and why: light ice goes up, heavy soft hail stays in the middle.",
+   "now": "Redrawn on the dark ground with large charges, and with the ground’s own charge under the storm.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "flash",
+   "title": "Counting to the thunder",
+   "purpose": "Work out how far away a strike is from the seconds between the flash and the thunder.",
+   "now": "Redrawn at dusk: a bright bolt, and the sound spreading as a ring that reaches you on the count.",
+   "states": [
+    "set(0,6);click('Strike');await wait(150)",
+    "set(0,6);click('Strike');await wait(2300)",
+    "set(0,3);click('Strike');await wait(3000)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "mamma",
+   "title": "Pouches under the anvil",
+   "purpose": "See mammatus as convection upside down: cold cloudy air sinks from a flat base and the pouches swell the more it sinks.",
+   "now": "Redrawn in low evening light, with pouches that swell from the anvil’s flat base.",
+   "states": [
+    "set(0,0.45)",
+    "set(0,1)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "giants",
+   "id": "lookAlike",
+   "title": "Look-alikes in photos",
+   "purpose": "Find the one clue in two real photos that tells a cloud from the one it is taken for.",
+   "now": "Unchanged: it is two real photos side by side, with no drawing in it.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "east-wind",
+   "id": "dustWall",
+   "title": "A wall of dust",
+   "purpose": "Work out why a storm whose rain never lands blows harder: what evaporates chills the air that comes down.",
+   "now": "Redrawn with a billowing wall of dust whose height, like the cloud’s, is to scale.",
+   "states": [
+    "click('Stronger');click('Raise the base')",
+    "click('Stronger');click('Raise the base');click('Wet after rain')"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "east-wind",
+   "id": "downslope",
+   "title": "Sinking air warms",
+   "purpose": "Work out how warm and dry air gets as it sinks, 10 °C a kilometre, with no heat added.",
+   "now": "Redrawn as one purple slope with the air shrinking and reddening as it sinks, and bars for its temperature and humidity.",
+   "states": [
+    "click('About 20 °C');click('Let it sink');set(0,800)",
+    "click('About 20 °C');click('Let it sink');set(0,0)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "east-wind",
+   "id": "gorgeGap",
+   "title": "Wind through the Gorge",
+   "purpose": "Work out how a small difference in pressure across the mountains drives a strong wind through the one gap in them.",
+   "now": "Redrawn as a map with a painted range, one gap, and a wind that widens with the difference in pressure.",
+   "states": [
+    "set(0,9)",
+    "click('Late summer');set(0,6)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "east-wind",
+   "id": "santaAna",
+   "title": "The Santa Ana",
+   "purpose": "Follow the same air from the high desert to the coast and see it arrive hotter and far drier.",
+   "now": "Redrawn as one unbroken stroke of air from the high desert to the coast, hotter in color as it sinks.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "wind",
+   "id": "pressureMap",
+   "title": "Reading a pressure map",
+   "purpose": "Read the push on the air from the lines of a pressure map: straight across them, high to low, harder where they crowd.",
+   "now": "Redrawn from a real pressure pattern, so the lines and the pushes agree everywhere, and the arrows are thickest where the lines crowd.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "wind",
+   "id": "turntable",
+   "title": "The ball on the turntable",
+   "purpose": "Work out that a straight path looks curved to anyone riding a turning floor, right or left by the way it turns.",
+   "now": "Redrawn with the ball shown at equal times and a door it is rolled at, so it is plain from on board that the room turned and nothing pushed the ball.",
+   "states": [
+    "set(0,0.15)",
+    "set(0,0.15);click('Riding the turntable')",
+    "set(0,-0.2);click('Riding the turntable')"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "wind",
+   "id": "spinLatitude",
+   "title": "How much the ground turns",
+   "purpose": "Compare how far the ground turns under you in a day at the pole, in Washington and at the equator.",
+   "now": "Redrawn with a dial for each place, filled by how far the ground turns there in a day.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "wind",
+   "id": "windBalance",
+   "title": "Push, turn and friction",
+   "purpose": "Work out why wind blows along the lines and not into the low, and how friction lets it lean in.",
+   "now": "Redrawn with broad strokes of air and a line for the average path, since with no friction the air swings to and fro. Once friction is on, the push, the turn and the friction are drawn as arrows. The speed it gave at half spin was wrong and is fixed.",
+   "states": [
+    "click('Straight into the low');click('Let the Earth turn')",
+    "click('Straight into the low');click('Let the Earth turn');set(0,0.25)",
+    "click('Straight into the low');click('Let the Earth turn');set(1,0.4)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "wind",
+   "id": "lowHigh",
+   "title": "A low and a high",
+   "purpose": "Match the way air turns round a low and a high, seen from above, to what it does up and down, and so to rain or clear sky.",
+   "now": "Redrawn with the view from above over the view from the side, in the same red and blue.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "wind",
+   "id": "jetStream",
+   "title": "The jet stream, winter and summer",
+   "purpose": "See why Washington’s storms come in winter: the river of fast wind that carries them has moved south.",
+   "now": "Redrawn on real coastlines. The winter stream now reaches the coast at Washington and Oregon, as its label says; before it crossed at California.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "middle-sky",
+   "id": "freezing",
+   "title": "What clouds are made of, by height",
+   "purpose": "Read off the temperature at any height and with it whether a cloud there is water, ice or both.",
+   "now": "Redrawn as one painted column of air, water at the bottom and ice at the top, with the temperature at every height.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "middle-sky",
+   "id": "edges",
+   "title": "Sharp edge, feathery edge",
+   "purpose": "Work out why a low cloud has a crisp edge and a high one a feathery edge from the size, number and staying power of its bits.",
+   "now": "Redrawn with two large lenses, one on a heap’s edge and one on a mare’s tail.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "middle-sky",
+   "id": "nameGrid",
+   "title": "Six names from two parts",
+   "purpose": "Build a cloud’s name from its height and its texture.",
+   "now": "Redrawn as six small painted skies, darker with height, each showing what its name says.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "middle-sky",
+   "id": "overturn",
+   "title": "A layer turning over",
+   "purpose": "Work out why a layer of cloud breaks into lumps: its top cools, chilled air sinks between and warmer air rises.",
+   "now": "Redrawn as four lumps in a layer, with broad strokes of warm air rising in them and chilled air sinking in the gaps.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "middle-sky",
+   "id": "hand",
+   "title": "Your hand is a ruler",
+   "marquee": true,
+   "purpose": "Work out which floor a lumpy layer is on by measuring one lump against a hand, and see that the same lump looks smaller higher up.",
+   "now": "A marquee: an evening sky full of lumps and a hand, both on one scale of degrees, with one lump measured. The words now give the angle to a tenth of a degree.",
+   "states": [
+    "set(0,1200)",
+    "set(0,9000)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "middle-sky",
+   "id": "shadow",
+   "title": "A cloud that shades itself",
+   "purpose": "Work out how thick a lump is from the gray on its underside, by following how much sunlight gets through.",
+   "now": "Redrawn to show why: sunlight comes down, more of it bounces back as the lump thickens, and the same lump is shown from below.",
+   "states": [
+    "set(0,450)",
+    "set(0,1100)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "ice-realm",
+   "id": "streaks",
+   "title": "How mares’ tails get their hooks",
+   "purpose": "Work out why a falling streak of ice curves back: the crystals drop into slower air and lag behind the tuft that dropped them.",
+   "now": "Redrawn with wind arrows that shorten lower down and one crystal followed at equal times. Small, slow crystals now lag farther than large ones, as they should.",
+   "states": [
+    "set(0,0.45)",
+    "set(0,0.95)",
+    "set(0,0.95);set(1,0.1)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "ice-realm",
+   "id": "prism",
+   "title": "Light through one crystal",
+   "purpose": "Work out why light piles up at 22°: turning the crystal either way from one angle only bends it more.",
+   "now": "Redrawn at dusk with a level ray, so the crystal itself turns and the bend is measured from the way the light was going.",
+   "states": [
+    "set(0,41)",
+    "set(0,16)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "ice-realm",
+   "id": "halo",
+   "title": "A ring out of crystals",
+   "marquee": true,
+   "purpose": "See a ring appear out of thousands of crystals turned at random, with none closer than 22° to the Sun.",
+   "now": "A marquee: a winter sky over firs where the ring builds out of single crystals, with a painted hand to measure it.",
+   "states": [
+    "set(0,2.6)",
+    "set(0,3.5)",
+    "set(0,3.5);click('Measure with a hand')"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "ice-realm",
+   "id": "sunThrough",
+   "title": "The Sun through three sheets",
+   "purpose": "Tell three gray sheets apart by the Sun: sharp with shadows, blurred without, or gone.",
+   "now": "Redrawn as three painted skies over one post, whose shadow shows only under the thinnest sheet.",
+   "states": []
+  }
+ ]
+}

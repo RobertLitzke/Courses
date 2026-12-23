@@ -3,18 +3,24 @@
 // gives big numbers for gentle playing, a hard one makes you work for them.
 // The strike slider is your hand; the dot is the number the synth gets, and
 // the bar is what that number does to the brightness of a pluck.
+//
+// For: seeing that one strike gives three different numbers, depending on the
+// curve, and so a dull or a bright note.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import { sounder } from '../audio/tone';
-import { COL, figure, frame, pills, slider } from './kit';
+import { COL, figure, pills, slider } from './kit';
+import { group, LOOK } from './look';
+import { bar, ink, rule, run } from './parts';
 
 const W = 400;
-const H = 210;
-const X0 = 46;
-const X1 = 260;
-const TOP = 24;
-const BOT = 170;
+const H = 250;
+const X0 = 48;
+const X1 = 272;
+const TOP = 34;
+const BOT = 200;
 const CURVES = [
   { name: 'Soft', gamma: 0.5 },
   { name: 'Linear', gamma: 1 },
@@ -28,7 +34,7 @@ export function velocityOf(s: number, gamma: number): number {
 }
 
 export const curveFigure = figure(['curves'], (ctx, t) => {
-  const f = frame(W, H, 1.9);
+  const f = LOOK.frame(W, H, 3);
   const g = svg('g');
   f.svg.append(g);
   let curve = 1;
@@ -66,39 +72,36 @@ export const curveFigure = figure(['curves'], (ctx, t) => {
     return { update: () => {}, stop: () => { clearInterval(timer); for (const n of nodes) n.stop(); } };
   }, 'Hear it');
 
-  const x = (s: number) => X0 + s * (X1 - X0);
-  const y = (v: number) => BOT - v * (BOT - TOP);
+  const a = axes(LOOK, { x: X0, y: TOP, w: X1 - X0, h: BOT - TOP,
+    across: { from: 0, to: 1, marks: [[0, '0'], [0.5, '50%'], [1, '100%']], name: 'how hard you strike' },
+    up: { from: 0, to: 127, marks: [1, 32, 64, 96, 127] } });
   const paint = () => {
     const v = vel();
     const s = STRIKES[strike];
-    const line = (gamma: number) => {
-      let d = '';
-      for (let i = 0; i <= 60; i++) d += `${i ? 'L' : 'M'}${x(i / 60).toFixed(1)},${y(velocityOf(i / 60, gamma)).toFixed(1)}`;
-      return d;
-    };
     const midi = Math.max(1, Math.round(v * 127));
-    const barH = (BOT - TOP) * v;
+    const B = { x: 318, w: 40 };
+    const deep = LOOK.deep(COL.filter);
     redraw(g,
-      svg('line', { x1: X0, y1: BOT, x2: X1, y2: BOT, stroke: COL.grid }),
-      svg('line', { x1: X0, y1: TOP, x2: X0, y2: BOT, stroke: COL.grid }),
-      ...CURVES.map((c, i) => svg('path', { d: line(c.gamma), fill: 'none', stroke: i === curve ? COL.filter : COL.soft, 'stroke-width': i === curve ? 2.4 : 1, opacity: i === curve ? 1 : 0.45 })),
-      svg('line', { x1: x(s), y1: BOT, x2: x(s), y2: y(v), stroke: COL.ink, 'stroke-dasharray': '3 3' }),
-      svg('line', { x1: X0, y1: y(v), x2: x(s), y2: y(v), stroke: COL.ink, 'stroke-dasharray': '3 3' }),
-      svg('circle', { cx: x(s), cy: y(v), r: 5, fill: COL.filter }),
-      small(X0 - 6, y(v) + 4, String(midi), { anchor: 'end', bold: true }),
-      small((X0 + X1) / 2, BOT + 22, 'how hard you strike', { anchor: 'middle', soft: true }),
-      small(X0, TOP - 10, 'velocity sent (1-127)', { soft: true }),
-      // What the number does: the cutoff of a pluck, two octaves for the full range.
-      svg('rect', { x: 320, y: BOT - barH, width: 34, height: Math.max(1, barH), fill: COL.filter, opacity: 0.8 }),
-      svg('rect', { x: 320, y: TOP, width: 34, height: BOT - TOP, fill: 'none', stroke: COL.grid }),
-      small(337, BOT + 22, 'brightness', { anchor: 'middle', soft: true }),
+      group(X0, 14, X1 - X0, 'Velocity sent, 1 to 127', deep),
+      group(294, 14, 94, 'Brightness', deep),
+      ...a.ground,
+      ...CURVES.map((c, i) => ink(run((k) => [a.X(k), a.Y(velocityOf(k, c.gamma) * 127)], 60), i === curve ? COL.filter : LOOK.color.soft, i === curve ? 2.6 : 1.3, i === curve ? '' : '5 4', i === curve ? 1 : 0.7)),
+      // The strike goes up to the curve, and across to the number, and on to the note.
+      rule(a.X(s), BOT, a.X(s), a.Y(v * 127), COL.ink, 1.4),
+      rule(a.X(s), a.Y(v * 127), B.x - 4, a.Y(v * 127), COL.ink, 1.4),
+      svg('path', { d: `M${B.x - 9},${(a.Y(v * 127) - 4).toFixed(1)}l5,4l-5,4`, fill: 'none', stroke: COL.ink, 'stroke-width': 1.4 }),
+      a.dot(s, v * 127, COL.filter, 5.5),
+      LOOK.ink(286, a.Y(v * 127) + (v > 0.85 ? 17 : -7), String(midi), { anchor: 'middle', as: 'title' }),
+      bar(B.x, BOT, B.w, BOT - TOP, v, COL.filter),
+      rule(B.x - 8, BOT, B.x + B.w + 8, BOT),
+      LOOK.soft(B.x + B.w / 2, BOT + 18, v < 0.35 ? 'dull' : v < 0.7 ? 'warm' : 'bright', { anchor: 'middle' }),
     );
     f.readout.textContent =
       curve === 0
-        ? `Soft curve: a ${Math.round(s * 100)} % strike already sends ${midi}. Easy to play loud, hard to play quietly.`
+        ? `Soft curve: a ${Math.round(s * 100)}% strike already sends ${midi}. Easy to play loud, hard to play quietly.`
         : curve === 1
-          ? `Linear: the number follows your hand, ${midi} for a ${Math.round(s * 100)} % strike.`
-          : `Hard curve: a ${Math.round(s * 100)} % strike sends only ${midi}. Quiet playing is easy; loud takes a real strike.`;
+          ? `Linear: the number follows your hand, ${midi} for a ${Math.round(s * 100)}% strike.`
+          : `Hard curve: a ${Math.round(s * 100)}% strike sends only ${midi}. Quiet playing is easy; loud takes a real strike.`;
     seen.add(curve);
     if (seen.size === 3) t.done();
   };

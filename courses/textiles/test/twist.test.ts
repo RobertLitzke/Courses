@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { LOAD, SNARL, outcome, strength } from '../src/figures/twist';
-import { click, context, guess, setSlider } from './helpers';
+import { click, context, setSlider } from './helpers';
 
 describe('the twist figure', () => {
   it('parts with too little twist, holds at a moderate one, snarls and then weakens with too much', () => {
@@ -20,7 +20,6 @@ describe('the twist figure', () => {
   });
   it('is done when a single yarn holds and lies straight', async () => {
     const h = FIGURES.twist(context(), 'holds');
-    guess(h.node, 'A moderate amount');
     setSlider(h.node, 0, 12);
     expect(h.node.textContent).toContain('snarl');
     click(h.node, 'Two plied together');

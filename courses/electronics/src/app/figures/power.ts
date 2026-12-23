@@ -1,9 +1,11 @@
-// Lesson 4, where the energy goes: a resistor run up to its rating, a
-// battery's watt-hours, a long cable to a pump, the fuse that protects the
+// Lesson 4, where the energy goes (its first figure, a resistor run up to
+// its rating, is in heat.ts): a battery's watt-hours, a long cable to a pump, the fuse that protects the
 // cable, the matched load that wastes half, and a joint that has gone bad.
 
 import { el, svg } from 'didactics/dom';
-import { line, small, type P } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../../models/diagram-art/src/axes';
+import { blend } from '../../../../../models/diagram-art/src/tone';
 import type { Part } from 'circuit-kit/parts';
 import { solve, type Solution } from 'circuit-kit/solve';
 import { wire, type Wire } from '../circuit/build';
@@ -11,75 +13,21 @@ import { schematic, type Placement, type Schematic } from '../circuit/schematic'
 import { amps, ohms, volts, watts } from '../circuit/units';
 import { hunt } from './bench';
 import { guess, meterFace, stars } from './guess';
-import { COL, figure, frame, slider, tint } from './kit';
+import { gauge } from './gauge';
+import { COL, figure, slider } from './kit';
+import { deep, INK, LOOK, pad, VELLUM } from './look';
 
-/** A red glow behind part of a drawing, as hot as `heat` (0 to 1 and beyond). */
-function heatGlow(x: number, y: number, w: number, h: number) {
-  const rect = svg('rect', { x, y, width: w, height: h, rx: Math.min(w, h) / 2, fill: COL.power, opacity: 0, style: 'filter: blur(3px)' });
+/** A cable's jacket along a run of wire, under the schematic: as thick as the cable, and redder the hotter it gets, 0 to 1. */
+function jacket(points: string) {
+  const node = svg('polyline', { points, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
   return {
-    node: rect,
-    set(heat: number) {
-      rect.setAttribute('opacity', Math.min(0.75, Math.max(0, heat) * 0.6).toFixed(2));
+    node,
+    set(width: number, heat: number) {
+      node.setAttribute('stroke-width', width.toFixed(1));
+      node.setAttribute('stroke', blend('#a9bdae', COL.power, Math.max(0, Math.min(1, heat))));
     },
   };
 }
-
-// ---------------------------------------------------------------------------
-// Heat: twice the volts, how much the heat? Then run a quarter-watt resistor up to its rating.
-
-export const heatFigure = figure(['rating'], (ctx, t) => {
-  const f = frame(400, 220, 4);
-  const sup = { id: 'sup', kind: 'source' as const, a: 'top', b: 'gnd', volts: 2.5 };
-  const r = { id: 'r', kind: 'resistor' as const, a: 'r-in', b: 'r-out', ohms: 100 };
-  const w1 = wire('w1', 'top', 'r-in');
-  const w2 = wire('w2', 'r-out', 'gnd');
-  const parts: Part[] = [sup, w1, r, w2];
-  const glow = heatGlow(158, 120, 64, 22);
-  const sch = schematic(ctx, [
-    { part: sup, path: [[60, 70], [60, 130]], tag: 'Supply', tagSide: 'left' },
-    { part: w1, path: [[60, 70], [60, 30], [320, 30], [320, 131], [240, 131]] },
-    { part: r, path: [[240, 131], [140, 131]], tag: '100 Ω, ¼ W', tagSide: 'right' },
-    { part: w2, path: [[140, 131], [100, 131], [100, 190], [60, 190], [60, 130]] },
-  ], { topVolts: 12, typicalAmps: 0.05, grounds: [[60, 190]] });
-  f.svg.append(glow.node, sch.node);
-  let guessed = false;
-  let peaked = false;
-
-  const paint = () => {
-    const s = solve(parts);
-    sch.show(s);
-    const p = s.p.r;
-    glow.set(p / 0.25);
-    if (!guessed) {
-      f.readout.textContent = `${volts(sup.volts)} across 100 Ω drives ${amps(s.i.r)} through it, turning ${watts(p)} into heat. Predict how the heat changes if you double the voltage.`;
-      return;
-    }
-    const over = p > 0.25;
-    if (over) peaked = true;
-    f.readout.textContent = `${q.reply()} ${volts(sup.volts)} pushes ${amps(s.i.r)}, producing ${watts(p)}: ` + (over ? `above its quarter-watt rating. A real resistor would become too hot to touch, char its coating, and fail.` : `${Math.round((p / 0.25) * 100)}% of its quarter-watt rating. Increase the voltage until it exceeds 100%.`);
-    if (peaked && t.goal === 'rating') t.done();
-  };
-  const sup1 = slider('Supply', 0, 12, 0.5, 2.5, (x) => volts(x), (x) => { sup.volts = x; paint(); }, 'voltage');
-  sup1.input.disabled = true;
-  const q = guess({
-    question: 'Double the voltage. The heat...',
-    options: ['doubles', 'goes up four times', 'stays the same'],
-    answer: 1,
-    replies: [
-      'Doubling the voltage also doubles the current through the resistor, and power is voltage multiplied by current.',
-      'Correct: doubling the voltage drives twice the current, and power is volts times amps (2 x 2 = 4).',
-      'The resistance stays at 100 Ω, but the current increases with voltage, so the resistor dissipates more heat.',
-    ],
-    onLock: () => {
-      guessed = true;
-      sup1.set(5);
-      sup1.input.disabled = false;
-    },
-  });
-  f.controls.append(q.node, sup1.node);
-  paint();
-  return f.node;
-});
 
 // ---------------------------------------------------------------------------
 // Watts and watt-hours: how long does a battery run a load?
@@ -91,48 +39,57 @@ const LOADS = [
 ];
 
 export const batteryTimeFigure = figure(['hours'], (_ctx, t) => {
-  const f = frame(400, 200, 4);
+  const f = LOOK.frame(400, 214, 4);
   const draw = svg('g');
   f.svg.append(draw);
   let load = 1;
   let revealed = false;
   const row = el('div.chips');
+  const [X, Y, W, H] = [22, 42, 116, 150];
+
+  /** The stored energy cut into what the load takes each hour, and one cell of the clock for each slice. */
+  const slices = (w: number, hours: number) => {
+    const slice = (H * w) / 84;
+    const cells = Array.from({ length: 24 }, (_, k) => {
+      const [x, y] = [170 + (k % 12) * 18, 96 + Math.floor(k / 12) * 36];
+      const full = Math.max(0, Math.min(1, hours - k));
+      return svg('g', {},
+        svg('rect', { x, y, width: 15, height: 28, rx: 2, fill: '#ffffff', 'fill-opacity': 0.55, stroke: LOOK.color.soft, 'stroke-width': 1 }),
+        ...(full > 0 ? [svg('rect', { x: x + 1, y: y + 1, width: 13 * full, height: 26, rx: 1.5, fill: COL.power, 'fill-opacity': k % 2 ? 0.5 : 0.72 })] : []));
+    });
+    return [
+      ...Array.from({ length: Math.ceil(hours) }, (_, k) => {
+        const top = Math.max(Y, Y + H - (k + 1) * slice);
+        return svg('rect', { x: X, y: top, width: W, height: Y + H - k * slice - top, fill: COL.power, 'fill-opacity': k % 2 ? 0.5 : 0.72 });
+      }),
+      ...cells,
+      LOOK.soft(170, 88, `each cell an hour, ${w} Wh`),
+      LOOK.ink(384, 186, `${hours.toFixed(1)} hours`, { as: 'title', anchor: 'end' }),
+    ];
+  };
 
   const paint = () => {
     const wh = 12 * 7;
     const w = LOADS[load].watts;
     const hours = wh / w;
-    const amp = w / 12;
-    // A battery as a tank, and a clock face with the hours it lasts filled in.
-    const level = 1;
-    draw.replaceChildren(
-      svg('rect', { x: 40, y: 40, width: 110, height: 130, rx: 8, fill: COL.paper, stroke: COL.ink, 'stroke-width': 2 }),
-      svg('rect', { x: 46, y: 46 + 118 * (1 - level), width: 98, height: 118 * level, rx: 4, fill: tint(COL.good, 0.35) }),
-      svg('rect', { x: 70, y: 30, width: 18, height: 10, fill: COL.ink }),
-      svg('rect', { x: 102, y: 30, width: 18, height: 10, fill: COL.ink }),
-      small(95, 100, '12 V', { anchor: 'middle', bold: true }),
-      small(95, 116, '7 Ah', { anchor: 'middle', bold: true }),
-      small(95, 135, '= 84 Wh', { anchor: 'middle', soft: true }),
-      small(270, 40, `${LOADS[load].name}: ${w} W`, { anchor: 'middle', bold: true }),
-      small(270, 56, `draws ${amps(amp)} at 12 V`, { anchor: 'middle', soft: true }),
-      ...(revealed ? hoursBar(hours) : [small(270, 120, '?', { anchor: 'middle', bold: true, attrs: { 'font-size': 40 } })]),
-    );
+    const plate = (y: number, text: string) => LOOK.ink(X + W / 2, y, text, { anchor: 'middle', edge: '#f3ece0' });
+    redraw(draw,
+      svg('rect', { x: X, y: Y, width: W, height: H, fill: '#f8fbf1' }),
+      ...(revealed ? slices(w, hours) : [
+        svg('rect', { x: X, y: Y, width: W, height: H, fill: COL.power, 'fill-opacity': 0.6 }),
+        LOOK.ink(270, 142, '?', { as: 'figure', anchor: 'middle' }),
+      ]),
+      svg('rect', { x: X, y: Y, width: W, height: H, rx: 6, fill: 'none', stroke: INK, 'stroke-width': 2.4 }),
+      svg('rect', { x: X + 20, y: Y - 10, width: 18, height: 10, fill: INK }),
+      svg('rect', { x: X + W - 38, y: Y - 10, width: 18, height: 10, fill: INK }),
+      plate(Y + 58, '12 V x 7 Ah'),
+      plate(Y + 76, '= 84 Wh'),
+      LOOK.ink(170, 34, `${LOADS[load].name}: ${w} W`, { as: 'title' }),
+      LOOK.soft(170, 52, `draws ${amps(w / 12)} at 12 V`));
     row.replaceChildren(...LOADS.map((l, k) => el('button.chip', { type: 'button', className: k === load ? 'chip on' : 'chip', disabled: !revealed, onclick: () => { load = k; paint(); } }, l.name)));
     f.readout.textContent = !revealed
       ? 'The battery is labelled 12 V and 7 Ah. How long will it run the 20 W pump?'
       : `${q.reply()} 12 V x 7 Ah is 84 watt-hours of stored energy. A ${w} W load runs for 84 / ${w} = ${hours.toFixed(1)} hours. Watts measure the rate of energy use, while watt-hours measure the total energy stored.`;
-  };
-  const hoursBar = (h: number) => {
-    const out: SVGElement[] = [];
-    for (let k = 0; k < 24; k++) {
-      const x = 190 + (k % 12) * 14;
-      const y = 85 + Math.floor(k / 12) * 26;
-      const fill = k + 1 <= h ? 1 : k < h ? h - k : 0;
-      out.push(svg('rect', { x, y, width: 11, height: 20, rx: 2, fill: COL.paper, stroke: COL.soft, 'stroke-width': 1 }));
-      if (fill > 0) out.push(svg('rect', { x, y: y + 20 * (1 - fill), width: 11, height: 20 * fill, rx: 2, fill: COL.current }));
-    }
-    out.push(small(270, 150, `${h.toFixed(1)} hours${h > 24 ? ' (more than a day)' : ''}`, { anchor: 'middle', bold: true }));
-    return out;
   };
   const q = guess({
     question: 'How long will it run the 20 W pump?',
@@ -164,7 +121,7 @@ const COPPER = 0.0172;
 const COST: Record<number, number> = { 0.5: 0.4, 1.5: 0.9, 2.5: 1.4, 4: 2.2, 6: 3.2, 10: 5.5 };
 
 export const longWireFigure = figure(['pump'], (ctx, t) => {
-  const f = frame(400, 230, 4);
+  const f = LOOK.frame(400, 246, 4);
   let gauge = 0.5;
   let system = 12;
   const SEGS = 4;
@@ -185,16 +142,19 @@ export const longWireFigure = figure(['pump'], (ctx, t) => {
     { part: out[1], path: [[xs[0], 40], [xs[1], 40]] },
     { part: out[2], path: [[xs[1], 40], [xs[2], 40]] },
     { part: out[3], path: [[xs[2], 40], [330, 40], [330, 75]] },
-    { part: pump, path: [[330, 75], [330, 155]], tag: 'Pump', tagSide: 'left' },
+    { part: pump, path: [[330, 75], [330, 155]] },
     { part: back[0], path: [[330, 155], [330, 200], [xs[2], 200]] },
     { part: back[1], path: [[xs[2], 200], [xs[1], 200]] },
     { part: back[2], path: [[xs[1], 200], [xs[0], 200]] },
     { part: back[3], path: [[xs[0], 200], [40, 200], [40, 150]] },
   ];
-  const sch: Schematic = schematic(ctx, places, { topVolts: 48, typicalAmps: 2, grounds: [[40, 200]] });
-  const face = meterFace(150, 95, 86);
-  const batTag = small(56, 124, '', { bold: true });
-  f.svg.append(sch.node, face.node, batTag, small(200, 30, '<- 20 m of twin cable ->', { anchor: 'middle', soft: true }));
+  // The colours run to the system voltage, so 12 V and 48 V both read from blue to orange.
+  const scale = { topVolts: 12, typicalAmps: 2, grounds: [[40, 200]] as [number, number][], dress: VELLUM };
+  const sch: Schematic = schematic(ctx, places, scale);
+  const face = meterFace(136, 94, 92);
+  const jackets = [jacket('60,40 330,40 330,80'), jacket('330,150 330,200 60,200')];
+  const words = svg('g');
+  f.svg.append(...jackets.map((j) => j.node), sch.node, face.node, words);
   const earned = el('div');
   let done = false;
 
@@ -206,15 +166,23 @@ export const longWireFigure = figure(['pump'], (ctx, t) => {
     const each = (COPPER * 20) / gauge / SEGS;
     for (const w of [...out, ...back]) w.ohms = each;
     const s: Solution = solve(parts);
+    scale.topVolts = system;
     sch.show(s);
-    // The colours run to the system voltage, so 12 V and 48 V both read from blue to orange.
     const vPump = s.v['p-in'] - s.v['p-out'];
     const runs = vPump >= pump.min;
     const drop = (system - vPump) / system;
-    batTag.textContent = `${system} V`;
-    face.show(vPump.toFixed(1), 'V', 'V at pump');
+    face.show(vPump.toFixed(1), 'V', 'at the pump');
     const i = s.i.pump;
     const lost = i * i * each * SEGS * 2;
+    // Twice the width for sixteen times the copper: the drawing keeps the order, not the scale.
+    for (const j of jackets) j.set(7 + 5 * Math.sqrt(gauge), lost / 20);
+    const each1 = volts((system - vPump) / 2);
+    redraw(words,
+      LOOK.ink(56, 124, `${system} V`),
+      LOOK.ink(350, 111, 'Pump'), LOOK.soft(350, 127, runs ? '60 W' : 'stalled'),
+      LOOK.soft(195, 19, `20 m out: loses ${each1}`, { anchor: 'middle' }),
+      LOOK.soft(195, 232, `20 m back: loses ${each1}`, { anchor: 'middle' }),
+      LOOK.ink(56, 66, amps(i)));
     gaugeRow.replaceChildren(...GAUGES.map((g) => el('button.chip', { type: 'button', className: g === gauge ? 'chip on' : 'chip', onclick: () => { gauge = g; paint(); } }, `${g} mm²`)));
     voltRow.replaceChildren(...[12, 24, 48].map((v) => el('button.chip', { type: 'button', className: v === system ? 'chip on' : 'chip', onclick: () => { system = v; paint(); } }, `${v} V system`)));
     f.readout.textContent = runs
@@ -243,7 +211,7 @@ type Trouble = 'normal' | 'jammed' | 'short';
 const FUSES = [5, 15, 30, 60];
 
 export const fuseFigure = figure(['protect'], (ctx, t) => {
-  const f = frame(400, 230, 4);
+  const f = LOOK.frame(400, 236, 4);
   let rating = 60;
   let trouble: Trouble = 'normal';
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 12, ohms: 0.02 };
@@ -253,7 +221,7 @@ export const fuseFigure = figure(['protect'], (ctx, t) => {
   const w1 = wire('w1', 'top', 'f-in');
   const back = wire('back', 'm-out', 'gnd', 0.03);
   const parts: Part[] = [bat, w1, fuse, run, motor, back];
-  const glow = heatGlow(140, 28, 200, 12);
+  const cable = [jacket('136,34 340,34 340,84'), jacket('340,156 340,200 60,200')];
   const sch = schematic(ctx, [
     { part: bat, path: [[40, 90], [40, 150]], tag: '12 V', tagSide: 'left' },
     { part: w1, path: [[40, 90], [40, 34], [60, 34]] },
@@ -261,8 +229,9 @@ export const fuseFigure = figure(['protect'], (ctx, t) => {
     { part: run, path: [[130, 34], [340, 34], [340, 80]] },
     { part: motor, path: [[340, 80], [340, 160]], tag: 'Motor', tagSide: 'left' },
     { part: back, path: [[340, 160], [340, 200], [40, 200], [40, 150]] },
-  ], { topVolts: 12, typicalAmps: 8, grounds: [[40, 200]] });
-  f.svg.append(glow.node, sch.node, small(235, 52, 'cable rated 20 A', { anchor: 'middle', soft: true }));
+  ], { topVolts: 12, typicalAmps: 8, grounds: [[40, 200]], dress: VELLUM });
+  const scale = gauge({ x0: 92, x1: 292, y: 124, from: 4, to: 150, unit: 'A', marks: [5, 10, 20, 50, 100].map((a) => [a, `${a}`] as const), zone: { from: 20, to: 150, key: 'power' } });
+  f.svg.append(...cable.map((c) => c.node), sch.node, LOOK.soft(238, 20, 'cable rated for 20 A', { anchor: 'middle' }), scale.node);
   const verdicts: Partial<Record<Trouble, boolean>> = {};
   const fuseRow = el('div.chips');
   const troubleRow = el('div.chips');
@@ -280,7 +249,11 @@ export const fuseFigure = figure(['protect'], (ctx, t) => {
     }
     sch.show(s);
     const cableHot = !blows && surge > 20;
-    glow.set(cableHot ? Math.min(1.3, surge / 20 - 0.3) : 0);
+    for (const c of cable) c.set(11, cableHot ? 1 : 0);
+    const x = scale.X(rating);
+    scale.show(surge, `current ${amps(surge)}`,
+      svg('path', { d: `M${x},152 v7`, stroke: INK, 'stroke-width': 1.3 }),
+      LOOK.ink(rating < 10 ? x - 4 : x, 173, `${rating} A fuse${blows ? ': blown' : ''}`, { anchor: rating < 10 ? 'start' : 'middle' }));
     // Good: holds in normal use, blows before the cable overheats otherwise.
     const good = trouble === 'normal' ? !blows : blows;
     verdicts[trouble] = good;
@@ -290,7 +263,7 @@ export const fuseFigure = figure(['protect'], (ctx, t) => {
     f.readout.textContent =
       `${what}, ${amps(surge)} would flow. ` +
       (blows
-        ? trouble === 'normal' ? `The ${rating} A fuse blows during normal operation because its rating is below the motor's running current.` : `The ${rating} A fuse blows quickly and protects the 20 A cable from overheating.`
+        ? trouble === 'normal' ? `The ${rating} A fuse blows during normal operation because its rating is below the motor's running current.` : `The ${rating} A fuse blows, which protects the 20 A cable from overheating.`
         : cableHot ? `The ${rating} A fuse fails to blow in time, allowing the 20 A cable to overheat and melt its insulation. Always pick a fuse rated at or below the cable's ampacity.` : `The ${rating} A fuse holds steady under normal load.`) +
       ' Test all three operating conditions.';
     if (verdicts.normal && verdicts.jammed && verdicts.short) t.done();
@@ -304,43 +277,36 @@ export const fuseFigure = figure(['protect'], (ctx, t) => {
 // The matched load: the most power out of a source, and half of it wasted.
 
 export const matchingFigure = figure(['peak'], (ctx, t) => {
-  const f = frame(400, 230, 4);
+  const f = LOOK.frame(400, 246, 5);
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 12, ohms: 4 };
   const load = { id: 'load', kind: 'resistor' as const, a: 'l-in', b: 'l-out', ohms: 1 };
   const w1 = wire('w1', 'top', 'l-in');
   const w2 = wire('w2', 'l-out', 'gnd');
   const parts: Part[] = [bat, w1, load, w2];
   const sch = schematic(ctx, [
-    { part: bat, path: [[40, 90], [40, 150]], tag: '12 V', tagSide: 'left' },
-    { part: w1, path: [[40, 90], [40, 40], [140, 40], [140, 80]] },
-    { part: load, path: [[140, 80], [140, 160]], tag: 'Load', tagSide: 'left' },
-    { part: w2, path: [[140, 160], [140, 200], [40, 200], [40, 150]] },
-  ], { topVolts: 12, typicalAmps: 1.5, grounds: [[40, 200]] });
-  const X0 = 200;
-  const X1 = 385;
-  const Y0 = 200;
-  const Y1 = 30;
+    { part: bat, path: [[26, 90], [26, 150]] },
+    { part: w1, path: [[26, 90], [26, 40], [130, 40], [130, 80]] },
+    { part: load, path: [[130, 80], [130, 160]] },
+    { part: w2, path: [[130, 160], [130, 206], [26, 206], [26, 150]] },
+  ], { topVolts: 12, typicalAmps: 1.5, grounds: [[26, 206]], dress: VELLUM });
   const RMAX = 20;
-  const px = (r: number) => X0 + (r / RMAX) * (X1 - X0);
-  const py = (p: number) => Y0 - (p / 10) * (Y0 - Y1);
-  const curve: P[] = [];
-  const eff: P[] = [];
-  for (let r = 0.2; r <= RMAX; r += 0.2) {
-    curve.push([px(r), py((144 * r) / ((r + 4) * (r + 4)))]);
-    eff.push([px(r), Y0 - (r / (r + 4)) * (Y0 - Y1)]);
-  }
-  const cursor = svg('circle', { r: 5, fill: COL.power, stroke: COL.ink, 'stroke-width': 1 });
+  const a = axes(LOOK, { x: 184, y: 40, w: 168, h: 160,
+    up: { from: 0, to: 10, marks: [0, 5, 10] },
+    across: { from: 0, to: RMAX, marks: [0, 4, 8, 12, 16, 20], name: 'load, ohms' } });
+  const power = (r: number) => (144 * r) / ((r + 4) * (r + 4));
+  const share = (r: number) => (10 * r) / (r + 4);
+  const rs = Array.from({ length: 101 }, (_, k) => (k * RMAX) / 100);
+  const live = svg('g');
   f.svg.append(
     sch.node,
-    small(56, 140, '4 Ω inside', { soft: true }),
-    line(X0, Y0, X1, Y0, COL.ink, 1.4),
-    line(X0, Y0, X0, Y1, COL.ink, 1.4),
-    svg('polyline', { points: curve.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.power, 'stroke-width': 2 }),
-    svg('polyline', { points: eff.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.good, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }),
-    small(X1, Y0 + 14, 'load ohms, to 20', { anchor: 'end', soft: true }),
-    small(X0 + 6, Y1 - 6, 'watts into the load', { fill: COL.power }),
-    small(X1, Y1 + 30, 'share that is not wasted', { anchor: 'end', fill: COL.good }),
-    cursor,
+    ...a.ground,
+    a.curve(rs.map((r) => [r, share(r)]), deep('good'), 1.8, '5 3.5'),
+    a.curve(rs.map((r) => [r, power(r)]), COL.power),
+    LOOK.ink(184, 16, 'watts into the load', { color: deep('power') }),
+    LOOK.ink(352, 32, 'share not wasted', { anchor: 'end', color: deep('good') }),
+    ...[0, 5, 10].map((v) => LOOK.soft(357, a.Y(v) + 4, v ? `${v * 10}%` : '0', { color: deep('good') })),
+    LOOK.ink(41, 124, '12 V'), LOOK.soft(41, 140, '4 Ω inside'),
+    live,
   );
   let atPeak = false;
   const paint = () => {
@@ -349,13 +315,16 @@ export const matchingFigure = figure(['peak'], (ctx, t) => {
     const pLoad = s.p.load;
     // Everything the source makes: its full 12 V times the current, some lost inside before it reaches the terminals.
     const pAll = bat.volts * s.i.load;
-    cursor.setAttribute('cx', px(load.ohms).toFixed(1));
-    cursor.setAttribute('cy', py(pLoad).toFixed(1));
+    redraw(live,
+      svg('path', { d: `M${a.X(load.ohms)},${a.Y(0)} V${a.Y(Math.max(pLoad, share(load.ohms)))}`, stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '2 3' }),
+      a.dot(load.ohms, share(load.ohms), COL.good), pad(a.X(load.ohms), a.Y(pLoad), COL.power),
+      LOOK.ink(120, 86, 'Load', { anchor: 'end' }), LOOK.ink(120, 102, ohms(load.ohms), { anchor: 'end', color: deep('resistance') }),
+      LOOK.ink(78, 30, amps(s.i.load), { anchor: 'middle' }));
     if (Math.abs(load.ohms - 4) < 0.26) atPeak = true;
     f.readout.textContent =
       `${watts(pLoad)} reaches the load and ${watts(pAll - pLoad)} turns into heat inside the source, so ${Math.round((pLoad / pAll) * 100)}% of the total energy does useful work. ` +
       (Math.abs(load.ohms - 4) < 0.26
-        ? 'Matching the 4 Ω load to the 4 Ω internal resistance extracts the maximum possible power, at the cost of burning half the total energy inside the source. For a battery bank or power grid, losing 50% as internal heat is intolerable.'
+        ? 'This is the most the source can give: the load matches the 4 Ω inside it. A battery bank or a power grid could not afford to lose half.'
         : 'Find the load that gets the most power.');
     if (atPeak) t.done();
   };

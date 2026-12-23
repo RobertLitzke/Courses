@@ -3,8 +3,11 @@
 // fermenting it to alcohol; and a still of budding cells.
 
 import { svg } from 'didactics/dom';
-import { redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, frame, legend, pick, player, slider, toggles, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { span } from '../../../../models/diagram-art/src/type';
+import { COL, figure, pick, player, slider, toggles } from './kit';
+import { INK, LOOK, stipple } from './look';
 
 const W = 400;
 
@@ -57,7 +60,7 @@ export function flask(ferment: boolean, oxygen: boolean, sugar0: number, hours: 
 const HOURS = 72;
 
 export const flaskFigure = figure(['ferment'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 262, 5);
   const g = svg('g');
   f.svg.append(g);
   let ferment = true;
@@ -67,22 +70,26 @@ export const flaskFigure = figure(['ferment'], (ctx, t) => {
   const sugar0 = 100;
   const paint = () => {
     const run = flask(ferment, oxygen, sugar0, HOURS);
-    const ax = axes({ x: 40, y: 22, w: 340, h: 150, xmin: 0, xmax: HOURS, ymin: 0, ymax: 100, xticks: [0, 24, 48, 72], yticks: [0, 50, 100], xlabel: 'hours', ylabel: 'amount (sugar, alcohol) or numbers (cells)', ink: COL.ink, grid: COL.grid });
     const upto = run.slice(0, hour + 1);
     const cells = (v: number) => Math.min(100, v * 2);
     const now = run[hour];
+    const lines = [
+      { name: 'sugar', at: (p: Flask) => p.sugar, color: COL.food, w: 2.4 },
+      { name: 'alcohol', at: (p: Flask) => Math.min(100, p.alcohol * 2), color: COL.toxin, w: 2.4, dash: '6 4' },
+      { name: 'yeast', at: (p: Flask) => cells(p.yeast), color: COL.cap, w: 3.4 },
+      { name: 'bacteria', at: (p: Flask) => cells(p.bacteria), color: COL.matB, w: 3.4 },
+    ];
+    const ax = axes(LOOK, { x: 40, y: 36, w: 274, h: 172, across: { from: 0, to: HOURS, marks: [0, 24, 48, 72], name: 'hours' }, up: { from: 0, to: 100, marks: [0, 50, 100] } });
+    // Each line is named where it ends, the names nudged apart.
+    const names = lines.map((l) => ({ ...l, end: ax.Y(l.at(now)), y: ax.Y(l.at(now)) + 4 })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < names.length; i++) names[i].y = Math.max(names[i].y, names[i - 1].y + 15);
+    for (let i = names.length - 1, low = 203; i >= 0; i--, low -= 15) names[i].y = Math.min(names[i].y, low);
+    const x = ax.X(hour);
     redraw(g,
-      ...ax.parts,
-      ax.path(upto.map((p, i) => [i, p.sugar]), COL.food, 2),
-      ax.path(upto.map((p, i) => [i, p.alcohol * 2]), COL.toxin, 2, { 'stroke-dasharray': '4 3' }),
-      ax.path(upto.map((p, i) => [i, cells(p.yeast)]), COL.cap, 2.5),
-      ax.path(upto.map((p, i) => [i, cells(p.bacteria)]), COL.matB, 2.5),
-      ...legend(40, 208, [
-        { text: 'sugar', color: COL.food },
-        { text: 'alcohol', color: COL.toxin, dash: true },
-        { text: 'yeast', color: COL.cap },
-        { text: 'bacteria', color: COL.matB },
-      ]),
+      ...ax.ground,
+      LOOK.ink(40, 22, 'sugar and alcohol; numbers of cells'),
+      ...lines.map((l) => ax.curve(upto.map((p, i) => [i, l.at(p)] as const), l.color, l.w, l.dash ?? '')),
+      ...names.flatMap((l) => [ax.dot(hour, l.at(now), l.color), svg('path', { d: `M${x + 6},${l.end} L${x + 13},${l.y - 4}`, stroke: l.color, 'stroke-width': 1.2 }), LOOK.ink(x + 16, l.y, l.name, { color: LOOK.deep(l.color), edge: '#f7ebe3' })]),
     );
     const winner = now.yeast > now.bacteria * 1.5 ? 'yeast' : now.bacteria > now.yeast * 1.5 ? 'bacteria' : 'neither';
     if (!ferment) sawRespire = true;
@@ -105,23 +112,23 @@ export const flaskFigure = figure(['ferment'], (ctx, t) => {
 // ---- Budding (still) ------------------------------------------------------------------------------
 
 export const buddingStill = () => {
-  const s = still(W, 150);
-  const parts: SVGElement[] = [];
-  const cell = (x: number, y: number, r: number, scars = 0) => {
-    parts.push(svg('ellipse', { cx: x, cy: y, rx: r, ry: r * 0.86, fill: '#f3ead6', stroke: COL.cap, 'stroke-width': 1.5 }));
-    for (let i = 0; i < scars; i++) parts.push(svg('circle', { cx: x - r * 0.5 + i * 6, cy: y - r * 0.5, r: 2, fill: 'none', stroke: COL.soft, 'stroke-width': 1 }));
-  };
-  cell(50, 76, 22);
-  cell(150, 76, 22); cell(176, 62, 9);
-  cell(260, 76, 22, 1); cell(284, 56, 15);
-  cell(350, 82, 22, 2); cell(366, 50, 6); cell(374, 112, 10);
-  parts.push(
-    small(50, 128, 'a yeast cell', { anchor: 'middle' }),
-    small(160, 128, 'a bud swells', { anchor: 'middle' }),
-    small(270, 128, 'it pinches off', { anchor: 'middle' }),
-    small(354, 138, 'a scar is left', { anchor: 'middle' }),
-    ...wrapped(14, 18, 'Each cell is about 5 thousandths of a millimetre across; it can bud 20 or so times.', 70, { soft: true }),
+  const s = LOOK.still(W, 178);
+  const R = 30;
+  const scar = (x: number, y: number) => svg('g', {}, svg('ellipse', { cx: x, cy: y, rx: 5.4, ry: 4.4, fill: '#ecc9a2', stroke: COL.cap, 'stroke-width': 1.6 }), svg('circle', { cx: x, cy: y, r: 1.4, fill: COL.cap }));
+  const cell = (x: number, y: number, r: number) => svg('g', {},
+    svg('ellipse', { cx: x, cy: y, rx: r, ry: r * 0.9, fill: '#fdf0da', stroke: COL.cap, 'stroke-width': 1.8 }),
+    stipple([x - r, y - r, 2 * r, 2 * r], (px, py) => { const [a, b] = [(px - x) / r, (py - y) / (r * 0.9)]; return a * a + b * b < 0.84 ? 0.6 * Math.max(0, (a + b) / 1.6) : 0; }, COL.cap, { size: 1.1, gap: 2.4 }));
+  const at = [50, 146, 242, 336];
+  const y = 84;
+  s.svg.append(
+    ...at.map((x) => cell(x, y, R)),
+    cell(at[1] + 30, y - 26, 12),
+    cell(at[2] + 38, y - 33, 21), svg('path', { d: `M${at[2] + 20},${y - 13} l7,-9`, stroke: COL.cap, 'stroke-width': 3 }),
+    scar(at[3] + 15, y - 15), scar(at[3] - 12, y - 14),
+    ...at.slice(1).map((x) => svg('path', { d: `M${x - 56},${y + 4} h9 m-5,-5 l5,5 l-5,5`, stroke: INK.ink, 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })),
+    span(at[0] - R, y + 36, at[0] + R, y + 36, INK.ink), LOOK.soft(at[0], y + 53, '0.005 mm', { anchor: 'middle' }),
+    ...['a yeast cell', 'a bud swells', 'it pinches off', 'a scar is left'].map((t, i) => LOOK.ink(at[i], 22, t, { anchor: 'middle' })),
+    LOOK.soft(200, 162, 'One cell can bud 20 or so times: count the scars.', { anchor: 'middle' }),
   );
-  s.svg.append(...parts);
   return { node: s.node };
 };

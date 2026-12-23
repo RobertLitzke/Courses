@@ -28,7 +28,7 @@
       "title": "Growth along the coast",
       "blocks": [
         { "type": "text", "text": "It hadn't. The nineteen grew to about two hundred by 1989, and to more than two thousand by 2017, spread along the coast from around Destruction Island north to Cape Flattery and into the mouth of the Strait of Juan de Fuca. Their numbers grew as lesson 2 predicts for a population with room: slowly at first, then faster, and lately more slowly again as the best stretches of coast fill up." },
-        { "type": "interactive_diagram", "id": "coast", "caption": "The outer coast of Washington in twelve stretches, from Cape Flattery to Point Grenville. Otters grow in each stretch and wander to the next; where they settle, urchins thin and kelp grows. Dots on the chart are survey counts. A model.", "task": "Play the otters' return to the present", "goal": "spread", "aspect_ratio": 1.69 }
+        { "type": "interactive_diagram", "id": "coast", "caption": "The outer coast of Washington in twelve stretches, from Cape Flattery to Point Grenville. Otters grow in each stretch and wander to the next; where they settle, urchins thin and kelp grows. One otter drawn is 50. Dots on the chart are survey counts. A model.", "task": "Play the otters' return to the present", "goal": "spread", "aspect_ratio": 1.69 }
       ]
     },
     {

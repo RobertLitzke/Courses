@@ -4,7 +4,7 @@
 // the moment they go in and five minutes later.
 
 import { svg } from 'didactics/dom';
-import { redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { glide } from '../../../../../models/diagram-art/src/sheet';
 import { stage, stir, type Stage } from '../../../../../models/diagram-art/src/stage';
@@ -14,8 +14,10 @@ import { mixOf } from '../../core/soil';
 import { bedHydraulics, density, slaked, stability, type Bed } from '../../core/structure';
 import { storm } from '../../core/water';
 import { FACE_H, FACE_W, gapAt, paintFace, SKY_EDGE, type Face } from './crumb-art';
-import { COL, figure, frame, slider, tint } from './kit';
-import { LOOK } from './look';
+import { blend } from '../../../../../models/diagram-art/src/tone';
+import { COL, figure, frame, slider } from './kit';
+import { grain, LOOK, pathOf } from './look';
+import { BODY, lump } from './pieces';
 
 const f1 = (n: number) => n.toFixed(1);
 const LOAM = mixOf(40, 20);
@@ -121,48 +123,40 @@ const SLAKE_BEDS: { name: string; bed: Bed }[] = [
   { name: 'No dig, mulched, cover crop', bed: { roots: 11, om: 5, disturbance: 'none', trodden: false } },
 ];
 
-/** A dry clod sitting on a mesh in a glass of water: an intact lump, crumbling to a heap of mud below as it slakes. */
-function clod(x: number, base: number, whole: number, rng: () => number, scale = 1): SVGElement[] {
-  const out: SVGElement[] = [];
-  const r = 26 * scale * Math.sqrt(Math.max(0.02, whole));
-  // The heap of fallen grains on the bottom grows as the clod shrinks.
-  const heap = 1 - whole;
-  const hw = 40 * scale * heap;
-  out.push(svg('path', { d: `M${f1(x - hw - 6)},${base + 60} q${f1(hw + 6)},${f1(-22 * scale * heap - 2)} ${f1(2 * hw + 12)},0 z`, fill: '#7a5a3a' }));
-  if (whole > 0.03) {
-    let d = '';
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * Math.PI * 2;
-      const rr = r * (0.8 + rng() * 0.3);
-      d += `${i ? 'L' : 'M'}${f1(x + Math.cos(a) * rr)},${f1(base - rr * 0.8 + Math.sin(a) * rr * 0.8)}`;
-    }
-    out.push(svg('path', { d: d + 'Z', fill: COL.soil }));
-  }
-  // Cloudy water when grains are falling.
-  if (scale === 1 && heap > 0.02 && whole > 0.02) out.push(svg('ellipse', { cx: x, cy: base + 22, rx: 22 * scale, ry: 16 * scale, fill: tint('#7a5a3a', 0.12 * Math.min(1, heap * 3)) }));
-  return out;
-}
-
-/** Each bed's clod in its glass, just dropped in and five minutes later. */
+/** For: telling strong crumbs from weak by what a dry clod does in water. Each bed's clod on a mesh in its glass, just dropped in and five minutes later. */
 export function slakeDiagram(): { node: HTMLElement } {
-  const W = 400;
-  const H = 224;
-  const s = still(W, H);
-  s.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }));
-  const rng = makeRng(2);
+  const s = LOOK.still(400, 252);
+  const [top, floor, mesh] = [34, 174, 104];
   SLAKE_BEDS.forEach((b, i) => {
     const mid = 100 + i * 200;
+    const rich = b.bed.om > 3;
     for (const [k, secs] of [[0, 0], [1, 300]] as const) {
       const x = mid - 46 + k * 92;
-      const base = 96;
+      const whole = slaked(stability(b.bed), secs);
+      const lost = 1 - whole;
+      const rng = makeRng(20 + i);
+      const r = 27 * Math.sqrt(whole);
+      const mud = blend(rich ? BODY.rich : BODY.poor, '#1b110a', 0.1);
+      let falling = '';
+      for (let n = 0; n < lost * 46; n++) falling += pathOf(grain(x + (rng() - 0.5) * 50 * (0.5 + lost / 2), mesh + 4 + rng() * 52, 0.8 + rng() * 1.3, rng));
+      const heap = 4 + 20 * lost;
       s.svg.append(
-        svg('rect', { x: x - 42, y: 40, width: 84, height: 128, rx: 6, fill: tint(COL.water, 0.18), stroke: COL.soft }),
-        svg('line', { x1: x - 34, y1: base + 2, x2: x + 34, y2: base + 2, stroke: COL.soft, 'stroke-width': 2, 'stroke-dasharray': '2 3' }),
-        ...clod(x, base, slaked(stability(b.bed), secs), rng, 0.8),
-        small(x, 32, secs ? 'after 5 min' : 'dropped in', { anchor: 'middle', soft: true }),
+        svg('rect', { x: x - 40, y: top + 10, width: 80, height: floor - top - 10, fill: COL.waterPale }),
+        ...(lost > 0.02 ? [
+          svg('rect', { x: x - 40, y: mesh, width: 80, height: floor - mesh, fill: mud, opacity: (0.42 * lost).toFixed(2) }),
+          svg('path', { d: falling, fill: mud }),
+          svg('path', { d: `M${x - 36},${floor - 2}C${x - 20},${floor - 3 - heap * 0.5} ${x - 14},${floor - 2 - heap} ${x},${floor - 2 - heap}C${x + 14},${floor - 2 - heap} ${x + 20},${floor - 3 - heap * 0.5} ${x + 36},${floor - 2}Z`, fill: mud }),
+        ] : []),
+        svg('path', { d: `M${x - 39},${mesh}H${x + 39}`, stroke: COL.ink, 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }),
+        ...(whole > 0.05 ? [lump(x, mesh - r * 0.86, r, r * 0.86, 30 + i, { body: rich ? BODY.rich : BODY.poor, humus: rich ? 0.8 : 0.1 })] : []),
+        svg('path', { d: `M${x - 41},${top}V${floor - 5}Q${x - 41},${floor + 1} ${x - 35},${floor + 1}H${x + 35}Q${x + 41},${floor + 1} ${x + 41},${floor - 5}V${top}`, fill: 'none', stroke: '#6d7f7a', 'stroke-width': 2 }),
+        LOOK.soft(x, 24, secs ? 'after 5 min' : 'dropped in', { anchor: 'middle' }),
+        ...(secs ? [LOOK.ink(x, floor + 17, whole < 0.01 ? 'all mud' : `${Math.round(whole * 100)}% whole`, { anchor: 'middle' })] : []),
       );
     }
-    s.svg.append(small(mid, 186, b.name.split(',')[0], { anchor: 'middle', bold: true }), small(mid, 199, b.name.split(',').slice(1).join(',').trim(), { anchor: 'middle', soft: true }));
+    const cut = b.name.indexOf(', ');
+    const [name, rest] = [b.name.slice(0, cut), b.name.slice(cut + 2)];
+    s.svg.append(LOOK.ink(mid, floor + 40, name, { anchor: 'middle', as: 'title' }), LOOK.soft(mid, floor + 56, rest, { anchor: 'middle' }));
   });
   return { node: s.node };
 }

@@ -3,13 +3,16 @@
 // several kinds, taxed by the US alone or by Portugal and the US together.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { RULES } from '../engine/rules';
 import { federalTax, portugalPensionTax } from '../engine/tax';
-import { COL, figure, frame, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { key, LEFT, rows, type Slip } from './ledger';
+import { LOOK } from './look';
 import { pick } from './plot';
 
 const W = 400;
+const { ink, soft } = LOOK;
 const FX = RULES.portugal.eurPerDollar;
 const eurk = (n: number) => `€${n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n / 1000) + 'k'}`;
 
@@ -19,8 +22,9 @@ export const usPensionTax = (dollars: number, joint: boolean) => federalTax({ pr
 /** Portugal's tax on the same pension income, in dollars. */
 export const ptPensionTaxUsd = (dollars: number, joint: boolean) => portugalPensionTax(dollars * FX, joint) / FX;
 
+/** What the reader should be able to work out: how much more of the same pension Portugal takes, and that the gap widens with income. */
 export const ptTaxFigure = figure(['pt-tax'], (_ctx, t) => {
-  const f = frame(W, 214, 3);
+  const f = LOOK.frame(W, 232, 5);
   const g = svg('g');
   f.svg.append(g);
   let income = 60_000;
@@ -30,23 +34,17 @@ export const ptTaxFigure = figure(['pt-tax'], (_ctx, t) => {
     const us = usPensionTax(income, joint);
     const pt = ptPensionTaxUsd(income, joint);
     const max = Math.max(20_000, Math.ceil(Math.max(us, pt) / 10_000) * 10_000);
-    const X = (v: number) => 120 + (v / max) * 240;
-    const row = (y: number, name: string, sub: string, v: number, color: string) => [
-      small(114, y + 10, name, { anchor: 'end', bold: true }),
-      small(114, y + 22, sub, { anchor: 'end', soft: true }),
-      svg('rect', { x: 120, y, width: Math.max(1, X(v) - 120), height: 24, rx: 3, fill: color }),
-      label(X(v) + 5, y + 17, `${usd(v)} (${pct(income ? v / income : 0, 1)})`, { bold: true, fill: color }),
-    ];
+    const share = (v: number) => (income ? v / income : 0);
+    const row = (name: string, sub: string, v: number, color: string, hide = false) => ({ name, sub, color, hide, slips: [{ value: v, color, rate: share(v) }], say: `${usd(v)}, ${pct(share(v), 1)}` });
     redraw(g,
-      note(10, 18, `Income tax on ${usd(income)} of IRA and 401(k) withdrawals a year`, { bold: true }),
-      ...row(36, 'United States', joint ? 'federal, married jointly' : 'federal, single', us, COL.taxable),
-      ...row(84, 'Portugal', joint ? 'IRS, joint filing' : 'IRS, single', pt, COL.portugal),
-      line(120, 128, 360, 128, COL.ink, 1),
-      small(120, 142, '$0', { anchor: 'middle', soft: true }),
-      small(360, 142, k(max), { anchor: 'middle', soft: true }),
-      small(10, 166, `In euros: ${eurk(income * FX)} of pension income; Portugal’s tax ${eurk(pt * FX)}.`, { soft: true }),
-      small(10, 180, 'Each pensioner’s specific deduction, then the 2026 brackets; no other deductions.', { soft: true }),
-      small(10, 194, `Washington has no income tax. Exchange rate about $${(1 / FX).toFixed(2)} to the euro.`, { soft: true }),
+      ink(LEFT, 21, `Income tax on ${usd(income)} of IRA and 401(k) withdrawals`),
+      ...rows([
+        row('United States', joint ? 'federal, married jointly' : 'federal, single', us, COL.tax),
+        row('Portugal', joint ? 'IRS, joint filing' : 'IRS, single', pt, COL.portugal, !open()),
+      ], { top: 48, max, step: 52, wide: 268 }),
+      soft(LEFT, 187, `In euros: ${eurk(income * FX)} of pension${open() ? `, ${eurk(pt * FX)} of tax` : ''}, at about $${(1 / FX).toFixed(2)} a euro.`),
+      soft(LEFT, 203, 'Portugal: each pensioner’s deduction, then 2026 brackets.'),
+      soft(LEFT, 219, 'Washington has no income tax.'),
     );
     if (!open()) return;
     seen.add(income < 50_000 ? 'low' : income > 120_000 ? 'high' : 'mid');
@@ -85,8 +83,15 @@ export function twoCountries(pretax: number, gains: number, ss: number): TwoCoun
   return { us, pt, both: Math.max(us, pt) };
 }
 
+/** The tax on each kind of income in one country, engraved by its own rate. */
+const byKind = (pensions: number, pensionTax: number, gains: number, gainsTax: number): Slip[] => [
+  { value: pensionTax, color: COL.pretax, rate: pensions ? pensionTax / pensions : 0 },
+  { value: gainsTax, color: COL.gains, rate: gains ? gainsTax / gains : 0 },
+];
+
+/** What the reader should be able to work out: which kinds of income make a year in Portugal dearer, by which part of the bar grows. */
 export const twoCountriesFigure = figure(['two-countries'], (_ctx, t) => {
-  const f = frame(W, 196, 3);
+  const f = LOOK.frame(W, 276, 5);
   const g = svg('g');
   f.svg.append(g);
   let pretax = 40_000;
@@ -96,21 +101,20 @@ export const twoCountriesFigure = figure(['two-countries'], (_ctx, t) => {
   const paint = () => {
     const r = twoCountries(pretax, gains, ss);
     const max = Math.max(20_000, Math.ceil(Math.max(r.us, r.pt) / 10_000) * 10_000);
-    const X = (v: number) => 150 + (v / max) * 210;
-    const rows: [string, string, number, string][] = [
-      ['Living in Washington', 'federal tax only', r.us, COL.taxable],
-      ['Portugal’s tax alone', 'gains at 28%', r.pt, COL.portugal],
-      ['Living in Portugal', 'both, after credits', r.both, COL.bad],
-    ];
-    const parts: SVGElement[] = [note(10, 16, `A couple: ${k(pretax)} from IRAs, ${k(gains)} of gains and dividends, ${k(ss)} Social Security`, { bold: true })];
-    rows.forEach(([name, sub, v, c], i) => {
-      const y = 30 + i * 46;
-      parts.push(small(144, y + 10, name, { anchor: 'end', bold: true }), small(144, y + 22, sub, { anchor: 'end', soft: true }));
-      parts.push(svg('rect', { x: 150, y, width: Math.max(1, X(v) - 150), height: 24, rx: 3, fill: c }));
-      parts.push(label(X(v) + 5, y + 17, usd(v), { bold: true, fill: c }));
-    });
-    parts.push(small(10, 186, 'A rough model: the real credits are worked out income by income, under the treaty.', { soft: true }));
-    redraw(g, ...parts);
+    const usa = federalTax({ pretax, gains, ss }, { status: 'joint' });
+    const ptGains = RULES.portugal.investmentFlat * gains;
+    const here = byKind(pretax + ss, usa.ordinaryTax, gains, r.us - usa.ordinaryTax);
+    const there = byKind(pretax + ss, r.pt - ptGains, gains, ptGains);
+    redraw(g,
+      ink(LEFT, 21, `${k(pretax)} from IRAs, ${k(gains)} of gains, ${k(ss)} Social Security`),
+      ...rows([
+        { name: 'Living in Washington', sub: 'federal tax only', slips: here, say: usd(r.us) },
+        { name: 'Portugal’s tax alone', sub: 'gains and dividends at 28%', slips: there, say: usd(r.pt) },
+        { name: 'Living in Portugal', sub: 'both, after credits', slips: r.us > r.pt ? here : there, say: usd(r.both) },
+      ], { top: 46, max, step: 50, wide: 308 }),
+      ...key(236, [[LEFT, { text: 'tax on pensions', color: COL.pretax, lines: true }], [156, { text: 'tax on gains and dividends', color: COL.gains, lines: true }]]),
+      soft(LEFT, 262, 'A rough model: the real credits go income by income.'),
+    );
     if (gains >= 80_000) movedGains = true;
     f.readout.textContent = `Staying in Washington: ${usd(r.us)}. Living in Portugal: about ${usd(r.both)}, ${usd(r.both - r.us)} more. `
       + (gains > 0 ? `The gains alone cost ${usd(RULES.portugal.investmentFlat * gains)} in Portugal, where the US 0 percent band doesn't exist.` : 'With no gains, the gap is the pension brackets alone.');

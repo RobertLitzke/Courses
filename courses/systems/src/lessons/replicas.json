@@ -50,7 +50,7 @@
         {
           "type": "interactive_diagram",
           "id": "replicas-flow",
-          "caption": "A primary and its read replicas at 10,000 queries a second (the dots run at a hundredth of that rate, in slow motion). Each replica's bar shows its utilisation, and the number under it shows its replication lag behind the primary. Tap the primary to fail it.",
+          "caption": "A primary and its read replicas at 10,000 queries a second (the drawing runs at a two-hundredth of that rate, in slow motion). Orange marks are writes, blue marks are reads and green marks are answers. Amber squares are queries waiting at a replica, and the line under its name shows its replication lag behind the primary. Tap the primary to fail it.",
           "goal": "lag",
           "task": "Raise the share of writes until the replicas fall behind, then add replicas and see whether they catch up.",
           "aspect_ratio": 1.42
@@ -104,7 +104,7 @@
         {
           "type": "interactive_diagram",
           "id": "replicas-shards",
-          "caption": "8,000 writes a second partitioned by user across independent clusters, each with a capacity of 3,000 queries a second. A directory maps each user to their assigned cluster. Slow motion, at a hundredth of the rate.",
+          "caption": "8,000 writes a second partitioned by user across independent clusters, each with a capacity of 3,000 queries a second. A directory maps each user to their assigned cluster. Slow motion, at a two-hundredth of the rate.",
           "goal": "fit",
           "task": "Add clusters until each one is under 80% busy.",
           "aspect_ratio": 1.57

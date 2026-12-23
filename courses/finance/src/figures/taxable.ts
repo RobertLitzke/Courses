@@ -3,11 +3,14 @@
 // worth to an heir.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, k, pct, slider, usd } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { key, LEFT, RIGHT, rows, TALL } from './ledger';
+import { LOOK } from './look';
 import { pick } from './plot';
 
 const W = 400;
+const { ink, soft, deep } = LOOK;
 
 /** Returns for the location model: shares pay dividends and grow; bonds pay interest. */
 export const LOCATION = { dividend: 0.02, growth: 0.05, bond: 0.045 };
@@ -46,8 +49,9 @@ export function located(years: number, each: number, ordinary: number, qualified
   return taxable - (taxable - basis) * qualified + pretax * (1 - ordinary);
 }
 
+/** What the reader should be able to work out: how much the better placement is worth, against the size of the whole. */
 export const locationFigure = figure(['location'], (_ctx, t) => {
-  const f = frame(W, 176, 3);
+  const f = LOOK.frame(W, 226, 5);
   const g = svg('g');
   f.svg.append(g);
   let years = 30;
@@ -58,22 +62,21 @@ export const locationFigure = figure(['location'], (_ctx, t) => {
     const good = located(years, 500_000, ordinary, qualified, true);
     const bad = located(years, 500_000, ordinary, qualified, false);
     const max = Math.ceil(Math.max(good, bad) / 1_000_000) * 1_000_000;
-    const X = (v: number) => 150 + (v / max) * 170;
-    const rows: [string, string, number, string][] = [
-      ['Bonds in the IRA', 'shares in taxable', good, COL.good],
-      ['Shares in the IRA', 'bonds in taxable', bad, COL.soft],
-    ];
-    const parts: SVGElement[] = [note(10, 16, `$500,000 in each account, after ${years} years and all tax`, { bold: true })];
-    rows.forEach(([name, sub, v, c], i) => {
-      const y = 30 + i * 46;
-      parts.push(small(144, y + 10, name, { anchor: 'end', bold: true }), small(144, y + 22, sub, { anchor: 'end', soft: true }));
-      parts.push(svg('rect', { x: 150, y, width: X(v) - 150, height: 24, rx: 3, fill: c }));
-      parts.push(label(X(v) + 5, y + 17, k(v), { bold: true, fill: c }));
-    });
-    parts.push(line(150, 128, 320, 128, COL.ink, 1), small(150, 142, '$0', { anchor: 'middle', soft: true }), small(320, 142, k(max), { anchor: 'middle', soft: true }));
-    parts.push(small(10, 166, `Shares 7% a year (2% dividends), bonds 4.5%. ${BRACKETS[b].name} bracket, gains at ${pct(qualified, 0)}.`, { soft: true }));
-    redraw(g, ...parts);
-    if (!open()) return;
+    const known = open();
+    const wide = 290;
+    const [x1, x2] = [bad, good].map((v) => LEFT + (v / max) * wide);
+    redraw(g,
+      ink(LEFT, 21, `$500,000 in each account, after ${years} years and all tax`),
+      ...rows([
+        { name: 'Bonds in the IRA', sub: 'shares in the taxable account', slips: [{ value: good, color: COL.balance }], say: '', inside: k(good) },
+        { name: 'Shares in the IRA', sub: 'bonds in the taxable account', slips: [{ value: bad, color: COL.taxable }], say: '', inside: k(bad) },
+      ], { top: 48, max, step: 52, wide, open: known }),
+      // What the second placement gives up, at the scale of the whole.
+      ...(known ? [svg('rect', { x: x1, y: 107, width: Math.max(0.5, x2 - x1), height: TALL, fill: 'none', stroke: deep(COL.balance), 'stroke-width': 1.3, 'stroke-dasharray': '3 2' }), ink(Math.max(x1, x2) + 7, 122.5, `${k(good - bad)} less`, { color: deep(COL.balance) })] : []),
+      soft(LEFT, 197, 'Shares return 7% a year, 2% of it dividends; bonds 4.5%.'),
+      soft(LEFT, 213, `${BRACKETS[b].name} bracket, with gains and dividends taxed at ${pct(qualified, 0)}.`),
+    );
+    if (!known) return;
     seen.add(b);
     f.readout.textContent = `Putting the bonds in the IRA leaves ${usd(good - bad)} more, ${pct(good / bad - 1, 1)} of the total. `
       + (qualified === 0 ? 'In the 12 percent bracket the shares’ dividends and gains are taxed at 0, so taxable is the ideal home for them.' : 'The bonds’ interest is taxed every year at the ordinary rate in a taxable account; the shares’ growth waits, at a lower rate.');
@@ -104,8 +107,9 @@ export function inherited(ordinary: number, qualified: number): [string, string,
   ];
 }
 
+/** What the reader should be able to work out: which accounts are worth most to an heir, and which to leave to a charity, which pays no income tax. */
 export const heirsFigure = figure(['heirs'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
   let b = 3;
@@ -113,18 +117,15 @@ export const heirsFigure = figure(['heirs'], (_ctx, t) => {
   const rates = [...BRACKETS, { name: '37%', ordinary: 0.37, qualified: 0.2 }];
   const paint = () => {
     const { ordinary, qualified } = rates[b];
-    const rows = inherited(ordinary, qualified);
-    const X = (v: number) => 160 + (v / 1_000_000) * 160;
-    const parts: SVGElement[] = [note(10, 16, `$1 million left to an heir in the ${rates[b].name} bracket`, { bold: true })];
-    rows.forEach(([name, sub, v], i) => {
-      const y = 30 + i * 44;
-      const c = v >= 999_999 ? COL.roth : v > 800_000 ? COL.taxable : COL.pretax;
-      parts.push(small(154, y + 10, name, { anchor: 'end', bold: true }), small(154, y + 22, sub, { anchor: 'end', soft: true }));
-      parts.push(svg('rect', { x: 160, y, width: X(v) - 160, height: 24, rx: 3, fill: c }));
-      parts.push(label(X(v) + 5, y + 17, k(v), { bold: true, fill: c }));
-    });
-    parts.push(small(10, 226, 'To a charity, every account is worth the full $1 million.', { soft: true }));
-    redraw(g, ...parts);
+    redraw(g,
+      ink(LEFT, 21, `$1 million left to an heir in the ${rates[b].name} bracket`),
+      ...rows(inherited(ordinary, qualified).map(([name, sub, v]) => {
+        const color = name.startsWith('Roth') ? COL.roth : name.startsWith('Taxable') ? COL.taxable : COL.pretax;
+        return { name, sub, say: '', inside: k(v), slips: [{ value: v, color }, { value: 1_000_000 - v, color: COL.tax, rate: 1 - v / 1_000_000 }] };
+      }), { top: 45, max: 1_000_000, step: 45, wide: RIGHT - LEFT, scale: false }),
+      ...key(233, [[LEFT, { text: 'lost to income tax', color: COL.tax, lines: true }]]),
+      soft(LEFT, 251, 'To a charity, every account is worth the full $1 million.'),
+    );
     seen.add(b);
     f.readout.textContent = `The same million is worth ${k(1_000_000 * (1 - ordinary))} to this heir as a traditional IRA and the full $1M as a Roth or as shares held until death. `
       + 'Leave the pre-tax money to charity and the rest to people, and nobody pays the income tax.';

@@ -65,7 +65,7 @@
           "type": "interactive_diagram",
           "id": "echo",
           "caption": "You, a wall, and the time the echo takes to come back. Below about 50 milliseconds (thousandths of a second) the ear hears clap and echo as one sound.",
-          "task": "Guess, then move the wall until you hear two claps",
+          "task": "Move the wall until you hear two claps",
           "goal": "separate",
           "aspect_ratio": 1.9047619047619047
         }

@@ -99,6 +99,14 @@ const PACE = 40;
 /** How long a symbol is along its segment. */
 export const BODY = 36;
 const COVERED = '#9aa3ad';
+/**
+ * A drawing in a dress has bigger marks, further apart, that point the way the
+ * current goes and never outrun the eye (Rob, 23 Dec 2026: small fast dots are
+ * not legible).
+ */
+const DART = 'M-6,-4.4L7,0L-6,4.4L-3.2,0Z';
+const DART_SPACING = 34;
+const DART_TOP = 95;
 
 let gradients = 0;
 
@@ -292,8 +300,7 @@ export function body(part: ThreeTerminal, pal = PLAIN): SVGElement {
         pin(ln(-38, 14, -26, 14, stroke('plus'), w), 'plus'),
         pin(ln(28, 0, 40, 0, stroke('out'), w), 'out'),
         svg('polygon', { points: '-26,-30 -26,30 28,0', fill: pal.paper, stroke: pal.ink, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
-        label(-22, -10, '−', { bold: true }),
-        label(-22, 18, '+', { bold: true }),
+        ...(['−', '+'] as const).map((sign, k) => ('words' in pal ? (pal as Dress).words(-22, k ? 18 : -10, sign) : label(-22, k ? 18 : -10, sign, { bold: true }))),
       );
   }
 }
@@ -341,7 +348,7 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
   };
   const wires = svg('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   const bodies = svg('g');
-  const dotLayer = svg('g', { fill: COL.current, stroke: pal.ink, 'stroke-width': 0.6 });
+  const dotLayer = svg('g', { fill: COL.current, stroke: pal.ink, 'stroke-width': dress ? 0.9 : 0.6 });
   const labels = svg('g');
   const node = svg('g', { class: 'schematic' }, defs, ...(dress ? [casings] : []), wires, bodies, dotLayer, labels, ...(o.grounds ?? []).map((p) => groundSymbol(p, pal))) as SVGGElement;
 
@@ -357,7 +364,8 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
   const addRun = (path: P[], amps: (s: Solution) => number) => {
     const length = lengthOf(path);
     if (length < 1) return;
-    const dots = Array.from({ length: Math.max(1, Math.floor(length / SPACING)) }, () => svg('circle', { r: 2.6, opacity: 0 }));
+    if (dress && length < 18) return;
+    const dots = Array.from({ length: Math.max(1, Math.round(length / (dress ? DART_SPACING : SPACING))) }, () => (dress ? svg('path', { class: 'dot', d: DART, 'stroke-linejoin': 'round', opacity: 0 }) : svg('circle', { r: 2.6, opacity: 0 })));
     dotLayer.append(...dots);
     runs.push({ path, length, dots, phase: 0, amps });
   };
@@ -450,7 +458,7 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
           labels.append(words(mx + nx * off, my + ny * off + 4, pl.tag, anchor));
         }
       }
-      addRun(path, (s) => s.i[part.id]);
+      addRun(path, (s) => s.i[part.id] ?? 0);
     } else {
       const { part, at } = pl;
       const nodes: Record<string, string> = Object.fromEntries(terminals(part));
@@ -488,6 +496,14 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
     r.dots.forEach((dot, k) => {
       const at = (((k * gap + r.phase) % r.length) + r.length) % r.length;
       const [x, y] = pointAt(r.path, at);
+      if (dress) {
+        const [[x0, y0], [x1, y1]] = [pointAt(r.path, Math.max(0, at - 1)), pointAt(r.path, Math.min(r.length, at + 1))];
+        const way = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI + (last && r.amps(last) < 0 ? 180 : 0);
+        dot.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${way.toFixed(0)})`);
+        // It fades in and out at the ends of its stretch instead of popping.
+        dot.setAttribute('opacity', moving ? Math.min(1, Math.min(at, r.length - at) / 7).toFixed(2) : '0');
+        return;
+      }
       dot.setAttribute('cx', x.toFixed(1));
       dot.setAttribute('cy', y.toFixed(1));
       dot.setAttribute('opacity', moving ? '1' : '0');
@@ -501,7 +517,7 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
       // Speed grows with the current, but slowly enough that ten times the current is still watchable.
       const rel = amps / o.typicalAmps;
       const speed = factor * Math.sign(rel) * PACE * Math.min(6, Math.abs(rel) < 1 ? Math.abs(rel) : 1 + Math.log(Math.abs(rel)));
-      r.phase = (r.phase + speed * dt) % r.length;
+      r.phase = (r.phase + (dress ? Math.max(-DART_TOP, Math.min(DART_TOP, speed)) : speed) * dt) % r.length;
       placeDots(r);
     }
   });

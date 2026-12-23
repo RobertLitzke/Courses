@@ -86,5 +86,3 @@
 .af-holder { position: relative; }
 .af-holder .af-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-/* A tall photo in the headroom figure stays a sensible size on a wide screen. */
-figure.headroom canvas { max-width: 380px; margin: 0 auto; display: block; }

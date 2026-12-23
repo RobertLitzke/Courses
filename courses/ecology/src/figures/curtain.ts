@@ -2,8 +2,11 @@
 // in the deep water, and a food chain with nutrients fed in at the bottom.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { block, chart, deep, path, rule, spot, thread } from './chart';
+import { COL, figure, guessFirst, pick, player, slider, toggles } from './kit';
+import { LIT, LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -44,34 +47,55 @@ export function bloom(feed: Feed, weeks: number): number {
 const NUTRIENTS = ['carbon', 'nitrogen', 'phosphorus'] as const;
 const NAMES = ['Carbon', 'Nitrogen', 'Phosphorus'];
 
+/** One half of the lake seen from above, out to the curtain at x = 200; `way` -1 is the south-west half. */
+const half = (way: -1 | 1): string => {
+  const p = (x: number, y: number) => `${200 + way * x},${y}`;
+  return `M${p(0, 62)} C${p(26, 58)} ${p(30, 26)} ${p(78, 20)} C${p(124, 13)} ${p(176, 30)} ${p(184, 66)} C${p(192, 104)} ${p(142, 134)} ${p(96, 131)} C${p(52, 130)} ${p(34, 98)} ${p(0, 94)} Z`;
+};
+
+/**
+ * What the reader should be able to work out: algae grow only as far as the
+ * nutrient in shortest supply lets them. So under each half of the lake stand
+ * its three supplies, once the guess is in, and the algae stop at the shortest.
+ */
 export const curtainFigure = figure(['bloom'], (ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 264, 4);
   const g = svg('g');
   f.svg.append(g);
   const feeds: [Feed, Feed] = [{ carbon: true, nitrogen: true, phosphorus: false }, { carbon: true, nitrogen: true, phosphorus: true }];
   let weeks = 0;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const a = feeds.map((fd) => bloom(fd, weeks));
-    const green = (v: number) => Math.min(1, v / 40);
-    // An hourglass lake: two basins joined at a narrow waist, the curtain across it.
-    const basin = (cx: number, v: number, i: number) => {
+    const known = open();
+    const side = (i: 0 | 1) => {
+      const x = i ? 210 : 12;
       const r = room(feeds[i], weeks);
-      const added = NUTRIENTS.filter((n) => feeds[i][n]).map((n) => n[0].toUpperCase() + n.slice(1)).join(', ') || 'nothing';
+      const shortest = Math.min(r.c, r.n, r.p);
+      const wide = (v: number) => (Math.min(76, v) / 76) * 106;
+      const line = (k: number, name: string, v: number, color: string, strong: boolean) => {
+        const y = 190 + k * 16;
+        return [(strong ? ink : soft)(x + 70, y, name, { anchor: 'end', color: strong ? deep(color) : LOOK.color.soft }), block(x + 76, y - 9, Math.max(1.5, wide(v)), 10, color, { opacity: strong ? 1 : 0.45 })];
+      };
+      const added = NAMES.filter((_, k) => feeds[i][NUTRIENTS[k]]).map((n) => n.toLowerCase());
       return [
-        svg('ellipse', { cx, cy: 100, rx: 86, ry: 62, fill: COL.water, opacity: 0.55 }),
-        svg('ellipse', { cx, cy: 100, rx: 86, ry: 62, fill: COL.plant, opacity: green(v) }),
-        label(cx, 188, i === 0 ? 'South-west basin' : 'North-east basin', { anchor: 'middle', bold: true, size: 'small' }),
-        small(cx, 202, `added: ${added}`, { anchor: 'middle', soft: true }),
-        small(cx, 216, weeks > 0 ? `algae ${Math.round(v)} · short of ${r.limit}` : '', { anchor: 'middle', fill: r.limit === 'phosphorus' ? COL.rose : COL.soft }),
+        path(half(i ? 1 : -1), COL.water, { opacity: 0.6 }),
+        path(half(i ? 1 : -1), '#4c8d2f', { opacity: Math.min(0.95, Math.max(0, a[i] - 2) / 40) }),
+        ink(i ? 392 : 8, 156, i ? 'North-east half' : 'South-west half', { anchor: i ? 'end' : 'start' }),
+        ...(known ? [
+          ...line(0, 'carbon', r.c, LOOK.color.soft, r.limit === 'carbon'),
+          ...line(1, 'nitrogen', r.n, COL.water, r.limit === 'nitrogen'),
+          ...line(2, 'phosphorus', r.p, COL.rose, r.limit === 'phosphorus'),
+          ...line(3, 'algae', a[i], COL.plant, true),
+          rule(x + 76 + wide(shortest), 179, x + 76 + wide(shortest), 240, LOOK.color.ink, 1.2, '3 3'),
+        ] : [soft(i ? 392 : 8, 174, added.length > 2 ? 'added: all three' : `added: ${added.join(', ') || 'nothing'}`, { anchor: i ? 'end' : 'start' })]),
       ];
     };
     redraw(g,
-      svg('rect', { x: 180, y: 76, width: 40, height: 48, fill: COL.water, opacity: 0.55 }),
-      ...basin(96, a[0], 0),
-      ...basin(304, a[1], 1),
-      line(200, 70, 200, 130, COL.ink, 3),
-      small(200, 62, 'curtain', { anchor: 'middle' }),
-      small(200, 230, 'A model', { anchor: 'middle', soft: true }),
+      ...side(0), ...side(1),
+      rule(200, 52, 200, 104, LOOK.color.ink, 4),
+      ink(200, 44, 'curtain', { anchor: 'middle' }),
+      ...(known ? [soft(200, 257, 'Bars: supply of each, for what algae need. Dashes: the shortest.', { anchor: 'middle' })] : []),
     );
     if (!open()) return;
     const bloomed = a.map((v) => v > 20);
@@ -104,7 +128,7 @@ export const curtainFigure = figure(['bloom'], (ctx, t) => {
 
 // ---- Oxygen in the deep water ---------------------------------------------------------------
 
-/** Oxygen in the deep water, mg per litre, through a summer (weeks from the spring mixing), with `bloom` algae dying and sinking. */
+/** Oxygen in the deep water, mg per liter, through a summer (weeks from the spring mixing), with `bloom` algae dying and sinking. */
 export function deepOxygen(bloomSize: number, week: number): number {
   // Full of oxygen after the spring mixing; used by rot at a rate set by what sinks from above.
   const use = 0.08 + 0.012 * bloomSize;
@@ -116,41 +140,50 @@ export function deepOxygen(bloomSize: number, week: number): number {
 /** Below this, lake trout and other cold-water fish can't live. */
 export const FISH_LIMIT = 4;
 
+/**
+ * What the reader should be able to work out: phosphorus put in at the top
+ * takes oxygen out at the bottom, months later, because what it feeds sinks
+ * and rots under a lid of warm water. The section shows the lid and the
+ * sinking; the chart measures the deep water against what trout need.
+ */
 export const oxygenFigure = figure(['limit'], (ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 262, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   let size = 0;
   let week = 0;
   const paint = () => {
+    const { cream, pale } = LOOK;
     const o = deepOxygen(size, week);
-    const a = axes({ x: 236, y: 22, w: 150, h: 150, xmin: 0, xmax: 28, ymin: 0, ymax: 12, xticks: [0, 8, 16, 24], yticks: [0, 4, 8, 12], xlabel: 'weeks from May', ylabel: 'deep oxygen, mg/L', ink: COL.ink, grid: COL.grid });
+    const a = chart({ x: 240, y: 52, w: 146, h: 142, dusk: true, across: { from: 0, to: 28, marks: [0, 8, 16, 24], name: 'weeks from May' }, up: { from: 0, to: 12, marks: [0, 4, 8, 12] } });
     const pts = Array.from({ length: Math.round(week) + 1 }, (_, i) => [i, deepOxygen(size, i)] as [number, number]);
     const layered = week > 1 && week < 24;
     const fishOk = o >= FISH_LIMIT;
+    // The basin: its shore at y = 44, the lid at 92, the floor at 226.
     redraw(g,
-      svg('path', { d: 'M10 40 L210 40 L180 200 L40 200 Z', fill: COL.water, opacity: 0.35 }),
-      svg('path', { d: 'M10 40 L210 40 L202 84 L18 84 Z', fill: COL.plant, opacity: Math.min(0.85, 0.08 + size / 70) }),
-      layered ? line(18, 84, 202, 84, COL.heat, 1.5, { 'stroke-dasharray': '5 3' }) : null,
-      layered ? small(206, 88, 'warm over cold', { fill: COL.heat }) : null,
-      svg('path', { d: 'M18 84 L202 84 L180 200 L40 200 Z', fill: COL.deaths, opacity: Math.max(0, (12 - o) / 12) * 0.5 }),
-      ...Array.from({ length: Math.round(size / 6) }, (_, i) => svg('circle', { cx: 40 + ((i * 53) % 140), cy: 90 + ((i * 29 + week * 7) % 100), r: 1.6, fill: COL.plant })),
-      label(110, 30, 'algae grow in the sunlit top', { anchor: 'middle', size: 'small' }),
-      fishOk ? svg('path', { d: 'M96 160 q14 -10 28 0 q-14 10 -28 0 Z M124 160 l8 -6 l0 12 Z', fill: COL.rival }) : null,
-      small(110, 214, fishOk ? 'trout in the cold deep water' : 'too little oxygen for trout', { anchor: 'middle', fill: fishOk ? COL.ink : COL.bad }),
-      ...a.parts,
-      line(a.X(0), a.Y(FISH_LIMIT), a.X(28), a.Y(FISH_LIMIT), COL.bad, 1, { 'stroke-dasharray': '4 3' }),
-      small(a.X(28), a.Y(FISH_LIMIT) - 4, 'trout need this', { anchor: 'end', fill: COL.bad }),
-      a.path(pts, COL.water, 2.2),
-      ...legend(236, 236, [{ text: 'oxygen in the deep water', color: COL.water }]),
-      small(392, 246, 'A model', { anchor: 'end', soft: true }),
+      path('M6,44 H206 C196,92 180,150 158,226 H54 C32,150 16,92 6,44 Z', COL.water, { opacity: 0.75 }),
+      path('M17,92 H195 C186,132 174,172 158,226 H54 C38,172 26,132 17,92 Z', '#3a2418', { opacity: Math.min(0.9, ((12 - o) / 12) * 0.95) }),
+      path('M6,44 H206 C203,60 199,76 195,92 H17 C13,76 9,60 6,44 Z', '#7fb04e', { opacity: Math.min(0.9, 0.05 + size / 62) }),
+      cream(106, 36, 'algae grow in the sunlit top', { anchor: 'middle' }),
+      ...(layered ? [thread(Array.from({ length: 24 }, (_, i) => [17 + i * 7.74, 92 + Math.sin(i * 1.1) * 1.6] as const), LOOK.lit(COL.heat), 2), cream(106, 84, 'warm water', { anchor: 'middle' }), cream(106, 109, 'cold water', { anchor: 'middle' })] : [cream(106, 88, week < 24 ? 'just mixed, top to bottom' : 'mixing again', { anchor: 'middle' })]),
+      // Dead algae on their way down, more for a bigger bloom.
+      ...(layered ? Array.from({ length: Math.round(size / 3) }, (_, i) => spot(48 + ((i * 53) % 116), 122 + ((i * 29 + week * 7) % 96), 2.4, LIT.plant, { opacity: 0.85 })) : []),
+      ...(fishOk ? [shape('fish', 88, 172, 36, LOOK.color.cream), shape('fish', 126, 196, 30, LOOK.color.cream, { flip: true })] : []),
+      cream(106, 246, fishOk ? 'trout in the deep water' : 'too little oxygen for trout', { anchor: 'middle', color: fishOk ? LOOK.color.cream : LOOK.lit(COL.deaths) }),
+      cream(226, 20, 'Oxygen in the deep water'),
+      pale(226, 36, 'mg per liter'),
+      ...a.ground,
+      ...a.ridge(pts, LIT.water),
+      a.level(FISH_LIMIT, LOOK.lit(COL.deaths)),
+      pale(a.X(28) - 3, a.Y(FISH_LIMIT) + 15, 'trout need this', { anchor: 'end', color: LOOK.lit(COL.deaths) }),
+      a.dot(week, o, LIT.water),
     );
     const low = deepOxygen(size, 23);
     f.readout.textContent = week < 1
       ? 'May: the lake has just mixed top to bottom and is full of oxygen. Play the summer.'
       : week >= 24
-        ? `Autumn: the surface cools, the lake mixes again and the deep water gets its oxygen back. Its lowest this year was ${low.toFixed(1)} mg per litre${low < FISH_LIMIT ? ', too little for trout' : ''}.`
-        : `Week ${Math.round(week)}: warm water floats on cold and the two don't mix. Dead algae sink and rot below, using oxygen that can't be replaced until autumn. Deep oxygen ${o.toFixed(1)} mg per litre.`;
+        ? `Autumn: the surface cools, the lake mixes again and the deep water gets its oxygen back. Its lowest this year was ${low.toFixed(1)} mg per liter${low < FISH_LIMIT ? ', too little for trout' : ''}.`
+        : `Week ${Math.round(week)}: warm water floats on cold and the two don't mix. Dead algae sink and rot below, using oxygen that can't be replaced until autumn. Deep oxygen ${o.toFixed(1)} mg per liter.`;
     if (week >= 23 && low >= FISH_LIMIT && low < 6) t.done();
   };
   const ss = slider('Phosphorus added', 0, 60, 1, 0, (v) => (v === 0 ? 'none' : `${v} units`), (v) => { size = v; paint(); }, 'rose');
@@ -211,31 +244,43 @@ export function lakeChain(n: number, nutrients: number): number[] {
 
 const sigx = (v: number) => (Math.round(v * 10) / 10).toString();
 
+/**
+ * What the reader should be able to work out: extra food at the bottom does
+ * not lift every level. The top of the chain and every second level below it
+ * gain; the ones between are eaten back to where they were. The dashed mark on
+ * each bar is the lake before anything was added.
+ */
 export const controlFigure = figure(['both'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 236, 3, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   let n = 3;
   let nutrients = 60;
   const seen = new Set<number>();
+  const COLORS_LIT = [LIT.plant, LIT.prey, LIT.predator, LOOK.lit(COL.heat)];
   const paint = () => {
+    const { cream, pale } = LOOK;
     const x = lakeChain(n, nutrients);
     const low = lakeChain(n, 60);
     const max = [130, 22, 60, 5];
+    const x0 = 126;
     redraw(g,
-      ...CHAIN.map((c, i) => {
-        const y = 170 - i * 44;
-        const v = x[i] ?? 0;
-        const on = i < n;
-        const w = on ? Math.max(2, Math.min(1, v / max[i]) * 230) : 0;
-        const ch = on && low[i] > 0 ? v / low[i] : 1;
+      ...CHAIN.flatMap((c, i) => {
+        const y = 172 - i * 50;
+        const color = COLORS_LIT[i];
+        if (i >= n) return [cream(38, y + 18, c.name, { color: LOOK.color.pale }), pale(x0, y + 18, 'not in this lake')];
+        const w = (v: number) => Math.max(2.4, Math.min(1, v / max[i]) * 180);
+        const ch = low[i] > 0 ? x[i] / low[i] : 1;
+        const was = x0 + w(low[i]);
         return [
-          label(10, y + 15, c.name, { bold: true, size: 'small', fill: on ? COL.ink : COL.soft }),
-          on ? svg('rect', { x: 92, y, width: w, height: 22, fill: c.color, opacity: 0.88, rx: 2 }) : small(92, y + 15, '(not in this lake)', { soft: true }),
-          on && nutrients > 60 ? small(92 + w + 6, y + 15, ch > 1.15 ? `▲ ×${ch.toFixed(1)}` : 'no change', { fill: ch > 1.15 ? COL.good : COL.soft }) : null,
+          i === 0 ? svg('g', {}, ...Array.from({ length: 9 }, (_, k) => spot(12 + (k % 3) * 7, y + 6 + Math.floor(k / 3) * 7, 2.6, color))) : i === 1 ? shape('flea', 18, y + 13, 22, color) : shape('fish', 18, y + 13, i === 2 ? 20 : 29, color),
+          cream(38, y + 18, c.name),
+          block(x0, y, w(x[i]), 26, color, { rx: 1.5 }),
+          rule(was, y - 5, was, y + 31, LOOK.color.cream, 1.3, '3 3'),
+          ...(nutrients > 60 ? [cream(x0 + w(x[i]) + 9, y + 18, ch > 1.15 ? `▲ ×${ch.toFixed(1)}` : 'no change', ch > 1.15 ? {} : { color: LOOK.color.pale })] : []),
         ];
-      }).flat(),
-      small(392, 214, 'At balance. A model.', { anchor: 'end', soft: true }),
+      }),
+      pale(392, 230, 'Dashes: before. Each level has its own scale.', { anchor: 'end' }),
     );
     const up = CHAIN.slice(0, n).filter((_, i) => low[i] > 0 && (x[i] ?? 0) / low[i] > 1.15).map((c) => c.name.toLowerCase());
     f.readout.textContent = nutrients <= 60

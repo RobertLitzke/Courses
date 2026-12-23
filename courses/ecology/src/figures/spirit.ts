@@ -2,12 +2,15 @@
 // its oxygen used up by bacteria feeding on it, and its slow return.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { chart, deep, key } from './chart';
+import { COL, figure, guessFirst, player, slider } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 export const MONTHS = 120;
-/** Oxygen below which trout can't live, mg per litre. */
+/** Oxygen below which trout can't live, mg per liter. */
 export const FISH = 4;
 
 /**
@@ -35,32 +38,48 @@ export function lake(load: number): { oxygen: number[]; matter: number[] } {
   return out;
 }
 
+/**
+ * What the reader should be able to work out: the lake stays airless while
+ * there is dead matter left to feed bacteria, so its oxygen returns only as
+ * that is used up, in years. The two are drawn on one chart, and the fish come
+ * back when the oxygen passes what trout need.
+ */
 export const spiritFigure = figure(['clear'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
   let load = 1;
   let month = 0;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const run = lake(load);
     const m = Math.round(month);
-    const a = axes({ x: 40, y: 20, w: 346, h: 150, xmin: 1980, xmax: 1990, ymin: 0, ymax: 10, xticks: [1980, 1982, 1984, 1986, 1988, 1990], yticks: [0, 5, 10], xlabel: 'year', ylabel: 'oxygen, mg per litre', ink: COL.ink, grid: COL.grid });
     const yr = (i: number) => 1980 + (i + 4) / 12;
+    const EARTH = deep(COL.soil);
+    const a = chart({ x: 32, y: 50, w: 324, h: 146, across: { from: 1980, to: 1990.34, marks: [1980, 1982, 1984, 1986, 1988, 1990].map((y): [number, string] => [y, String(y)]) }, up: { from: 0, to: 10, marks: [0, 5, 10] } });
+    const matter = run.matter.slice(0, m + 1).map((v, i) => [yr(i), v / 20] as const);
+    const enough = run.oxygen[m] >= FISH && m > 6;
     redraw(g,
-      ...a.parts,
-      line(a.X(1980), a.Y(FISH), a.X(1990), a.Y(FISH), COL.sea, 1, { 'stroke-dasharray': '4 3' }),
-      small(a.X(1990) - 2, a.Y(FISH) - 4, 'enough for trout', { anchor: 'end', fill: COL.sea }),
-      a.path(run.matter.slice(0, m + 1).map((v, i) => [yr(i), Math.min(10, v / 20)] as [number, number]), COL.soil, 1.6, { 'stroke-dasharray': '5 3' }),
-      a.path(run.oxygen.slice(0, m + 1).map((v, i) => [yr(i), v] as [number, number]), COL.water, 2.4),
-      ...legend(40, 212, [{ text: 'oxygen', color: COL.water }, { text: 'dead matter (and bacteria)', color: COL.soil, dash: true }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      ink(8, 20, 'Oxygen', { color: deep(COL.water) }),
+      soft(8, 35, 'mg per liter'),
+      ink(392, 20, 'Dead matter', { anchor: 'end', color: EARTH }),
+      soft(392, 35, '% of what the blast left', { anchor: 'end' }),
+      ...a.ground,
+      ...[[0, '0'], [5, '100'], [10, '200']].map(([v, w]) => soft(361, a.Y(v as number) + 4, w as string, { color: EARTH })),
+      ...a.ridge(run.oxygen.slice(0, m + 1).map((v, i) => [yr(i), v] as const), COL.water),
+      a.level(FISH, deep(COL.sea)),
+      soft(a.X(1990.3) - 3, a.Y(FISH) + 16, 'enough for trout', { anchor: 'end', color: deep(COL.sea) }),
+      a.curve(matter, EARTH, 2, '6 3'),
+      a.dot(yr(m), run.oxygen[m], COL.water),
+      ...(enough ? [shape('fish', a.X(yr(m)) - 24, a.Y(run.oxygen[m] / 2) - 4, 30, deep(COL.sea))] : []),
+      ...key(32, 245, [{ text: 'oxygen', color: COL.water }, { text: 'dead matter, food for bacteria', color: EARTH, as: 'dash' }]),
     );
     if (!open()) return;
     const o = run.oxygen[m];
     const when = run.oxygen.findIndex((v, i) => i > 6 && v >= FISH);
     f.readout.textContent = m < 2
       ? 'May 1980: the lake is full of shattered trees, soil and ash, and bacteria are multiplying on it. Press Play.'
-      : `${Math.floor(yr(m))}: ${o.toFixed(1)} mg of oxygen per litre. ${o < 1 ? 'Almost none: only bacteria that need no oxygen can live.' : o < FISH ? 'Rising, as the dead matter is used up.' : 'Enough for fish again.'}${when > 0 ? ` Trout could live here from about ${Math.floor(yr(when))}.` : ''}`;
+      : `${Math.floor(yr(m))}: ${o.toFixed(1)} mg of oxygen per liter. ${o < 1 ? 'Almost none: only bacteria that need no oxygen can live.' : o < FISH ? 'Rising, as the dead matter is used up.' : 'Enough for fish again.'}${when > 0 ? ` Trout could live here from about ${Math.floor(yr(when))}.` : ''}`;
     if (m >= 72 && o >= FISH) t.done();
   };
   const ms = slider('Months after the blast', 0, MONTHS, 1, 0, (v) => String(v), (v) => { month = v; paint(); }, 'model');

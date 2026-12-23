@@ -125,7 +125,7 @@
         {
           "type": "interactive_diagram",
           "id": "seattle-fault",
-          "caption": "A cross-section of the fault, south on the left. The heights are greatly exaggerated: the uplift was about 7 m, over a fault that goes down many kilometres.",
+          "caption": "A cross-section of the fault, south on the left. The heights are greatly exaggerated: the uplift was about 7 m, over a fault that goes down many kilometers. Dashed lines show the ground before the quake, and time runs faster once the shaking stops.",
           "task": "Run the quake until the wave reaches the north shore",
           "goal": "raised",
           "aspect_ratio": 1.6

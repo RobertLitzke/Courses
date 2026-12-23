@@ -75,6 +75,9 @@ export interface PartSpec {
   health?: boolean;
   /** Starts failed. */
   down?: boolean;
+  /** Its size where it is drawn (view.ts), when not the figure's usual one. */
+  w?: number;
+  h?: number;
 }
 
 export interface LinkSpec {
@@ -84,11 +87,15 @@ export interface LinkSpec {
   ms?: number;
   /** Starts cut. */
   down?: boolean;
-  /** Draw it curved by this much (view.ts). */
+  /** Where the road turns, in drawing units (view.ts): an x between parts side by side, a y between parts one above the other. */
+  turn?: number;
+  /** Move the turn by this much from where it would be, to keep two roads apart. */
   bend?: number;
+  /** Every corner of the road, when one turn won't do. */
+  via?: readonly (readonly [x: number, y: number])[];
 }
 
-export interface Part extends Required<Omit<PartSpec, 'label' | 'policy' | 'down' | 'timeoutMs'>> {
+export interface Part extends Required<Omit<PartSpec, 'label' | 'policy' | 'down' | 'timeoutMs' | 'w' | 'h'>>, Pick<PartSpec, 'w' | 'h'> {
   label: string;
   policy: Policy;
   up: boolean;
@@ -108,9 +115,8 @@ export interface Part extends Required<Omit<PartSpec, 'label' | 'policy' | 'down
   epoch: number;
 }
 
-export interface Link extends Required<Omit<LinkSpec, 'down' | 'bend'>> {
+export interface Link extends Required<Pick<LinkSpec, 'from' | 'to' | 'ms'>>, Pick<LinkSpec, 'turn' | 'bend' | 'via'> {
   up: boolean;
-  bend: number;
 }
 
 /** One request at one part: a client's request, or a part's request to a part behind it. */
@@ -308,6 +314,8 @@ export class System {
         label: p.label ?? p.id,
         x: p.x,
         y: p.y,
+        w: p.w,
+        h: p.h,
         policy: p.policy ?? (hasOut ? { type: 'spread' } : { type: 'serve' }),
         servers: p.servers ?? 1,
         serviceMs: p.serviceMs ?? 1,
@@ -332,7 +340,7 @@ export class System {
     }
     for (const l of spec.links) {
       if (!this.parts.has(l.from) || !this.parts.has(l.to)) throw new Error(`link ${l.from} → ${l.to}: no such part`);
-      const link: Link = { from: l.from, to: l.to, ms: l.ms ?? 1, up: !l.down, bend: l.bend ?? 0 };
+      const link: Link = { from: l.from, to: l.to, ms: l.ms ?? 1, up: !l.down, turn: l.turn, bend: l.bend, via: l.via };
       this.links.push(link);
       this.out.get(l.from)!.push(link);
     }

@@ -7,12 +7,14 @@
 // Goal 'mongol': the reader reaches the last period.
 
 import { svg } from 'didactics/dom';
-import { label, redraw } from 'didactics/draw';
-import { COL, figure, frame, slider } from './kit';
-import { place, route, worldMap, type LonLat } from './world';
+import { redraw } from 'didactics/draw';
+import { COL, figure, slider } from './kit';
+import { linen, LOOK, strand } from './look';
+import { place, route, worldMap, type LonLat, type PlaceOptions } from './world';
 
-const W = 560;
-const MAP = worldMap({ lon: [-10, 145], lat: [-12, 55] }, W);
+const W = 400;
+const MAP = worldMap({ lon: [-9, 144], lat: [-5, 56] }, W, undefined, 36);
+const H = MAP.top + MAP.h + 32;
 
 const P = {
   changan: [108.9, 34.3], luoyang: [112.4, 34.6], dunhuang: [94.7, 40.1], kashgar: [76.0, 39.5], khotan: [79.9, 37.1],
@@ -88,34 +90,32 @@ const NAMES: Partial<Record<keyof typeof P, string>> = {
   alexandria: 'Alexandria', muziris: 'Muziris', guangzhou: 'Guangzhou', quanzhou: 'Quanzhou', calicut: 'Calicut',
   hormuz: 'Hormuz', cordoba: 'Córdoba', lucca: 'Lucca', tabriz: 'Tabriz',
 };
-const LEFT = new Set(['changan', 'luoyang', 'guangzhou', 'quanzhou', 'baghdad', 'ctesiphon', 'tyre', 'alexandria', 'merv']);
-const UP = new Set(['samarkand', 'constantinople', 'kashgar', 'tabriz', 'rome', 'lucca']);
+/** Where each name goes from its dot; to the right if not here. */
+const SET: Partial<Record<keyof typeof P, PlaceOptions>> = {
+  changan: { dx: 2, dy: 16, anchor: 'middle' }, luoyang: { dx: 2, dy: -8, anchor: 'middle' }, dunhuang: { dx: 0, dy: -8, anchor: 'middle' }, khotan: { dx: 2, dy: 16, anchor: 'middle' },
+  samarkand: { dx: 2, dy: -8, anchor: 'middle' }, merv: { dx: -4, dy: 17, anchor: 'middle' }, ctesiphon: { dx: -4, dy: 16, anchor: 'end' }, baghdad: { dx: -5, dy: 15, anchor: 'end' },
+  tyre: { dx: -7, dy: -1, anchor: 'end' }, constantinople: { dx: 6, dy: -8, anchor: 'middle' }, rome: { dx: -6, dy: 0, anchor: 'end' }, alexandria: { dx: -7, dy: 8, anchor: 'end' },
+  muziris: { dx: 8, dy: 3 }, calicut: { dx: 8, dy: 3 }, guangzhou: { dx: 7, dy: 10 }, quanzhou: { dx: 2, dy: 17, anchor: 'middle' }, hormuz: { dx: 6, dy: 15 }, lucca: { dx: -6, dy: -10, anchor: 'end' }, tabriz: { dx: 6, dy: 13 }, cordoba: { dx: 5, dy: 13 },
+};
 
 export const silkRoutesFigure = figure(['mongol'], (_ctx, t) => {
-  const f = frame(W, MAP.h, 3);
+  const f = LOOK.frame(W, H, 6);
   const layer = svg('g');
-  f.svg.append(MAP.base, layer);
+  f.svg.append(linen(W, H), MAP.base, layer);
   let at = 0;
+  const gold = (x: number, y: number, r: number) => [svg('circle', { cx: x, cy: y, r, fill: COL.silk, opacity: 0.6 }), svg('circle', { cx: x, cy: y, r, fill: 'none', stroke: LOOK.deep(COL.silk), 'stroke-width': 1 })];
 
   const paint = () => {
     const p = PERIODS[at];
-    const silk = new Set(PERIODS.slice(0, at + 1).flatMap((q) => q.silk));
-    const parts: SVGElement[] = [];
-    for (const k of silk) {
-      const [x, y] = MAP.xy(P[k]);
-      parts.push(svg('circle', { cx: x, cy: y, r: 9, fill: COL.silk, opacity: 0.55 }));
-    }
-    for (const r of p.land) parts.push(route(MAP, r.pts, COL.overland, r.thin ? 1.5 : 3, r.thin));
-    for (const r of p.sea) parts.push(route(MAP, r.pts, COL.bysea, r.thin ? 1.5 : 3, r.thin));
-    for (const k of p.towns) parts.push(place(MAP, P[k], NAMES[k] ?? k, { left: LEFT.has(k), up: UP.has(k) }));
-    // The key, in the open sea south of India.
-    const [kx, ky] = MAP.xy([52, -2]);
-    parts.push(
-      svg('circle', { cx: kx + 6, cy: ky, r: 6, fill: COL.silk, opacity: 0.55 }), label(kx + 16, ky + 4, 'silk raised', { size: 'small' }),
-      svg('line', { x1: kx, y1: ky + 16, x2: kx + 12, y2: ky + 16, stroke: COL.overland, 'stroke-width': 3 }), label(kx + 16, ky + 20, 'by land', { size: 'small' }),
-      svg('line', { x1: kx, y1: ky + 32, x2: kx + 12, y2: ky + 32, stroke: COL.bysea, 'stroke-width': 3 }), label(kx + 16, ky + 36, 'by sea', { size: 'small' }),
-      label(W - 8, 16, p.name, { bold: true, anchor: 'end', halo: COL.sea, haloWidth: 4 }),
-    );
+    const silk = [...new Set(PERIODS.slice(0, at + 1).flatMap((q) => q.silk))];
+    const parts: SVGElement[] = [LOOK.ink(16, 25, p.name, { as: 'title' }), LOOK.soft(384, 25, `silk made in ${silk.length} places shown`, { anchor: 'end' })];
+    for (const k of silk) parts.push(...gold(...MAP.xy(P[k]), 8.5));
+    for (const [way, color] of [[p.land, COL.overland], [p.sea, COL.bysea]] as const) for (const r of way) parts.push(route(MAP, r.pts, color, r.thin ? 2 : 4.4, { thin: r.thin }));
+    for (const k of p.towns) parts.push(place(MAP, P[k], NAMES[k] ?? k, SET[k]));
+    // The key, under the map.
+    const y = H - 12;
+    parts.push(...gold(23, y - 4, 7), LOOK.soft(36, y, 'silk made'), strand(`M118,${y - 4} h18`, 4.4, COL.overland), LOOK.soft(144, y, 'by land'), strand(`M204,${y - 4} h18`, 4.4, COL.bysea), LOOK.soft(230, y, 'by sea'),
+      svg('path', { d: `M284,${y - 4} h22`, stroke: LOOK.deep(COL.soft), 'stroke-width': 2, 'stroke-dasharray': '6 5', 'stroke-linecap': 'round' }), LOOK.soft(314, y, 'thin traffic'));
     redraw(layer, ...parts);
     f.readout.textContent = p.say;
     if (at === PERIODS.length - 1) t.done();

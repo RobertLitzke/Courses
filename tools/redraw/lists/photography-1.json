@@ -1,0 +1,423 @@
+{
+  "title": "Photography: Out of Auto",
+  "intro": "Every other figure of the course in its look: neutral grays, pictures as white-bordered prints, light as a soft amber beam, and amounts in steps of one stop.",
+  "items": [
+    {
+      "course": "photography",
+      "lesson": "tour",
+      "id": "challenge",
+      "title": "What Auto gave, and what you wanted",
+      "purpose": "See two pictures from the same moment side by side, close enough to compare, and work out that the settings under them made the difference.",
+      "now": "Two white-bordered prints side by side on the gray card, each with its settings.",
+      "states": []
+    },
+    {
+      "course": "photography",
+      "lesson": "birds",
+      "id": "challenge",
+      "title": "Two birds, two recipes",
+      "purpose": "Compare the settings two different birds needed.",
+      "now": "The same pair of prints, for a perched bird and a flying one.",
+      "states": []
+    },
+    {
+      "course": "photography",
+      "lesson": "tour",
+      "id": "zoom",
+      "title": "Zoom on a real heron",
+      "purpose": "Work out what zooming gives (a bigger animal, a narrower view) and what it costs (a dimmer lens).",
+      "now": "Starts at 200 mm and the heron now grows as you zoom, with the 2000 mm view outlined; under it, how much of the frame it fills and the stops of light lost.",
+      "states": [
+        "set(0,600)",
+        "set(0,1000)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "tour",
+      "id": "longEnd",
+      "title": "The widest aperture across the zoom",
+      "purpose": "Work out how many stops of light the lens gives up on the way to 2000 mm.",
+      "now": "A stepped curve of the widest aperture on the gray card, with the light lost in one-stop cells.",
+      "states": [
+        "set(0,600)",
+        "set(0,1000)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "light",
+      "id": "meter",
+      "title": "The meter and the snow",
+      "purpose": "Work out that the meter pulls any scene to mid-gray, and how far compensation has to push snow back up.",
+      "now": "The print over its own histogram, with the average and mid-gray marked, so compensation visibly slides the snow up.",
+      "states": [
+        "set(0,1.333)",
+        "set(0,3)",
+        "set(0,-1)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "light",
+      "id": "modes",
+      "title": "Who turns which dial",
+      "purpose": "Work out which dial the camera moves in each mode when the light changes, and that in M nothing follows.",
+      "now": "Three large dials with a shaded sweep for how far each has turned since thin cloud, and the exposure as a gray card.",
+      "states": [
+        "set(0,9)",
+        "click('S');set(0,10)",
+        "click('M');set(0,9)",
+        "click('P')"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "aperture",
+      "id": "aperture",
+      "title": "Bird, bushes, pines",
+      "purpose": "Work out how zoom, aperture, focus and the distance to the background decide what is sharp behind a bird.",
+      "now": "The bird as a print over a strip showing the distances and the sharp band.",
+      "states": [
+        "set(0,0)",
+        "set(0,1000);set(3,1000)",
+        "set(0,176);set(1,10);set(3,1000)",
+        "set(2,800)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "aperture",
+      "id": "closeUp",
+      "title": "The sharp band across a hoverfly",
+      "purpose": "Work out that up close the sharp band is about as deep as the insect, so the aperture and the exact focus both matter.",
+      "now": "The insect drawn to scale across the sharp band. The task now needs the band to hold the insect, not only be deep enough.",
+      "states": [
+        "set(0,10)",
+        "set(1,700)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "aperture",
+      "id": "diffraction",
+      "title": "Two blurs that pull opposite ways",
+      "purpose": "Work out why the sharpest aperture is in between: narrowing cures focus blur and adds diffraction.",
+      "now": "The two blurs and their sum as curves, beside the same circles drawn over the pixels.",
+      "states": [
+        "set(0,5)",
+        "set(1,900);set(0,9)",
+        "set(1,100);set(0,2)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "aperture",
+      "id": "hyperfocal",
+      "title": "Boots to hills",
+      "purpose": "Work out where to focus so the sharp band reaches from flowers at 1 m to the horizon.",
+      "now": "The scene on a distance scale from boots to horizon with the sharp band laid over it.",
+      "states": [
+        "set(0,0)",
+        "set(0,0);set(1,3);set(2,190)",
+        "set(2,1000)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "shutter",
+      "id": "shutter",
+      "title": "Freezing the eagle",
+      "purpose": "Tell the bird smearing apart from the whole frame smearing, and find which fix each one needs.",
+      "now": "The eagle as a print, with its own smear and the shake smear measured apart underneath.",
+      "states": [
+        "set(0,2)",
+        "click('Stabiliser: on')",
+        "set(0,14);click('Stabiliser: on')"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "shutter",
+      "id": "shake",
+      "title": "One wobble, more zoom",
+      "purpose": "Work out why the slowest safe shutter gets faster in step with the zoom.",
+      "now": "The one-over-zoom rule as a chart with the safe side shaded, beside a magnified view of the smear, which could not be seen before.",
+      "states": [
+        "set(0,300)",
+        "set(1,0)",
+        "set(0,1000);set(1,12)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "shutter",
+      "id": "pan",
+      "title": "Swinging with the bird",
+      "purpose": "Work out that whatever moves across the sensor smears, so matching the bird moves the smear to the trees.",
+      "now": "A print over two bars: the smear on the bird and the smear on the trees.",
+      "states": [
+        "set(0,22)",
+        "set(0,22);set(1,1)",
+        "set(0,22);set(1,0.5)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "shutter",
+      "id": "silkWater",
+      "title": "A creek turned to silk",
+      "purpose": "Work out that a long shutter draws moving water into threads, and that the problem is then too much light.",
+      "now": "A strip of tones shows how many stops too bright the picture is. A new 6-stop filter button brings the silk back, which was pure white before.",
+      "states": [
+        "set(0,30)",
+        "set(0,30);click('6-stop filter: off')"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "iso",
+      "id": "photons",
+      "title": "Counting photons",
+      "purpose": "Work out that raising ISO means a smaller count, and that a smaller count is a rougher one.",
+      "now": "Pixels as a patch with its counts, and the spread of the count drawn beside it.",
+      "states": [
+        "set(0,6)",
+        "set(0,12)",
+        "set(0,18)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "iso",
+      "id": "iso",
+      "title": "The heron after dark",
+      "purpose": "Work out that ISO buys shutter speed and pays in grain, with a window in between.",
+      "now": "The heron as a print over a one-stop scale of shutter, ISO and grain. The grain message can now appear.",
+      "states": [
+        "set(0,9)",
+        "set(0,12)",
+        "set(0,18);set(1,7)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "iso",
+      "id": "pooling",
+      "title": "The same grain, seen smaller",
+      "purpose": "Work out that grain shrinks when many pixels are averaged into each dot.",
+      "now": "The patch of grain at three sizes with the pixels that go into each dot.",
+      "states": [
+        "click('Half size')",
+        "click('On a phone')",
+        "click('On a phone');set(0,12)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "iso",
+      "id": "dusk",
+      "title": "A stop every four minutes",
+      "purpose": "Work out how long after sunset a clean picture lasts, and how much time a slower shutter buys back.",
+      "now": "ISO climbing against minutes after sunset, with the clean and usable limits as bands.",
+      "states": [
+        "set(0,30)",
+        "set(0,18);set(1,15)",
+        "set(0,20);set(1,22)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "lens",
+      "id": "angle",
+      "title": "The wedge narrows",
+      "marquee": true,
+      "purpose": "Work out that zooming throws away everything outside a narrower wedge, and what is left fills the frame.",
+      "now": "Marquee: a painted lakeshore with the lens wedge at its true angle, and the print of whatever is inside it.",
+      "states": [
+        "set(0,300)",
+        "set(0,700)",
+        "set(0,1000)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "lens",
+      "id": "compression",
+      "title": "The moon and the pine",
+      "purpose": "Work out that only distance changes how big two things look against each other.",
+      "now": "The moon and pine print over a plan of the distances.",
+      "states": [
+        "set(0,1000)",
+        "click('Stay put');set(0,700)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "lens",
+      "id": "crop",
+      "title": "Zoom or crop",
+      "purpose": "Work out how many pixels a crop leaves, and what that is enough for.",
+      "now": "The heron inside the full frame with the crop outlined, and the pixels left against what each use needs.",
+      "states": [
+        "set(0,699)",
+        "set(0,200)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "focus",
+      "id": "afArea",
+      "title": "What the camera picks",
+      "purpose": "Work out why a big focus area takes the canes, and what gets past them.",
+      "now": "The print with the focus area drawn on it and the plane it landed on. The wide area now takes the canes, as the lesson says.",
+      "states": [
+        "click('Centre')",
+        "click('Spot')",
+        "click('Manual')"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "focus",
+      "id": "tracking",
+      "title": "A heron coming at you",
+      "purpose": "Work out why focus set once is good for one frame of a burst at a bird flying toward you.",
+      "now": "A burst of frames as the heron closes in, with the sharp band standing still or following.",
+      "states": [
+        "click('Continuous (AF-C)')"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "colour",
+      "id": "kelvin",
+      "title": "The kelvin scale",
+      "purpose": "Learn that warm light has the low number, and place the light you stand in on the scale.",
+      "now": "A white card in the chosen light over the scale, with each place named level under its own number.",
+      "states": [
+        "set(0,200)",
+        "set(0,950)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "colour",
+      "id": "whiteBalance",
+      "title": "Telling the camera the light",
+      "purpose": "Work out that the picture tips warm or cold by the gap between the light and the setting.",
+      "now": "The print over a color scale with two markers, the light that was there and what you set.",
+      "states": [
+        "set(0,900)",
+        "set(0,100)",
+        "click('Shade')",
+        "click('Auto')"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "colour",
+      "id": "sun",
+      "title": "A day of light on snow",
+      "marquee": true,
+      "purpose": "Work out how the height of the sun sets the color of its light and the length of a shadow together.",
+      "now": "Marquee: a fir on snow with the sun at its true height, its shadow measured in tree heights, and sunlight and shade marked on the kelvin scale.",
+      "states": [
+        "set(0,20)",
+        "set(0,4)",
+        "set(0,-5)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "colour",
+      "id": "polariser",
+      "title": "Sky or water",
+      "purpose": "Work out that sky and glare are polarized at right angles, so one turn of the filter darkens one and the other turn clears the other.",
+      "now": "A lake whose sky darkens or whose glare clears to show the rocks, with bars for both, a view from above and the filter ring.",
+      "states": [
+        "set(1,45)",
+        "set(1,90)",
+        "set(0,0)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "seeing",
+      "id": "stepAside",
+      "title": "Step sideways, change the background",
+      "purpose": "Work out that a few steps slide the far background across behind the deer.",
+      "now": "A redrawn deer in the print, over a plan to scale showing the sight line sweep from open hills to forest.",
+      "states": [
+        "set(0,0)",
+        "set(0,8);set(1,600)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "seeing",
+      "id": "lightAngle",
+      "title": "Walking the sun round a bird",
+      "marquee": true,
+      "purpose": "Compare what front, side and back light each do to the same bird.",
+      "now": "Marquee: the bluebird shaded as a round body by a sun you walk around it: flat, half in shadow, or dark with a bright rim.",
+      "states": [
+        "set(0,45)",
+        "set(0,90)",
+        "set(0,180)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "birds",
+      "id": "recipe",
+      "title": "A recipe for each bird",
+      "purpose": "Choose settings for a still bird in shade and a flying bird in sun, and see which check each setting answers.",
+      "now": "Six checks in plain rows, marked with a tick or a cross as well as color.",
+      "states": [
+        "click('Spot area');set(0,15)",
+        "click('Flying overhead')",
+        "click('Flying overhead');click('Continuous AF');click('Centre area');set(0,3)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "after",
+      "id": "headroom",
+      "title": "Rescuing bright water",
+      "purpose": "Work out that a JPEG loses everything above white when it is saved and a RAW file keeps about a stop more.",
+      "now": "The heron print over its histogram, with what each file can hold and the part that is lost in red.",
+      "states": [
+        "set(1,-1)",
+        "click('RAW');set(1,-1)",
+        "click('RAW');set(0,2);set(1,-2)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "history",
+      "id": "ghosts",
+      "title": "The empty boulevard",
+      "purpose": "Work out why a long exposure empties a busy street but keeps the man who stood still.",
+      "now": "A street of 1838 in silver grays with people large enough to follow; each one spreads along the way they walked until only the still man is left.",
+      "states": [
+        "set(0,450)",
+        "set(0,650)",
+        "set(0,960)"
+      ]
+    },
+    {
+      "course": "photography",
+      "lesson": "history",
+      "id": "fNumber",
+      "title": "Where f-numbers come from",
+      "purpose": "Work out that each f-number is 1.41 times narrower than the last, so it has half the area.",
+      "now": "The hole inside the widest one, the light it lets in as 128 cells that halve each step, and the row of holes.",
+      "states": [
+        "set(0,1)",
+        "set(0,4)",
+        "set(0,7)"
+      ]
+    }
+  ]
+}

@@ -1,49 +1,75 @@
 // Lesson 11, The plant with no green: the two kinds of root fungus, the
 // trade of sugar for phosphorus as soil phosphorus changes, and Björkman's
-// tracer running from a spruce through a fungus into pinesap.
+// tracer running from a spruce through a fungus into pinesap (painted in
+// pale-art.ts).
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, player, slider, toggles, wrapped } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { span, words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, frame, player, slider, toggles } from './kit';
+import { cell, INK, LOOK } from './look';
+import { H, HOT, paintTracer, TRENCH } from './pale-art';
+import { bar, leaf, shape, soil, stem } from './plate';
 
 const W = 400;
 
 // ---- Two kinds of partnership (still) --------------------------------------------------------------
 
+/** What the reader should work out: in one kind the fungus stays outside the root's cells, in the other it goes in and branches there. */
 export const kindsStill = () => {
-  const s = still(W, 226);
-  const fungus = '#d9cfa8';
-  const hyph = '#a8946a';
-  const parts: SVGElement[] = [];
-  // Left: a pine root tip in a fungal sheath, threads running out into the soil.
-  parts.push(
-    label(100, 18, 'Ectomycorrhiza: a sheath', { anchor: 'middle', bold: true }),
-    small(100, 32, 'pines, firs, oaks, birches', { anchor: 'middle', soft: true }),
-    svg('path', { d: 'M100,44 L100,150', stroke: '#c9a36a', 'stroke-width': 14, 'stroke-linecap': 'round' }),
-    svg('path', { d: 'M100,96 L100,156', stroke: fungus, 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.9 }),
-  );
-  for (const [dx, dy, ex, ey] of [[-10, 110, -70, 96], [-10, 130, -78, 150], [-10, 150, -60, 186], [10, 104, 74, 90], [10, 126, 84, 140], [10, 148, 66, 182], [0, 160, 10, 200]]) {
-    parts.push(svg('path', { d: `M${100 + dx},${dy} q${(ex - dx) / 2},${(ey - dy) / 3 - 6} ${ex - dx},${ey - dy}`, stroke: hyph, 'stroke-width': 1, fill: 'none' }));
+  const s = LOOK.still(W, 316, LOOK.dusk);
+  const { cream, pale, color } = LOOK;
+  const FUNGUS = '#f1e3bb';
+  const ROOT = '#a9966a';
+  const thread = (d: string, w = 1.6, o = 0.95) => svg('path', { d, fill: 'none', stroke: FUNGUS, 'stroke-width': w, 'stroke-linecap': 'round', opacity: o });
+  const wall = (x: number, y: number, w: number, h: number, i: number) => shape(cell(x, y, w, h, i, 0.75, 0.025), ROOT, 0.42, 1.2, '#e2d3a4');
+  const out: SVGElement[] = [];
+  // Left: a root tip cut lengthwise. Cells in columns, narrowing to the tip.
+  const cx = 104;
+  const half = (y: number) => (y < 168 ? 33 : 33 * Math.sqrt(Math.max(0, 1 - ((y - 168) / 46) ** 2)));
+  const edge: P[] = [];
+  for (let y = 62; y <= 214; y += 8) edge.push([cx - half(y) - 7, y]);
+  for (let y = 214; y >= 62; y -= 8) edge.push([cx + half(y) + 7, y]);
+  out.push(svg('path', { d: `M${edge.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' L')}`, fill: 'none', stroke: FUNGUS, 'stroke-width': 13, 'stroke-linejoin': 'round', opacity: 0.4 }));
+  // The felt: short threads tangled along the outside.
+  edge.forEach(([x, y], i) => { if (i % edge.length) for (const k of [0, 1, 2]) out.push(thread(`M${x - 5 + k * 4},${y - 7} q${k % 2 ? 7 : -6},6 ${(i % 3) - 1},14`, 1, 0.8)); });
+  for (let r = 0; r < 8; r++) for (let k = 0; k < 4; k++) {
+    const y = 71 + r * 18.6;
+    const w = (half(y + 5) * 2) / 4;
+    if (w > 5) out.push(...wall(cx - half(y + 5) + (k + 0.5) * w, y, w - 1.6, 17, r * 5 + k));
   }
-  parts.push(...wrapped(14, 212, 'A felt round the root tip; threads run far out.', 40, { soft: true }));
-  // Right: a root cell with a branched fungal tree inside it.
-  const cx = 300;
-  parts.push(
-    label(cx, 18, 'Arbuscular: inside the cells', { anchor: 'middle', bold: true }),
-    small(cx, 32, 'most other plants', { anchor: 'middle', soft: true }),
-    svg('rect', { x: cx - 70, y: 60, width: 140, height: 96, rx: 8, fill: '#e9f1dc', stroke: COL.leaf, 'stroke-width': 2 }),
-    line(cx, 60, cx, 156, COL.leaf, 2),
-    line(cx - 92, 108, cx - 70, 108, hyph, 1.5),
-    line(cx + 70, 108, cx + 92, 100, hyph, 1.5),
-  );
-  // A small tree of fungus (an arbuscule) in each cell.
-  for (const ax of [cx - 35, cx + 35]) {
-    parts.push(line(ax, 140, ax, 100, hyph, 2));
-    for (const [bx, by] of [[-14, 82], [0, 78], [14, 82], [-20, 94], [20, 94]]) parts.push(line(ax, 104, ax + bx, by, hyph, 1.2));
+  // Threads between the outer cells, never into them.
+  for (const d of [-1, 1]) {
+    out.push(thread(`M${cx + d * 17},64 V186`, 2.2));
+    for (const y of [80, 98.8, 117.4, 136, 154.6, 173]) out.push(thread(`M${cx + d * 17},${y} H${cx + d * 36}`, 2));
   }
-  parts.push(line(cx - 70, 140, cx + 70, 140, hyph, 1.5));
-  parts.push(...wrapped(cx - 86, 180, 'Little trees of fungus inside root cells, where the trade is made.', 36, { soft: true }));
-  s.svg.append(...parts);
+  for (const [y, dx, dy] of [[86, -62, -14], [118, -66, 8], [150, -64, 30], [190, -44, 44], [92, 58, -20], [130, 56, 6], [160, 54, 32], [200, 34, 40], [216, 6, 32]]) {
+    const x = dy === 32 && dx === 6 ? cx : cx + Math.sign(dx) * (half(y) + 12);
+    out.push(thread(`M${x},${y} q${dx * 0.4},${dy * 0.1 - 8} ${dx * 0.7},${dy * 0.7} t${dx * 0.3},${dy * 0.3}`, 1.3, 0.85));
+  }
+  // Right: a stretch of root, its threads going into the cells and branching.
+  const [x0, y0, cw, ch] = [236, 66, 43, 49];
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) out.push(...wall(x0 + (k + 0.5) * cw, y0 + (r + 0.5) * ch, cw - 2, ch - 2, 60 + r * 4 + k));
+  const tree = (x: number, y: number, deg: number, len: number, deep: number) => {
+    const a = (deg * Math.PI) / 180;
+    const [ex, ey] = [x + Math.cos(a) * len, y + Math.sin(a) * len];
+    out.push(thread(`M${x.toFixed(1)},${y.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`, 0.7 + deep * 0.55));
+    if (deep) for (const d of [-34, 4, 38]) tree(ex, ey, deg + d, len * 0.66, deep - 1);
+  };
+  for (const [r, k] of [[0, 0], [1, 1], [2, 0], [0, 2], [2, 2]]) {
+    const [x, y] = [x0 + k * cw + cw / 2, y0 + (r + 1) * ch - 1];
+    tree(x, y, -90, 15, 3);
+  }
+  for (const r of [1, 2, 3]) out.push(thread(`M${x0 - 34},${y0 + r * ch + (r === 2 ? 14 : -10)} Q${x0 - 14},${y0 + r * ch - 6} ${x0},${y0 + r * ch - 1} H${x0 + cw * 3} q18,2 32,${r * 7 - 16}`, 2));
+  s.svg.append(
+    cream(cx, 22, 'Ectomycorrhiza', { anchor: 'middle' }), pale(cx, 38, 'pines, firs, oaks, birches', { anchor: 'middle' }),
+    cream(300, 22, 'Arbuscular mycorrhiza', { anchor: 'middle' }), pale(300, 38, 'about 7 plant species in 10', { anchor: 'middle' }),
+    svg('path', { d: 'M200,14 V304', stroke: color.pale, opacity: 0.3 }),
+    ...out,
+    cream(cx, 272, 'stays outside the cells', { anchor: 'middle', color: FUNGUS }), pale(cx, 288, 'a felt round the root tip,', { anchor: 'middle' }), pale(cx, 303, 'threads running far out', { anchor: 'middle' }),
+    cream(300, 272, 'goes inside the cells', { anchor: 'middle', color: FUNGUS }), pale(300, 288, 'little trees in them, where', { anchor: 'middle' }), pale(300, 303, 'the trade is made', { anchor: 'middle' }),
+  );
   return { node: s.node };
 };
 
@@ -65,62 +91,50 @@ export function trade(p: number): { alone: number; partnered: number; share: num
   return { alone, partnered, share };
 }
 
+/** What the reader should work out: a fungus is worth its price in sugar only when there is too little phosphate within the roots' own reach. */
 export const tradeFigure = figure(['trade'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 312, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let p = 0.5;
   let sawLow = false;
   let sawHigh = false;
+  const GROUND = 112;
+  const LOW = 218;
+  // One run of places for phosphate, the same under both plants.
+  const spots = Array.from({ length: 70 }, (_, i): P => [6 + ((i * 74.6) % 180), GROUND + 12 + ((i * 41.3) % (LOW - GROUND - 20))]);
+  /** A plant with its roots, grown to `size`, reaching `reach` to each side of its root. */
+  const plantIn = (x: number, size: number, reach: number, fungus: boolean): SVGElement[] => {
+    const [cx, h] = [x + 96, 10 + 58 * size];
+    const n = 1 + Math.round(size * 3);
+    return [
+      svg('rect', { x: cx - reach, y: GROUND, width: reach * 2, height: LOW - GROUND - 6, rx: 12, fill: COL.mineral, opacity: 0.2 }),
+      ...spots.slice(0, Math.round(p * spots.length)).map(([dx, y]) => { const got = Math.abs(x + 4 + dx - cx) <= reach; return svg('circle', { cx: x + 4 + dx, cy: y, r: got ? 3.6 : 2.6, fill: got ? deep(COL.mineral) : COL.mineral, 'fill-opacity': got ? 1 : 0.55 }); }),
+      ...(fungus ? Array.from({ length: 16 }, (_, k) => { const d = k % 2 ? 1 : -1; const y = GROUND + 14 + k * 5; return svg('path', { d: `M${cx},${y} q${d * reach * 0.4},${-6 + (k % 5) * 2} ${d * reach * 0.7},${(k % 3) * 5 - 3} t${d * reach * 0.28},${(k % 4) * 3}`, stroke: '#8a7142', 'stroke-width': 1, fill: 'none' }); }) : []),
+      ...stem([[cx, GROUND - 2], [cx - 2, GROUND + 30], [cx + 2, GROUND + 60], [cx, LOW - 16]], 7, 2, '#c9a36a', 0.8), ...[-1, 1].flatMap((d) => [26, 46, 66].map((y) => svg('path', { d: `M${cx},${GROUND + y} q${d * 5},4 ${d * 12},12`, stroke: INK, 'stroke-width': 1.1, fill: 'none' }))),
+      ...stem([[cx, GROUND], [cx + 1, GROUND - h / 2], [cx, GROUND - h]], 3 + 3 * size, 2.5),
+      ...Array.from({ length: n }, (_, k) => [-1, 1].flatMap((d) => leaf(cx, GROUND - h * (0.3 + (0.7 * (k + 1)) / n) + 3, 14 + 22 * size, 7 + 9 * size, d > 0 ? -22 : -158, { w: 1.1 }))).flat(),
+    ];
+  };
   const paint = () => {
     const r = trade(p);
-    const ground = 50;
-    const cx = 110;
-    const reach = 30 + r.share * 340;
-    const dots: SVGElement[] = [];
-    // Phosphate in the soil: more dots when there is more.
-    const n = Math.round(6 + p * 40);
-    for (let i = 0; i < n; i++) {
-      const x = 12 + ((i * 83) % 200);
-      const y = ground + 16 + ((i * 37) % 140);
-      dots.push(svg('circle', { cx: x, cy: y, r: 2.2, fill: COL.mineral }));
-    }
-    const threads: SVGElement[] = [];
-    if (r.share > 0.01) {
-      for (let k = 0; k < 9; k++) {
-        const a = -1.2 + (k / 8) * 2.4;
-        const len = Math.min(reach, 120);
-        threads.push(svg('path', { d: `M${cx},${ground + 70} q${Math.sin(a) * len * 0.5},${len * 0.2} ${Math.sin(a) * len},${Math.cos(a) * len * 0.7}`, stroke: '#a8946a', 'stroke-width': 1, fill: 'none' }));
-      }
-    }
+    const pair = (x: number, name: string, v: number, share: number) => [
+      ink(x + 4, 18, name),
+      ink(x + 4, 246, 'growth', { color: deep(COL.leaf) }), ...bar(x + 62, 236, 92, v, COL.leaf, 12), ink(x + 192, 246, `${Math.round(v * 100)}%`, { anchor: 'end' }),
+      ink(x + 4, 270, 'sugar', { color: deep(COL.sugar) }), ...bar(x + 62, 260, 92, share, COL.sugar, 12), ink(x + 192, 270, `${Math.round(share * 100)}%`, { anchor: 'end' }), soft(x + 4, 285, 'paid to a fungus'),
+    ];
     redraw(g,
-      svg('rect', { x: 0, y: ground, width: 222, height: 170, fill: COL.soil, opacity: 0.25 }),
-      ...dots,
-      ...threads,
-      // The plant and its root.
-      line(cx, ground, cx, ground - 34, COL.leaf, 3),
-      svg('ellipse', { cx: cx - 12, cy: ground - 26, rx: 11, ry: 5, fill: COL.leaf }),
-      svg('ellipse', { cx: cx + 12, cy: ground - 34, rx: 11, ry: 5, fill: COL.leaf }),
-      svg('path', { d: `M${cx},${ground} L${cx},${ground + 80}`, stroke: '#c9a36a', 'stroke-width': 4 }),
-      small(14, ground - 8, 'soil phosphate', { fill: COL.mineral }),
-      r.share > 0.01 ? small(cx + 20, ground + 168, 'fungal threads', { fill: '#8a7650' }) : null,
-      // Bars.
-      label(240, 30, 'Growth', { bold: true }),
-      ...([['On its own', r.alone, COL.soft], ['With its fungus', r.partnered, COL.leaf]] as const).flatMap(([name, v, col], i) => [
-        small(240, 54 + i * 34, name, { bold: true }),
-        svg('rect', { x: 240, y: 60 + i * 34, width: 140, height: 10, fill: COL.grid, rx: 2 }),
-        svg('rect', { x: 240, y: 60 + i * 34, width: 140 * v, height: 10, fill: col, rx: 2 }),
-      ]),
-      small(240, 136, 'Sugar paid to the fungus', { bold: true }),
-      svg('rect', { x: 240, y: 142, width: 140, height: 10, fill: COL.grid, rx: 2 }),
-      svg('rect', { x: 240, y: 142, width: 140 * r.share * 4, height: 10, fill: COL.sugar, rx: 2 }),
-      small(380, 164, `${Math.round(r.share * 100)}% of its sugar`, { anchor: 'end', soft: true }),
-      ...wrapped(240, 190, 'A model: growth is held back by whichever runs short, sugar or phosphorus.', 30, { soft: true }),
+      ...soil(4, GROUND, 192, LOW - GROUND), ...soil(204, GROUND, 192, LOW - GROUND),
+      ...plantIn(4, r.alone, 12, false), ...plantIn(204, r.partnered, 12 * (1 + 10 * r.share), r.share > 0.01),
+      ...pair(4, 'On its own', r.alone, 0), ...pair(204, 'With its fungus', r.partnered, r.share),
+      svg('circle', { cx: 12, cy: 301, r: 3.6, fill: deep(COL.mineral) }), soft(20, 305, 'phosphate it can reach'),
+      svg('circle', { cx: 212, cy: 301, r: 2.8, fill: COL.mineral, 'fill-opacity': 0.55 }), soft(220, 305, 'phosphate out of reach'),
     );
     if (p <= 0.25) sawLow = true;
     if (p >= 0.85) sawHigh = true;
     f.readout.textContent = p >= 0.85
-      ? `Plenty of phosphate within the roots’ reach. The fungus has little to sell, so the plant pays it only ${Math.round(r.share * 100)}% of its sugar, or nothing, and grows about as well alone.`
+      ? `Plenty of phosphate within the roots’ reach. The fungus has little to sell, so the plant pays it ${Math.round(r.share * 100) ? `only ${Math.round(r.share * 100)}% of its sugar` : 'nothing'} and grows about as well alone.`
       : p <= 0.25
         ? `Little phosphate, and what there is sits far from the root. Alone the plant manages ${Math.round(r.alone * 100)}% of full growth; paying the fungus ${Math.round(r.share * 100)}% of its sugar lifts that to ${Math.round(r.partnered * 100)}%.`
         : `Some phosphate. The plant pays its fungus ${Math.round(r.share * 100)}% of its sugar and grows ${Math.round(r.partnered * 100)}% as well as an unhindered plant, against ${Math.round(r.alone * 100)}% alone.`;
@@ -154,48 +168,35 @@ export function tracer(days: number, trench: boolean) {
   return out;
 }
 
+/** What the reader should work out: the sugar in a plant with no green came out of a tree, through the fungus on both their roots, since cutting the threads stops it. */
 export const tracerFigure = figure(['pinesap'], (ctx, t) => {
-  const f = frame(W, 230, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let day = 0;
   let trench = false;
+  let run = 0;
+  let on = 0;
+  const art: Stage = stage(W, H, (c) => paintTracer(c, art, tracer(14, trench)[day], trench, run, on), 0.4);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { color, cream, pale } = LOOK;
   const paint = () => {
     const s = tracer(14, trench)[day];
-    const ground = 140;
-    const glow = (v: number) => 0.1 + 0.9 * Math.min(1, v * 2.5);
-    const spot = COL.heat;
+    const held: [string, number][] = [['needles', s.needles], ['spruce roots', s.roots], ['fungus', s.fungus], ['pinesap', s.pinesap]];
     redraw(g,
-      svg('rect', { x: 0, y: ground, width: W, height: 90, fill: COL.soil, opacity: 0.25 }),
-      // The spruce.
-      svg('rect', { x: 66, y: 60, width: 10, height: ground - 60, fill: COL.wood }),
-      svg('polygon', { points: `71,14 30,${ground - 30} 112,${ground - 30}`, fill: COL.leaf, opacity: 0.85 }),
-      svg('polygon', { points: `71,14 30,${ground - 30} 112,${ground - 30}`, fill: spot, opacity: glow(s.needles) * 0.5 }),
-      small(124, 40, 'spruce, given', { soft: true }),
-      small(124, 52, 'radioactive sugar', { soft: true }),
-      // Spruce roots.
-      ...[-30, -10, 10, 34].map((dx) => svg('path', { d: `M71,${ground} q${dx * 0.5},16 ${dx},30`, stroke: '#c9a36a', 'stroke-width': 3, fill: 'none' })),
-      ...[-30, -10, 10, 34].map((dx) => svg('circle', { cx: 71 + dx, cy: ground + 30, r: 4, fill: spot, opacity: glow(s.roots) })),
-      // Fungal threads to the pinesap.
-      svg('path', { d: `M105,${ground + 30} C170,${ground + 60} 230,${ground + 50} 290,${ground + 28}`, stroke: '#a8946a', 'stroke-width': 2, fill: 'none' }),
-      svg('path', { d: `M100,${ground + 36} C170,${ground + 76} 240,${ground + 66} 296,${ground + 34}`, stroke: '#a8946a', 'stroke-width': 1.2, fill: 'none' }),
-      svg('path', { d: `M105,${ground + 30} C170,${ground + 60} 230,${ground + 50} 290,${ground + 28}`, stroke: spot, 'stroke-width': 2, fill: 'none', opacity: glow(s.fungus) }),
-      small(140, ground + 22, 'fungal threads', { fill: '#8a7650' }),
-      trench ? svg('rect', { x: 200, y: ground, width: 10, height: 90, fill: COL.paper, stroke: COL.bad }) : null,
-      trench ? small(214, ground + 14, 'trench cut', { fill: COL.bad }) : null,
-      // The pinesap: pale stems nodding over.
-      ...[0, 10, 20].map((dx) => svg('path', { d: `M${290 + dx},${ground} L${290 + dx},${ground - 44} q0,-10 -8,-12`, stroke: '#e6d79a', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' })),
-      ...[0, 10, 20].map((dx) => svg('circle', { cx: 282 + dx, cy: ground - 56, r: 5, fill: spot, opacity: glow(s.pinesap) })),
-      svg('path', { d: `M300,${ground} L300,${ground + 26}`, stroke: '#e6d79a', 'stroke-width': 6 }),
-      small(330, ground - 50, 'pinesap', { bold: true }),
-      small(330, ground - 38, 'no chlorophyll', { soft: true }),
-      label(250, 26, `Day ${day}`, { bold: true }),
-      small(250, 42, `in the pinesap: ${Math.round(s.pinesap * 100)}% of the dose`, { fill: spot }),
-      small(200, 226, 'Red: where the tracer is. A model of Björkman’s experiment.', { anchor: 'middle', soft: true }),
+      words(388, 28, `Day ${day}`, { as: 'title', anchor: 'end' }),
+      words(166, 42, 'spruce, given', { as: 'note' }), words(166, 57, 'radioactive sugar', { as: 'note' }),
+      words(388, 54, 'pinesap', { anchor: 'end' }), words(388, 69, 'no chlorophyll', { as: 'note', anchor: 'end' }),
+      ...(trench ? [words(TRENCH + 14, 246, 'trench cuts the threads')] : [words(168, 252, 'fungal threads', { color: '#f1e3bb' })]),
+      span(100, 140, 294, 140), words(197, 134, 'a meter', { as: 'note', anchor: 'middle' }),
+      // Where the dose is now, all of it.
+      ...held.flatMap(([name, v], i) => {
+        const x = 14 + i * 96;
+        return [pale(x, 278, name), ...bar(x, 286, 84, v, HOT, 12, color.cream), cream(x, 318, `${Math.round(v * 100)}%`, { color: v > 0.05 ? HOT : color.pale })];
+      }),
     );
-    if (!open()) return;
+    art.paint();
     f.readout.textContent = day === 0
-      ? 'Radioactive sugar painted onto the spruce. Press Play to follow it.'
+      ? 'Radioactive sugar put into the spruce. Press Play to follow it.'
       : trench
         ? `Day ${day}: the tracer reaches the spruce’s roots and the fungus on them, but the trench cuts the threads, and none reaches the pinesap.`
         : s.pinesap > 0.05
@@ -203,19 +204,12 @@ export const tracerFigure = figure(['pinesap'], (ctx, t) => {
           : `Day ${day}: the tracer runs down the spruce’s phloem to its roots, as lesson 9’s sugar does.`;
     if (!trench && s.pinesap > 0.1) t.done();
   };
-  const days = slider('Days', 0, 14, 1, 0, (v) => `${v}`, (v) => { day = v; paint(); }, 'heat');
-  const play = player(days, ctx, { seconds: 7 });
-  const cut = toggles(['Cut a trench between them'], [false], (on) => { trench = on[0]; days.set(0); });
+  // The parcels move while the days pass, then fade.
+  const flow = stir(art.node, ctx, (dt) => { run += dt * 1.1; on = day ? Math.max(0, Math.min(1, on + (dt > 0.004 ? dt * 3 : -0.04))) : 0; art.flow(); }, 2.5);
+  const days = slider('Days', 0, 14, 1, 0, (v) => `${v}`, (v) => { day = v; paint(); flow.wake(); }, 'heat');
+  const play = player(days, ctx, { seconds: 8 });
+  const cut = toggles(['Cut a trench between them'], [false], (o) => { trench = o[0]; days.set(0); });
   f.controls.append(play.node, days.node, cut.node);
-  const open = guessFirst(t, f, {
-    ask: 'Björkman puts radioactive sugar into a spruce. A metre away grows pinesap, which has no chlorophyll. Where does the radioactivity turn up?',
-    options: ['Only in the spruce and its roots', 'In the pinesap too', 'Nowhere: the spruce burns it all'],
-    answer: 1,
-    reveal: 'done',
-    sliders: [days],
-    buttons: cut.buttons,
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

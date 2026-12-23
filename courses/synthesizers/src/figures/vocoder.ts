@@ -2,18 +2,27 @@
 // steady vowel, the modulator) is split into bands, and the level in each band
 // sets the level of the same band of a synth sound (the carrier). With enough
 // bands the synth says the vowel; with few, the vowel blurs away.
+//
+// For: working out how many bands it takes before the two formants of a vowel
+// can be seen in the levels, and so heard in the synth.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { sounder } from '../audio/tone';
 import { VOWELS } from '../core/vowels';
-import { choices, COL, figure, frame, slider } from './kit';
+import { choices, figure, slider } from './kit';
+import { beamLine, LIT, LOOK, TONE } from './look';
+import { ink, rule, run } from './parts';
 import { peak } from './vowel';
 
 const W = 400;
-const H = 250;
-const X0 = 24;
-const X1 = 384;
+const H = 284;
+const X0 = 18;
+const X1 = 382;
+/** The two charts' floors, and how tall a full level stands. */
+const VOICE = 116;
+const OUT = 240;
+const TALL = 70;
 const FMIN = 120;
 const FMAX = 5000;
 const F0 = 110;
@@ -37,7 +46,7 @@ export function bands(n: number): { centres: number[]; q: number } {
 }
 
 export const vocoderFigure = figure(['vocoder-bands'], (ctx, t) => {
-  const f = frame(W, H, 1.6);
+  const f = LOOK.frame(W, H, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   let vowel = 2;
@@ -103,17 +112,15 @@ export const vocoderFigure = figure(['vocoder-bands'], (ctx, t) => {
 
   const paint = () => {
     const { centres, q, gains } = levels();
-    let curve = '';
-    for (let i = 0; i <= 200; i++) {
-      const fr = FMIN * Math.pow(FMAX / FMIN, i / 200);
-      curve += `${i ? 'L' : 'M'}${xOf(fr).toFixed(1)},${(100 - voiceShape(vowel, fr) * 60).toFixed(1)}`;
-    }
+    const { cream, pale } = LOOK;
+    const freq = (k: number) => FMIN * Math.pow(FMAX / FMIN, k);
+    const curve = run((k) => [X0 + k * (X1 - X0), VOICE - voiceShape(vowel, freq(k)) * TALL], 200);
     const step = Math.pow(FMAX / FMIN, 1 / centres.length);
     const bandBars = centres.map((c, i) => {
       const x0 = xOf(c / Math.sqrt(step));
       const x1 = xOf(c * Math.sqrt(step));
-      const h = gains[i] * 60;
-      return svg('rect', { x: x0 + 0.5, y: 100 - h, width: Math.max(1, x1 - x0 - 1), height: h, fill: COL.filter, opacity: 0.35 });
+      const h = gains[i] * TALL;
+      return svg('rect', { x: (x0 + 0.6).toFixed(1), y: (VOICE - h).toFixed(1), width: Math.max(1, x1 - x0 - 1.2).toFixed(1), height: h.toFixed(1), fill: LIT.filter, 'fill-opacity': 0.34, stroke: LIT.filter, 'stroke-width': 1, 'stroke-opacity': 0.8 });
     });
     // What comes out: each harmonic of the saw (or a spread of noise), through the bands at their levels.
     const response = (fr: number) => centres.reduce((a, c, i) => a + gains[i] * peak(fr, c, q), 0);
@@ -123,28 +130,31 @@ export const vocoderFigure = figure(['vocoder-bands'], (ctx, t) => {
     if (carrier === 0) {
       for (let n = 2; n * F0 <= FMAX; n++) {
         const fr = n * F0;
-        const h = (response(fr) / top) * 60;
-        outBars.push(svg('rect', { x: xOf(fr) - 1, y: 222 - h, width: 2, height: h, fill: COL.harmonic }));
+        const h = (response(fr) / top) * TALL;
+        outBars.push(beamLine(`M${xOf(fr).toFixed(1)},${OUT - 0.5}V${(OUT - Math.max(1, h)).toFixed(1)}`, LIT.harmonic, 1.9));
       }
     } else {
-      let d = `M${X0},222`;
-      for (let i = 0; i <= 200; i++) {
-        const fr = FMIN * Math.pow(FMAX / FMIN, i / 200);
-        d += `L${xOf(fr).toFixed(1)},${(222 - (response(fr) / top) * 60).toFixed(1)}`;
-      }
-      outBars.push(svg('path', { d: `${d}L${X1},222Z`, fill: COL.harmonic, opacity: 0.6 }));
+      const d = run((k) => [X0 + k * (X1 - X0), OUT - (response(freq(k)) / top) * TALL], 200);
+      outBars.push(svg('path', { d: `${d}L${X1},${OUT}L${X0},${OUT}Z`, fill: LIT.harmonic, opacity: 0.32 }), beamLine(d, LIT.harmonic, 1.8));
     }
+    // The voice again, faint, for the lower chart to be judged against.
+    const loudest = Math.max(...Array.from({ length: 201 }, (_, i) => voiceShape(vowel, freq(i / 200))));
+    const ghost = run((k) => [X0 + k * (X1 - X0), OUT - (voiceShape(vowel, freq(k)) / loudest) * TALL], 200);
+    const v = VOWELS[vowel];
     redraw(g,
-      label(X0, 16, `The voice saying “${VOWELS[vowel].name}”, measured in ${COUNTS[count]} bands`, { bold: true }),
-      svg('line', { x1: X0, y1: 100, x2: X1, y2: 100, stroke: COL.grid }),
+      cream(X0, 22, `A voice saying “${v.name}”`, { color: LIT.wave }),
+      pale(X1, 22, `measured in ${COUNTS[count]} bands`, { anchor: 'end' }),
       ...bandBars,
-      svg('path', { d: curve, fill: 'none', stroke: COL.ink, 'stroke-width': 1.4 }),
-      label(X0, 140, `The ${CARRIERS[carrier].toLowerCase()} through the same bands`, { bold: true }),
-      svg('line', { x1: X0, y1: 222, x2: X1, y2: 222, stroke: COL.ink }),
+      rule(X0, VOICE, X1, VOICE, TONE.pale, 1.2),
+      beamLine(curve, LIT.wave, 1.9),
+      ...([['F1', v.f1], ['F2', v.f2]] as const).map(([name, fr]) => cream(xOf(fr), VOICE - voiceShape(vowel, fr) * TALL - 7, name, { anchor: 'middle' })),
+      cream(X0, 146, `The ${CARRIERS[carrier].toLowerCase()}, through the same bands`, { color: LIT.harmonic }),
       ...outBars,
-      small(xOf(200), 238, '200 Hz', { anchor: 'middle', soft: true }),
-      small(xOf(1000), 238, '1 kHz', { anchor: 'middle', soft: true }),
-      small(xOf(4000), 238, '4 kHz', { anchor: 'middle', soft: true }),
+      ink(ghost, LIT.wave, 1.4, '4 4', 0.8),
+      rule(X0, OUT, X1, OUT, TONE.pale, 1.2),
+      ...([[200, '200 Hz'], [500, '500'], [1000, '1 kHz'], [2000, '2 kHz'], [4000, '4 kHz']] as const).flatMap(([fr, name]) => [
+        rule(xOf(fr), OUT, xOf(fr), OUT + 4, TONE.pale, 1.2), rule(xOf(fr), VOICE, xOf(fr), VOICE + 4, TONE.pale, 1.2), pale(xOf(fr), OUT + 17, name, { anchor: 'middle' })]),
+      pale(X0, 276, 'dashed: the voice’s shape, to compare'),
     );
     f.readout.textContent = COUNTS[count] <= 4
       ? 'Four bands are too coarse to show where the formants are: every vowel comes out much the same.'

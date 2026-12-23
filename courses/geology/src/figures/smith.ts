@@ -2,11 +2,13 @@
 // their fossils, and tilted layers cut by valleys leave patterns on a map.
 
 import { el, svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { cellSize, fromCell, hillshade, makeRelief, mapView, mercator, outcrops, type Relief } from 'didactics/maps';
 import { segmented } from 'didactics/ui';
 import { oneOf } from 'didactics/rng';
 import { BEDS, COL, choices, figure, frame, lock, lockIn, rgbOf, slider, startRng, tellCard } from './kit';
+import { bed as wash, INK, LOOK, SOFT } from './look';
+import { arrow, FILL } from './pieces';
 
 const W = 400;
 
@@ -49,20 +51,20 @@ interface Column {
 }
 
 const COLS: Column[] = [
-  { name: 'Canal cutting', x: 22, beds: [4, 5] },
-  { name: 'Hill quarry', x: 155, beds: [2, 3, 4, 5] },
-  { name: 'Well shaft', x: 288, beds: [0, 1, 2, 3] },
+  { name: 'Canal cutting', x: 12, beds: [4, 5] },
+  { name: 'Hill quarry', x: 153, beds: [2, 3, 4, 5] },
+  { name: 'Well shaft', x: 294, beds: [0, 1, 2, 3] },
 ];
-const CW = 90;
-const BH = 34;
-const TOP = 46;
+const CW = 94;
+const BH = 42;
+const TOP = 40;
 /** The ties to find: each bed in the side columns to the same bed in the middle one. */
 const NEEDED = ['0:4', '0:5', '2:2', '2:3'];
 
 const bedY = (c: Column, k: number) => TOP + (c.beds.length - 1 - k) * BH;
 
 function fossilIcon(kind: Fossil, x: number, y: number): SVGElement[] {
-  const ink = { fill: 'none', stroke: COL.ink, 'stroke-width': 1.1, 'stroke-linecap': 'round' };
+  const ink = { fill: 'none', stroke: INK, 'stroke-width': 0.95, 'stroke-linecap': 'round' };
   switch (kind) {
     case 'ammonite': {
       const pts: string[] = [];
@@ -77,7 +79,7 @@ function fossilIcon(kind: Fossil, x: number, y: number): SVGElement[] {
     case 'lampshell':
       return [
         svg('path', { d: `M ${x} ${y - 6} C ${x + 7} ${y - 5} ${x + 7} ${y + 5} ${x} ${y + 6} C ${x - 7} ${y + 5} ${x - 7} ${y - 5} ${x} ${y - 6} Z`, ...ink }),
-        line(x, y - 4, x, y + 6, COL.ink, 0.8),
+        line(x, y - 4, x, y + 6, INK, 0.8),
       ];
     case 'sealily':
       return [0, 1, 2, 3, 4].map((i) => svg('ellipse', { cx: x, cy: y - 7 + i * 3.5, rx: 3.4, ry: 1.4, ...ink }));
@@ -86,8 +88,14 @@ function fossilIcon(kind: Fossil, x: number, y: number): SVGElement[] {
   }
 }
 
+/** A match drawn between two columns, with a knob at each end. */
+const tie = (x1: number, y1: number, x2: number, y2: number) => svg('g', { 'pointer-events': 'none' },
+  line(x1, y1, x2, y2, LOOK.deep(COL.good), 2.4),
+  ...[[x1, y1], [x2, y2]].map(([cx, cy]) => svg('circle', { cx, cy, r: 4.4, fill: COL.good, stroke: '#ffffff', 'stroke-width': 1.2 })));
+
 export const correlateFigure = figure(['matched'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 238, 3);
+  f.svg.setAttribute('aria-label', 'Three columns of rock layers a few miles apart: a canal cutting, a hill quarry and a well shaft. Each layer shows its rock and its fossils, and can be tapped to match it to the same layer in another column.');
   const g = svg('g');
   f.svg.append(g);
   let picked: [number, number] | null = null;
@@ -135,13 +143,18 @@ export const correlateFigure = figure(['matched'], (_ctx, t) => {
   const paint = () => {
     const parts: SVGElement[] = [];
     COLS.forEach((c, ci) => {
-      parts.push(label(c.x + CW / 2, TOP - 12, c.name, { anchor: 'middle', bold: true, size: 'note' }));
+      parts.push(LOOK.ink(c.x, TOP - 14, c.name, { as: 'title' }));
       c.beds.forEach((b, k) => {
         const bed = PILE[b];
         const y = bedY(c, k);
         const on = picked && picked[0] === ci && picked[1] === k;
         const bad = wrong && ((wrong[0] === ci && wrong[1] === k) || (wrong[2] === ci && wrong[3] === k));
-        const rect = svg('rect', { x: c.x, y, width: CW, height: BH, fill: bed.fill, stroke: on ? COL.heat : bad ? COL.bad : COL.paper, 'stroke-width': on || bad ? 3 : 1, tabindex: 0, role: 'button', 'aria-label': `${c.name}: ${bed.rock} with ${FOSSIL_NAME[bed.fossil]}` });
+        parts.push(wash([[c.x, y], [c.x + CW, y]], [[c.x, y + BH], [c.x + CW, y + BH]], bed.fill, ci * 7 + b));
+        if (bed.dots) for (let i = 0; i < 16; i++) parts.push(svg('circle', { cx: c.x + 6 + ((i * 37) % (CW - 12)), cy: y + 7 + ((i * 13) % (BH - 12)), r: 1.4, fill: '#b39a6c' }));
+        const icon = (x: number) => svg('g', { transform: `translate(${x} ${y + BH / 2 + 1}) scale(1.5)`, 'pointer-events': 'none' }, ...fossilIcon(bed.fossil, 0, 0));
+        parts.push(icon(c.x + CW * 0.3), icon(c.x + CW * 0.7));
+        if (on || bad) parts.push(svg('rect', { x: c.x + 1.5, y: y + 1.5, width: CW - 3, height: BH - 3, fill: 'none', stroke: on ? INK : COL.bad, 'stroke-width': 3, ...(bad ? { 'stroke-dasharray': '6 4' } : {}) }));
+        const rect = svg('rect', { x: c.x, y, width: CW, height: BH, fill: '#ffffff', 'fill-opacity': 0, tabindex: 0, role: 'button', 'aria-label': `${c.name}: ${bed.rock} with ${FOSSIL_NAME[bed.fossil]}` });
         rect.style.cursor = 'pointer';
         rect.addEventListener('click', () => choose(ci, k));
         rect.addEventListener('keydown', (e) => {
@@ -151,13 +164,9 @@ export const correlateFigure = figure(['matched'], (_ctx, t) => {
           }
         });
         parts.push(rect);
-        if (bed.dots) for (let i = 0; i < 9; i++) parts.push(svg('circle', { cx: c.x + 8 + ((i * 37) % 74), cy: y + 6 + ((i * 13) % 22), r: 1.3, fill: '#b9a27a', 'pointer-events': 'none' }));
-        const icons = [...fossilIcon(bed.fossil, c.x + 28, y + BH / 2), ...fossilIcon(bed.fossil, c.x + 62, y + BH / 2)];
-        icons.forEach((n) => n.setAttribute('pointer-events', 'none'));
-        parts.push(...icons);
       });
-      parts.push(small(c.x + CW / 2, bedY(c, 0) + BH + 13, 'deeper, older', { anchor: 'middle', soft: true }));
-      parts.push(line(c.x - 4, TOP, c.x + CW + 4, TOP, '#6b8f4e', 3));
+      parts.push(LOOK.soft(c.x, bedY(c, 0) + BH + 15, 'deeper, older ↓'));
+      parts.push(line(c.x - 4, TOP, c.x + CW + 4, TOP, INK, 1.6));
     });
     for (const key of ties) {
       const [side, b] = key.split(':').map(Number);
@@ -165,7 +174,7 @@ export const correlateFigure = figure(['matched'], (_ctx, t) => {
       const m = COLS[1];
       const ys = bedY(s, s.beds.indexOf(b)) + BH / 2;
       const ym = bedY(m, m.beds.indexOf(b)) + BH / 2;
-      parts.push(side === 0 ? line(s.x + CW, ys, m.x, ym, COL.good, 2.5) : line(m.x + CW, ym, s.x, ys, COL.good, 2.5));
+      parts.push(side === 0 ? tie(s.x + CW, ys, m.x, ym) : tie(m.x + CW, ym, s.x, ys));
     }
     redraw(g, ...parts);
   };
@@ -215,10 +224,10 @@ export const veesFigure = figure(['downstream'], (_ctx, t) => {
   const size = cellSize(r);
   const shade = hillshade(r, undefined, 2);
   const view = mapView(r, { alt: 'A valley seen from above, with a river flowing from left to right, and the layers of rock coloured where they meet the ground.' });
-  const section = svg('svg', { viewBox: `0 0 ${W} 110`, class: 'fig-svg' }) as SVGSVGElement;
+  const section = LOOK.still(W, 118);
   const sg = svg('g');
-  section.append(sg);
-  const drawing = el('div', {}, view.node, section);
+  section.svg.append(sg);
+  const drawing = el('div', {}, view.node, section.node);
   const f = frame({ drawing, lines: 3 });
   // A flash card asks about layers of its own: flat, sloping either way, or on end.
   const card = t.card ? oneOf(startRng(t), [
@@ -242,18 +251,16 @@ export const veesFigure = figure(['downstream'], (_ctx, t) => {
     view.paint({
       shade,
       relief: 0.85,
-      ground: '#efe6d2',
+      ground: '#dfe2de',
       colorAt: layers ? (i) => cols[((layers[i] % cols.length) + cols.length) % cols.length] : undefined,
     });
     redraw(view.svg as unknown as SVGElement,
-      line(0, view.h / 2, W, view.h / 2, COL.water, 2.4),
-      svg('rect', { x: 146, y: view.h / 2 - 26, width: 110, height: 24, rx: 4, fill: COL.paper, opacity: 0.85 }),
-      arrow(152, view.h / 2 - 8, 250, view.h / 2 - 8, COL.water, 2),
-      small(154, view.h / 2 - 15, 'river flows this way', { fill: COL.water, bold: true }),
-      svg('rect', { x: 2, y: 2, width: 58, height: 15, rx: 3, fill: COL.paper, opacity: 0.85 }),
-      svg('rect', { x: W - 74, y: 2, width: 72, height: 15, rx: 3, fill: COL.paper, opacity: 0.85 }),
-      small(6, 13, 'upstream', { soft: true }),
-      small(W - 6, 13, 'downstream', { soft: true, anchor: 'end' }),
+      line(0, view.h / 2, W, view.h / 2, '#ffffff', 5),
+      line(0, view.h / 2, W, view.h / 2, LOOK.deep(COL.water), 3),
+      arrow(14, 34, 104, 34, '#ffffff', 5), arrow(14, 34, 102, 34, LOOK.deep(COL.water), 2.8),
+      LOOK.ink(12, 22, 'the river flows this way', { color: LOOK.deep(COL.water), edge: '#ffffff' }),
+      LOOK.ink(12, view.h - 10, 'upstream', { edge: '#ffffff' }),
+      LOOK.ink(W - 12, view.h - 10, 'downstream', { anchor: 'end', edge: '#ffffff' }),
     );
     paintSection();
     if (!open) return;
@@ -275,38 +282,39 @@ export const veesFigure = figure(['downstream'], (_ctx, t) => {
   const paintSection = () => {
     const hi = PLATEAU + 10;
     const lo = PLATEAU - FALL * (VW - 1) * size - DEPTH - 20;
-    const sy = (z: number) => 18 + ((hi - z) / (hi - lo)) * 86;
+    const sy = (z: number) => 26 + ((hi - z) / (hi - lo)) * 88;
     const sx = (i: number) => (i / (VW - 1)) * W;
     const ground = (i: number, across: number) => PLATEAU - FALL * i * size - DEPTH * Math.max(0, 1 - across ** 1.3);
     const parts: SVGElement[] = [];
     if (open) {
-      const cos = Math.cos((dip * Math.PI) / 180);
-      const tan = Math.tan((dip * Math.PI) / 180) * (down ? 1 : -1);
+      // Each layer is a long strip square to its own slope, whatever that is, then stretched with the heights.
+      const slope = (Math.min(89.5, dip) * Math.PI) / 180;
+      const [nx, nz] = [Math.sin(slope) * (down ? 1 : -1), Math.cos(slope)];
       const base = through()[2];
-      const mid = VW / 2;
-      const t0 = THICK[0] / Math.max(0.02, cos);
+      const at = (across: number, along: number) => {
+        const [x, z] = [nx * across + nz * along, nz * across - nx * along];
+        return `${sx(VW / 2 + x / size).toFixed(1)},${sy(base + z).toFixed(1)}`;
+      };
       for (let k = -40; k < 40; k++) {
-        const z0 = (i: number) => base + k * t0 - (i - mid) * size * tan;
-        const ends = [0, VW - 1];
-        const pts = [...ends.map((i) => `${sx(i)},${sy(z0(i))}`), ...ends.reverse().map((i) => `${sx(i)},${sy(z0(i) + t0)}`)];
-        parts.push(svg('polygon', { points: pts.join(' '), fill: BEDS[((k % BEDS.length) + BEDS.length) % BEDS.length] }));
+        const [a, b] = [k * THICK[0], (k + 1) * THICK[0]];
+        parts.push(svg('polygon', { points: `${at(a, -6000)} ${at(a, 6000)} ${at(b, 6000)} ${at(b, -6000)}`, fill: BEDS[((k % BEDS.length) + BEDS.length) % BEDS.length] }));
       }
     }
     // Air above the river's bed; the hilltops on either side as a dashed line.
     const bed = Array.from({ length: VW }, (_, i) => `${sx(i)},${sy(ground(i, 0))}`);
     const tops = Array.from({ length: VW }, (_, i) => `${sx(i)},${sy(ground(i, 1))}`);
-    parts.push(svg('polygon', { points: `0,0 ${bed.join(' ')} ${W},0`, fill: COL.paper }));
-    if (!open) parts.push(svg('polygon', { points: `${bed.join(' ')} ${W},110 0,110`, fill: '#d8ccb4' }));
-    parts.push(svg('polyline', { points: tops.join(' '), fill: 'none', stroke: COL.soft, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
-    parts.push(svg('polyline', { points: bed.join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 2.4 }));
-    parts.push(small(6, 12, 'Slice along the river (heights stretched)', { soft: true }));
-    parts.push(small(W - 6, sy(ground(VW - 1, 1)) - 5, 'hilltops either side', { anchor: 'end', soft: true }));
-    parts.push(small(W - 6, sy(ground(VW - 1, 0)) - 5, 'river', { anchor: 'end', fill: COL.water, bold: true }));
-    parts.push(svg('rect', { x: 0, y: 106, width: W, height: 4, fill: COL.paper }));
+    parts.push(svg('polygon', { points: `0,0 ${bed.join(' ')} ${W},0`, fill: LOOK.paper[0] }));
+    if (!open) parts.push(svg('polygon', { points: `${bed.join(' ')} ${W},118 0,118`, fill: FILL.rock }));
+    parts.push(svg('polyline', { points: tops.join(' '), fill: 'none', stroke: SOFT, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }));
+    parts.push(svg('polyline', { points: bed.join(' '), fill: 'none', stroke: LOOK.deep(COL.water), 'stroke-width': 2.8 }));
+    parts.push(line(0, 0, W, 0, INK, 1.2));
+    parts.push(LOOK.ink(12, 17, 'A slice along the river, heights stretched'));
+    parts.push(LOOK.soft(W - 12, sy(ground(VW - 1, 1)) - 6, 'hilltops', { anchor: 'end' }));
+    parts.push(LOOK.ink(W - 12, sy(ground(VW - 1, 0)) - 8, 'river', { anchor: 'end', color: LOOK.deep(COL.water) }));
     redraw(sg, ...parts);
   };
-  const ds = slider('Slope of the layers', 0, 90, 1, 0, (v) => `${v}°`, (v) => { dip = v; paint(); }, 'old');
-  const way = segmented([{ value: 'down', label: 'Sloping downstream' }, { value: 'up', label: 'Upstream' }] as const, down ? 'down' : 'up', (v) => { down = v === 'down'; paint(); });
+  const ds = slider('Layers slope', 0, 90, 1, 0, (v) => `${v}°`, (v) => { dip = v; paint(); }, 'old');
+  const way = segmented([{ value: 'down', label: 'Downstream' }, { value: 'up', label: 'Upstream' }] as const, down ? 'down' : 'up', (v) => { down = v === 'down'; paint(); });
   way.style.display = 'none';
   const pick = choices(['A V pointing upstream', 'A V pointing downstream', 'Straight across the valley'], () => (go.disabled = false));
   const go = lockIn('Lock it in', () => {

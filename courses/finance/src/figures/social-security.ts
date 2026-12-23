@@ -2,16 +2,24 @@
 // earnings, and what claiming at 62, 67 or 70 adds up to by the age of death.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { aime, claimFactor, lifetime, pia } from '../engine/social-security';
 import { RULES } from '../engine/rules';
-import { axes, COL, figure, frame, guessFirst, k, pct, slider, tint, usd } from './kit';
-import { legend } from './plot';
+import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { chart, key, LEFT } from './ledger';
+import { engrave, INK, LOOK } from './look';
 
 const W = 400;
+const { ink, soft, deep } = LOOK;
+const edge = LOOK.paper[0];
 
+/**
+ * What the reader should be able to work out: why a high earner's last working
+ * years add little. The strip pays each dollar of earnings into the benefit;
+ * the closer its lines, the more of the dollar is paid.
+ */
 export const formulaFigure = figure(['formula'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 294, 5);
   const g = svg('g');
   f.svg.append(g);
   let earnings = 150_000;
@@ -20,24 +28,32 @@ export const formulaFigure = figure(['formula'], (_ctx, t) => {
   const [b1, b2] = RULES.socialSecurity.bendPoints;
   const maxA = 16_000;
   const paint = () => {
-    const a = axes({ x: 46, y: 20, w: 338, h: 160, xmin: 0, xmax: maxA, ymin: 0, ymax: 4_500, xticks: [0, 4_000, 8_000, 12_000, 16_000], yticks: [0, 1_000, 2_000, 3_000, 4_000], xfmt: k, yfmt: (v) => `$${(v / 1000).toFixed(0)}k`, xlabel: 'average monthly earnings over 35 years (AIME)', ylabel: 'monthly benefit at 67', ink: COL.ink, grid: COL.grid });
+    const known = open();
+    const a = chart({ x: 40, y: 78, w: 334, h: 150, xmin: 0, xmax: maxA, ymin: 0, ymax: 4_500, xticks: [0, 4_000, 8_000, 12_000, 16_000], yticks: [0, 1_000, 2_000, 3_000, 4_000], xfmt: k, yfmt: (v) => `$${(v / 1000).toFixed(0)}k`, xlabel: 'average monthly earnings over 35 years (AIME)' });
     const pts: [number, number][] = [];
     for (let x = 0; x <= maxA; x += 100) pts.push([x, pia(x)]);
     const my = aime(earnings, years);
     const full = aime(earnings, 35);
-    redraw(g, ...a.parts,
-      svg('rect', { x: a.X(0), y: 20, width: a.X(b1) - a.X(0), height: 160, fill: tint(COL.good, 0.12) }),
-      svg('rect', { x: a.X(b1), y: 20, width: a.X(b2) - a.X(b1), height: 160, fill: tint(COL.ss, 0.08) }),
-      small(a.X(b1 / 2), 32, '90%', { anchor: 'middle', bold: true, fill: COL.good }),
-      small(a.X((b1 + b2) / 2), 32, '32% of each dollar', { anchor: 'middle', bold: true, fill: COL.ss }),
-      small(a.X((b2 + maxA) / 2), 32, '15%', { anchor: 'middle', bold: true, fill: COL.soft }),
-      a.path(pts, COL.ss, 2.4),
-      ...(years < 35 ? [svg('circle', { cx: a.X(full), cy: a.Y(pia(full)), r: 3.5, fill: 'none', stroke: COL.ss, 'stroke-width': 1.5 }), small(a.X(full), a.Y(pia(full)) + 16, '35 years', { anchor: 'middle', soft: true })] : []),
-      svg('circle', { cx: a.X(my), cy: a.Y(pia(my)), r: 5, fill: COL.spending }),
-      label(a.X(my) + 7, a.Y(pia(my)) + 16, `${usd(pia(my))} a month`, { bold: true, fill: COL.spending }),
-      note(46, 224, `Earning ${k(earnings)} a year for ${years} years, in today’s dollars`, { soft: true }),
+    const plum = deep(COL.spending);
+    const [r1, r2, r3] = RULES.socialSecurity.factors;
+    const strip = ([[0, b1, r1, pct(r1, 0)], [b1, b2, r2, `${pct(r2, 0)} of each dollar`], [b2, maxA, r3, `${pct(r3, 0)} of each dollar`]] as const).flatMap(([p, q, r, words]) => [
+      engrave(a.X(p), 28, a.X(q) - a.X(p), 24, COL.ss, r * 0.8),
+      svg('rect', { x: a.X(p), y: 28, width: a.X(q) - a.X(p), height: 24, fill: 'none', stroke: INK, 'stroke-width': 0.8 }),
+      ink((a.X(p) + a.X(q)) / 2, 44.5, words, { anchor: 'middle', edge }),
+    ]);
+    const right = my > 10_500;
+    redraw(g, ink(LEFT, 20, 'What the formula pays on each slice of earnings'), ...strip,
+      ...a.parts, ink(LEFT, 70, 'Monthly benefit at 67'),
+      a.post(b1), a.post(b2),
+      a.path(pts, COL.ss),
+      ...(years < 35 ? [svg('circle', { cx: a.X(full), cy: a.Y(pia(full)), r: 5, fill: edge, stroke: deep(COL.ss), 'stroke-width': 1.6 }), soft(a.X(full) + (full > 12_000 ? 6 : 0), a.Y(pia(full)) + (known && full - my < 900 ? -12 : 21), '35 years', { anchor: 'middle', edge })] : []),
+      ...(known ? [
+        a.drop(my, pia(my), plum), a.dot(my, pia(my), COL.spending, 5),
+        ink(a.X(my) + (right ? -8 : 9), a.Y(pia(my)) + (right ? -10 : 19), `${usd(pia(my))} a month`, { as: 'title', anchor: right ? 'end' : 'start', color: plum, edge }),
+      ] : [ink(a.X(5_000), a.Y(900), '20 years: ?', { as: 'title', color: plum })]),
+      soft(LEFT, 285, `Earning ${k(earnings)} a year for ${years} years, in today’s dollars`),
     );
-    if (!open()) return;
+    if (!known) return;
     seen.add(years >= 35 ? 'full' : years <= 15 ? 'short' : 'mid');
     const drop = 1 - pia(my) / pia(full);
     f.readout.textContent = `${years} years at ${k(Math.min(earnings, RULES.socialSecurity.taxableMax))} counted: ${usd(pia(my))} a month at 67`
@@ -61,25 +77,26 @@ export const formulaFigure = figure(['formula'], (_ctx, t) => {
 const AGES = [62, 67, 70] as const;
 const AGE_COL = [COL.bad, COL.ss, COL.good];
 
+/** What the reader should be able to work out: how long you must live for waiting to have paid. */
 export const claimFigure = figure(['claim'], (_ctx, t) => {
-  const f = frame(W, 226, 3);
+  const f = LOOK.frame(W, 272, 4);
   const g = svg('g');
   f.svg.append(g);
   let full = 3_000;
   let claim = 67;
   const tried = new Set<number>();
   const paint = () => {
-    const top = Math.ceil((lifetime(full, 70, 100) * 1.05) / 250_000) * 250_000;
-    const a = axes({ x: 50, y: 20, w: 334, h: 160, xmin: 62, xmax: 100, ymin: 0, ymax: top, xticks: [62, 70, 80, 90, 100], yticks: [0, top / 2, top], yfmt: k, xlabel: 'age at death', ylabel: 'total benefits received, today’s dollars', ink: COL.ink, grid: COL.grid });
+    const top = Math.ceil((lifetime(full, 70, 100) * 1.05) / 400_000) * 400_000;
+    const a = chart({ x: 48, y: 34, w: 338, h: 176, xmin: 62, xmax: 100, ymin: 0, ymax: top, xticks: [62, 70, 80, 90, 100], yticks: [0, top / 2, top], yfmt: k, xlabel: 'age at death', ylabel: 'Total benefits received, today’s dollars' });
     const curve = (c: number) => Array.from({ length: 39 }, (_, i) => [62 + i, lifetime(full, c, 62 + i)] as [number, number]);
-    const lines = AGES.map((c, i) => a.path(curve(c), AGE_COL[i], c === claim ? 2.6 : 1.4, c === claim ? {} : { 'stroke-dasharray': '4 3' }));
-    const mine = AGES.includes(claim as 62 | 67 | 70) ? [] : [a.path(curve(claim), COL.spending, 2.6)];
+    const lines = AGES.map((c, i) => a.path(curve(c), AGE_COL[i], c === claim ? 3 : 1.6, c === claim ? '' : '4 3'));
+    const mine = AGES.includes(claim as 62 | 67 | 70) ? [] : [a.path(curve(claim), COL.spending, 3)];
     // Where 70 overtakes 62.
     let cross = 0;
     for (let d = 70.1; d <= 100; d += 0.1) if (lifetime(full, 70, d) >= lifetime(full, 62, d)) { cross = d; break; }
     redraw(g, ...a.parts, ...lines, ...mine,
-      ...(cross ? [line(a.X(cross), a.Y(0), a.X(cross), a.Y(lifetime(full, 70, cross)), COL.ink, 0.8, { 'stroke-dasharray': '2 3' }), small(a.X(cross) + 3, a.Y(0) - 6, `70 passes 62 at ${cross.toFixed(1)}`, { soft: true })] : []),
-      ...legend(50, 216, AGES.map((c, i) => ({ text: `claim at ${c}`, color: AGE_COL[i] }))),
+      ...(cross ? [a.drop(cross, lifetime(full, 70, cross), INK), a.dot(cross, lifetime(full, 70, cross), INK, 4.4), ink(a.X(cross) + 6, a.Y(0) - 10, `70 passes 62 at ${cross.toFixed(1)}`, { edge })] : []),
+      ...key(263, [...AGES.map((c, i) => [LEFT + i * 76, { text: `at ${c}`, color: AGE_COL[i], dash: c !== claim }] as const), ...(mine.length ? [[LEFT + 3 * 76, { text: `yours, at ${claim}`, color: COL.spending }] as const] : [])]),
     );
     tried.add(claim);
     const m = full * claimFactor(claim);

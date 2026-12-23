@@ -3,35 +3,59 @@
 // first. The trail of questions is drawn above, one stop per answer.
 
 import { el, svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { START, STEPS, SYMPTOMS, type Ask, type Finding } from '../../core/diagnosis';
 import { lesson } from '../../core/lessons';
-import { COL, figure, frame } from './kit';
+import { COL, figure } from './kit';
+import { LOOK } from './look';
+
+/** Every cause a step can still lead to. */
+const causes = (id: string): string[] => {
+  const s = STEPS[id];
+  return s.kind === 'finding' ? [s.cause] : [...new Set(s.answers.flatMap((a) => causes(a.next)))];
+};
+const ALL = new Set(START.flatMap(causes)).size;
+/** The most stops a symptom can take, the finding included. */
+const DEEPEST = Math.max(...START.map(function deep(id: string): number {
+  const s = STEPS[id];
+  return s.kind === 'finding' ? 1 : 1 + Math.max(...s.answers.map((a) => deep(a.next)));
+}));
+
+/** For: following a symptom through field tests to its cause and what to do first. Every answer is a stop on the trail, with the causes it leaves. */
 
 export const detectiveFigure = figure(['solve'], (_ctx, t) => {
-  const W = 400;
-  const H = 90;
-  const f = frame(W, H, 4);
+  const row = 31;
+  const H = 46 + (DEEPEST - 1) * row;
+  const f = LOOK.frame(400, H, 4);
   const trail = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }), trail);
+  f.svg.append(trail);
   const body = el('div.detective');
   f.controls.append(body);
+  /** The stops so far, and the words that led to each. */
   const path: string[] = [];
+  const clues: string[] = [];
 
   const drawTrail = (done: boolean) => {
-    const n = Math.max(1, path.length);
-    const step = Math.min(90, 340 / n);
     const shapes: SVGElement[] = [];
+    const y = (i: number) => 22 + i * row;
     path.forEach((id, i) => {
-      const x = 30 + i * step;
-      if (i) shapes.push(svg('line', { x1: x - step + 9, y1: 40, x2: x - 9, y2: 40, stroke: COL.soft, 'stroke-width': 2 }));
       const last = i === path.length - 1;
-      shapes.push(svg('circle', { cx: x, cy: 40, r: 8, fill: last && done ? COL.good : last ? COL.sand : COL.leafPale, stroke: COL.ink }));
       const s = STEPS[id];
-      const test = s?.kind === 'ask' ? s.test?.name : undefined;
-      if (test) shapes.push(small(x, 64, test.replace(/^(The|A) /, ''), { anchor: 'middle', soft: true }));
+      const from = i ? STEPS[path[i - 1]] : undefined;
+      const n = causes(id).length;
+      if (i) shapes.push(svg('path', { d: `M20,${y(i - 1) + 8}V${y(i) - 8}`, stroke: LOOK.color.soft, 'stroke-width': 2 }));
+      shapes.push(
+        svg('circle', { cx: 20, cy: y(i), r: 7, fill: last ? (done ? COL.good : COL.sand) : '#ffffff', stroke: COL.ink, 'stroke-width': 1.3 }),
+        LOOK.ink(36, y(i) + 4, clues[i]),
+        LOOK.ink(388, y(i) + 4, n === 1 ? '1 cause' : `${n} causes`, { anchor: 'end', as: 'note', color: last ? COL.ink : LOOK.color.soft }),
+      );
+      if (from?.kind === 'ask' && from.test) shapes.push(LOOK.soft(36, y(i) + 18, `shown by ${from.test.name.replace(/^(The|A) /, (w) => w.toLowerCase())}`));
+      if (last && done && s.kind === 'finding') shapes.push(svg('path', { d: `M16.6,${y(i)}l2.6,2.8l4.6,-5.6`, stroke: '#fff', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     });
-    if (!path.length) shapes.push(label(200, 45, 'Select the symptom you see in the bed', { anchor: 'middle', soft: true }));
+    if (!path.length) shapes.push(
+      LOOK.ink(200, H / 2 - 8, `${START.length} symptoms, ${ALL} possible causes`, { anchor: 'middle', as: 'title' }),
+      LOOK.soft(200, H / 2 + 12, 'Each answer you give rules some out.', { anchor: 'middle' }),
+    );
     redraw(trail, ...shapes);
   };
 
@@ -40,8 +64,9 @@ export const detectiveFigure = figure(['solve'], (_ctx, t) => {
     return l ? el('a', { href: `#/lesson/${l.id}` }, `lesson ${l.n}, “${l.title}”`) : '';
   };
 
-  const show = (id: string) => {
+  const show = (id: string, clue: string) => {
     path.push(id);
+    clues.push(clue);
     const s = STEPS[id];
     if (s.kind === 'finding') return finding(s);
     ask(s);
@@ -52,7 +77,7 @@ export const detectiveFigure = figure(['solve'], (_ctx, t) => {
     f.readout.textContent = s.question;
     body.replaceChildren(
       s.test ? el('p.fig-hint', {}, `${s.test.name}, from `, lessonLink(s.test.lesson), ', checks this.') : '',
-      el('div.chips', {}, s.answers.map((a) => el('button.chip', { type: 'button', onclick: () => show(a.next) }, a.say))),
+      el('div.chips', {}, s.answers.map((a) => el('button.chip', { type: 'button', onclick: () => show(a.next, a.say) }, a.say))),
     );
   };
 
@@ -69,10 +94,10 @@ export const detectiveFigure = figure(['solve'], (_ctx, t) => {
   };
 
   function start() {
-    path.length = 0;
+    path.length = clues.length = 0;
     drawTrail(false);
     f.readout.textContent = 'Which symptom matches your bed?';
-    body.replaceChildren(el('div.chips', {}, START.map((id) => el('button.chip', { type: 'button', onclick: () => show(id) }, SYMPTOMS[id]))));
+    body.replaceChildren(el('div.chips', {}, START.map((id) => el('button.chip', { type: 'button', onclick: () => show(id, SYMPTOMS[id]) }, SYMPTOMS[id]))));
   }
   start();
   return f.node;

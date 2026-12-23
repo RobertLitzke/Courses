@@ -3,9 +3,13 @@
 // for the central mass the reader chooses.
 
 import { svg } from 'didactics/dom';
-import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { pathOf, type Pt } from '../../../../models/diagram-art/src/lines';
+import { sky } from './atlas';
+import { figure, guessFirst, sig, slider } from './kit';
+import { GOLD, INKS, LINES, LOOK } from './look';
 
 const W = 400;
 
@@ -43,6 +47,8 @@ export function seen(t: number, days: number): number {
   return (SUM[i1] - SUM[i0]) / (i1 - i0);
 }
 
+const count = (days: number) => `${sig(days, 2)} day${sig(days, 2) === '1' ? '' : 's'}`;
+
 /** How much a source of `days` light-days changes over the days shown: the spread of what we see. */
 export function flicker(days: number): number {
   const v: number[] = [];
@@ -51,16 +57,18 @@ export function flicker(days: number): number {
 }
 
 export const flickerFigure = figure(['size'], (_ctx, t) => {
-  const H = 230;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, 284, 4, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(g);
+  const a = axes(LOOK, { x: 14, y: 92, w: 372, h: 146, dusk: true, across: { from: 0, to: SHOW, marks: [0, 30, 60, 90, 120], name: 'days' }, up: { from: 0.45, to: 2.05, marks: [] } });
+  f.svg.append(
+    sky(W, 284, 21, 14), LOOK.cream(14, 24, 'Brightness of a quasar, over four months', { as: 'title' }),
+    svg('circle', { cx: 19, cy: 43, r: 3.2, fill: INKS.cream }), LOOK.pale(28, 47, 'the quasar'), line(112, 43, 134, 43, GOLD, 2.4), LOOK.pale(140, 47, 'a source of your size'),
+    ...a.ground, line(14, a.Y(1), 386, a.Y(1), INKS.pale, 0.8, { opacity: 0.6 }), LOOK.pale(382, a.Y(0.5), 'line: the average', { anchor: 'end' }), g,
+  );
   let logDays = 2.5;
   let guessed = false;
-  const tx = (d: number) => 30 + (d / SHOW) * 360;
   const paint = () => {
     const days = 10 ** logDays;
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
     // Scale both curves to their own mean, on a shared axis.
     const mean = (d: number) => {
       let s = 0;
@@ -69,24 +77,29 @@ export const flickerFigure = figure(['size'], (_ctx, t) => {
     };
     const mq = mean(QUASAR_SIZE);
     const mm = mean(days);
-    const by = (rel: number) => 150 - (rel - 1) * 100;
-    parts.push(line(30, 150, 390, 150, COL.skyLine, 1), small(392, 146, 'average', { anchor: 'end', fill: '#a9adc2' }));
-    for (let d = 0; d <= SHOW; d += 20) parts.push(small(tx(d), 204, `${d}`, { anchor: 'middle', fill: '#a9adc2' }));
-    parts.push(small(390, 218, 'days', { anchor: 'end', fill: '#a9adc2' }));
-    for (let d = 0; d <= SHOW; d += 3) parts.push(svg('circle', { cx: tx(d), cy: Math.max(30, by(seen(d, QUASAR_SIZE) / mq)), r: 2.2, fill: '#ece6d8' }));
-    const curve: P[] = [];
-    for (let d = 0; d <= SHOW; d += 0.5) curve.push([tx(d), Math.max(30, by(seen(d, days) / mm))]);
-    parts.push(polyline(curve, COL.light, 2));
-    parts.push(note(14, 20, 'Brightness of a quasar (dots) and of your source (line)', { bold: true, fill: '#ece6d8' }));
+    const clip = (v: number) => Math.max(0.47, Math.min(2.03, v));
+    const curve: Pt[] = [];
+    for (let d = 0; d <= SHOW; d += 0.5) curve.push([d, clip(seen(d, days) / mm)]);
+    const parts: SVGElement[] = [a.curve(curve, GOLD, 2.2)];
+    for (let d = 0; d <= SHOW; d += 3) parts.push(a.dot(d, clip(seen(d, QUASAR_SIZE) / mq), INKS.cream, 3.4));
+    // How late light from the far side is, as a length on the same days: what smears every flicker.
+    if (guessed) {
+      const over = days > SHOW;
+      const end = a.X(Math.min(days, SHOW));
+      parts.push(
+        svg('path', { d: `M14,68v12M14,74H${end.toFixed(1)}${over ? 'l-7,-5m7,5l-7,5' : 'm0,-6v12'}`, fill: 'none', stroke: GOLD, 'stroke-width': 2.4 }),
+        LOOK.cream(over || end > 220 ? 200 : end + 8, over || end > 220 ? 67 : 78, `far side’s light: ${count(days)} late`, { color: GOLD, anchor: over || end > 220 ? 'middle' : 'start', edge: LOOK.dusk[0] }),
+      );
+    }
     redraw(g, ...parts);
     if (!guessed) return;
     const match = Math.abs(Math.log10(days / QUASAR_SIZE)) < 0.3;
     f.readout.textContent = match
       ? `About ${sig(days, 1)} light-days across, about ten times the width of Neptune’s orbit, and the curves match. Something smaller than that is outshining a whole galaxy.`
-      : `${sig(days, 2)} light-days across: light from the far side left ${sig(days, 2)} days before light from the near side, so every flicker is smeared over ${sig(days, 2)} days. ${days > QUASAR_SIZE ? 'Too smooth: make it smaller.' : 'Sharper than the quasar: a little bigger.'}`;
+      : `${sig(days, 2)} light-day${sig(days, 2) === '1' ? '' : 's'} across: light from the far side left ${count(days)} before light from the near side, so every flicker is smeared over ${count(days)}. ${days > QUASAR_SIZE ? 'Too smooth: make it smaller.' : 'Sharper than the quasar: a little bigger.'}`;
     if (match && t.goal === 'size') t.done();
   };
-  const s = slider('Size of the source', 0, 3, 0.01, logDays, (v) => `${sig(10 ** v, 2)} light-days`, (v) => { logDays = v; paint(); }, 'light');
+  const s = slider('Size of the source', 0, 3, 0.01, logDays, (v) => `${sig(10 ** v, 2)} light-day${sig(10 ** v, 2) === '1' ? '' : 's'}`, (v) => { logDays = v; paint(); }, 'light');
   f.controls.append(s.node);
   paint();
   guessFirst(t, f, {
@@ -119,38 +132,45 @@ function at(year: number, p: number): [number, number] {
 }
 
 export const s2Figure = figure(['mass'], (_ctx, t) => {
-  const H = 240;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, 284, 4, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(g);
   let millions = 1;
   let guessed = false;
   const years = Array.from({ length: 31 }, (_, i) => 1994 + i);
   // The ellipse on the page: long axis across, the centre of mass near the right end.
-  const k = 155;
-  const ox = 330;
-  const oy = 120;
-  const px = ([a, b]: [number, number]): P => [ox + a * k, oy + b * k];
+  const k = 184;
+  const [ox, oy] = [364, 150];
+  const px = ([a, b]: [number, number]): Pt => [ox + a * k, oy + b * k];
+  const ring = Array.from({ length: 201 }, (_, i) => { const e = (i / 200) * Math.PI * 2; return px([Math.cos(e) - S2.e, Math.sqrt(1 - S2.e ** 2) * Math.sin(e)]); });
+  const [near, away] = [px(at(2018.4, period(S2.mass))), px(at(2010.4, period(S2.mass)))];
+  const nep = (30 / S2.a) * k;
+  f.svg.append(
+    sky(W, 284, 23, 18), LOOK.cream(14, 24, 'S2, year by year, 1994 to 2024', { as: 'title' }),
+    svg('circle', { cx: 19, cy: 43, r: 2.8, fill: INKS.cream }), LOOK.pale(28, 47, 'measured'), svg('circle', { cx: 109, cy: 43, r: 5, fill: 'none', stroke: GOLD, 'stroke-width': 1.6 }), LOOK.pale(120, 47, 'with the mass you choose'),
+    svg('path', { d: pathOf(ring), fill: 'none', stroke: LINES.night, 'stroke-width': 1 }),
+    svg('circle', { cx: ox, cy: oy, r: 9, fill: GOLD, opacity: 0.22 }), svg('circle', { cx: ox, cy: oy, r: 4, fill: '#000000', stroke: GOLD, 'stroke-width': 1.6 }),
+    LOOK.cream(ox - 14, oy + 5, 'Sagittarius A*', { anchor: 'end', color: GOLD, edge: LOOK.dusk[0] }),
+    LOOK.pale(near[0] + 8, 246, 'closest, 2018', { anchor: 'end' }), svg('path', { d: `M${near[0]},233V${near[1] + 6}`, stroke: INKS.pale, 'stroke-width': 1 }),
+    LOOK.pale(away[0] + 14, away[1] + 4, 'furthest, 2010'),
+    svg('circle', { cx: 24, cy: 262, r: nep, fill: 'none', stroke: INKS.cream, 'stroke-width': 1.3 }), LOOK.pale(37, 266, 'Neptune’s orbit, to the same scale'),
+    g,
+  );
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    const ring: P[] = [];
-    for (let i = 0; i <= 200; i++) {
-      const e = (i / 200) * Math.PI * 2;
-      ring.push(px([Math.cos(e) - S2.e, Math.sqrt(1 - S2.e ** 2) * Math.sin(e)]));
-    }
-    parts.push(polyline(ring, COL.skyLine, 1.2));
-    parts.push(svg('circle', { cx: ox, cy: oy, r: 3, fill: '#000', stroke: COL.light, 'stroke-width': 1.5 }), small(ox - 4, oy + 18, 'Sgr A*', { anchor: 'end', fill: COL.light }));
     const p = period(millions);
+    const parts: SVGElement[] = [];
+    const hits: SVGElement[] = [];
     for (const y of years) {
-      const [sx, sy] = px(at(y, period(S2.mass)));
-      const [mx, my] = px(at(y, p));
-      parts.push(svg('circle', { cx: sx, cy: sy, r: 2.5, fill: '#ece6d8' }), svg('circle', { cx: mx, cy: my, r: 4, fill: 'none', stroke: COL.light, 'stroke-width': 1.3 }));
+      const [is, would] = [px(at(y, period(S2.mass))), px(at(y, p))];
+      hits.push(svg('circle', { cx: would[0], cy: would[1], r: 5, fill: 'none', stroke: GOLD, 'stroke-width': 1.6 }), svg('circle', { cx: is[0], cy: is[1], r: 2.8, fill: INKS.cream }));
     }
-    for (const [y, text, dy] of [[2018.4, 'closest, 2018', -12], [2010.4, 'furthest, 2010', 4]] as const) {
-      const [sx, sy] = px(at(y, period(S2.mass)));
-      parts.push(small(sx + (dy < 0 ? -6 : 8), sy + dy, text, { anchor: dy < 0 ? 'end' : undefined, fill: '#a9adc2' }));
-    }
-    parts.push(note(14, 20, 'S2, 1994 to 2024: measured (dots) and your prediction (rings)', { bold: true, fill: '#ece6d8' }), small(14, 228, 'The orbit is about thirty times as wide as Neptune’s.', { fill: '#a9adc2' }));
+    // One year picked out: where it was in 2010, and where your mass would have put it.
+    const would = px(at(2010.4, p));
+    if (Math.hypot(would[0] - away[0], would[1] - away[1]) > 12) parts.push(
+      svg('path', { d: pathOf([away, would]), stroke: GOLD, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }),
+      LOOK.cream(would[0] + (would[0] < 200 ? 14 : -10), would[1] + (would[1] > 150 ? -10 : 22), 'yours, 2010', { color: GOLD, anchor: would[0] < 200 ? 'start' : 'end', edge: LOOK.dusk[0] }),
+      svg('circle', { cx: would[0], cy: would[1], r: 5, fill: GOLD }),
+    );
+    parts.push(...hits);
     redraw(g, ...parts);
     if (!guessed) return;
     const ok = Math.abs(millions / S2.mass - 1) < 0.08;

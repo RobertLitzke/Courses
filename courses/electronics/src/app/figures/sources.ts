@@ -3,18 +3,21 @@
 // that isn't what its bands said.
 
 import { el, svg } from 'didactics/dom';
-import { line, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { e12, type Junction, type Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { wire } from '../circuit/build';
-import { schematic, type Placement } from '../circuit/schematic';
+import { schematic, symbol, type Placement } from '../circuit/schematic';
 import { amps, ohms, volts } from '../circuit/units';
 import { hunt } from './bench';
 import { meterFace, stars } from './guess';
-import { COL, figure, frame, slider } from './kit';
+import { COL, figure, slider } from './kit';
+import { ladder } from './ladder';
+import { deep, INK, LOOK, pad, trace, VELLUM, volt } from './look';
+import { axes } from '../../../../../models/diagram-art/src/axes';
 
 /** A divider drawn upright from + at the top to ground: R1 above the output, R2 below it. */
-function dividerCircuit(r1: Extract<Part, { kind: 'resistor' }>, r2: Extract<Part, { kind: 'resistor' }>, extra: { parts: Part[]; places: Placement[] } = { parts: [], places: [] }, tags: [string, string] = ['R1', 'R2']) {
+function dividerCircuit(r1: Extract<Part, { kind: 'resistor' }>, r2: Extract<Part, { kind: 'resistor' }>, extra: { parts: Part[]; places: Placement[] } = { parts: [], places: [] }) {
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9 };
   const w1 = wire('w1', 'top', r1.a);
   const mid = wire('mid', r1.b, r2.a);
@@ -23,9 +26,9 @@ function dividerCircuit(r1: Extract<Part, { kind: 'resistor' }>, r2: Extract<Par
   const places: Placement[] = [
     { part: bat, path: [[50, 95], [50, 155]], tag: '9 V', tagSide: 'left' },
     { part: w1, path: [[50, 95], [50, 25], [150, 25], [150, 40]] },
-    { part: r1, path: [[150, 40], [150, 110]], tag: tags[0], tagSide: 'left' },
+    { part: r1, path: [[150, 40], [150, 110]] },
     { part: mid, path: [[150, 110], [150, 125]] },
-    { part: r2, path: [[150, 125], [150, 195]], tag: tags[1], tagSide: 'left' },
+    { part: r2, path: [[150, 125], [150, 195]] },
     { part: w2, path: [[150, 195], [150, 215], [50, 215], [50, 155]] },
     ...extra.places,
   ];
@@ -36,23 +39,27 @@ function dividerCircuit(r1: Extract<Part, { kind: 'resistor' }>, r2: Extract<Par
 // Make 3 V from 9 V with two resistors.
 
 export const dividerFigure = figure(['three'], (ctx, t) => {
-  const f = frame(400, 240, 3);
+  const f = LOOK.frame(400, 246, 3);
   const values = e12(100, 10000);
   const r1 = { id: 'r1', kind: 'resistor' as const, a: 'r1-top', b: 'out', ohms: 1000 };
   const r2 = { id: 'r2', kind: 'resistor' as const, a: 'out2', b: 'r2-bot', ohms: 1000 };
   const { parts, places } = dividerCircuit(r1, r2);
   const tap = wire('tap', 'out', 'out-pin');
-  const sch = schematic(ctx, [...places, { part: tap, path: [[150, 117], [230, 117]] }], { topVolts: 9, typicalAmps: 0.003, grounds: [[50, 215]] });
+  const sch = schematic(ctx, [...places, { part: tap, path: [[150, 117], [232, 117]] }], { topVolts: 9, typicalAmps: 0.003, grounds: [[50, 215]], dress: VELLUM });
   parts.push(tap);
-  const face = meterFace(250, 92, 86);
-  f.svg.append(sch.node, face.node, small(228, 110, 'out', { anchor: 'end', soft: true }));
+  const face = meterFace(232, 90, 78);
+  const column = ladder({ x: 352, y: 28, h: 190, top: 9, marks: [0, 3, 6, 9] });
+  const words = svg('g');
+  f.svg.append(sch.node, face.node, column.node, words, LOOK.soft(202, 111, 'out', { anchor: 'middle' }));
 
   const paint = () => {
     const s = solve(parts);
     sch.show(s);
     const v = s.v.out;
-    face.show(v.toFixed(2), 'V', 'V');
+    face.show(v.toFixed(2), 'V', '');
     const ok = Math.abs(v - 3) < 0.09;
+    redraw(words, ...drops(r1.ohms, 9 - v, 72), ...drops(r2.ohms, v, 158, 2));
+    column.show([{ volts: 3, dashed: true }, { volts: v }]);
     f.readout.textContent = `R1 drops ${volts(9 - v)} and R2 drops ${volts(v)}: they split the 9 V in the ratio of their resistances. ` + (ok ? 'The output is within 3% of 3 V.' : 'Get the output to 3 V, within 3%.');
     if (ok) t.done();
   };
@@ -64,32 +71,65 @@ export const dividerFigure = figure(['three'], (ctx, t) => {
   return f.node;
 });
 
+/** A divider's resistor by name and value, and the volts it takes, to the right of its symbol. */
+const drops = (r: number, v: number, y: number, n = 1) => [
+  LOOK.ink(166, y, `R${n} = ${ohms(r)}`, { color: deep('resistance') }),
+  LOOK.ink(166, y + 16, `drops ${volts(v)}`, { color: deep('voltage') }),
+];
+
 // ---------------------------------------------------------------------------
-// A pot: a divider whose tap slides.
+// A pot: a divider whose tap slides. The strip is drawn as one piece, and the
+// arrow is where the wiper touches it.
 
 export const potFigure = figure(['half'], (ctx, t) => {
-  const f = frame(400, 240, 3);
+  const f = LOOK.frame(400, 246, 3);
   const total = 10000;
-  const top = { id: 'top-half', kind: 'resistor' as const, a: 'p-top', b: 'wiper', ohms: total / 4 };
-  const bottom = { id: 'bottom-half', kind: 'resistor' as const, a: 'wiper2', b: 'p-bot', ohms: (total * 3) / 4 };
-  const { parts, places } = dividerCircuit(top, bottom, undefined, ['', '']);
-  const tap = wire('tap', 'wiper', 'wiper-pin');
-  parts.push(tap);
-  const sch = schematic(ctx, [...places, { part: tap, path: [[150, 117], [230, 117]] }], { topVolts: 9, typicalAmps: 0.0009, grounds: [[50, 215]] });
-  const face = meterFace(250, 92, 86);
-  f.svg.append(sch.node, face.node, small(228, 110, 'wiper', { anchor: 'end', soft: true }), small(166, 60, '10 kΩ pot', { bold: true }));
+  const top = { id: 'top-half', kind: 'resistor' as const, a: 'p-top', b: 'wiper', ohms: (total * 3) / 4 };
+  const bottom = { id: 'bottom-half', kind: 'resistor' as const, a: 'wiper2', b: 'p-bot', ohms: total / 4 };
+  const { parts, places } = dividerCircuit(top, bottom);
+  const [X, Y0, Y1] = [150, 50, 184];
+  const ends: Placement[] = [
+    { ...places[0], tagSide: 'right' } as Placement,
+    { ...places[1], path: [[50, 95], [50, 25], [X, 25], [X, Y0]] } as Placement,
+    { ...places[5], path: [[X, Y1], [X, 215], [50, 215], [50, 155]] } as Placement,
+  ];
+  const sch = schematic(ctx, ends, { topVolts: 9, typicalAmps: 0.0009, grounds: [[50, 215]], dress: VELLUM });
+  const face = meterFace(232, 90, 78);
+  const column = ladder({ x: 352, y: 28, h: 190, top: 9, marks: [0, 3, 6, 9] });
+  const strip = svg('g', {},
+    ...Array.from({ length: 24 }, (_, k) => svg('rect', { x: X - 7, y: Y0 + ((Y1 - Y0) * k) / 24, width: 14, height: (Y1 - Y0) / 24 + 0.4, fill: volt(9 * (1 - (k + 0.5) / 24), 9) })),
+    svg('rect', { x: X - 7, y: Y0, width: 14, height: Y1 - Y0, rx: 2, fill: 'none', stroke: COL.resistance, 'stroke-width': 2.4 }));
+  const live = svg('g');
+  // The knob, seen from above: three quarters of a turn from end to end, as most pots have.
+  const knob = svg('g', { transform: 'translate(276 189)' },
+    ...[0, 0.25, 0.5, 0.75, 1].map((k) => svg('path', { d: 'M0,-28 V-32', stroke: LOOK.color.soft, 'stroke-width': 1.3, transform: `rotate(${-135 + 270 * k})` })),
+    svg('circle', { r: 23, fill: '#23483c', stroke: INK, 'stroke-width': 1.3 }));
+  const pointer = svg('path', { d: 'M0,-5 V-19', stroke: LOOK.color.cream, 'stroke-width': 3, 'stroke-linecap': 'round' });
+  knob.append(pointer);
+  f.svg.append(sch.node, strip, face.node, column.node, knob, live, LOOK.soft(276, 238, '10 kΩ pot', { anchor: 'middle' }));
 
   const paint = () => {
     const s = solve(parts);
     sch.show(s);
     const v = s.v.wiper;
-    face.show(v.toFixed(2), 'V', 'V');
+    const up = bottom.ohms / total;
+    const y = Y1 - (Y1 - Y0) * up;
+    face.show(v.toFixed(2), 'V', '');
+    pointer.setAttribute('transform', `rotate(${-135 + 270 * up})`);
+    column.show([{ volts: v }]);
+    redraw(live,
+      trace([[X + 14, y], [208, y], [208, 117], [232, 117]], volt(v, 9)),
+      svg('path', { d: `M${X + 8},${y} l10,-6 v12 Z`, fill: INK }),
+      // What is above the wiper and what is below it, each named halfway down its share, clear of the ends.
+      LOOK.ink(X - 25, Math.max(Y0 + 14, (Y0 + y) / 2 + 4), ohms(top.ohms), { anchor: 'end', color: deep('resistance') }),
+      LOOK.ink(X - 25, Math.min(Y1 - 4, (Y1 + y) / 2 + 4), ohms(bottom.ohms), { anchor: 'end', color: deep('resistance') }),
+      svg('path', { d: `M${X - 11},${y} h-10`, stroke: INK, 'stroke-width': 1.6 }));
     const ok = Math.abs(v - 4.5) < 0.1;
     f.readout.textContent = `The wiper splits the track into ${ohms(top.ohms)} above it and ${ohms(bottom.ohms)} below. ` + (ok ? 'Half of 9 V: the reference voltage a single-battery pedal runs its signal around.' : 'Turn it to give half the battery voltage.');
     if (ok) t.done();
   };
   f.controls.append(
-    slider('Turn', 1, 99, 1, 25, (k) => `${k}%`, (k) => { top.ohms = (total * k) / 100; bottom.ohms = (total * (100 - k)) / 100; paint(); }, 'resistance').node,
+    slider('Turn', 1, 99, 1, 25, (k) => `${k}%`, (k) => { bottom.ohms = (total * k) / 100; top.ohms = total - bottom.ohms; paint(); }, 'resistance').node,
   );
   paint();
   return f.node;
@@ -99,7 +139,7 @@ export const potFigure = figure(['half'], (ctx, t) => {
 // 3 V that holds up under load: the divider sags, and stiffer is costlier.
 
 export const sagFigure = figure(['stiff'], (ctx, t) => {
-  const f = frame(400, 240, 4);
+  const f = LOOK.frame(400, 246, 4);
   const values = e12(100, 10000);
   const r1 = { id: 'r1', kind: 'resistor' as const, a: 'r1-top', b: 'out', ohms: 6800 };
   const r2 = { id: 'r2', kind: 'resistor' as const, a: 'out2', b: 'r2-bot', ohms: 3300 };
@@ -109,13 +149,14 @@ export const sagFigure = figure(['stiff'], (ctx, t) => {
   const { parts, places } = dividerCircuit(r1, r2, {
     parts: [sw, load, back],
     places: [
-      { part: sw, path: [[150, 117], [260, 117], [260, 125]], tag: 'Load', tagSide: 'left' },
-      { part: load, path: [[260, 125], [260, 195]], tag: '4.7 kΩ', tagSide: 'right' },
-      { part: back, path: [[260, 195], [260, 215], [150, 215]] },
+      { part: sw, path: [[150, 117], [250, 117], [250, 125]] },
+      { part: load, path: [[250, 125], [250, 195]] },
+      { part: back, path: [[250, 195], [250, 215], [150, 215]] },
     ],
   });
   const sch = schematic(ctx, places, {
     topVolts: 9,
+    dress: VELLUM,
     typicalAmps: 0.002,
     grounds: [[50, 215]],
     onToggle: () => {
@@ -123,7 +164,9 @@ export const sagFigure = figure(['stiff'], (ctx, t) => {
       paint();
     },
   });
-  f.svg.append(sch.node);
+  const column = ladder({ x: 358, y: 28, h: 190, top: 9, marks: [0, 3, 6, 9] });
+  const words = svg('g');
+  f.svg.append(sch.node, column.node, words, LOOK.ink(200, 96, 'Load 4.7 kΩ', { anchor: 'middle' }));
   const earned = el('div');
   let done = false;
 
@@ -138,6 +181,11 @@ export const sagFigure = figure(['stiff'], (ctx, t) => {
     const vOpen = open.v.out;
     const vLoad = loaded.v.out;
     const draw = Math.abs(loaded.i.bat);
+    redraw(words,
+      LOOK.ink(166, 72, `R1 = ${ohms(r1.ohms)}`, { color: deep('resistance') }),
+      LOOK.ink(166, 164, `R2 = ${ohms(r2.ohms)}`, { color: deep('resistance') }),
+      LOOK.ink(100, 16, amps(Math.abs((was ? loaded : open).i.bat)), { anchor: 'middle' }));
+    column.show([{ volts: vOpen, name: `open ${volts(vOpen)}`, side: 'above', dashed: true }, { volts: vLoad, name: `loaded ${volts(vLoad)}`, side: 'below' }]);
     const ok = vOpen > 2.85 && vOpen < 3.15 && vLoad >= 2.8;
     f.readout.textContent =
       `Unloaded: ${volts(vOpen)}. With the 4.7 kΩ load on: ${volts(vLoad)} (${vOpen - vLoad > 0.05 ? `a sag of ${volts(vOpen - vLoad)}` : 'hardly any sag'}). ` +
@@ -191,31 +239,25 @@ const BOXES: Box[] = [
 type Hookup = 'open' | 'short' | 'load';
 
 export const mysteryBoxFigure = figure(['inside'], (_ctx, t) => {
-  const f = frame(400, 250, 4);
+  const f = LOOK.frame(400, 254, 4);
   let box = 0;
   let hookup: Hookup = 'open';
   let loadOhms = 100;
   const solvedBoxes = new Set<number>();
   const points: [number, number][][] = BOXES.map(() => []);
-  const face = meterFace(16, 16, 92);
+  const face = meterFace(14, 16, 92);
 
   // The plot: amps out along, volts at the terminals up.
-  const X0 = 190;
-  const X1 = 385;
-  const Y0 = 220;
-  const Y1 = 30;
-  const scale = () => (box === 0 ? { v: 10, i: 0.5 } : box === 1 ? { v: 14, i: 0.1 } : { v: 14, i: 1.2 });
+  const scale = () => (box === 0 ? { v: 10, i: 0.5, up: [0, 5, 10], along: [0, 0.25, 0.5] } : box === 1 ? { v: 15, i: 0.1, up: [0, 5, 10, 15], along: [0, 0.05, 0.1] } : { v: 15, i: 1.2, up: [0, 5, 10, 15], along: [0, 0.4, 0.8, 1.2] });
   const plot = svg('g');
-  f.svg.append(face.node, plot);
-  // The box itself, drawn as a box with two terminals.
-  const drawn = svg('g', {},
-    svg('rect', { x: 30, y: 105, width: 90, height: 80, rx: 6, fill: COL.ink }),
-    svg('circle', { cx: 120, cy: 125, r: 5, fill: '#d23b2a' }),
-    svg('circle', { cx: 120, cy: 165, r: 5, fill: COL.paper, stroke: COL.ink }),
-  );
-  const boxName = small(75, 150, '', { anchor: 'middle', fill: COL.paper, bold: true });
+  // The box itself, drawn as a box with two terminals, and what is joined across them.
+  const boxName = LOOK.cream(58, 148, '', { as: 'title', anchor: 'middle' });
   const hookupLine = svg('g');
-  f.svg.append(drawn, boxName, hookupLine);
+  f.svg.append(face.node, plot, hookupLine,
+    svg('rect', { x: 16, y: 98, width: 84, height: 90, rx: 6, fill: '#23483c', stroke: INK, 'stroke-width': 1.3 }),
+    svg('circle', { cx: 100, cy: 118, r: 5.5, fill: '#d23b2a', stroke: INK, 'stroke-width': 1.3 }),
+    svg('circle', { cx: 100, cy: 168, r: 5.5, fill: INK, stroke: INK, 'stroke-width': 1.3 }),
+    LOOK.cream(90, 122, '+', { anchor: 'end' }), LOOK.cream(90, 172, '−', { anchor: 'end' }), boxName);
 
   const measure = () => {
     const inside = BOXES[box].inside('p', 'gnd');
@@ -238,28 +280,27 @@ export const mysteryBoxFigure = figure(['inside'], (_ctx, t) => {
     const sc = scale();
     const key = points[box].some(([pv, pi]) => Math.abs(pv - v) < sc.v / 100 && Math.abs(pi - i) < sc.i / 100);
     if (!key) points[box].push([v, i]);
-    face.show(hookup === 'short' ? (i * 1000).toFixed(0) : v.toFixed(2), hookup === 'short' ? 'mA' : 'V', hookup === 'short' ? 'A' : 'V');
+    face.show(hookup === 'short' ? (i * 1000).toFixed(0) : v.toFixed(2), hookup === 'short' ? 'mA' : 'V', '');
     boxName.textContent = BOXES[box].name;
-    hookupLine.replaceChildren(
-      hookup === 'open' ? small(75, 205, 'open: just the meter', { soft: true, anchor: 'middle' })
-        : hookup === 'short' ? small(75, 205, 'shorted through the meter', { soft: true, anchor: 'middle' })
-          : small(75, 205, `loaded with ${ohms(loadOhms)}`, { soft: true, anchor: 'middle' }),
-    );
+    const across = symbol({ id: 'x', kind: 'resistor', a: '', b: '', ohms: loadOhms }, deep('resistance'), { ink: INK, paper: LOOK.paper[0] });
+    across.setAttribute('transform', 'translate(128 125) rotate(90)');
+    redraw(hookupLine,
+      ...(hookup === 'open' ? [] : [svg('path', { d: hookup === 'short' ? 'M100,118 H128 V168 H100' : 'M100,118 H128 V125 M128,161 V168 H100', fill: 'none', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' })]),
+      ...(hookup === 'load' ? [across] : []),
+      LOOK.soft(16, 208, hookup === 'open' ? 'open: just the meter' : hookup === 'short' ? 'shorted by the meter' : `loaded with ${ohms(loadOhms)}`));
 
-    const px = (x: number) => X0 + (x / sc.i) * (X1 - X0);
-    const py = (y: number) => Y0 - (y / sc.v) * (Y0 - Y1);
     const mv = modelV.value();
     const mr = modelR.value();
+    const a = axes(LOOK, { x: 190, y: 34, w: 194, h: 172,
+      up: { from: 0, to: sc.v, marks: sc.up, name: 'volts it gives' },
+      across: { from: 0, to: sc.i, marks: sc.along, name: 'amps it gives' } });
     // The model's line, from open-circuit volts down to its short-circuit current.
     const iEnd = Math.min(sc.i, mv / mr);
-    plot.replaceChildren(
-      line(X0, Y0, X1, Y0, COL.ink, 1.4),
-      line(X0, Y0, X0, Y1, COL.ink, 1.4),
-      small(X1, Y0 + 14, `amps out, to ${sc.i} A`, { anchor: 'end', soft: true }),
-      small(X0 + 4, Y1 - 8, `volts, to ${sc.v} V`, { soft: true }),
-      svg('line', { x1: px(0), y1: py(mv), x2: px(iEnd), y2: py(mv - iEnd * mr), stroke: COL.resistance, 'stroke-width': 2, 'stroke-dasharray': '5 4' }),
-      ...points[box].map(([pv, pi]) => svg('circle', { cx: px(pi), cy: py(pv), r: 3.4, fill: COL.current, stroke: COL.ink, 'stroke-width': 0.7 })),
-    );
+    redraw(plot, ...a.ground,
+      a.curve([[0, mv], [iEnd, mv - iEnd * mr]], deep('resistance'), 2, '6 4'),
+      ...points[box].map(([pv, pi]) => a.dot(pi, pv, COL.voltage)),
+      pad(a.X(i), a.Y(v), COL.voltage),
+      LOOK.soft(380, 50, 'dashed: your model', { anchor: 'end', color: deep('resistance') }));
 
     const truth = BOXES[box].truth;
     const fits = truth && Math.abs(mv - truth.volts) / truth.volts < 0.05 && Math.abs(mr - truth.ohms) / truth.ohms < 0.05;
@@ -306,7 +347,7 @@ export const wrongValueFigure = figure(['find'], (ctx, t) => {
     ],
     schematic: { topVolts: 9, typicalAmps: 0.003, grounds: [[50, 205]] },
     size: [400, 240],
-    face: [290, 70],
+    face: [284, 76],
     brief: 'Three 1 kΩ resistors in series should each drop 3 V, so one of these parts has the wrong value.',
     culprit: 'r3',
     found: 'Found it: R3 drops half what the others do, so it has about half their resistance. It is a 470 Ω, yellow-violet-brown, fitted where a 1 kΩ, brown-black-red, should be.',

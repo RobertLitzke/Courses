@@ -3,9 +3,12 @@
 // as switches; and a box of uranium atoms decaying to lead.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, redraw, small, type P } from 'didactics/draw';
+import { line, redraw, type P } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, player, slider } from './kit';
+import { INK, LOOK, SOFT } from './look';
+import { tuck } from './pieces';
 
 const W = 400;
 
@@ -87,40 +90,53 @@ export function surfaceGradient(T: Float64Array): number {
 
 const sayAge = (myr: number) => (myr >= 1000 ? `${(myr / 1000).toFixed(myr >= 10000 ? 0 : 1)} billion years` : `${myr >= 10 ? Math.round(myr) : myr.toFixed(1)} million years`);
 
+// What it is for: finding the age at which the warming near the surface is what
+// the mines measured, and seeing that Kelvin's answer hangs on his assumptions.
+// The scale under the chart carries the one number the match turns on.
 export const coolingFigure = figure(['kelvin'], (_ctx, t) => {
-  const f = frame(W, 220, 4);
+  const H = 262;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'A graph of temperature against depth in a cooling Earth, with the warming measured in mines as a dashed line. Under it a scale compares how fast the rock warms going down now with what the mines measured.');
   const g = svg('g');
   f.svg.append(g);
   let logAge = 0.5;
   let perry = 1;
   let radio = false;
-  const X0 = 50;
-  const X1 = 380;
-  const Y0 = 22;
-  const Y1 = 200;
   const DEEP = 300;
-  const tx = (T: number) => X0 + (T / 4000) * (X1 - X0);
-  const dy = (z: number) => Y0 + (z / DEEP) * (Y1 - Y0);
+  const a = axes(LOOK, { x: 50, y: 28, w: 330, h: 142,
+    across: { from: 0, to: 4000, marks: [0, 1000, 2000, 3000, [4000, '4,000 °C']] },
+    up: { from: DEEP, to: 0, marks: [0, 100, 200, 300], name: 'km down, and how hot the rock is there' } });
+  tuck(a.ground, 392, '4,000 °C');
+  const RED = LOOK.deep(COL.heat);
+  const GREEN = LOOK.deep(COL.good);
+  /** The scale of warming, °C a kilometer down, that ends at 100. */
+  const S = (v: number) => 24 + (Math.min(104, v) / 100) * 340;
   const paint = () => {
     const myr = 10 ** logAge;
     const T = cool(myr, perry, radio);
     const grad = surfaceGradient(T);
     const curve: P[] = [];
-    for (let i = 0; i < Z.length && Z[i] <= DEEP; i++) curve.push([tx(T[i]), dy(Z[i])]);
+    for (let i = 0; i < Z.length && Z[i] <= DEEP; i++) curve.push([T[i], Z[i]]);
     // The measured gradient, from the surface, for comparison.
     const mEnd = Math.min(DEEP, 3900 / MEASURED);
+    const at = T[Z.findIndex((z) => z >= 195)];
+    const y = 238;
     redraw(g,
-      svg('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: '#f3e8d8' }),
-      ...[0, 1000, 2000, 3000, 4000].map((v) => small(tx(v), Y0 - 6, `${v}°`, { anchor: 'middle', soft: true })),
-      ...[0, 100, 200, 300].map((z) => small(X0 - 5, dy(z) + 3, `${z}`, { anchor: 'end', soft: true })),
-      small(X0 - 5, Y1 + 13, 'km down', { anchor: 'end', soft: true }),
-      small(X1, Y1 + 13, 'temperature, °C', { anchor: 'end', soft: true }),
-      perry > 1 ? line(X0, dy(LID), X1, dy(LID), COL.soft, 0.8, { 'stroke-dasharray': '3 3' }) : null,
-      perry > 1 ? small(X1 - 4, dy(LID) + 12, `below: conducts ${perry}× better`, { anchor: 'end', soft: true }) : null,
-      line(tx(0), dy(0), tx(MEASURED * mEnd), dy(mEnd), COL.good, 1.5, { 'stroke-dasharray': '5 3' }),
-      small(tx(MEASURED * 60) + 6, dy(60), 'measured in mines', { fill: COL.good, bold: true }),
-      polyline(curve, COL.heat, 2.4),
-      label(tx(T[Z.findIndex((z) => z >= 150)]) + 8, dy(150), `after ${sayAge(myr)}`, { size: 'note', bold: true, fill: COL.heat, halo: '#f3e8d8' }),
+      ...a.ground,
+      perry > 1 ? line(a.X(0), a.Y(LID), a.X(4000), a.Y(LID), SOFT, 1.2, { 'stroke-dasharray': '3 3' }) : null,
+      perry > 1 ? LOOK.soft(at > 2400 ? 58 : 378, a.Y(LID) + 16, `${perry}× better below here`, { anchor: at > 2400 ? 'start' : 'end', edge: LOOK.paper[0] }) : null,
+      a.curve([[0, 0], [MEASURED * mEnd, mEnd]], GREEN, 1.8, '5 4'),
+      a.curve(curve, RED),
+      LOOK.ink(at > 2400 ? a.X(at) - 12 : Math.min(a.X(at) + 40, 258), a.Y(232), `after ${sayAge(myr)}`, { color: RED, anchor: at > 2400 ? 'end' : 'start' }),
+      // How fast it warms near the surface, now and in the mines.
+      line(0, 196, W, 196, INK, 1.2),
+      LOOK.ink(12, 213, 'warming near the surface, °C per km down'),
+      line(S(0), y, S(100), y, INK, 1.2),
+      ...[0, 50, 100].flatMap((v) => [line(S(v), y, S(v), y + 5, INK, 1.2), LOOK.soft(S(v), y + 18, `${v}`, { anchor: 'middle' })]),
+      line(S(MEASURED), y - 11, S(MEASURED), y + 5, GREEN, 2.4),
+      LOOK.ink(S(MEASURED), y + 18, `mines: ${Math.round(MEASURED)}`, { anchor: 'middle', color: GREEN, edge: LOOK.paper[1] }),
+      svg('path', { d: grad > 104 ? `M${S(104) + 9},${y - 7}l-11,-6v12Z` : `M${S(grad).toFixed(1)},${y - 1}l-6,-11h12Z`, fill: COL.heat, stroke: '#ffffff', 'stroke-width': 1 }),
+      LOOK.ink(grad > 104 ? S(100) - 2 : S(grad) + 10, y - 4, `${Math.round(grad)}`, { color: RED, anchor: grad > 104 ? 'end' : 'start', edge: LOOK.paper[1] }),
     );
     const near = Math.abs(grad - MEASURED) / MEASURED < 0.12;
     f.readout.textContent = `Near the surface the rock now warms by ${Math.round(grad)} °C per km down; mines and wells measured about ${Math.round(MEASURED)}. ${
@@ -130,8 +146,8 @@ export const coolingFigure = figure(['kelvin'], (_ctx, t) => {
     if (near && perry === 1 && !radio && t.goal === 'kelvin') t.done();
   };
   const age = slider('Age of the Earth', 0, 3.7, 0.02, logAge, (v) => sayAge(10 ** v), (v) => { logAge = v; paint(); }, 'old');
-  const deep = slider('Deep rock carries heat', 0, 2, 0.05, 0, (v) => `${Math.round(10 ** v)}× better`, (v) => { perry = Math.round(10 ** v); paint(); }, 'heat');
-  const rad = segmented([{ value: 'no', label: 'No radioactivity' }, { value: 'yes', label: 'Radioactive crust' }] as const, 'no', (v) => { radio = v === 'yes'; paint(); });
+  const deep = slider('Heat through deep rock', 0, 2, 0.05, 0, (v) => `${Math.round(10 ** v)}× better`, (v) => { perry = Math.round(10 ** v); paint(); }, 'heat');
+  const rad = segmented([{ value: 'no', label: 'Plain crust' }, { value: 'yes', label: 'Radioactive' }] as const, 'no', (v) => { radio = v === 'yes'; paint(); });
   f.controls.append(age.node, deep.node, rad);
   paint();
   return f.node;
@@ -153,26 +169,43 @@ const LIFETIMES: number[] = (() => {
   return shuffled.map((i) => (-HALF_LIFE / Math.LN2) * Math.log(1 - (i + 0.5) / N_ATOMS));
 })();
 
+// What it is for: seeing that each half-life takes half of what is left, and
+// that the count of lead to uranium reads the time back.
 export const decayFigure = figure(['two-halves'], (ctx, t) => {
-  const f = frame(W, 190, 3);
+  const H = 286;
+  const f = LOOK.frame(W, H, 5);
+  f.svg.setAttribute('aria-label', 'Two hundred atoms in a crystal, uranium turning to lead one by one, over a graph of how much uranium is left as the half-lives pass.');
   const g = svg('g');
   f.svg.append(g);
   let gyr = 0;
+  let isOpen: () => boolean = () => false;
   const COLS = 20;
+  const GREEN = LOOK.deep(COL.crystal);
+  const LEAD = '#5d5a63';
+  const a = axes(LOOK, { x: 48, y: 204, w: 334, h: 52,
+    across: { from: 0, to: 3 * HALF_LIFE + 0.09, marks: [0, [HALF_LIFE, '1 half-life'], [2 * HALF_LIFE, '2 half-lives'], [3 * HALF_LIFE, '3 half-lives']] },
+    up: { from: 0, to: 200, marks: [0, [100, ''], 200], name: 'uranium atoms left' } });
+  tuck(a.ground, 392, '3 half-lives');
+  const leftAt = (at: number) => 200 * 2 ** (-at / HALF_LIFE);
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { x: 40, y: 10, width: 320, height: 165, rx: 8, fill: '#efe6d6' })];
+    // The crystal: a stubby zircon, cut through.
+    const parts: (SVGElement | null)[] = [svg('polygon', { points: '14,80 44,12 356,12 386,80 356,152 44,152', fill: '#ffffff', 'fill-opacity': 0.55, stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round' })];
     let left = 0;
     LIFETIMES.forEach((life, i) => {
-      const x = 56 + (i % COLS) * 15.2;
-      const y = 26 + Math.floor(i / COLS) * 15;
+      const x = 57 + (i % COLS) * 15.05;
+      const y = 21 + Math.floor(i / COLS) * 13.6;
       const u = life > gyr;
       if (u) left++;
-      parts.push(svg('circle', { cx: x, cy: y, r: u ? 5.5 : 4.5, fill: u ? COL.crystal : '#5d5a63', opacity: u ? 1 : 0.85 }));
+      parts.push(svg('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: u ? 5.4 : 4.4, fill: u ? COL.crystal : LEAD }));
     });
     const lead = N_ATOMS - left;
     parts.push(
-      svg('circle', { cx: 60, cy: 184, r: 4.5, fill: COL.crystal }), small(68, 187, `uranium-238: ${left}`, { fill: COL.crystal, bold: true }),
-      svg('circle', { cx: 200, cy: 184, r: 4, fill: '#5d5a63' }), small(208, 187, `lead-206: ${lead}`, { bold: true }),
+      svg('circle', { cx: 50, cy: 169, r: 5.4, fill: COL.crystal }), LOOK.ink(60, 173, `uranium-238: ${left}`, { color: GREEN }),
+      svg('circle', { cx: 216, cy: 169, r: 4.4, fill: LEAD }), LOOK.ink(226, 173, `lead-206: ${lead}`),
+      ...a.ground,
+      isOpen() && gyr > 0 ? a.curve(Array.from({ length: 61 }, (_, i) => [(gyr * i) / 60, leftAt((gyr * i) / 60)] as const), GREEN) : null,
+      ...[1, 2, 3].flatMap((k) => (isOpen() && gyr >= k * HALF_LIFE - 0.03 ? [line(a.X(k * HALF_LIFE), a.Y(0), a.X(k * HALF_LIFE), a.Y(leftAt(k * HALF_LIFE)), GREEN, 1.3, { 'stroke-dasharray': '3 3' }), LOOK.ink(a.X(k * HALF_LIFE) + (k === 3 ? -4 : 5), a.Y(leftAt(k * HALF_LIFE)) - 6, `${200 / 2 ** k}`, { color: GREEN, anchor: k === 3 ? 'end' : 'start' })] : [])),
+      isOpen() ? a.dot(gyr, leftAt(gyr), COL.crystal, 5) : null,
     );
     redraw(g, ...parts);
     const halves = gyr / HALF_LIFE;
@@ -180,13 +213,13 @@ export const decayFigure = figure(['two-halves'], (ctx, t) => {
     const age = left ? HALF_LIFE * Math.log2(1 + ratio) : Infinity;
     f.readout.textContent = gyr <= 0
       ? 'A zircon crystal as it grows: it takes in uranium but no lead.'
-      : `${gyr.toFixed(2)} billion years: ${halves.toFixed(2)} half-lives. ${left} uranium atoms remain, and ${lead} have become lead. Read backwards, ${lead} lead to ${left} uranium gives an age of ${Number.isFinite(age) ? age.toFixed(2) : 'more than the clock can tell'} billion years.${halves >= 2 && halves < 2.05 ? ' After two half-lives a quarter is left, not none: each half-life takes half of what remains.' : ''}`;
+      : `${gyr.toFixed(2)} billion years: ${halves.toFixed(2)} half-lives. ${left} uranium atoms remain, and ${lead} have become lead. Read backwards, that ratio gives an age of ${Number.isFinite(age) ? age.toFixed(2) : 'more than the clock can tell'} billion years.${halves >= 1.98 && halves < 2.05 ? ' A quarter is left, not none: each half-life takes half of what remains.' : ''}`;
     if (halves >= 2 && t.goal === 'two-halves') t.done();
   };
-  const time = slider('Time since the crystal grew', 0, 13.5, 0.05, 0, (v) => `${v.toFixed(2)} billion years`, (v) => { gyr = v; paint(); }, 'old');
+  const time = slider('Since it grew', 0, 13.5, 0.05, 0, (v) => `${v.toFixed(2)} billion years`, (v) => { gyr = v; paint(); }, 'old');
   f.controls.append(player(time, ctx).node, time.node);
   paint();
-  guessFirst(t, f, {
+  isOpen = guessFirst(t, f, {
     ask: 'Uranium-238 has a half-life of 4.47 billion years: in that time, half of any sample turns to lead. Of 200 atoms, how many are left after two half-lives? Guess first.',
     options: ['None', '50', '100'],
     answer: 1, reveal: 'done',
@@ -224,78 +257,72 @@ const ROCKS: { name: string; mu: number; measured?: P; color: string }[] = [
   { name: 'Earth’s lead', mu: 9.2, color: COL.water },
 ];
 
+// What it is for: seeing that rocks of one age lie on one line whatever their
+// uranium, and that the line steepens with age until it meets the rings.
 export const leadLineFigure = figure(['line'], (ctx, t) => {
-  const f = frame(W, 236, 4);
+  const H = 262;
+  const f = LOOK.frame(W, H, 5);
+  f.svg.setAttribute('aria-label', 'A graph of lead-207 against lead-206. Every rock starts at one square, the first lead, and moves out along one straight line that gets steeper with age; rings mark the lead Patterson measured in two stony meteorites.');
   const g = svg('g');
   f.svg.append(g);
   let gyr = 0.5;
-  const X0 = 46;
-  const X1 = 388;
-  const Y0 = 12;
-  const Y1 = 204;
+  let isOpen: () => boolean = () => false;
   const XMAX = 56;
   const YMAX = 40;
-  const px = (x: number) => X0 + ((x - 5) / (XMAX - 5)) * (X1 - X0);
-  const py = (y: number) => Y1 - ((y - 5) / (YMAX - 5)) * (Y1 - Y0);
-  const at = ([x, y]: P): P => [px(x), py(y)];
+  const a = axes(LOOK, { x: 40, y: 32, w: 346, h: 174,
+    across: { from: 5, to: XMAX, marks: [10, 20, 30, 40, 50], name: 'lead-206 atoms for each lead-204' },
+    up: { from: 5, to: YMAX, marks: [10, 20, 30, 40], name: 'lead-207 atoms for each lead-204' } });
+  const at = ([x, y]: P): P => [a.X(x), a.Y(y)];
+  const [RED, PURPLE, BLUE] = [LOOK.deep(COL.heat), LOOK.deep(COL.old), LOOK.deep(COL.water)];
   // Rocks that run off the chart are cut at its edge.
-  const clip = svg('clipPath', { id: 'lead-line-clip' }, svg('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0 }));
+  const clip = svg('clipPath', { id: 'lead-line-clip' }, svg('rect', { x: 40, y: 32, width: 346, height: 174 }));
   const inside = svg('g', { 'clip-path': 'url(#lead-line-clip)' });
   f.svg.append(svg('defs', {}, clip));
   const paint = () => {
+    const open = isOpen();
+    const now = open ? gyr : 0;
     const s = leadSlope(gyr);
     // The line from the start out to the chart's edge.
     const xEnd = Math.min(XMAX, START[0] + (YMAX - START[1]) / s);
     const end: P = [xEnd, START[1] + s * (xEnd - START[0])];
-    const back: SVGElement[] = [
-      svg('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: '#f3e8d8' }),
-      ...[10, 20, 30, 40, 50].map((v) => small(px(v), Y1 + 12, `${v}`, { anchor: 'middle', soft: true })),
-      ...[10, 20, 30, 40].map((v) => small(X0 - 5, py(v) + 3, `${v}`, { anchor: 'end', soft: true })),
-      small(X1, Y1 + 25, 'lead-206 for each lead-204 →', { anchor: 'end', soft: true }),
-      small(X0 + 4, Y0 + 12, '↑ lead-207 for each lead-204', { soft: true }),
-    ];
     const marks: SVGElement[] = [];
-    if (gyr > 0.02) marks.push(line(...at(START), ...at(end), COL.heat, 1.6, { 'stroke-dasharray': '6 3' }));
-    for (const r of ROCKS) {
-      if (r.measured) {
-        const [mx, my] = at(r.measured);
-        marks.push(svg('circle', { cx: mx, cy: my, r: 7, fill: 'none', stroke: COL.ink, 'stroke-width': 1.2 }));
-      }
-      const [x, y] = at(leadAt(r.mu, gyr));
-      marks.push(svg('circle', { cx: x, cy: y, r: 4.5, fill: r.color }));
+    if (now > 0.02) marks.push(line(...at(START), ...at(end), RED, 2.4));
+    if (open) for (const r of ROCKS) if (r.measured) marks.push(svg('circle', { cx: at(r.measured)[0], cy: at(r.measured)[1], r: 9, fill: '#ffffff', 'fill-opacity': 0.6, stroke: INK, 'stroke-width': 1.6 }));
+    if (open) for (const r of ROCKS) {
+      const [x, y] = at(leadAt(r.mu, now));
+      marks.push(svg('circle', { cx: x, cy: y, r: 5, fill: r.color, stroke: '#ffffff', 'stroke-width': 1.2 }));
     }
     const [sx, sy] = at(START);
-    marks.push(svg('rect', { x: sx - 4, y: sy - 4, width: 8, height: 8, fill: COL.ink }));
-    const labels: SVGElement[] = [small(sx + 8, sy + 14, 'iron meteorite: no uranium, so the first lead')];
+    marks.push(svg('rect', { x: sx - 5, y: sy - 5, width: 10, height: 10, fill: INK }));
+    const labels: SVGElement[] = [LOOK.ink(sx - 2, sy + 20, 'iron meteorite: no uranium, so the first lead')];
+    if (open) labels.push(svg('circle', { cx: 56, cy: 49, r: 7, fill: '#ffffff', stroke: INK, 'stroke-width': 1.6 }), LOOK.soft(69, 53, 'what Patterson measured', { color: INK }));
     // Named once the rocks have spread apart, and only while they are on the chart.
-    if (gyr > 3 && gyr < 4.9) {
-      const nl = at(leadAt(ROCKS[0].mu, gyr));
-      const fc = at(leadAt(ROCKS[1].mu, gyr));
-      const earth = at(leadAt(ROCKS[2].mu, gyr));
+    if (open && gyr > 3 && gyr < 4.9) {
+      const [nl, fc, earth] = ROCKS.map((r) => at(leadAt(r.mu, gyr)));
       labels.push(
-        small(Math.min(nl[0], X1 - 4), nl[1] - 9, 'stony meteorite, uranium-rich', { anchor: 'end', fill: COL.old, bold: true, halo: '#f3e8d8' }),
-        small(fc[0] + 8, fc[1] - 6, 'stony meteorite', { fill: COL.old, bold: true, halo: '#f3e8d8' }),
-        small(earth[0] + 8, earth[1] + 12, 'Earth (ocean mud)', { fill: COL.water, bold: true, halo: '#f3e8d8' }),
+        LOOK.ink(Math.min(nl[0] + 24, 392), nl[1] + 42, 'uranium-rich', { anchor: 'end', color: PURPLE }),
+        LOOK.ink(fc[0] - 34, fc[1] - 16, 'stony meteorite', { anchor: 'middle', color: PURPLE }),
+        LOOK.ink(earth[0] + 16, earth[1] + 12, 'Earth (ocean mud)', { color: BLUE }),
       );
     }
     redraw(inside, ...marks);
-    redraw(g, ...back, inside, ...labels);
+    redraw(g, ...a.ground, inside, ...labels);
     // Patterson's line: the start and the uranium-rich meteorite he measured.
     const measured = (ROCKS[0].measured![1] - START[1]) / (ROCKS[0].measured![0] - START[0]);
     const match = Math.abs(s - measured) < 0.015;
     const age = gyr.toFixed(2);
     f.readout.textContent = gyr <= 0.02
       ? 'Brand-new rocks would all hold the same first lead, so they would all sit on the black square.'
-      : `If they are ${age} billion years old, each rock has moved off the square by an amount set by its uranium, but all of them sit on one straight line, of steepness ${s.toFixed(2)}. ${
+      : `At ${age} billion years, each rock has moved off the square by an amount set by its uranium, but all sit on one straight line, of steepness ${s.toFixed(2)}. ${
         match ? `That line runs through the rings, the lead Patterson measured: the meteorites and the Earth are about ${gyr.toFixed(1)} billion years old.`
-        : s < measured ? 'The line is not as steep as the rings, the lead Patterson measured: they must be older than this.'
-        : 'The line is steeper than the rings, the lead Patterson measured: they must be younger than this.'}`;
+        : s < measured ? 'It passes below the rings, the lead Patterson measured: they must be older than this.'
+        : 'It passes above the rings, the lead Patterson measured: they must be younger than this.'}`;
     if (match && t.goal === 'line') t.done();
   };
-  const time = slider('Age of the meteorites', 0, 6, 0.01, gyr, (v) => `${v.toFixed(2)} billion years`, (v) => { gyr = v; paint(); }, 'old');
+  const time = slider('Their age', 0, 6, 0.01, gyr, (v) => `${v.toFixed(2)} billion years`, (v) => { gyr = v; paint(); }, 'old');
   f.controls.append(player(time, ctx).node, time.node);
   paint();
-  guessFirst(t, f, {
+  isOpen = guessFirst(t, f, {
     ask: 'Two meteorites formed at the same moment, but one has twice as much uranium for each atom of lead. Billions of years later, where does its lead sit on this chart, compared with the other’s? Guess first.',
     options: ['Twice as far out along the same line', 'On a steeper line', 'In the same place'],
     answer: 0, reveal: 'done',

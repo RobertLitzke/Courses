@@ -3,8 +3,11 @@
 // bean root marked with ink dots that spread only near its tip.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, pick, player, slider, wrapped } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, guessFirst, pick, player, slider } from './kit';
+import { cell, INK, LOOK } from './look';
+import { lines, shape } from './plate';
 
 const W = 400;
 
@@ -58,10 +61,12 @@ export function divergence(leaves: readonly { angle: number }[]): number {
 }
 
 
+/** What the reader should work out: one rule, form where it is least crowded, gives two straight ranks when leaves drift far apart and spirals at 137.5° when they stay close. */
 export const phyllotaxisFigure = figure(['golden'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 280, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let growth = 0.08;
   let spirals = 0;
   let sawHalf = false;
@@ -71,43 +76,52 @@ export const phyllotaxisFigure = figure(['golden'], (_ctx, t) => {
     if (!cache.has(v)) cache.set(v, shoot(v));
     return cache.get(v)!;
   };
+  const rad = (deg: number) => (deg * Math.PI) / 180;
   const paint = () => {
+    const shown = open();
     // The seedling's first leaves are left out: only the last 110, made once the tip has settled.
-    const leaves = leavesFor(growth).slice(-110);
-    const d = divergence(leaves);
-    const cx = 125;
-    const cy = 125;
+    const leaves = leavesFor(growth).slice(shown ? -110 : -1);
+    const d = shown ? divergence(leaves) : 0;
+    const [cx, cy] = [126, 140];
     // Drawn as a sunflower is: the oldest leaf outermost, distances squeezed so all of them fit.
     const N = leaves.length;
+    const old = (k: number) => Math.sqrt((N - 1 - k) / Math.max(1, N - 1));
     const place = (k: number): [number, number] => {
-      const rr = 10 + 104 * Math.sqrt((N - 1 - k) / (N - 1));
-      return [cx + rr * Math.cos((leaves[k].angle * Math.PI) / 180), cy + rr * Math.sin((leaves[k].angle * Math.PI) / 180)];
+      const rr = 13 + 97 * old(k);
+      return [cx + rr * Math.cos(rad(leaves[k].angle)), cy + rr * Math.sin(rad(leaves[k].angle))];
     };
-    const dots = leaves.map((_, k) => {
+    // A young leaf from above: a bump that grows as it is carried out. The newest are the palest.
+    const bumps = leaves.flatMap((l, k) => {
       const [x, y] = place(k);
-      return svg('circle', { cx: x, cy: y, r: 2.5 + 3.5 * Math.sqrt((N - 1 - k) / (N - 1)), fill: COL.leaf, opacity: 0.9, stroke: COL.paper, 'stroke-width': 0.6 });
+      const size = 4.2 + 8 * old(k);
+      const a = rad(l.angle);
+      const pts = cell(0, 0, size * 0.92, size * 1.25, k, 0, 0.03).map(([px, py]): P => [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)]);
+      return shape(pts, k > N - 4 ? COL.light : COL.leaf, 0.42 + 0.3 * old(k), 1);
     });
     // Each leaf joined to the one `spirals` leaves after it: the joins run along the spirals.
     const joins: SVGElement[] = [];
-    if (spirals) for (let k = 0; k + spirals < N; k++) {
-      const [x1, y1] = place(k);
-      const [x2, y2] = place(k + spirals);
-      joins.push(line(x1, y1, x2, y2, COL.sugar, 1.6));
+    if (spirals && shown) for (const [w, color] of [[4, INK], [2.2, COL.light]] as const) for (let k = 0; k + spirals < N; k++) {
+      const [[x1, y1], [x2, y2]] = [place(k), place(k + spirals)];
+      joins.push(svg('path', { d: `M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}`, stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' }));
     }
-    const newest = leaves[leaves.length - 1];
-    const prev = leaves[leaves.length - 2];
+    // The last two leaves on a dial, with the turn between them.
+    const [dx, dy, dr] = [334, 88, 38];
+    const from = leaves[N - 2]?.angle ?? -90;
+    const to = leaves[N - 1].angle;
+    const turn = ((to - from + 540) % 360) - 180;
+    const on = (deg: number, r: number): P => [dx + r * Math.cos(rad(deg)), dy + r * Math.sin(rad(deg))];
+    const spoke = (deg: number, pale: boolean) => { const [x, y] = on(deg, dr); return [svg('path', { d: `M${dx},${dy} L${x.toFixed(1)},${y.toFixed(1)}`, stroke: INK, 'stroke-width': 1.6 }), ...shape(cell(x, y, 13, 13, 3, 0, 0.03), pale ? COL.light : COL.leaf, 0.85, 1.2)]; };
+    const swept = Array.from({ length: 25 }, (_, i) => on(from + (turn * i) / 24, 20).map((v) => v.toFixed(1)).join(','));
     redraw(g,
-      svg('circle', { cx, cy, r: 118, fill: '#eef3e2' }),
-      ...joins,
-      ...dots,
-      svg('circle', { cx, cy, r: 8, fill: 'none', stroke: COL.ink, 'stroke-dasharray': '2 2' }),
-      line(cx, cy, cx + 16 * Math.cos((prev.angle * Math.PI) / 180), cy + 16 * Math.sin((prev.angle * Math.PI) / 180), COL.soft, 1),
-      line(cx, cy, cx + 16 * Math.cos((newest.angle * Math.PI) / 180), cy + 16 * Math.sin((newest.angle * Math.PI) / 180), COL.ink, 1.5),
-      label(262, 34, 'Angle from one', { bold: true }),
-      label(262, 50, 'leaf to the next', { bold: true }),
-      label(262, 84, `${d.toFixed(1)}°`, { bold: true }),
-      ...wrapped(262, 120, d > 170 ? 'Every leaf opposite the last: two straight ranks, and no spirals to join.' : spirals ? `Each leaf joined to the leaf made ${spirals} after it. The joins run along ${spirals} spirals.` : 'The tip seen from above. Dashed: its rim, where new leaves form. Older leaves have drifted out and grown (distances squeezed).', 26, { soft: true }),
-      small(262, 238, 'A model of Hofmeister’s rule.', { soft: true }),
+      svg('circle', { cx, cy, r: 119, fill: COL.leaf, opacity: 0.12 }),
+      ...bumps, ...joins,
+      svg('circle', { cx, cy, r: 9, fill: '#f3f6e4', stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }),
+      ink(388, 20, 'One leaf to the next', { anchor: 'end' }),
+      svg('circle', { cx: dx, cy: dy, r: dr, fill: 'none', stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.6 }),
+      ...(shown ? [svg('path', { d: `M${dx},${dy} L${swept.join(' L')} Z`, fill: COL.light, opacity: 0.35 }), svg('path', { d: `M${swept.join(' L')}`, stroke: INK, 'stroke-width': 1.2, fill: 'none' }), ...spoke(from, false)] : []), ...spoke(shown ? to : -90, true),
+      words(388, 162, shown ? `${d.toFixed(1)}°` : '?', { as: 'figure', color: INK, edge: 'none', anchor: 'end' }),
+      ...lines(388, 184, !shown ? ['dashed: the rim,', 'where leaves form'] : d > 170 ? ['two straight ranks,', 'no spirals to join'] : spirals ? [`joined ${spirals} apart:`, `${spirals} spirals`] : ['newest leaves yellow,', 'older ones farther out'], soft, { anchor: 'end' }),
+      soft(388, 254, 'the tip, from above', { anchor: 'end' }), soft(388, 269, 'distances squeezed', { anchor: 'end' }),
     );
     if (!open()) return;
     if (d > 170) sawHalf = true;
@@ -138,8 +152,8 @@ export const phyllotaxisFigure = figure(['golden'], (_ctx, t) => {
 // ---- Sachs's ink dots --------------------------------------------------------------------------------
 
 /**
- * A root marked with ink every millimetre from its tip, after `hours`: the
- * marks' distances from the tip (mm). Cells divide in the first millimetre
+ * A root marked with ink every millimeter from its tip, after `hours`: the
+ * marks' distances from the tip (mm). Cells divide in the first millimeter
  * and stretch from about 1 to 8 mm back; behind that they have stopped.
  */
 export function inkDots(hours: number, marks = 12): number[] {
@@ -152,45 +166,55 @@ export function inkDots(hours: number, marks = 12): number[] {
   });
 }
 
+/** What the reader should work out: the marks spread only a few millimeters behind the tip, so that is the only place the root gets longer. */
 export const rootFigure = figure(['tip'], (ctx, t) => {
-  const f = frame(W, 216, 3);
+  const f = LOOK.frame(W, 288, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let hours = 0;
+  const [mm, tip] = [13.6, 374];
+  const X = (v: number) => tip - v * mm;
+  /** The root with its marks, tip to the right, and the rest of it off to the left. */
+  const drawn = (y: number, h: number, marks: number[], alpha: number, end: number) => {
+    const from = Math.max(-10, X(end));
+    const body: P[] = [[from, y - h / 2], [from, y - h / 2], [from + 40, y - h / 2 + 1], [(from + tip) / 2, y - h / 2], [tip - 24, y - h / 2 + 1], [tip - 5, y - h / 2 + 5], [tip + 7, y], [tip - 5, y + h / 2 - 5], [tip - 24, y + h / 2 - 1], [(from + tip) / 2, y + h / 2], [from + 40, y + h / 2 - 1], [from, y + h / 2], [from, y + h / 2]];
+    return [...shape(body, '#dcc48a', alpha, 1.7), ...marks.filter((x) => X(x) > 2).map((x) => svg('path', { d: `M${X(x).toFixed(1)},${y - h / 2 + 1} q2.4,${h / 2} 0,${h - 2}`, stroke: INK, 'stroke-width': 2.6, fill: 'none', opacity: alpha > 0.5 ? 1 : 0.55 }))];
+  };
   const paint = () => {
+    const shown = open();
     const now = inkDots(hours);
     const start = inkDots(0);
-    const mm = 9;
-    const tipX = 380;
-    const total = now[now.length - 1] + 1.5;
-    const y = 90;
+    const FLOOR = 112;
+    const tall = (v: number) => v * 13.5;
     redraw(g,
-      small(16, 22, 'A bean root lying on wet paper, its tip to the right', { soft: true }),
-      // The root body, longer as it grows (the seed end at the left edge).
-      svg('rect', { x: Math.max(8, tipX - total * mm), y: y - 9, width: Math.min(tipX - 8, total * mm), height: 18, rx: 4, fill: '#efe2c0', stroke: '#c9a36a' }),
-      svg('path', { d: `M${tipX},${y - 9} q18,9 0,18 Z`, fill: '#d8c08a' }),
-      small(tipX + 4, y + 26, 'tip', { anchor: 'end', soft: true }),
-      ...now.map((x) => line(tipX - x * mm, y - 9, tipX - x * mm, y + 9, COL.ink, 2)),
-      // Where each mark started, below.
-      ...start.map((x) => line(tipX - x * mm, y + 40, tipX - x * mm, y + 50, COL.soft, 1.5)),
-      small(16, y + 64, 'marks as made, a millimetre apart', { soft: true }),
-      svg('rect', { x: tipX - 1 * mm, y: y + 80, width: 1 * mm, height: 8, fill: COL.leaf, opacity: 0.6 }),
-      svg('rect', { x: tipX - 8 * mm, y: y + 80, width: 7 * mm, height: 8, fill: COL.sugar, opacity: 0.5 }),
-      small(tipX + 4, y + 114, 'dividing', { anchor: 'end', fill: COL.leaf }),
-      small(tipX - 4.5 * mm, y + 100, 'stretching', { anchor: 'middle', fill: COL.sugar }),
-      label(16, 46, `${hours} hours later`, { bold: true }),
+      words(12, 24, hours ? `${hours} hours later` : 'Just marked', { as: 'title', color: INK, edge: 'none' }),
+      // How far apart each pair of marks is now, over the gap itself.
+      soft(12, 42, 'gap between marks, mm'), soft(12, 57, 'dashed: 1 mm, as marked'),
+      ...now.slice(1).map((x, i) => ({ mid: X((x + now[i]) / 2), gap: x - now[i] })).filter((q) => q.mid > 4).flatMap(({ mid, gap }) => [
+        svg('rect', { x: (mid - Math.min(13, (gap * mm) / 2 - 2)).toFixed(1), y: (FLOOR - tall(gap)).toFixed(1), width: Math.min(26, gap * mm - 4).toFixed(1), height: tall(gap).toFixed(1), fill: gap > 1.05 ? COL.leaf : COL.co2, 'fill-opacity': 0.75 }),
+        ...(gap > 2 ? [ink(mid, FLOOR - tall(gap) - 5, gap.toFixed(1), { anchor: 'middle' })] : []),
+      ]),
+      svg('path', { d: `M12,${FLOOR} H388`, stroke: INK, 'stroke-width': 1.3 }), svg('path', { d: `M12,${FLOOR - tall(1)} H388`, stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '4 3', opacity: 0.6 }),
+      
+      ...drawn(140, 32, now, 0.8, 40), ink(388, 174, 'tip', { anchor: 'end' }), soft(12, 174, 'toward the seed'), svg('path', { d: 'M112,170 h-9 m4,-4 l-5,4 l5,4', stroke: INK, 'stroke-width': 1, fill: 'none', transform: 'translate(12 0)' }),
+      ...drawn(204, 18, start, 0.35, 40), soft(12, 230, 'the same root when it was marked'),
+      ...(shown ? [
+        svg('rect', { x: X(1), y: 244, width: mm + 5, height: 9, fill: COL.leaf, opacity: 0.8 }), svg('rect', { x: X(8), y: 244, width: 7 * mm, height: 9, fill: COL.sugar, opacity: 0.7 }), svg('rect', { x: 12, y: 244, width: X(8) - 12, height: 9, fill: INK, opacity: 0.12 }),
+        ink(388, 271, 'dividing', { anchor: 'end', color: deep(COL.leaf) }), ink(X(6.1), 271, 'stretching', { anchor: 'middle', color: deep(COL.sugar) }), soft(140, 271, 'done growing', { anchor: 'middle' }),
+      ] : []),
     );
     if (!open()) return;
     f.readout.textContent = hours === 0
-      ? 'Ink marks a millimetre apart along a growing root. Press Play.'
-      : `After ${hours} hours, the marks near the seed haven’t moved apart at all. Only the ones a few millimetres behind the tip have spread: that is the only place the root grows longer.`;
+      ? 'Ink marks a millimeter apart along a growing root. Press Play.'
+      : `After ${hours} hours, the marks near the seed haven’t moved apart at all. Only the ones a few millimeters behind the tip have spread: that is the only place the root grows longer.`;
     if (hours >= 18) t.done();
   };
   const hs = slider('Hours', 0, 24, 1, 0, (v) => `${v}`, (v) => { hours = v; paint(); }, 'soil');
   const play = player(hs, ctx, { seconds: 6 });
   f.controls.append(play.node, hs.node);
   const open = guessFirst(t, f, {
-    ask: 'A growing root is marked with ink every millimetre. A day later, where will the marks have spread apart?',
+    ask: 'A growing root is marked with ink every millimeter. A day later, where will the marks have spread apart?',
     options: ['Evenly all along', 'Just behind the tip', 'Near the seed'],
     answer: 1,
     reveal: 'done',

@@ -2,9 +2,12 @@
 // stock and flow, the brake on growth, and mark and recapture.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, big, button, COL, count, figure, frame, guessFirst, legend, pick, player, sig, slider } from './kit';
+import { block, chart, deep, key, path, rule } from './chart';
+import { big, button, COL, count, figure, guessFirst, pick, player, sig, slider } from './kit';
+import { LIT, LOOK } from './look';
+import { row, shape } from './shapes';
 
 const W = 400;
 
@@ -32,8 +35,13 @@ export function elephants(first: number, young: number, years: number): number[]
   return out;
 }
 
+/**
+ * What the reader should be able to work out: a steady doubling, however slow,
+ * ends in numbers no ground can hold. The hill gives the shape, and a row of
+ * elephants counts the herd, each standing for a round number of them.
+ */
 export const darwinFigure = figure(['run'], (ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 268, 3);
   const g = svg('g');
   f.svg.append(g);
   let first = 30;
@@ -41,18 +49,30 @@ export const darwinFigure = figure(['run'], (ctx, t) => {
   let year = 0;
   let logScale = false;
   const paint = () => {
+    const { ink, soft } = LOOK;
     const runs = elephants(first, young, 750);
     const now = runs[year];
     const top = Math.max(10, ...runs.slice(0, year + 1));
     const ymax = logScale ? 1e12 : 10 ** Math.ceil(Math.log10(top * 1.05));
-    const ax = axes({
-      x: 52, y: 26, w: 326, h: 180, xmin: 0, xmax: 750, ymin: logScale ? 1 : 0, ymax, ylog: logScale,
-      xticks: [0, 250, 500, 750], yticks: logScale ? [1, 1e3, 1e6, 1e9, 1e12] : [0, ymax / 2, ymax],
-      yfmt: (v) => (v >= 1e6 ? `${sig(v / 1e6)}M` : big(v)), xlabel: 'years after the first pair', ylabel: 'elephants alive', ink: COL.ink, grid: COL.grid,
+    const tick = (v: number): [number, string] => [v, v >= 1e12 ? '1 trillion' : v >= 1e9 ? `${sig(v / 1e9)} billion` : v >= 1e6 ? `${sig(v / 1e6)} million` : big(v)];
+    const a = chart({
+      x: 72, y: 32, w: 312, h: 150,
+      across: { from: 0, to: 750, marks: [0, 250, 500, 750], name: 'years after the first pair' },
+      up: { from: logScale ? 1 : 0, to: ymax, marks: (logScale ? [1, 1e3, 1e6, 1e9, 1e12] : [0, ymax / 2, ymax]).map(tick), name: 'Elephants alive', log: logScale },
     });
-    const pts = runs.slice(0, year + 1).map((v, i) => [i, v] as const);
-    redraw(g, ...ax.parts, ax.path(pts, COL.prey, 2.4), svg('circle', { cx: ax.X(year), cy: ax.Y(Math.max(logScale ? 1 : 0, now)), r: 4, fill: COL.prey }),
-      label(ax.X(year) > 300 ? ax.X(year) - 8 : ax.X(year) + 8, Math.max(40, ax.Y(now) - 8), count(now), { bold: true, anchor: ax.X(year) > 300 ? 'end' : undefined }));
+    const pts = runs.slice(0, year + 1).map((v, i) => [i, logScale ? Math.max(1, v) : v] as const);
+    const right = a.X(year) > 240;
+    // Each one drawn stands for the round number that keeps the row under ten.
+    const each = now < 10 ? 1 : 10 ** Math.floor(Math.log10(now));
+    const at = Math.min(a.Y(Math.max(logScale ? 1 : 0, now)), 180);
+    redraw(g,
+      ...a.ground,
+      ...a.ridge(pts, COL.prey),
+      a.dot(year, Math.max(logScale ? 1 : 0, now), COL.prey),
+      ink(a.X(year) + (right ? -10 : 10), Math.max(46, at - 8), count(now), { anchor: right ? 'end' : 'start' }),
+      ...row('elephant', 12, 254, now, each, 23, 25, COL.prey),
+      soft(392, 251, `each = ${count(each)}`, { anchor: 'end' }),
+    );
     if (!open()) return;
     const back = Math.min(year, 100);
     const ratio = back ? runs[year] / runs[year - back] : 1;
@@ -84,8 +104,13 @@ export const darwinFigure = figure(['run'], (ctx, t) => {
 
 // ---- Stock and flow: a bathtub ---------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: a stock rises while more flows
+ * in than out, holds when the two match, and compounds when both are shares of
+ * what is already there. Each stream is as wide as its flow.
+ */
 export const bathtubFigure = figure(['steady'], (ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 252, 3);
   const g = svg('g');
   f.svg.append(g);
   let tied = false;
@@ -107,27 +132,31 @@ export const bathtubFigure = figure(['steady'], (ctx, t) => {
   const paint = () => {
     const lv = levels();
     const now = lv[year];
-    const ax = axes({ x: 186, y: 22, w: 196, h: 170, xmin: 0, xmax: 50, ymin: 0, ymax: 1000, xticks: [0, 25, 50], yticks: [0, 500, 1000], xlabel: 'years', ylabel: 'animals', ink: COL.ink, grid: COL.grid });
-    // The tank.
-    const tx = 30;
-    const ty = 40;
-    const tw = 110;
-    const th = 150;
+    const { ink, soft } = LOOK;
+    const a = chart({ x: 214, y: 42, w: 172, h: 150, across: { from: 0, to: 50, marks: [0, 25, 50], name: 'years' }, up: { from: 0, to: 1000, marks: [0, 500, 1000], name: 'Animals' } });
+    // The tub.
+    const [tx, ty, tw, th] = [22, 60, 112, 132];
     const fill = Math.min(1, now / 1000) * th;
     const inW = tied ? (inflow / 100) * now : inflow;
     const outW = tied ? (outflow / 100) * now : outflow;
+    const wide = (v: number) => Math.min(17, v ? 1.2 + v / 6 : 0);
+    const level = ty + th - fill;
+    const inX = tx + 24;
+    const drain = Math.max(3, wide(outW));
     redraw(g,
-      svg('rect', { x: tx, y: ty + th - fill, width: tw, height: fill, fill: COL.water, opacity: 0.55 }),
-      svg('path', { d: `M${tx},${ty} V${ty + th} H${tx + tw} V${ty}`, fill: 'none', stroke: COL.ink, 'stroke-width': 2 }),
-      // Inflow tap at top left, outflow at bottom right; their widths show the flow.
-      line(tx - 10, ty - 14, tx + 30, ty - 14, COL.ink, 4),
-      line(tx + 28, ty - 12, tx + 28, ty + th - fill, COL.births, Math.max(0.5, Math.min(14, inW / 6))),
-      small(tx - 10, ty - 22, `births: ${sig(inW, 2)} a year`, { fill: COL.births }),
-      line(tx + tw, ty + th - 8, tx + tw + 24, ty + th - 8, COL.deaths, Math.max(0.5, Math.min(14, outW / 6))),
-      small(tx + tw - 40, ty + th + 16, `deaths: ${sig(outW, 2)} a year`, { fill: COL.deaths }),
-      label(tx + tw / 2, ty + th - fill - 6, big(now), { anchor: 'middle', bold: true }),
-      ...ax.parts,
-      ax.path(lv.slice(0, year + 1).map((v, i) => [i, v] as const), COL.water, 2.4),
+      block(tx, level, tw, fill, COL.water, { opacity: 0.42 }),
+      rule(tx, level, tx + tw, level, COL.water, 2.4),
+      block(inX - wide(inW) / 2, 38, wide(inW), Math.max(0, ty + th - 38), COL.births, { opacity: 0.85 }),
+      path(`M6,30 H${inX + 6} q5,0 5,5 v5 h-22 v-3 H6 Z`, LOOK.color.ink),
+      // The drain leaves by the right side and falls.
+      path(`M${tx + tw - 2},${ty + th - 6 - drain / 2} H${tx + tw + 14} q8,0 8,8 V226`, 'none', { stroke: COL.deaths, 'stroke-width': wide(outW), 'stroke-opacity': 0.85 }),
+      path(`M${tx},${ty - 6} V${ty + th} H${tx + tw} V${ty + th - 4} M${tx + tw},${ty + th - 12 - drain} V${ty - 6}`, 'none', { stroke: LOOK.color.ink, 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+      soft(6, 20, `births: ${sig(inW, 2)} a year`, { color: deep(COL.births) }),
+      soft(6, 218, `deaths: ${sig(outW, 2)} a year`, { color: deep(COL.deaths) }),
+      ink(tx + tw - 8, level - 8, big(now), { anchor: 'end' }),
+      ...a.ground,
+      ...a.ridge(lv.slice(0, year + 1).map((v, i) => [i, v] as const).filter((p) => p[1] <= 1000), COL.water),
+      ...(now > 1000 ? [soft(383, 56, 'off the top', { anchor: 'end' })] : [a.dot(year, now, COL.water)]),
     );
     const net = inW - outW;
     f.readout.textContent = year === 0
@@ -159,34 +188,42 @@ export const CARLSON = [9.6, 18.3, 29.0, 47.2, 71.1, 119.1, 174.6, 257.3, 350.7,
 /** The logistic curve from n0: growth r per hour when uncrowded, ceiling k. */
 export const logistic = (r: number, k: number, n0: number, h: number) => k / (1 + ((k - n0) / n0) * Math.exp(-r * h));
 
+/**
+ * What the reader should be able to work out: the same few numbers set both
+ * pictures. Where net growth crosses zero on the left is the level the curve
+ * settles at on the right, and Carlson's counts test them.
+ */
 export const brakeFigure = figure(['fit'], (_ctx, t) => {
-  const f = frame(W, 270, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
   let r = 0.8;
   let k = 900;
   let brake = true;
   const paint = () => {
-    const flow = axes({ x: 44, y: 24, w: 130, h: 160, xmin: 0, xmax: 1000, ymin: -60, ymax: 220, xticks: [0, 500, 1000], yticks: [0, 100, 200], xlabel: 'yeast now', ylabel: 'growth an hour', ink: COL.ink, grid: COL.grid });
-    const time = axes({ x: 236, y: 24, w: 146, h: 160, xmin: 0, xmax: 18, ymin: 0, ymax: 1000, xticks: [0, 6, 12, 18], yticks: [0, 500, 1000], xlabel: 'hours', ylabel: 'yeast', ink: COL.ink, grid: COL.grid });
+    const { ink, soft } = LOOK;
+    const flow = chart({ x: 40, y: 46, w: 140, h: 146, across: { from: 0, to: 1000, marks: [0, 500, 1000], name: 'yeast now' }, up: { from: -60, to: 220, marks: [0, 100, 200] } });
+    const time = chart({ x: 246, y: 46, w: 140, h: 146, across: { from: 0, to: 18, marks: [0, 6, 12, 18], name: 'hours' }, up: { from: 0, to: 1000, marks: [0, 500, 1000] } });
     const net = (n: number) => (brake ? r * n * (1 - n / k) : r * n);
-    const curve = Array.from({ length: 101 }, (_, i) => [i * 10, net(i * 10)] as const);
-    const run = Array.from({ length: 73 }, (_, i) => [i / 4, brake ? logistic(r, k, CARLSON[0], i / 4) : CARLSON[0] * Math.exp((r * i) / 4)] as const);
-    const data = CARLSON.map((v, h) => [h, v] as const);
+    const curve = Array.from({ length: 101 }, (_, i) => [i * 10, net(i * 10)] as const).filter((p) => p[1] <= 220 && p[1] >= -60);
+    const run = Array.from({ length: 73 }, (_, i) => [i / 4, brake ? logistic(r, k, CARLSON[0], i / 4) : CARLSON[0] * Math.exp((r * i) / 4)] as const).filter((p) => p[1] <= 1000);
     const err = Math.sqrt(CARLSON.reduce((s, v, h) => s + (v - (brake ? logistic(r, k, CARLSON[0], h) : CARLSON[0] * Math.exp(r * h))) ** 2, 0) / CARLSON.length);
+    const above = curve.filter((p) => p[1] >= 0);
     redraw(g,
-      ...flow.parts,
-      line(flow.X(0), flow.Y(0), flow.X(1000), flow.Y(0), COL.soft, 1),
-      flow.path(curve, COL.births, 2.4),
-      brake ? svg('circle', { cx: flow.X(k), cy: flow.Y(0), r: 4, fill: COL.deaths }) : null,
-      brake ? small(Math.min(flow.X(k), 160), flow.Y(0) - 8, 'ceiling', { anchor: 'end', fill: COL.deaths }) : null,
-      ...time.parts,
-      time.path(run, COL.model, 2.2),
-      ...time.dots(data, COL.data, 2.6),
-      ...legend(236, 222, [{ text: 'Carlson’s yeast', color: COL.data, dot: true }, { text: 'model', color: COL.model }]),
-      note(44, 222, 'Net growth (births minus deaths)', { fill: COL.births }),
-      note(44, 236, 'falls to zero at the ceiling.', { fill: COL.births }),
-      small(236, 250, 'Yeast in Carlson’s units.', { soft: true }),
+      ink(40, 20, 'Net growth an hour', { color: deep(COL.births) }),
+      soft(40, 35, 'births minus deaths'),
+      ...flow.ground,
+      flow.between(above, above.map(([n]) => [n, 0] as const), COL.births, 0.2),
+      rule(flow.X(0), flow.Y(0), flow.X(1000), flow.Y(0), LOOK.color.ink, 1.2),
+      flow.curve(curve, COL.births),
+      ...(brake ? [flow.dot(k, 0, COL.deaths, 5), soft(flow.X(k) + (k > 700 ? -4 : 5), flow.Y(0) + (k > 700 ? 18 : -10), 'ceiling', { anchor: k > 700 ? 'end' : 'start', color: deep(COL.deaths) })] : []),
+      ink(246, 20, 'Yeast in the flask'),
+      soft(246, 35, 'in Carlson’s units'),
+      ...time.ground,
+      ...(brake ? [time.level(k, COL.deaths)] : []),
+      time.curve(run, COL.model),
+      ...CARLSON.map((v, h) => time.dot(h, v, COL.data, 3)),
+      ...key(172, 252, [{ text: 'Carlson’s counts', color: COL.data, as: 'dot' }, { text: 'the model', color: COL.model }]),
     );
     const good = brake && err < 25;
     f.readout.textContent = !brake
@@ -206,8 +243,14 @@ export const brakeFigure = figure(['fit'], (_ctx, t) => {
 
 // ---- Mark and recapture ------------------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: the share of tags in a second
+ * catch is the share of the pond that was tagged, so a count of the catch
+ * gives the pond. The second catch is laid out in rows so that it can be
+ * counted.
+ */
 export const recaptureFigure = figure(['estimate'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 262, 5, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   const MARK = 50;
@@ -217,10 +260,15 @@ export const recaptureFigure = figure(['estimate'], (_ctx, t) => {
   let fish: { x: number; y: number; marked: boolean; caught: boolean }[] = [];
   let stage = 0;
   let marked = 0;
+  /** Somewhere in the pond, an oval round 200, 96. */
+  const place = (rng: () => number) => {
+    const [r, a] = [Math.sqrt(rng()), rng() * Math.PI * 2];
+    return { x: 200 + Math.cos(a) * r * 176, y: 96 + Math.sin(a) * r * 68 };
+  };
   const reset = () => {
     const rng = makeRng(seed++);
     truth = 150 + Math.floor(rng() * 450);
-    fish = Array.from({ length: truth }, () => ({ x: 34 + rng() * 332, y: 40 + rng() * 120, marked: false, caught: false }));
+    fish = Array.from({ length: truth }, () => ({ ...place(rng), marked: false, caught: false }));
     stage = 0;
     marked = 0;
   };
@@ -230,17 +278,21 @@ export const recaptureFigure = figure(['estimate'], (_ctx, t) => {
     return idx;
   };
   const paint = () => {
-    const pond = svg('ellipse', { cx: 200, cy: 100, rx: 186, ry: 78, fill: COL.water, opacity: 0.22, stroke: COL.water });
-    const dots = fish.map((p) => svg('ellipse', {
-      cx: p.x, cy: p.y, rx: 3, ry: 1.6,
-      fill: p.marked ? COL.prey : COL.sea,
-      opacity: stage === 2 && !p.caught ? 0.25 : 0.9,
-      stroke: stage === 2 && p.caught ? COL.ink : 'none', 'stroke-width': 0.8,
-    }));
+    const { cream, pale } = LOOK;
     const est = marked ? Math.round((MARK * CATCH) / marked) : 0;
-    redraw(g, pond, ...dots,
-      small(20, 200, stage === 0 ? 'A pond full of fish. How many?' : stage === 1 ? `${MARK} caught, tagged orange and let go. Give them time to mix.` : `Second catch: ${CATCH} fish, ${marked} of them tagged.`, { soft: true }),
-      stage === 3 ? label(380, 200, `Really: ${truth}`, { anchor: 'end', bold: true, fill: COL.heat }) : null,
+    const net = fish.filter((p) => p.caught).sort((p, q) => Number(q.marked) - Number(p.marked));
+    redraw(g,
+      svg('ellipse', { cx: 200, cy: 96, rx: 192, ry: 82, fill: COL.water, opacity: 0.4 }),
+      ...fish.filter((p) => !p.caught).map((p, i) => shape('fish', p.x, p.y, p.marked ? 15 : 12, p.marked ? LIT.prey : LIT.water, { flip: i % 3 === 0 })).map((n) => { if (stage === 2) n.setAttribute('opacity', '0.45'); return n; }),
+      ...(stage < 2 ? [
+        cream(12, 212, stage === 0 ? 'A pond full of fish. How many?' : `${MARK} caught, tagged orange and let go.`),
+        ...(stage === 1 ? [pale(12, 230, 'Give them time to mix, then fish again.')] : []),
+      ] : [
+        cream(12, 198, `Second catch: ${CATCH} fish, ${marked} of them tagged`),
+        ...net.map((p, i) => shape('fish', 22 + (i % 20) * 18.8, 214 + Math.floor(i / 20) * 14, 16, p.marked ? LIT.prey : LIT.water)),
+        cream(12, 253, marked ? `The estimate: ${est}` : 'No tags, no estimate', { color: LIT.prey }),
+        ...(stage === 3 ? [cream(388, 253, `Really: ${truth}`, { anchor: 'end' })] : []),
+      ]),
     );
     if (stage === 0) f.readout.textContent = 'You can’t see every fish, and you can’t drain the pond. Catch some, tag them and let them go.';
     else if (stage === 1) f.readout.textContent = `Tagged fish are now ${MARK} out of the unknown whole. Catch a second sample and count the tags in it.`;

@@ -3,8 +3,10 @@
 // a still of a mushroom's life cycle with its two-nucleus stage.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, pick, slider, wrapped } from './kit';
+import { arrow, redraw } from 'didactics/draw';
+import { notes, spore } from './pieces';
+import { COL, figure, pick, slider } from './kit';
+import { INK, LOOK, mushroom, stipple } from './look';
 
 const W = 400;
 
@@ -23,35 +25,41 @@ export function mateChance(n: number, genes: 1 | 2): { stranger: number; sibling
 }
 
 export const matingFigure = figure(['many'], (_ctx, t) => {
-  const f = frame(W, 196, 3);
+  const f = LOOK.frame(W, 240, 3);
   const g = svg('g');
   f.svg.append(g);
   let n = 2;
   let genes: 1 | 2 = 1;
   let sawMany = false;
+  const orange = LOOK.deep(COL.matA);
   const paint = () => {
     const c = mateChance(n, genes);
-    // A grid of 10 x 10 strangers, coloured by whether they can mate with ours.
-    const dots: SVGElement[] = [];
+    // A hundred strangers, ten to a row: each one that can mate with ours is filled.
     const yes = Math.round(c.stranger * 100);
-    for (let i = 0; i < 100; i++) {
-      const x = 22 + (i % 10) * 15;
-      const y = 44 + Math.floor(i / 10) * 13;
-      dots.push(svg('circle', { cx: x, cy: y, r: 4.5, fill: i < yes ? COL.matA : COL.grid, stroke: i < yes ? 'none' : COL.soft, 'stroke-width': 0.6 }));
-    }
+    const dots = Array.from({ length: 100 }, (_, i) => {
+      const [x, y] = [20 + (i % 10) * 17, 50 + Math.floor(i / 10) * 17];
+      return i < yes
+        ? spore(x, y, 5, 6.4, 20, COL.matA)
+        : svg('ellipse', { rx: 4.4, ry: 5.8, transform: `translate(${x} ${y}) rotate(20)`, fill: 'none', stroke: INK.soft, 'stroke-width': 1.1, opacity: 0.7 });
+    });
     const bar = (y: number, name: string, v: number, col: string) => [
-      small(200, y, name, { bold: true }),
-      svg('rect', { x: 200, y: y + 6, width: 180, height: 12, fill: COL.grid, rx: 2 }),
-      svg('rect', { x: 200, y: y + 6, width: 180 * v, height: 12, fill: col, rx: 2 }),
-      small(380, y, `${Math.round(v * 100)}%`, { anchor: 'end' }),
+      LOOK.ink(212, y, name),
+      svg('rect', { x: 212, y: y + 7, width: 176, height: 13, fill: '#ffffff', opacity: 0.55, rx: 3 }),
+      svg('rect', { x: 212, y: y + 7, width: 176 * v, height: 13, fill: col, rx: 3 }),
+      // Where the bar stood with two versions of one gene.
+      svg('path', { d: `M${212 + 88},${y + 4}v19`, stroke: INK.ink, 'stroke-width': 1.3, 'stroke-dasharray': '3 2' }),
+      LOOK.ink(388, y, `${Math.round(v * 100)}%`, { anchor: 'end', color: LOOK.deep(col) }),
     ];
     redraw(g,
-      label(14, 22, '100 strangers met in the soil', { bold: true }),
+      LOOK.ink(12, 27, '100 strangers in the soil', { as: 'name' }),
       ...dots,
-      ...bar(56, 'A stranger can mate with it', c.stranger, COL.matA),
-      ...bar(100, 'A sibling can mate with it', c.sibling, COL.matB),
-      label(200, 156, `${c.types.toLocaleString('en-US')} mating types`, { bold: true }),
-      ...wrapped(200, 172, genes === 1 ? `One mating-type gene with ${n} versions` : `Two mating-type genes, ${n} versions of each`, 34, { soft: true }),
+      LOOK.soft(12, 230, `filled: can mate with ours (${yes})`, { color: orange }),
+      LOOK.ink(212, 32, c.types.toLocaleString('en-US'), { as: 'figure' }),
+      LOOK.ink(212, 52, 'mating types'),
+      ...notes(212, 69, genes === 1 ? [`one gene, ${n} versions`] : ['two genes,', `${n} versions of each`]),
+      ...bar(116, 'a stranger can mate', c.stranger, COL.matA),
+      ...bar(162, 'a sibling can mate', c.sibling, COL.matB),
+      LOOK.soft(212, 206, 'dashed: half'),
     );
     if (n >= 100) sawMany = true;
     f.readout.textContent = n <= 2
@@ -73,53 +81,42 @@ export const matingFigure = figure(['many'], (_ctx, t) => {
 // ---- A mushroom's life (still) ---------------------------------------------------------------------
 
 export const cycleStill = () => {
-  const s = still(W, 270);
-  const parts: SVGElement[] = [];
-  const nucleus = (x: number, y: number, c: string) => svg('circle', { cx: x, cy: y, r: 3.2, fill: c });
-  const hypha = (x1: number, y1: number, x2: number, y2: number) => line(x1, y1, x2, y2, COL.hypha, 6, { 'stroke-linecap': 'round', opacity: 0.6 });
-  // 1. Two spores of different mating types.
-  parts.push(
-    svg('ellipse', { cx: 40, cy: 40, rx: 7, ry: 10, fill: COL.matA }), svg('ellipse', { cx: 70, cy: 40, rx: 7, ry: 10, fill: COL.matB }),
-    small(55, 18, '1. Spores', { anchor: 'middle', bold: true }),
-    small(55, 64, 'one nucleus each', { anchor: 'middle', soft: true }),
+  const s = LOOK.still(W, 356);
+  const nucleus = (x: number, y: number, c: string, r = 4) => svg('circle', { cx: x, cy: y, r, fill: c, stroke: '#fff', 'stroke-width': 1 });
+  const tube = (d: string) => svg('g', { fill: 'none', 'stroke-linecap': 'round' }, svg('path', { d, stroke: COL.hypha, 'stroke-width': 15 }), svg('path', { d, stroke: '#fdf4e2', 'stroke-width': 11 }));
+  const pair = (x: number, y: number) => [nucleus(x, y, COL.matA), nucleus(x + 10, y, COL.matB)];
+  const go = (x1: number, y1: number, x2: number, y2: number) => arrow(x1, y1, x2, y2, INK.ink, 1.8);
+  const bx = 104;
+  s.svg.append(
+    // 1. Two spores of different mating types.
+    LOOK.ink(12, 24, '1. Spores'), ...notes(12, 98, ['one nucleus', 'each']),
+    spore(30, 60, 11, 15, 12, COL.matA), spore(62, 60, 11, 15, -12, COL.matB),
+    go(88, 60, 112, 60),
+    // 2. Each grows a mycelium; the two meet and fuse.
+    LOOK.ink(122, 24, '2. Two mycelia meet'), ...notes(122, 98, ['and fuse, if their', 'mating types differ']),
+    tube('M124,46 Q150,48 166,60 M218,74 Q190,72 166,60'),
+    nucleus(136, 47, COL.matA), nucleus(206, 74, COL.matB),
+    go(230, 60, 252, 60),
+    // 3. The two-nucleus mycelium, with cross walls and clamps.
+    LOOK.ink(262, 24, '3. Two nuclei'), LOOK.ink(262, 39, 'in every cell'), ...notes(262, 98, ['it can live like', 'this for years']),
+    tube('M270,64 H384'),
+    ...[306, 348].flatMap((x) => [svg('path', { d: `M${x},57.5 v13`, stroke: COL.hypha, 'stroke-width': 2 }), svg('path', { d: `M${x - 7},57 q7,-9 14,0`, stroke: COL.hypha, 'stroke-width': 2.6, fill: 'none' })]),
+    ...pair(280, 64), ...pair(322, 64), ...pair(364, 64),
+    go(324, 124, 324, 152),
+    // 4. The mushroom they build.
+    mushroom(324, 292, 128),
+    LOOK.ink(324, 318, '4. A mushroom, built', { anchor: 'middle' }), LOOK.ink(324, 333, 'of two-nucleus threads', { anchor: 'middle' }),
+    go(256, 232, 168, 232),
+    LOOK.soft(212, 222, 'on its gills', { anchor: 'middle' }),
+    // 5. The one cell where the two fuse, and the four spores that come of it.
+    svg('path', { d: `M${bx - 26},292 V226 Q${bx - 24},202 ${bx},200 Q${bx + 24},202 ${bx + 26},226 V292 Z`, fill: '#fdf4e2', stroke: COL.hypha, 'stroke-width': 2 }),
+    stipple([bx - 24, 208, 48, 82], (x) => 0.4 * Math.max(0, (x - bx) / 24), COL.cap, { size: 1, gap: 2.8 }),
+    ...[-18, -6, 6, 18].flatMap((dx, i) => [svg('path', { d: `M${bx + dx * 0.8},202 L${bx + dx * 1.35},186`, stroke: COL.hypha, 'stroke-width': 2.4 }), spore(bx + dx * 1.7, 173, 6.6, 10, dx * 0.8, i % 2 ? COL.matB : COL.matA)]),
+    svg('circle', { cx: bx, cy: 252, r: 11, fill: COL.spore, stroke: '#fff', 'stroke-width': 1.4 }),
+    LOOK.ink(12, 318, '5. The two nuclei fuse, then'), LOOK.ink(12, 333, 'divide into four spores'),
+    LOOK.soft(38, 244, 'fused', { anchor: 'middle', color: LOOK.deep(COL.spore) }), svg('path', { d: `M58,246 L${bx - 14},251`, stroke: LOOK.deep(COL.spore), 'stroke-width': 1.3 }),
+    go(56, 164, 40, 128),
+    LOOK.soft(66, 148, 'spores shed'),
   );
-  // 2. Each grows a hypha; they meet and fuse.
-  parts.push(
-    hypha(120, 30, 170, 46), hypha(220, 30, 176, 46),
-    nucleus(136, 35, COL.matA), nucleus(204, 35, COL.matB),
-    small(172, 18, '2. Two mycelia meet and fuse', { anchor: 'middle', bold: true }),
-    small(172, 64, 'only if their mating types differ', { anchor: 'middle', soft: true }),
-  );
-  // 3. The two-nucleus mycelium, with clamps.
-  parts.push(hypha(270, 40, 380, 40));
-  for (const x of [288, 324, 360]) parts.push(nucleus(x, 40, COL.matA), nucleus(x + 10, 40, COL.matB), svg('path', { d: `M${x + 18},40 q4,-10 10,0`, stroke: COL.hypha, 'stroke-width': 1.5, fill: 'none' }));
-  parts.push(
-    small(325, 18, '3. Two nuclei in every cell', { anchor: 'middle', bold: true }),
-    small(325, 64, 'it can live like this for years', { anchor: 'middle', soft: true }),
-    arrow(92, 40, 112, 36, COL.ink, 1.2), arrow(232, 40, 262, 40, COL.ink, 1.2),
-    arrow(330, 74, 330, 110, COL.ink, 1.2),
-  );
-  // 4. A mushroom; 5. on its gills nuclei fuse and divide into four spores.
-  parts.push(
-    svg('rect', { x: 322, y: 160, width: 14, height: 54, fill: '#efe6cf', stroke: COL.cap }),
-    svg('path', { d: 'M286,164 Q329,110 372,164 Z', fill: COL.cap }),
-    small(330, 232, '4. A mushroom, built of', { anchor: 'middle', bold: true }),
-    small(330, 244, 'two-nucleus hyphae', { anchor: 'middle', bold: true }),
-    arrow(280, 170, 230, 170, COL.ink, 1.2),
-  );
-  // The basidium.
-  const bx = 160;
-  parts.push(
-    svg('path', { d: `M${bx - 16},220 L${bx - 16},166 Q${bx},140 ${bx + 16},166 L${bx + 16},220`, fill: '#f6eedb', stroke: COL.hypha, 'stroke-width': 1.5 }),
-    svg('circle', { cx: bx, cy: 190, r: 6, fill: COL.spore }),
-    ...[-12, -4, 4, 12].map((dx) => line(bx + dx * 0.6, 152, bx + dx, 136, COL.hypha, 1.5)),
-    ...[-12, -4, 4, 12].map((dx, i) => svg('ellipse', { cx: bx + dx * 1.3, cy: 128, rx: 4, ry: 6, fill: i % 2 ? COL.matB : COL.matA })),
-    small(bx, 240, '5. On the gills: the two nuclei', { anchor: 'middle', bold: true }),
-    small(bx, 252, 'fuse, then divide into four spores', { anchor: 'middle', bold: true }),
-    arrow(120, 140, 60, 76, COL.ink, 1.2),
-    small(60, 120, 'spores', { anchor: 'middle', soft: true }),
-    small(60, 132, 'shed', { anchor: 'middle', soft: true }),
-  );
-  s.svg.append(...parts);
   return { node: s.node };
 };
