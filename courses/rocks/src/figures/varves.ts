@@ -6,6 +6,7 @@
 // pale-and-dark pair is one year. Thicknesses are illustrative.
 
 import { svg } from 'didactics/dom';
+import { makeRng } from 'didactics/rng';
 import { line, redraw } from 'didactics/draw';
 import { COL, figure, guessFirst, slider } from './kit';
 import { frame, ink, soft, words } from './art';
@@ -30,6 +31,7 @@ export const varvesFigure = figure(['year'], (_ctx, t) => {
     const year = Math.floor(month / 12) + 1;
     const melt = melting(m);
     const [surface, base] = [72, 286];
+    const rng = makeRng(304);
     const parts: SVGElement[] = [ink(12, 24, `Year ${year}, ${MONTHS[m]}`, { as: 'title' })];
     // Sky, the ice front at the left, and the lake.
     parts.push(svg('rect', { x: 0, y: 36, width: W, height: surface - 36, fill: melt ? '#cfe6ee' : '#d9dce3' }), svg('rect', { x: 0, y: surface, width: W, height: base - surface + 6, fill: melt ? '#8fbccb' : '#7fa0b3' }),
@@ -37,10 +39,10 @@ export const varvesFigure = figure(['year'], (_ctx, t) => {
     if (melt) {
       // Silt pours in under the ice front and spreads through the water.
       parts.push(svg('path', { d: `M52,${surface + 6} C120,${surface + 4} 210,${surface + 34} 400,${surface + 40} L400,${surface + 82} C230,${surface + 74} 120,${surface + 44} 52,${surface + 22} Z`, fill: '#c9a45f', opacity: 0.55 }), ink(76, 58, 'the ice melts: silt pours in'));
-      for (let i = 0; i < 60; i++) parts.push(svg('circle', { cx: 66 + ((i * 53) % 328), cy: surface + 16 + ((i * 29) % 82), r: 1.7, fill: '#8d6b33' }));
+      for (let i = 0; i < 60; i++) parts.push(svg('circle', { cx: 66 + rng() * 328, cy: surface + 16 + rng() * 84, r: 1 + rng() * 1.2, fill: '#8d6b33' }));
     } else {
       parts.push(svg('rect', { x: 50, y: surface - 5, width: 350, height: 11, fill: '#f4fbff', stroke: '#93b6c6', 'stroke-width': 1.2 }), ink(76, 58, 'frozen over: nothing flows in'));
-      for (let i = 0; i < 44; i++) parts.push(svg('circle', { cx: 60 + ((i * 53) % 334), cy: surface + 16 + ((i * 31) % 84), r: 0.9, fill: '#2f3338' }));
+      for (let i = 0; i < 44; i++) parts.push(svg('circle', { cx: 60 + rng() * 334, cy: surface + 16 + rng() * 88, r: 1, fill: '#2f3338' }));
     }
     // The lake floor: every run of melt months a pale layer, every run of ice months a dark one.
     let y = base;

@@ -25,7 +25,6 @@ describe('the agate hunt', () => {
   });
   it('is done after three agates', async () => {
     const h = FIGURES.backlight(context(), 'find');
-    guess(h.node, 'Ahead of you, shining towards you');
     // Each pick redraws the patch, so take the first agate left each time.
     for (let i = 0; i < 3; i++) h.node.querySelector('[data-stone="agate"]')?.dispatchEvent(new Event('click'));
     await expect(h.done).resolves.toBeUndefined();
@@ -110,9 +109,9 @@ describe('the cut stone', () => {
   });
   it('is done when a glass stone returns all five rays', async () => {
     const h = FIGURES.cut(context(), 'back');
-    guess(h.node, 'Diamond');
     const glass = [...h.node.querySelectorAll('button')].find((b) => b.textContent === 'Glass' && !(b as HTMLButtonElement).disabled);
     (glass as HTMLButtonElement | undefined)?.click();
+    setRange(h.node, 44);
     await expect(h.done).resolves.toBeUndefined();
   });
 });

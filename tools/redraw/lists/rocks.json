@@ -1,926 +1,1134 @@
 {
- "title": "rocks",
+ "title": "Rocks & Minerals, every diagram",
  "items": [
   {
    "course": "rocks",
    "lesson": "colour",
    "id": "gem-colours",
-   "title": "Three minerals that are colourless when pure alongside the t"
+   "title": "What colors a gem",
+   "purpose": "See that the stone itself is clear, and a trace of one element gives each gem its color.",
+   "now": "The trace element, the gem and its color stand on one line each."
   },
   {
    "course": "rocks",
    "lesson": "colour",
    "id": "chromium",
-   "title": "White light passing through a crystal with a trace of chromi",
+   "title": "Chromium in two gems",
    "states": [
     "set(0,0)",
     "set(0,1)"
-   ]
+   ],
+   "purpose": "Work out why the same trace of chromium makes one crystal red and another green, from which part of white light each absorbs.",
+   "now": "The atom, the stone and the light that gets through are shown together, so moving the slider changes all three."
   },
   {
    "course": "rocks",
    "lesson": "colour",
    "id": "streak",
-   "title": "Minerals rubbed on unglazed porcelain.",
+   "title": "Rubbed on the plate",
    "states": [
     "click('Red-brown');click('Lock it in');",
     "click('Red-brown');click('Lock it in');for(const n of ['pyrite','gold','quartz']){click(n);click('Rub it on the plate')}"
-   ]
+   ],
+   "purpose": "See that a mineral’s powder can differ from its surface, and that the powder is the better clue.",
+   "now": "Rubbed minerals stay in a tally, so the streaks can be compared."
   },
   {
    "course": "rocks",
    "lesson": "colour",
    "id": "tray",
-   "title": "Test each stone with your tools, then name it or pick the tw",
+   "title": "Tray: Test each stone with your tools, then name it or pick the two or three candidates that…",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "gold",
    "id": "pan",
-   "title": "A pan of stream gravel, swirled under water, with a tally of",
+   "title": "A pan of gravel",
    "states": [
     "click('The grains heaviest for their size');click('Lock it in');set(0,3)",
     "click('The grains heaviest for their size');click('Lock it in');set(0,6)"
-   ]
+   ],
+   "purpose": "Work out which grains a swirled pan loses first, from how heavy each is for its size.",
+   "now": "Bars set the density of each grain beside what is left in the pan."
   },
   {
    "course": "rocks",
    "lesson": "gold",
    "id": "tray",
-   "title": "Any test you like, then a name, or a short list of names.",
+   "title": "Tray: Any test you like, then a name, or a short list of names",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "feldspar",
    "id": "lens-granite",
-   "title": "A wet granite seen through a 10x hand lens, highlighting the"
+   "title": "Granite through a lens",
+   "purpose": "Tell quartz, two feldspars and mica apart by luster and breaks.",
+   "now": "Same names and clues, on larger crystals."
   },
   {
    "course": "rocks",
    "lesson": "feldspar",
    "id": "kiln",
-   "title": "A porcelain cup fired with a candle behind it. The body is k",
+   "title": "Firing porcelain",
    "states": [
     "set(0,0.25);set(1,1350)",
     "set(0,0.45);set(1,1200);set(1,1300);set(0,0.3);set(0,0.45);set(1,1400)"
-   ]
+   ],
+   "purpose": "Find the mix and heat that let light through a cup without it slumping.",
+   "now": "Every firing you make is left on a map of heat against mix."
   },
   {
    "course": "rocks",
    "lesson": "feldspar",
    "id": "tray",
-   "title": "Feldspars, quartz, and micas, including unusual colours and ",
+   "title": "Tray: Feldspars, quartz, and micas, including unusual colours and weathered surfaces",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "labradorite",
    "id": "layers",
-   "title": "Light reflected from the thin layers inside labradorite, and",
+   "title": "Light in labradorite",
    "states": [
     "set(0,0);set(1,150)",
     "set(0,3);set(1,195)"
-   ]
+   ],
+   "purpose": "Work out how the thickness of thin layers picks the color that comes back.",
+   "now": "The layers, the two reflections and the color sit side by side."
   },
   {
    "course": "rocks",
    "lesson": "labradorite",
    "id": "tray",
-   "title": "Turn each stone in the light before naming it.",
+   "title": "Tray: Turn each stone in the light before naming it",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "fibre",
    "id": "silicates",
-   "title": "Silicon–oxygen tetrahedra (oxygen red, silicon blue) joined ",
+   "title": "Silicate structures",
    "states": [
     "click('Single chains')",
     "click('Double chains')",
     "click('Sheets')",
     "click('Frameworks')"
-   ]
+   ],
+   "purpose": "Predict how a mineral breaks from how its tetrahedra are joined.",
+   "now": "The broken crystal is beside the atoms, with the weak planes in one color on both."
   },
   {
    "course": "rocks",
    "lesson": "fibre",
    "id": "tray",
-   "title": "Dark minerals and their look-alikes.",
+   "title": "Tray: Dark minerals and their look-alikes",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "flint",
    "id": "knap",
-   "title": "A flint core seen edge on, struck from above. Set the angle ",
+   "title": "Striking flint",
    "states": [
     "click('Nothing: the crack stays in the core');click('Lock it in');",
     "click('Nothing: the crack stays in the core');click('Lock it in');set(0,65);set(1,10);click('Strike')"
-   ]
+   ],
+   "purpose": "Work out which edge angle and distance send the crack out as a long flake.",
+   "now": "The crack, the angle and the distance are measured on the core; the flake lifts away with its length."
   },
   {
    "course": "rocks",
    "lesson": "flint",
    "id": "agate",
-   "title": "An agate cut in half: bands of chalcedony grown inward from "
+   "title": "An agate cut in half",
+   "purpose": "Read the order it grew in, from the wall inward.",
+   "now": "The layers are numbered in the order they grew."
   },
   {
    "course": "rocks",
    "lesson": "flint",
    "id": "tray",
-   "title": "Fine-grained quartz and its lookalikes.",
+   "title": "Tray: Fine-grained quartz and its lookalikes",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "geode",
    "id": "steno",
-   "title": "Three quartz crystals, cut across the column. The sides have"
+   "title": "Three quartz crystals",
+   "purpose": "See that the corner angle stays the same however the sides differ.",
+   "now": "Every corner carries its arc, and each crystal says how its sides differ."
   },
   {
    "course": "rocks",
    "lesson": "geode",
    "id": "grower",
-   "title": "A crystal of a cubic mineral, such as salt, fluorite or pyri",
+   "title": "A crystal growing",
    "states": [
     "click('Only the square faces');click('Lock it in');",
     "click('Only the square faces');click('Lock it in');set(0,0.5)"
-   ]
+   ],
+   "purpose": "Work out why the fastest-growing faces vanish.",
+   "now": "Two arrows show how fast each kind of face moves, in the slider’s own ratio."
   },
   {
    "course": "rocks",
    "lesson": "geode",
    "id": "geode",
-   "title": "A geode in lava, cut through: a chalcedony rind on the wall "
+   "title": "A geode cut in half",
+   "purpose": "Read the order: gas hole, rind, then crystals pointing into the space.",
+   "now": "The steps are numbered and the lava around it is drawn."
   },
   {
    "course": "rocks",
    "lesson": "geode",
    "id": "tray",
-   "title": "Crystals that grew into open space, with an earlier stone am",
+   "title": "Tray: Crystals that grew into open space, with an earlier stone among them",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "copper",
    "id": "ophiolite",
-   "title": "An ophiolite: a slice of old ocean floor, from the sea-floor"
+   "title": "Old ocean floor on land",
+   "purpose": "Match each rock to its place in the ocean floor, and see where copper ore formed.",
+   "now": "The path of the hot water that left the ore is drawn."
   },
   {
    "course": "rocks",
    "lesson": "copper",
    "id": "tray",
-   "title": "Green rocks of the old ocean floor, the copper minerals, and",
+   "title": "Tray: Green rocks of the old ocean floor, the copper minerals, and a lookalike",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "texture",
    "id": "textures",
-   "title": "Six rocks seen through a hand lens, one at a time. Sort each",
+   "title": "Sorting six rocks",
    "states": [
     "click('Interlocking crystals');click('Lock it in');",
     "click('Interlocking crystals');click('Lock it in');click('Next rock');click('Grains cemented together')",
     "click('Interlocking crystals');click('Lock it in');click('Next rock');click('Grains cemented together');click('Next rock')"
-   ]
+   ],
+   "purpose": "Tell crystals, cemented grains and aligned flakes apart by edges, gaps and direction.",
+   "now": "Each view has a scale bar, and a sorted rock is named with its clue."
   },
   {
    "course": "rocks",
    "lesson": "texture",
    "id": "tray",
-   "title": "Rocks from the three families, with an earlier stone among t",
+   "title": "Tray: Rocks from the three families, with an earlier stone among them",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "granite",
    "id": "cooling",
-   "title": "A melt cooling to rock, seen through a lens. Choose the melt",
+   "title": "A melt cooling",
    "states": [
     "set(0,4)",
     "set(0,4);click('Erupts halfway')",
     "click('Dark melt');set(0,0)"
-   ]
+   ],
+   "purpose": "Work out crystal size from cooling time, and see how two speeds make a porphyry.",
+   "now": "A small section shows where rock would cool that fast. The view has a scale bar. A rock that erupted early is no longer drawn as glass."
   },
   {
    "course": "rocks",
    "lesson": "granite",
    "id": "igneous-grid",
-   "title": "The igneous grid: coarse rocks above, fine below, from pale "
+   "title": "The igneous rocks",
+   "purpose": "Name an igneous rock from its crystal size and its share of dark minerals.",
+   "now": "Larger patches, the same rows and columns."
   },
   {
    "course": "rocks",
    "lesson": "granite",
    "id": "tray",
-   "title": "Coarse igneous rocks, a kitchen lookalike, and an earlier st",
+   "title": "Tray: Coarse igneous rocks, a kitchen lookalike, and an earlier stone",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "lava",
    "id": "bubbles",
-   "title": "A piece of frozen lava froth dropped into water. Choose the ",
+   "title": "Lava froth in water",
    "states": [
     "click('It sinks');click('Lock it in');",
     "click('It sinks');click('Lock it in');set(0,0.75)",
     "click('It sinks');click('Lock it in');click('Dark, runny melt');set(0,0.9)"
-   ]
+   ],
+   "purpose": "Work out how much bubble a rock needs to be lighter than water.",
+   "now": "A density scale with water marked on it stands beside the glass, and the holes cover the true share of the stone."
   },
   {
    "course": "rocks",
    "lesson": "lava",
    "id": "tray",
-   "title": "Fine-grained and glassy volcanic rocks, with an earlier ston",
+   "title": "Tray: Fine-grained and glassy volcanic rocks, with an earlier stone among them",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "sandstone",
    "id": "grain-size",
-   "title": "The Wentworth grain-size scale, on a scale that multiplies a"
+   "title": "Grain size",
+   "purpose": "Place a grain on the scale and name the rock it makes.",
+   "now": "Grains of growing size are drawn in the bands; cobbles and boulders are now separate."
   },
   {
    "course": "rocks",
    "lesson": "sandstone",
    "id": "sand",
-   "title": "Sand seen through a lens after being carried from its source",
+   "title": "Sand through the lens",
    "states": [
     "click('Quartz');click('Lock it in');set(0,150)",
     "click('Quartz');click('Lock it in');set(0,900)"
-   ]
+   ],
+   "purpose": "Work out why sand carried far is nearly all quartz.",
+   "now": "A chart of the whole journey appears after the guess, with a marker at this distance."
   },
   {
    "course": "rocks",
    "lesson": "sandstone",
    "id": "tray",
-   "title": "Sedimentary rocks from fine to coarse, with an earlier stone",
+   "title": "Tray: Sedimentary rocks from fine to coarse, with an earlier stone among them",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "limestone",
    "id": "fossil-limestone",
-   "title": "Wet fossil limestone showing crinoid stems, brachiopod shell"
+   "title": "Fossil limestone",
+   "purpose": "Recognize four animals in a wet slab.",
+   "now": "Larger fossils."
   },
   {
    "course": "rocks",
    "lesson": "limestone",
    "id": "tray",
-   "title": "Pale rocks of old seabeds and their minerals, with an earlie",
+   "title": "Tray: Pale rocks of old seabeds and their minerals, with an earlier stone among them",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "slate",
    "id": "squeeze",
-   "title": "A block of layered mud compressed from the sides and heated.",
+   "title": "Mud to slate to gneiss",
    "states": [
     "click('Upright, at right angles to the squeeze');click('Lock it in');",
     "click('Upright, at right angles to the squeeze');click('Lock it in');set(1,2)",
     "click('Upright, at right angles to the squeeze');click('Lock it in');set(0,1);set(1,3)"
-   ]
+   ],
+   "purpose": "Work out which way the rock splits after a squeeze, and what heat adds.",
+   "now": "A red line shows the way the rock splits, and a dashed outline shows the block before. Flakes now start flat, as the text says."
   },
   {
    "course": "rocks",
    "lesson": "slate",
    "id": "tray",
-   "title": "Metamorphic rocks with foliation, two lookalikes, and an ear",
+   "title": "Tray: Metamorphic rocks with foliation, two lookalikes, and an earlier stone",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "marble",
    "id": "through-grains",
-   "title": "A crack in sandstone winds around the grains through weaker "
+   "title": "Where the crack runs",
+   "purpose": "See why sandstone breaks rough and quartzite smooth.",
+   "now": "Each side says why, not only what."
   },
   {
    "course": "rocks",
    "lesson": "marble",
    "id": "tray",
-   "title": "Metamorphic rocks without foliation, their parent rocks, and",
+   "title": "Tray: Metamorphic rocks without foliation, their parent rocks, and an earlier stone",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "cobbles",
    "id": "trail",
-   "title": "Bags of glacial gravel on a grid, each showing how many indi",
+   "title": "Finding the pipe",
    "states": [
     "click('Up-ice, the way the ice came from');click('Lock it in');",
     "click('Up-ice, the way the ice came from');click('Lock it in');for(const k of ['3,2','5,2','7,1','6,1'])document.querySelector(`[data-site=\"${k}\"]`)?.dispatchEvent(new MouseEvent('click',{bubbles:true}))"
-   ]
+   ],
+   "purpose": "Follow counts of indicator grains up-ice to their source.",
+   "now": "Larger sites to tap; the fan of grains shows once the pipe is found."
   },
   {
    "course": "rocks",
    "lesson": "cobbles",
    "id": "tray",
-   "title": "A mixed gravel bar: rocks from all three families, plus a fe",
+   "title": "Tray: A mixed gravel bar",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "fake",
    "id": "growth-lines",
-   "title": "A natural ruby (left) and a flame-grown ruby (right) under m"
+   "title": "Two rubies",
+   "purpose": "Tell a grown ruby from a natural one by straight or curved bands.",
+   "now": "Larger views."
   },
   {
    "course": "rocks",
    "lesson": "fake",
    "id": "tray",
-   "title": "Natural and synthetic gems, imitations and a treated stone.",
+   "title": "Tray: Natural and synthetic gems, imitations and a treated stone",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "graves",
    "id": "headstones",
-   "title": "Four headstones carved in the same year. Adjust the age and ",
+   "title": "Four headstones",
    "states": [
     "click('Marble');click('Lock it in');",
     "click('Marble');click('Lock it in');click('Clean country air');set(0,300)"
-   ]
+   ],
+   "purpose": "Compare how fast each stone loses its letters, and what smoke changes.",
+   "now": "A bar under each stone shows how much has worn off against the depth of the letters."
   },
   {
    "course": "rocks",
    "lesson": "graves",
    "id": "tray",
-   "title": "Stones from every lesson.",
+   "title": "Tray: Stones from every lesson",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "chladni",
    "id": "strewn",
-   "title": "Stones from a single fireball, sorted by air drag as they fa",
+   "title": "A meteorite fall",
    "states": [
     "click('At the far end, the way it was flying');click('Lock it in');",
     "click('At the far end, the way it was flying');click('Lock it in');click('10 grams')"
-   ]
+   ],
+   "purpose": "Work out why the biggest stones land farthest along.",
+   "now": "A side view of the paths down is added above the map, on the same scale."
   },
   {
    "course": "rocks",
    "lesson": "chladni",
    "id": "meteorite",
-   "title": "The outside of a stony meteorite, a sawn slice of one, and a"
+   "title": "Three faces of a meteorite",
+   "purpose": "Know the outside, sawn and etched looks of a meteorite.",
+   "now": "Larger, with clearer hollows, chondrules and plates."
   },
   {
    "course": "rocks",
    "lesson": "chladni",
    "id": "tray",
-   "title": "Rocks brought in as possible meteorites, including two real ",
+   "title": "Tray: Rocks brought in as possible meteorites, including two real ones",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "meteorwrong",
    "id": "meteorwrong",
-   "title": "The usual meteorwrongs against a stony meteorite, check by c"
+   "title": "Meteorite or meteorwrong",
+   "purpose": "Find the one test that rules each look-alike out.",
+   "now": "The deciding results are solid red blocks."
   },
   {
    "course": "rocks",
    "lesson": "meteorwrong",
    "id": "tray",
-   "title": "Suspected meteorites: slag, rusty iron oxides (limonite and ",
+   "title": "Tray: Suspected meteorites",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "canadian-stones",
    "id": "sources",
-   "title": "The main source regions for Puget Sound beach stones and how"
+   "title": "Where a beach’s stones come from",
+   "purpose": "Trace a stone on a Puget Sound beach back to its mountains.",
+   "now": "Placed around the beach as on a map. “Gneiss” is no longer cut off, and ice and river arrows differ."
   },
   {
    "course": "rocks",
    "lesson": "canadian-stones",
    "id": "tray",
-   "title": "A handful of cobbles from a Puget Sound beach.",
+   "title": "Tray: A handful of cobbles from a Puget Sound beach",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "cascades",
    "id": "volcano",
-   "title": "A Cascade volcano and what it leaves around it. A schematic,"
+   "title": "What a volcano leaves",
+   "purpose": "Match each deposit to where around the volcano it lies.",
+   "now": "Same names, with the pumice thinning downwind."
   },
   {
    "course": "rocks",
    "lesson": "cascades",
    "id": "tray",
-   "title": "Cascade lavas, pumice and tuff, plus one stone brought south",
+   "title": "Tray: Cascade lavas, pumice and tuff, plus one stone brought south by ice",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "vantage",
    "id": "flow",
-   "title": "A single basalt flow in a road cut along the Columbia at Van"
+   "title": "One basalt flow",
+   "purpose": "Read a road cut from the bottom up.",
+   "now": "Same names, with the columns and pillows drawn as they look."
   },
   {
    "course": "rocks",
    "lesson": "vantage",
    "id": "tray",
-   "title": "Gravel from the Columbia basin: basalts, petrified wood and ",
+   "title": "Tray: Gravel from the Columbia basin",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "twin-sisters",
    "id": "dunite",
-   "title": "A split dunite cobble beside serpentinite, the rock olivine "
+   "title": "Olivine rock",
+   "purpose": "Tell dunite from the serpentinite it turns into.",
+   "now": "An arrow says what changes one into the other."
   },
   {
    "course": "rocks",
    "lesson": "twin-sisters",
    "id": "tray",
-   "title": "Gravel below the Twin Sisters: olivine, serpentinite and old",
+   "title": "Tray: Gravel below the Twin Sisters",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "agates",
    "id": "backlight",
-   "title": "A patch of beach gravel and a low sun you can swing around y",
+   "title": "Agates on the beach",
    "states": [
     "f.querySelector('[role=slider]')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}))"
-   ]
+   ],
+   "purpose": "Find out where the sun must be for agates to glow.",
+   "now": "A marquee with no guess: swing the sun and the whole beach changes; tap the stones that glow.",
+   "marquee": true
   },
   {
    "course": "rocks",
    "lesson": "agates",
    "id": "tray",
-   "title": "A gravel beach: agates, jasper and their look-alikes.",
+   "title": "Tray: A gravel beach",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "stone-walk",
    "id": "tray",
-   "title": "Building and paving stones from a Northwest downtown.",
+   "title": "Tray: Building and paving stones from a Northwest downtown",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "ruston",
    "id": "furnace",
-   "title": "A copper smelting furnace in section: the melt separates int"
+   "title": "A copper smelter",
+   "purpose": "Work out why slag and matte part in the furnace.",
+   "now": "Drops of matte are seen sinking through the slag."
   },
   {
    "course": "rocks",
    "lesson": "ruston",
    "id": "tray",
-   "title": "A beach below an old smelter: slag alongside the stones peop",
+   "title": "Tray: A beach below an old smelter",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "wa-collecting",
    "id": "tray",
-   "title": "Stones from across the Pacific Northwest.",
+   "title": "Tray: Stones from across the Pacific Northwest",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "sea-gardens",
    "id": "stromatolite",
-   "title": "Stromatolites seen from the side, as in a cliff or a sawn sl"
+   "title": "Stromatolites",
+   "purpose": "Connect the domes in a cliff with the rings on a flat ledge.",
+   "now": "Fuller domes and rings."
   },
   {
    "course": "rocks",
    "lesson": "sea-gardens",
    "id": "tray",
-   "title": "The old sea floor around Saratoga: stromatolites, limestone,",
+   "title": "Tray: The old sea floor around Saratoga",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "springs",
    "id": "springs",
-   "title": "A section through the springs: salty, gas-charged water rise"
+   "title": "Why the springs fizz",
+   "purpose": "Follow the water up the fault and see where its gas comes out.",
+   "now": "Bubbles grow as the water nears the surface; where the gas comes from is named."
   },
   {
    "course": "rocks",
    "lesson": "springs",
    "id": "tray",
-   "title": "Stones from the springs: tufa and travertine, and rocks they",
+   "title": "Tray: Stones from the springs",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');"
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "helderbergs",
    "id": "karst",
-   "title": "How water hollows a limestone plateau, as on the Helderbergs"
+   "title": "Water in limestone",
+   "purpose": "Follow rain down through the limestone until the shale stops it.",
+   "now": "The sinkhole, its crack and the cave are open spaces with the stream in them."
   },
   {
    "course": "rocks",
    "lesson": "helderbergs",
    "id": "tray",
-   "title": "Limestones, chert and shale from the Helderbergs, and a cave",
+   "title": "Tray: Limestones, chert and shale from the Helderbergs, and a cave's calcite",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "lake-albany",
    "id": "varves",
-   "title": "One varve a year on the floor of a glacial lake. Layer thick",
+   "title": "A lake floor",
    "states": [
     "click('Only fine clay, slowly, in a thin layer');click('Lock it in');",
     "click('Only fine clay, slowly, in a thin layer');click('Lock it in');set(0,31)"
-   ]
+   ],
+   "purpose": "Work out what settles in each season, and count years in the layers.",
+   "now": "Each year is bracketed, and the water shows silt or clay settling."
   },
   {
    "course": "rocks",
    "lesson": "lake-albany",
    "id": "tray",
-   "title": "A field near Albany: cobbles from the Adirondacks, rocks fro",
+   "title": "Tray: A field near Albany",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "slate-valley",
    "id": "slatecolour",
-   "title": "How oxygen on the sea floor set the colour of a slate, and w"
+   "title": "The color of slate",
+   "purpose": "Connect a slate’s color with oxygen over the mud, and a squashed spot with the squeeze.",
+   "now": "Larger, with the oxygen level in words over each patch."
   },
   {
    "course": "rocks",
    "lesson": "slate-valley",
    "id": "tray",
-   "title": "Slates, shales and their neighbours from the Slate Valley.",
+   "title": "Tray: Slates, shales and their neighbours from the Slate Valley",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "herkimer",
    "id": "vug",
-   "title": "A vug in the Little Falls dolostone, with quartz grown from "
+   "title": "Herkimer quartz",
+   "purpose": "See why crystals that grew loose have two points.",
+   "now": "Crystals on the wall and the loose one can be compared."
   },
   {
    "course": "rocks",
    "lesson": "herkimer",
    "id": "tray",
-   "title": "Quartz, dolostone and its neighbours from a fee dig, and cle",
+   "title": "Tray: Quartz, dolostone and its neighbours from a fee dig, and clear stones from a shop",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "gore",
    "id": "gore",
-   "title": "A Gore Mountain garnet in its rim of hornblende, and what ha"
+   "title": "Gore Mountain garnet",
+   "purpose": "See why crushed garnet cuts and beach sand does not.",
+   "now": "Same names; the scale is clear of the crystal."
   },
   {
    "course": "rocks",
    "lesson": "gore",
    "id": "tray",
-   "title": "Garnet, hornblende, anorthosite and their neighbours from th",
+   "title": "Tray: Garnet, hornblende, anorthosite and their neighbours from the Adirondacks",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "ny-collecting",
    "id": "tray",
-   "title": "Stones from Saratoga, Albany, the Mohawk valley and the Adir",
+   "title": "Tray: Stones from Saratoga, Albany, the Mohawk valley and the Adirondacks",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "symmetry",
    "id": "tiles",
-   "title": "Fitting regular tiles of one shape round a point.",
+   "title": "Tiles around a point",
    "states": [
     "click('Pentagons');click('Lock it in');",
     "click('Pentagons');click('Lock it in');click('Octagons')",
     "click('Pentagons');click('Lock it in');click('Triangles')"
-   ]
+   ],
+   "purpose": "Work out which shapes close a circle by adding their corners.",
+   "now": "Each corner’s angle is written in it, and the sum under it."
   },
   {
    "course": "rocks",
    "lesson": "symmetry",
    "id": "tray",
-   "title": "Crystals of several systems from a rock-shop table.",
+   "title": "Tray: Crystals of several systems from a rock-shop table",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "laue",
    "id": "bragg",
-   "title": "X-rays reflecting from layers of atoms, with the extra path ",
+   "title": "X-rays and layers",
    "states": [
     "click('It flashes bright only at a few exact angles');click('Lock it in');for(let a=4;a<=14;a+=0.5)set(0,a)",
     "click('It flashes bright only at a few exact angles');click('Lock it in');for(let a=4;a<=29;a+=0.5)set(0,a)"
-   ]
+   ],
+   "purpose": "Work out why the spot flashes only at certain angles.",
+   "now": "The two waves are drawn as they leave, in or out of step."
   },
   {
    "course": "rocks",
    "lesson": "laue",
    "id": "tray",
-   "title": "Salt, diamond and their neighbours, among the first structur",
+   "title": "Tray: Salt, diamond and their neighbours, among the first structures seen with X-rays",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "thin-sections",
    "id": "thinsection",
-   "title": "One view of a granite thin section, with one polariser and b"
+   "title": "A thin section",
+   "purpose": "See what crossed polarizers add to a slice of granite.",
+   "now": "Larger views, the same grains in both."
   },
   {
    "course": "rocks",
    "lesson": "thin-sections",
    "id": "tray",
-   "title": "Rocks of the three families, read by their texture.",
+   "title": "Tray: Rocks of the three families, read by their texture",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "polarised",
    "id": "polar",
-   "title": "A grain on a microscope stage between crossed polarisers. Th",
+   "title": "Crossed polarizers",
    "states": [
     "click('Four times');click('Lock it in');",
     "click('Four times');click('Lock it in');click('Top polarizer out')"
-   ]
+   ],
+   "purpose": "Count how often a grain goes dark in a turn, and why garnet always is.",
+   "now": "A curve of brightness around the turn appears after the guess."
   },
   {
    "course": "rocks",
    "lesson": "polarised",
    "id": "tray",
-   "title": "Clear stones that double and clear stones that do not.",
+   "title": "Tray: Clear stones that double and clear stones that do not",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "cut-stone",
    "id": "cut",
-   "title": "Light through a cut stone, side on. A simplified flat-topped",
+   "title": "Light in a cut stone",
    "states": [
     "set(0,42)",
     "click('Glass')",
     "click('Glass');set(0,44)"
-   ]
+   ],
+   "purpose": "Find the angles that send light back, and compare how much room each material gives the cutter.",
+   "now": "A marquee with no guess. Bars show the angles that work in each material.",
+   "marquee": true
   },
   {
    "course": "rocks",
    "lesson": "cut-stone",
    "id": "tray",
-   "title": "Clear cut stones from a jeweller's counter.",
+   "title": "Tray: Clear cut stones from a jeweller's counter",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "kimberlite",
    "id": "kimberlite",
-   "title": "A kimberlite pipe rising through the old keel of a continent"
+   "title": "How diamonds reach the surface",
+   "purpose": "See that diamonds form deep and are carried up fast.",
+   "now": "A depth scale, and diamonds in the pipe as well as below."
   },
   {
    "course": "rocks",
    "lesson": "kimberlite",
    "id": "tray",
-   "title": "Heavy minerals from a stream below a kimberlite pipe, and th",
+   "title": "Tray: Heavy minerals from a stream below a kimberlite pipe, and the gravel around them",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "organic-gems",
    "id": "tray",
-   "title": "Pearls, amber, jet, coral and their imitations.",
+   "title": "Tray: Pearls, amber, jet, coral and their imitations",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "grading",
    "id": "carat",
-   "title": "Round brilliant diamonds of four weights, drawn to scale fro"
+   "title": "Diamond sizes",
+   "purpose": "See that width grows much more slowly than weight.",
+   "now": "Real facets, and each width measured."
   },
   {
    "course": "rocks",
    "lesson": "grading",
    "id": "tray",
-   "title": "Stones from a gem laboratory's bench.",
+   "title": "Tray: Stones from a gem laboratory's bench",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "cut-off",
    "id": "cutoff",
-   "title": "A section through a low-grade copper deposit, cut into block",
+   "title": "Copper ore",
    "states": [
     "click('More of the same rock becomes ore');click('Lock it in');set(0,6)",
     "click('More of the same rock becomes ore');click('Lock it in');set(0,14)"
-   ]
+   ],
+   "purpose": "Work out why a higher price turns waste into ore with no change in the rock.",
+   "now": "A scale of all grades shows the cut moving."
   },
   {
    "course": "rocks",
    "lesson": "cut-off",
    "id": "tray",
-   "title": "Rocks and minerals from a porphyry copper mine.",
+   "title": "Tray: Rocks and minerals from a porphyry copper mine",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "agricola",
    "id": "tray",
-   "title": "Ores and vein minerals of a Renaissance silver and copper mi",
+   "title": "Tray: Ores and vein minerals of a Renaissance silver and copper mine",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "tin",
    "id": "tray",
-   "title": "Heavy grains from a stream below a tin-bearing granite, and ",
+   "title": "Tray: Heavy grains from a stream below a tin-bearing granite, and the metals of bronze",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "banded-iron",
    "id": "oxygen",
-   "title": "Oxygen in the air through Earth's history, and the time of t"
+   "title": "Oxygen and banded iron",
+   "purpose": "Set the rise of oxygen beside the age of banded iron.",
+   "now": "The same curve with the iron drawn as bands."
   },
   {
    "course": "rocks",
    "lesson": "banded-iron",
    "id": "tray",
-   "title": "Banded iron formation, its minerals, and the rocks beside it",
+   "title": "Tray: Banded iron formation, its minerals, and the rocks beside it",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "lithium",
    "id": "tray",
-   "title": "Minerals of a lithium pegmatite, and salt from a dried lake.",
+   "title": "Tray: Minerals of a lithium pegmatite, and salt from a dried lake",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "collection",
    "id": "labelcard",
-   "title": "A numbered stone and its label. The number ties the stone to"
+   "title": "A label",
+   "purpose": "Know what a label must say.",
+   "now": "Same card, easier to read."
   },
   {
    "course": "rocks",
    "lesson": "collection",
    "id": "tray",
-   "title": "A mixed handful for a new collection.",
+   "title": "Tray: A mixed handful for a new collection",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   },
   {
    "course": "rocks",
    "lesson": "cleaning",
    "id": "tray",
-   "title": "Stones that each need different care in cleaning.",
+   "title": "Tray: Stones that each need different care in cleaning",
    "states": [
     "click('Scratch')",
     "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
-   ]
+   ],
+   "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
+   "now": "The result, the stone, the chart and the names left are on one screen."
   }
  ]
 }

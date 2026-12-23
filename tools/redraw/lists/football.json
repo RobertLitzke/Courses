@@ -1,300 +1,368 @@
 {
- "title": "football",
+ "title": "Xs and Os, every diagram",
  "items": [
   {
    "course": "football",
    "lesson": "wing",
    "id": "board",
-   "title": "Single-wing off-tackle power against a seven-man line with a",
+   "title": "Single-wing off-tackle power against a seven-man line with a diamond behind it",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "seven",
    "id": "board",
-   "title": "The single wing against the 6-2, and then the 5-3. Pick the ",
+   "title": "The single wing against the 6-2, and then the 5-3",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "pros",
    "id": "timeline",
-   "title": "From the first paid player to the league's own rule book, an"
+   "title": "From the first paid player to the league's own rule book, and the years without Black…",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "routes",
    "id": "board",
-   "title": "Herber to Hutson, September 22, 1935, drawn in general terms",
+   "title": "Herber to Hutson, September 22, 1935, drawn in general terms from the accounts",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "routes",
    "id": "route-tree",
-   "title": "A route tree for a receiver on the left. Odd numbers break t"
+   "title": "A route tree for a receiver on the left",
+   "purpose": "Number a route from where it breaks, and name it.",
+   "now": "Odd and even routes have their own colors."
   },
   {
    "course": "football",
    "lesson": "routes",
    "id": "scale",
-   "title": "Passes caught in the 1942 NFL season."
+   "title": "Passes caught in the 1942 NFL season",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "baugh",
    "id": "board",
-   "title": "Washington's single wing against man and zone, late 1930s, i",
+   "title": "Washington's single wing against man and zone, late 1930s, in general terms",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "motion",
    "id": "board",
-   "title": "A T-formation counter with a halfback in motion, against a 6",
+   "title": "A T-formation counter with a halfback in motion, against a 6-2",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "motion",
    "id": "board",
-   "title": "Who follows the man in motion? You are the quarterback; the ",
+   "title": "Who follows the man in motion? You are the quarterback; the scrubber stops in the…",
    "nth": 1,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "motion",
    "id": "tree",
-   "title": "Where the main offensive formations came from."
+   "title": "Where the main offensive formations came from",
+   "purpose": "Trace which offense came from which.",
+   "now": "Same branches, with the notes beside the names."
   },
   {
    "course": "football",
    "lesson": "platoons",
    "id": "timeline",
-   "title": "Substitution rules in college and pro football, 1941 to 1965"
+   "title": "Substitution rules in college and pro football, 1941 to 1965",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "platoons",
    "id": "personnel",
-   "title": "Pick an offensive personnel group and see the defensive pack"
+   "title": "Pick an offensive personnel group and see the defensive package that usually meets it…",
+   "purpose": "See how the defense answers each group of runners, tight ends and receivers.",
+   "now": "The men who change are ringed, and a strip counts them."
   },
   {
    "course": "football",
    "lesson": "pioneers",
    "id": "timeline",
-   "title": "Black players in pro football after the ban, 1934 to 1968."
+   "title": "Black players in pro football after the ban, 1934 to 1968",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "pioneers",
    "id": "board",
-   "title": "The Browns' draw, late 1940s, drawn in general terms. Graham",
+   "title": "The Browns' draw, late 1940s, drawn in general terms",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "option",
    "id": "board",
-   "title": "Faurot's split-T option, 1941, drawn in general terms agains",
+   "title": "Faurot's split-T option, 1941, drawn in general terms against a 6-2",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "umbrella",
    "id": "board",
-   "title": "A Browns pass against the Giants' six-man line, 1950, drawn ",
+   "title": "A Browns pass against the Giants' six-man line, 1950, drawn in general terms",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "fourthree",
    "id": "gaps",
-   "title": "The gaps, in yellow, on both sides of the line, and on the r"
+   "title": "The gaps, in yellow, on both sides of the line, and on the right the technique numbers…",
+   "purpose": "Name any gap or lineman’s position.",
+   "now": "Same names in larger type."
   },
   {
    "course": "football",
    "lesson": "fourthree",
    "id": "board",
-   "title": "Sam Huff against the Browns, late 1950s, drawn in general te",
+   "title": "Sam Huff against the Browns, late 1950s, drawn in general terms",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "rams",
    "id": "board",
-   "title": "The Rams' three ends against a five-man line, 1951, drawn in",
+   "title": "The Rams' three ends against a five-man line, 1951, drawn in general terms",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "tv",
    "id": "board",
-   "title": "A timed out to Berry on the left, drawn in general terms. Tw",
+   "title": "A timed out to Berry on the left, drawn in general terms",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "gaps",
    "id": "box",
-   "title": "Six blockers against the defenders in the dashed box. Unbloc"
+   "title": "Six blockers against the defenders in the dashed box",
+   "purpose": "Count blockers against the box and say who is left over.",
+   "now": "The count is a strip under the field."
   },
   {
    "course": "football",
    "lesson": "gaps",
    "id": "board",
-   "title": "Power to the right, drawn with the later I formation. Switch",
+   "title": "Power to the right, drawn with the later I formation",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "gaps",
    "id": "board",
-   "title": "Power against a defense that spills the run outside, drawn i",
+   "title": "Power against a defense that spills the run outside, drawn in modern terms",
    "nth": 1,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "sweep",
    "id": "board",
-   "title": "The Packers sweep to the right. Both guards pull, and the st",
+   "title": "The Packers sweep to the right",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "wishbone",
    "id": "board",
-   "title": "The inside veer: the dive back goes right, and the defensive",
+   "title": "The inside veer",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "afl",
    "id": "board",
-   "title": "Gillman's Chargers against man coverage with one free safety",
+   "title": "Gillman's Chargers against man coverage with one free safety, ringed",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "namath",
    "id": "board",
-   "title": "A check at the line, drawn in general terms from the Jets' p",
+   "title": "A check at the line, drawn in general terms from the Jets' plan",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "toe",
    "id": "scale-guess",
-   "title": "League-wide field goal accuracy in 1967 and in 2013. Source:"
+   "title": "League-wide field goal accuracy in 1967 and in 2013",
+   "purpose": "Guess the size before seeing it, then compare.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "toe",
    "id": "scale",
-   "title": "Field goals made from 50 yards or more, by decade."
+   "title": "Field goals made from 50 yards or more, by decade",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "seventies",
    "id": "board",
-   "title": "A play-action corner route against Cover 2. The ringed corne",
+   "title": "A play-action corner route against Cover 2",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "threefour",
    "id": "board",
-   "title": "A 3-4 rushing four. Both outside linebackers, ringed, look t",
+   "title": "A 3-4 rushing four",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "coryell",
    "id": "board",
-   "title": "A pressed flanker on a go route. The ringed corner may jam h",
+   "title": "A pressed flanker on a go route",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "coryell",
    "id": "scale",
-   "title": "NFL passing yards per team per game, before and after the 19"
+   "title": "NFL passing yards per team per game, before and after the 1978 rules",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "coryell",
    "id": "board",
-   "title": "Winslow up the seam and the flanker on a deep dig, against t",
+   "title": "Winslow up the seam and the flanker on a deep dig, against two deep safeties",
    "nth": 1,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
@@ -304,371 +372,457 @@
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "rush",
    "id": "board",
-   "title": "Third and 8 against the 46, with six blockers: five linemen ",
+   "title": "Third and 8 against the 46, with six blockers",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "zoneblitz",
    "id": "board",
-   "title": "Third and 6, with both linebackers on the offense's left cro",
+   "title": "Third and 6, with both linebackers on the offense's left crowding the line",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "shoot",
    "id": "board",
-   "title": "The inside receiver on the right runs an option route, with ",
+   "title": "The inside receiver on the right runs an option route, with the nickel back lined up a…",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "tampa",
    "id": "board",
-   "title": "Smash on the right against the Tampa 2. Watch the middle lin",
+   "title": "Smash on the right against the Tampa 2",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "zone",
    "id": "board",
-   "title": "The wide zone to the right, with the back reading the ringed",
+   "title": "The wide zone to the right, with the back reading the ringed end and the linebackers",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "read",
    "id": "board",
-   "title": "The zone read from the shotgun. The line zone-blocks left; t",
+   "title": "The zone read from the shotgun",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "read",
    "id": "board",
-   "title": "Inside zone to the right with a slant by the slot. The quart",
+   "title": "Inside zone to the right with a slant by the slot",
    "nth": 1,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "match",
    "id": "board",
-   "title": "Quarters match: the ringed right safety reads the slot recei",
+   "title": "Quarters match",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "chess",
    "id": "timeline",
-   "title": "How the call reaches the field."
+   "title": "How the call reaches the field",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "chess",
    "id": "coverage",
-   "title": "Pick a coverage and a pass pattern. Red washes are zone defe"
+   "title": "Pick a coverage and a pass pattern",
+   "purpose": "Find the space each coverage leaves.",
+   "now": "Zones, man links and open grass are drawn on the same near-overhead field as the plays."
   },
   {
    "course": "football",
    "lesson": "chess",
    "id": "board",
-   "title": "The same look, two coverages. Both safeties stand deep befor",
+   "title": "The same look, two coverages",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "chess",
    "id": "scale-guess",
-   "title": "How often NFL offenses passed in 2024, by down and yards to "
+   "title": "How often NFL offenses passed in 2024, by down and yards to go",
+   "purpose": "Guess the size before seeing it, then compare.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "fourth",
    "id": "fourth",
-   "title": "Expected points of each choice on fourth down, from NFL play"
+   "title": "Expected points of each choice on fourth down, from NFL play-by-play in the 2023 to…",
+   "purpose": "See when going for it is worth more than kicking.",
+   "now": "A map shows the best choice from every spot on the field."
   },
   {
    "course": "football",
    "lesson": "fourth",
    "id": "scale",
-   "title": "How often NFL teams went for it on fourth and 1 or 2 between"
+   "title": "How often NFL teams went for it on fourth and 1 or 2 between the 40-yard lines, with…",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "fourth",
    "id": "scale",
-   "title": "Kickoffs returned, as a share of all kickoffs, NFL regular s",
-   "nth": 1
+   "title": "Kickoffs returned, as a share of all kickoffs, NFL regular seasons",
+   "nth": 1,
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "fourth",
    "id": "board",
-   "title": "The kickoff as played since 2025. The blue line is the recei",
+   "title": "The kickoff as played since 2025",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "filmroom",
    "id": "board",
-   "title": "Single-wing power off tackle. You are the tailback: watch th",
+   "title": "Single-wing power off tackle",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "filmroom",
    "id": "board",
-   "title": "The Packers sweep. You are the halfback: read the tight end'",
+   "title": "The Packers sweep",
    "nth": 1,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "filmroom",
    "id": "board",
-   "title": "Inside zone with a slant behind the ringed nickel back. You ",
+   "title": "Inside zone with a slant behind the ringed nickel back",
    "nth": 2,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "filmroom",
    "id": "board",
-   "title": "A zone blitz against a hot route. You are the quarterback, w",
+   "title": "A zone blitz against a hot route",
    "nth": 3,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "filmroom",
    "id": "board",
-   "title": "Smash. You are the quarterback: watch the ringed cornerback.",
+   "title": "Smash",
    "nth": 4,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "filmroom",
    "id": "board",
-   "title": "Quarters match. You are the ringed safety, reading the slot.",
+   "title": "Quarters match",
    "nth": 5,
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "filmroom",
    "id": "tree",
-   "title": "The offensive family tree, filled in. Each later system borr"
+   "title": "The offensive family tree, filled in",
+   "purpose": "Trace which offense came from which.",
+   "now": "Same branches, with the notes beside the names."
   },
   {
    "course": "football",
    "lesson": "allrounders",
    "id": "scale",
-   "title": "The most points scored by one player in an NFL game."
+   "title": "The most points scored by one player in an NFL game",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "allrounders",
    "id": "timeline",
-   "title": "Two iron men and the end of the two-way game."
+   "title": "Two iron men and the end of the two-way game",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "runners",
    "id": "scale",
-   "title": "Four holders of the NFL career rushing record and their care"
+   "title": "Four holders of the NFL career rushing record and their career totals",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "trenches",
    "id": "timeline",
-   "title": "Two tackles and the rules they blocked under."
+   "title": "Two tackles and the rules they blocked under",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "defenders",
    "id": "scale",
-   "title": "Career interceptions of Wilson, Wood and three other Hall of"
+   "title": "Career interceptions of Wilson, Wood and three other Hall of Fame defensive backs whose…",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "icebowl",
    "id": "timeline-live",
-   "title": "The last drive, from 4:50 left at the Green Bay 32 to the to",
+   "title": "The last drive, from 4:50 left at the Green Bay 32 to the touchdown with about 13…",
    "states": [
     "set(0,3)",
     "set(0,6)",
     "set(0,7)"
-   ]
+   ],
+   "purpose": "Follow the last drive yard by yard against the clock.",
+   "now": "Every play is on the field with its gain; the gains add up to the drive."
   },
   {
    "course": "football",
    "lesson": "bidding",
    "id": "timeline",
-   "title": "Seven years of competing drafts, from the AFL's first to the"
+   "title": "Seven years of competing drafts, from the AFL's first to the merger",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "immaculate",
    "id": "board",
-   "title": "The Immaculate Reception, reconstructed from the broadcast. ",
+   "title": "The Immaculate Reception, reconstructed from the broadcast",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "immaculate",
    "id": "timeline",
-   "title": "The Immaculate Reception and what followed."
+   "title": "The Immaculate Reception and what followed",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   },
   {
    "course": "football",
    "lesson": "holyroller",
    "id": "board",
-   "title": "The Holy Roller, reconstructed. The two pills run the same m",
+   "title": "The Holy Roller, reconstructed",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "musiccity",
    "id": "board",
-   "title": "The Music City Miracle, reconstructed. The kicking team is d",
+   "title": "The Music City Miracle, reconstructed",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "helmet",
    "id": "board",
-   "title": "The Helmet Catch, reconstructed from the broadcast. Tyree's ",
+   "title": "The Helmet Catch, reconstructed from the broadcast",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "helmet",
    "id": "scale",
-   "title": "Points scored per game, 2007 Patriots against the Super Bowl"
+   "title": "Points scored per game, 2007 Patriots against the Super Bowl XLII result",
+   "purpose": "Compare the sizes at a glance.",
+   "now": "Same bars and numbers, in larger type."
   },
   {
    "course": "football",
    "lesson": "phillyspecial",
    "id": "board",
-   "title": "The Philly Special, reconstructed. Foles walks up from the s",
+   "title": "The Philly Special, reconstructed",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "minneapolis",
    "id": "board",
-   "title": "The Minneapolis Miracle, reconstructed. Stefon Diggs runs up",
+   "title": "The Minneapolis Miracle, reconstructed",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "legion",
    "id": "board",
-   "title": "Seattle's Cover 3 against Four Verticals. The ringed strong ",
+   "title": "Seattle's Cover 3 against Four Verticals",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "beastquake",
    "id": "board",
-   "title": "The Beast Quake, reconstructed: 17 Power to the left, with M",
+   "title": "The Beast Quake, reconstructed",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "xlix",
    "id": "board",
-   "title": "Second and goal at the 1, reconstructed. Kearse and Lockette",
+   "title": "Second and goal at the 1, reconstructed",
    "states": [
     "set(0,1.2)",
     "set(0,9)"
-   ]
+   ],
+   "purpose": "Watch the ringed defender (or key), and work out why the ball goes where it does.",
+   "now": "Seen from nearly overhead, with every player’s path drawn before the snap and hash marks, yard lines and numbers kept."
   },
   {
    "course": "football",
    "lesson": "donjames",
    "id": "timeline",
-   "title": "Don James as a head coach, 1971 to 1993."
+   "title": "Don James as a head coach, 1971 to 1993",
+   "purpose": "See the gaps between events, and what came before what.",
+   "now": "Rows stand level with their dates, colored by kind."
   }
  ]
 }

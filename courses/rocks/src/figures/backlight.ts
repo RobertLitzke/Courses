@@ -89,7 +89,7 @@ export const backlightFigure = figure(['find'], (_ctx, t) => {
       if (s.taken) continue;
       // The shadow falls away from the sun.
       c.save();
-      c.translate(s.x - right * s.rx * 0.8, s.y + s.ry * 0.35 + ahead * s.ry * 0.8);
+      c.translate(s.x - right * s.rx * 0.8, s.y + s.ry * 0.35 + Math.max(-0.1, ahead) * s.ry * 0.8);
       c.fillStyle = fade('#22161f', 0.42);
       c.beginPath(); c.ellipse(0, 0, s.rx * 1.02, s.ry * 0.85, 0, 0, 7); c.fill();
       c.restore();
@@ -101,7 +101,7 @@ export const backlightFigure = figure(['find'], (_ctx, t) => {
       // Lit on the side the sun is on; a stone against the light shows its dark side.
       const lit = mixHex(s.fill, '#fff1d6', 0.3);
       const dark = mixHex(s.fill, '#1c1420', 0.3 + 0.42 * Math.max(0, ahead));
-      const body = c.createRadialGradient(right * s.rx * 0.5, -ahead * s.ry * 0.7, 1, 0, 0, s.rx * 1.35);
+      const body = c.createRadialGradient(right * s.rx * 0.5, -s.ry * (0.45 + 0.3 * Math.max(0, ahead)), 1, 0, 0, s.rx * 1.35);
       body.addColorStop(0, shine > 0.05 ? mix(lit, '#fff0b8', shine) : lit);
       body.addColorStop(0.55, mix(mixHex(s.fill, dark, 0.35 + 0.45 * Math.max(0, ahead)), '#ffa63d', shine));
       body.addColorStop(1, mix(dark, '#d9622b', shine * 0.9));

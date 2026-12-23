@@ -175,7 +175,7 @@ export const cutFigure = figure(['back'], (_ctx, t) => {
     const leaks = fates.filter((v) => v === 'leak').length;
     const lost = 5 - back - leaks;
     const h = Math.tan(rad(p));
-    const key = (y: number, color: string, count: number, text: string) => [svg('line', { x1: 272, x2: 290, y1: y - 4, y2: y - 4, stroke: color, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: count ? 1 : 0.35 }), cream(297, y, `${count} ${text}`, { as: count ? 'name' : 'note', color: count ? color : '#8d82a3' })];
+    const key = (y: number, color: string, count: number, text: string) => [svg('line', { x1: 262, x2: 280, y1: y - 4, y2: y - 4, stroke: color, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: count ? 1 : 0.35 }), cream(287, y, `${count} ${text}`, { as: count ? 'name' : 'note', color: count ? color : '#8d82a3' })];
     // For each material, the angles at which every ray comes back, with a marker at this one.
     const S = (v: number) => 96 + ((v - 30) / 25) * 288;
     const rows = MATERIALS.flatMap((m, i) => {
@@ -186,7 +186,7 @@ export const cutFigure = figure(['back'], (_ctx, t) => {
     redraw(g,
       cream(12, 24, `${name}, cut at ${p}°`, { as: 'title' }),
       ...key(66, HUE.back, back, 'back to the eye'), ...key(86, HUE.leak, leaks, 'out the back'), ...key(106, HUE.lost, lost, 'trapped inside'),
-      cream(272, 140, `critical angle ${Math.round(critical(n))}°`), pale(272, 156, 'any flatter hit is'), pale(272, 170, 'reflected, not let out'),
+      cream(262, 140, `critical angle ${Math.round(critical(n))}°`), pale(262, 156, 'any flatter hit is'), pale(262, 170, 'reflected, not let out'),
       svg('path', { d: `M${X(-1) + 30},${top} A30,30 0 0 1 ${X(-1) + 30 * Math.cos(rad(p))},${top + 30 * Math.sin(rad(p))}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2 }), cream(Math.max(8, X(-0.72)), Y(-h * 0.5) + 26, `${p}°`, { anchor: 'middle' }),
       cream(12, 252, 'angles that send every ray back'), ...rows,
       svg('line', { x1: S(p), x2: S(p), y1: 262, y2: 315, stroke: '#ffffff', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),

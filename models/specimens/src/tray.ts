@@ -82,32 +82,39 @@ export function benchWord(test: TestId, value: string): string {
 const SAID: Partial<Record<TestId, string>> = { wet: 'Wet', lens: '10x lens', flash: 'Turned' };
 
 /** Labels for dots, moved apart so none overlap: each goes right of its dot (left near the right edge), pushed down past any it would cover, or to the nearest free place above or below when `top` says how high a label may go. */
-export function placeTags<T extends { x: number; y: number; text: string }>(tags: T[], o: { right?: number; letter?: number; line?: number; top?: number } = {}): (T & { lx: number; ly: number; anchor: 'start' | 'end' })[] {
+export function placeTags<T extends { x: number; y: number; text: string }>(tags: T[], o: { right?: number; letter?: number; line?: number; top?: number; bottom?: number; left?: number } = {}): (T & { lx: number; ly: number; anchor: 'start' | 'end' })[] {
   const placed: (T & { lx: number; ly: number; anchor: 'start' | 'end' })[] = [];
   const { right = 392, letter = 5.6, line: gap = 10, top } = o;
   const width = (t: string) => t.length * letter;
   // With room above, a label that can sit beside its own dot goes first, so one that has to move never takes its place.
   const crowded = (t: T) => (top === undefined ? 0 : Number(tags.some((d) => d !== t && Math.abs(d.y - t.y) < gap + 2 && (t.x + 6 + width(t.text) > right + 6 ? d.x < t.x && d.x > t.x - 11 - width(t.text) : d.x > t.x && d.x < t.x + 11 + width(t.text)))));
   for (const t of [...tags].sort((a, b) => crowded(a) - crowded(b) || a.y - b.y || a.x - b.x)) {
-    const anchor: 'start' | 'end' = t.x + 6 + width(t.text) > right + 6 ? 'end' : 'start';
-    const lx = anchor === 'start' ? t.x + 6 : t.x - 6;
+    const first: 'start' | 'end' = t.x + 6 + width(t.text) > right + 6 ? 'end' : 'start';
     const span = (x: number, a: 'start' | 'end', w: number) => (a === 'start' ? [x, x + w] : [x - w, x]);
-    let ly = t.y + 3;
-    const [l0, l1] = span(lx, anchor, width(t.text));
-    const taken = (at: number) => {
-      const hit = placed.find((p) => {
-        const [p0, p1] = span(p.lx, p.anchor, width(p.text));
-        return p0 < l1 && l0 < p1 && Math.abs(p.ly - at) < gap;
-      });
-      const dot = tags.find((d) => d.x > l0 - 5 && d.x < l1 + 5 && Math.abs(d.y - (at - 3)) < (top === undefined ? gap - 3 : gap + 2));
-      return hit ? hit.ly + gap : dot ? at + gap : null;
+    const side = (anchor: 'start' | 'end') => {
+      const lx = anchor === 'start' ? t.x + 6 : t.x - 6;
+      const [l0, l1] = span(lx, anchor, width(t.text));
+      const taken = (at: number) => {
+        const hit = placed.find((p) => {
+          const [p0, p1] = span(p.lx, p.anchor, width(p.text));
+          return p0 < l1 && l0 < p1 && Math.abs(p.ly - at) < gap;
+        });
+        const dot = tags.find((d) => d.x > l0 - 5 && d.x < l1 + 5 && Math.abs(d.y - (at - 3)) < (top === undefined ? gap - 3 : gap + 2));
+        return hit ? hit.ly + gap : dot ? at + gap : null;
+      };
+      return { lx, taken, fits: l0 >= (o.left ?? -Infinity) && l1 <= right + 6 };
     };
+    let anchor = first;
+    let { lx, taken } = side(first);
+    let ly = t.y + 3;
     if (top === undefined) {
       for (let tries = 0, next = taken(ly); next !== null && tries < 30; tries++, next = taken(ly)) ly = next;
     } else {
-      // With room above as well, take the nearest free place either way.
-      const near = Array.from({ length: 80 }, (_, i) => t.y + 3 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 2).find((at) => at >= top && taken(at) === null);
-      ly = near ?? ly;
+      // With room above as well, take the nearest free place either way, on whichever side of the dot has one nearer.
+      const spots = Array.from({ length: 160 }, (_, i) => t.y + 3 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 2).filter((at) => at >= top && at <= (o.bottom ?? Infinity));
+      const best = (['start', 'end'] as const).map((a) => ({ a, ...side(a) })).filter((s) => s.fits || s.a === first).map((s) => ({ ...s, at: spots.find((at) => s.taken(at) === null) })).filter((s) => s.at !== undefined)
+        .sort((p, q) => Math.abs(p.at! - t.y - 3) + (p.a === first ? 0 : 8) - Math.abs(q.at! - t.y - 3) - (q.a === first ? 0 : 8))[0];
+      if (best) [anchor, lx, taken, ly] = [best.a, best.lx, best.taken, best.at!];
     }
     placed.push({ ...t, lx, ly, anchor });
   }
@@ -264,7 +271,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
         parts.push(svg('circle', { cx: px(h), cy: py(g), r: chosen || truth ? 6 : 4.4, fill: out && !chosen && !truth ? 'none' : color, stroke: out ? '#9a8ca8' : '#2b2340', 'stroke-width': 1.2 }));
         if (!out || chosen || truth) tags.push({ x: px(h), y: py(g), text: shortName(s.name), fill: color });
       }
-      for (const tg of placeTags(tags, { right: box.x1 - 4, letter: 7, line: many ? 13.5 : 15, top: box.y0 + 14 })) {
+      for (const tg of placeTags(tags, { right: box.x1 - 4, letter: 7, line: many ? 13.5 : 15, top: box.y0 + 14, bottom: box.y1 - 4, left: box.x0 })) {
         if (Math.abs(tg.ly - 3 - tg.y) > 5) parts.push(line(tg.x, tg.y, tg.anchor === 'end' ? tg.lx + 1 : tg.lx - 1, tg.ly - 3, '#cdbfd6', 1));
         parts.push(words(tg.lx + (tg.anchor === 'end' ? -2 : 2), tg.ly + 1, tg.text, { anchor: tg.anchor, color: tg.fill }));
       }
