@@ -21,3 +21,15 @@ body{margin:0;background:#17110f;color:#f6ead6;font:16px/1.55 system-ui,-apple-s
 .kind{display:inline-block;font-weight:700;padding:1px 9px;border-radius:99px;border:1px solid currentColor;margin-right:4px}.kind.marquee{background:#f0b25a;color:#2a1a10;border-color:#f0b25a}
 .jump{max-width:616px;margin:0 auto;padding:0 16px 18px;display:flex;flex-wrap:wrap;gap:4px 14px}
 .jump a{color:#f0c890;padding:6px 0}
+
+.course .look { max-width: 604px; margin: 10px auto 0; color: var(--text); }
+.look summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+.look dl { margin: 0 0 6px; display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 6px 12px; font-size: .95rem; }
+.look dt { font-weight: 700; }
+.look dd { margin: 0; }
+.note { display: block; margin: 12px auto 0; color: var(--text); font-size: .92rem; }
+.note textarea, .end textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 10px 12px; font: 16px/1.4 var(--font, system-ui); color: #241a16; background: #fffaf0; border: 0; border-radius: 10px; resize: vertical; }
+.end { max-width: 616px; margin: 0 auto; padding: 30px 16px 60px; }
+.end h2 { font: 700 1.6rem/1.1 Fraunces, Georgia, serif; }
+.end button { font: 700 1rem/1 inherit; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #f0b25a; color: #241a16; cursor: pointer; }
+.band details.look { margin-top: 8px; padding: 0 6px; color: var(--text); }
