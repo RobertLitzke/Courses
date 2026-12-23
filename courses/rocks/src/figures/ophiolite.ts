@@ -5,53 +5,51 @@
 
 import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, line, still } from 'didactics/draw';
-import { COL } from './kit';
+import { DUSK, cream, mix, pale, still } from './art';
 
 const W = 400;
-const H = 340;
+const H = 412;
 
 export function ophioliteStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, H);
+  const { node, svg: s } = still(W, H, DUSK);
   const rng = makeRng(11);
-  const x0 = 40;
-  const w = 150;
-  const top = 70;
-  const layers: { h: number; fill: string; name: string; sub: string }[] = [
-    { h: 14, fill: '#8a6a4a', name: 'sea-floor mud and chert', sub: 'umber, and plankton silica' },
-    { h: 56, fill: '#3e3f3c', name: 'pillow lava', sub: 'basalt that erupted under water' },
-    { h: 56, fill: '#4a4b46', name: 'sheeted dykes', sub: 'the feeders, side by side' },
-    { h: 70, fill: '#5d5f55', name: 'gabbro', sub: 'the magma chamber, slowly cooled' },
-    { h: 56, fill: '#3f5c3c', name: 'peridotite, now serpentinite', sub: 'the mantle below the crust' },
+  const [x0, w, top] = [16, 176, 96];
+  const layers: { h: number; fill: string; name: string; subs: string[] }[] = [
+    { h: 20, fill: '#a5825a', name: 'sea-floor mud and chert', subs: ['umber and plankton silica'] },
+    { h: 68, fill: '#333a3c', name: 'pillow lava', subs: ['basalt that erupted', 'under water'] },
+    { h: 66, fill: '#4d5557', name: 'sheeted dikes', subs: ['the cracks that fed the', 'lava, side by side'] },
+    { h: 78, fill: '#6d7168', name: 'gabbro', subs: ['the magma chamber,', 'cooled slowly'] },
+    { h: 66, fill: '#3f6a49', name: 'peridotite, now', subs: ['serpentinite: the mantle', 'below the crust'] },
   ];
+  s.append(cream(12, 24, 'Old ocean floor, now on land', { as: 'title' }), svg('clipPath', { id: 'ophio' }, svg('rect', { x: x0, y: 40, width: w, height: 354, rx: 6 })));
+  const g = svg('g', { 'clip-path': 'url(#ophio)' }, svg('rect', { x: x0, y: 40, width: w, height: top - 40, fill: '#2b5a7c' }), svg('rect', { x: x0, y: 40, width: w, height: 22, fill: '#3b7296' }));
+  s.append(g, pale(x0 + 8, 56, 'sea water', { color: '#d3e7f3' }));
   let y = top;
   layers.forEach((L, i) => {
-    s.append(svg('rect', { x: x0, y, width: w, height: L.h, fill: L.fill, stroke: COL.ink, 'stroke-width': 0.8 }));
-    if (i === 1) {
-      // Pillows.
-      for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) {
-        const cx = x0 + 14 + c * 25 + (r % 2) * 12;
-        const cy = y + 10 + r * 18;
-        if (cx < x0 + w - 8) s.append(svg('ellipse', { cx, cy, rx: 12, ry: 8, fill: '#4c4d48', stroke: '#26211d', 'stroke-width': 0.8 }));
-      }
-    } else if (i === 2) {
-      for (let k = 0; k < 15; k++) s.append(line(x0 + 6 + k * 10, y, x0 + 6 + k * 10, y + L.h, '#2f302c', 1.2));
-    } else if (i === 3) {
-      for (let k = 0; k < 160; k++) s.append(svg('circle', { cx: x0 + 3 + rng() * (w - 6), cy: y + 3 + rng() * (L.h - 6), r: 1.4, fill: rng() < 0.5 ? '#e6e2d6' : '#26342b' }));
-    } else if (i === 4) {
-      for (let k = 0; k < 9; k++) s.append(svg('path', { d: `M${x0},${y + 6 + k * 6} q40,${(rng() - 0.5) * 10} 75,0 t75,0`, fill: 'none', stroke: '#6f8f5a', 'stroke-width': 1 }));
+    g.append(svg('rect', { x: x0, y, width: w, height: L.h + 1, fill: L.fill }));
+    if (i === 0) for (let k = 0; k < 3; k++) g.append(svg('path', { d: `M${x0},${y + 5 + k * 6} q44,${k % 2 ? 3 : -3} 88,0 t88,0`, fill: 'none', stroke: '#7d5f3d', 'stroke-width': 1.2 }));
+    if (i === 1) for (let r = 0; r < 4; r++) for (let c = -1; c < 7; c++) {
+      const [cx, cy, rx] = [x0 + 14 + c * 29 + (r % 2) * 15, y + 8 + r * 18, 14.5 + rng() * 2];
+      g.append(svg('ellipse', { cx, cy, rx, ry: 10, fill: '#22282a' }), svg('ellipse', { cx, cy: cy - 0.8, rx: rx - 2, ry: 8, fill: '#596467' }), svg('ellipse', { cx: cx - 3, cy: cy - 3, rx: 6, ry: 2.6, fill: '#7d898c', opacity: 0.7 }));
     }
-    const ly = y + L.h / 2;
-    s.append(line(x0 + w + 4, ly, 228, ly, COL.soft, 1), label(232, ly - 2, L.name, { bold: true, size: 'small' }), label(232, ly + 11, L.sub, { size: 'small', soft: true }));
+    if (i === 2) for (let k = 0, x = x0; x < x0 + w; k++) { const d = 7 + rng() * 8; g.append(svg('rect', { x, y, width: d, height: L.h, fill: ['#444c4e', '#5b6466', '#4f585a'][k % 3] }), svg('rect', { x, y, width: 1.6, height: L.h, fill: '#2b3133' })); x += d; }
+    if (i === 3) for (let k = 0; k < 330; k++) {
+      const [x, q, r] = [x0 + rng() * w, y + 2 + rng() * (L.h - 4), 1.8 + rng() * 2.2];
+      g.append(svg('path', { d: `M${x - r},${q} l${r},${-r * 0.8} l${r},${r * 0.7} l${-r * 0.8},${r} Z`, fill: rng() < 0.5 ? '#e2decf' : '#2c3431' }));
+    }
+    if (i === 4) for (let k = 0; k < 11; k++) g.append(svg('path', { d: `M${x0},${y + 4 + k * 6.4} q40,${(rng() - 0.5) * 13} 88,0 t88,${(rng() - 0.5) * 6}`, fill: 'none', stroke: k % 3 ? '#5f9366' : '#b9d9a8', 'stroke-width': 1.4, opacity: 0.8 }));
+    const ly = y + L.h / 2 - (i === 0 ? 4 : i === 1 ? 8 : 14);
+    s.append(svg('line', { x1: x0 + w + 4, x2: 212, y1: y + L.h / 2, y2: ly, stroke: '#fbeedb', 'stroke-width': 1.2 }), cream(217, ly + 4, L.name), ...L.subs.map((t, n) => pale(217, ly + 19 + n * 14, t)));
     y += L.h;
   });
-  // The ore lens at the top of the lavas, with a chimney.
-  const oy = top + 14;
-  s.append(svg('path', { d: `M${x0 + 70},${oy} q20,22 46,0 Z`, fill: '#b8963a', stroke: COL.ink, 'stroke-width': 0.8 }));
-  s.append(svg('path', { d: `M${x0 + 90},${oy} l3,-16 l4,0 l3,16 Z`, fill: '#2a2622', stroke: COL.ink, 'stroke-width': 0.6 }));
-  s.append(svg('path', { d: `M${x0 + 95},${oy - 17} q-4,-8 2,-14 q6,-6 0,-12`, fill: 'none', stroke: '#5a5550', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.6 }));
-  s.append(line(x0 + 116, oy + 6, 228, top - 32, COL.soft, 1), label(232, top - 34, 'copper ore', { bold: true, size: 'small', fill: '#8a6a1a' }), label(232, top - 21, 'from a sea-floor hot spring', { size: 'small', soft: true }));
-  s.append(label(16, 18, 'Old ocean floor on land', { bold: true }));
-  s.append(label(x0 + w / 2, H - 6, 'a few kilometres from top to bottom', { size: 'small', soft: true, anchor: 'middle' }));
+  // Water drawn down through the hot rock, back up at the chimney, leaving the ore.
+  const [ox, oy] = [x0 + 96, top + 20];
+  const flow = (d: string, c: string) => svg('path', { d, fill: 'none', stroke: c, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': '1 5' });
+  g.append(flow(`M${ox - 66},${top - 6} C${ox - 70},${oy + 70} ${ox - 40},${oy + 104} ${ox - 10},${oy + 92} C${ox},${oy + 70} ${ox},${oy + 40} ${ox},${oy + 24}`, '#ffb37a'), flow(`M${ox + 62},${top - 6} C${ox + 66},${oy + 70} ${ox + 40},${oy + 104} ${ox + 10},${oy + 92} C${ox + 2},${oy + 70} ${ox + 2},${oy + 40} ${ox + 2},${oy + 24}`, '#ffb37a'));
+  g.append(svg('path', { d: `M${ox - 32},${oy - 4} Q${ox},${oy - 14} ${ox + 32},${oy - 4} Q${ox + 18},${oy + 24} ${ox},${oy + 26} Q${ox - 18},${oy + 24} ${ox - 32},${oy - 4} Z`, fill: '#d9a93a' }), svg('path', { d: `M${ox - 22},${oy + 2} Q${ox},${oy - 6} ${ox + 20},${oy + 1}`, fill: 'none', stroke: '#fbe08a', 'stroke-width': 2.4 }),
+    svg('path', { d: `M${ox - 8},${oy - 8} L${ox - 4},${oy - 34} L${ox + 4},${oy - 34} L${ox + 8},${oy - 8} Z`, fill: '#1d1a20' }),
+    ...[0, 1, 2].map((k) => svg('path', { d: `M${ox},${oy - 36} q${-7 - k * 3},-12 ${2 + k * 2},-20 q${9 + k * 2},-7 ${k * 5},-16`, fill: 'none', stroke: mix('#1d1a20', '#6a7d8a', k * 0.3), 'stroke-width': 7 - k * 1.5, 'stroke-linecap': 'round', opacity: 0.6 })));
+  s.append(svg('line', { x1: ox + 24, y1: oy, x2: 212, y2: 56, stroke: '#ffd257', 'stroke-width': 1.4 }), cream(217, 58, 'copper ore', { as: 'title', color: '#ffd257' }), pale(217, 74, 'left by a hot spring'));
+  s.append(pale(x0 + w / 2, H - 5, 'a few miles from top to bottom', { anchor: 'middle' }));
   return { node };
 }

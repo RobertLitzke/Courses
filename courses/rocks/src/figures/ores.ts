@@ -15,12 +15,13 @@
 // formations shaded.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { COL, figure, guessFirst, slider } from './kit';
+import { DUSK, cream, frame, ink, mix, pale, soft, still } from './art';
 
 const W = 400;
-const H = 250;
+const H = 300;
 
 /** Dollars to mine and process one tonne of rock. */
 export const COST = 20;
@@ -56,31 +57,33 @@ export const cutoffFigure = figure(['price'], (_ctx, t) => {
   const start = 3;
   let price = start;
   let guessed = false;
-  const x0 = 16;
-  const y0 = 56;
-  const bw = 15;
-  const bh = 15;
+  const x0 = 12;
+  const y0 = 54;
+  const bw = 15.65;
+  const bh = 16;
 
   const paint = () => {
     const cut = cutoff(price);
     let ore = 0;
     let metal = 0;
-    const parts: SVGElement[] = [label(16, 18, `Copper at $${price} a kilogram`, { bold: true })];
-    parts.push(label(16, 34, `cut-off grade ${cut.toFixed(2)} percent copper`, { size: 'small' }));
-    parts.push(svg('rect', { x: x0, y: y0 - 6, width: COLS * bw, height: 6, fill: '#a8b88a' }));
+    const parts: SVGElement[] = [ink(12, 24, `Copper at $${price} a kilogram`, { as: 'title' }), ink(388, 24, `ore: ${cut.toFixed(2)}% or more`, { anchor: 'end', color: '#a3441a' })];
+    parts.push(svg('rect', { x: x0, y: y0 - 9, width: COLS * bw, height: 9, fill: '#93a76d' }), svg('rect', { x: x0, y: y0, width: COLS * bw, height: ROWS * bh, fill: '#6d6157' }));
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const gr = G[r][c];
       const isOre = gr >= cut;
       if (isOre) { ore++; metal += gr; }
       const k = Math.min(1, gr / 1.3);
-      const fill = isOre ? mix('#f2c58a', '#b4531e', k) : mix('#d9d6cf', '#9a958c', k);
-      parts.push(svg('rect', { x: x0 + c * bw, y: y0 + r * bh, width: bw - 1, height: bh - 1, fill }));
+      const fill = isOre ? mix('#ffd08a', '#b5421a', k) : mix('#d5ccbe', '#968b7e', k);
+      parts.push(svg('rect', { x: x0 + c * bw, y: y0 + r * bh, width: bw - 1.2, height: bh - 1.2, fill }));
     }
-    parts.push(svg('rect', { x: x0, y: y0, width: COLS * bw, height: ROWS * bh, fill: 'none', stroke: COL.ink, 'stroke-width': 0.6 }));
     const avg = ore ? metal / ore : 0;
-    parts.push(svg('rect', { x: x0, y: 214, width: 12, height: 10, fill: '#cf7a3a' }), label(x0 + 18, 223, 'ore: pays to mine', { size: 'small' }));
-    parts.push(svg('rect', { x: 150, y: 214, width: 12, height: 10, fill: '#bdb9b1' }), label(168, 223, 'waste: costs more than it yields', { size: 'small' }));
-    parts.push(label(16, 244, `${ore} of ${ROWS * COLS} blocks are ore, averaging ${avg.toFixed(2)} percent copper`, { size: 'small', soft: true }));
+    // Every grade in the deposit on one scale, cut at the grade that just pays.
+    const X = (v: number) => 12 + (v / 1.4) * 376;
+    const foot = y0 + ROWS * bh;
+    for (let v = 0; v < 1.4; v += 0.05) parts.push(svg('rect', { x: X(v), y: foot + 28, width: X(0.05) - X(0) + 0.4, height: 14, fill: v + 0.025 >= cut ? mix('#ffd08a', '#b5421a', Math.min(1, v / 1.3)) : mix('#d5ccbe', '#968b7e', Math.min(1, v / 1.3)) }));
+    parts.push(svg('line', { x1: X(Math.min(1.4, cut)), x2: X(Math.min(1.4, cut)), y1: foot + 22, y2: foot + 47, stroke: COL.ink, 'stroke-width': 3.4, 'stroke-linecap': 'round' }));
+    parts.push(cut > 0.45 ? ink(12, foot + 21, 'waste: costs more than it yields') : ink(12, foot + 21, 'waste'), ink(388, foot + 21, 'ore: pays to mine', { anchor: 'end', color: '#a3441a' }));
+    parts.push(soft(12, foot + 57, '0%'), soft(388, foot + 57, '1.4% copper', { anchor: 'end' }), ink(200, foot + 77, `${ore} of ${ROWS * COLS} blocks are ore, averaging ${avg.toFixed(2)}% copper`, { anchor: 'middle' }));
     redraw(g, ...parts);
     f.readout.textContent = `Mining and milling a tonne costs about $${COST}. At $${price} a kilogram, a tonne of rock must hold at least ${(cut * 10).toFixed(1)} kg of copper, ${cut.toFixed(2)} percent, to pay for itself. ${price > start ? 'The rock has not changed; the price has turned waste into ore.' : 'Darker blocks are richer.'}`;
     if (guessed && price >= 2 * start) t.done();
@@ -106,29 +109,22 @@ export const cutoffFigure = figure(['price'], (_ctx, t) => {
 });
 
 export function oxygenStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 240);
-  s.append(label(16, 18, 'Oxygen in the air, and when banded iron formed', { bold: true }));
-  const X = (ga: number) => 84 + ((4 - ga) / 4) * 296; // billions of years ago, 4 to 0
-  const Y = (logPal: number) => 190 - ((logPal + 6) / 6) * 140; // log10 of share of today's level, -6 to 0
-  // Banded iron window, mostly 2.8 to 1.8 Ga.
-  s.append(svg('rect', { x: X(2.8), y: 44, width: X(1.8) - X(2.8), height: 146, fill: '#b4531e', opacity: 0.15 }));
-  s.append(label((X(2.8) + X(1.8)) / 2, 58, 'most banded iron', { size: 'small', bold: true, anchor: 'middle', fill: '#8a3a14' }));
-  // Axes.
-  s.append(line(84, 190, 380, 190, COL.soft, 1), line(84, 44, 84, 190, COL.soft, 1));
-  for (const ga of [4, 3, 2, 1, 0]) s.append(label(X(ga), 204, `${ga}`, { size: 'small', anchor: 'middle', soft: true }));
-  s.append(label(232, 220, 'billions of years ago', { size: 'small', anchor: 'middle', soft: true }));
-  for (const [v, txt] of [[0, 'today'], [-2, '1% of today'], [-4, '0.01%'], [-6, 'almost none']] as const) s.append(label(80, Y(v) + 4, txt, { size: 'small', anchor: 'end', soft: true }));
-  // A schematic curve: almost none, a rise about 2.4 Ga, low for a long time, a second rise late.
+  const { node, svg: s } = still(W, 276, DUSK);
+  s.append(cream(12, 24, 'Oxygen in the air, and banded iron', { as: 'title' }));
+  const X = (ga: number) => 88 + ((4 - ga) / 4) * 296; // billions of years ago, 4 to 0
+  const Y = (logPal: number) => 212 - ((logPal + 6) / 6) * 150; // log10 of share of today's level, -6 to 0
+  // Banded iron window, mostly 2.8 to 1.8 billion years ago, drawn as its own red and gray bands.
+  const [b0, b1] = [X(2.8), X(1.8)];
+  for (let i = 0; i < 15; i++) s.append(svg('rect', { x: b0, y: 62 + i * 10, width: b1 - b0, height: 10.4, fill: i % 2 ? '#7c5b63' : '#a8452f', opacity: 0.5 }));
+  s.append(cream((b0 + b1) / 2, 54, 'most banded iron', { anchor: 'middle', color: '#ffb199' }));
+  for (const [v, txt] of [[0, 'today'], [-2, '1% of it'], [-4, '0.01%'], [-6, 'almost none']] as const) s.append(line(88, Y(v), 384, Y(v), '#fbeedb', 0.8, { opacity: v === -6 ? '0.7' : '0.2' }), pale(82, Y(v) + 4, txt, { anchor: 'end' }));
+  for (const ga of [4, 3, 2, 1, 0]) s.append(line(X(ga), 212, X(ga), 217, '#fbeedb', 1.2), pale(X(ga), 231, ga === 0 ? 'now' : String(ga), { anchor: 'middle' }));
+  s.append(pale(236, 247, 'billions of years ago', { anchor: 'middle' }));
+  // A schematic curve: almost none, a rise about 2.4 billion years ago, low for a long time, a second rise late.
   const pts: [number, number][] = [[4, -6], [2.5, -5.8], [2.4, -2.2], [2.0, -1.6], [1.0, -2], [0.8, -1.6], [0.55, -0.6], [0.4, -0.1], [0, 0]];
-  s.append(svg('path', { d: 'M' + pts.map(([a, v]) => `${X(a).toFixed(1)},${Y(v).toFixed(1)}`).join(' L'), fill: 'none', stroke: COL.water, 'stroke-width': 2.4 }));
-  s.append(label(X(2.4) + 6, Y(-3.2), 'the Great Oxidation', { size: 'small', bold: true }), label(X(2.4) + 6, Y(-3.2) + 12, 'about 2.4 billion years ago', { size: 'small', soft: true }));
-  s.append(label(16, 236, 'Schematic: oxygen as a share of today\'s level, on a squeezed scale.', { size: 'small', soft: true }));
+  const path = pts.map(([a, v]) => `${X(a).toFixed(1)},${Y(v).toFixed(1)}`).join(' L');
+  s.append(svg('path', { d: `M${path} L${X(0)},212 L${X(4)},212 Z`, fill: '#6fc3e6', opacity: 0.28 }), svg('path', { d: `M${path}`, fill: 'none', stroke: '#8fdcfb', 'stroke-width': 3.4, 'stroke-linejoin': 'round' }), svg('circle', { cx: X(2.4), cy: Y(-2.2), r: 5, fill: '#ffffff' }));
+  s.append(cream(X(2.4) + 12, Y(-3.4), 'the Great Oxidation', { edge: '#3b2c4a' }), pale(X(2.4) + 12, Y(-3.4) + 16, '2.4 billion years ago', { edge: '#3b2c4a', color: '#eadff0' }));
+  s.append(pale(W / 2, 269, 'Schematic. Each line up is 100 times more oxygen.', { anchor: 'middle' }));
   return { node };
-}
-
-/** Mix two hex colours, `k` of the way from a to b. */
-function mix(a: string, b: string, k: number): string {
-  const p = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
-  const c = [0, 1, 2].map((i) => Math.round(p(a, i) + (p(b, i) - p(a, i)) * k).toString(16).padStart(2, '0'));
-  return `#${c.join('')}`;
 }

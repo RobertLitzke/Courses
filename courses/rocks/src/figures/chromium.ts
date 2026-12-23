@@ -12,8 +12,10 @@
 // Goal 'both': set the field to give ruby's red and emerald's green.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, figure, frame, slider } from './kit';
+import { gem } from './gem-colours';
+import { redraw } from 'didactics/draw';
+import { COL, figure, slider } from './kit';
+import { CREAM, DUSK, cream, frame, mix, pale } from './art';
 
 /** The two absorption bands' centres (nm) for a field strength from 0 (emerald) to 1 (ruby). */
 export const bands = (field: number): [number, number] => [610 - 55 * field, 430 - 25 * field];
@@ -47,8 +49,8 @@ export function colourName(field: number): 'red' | 'green' | 'between' {
 }
 
 const W = 400;
-const H = 200;
-const X0 = 40;
+const H = 262;
+const X0 = 20;
 const X1 = 380;
 const nmX = (nm: number) => X0 + ((nm - 400) / 300) * (X1 - X0);
 
@@ -65,30 +67,40 @@ export function spectral(nm: number): string {
 }
 
 export const chromiumFigure = figure(['both'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = frame(W, H, 3, DUSK);
   const g = svg('g');
   f.svg.append(g);
   let field = 0.5;
   const seen = { red: false, green: false };
 
   const paint = () => {
-    const parts: SVGElement[] = [label(X0, 18, 'White light in, through a crystal with a trace of chromium', { bold: true })];
-    // The spectrum, dimmed where chromium absorbs.
-    for (let nm = 400; nm < 700; nm += 4) {
-      const tr = transmit(nm, field);
-      parts.push(svg('rect', { x: nmX(nm), y: 34, width: nmX(nm + 4) - nmX(nm) + 0.5, height: 40, fill: spectral(nm) }));
-      parts.push(svg('rect', { x: nmX(nm), y: 34, width: nmX(nm + 4) - nmX(nm) + 0.5, height: 40, fill: '#000', opacity: (1 - tr) * 0.92 }));
-    }
-    parts.push(label(X0, 90, 'violet', { size: 'small', soft: true }), label((X0 + X1) / 2, 90, 'green', { size: 'small', anchor: 'middle', soft: true }), label(X1, 90, 'red', { size: 'small', anchor: 'end', soft: true }));
-    for (const c of bands(field)) parts.push(line(nmX(c), 30, nmX(c), 78, COL.ink, 1, { 'stroke-dasharray': '2 2' }));
-    // The stone, in the colour of what gets through.
+    const parts: SVGElement[] = [];
+    // The chromium atom among its six oxygens, drawn nearer as they pull harder.
+    const [ax, ay] = [74, 78];
+    const far = 47 - 15 * field;
+    const oxygens = [[0, -1], [1, 0], [0, 1], [-1, 0], [0.62, -0.45], [-0.62, 0.45]];
+    for (const [dx, dy] of oxygens) parts.push(svg('line', { x1: ax, y1: ay, x2: ax + dx * far, y2: ay + dy * far, stroke: CREAM, 'stroke-width': 1.5 + 2.5 * field, opacity: 0.45 }));
+    for (const [dx, dy] of oxygens) parts.push(svg('circle', { cx: ax + dx * far, cy: ay + dy * far, r: 9.5, fill: mix(COL.oxygen, '#ffffff', 0.12) }), svg('circle', { cx: ax + dx * far - 3, cy: ay + dy * far - 3, r: 2.6, fill: '#ffffff', opacity: 0.45 }));
+    parts.push(svg('circle', { cx: ax, cy: ay, r: 11, fill: COL.chromium }), cream(ax, ay + 4.5, 'Cr', { anchor: 'middle' }), cream(136, 46, 'chromium', { color: '#8fe0b5' }), cream(136, 63, 'between oxygens', { color: '#f0a8a2' }));
+    // The stone, in the colour of what gets through, and where it stands between the two gems.
     const [r, gg, b] = seenColour(field);
-    const fill = `rgb(${Math.round(r * 200)},${Math.round(gg * 200)},${Math.round(b * 200)})`;
-    parts.push(
-      svg('path', { d: 'M150,110 L250,110 L270,135 L200,190 L130,135 Z', fill, stroke: COL.ink, 'stroke-width': 1.2 }),
-      line(130, 135, 270, 135, 'rgba(255,255,255,0.35)', 1), line(170, 110, 160, 135, 'rgba(255,255,255,0.3)', 1), line(230, 110, 240, 135, 'rgba(255,255,255,0.3)', 1),
-      label(290, 150, 'what gets through', { size: 'small', soft: true }),
-    );
+    // The eye reads the difference between the bands more strongly than their ratio.
+    const hex = (v: number) => Math.round(v ** 2.6 * 215).toString(16).padStart(2, '0');
+    const fill = `#${hex(r)}${hex(gg)}${hex(b * 0.62)}`;
+    parts.push(gem(312, 64, fill, 2.3));
+    const sx = (v: number) => 252 + v * 120;
+    parts.push(svg('line', { x1: sx(0), x2: sx(1), y1: 118, y2: 118, stroke: CREAM, opacity: 0.4 }), svg('circle', { cx: sx(field), cy: 118, r: 4.5, fill: CREAM }),
+      pale(sx(0) - 6, 136, 'emerald', { color: '#8fe0b5' }), pale(sx(1) + 6, 136, 'ruby', { anchor: 'end', color: '#ff9f9f' }));
+    // The light that gets through: a full-height spectrum with the parts chromium takes bitten out.
+    const [base, tall] = [238, 82];
+    parts.push(cream(X0, base - tall - 8, 'light that gets through', { as: 'title' }));
+    for (let nm = 400; nm < 700; nm += 3) {
+      const w = nmX(nm + 3) - nmX(nm) + 0.4;
+      const tr = transmit(nm, field);
+      parts.push(svg('rect', { x: nmX(nm), y: base - tall, width: w, height: tall, fill: spectral(nm), opacity: 0.16 }), svg('rect', { x: nmX(nm), y: base - tall * tr, width: w, height: tall * tr, fill: spectral(nm) }));
+    }
+    for (const c of bands(field)) parts.push(cream(Math.max(X0 + 24, nmX(c)), base - tall + 17, 'taken', { anchor: 'middle' }));
+    parts.push(pale(X0, base + 16, 'violet'), pale(nmX(535), base + 16, 'green', { anchor: 'middle' }), pale(X1, base + 16, 'red', { anchor: 'end' }));
     redraw(g, ...parts);
     const name = colourName(field);
     if (name === 'red') seen.red = true;

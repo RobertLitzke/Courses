@@ -34,7 +34,7 @@ async function row(it, side) {
     if (state) {
       const problem = await page.evaluate(async (s) => {
         const f = document.querySelector('.place');
-        const click = (t) => { const b = [...f.querySelectorAll('button, [role=button], [role=radio]')].find((e) => e.textContent.trim() === t || e.getAttribute('aria-label') === t); if (!b) throw Error(`no button "${t}"`); b.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+        const click = (t) => { const b = [...f.querySelectorAll('button, [role=button], [role=radio]')].find((e) => e.offsetParent && (e.textContent.trim() === t || e.getAttribute('aria-label') === t)); if (!b) throw Error(`no button "${t}"`); b.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
         const set = (n, v) => { const i = f.querySelectorAll('input[type=range]')[n]; if (!i) throw Error(`no slider ${n}`); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); };
         const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         try { await new Function('click', 'set', 'wait', 'f', `return (async () => { ${s} })()`)(click, set, wait, f); } catch (e) { return e.message; }

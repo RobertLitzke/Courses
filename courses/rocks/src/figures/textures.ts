@@ -11,8 +11,9 @@
 
 import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, redraw } from 'didactics/draw';
-import { COL, choices, figure, frame, guessFirst } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, choices, figure, guessFirst } from './kit';
+import { frame, ink, mix, soft } from './art';
 
 export type Texture = 'crystals' | 'grains' | 'aligned';
 export const TEXTURES: Texture[] = ['crystals', 'grains', 'aligned'];
@@ -22,7 +23,7 @@ type Look = { kind: 'cells'; size: number; colours: string[]; weights: number[];
   | { kind: 'grains'; size: [number, number]; colours: string[]; cement: string };
 
 export const SAMPLES: { name: string; texture: Texture; why: string; look: Look }[] = [
-  { name: 'granite', texture: 'crystals', why: 'Pink, white, grey and black crystals fit edge to edge with no gaps: they grew together from a melt.',
+  { name: 'granite', texture: 'crystals', why: 'Pink, white, gray and black crystals fit edge to edge with no gaps: they grew together from a melt.',
     look: { kind: 'cells', size: 26, colours: ['#e3a58e', '#e6e2d6', '#c9cdd0', '#2b2a28'], weights: [0.35, 0.3, 0.25, 0.1] } },
   { name: 'sandstone', texture: 'grains', why: 'Rounded grains of sand sit apart, with paler cement filling the spaces between them.',
     look: { kind: 'grains', size: [6, 10], colours: ['#d8c49a', '#c9b282', '#e2d4b0', '#b89a6a'], cement: '#efe4cc' } },
@@ -36,8 +37,11 @@ export const SAMPLES: { name: string; texture: Texture; why: string; look: Look 
     look: { kind: 'cells', size: 14, colours: ['#b8b2a6', '#d4cfc4', '#9a9488'], weights: [0.4, 0.4, 0.2], stretch: 4, flakes: true } },
 ];
 
-const VW = 300;
-const VH = 200;
+const VW = 376;
+const VH = 186;
+
+/** How long the scale bar is on each sample's view, and what it stands for. */
+const BAR: [number, string][] = [[87, '1 cm'], [64, '2 mm'], [120, '1 cm'], [70, '1 mm'], [56, '2 cm'], [70, '5 mm']];
 
 /** Fill a w×h box at (x0, y0) with four-sided cells of about sx by sy that tile with no gaps, like interlocking crystals; `fill(row)` colours each. */
 export function cells(g: SVGElement, rng: () => number, x0: number, y0: number, w: number, h: number, sx: number, sy: number, fill: (row: number) => string): void {
@@ -48,7 +52,13 @@ export function cells(g: SVGElement, rng: () => number, x0: number, y0: number, 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const pts = [P[r][c], P[r][c + 1], P[r + 1][c + 1], P[r + 1][c]];
-      g.append(svg('polygon', { points: pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill: fill(r), stroke: 'rgba(0,0,0,0.25)', 'stroke-width': sx < 6 ? 0.3 : 0.6 }));
+      g.append(svg('polygon', { points: pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill: fill(r), stroke: 'rgba(0,0,0,0.3)', 'stroke-width': sx < 6 ? 0.3 : 0.7 }));
+      // A crystal big enough to see catches the light on one side.
+      if (sy >= 11) {
+        const [a, b, , d] = pts;
+        const m = [(pts[0][0] + pts[2][0]) / 2, (pts[0][1] + pts[2][1]) / 2];
+        g.append(svg('path', { d: `M${a} L${b} L${m} L${d} Z`, fill: '#ffffff', opacity: 0.16 }));
+      }
     }
   }
 }
@@ -57,6 +67,13 @@ export function pickColour(rng: () => number, colours: string[], weights: number
   let r = rng();
   for (let i = 0; i < colours.length; i++) { r -= weights[i]; if (r <= 0) return colours[i]; }
   return colours[colours.length - 1];
+}
+
+/** A worn grain or pebble, lit from the upper left. */
+export function pebble(x: number, y: number, rx: number, ry: number, turn: number, fill: string): SVGElement {
+  return svg('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)})` },
+    svg('ellipse', { rx, ry, fill, stroke: mix(fill, '#241c18', 0.45), 'stroke-width': 0.9 }),
+    svg('ellipse', { cx: -rx * 0.18, cy: -ry * 0.22, rx: rx * 0.62, ry: ry * 0.5, fill: '#ffffff', opacity: 0.2 }));
 }
 
 /** A lens view of one sample, drawn from a fixed seed. */
@@ -95,15 +112,18 @@ export function drawSample(i: number, x0: number, y0: number): SVGElement[] {
       const y = y0 - 10 + rng() * (VH + 20);
       if (placed.some(([px, py, pr]) => Math.hypot(px - x, py - y) < (pr + r) * 0.92)) continue;
       placed.push([x, y, r]);
-      g.append(svg('ellipse', { cx: x, cy: y, rx: r, ry: r * (0.75 + rng() * 0.25), transform: `rotate(${(rng() * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`, fill: pickColour(rng, L.colours, L.colours.map(() => 1 / L.colours.length)), stroke: 'rgba(0,0,0,0.25)', 'stroke-width': 0.6 }));
+      g.append(pebble(x, y, r, r * (0.75 + rng() * 0.25), rng() * 180, pickColour(rng, L.colours, L.colours.map(() => 1 / L.colours.length))));
     }
   }
   out.push(g, svg('rect', { x: x0, y: y0, width: VW, height: VH, rx: 10, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }));
+  const [len, says] = BAR[i];
+  const by = y0 + VH - 12;
+  out.push(svg('rect', { x: x0 + VW - len - 20, y: by - 20, width: len + 14, height: 26, rx: 5, fill: '#fbf3e2', opacity: 0.92 }), svg('path', { d: `M${x0 + VW - len - 13},${by - 4} v5 h${len} v-5`, fill: 'none', stroke: COL.ink, 'stroke-width': 1.6 }), ink(x0 + VW - len / 2 - 13, by - 6, says, { as: 'note', anchor: 'middle' }));
   return out;
 }
 
 const W = 400;
-const H = 250;
+const H = 252;
 
 export const texturesFigure = figure(['sort'], (_ctx, t) => {
   const f = frame(W, H, 3);
@@ -113,9 +133,11 @@ export const texturesFigure = figure(['sort'], (_ctx, t) => {
   const right = new Set<number>();
 
   const paint = () => {
-    const parts: SVGElement[] = [label(16, 18, `Through the lens: rock ${Math.min(at + 1, SAMPLES.length)} of ${SAMPLES.length}`, { bold: true })];
-    parts.push(...drawSample(Math.min(at, SAMPLES.length - 1), 50, 34));
-    parts.push(label(200, 248, 'magnified, as through a hand lens', { size: 'small', soft: true, anchor: 'middle' }));
+    const i = Math.min(at, SAMPLES.length - 1);
+    const parts: SVGElement[] = [ink(12, 24, 'Which texture?', { as: 'title' }), soft(388, 24, `rock ${i + 1} of ${SAMPLES.length}`, { anchor: 'end' }), ...drawSample(i, 12, 36)];
+    // Once sorted, the rock is named and its clue said in a word or two.
+    if (right.has(i)) parts.push(ink(12, 242, SAMPLES[i].name, { as: 'title' }), soft(388, 242, { crystals: 'crystals fitted edge to edge', grains: 'loose pieces held by cement', aligned: 'everything lies one way' }[SAMPLES[i].texture], { anchor: 'end' }));
+    else parts.push(soft(12, 241, 'Look at the edges, the gaps and the direction.'));
     redraw(g, ...parts);
   };
 
@@ -125,6 +147,7 @@ export const texturesFigure = figure(['sort'], (_ctx, t) => {
     const k = TEXTURES[i];
     if (k === s.texture) {
       right.add(at);
+      paint();
       f.readout.textContent = `Right: ${s.name}. ${s.why}`;
       at += 1;
       if (at >= SAMPLES.length) {
@@ -152,7 +175,7 @@ export const texturesFigure = figure(['sort'], (_ctx, t) => {
     options: TEXTURES.map((k) => TEXTURE_LABEL[k]),
     answer: 0,
     why: [
-      'The coloured pieces fit edge to edge with nothing between them: crystals that grew together.',
+      'The colored pieces fit edge to edge with nothing between them: crystals that grew together.',
       'There is no cement between the pieces; their edges are straight and fitted, not rounded.',
       'The pieces point every way, with no direction to them.',
     ],

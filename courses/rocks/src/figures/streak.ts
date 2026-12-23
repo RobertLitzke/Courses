@@ -9,16 +9,17 @@
 // Goal 'rub': after the guess, rub three minerals, one of which leaves none.
 
 import { svg } from 'didactics/dom';
-import { label, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { species } from 'specimens/species';
 import { expected, streakName } from 'specimens/tests';
 import { drawStone } from 'specimens/look';
-import { COL, choices, figure, frame, guessFirst } from './kit';
+import { COL, choices, figure, guessFirst } from './kit';
+import { frame, ink, soft } from './art';
 
 export const STREAK_MINERALS = ['hematite', 'pyrite', 'gold', 'magnetite', 'limonite', 'malachite', 'quartz', 'ruby'] as const;
 
 const W = 400;
-const H = 180;
+const H = 250;
 
 export const streakFigure = figure(['rub'], (_ctx, t) => {
   const f = frame(W, H, 3);
@@ -32,15 +33,30 @@ export const streakFigure = figure(['rub'], (_ctx, t) => {
     const sp = species(STREAK_MINERALS[at]);
     const r = expected(sp, 'streak');
     const parts: SVGElement[] = [
-      drawStone(sp.look, { cx: 80, cy: 100, size: 110, seed: 3 + at }),
-      label(80, 172, sp.name, { anchor: 'middle', bold: true }),
-      svg('rect', { x: 170, y: 50, width: 210, height: 100, rx: 6, fill: '#f7f5ef', stroke: COL.soft, 'stroke-width': 1 }),
-      label(275, 40, 'unglazed porcelain', { anchor: 'middle', size: 'small', soft: true }),
+      svg('ellipse', { cx: 82, cy: 146, rx: 58, ry: 9, fill: COL.ink, opacity: 0.18 }),
+      drawStone(sp.look, { cx: 82, cy: 92, size: 116, seed: 3 + at }),
+      ink(82, 24, sp.name, { as: 'title', anchor: 'middle' }),
+      svg('rect', { x: 172, y: 44, width: 212, height: 106, rx: 7, fill: '#cfc4ae' }),
+      svg('rect', { x: 170, y: 38, width: 212, height: 106, rx: 7, fill: '#faf8f1' }),
+      soft(276, 24, 'unglazed porcelain', { anchor: 'middle' }),
     ];
-    if (open && rubbed.has(sp.id)) {
-      if (sp.streak) parts.push(svg('path', { d: 'M190,110 q40,-18 80,-4 t90,-6', fill: 'none', stroke: sp.streak, 'stroke-width': 12, 'stroke-linecap': 'round', opacity: 0.85 }));
-      else parts.push(svg('path', { d: 'M190,108 q40,-14 80,-2 t90,-4', fill: 'none', stroke: COL.soft, 'stroke-width': 1, opacity: 0.8 }));
-    }
+    const smear = (x: number, y: number, k: number, color: string | null) => color
+      ? svg('g', { fill: 'none', 'stroke-linecap': 'round' },
+        svg('path', { d: `M${x},${y} q${40 * k},${-18 * k} ${80 * k},${-4 * k} t${90 * k},${-6 * k}`, stroke: color, 'stroke-width': 15 * k, opacity: 0.55 }),
+        svg('path', { d: `M${x + 3 * k},${y - 2 * k} q${40 * k},${-17 * k} ${76 * k},${-4 * k} t${84 * k},${-5 * k}`, stroke: color, 'stroke-width': 8 * k, opacity: 0.8 }))
+      : svg('path', { d: `M${x},${y} q${40 * k},${-14 * k} ${80 * k},${-2 * k} t${90 * k},${-4 * k}`, fill: 'none', stroke: COL.soft, 'stroke-width': 1.2 });
+    const done = open && rubbed.has(sp.id);
+    if (done) parts.push(smear(190, 100, 1, sp.streak));
+    parts.push(ink(276, 134, done ? (sp.streak ? streakName(sp.streak) : 'no powder: a scratch') : 'not rubbed yet', { anchor: 'middle', color: done ? COL.ink : COL.soft }));
+    // Every mineral rubbed so far, the lump over its powder, to compare.
+    parts.push(ink(14, 176, 'lump', { as: 'name' }), ink(14, 222, 'powder', { as: 'name' }));
+    [...rubbed].forEach((id, i) => {
+      const q = species(id);
+      const x = 88 + i * 41;
+      parts.push(drawStone(q.look, { cx: x, cy: 172, size: 34, seed: 3 + STREAK_MINERALS.indexOf(id as (typeof STREAK_MINERALS)[number]) }), svg('rect', { x: x - 17, y: 205, width: 34, height: 24, rx: 4, fill: '#faf8f1' }), smear(x - 12, 219, 0.14, q.streak));
+      if (id === sp.id) parts.push(svg('rect', { x: x - 20, y: 150, width: 40, height: 84, rx: 6, fill: 'none', stroke: COL.you, 'stroke-width': 2 }));
+    });
+    if (!rubbed.size) parts.push(soft(88, 200, 'each one you rub is kept here'));
     redraw(g, ...parts);
     if (!open) return;
     f.readout.textContent = rubbed.has(sp.id)

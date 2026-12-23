@@ -12,8 +12,9 @@
 
 import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, slider } from './kit';
+import { frame, ink, mix, soft } from './art';
 
 export const GRADES = ['a few km down', 'deeper and warmer', 'deep and hot', 'near melting'];
 
@@ -23,7 +24,7 @@ export function rockAt(squeeze: number, grade: number): string {
 }
 
 const W = 400;
-const H = 250;
+const H = 262;
 
 export const squeezeFigure = figure(['grade'], (_ctx, t) => {
   const f = frame(W, H, 3);
@@ -36,45 +37,59 @@ export const squeezeFigure = figure(['grade'], (_ctx, t) => {
   const paint = () => {
     const rng = makeRng(13);
     const name = rockAt(sq, grade);
-    const cx = 140;
-    const cy = 130;
-    const w = 220 * (1 - 0.3 * sq);
-    const h = 140 * (1 + 0.15 * sq);
+    const cx = 136;
+    const cy = 148;
+    const [w0, h0] = [196, 134];
+    const w = w0 * (1 - 0.3 * sq);
+    const h = (w0 * h0) / w;
     const x0 = cx - w / 2;
     const y0 = cy - h / 2;
-    const parts: SVGElement[] = [];
-    // Bedding: horizontal bands.
+    const lined = sq >= 0.3;
+    const parts: SVGElement[] = [svg('rect', { x: x0 + 2, y: y0 + 5, width: w, height: h, fill: COL.ink, opacity: 0.2 })];
+    // The beds, fading as heat makes the rock over.
     const beds = 6;
-    for (let i = 0; i < beds; i++) parts.push(svg('rect', { x: x0, y: y0 + (i * h) / beds, width: w, height: h / beds, fill: i % 2 ? '#6f6a64' : '#7d776f' }));
+    const [light, dark] = [['#a08e7a', '#837261'], ['#8f8c87', '#7d7a75'], ['#a39c90', '#958e82'], ['#b9ada0', '#b3a799']][grade];
+    for (let i = 0; i < beds; i++) parts.push(svg('rect', { x: x0, y: y0 + (i * h) / beds, width: w, height: h / beds + 0.5, fill: i % 2 ? light : dark }));
     // Gneiss: the minerals gather into upright light and dark bands.
-    if (name === 'gneiss') {
-      for (let k = 0; k < 9; k++) parts.push(svg('rect', { x: x0 + (k * w) / 9, y: y0, width: w / 18, height: h, fill: '#e6e2d6', opacity: 0.85 }));
+    if (name === 'gneiss') for (let k = 0; k < 8; k++) {
+      const [x, d] = [x0 + (k * w) / 8, w / 16];
+      parts.push(svg('path', { d: `M${x},${y0} q${5},${h / 4} 0,${h / 2} t0,${h / 2} h${d} q${5},${-h / 4} 0,${-h / 2} t0,${-h / 2} Z`, fill: '#efe5d6' }), svg('path', { d: `M${x + d},${y0} q${5},${h / 4} 0,${h / 2} t0,${h / 2} h${d * 0.9} q${5},${-h / 4} 0,${-h / 2} t0,${-h / 2} Z`, fill: '#4a4544' }));
     }
-    const len = [3, 5, 11, 9][grade];
-    const n = grade >= 2 ? 120 : 260;
+    // The flakes: nearly flat as laid down, turned upright by the squeeze, every way if only baked.
+    const len = [7, 9, 16, 13][grade];
+    const n = [230, 210, 120, 70][grade];
     for (let k = 0; k < n; k++) {
-      const x = x0 + 4 + rng() * (w - 8);
-      const y = y0 + 4 + rng() * (h - 8);
-      const a0 = rng() * Math.PI;
-      const a = sq < 0.3 && grade > 0 ? a0 : a0 * (1 - sq) + (Math.PI / 2) * sq;
+      const x = x0 + 5 + rng() * (w - 10);
+      const y = y0 + len / 2 + rng() * (h - len);
+      const tilt = rng() - 0.5;
+      const spin = rng() * Math.PI;
+      const turned = lined ? 0.35 + 0.65 * ((sq - 0.3) / 0.7) ** 0.5 : sq * 0.6;
+      const a = !lined && grade > 0 ? spin : tilt * 0.5 * (1 - turned) + (Math.PI / 2) * (lined ? Math.min(1, turned + 0.25) : turned) + (lined ? tilt * 0.22 : 0);
       const dx = (Math.cos(a) * len) / 2;
       const dy = (Math.sin(a) * len) / 2;
-      parts.push(line(x - dx, y - dy, x + dx, y + dy, grade >= 1 ? (rng() < 0.5 ? '#d8d4c8' : '#2e2a26') : '#4e4a44', grade >= 2 ? 2 : 1.2));
+      if (name === 'gneiss') continue;
+      parts.push(line(x - dx, y - dy, x + dx, y + dy, grade === 0 ? (k % 3 ? '#4d4138' : '#d9c9b4') : k % 2 ? '#e9e4d8' : '#35302c', grade >= 2 ? 2.6 : 1.7));
     }
-    if (grade >= 2 && sq >= 0.3) for (let k = 0; k < 7; k++) parts.push(svg('circle', { cx: x0 + 10 + rng() * (w - 20), cy: y0 + 10 + rng() * (h - 20), r: 4, fill: COL.garnet, stroke: COL.ink, 'stroke-width': 0.6 }));
-    parts.push(svg('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }));
-    // Squeeze arrows.
-    if (sq > 0) {
-      parts.push(line(x0 - 34, cy, x0 - 6, cy, COL.you, 1 + sq * 4), svg('path', { d: `M${x0 - 6},${cy} l-8,-6 l0,12 Z`, fill: COL.you }));
-      parts.push(line(x0 + w + 34, cy, x0 + w + 6, cy, COL.you, 1 + sq * 4), svg('path', { d: `M${x0 + w + 6},${cy} l8,-6 l0,12 Z`, fill: COL.you }));
+    if (grade >= 2 && sq >= 0.3) for (let k = 0; k < 7; k++) parts.push(svg('circle', { cx: x0 + 10 + rng() * (w - 20), cy: y0 + 10 + rng() * (h - 20), r: 5.5, fill: COL.garnet, stroke: COL.ink, 'stroke-width': 0.6 }));
+    if (sq > 0) parts.push(svg('rect', { x: cx - w0 / 2, y: cy - h0 / 2, width: w0, height: h0, fill: 'none', stroke: COL.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 4', opacity: 0.55 }));
+    parts.push(svg('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: COL.ink, 'stroke-width': 1.6 }));
+    // The squeeze, its arrows heavier the harder it presses.
+    if (sq > 0) for (const side of [-1, 1]) {
+      const tip = cx + side * (w / 2 + 4);
+      const t2 = 3 + sq * 7;
+      parts.push(svg('path', { d: `M${tip},${cy} l${side * 13},${-t2 - 5} v5 h${side * 16} v${t2 * 2} h${-side * 16} v5 Z`, fill: COL.you, stroke: mix(COL.you, '#3a1c08', 0.4), 'stroke-width': 1 }));
     }
+    // How the rock splits: a blade's line along the beds, or upright across them.
+    const split = '#c2331f';
+    if (name === 'shale') parts.push(line(x0 - 8, y0 + h / 2, x0 + w + 8, y0 + h / 2, split, 2.4));
+    else if (name !== 'hornfels') parts.push(line(cx, y0 - 8, cx, y0 + h + 8, split, 2.4));
     parts.push(
-      label(16, 18, 'Layered mud, squeezed and heated', { bold: true }),
-      label(x0, y0 - 6, 'beds', { size: 'small', soft: true }),
-      label(272, 70, 'the rock', { size: 'small', soft: true }),
-      label(272, 86, name, { bold: true }),
-      label(272, 116, name === 'shale' ? 'splits along its beds' : name === 'hornfels' ? 'baked hard, no direction' : name === 'gneiss' ? 'light and dark bands' : 'splits across the beds', { size: 'small', soft: true }),
-      label(272, 132, name === 'slate' ? 'dull, very fine' : name === 'phyllite' ? 'a silky sheen' : name === 'schist' ? 'glittering mica, garnets' : '', { size: 'small', soft: true }),
+      ink(12, 24, 'Layered mud, squeezed and heated', { as: 'title' }),
+      soft(272, 78, 'the rock'), ink(272, 98, name, { as: 'title' }),
+      ...(name === 'hornfels' ? [ink(272, 126, 'splits nowhere')] : [line(272, 122, 288, 122, split, 2.4), ink(294, 126, name === 'shale' ? 'splits along' : 'splits across')]),
+      ink(name === 'hornfels' ? 272 : 294, 141, name === 'hornfels' ? '' : 'the beds'),
+      ...({ shale: ['flakes lie flat'], hornfels: ['baked hard, its', 'flakes every way'], slate: ['dull and very fine,', 'flakes upright'], phyllite: ['larger flakes give', 'a silky sheen'], schist: ['mica you can see,', 'and red garnets'], gneiss: ['light and dark', 'minerals in bands'] }[name] ?? []).map((t2, i) => soft(272, 168 + i * 15, t2)),
+      ...(sq > 0 ? [soft(272, 218, 'dashed: the block'), soft(272, 232, 'before the squeeze')] : []),
     );
     redraw(g, ...parts);
     f.readout.textContent = name === 'shale'

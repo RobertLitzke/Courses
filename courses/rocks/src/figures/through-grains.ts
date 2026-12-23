@@ -7,12 +7,12 @@
 
 import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, still } from 'didactics/draw';
 import { COL } from './kit';
-import { cells } from './textures';
+import { ink, soft, still } from './art';
+import { cells, pebble } from './textures';
 
 const W = 400;
-const H = 230;
+const H = 248;
 
 export function throughGrainsStill(): { node: HTMLElement } {
   const { node, svg: s } = still(W, H);
@@ -20,47 +20,46 @@ export function throughGrainsStill(): { node: HTMLElement } {
   s.append(defs);
   const panel = (x0: number, id: string) => {
     const cp = svg('clipPath', { id });
-    cp.append(svg('rect', { x: x0, y: 40, width: 170, height: 150, rx: 8 }));
+    cp.append(svg('rect', { x: x0, y: 56, width: 180, height: 156, rx: 8 }));
     defs.append(cp);
     const g = svg('g', { 'clip-path': `url(#${id})` });
     s.append(g);
     return g;
   };
   // Sandstone: rounded grains in cement, crack winding between them.
-  const a = panel(20, 'tg-a');
-  a.append(svg('rect', { x: 20, y: 40, width: 170, height: 150, fill: '#efe4cc' }));
+  const a = panel(12, 'tg-a');
+  a.append(svg('rect', { x: 12, y: 56, width: 180, height: 156, fill: '#b79a6c' }));
   const rng = makeRng(5);
   const grains: [number, number, number][] = [];
   for (let k = 0; k < 2000 && grains.length < 70; k++) {
     const r = 8 + rng() * 5;
-    const x = 14 + rng() * 182;
-    const y = 34 + rng() * 162;
+    const x = 8 + rng() * 188;
+    const y = 52 + rng() * 166;
     if (grains.some(([gx, gy, gr]) => Math.hypot(gx - x, gy - y) < gr + r + 1.5)) continue;
     grains.push([x, y, r]);
-    a.append(svg('ellipse', { cx: x, cy: y, rx: r, ry: r * 0.85, fill: '#e2dccb', stroke: 'rgba(0,0,0,0.3)', 'stroke-width': 0.7 }));
+    a.append(pebble(x, y, r, r * 0.88, rng() * 180, rng() < 0.5 ? '#e6dcc4' : '#d3c39f'));
   }
   // The crack: walk down, stepping round any grain in the way.
-  let x = 105;
-  let path = `M${x},40`;
-  for (let y = 44; y <= 190; y += 4) {
+  let x = 102;
+  let path = `M${x},56`;
+  for (let y = 60; y <= 214; y += 4) {
     const hit = grains.find(([gx, gy, gr]) => Math.hypot(gx - x, gy - y) < gr + 1);
     if (hit) x = hit[0] + (x < hit[0] ? -(hit[2] + 2) : hit[2] + 2);
     path += ` L${x.toFixed(1)},${y}`;
   }
-  a.append(svg('path', { d: path, fill: 'none', stroke: COL.weak, 'stroke-width': 2.2 }));
+  a.append(svg('path', { d: path, fill: 'none', stroke: COL.weak, 'stroke-width': 3.6, 'stroke-linejoin': 'round' }));
   // Quartzite: interlocked grains, straight crack through them.
-  const b = panel(210, 'tg-b');
+  const b = panel(208, 'tg-b');
   const rng2 = makeRng(9);
-  cells(b, rng2, 210, 40, 170, 150, 22, 18, () => (rng2() < 0.5 ? '#e2dccb' : '#d6cfbc'));
-  b.append(svg('path', { d: 'M298,40 L292,90 L300,140 L294,190', fill: 'none', stroke: COL.weak, 'stroke-width': 2.2 }));
+  cells(b, rng2, 208, 56, 180, 156, 22, 18, () => (rng2() < 0.5 ? '#e6dcc4' : '#d3c39f'));
+  b.append(svg('path', { d: 'M298,56 L293,108 L300,160 L295,214', fill: 'none', stroke: COL.weak, 'stroke-width': 3.6, 'stroke-linejoin': 'round' }));
   s.append(
-    svg('rect', { x: 20, y: 40, width: 170, height: 150, rx: 8, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }),
-    svg('rect', { x: 210, y: 40, width: 170, height: 150, rx: 8, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }),
-    label(105, 34, 'sandstone', { bold: true, size: 'small', anchor: 'middle' }),
-    label(295, 34, 'quartzite', { bold: true, size: 'small', anchor: 'middle' }),
-    label(105, 208, 'the crack goes round the grains', { size: 'small', soft: true, anchor: 'middle' }),
-    label(295, 208, 'the crack goes through them', { size: 'small', soft: true, anchor: 'middle' }),
-    label(16, 18, 'Where the crack runs', { bold: true }),
+    svg('rect', { x: 12, y: 56, width: 180, height: 156, rx: 8, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }),
+    svg('rect', { x: 208, y: 56, width: 180, height: 156, rx: 8, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }),
+    ink(12, 24, 'Where the crack runs', { as: 'title' }),
+    ink(102, 48, 'sandstone', { anchor: 'middle' }), ink(298, 48, 'quartzite', { anchor: 'middle' }),
+    ink(102, 229, 'around the grains', { anchor: 'middle', color: '#a8481c' }), ink(298, 229, 'straight through them', { anchor: 'middle', color: '#a8481c' }),
+    soft(102, 243, 'the cement is weak', { anchor: 'middle' }), soft(298, 243, 'the grains are welded', { anchor: 'middle' }),
   );
   return { node };
 }

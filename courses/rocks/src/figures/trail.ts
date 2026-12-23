@@ -11,8 +11,9 @@
 // widens. A rule of thumb, not a model of glacial transport.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst } from './kit';
+import { frame, ink, soft, words } from './art';
 
 export const COLS = 9;
 export const ROWS = 5;
@@ -37,7 +38,7 @@ export function grains(c: number, r: number): number {
 }
 
 const W = 400;
-const H = 250;
+const H = 262;
 
 export const trailFigure = figure(['find'], (_ctx, t) => {
   const f = frame(W, H, 3);
@@ -46,21 +47,24 @@ export const trailFigure = figure(['find'], (_ctx, t) => {
   const sampled = new Map<string, number>();
   let found = false;
   let started = false;
-  const x0 = 30;
-  const y0 = 50;
-  const dx = 38;
-  const dy = 38;
+  const x0 = 36;
+  const y0 = 80;
+  const dx = 41;
+  const dy = 41;
 
   const paint = () => {
+    const px = x0 + PIPE.c * dx;
+    const py = y0 + PIPE.r * dy;
     const parts: SVGElement[] = [
-      svg('rect', { x: 12, y: 32, width: 336, height: 196, rx: 8, fill: '#e9e4d6', stroke: COL.ink }),
-      label(16, 18, 'Glacial gravel: bags of indicator grains', { bold: true }),
+      svg('rect', { x: 10, y: 54, width: 380, height: 200, rx: 10, fill: '#dfd2b4' }),
+      ink(12, 24, 'Bags of glacial gravel', { as: 'title' }),
+      ink(388, 24, `${BUDGET - sampled.size} bags left`, { anchor: 'end' }),
+      soft(388, 44, 'the ice flowed this way', { anchor: 'end' }), svg('path', { d: 'M232,34 L205,47.5 m2,-8 l-3,9 l9,1', fill: 'none', stroke: '#4f86a3', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
     ];
-    // Ice-flow arrows.
-    for (const [ax, ay] of [[335, 64], [240, 102], [335, 140], [160, 178]]) {
-      parts.push(line(ax, ay, ax - 30, ay + 12, '#9ab6c8', 2), svg('path', { d: `M${ax - 30},${ay + 12} l9,0 l-4,-7 Z`, fill: '#9ab6c8' }));
-    }
-    parts.push(label(356, 48, 'ice', { size: 'small', soft: true }), label(356, 62, 'flowed', { size: 'small', soft: true }), label(356, 76, 'this way', { size: 'small', soft: true }));
+    // The scratches the ice left, all along its flow.
+    for (let k = 0; k < 13; k++) { const [x, y] = [70 + ((k * 97) % 300), 66 + ((k * 53) % 150)]; parts.push(svg('path', { d: `M${x},${y} l-40,20`, stroke: '#4f86a3', 'stroke-width': 2, opacity: 0.28, 'stroke-linecap': 'round' })); }
+    // Once found, the whole trail shows: a fan widening down-ice from the pipe.
+    if (found) parts.push(svg('path', { d: `M${px + 14},${py - 14} L${px - 252},${py + 60} L${px - 170},${py + 132} L${px - 60},${py + 132} L${px + 12},${py + 14} Z`, fill: COL.garnet, opacity: 0.16 }));
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const key = `${c},${r}`;
@@ -68,18 +72,19 @@ export const trailFigure = figure(['find'], (_ctx, t) => {
         const cy = y0 + r * dy;
         const n = sampled.get(key);
         const site = svg('circle', {
-          cx, cy, r: n === undefined ? 5 : 6 + Math.sqrt(n) * 1.6,
-          fill: n === undefined ? '#fff' : n === 0 ? '#c9c4b6' : COL.garnet,
-          'fill-opacity': n === undefined ? 1 : 0.8,
-          stroke: COL.ink, 'stroke-width': 0.8, 'data-site': key, style: 'cursor:pointer',
+          cx, cy, r: n === undefined ? 8 : 9 + Math.sqrt(n) * 1.25,
+          fill: n === undefined ? '#fffaf0' : n === 0 ? '#b3a78c' : COL.garnet,
+          stroke: n === undefined ? '#7d6f55' : COL.ink, 'stroke-width': 1.4, 'data-site': key, style: 'cursor:pointer',
         });
+        const reach = svg('rect', { x: cx - dx / 2, y: cy - dy / 2, width: dx, height: dy, fill: 'transparent', style: 'cursor:pointer' });
+        reach.addEventListener('click', () => sample(c, r));
+        parts.push(reach);
         site.addEventListener('click', () => sample(c, r));
         parts.push(site);
-        if (n !== undefined) parts.push(label(cx, cy + 4, String(n), { size: 'small', anchor: 'middle', fill: n > 20 ? '#fff' : COL.ink }));
+        if (n !== undefined) parts.push(words(cx, cy + 4.5, String(n), { edge: 'none', anchor: 'middle', color: n > 0 ? '#ffffff' : COL.ink }));
       }
     }
-    if (found) parts.push(svg('circle', { cx: x0 + PIPE.c * dx, cy: y0 + PIPE.r * dy, r: 16, fill: 'none', stroke: COL.good, 'stroke-width': 3 }));
-    parts.push(label(356, 140, 'bags left', { size: 'small', soft: true }), label(356, 156, String(BUDGET - sampled.size), { bold: true }));
+    if (found) parts.push(svg('circle', { cx: px, cy: py, r: 23, fill: 'none', stroke: COL.good, 'stroke-width': 4 }), words(px + 19, py - 17, 'the pipe', { as: 'title', color: COL.good, edge: '#dfd2b4' }));
     redraw(g, ...parts);
   };
 

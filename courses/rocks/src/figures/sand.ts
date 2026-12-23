@@ -11,8 +11,9 @@
 
 import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, slider } from './kit';
+import { frame, ink, soft } from './art';
 
 export const START = { quartz: 0.35, feldspar: 0.3, rock: 0.35, mud: 0.3 };
 
@@ -37,7 +38,7 @@ export function sandAt(km: number) {
 }
 
 const W = 400;
-const H = 250;
+const H = 296;
 const COLOURS = { quartz: '#e8e2d2', feldspar: '#e3a58e', rock: '#5d5f55' } as const;
 
 export const sandFigure = figure(['mature'], (_ctx, t) => {
@@ -47,13 +48,32 @@ export const sandFigure = figure(['mature'], (_ctx, t) => {
   let km = 0;
   const seen = new Set<string>();
 
+  let open = false;
+
+  // What the sand is made of all along the journey, with a marker where this one is.
+  const journey = (): SVGElement[] => {
+    const [a, b, top, foot] = [12, 388, 212, 262];
+    const X = (v: number) => a + (v / 1000) * (b - a);
+    const at = Array.from({ length: 51 }, (_, i) => ({ x: X(i * 20), ...sandAt(i * 20) }));
+    const band = (lo: (p: (typeof at)[number]) => number, hi: (p: (typeof at)[number]) => number, fill: string) =>
+      svg('path', { d: `M${[...at.map((p) => `${p.x.toFixed(1)},${(foot - lo(p) * (foot - top)).toFixed(1)}`), ...[...at].reverse().map((p) => `${p.x.toFixed(1)},${(foot - hi(p) * (foot - top)).toFixed(1)}`)].join(' L')} Z`, fill });
+    return [
+      soft(12, 205, 'What is left, along the whole journey'),
+      band(() => 0, (p) => p.quartz, COLOURS.quartz), band((p) => p.quartz, (p) => p.quartz + p.feldspar, COLOURS.feldspar), band((p) => p.quartz + p.feldspar, () => 1, COLOURS.rock),
+      svg('rect', { x: a, y: top, width: b - a, height: foot - top, fill: 'none', stroke: COL.ink, 'stroke-width': 1.2 }),
+      ink(250, 250, 'quartz', { as: 'note' }), ink(104, 226, 'feldspar', { as: 'note' }),
+      svg('line', { x1: X(km), x2: X(km), y1: top - 5, y2: foot + 5, stroke: COL.you, 'stroke-width': 3, 'stroke-linecap': 'round' }),
+      ...[0, 250, 500, 750, 1000].map((v) => soft(X(v), 279, v === 1000 ? '1,000 km' : String(v), { anchor: v === 0 ? 'start' : v === 1000 ? 'end' : 'middle' })),
+    ];
+  };
+
   const paint = () => {
     const s = sandAt(km);
     const rng = makeRng(21);
-    const x0 = 20;
-    const y0 = 34;
-    const w = 260;
-    const h = 190;
+    const x0 = 12;
+    const y0 = 36;
+    const w = 246;
+    const h = 148;
     const clip = svg('clipPath', { id: 'sand-clip' });
     clip.append(svg('rect', { x: x0, y: y0, width: w, height: h, rx: 10 }));
     const defs = svg('defs');
@@ -85,14 +105,13 @@ export const sandFigure = figure(['mature'], (_ctx, t) => {
     const pct = (v: number) => `${Math.round(v * 100)}%`;
     redraw(g, defs, view,
       svg('rect', { x: x0, y: y0, width: w, height: h, rx: 10, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }),
-      label(16, 18, 'Sand through the lens', { bold: true }),
-      svg('rect', { x: 294, y: 50, width: 10, height: 10, fill: COLOURS.quartz, stroke: COL.ink }), label(310, 59, `quartz ${pct(s.quartz)}`, { size: 'small' }),
-      svg('rect', { x: 294, y: 68, width: 10, height: 10, fill: COLOURS.feldspar, stroke: COL.ink }), label(310, 77, `feldspar ${pct(s.feldspar)}`, { size: 'small' }),
-      svg('rect', { x: 294, y: 86, width: 10, height: 10, fill: COLOURS.rock, stroke: COL.ink }), label(310, 95, `rock bits ${pct(s.rock)}`, { size: 'small' }),
-      label(294, 122, s.mud > 0.15 ? 'muddy' : s.mud > 0.03 ? 'a little mud' : 'clean', { size: 'small', soft: true }),
-      label(294, 138, s.round > 0.7 ? 'rounded, one size' : s.round > 0.35 ? 'part rounded' : 'angular, mixed sizes', { size: 'small', soft: true }),
-      label(294, 170, 'the rock', { size: 'small', soft: true }),
-      label(294, 186, s.name, { size: 'small', bold: true }),
+      ink(12, 24, 'Sand through the lens', { as: 'title' }),
+      ...([['quartz', s.quartz, COLOURS.quartz], ['feldspar', s.feldspar, COLOURS.feldspar], ['rock bits', s.rock, COLOURS.rock]] as const).flatMap(([name, v, c], i) => [
+        svg('rect', { x: 270, y: 40 + i * 20, width: 12, height: 12, rx: 2, fill: c, stroke: COL.ink, 'stroke-width': 1 }), ink(288, 51 + i * 20, name, { as: 'note' }), ink(388, 51 + i * 20, pct(v), { anchor: 'end' })]),
+      soft(270, 118, s.mud > 0.15 ? 'muddy' : s.mud > 0.03 ? 'a little mud' : 'clean of mud'),
+      soft(270, 134, s.round > 0.7 ? 'rounded, one size' : s.round > 0.35 ? 'part rounded' : 'angular, all sizes'),
+      ...s.name.split(' ').map((word, i, all) => ink(270, 182 - (all.length - 1 - i) * 17, word, { as: 'title' })),
+      ...(open ? journey() : [soft(12, 210, 'Fresh from the hills it came from.')]),
     );
     f.readout.textContent = s.name === 'greywacke'
       ? 'Dumped close to its source: dark rock bits, feldspar and quartz of all sizes in mud. Hardened, it is greywacke.'
@@ -119,7 +138,7 @@ export const sandFigure = figure(['mature'], (_ctx, t) => {
     ],
     sliders: [],
     hidden: [dist.node],
-    after: () => paint(),
+    after: () => { open = true; paint(); },
   });
   return f.node;
 });

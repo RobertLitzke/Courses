@@ -6,35 +6,37 @@
 // planed the domes flat: rings like a cut cabbage, as at Lester Park.
 
 import { svg } from 'didactics/dom';
-import { label, line, still } from 'didactics/draw';
+import { line } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { COL } from './kit';
+import { DUSK, cream, ink, mix, soft, still, tag } from './art';
+import { pebble } from './textures';
 
 const W = 400;
 
 export function stromatoliteStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 220);
-  s.append(label(16, 18, 'Stromatolites, side and top', { bold: true }));
-  // Side view: three domes, each a stack of arcs.
-  s.append(svg('rect', { x: 16, y: 40, width: 190, height: 140, fill: '#cfc4ae', stroke: COL.ink, 'stroke-width': 0.6 }));
-  [[60, 64], [128, 70], [182, 52]].forEach(([cx, w]) => {
-    for (let k = 0; k < 14; k++) {
-      const y = 176 - k * 9;
-      const hw = w / 2 * (1 - k * 0.045);
-      s.append(svg('path', { d: `M${cx - hw},${y + 6} Q${cx},${y - 12} ${cx + hw},${y + 6}`, fill: 'none', stroke: k % 2 ? '#8a7a60' : '#a6957a', 'stroke-width': 2.2 }));
+  const { node, svg: s } = still(W, 246);
+  s.append(ink(12, 24, 'Stromatolites, side and top', { as: 'title' }), svg('clipPath', { id: 'st-a' }, svg('rect', { x: 12, y: 40, width: 196, height: 160, rx: 8 })), svg('clipPath', { id: 'st-b' }, svg('rect', { x: 220, y: 40, width: 168, height: 160, rx: 8 })));
+  const a = svg('g', { 'clip-path': 'url(#st-a)' });
+  const b = svg('g', { 'clip-path': 'url(#st-b)' });
+  s.append(a, b);
+  a.append(svg('rect', { x: 12, y: 40, width: 196, height: 160, fill: '#b9a889' }));
+  const tones = ['#e8dabb', '#9d8765', '#cdb98f', '#7f6b4e', '#dccaa2'];
+  // Side view: each dome a stack of caps, drawn from the top down so the lower ones tuck under.
+  [[52, 78], [120, 74], [182, 66]].forEach(([cx, w], d) => {
+    for (let k = 17; k >= 0; k--) {
+      const y = 200 - k * 8.4 - d * 3;
+      const hw = (w / 2) * (1 - k * 0.012);
+      a.append(svg('path', { d: `M${cx - hw},${y + 14} C${cx - hw},${y - 14} ${cx + hw},${y - 14} ${cx + hw},${y + 14} L${cx + hw},210 L${cx - hw},210 Z`, fill: tones[(17 - k) % 5], stroke: '#5f4f38', 'stroke-width': 0.6 }));
     }
   });
-  s.append(line(16, 40, 206, 40, '#9a9080', 3));
-  // Top view: planed domes as concentric rings.
-  s.append(svg('rect', { x: 226, y: 40, width: 158, height: 140, fill: '#cfc4ae', stroke: COL.ink, 'stroke-width': 0.6 }));
-  [[268, 80, 34], [340, 92, 30], [290, 148, 26], [356, 156, 20]].forEach(([cx, cy, r]) => {
-    for (let k = 0; k < 7; k++) s.append(svg('ellipse', { cx, cy, rx: r * (1 - k * 0.13), ry: r * 0.85 * (1 - k * 0.13), fill: 'none', stroke: k % 2 ? '#8a7a60' : '#a6957a', 'stroke-width': 2 }));
+  // Top view: planed domes, as rings.
+  b.append(svg('rect', { x: 220, y: 40, width: 168, height: 160, fill: '#b9a889' }));
+  [[262, 82, 38], [342, 84, 36], [300, 152, 35], [372, 160, 28], [232, 158, 24]].forEach(([cx, cy, r], d) => {
+    for (let k = 0; k < 9; k++) b.append(svg('path', { d: `M${Array.from({ length: 30 }, (_, i) => { const t = (i / 30) * Math.PI * 2; const q = r * (1 - k * 0.11) * (1 + Math.sin(t * 5 + d) * 0.035 + Math.cos(t * 3 + d * 2) * 0.04); return `${(cx + Math.cos(t) * q).toFixed(1)},${(cy + Math.sin(t) * q * 0.94).toFixed(1)}`; }).join(' L')} Z`, fill: tones[k % 5], stroke: '#5f4f38', 'stroke-width': 0.6 }));
   });
-  const cap = (x: number, a: string, b: string) => s.append(
-    label(x, 198, a, { bold: true, size: 'small', anchor: 'middle' }),
-    label(x, 211, b, { size: 'small', soft: true, anchor: 'middle' }));
-  cap(111, 'From the side', 'domes of thin layers, one on another');
-  cap(305, 'From above', 'planed by the ice: cabbage heads');
+  for (let i = 0; i < 4; i++) b.append(svg('path', { d: `M${216 + i * 48},44 l-20,160`, stroke: '#fff7e4', 'stroke-width': 1.2, opacity: 0.35 }));
+  s.append(...tag(null, [110, 220], 'from the side', ['domes of thin layers, stacked'], { anchor: 'middle' }), ...tag(null, [304, 220], 'from above', ['planed by ice: cabbage heads'], { anchor: 'middle' }));
   return { node };
 }
 
@@ -44,28 +46,30 @@ export function stromatoliteStill(): { node: HTMLElement } {
 // its carbon dioxide as the pressure falls near the surface, and builds a
 // mound of tufa where it spills out.
 export function springsStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 240);
-  s.append(label(16, 18, 'Why the springs fizz', { bold: true }));
-  const top = 60;
-  // Ground layers: shale cap, carbonate aquifer, older rock; offset across the fault at x=200.
-  const band = (x0: number, x1: number, y: number, h: number, fill: string) => s.append(svg('rect', { x: x0, y, width: x1 - x0, height: h, fill, stroke: COL.ink, 'stroke-width': 0.5 }));
-  band(10, 200, top, 40, '#5a5a5e'); band(10, 200, top + 40, 70, '#c9c0aa'); band(10, 200, top + 110, 60, '#9a8f84');
-  band(200, 390, top, 20, '#b9ab8c'); band(200, 390, top + 20, 50, '#5a5a5e'); band(200, 390, top + 70, 70, '#c9c0aa'); band(200, 390, top + 140, 30, '#9a8f84');
-  s.append(line(200, top, 200, top + 170, COL.ink, 2.4));
-  // Rising water along the fault.
-  s.append(svg('path', { d: `M206,${top + 168} L206,${top + 30} Q210,${top + 8} 236,${top + 4}`, fill: 'none', stroke: COL.water, 'stroke-width': 4 }));
-  for (let i = 0; i < 9; i++) s.append(svg('circle', { cx: 210 + (i % 3) * 4, cy: top + 50 - i * 5, r: 1.6 + i * 0.25, fill: 'none', stroke: COL.gas, 'stroke-width': 1.2 }));
-  // Tufa mound and a spout.
-  s.append(svg('path', { d: `M222,${top} Q240,${top - 22} 258,${top} Z`, fill: '#d9c9a0', stroke: COL.ink, 'stroke-width': 0.8 }));
-  s.append(svg('path', { d: `M240,${top - 16} q-4,-14 0,-26 q4,12 0,26`, fill: COL.water, opacity: 0.6 }));
-  const tag = (x: number, y: number, a: string, b: string, anchor?: 'end') => s.append(
-    label(x, y, a, { bold: true, size: 'small', anchor }), label(x, y + 12, b, { size: 'small', soft: true, anchor }));
-  tag(262, top - 26, 'tufa mound', 'calcite left as the gas escapes');
-  s.append(label(16, top + 18, 'shale', { bold: true, size: 'small', fill: '#f4f1ea' }), label(16, top + 30, 'a cap the water cannot pass', { size: 'small', fill: '#e0dcd2' }));
-  tag(16, top + 74, 'limestone and dolostone', 'the water rises through these');
-  tag(194, top + 136, 'the fault', 'a path up from the deep', 'end');
-  tag(220, top + 104, 'bubbles form', 'as the pressure falls');
-  s.append(line(218, top + 100, 212, top + 50, COL.soft, 1));
+  const { node, svg: s } = still(W, 316);
+  const [top, foot, fx] = [100, 304, 206];
+  s.append(ink(12, 24, 'Why the springs fizz', { as: 'title' }), svg('clipPath', { id: 'sp' }, svg('rect', { x: 10, y: top, width: 380, height: foot - top, rx: 6 })));
+  const g = svg('g', { 'clip-path': 'url(#sp)' });
+  s.append(g);
+  const bed = (x: number, y: number, h: number, fill: string) => {
+    g.append(svg('rect', { x, y, width: x === 10 ? fx - 10 : 390 - fx, height: h + 1, fill }));
+    for (let k = 1; k * 13 < h; k++) g.append(line(x, y + k * 13, x === 10 ? fx : 390, y + k * 13, mix(fill, '#2a2018', 0.22), 1));
+  };
+  bed(10, top, 48, '#5b6068'); bed(10, top + 48, 90, '#dccba3'); bed(10, top + 138, 70, '#a48f82');
+  bed(fx, top, 24, '#b99f70'); bed(fx, top + 24, 60, '#5b6068'); bed(fx, top + 84, 90, '#dccba3'); bed(fx, top + 174, 34, '#a48f82');
+  g.append(line(fx, top, fx, foot, COL.ink, 3));
+  // The water, up the fault, its bubbles growing as the weight above it falls.
+  const water = '#2f86ad';
+  g.append(svg('path', { d: `M${fx + 7},${foot + 4} L${fx + 7},${top + 26} Q${fx + 8},${top + 4} ${fx + 26},${top - 4}`, fill: 'none', stroke: water, 'stroke-width': 11 }));
+  for (let i = 0; i < 17; i++) { const y = top + 128 - i * 7.4; g.append(svg('circle', { cx: fx + 7 + Math.sin(i * 2.4) * 3, cy: y, r: 0.7 + (i / 16) * 2.7, fill: '#ffffff' })); }
+  s.append(svg('path', { d: `M${fx + 2},${top + 1} Q${fx + 22},${top - 30} ${fx + 30},${top - 30} Q${fx + 40},${top - 30} ${fx + 62},${top + 1} Z`, fill: '#efd9a4', stroke: '#8a6f3c', 'stroke-width': 1.4 }), svg('path', { d: `M${fx + 13},${top - 14} q18,-8 38,0 M${fx + 8},${top - 6} q24,-8 48,0`, fill: 'none', stroke: '#c2a264', 'stroke-width': 1.6 }),
+    svg('path', { d: `M${fx + 28},${top - 28} q-3,-22 4,-34 q8,12 3,34 Z`, fill: water, opacity: 0.85 }), ...[[24, -50], [40, -56], [33, -70], [43, -42]].map(([x, y]) => svg('circle', { cx: fx + x, cy: top + y, r: 3, fill: '#ffffff', stroke: water, 'stroke-width': 1.4 })));
+  s.append(...tag([fx + 48, top - 12], [274, 62], 'tufa mound', ['calcite left behind', 'as the gas escapes']),
+    ink(18, top + 21, 'shale', { color: '#ffffff' }), ink(18, top + 37, 'a cap water cannot pass', { as: 'note', color: '#e6e8ea' }),
+    ...tag(null, [18, top + 72], 'limestone, dolostone', ['the water rises', 'through these']),
+    ...tag([fx + 10, top + 96], [240, top + 106], 'bubbles form', ['as the pressure falls']),
+    ...tag([fx - 1, top + 164], [178, top + 164], 'the fault', ['a path up from the deep'], { anchor: 'end' }),
+    ink(238, foot - 12, 'salty water, full of gas', { color: '#ffffff' }));
   return { node };
 }
 
@@ -75,73 +79,55 @@ export function springsStill(): { node: HTMLElement } {
 // through a cave, and comes out as a spring or waterfall at the cliff face,
 // where the shale below stops it going deeper.
 export function karstStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 230);
-  s.append(label(16, 18, 'How water hollows a limestone plateau', { bold: true }));
-  const top = 66;
-  // Plateau of limestone over shale, ending in a cliff at x=300.
-  s.append(svg('path', { d: `M10,${top} L300,${top} L300,${top + 110} L10,${top + 110} Z`, fill: '#c9c0aa', stroke: COL.ink, 'stroke-width': 0.6 }));
-  for (let k = 1; k < 5; k++) s.append(line(10, top + k * 22, 300, top + k * 22, '#a89f8a', 0.8));
-  s.append(svg('path', { d: `M10,${top + 110} L390,${top + 110} L390,${top + 150} L10,${top + 150} Z`, fill: '#5a5a5e', stroke: COL.ink, 'stroke-width': 0.6 }));
-  s.append(svg('path', { d: `M300,${top + 110} L390,${top + 110}`, stroke: COL.ink }));
-  // Sinkhole.
-  s.append(svg('path', { d: `M70,${top} Q90,${top + 26} 110,${top}`, fill: '#f4f1ea', stroke: COL.ink, 'stroke-width': 0.8 }));
-  // Disappearing stream: flows across the surface then into a crack.
-  s.append(svg('path', { d: `M130,${top - 2} L176,${top - 2} L182,${top + 30}`, fill: 'none', stroke: COL.water, 'stroke-width': 3 }));
-  // Cave passage.
-  s.append(svg('path', { d: `M182,${top + 30} Q220,${top + 60} 260,${top + 74} L300,${top + 82}`, fill: 'none', stroke: '#3a3532', 'stroke-width': 12, 'stroke-linecap': 'round' }));
-  s.append(svg('path', { d: `M182,${top + 30} Q220,${top + 60} 260,${top + 74} L300,${top + 82}`, fill: 'none', stroke: COL.water, 'stroke-width': 3 }));
-  // Spring and falls at the cliff.
-  s.append(svg('path', { d: `M300,${top + 82} q10,0 12,10 l0,18`, fill: 'none', stroke: COL.water, 'stroke-width': 3 }));
-  // Rain.
-  for (const x of [24, 48, 72, 96, 216, 240, 264, 288]) s.append(line(x, 36, x - 4, 46, COL.water, 1.2));
-  const tag = (x: number, y: number, a: string, b: string, anchor?: 'end') => s.append(
-    label(x, y, a, { bold: true, size: 'small', anchor }), label(x, y + 12, b, { size: 'small', soft: true, anchor }));
-  tag(60, top + 44, 'sinkhole', 'where a crack widened');
-  tag(190, top + 14, 'a stream', 'that disappears');
-  tag(176, top + 76, 'cave', 'dissolved by acid water', 'end');
-  tag(318, top + 72, 'spring and falls', 'at the cliff face');
-  s.append(label(16, top + 134, 'shale: water stops here', { size: 'small', fill: '#f4f1ea' }));
+  const { node, svg: s } = still(W, 290);
+  const [top, base] = [92, 224];
+  const water = '#2f86ad';
+  s.append(ink(12, 24, 'How water hollows a limestone plateau', { as: 'title' }));
+  for (let i = 0; i < 15; i++) s.append(svg('path', { d: `M${18 + i * 19},${38 + (i % 3) * 8} l-4,13`, stroke: water, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.75 }));
+  // The plateau, bed on bed, ending in a cliff.
+  s.append(svg('path', { d: `M10,${top} L296,${top} L300,${top + 42} L294,${top + 46} L302,${top + 88} L296,${top + 92} L300,${base} L10,${base} Z`, fill: '#e0cfa7', stroke: '#6b5836', 'stroke-width': 1.2 }));
+  for (let k = 1; k < 6; k++) { s.append(line(10, top + k * 22, 297, top + k * 22, '#b59d6d', 1.4)); for (let j = 0; j < 8; j++) s.append(line(26 + j * 36 + (k % 2) * 17, top + k * 22, 26 + j * 36 + (k % 2) * 17, top + k * 22 + 22, '#c9b27f', 1.2)); }
+  s.append(svg('path', { d: `M10,${top} H64 M116,${top} H296`, stroke: '#7c9a55', 'stroke-width': 6 }));
+  s.append(svg('rect', { x: 10, y: base, width: 380, height: 54, fill: '#5b6068' }), line(10, base + 18, 390, base + 18, '#474b52', 1.4), line(10, base + 36, 390, base + 36, '#474b52', 1.4));
+  // A sinkhole, and the crack under it, widened by the water.
+  s.append(svg('path', { d: `M60,${top - 4} Q84,${top + 4} 87,${top + 30} L89,${top + 86} L92,${top + 86} L93,${top + 30} Q96,${top + 4} 120,${top - 4} Z`, fill: '#fbeccb' }), svg('path', { d: `M62,${top - 2} Q84,${top + 4} 87,${top + 30} L89,${top + 86} M118,${top - 2} Q96,${top + 4} 93,${top + 30} L92,${top + 86}`, fill: 'none', stroke: '#6b5836', 'stroke-width': 1.8 }));
+  // The stream, over the grass, down its crack and along the cave.
+  const cave = `M186,${top + 26} C196,${top + 80} 230,${top + 96} 262,${top + 104} L302,${top + 110}`;
+  s.append(svg('path', { d: cave, fill: 'none', stroke: '#6b5836', 'stroke-width': 29 }), svg('path', { d: cave, fill: 'none', stroke: '#3d342c', 'stroke-width': 26 }), svg('path', { d: `M132,${top - 3} H180 Q186,${top} 185,${top + 26} C194,${top + 88} 230,${top + 104} 262,${top + 112} L300,${top + 117} Q312,${top + 118} 313,${base}`, fill: 'none', stroke: water, 'stroke-width': 7, 'stroke-linecap': 'round' }), svg('path', { d: `M311,${base} Q350,${base - 6} 390,${base}`, fill: 'none', stroke: water, 'stroke-width': 7 }));
+  for (const [x, y] of [[222, 74], [238, 82], [256, 87], [274, 90]]) s.append(svg('path', { d: `M${x - 3},${top + y - 1} L${x},${top + y + 10} L${x + 3},${top + y} Z`, fill: '#e9d9b0' }));
+  const plate = (x: number, y: number, w: number, h: number) => svg('rect', { x, y, width: w, height: h, rx: 5, fill: '#f8ecd0', opacity: 0.93 });
+  s.append(plate(16, top + 91, 142, 34), ...tag([91, top + 60], [22, top + 105], 'sinkhole', ['where a crack widened']), plate(200, top + 11, 92, 34), ...tag([184, top + 4], [206, top + 25], 'a stream', ['disappears']),
+    ...tag(null, [312, 124], 'cave', ['hollowed by', 'acid water']), svg('path', { d: `M309,121 L262,${top + 96}`, stroke: COL.ink, 'stroke-width': 1.3 }), svg('circle', { cx: 262, cy: top + 96, r: 2.8, fill: '#fbf3e2' }), ...tag(null, [318, 184], 'spring', ['falling from', 'the cliff']), ink(18, base + 32, 'shale: the water can go no deeper', { color: '#ffffff' }));
   return { node };
 }
 
-// slateColourStill (305): where a slate's colour comes from. Left, three
+// slateColourStill (305): where a slate's color comes from. Left, three
 // patches of sea floor: where the water over the mud held oxygen, its iron
 // rusted to hematite (red and purple slates); where rotting matter used the
 // oxygen up, the iron stayed reduced and went into chlorite (green); where
-// much carbon was buried, the mud stayed grey to black. Right, a green
+// much carbon was buried, the mud stayed gray to black. Right, a green
 // reduction spot: a ball of reduced mud in red mud, flattened into an ellipse
 // by the squeeze that made the slate.
-const SLATE = { red: '#8c3b32', purple: '#6b4a60', green: '#6f8a68', black: '#3d3c40' };
+const SLATE = { red: '#9c4236', purple: '#6f4d68', green: '#7a9871', black: '#3b3b41' };
 export function slateColourStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 250);
-  s.append(label(16, 18, 'Where the colour of a slate comes from', { bold: true }));
-  const cols: [number, string, string, string, number][] = [
-    [16, SLATE.red, 'red, purple', 'hematite', 6],
-    [88, SLATE.green, 'green', 'chlorite', 2],
-    [160, SLATE.black, 'grey, black', 'carbon', 0],
+  const { node, svg: s } = still(W, 392);
+  s.append(ink(12, 24, 'Where the color of a slate comes from', { as: 'title' }));
+  const cols: [number, string, string, string, number, string][] = [
+    [12, SLATE.red, 'red or purple', 'hematite: rusted iron', 9, 'plenty of oxygen'], [141, SLATE.green, 'green', 'chlorite: iron, no rust', 3, 'little oxygen'], [270, SLATE.black, 'gray or black', 'buried carbon', 0, 'no oxygen'],
   ];
-  s.append(label(124, 40, 'On the sea floor', { bold: true, size: 'small', anchor: 'middle' }));
-  cols.forEach(([x, fill, a, b, o2], i) => {
-    s.append(svg('rect', { x, y: 50, width: 64, height: 70, fill: '#d6e6ef', stroke: COL.ink, 'stroke-width': 0.5 }));
-    for (let k = 0; k < o2; k++) s.append(svg('circle', { cx: x + 10 + (k % 3) * 20, cy: 66 + Math.floor(k / 3) * 22, r: 3, fill: 'none', stroke: COL.water, 'stroke-width': 1.2 }));
-    if (i > 0) for (let k = 0; k < (i === 2 ? 6 : 3); k++) s.append(svg('path', { d: `M${x + 8 + k * 9},${116 - (k % 2) * 3} q3,-4 6,0`, fill: 'none', stroke: '#5d4a32', 'stroke-width': 1.6 }));
-    s.append(svg('rect', { x, y: 120, width: 64, height: 40, fill, stroke: COL.ink, 'stroke-width': 0.5 }));
-    s.append(label(x + 32, 178, a, { bold: true, size: 'small', anchor: 'middle' }), label(x + 32, 191, b, { size: 'small', soft: true, anchor: 'middle' }));
+  cols.forEach(([x, fill, a, b, o2, why], i) => {
+    s.append(svg('rect', { x, y: 58, width: 118, height: 74, fill: ['#b7dbe8', '#a3c3cb', '#8ba3aa'][i] }), svg('rect', { x, y: 132, width: 118, height: 44, fill }), svg('path', { d: `M${x},146 h118 M${x},161 h118`, stroke: '#1f1a18', 'stroke-width': 1, opacity: 0.3 }), svg('rect', { x, y: 58, width: 118, height: 118, fill: 'none', stroke: COL.ink, 'stroke-width': 1.4 }));
+    for (let k = 0; k < o2; k++) s.append(svg('circle', { cx: x + 18 + (k % 5) * 20 + (k > 4 ? 10 : 0), cy: 76 + Math.floor(k / 5) * 24, r: 5, fill: '#ffffff', stroke: '#2f86ad', 'stroke-width': 1.8 }));
+    for (let k = 0; k < [0, 5, 13][i]; k++) s.append(svg('path', { d: `M${x + 7 + ((k * 23) % 100)},${130 - (k % 3) * 5} q5,-7 12,0 q-6,4 -12,0 Z`, fill: '#5d4325' }));
+    s.append(ink(x + 59, 50, why, { as: 'note', anchor: 'middle' }), ink(x + 59, 194, a, { anchor: 'middle' }), soft(x + 59, 209, b.split(': ')[0], { anchor: 'middle' }), soft(x + 59, 223, b.split(': ')[1] ?? '', { anchor: 'middle' }));
   });
-  s.append(label(16, 214, 'circles: oxygen in the water', { size: 'small', soft: true }));
-  s.append(label(16, 228, 'brown marks: rotting plant matter', { size: 'small', soft: true }));
-  // Reduction spot before and after the squeeze.
-  s.append(label(316, 40, 'A green spot, squeezed', { bold: true, size: 'small', anchor: 'middle' }));
-  s.append(svg('rect', { x: 246, y: 50, width: 60, height: 70, fill: SLATE.purple, stroke: COL.ink, 'stroke-width': 0.5 }));
-  s.append(svg('circle', { cx: 276, cy: 85, r: 16, fill: SLATE.green }));
-  s.append(svg('rect', { x: 326, y: 66, width: 60, height: 38, fill: SLATE.purple, stroke: COL.ink, 'stroke-width': 0.5 }));
-  s.append(svg('ellipse', { cx: 356, cy: 85, rx: 24, ry: 8, fill: SLATE.green }));
-  for (const y of [56, 114]) {
-    const d = y < 85 ? 1 : -1;
-    s.append(line(356, y - d * 10, 356, y, COL.ink, 1.6), svg('path', { d: `M352,${y - d * 4} L356,${y} L360,${y - d * 4}`, fill: 'none', stroke: COL.ink, 'stroke-width': 1.6 }));
-  }
-  s.append(label(276, 138, 'in the mud', { bold: true, size: 'small', anchor: 'middle' }), label(276, 151, 'a ball', { size: 'small', soft: true, anchor: 'middle' }));
-  s.append(label(356, 138, 'in the slate', { bold: true, size: 'small', anchor: 'middle' }), label(356, 151, 'flattened', { size: 'small', soft: true, anchor: 'middle' }));
+  s.append(svg('circle', { cx: 20, cy: 240, r: 5, fill: '#ffffff', stroke: '#2f86ad', 'stroke-width': 1.8 }), soft(31, 244, 'oxygen in the water'), svg('path', { d: 'M196,241 q5,-7 12,0 q-6,4 -12,0 Z', fill: '#5d4325' }), soft(214, 244, 'rotting plants, using it up'));
+  // A reduction spot before and after the squeeze, its area the same.
+  s.append(svg('line', { x1: 12, x2: 388, y1: 260, y2: 260, stroke: COL.ink, opacity: 0.25 }), ink(12, 282, 'A green spot shows the squeeze', { as: 'title' }));
+  s.append(svg('rect', { x: 30, y: 296, width: 76, height: 72, fill: SLATE.purple, stroke: COL.ink, 'stroke-width': 1.4 }), svg('circle', { cx: 68, cy: 332, r: 19, fill: SLATE.green }), svg('rect', { x: 214, y: 312, width: 114, height: 40, fill: SLATE.purple, stroke: COL.ink, 'stroke-width': 1.4 }), svg('ellipse', { cx: 271, cy: 332, rx: 33, ry: 11, fill: SLATE.green }));
+  for (let k = 0; k < 4; k++) s.append(line(214, 320 + k * 8, 328, 320 + k * 8, '#2b1b28', 0.8));
+  for (const d of [-1, 1]) s.append(svg('path', { d: `M271,${332 + d * 22} l7,${d * 9} h-4 v${d * 8} h-6 v${-d * 8} h-4 Z`, fill: COL.you }));
+  s.append(ink(114, 330, 'in the mud:'), soft(114, 345, 'a ball'), ink(337, 330, 'in slate:'), soft(337, 345, 'flat'));
   return { node };
 }
 
@@ -150,34 +136,27 @@ export function slateColourStill(): { node: HTMLElement } {
 // cavity, held in soft clay or resting on a few contacts, has points at both
 // ends. A black speck of hydrocarbon sits inside one crystal.
 export function vugStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 250);
-  s.append(label(16, 18, 'A cavity in the dolostone', { bold: true }));
-  const g = svg('g', { transform: 'translate(0,34)' });
-  s.append(g);
-  g.append(svg('rect', { x: 16, y: 34, width: 368, height: 150, fill: '#a9a59c', stroke: COL.ink, 'stroke-width': 0.6 }));
-  g.append(svg('path', { d: 'M70,110 Q80,54 170,52 Q270,46 316,86 Q340,140 280,160 Q190,176 110,164 Q60,150 70,110 Z', fill: '#4a4540', stroke: COL.ink, 'stroke-width': 0.8 }));
-  // A crystal shape: a hexagonal prism seen side on, with one or two points.
+  const { node, svg: s } = still(W, 290, DUSK);
+  const rng = makeRng(306);
+  s.append(cream(12, 24, 'A cavity in the dolostone', { as: 'title' }), svg('rect', { x: 12, y: 82, width: 376, height: 158, rx: 8, fill: '#b3aa9a' }));
+  for (let i = 0; i < 260; i++) s.append(svg('circle', { cx: 16 + rng() * 368, cy: 86 + rng() * 150, r: 0.6 + rng() * 1.5, fill: rng() < 0.5 ? '#8f8676' : '#cfc7b7' }));
+  const hole = 'M50,164 Q56,98 150,96 Q270,86 336,122 Q372,164 322,206 Q212,240 104,222 Q44,206 50,164 Z';
+  s.append(svg('path', { d: hole, fill: '#e2dccf', stroke: '#6b6254', 'stroke-width': 1.5 }), svg('path', { d: 'M60,164 Q66,106 152,105 Q268,96 328,128 Q358,164 314,199 Q212,230 108,214 Q54,200 60,164 Z', fill: '#2a1f31' }));
+  // The clay on the floor, that a loose crystal grows in.
+  s.append(svg('path', { d: 'M120,215 Q160,190 214,192 Q276,190 304,204 Q212,232 120,215 Z', fill: '#a67c4a' }));
+  // A quartz crystal side on: three faces of its prism, and a point at one end or both.
   const crystal = (cx: number, cy: number, len: number, wid: number, rot: number, both: boolean) => {
-    const h = len / 2, w = wid / 2, p = wid * 0.7;
-    const d = both
-      ? `M${-h - p},0 L${-h},${-w} L${h},${-w} L${h + p},0 L${h},${w} L${-h},${w} Z M${-h},${-w} L${-h},${w} M${h},${-w} L${h},${w}`
-      : `M${-h},${-w} L${h},${-w} L${h + p},0 L${h},${w} L${-h},${w} M${h},${-w} L${h},${w}`;
-    g.append(svg('path', { d, transform: `translate(${cx},${cy}) rotate(${rot})`, fill: 'rgba(235,240,244,0.85)', stroke: '#8fa3b3', 'stroke-width': 1.2 }));
+    const [h, w, p] = [len / 2, wid / 2, wid * 0.75];
+    const g = svg('g', { transform: `translate(${cx},${cy}) rotate(${rot})` });
+    const f = (d: string, fill: string) => g.append(svg('path', { d, fill, stroke: '#6e8296', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }));
+    f(`M${-h},${-w} H${h} V${-w * 0.35} H${-h} Z`, '#f8fcff'); f(`M${-h},${-w * 0.35} H${h} V${w * 0.45} H${-h} Z`, '#d3e0ea'); f(`M${-h},${w * 0.45} H${h} V${w} H${-h} Z`, '#9fb4c6');
+    for (const e of both ? [1, -1] : [1]) { f(`M${e * h},${-w} L${e * (h + p)},0 L${e * h},${-w * 0.35} Z`, '#ffffff'); f(`M${e * h},${-w * 0.35} L${e * (h + p)},0 L${e * h},${w * 0.45} Z`, '#e3ecf3'); f(`M${e * h},${w * 0.45} L${e * (h + p)},0 L${e * h},${w} Z`, '#aabdcd'); }
+    s.append(g);
   };
-  crystal(110, 132, 30, 14, -40, false);
-  crystal(150, 72, 26, 12, 70, false);
-  crystal(292, 128, 28, 13, 200, false);
-  crystal(214, 118, 52, 24, -12, true);
-  g.append(svg('circle', { cx: 222, cy: 116, r: 2.6, fill: '#111' }));
-  g.append(svg('path', { d: 'M150,160 Q214,146 270,158', fill: 'none', stroke: '#8c7a5a', 'stroke-width': 5, opacity: 0.8 }));
-  const tag = (x: number, y: number, a: string, b: string, anchor?: 'middle' | 'end') => s.append(
-    label(x, y, a, { bold: true, size: 'small', anchor }), label(x, y + 12, b, { size: 'small', soft: true, anchor }));
-  tag(200, 232, 'grew loose in the cavity', 'a point at both ends', 'middle');
-  s.append(line(208, 220, 212, 168, COL.soft, 1));
-  tag(24, 40, 'grew from the wall', 'a point at the free end only');
-  s.append(line(60, 56, 104, 156, COL.soft, 1));
-  tag(376, 40, 'a black speck', 'of hydrocarbon, caught inside', 'end');
-  s.append(line(330, 56, 224, 148, COL.soft, 1));
+  crystal(84, 146, 34, 18, 22, false); crystal(118, 118, 24, 14, 62, false); crystal(312, 144, 32, 17, 160, false); crystal(276, 112, 22, 13, 110, false); crystal(80, 188, 26, 15, -24, false);
+  crystal(210, 172, 66, 36, -10, true);
+  s.append(svg('circle', { cx: 222, cy: 168, r: 4.4, fill: '#0d0a10' }));
+  s.append(...tag([96, 142], [16, 50], 'grew from the wall', ['one point, at its free end'], { dusk: true }).slice(3), svg('path', { d: 'M56,70 L90,146', stroke: '#fbeedb', 'stroke-width': 1.4 }), ...tag(null, [386, 50], 'a black speck', ['of hydrocarbon, caught inside'], { dusk: true, anchor: 'end' }), svg('path', { d: 'M318,70 L225,165', stroke: '#fbeedb', 'stroke-width': 1.4 }), ...tag(null, [200, 262], 'grew loose, in soft clay', ['a point at both ends'], { dusk: true, anchor: 'middle' }), svg('path', { d: 'M200,250 L206,190', stroke: '#fbeedb', 'stroke-width': 1.4 }));
   return { node };
 }
 
@@ -187,27 +166,20 @@ export function vugStill(): { node: HTMLElement } {
 // with sharp edges, the shape that makes it cut; a beach sand grain is
 // rounded for comparison.
 export function goreStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 230);
-  s.append(label(16, 18, 'Gore Mountain garnet', { bold: true }));
-  s.append(svg('rect', { x: 16, y: 34, width: 200, height: 150, fill: '#cfcabb', stroke: COL.ink, 'stroke-width': 0.6 }));
+  const { node, svg: s } = still(W, 264);
   const rnd = makeRng(7);
-  for (let k = 0; k < 70; k++) {
-    const x = 22 + rnd() * 188, y = 40 + rnd() * 138;
-    s.append(svg('rect', { x, y, width: 6, height: 3, fill: COL.hornblende, opacity: 0.6, transform: `rotate(${rnd() * 180},${x},${y})` }));
-  }
-  const gem = (cx: number, cy: number, r: number, fill: string) => {
-    const pts = Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 + 0.2; return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`; }).join(' ');
-    s.append(svg('polygon', { points: pts, fill, stroke: COL.ink, 'stroke-width': 0.6 }));
-  };
-  gem(116, 108, 58, COL.hornblende);
-  gem(116, 108, 46, COL.garnet);
-  s.append(line(36, 172, 116, 172, COL.ink, 2), label(76, 166, 'about 10 cm', { size: 'small', anchor: 'middle' }));
-  s.append(label(116, 200, 'a garnet in its black rim', { bold: true, size: 'small', anchor: 'middle' }), label(116, 213, 'of hornblende', { size: 'small', soft: true, anchor: 'middle' }));
-  // Crushed grains.
-  const plates = [[252, 70, 18], [292, 60, -10], [334, 76, 30], [262, 112, -24], [306, 104, 8], [350, 118, -36]];
-  plates.forEach(([x, y, r]) => s.append(svg('polygon', { points: '-16,-5 14,-7 18,-1 13,6 -12,7 -19,1', transform: `translate(${x},${y}) rotate(${r})`, fill: COL.garnet, stroke: COL.ink, 'stroke-width': 0.6 })));
-  s.append(label(300, 150, 'crushed garnet', { bold: true, size: 'small', anchor: 'middle' }), label(300, 163, 'flat plates, sharp edges', { size: 'small', soft: true, anchor: 'middle' }));
-  s.append(svg('ellipse', { cx: 250, cy: 190, rx: 12, ry: 9, fill: COL.quartz, stroke: COL.ink, 'stroke-width': 0.6 }));
-  s.append(label(268, 194, 'a sand grain: rounded', { size: 'small', soft: true }));
+  s.append(ink(12, 24, 'Gore Mountain garnet', { as: 'title' }), svg('clipPath', { id: 'gore' }, svg('rect', { x: 12, y: 40, width: 206, height: 180, rx: 8 })));
+  const g = svg('g', { 'clip-path': 'url(#gore)' }, svg('rect', { x: 12, y: 40, width: 206, height: 180, fill: '#d8d0bd' }));
+  s.append(g);
+  for (let k = 0; k < 190; k++) { const [x, y] = [12 + rnd() * 206, 40 + rnd() * 180]; g.append(svg('rect', { x, y, width: 5 + rnd() * 6, height: 3, fill: k % 3 ? '#4a4b45' : '#f3ecdc', opacity: 0.8, transform: `rotate(${rnd() * 180},${x},${y})` })); }
+  const gem = (r: number) => Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2 + 0.2; const q = r * (1 + Math.sin(i * 2.3) * 0.05); return [115 + q * 1.06 * Math.cos(a), 122 + q * Math.sin(a)]; });
+  const pts = (p: number[][]) => p.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ');
+  g.append(svg('polygon', { points: pts(gem(72)), fill: '#1d231f' }), svg('polygon', { points: pts(gem(57)), fill: '#7d1826' }));
+  gem(57).forEach((p, i, all) => { const q = all[(i + 1) % 9]; g.append(svg('polygon', { points: `${pts([p, q])} ${112 + ((i * 7) % 11)},${116 + ((i * 5) % 9)}`, fill: ['#a3263a', '#8a1c2d', '#6b1220', '#c23a4d'][i % 4] })); });
+  for (const y of [98, 118, 140]) g.append(svg('path', { d: `M72,${y} l84,${-8}`, stroke: '#4d0b16', 'stroke-width': 1.4 }));
+  s.append(svg('rect', { x: 70, y: 197, width: 90, height: 19, rx: 4, fill: '#fbf3e2', opacity: 0.94 }), line(57, 194, 173, 194, COL.ink, 2.4), ink(115, 211, 'about 10 cm', { anchor: 'middle' }), ...tag(null, [115, 240], 'a garnet crystal', ['in a black rim of hornblende'], { anchor: 'middle' }));
+  // Crushed grains: flat plates, a lit face and a thin edge.
+  [[250, 66, 18], [300, 58, -12], [354, 72, 30], [256, 108, -24], [308, 100, 8], [360, 116, -34]].forEach(([x, y, r]) => s.append(svg('g', { transform: `translate(${x},${y}) rotate(${r})` }, svg('polygon', { points: '-22,3 -13,10 14,9 24,1 24,5 14,14 -13,15 -22,8', fill: '#5a0f1b' }), svg('polygon', { points: '-20,-7 17,-10 24,1 14,9 -13,10 -22,3', fill: '#b23246' }), svg('polygon', { points: '-20,-7 17,-10 4,-2 -22,3', fill: '#d96473' }))));
+  s.append(...tag(null, [306, 154], 'crushed garnet', ['flat plates, sharp edges'], { anchor: 'middle' }), pebble(306, 200, 17, 13, -8, '#dcd8cc'), ...tag(null, [306, 234], 'a beach sand grain', ['rounded: it cannot cut'], { anchor: 'middle' }));
   return { node };
 }

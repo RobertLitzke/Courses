@@ -12,8 +12,9 @@
 // Goal 'flake': strike off a long flake.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, slider } from './kit';
+import { frame, ink, soft, span } from './art';
 
 export type Knap = 'crush' | 'flake' | 'none';
 
@@ -32,8 +33,8 @@ export function strike(a: number, d: number): { result: Knap; length: number } {
 export const reach = (a: number) => 6 + (90 - a) * 0.4;
 
 const W = 400;
-const H = 220;
-const S = 2.4; // px per mm
+const H = 272;
+const S = 3; // px per mm
 
 export const knapFigure = figure(['flake'], (_ctx, t) => {
   const f = frame(W, H, 3);
@@ -45,38 +46,47 @@ export const knapFigure = figure(['flake'], (_ctx, t) => {
 
   const paint = () => {
     const r = strike(a, d);
-    const top = 40;
-    const ex = 260; // the edge
+    const top = 74;
+    const ex = 236; // the edge
     const lean = ((90 - a) * Math.PI) / 180;
     const bottom = top + 60 * S;
     const faceX = (y: number) => ex + Math.tan(lean) * (y - top);
-    const core = `M80,${top} L${ex},${top} L${faceX(bottom)},${bottom} L80,${bottom} Z`;
     const px = ex - d * S;
     const parts: SVGElement[] = [
-      svg('path', { d: core, fill: '#3a3a40', stroke: COL.ink, 'stroke-width': 1.5 }),
-      label(90, top - 8, 'platform', { size: 'small', soft: true }),
-      label(faceX(bottom) + 6, bottom - 4, 'face', { size: 'small', soft: true }),
-      label(ex + 6, top + 14, `${a}°`, { size: 'small', fill: COL.you }),
+      ink(12, 24, 'A flint core', { as: 'title' }),
+      svg('path', { d: `M20,${top} L${ex},${top} L${faceX(bottom)},${bottom} Q140,${bottom + 12} 34,${bottom - 6} Q10,${top + 90} 20,${top} Z`, fill: '#3b4049' }),
+      svg('path', { d: `M20,${top} L${ex},${top} L${faceX(top + 9)},${top + 9} L20,${top + 11} Z`, fill: '#5b626d' }),
+      ...[[60, 100], [120, 150], [70, 190], [150, 206]].map(([x, y]) => svg('path', { d: `M${x},${y} q26,-16 54,2`, fill: 'none', stroke: '#565d68', 'stroke-width': 2 })),
+      ink(30, top - 8, 'platform', { as: 'note' }), soft(Math.min(340, faceX(bottom) + 8), bottom - 4, 'face'),
     ];
-    // The hammerstone.
-    parts.push(svg('ellipse', { cx: px, cy: top - 22, rx: 16, ry: 11, fill: '#9a9488', stroke: COL.ink }), line(px, top - 10, px, top, COL.you, 2));
+    // The edge's angle, and how far in the blow lands.
+    const q = 34;
+    const [bx, by] = [ex + Math.sin(lean) * q, top + Math.cos(lean) * q];
+    parts.push(svg('path', { d: `M${ex - q},${top} A${q},${q} 0 0 0 ${bx},${by}`, fill: 'none', stroke: COL.you, 'stroke-width': 3 }), a < 80 ? ink(ex - 42, top + 40, `${a}° edge`, { color: '#ffc58a', anchor: 'end' }) : ink(ex + 44, top + 30, `${a}° edge`, { color: '#a85f17' }));
+    if (d > 1.5) parts.push(span(px, top - 8, ex, top - 8, '#a85f17'));
+    parts.push(ink(ex + 8, top - 4, `${d} mm in`, { color: '#a85f17' }));
+    // The hammerstone, just over the platform before the blow and on it after.
+    const hy = top - (struck ? 17 : 27);
+    parts.push(svg('ellipse', { cx: px, cy: hy, rx: 25, ry: 17, fill: '#8f887b' }), svg('ellipse', { cx: px - 5, cy: hy - 5, rx: 15, ry: 8, fill: '#b5ae9f' }), svg('path', { d: `M${px + 34},${hy - 16} v20 m-5,-7 l5,8 l5,-8`, fill: 'none', stroke: COL.ink, 'stroke-width': 2, opacity: struck ? 0 : 0.7 }));
     if (struck) {
-      const cone = (55 * Math.PI) / 180;
+      const crack = (path: string) => [svg('path', { d: path, fill: 'none', stroke: '#1c1f24', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.5 }), svg('path', { d: path, fill: 'none', stroke: '#ffb070', 'stroke-width': 2.6, 'stroke-linecap': 'round' })];
       if (r.result === 'crush') {
-        parts.push(svg('path', { d: `M${ex - 6},${top} l3,6 l4,-2 l2,6 l-3,0 Z`, fill: tint(COL.paper, 0.7) }));
+        parts.push(...[[4, 10, 5], [14, 20, 4], [22, 8, 3], [10, 32, 3], [28, 26, 2.5]].map(([x, y, s]) => svg('path', { d: `M${ex + x},${top + y} l${s},${-s} l${s},${s * 1.4} l${-s * 1.5},${s * 0.6} Z`, fill: '#6b727d' })), ink(ex + 44, top + 42, 'crumbs'));
       } else if (r.result === 'flake') {
         const len = r.length * S;
-        const endX = faceX(top + len * Math.cos(lean));
         const endY = top + len * Math.cos(lean);
-        // The flake, pulled away from the face.
-        const flake = `M${px},${top} Q${px + 8},${top + 18} ${(px + endX) / 2 + 6},${(top + endY) / 2} L${endX},${endY} L${ex},${top} Z`;
-        parts.push(svg('path', { d: flake, fill: '#55555c', stroke: COL.ink, transform: 'translate(34,4)' }));
-        parts.push(svg('path', { d: `M${px},${top} Q${px + 8},${top + 18} ${(px + endX) / 2 + 6},${(top + endY) / 2} L${endX},${endY}`, fill: 'none', stroke: COL.weak, 'stroke-width': 1.5 }));
+        const endX = faceX(endY);
+        const edge = `M${px},${top} Q${px + 16},${top + 12} ${(px + endX) / 2 + 8 + d * 0.4},${(top + endY) / 2} L${endX},${endY}`;
+        parts.push(svg('path', { d: `${edge} L${ex},${top} Z`, fill: '#f3e6cd' }), ...crack(edge),
+          svg('g', { transform: `translate(${44 + d},6) rotate(4 ${ex} ${top})` },
+            svg('path', { d: `${edge} L${ex},${top} Z`, fill: '#6d7581' }), svg('path', { d: `M${px + 5},${top + 5} Q${px + 18},${top + 16} ${(px + endX) / 2 + 12 + d * 0.4},${(top + endY) / 2}`, fill: 'none', stroke: '#aab2bd', 'stroke-width': 2.5 })),
+          ink(388, (top + endY) / 2 - 10, `${Math.round(r.length)} mm flake`, { anchor: 'end' }));
       } else {
-        parts.push(line(px, top, px + Math.tan(cone) * 40, top + 40, COL.weak, 1.5, { 'stroke-dasharray': '3 3' }), line(px, top, px - Math.tan(cone) * 40, top + 40, COL.weak, 1.5, { 'stroke-dasharray': '3 3' }));
+        const c = (55 * Math.PI) / 180;
+        const w = Math.min(84, a >= 90 ? 200 : 84);
+        parts.push(...crack(`M${px},${top} L${px - Math.sin(c) * w},${top + Math.cos(c) * w}`), ...crack(`M${px},${top} L${px + Math.min(Math.sin(c) * w, ex - px - 6)},${top + Math.min(Math.sin(c) * w, ex - px - 6) / Math.tan(c)}`), ink(px - 74, top + 92, 'the crack stays inside', { anchor: 'middle', color: '#ffc994' }));
       }
     }
-    parts.push(label(16, 18, 'A flint core, in section', { bold: true }));
     redraw(g, ...parts);
     f.readout.textContent = !struck
       ? 'Set where to strike and the angle of the edge, then strike.'

@@ -11,8 +11,9 @@
 
 import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, slider } from './kit';
+import { frame, ink, soft } from './art';
 
 export interface Grain { kind: string; sg: number; flat: boolean; r: number; x: number; y: number }
 
@@ -46,7 +47,7 @@ export function gravel(n = 140, seed = 21): Grain[] {
 }
 
 const W = 400;
-const H = 210;
+const H = 244;
 
 export const panFigure = figure(['pan'], (_ctx, t) => {
   const f = frame(W, H, 3);
@@ -61,28 +62,35 @@ export const panFigure = figure(['pan'], (_ctx, t) => {
     const left = grains.filter((q) => !washedOut(q, swirl));
     // Heavy grains gather toward the bottom of the tilted pan as the light ones go.
     const gather = Math.min(1, swirl / 8);
+    const [cx, cy] = [118, 128];
     const parts: SVGElement[] = [
-      svg('ellipse', { cx: 140, cy: 115, rx: 120, ry: 80, fill: '#5a5f66', stroke: COL.ink, 'stroke-width': 2 }),
-      svg('ellipse', { cx: 140, cy: 115, rx: 105, ry: 68, fill: '#6d737a' }),
-      svg('ellipse', { cx: 140, cy: 115, rx: 105, ry: 68, fill: COL.water, opacity: 0.25 }),
+      ink(12, 24, 'In the pan', { as: 'title' }),
+      svg('ellipse', { cx, cy: cy + 10, rx: 110, ry: 84, fill: COL.ink, opacity: 0.2 }),
+      svg('ellipse', { cx, cy, rx: 109, ry: 86, fill: '#454b55' }),
+      svg('ellipse', { cx, cy: cy - 1, rx: 104, ry: 81, fill: '#7d868f' }),
+      svg('ellipse', { cx, cy: cy + 2, rx: 95, ry: 71, fill: '#4f6d85' }),
+      svg('ellipse', { cx, cy: cy + 8, rx: 78, ry: 55, fill: '#5d7f98' }),
+      // The swirl, stronger with the slider.
+      ...[0, 1, 2].map((i) => svg('path', { d: `M${cx - 84 + i * 16},${cy - 8 + i * 6} A${84 - i * 16},${58 - i * 11} 0 0 1 ${cx + 40 - i * 8},${cy - 48 + i * 10}`, fill: 'none', stroke: '#d8ecf5', 'stroke-width': 1 + swirl * 0.25, 'stroke-linecap': 'round', opacity: swirl ? 0.15 + swirl * 0.04 : 0 })),
     ];
     for (const q of left) {
       const heavy = settling(q) > 2.5;
-      const x = 140 + q.x * 95 * (heavy ? 1 - gather * 0.6 : 1);
-      const y = 115 + q.y * 58 * (heavy ? 1 - gather * 0.6 : 1) + (heavy ? gather * 30 : 0);
-      parts.push(q.flat
-        ? svg('ellipse', { cx: x, cy: y, rx: q.r * 1.3, ry: q.r * 0.6, fill: colour(q.kind), stroke: 'rgba(0,0,0,0.3)', 'stroke-width': 0.5 })
-        : svg('circle', { cx: x, cy: y, r: q.r, fill: colour(q.kind), stroke: 'rgba(0,0,0,0.3)', 'stroke-width': 0.5 }));
+      const x = cx + q.x * 82 * (heavy ? 1 - gather * 0.6 : 1);
+      const y = cy + 4 + q.y * 58 * (heavy ? 1 - gather * 0.6 : 1) + (heavy ? gather * 30 : 0);
+      const [rx, ry] = q.flat ? [q.r * 1.5, q.r * 0.75] : [q.r * 1.1, q.r];
+      parts.push(svg('ellipse', { cx: x + 0.8, cy: y + 1.2, rx, ry, fill: '#14202b', opacity: 0.4 }), svg('ellipse', { cx: x, cy: y, rx, ry, fill: colour(q.kind) }));
     }
-    // A tally of what is left.
-    PAN_MINERALS.forEach((m, i) => {
+    // What is left of each, in order of density: the light rows empty first.
+    parts.push(ink(244, 24, 'left in the pan', { as: 'title' }), soft(244, 41, 'times as dense as water', { as: 'note' }));
+    [...PAN_MINERALS].sort((a, b) => a.sg - b.sg).forEach((m, i) => {
       const n = left.filter((q) => q.kind === m.kind).length;
       const all = grains.filter((q) => q.kind === m.kind).length;
-      const y = 40 + i * 26;
-      parts.push(svg('circle', { cx: 290, cy: y - 4, r: 5, fill: m.color, stroke: COL.ink, 'stroke-width': 0.5 }),
-        label(300, y, `${m.kind}`, { size: 'small' }),
-        label(392, y, `${n} of ${all}`, { size: 'small', anchor: 'end', soft: n === 0 }),
-        label(300, y + 11, `specific gravity ${m.sg}`, { size: 'small', soft: true }));
+      const y = 62 + i * 31;
+      parts.push(
+        svg('circle', { cx: 250, cy: y - 4, r: 5.5, fill: m.color, stroke: COL.ink, 'stroke-width': 0.7 }),
+        ink(261, y, m.kind, { color: n ? COL.ink : COL.soft }), soft(388, y, `${m.sg}`, { anchor: 'end' }),
+        svg('rect', { x: 244, y: y + 6, width: 144, height: 7, rx: 3.5, fill: COL.ink, opacity: 0.12 }),
+        ...(n ? [svg('rect', { x: 244, y: y + 6, width: Math.max(5, (144 * n) / all), height: 7, rx: 3.5, fill: m.kind === 'quartz' ? '#8e979e' : m.color })] : []));
     });
     redraw(g, ...parts);
     if (!open) return;

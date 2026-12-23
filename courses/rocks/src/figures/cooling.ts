@@ -12,8 +12,9 @@
 
 import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, redraw } from 'didactics/draw';
-import { COL, choices, figure, frame, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, choices, figure, slider } from './kit';
+import { frame, ink, soft } from './art';
 import { cells, pickColour } from './textures';
 
 export type Melt = 'pale' | 'middle' | 'dark';
@@ -50,7 +51,7 @@ export function rockFrom(melt: Melt, step: number, erupts: boolean): Result {
 }
 
 const W = 400;
-const H = 250;
+const H = 264;
 const PX_PER_MM = 10;
 
 export const coolingFigure = figure(['porphyry'], (_ctx, t) => {
@@ -62,12 +63,30 @@ export const coolingFigure = figure(['porphyry'], (_ctx, t) => {
   let erupts = false;
   const seen = new Set<Result['kind']>();
 
+  // Where the melt is while it cools: a chamber deep down, or halfway through also a flow on top.
+  const where = (): SVGElement[] => {
+    const hot = { pale: '#ffb27a', middle: '#f58a4c', dark: '#e8622f' }[melt];
+    const out: SVGElement[] = [
+      svg('rect', { x: 276, y: 36, width: 112, height: 118, rx: 6, fill: '#cfe0e6' }),
+      svg('path', { d: 'M276,92 L306,88 L326,62 L338,62 L358,88 L388,92 L388,148 Q388,154 382,154 L282,154 Q276,154 276,148 Z', fill: '#8d7a68' }),
+      svg('path', { d: 'M276,108 L388,108 M276,124 L388,124', stroke: '#7b6959', 'stroke-width': 1.4 }),
+    ];
+    const chamber = svg('ellipse', { cx: 332, cy: 134, rx: 34, ry: 14, fill: hot, stroke: '#5d4638', 'stroke-width': 1.5 });
+    if (erupts) out.push(chamber, svg('path', { d: 'M329,124 L330,62 L334,62 L335,124 Z', fill: hot }), svg('path', { d: 'M326,62 L338,62 L362,90 L352,90 L332,67 L312,89 L303,88 Z', fill: hot }), soft(332, 52, 'then erupts', { anchor: 'middle' }));
+    // The longer it takes, the deeper it must lie: a splash, a flow, a crack, a chamber.
+    else if (step === 0) out.push(svg('ellipse', { cx: 296, cy: 90, rx: 11, ry: 4, fill: hot, stroke: '#5d4638' }), soft(332, 52, 'a chilled splash', { anchor: 'middle' }));
+    else if (step === 1) out.push(svg('path', { d: 'M326,62 L338,62 L362,90 L352,90 L332,67 Z', fill: hot }), soft(332, 52, 'a lava flow', { anchor: 'middle' }));
+    else if (step === 2) out.push(svg('path', { d: 'M322,92 L327,92 L322,152 L316,152 Z', fill: hot, stroke: '#5d4638' }), soft(332, 52, 'a shallow crack', { anchor: 'middle' }));
+    else out.push(chamber, soft(332, 52, 'miles deep', { anchor: 'middle' }));
+    return out;
+  };
+
   const paint = () => {
     const rng = makeRng(7 + step * 3 + MELTS.indexOf(melt));
-    const x0 = 20;
-    const y0 = 34;
-    const w = 270;
-    const h = 190;
+    const x0 = 12;
+    const y0 = 36;
+    const w = 252;
+    const h = 216;
     const r = rockFrom(melt, step, erupts);
     const m = MINERALS[melt];
     const view = svg('g', { 'clip-path': 'url(#cool-clip)' });
@@ -76,8 +95,8 @@ export const coolingFigure = figure(['porphyry'], (_ctx, t) => {
     const defs = svg('defs');
     defs.append(clip);
     const ground = erupts ? 0.5 : SIZE_MM[step];
-    if (ground === 0 || (erupts && step <= 1)) {
-      view.append(svg('rect', { x: x0, y: y0, width: w, height: h, fill: GLASS[melt] }));
+    if (r.kind === 'glass') {
+      view.append(svg('rect', { x: x0, y: y0, width: w, height: h, fill: GLASS[melt] }), svg('path', { d: `M${x0 + 20},${y0 + 60} Q${x0 + 90},${y0 + 14} ${x0 + 190},${y0 + 40} M${x0 + 60},${y0 + 170} Q${x0 + 140},${y0 + 110} ${x0 + 236},${y0 + 140}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.2 }));
     } else {
       const px = Math.max(2.2, ground * PX_PER_MM);
       cells(view, rng, x0, y0, w, h, px, px, () => pickColour(rng, m.colours, m.weights));
@@ -94,11 +113,15 @@ export const coolingFigure = figure(['porphyry'], (_ctx, t) => {
     }
     redraw(g, defs, view,
       svg('rect', { x: x0, y: y0, width: w, height: h, rx: 10, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }),
-      label(16, 18, 'Through the lens, about 3 cm across', { bold: true }),
-      label(302, 60, 'crystals', { size: 'small', soft: true }),
-      label(302, 76, r.kind === 'glass' ? 'none: glass' : r.kind === 'porphyry' ? 'large in fine' : `about ${SIZE_MM[step]} mm`, { size: 'small', bold: true }),
-      label(302, 110, 'the rock', { size: 'small', soft: true }),
-      label(302, 126, r.name, { size: 'small', bold: true }),
+      ink(12, 24, 'Through the lens', { as: 'title' }),
+      svg('rect', { x: x0 + 10, y: y0 + h - 34, width: 116, height: 26, rx: 5, fill: '#fbf3e2', opacity: 0.92 }),
+      svg('path', { d: `M${x0 + 18},${y0 + h - 17} v5 h${10 * PX_PER_MM} v-5`, fill: 'none', stroke: COL.ink, 'stroke-width': 1.6 }),
+      soft(x0 + 18 + 5 * PX_PER_MM, y0 + h - 19, '1 cm', { anchor: 'middle' }),
+      ...where(),
+      soft(276, 176, 'crystals'),
+      ink(276, 193, r.kind === 'glass' ? 'none: glass' : r.kind === 'porphyry' ? 'large in fine' : `about ${erupts ? Math.min(0.5, SIZE_MM[step]) : SIZE_MM[step]} mm`),
+      soft(276, 220, 'the rock'),
+      ...r.name.split(' ').map((word, i) => ink(276, 239 + i * 17, word, { as: 'title' })),
     );
     f.readout.textContent = r.kind === 'glass'
       ? 'Cooled in a day, the melt had no time to grow crystals and froze as glass.'
@@ -115,7 +138,7 @@ export const coolingFigure = figure(['porphyry'], (_ctx, t) => {
 
   const meltPick = choices(['Pale melt', 'Middle melt', 'Dark melt'], (i) => { melt = MELTS[i]; paint(); });
   const time = slider('Time to cool', { min: 0, max: 4, step: 1, value: step, show: (v) => TIMES[v], onInput: (v) => { step = v; paint(); }, color: 'cool' });
-  const erupt = choices(['Stays deep', 'Erupts halfway'], (i) => { erupts = i === 1; paint(); });
+  const erupt = choices(['Stays put', 'Erupts halfway'], (i) => { erupts = i === 1; paint(); });
   f.controls.append(meltPick.node, time.node, erupt.node);
   meltPick.pick(0);
   erupt.pick(0);

@@ -2,7 +2,7 @@
   "id": "thin-sections",
   "n": 403,
   "title": "What does a rock look like sliced thinner than paper?",
-  "teaches": "How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarised light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel",
+  "teaches": "How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarized light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel",
   "parts": [
     {
       "title": "A gentleman in Sheffield",
@@ -26,12 +26,12 @@
         },
         {
           "type": "text",
-          "text": "Sorby's microscope had something more. Below the slide was a polariser, a **Nicol prism**, made of clear calcite, which the Edinburgh physicist William Nicol had designed in 1828 to let through only light vibrating in one direction, and above it a second one, which could be turned. With one polariser, each mineral shows its own colour and shape: quartz clear, feldspar slightly cloudy where weathering has begun to turn it into clay, biotite brown. With both, turned at right angles to each other, the field goes black, and the mineral grains light up in greys and bright colours, each according to how it bends light. The next lesson explains why."
+          "text": "Sorby's microscope had something more. Below the slide was a polarizer, a **Nicol prism**, made of clear calcite, which the Edinburgh physicist William Nicol had designed in 1828 to let through only light vibrating in one direction, and above it a second one, which could be turned. With one polarizer, each mineral shows its own colour and shape: quartz clear, feldspar slightly cloudy where weathering has begun to turn it into clay, biotite brown. With both, turned at right angles to each other, the field goes black, and the mineral grains light up in greys and bright colours, each according to how it bends light. The next lesson explains why."
         },
         {
           "type": "diagram",
           "id": "photo",
-          "caption": "A thin section of granite between crossed polarisers: quartz and feldspar in greys and stripes, mica in bright colours.",
+          "caption": "A thin section of granite between crossed polarizers: quartz and feldspar in greys and stripes, mica in bright colours.",
           "options": {
             "photo": "granite-xpl",
             "aspect": 1.33
@@ -40,7 +40,7 @@
         {
           "type": "diagram",
           "id": "thinsection",
-          "caption": "One view of a granite thin section, with one polariser and between crossed polarisers. Schematic."
+          "caption": "One view of a granite thin section, with one polarizer and between crossed polarizers. Schematic."
         }
       ]
     },
@@ -49,7 +49,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Between crossed polarisers, minerals that look alike in the hand become easy to tell apart. Quartz shines in clean greys and whites. Plagioclase shows fine parallel stripes of light and dark, like a barcode: each stripe is a thin layer of crystal turned the other way, called **twinning**, and it marks plagioclase as surely as any test. White mica blazes in pinks, greens and blues; brown biotite shows muddier browns and greens. Garnet, a cubic mineral, stays black at every angle."
+          "text": "Between crossed polarizers, minerals that look alike in the hand become easy to tell apart. Quartz shines in clean greys and whites. Plagioclase shows fine parallel stripes of light and dark, like a barcode: each stripe is a thin layer of crystal turned the other way, called **twinning**, and it marks plagioclase as surely as any test. White mica blazes in pinks, greens and blues; brown biotite shows muddier browns and greens. Garnet, a cubic mineral, stays black at every angle."
         },
         {
           "type": "text",
@@ -149,7 +149,7 @@
                 "why": "At 0.03 mm almost every mineral except the metal ores is transparent, and since the colours depend on thickness, one standard makes them comparable."
               },
               {
-                "ask": "Between crossed polarisers, a grain shows fine parallel stripes of light and dark, like a barcode. What is it?",
+                "ask": "Between crossed polarizers, a grain shows fine parallel stripes of light and dark, like a barcode. What is it?",
                 "choices": [
                   "Plagioclase feldspar, showing its twinning",
                   "Quartz",
@@ -160,7 +160,7 @@
                 "why": "Repeated thin twins turned opposite ways give plagioclase its stripes; quartz is plain grey, garnet black, mica brightly coloured."
               },
               {
-                "ask": "Which mineral stays black at every angle between crossed polarisers?",
+                "ask": "Which mineral stays black at every angle between crossed polarizers?",
                 "choices": [
                   "Garnet",
                   "Quartz",
@@ -168,7 +168,7 @@
                   "Biotite"
                 ],
                 "answer": 0,
-                "why": "Garnet is cubic: light passes through it the same way in every direction, so it does not get through the second polariser."
+                "why": "Garnet is cubic: light passes through it the same way in every direction, so it does not get through the second polarizer."
               },
               {
                 "ask": "What did Sorby learn from the tiny bubbles in liquid-filled pockets in crystals?",
@@ -200,7 +200,7 @@
   ],
   "summary": [
     "A thin section is a slice of rock 0.03 mm thick, at which most minerals are transparent, so grains can be seen in their true shapes and in place; Sorby first studied rocks this way around 1850.",
-    "Between crossed polarisers, minerals light up in their own ways: quartz in greys, plagioclase in barcode stripes, mica in bright colours, and garnet stays black.",
+    "Between crossed polarizers, minerals light up in their own ways: quartz in greys, plagioclase in barcode stripes, mica in bright colours, and garnet stays black.",
     "Thin sections show texture at once, interlocking, cemented or aligned grains, and tiny fluid inclusions in crystals record how hot they grew.",
     "Sorby turned the same approach on polished steel, showing that its strength depends on how carbon is arranged among its grains."
   ],

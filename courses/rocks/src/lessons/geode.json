@@ -71,7 +71,7 @@
         {
           "type": "interactive_diagram",
           "id": "grower",
-          "caption": "A crystal of a cubic mineral, such as salt, fluorite or pyrite, cut across and seen growing from a small seed. Its cube faces and corner (octahedron) faces move outward at different speeds; dashed lines show earlier outlines. Cut this way, a cube shows as a square and an octahedron as a diamond.",
+          "caption": "A crystal of a cubic mineral, such as salt, fluorite or pyrite, cut across and seen growing from a small seed. Its cube faces and corner (octahedron) faces move outward at different speeds; pale lines show earlier outlines. Cut this way, a cube shows as a square and an octahedron as a diamond.",
           "task": "Grow both a cube and an octahedron",
           "goal": "both"
         },

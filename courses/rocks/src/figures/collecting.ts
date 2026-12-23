@@ -1,48 +1,38 @@
 // Figures for branch H (collecting).
 //
 // labelStill (701): a numbered stone beside its label card, with the fields
-// a useful label holds, and the matching line in a catalogue.
+// a useful label holds, and the matching line in a catalog.
 
 import { svg } from 'didactics/dom';
-import { label, line, still } from 'didactics/draw';
-import { COL } from './kit';
+import { line } from 'didactics/draw';
+import { ink, soft, still } from './art';
+import { makeRng } from 'didactics/rng';
 
 const W = 400;
 
 export function labelStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, 252);
-  s.append(label(16, 18, 'A stone, its number and its label', { bold: true }));
-  // The stone: an irregular grey pebble with feldspar specks and a white dab.
-  s.append(svg('path', { d: 'M34 110 C40 78 92 66 122 80 C150 92 156 130 140 152 C122 176 66 178 44 160 C28 146 30 126 34 110 Z', fill: '#7d7a74', stroke: COL.ink, 'stroke-width': 1 }));
-  for (const [x, y] of [[60, 100], [88, 92], [112, 118], [74, 140], [126, 138], [98, 158], [52, 130], [108, 100]]) {
-    s.append(svg('rect', { x, y, width: 4, height: 2.5, fill: COL.plagioclase, transform: `rotate(${(x * 7) % 60} ${x} ${y})` }));
-  }
-  s.append(svg('ellipse', { cx: 96, cy: 128, rx: 14, ry: 9, fill: '#fbfbf8', stroke: COL.soft, 'stroke-width': 0.6 }));
-  s.append(label(96, 132, '37', { size: 'small', bold: true, anchor: 'middle' }));
-  s.append(label(92, 196, 'a dab of white paint,', { size: 'small', soft: true, anchor: 'middle' }));
-  s.append(label(92, 209, 'numbered in ink', { size: 'small', soft: true, anchor: 'middle' }));
-  s.append(line(96, 138, 92, 184, COL.soft, 0.8));
-  // The label card.
-  const x0 = 172;
-  s.append(svg('rect', { x: x0, y: 34, width: 214, height: 166, rx: 3, fill: '#fffdf7', stroke: COL.ink, 'stroke-width': 1 }));
-  const rows: [string, string][] = [
-    ['No.', '37'],
-    ['Name', 'andesite or dacite'],
-    ['Looks', 'grey, fine-grained, white specks'],
-    ['Where', 'creek bar, west bank,'],
-    ['', '200 m below the road bridge'],
-    ['When', '14 June 2026'],
-    ['Tests', 'scratches glass; no fizz;'],
-    ['', 'grey-white streak'],
-    ['Sure?', 'fairly; a lab could tell'],
+  const { node, svg: s } = still(W, 280);
+  const rng = makeRng(37);
+  s.append(ink(12, 24, 'A stone, its number and its label', { as: 'title' }));
+  // The stone: an irregular gray pebble with feldspar specks and a white dab.
+  const shape = 'M16 126 C22 90 72 74 106 90 C140 104 148 150 128 176 C108 204 48 206 26 184 C8 168 10 146 16 126 Z';
+  s.append(svg('ellipse', { cx: 82, cy: 204, rx: 58, ry: 7, fill: '#3a2a1c', opacity: 0.25 }), svg('path', { d: shape, fill: '#5d5f66' }), svg('path', { d: shape, transform: 'translate(4 2) scale(0.95 0.94)', fill: '#7f828a' }), svg('path', { d: 'M30 124 Q48 98 88 98', fill: 'none', stroke: '#ffffff', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.2 }));
+  for (let i = 0; i < 34; i++) { const [a, r] = [rng() * Math.PI * 2, Math.sqrt(rng())]; const [x, y] = [78 + Math.cos(a) * r * 52, 142 + Math.sin(a) * r * 42]; s.append(svg('rect', { x, y, width: 5, height: 3, fill: '#efe9dc', transform: `rotate(${rng() * 180} ${x} ${y})` })); }
+  s.append(svg('ellipse', { cx: 80, cy: 146, rx: 21, ry: 15, fill: '#ffffff' }), ink(80, 152, '37', { as: 'title', anchor: 'middle' }), soft(80, 226, 'a dab of white paint,', { anchor: 'middle' }), soft(80, 241, 'numbered in ink', { anchor: 'middle' }));
+  // The label card, one ruled line to a fact.
+  const x0 = 160;
+  s.append(svg('rect', { x: x0 + 3, y: 44, width: 228, height: 200, rx: 4, fill: '#3a2a1c', opacity: 0.22 }), svg('rect', { x: x0, y: 40, width: 228, height: 200, rx: 4, fill: '#fffdf6' }), line(x0 + 54, 40, x0 + 54, 240, '#d9796b', 1.4));
+  const rows: [string, string[]][] = [
+    ['No.', ['37']], ['Name', ['andesite or dacite']], ['Looks', ['gray, fine, white specks']], ['Where', ['creek bar, west bank,', '200 m below the road bridge']],
+    ['When', ['14 June 2026']], ['Tests', ['scratches glass; no fizz;', 'gray-white streak']], ['Sure?', ['fairly; a lab could tell']],
   ];
-  rows.forEach(([k, v], i) => {
-    const y = 54 + i * 17;
-    if (k) s.append(label(x0 + 10, y, k, { size: 'small', bold: true }));
-    s.append(label(x0 + 56, y, v, { size: 'small' }));
-    if (i < rows.length - 1 && rows[i + 1][0]) s.append(line(x0 + 8, y + 6, x0 + 206, y + 6, COL.grid, 0.6));
+  let y = 58;
+  rows.forEach(([k, lines], i) => {
+    s.append(ink(x0 + 8, y, k), ...lines.map((t, n) => ink(x0 + 61, y + n * 15, t, { as: 'note' })));
+    y += (lines.length - 1) * 15 + 7;
+    if (i < rows.length - 1) s.append(line(x0 + 2, y, x0 + 226, y, '#a9c3d6', 1));
+    y += 16;
   });
-  s.append(label(16, 228, 'The same entry goes in the catalogue under 37,', { size: 'small', soft: true }));
-  s.append(label(16, 242, 'and anything learned later is added there.', { size: 'small', soft: true }));
+  s.append(soft(W / 2, 270, 'The same entry goes in the catalog under 37.', { anchor: 'middle' }));
   return { node };
 }

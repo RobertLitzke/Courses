@@ -13,8 +13,9 @@
 // cube faces', cube faces while theirs is under √2 times the corners'.
 
 import { svg } from 'didactics/dom';
-import { label, redraw } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, slider } from './kit';
+import { frame, ink, soft } from './art';
 
 export type Habit = 'cube' | 'octahedron' | 'both';
 
@@ -58,7 +59,7 @@ export function outline(cube: number, octa: number): [number, number][] {
 }
 
 const W = 400;
-const H = 240;
+const H = 258;
 
 export const growerFigure = figure(['both'], (_ctx, t) => {
   const f = frame(W, H, 3);
@@ -68,20 +69,20 @@ export const growerFigure = figure(['both'], (_ctx, t) => {
   const seen = new Set<Habit>();
 
   const paint = () => {
-    const cx = 150;
-    const cy = 128;
+    const cx = 132;
+    const cy = 138;
     const final = sizes(r, STEPS);
     // Scale so the grown crystal's widest point (a corner or a face) fits.
     const scale = 96 / Math.min(final.cube, final.octa * R2);
     const pts = (poly: [number, number][]) => poly.map(([x, y]) => `${(cx + x * scale).toFixed(1)},${(cy + y * scale).toFixed(1)}`).join(' ');
     const parts: SVGElement[] = [];
-    // Growth zones.
-    for (let k = 0; k < STEPS; k += 2) {
-      const s = sizes(r, k);
-      parts.push(svg('polygon', { points: pts(outline(s.cube, s.octa)), fill: 'none', stroke: COL.soft, 'stroke-width': 0.8, 'stroke-dasharray': '2 3' }));
-    }
     const poly = outline(final.cube, final.octa);
-    parts.push(svg('polygon', { points: pts(poly), fill: COL.quartz, 'fill-opacity': 0.55, stroke: 'none' }));
+    parts.push(svg('polygon', { points: pts(poly.map(([x, y]) => [x + 0.2, y + 0.5])), fill: COL.ink, opacity: 0.18 }));
+    // The crystal, shaded zone by zone from the seed outward.
+    for (let k = STEPS; k >= 0; k -= 2) {
+      const s = sizes(r, k);
+      parts.push(svg('polygon', { points: pts(outline(s.cube, s.octa)), fill: ['#8fa3b0', '#9db0bc', '#abbdc8', '#b9cad3', '#c7d6de', '#d5e2e8'][k / 2], stroke: '#ffffff', 'stroke-width': 0.8, 'stroke-opacity': 0.6 }));
+    }
     // Each edge of the grown crystal, coloured by which kind of face it is.
     for (let i = 0; i < poly.length; i++) {
       const a = poly[i];
@@ -89,17 +90,25 @@ export const growerFigure = figure(['both'], (_ctx, t) => {
       const diag = Math.abs(Math.abs(b[0] - a[0]) - Math.abs(b[1] - a[1])) < 1e-6 && Math.abs(b[0] - a[0]) > 1e-6;
       parts.push(svg('line', {
         x1: cx + a[0] * scale, y1: cy + a[1] * scale, x2: cx + b[0] * scale, y2: cy + b[1] * scale,
-        stroke: diag ? COL.octaFace : COL.cubeFace, 'stroke-width': 3.5, 'stroke-linecap': 'round',
+        stroke: diag ? COL.octaFace : COL.cubeFace, 'stroke-width': 5, 'stroke-linecap': 'round',
       }));
     }
+    // How fast each kind of face moves outward, as arrows from the seed, their lengths in the slider's ratio.
+    const unit = 62 / Math.max(1, r);
+    const arrow = (deg: number, len: number, color: string) => {
+      const [ux, uy] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
+      const [x, y] = [cx + ux * len, cy + uy * len];
+      return [svg('line', { x1: cx, y1: cy, x2: x - ux * 7, y2: y - uy * 7, stroke: color, 'stroke-width': 3.4, 'stroke-linecap': 'round' }), svg('path', { d: `M${x},${y} L${x - ux * 11 - uy * 6},${y - uy * 11 + ux * 6} L${x - ux * 11 + uy * 6},${y - uy * 11 - ux * 6} Z`, fill: color })];
+    };
+    parts.push(...arrow(0, unit, COL.cubeFace), ...arrow(-45, unit * r, COL.octaFace));
     const h = habit(r);
+    const key = (y: number, color: string, name: string, speed: string) => [svg('line', { x1: 252, x2: 272, y1: y - 4, y2: y - 4, stroke: color, 'stroke-width': 5, 'stroke-linecap': 'round' }), ink(280, y, name, { color }), soft(280, y + 16, speed)];
     parts.push(
-      label(16, 18, 'A crystal growing, in section', { bold: true }),
-      label(290, 70, 'cube faces', { size: 'small', bold: true, fill: COL.cubeFace }),
-      label(290, 86, 'octahedron faces', { size: 'small', bold: true, fill: COL.octaFace }),
-      label(290, 112, 'dashed: earlier', { size: 'small', soft: true }),
-      label(290, 126, 'outlines', { size: 'small', soft: true }),
-      label(290, 170, h === 'cube' ? 'A cube' : h === 'octahedron' ? 'An octahedron' : 'Both kinds of face', { bold: true }),
+      ink(12, 24, 'A crystal growing, cut across', { as: 'title' }),
+      ...key(74, COL.cubeFace, 'cube faces', 'speed 1'),
+      ...key(116, COL.octaFace, 'corner faces', `speed ${r.toFixed(2)}`),
+      soft(252, 160, 'arrows: how fast each'), soft(252, 175, 'face moves outward'),
+      ink(252, 216, h === 'cube' ? 'a cube' : h === 'octahedron' ? 'an octahedron' : 'both kinds left', { as: 'title' }),
     );
     redraw(g, ...parts);
     f.readout.textContent = h === 'cube'

@@ -6,47 +6,65 @@
 // each with the clue that gives it away.
 
 import { svg } from 'didactics/dom';
-import { label, line, still } from 'didactics/draw';
-import { COL, tint } from './kit';
+import { makeRng } from 'didactics/rng';
+import { COL } from './kit';
+import { PAPER, ink, mix, soft, still } from './art';
 
 const W = 400;
-const H = 250;
+const H = 270;
+
+type Pt = [number, number];
+const poly = (pts: Pt[], fill: string, extra: Record<string, string | number> = {}) => svg('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, ...extra });
 
 export function lensGraniteStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, H);
-  const cx = 130;
-  const cy = 125;
-  const R = 110;
-  const clip = svg('clipPath', { id: 'lens-granite' }, svg('circle', { cx, cy, r: R }));
-  const inner: SVGElement[] = [
-    svg('rect', { x: cx - R, y: cy - R, width: 2 * R, height: 2 * R, fill: '#b8b4ae' }),
-    // Pink potassium feldspar: blocky, one cleavage face flashing.
-    svg('polygon', { points: '30,60 110,40 140,95 70,130 25,110', fill: COL.feldspar, stroke: '#a8705c', 'stroke-width': 1 }),
-    svg('polygon', { points: '60,70 105,58 120,88 80,100', fill: tint('#fff3e6', 0.8) }),
-    // White plagioclase with parallel stripes.
-    svg('polygon', { points: '150,30 230,45 225,120 150,110', fill: COL.plagioclase, stroke: '#a09a8a', 'stroke-width': 1 }),
-    ...Array.from({ length: 9 }, (_, i) => line(152 + i * 8, 34 + i * 1.5, 150 + i * 8, 110, '#b9b3a3', 1)),
-    // Grey glassy quartz filling the gaps, with curved fracture lines.
-    svg('path', { d: 'M70,130 L140,95 L150,110 L180,150 L120,190 L60,170 Z', fill: '#9fa4a8', stroke: '#6f757a', 'stroke-width': 1 }),
-    svg('path', { d: 'M95,150 q15,-12 30,0 M100,160 q12,-8 22,0', fill: 'none', stroke: '#d8dcdf', 'stroke-width': 1.2 }),
-    svg('path', { d: 'M180,150 L225,120 L240,170 L200,205 Z', fill: '#9aa0a4', stroke: '#6f757a', 'stroke-width': 1 }),
-    // Black biotite: stacked flakes.
-    svg('polygon', { points: '185,160 215,150 222,175 192,185', fill: '#1f1b18' }),
-    line(188, 166, 218, 156, '#4a4440', 1), line(190, 172, 220, 162, '#4a4440', 1), line(191, 178, 221, 168, '#4a4440', 1),
-    svg('polygon', { points: '40,140 62,135 66,150 44,156', fill: '#1f1b18' }),
-    // Silvery muscovite.
-    svg('polygon', { points: '125,200 150,192 156,210 130,218', fill: '#d9d6c8', stroke: '#8f8a7a', 'stroke-width': 0.8 }),
-  ];
-  const g = svg('g', { 'clip-path': 'url(#lens-granite)' }, ...inner);
-  s.append(svg('defs', {}, clip), g, svg('circle', { cx, cy, r: R, fill: 'none', stroke: COL.ink, 'stroke-width': 3 }));
-  const tag = (x1: number, y1: number, y2: number, name: string, clue: string) => {
-    s.append(line(x1, y1, 262, y2 - 4, COL.soft, 1), label(266, y2, name, { bold: true, size: 'small' }), label(266, y2 + 13, clue, { size: 'small', soft: true }));
+  const { node, svg: s } = still(W, H, PAPER);
+  const [cx, cy, R] = [128, 128, 114];
+  const rng = makeRng(61);
+  const inner: SVGElement[] = [svg('rect', { x: cx - R, y: cy - R, width: 2 * R, height: 2 * R, fill: '#8d9399' })];
+  // Grey glassy quartz fills every gap: soft shades and curved breaks, no edges of its own.
+  for (let i = 0; i < 34; i++) {
+    const [x, y, r] = [cx - R + rng() * 2 * R, cy - R + rng() * 2 * R, 9 + rng() * 15];
+    inner.push(svg('path', { d: `M${x - r},${y} Q${x - r * 0.3},${y - r} ${x + r},${y - r * 0.2} Q${x + r * 0.3},${y + r * 0.8} ${x - r},${y} Z`, fill: rng() > 0.5 ? '#a9b0b6' : '#7b8289', opacity: 0.55 }));
+    if (i % 3 === 0) inner.push(svg('path', { d: `M${x - 8},${y} q8,-8 17,-2 M${x - 5},${y + 6} q7,-6 13,-1`, fill: 'none', stroke: '#e2e8ec', 'stroke-width': 1.1, opacity: 0.8 }));
+  }
+  // Pink potassium feldspar: big blocks, a cleavage face on one catching the light.
+  const pink = (pts: Pt[], flash?: Pt[]) => {
+    inner.push(poly(pts.map(([x, y]) => [x + 2, y + 3]), '#4a3a34', { opacity: 0.45 }), poly(pts, COL.feldspar), poly([pts[0], pts[1], pts[2]], mix(COL.feldspar, '#ffffff', 0.22)));
+    if (flash) inner.push(poly(flash, '#fff4e8', { opacity: 0.88 }));
   };
-  tag(95, 70, 30, 'potassium feldspar', 'pink blocks; faces flash');
-  tag(200, 70, 72, 'plagioclase', 'white; fine parallel stripes');
-  tag(115, 160, 114, 'quartz', 'grey, glassy; curved breaks');
-  tag(210, 168, 156, 'biotite', 'black flakes that peel');
-  tag(145, 208, 198, 'muscovite', 'silvery flakes');
-  s.append(label(cx, 246, 'wet granite, 10x', { size: 'small', anchor: 'middle', soft: true }));
+  pink([[24, 62], [92, 30], [126, 86], [66, 122], [18, 104]], [[52, 66], [88, 48], [106, 82], [70, 100]]);
+  pink([[60, 182], [112, 164], [134, 204], [98, 238], [62, 226]]);
+  pink([[196, 176], [246, 158], [244, 210], [206, 214]]);
+  // White plagioclase with its ruler-straight stripes.
+  const plag = (pts: Pt[], id: string, turn: number) => {
+    const [mx, my] = [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+    inner.push(poly(pts.map(([x, y]) => [x + 2, y + 3]), '#4a4038', { opacity: 0.45 }), poly(pts, '#f2eee2'), svg('clipPath', { id }, poly(pts, '#000')),
+      svg('g', { 'clip-path': `url(#${id})`, stroke: '#b3aa94', 'stroke-width': 1.5 }, ...Array.from({ length: 19 }, (_, i) => svg('line', { x1: mx - 72 + i * 8, x2: mx - 72 + i * 8, y1: my - 70, y2: my + 70, transform: `rotate(${turn} ${mx} ${my})` }))));
+  };
+  plag([[146, 28], [222, 44], [214, 112], [150, 104]], 'lens-plag-a', 7);
+  plag([[14, 128], [54, 134], [50, 178], [20, 172]], 'lens-plag-b', 62);
+  // Black biotite: stacks of thin flakes, seen from the side.
+  const mica = (x: number, y: number, w: number, n: number, turn: number, dark: string, light: string) => inner.push(svg('g', { transform: `rotate(${turn} ${x} ${y})` },
+    svg('rect', { x: x - w / 2 + 2, y: y - n * 2.4 + 3, width: w, height: n * 4.8, fill: '#201812', opacity: 0.4 }),
+    ...Array.from({ length: n }, (_, i) => svg('rect', { x: x - w / 2 + (i % 2) * 2.5, y: y - n * 2.4 + i * 4.8, width: w - (i % 3) * 2, height: 4.2, fill: i % 2 ? dark : light }))));
+  mica(196, 146, 40, 6, -18, '#17120f', '#39302a');
+  mica(118, 40, 22, 4, 30, '#17120f', '#39302a');
+  mica(40, 200, 26, 4, 14, '#17120f', '#39302a');
+  mica(158, 214, 32, 5, -12, '#b9b4a2', '#efece0');
+  s.append(
+    svg('clipPath', { id: 'lens-granite' }, svg('circle', { cx, cy, r: R })),
+    svg('circle', { cx: cx + 2, cy: cy + 5, r: R + 5, fill: COL.ink, opacity: 0.22 }),
+    svg('g', { 'clip-path': 'url(#lens-granite)' }, ...inner),
+    svg('path', { d: `M${cx - 88},${cy - 44} A98,98 0 0 1 ${cx - 30},${cy - 94}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.4 }),
+    svg('circle', { cx, cy, r: R + 2, fill: 'none', stroke: '#2e2925', 'stroke-width': 7 }), svg('circle', { cx, cy, r: R + 4, fill: 'none', stroke: '#8c8378', 'stroke-width': 1.4 }));
+  const tag = (x: number, y: number, ty: number, name: string, clue: string) => s.append(
+    svg('path', { d: `M${x},${y} L252,${ty - 4}`, stroke: '#fff8ea', 'stroke-width': 3.4, opacity: 0.75 }), svg('path', { d: `M${x},${y} L252,${ty - 4}`, stroke: COL.ink, 'stroke-width': 1.2 }), svg('circle', { cx: x, cy: y, r: 3, fill: COL.ink, stroke: '#fff8ea' }),
+    ink(256, ty, name), soft(256, ty + 15, clue));
+  tag(96, 70, 28, 'potassium feldspar', 'pink; a face flashes');
+  tag(196, 76, 78, 'plagioclase', 'white; fine stripes');
+  tag(150, 134, 128, 'quartz', 'glassy; curved breaks');
+  tag(200, 148, 178, 'biotite', 'black flakes that peel');
+  tag(162, 214, 228, 'muscovite', 'silvery flakes');
+  s.append(soft(cx, 264, 'wet granite, 10x', { anchor: 'middle' }));
   return { node };
 }

@@ -12,8 +12,9 @@
 // Goal 'porcelain': make a translucent cup that holds its shape.
 
 import { svg } from 'didactics/dom';
-import { label, redraw } from 'didactics/draw';
-import { COL, figure, frame, slider, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, slider } from './kit';
+import { CREAM, DUSK, cream, fade, frame, pale } from './art';
 
 /** Share of the body that is melt, from the feldspar share (0 to 1) and the kiln temperature (°C). */
 export function meltShare(feldspar: number, temp: number): number {
@@ -27,39 +28,63 @@ export const bodyOf = (feldspar: number, temp: number): Body => {
 };
 
 const W = 400;
-const H = 190;
+const H = 252;
 
 export const kilnFigure = figure(['porcelain'], (ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = frame(W, H, 3, DUSK);
   const g = svg('g');
   f.svg.append(g);
   let feld = 0.1;
   let temp = 1200;
+  /** Every firing tried, and how it came out. */
+  const tried = new Map<string, { feld: number; temp: number; body: Body }>();
   const imperial = ctx.save.units === 'imperial';
   const sayT = (c: number) => (imperial ? `${Math.round((c * 9) / 5 + 32)} °F` : `${c} °C`);
 
   const paint = () => {
     const body = bodyOf(feld, temp);
     const m = meltShare(feld, temp);
+    tried.set(`${feld}-${temp}`, { feld, temp, body });
     const parts: SVGElement[] = [];
-    // A candle behind the cup, which shows through only porcelain.
-    parts.push(svg('rect', { x: 285, y: 60, width: 10, height: 70, fill: '#f3ead6', stroke: COL.soft }), svg('path', { d: 'M290,46 q6,8 0,14 q-6,-6 0,-14 Z', fill: COL.light }));
-    const sag = body === 'slumped' ? Math.min(30, (m - 0.3) * 120 + 8) : 0;
-    const cup = `M220,${60 + sag} Q225,${130 + sag / 2} 290,140 Q355,${130 + sag / 2} 360,${60 + sag * 1.3} Z`;
-    const fill = body === 'porous' ? '#e8dfcf' : body === 'porcelain' ? '#fbfbf7' : '#f1efe6';
-    parts.push(svg('path', { d: cup, fill, stroke: COL.ink, 'stroke-width': 1.5 }));
-    if (body === 'porcelain') parts.push(svg('ellipse', { cx: 290, cy: 95, rx: 22, ry: 30, fill: tint(COL.light, 0.35) }), svg('path', { d: 'M240,72 Q245,110 270,128', fill: 'none', stroke: '#fff', 'stroke-width': 3, opacity: 0.9 }));
-    if (body === 'porous') for (let i = 0; i < 40; i++) parts.push(svg('circle', { cx: 235 + ((i * 37) % 110), cy: 70 + ((i * 53) % 55), r: 0.9, fill: COL.soft, opacity: 0.6 }));
-    parts.push(svg('ellipse', { cx: 290, cy: 60 + sag * 0.6, rx: 70, ry: 8 + sag * 0.1, fill: 'none', stroke: COL.ink, 'stroke-width': 1.2 }));
-    // The body's make-up.
+    // The cup, with a candle behind it that shows through only porcelain.
+    const [cx, cy] = [98, 96];
+    const sag = body === 'slumped' ? Math.min(26, (m - 0.3) * 110 + 9) : 0;
+    const clear = body !== 'porous';
+    const rim = (x: number) => cy - 30 + sag * (x < cx ? 0.7 : 1.15);
+    const cup = `M${cx - 68 - sag * 0.4},${rim(0)} Q${cx - 62},${cy + 34 + sag * 0.5} ${cx - 22},${cy + 44} L${cx + 22},${cy + 44} Q${cx + 62},${cy + 34 + sag * 0.5} ${cx + 68 + sag * 0.5},${rim(400)} Z`;
+    parts.push(
+      svg('ellipse', { cx, cy: cy + 48, rx: 74, ry: 9, fill: '#120a16', opacity: 0.45 }),
+      ...[46, 34, 23, 14].map((q) => svg('ellipse', { cx, cy: cy - 52, rx: q, ry: q * 0.8, fill: fade('#ffd98a', 0.09) })),
+      svg('rect', { x: cx - 6, y: cy - 44, width: 12, height: 50, fill: '#f3ead6' }), svg('path', { d: `M${cx},${cy - 66} q8,11 0,20 q-8,-8 0,-20 Z`, fill: '#ffd05a' }),
+      svg('path', { d: cup, fill: clear ? '#f4f1ea' : '#cdbb9f' }),
+      ...(body === 'porcelain' ? [svg('ellipse', { cx, cy: cy + 2, rx: 38, ry: 30, fill: fade('#ffcf6a', 0.55) }), svg('ellipse', { cx, cy: cy - 4, rx: 20, ry: 20, fill: fade('#fff0b8', 0.8) })] : []),
+      ...(clear ? [svg('path', { d: `M${cx - 56},${cy - 14 + sag * 0.8} Q${cx - 50},${cy + 22} ${cx - 30},${cy + 34}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 4, 'stroke-linecap': 'round' })] : []),
+      ...(body === 'porous' ? Array.from({ length: 46 }, (_, i) => svg('circle', { cx: cx - 50 + ((i * i * 7.31) % 101), cy: cy - 16 + ((i * i * 3.77 + i * 5.1) % 47), r: 1.1, fill: '#7d6a50', opacity: 0.8 })) : []),
+      svg('ellipse', { cx: cx + sag * 0.05, cy: (rim(0) + rim(400)) / 2, rx: 68 + sag * 0.45, ry: 9, fill: clear ? '#dcd6cb' : '#b09d80', transform: `rotate(${sag * 0.38} ${cx} ${cy - 30})` }),
+      cream(cx, 174, { porous: 'chalky and porous', porcelain: 'porcelain', slumped: 'slumped' }[body], { as: 'title', anchor: 'middle', color: body === 'porcelain' ? '#a5e0a8' : CREAM }),
+      pale(cx, 191, `${Math.round(m * 100)}% of the body melted`, { anchor: 'middle', color: '#ffb59a' }),
+    );
+    // What the body is made of, as one bar.
     const kaolin = (1 - feld) * 0.66;
-    const quartz = 1 - feld - kaolin;
-    const bar = (y: number, name: string, share: number, color: string) => [
-      svg('rect', { x: 20, y, width: Math.max(1, share * 90), height: 10, fill: color, stroke: COL.ink, 'stroke-width': 0.5 }),
-      label(116, y + 9, `${name} ${Math.round(share * 100)}%`, { size: 'small' }),
-    ];
-    parts.push(label(20, 22, 'The clay body', { bold: true }), ...bar(34, 'kaolin', kaolin, '#efe9dc'), ...bar(52, 'quartz', quartz, COL.quartz), ...bar(70, 'feldspar', feld, COL.feldspar));
-    parts.push(label(20, 104, `Melt in the kiln: ${Math.round(m * 100)}%`, { size: 'small', fill: COL.hot }), label(20, 118, `Kiln at ${sayT(temp)}`, { size: 'small', soft: true }));
+    const shares: [string, number, string][] = [['kaolin', kaolin, '#efe9dc'], ['quartz', 1 - feld - kaolin, '#aab4bb'], ['feldspar', feld, COL.feldspar]];
+    let x = 14;
+    for (const [, share, color] of shares) {
+      const w = share * 168;
+      parts.push(svg('rect', { x, y: 206, width: w, height: 13, fill: color }));
+      x += w;
+    }
+    parts.push(pale(14, 235, 'kaolin', { color: '#efe9dc' }), pale(68, 235, 'quartz', { color: '#c5ced4' }), pale(182, 235, 'feldspar', { anchor: 'end', color: '#f3b7a2' }));
+    // Every firing so far on a chart of the two settings: chalky low and left, slumped high and right.
+    const [L, R, T, B] = [236, 386, 42, 204];
+    const fx = (v: number) => L + 8 + (v / 0.5) * (R - L - 16);
+    const ty = (v: number) => B - 8 - ((v - 900) / 550) * (B - T - 16);
+    const TONE = { porous: '#cdbb9f', porcelain: '#8fe0a0', slumped: '#ff8f78' };
+    parts.push(cream(L - 20, 22, 'your firings', { as: 'title' }), svg('rect', { x: L, y: T, width: R - L, height: B - T, fill: '#171322', opacity: 0.4 }));
+    for (const q of tried.values()) parts.push(svg('circle', { cx: fx(q.feld), cy: ty(q.temp), r: 4.6, fill: TONE[q.body] }));
+    parts.push(svg('circle', { cx: fx(feld), cy: ty(temp), r: 8, fill: 'none', stroke: CREAM, 'stroke-width': 2 }),
+      pale(L, B + 16, 'none'), pale(R, B + 16, 'half feldspar', { anchor: 'end' }),
+      pale(L - 6, T + 10, 'hot', { anchor: 'end' }), pale(L - 6, B - 2, 'cool', { anchor: 'end' }));
+    (['porous', 'porcelain', 'slumped'] as const).forEach((k, i) => parts.push(svg('circle', { cx: [194, 250, 326][i], cy: 239, r: 4.6, fill: TONE[k] }), pale([203, 259, 335][i], 243, ['chalky', 'porcelain', 'slumped'][i])));
     redraw(g, ...parts);
     f.readout.textContent = body === 'porous'
       ? 'Too little melt: the grains barely stick, the cup is chalky and soaks up water, and no light comes through.'
