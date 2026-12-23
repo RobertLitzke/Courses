@@ -38,16 +38,18 @@ export const bubblesFigure = figure(['float'], (_ctx, t) => {
   f.svg.append(g);
   let melt: Froth = 'pale';
   let bubbles = 0.5;
+  // Until the guess is in, the stone hangs over the glass and nothing says whether it floats.
+  let dropped = false;
 
   const paint = () => {
     const r = froth(melt, bubbles);
     const gx = 24;
     const gw = 176;
     const top = 42;
-    const water = 92;
+    const water = dropped ? 92 : 122; // the stone lifts the water as it goes in
     const bottom = 244;
     const R = 42;
-    const cy = r.floats ? water + R * (2 * r.density - 1) : bottom - R - 4;
+    const cy = !dropped ? water - R - 6 : r.floats ? water + R * (2 * r.density - 1) : bottom - R - 4;
     const cx = gx + gw / 2;
     const rng = makeRng(3);
     const [glass, hole, rim] = melt === 'pale' ? ['#ddd6c6', '#9d9584', '#fbf7ec'] : ['#6b382c', '#2f1712', '#a4614c'];
@@ -79,10 +81,11 @@ export const bubblesFigure = figure(['float'], (_ctx, t) => {
       svg('rect', { x: 234, y: Y(1), width: 18, height: bottom - Y(1), fill: '#a9cddb' }),
       svg('rect', { x: 234, y: Y(3), width: 18, height: bottom - Y(3), fill: 'none', stroke: COL.ink, 'stroke-width': 1.4 }),
       svg('line', { x1: 228, x2: 262, y1: Y(1), y2: Y(1), stroke: '#2f7796', 'stroke-width': 2.4 }), ink(266, Y(1) + 4 + (Math.abs(r.density - 1) < 0.32 ? (r.floats ? -15 : 17) : 0), 'water 1.00', { color: '#2f7796' }),
-      svg('path', { d: `M254,${Y(r.density)} l11,-6 v12 Z`, fill: mark }), svg('line', { x1: 232, x2: 254, y1: Y(r.density), y2: Y(r.density), stroke: mark, 'stroke-width': 3 }), ink(270, Y(r.density) + 4, `${r.density.toFixed(2)} ${r.floats ? 'floats' : 'sinks'}`, { color: mark }),
+      ...(dropped ? [svg('path', { d: `M254,${Y(r.density)} l11,-6 v12 Z`, fill: mark }), svg('line', { x1: 232, x2: 254, y1: Y(r.density), y2: Y(r.density), stroke: mark, 'stroke-width': 3 }), ink(270, Y(r.density) + 4, `${r.density.toFixed(2)} ${r.floats ? 'floats' : 'sinks'}`, { color: mark })] : []),
       soft(296, 76, r.kept < 0.05 ? 'no bubbles' : `${Math.round(r.kept * 100)}% bubbles`, { anchor: 'start' }),
       ink(388, 24, r.name, { as: 'title', anchor: 'end' }),
     );
+    if (!dropped) { f.readout.textContent = 'Half of this stone is gas. It is about to go into the water.'; return; }
     const escaped = bubbles > r.kept + 0.001;
     f.readout.textContent = (escaped ? `Runny dark lava cannot hold that much gas: bubbles rise and burst, and only about ${Math.round(r.kept * 100)}% stay. ` : '')
       + (r.floats
@@ -106,7 +109,7 @@ export const bubblesFigure = figure(['float'], (_ctx, t) => {
     ],
     sliders: [],
     hidden: [meltPick.node, share.node],
-    after: () => paint(),
+    after: () => { dropped = true; paint(); },
   });
   return f.node;
 });

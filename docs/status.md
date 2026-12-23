@@ -25,8 +25,8 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.1 beta | 5 | 0 | 0 | 0 | 0 | 1 | 4 |
 | [Plants into cloth](#plants-cloth) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [Kitchen Theory](#cooking) | 0.4 beta | 47 | 0 | 0 | 0 | 0 | 0 | 47 |
-| [Rocks & Minerals](#rocks) | 0.4 beta | 54 | 0 | 0 | 21 | 0 | 0 | 33 |
-| [Xs and Os](#football) | 0.7 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
+| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 22 | 0 | 0 | 32 |
+| [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 1 | 3 |
 | [Shores that move](#shores) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [The sky at 2000 mm](#big-zoom) | 0.1 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -59,8 +59,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Plants into cloth | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | Kitchen Theory | 0.4 beta | 2026-12-13 | yes, for Rob to release |
-| Rocks & Minerals | 0.4 beta | 2026-12-07 | no: 21 to copy-edit |
-| Xs and Os | 0.7 beta | 2026-12-21 | no: 52 to copy-edit, 9 awaiting photos |
+| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 22 to copy-edit |
+| Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.1 beta | 2026-12-01 | no: 1 awaiting photos |
 | Shores that move | 0.1 beta | 2026-12-01 | yes, for Rob to release |
 | The sky at 2000 mm | 0.1 beta | 2026-12-01 | yes, for Rob to release |
@@ -756,7 +756,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Rocks & Minerals <a id="rocks"></a>
 
-`courses/rocks`, version 0.4 (beta, 2026-12-07). Rocks & Minerals. Outline v3 (7 Dec 2026) in project files rocks/outline-v3.md: 21 trunk lessons and branches S, P, N, M, G, O and H. Specimens are drawn (models/specimens); Rob is not photographing, so photos come from Commons when picked. Its catalog description waits for Gemini (queued 2026-12-08).
+`courses/rocks`, version 0.5 (beta, 2026-12-23). Rocks & Minerals. Outline v3 (7 Dec 2026) in project files rocks/outline-v3.md: 21 trunk lessons and branches S, P, N, M, G, O and H. Specimens are drawn (models/specimens); Rob is not photographing, so photos come from Commons when picked. Its catalog description waits for Gemini (queued 2026-12-08).
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
@@ -769,7 +769,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | Why does labradorite flash blue? (`labradorite`) |  | done |  | Colour from structure rather than from atoms: labradorite's thin layers, moonstone's sheen and opal's stacked spheres; and anorthosite, the rock of plagioclase, on Earth and on the Moon. |
 | 8 | How can a rock be woven into cloth? (`fibre`) |  | done |  | The silica tetrahedron and the structures it builds, why each breaks as it does, the dark minerals by shape, garnet and tourmaline, and asbestos with its dust warning. |
 | 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | done |  | Quartz too fine to see: flint, chert, chalcedony, agate and jasper, their waxy lustre, shell fracture and glowing edges, why they knap well, where they form, and petrified wood. |
-| 10 | How does a hollow rock fill with crystals? (`geode`) |  | done |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
+| 10 | How does a hollow rock fill with crystals? (`geode`) |  | awaiting Gemini review (queued 2026-12-23) |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
 | 11 | Why is copper named after an island? (`copper`) |  | done |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
 | 12 | Where did Stonehenge's stones come from? (`texture`) |  | done |  | Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from. |
 | 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | done |  | Coarse igneous rocks: crystal size from cooling, color from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer. |
@@ -801,8 +801,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 308 | Where may you collect rocks in New York? (`ny-collecting`) |  | awaiting Gemini review (queued 2026-12-08) |  | How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm. |
 | 401 | Why do crystals come in so few shapes? (`symmetry`) |  | awaiting Gemini review (queued 2026-12-08) |  | Symmetry as the repeat of a crystal's pattern; why a repeating pattern can turn only by a half, third, quarter or sixth of a turn; the seven crystal systems with a mineral for each; how a crystal's symmetry helps name it; and the quasicrystals that broke the rule. |
 | 402 | How did X-rays photograph a crystal's atoms? (`laue`) |  | awaiting Gemini review (queued 2026-12-08) |  | Von Laue's 1912 experiment that showed X-rays are waves and crystals are regular lattices; the Braggs' rule for reflection from layers of atoms and the first crystal structures, salt and diamond; and X-ray diffraction as the way minerals are identified today, even on Mars. |
-| 403 | What does a rock look like sliced thinner than paper? (`thin-sections`) |  | awaiting Gemini review (queued 2026-12-08) |  | How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarised light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel. |
-| 404 | Why does polarised light make crystals glow? (`polarised`) |  | awaiting Gemini review (queued 2026-12-08) |  | Malus's discovery of polarisation by reflection in 1808; what a polariser does and why crossed polarisers go black; how a doubly refracting crystal between them lets light through except at four positions a turn; why cubic minerals and glass stay dark; and where the bright colours come from. |
+| 403 | What does a rock look like sliced thinner than paper? (`thin-sections`) |  | awaiting Gemini review (queued 2026-12-08) |  | How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarized light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel. |
+| 404 | Why does polarized light make crystals glow? (`polarised`) |  | awaiting Gemini review (queued 2026-12-08) |  | Malus's discovery of polarization by reflection in 1808; what a polarizer does and why crossed polarizers go black; how a doubly refracting crystal between them lets light through except at four positions a turn; why cubic minerals and glass stay dark; and where the bright colours come from. |
 | 501 | Why does a well-cut diamond sparkle? (`cut-stone`) |  | awaiting Gemini review (queued 2026-12-08) |  | Marcel Tolkowsky's 1919 calculation of the round brilliant; refraction, the critical angle and total internal reflection; why diamond's high refractive index makes it forgiving to cut and glass is not; dispersion and fire; and how a stone's brightness, fire and sparkle are told apart. |
 | 502 | How do diamonds reach the surface? (`kimberlite`) |  | awaiting Gemini review (queued 2026-12-08) |  | The Eureka diamond and the Kimberley rush; diamonds forming more than 150 km down under the old cores of continents; kimberlite, the fast, gassy magma that carries them up in pipes; why speed matters; and diamonds as samples of the deep Earth, from the Cullinan to a speck of water-bearing ringwoodite. |
 | 503 | Can a gem be grown by an animal? (`organic-gems`) |  | awaiting Gemini review (queued 2026-12-08) |  | Pearls from natural to cultured, and the necklace that bought a Fifth Avenue mansion; why nacre shimmers; amber as fossil resin; jet and Victorian mourning; precious coral; and how each is told from its plastic and glass imitations without harming it. |
@@ -817,7 +817,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Xs and Os <a id="football"></a>
 
-`courses/football`, version 0.7 (beta, 2026-12-21). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard. Its catalog description waits for Gemini (queued 2026-12-21).
+`courses/football`, version 0.8 (beta, 2026-12-23). Xs and Os. Rob's outline v2 (19 Dec 2026) in project files football/outline.md: 36 trunk lessons and launch branches P (greats before 1970), G (great plays) and L (Seattle). Play diagrams in the broadcast-turf style Rob chose (football/diagram-styles/b-broadcast-turf.png), drawn by models/playboard. Its catalog description waits for Gemini (queued 2026-12-21).
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |

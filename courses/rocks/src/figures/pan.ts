@@ -102,7 +102,7 @@ export const panFigure = figure(['pan'], (_ctx, t) => {
         ? 'Too hard: the swirl has thrown the gold out with the rest. Ease off.'
         : lightLeft
           ? `The ${left.some((q) => q.kind === 'mica') ? 'mica flakes and ' : ''}light grains are going over the lip first, whatever their size. Keep going.`
-          : left.some((q) => q.kind === 'garnet') ? 'Only the heavy grains are left: black magnetite sand, red garnet, and the flecks of gold that stay put under it all.' : 'Black sand and gold. Swirl much harder and even the gold goes.';
+          : left.some((q) => q.kind === 'garnet') ? 'Only the heavy grains are left: black magnetite sand, red garnet, and the flecks of gold that stay put under it all.' : !left.some((q) => q.kind === 'magnetite') ? 'Only the gold is left. Swirl much harder and even that goes.' : 'Black sand and gold. Swirl much harder and even the gold goes.';
     if (!lightLeft && goldLeft) t.done();
   };
 

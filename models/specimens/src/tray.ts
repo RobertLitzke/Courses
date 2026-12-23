@@ -189,9 +189,12 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     const resultOf = (x: Specimen, test: TestId): Result => {
       // A weathered crust hides grains and cleavage until the stone is wet.
       if (x.weathered && !wet && (test === 'lens' || test === 'flash')) return { value: null, text: 'A dull crust hides it. Wet the stone first.' };
+      if (test === 'scratch' && close(x)) return { ...resultFor(x, test), text: 'Too hard for a nail, and close to steel and glass: each just marks it, or it just marks them. The scratch rules out only what a nail marks.' };
       return resultFor(x, test);
     };
-    const ruledOut = (s: Species) => ran.some((r) => !compatible(s, r.test, r.result.value));
+    // Near steel and glass, a scratch may go either way, so it rules out only the names a nail marks.
+    const allows = (s: Species, r: { test: TestId; result: Result }) => (r.test === 'scratch' && r.result.value !== null && close(stone()) ? scratchBands(s).some((b) => b !== 'nail') : compatible(s, r.test, r.result.value));
+    const ruledOut = (s: Species) => ran.some((r) => !allows(s, r));
 
     const testRow = el('div.chips', {});
     const nameRow = el('div.chips', {});
@@ -253,7 +256,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
         const roomy = px(b.to) - px(b.from) > 40;
         const lit = scratched && (close(x) ? b.id !== 'nail' : b.id === scratched);
         parts.push(svg('rect', { x: px(b.from), y: box.y0, width: px(b.to) - px(b.from), height: box.y1 - box.y0, fill: lit ? '#ffcf8a' : '#15121f', opacity: lit ? 0.26 : 0.34, stroke: '#cdbfd6', 'stroke-width': 0.8 }),
-          ...(roomy ? b.says : []).map((line, i) => words((px(b.from) + px(b.to)) / 2, box.y1 + 15 + i * 14, line, { as: 'note', anchor: 'middle', edge: 'none', color: lit ? '#ffcf8a' : '#e6dbe8' })));
+          ...(roomy ? b.says : [b.id]).map((line, i) => words(Math.max((px(b.from) + px(b.to)) / 2, box.x0 + 10), box.y1 + 15 + i * 14, line, { as: 'note', anchor: 'middle', edge: 'none', color: lit ? '#ffcf8a' : '#e6dbe8' })));
       }
       if (felt) {
         // The heft a hand gives, as a band across the chart.
@@ -273,9 +276,9 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
         if (!out || chosen || truth) tags.push({ x: px(h), y: py(g), text: shortName(s.name), fill: color });
       }
       let unnamed = 0;
-      for (const tg of placeTags(tags, { right: box.x1 - 4, letter: 7, line: many ? 13.5 : 15, top: box.y0 + 14, bottom: box.y1 - 4, left: box.x0 })) {
+      for (const tg of placeTags(tags, { right: box.x1 - 4, letter: 7.6, line: many ? 13.5 : 15, top: box.y0 + 14, bottom: box.y1 - 4, left: box.x0 })) {
         // With a crowd of names, only those that fit by their own dot; the rest come as others are ruled out.
-        if (tg.ly === Infinity || (tags.length > 12 && Math.abs(tg.ly - 3 - tg.y) > 14)) { unnamed++; continue; }
+        if (tg.ly === Infinity || (tags.length > 7 && Math.abs(tg.ly - 3 - tg.y) > 14)) { unnamed++; continue; }
         if (Math.abs(tg.ly - 3 - tg.y) > 5) parts.push(line(tg.x, tg.y, tg.anchor === 'end' ? tg.lx + 1 : tg.lx - 1, tg.ly - 3, '#cdbfd6', 1));
         parts.push(words(tg.lx + (tg.anchor === 'end' ? -2 : 2), tg.ly + 1, tg.text, { anchor: tg.anchor, color: tg.fill }));
       }

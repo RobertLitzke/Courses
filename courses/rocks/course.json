@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.4",
+    "version": "0.5",
     "stage": "beta",
-    "date": "2026-12-07",
-    "note": "Every lesson's facts have been checked, with about 170 corrections, and the specimen trays now show clear stones letting torchlight through.",
+    "date": "2026-12-23",
+    "note": "Every diagram redrawn, with clearer charts and words that read on a phone",
     "history": [
+      {
+        "version": "0.4",
+        "stage": "beta",
+        "date": "2026-12-07",
+        "note": "Every lesson's facts have been checked, with about 170 corrections, and the specimen trays now show clear stones letting torchlight through."
+      },
       {
         "version": "0.3",
         "stage": "beta",

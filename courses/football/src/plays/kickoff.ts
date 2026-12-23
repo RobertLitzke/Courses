@@ -58,7 +58,7 @@ export const kickoff: Play = {
   duration: 7.8,
   toGain: 5,
   goal: 40,
-  view: [-27, 27, -32, 42],
+  view: [-27, 27, -35, 42],
   variantLabel: 'The coverage',
   players: [
     o('K', 'K'), o('L5', 'L5'), o('L4', 'L4'), o('L3', 'L3'), o('L2', 'L2'), o('L1', 'L1'),

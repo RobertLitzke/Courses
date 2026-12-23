@@ -62,7 +62,7 @@ export function fossilLimestoneStill(): { node: HTMLElement } {
   const tag = (x: number, y: number, ty: number, text: string, subs: string[]) =>
     s.append(svg('path', { d: `M${x},${y} L272,${ty - 4}`, stroke: '#2c2e30', 'stroke-width': 1.4 }), svg('circle', { cx: x, cy: y, r: 3, fill: COL.you }), ink(277, ty, text), ...subs.map((t, i) => soft(277, ty + 15 + i * 14, t)));
   tag(204, 62, 56, 'bryozoan', ['a lacy colony']);
-  tag(236, 116, 106, 'coral', ['branching']);
+  tag(223.5, 111, 106, 'coral', ['branching']);
   tag(210, 172, 158, 'brachiopod', ['a ribbed shell']);
   tag(194, 192, 210, 'crinoid stem', ['a stack of discs, or', 'rings seen end on']);
   s.append(ink(12, 24, 'Fossil limestone, wetted', { as: 'title' }));

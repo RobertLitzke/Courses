@@ -84,7 +84,7 @@ export const knapFigure = figure(['flake'], (_ctx, t) => {
       } else {
         const c = (55 * Math.PI) / 180;
         const w = Math.min(84, a >= 90 ? 200 : 84);
-        parts.push(...crack(`M${px},${top} L${px - Math.sin(c) * w},${top + Math.cos(c) * w}`), ...crack(`M${px},${top} L${px + Math.min(Math.sin(c) * w, ex - px - 6)},${top + Math.min(Math.sin(c) * w, ex - px - 6) / Math.tan(c)}`), ink(px - 74, top + 92, 'the crack stays inside', { anchor: 'middle', color: '#ffc994' }));
+        parts.push(...crack(`M${px},${top} L${px - Math.sin(c) * w},${top + Math.cos(c) * w}`), ...crack(`M${px},${top} l${Math.min(34, (ex - px) * 0.5)},${Math.min(34, (ex - px) * 0.5) * 1.75}`), ink(px - 74, top + 92, 'the crack stays inside', { anchor: 'middle', color: '#ffc994' }));
       }
     }
     redraw(g, ...parts);

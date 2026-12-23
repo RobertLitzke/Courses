@@ -89,9 +89,9 @@ export const backlightFigure = figure(['find'], (_ctx, t) => {
       if (s.taken) continue;
       // The shadow falls away from the sun.
       c.save();
-      c.translate(s.x - right * s.rx * 0.8, s.y + s.ry * 0.35 + Math.max(-0.1, ahead) * s.ry * 0.8);
+      c.translate(s.x - right * s.rx * 0.8, s.y + s.ry * 0.35 * Math.max(0, ahead) + ahead * s.ry * (ahead < 0 ? 1.05 : 0.8));
       c.fillStyle = fade('#22161f', 0.42);
-      c.beginPath(); c.ellipse(0, 0, s.rx * 1.02, s.ry * 0.85, 0, 0, 7); c.fill();
+      c.beginPath(); c.ellipse(0, 0, s.rx * (ahead < 0 ? 0.92 : 1.02), s.ry * (0.85 + 0.25 * Math.max(0, -ahead)), 0, 0, 7); c.fill();
       c.restore();
       const shine = s.agate ? k : 0;
       if (shine > 0.15) shineAt(c, s.x, s.y + 2, s.rx * 2.5, '#ffb347', 0.85 * shine, 0.8);

@@ -82,12 +82,12 @@ export const squeezeFigure = figure(['grade'], (_ctx, t) => {
     // How the rock splits: a blade's line along the beds, or upright across them.
     const split = '#c2331f';
     if (name === 'shale') parts.push(line(x0 - 8, y0 + h / 2, x0 + w + 8, y0 + h / 2, split, 2.4));
-    else if (name !== 'hornfels') parts.push(line(cx, y0 - 8, cx, y0 + h + 8, split, 2.4));
+    else if (name !== 'hornfels' && name !== 'gneiss') parts.push(line(cx, y0 - 8, cx, y0 + h + 8, split, 2.4));
     parts.push(
       ink(12, 24, 'Layered mud, squeezed and heated', { as: 'title' }),
       soft(272, 78, 'the rock'), ink(272, 98, name, { as: 'title' }),
-      ...(name === 'hornfels' ? [ink(272, 126, 'splits nowhere')] : [line(272, 122, 288, 122, split, 2.4), ink(294, 126, name === 'shale' ? 'splits along' : 'splits across')]),
-      ink(name === 'hornfels' ? 272 : 294, 141, name === 'hornfels' ? '' : 'the beds'),
+      ...(name === 'hornfels' || name === 'gneiss' ? [ink(272, 126, name === 'gneiss' ? 'hardly splits' : 'splits nowhere')] : [line(272, 122, 288, 122, split, 2.4), ink(294, 126, name === 'shale' ? 'splits along' : 'splits across')]),
+      ink(294, 141, name === 'hornfels' || name === 'gneiss' ? '' : 'the beds'),
       ...({ shale: ['flakes lie flat'], hornfels: ['baked hard, its', 'flakes every way'], slate: ['dull and very fine,', 'flakes upright'], phyllite: ['larger flakes give', 'a silky sheen'], schist: ['mica you can see,', 'and red garnets'], gneiss: ['light and dark', 'minerals in bands'] }[name] ?? []).map((t2, i) => soft(272, 168 + i * 15, t2)),
       ...(sq > 0 ? [soft(272, 218, 'dashed: the block'), soft(272, 232, 'before the squeeze')] : []),
     );

@@ -28,7 +28,7 @@ export const bodyOf = (feldspar: number, temp: number): Body => {
 };
 
 const W = 400;
-const H = 252;
+const H = 264;
 
 export const kilnFigure = figure(['porcelain'], (ctx, t) => {
   const f = frame(W, H, 3, DUSK);
@@ -84,7 +84,7 @@ export const kilnFigure = figure(['porcelain'], (ctx, t) => {
     parts.push(svg('circle', { cx: fx(feld), cy: ty(temp), r: 8, fill: 'none', stroke: CREAM, 'stroke-width': 2 }),
       pale(L, B + 16, 'none'), pale(R, B + 16, 'half feldspar', { anchor: 'end' }),
       pale(L - 6, T + 10, 'hot', { anchor: 'end' }), pale(L - 6, B - 2, 'cool', { anchor: 'end' }));
-    (['porous', 'porcelain', 'slumped'] as const).forEach((k, i) => parts.push(svg('circle', { cx: [194, 250, 326][i], cy: 239, r: 4.6, fill: TONE[k] }), pale([203, 259, 335][i], 243, ['chalky', 'porcelain', 'slumped'][i])));
+    (['porous', 'porcelain', 'slumped'] as const).forEach((k, i) => parts.push(svg('circle', { cx: [202, 257, 331][i], cy: 250, r: 4.6, fill: TONE[k] }), pale([210, 265, 339][i], 254, ['chalky', 'porcelain', 'slumped'][i])));
     redraw(g, ...parts);
     f.readout.textContent = body === 'porous'
       ? 'Too little melt: the grains barely stick, the cup is chalky and soaks up water, and no light comes through.'

@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.7",
+    "version": "0.8",
     "stage": "beta",
-    "date": "2026-12-21",
-    "note": "Rebuilt as stories: every lesson now opens on a real game or person, with most of the course before 1970. The branch on greats before 1970 adds the Ice Bowl and the bidding war between the leagues.",
+    "date": "2026-12-23",
+    "note": "Every diagram redrawn: plays with every player's path, and charts and timelines easier to read on a phone",
     "history": [
+      {
+        "version": "0.7",
+        "stage": "beta",
+        "date": "2026-12-21",
+        "note": "Rebuilt as stories: every lesson now opens on a real game or person, with most of the course before 1970. The branch on greats before 1970 adds the Ice Bowl and the bidding war between the leagues."
+      },
       {
         "version": "0.6",
         "stage": "beta",

@@ -14,8 +14,8 @@ const H = 300;
 
 const COLS: { head: string; sub: string; colours: string[]; weights: number[]; names: [string, string] }[] = [
   { head: 'pale', sub: 'under ⅕ dark', colours: ['#c9cdd0', '#e3a58e', '#e6e2d6', '#2b2a28'], weights: [0.3, 0.32, 0.28, 0.1], names: ['granite', 'rhyolite'] },
-  { head: 'middle', sub: 'salt and pepper', colours: ['#e6e2d6', '#d8d2c4', '#26342b', '#2b2a28'], weights: [0.38, 0.22, 0.25, 0.15], names: ['diorite', 'andesite'] },
-  { head: 'dark', sub: 'half or more dark', colours: ['#9a968c', '#2f2b28', '#1e1d1b', '#617b3c'], weights: [0.35, 0.35, 0.22, 0.08], names: ['gabbro', 'basalt'] },
+  { head: 'middle', sub: 'salt, pepper', colours: ['#e6e2d6', '#d8d2c4', '#26342b', '#2b2a28'], weights: [0.38, 0.22, 0.25, 0.15], names: ['diorite', 'andesite'] },
+  { head: 'dark', sub: 'over ½ dark', colours: ['#9a968c', '#2f2b28', '#1e1d1b', '#617b3c'], weights: [0.35, 0.35, 0.22, 0.08], names: ['gabbro', 'basalt'] },
 ];
 
 export function igneousGridStill(): { node: HTMLElement } {

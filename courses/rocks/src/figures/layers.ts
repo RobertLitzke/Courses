@@ -17,7 +17,7 @@ import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { spectral } from './chromium';
 import { figure, slider } from './kit';
-import { CREAM, DUSK, cream, frame, pale } from './art';
+import { CREAM, DUSK, cream, frame, pale, words } from './art';
 
 const N = 1.56;
 
@@ -62,10 +62,17 @@ export const layersFigure = figure(['flash'], (_ctx, t) => {
     const ray = (x: number, y: number, deg: number, len: number, color: string, width: number, opacity = 1) => svg('line', { x1: x, y1: y, x2: x + Math.cos(rad(deg)) * len, y2: y + Math.sin(rad(deg)) * len, stroke: color, 'stroke-width': width, 'stroke-linecap': 'round', opacity });
     parts.push(ray(px, py, -120, 72, '#fff3c4', 4), svg('path', { d: `M${px},${py} l-9,-9 l10,-3 z`, fill: '#fff3c4' }), pale(px - 40, py - 58, 'white light', { anchor: 'end', color: '#fff3c4' }));
     const out = -60 + 2 * turn;
+    const down = (i: number) => [Math.sin(rad(turn)) * -i * th + i * 7, i * th];
+    // The light that gets past the top goes on to the next layer, and the next.
+    parts.push(svg('line', { x1: px, y1: py, x2: px + down(3)[0], y2: py + down(3)[1], stroke: '#fff3c4', 'stroke-width': 1.8 }));
     for (let i = 0; i < 4; i++) {
-      const [dx, dy] = [Math.sin(rad(turn)) * -i * th + i * 5, i * th];
+      const [dx, dy] = down(i);
       parts.push(ray(px + dx, py + dy, out, 74 + i * 4, visible ? col : '#9a93b0', 1.4 + 2.2 * bright, 0.25 + 0.7 * bright));
     }
+    // How much farther the second ray goes than the first: down one layer and up again.
+    const [ax, ay] = down(1);
+    const back = th / Math.sin(rad(-out));
+    parts.push(svg('path', { d: `M${px},${py} L${px + ax},${py + ay} l${Math.cos(rad(out)) * back},${Math.sin(rad(out)) * back}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 3.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }), words(px - 10, py + ay + 9, 'extra path', { as: 'note', anchor: 'end', edge: '#4d5664' }));
     parts.push(svg('circle', { cx: px + 44, cy: py - 78, r: 7, fill: 'none', stroke: CREAM, 'stroke-width': 1.6 }), svg('circle', { cx: px + 44, cy: py - 78, r: 2.6, fill: CREAM }), pale(px + 56, py - 74, 'eye'));
     // The stone's polished face as the eye sees it.
     const face = 'M262,58 L352,42 L386,96 L370,154 L286,166 L248,112 Z';
@@ -84,7 +91,7 @@ export const layersFigure = figure(['flash'], (_ctx, t) => {
     redraw(g, ...parts);
     const word = colourWord(nm);
     f.readout.textContent = bright < 0.15
-      ? `Tilted ${tilt}° from the angle the layers reflect at: the light goes elsewhere, and the stone looks plain grey.`
+      ? `Tilted ${tilt}° from the angle the layers reflect at: the light goes elsewhere, and the stone looks plain gray.`
       : !visible
         ? `Layers this ${nm < 380 ? 'close together boost ultraviolet' : 'far apart boost infrared'} light, which the eye cannot see, so there is no flash.`
         : `The layers send back ${word} light (about ${Math.round(nm)} nm) and little else${bright < 0.7 ? ', dimmer as the stone tilts away' : ''}.`;

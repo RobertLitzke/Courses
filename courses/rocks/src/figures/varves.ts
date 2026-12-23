@@ -47,7 +47,9 @@ export const varvesFigure = figure(['year'], (_ctx, t) => {
     // The lake floor: every run of melt months a pale layer, every run of ice months a dark one.
     let y = base;
     let k = 0;
-    const tops: number[] = [];
+    // A year's pair runs from the foot of its pale layer to the top of the dark one over it.
+    const pairs: { top: number; foot: number }[] = [];
+    let foot = base;
     while (k <= month) {
       const melt0 = melting(k % 12);
       let h = 0;
@@ -55,22 +57,21 @@ export const varvesFigure = figure(['year'], (_ctx, t) => {
         const step = laid(k % 12) * 1.9;
         h += step;
         k++;
-        if (k % 12 === 0) tops.push(y - h);
       }
       y -= h;
+      if (k % 12 === 3 && k > 3) pairs.push({ top: y, foot });
+      if (k % 12 === 3) foot = y;
       parts.push(svg('rect', { x: 0, y, width: W, height: h + 0.5, fill: melt0 ? '#ecd6a0' : '#4b3f3a' }));
       if (melt0) for (let q = 4; q < h; q += 4) parts.push(line(0, y + q, W, y + q, '#d3b777', 0.7));
     }
     // Each full year, bracketed.
-    let foot = base;
-    tops.forEach((top, i) => {
+    pairs.forEach(({ top, foot }, i) => {
       parts.push(svg('rect', { x: 318, y: (top + foot) / 2 - 10, width: 58, height: 19, rx: 5, fill: '#fbf3e2' }), words(347, (top + foot) / 2 + 4, `year ${i + 1}`, { edge: 'none', anchor: 'middle', color: COL.ink }), svg('path', { d: `M384,${top + 1.5} h5 V${foot - 1.5} h-5`, fill: 'none', stroke: COL.you, 'stroke-width': 3 }));
-      foot = top;
     });
     parts.push(svg('rect', { x: 0, y: base, width: W, height: 6, fill: '#7a736a' }));
     if (month < 12) parts.push(soft(388, y - 6, 'the lake floor', { anchor: 'end', color: '#1f2b33' }));
     redraw(g, ...parts);
-    const years = Math.floor((month + 1) / 12);
+    const years = Math.floor((month - 2) / 12);
     f.readout.textContent = melt
       ? 'In the melt season, streams carry silt into the lake, and a pale, thicker layer settles.'
       : years >= 1

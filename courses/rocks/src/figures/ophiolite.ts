@@ -19,11 +19,11 @@ export function ophioliteStill(): { node: HTMLElement } {
     { h: 68, fill: '#333a3c', name: 'pillow lava', subs: ['basalt that erupted', 'under water'] },
     { h: 66, fill: '#4d5557', name: 'sheeted dikes', subs: ['the cracks that fed the', 'lava, side by side'] },
     { h: 78, fill: '#6d7168', name: 'gabbro', subs: ['the magma chamber,', 'cooled slowly'] },
-    { h: 66, fill: '#3f6a49', name: 'peridotite, now', subs: ['serpentinite: the mantle', 'below the crust'] },
+    { h: 66, fill: '#3f6a49', name: 'serpentinite', subs: ['mantle peridotite,', 'altered by water'] },
   ];
   s.append(cream(12, 24, 'Old ocean floor, now on land', { as: 'title' }), svg('clipPath', { id: 'ophio' }, svg('rect', { x: x0, y: 40, width: w, height: 354, rx: 6 })));
   const g = svg('g', { 'clip-path': 'url(#ophio)' }, svg('rect', { x: x0, y: 40, width: w, height: top - 40, fill: '#2b5a7c' }), svg('rect', { x: x0, y: 40, width: w, height: 22, fill: '#3b7296' }));
-  s.append(g, pale(x0 + 8, 56, 'sea water', { color: '#d3e7f3' }));
+  s.append(g, pale(x0 + 8, 56, 'sea water in,', { color: '#a9dcff' }), pale(x0 + 8, 71, 'hot water out', { color: '#ffc08a' }));
   let y = top;
   layers.forEach((L, i) => {
     g.append(svg('rect', { x: x0, y, width: w, height: L.h + 1, fill: L.fill }));
@@ -44,8 +44,11 @@ export function ophioliteStill(): { node: HTMLElement } {
   });
   // Water drawn down through the hot rock, back up at the chimney, leaving the ore.
   const [ox, oy] = [x0 + 96, top + 20];
-  const flow = (d: string, c: string) => svg('path', { d, fill: 'none', stroke: c, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': '1 5' });
-  g.append(flow(`M${ox - 66},${top - 6} C${ox - 70},${oy + 70} ${ox - 40},${oy + 104} ${ox - 10},${oy + 92} C${ox},${oy + 70} ${ox},${oy + 40} ${ox},${oy + 24}`, '#ffb37a'), flow(`M${ox + 62},${top - 6} C${ox + 66},${oy + 70} ${ox + 40},${oy + 104} ${ox + 10},${oy + 92} C${ox + 2},${oy + 70} ${ox + 2},${oy + 40} ${ox + 2},${oy + 24}`, '#ffb37a'));
+  const flow = (d: string, c: string) => svg('path', { d, fill: 'none', stroke: c, 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-dasharray': '1 6' });
+  const [cold, hot] = ['#8fd3ff', '#ff9a4a'];
+  const barb = (x: number, y: number, up: boolean, c: string) => svg('path', { d: `M${x - 6},${y + (up ? 7 : -7)} L${x},${y} L${x + 6},${y + (up ? 7 : -7)}`, fill: 'none', stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  for (const k of [-1, 1]) g.append(flow(`M${ox + k * 66},${top - 8} C${ox + k * 70},${oy + 40} ${ox + k * 68},${oy + 88} ${ox + k * 34},${oy + 104}`, cold), barb(ox + k * 68, oy + 52, false, cold), flow(`M${ox + k * 28},${oy + 104} C${ox + k * 12},${oy + 100} ${ox + k * 4},${oy + 80} ${ox + k * 3},${oy + 30}`, hot));
+  g.append(barb(ox, oy + 34, true, hot));
   g.append(svg('path', { d: `M${ox - 32},${oy - 4} Q${ox},${oy - 14} ${ox + 32},${oy - 4} Q${ox + 18},${oy + 24} ${ox},${oy + 26} Q${ox - 18},${oy + 24} ${ox - 32},${oy - 4} Z`, fill: '#d9a93a' }), svg('path', { d: `M${ox - 22},${oy + 2} Q${ox},${oy - 6} ${ox + 20},${oy + 1}`, fill: 'none', stroke: '#fbe08a', 'stroke-width': 2.4 }),
     svg('path', { d: `M${ox - 8},${oy - 8} L${ox - 4},${oy - 34} L${ox + 4},${oy - 34} L${ox + 8},${oy - 8} Z`, fill: '#1d1a20' }),
     ...[0, 1, 2].map((k) => svg('path', { d: `M${ox},${oy - 36} q${-7 - k * 3},-12 ${2 + k * 2},-20 q${9 + k * 2},-7 ${k * 5},-16`, fill: 'none', stroke: mix('#1d1a20', '#6a7d8a', k * 0.3), 'stroke-width': 7 - k * 1.5, 'stroke-linecap': 'round', opacity: 0.6 })));

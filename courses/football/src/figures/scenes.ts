@@ -4,7 +4,7 @@
 // the halfback is from the receiver (Dorais to Rockne).
 
 import { svg } from 'didactics/dom';
-import { tiltedScene, type Moment, type Scene } from 'playboard/tilt';
+import { playScene, tiltedScene, type Moment, type Scene } from 'playboard/tilt';
 import type { FigureContext } from 'didactics/figure';
 import type { Play } from 'playboard/play';
 import { CREAM, span, words } from '../../../../models/diagram-art/src/type';
@@ -81,4 +81,6 @@ export const SCENES: Readonly<Record<string, (play: Play, ctx: FigureContext) =>
   'flying-wedge': wedgeScene,
   'guards-back': guardsBack,
   'dorais-rockne': dorais,
+  // The race is between Hutson and the halfback, wherever the ball goes.
+  hutson: (play) => playScene(play, COL, { watch: ['LE', 'HL'] }),
 };
