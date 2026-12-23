@@ -18,6 +18,8 @@ export function config(name, out) {
   if (!existsSync(`${BEFORE}/courses`)) throw new Error(`No checkout of the originals at ${BEFORE}; see tools/redraw/README.md.`);
   return {
     root: HERE, base: './', configFile: false, logLevel: 'warn', cacheDir: `${AFTER}/node_modules/.vite-redraw`,
+    // A list for one course has that course's photos and maps beside it.
+    publicDir: courses.length === 1 && existsSync(`${AFTER}/courses/${courses[0]}/public`) ? `${AFTER}/courses/${courses[0]}/public` : false,
     // Nothing is bundled ahead: a stale bundle would show yesterday's drawing.
     optimizeDeps: { noDiscovery: true, include: [] },
     server: { port: 6350, fs: { strict: false } },

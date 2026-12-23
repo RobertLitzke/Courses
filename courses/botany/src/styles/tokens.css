@@ -9,6 +9,8 @@
   --bg-2: #315338;
   --panel: #f3efe0;
   --panel-2: #e2dcc4;
+  --sheet: #f1f4e3; /* the light ground of its drawings, as in figures/look.ts */
+  --sheet-2: #dfe8d0;
   --ink: #23281f;
   --ink-soft: #5f6656;
   --text: #eef0dc;
