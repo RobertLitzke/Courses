@@ -186,6 +186,8 @@ export const approachFigure = figure(['catch'], (ctx, t) => {
       words(14, 34, isCaught() ? 'Caught' : `${Math.round(callRate(d))}`, { as: 'figure' }),
       words(15, 54, isCaught() ? `${pulses.length} calls in ${end.toFixed(1)} s` : 'calls a second'),
       isCaught() ? null : words(15, 70, `${metres(d)} to go`),
+      // The view closes in with the bat, so say so.
+      k / zoom(d0) >= 1.5 ? words(ART_W - 14, 100, `view ${Math.round(k / zoom(d0))}× closer`, { as: 'note', anchor: 'end' }) : null,
       ...marks.map((m) => words(MOTH_X - m * k, WATERLINE + 23, m ? `${m} m` : 'moth', { as: 'note', anchor: 'middle' })),
       k > 170 ? words(MOTH_X - 0.5 * k, WATERLINE + 23, '50 cm', { as: 'note', anchor: 'middle' }) : null,
       words(FROM, STRIP + 17, 'calls out', { color: CALL, edge: 'none' }),

@@ -5,7 +5,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, mix, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, mix, quiet, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -56,7 +56,7 @@ function sky(c: Ctx, p: Pore) {
   c.fillRect(0, 0, W, 130);
   if (lit < 0.5) {
     c.globalAlpha = 1 - lit * 2;
-    stars(c, W, 100, 60, '#eef0ff', 3);
+    stars(c, W, 100, 28, '#eef0ff', 3);
     c.globalAlpha = 1;
   }
   const [x, y] = [346, 44];
@@ -67,7 +67,7 @@ function sky(c: Ctx, p: Pore) {
   c.fill();
   // Damp air hangs in bars; hot dry air has none.
   const rng = makeRng(14);
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 6; i++) {
     c.fillStyle = fade('#f4fbf2', (1 - hot) * (0.08 + 0.12 * lit));
     c.beginPath();
     c.ellipse(rng() * W, 58 + rng() * 52, 40 + rng() * 70, 1 + rng() * 3, 0, 0, 7);
@@ -102,8 +102,8 @@ function skin(c: Ctx) {
   };
   rows.slice(0, 4).forEach((y0, r) => {
     const y1 = rows[r + 1];
-    c.strokeStyle = fade('#eaf6c4', 0.75);
-    c.lineWidth = 0.6 + r * 0.28;
+    c.strokeStyle = fade('#eaf6c4', 0.45);
+    c.lineWidth = 0.5 + r * 0.2;
     if (r) wall(y0, r);
     const w = 17 + r * 12;
     for (let x = -rng() * w; x < W + w; x += w * (0.8 + rng() * 0.4)) {
@@ -139,7 +139,7 @@ function cell(c: Ctx, x: number, y: number, rx: number, ry: number, seed: number
   glow(c, x, y + ry * 0.35, rx * 1.35, '#04140f', 0.5, ry / rx);
   shape(c, ring(1), ramp(c, 0, y - ry, 0, y + ry, [[0, '#cfe58c'], [0.4, '#7fb04a'], [1, '#2a5a2e']]));
   shape(c, ring(0.7), ramp(c, 0, y - ry * 0.7, 0, y + ry * 0.7, [[0, '#d3ea9c'], [0.5, '#93c05e'], [1, '#467f3b']]));
-  const m = Math.round((rx + ry) / 4.1);
+  const m = Math.round((rx + ry) / 5.6);
   for (let i = 0; i < m; i++) {
     const a = (i / m) * Math.PI * 2 + rng() * 0.25;
     const [px, py] = at(a, 0.78);
@@ -178,6 +178,8 @@ function inside(c: Ctx, soil: number) {
     [10, 264, 24, 16], [64, 268, 27, 17], [116, 274, 24, 14], [182, 274, 28, 15], [234, 275, 24, 14], [296, 274, 26, 14], [348, 268, 27, 17], [398, 266, 22, 17],
   ];
   near.forEach(([x, y, a, b], i) => cell(c, x, y, a, b, 11 + i, plump));
+  // The leaf's own cells are the setting: quieter than the pore and its gases.
+  quiet(c, 0, SKIN, W, STRIP - SKIN, '#2c5648', 0.4);
   c.fillStyle = ramp(c, 0, 172, 0, STRIP, [[0, fade('#07201c', 0)], [0.45, fade('#07201c', 0.16)], [1, fade('#07201c', 0.62)]]);
   c.fillRect(0, 172, W, STRIP - 172);
   // The skin in section: clear cells without green bodies, under a film of wax.

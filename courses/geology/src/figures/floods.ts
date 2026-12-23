@@ -10,6 +10,7 @@ import { heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapLines, mapView
 import { asset } from '../asset';
 import { slider as logSlider } from 'didactics/figure';
 import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { sheet } from '../../../../models/diagram-art/src/sheet';
 import { CREAM, span, words } from '../../../../models/diagram-art/src/type';
 import { H as FALLS_H, lipAt, M, paintCataract, START, TOP, W as FALLS_W } from './cataract-art';
 import { COL, figure, frame, guessFirst, player, slider } from './kit';
@@ -27,62 +28,63 @@ export const floodDepth = (q: number) => 3 * (q / 1000) ** 0.42;
 export const DIVIDES = [35, 70, 105, 140] as const;
 
 export const spillFigure = figure(['spilled'], (_ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 4);
+  const H = 236;
+  const art = sheet(W, H, '#33304f', '#6d4a5e');
+  const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
-  f.svg.append(g);
-  f.svg.setAttribute('aria-label', 'Top: a cross-section of a plateau with a river valley on the left and four shallower valleys beyond it, separated by low divides. Below: the same plateau from above, with the channels that carry water shown in blue and dry ground between them.');
+  art.svg.append(g);
+  art.svg.setAttribute('aria-label', 'A cross-section of a plateau with a river valley on the left and four shallower valleys beyond it, separated by divides of 35, 70, 105 and 140 metres. The flood fills the river valley, and once it stands higher than a divide it pours into the next valley.');
   let q = 5000;
+  /** A flow to two figures, as rough as the model is. */
+  const flow = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)} million m³/s` : `${Number(v.toPrecision(2)).toLocaleString('en-US')} m³/s`);
+  const base = 186; // the river valley's floor
+  const U = 0.72; // px per metre
+  const xs = [48, 128, 206, 284, 360];
+  const floors = [0, 10, 25, 30, 45];
+  const crest = (k: number) => (xs[k] + xs[k + 1]) / 2;
+  const up = (m: number) => base - m * U;
+  const land = [`M0,${H}`, `L0,${up(172)}`, `C16,${up(168)} 20,${up(20)} 34,${up(0)}`];
+  xs.forEach((x, k) => {
+    const [l, r] = [x - 14, x + 14];
+    if (k) land.push(`C${crest(k - 1) + 20},${up(DIVIDES[k - 1])} ${l - 5},${up(floors[k] + 6)} ${l},${up(floors[k])}`);
+    land.push(`L${r},${up(floors[k])}`);
+    if (k < DIVIDES.length) land.push(`C${r + 5},${up(floors[k] + 6)} ${crest(k) - 20},${up(DIVIDES[k])} ${crest(k)},${up(DIVIDES[k])}`);
+  });
+  land.push(`C382,${up(60)} 386,${up(168)} ${W},${up(172)}`, `L${W},${H}`, 'Z');
   const paint = () => {
     const d = floodDepth(q);
     const open = DIVIDES.filter((_h, k) => DIVIDES.slice(0, k + 1).every((x) => d > x)).length;
-    const parts: (SVGElement | null)[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    // Cross-section: the river valley and four channels.
-    const base = 112;
-    const M = 0.45; // px per metre
-    const floors = [0, 10, 25, 30, 45];
-    const xs = [40, 120, 200, 280, 360];
-    const pts: string[] = ['0,' + (base - 170 * M)];
-    xs.forEach((x, k) => {
-      pts.push(`${x - 22},${base - (k === 0 ? 170 : DIVIDES[k - 1]) * M}`, `${x - 8},${base - floors[k] * M}`, `${x + 8},${base - floors[k] * M}`);
-      pts.push(`${x + 22},${base - (DIVIDES[k] ?? 170) * M}`);
-    });
-    pts.push(`${W},${base - 170 * M}`, `${W},${base + 14}`, `0,${base + 14}`);
-    parts.push(svg('polygon', { points: pts.join(' '), fill: '#b9a183' }));
-    const level = base - d * M;
+    const parts: (SVGElement | null)[] = [];
+    // Water first; the land laid over it gives it its shape. A valley holds water once every divide before it is under.
     for (let k = 0; k <= open; k++) {
-      const top = Math.max(level, base - (k ? DIVIDES[k - 1] : 0) * M - 1);
-      const lv = k === 0 ? level : Math.min(base - floors[k] * M, Math.max(level + (k * 8), base - (floors[k] + 12) * M));
-      parts.push(svg('rect', { x: xs[k] - 20, y: Math.min(top, lv), width: 40, height: Math.max(0, base - floors[k] * M - Math.min(top, lv)), fill: COL.water, opacity: 0.7 }));
+      const x0 = k ? crest(k - 1) : 0;
+      const x1 = k < DIVIDES.length ? crest(k) : W;
+      parts.push(svg('rect', { x: x0, y: up(d), width: x1 - x0 + 0.5, height: d * U + 4, fill: '#5fa9cf' }));
+      parts.push(svg('line', { x1: x0, x2: x1, y1: up(d), y2: up(d), stroke: '#ffe7c6', 'stroke-width': 2 }));
     }
-    parts.push(small(xs[0], base + 26, 'the river’s valley', { anchor: 'middle', soft: true }));
-    DIVIDES.forEach((h, k) => parts.push(small(xs[k] + 40, base - h * M - 6, `${h} m`, { anchor: 'middle', soft: true })));
-    // Plan view: channels running south-west across the plateau.
-    const top = 150;
-    parts.push(svg('rect', { x: 0, y: top, width: W, height: H - top, fill: '#e2d4b4' }));
-    xs.forEach((x, k) => {
-      const wet = k <= open;
-      const w = k === 0 ? 16 : 9;
-      parts.push(svg('path', { d: `M${x},${top} C${x - 10},${top + 30} ${x + 14},${top + 60} ${x - 6},${H}`, fill: 'none', stroke: wet ? COL.water : '#cbb994', 'stroke-width': wet ? w : 3, opacity: wet ? 0.85 : 1 }));
-      if (k > 0 && k < xs.length && wet && k <= open) {
-        parts.push(svg('path', { d: `M${xs[k - 1] + 6},${top + 40 + k * 6} Q${(xs[k - 1] + x) / 2},${top + 30 + k * 8} ${x - 4},${top + 52 + k * 4}`, fill: 'none', stroke: COL.water, 'stroke-width': 4, opacity: 0.7 }));
-      }
+    parts.push(svg('path', { d: land.join(' '), fill: '#2a2230', stroke: '#e0a184', 'stroke-width': 1.4 }));
+    parts.push(words(36, 28, `${Math.round(d)} m deep`, { as: 'title' }));
+    parts.push(words(W - 30, 28, `${open + 1} of 5 valleys filled`, { anchor: 'end', color: open ? '#9fd6ee' : CREAM }));
+    DIVIDES.forEach((h, k) => {
+      parts.push(words(crest(k), up(h) - 8, `${h} m`, { as: 'note', anchor: 'middle' }));
     });
-    parts.push(small(6, top + 12, 'from above', { bold: true, soft: true }));
+    parts.push(words(xs[0], base + 26, 'river valley', { as: 'note', anchor: 'middle' }));
+    parts.push(words((xs[1] + xs[4]) / 2, base + 26, 'shallower valleys beyond it', { as: 'note', anchor: 'middle' }));
     redraw(g, ...parts);
     if (!isOpen()) return;
     f.readout.textContent = open === 0
-      ? `${Math.round(q).toLocaleString('en-GB')} m³/s fills the valley about ${Math.round(d)} m deep. The water stays in its valley, as every river ever measured would.`
-      : `${Math.round(q).toLocaleString('en-GB')} m³/s fills the valley about ${Math.round(d)} m deep. It pours over ${open === 1 ? 'the lowest divide' : `${open} divides`} into the next valley${open > 1 ? 's' : ''}, so ${open + 1} channels carry water at once, splitting and rejoining around islands of higher ground.`;
-    if (open >= 3 && t.goal === 'spilled') t.done();
+      ? `${flow(q)} fills the valley about ${Math.round(d)} m deep. The water stays in its valley, as every river ever measured would.`
+      : `${flow(q)} fills the valley about ${Math.round(d)} m deep. It pours over ${open === 1 ? 'the lowest divide' : `${open} divides`} into the next valley${open > 1 ? 's' : ''}, so ${open + 1} channels carry water at once, splitting and rejoining around islands of higher ground.`;
+    if (open >= 2 && t.goal === 'spilled') t.done();
   };
-  const qs = logSlider('Flow', { value: q, min: 1000, max: 20_000_000, scale: 'log', show: (v) => `${v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : Math.round(v).toLocaleString('en-GB')} m³/s`, onInput: (v) => { q = v; paint(); }, color: COL.water });
+  const qs = logSlider('Flow', { value: q, min: 1000, max: 20_000_000, scale: 'log', show: flow, onInput: (v) => { q = v; paint(); }, color: COL.water });
   const isOpen = guessFirst(t, f, {
     ask: 'The Mississippi’s biggest recorded flood carried about 70,000 cubic metres of water a second. On this plateau, would a flood that size escape from the river’s valley into the next one? Guess first.',
     options: ['Yes, over the lowest divide', 'No, it would stay in its valley'],
     answer: 1,
     sliders: [qs],
-    after: () => paint(),
+    // Show the flood the question asked about.
+    after: () => { q = 70_000; qs.set(q); paint(); },
   });
   f.controls.append(qs.node);
   paint();
@@ -93,6 +95,11 @@ export const spillFigure = figure(['spilled'], (_ctx, t) => {
 export const retreatRate = (depth: number) => Math.max(0, (depth - 10) / 90) * 0.35;
 
 export const cataractFigure = figure(['retreated'], (ctx, t) => {
+  /** Kilometers upstream of where the falls began, named every five. */
+  const ruler = () => Array.from({ length: 11 }, (_, i) => i).flatMap((i) => [
+    svg('line', { x1: lipAt(i), y1: 284, x2: lipAt(i), y2: i % 5 ? 289 : 293, stroke: CREAM, 'stroke-width': 1, opacity: 0.7 }),
+    i === 5 || i === 10 ? words(lipAt(i), 306, `${i} km`, { as: 'note', anchor: 'middle' }) : null,
+  ]);
   let depth = 60;
   let days = 0;
   let run = 0;
@@ -108,7 +115,6 @@ export const cataractFigure = figure(['retreated'], (ctx, t) => {
     done.km = Math.max(done.km, km);
     const lip = lipAt(km);
     const surface = TOP - depth * M;
-    const middle = (lip + START) / 2;
     redraw(g,
       words(14, 34, `${km.toFixed(1)} km`, { as: 'figure' }),
       words(15, 54, `cut back in ${days} ${days === 1 ? 'day' : 'days'} of flood`),
@@ -117,15 +123,18 @@ export const cataractFigure = figure(['retreated'], (ctx, t) => {
       depth === 0 ? words(14, TOP - 8, 'no water')
         : depth < 22 ? words(14, surface - 7, `${depth} m deep`)
           : words(25, (surface + TOP) / 2 + 5, `${depth} m deep`),
-      // The canyon, measured in the dark rock under it.
-      km > 0.05 ? span(lip, 284, START, 284, CREAM) : null,
-      km > 2.4 ? words(middle, 300, 'canyon left behind', { anchor: 'middle' }) : null,
-      svg('line', { x1: START, y1: 257, x2: START, y2: 304, stroke: CREAM, 'stroke-width': 1.3, 'stroke-linecap': 'round' }),
-      words(388, 318, 'falls began here', { as: 'note', anchor: 'end' }),
-      words(14, 318, 'basalt, cracked into columns', { as: 'note' }),
+      // How far the falls have come, measured on a ruler in the dark rock under them.
+      ...ruler(),
+      km > 0.05 ? svg('rect', { x: lip, y: 284, width: START - lip, height: 5, rx: 1.5, fill: '#ffd28a' }) : null,
+      svg('line', { x1: START, y1: 257, x2: START, y2: 293, stroke: CREAM, 'stroke-width': 1.3, 'stroke-linecap': 'round' }),
+      km > 0.05 ? svg('line', { x1: lip, y1: 257, x2: lip, y2: 293, stroke: CREAM, 'stroke-width': 1.3, 'stroke-linecap': 'round' }) : null,
+      km >= 0.3 ? words(km < 6.5 ? lip - 7 : (lip + START) / 2, km < 6.5 ? 279 : 277, `${km.toFixed(1)} km of new canyon`, { anchor: km < 6.5 ? 'end' : 'middle' }) : null,
+      words(388, 322, 'falls began here', { as: 'note', anchor: 'end' }),
     );
     art.paint();
-    f.readout.textContent = depth <= 10
+    f.readout.textContent = depth === 0
+      ? 'With no water going over it the cliff stays put, as Dry Falls has for 15,000 years.'
+      : depth <= 10
       ? `Water ${depth} m deep at the lip is too weak to tear blocks out of the basalt. The cliff stays put however long it runs, as Dry Falls has for 15,000 years.`
       : `Water ${depth} m deep pours over the lip and swirls at its foot. It pries apart the basalt along the cracks between its columns and carries the blocks away, so the cliff falls back upstream about ${(retreatRate(depth)).toFixed(2)} km a day.`;
     if (done.km >= 5 && t.goal === 'retreated') t.done();

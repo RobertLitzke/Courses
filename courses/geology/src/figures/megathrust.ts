@@ -61,14 +61,14 @@ export const megathrustFigure = figure(['wave'], (ctx, t) => {
     const out = minutes * 3.6; // km: about 220 m/s in 4 km of water
     const k = Math.min(1, minutes / 8);
     const wave = (at: number, width: number) => 4.5 * Math.exp(-(((km - at) / width) ** 2));
-    return (wave(110 - out, 55 - 25 * k) + wave(110 + out * 0.5, 55 - 33 * k)) * (1 - Math.max(0, spring())) * Math.min(1, Math.max(0, (228 - km) / 14));
+    return (wave(110 - out, 55 - 25 * k) + wave(110 + out * 1.05, 55 - 33 * k)) * (1 - Math.max(0, spring())) * Math.min(1, Math.max(0, (244 - km) / 8));
   };
   const paint = () => {
     const now = quaked ? CYCLE : years;
     const crest = 110 - minutes * 3.6;
     redraw(g,
       words(14, 34, quaked ? (minutes ? `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}` : 'Earthquake') : `${Math.round(years)} years`, { as: 'figure' }),
-      words(15, 54, quaked ? (minutes ? 'after the earthquake' : `after ${CYCLE} years of squeezing`) : 'since the last earthquake'),
+      words(15, 54, quaked ? (minutes ? 'after the earthquake' : 'how far each place jumped') : 'since the last earthquake'),
       // Each place, and how far it has moved.
       ...PLACES.flatMap((p) => {
         const x = p.km * KMX;
@@ -91,6 +91,7 @@ export const megathrustFigure = figure(['wave'], (ctx, t) => {
       words(392, SEA + 40, 'continent', { anchor: 'end' }),
       words(392, SEA + 96, 'hot mantle', { anchor: 'end' }),
       quaked && minutes >= 2 ? words(Math.max(34, Math.min(62, crest * KMX)), SEA - 25, 'tsunami', { anchor: 'middle' }) : null,
+      quaked && minutes >= 14 ? words(Math.min(196, (110 + minutes * 3.78) * KMX - 14), SEA + 24, 'tsunami', { anchor: 'middle' }) : null,
     );
     art.paint();
     if (!isOpen()) return;
@@ -101,9 +102,9 @@ export const megathrustFigure = figure(['wave'], (ctx, t) => {
         ? 'Just after an earthquake. The plates are locked again. Play the centuries. (Heights are exaggerated.)'
         : `Year ${Math.round(years)}. The sinking plate drags the stuck edge of the continent down with it: the island has sunk ${(-isl).toFixed(1)} m, while the squeezed crust bulges up behind it, and the coast town has risen ${coast.toFixed(1)} m. Nobody notices; it is a few millimetres a year.`
       : minutes === 0
-        ? `The fault lets go and the edge springs back in minutes. The island jumps up ${coseismic(PLACES[0].km).toFixed(1)} m and the sea floor around it rises too, lifting the sea above it. The coast town drops ${(-coseismic(PLACES[1].km)).toFixed(1)} m, and the sea floods in. The inland town barely moves (${inland.toFixed(1)} m). Now play the minutes after.`
-        : `${minutes} minutes later. The sea that was lifted runs off in both directions as a tsunami, racing out across the deep ocean at about 800 km an hour and in toward the coast, which has just dropped to meet it.`;
-    if (quaked && minutes >= 20 && t.goal === 'wave') t.done();
+        ? `The fault lets go and the edge springs back in minutes. The island jumps up ${coseismic(PLACES[0].km).toFixed(1)} m and the sea floor around it rises too, lifting the sea above it. The coast town drops ${(-coseismic(PLACES[1].km)).toFixed(1)} m, back down to the edge of the sea. The inland town barely moves (${inland.toFixed(1)} m). Now play the minutes after.`
+        : `${minutes} minutes later. The sea that was lifted runs off in both directions as a tsunami, racing out across the deep ocean at about 800 km an hour${minutes >= 26 ? ' and over the coast town, which has just dropped to meet it' : ' and in toward the coast, which has just dropped to meet it'}.`;
+    if (quaked && minutes >= 28 && t.goal === 'wave') t.done();
   };
   const motion = stir(art.node, ctx, (dt) => {
     if (since > 1.5) return;

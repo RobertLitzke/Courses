@@ -106,6 +106,17 @@ export function stars(c: Ctx, w: number, h: number, n: number, color: string, se
   }
 }
 
+/**
+ * Quiet a finished background: a thin wash of one color that draws its lights
+ * and darks together, so the part of the picture the reader works with stands
+ * clear of it. Lay it inside the background's `still`, before the subject.
+ * `rise` is how far down it comes in from nothing, so no edge shows in a sky.
+ */
+export function quiet(c: Ctx, x: number, y: number, w: number, h: number, color: string, amount = 0.22, rise = 0): void {
+  c.fillStyle = rise ? ramp(c, 0, y, 0, y + rise, [[0, fade(color, 0)], [1, fade(color, amount)]]) : fade(color, amount);
+  c.fillRect(x, y, w, h);
+}
+
 let tile: HTMLCanvasElement | null = null;
 
 /** A film of grain over the scene, as ink takes to paper: paint it last. */

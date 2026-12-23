@@ -168,6 +168,7 @@ export const yearFigure = figure(['mixed'], (ctx, t) => {
     redraw(g,
       words(14, 34, name[0].toUpperCase() + name.slice(1), { as: 'figure' }),
       words(15, 54, wind > 0 ? `wind ${wind} m/s` : 'no wind', { color: WIND }),
+      mixed ? null : words(15, 70, `top ${(top - bottom).toFixed(1)}° warmer`),
       ...(mixed
         ? [words(108, Y(30), 'mixed', { anchor: 'middle' }), words(108, Y(30) + 16, 'top to bottom', { anchor: 'middle' })]
         : [
@@ -190,7 +191,7 @@ export const yearFigure = figure(['mixed'], (ctx, t) => {
       ? month > 6
         ? `${when(month)}: the top has cooled to the bottom's ${bot.toFixed(1)} °C (${F(bot)} °F), and the whole lake is one temperature. The wind now stirs all 65 metres, and will until spring.`
         : `${when(month)}: mixed top to bottom at ${s.top.toFixed(1)} °C (${F(s.top)} °F). The top and bottom weigh the same, so the wind stirs the whole lake.`
-      : `${when(month)}: ${s.top.toFixed(1)} °C (${F(s.top)} °F) at the top, ${bot.toFixed(1)} °C (${F(bot)} °F) at the bottom. The wind mixes the top ${Math.round(s.mixed)} m; below the thermocline the water keeps the temperature it had when the layers set in spring.`;
+      : `${when(month)}: ${top.toFixed(1)} °C (${F(top)} °F) at the top, ${bot.toFixed(1)} °C (${F(bot)} °F) at the bottom. The wind mixes the top ${Math.round(s.mixed)} m; below the thermocline the water keeps the temperature it had when the layers set in spring.`;
     if (mixed && month > 9 && sawLayers && t.goal === 'mixed') t.done();
   };
   const waves = stir(art.node, ctx, (dt) => { turn += dt * (0.6 + wind * 0.3); art.flow(); }, 3);
@@ -199,11 +200,12 @@ export const yearFigure = figure(['mixed'], (ctx, t) => {
   const ws = slider('Wind', 0, 12, 1, wind, (v) => `${v} m/s`, (v) => { wind = v; year = lakeYear(wind); paint(); waves.wake(); }, 'wind');
   f.controls.append(play.node, ms.node, ws.node);
   const open = guessFirst(t, f, {
-    ask: 'In August the lake is layered. When does it next mix from top to bottom?',
+    ask: 'In August the lake is layered. With a steady 5 m/s wind, when does it next mix from top to bottom?',
     options: ['September, as the air cools', 'Early winter, around December', 'Not until spring'],
     answer: 1,
     sliders: [ms, ws],
     buttons: [play.node],
+    reveal: 'done',
     after: () => paint(),
   });
   paint();

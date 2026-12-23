@@ -5,9 +5,11 @@
 // weathering together.
 
 import { svg } from 'didactics/dom';
-import { hexagon, label, line, note, redraw, small, still } from 'didactics/draw';
+import { hexagon, line, redraw, small, still } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { segmented } from 'didactics/ui';
+import { sheet } from '../../../../models/diagram-art/src/sheet';
+import { words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, guessFirst, slider } from './kit';
 
 const W = 400;
@@ -252,9 +254,10 @@ const KY = (km: number) => CY0 + (km / KM_MAX) * (CY1 - CY0);
 const PICKS: { value: Parent; label: string }[] = (Object.keys(PARENTS) as Parent[]).map((k) => ({ value: k, label: PARENTS[k].label }));
 
 export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
-  const f = frame(W, 236, 4);
+  const art = sheet(W, 236, '#fbf1dc', '#efdcc0');
+  const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
-  f.svg.append(g);
+  art.svg.append(g);
   let parent: Parent = 'mud';
   let km = 10;
   let temp = 100;
@@ -265,39 +268,47 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
     const band = (a: number, b: number, fill: string, opacity: number) =>
       out.push(svg('rect', { x: TX(a), y: KY(0), width: TX(b) - TX(a), height: KY(KM_MAX) - KY(0), fill, opacity }));
     const meltAt = p.solidus ?? T_MAX;
-    band(0, 200, FAMILY_COL.sedimentary, 0.28);
-    band(200, meltAt, FAMILY_COL.metamorphic, 0.16);
+    band(0, 200, FAMILY_COL.sedimentary, 0.42);
+    band(200, meltAt, FAMILY_COL.metamorphic, 0.3);
     if (p.solidus !== undefined) {
-      band(p.solidus, p.liquidus!, FAMILY_COL['partly molten'], 0.3);
-      band(p.liquidus!, T_MAX, COL.heat, 0.38);
+      band(p.solidus, p.liquidus!, FAMILY_COL['partly molten'], 0.5);
+      band(p.liquidus!, T_MAX, COL.heat, 0.62);
     }
     if (p.cold) out.push(svg('polygon', { points: `${TX(200)},${KY(20)} ${TX(400)},${KY(KM_MAX)} ${TX(200)},${KY(KM_MAX)}`, fill: '#6f8fb3', opacity: 0.45 }));
-    // Each band's name, written down its length at the top, so narrow bands still fit.
-    const tag = (a: number, b: number, text: string, color: string = COL.soft) => {
-      if (TX(b) - TX(a) < 12) return;
-      const xx = (TX(a) + TX(b)) / 2 + 3;
-      const yy = KY(1);
-      const tx = small(xx, yy, text, { fill: color, bold: true });
-      tx.setAttribute('transform', `rotate(90 ${xx} ${yy})`);
+    // Each band's name, written along it where the usual-warming line does not cross: at the foot of the cool bands, the head of the hot ones.
+    const tag = (a: number, b: number, text: string, foot: boolean, color: string = COL.ink) => {
+      if (TX(b) - TX(a) < 14) return;
+      const xx = (TX(a) + TX(b)) / 2 + (foot ? 4 : -4);
+      const yy = foot ? KY(KM_MAX) - 5 : KY(0) + 6;
+      const tx = words(xx, yy, text, { edge: 'none', color });
+      tx.setAttribute('transform', `rotate(${foot ? -90 : 90} ${xx} ${yy})`);
       out.push(tx);
     };
-    tag(0, 200, 'surface rock');
-    tag(200, meltAt, 'solid, recrystallises', '#7a2f68');
+    tag(0, 200, 'unchanged', true);
+    tag(200, meltAt, 'recrystallizes', true, '#6a2459');
     if (p.solidus !== undefined) {
-      tag(p.solidus, p.liquidus!, 'part melts', '#9a4317');
-      tag(p.liquidus!, T_MAX, 'all melt', COL.heat);
-    } else out.push(small(TX(1180), KY(KM_MAX) - 6, 'never melts in the crust', { anchor: 'end', soft: true }));
+      tag(p.solidus, p.liquidus!, 'part melts', false, '#7a3110');
+      tag(p.liquidus!, T_MAX, 'all melt', false, '#6e1f12');
+    } else out.push(words(TX(1190), KY(3), 'never melts here', { as: 'note', anchor: 'end', edge: 'none', color: COL.ink }));
     return out;
+  };
+  const plain = { as: 'note', edge: 'none', color: COL.ink } as const;
+  const usual = Math.atan2(KY(KM_MAX) - KY(0), TX(15 + 25 * KM_MAX) - TX(15)) * (180 / Math.PI);
+  const usualName = () => {
+    const [x, y] = [TX(400) + 7, KY(15.4) - 5];
+    const tx = words(x, y, 'usual warming', plain);
+    tx.setAttribute('transform', `rotate(${usual} ${x} ${y})`);
+    return tx;
   };
   const axes = () => [
     line(TX(0), KY(0), TX(T_MAX), KY(0), COL.ink, 1),
     line(TX(0), KY(0), TX(0), KY(KM_MAX), COL.ink, 1),
-    ...[0, 400, 800, 1200].map((tt) => small(TX(tt), KY(0) - 5, `${tt}°`, { anchor: 'middle', soft: true })),
-    ...[0, 10, 20, 30, 40].map((d) => small(TX(0) - 4, KY(d) + 3, `${d}`, { anchor: 'end', soft: true })),
-    small(TX(0) - 30, KY(0) - 16, 'km down', { soft: true }),
-    small(TX(T_MAX), KY(0) - 16, 'temperature, °C', { soft: true, anchor: 'end' }),
+    ...[0, 400, 800, 1200].map((tt) => words(TX(tt), KY(0) - 5, tt === 1200 ? '1200 °C' : `${tt}`, { ...plain, anchor: tt === 1200 ? 'end' : 'middle' })),
+    ...[10, 20, 30, 40].map((d) => words(TX(0) - 4, KY(d) + 4, `${d}`, { ...plain, anchor: 'end' })),
+    words(3, KY(0) - 5, 'km', plain),
     // The usual warming with depth in continental crust.
-    line(TX(15), KY(0), TX(15 + 25 * KM_MAX), KY(KM_MAX), COL.ink, 1, { 'stroke-dasharray': '4 3', opacity: 0.6 }),
+    line(TX(15), KY(0), TX(15 + 25 * KM_MAX), KY(KM_MAX), COL.ink, 1, { 'stroke-dasharray': '4 3', opacity: 0.7 }),
+    usualName(),
   ];
 
   const paint = () => {
@@ -311,12 +322,16 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
     redraw(g,
       ...fields(p),
       ...axes(),
-      svg('circle', { cx: px, cy: py, r: 7, fill: FAMILY_COL[r.family], stroke: COL.paper, 'stroke-width': 2.5 }),
-      note(sx + sw / 2, 22, `${p.label} becomes`, { anchor: 'middle', soft: true }),
+      svg('path', { d: `M${CX0},${py} H${px} M${px},${CY0} V${py}`, stroke: COL.ink, 'stroke-width': 1, opacity: 0.55, fill: 'none' }),
+      svg('circle', { cx: px, cy: py, r: 8, fill: FAMILY_COL[r.family], stroke: COL.paper, 'stroke-width': 2.5 }),
+      words(sx + sw / 2, 18, p.label, { ...plain, anchor: 'middle' }),
+      words(sx + sw / 2, 33, 'becomes', { ...plain, anchor: 'middle' }),
       svg('rect', { x: sx - 2, y: sy - 2, width: sw + 4, height: sw + 4, rx: 5, fill: FAMILY_COL[r.family] }),
       ...swatch(r.tex, sx, sy, sw, sw),
-      label(sx + sw / 2, sy + sw + 22, r.name, { anchor: 'middle', bold: true }),
-      small(sx + sw / 2, sy + sw + 38, r.family === 'sediment' ? 'loose sediment' : r.family === 'molten' ? 'melt (igneous when cool)' : r.family === 'partly molten' ? 'metamorphic and igneous' : r.family, { anchor: 'middle', fill: FAMILY_COL[r.family], bold: true }),
+      words(sx + sw / 2, sy + sw + 22, r.name, { anchor: 'middle', edge: 'none', color: COL.ink }),
+      svg('circle', { cx: sx + 6, cy: sy + sw + 36, r: 4, fill: FAMILY_COL[r.family] }),
+      ...(r.family === 'sediment' ? ['loose sediment'] : r.family === 'molten' ? ['melt (igneous', 'when cool)'] : r.family === 'partly molten' ? ['metamorphic', 'and igneous'] : [r.family])
+        .map((text, i) => words(sx + 14, sy + sw + 40 + i * 15, text, plain)),
     );
     if (!open) return;
     f.readout.textContent = `${km} km down at ${temp} °C. ${r.name}: ${r.says}.`;
@@ -329,9 +344,9 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
 
   // Drag the dot (or tap the chart) to set both at once.
   const hit = svg('rect', { x: CX0, y: CY0, width: CX1 - CX0, height: CY1 - CY0, fill: 'transparent', style: 'cursor: crosshair; touch-action: none' });
-  f.svg.append(hit);
+  art.svg.append(hit);
   const toChart = (e: PointerEvent) => {
-    const m = f.svg.getScreenCTM?.();
+    const m = art.svg.getScreenCTM?.();
     if (!m) return;
     const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     ts.set(Math.round(Math.min(T_MAX, Math.max(0, ((pt.x - CX0) / (CX1 - CX0)) * T_MAX)) / 10) * 10);

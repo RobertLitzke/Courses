@@ -456,7 +456,7 @@ describe('figures', () => {
     guess(mt.node, 'Down');
     setSlider(mt.node, 0, 300);
     expect(mt.node.textContent).toContain('coast town drops');
-    setSlider(mt.node, 1, 25);
+    setSlider(mt.node, 1, 30);
     await expect(mt.done).resolves.toBeUndefined();
   });
 

@@ -38,6 +38,8 @@ export function stoma(w: Weather) {
 export const stomaFigure = figure(['trade'], (ctx, t) => {
   const w: Weather = { light: 0.8, dryAir: 0.3, soil: 0.8, co2: 400 };
   let drift = 0;
+  /** Whether the last thing moved opens or shuts the pore without changing the price. */
+  let poreOnly = false;
   const art: Stage = stage(W, ART_H, (c) => {
     const s = stoma(w);
     paintPore(c, art, { ...w, ...s, ratio: w.light > 0.05 ? s.ratio : 0, drift });
@@ -61,7 +63,8 @@ export const stomaFigure = figure(['trade'], (ctx, t) => {
       words(CX, 230, 'damp air', { as: 'note', anchor: 'middle' }),
       words(NAMED[0] + 9, NAMED[1] + 4, 'CO₂', { color: GAS }),
       // The tally's hundreds.
-      ...(lit ? [100, 200, 300, 400, 500, 600, 700, 800].map((n) => words(tallyX(n), H_AXIS, `${n}`, { as: 'note', anchor: 'middle', edge: 'none', color: n <= s.ratio ? VAPOR : '#7f9488' })) : []),
+      ...(lit ? [100, 200, 300, 400, 500, 600, 700, 800].map((n) => words(tallyX(n), H_AXIS, `${n}`, { as: 'note', anchor: 'middle', edge: 'none', color: n === 300 ? '#ffd98a' : n <= s.ratio ? VAPOR : '#7f9488' })) : []),
+      lit ? svg('line', { x1: tallyX(300) + 1, x2: tallyX(300) + 1, y1: STRIP + 4, y2: STRIP + 50, stroke: '#ffd98a', 'stroke-width': 1.6 }) : null,
       lit ? words(3, H_AXIS, '1 CO₂', { as: 'note', edge: 'none', color: GAS }) : words(14, STRIP + 34, 'No sugar to make, so no price to count.', { as: 'note', edge: 'none' }),
     );
     art.paint();
@@ -70,14 +73,14 @@ export const stomaFigure = figure(['trade'], (ctx, t) => {
       ? 'In the dark there is no sugar to make, so the guard cells close the pore and the leaf loses little water.'
       : w.soil < 0.4
         ? 'Dry soil: the roots signal the leaf, and the pore closes to save water, even though that starves the leaf of carbon dioxide.'
-        : `The leaf loses about ${Math.round(s.ratio)} molecules of water for every molecule of carbon dioxide it gains${w.dryAir > 0.6 ? '. In dry air the pore narrows, but every molecule of carbon dioxide still costs more water' : ''}.`;
+        : `The leaf loses about ${Math.round(s.ratio)} molecules of water for every molecule of carbon dioxide it gains${w.dryAir > 0.6 ? '. In dry air the pore narrows, but every molecule of carbon dioxide still costs more water' : poreOnly ? '. Light and soil water change how far the pore opens, not that price' : ''}.`;
     if (w.light > 0.05 && s.ratio >= 300) t.done();
   };
   const air = stir(art.node, ctx, (dt) => { drift += dt * 4; art.flow(); }, 3);
-  const l = slider('Light', 0, 1, 0.05, w.light, (v) => `${Math.round(v * 100)}%`, (v) => { w.light = v; paint(); air.wake(); }, 'light');
-  const d = slider('Hot, dry air', 0, 1, 0.05, w.dryAir, (v) => `${Math.round(v * 100)}%`, (v) => { w.dryAir = v; paint(); air.wake(); }, 'heat');
-  const s = slider('Soil water', 0, 1, 0.05, w.soil, (v) => `${Math.round(v * 100)}%`, (v) => { w.soil = v; paint(); air.wake(); }, 'water');
-  const c = slider('CO₂ outside', 200, 800, 10, w.co2, (v) => `${v} ppm`, (v) => { w.co2 = v; paint(); air.wake(); }, 'co2');
+  const l = slider('Light', 0, 1, 0.05, w.light, (v) => `${Math.round(v * 100)}%`, (v) => { w.light = v; poreOnly = true; paint(); air.wake(); }, 'light');
+  const d = slider('Hot, dry air', 0, 1, 0.05, w.dryAir, (v) => `${Math.round(v * 100)}%`, (v) => { w.dryAir = v; poreOnly = false; paint(); air.wake(); }, 'heat');
+  const s = slider('Soil water', 0, 1, 0.05, w.soil, (v) => `${Math.round(v * 100)}%`, (v) => { w.soil = v; poreOnly = true; paint(); air.wake(); }, 'water');
+  const c = slider('CO₂ outside', 200, 800, 10, w.co2, (v) => `${v} ppm`, (v) => { w.co2 = v; poreOnly = false; paint(); air.wake(); }, 'co2');
   f.controls.append(l.node, d.node, s.node, c.node);
   const open = guessFirst(t, f, {
     ask: 'The air turns hot and very dry. Does the leaf open its pores wider to get more carbon dioxide, or close them?',

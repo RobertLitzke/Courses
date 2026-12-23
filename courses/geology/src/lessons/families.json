@@ -95,7 +95,7 @@
         {
           "type": "interactive_diagram",
           "id": "conditions",
-          "caption": "Depth down, temperature across. Pick a starting rock, then drag the dot. The shaded bands show what that rock does in each range of temperature.",
+          "caption": "Depth down, temperature across. Pick a starting rock, then drag the dot. The shaded bands show what that rock does in each range of temperature. The dashed line is the usual warming with depth, and the blue corner is rock that is cold but deep, as in a sinking plate.",
           "task": "Guess first, then take the mudstone deep and hot enough to start melting",
           "goal": "migmatite"
         },

@@ -5,7 +5,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, land, mix, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, land, mix, quiet, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -33,25 +33,15 @@ export const zoom = (d: number) => 276 / (d + 0.52);
 function night(c: Ctx) {
   c.fillStyle = ramp(c, 0, 0, 0, WATERLINE, [[0, C.night], [0.48, C.violet], [0.82, C.plum], [1, C.rose]]);
   c.fillRect(0, 0, W, WATERLINE + 2);
-  stars(c, W, 130, 90, '#f4ecff', 44);
-  glow(c, 306, 52, 130, '#e7b9d2', 0.5);
-  c.fillStyle = C.moon;
-  c.beginPath();
-  c.arc(306, 52, 27, 0, 7);
-  c.fill();
-  for (const [x, y, r] of [[298, 45, 6], [314, 57, 4.5], [302, 63, 3.4], [317, 42, 2.8]] as const) {
-    c.fillStyle = 'rgba(214,176,132,0.4)';
-    c.beginPath();
-    c.arc(x, y, r, 0, 7);
-    c.fill();
-  }
+  stars(c, W, 130, 42, '#f4ecff', 44);
+  glow(c, 306, 52, 110, '#e7b9d2', 0.36);
   const far = wander(8, 60, 0.4);
   land(c, 0, W, (x) => WATERLINE - 24 - far(x) * 11, WATERLINE + 1, '#5a3164');
   const near = wander(19, 80, 0.5);
   land(c, 0, W, (x) => WATERLINE - 9 - near(x) * 6, WATERLINE + 1, '#301b46');
   // Firs along the shore.
   const rng = makeRng(5);
-  for (let x = -4; x < W + 6; x += 4 + rng() * 6) {
+  for (let x = -4; x < W + 6; x += 7 + rng() * 9) {
     const edge = Math.min(1, Math.abs(x - 210) / 200);
     const h = 8 + rng() * 10 + edge ** 2 * 26;
     const y = WATERLINE + 1;
@@ -75,12 +65,24 @@ function night(c: Ctx) {
   // The lake, holding the last of the light and a broken moon.
   c.fillStyle = ramp(c, 0, WATERLINE, 0, STRIP, [[0, '#a9566c'], [0.2, '#4c2a5c'], [1, '#150d2c']]);
   c.fillRect(0, WATERLINE, W, STRIP - WATERLINE);
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 32; i++) {
     const u = rng();
     const y = WATERLINE + 2 + u * (STRIP - WATERLINE - 4);
-    c.fillStyle = i % 3 ? fade(C.moon, 0.55 * (1 - u * 0.6)) : fade('#e99aa0', 0.3);
+    c.fillStyle = i % 3 ? fade(C.moon, 0.42 * (1 - u * 0.6)) : fade('#e99aa0', 0.2);
     const x = i % 3 ? 306 + (rng() + rng() - 1) * (14 + u * 26) : rng() * W;
     c.fillRect(x - 5, y, 5 + rng() * 11, 0.8 + u * 0.8);
+  }
+  // The night stands back from the hunt.
+  quiet(c, 0, 0, W, STRIP, '#3a2352', 0.3);
+  c.fillStyle = C.moon;
+  c.beginPath();
+  c.arc(306, 52, 27, 0, 7);
+  c.fill();
+  for (const [x, y, r] of [[298, 45, 6], [314, 57, 4.5], [302, 63, 3.4], [317, 42, 2.8]] as const) {
+    c.fillStyle = 'rgba(214,176,132,0.4)';
+    c.beginPath();
+    c.arc(x, y, r, 0, 7);
+    c.fill();
   }
 }
 

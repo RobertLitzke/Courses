@@ -5,7 +5,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, land, mix, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, land, mix, quiet, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -21,6 +21,9 @@ const C = {
   deep: '#0d2f4a', snow: '#e6e2ea', ink: '#120f1b', hot: '#ff8a4c',
 };
 
+/** A color between two, as #rrggbb. */
+const mix6 = (a: string, b: string, t: number): string =>
+  `#${mix(a, b, t).match(/\d+/g)!.slice(0, 3).map((v) => Number(v).toString(16).padStart(2, '0')).join('')}`;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => { const k = clamp01(x); return k * k * (3 - 2 * k); };
 
@@ -45,10 +48,10 @@ const crustBase = (km: number) => Math.min(slabTop(km), SEA + 66 - 8 * ease((km 
 function sky(c: Ctx) {
   c.fillStyle = ramp(c, 0, 0, 0, SEA, [[0, C.night], [0.45, C.slate], [0.8, C.dawn], [1, C.peach]]);
   c.fillRect(0, 0, W, SEA + 4);
-  stars(c, W, 90, 60, '#fff3dc', 21);
+  stars(c, W, 90, 28, '#fff3dc', 21);
   glow(c, 40, SEA, 190, '#ffd9a4', 0.75, 0.4);
   const rng = makeRng(12);
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 6; i++) {
     const y = 84 + rng() * 52;
     c.fillStyle = mix(C.slate, C.peach, (y - 80) / 60, 0.35);
     c.beginPath();
@@ -64,6 +67,8 @@ function sky(c: Ctx) {
     const k = h * 0.36;
     shape(c, [[px - half * 0.29, peak + k + 2], [px - 3, peak], [px + 3, peak + 1], [px + half * 0.25, peak + k + 1], [px + half * 0.12, peak + k * 0.75], [px + 2, peak + k * 1.25], [px - half * 0.12, peak + k * 0.7]], '#f4e3dd');
   }
+  // The peaks stand back in the morning haze.
+  quiet(c, 0, SEA - 90, W, 90, '#8f7f9a', 0.42, 50);
   const m = wander(71, 30, 0.7);
   land(c, 214, W, (x) => SEA - 6 - ((x - 214) / 186) * 25 - 5 * m(x), SEA + 20, '#4a4a6c');
   // The far sea, running back to the horizon.
@@ -80,7 +85,7 @@ function deepEarth(c: Ctx) {
   // Slow currents in the mantle: long, faint strokes.
   const rng = makeRng(5);
   c.lineCap = 'round';
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 14; i++) {
     const right = i % 2 === 0;
     const x = right ? 268 + rng() * 140 : rng() * 330 - 40;
     const y = right ? SEA + 74 + rng() * 60 : H - 60 + rng() * 60 + x * 0.12;
@@ -101,9 +106,9 @@ function deepEarth(c: Ctx) {
     return pts;
   };
   shape(c, [...line(0), ...line(86).reverse()], ramp(c, 40, SEA + 40, 0, SEA + 150, [[0, mix(COL.lid, '#cfdcf2', 0.12)], [0.35, mix(COL.lid, C.night, 0.35)], [1, mix(COL.lid, C.night, 0.68)]]));
-  for (let i = 1; i < 9; i++) {
-    sweep(c, line(8 + i * 9));
-    c.strokeStyle = fade(i % 2 ? '#c5d2ec' : C.night, i % 2 ? 0.1 : 0.2);
+  for (let i = 1; i < 5; i++) {
+    sweep(c, line(8 + i * 16));
+    c.strokeStyle = fade(i % 2 ? '#c5d2ec' : C.night, i % 2 ? 0.06 : 0.12);
     c.lineWidth = 1;
     c.stroke();
   }
@@ -127,7 +132,7 @@ function deepEarth(c: Ctx) {
 /** Speckle and short bedding strokes for the land's crust. */
 function rockTexture(c: Ctx) {
   const rng = makeRng(404);
-  for (let i = 0; i < 1100; i++) {
+  for (let i = 0; i < 480; i++) {
     const x = rng() * W;
     const y = SEA - 40 + rng() * 130;
     c.fillStyle = rng() > 0.5 ? fade('#fff0cf', 0.1 + rng() * 0.14) : fade('#3a2418', 0.1 + rng() * 0.2);
@@ -206,7 +211,7 @@ export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
 
 /** Pale chevrons on the sinking plate, carried along by the years. */
 function marks(c: Ctx, years: number) {
-  const step = 46;
+  const step = 74;
   c.lineCap = 'round';
   c.lineJoin = 'round';
   for (let i = -1; i < 11; i++) {
@@ -217,7 +222,7 @@ function marks(c: Ctx, years: number) {
     c.rotate(a);
     // They fade where the words sit.
     const clear = Math.min(1, Math.max(0, Math.abs(km * KMX - 122) - 64) / 22);
-    c.strokeStyle = fade('#eaf0ff', 0.6 * clear);
+    c.strokeStyle = fade('#eaf0ff', 0.45 * clear);
     c.lineWidth = 2;
     for (const dx of [0, 6]) {
       c.beginPath();
@@ -268,6 +273,8 @@ function crust(c: Ctx, s: Stage, m: Margin) {
     c.fillStyle = tone;
     c.fill();
   });
+  // The beds are there to show the bend, not to be read one by one.
+  quiet(c, 0, SEA - 64, W, 200, mix6(COL.landCrust, '#7a4a35', 0.35), 0.4);
   s.still(c, 'texture', rockTexture, { box: [0, SEA - 44, W, 140] });
   c.fillStyle = ramp(c, 0, SEA - 20, 0, SEA + 74, [[0, fade(C.ink, 0)], [0.4, fade(C.ink, 0.08)], [1, fade(C.ink, 0.46)]]);
   c.fillRect(0, SEA - 60, W, 180);
@@ -313,10 +320,10 @@ function scenery(c: Ctx, ground: (km: number) => number) {
   const tree = (km: number, h: number) => {
     const x = km * KMX;
     const y = Math.max(ground(km - h * 0.25), ground(km + h * 0.25)) + 0.4;
-    shape(c, [[x - h * 0.3, y], [x, y - h], [x + h * 0.3, y]], '#1c2b2c');
+    shape(c, [[x - h * 0.3, y], [x, y - h], [x + h * 0.3, y]], '#3a4438');
   };
   const rng = makeRng(88);
-  for (const [a, b, n, h] of [[98, 114, 8, 6.5], [126, 150, 11, 6], [250, 338, 26, 7], [384, 420, 14, 8]] as const)
+  for (const [a, b, n, h] of [[98, 114, 6, 6.5], [126, 150, 7, 6], [250, 338, 15, 7], [384, 420, 8, 8]] as const)
     for (let i = 0; i < n; i++) tree(a + ((b - a) * (i + rng() * 0.8)) / n, h * (0.65 + rng() * 0.6));
   const house = (km: number, w: number, h: number) => {
     const x = km * KMX;

@@ -6,7 +6,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, land, mix, ramp, shape, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, land, mix, quiet, ramp, shape, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -100,18 +100,20 @@ function sky(c: Ctx, l: Lake) {
     shape(c, [[px, peak - 2], [px + half, peak - 2], ...teeth.filter(([x]) => x > px + half * 0.05), [px + half * 0.05, peak + down], [px - half * 0.03, peak + down * 0.5]], '#fbf6ee');
     c.restore();
   }
+  // Mountains behind haze, so the season reads and the peaks do not shout.
+  quiet(c, 0, 34, W, 66, low, 0.42, 36);
   const hill = wander(9, 48, 0.4);
   land(c, 0, W, (x) => 83 - hill(x) * 4, TOP, season(l.month, ['#3c4d5e', '#3f6a5c', '#2f6655', '#4a5358']));
   // The far shore: firs all year, and broad-leaved trees that turn with it.
   const rng = makeRng(26);
   const leaf = season(l.month, ['#7a6470', '#a9c25c', '#5f9a45', '#e58a35']);
   const lean = l.wind * 0.28;
-  for (let x = -3; x < W + 5; x += 3.2 + rng() * 4) {
+  for (let x = -3; x < W + 5; x += 5.5 + rng() * 6) {
     const h = 7 + rng() * 9;
     const y = 95;
-    if (rng() > 0.42) shape(c, [[x - h * 0.24, y], [x + lean * 0.5, y - h], [x + h * 0.24, y]], mix('#173a35', '#2a4a4a', rng()));
+    if (rng() > 0.42) shape(c, [[x - h * 0.24, y], [x + lean * 0.5, y - h], [x + h * 0.24, y]], mix('#3a5c50', '#48685e', rng()));
     else {
-      c.fillStyle = mix(leaf, rng() > 0.5 ? '#2c3a2a' : '#fff0c0', 0.18 * rng());
+      c.fillStyle = mix(leaf, rng() > 0.5 ? '#2c3a2a' : '#fff0c0', 0.1 * rng());
       c.beginPath();
       c.ellipse(x + lean * 0.3, y - h * 0.48, h * 0.3, h * 0.42, lean * 0.05, 0, 7);
       c.fill();
@@ -158,16 +160,16 @@ function ground(c: Ctx) {
   c.clip();
   const rng = makeRng(12);
   const bend = wander(2, 60, 0.4);
-  for (let i = 0; i < 16; i++) {
-    const y = TOP + 6 + i * 16;
-    c.strokeStyle = i % 2 ? 'rgba(240,214,160,0.16)' : 'rgba(10,10,14,0.24)';
-    c.lineWidth = 4 + rng() * 5;
+  for (let i = 0; i < 9; i++) {
+    const y = TOP + 6 + i * 28;
+    c.strokeStyle = i % 2 ? 'rgba(240,214,160,0.07)' : 'rgba(10,10,14,0.1)';
+    c.lineWidth = 6 + rng() * 6;
     c.beginPath();
     for (let x = -4; x <= W + 4; x += 8) (x < 0 ? c.moveTo : c.lineTo).call(c, x, y + bend(x + i * 50) * 6);
     c.stroke();
   }
-  for (let i = 0; i < 420; i++) {
-    c.fillStyle = rng() > 0.5 ? 'rgba(244,224,180,0.2)' : 'rgba(8,8,12,0.3)';
+  for (let i = 0; i < 170; i++) {
+    c.fillStyle = rng() > 0.5 ? 'rgba(244,224,180,0.12)' : 'rgba(8,8,12,0.16)';
     c.beginPath();
     c.ellipse(rng() * W, TOP + rng() * (H - TOP), 0.7 + rng() * 2.2, 0.6 + rng() * 1.1, 0, 0, 7);
     c.fill();
@@ -188,12 +190,12 @@ const waveAt = (x: number, l: Lake) => TOP + Math.sin(x / 7 - l.turn * 2.2) * l.
 function depths(c: Ctx) {
   c.fillStyle = ramp(c, 0, TOP, 0, Y(DEEP), [[0, 'rgba(6,18,44,0)'], [0.25, 'rgba(6,18,44,0.05)'], [1, 'rgba(6,18,44,0.42)']]);
   c.fillRect(0, TOP, W, Y(DEEP) - TOP);
-  for (const [x, wide, slant, a] of [[376, 15, 70, 0.2], [344, 9, 62, 0.16], [318, 20, 74, 0.13], [270, 12, 66, 0.12], [170, 16, 60, 0.08], [120, 10, 54, 0.08]] as const) {
+  for (const [x, wide, slant, a] of [[376, 15, 70, 0.2], [344, 9, 62, 0.16], [318, 20, 74, 0.13]] as const) {
     const down = 128;
     shape(c, [[x - wide / 2, TOP], [x + wide / 2, TOP], [x + wide - slant, TOP + down], [x - wide - slant, TOP + down]], ramp(c, 0, TOP, 0, TOP + down, [[0, fade('#fff6d8', a)], [1, fade('#fff6d8', 0)]]));
   }
   const rng = makeRng(33);
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 34; i++) {
     const z = rng() * DEEP;
     c.fillStyle = fade('#f2fbff', 0.16 + rng() * 0.26);
     c.beginPath();

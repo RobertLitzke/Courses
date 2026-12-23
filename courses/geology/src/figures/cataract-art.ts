@@ -6,7 +6,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, land, mix, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, land, mix, quiet, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -32,12 +32,12 @@ const WATER = COL.water;
 function sky(c: Ctx) {
   c.fillStyle = ramp(c, 0, 0, 0, HORIZON + 4, [[0, C.night], [0.42, C.violet], [0.72, C.rose], [0.9, C.ember], [1, C.gold]]);
   c.fillRect(0, 0, W, FLOOR);
-  stars(c, W, 80, 46, '#fff3dc', 9);
+  stars(c, W, 80, 22, '#fff3dc', 9);
   glow(c, 352, HORIZON - 12, 150, C.ember, 0.75, 0.75);
   // Long flat bars of cloud, lit from under.
   const rng = makeRng(31);
-  for (let i = 0; i < 15; i++) {
-    const y = 58 + i * 4.6 + rng() * 4;
+  for (let i = 0; i < 7; i++) {
+    const y = 58 + i * 9.8 + rng() * 4;
     const x = rng() * W;
     const len = 34 + rng() * 95;
     const t = (y - 50) / 80;
@@ -89,9 +89,9 @@ function farWall(c: Ctx) {
   const rng = makeRng(17);
   for (let k = 0; k < 3; k++) {
     const a = 143 + k * 28;
-    for (let x = 0; x < START + 6; x += 3.1 + rng() * 2.4) {
+    for (let x = 0; x < START + 6; x += 5 + rng() * 4) {
       const lit = rng();
-      c.strokeStyle = lit > 0.62 ? fade('#e89a78', 0.3 - k * 0.07) : fade('#1f1b30', 0.36);
+      c.strokeStyle = lit > 0.62 ? fade('#e89a78', 0.17 - k * 0.04) : fade('#1f1b30', 0.22);
       c.lineWidth = 0.6 + rng();
       c.beginPath();
       c.moveTo(x, a + 3 + rng() * 5);
@@ -140,13 +140,13 @@ function rock(c: Ctx) {
       // Two faces of the prism: one turned to the sun, one away.
       c.fillStyle = ramp(c, 0, y0, 0, y1, [[0, mix(C.rock, C.rockLit, v * 0.8)], [1, mix(C.rockDark, C.rockLit, v * 0.4)]]);
       c.fillRect(x, y0, COLW + 0.3, y1 - y0);
-      c.fillStyle = fade(C.rockDark, 0.62 - v * 0.2);
+      c.fillStyle = fade(C.rockDark, 0.42 - v * 0.14);
       c.fillRect(x + COLW * split, y0, COLW * (1 - split) + 0.3, y1 - y0);
-      c.fillStyle = fade('#e0a184', 0.08 + v * v * 0.42);
+      c.fillStyle = fade('#e0a184', 0.05 + v * v * 0.24);
       c.fillRect(x + COLW * split - 0.9, y0 + 1.5, 0.9, y1 - y0 - 2);
       c.fillStyle = fade('#0b090f', 0.75);
       c.fillRect(x - 0.35, y0, 0.8, y1 - y0);
-      if (rng() > 0.35) {
+      if (rng() > 0.68) {
         const jy = y0 + 6 + rng() * (y1 - y0 - 10);
         c.strokeStyle = fade('#0b090f', 0.75);
         c.lineWidth = 0.8;
@@ -158,10 +158,10 @@ function rock(c: Ctx) {
       }
     }
     // The upper third cooled faster: thin columns, fanned and broken.
-    for (let x = -4; x < W + 4; x += 2.7) {
+    for (let x = -4; x < W + 4; x += 4.6) {
       const lean = Math.sin(x / 19 + k * 2) * 5;
       const v = rng();
-      c.strokeStyle = v > 0.7 ? fade('#a3786c', 0.5) : mix(C.rockDark, C.rockLit, v, 0.9);
+      c.strokeStyle = v > 0.8 ? fade('#a3786c', 0.28) : mix(C.rockDark, C.rockLit, 0.2 + v * 0.5, 0.75);
       c.lineWidth = 1 + rng() * 1.3;
       c.beginPath();
       c.moveTo(x + lean, top(x) + 3);
@@ -170,12 +170,13 @@ function rock(c: Ctx) {
     }
     // The bubbly, rusted top of the flow, where the next one ran over it.
     for (let x = 0; x < W; x += 1.7) {
-      c.fillStyle = mix(C.rockDark, rng() > 0.45 ? C.rust : '#b06a48', 0.35 + rng() * 0.65);
+      c.fillStyle = mix(C.rockDark, C.rust, 0.4 + rng() * 0.4);
       c.beginPath();
       c.ellipse(x, top(x) + 1.2 + rng() * 2.4, 1 + rng() * 2, 0.7 + rng() * 1.1, 0, 0, 7);
       c.fill();
     }
   }
+  quiet(c, 0, TOP, W, H - TOP, C.rock, 0.2);
   const y = (at: number) => (at - TOP) / (H - TOP);
   c.fillStyle = ramp(c, 0, TOP, 0, H, [[0, fade('#0e0b14', 0)], [y(FLOOR - 8), fade('#0e0b14', 0.12)], [y(FLOOR + 6), fade('#0e0b14', 0.5)], [y(FLOOR + 36), fade('#100d17', 0.93)], [1, '#100d17']]);
   c.fillRect(0, TOP, W, H - TOP);
@@ -319,8 +320,8 @@ function flood(c: Ctx, f: Flood, lip: number, wd: number, tail: number) {
   const rng = makeRng(62);
   c.lineCap = 'round';
   c.lineJoin = 'round';
-  const bands = Math.round(5 + wd * 0.13);
-  const threads = Math.round(4 + wd * 0.2);
+  const bands = Math.round(4 + wd * 0.09);
+  const threads = Math.round(3 + wd * 0.12);
   for (let i = 0; i < bands + threads; i++) {
     const broad = i < bands;
     const q = broad ? (i + 0.5) / bands : ((i - bands) + 0.15 + rng() * 0.7) / threads;
