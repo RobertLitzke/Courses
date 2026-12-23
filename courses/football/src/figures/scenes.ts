@@ -24,7 +24,7 @@ function guardsBack(play: Play): Scene {
     return PUSHERS.filter((id) => { const [x, y] = m.pos.get(id)!; return y < ry && Math.hypot(x - rx, y - ry) < 3.4; });
   };
   return tiltedScene(play, COL, {
-    view: [-9.4, 9.4, -7, 8.2], h: 288, top: 34, far: 0.74, trace: ['RG'], ring: false,
+    view: [-9.4, 9.4, -7, 8.2], h: 326, top: 34, far: 0.92, trace: ['RG'], ring: false, disc: 1.2,
     under: (m) => {
       const [rx, ry] = m.pos.get('RG')!;
       const to = m.view.at(rx, ry);
@@ -38,7 +38,7 @@ function guardsBack(play: Play): Scene {
       const gain = Math.max(0, m.pos.get('RG')![1] + 0.6);
       const push = m.play.result === play.variants?.[0].result;
       return [
-        words(392, m.view.at(0, play.toGain!)[1] - 5, 'first down', { as: 'note', anchor: 'end', color: COL.first }),
+        words(392, m.view.at(0, play.toGain!)[1] - 5, push ? 'first down' : 'five yards (now ten for a first down)', { as: 'note', anchor: 'end', color: COL.first }),
         plate(6, 5, 128, 56),
         words(16, 34, `${gain.toFixed(1)} yd`, { as: 'figure', edge: 'none' }),
         words(16, 53, n ? `${n} men pushing` : push ? 'gained' : 'nobody may push', { edge: 'none', color: n ? COL.ball : CREAM }),
@@ -49,7 +49,7 @@ function guardsBack(play: Play): Scene {
 
 function dorais(play: Play): Scene {
   return tiltedScene(play, COL, {
-    view: [-15.5, 15.5, -10.5, 31], h: 308, far: 0.66, trace: ['LE', 'LH', 'HL'],
+    view: [-15.5, 15.5, -10.5, 33], h: 334, far: 0.84, disc: 1.08, trace: ['LE', 'LH', 'HL'],
     notes: (m) => {
       const [a, b] = [m.pos.get('LE')!, m.pos.get('HL')!];
       const [p, q] = [m.view.at(...a), m.view.at(...b)];
@@ -69,8 +69,8 @@ function dorais(play: Play): Scene {
         const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
         const cut = 11 / Math.max(len, 1);
         if (len > 30) out.push(span(p[0] + (q[0] - p[0]) * cut, p[1] + (q[1] - p[1]) * cut, q[0] - (q[0] - p[0]) * cut, q[1] - (q[1] - p[1]) * cut, '#ffffff'));
-        out.push(plate(250, 246, 144, 56), words(260, 275, `${gap.toFixed(0)} yd`, { as: 'figure', edge: 'none' }),
-          words(260, 294, deeper > 3 ? 'halfback still deeper' : deeper < -1 ? 'halfback behind him' : 'halfback stepping in', { edge: 'none', color: deeper > 3 ? '#ffb3a6' : COL.ball }));
+        out.push(plate(252, 42, 142, 54), words(262, 70, `${gap.toFixed(0)} yd`, { as: 'figure', edge: 'none' }),
+          words(262, 88, deeper > 3 ? 'halfback still deeper' : deeper < -1 ? 'halfback behind him' : 'halfback stepping in', { edge: 'none', color: deeper > 3 ? '#ffb3a6' : COL.ball }));
       }
       return out;
     },

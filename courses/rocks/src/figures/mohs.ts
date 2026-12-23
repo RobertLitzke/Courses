@@ -27,9 +27,9 @@ const ROW = 23.5;
 
 /** The pocket bands: the rows each covers, and what they mean outdoors. */
 const BANDS = [
-  { from: 0, to: 2, color: '#e5b08c', text: ['a fingernail', 'scratches these'] },
-  { from: 2, to: 5, color: '#a9b7c6', text: ['steel scratches these,', 'a fingernail does not', '(apatite only just)'] },
-  { from: 5, to: 10, color: '#d8b9c6', text: ['these scratch glass', '(orthoclase only just)'] },
+  { from: 0, to: 2, color: '#e5b08c', text: ['a fingernail (2.5)', 'scratches these'] },
+  { from: 2, to: 5, color: '#a9b7c6', text: ['steel (5.5) scratches these,', 'a fingernail does not', '(apatite only just)'] },
+  { from: 5, to: 10, color: '#d8b9c6', text: ['these scratch glass (5.5)', '(orthoclase only just)'] },
 ];
 
 export function mohsStill(): { node: HTMLElement } {
@@ -48,7 +48,7 @@ export function mohsStill(): { node: HTMLElement } {
     art.svg.append(
       words(22, base, `${n}`, { anchor: 'middle', edge: 'none', color: COL.ink }),
       words(36, base, name, plain),
-      svg('rect', { x: X0, y: y(i) + 5, width: Math.max(2, x(abs) - X0), height: ROW - 10, rx: 1.5, fill, stroke: COL.ink, 'stroke-width': 0.9 }),
+      svg('rect', { x: X0, y: y(i) + 5, width: Math.max(0.6, x(abs) - X0), height: ROW - 10, rx: abs > 30 ? 1.5 : 0, ...(abs > 30 ? { fill, stroke: COL.ink, 'stroke-width': 0.9 } : { fill: COL.ink }) }),
       words(Math.max(X0 + 2, x(abs)) + 6, base, abs.toLocaleString('en-US'), { edge: 'none', color: COL.ink }),
     );
   });

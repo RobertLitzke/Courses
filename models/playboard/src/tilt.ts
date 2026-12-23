@@ -1,8 +1,10 @@
 // The field seen from high behind the offense, so that a long play fits a
 // phone: near yards are drawn larger than far ones. An alternative to the
 // flat broadcast board (draw.ts) for plays a course chooses. Players are
-// thick discs lying on the grass; only the few whose paths matter leave
-// trails, and a course can lay its own notes over the play (a gap in yards,
+// thick discs lying on the grass. Every offensive player's designed path is
+// drawn from the start and stays, faintly, while he runs it, ending in an
+// arrow or a T-bar as on a coach's board; the paths that matter most are
+// drawn stronger. A course can lay its own notes over the play (a gap in yards,
 // the yards gained), which is where a board says what to look at.
 
 import { svg } from 'didactics/dom';
@@ -11,7 +13,7 @@ import { fade, mix } from '../../diagram-art/src/paint';
 import { sheet } from '../../diagram-art/src/sheet';
 import { positions, type BoardColors } from './draw';
 import { track } from './motion';
-import { ballAt, firstMoment, type Play } from './play';
+import { ballAt, endOf, firstMoment, walked, type Play } from './play';
 
 /** What draws a play in place of the flat board. */
 export interface Scene {
@@ -96,10 +98,12 @@ export interface TiltedOptions {
   top?: number;
   bottom?: number;
   far?: number;
-  /** The players whose paths are drawn. */
+  /** The players whose paths matter most: drawn stronger than the rest. */
   trace: readonly string[];
   /** Ring the defender the play marks as the one to watch. Default true. */
   ring?: boolean;
+  /** The players' size, 1 by default. */
+  disc?: number;
   /** Laid over the play. */
   notes?: (m: Moment) => SVGElement[];
   /** Laid under the players. */
@@ -112,6 +116,7 @@ export const path = (v: Tilt, pts: readonly (readonly [number, number])[]) => pt
 export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene {
   const v = tilt(o.view, 400, o.h, o);
   const art = sheet(400, o.h, ...TURF);
+  const size = o.disc ?? 1;
   const g = svg('g');
   art.svg.append(tiltedField(v, c, { toGain: play.toGain, goal: play.goal }), g);
   return {
@@ -125,25 +130,34 @@ export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene
       // Gold only once he has it (or it is on its way), so the paths never give a read away.
       const thrown = now.ball[now.ball.length - 1]?.t ?? 0;
       const carrier = now.ball[now.ball.length - 1]?.to;
-      for (const id of o.trace) {
-        const p = now.players.find((q) => q.id === id)!;
-        // Before the play, where each will go; once it runs, where he has been.
-        const pts = start ? (p.side === 'defense' ? [] : p.path.map((k) => [k[0], k[1]] as [number, number])) : track(now).trail(id, t);
-        if (pts.length < 2) continue;
-        const color = p.side === 'defense' ? mix(c.defense, '#ffffff', 0.45) : id === carrier && t >= thrown ? c.ball : c.chalk;
-        parts.push(svg('path', { d: path(v, pts), fill: 'none', stroke: color, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': start ? '1 6' : p.side === 'defense' ? '5 5' : 'none', opacity: 0.9 }));
+      // Everyone's assignment, whole; then, over it, the part he has run so far.
+      for (const p of [...now.players].sort((a, b) => Number(o.trace.includes(a.id)) - Number(o.trace.includes(b.id)))) {
+        const strong = o.trace.includes(p.id);
+        const def = p.side === 'defense';
+        const color = def ? mix(c.defense, '#ffffff', 0.5) : p.id === carrier && t >= thrown ? c.ball : c.chalk;
+        const width = def ? 1.5 : strong ? 2.8 : 1.9;
+        const draw = (pts: [number, number][], opacity: number, dash = 'none') => {
+          if (pts.length > 1) parts.push(svg('path', { d: path(v, pts), fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': dash, opacity }));
+        };
+        if (!def) {
+          const whole = walked(p.path, now.duration);
+          draw(whole, start ? (strong ? 0.95 : 0.8) : strong ? 0.5 : 0.34);
+          const end = tip(v, whole, endOf(p), color, width);
+          if (end) parts.push(svg('g', { opacity: start || strong ? 0.95 : 0.55 }, end));
+        }
+        if (!start) draw(track(now).trail(p.id, t), def ? 0.8 : strong ? 0.95 : 0.7, def ? '3 4' : 'none');
       }
       const order = [...now.players].sort((p, q) => pos.get(q.id)![1] - pos.get(p.id)![1]);
       for (const p of order) {
         const [cx, cy] = v.at(...pos.get(p.id)!);
-        const r = 8.4 + 1.6 * Math.min(1, v.scale(pos.get(p.id)![1]) / v.scale(o.view[2]));
+        const r = (8.4 + 1.6 * Math.min(1, v.scale(pos.get(p.id)![1]) / v.scale(o.view[2]))) * size;
         const ry = r * 0.84;
         const has = ball.holder === p.id && t > 0;
         const fill = p.side === 'offense' ? c.offense : c.defense;
         const watched = p.key && o.ring !== false;
         const ring = has ? c.ball : watched ? '#ffffff' : fade('#0f1420', 0.55);
         const tag = svg('text', { x: cx.toFixed(1), y: (cy + 3.7).toFixed(1), 'text-anchor': 'middle', fill: '#ffffff', 'font-weight': 700 });
-        tag.style.cssText = `font:700 ${p.label.length > 1 ? 9.6 : 11}px Helvetica,Arial,sans-serif`;
+        tag.style.cssText = `font:700 ${(p.label.length > 1 ? 9.6 : 11) * size}px Helvetica,Arial,sans-serif`;
         tag.textContent = p.label;
         parts.push(svg('g', { 'data-id': p.id },
           svg('ellipse', { cx: cx + 1.5, cy: cy + 5, rx: r + 1.5, ry: ry + 0.5, fill: '#101a20', opacity: 0.38 }),
@@ -164,6 +178,20 @@ export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene
       redraw(g, ...parts, ...(o.notes?.(m) ?? []));
     },
   };
+}
+
+/** An arrowhead or a T-bar at the end of a path. */
+function tip(v: Tilt, pts: [number, number][], kind: 'arrow' | 'block' | 'none', color: string, width: number): SVGElement | null {
+  if (kind === 'none' || pts.length < 2) return null;
+  const [x2, y2] = v.at(...pts[pts.length - 1]);
+  // The heading over the last yard or so, since a path slows to a stop.
+  let k = pts.length - 2;
+  while (k > 0 && Math.hypot(v.at(...pts[k])[0] - x2, v.at(...pts[k])[1] - y2) < 7) k--;
+  const [x1, y1] = v.at(...pts[k]);
+  const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+  const [ux, uy] = [(x2 - x1) / len, (y2 - y1) / len];
+  if (kind === 'block') return svg('path', { d: `M${x2 - uy * 6},${y2 + ux * 6} L${x2 + uy * 6},${y2 - ux * 6}`, stroke: color, 'stroke-width': width + 0.4, 'stroke-linecap': 'round' });
+  return svg('path', { d: `M${x2 + ux * 4},${y2 + uy * 4} L${x2 - ux * 5 - uy * 5},${y2 - uy * 5 + ux * 5} L${x2 - ux * 5 + uy * 5},${y2 - uy * 5 - ux * 5} Z`, fill: color });
 }
 
 const football = (x: number, y: number) => svg('ellipse', { cx: x, cy: y, rx: 5, ry: 3.2, fill: '#8a4b22', stroke: '#ffffff', 'stroke-width': 1, transform: `rotate(-35 ${x} ${y})` });

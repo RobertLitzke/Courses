@@ -19,7 +19,7 @@
         {
           "type": "interactive_diagram",
           "id": "board",
-          "caption": "The flying wedge, Harvard (crimson) against Yale (blue), 1892. The runner is ringed in gold once he has the ball. The bars count every man as 170 pounds.",
+          "caption": "The flying wedge, Harvard (crimson) against Yale (blue), 1892. The runner is ringed in gold once he has the ball. The bars count ten Harvard men (the nine of the wedge and the runner) at 170 pounds each.",
           "task": "Run the wedge from its start to the pile",
           "goal": "watch",
           "options": {

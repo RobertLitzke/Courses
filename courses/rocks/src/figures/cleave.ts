@@ -86,7 +86,7 @@ export const cleaveFigure = figure(['cleave'], (_ctx, t) => {
     const at = (u: number, v: number, w: number, p: Block): [number, number] => {
       const [mu, mv, mw] = [(p.u0 + p.u1) / 2 - 0.5, (p.v0 + p.v1) / 2 - 0.5, (p.w0 + p.w1) / 2 - 0.5];
       const q = see(add(add(add(add([0, 0, 0], a, u + mu * gap * 2), b, v + mv * gap * 2), c, w + mw * gap * 1.5), mid, -1));
-      return [200 + q[0] * S, 128 - q[1] * S];
+      return [140 + q[0] * S, 128 - q[1] * S];
     };
     const depth = (p: Block) => see(add(add(add([0, 0, 0], a, (p.u0 + p.u1) / 2), b, (p.v0 + p.v1) / 2), c, (p.w0 + p.w1) / 2))[2];
     // The three faces turned to the reader, each with its share of the light.
@@ -133,23 +133,39 @@ export const cleaveFigure = figure(['cleave'], (_ctx, t) => {
     parts.push(inside);
     // The flakes, each a shell with the same ripples.
     for (let i = 0; i < blows; i++) {
-      const [x, y] = [294 + (i % 2) * 56, 74 + Math.floor(i / 2) * 50];
-      const r = 24;
+      const [x, y] = [288 + (i % 3) * 40, 158 + Math.floor(i / 3) * 38];
+      const r = 17;
       parts.push(svg('g', { transform: `translate(${x} ${y}) rotate(${(i * 47) % 70 - 30}) scale(${i === blows - 1 ? 0.4 + 0.6 * burst : 1})` },
         svg('path', { d: `M0,${-r * 0.7} C${r},${-r * 0.6} ${r},${r * 0.7} 0,${r * 0.8} C${-r},${r * 0.7} ${-r},${-r * 0.6} 0,${-r * 0.7} Z`, fill: mix(FILL.quartz, '#ffffff', 0.35), stroke: '#2b2340', 'stroke-width': 1.1 }),
         ...[0.4, 0.75, 1.1].map((q) => svg('path', { d: `M${-r * 0.62 * Math.min(1, q)},${-r * 0.7 + r * q * 0.75} Q0,${-r * 0.7 + r * q * 1.25} ${r * 0.62 * Math.min(1, q)},${-r * 0.7 + r * q * 0.75}`, fill: 'none', stroke: '#6b6385', 'stroke-width': 1.1 }))));
     }
   };
 
+  // Why it breaks there: the bonds inside, seen face on. Two weak planes cross a cleaving crystal; quartz has none.
+  const drawBonds = (parts: SVGElement[]) => {
+    const [x0, y0, step] = [296, 40, 25];
+    const slant = kind === 'calcite' ? 0.21 : 0;
+    const at = (c: number, r: number): [number, number] => [x0 + c * step + (3 - r) * step * slant, y0 + r * step];
+    parts.push(svg('rect', { x: 278, y: 8, width: 114, height: 128, rx: 8, fill: '#15121f', opacity: 0.5 }), words(335, 25, 'bonds inside', { as: 'note', anchor: 'middle', edge: 'none' }));
+    const bond = (a: [number, number], b: [number, number], weak: boolean) => parts.push(svg('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: weak ? '#ff9a4d' : '#f0dcc0', 'stroke-width': weak ? 1.8 : 3, 'stroke-dasharray': weak ? '3 3.5' : 'none' }));
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      if (c < 3) bond(at(c, r), at(c + 1, r), kind !== 'quartz' && c === 1);
+      if (r < 3) bond(at(c, r), at(c, r + 1), kind !== 'quartz' && r === 1);
+    }
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) parts.push(svg('circle', { cx: at(c, r)[0], cy: at(c, r)[1], r: 5, fill: '#b8acc0', stroke: '#2b2340', 'stroke-width': 1 }));
+    parts.push(words(335, 131, kind === 'quartz' ? 'strong all round' : 'weak planes', { as: 'note', anchor: 'middle', edge: 'none', color: kind === 'quartz' ? CREAM : '#ffb070' }));
+  };
+
   const NAMES: Record<Kind, string> = { calcite: 'Calcite', halite: 'Rock salt', quartz: 'Quartz' };
   const draw = () => {
-    const parts: SVGElement[] = [svg('ellipse', { cx: kind === 'quartz' ? 164 : 200, cy: 206, rx: 120, ry: 12, fill: '#181426', opacity: 0.4 })];
+    const parts: SVGElement[] = [svg('ellipse', { cx: kind === 'quartz' ? 160 : 140, cy: 206, rx: 120, ry: 12, fill: '#181426', opacity: 0.4 })];
     if (kind === 'quartz') drawQuartz(parts);
     else drawBlocks(parts, kind);
+    drawBonds(parts);
     const line = blows === 0
       ? kind === 'quartz' ? 'no weak planes: bonds equally strong all round' : 'dashed: planes where the bonds are weakest'
       : kind === 'quartz' ? 'curved breaks, rippled like a shell' : kind === 'calcite' ? `${blocks.length} pieces, every one a slanted box` : `${blocks.length} pieces, every one square-cornered`;
-    parts.push(words(16, 24, NAMES[kind], { as: 'title', edge: 'none' }), words(W / 2, H - 12, line, { as: 'note', anchor: 'middle', color: blows === 0 && kind !== 'quartz' ? '#ffb070' : CREAM }));
+    parts.push(words(16, 24, NAMES[kind], { as: 'title', edge: 'none' }), words(16, H - 12, line, { as: 'note', color: blows === 0 && kind !== 'quartz' ? '#ffb070' : CREAM }));
     redraw(g, ...parts);
   };
   const crack = glide((k) => { burst = k; draw(); }, 0.4);
@@ -157,8 +173,8 @@ export const cleaveFigure = figure(['cleave'], (_ctx, t) => {
   const paint = () => {
     draw();
     const says: Record<Kind, string> = {
-      calcite: 'The break runs along a weak plane, so every new face is flat and every piece keeps the slant of the crystal it came from. Strike again: the corners never change.',
-      halite: 'Rock salt has three sets of weak planes too, but they cross at right angles, so every piece has square corners.',
+      calcite: 'The break runs along a weak plane, so every new face is flat and every piece keeps the slant of the crystal it came from: three directions of cleavage, none at right angles.',
+      halite: 'Rock salt has three directions of cleavage too, but at right angles, so it breaks into cubes and boxes with square corners.',
       quartz: 'With no weak plane to follow, the crack curves through the stone. It leaves a bowl ringed with ripples and takes off a flake like a shell: conchoidal fracture.',
     };
     f.readout.textContent = blows ? says[kind] : kind === 'quartz' ? 'Quartz has no weak planes. Where will it break? Strike it.' : 'Look at the dashed planes, then strike the crystal and see where it breaks.';

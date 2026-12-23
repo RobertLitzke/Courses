@@ -70,7 +70,7 @@
         {
           "type": "diagram",
           "id": "order",
-          "caption": "Silicon and oxygen, the two commonest elements in Earth's crust, drawn flat. In quartz every ring holds six silicon atoms, over and over. In glass the bonds are the same but the rings come in different sizes, so the pattern never repeats."
+          "caption": "Silicon and oxygen, the two commonest elements in Earth's crust, drawn flat; the real bonds point in three dimensions. In quartz every ring holds six silicon atoms, over and over. In glass the bonds are the same but the rings come in different sizes, so the pattern never repeats."
         },
         {
           "type": "text",
@@ -110,7 +110,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Each lesson finishes with a tray of specimens to identify, and the set of tools grows as you go. Start here with water and a hand lens. Wet each specimen, inspect it up close, and decide whether you are looking at a single mineral, a rock of interlocking crystals, or a glass. Each result strikes out the names it rules out."
+          "text": "Each lesson finishes with a tray of specimens to identify, and the set of tools grows as you go. Start here with water and a hand lens. Wet each specimen, inspect it up close, and decide whether you are looking at a single mineral, a rock of interlocking crystals, or a glass. The chart beside the stone places each candidate by hardness and weight, and a result fades the ones it rules out."
         },
         {
           "type": "interactive_diagram",

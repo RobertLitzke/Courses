@@ -130,11 +130,12 @@ export const downsFigure = figure(['rules'], (_ctx, t) => {
     if (go) run();
     else draw();
     const p = convert(kind, need, downs);
-    f.readout.textContent = `${need} yards in ${downs} downs. ${p > 0.85 ? 'Nearly every set of downs succeeds, so a team can keep the ball for as long as it likes.' : p > 0.6 ? 'Most sets of downs succeed, but a scoring drive needs a long run of them without one failure.' : 'Most drives end within a set of downs or two, and the ball keeps changing hands.'}`;
+    const firsts = drives.reduce((a, d) => a + d.firsts.length, 0) / DRIVES;
+    f.readout.textContent = `${need} yards in ${downs} downs gave these drives ${firsts.toFixed(1)} first downs each. ${p > 0.85 ? 'Nearly every set of downs succeeds, so a team can keep the ball for as long as it likes.' : p > 0.6 ? 'Most sets of downs succeed, but a scoring drive needs a long run of them without one failure.' : 'Most drives end within a set of downs or two, and the ball keeps changing hands.'}`;
     if (kind === 'runs' && need === 5 && downs === 3) t.done();
   };
 
-  const offense = pills('Offense', { options: ['Runs only', 'Runs and passes'], value: 1, onInput: (i) => { kind = i === 0 ? 'runs' : 'mix'; paint(); } });
+  const offense = pills('Offense', { options: ['1882: runs only', 'Today: runs and passes'], value: 1, onInput: (i) => { kind = i === 0 ? 'runs' : 'mix'; paint(); } });
   const yards = slider('Yards to gain', { min: 3, max: 15, step: 1, value: need, show: (v) => `${v} yards`, onInput: (v) => { need = v; paint(); } });
   const tries = pills('Downs', { options: ['3', '4'], value: 1, onInput: (i) => { downs = i + 3; paint(); } });
   const again = el('button.btn.btn-ghost.btn-small', { type: 'button', onclick: () => { seed++; paint(); } }, 'Run 12 more drives');

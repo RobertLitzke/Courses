@@ -22,7 +22,7 @@ import { figure, frame, slider } from './kit';
 const W = 400;
 const H = 290;
 /** The two crystals' middles, and pixels to a bond length. */
-const CENTERS = [104, 296] as const;
+const CENTERS = [88, 256] as const;
 const CY = 164;
 const UNIT = 26;
 /** Half the height and width of the block cut from each crystal, in bond lengths. */
@@ -57,7 +57,7 @@ export function honeycomb(x0: number, y0: number, w: number, h: number, b: numbe
 
 /** How far each graphite sheet slides under a push, in bond lengths (sheet 0 is the bottom, held). */
 export function graphiteSlide(push: number, sheet: number): number {
-  return push <= HOLD ? 0 : (push - HOLD) * 0.045 * sheet;
+  return push <= HOLD ? 0 : (push - HOLD) * 0.1 * sheet;
 }
 
 export type V3 = [number, number, number];
@@ -125,6 +125,12 @@ export function graphiteBlock(): Model {
 
 const DIAMOND = diamondBlock();
 const GRAPHITE = graphiteBlock();
+/** One carbon atom near the front of the diamond, picked out in gold so its four bonds can be counted. */
+const PICKED = DIAMOND.atoms.reduce((best, p, i, all) => {
+  if (DIAMOND.bonds.filter((b) => b.a === i || b.b === i).length < 4) return best;
+  const off = (v: V3) => Math.hypot(v[0], v[1] * 0.8, v[2] - WIDE * 0.7);
+  return best < 0 || off(p.at) < off(all[best].at) ? i : best;
+}, -1);
 
 export const latticeFigure = figure(['compare'], (ctx, t) => {
   const art = stage(W, H, draw, 0.5);
@@ -132,7 +138,7 @@ export const latticeFigure = figure(['compare'], (ctx, t) => {
   const g = svg('g');
   art.svg.append(g);
   let push = 0;
-  let turn = 24;
+  let turn = -24;
   let above = 14;
   const seen = { slid: false, held: false };
 
@@ -172,9 +178,10 @@ export const latticeFigure = figure(['compare'], (ctx, t) => {
       const [p, q] = [seenAt[b.a], seenAt[b.b]];
       const z = (p[2] + q[2]) / 2;
       const n = near(z);
-      things.push({ z: z - 0.05, draw: () => {
+      const gold = !m.sheets && (b.a === PICKED || b.b === PICKED);
+      things.push({ z: z - 0.05 + (gold ? 0.6 : 0), draw: () => {
         c.lineCap = 'round';
-        for (const [w, color] of [[5, mix('#241d38', '#120e1c', n)], [2.8, mix('#7d73a0', '#ffe9c8', n)]] as const) {
+        for (const [w, color] of [[5, mix('#241d38', '#120e1c', n)], [gold ? 4 : 2.8, gold ? '#ffb84d' : mix('#7d73a0', '#ffe9c8', n)]] as const) {
           c.strokeStyle = color;
           c.lineWidth = w * (0.72 + 0.4 * n);
           c.beginPath();
@@ -200,13 +207,14 @@ export const latticeFigure = figure(['compare'], (ctx, t) => {
         } });
       }
     }
-    seenAt.forEach((p) => {
+    seenAt.forEach((p, i) => {
+      const gold = !m.sheets && i === PICKED;
       const n = near(p[2]);
       const r = 5 + 2.6 * n;
-      things.push({ z: p[2], draw: () => {
+      things.push({ z: p[2] + (gold ? 0.6 : 0), draw: () => {
         const light = c.createRadialGradient(p[0] - r * 0.35, p[1] - r * 0.45, r * 0.1, p[0], p[1], r);
         light.addColorStop(0, mix('#8f86ad', '#fff3dc', n));
-        light.addColorStop(0.35, mix('#5f567f', '#b8acc0', n));
+        light.addColorStop(0.35, gold ? '#ffb84d' : mix('#5f567f', '#b8acc0', n));
         light.addColorStop(1, mix('#262039', '#3a3148', n));
         c.fillStyle = light;
         c.beginPath();
@@ -226,7 +234,7 @@ export const latticeFigure = figure(['compare'], (ctx, t) => {
         words(cx, 40, says, { as: 'note', anchor: 'middle', color: push === 0 ? CREAM : i === 1 && slid ? '#ffb070' : '#a9dcb8' }));
       if (push > 0) {
         const len = 12 + push * 4.2;
-        const x0 = cx - 88;
+        const x0 = cx - 80;
         parts.push(svg('path', { d: `M${x0},58 h${len} m0,-6 l9,6 l-9,6 z`, stroke: '#ffd27a', fill: '#ffd27a', 'stroke-width': 4, 'stroke-linejoin': 'round' }));
       }
       parts.push(svg('path', { d: `M${cx - 66},${H - 20} h132`, stroke: '#8d7f9c', 'stroke-width': 3, 'stroke-linecap': 'round' }));
@@ -239,11 +247,11 @@ export const latticeFigure = figure(['compare'], (ctx, t) => {
     art.paint();
     label();
     f.readout.textContent = push === 0
-      ? 'Drag to turn both crystals. Each graphite sheet is as strongly bonded as diamond; look between the sheets for the difference. Then push the tops sideways.'
+      ? 'Each atom in diamond, like the gold one, holds four others. In graphite the strong bonds stay inside a sheet. Turn the crystals, then push their tops sideways.'
       : push <= HOLD
         ? 'A gentle push. The weak orange bonds between graphite’s sheets are straining but still hold.'
         : push < 10
-          ? 'The weak bonds have let go and graphite’s sheets slide over one another, each one whole. The same push hardly bends diamond.'
+          ? 'The weak bonds have let go and graphite’s sheets slide over one another, each one whole. A pencil leaves sheets like these on the paper. The same push hardly bends diamond.'
           : 'Ten times the push that made graphite slide, and diamond has not broken a single bond. No layer in it is free to slide.';
     if (push > HOLD) seen.slid = true;
     if (push >= 10) seen.held = true;
@@ -278,7 +286,7 @@ export const latticeFigure = figure(['compare'], (ctx, t) => {
     turn += dt * 14;
     ts.input.value = String(Math.round(turn));
     art.flow();
-  }, 4);
+  }, 2);
   paint();
   return f.node;
 });

@@ -124,6 +124,8 @@ export const scratchFigure = figure(['wipe'], (_ctx, t) => {
     const y = 222;
     parts.push(svg('path', { d: `M${RX(1)},${y} H${RX(10)}`, stroke: '#b9a9c4', 'stroke-width': 2, 'stroke-linecap': 'round' }));
     for (let h = 1; h <= 10; h++) parts.push(svg('path', { d: `M${RX(h)},${y - 3} v6`, stroke: '#b9a9c4', 'stroke-width': 1.4 }));
+    // All nine stones, each in its own color, so the one on the slab is seen among the others.
+    for (const s of MOHS) if (s !== m || !open) parts.push(svg('circle', { cx: RX(s.h), cy: y, r: 4.2, fill: s.color, stroke: '#2b2340', 'stroke-width': 0.8 }));
     parts.push(words(RX(1) - 6, y + 37, 'softer', { as: 'note', edge: 'none', color: '#cdbfd6' }), words(RX(10) + 6, y + 37, 'harder', { as: 'note', anchor: 'end', edge: 'none', color: '#cdbfd6' }));
     if (open) {
       const th = TOOLS[tool].h;

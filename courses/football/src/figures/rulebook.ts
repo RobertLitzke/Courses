@@ -44,7 +44,7 @@ const SW = 400;
 const SH = 268;
 const COL0 = 82;
 const COLW = (SW - COL0 - 8) / SCORING.length;
-const CHART = { top: 48, bottom: 172 };
+const CHART = { top: 60, bottom: 172 };
 /** The goal after a touchdown, kicked two times in three, as in the lesson's sum. */
 const GOAL_AFTER = 2 / 3;
 
@@ -53,6 +53,8 @@ export function best(era: (typeof SCORING)[number], kick: number, td: number): '
   const v = choiceValue(era, kick, td, GOAL_AFTER);
   return Math.abs(v.kick - v.go) < 0.05 ? 'even' : v.kick > v.go ? 'kick' : 'go';
 }
+
+const pts = (v: number) => (v < 1 ? v.toFixed(2) : v.toFixed(1));
 
 export const scoringFigure = figure(['flip'], (_ctx, t) => {
   const art = sheet(SW, SH, ...PAPER);
@@ -67,7 +69,7 @@ export const scoringFigure = figure(['flip'], (_ctx, t) => {
   const render = () => {
     const eras = SCORING.map((era) => ({ era, ...choiceValue(era, kick, td, GOAL_AFTER), won: best(era, kick, td) }));
     const most = Math.max(3, ...eras.flatMap((e) => [e.kick, e.go])) * 1.08;
-    const y = (v: number) => CHART.bottom - (v / most) * (CHART.bottom - CHART.top);
+    const y = (v: number) => CHART.bottom - 18 - (v / most) * (CHART.bottom - 18 - CHART.top);
     const steps = (of: 'kick' | 'go') => eras.map((e, i) => `${i ? 'L' : 'M'}${x(i)},${y(e[of]).toFixed(1)} H${x(i + 1)}`).join(' ');
     const parts: SVGElement[] = [];
     eras.forEach((e, i) => {
@@ -84,19 +86,25 @@ export const scoringFigure = figure(['flip'], (_ctx, t) => {
       words(8, 18, 'Rules of', plain), words(8, 39, 'Best choice', { ...plain, as: 'note' }),
       svg('path', { d: steps('go'), fill: 'none', stroke: blue, 'stroke-width': 3.4, 'stroke-linejoin': 'round' }),
       svg('path', { d: steps('kick'), fill: 'none', stroke: gold, 'stroke-width': 3.4, 'stroke-linejoin': 'round' }),
-      svg('line', { x1: COL0, x2: SW - 8, y1: CHART.bottom, y2: CHART.bottom, stroke: COL.ink }),
+      svg('line', { x1: COL0, x2: SW - 8, y1: y(0), y2: y(0), stroke: COL.ink }),
     );
-    // Each line's name and starting worth at its left end, kept apart.
+    // What each choice is worth in each year: the higher line's value above it, the lower one's below.
+    eras.forEach((e, i) => {
+      for (const [v, o, color] of [[e.kick, e.go, '#8a5c00'], [e.go, e.kick, blue]] as const) {
+        const over = v > o || (v === o && color === blue);
+        parts.push(words(x(i) + COLW / 2, over ? y(v) - 6 : Math.min(y(v) + 15, CHART.bottom - 3), pts(v), { ...plain, anchor: 'middle', color }));
+      }
+    });
+    // Each line's name at its left end, kept apart.
     let [ky, gy] = [y(eras[0].kick), y(eras[0].go)];
     if (Math.abs(ky - gy) < 32) { const m = Math.max(CHART.top + 28, Math.min(CHART.bottom - 28, (ky + gy) / 2)); const up = ky <= gy ? -1 : 1; ky = m + up * 16; gy = m - up * 16; }
-    for (const [at, name, v, color] of [[ky, 'Kick now', eras[0].kick, '#8a5c00'], [gy, 'Go for it', eras[0].go, blue]] as const) parts.push(words(8, Math.min(CHART.bottom - 10, at), name, { ...plain, color }), words(8, Math.min(CHART.bottom - 10, at) + 14, `${v.toFixed(1)} pts`, { ...plain, as: 'note', color }));
+    for (const [at, name, color] of [[ky, 'Kick now', '#8a5c00'], [gy, 'Go for it', blue]] as const) parts.push(words(8, Math.min(CHART.bottom - 10, at), name, { ...plain, color }), words(8, Math.min(CHART.bottom - 10, at) + 14, 'on average', { ...plain, as: 'note', color }));
     parts.push(words(8, 193, 'Points for a', { ...plain, as: 'note' }), ...['field goal', 'touchdown', 'goal after'].map((n, r) => words(8, 214 + r * 19, n, { ...plain, as: 'note', color: r ? blue : '#8a5c00' })));
     redraw(g, ...parts);
     const [a, b] = [eras[1], eras[5]];
-    const say = (e: typeof a) => (e.won === 'even' ? 'the two choices are worth the same' : e.won === 'kick' ? `kick it (${e.kick.toFixed(1)} points against ${e.go.toFixed(1)})` : `go for the touchdown (${e.go.toFixed(1)} points against ${e.kick.toFixed(1)})`);
-    f.readout.textContent = a.won === 'kick' && b.won === 'go'
-      ? `Same spot, same odds, opposite answers. In 1884, ${say(a)}. In 1912, ${say(b)}. Only the rule book changed.`
-      : `With these odds, in 1884: ${say(a)}. In 1912: ${say(b)}.`;
+    const sum = (e: typeof a) => `the kick is worth ${pct(kick)} × ${e.era.fg} = ${pts(e.kick)} points and the drive ${pct(td)} × (${e.era.td} + ⅔ × ${e.era.goal}) = ${pts(e.go)}`;
+    const say = (e: typeof a) => (e.won === 'even' ? 'a toss-up' : e.won === 'kick' ? 'kick' : 'go for it');
+    f.readout.textContent = `In 1884 ${sum(a)}: ${say(a)}. In 1912 ${sum(b)}: ${say(b)}.${a.won === 'kick' && b.won === 'go' ? ' Same odds, opposite answers.' : ''}`;
     if (a.won === 'kick' && b.won === 'go') t.done();
   };
   const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -137,7 +145,7 @@ export const PASS_RULES: PassRules[] = [
 /** The goal line is 25 yards past the line of scrimmage, with the end zone (or, before 1912, open ground) behind it. */
 const GOAL = 25;
 const PW = 400;
-const PH = 322;
+const PH = 338;
 /** The field stops here; the row of years is below it. */
 const FIELD = 274;
 
@@ -183,7 +191,8 @@ export const passRulesFigure = figure(['explore'], (_ctx, t) => {
     }
     if (r.back) parts.push(zone(-far, far, -r.back, 0, COL.bad, 0.5), words(10, v.at(0, -1.6)[1] + 3, 'too close to throw from', { color: '#ffd6ce' }));
     if (r.ceiling) parts.push(zone(-far, far, r.ceiling, GOAL + 9, COL.bad, 0.5), words(10, v.at(0, r.ceiling)[1] - 5, `no farther than ${r.ceiling} yards`, { color: '#ffd6ce' }));
-    if (r.endZone) parts.push(words(PW - 10, 16, 'end zone: a catch scores', { anchor: 'end' }));
+    const beyond = [r.endZone ? 'a catch scores' : '', r.touchback ? 'a miss is a touchback' : ''].filter(Boolean).join(', ');
+    parts.push(words(PW / 2, 17, `${r.endZone ? 'End zone' : 'Past the goal line'}: ${beyond}`, { anchor: 'middle' }));
     // The throw, over its shadow.
     const [a, b] = [pass.from, pass.to];
     const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -198,23 +207,23 @@ export const passRulesFigure = figure(['explore'], (_ctx, t) => {
       svg('circle', { cx: lx, cy: ly, r: 4, fill: color, stroke: '#101a20', 'stroke-width': 1.2 }),
       // The center on the ball, the passer and the catcher.
       svg('circle', { cx: v.at(0, -1)[0], cy: v.at(0, -1)[1], r: 8.5, fill: COL.offense, stroke: '#ffffff', 'stroke-width': 1 }), words(v.at(0, -1)[0], v.at(0, -1)[1] + 4, 'C', { anchor: 'middle', edge: 'none', color: '#ffffff' }),
+      words(8, v.at(0, 0)[1] - 6, 'line of scrimmage', { as: 'note' }),
       ...[[px, py, 'passer'], [tx, ty, 'catcher']].flatMap(([x, y, name]) => [
         svg('circle', { cx: x as number, cy: y as number, r: 14, fill: '#ffffff', opacity: 0.2 }),
         svg('circle', { cx: x as number, cy: y as number, r: 9, fill: COL.offense, stroke: name === 'passer' ? COL.ball : '#ffffff', 'stroke-width': 2.4 }),
         words(Math.max(34, Math.min(PW - 34, x as number)), (y as number) + ((y as number) > FIELD - 30 ? -16 : 25), name as string, { anchor: 'middle' }),
       ]),
-      svg('rect', { x: 6, y: 6, width: 190, height: 25, rx: 7, fill: '#141a26', opacity: 0.66 }),
-      words(14, 23, `${r.year}: ${wrong ? WHY[wrong] : 'a legal throw'}`, { edge: 'none', color }),
       // The same throw under every year's rules.
       svg('rect', { x: 0, y: FIELD, width: PW, height: PH - FIELD, fill: '#1b2230' }),
-      words(10, FIELD + 29, 'This throw', { edge: 'none' }),
+      words(10, FIELD + 18, `This throw under ${r.year} rules: ${wrong ? `illegal, ${WHY[wrong]}` : 'legal'}`, { edge: 'none', color }),
+      words(10, FIELD + 45, 'Every year', { as: 'note', edge: 'none' }),
     );
     PASS_RULES.forEach((q, n) => {
       const x = 108 + n * 53;
       const ok = !foul(q, pass);
-      if (n === i) parts.push(svg('rect', { x: x - 24, y: FIELD + 4, width: 48, height: 40, rx: 7, fill: '#ffffff', opacity: 0.16 }));
-      parts.push(words(x, FIELD + 19, String(q.year), { anchor: 'middle', edge: 'none', as: 'note' }),
-        svg('path', { d: ok ? `M${x - 6},${FIELD + 32} l4.5,5 l8,-10` : `M${x - 5},${FIELD + 27} l10,10 m0,-10 l-10,10`, fill: 'none', stroke: ok ? '#b8f0a8' : '#ff9a8a', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      if (n === i) parts.push(svg('rect', { x: x - 24, y: FIELD + 24, width: 48, height: 37, rx: 7, fill: '#ffffff', opacity: 0.16 }));
+      parts.push(words(x, FIELD + 38, String(q.year), { anchor: 'middle', edge: 'none', as: 'note' }),
+        svg('path', { d: ok ? `M${x - 5},${FIELD + 50} l4,4 l7,-9` : `M${x - 4},${FIELD + 45} l8,8 m0,-8 l-8,8`, fill: 'none', stroke: ok ? '#b8f0a8' : '#ff9a8a', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     });
     redraw(lines, tiltedField(v, COL, { goal: GOAL, endZone: r.endZone }));
     redraw(g, ...parts);

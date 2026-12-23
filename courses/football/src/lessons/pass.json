@@ -40,7 +40,7 @@
         {
           "type": "interactive_diagram",
           "id": "pass-rules",
-          "caption": "Where a forward pass could go under each year's college rules. Red marks what was against them. Drag the passer or the catcher to try another throw.",
+          "caption": "Where a forward pass could go under each year's college rules. C is the center, and red marks what was against the rules. Drag the passer or the catcher to try another throw.",
           "task": "Find a throw that was illegal in 1906 and legal in 1912",
           "goal": "explore"
         },

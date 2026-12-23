@@ -80,7 +80,7 @@ export const doubleFigure = figure(['turn'], (_ctx, t) => {
     been.add(Math.floor(turn / 45));
     f.readout.textContent = been.size >= 7
       ? 'One image has not moved. The other has gone all the way round it with the crystal, so the split follows a direction built into the crystal itself.'
-      : 'A crystal of Iceland spar on a printed page. Turn it, and watch which of the two images moves.';
+      : 'A crystal of Iceland spar on a printed page. Outside it the letters are single; through it there are two of each. Turn it, and watch which image moves.';
     if (been.size >= 7) t.done();
   };
 

@@ -23,22 +23,20 @@ import { COL } from './kit';
 
 const W = 400;
 const H = 300;
-/** Pixels to a yard, one yard from the eye. */
-const F = 400;
 const HARVARD = '#a3223a';
 const YALE = '#2c5aa8';
 
 type V3 = [number, number, number];
-/** Where the eye is and what it looks at, in yards: across, up the field, and up. */
-interface Shot { eye: V3; look: V3 }
+/** Where the eye is and what it looks at, in yards (across, up the field, and up), and the lens: pixels to a yard, one yard from the eye. */
+interface Shot { eye: V3; look: V3; lens: number }
 
 /** The three places to stand, given how far up the field the runner is and how far across. */
 const SHOTS: ((run: number, x: number) => Shot)[] = [
   // It starts far enough back to take in both groups, and closes up as they fold together.
-  (y, x) => { const at = Math.min(y, 7); const back = 31 - 12 * Math.max(0, Math.min(1, (y + 20) / 18)); const over = y > -8 ? x * 0.8 * Math.min(1, (y + 8) / 8) : 0; return { eye: [over, at - back, back * 0.36], look: [over, at + 5, 1] }; },
-  (y) => ({ eye: [2, 38, 8], look: [-0.5, Math.min(7, y * 0.4 + 3), 1.4] }),
-  // Overhead it starts high enough to show both teams, and comes down with the wedge.
-  (y) => { const mid = -10.5 + (y + 21) * 0.62; const up = 40 + 17 * Math.max(0, Math.min(1, (-2 - y) / 18)); return { eye: [0, mid - up * 0.2, up], look: [0, mid, 0] }; },
+  (y, x) => { const at = Math.min(y, 7); const back = 21 - 6 * Math.max(0, Math.min(1, (y + 20) / 18)); const over = y > -8 ? x * 0.8 * Math.min(1, (y + 8) / 8) : 0; return { eye: [over, at - back * 0.86, back * 0.86], look: [over, at + 0.8 + (back - 15) * 0.75, 0], lens: 310 }; },
+  (y) => ({ eye: [2, 38, 8], look: [-0.5, Math.min(7, y * 0.4 + 3), 1.4], lens: 400 }),
+  // Overhead takes in everyone, clear of the bars, and comes down as the two sides close.
+  (y) => { const k = Math.max(0, Math.min(1, (y + 21) / 28)); const yard = 5.3 + 3.7 * k; const mid = 0.5 + 11.5 * k - 32 / yard; const up = 400 / yard; return { eye: [0, mid - up * 0.06, up], look: [0, mid, 0], lens: 400 }; },
 ];
 
 interface Eye {
@@ -47,7 +45,7 @@ interface Eye {
   turn: number;
 }
 
-function eyeOf({ eye, look }: Shot): Eye {
+function eyeOf({ eye, look, lens: F }: Shot): Eye {
   const [dx, dy, dz] = [look[0] - eye[0], look[1] - eye[1], look[2] - eye[2]];
   const yaw = Math.atan2(dx, dy);
   const pitch = Math.atan2(dz, Math.hypot(dx, dy));
@@ -83,6 +81,17 @@ export function field(play: Play, t: number): Map<string, [number, number]> {
   const on = k * k * (3 - 2 * k);
   for (const id of WEDGE) pos.set(id, [pos.get(id)![0], pos.get(id)![1] + 4.6 * on]);
   for (const id of ['Y2', 'Y3', 'Y4', 'Y5', 'Y6']) pos.set(id, [pos.get(id)![0] * (1 + 0.25 * on), pos.get(id)![1] + 2.4 * on]);
+  // Yale's front gets going from a standstill, holds one speed to the contact, and is stopped there.
+  if (t > 0) {
+    const pace = (u: number) => u - 0.15 * (1 - Math.exp(-u / 0.15));
+    const [start, hit] = [positions(play, 0), positions(play, 0.9)];
+    const SHORT = 0.85;
+    for (const id of FRONT) {
+      const [x, y] = pos.get(id)!;
+      const y0 = start.get(id)![1];
+      pos.set(id, [x, t < 0.9 ? y0 + ((hit.get(id)![1] + SHORT - y0) * pace(t / 0.9)) / pace(1) : y + SHORT * Math.max(0, Math.min(1, (2.8 - t) / 1.6))]);
+    }
+  }
   return pos;
 }
 
@@ -115,12 +124,13 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
     const swing = Math.sin(Math.PI * k) * (from !== to ? 16 : 0);
     const lerp = (p: V3, q: V3): V3 => [0, 1, 2].map((i) => p[i] + (q[i] - p[i]) * e) as V3;
     const eye = lerp(a.eye, b.eye);
-    return { eye: [eye[0] + swing * 0.4, eye[1], eye[2] + swing], look: lerp(a.look, b.look) };
+    return { eye: [eye[0] + swing * 0.4, eye[1], eye[2] + swing], look: lerp(a.look, b.look), lens: a.lens + (b.lens - a.lens) * e };
   }
 
   function draw(c: Ctx): void {
     const eye = eyeOf(shot());
     ground(c, eye);
+    design(c, eye);
     players(c, eye);
   }
 
@@ -173,6 +183,57 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
     c.fillRect(0, 0, W, H);
   }
 
+  // Every Harvard man's run, chalked on the grass: faint where he has still to go, bright where he has been.
+  const runs = play.players.filter((p) => p.side === 'offense').map((p) => ({ id: p.id, at: Array.from({ length: 61 }, (_, i): [number, number, number] => {
+    const when = firstMoment(play) + ((play.duration - firstMoment(play)) * i) / 60;
+    return [...field(play, when).get(p.id)!, when];
+  }) }));
+  function design(c: Ctx, eye: Eye): void {
+    // The V itself, laid on the ground while it holds.
+    const now = field(play, t);
+    const shown = Math.max(0, Math.min(1, (t + 0.9) / 0.6)) * Math.max(0, Math.min(1, (2.4 - t) / 0.5));
+    if (shown > 0) {
+      const v = ['L4', 'L3', 'L2', 'L1', 'P', 'R1', 'R2', 'R3', 'R4'].map((id) => eye.see(...now.get(id)!, 0));
+      if (v.every(Boolean)) {
+        c.fillStyle = `rgba(255, 196, 120, ${0.3 * shown})`;
+        c.beginPath();
+        v.forEach((p, i) => (i ? c.lineTo(p![0], p![1]) : c.moveTo(p![0], p![1])));
+        c.closePath();
+        c.fill();
+      }
+    }
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    for (const r of runs) {
+      const color = r.id === 'B' ? '#ffd27a' : '#fff6e2';
+      const line = (pts: typeof r.at, alpha: number, wide: number) => {
+        c.strokeStyle = fade(color, alpha);
+        c.lineWidth = wide;
+        c.beginPath();
+        let pen = false;
+        for (const [x, y] of pts) {
+          const p = eye.see(x, y, 0);
+          if (p) { if (pen) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }
+          pen = Boolean(p);
+        }
+        c.stroke();
+      };
+      line(r.at, r.id === 'B' ? 0.75 : 0.42, r.id === 'B' ? 2.2 : 1.4);
+      line(r.at.filter((p) => p[2] <= t + 0.01), r.id === 'B' ? 1 : 0.75, r.id === 'B' ? 2.8 : 1.8);
+      const [q, p] = [r.at[52], r.at[60]].map(([x, y]) => eye.see(x, y, 0));
+      if (p && q) {
+        const len = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1;
+        const [ux, uy] = [(p[0] - q[0]) / len, (p[1] - q[1]) / len];
+        c.fillStyle = fade(color, 0.85);
+        c.beginPath();
+        c.moveTo(p[0] + ux * 5, p[1] + uy * 5);
+        c.lineTo(p[0] - uy * 3.4, p[1] + ux * 3.4);
+        c.lineTo(p[0] + uy * 3.4, p[1] - ux * 3.4);
+        c.fill();
+      }
+    }
+  }
+
   function players(c: Ctx, eye: Eye): void {
     const now = field(play, t);
     const next = field(play, Math.min(play.duration, t + 0.06));
@@ -182,6 +243,32 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
       const [nx, ny] = next.get(p.id)!;
       return { p, x, y, vx: (nx - x) / 0.06, vy: (ny - y) / 0.06, at: eye.see(x, y, 0) };
     }).filter((m) => m.at).sort((a, b) => a.at![2] - b.at![2]);
+    // From straight above a man is a speck, so each is a lettered disc there, as on a play diagram.
+    if ((to === 2 ? k : from === 2 ? 1 - k : 0) > 0.6) {
+      for (const m of men) {
+        const [x, y, u] = m.at!;
+        const has = holder === m.p.id && t > 0;
+        const r = Math.min(8.6, 3.2 + u * 0.62);
+        const jersey = m.p.side === 'offense' ? HARVARD : YALE;
+        c.fillStyle = 'rgba(16, 14, 26, 0.45)';
+        c.beginPath();
+        c.arc(x + 1.5, y + 2.5, r + 1, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = jersey;
+        c.strokeStyle = has ? COL.ball : '#fff6e2';
+        c.lineWidth = has ? 2.6 : 1;
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.fillStyle = '#ffffff';
+        c.font = `700 ${(r * 1.3).toFixed(1)}px Helvetica, Arial, sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(m.p.id === 'B' || m.p.id === 'K' ? m.p.id : m.p.side === 'offense' ? 'H' : 'Y', x, y + 0.5);
+      }
+      return;
+    }
     for (const m of men) {
       // Close to an opponent once the lines have met, a man bends low and grapples.
       const met = t < 0.6 ? 0 : Math.min(1, (t - 0.6) / 0.6) * (men.some((o) => o.p.side !== m.p.side && Math.hypot(o.x - m.x, o.y - m.y) < 2.4) ? 1 : 0);
@@ -286,25 +373,27 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
     // Once the lines have met, an outline keeps what each side brought to it.
     const met = t > 1.0;
     const bar = (row: number, name: string, color: string, men: number, mph: number, was: number) => {
-      const w = Math.max(2, (men * mph / most) * 200);
+      const w = mph < 0.5 ? 0 : (men * mph / most) * 200;
       return [
         words(16, row, name, { edge: 'none' }),
-        svg('rect', { x: 78, y: row - 11, width: w, height: 13, rx: 3, fill: color, stroke: '#ffe9d2', 'stroke-width': 0.8 }),
+        ...(w ? [svg('rect', { x: 78, y: row - 11, width: w, height: 13, rx: 3, fill: color, stroke: '#ffe9d2', 'stroke-width': 0.8 })] : []),
         ...(met ? [svg('rect', { x: 78, y: row - 11, width: (men * was / most) * 200, height: 13, rx: 3, fill: 'none', stroke: '#ffe9d2', 'stroke-width': 1, 'stroke-dasharray': '3 2.5' })] : []),
-        words(78 + Math.max(w, met ? (men * was / most) * 200 : 0) + 7, row, mph < 0.5 ? `${men} men, standing` : `${men} men × ${mph.toFixed(0)} mph`, { as: 'note', edge: 'none' }),
+        words(78 + Math.max(w, met ? (men * was / most) * 200 : 0) + 7, row, mph < 0.5 ? `${men} men, ${met ? 'stopped' : 'standing'}` : `${men} men × ${mph.toFixed(0)} mph`, { as: 'note', edge: 'none' }),
       ];
     };
     const tag = (id: string, name: string) => {
       const [x, yy] = now.get(id)!;
       const p = eye.see(x, yy, 2.5);
-      return p ? [words(p[0], p[1] - 2, name, { anchor: 'middle' })] : [];
+      // Beside him from overhead, over his head otherwise.
+      if (to === 2 && p) return [words(p[0] + (id === 'B' && t < -1 ? 14 : 60), Math.min(p[1] + 4, 224), name, { anchor: 'start' })];
+      return p ? [words(Math.max(50, p[0]), p[1] - 2, name, { anchor: 'middle' })] : [];
     };
     redraw(g,
       svg('rect', { x: 6, y: 232, width: W - 12, height: 62, rx: 8, fill: '#15121f', opacity: 0.84 }),
       words(16, 248, t > 1.0 ? 'Momentum now (dashed: when they met)' : 'Momentum toward the other side', { as: 'note', edge: 'none', color: '#e9cfae' }),
       ...bar(267, 'Harvard', HARVARD, RUNNERS.length, h, HIT[0]),
       ...bar(286, 'Yale', YALE, FRONT.length, y, HIT[1]),
-      ...(t < 0.1 ? [...tag('K', 'Trafford'), ...(t < -2 || t > -0.6 ? tag('B', 'Brewer') : [])] : tag('B', 'Brewer')),
+      ...(t < 0.1 ? [...tag('K', 'Trafford, kicker'), ...(t < -2 || t > -0.6 ? tag('B', 'Brewer, runner') : [])] : tag('B', 'Brewer')),
     );
   };
 
