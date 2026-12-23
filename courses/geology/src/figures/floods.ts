@@ -110,8 +110,8 @@ export const cataractFigure = figure(['retreated'], (ctx, t) => {
     const surface = TOP - depth * M;
     const middle = (lip + START) / 2;
     redraw(g,
-      words(14, 36, `${km.toFixed(1)} km`, { as: 'figure' }),
-      words(15, 53, `cut back in ${days} ${days === 1 ? 'day' : 'days'} of flood`),
+      words(14, 34, `${km.toFixed(1)} km`, { as: 'figure' }),
+      words(15, 54, `cut back in ${days} ${days === 1 ? 'day' : 'days'} of flood`),
       // The water's depth, on the water.
       depth >= 4 ? span(16, surface + 2, 16, TOP - 1) : null,
       depth === 0 ? words(14, TOP - 8, 'no water')

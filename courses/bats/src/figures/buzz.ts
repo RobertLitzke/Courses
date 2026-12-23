@@ -4,8 +4,11 @@
 // Suga's map of delay-tuned cells.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { line, redraw, small, still } from 'didactics/draw';
 import { playButton, type Call } from './sound';
+import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
+import { CREAM, words } from '../../../../models/diagram-art/src/type';
+import { BUZZ, CALL, ECHO, film, FROM, H as ART_H, MID, MOTH_X, paintHunt, paintRecord, STRIP, TO, W as ART_W, WATERLINE, zoom, type Packet } from './approach-art';
 import { axes, COL, figure, frame, guessFirst, player, slider, tint, wrapped, type FigureFactory } from './kit';
 
 const W = 400;
@@ -137,65 +140,64 @@ export const rateFigure = figure(['near'], (_ctx, t) => {
 // ---- The approach, call by call ----------------------------------------------
 
 export const approachFigure = figure(['catch'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
   const SPEED = 5;
-  const MOTH_X = 370;
-  const PX = 22; // pixels a metre in the scene
   let d0 = 6;
   let pulses = approach(d0, SPEED);
   let end = catchTime(d0, SPEED);
   let now = 0;
-  const STRIP = { x: 20, w: 360, y: 176 };
-  const paint = () => {
-    const d = Math.max(CAUGHT, d0 - SPEED * now);
-    const batX = MOTH_X - d * PX;
-    const waves: SVGElement[] = [];
-    // The wavefronts in the air now: each call going out, and its echo coming back.
+  const left = () => Math.max(CAUGHT, d0 - SPEED * now);
+  const isCaught = () => now >= end - 1e-6;
+  /** Where a moment of the hunt stands on the record. */
+  const X = (s: number) => FROM + (s / end) * (TO - FROM);
+  const art: Stage = stage(ART_W, ART_H, (c) => {
+    const d = left();
+    const k = zoom(d);
+    const out: Packet[] = [];
+    const back: Packet[] = [];
+    let struck = 0;
+    let mouth = 0.35;
+    // The sound in the air now: each call is as long as it lasts, 34 cm for every millisecond.
     for (const p of pulses) {
       if (p.t > now) break;
-      const age = now - p.t;
-      const outR = SOUND * age;
-      const x0 = MOTH_X - p.d * PX;
-      if (outR < p.d) {
-        waves.push(arc(x0, 70, outR * PX, 1, COL.call));
-      } else {
-        const back = SOUND * age - p.d;
-        const batNow = MOTH_X - Math.max(CAUGHT, d0 - SPEED * now) * PX;
-        if (back * PX < MOTH_X - batNow + 4) waves.push(arc(MOTH_X, 70, back * PX, -1, COL.echo));
-      }
+      const [first, last] = [SOUND * (now - p.t), SOUND * (now - p.t - p.dur)];
+      if (last < 0) mouth = 1;
+      if (last < p.d) out.push({ x: MOTH_X - p.d * k, from: last, to: Math.min(first, p.d), dir: 1 });
+      if (first > p.d && last - p.d < d) back.push({ x: MOTH_X, from: last - p.d, to: Math.min(first - p.d, d), dir: -1 });
+      if (first >= p.d && last <= p.d) struck = 1;
     }
-    // The whole hunt as ticks: calls above the line, echoes below.
-    const X = (s: number) => STRIP.x + (s / end) * STRIP.w;
-    const ticks: SVGElement[] = [];
-    for (const p of pulses) {
-      ticks.push(line(X(p.t), STRIP.y - 12, X(p.t), STRIP.y, COL.call, 1, { opacity: p.t <= now ? 1 : 0.25 }));
-      if (p.echo <= end) ticks.push(line(X(p.echo), STRIP.y + 2, X(p.echo), STRIP.y + 12, COL.echo, 1, { opacity: p.echo <= now ? 1 : 0.25 }));
-    }
+    paintHunt(c, art, { now, d, out: isCaught() ? [] : out, back: isCaught() ? [] : back, caught: isCaught(), struck, mouth });
+    const buzzAt = pulses.find((p) => phase(p.d) === 'buzz');
+    const w = ((TO - FROM) / end);
+    paintRecord(c, pulses.map((p) => ({ x: X(p.t), w: p.dur * w, e: X(p.echo), past: p.t <= now, heard: p.echo <= now })), buzzAt ? X(buzzAt.t) : TO, X(now));
+    art.still(c, 'film', film);
+  });
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+  const paint = () => {
+    const d = left();
+    const k = zoom(d);
     const found = pulses.find((p) => p.d <= DETECT);
     const buzzAt = pulses.find((p) => phase(p.d) === 'buzz');
-    const marks: SVGElement[] = [];
-    if (found && found.t > 0) marks.push(small(X(found.t), STRIP.y + 26, 'moth found', { anchor: 'middle', soft: true }), line(X(found.t), STRIP.y + 14, X(found.t), STRIP.y + 18, COL.soft, 1));
-    if (buzzAt) marks.push(small(Math.min(X(buzzAt.t), 360), STRIP.y + 40, 'buzz', { anchor: 'middle', fill: COL.cost, bold: true }), line(X(buzzAt.t), STRIP.y + 14, X(buzzAt.t), STRIP.y + 30, COL.cost, 1));
-    const recent = pulses.filter((p) => p.t <= now && p.t > now - 0.1).length;
+    const bx = X(buzzAt?.t ?? end);
+    const fx = X(found && found.t > 0 ? found.t : 0);
+    const every = k < 34 ? 5 : 1;
+    const marks = Array.from({ length: 16 }, (_, m) => m).filter((m) => m % every === 0 && MOTH_X - m * k > 14);
     redraw(g,
-      line(10, 112, 390, 112, COL.grid, 1),
-      ...Array.from({ length: 17 }, (_, k) => k).filter((k) => k * PX <= MOTH_X - 20).map((k) => small(MOTH_X - k * PX, 124, k % 2 === 0 ? `${k}` : '', { anchor: 'middle', soft: true })),
-      small(MOTH_X + 12, 124, 'm', { soft: true }),
-      ...waves,
-      batShape(batX, 70),
-      mothShape(MOTH_X, 70, d <= CAUGHT + 0.01),
-      line(X(now), STRIP.y - 18, X(now), STRIP.y + 16, COL.ink, 1.5),
-      line(STRIP.x, STRIP.y + 1, STRIP.x + STRIP.w, STRIP.y + 1, COL.grid, 1),
-      ...ticks,
-      ...marks,
-      small(STRIP.x, STRIP.y - 22, 'calls', { fill: COL.call, bold: true }),
-      small(STRIP.x + 36, STRIP.y - 22, 'echoes', { fill: COL.echo, bold: true }),
-      small(STRIP.x + STRIP.w, STRIP.y - 22, `${pulses.length} calls in ${end.toFixed(1)} s`, { anchor: 'end', soft: true }),
-      label(14, 22, `${metres(d)} to go`, { bold: true }),
-      small(390, 22, `${recent * 10} calls a second now`, { anchor: 'end', fill: COL.call }),
+      words(14, 34, isCaught() ? 'Caught' : `${Math.round(callRate(d))}`, { as: 'figure' }),
+      words(15, 54, isCaught() ? `${pulses.length} calls in ${end.toFixed(1)} s` : 'calls a second'),
+      isCaught() ? null : words(15, 70, `${metres(d)} to go`),
+      ...marks.map((m) => words(MOTH_X - m * k, WATERLINE + 23, m ? `${m} m` : 'moth', { as: 'note', anchor: 'middle' })),
+      k > 170 ? words(MOTH_X - 0.5 * k, WATERLINE + 23, '50 cm', { as: 'note', anchor: 'middle' }) : null,
+      words(FROM, STRIP + 17, 'calls out', { color: CALL, edge: 'none' }),
+      words(FROM + 66, STRIP + 17, 'echoes back', { color: ECHO, edge: 'none' }),
+      words(TO, STRIP + 17, `${pulses.length} calls in ${end.toFixed(1)} s`, { as: 'note', anchor: 'end', edge: 'none' }),
+      fx > 70 ? words((FROM + fx) / 2, MID + 35, 'search', { as: 'note', anchor: 'middle', edge: 'none' }) : null,
+      words((fx + Math.min(bx, 346)) / 2, MID + 35, 'approach', { as: 'note', anchor: 'middle', edge: 'none' }),
+      words(TO, MID + 35, 'buzz', { anchor: 'end', edge: 'none', color: BUZZ }),
+      fx > 70 ? svg('path', { d: `M${fx},${MID + 22} V${MID + 36}`, stroke: CREAM, 'stroke-width': 1.2, opacity: 0.8 }) : null,
     );
+    art.paint();
     const p = phase(d);
     f.readout.textContent = now === 0
       ? `The bat starts ${metres(d0)} from the moth. Press Play to run the hunt, or drag Time. Every call of the hunt is marked on the strip below.`
@@ -223,16 +225,6 @@ export const approachFigure = figure(['catch'], (ctx, t) => {
   reset();
   return f.node;
 });
-
-/** A wavefront: part of a circle about (x, y), opening right (dir 1) or left (dir -1). */
-function arc(x: number, y: number, r: number, dir: 1 | -1, color: string): SVGElement {
-  if (r < 1) return svg('circle', { cx: x, cy: y, r: 1.5, fill: color });
-  const a = (50 * Math.PI) / 180;
-  const x1 = x + dir * r * Math.cos(a);
-  const y1 = y - r * Math.sin(a);
-  const y2 = y + r * Math.sin(a);
-  return svg('path', { d: `M${x1},${y1} A${r},${r} 0 0 ${dir === 1 ? 1 : 0} ${x1},${y2}`, fill: 'none', stroke: color, 'stroke-width': 1.6, opacity: 0.85 });
-}
 
 /** A bat seen from the side, flying right. */
 export function batShape(x: number, y: number, scale = 1, color: string = COL.bat): SVGElement {

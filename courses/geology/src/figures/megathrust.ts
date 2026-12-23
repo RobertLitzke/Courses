@@ -67,8 +67,8 @@ export const megathrustFigure = figure(['wave'], (ctx, t) => {
     const now = quaked ? CYCLE : years;
     const crest = 110 - minutes * 3.6;
     redraw(g,
-      words(14, 36, quaked ? (minutes ? `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}` : 'Earthquake') : `${Math.round(years)} years`, { as: 'figure' }),
-      words(15, 53, quaked ? (minutes ? 'after the earthquake' : `after ${CYCLE} years of squeezing`) : 'since the last earthquake'),
+      words(14, 34, quaked ? (minutes ? `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}` : 'Earthquake') : `${Math.round(years)} years`, { as: 'figure' }),
+      words(15, 54, quaked ? (minutes ? 'after the earthquake' : `after ${CYCLE} years of squeezing`) : 'since the last earthquake'),
       // Each place, and how far it has moved.
       ...PLACES.flatMap((p) => {
         const x = p.km * KMX;

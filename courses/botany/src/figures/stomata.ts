@@ -50,9 +50,9 @@ export const stomaFigure = figure(['trade'], (ctx, t) => {
     const lit = w.light > 0.05;
     const edge = CX - poreWidth(s.open) / 2;
     redraw(g,
-      words(14, 36, lit ? `${Math.round(s.ratio)}` : 'Dark', { as: 'figure' }),
-      words(15, 53, lit ? 'water molecules lost' : 'hardly any CO₂ goes in'),
-      lit ? words(15, 69, 'for each CO₂ gained') : null,
+      words(14, 34, lit ? `${Math.round(s.ratio)}` : 'Dark', { as: 'figure' }),
+      words(15, 54, lit ? 'water molecules lost' : 'hardly any CO₂ goes in'),
+      lit ? words(15, 70, 'for each CO₂ gained') : null,
       words(CX + 46, 40, 'water out', { color: VAPOR }),
       leader(76, 98, edge - 14, SKIN - 2),
       words(14, 95, s.open > 0.6 ? 'pore open' : s.open > 0.25 ? 'pore half shut' : 'pore nearly shut'),
