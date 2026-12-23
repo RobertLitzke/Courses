@@ -12,14 +12,20 @@ import { System } from './diagram';
 import { measureServer, SERVICE, LINK, slowdown } from './slashdot';
 import { animate, COL, figure, guessFirst, slider, tint } from './kit';
 import { glide } from '../../../../models/diagram-art/src/sheet';
-import { lamp, LOOK, machine, plot, TONE } from './look';
+import { LOOK, machine, packet, plot, TONE } from './look';
 
 const duration = (ms: number) => (ms >= 995 ? `${(ms / 1000).toFixed(1)} s` : sayMs(ms));
 const W = 400;
-const H = 330;
+const H = 362;
+/** How long a request takes to cross the drawing, ms of the model's clock: slow enough for the eye to follow one. The chart is of time at the server, so this changes nothing on it. */
+const CROSSING = 130;
+/** How much of the model's clock passes in a second on screen, ms. */
+const PACE = 90;
 /** Places drawn in the line before the rest are given as a number. */
-const SHOWN = 24;
-const ROAD = 48;
+const SHOWN = 22;
+/** The lane going out, and the lane coming back. */
+const ROAD = 52;
+const BACK = 72;
 const DOOR = 316;
 
 const queueFigure = figure(['ninety'], (ctx, t) => {
@@ -27,12 +33,12 @@ const queueFigure = figure(['ninety'], (ctx, t) => {
   const f = LOOK.frame(W, H, 4);
   const sys = new System({
     parts: [{ id: 'users', kind: 'client', x: 0, y: 0, rps: rate, timeoutMs: 20_000 }, { id: 'srv', kind: 'server', x: 0, y: 0, serviceMs: SERVICE, servers: 1 }],
-    links: [{ from: 'users', to: 'srv', ms: LINK }], seed: 2,
+    links: [{ from: 'users', to: 'srv', ms: CROSSING }], seed: 2,
   });
 
   const log = (v: number) => Math.log(v / 10) / Math.log(300);
   const p = plot({
-    x: 58, y: 118, w: 322, h: 162, fx: (v) => v, fy: log,
+    x: 58, y: 150, w: 322, h: 162, fx: (v) => v, fy: log,
     xs: [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [0.9, '90%'], [1, 'full']],
     ys: [[10, '10 ms'], [30, '30 ms'], [100, '100 ms'], [300, '300 ms'], [1000, '1 s'], [3000, '3 s']],
   });
@@ -44,11 +50,11 @@ const queueFigure = figure(['ninety'], (ctx, t) => {
   const curves = svg('g');
   const marks = svg('g');
   f.svg.append(
-    line(66, ROAD, DOOR, ROAD, TONE.ink, 1.3), strip,
+    line(66, ROAD, DOOR, ROAD, tint(TONE.ink, 0.35), 1), line(66, BACK, DOOR, BACK, tint(TONE.ink, 0.35), 1), strip,
     ...p.ground, curves,
     p.curve([[0, SERVICE], [1, SERVICE]], COL.busy, 1.6, '5 4'), LOOK.soft(p.X(0.02), p.Y(SERVICE) + 14, 'the work itself: 20 ms'),
     marks,
-    LOOK.ink(12, 106, 'Time at the server'), LOOK.soft(384, 318, 'how busy the server is', { anchor: 'end' }),
+    LOOK.ink(12, 138, 'Time at the server'), LOOK.soft(384, 350, 'how busy the server is', { anchor: 'end' }),
   );
 
   let meas = measureServer(rate, SERVICE, LINK);
@@ -72,7 +78,7 @@ const queueFigure = figure(['ninety'], (ctx, t) => {
       line(here, p.Y(SERVICE), here, ya, COL.busy, 6),
       ...[[ya, meas.mean], [yb, meas.p99]].map(([, m]) => svg('circle', { cx: here, cy: p.Y(Math.max(10, Math.min(3000, m))), r: 4.4, fill: TONE.ink, stroke: '#ffffff', 'stroke-width': 1.4 })),
       LOOK.ink(here + (rho > 0.6 ? -9 : 9), ya + (rho > 0.94 ? 16 : -11), duration(mean(rho)), { anchor: rho > 0.6 ? 'end' : 'start', edge: tint('#f7fafc', 0.9) }),
-      LOOK.soft(here + (rho > 0.6 ? -9 : 9), Math.max(131, yb - 10), duration(p99(rho)), { anchor: rho > 0.6 ? 'end' : 'start', color: COL.model, edge: tint('#f7fafc', 0.9) }));
+      LOOK.soft(here + (rho > 0.6 ? -9 : 9), Math.max(163, yb - 10), duration(p99(rho)), { anchor: rho > 0.6 ? 'end' : 'start', color: COL.model, edge: tint('#f7fafc', 0.9) }));
   }
 
   /** How many wait on average: Little's law on the time spent waiting. */
@@ -81,18 +87,21 @@ const queueFigure = figure(['ninety'], (ctx, t) => {
   function road(): void {
     const srv = sys.part('srv');
     const wait = srv.waiting.length;
-    const place = (i: number): P => [DOOR - 10 - Math.floor(i / 2) * 10, ROAD - 6 - (i % 2) * 10];
+    const place = (i: number): P => [DOOR - 12 - Math.floor(i / 2) * 14, ROAD - 6 - (i % 2) * 14];
+    // A request still on its way stops at the end of the line, not at the door.
+    const tail = DOOR - 8 - Math.ceil(Math.min(wait, SHOWN) / 2) * 14;
     redraw(strip,
-      machine({ x: 14, y: 36, w: 15, h: 24, deep: 9 }), machine({ x: 34, y: 42, w: 24, h: 18, deep: 9 }),
-      machine({ x: DOOR, y: 26, w: 46, h: 36, deep: 15, windows: [srv.busy] }),
-      LOOK.ink(12, 80, 'Readers'), LOOK.ink(DOOR + 24, 80, 'Server', { anchor: 'middle' }),
-      LOOK.soft(DOOR - 8, 80, `${wait} waiting (average ${usual() < 9.5 ? Number(usual().toFixed(1)) : Math.round(usual())})`, { anchor: 'end', color: wait ? '#94590a' : TONE.soft }),
+      machine({ x: 14, y: 46, w: 15, h: 28, deep: 9 }), machine({ x: 34, y: 52, w: 24, h: 22, deep: 9 }),
       ...sys.wires.map((w) => {
         const k = Math.min(1, (sys.now - w.sent) / (w.arrive - w.sent));
-        return lamp(w.what === 'request' ? 66 + k * (DOOR - 74) : DOOR - 6 - k * (DOOR - 74), ROAD + (w.what === 'request' ? 0 : 8), w.what);
+        return w.what === 'request' ? packet(70 + k * (tail - 70), ROAD, 'request', 1) : packet(DOOR - 6 - k * (DOOR - 76), BACK, w.what, -1);
       }),
-      ...Array.from({ length: Math.min(wait, SHOWN) }, (_, i) => lamp(...place(i), 'busy', 4)),
-      ...(wait > SHOWN ? [LOOK.ink(DOOR - 134, ROAD - 8, `+${wait - SHOWN}`, { anchor: 'end', color: '#94590a' })] : []));
+      ...Array.from({ length: Math.min(wait, SHOWN) }, (_, i) => packet(...place(i), 'busy', 0)),
+      machine({ x: DOOR, y: 36, w: 48, h: 44, deep: 15, windows: [srv.busy] }),
+      LOOK.ink(12, 98, 'Readers'), LOOK.ink(DOOR + 24, 98, 'Server', { anchor: 'middle' }),
+      LOOK.soft(72, 98, 'answers', { color: COL.answer }), LOOK.soft(72, ROAD - 14, 'requests', { color: COL.request }),
+      LOOK.soft(DOOR - 8, 98, `${wait} waiting (average ${usual() < 9.5 ? Number(usual().toFixed(1)) : Math.round(usual())})`, { anchor: 'end', color: wait ? '#94590a' : TONE.soft }),
+      ...(wait > SHOWN ? [LOOK.ink(DOOR - 164, ROAD - 9, `+${wait - SHOWN}`, { anchor: 'end', color: '#94590a' })] : []));
   }
 
   const say = () => {
@@ -120,7 +129,7 @@ const queueFigure = figure(['ninety'], (ctx, t) => {
     sliders: [rs],
     after: () => { reveal(); say(); },
   });
-  animate(f.svg, ctx, (dt) => { sys.run(dt * 200); road(); });
+  animate(f.svg, ctx, (dt) => { sys.run(dt * PACE); road(); });
   road();
   return f.node;
 });

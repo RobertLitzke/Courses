@@ -64,7 +64,7 @@
         {
           "type": "interactive_diagram",
           "id": "slashdot-queue",
-          "caption": "A single server requiring 20 ms of processing time per request, with requests arriving at random. Requests travel in slow motion, and the amber dots are requests waiting in the queue. The chart plots the time a request spends at the server, on average and for the slowest 1 in 100 (the 99th percentile), against utilisation. The shaded part is waiting. The scale is logarithmic: each line is roughly three times the latency of the line below it.",
+          "caption": "A single server requiring 20 ms of processing time per request, with requests arriving at random. Requests travel in slow motion, and the amber squares are requests waiting in the queue. The chart plots the time a request spends at the server, on average and for the slowest 1 in 100 (the 99th percentile), against utilisation. The shaded part is waiting. The scale is logarithmic: each line is roughly three times the latency of the line below it.",
           "goal": "ninety",
           "task": "Estimate the latency, then increase the arrival rate until the server reaches 90% utilisation or higher.",
           "aspect_ratio": 1.42

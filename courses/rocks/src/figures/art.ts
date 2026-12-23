@@ -1,7 +1,16 @@
-// The rocks course's everyday look: a figure's frame and still on a grained
-// ground, and its words in the four sizes the painted scenes use. The same
-// calls as Didactics' `frame`, `still` and `label`, so a drawing only says
-// which ground it stands on.
+// The look of Rocks & Minerals: a stone in the hand, and the ground cut open.
+//
+// 1. Light ground (PAPER), cream: trays, charts and flat drawings.
+//    Dark ground (DUSK), violet: sections through the ground, crystals, and stones with light in them.
+// 2. The material is the stone itself as a collector sees it: grain, facets, banding, a wet edge.
+// 3. Lines: 1.3 for leaders, 2 to 3 for the thing measured. Dashed orange is a plane where something splits.
+// 4. Each mineral keeps one color through the course (COL). Purple is always the reader's own guess.
+// 5. A result shows in three places at once: on the button, on the chart as a lit band, and in the names it rules out.
+// 6. A marquee is a real place or object with one light in it (a beach at sunset, a cut stone).
+// 7. Avoid shine on a stone that has none, scenery behind a tray, and dark words on a dark bed without a patch.
+//
+// The calls are Didactics' `frame`, `still` and `label` on a grained ground,
+// so a drawing only says which ground it stands on.
 
 import { frame as plainFrame, type Frame } from 'didactics/figure';
 import { DUSK, PAPER, sheet, stillSheet } from '../../../../models/diagram-art/src/sheet';

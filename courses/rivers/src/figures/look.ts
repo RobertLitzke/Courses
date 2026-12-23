@@ -1,6 +1,6 @@
 // The look of Rivers and the Salish Sea: a hydrographic chart, tinted by hand.
 //
-// 1. Light ground, a pale tide-green chart sheet: charts, maps, plans, hillsides.
+// 1. Light ground, a chart sheet with only a breath of tide green (Rob: any deeper reads as water): charts, maps, plans, hillsides.
 //    Dark ground, winter Sound teal: anything seen from the side, under water.
 // 2. The material is the chart's depth tints. Water is laid in flat steps of
 //    wash, each darker than the one above it, and each step ends on a true value
@@ -26,7 +26,7 @@ import { COL } from './kit';
 /** The inks as colors, for lines and marks; LOOK.ink and the rest are the same colors as words. */
 export const INK = { ink: '#12313a', soft: '#42606a', cream: '#f0f7ec', pale: '#aed0cf' } as const;
 
-export const LOOK = look({ ...INK, paper: ['#e9f2e6', '#cfe2da'], dusk: ['#0f4657', '#072632'], grain: 0.42 });
+export const LOOK = look({ ...INK, paper: ['#f6faf5', '#e8f1ec'], dusk: ['#0f4657', '#072632'], grain: 0.42 });
 
 /** COL's hues, lightened to read on the dark ground. */
 export const NIGHT = { water: '#9fd8ec', salt: '#3cc4bd', flow: '#ff9f72', moon: '#c3b2f2', land: '#33484d' } as const;

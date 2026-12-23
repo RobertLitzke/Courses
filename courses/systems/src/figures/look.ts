@@ -6,6 +6,8 @@
 //    each request it can work on at once. A window is lit while it works, so how busy a machine is can be seen.
 // 4. A request is a light: blue going out, green coming back answered, red with a cross turned away. Waiting, it is
 //    amber and stands in a marked place outside the machine, so a queue is a crowd that can be counted.
+//    On paper a moving request is a `packet`: 17 wide, pointed the way it goes, one lane out and one back, and at
+//    least a second to cross, so the eye can follow one (Rob: small dots moving fast are not legible).
 // 5. Lines: 1.3 for outlines, 2.6 for a curve the reader follows, 1 and faint for grid lines. Solid for a real link or
 //    curve, dashed for a level to compare with. Corners are square, and streets and wires run straight.
 // 6. Colors are COL's. LIT has the same colors, lighter, for the dark ground. Amber is only ever load and waiting.
@@ -15,6 +17,7 @@
 import { svg } from 'didactics/dom';
 import { line, polyline, type P } from 'didactics/draw';
 import { look } from '../../../../models/diagram-art/src/look';
+import { courier } from '../../../../models/diagram-art/src/lines';
 import { fade, mix, ramp } from '../../../../models/diagram-art/src/paint';
 import type { Ctx } from '../../../../models/diagram-art/src/stage';
 import { COL, tint } from './kit';
@@ -66,6 +69,9 @@ export function lamp(x: number, y: number, what: LitKey, r = 3.6): SVGElement {
   const k = r * 0.5;
   return what !== 'error' ? dot : svg('g', {}, dot, svg('path', { d: `M${x - k},${y - k} l${2 * k},${2 * k} m0,${-2 * k} l${-2 * k},${2 * k}`, stroke: '#ffffff', 'stroke-width': 1.3 }));
 }
+
+/** A request the eye can follow across the light ground: pointed the way it goes, or square while it waits. */
+export const packet = (x: number, y: number, what: LitKey, way: 1 | 0 | -1): SVGElement => courier(x, y, COL[what], way);
 
 export interface PlotSpec {
   x: number; y: number; w: number; h: number;

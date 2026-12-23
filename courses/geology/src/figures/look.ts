@@ -1,16 +1,16 @@
 // The Geology course's look: the land with its front cut away.
 //
-// 1. LIGHT is sandstone buff. Sections, maps, charts and anything read for a number stand on it.
+// 1. LIGHT is pale limestone, only just warm (Rob: a deeper buff reads as sand). Sections, maps, charts and anything read for a number stand on it.
 // 2. DARK is dusk above and heat below. Molten rock, the deep Earth and every marquee stand on it.
 // 3. Material: rock is laid on in washes, bed over bed. Each bed is one flat color with a dry brush
 //    dragged along its upper edge (`bed` in SVG, `dryBrush` on a canvas). Nothing else gets the brush.
 // 4. Lines: 1.6 for the surface or contact a figure turns on, 1.2 for axes, 0.8 and pale inside a bed.
 //    A dashed line is something that is no longer there, or a level such as the sea.
-// 5. Colors mean what they mean in COL (kit.ts). Words in a color use `deep(key)`, dark enough for buff.
+// 5. Colors mean what they mean in COL (kit.ts). Words in a color use `deep(key)`, dark enough for the light ground.
 // 6. Up and down are always an arrow and a number too, never green and red alone.
 // 7. A marquee: a low evening sky, the cut face in the lower two thirds, one warm light where the action
 //    is, one big number at the top left. Its beds move when the reader does something.
-// 8. Avoid cream paper, violet dusk (Rocks has both), outlines round beds, rock symbols as wallpaper,
+// 8. Avoid any ground strong enough to pass for a bed of rock, violet dusk (Rocks has it), outlines round beds, rock symbols as wallpaper,
 //    and scenery in an everyday figure.
 
 import { svg } from 'didactics/dom';
@@ -25,7 +25,7 @@ export const INK = '#2b2118';
 export const SOFT = '#5d4431';
 
 export const LOOK = look({
-  paper: ['#ecd8b2', '#ddbf90'], dusk: ['#232a45', '#74392e'],
+  paper: ['#faf4e8', '#f1e7d5'], dusk: ['#232a45', '#74392e'],
   ink: INK, soft: SOFT, cream: '#fdeed4', pale: '#dfcbb8', grain: 0.55,
 });
 

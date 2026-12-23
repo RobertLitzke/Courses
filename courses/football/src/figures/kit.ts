@@ -1,3 +1,14 @@
+// The look of Xs and Os: a grass field at the end of the day, seen from nearly overhead.
+//
+// 1. Dark ground (TURF, in models/playboard): every play. Light ground (PAPER): timelines, bars, the route tree.
+// 2. The material is chalk on grass: a run ends in an arrow, a block in a T-bar. Players are thick discs with letters.
+// 3. Every man's assignment is drawn before the snap: 1.9 wide, 2.8 for the ones that matter most, fading as the play runs.
+// 4. Look down steeply. A low camera hides the shape of the play.
+// 5. Blue offense, red defense, gold for whoever has the ball, a white ring on the man to watch.
+// 6. Before a read is answered, every way the play can go is drawn alike: no path, width or color gives it away.
+// 7. A marquee is one moment of one real game, slow enough to follow.
+// 8. Avoid crowds, stadium scenery behind the players, and words over a path.
+
 // The colours that always mean the same thing, in every figure and in the
 // text ([[words|key]]), and the figure kit with them filled in. The board's
 // own drawing (field, players, paths) takes these from here, so a colour

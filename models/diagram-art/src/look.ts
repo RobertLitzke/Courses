@@ -9,6 +9,7 @@ import { svg } from 'didactics/dom';
 import { frame as plainFrame, type Frame } from 'didactics/figure';
 import { sheet, stillSheet, DUSK, PAPER } from './sheet';
 import { words, type Voice } from './type';
+import { readable } from './tone';
 
 export type Ground = readonly [top: string, bottom: string];
 
@@ -47,6 +48,12 @@ export function look(choices: Partial<LookSpec> = {}) {
   return {
     ...s,
     ink, soft, cream, pale,
+    /** The four inks as colors, for lines and marks. */
+    color: { ink: s.ink, soft: s.soft, cream: s.cream, pale: s.pale },
+    /** A palette color dark enough for words and thin lines on the light ground. */
+    deep: (hex: string): string => readable(hex, s.paper, s.ink),
+    /** The same hue light enough for the dark ground. */
+    lit: (hex: string): string => readable(hex, s.dusk, s.cream),
     /** A live figure's frame, its drawing `w` by `h` on `ground`. */
     frame(w: number, h: number, lines = 3, ground: Ground = s.paper): Pick<Frame, 'node' | 'svg' | 'controls' | 'readout'> {
       const art = sheet(w, h, ...ground, s.grain);

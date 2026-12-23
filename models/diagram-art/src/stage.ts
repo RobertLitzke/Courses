@@ -130,7 +130,7 @@ export function stir(node: Element, ctx: FigureContext, tick: (dt: number) => vo
       running = false;
       return;
     }
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); // the first frame can be stamped before the call that asked for it
     last = now;
     left -= dt;
     tick(dt * Math.min(1, Math.max(0, left) / (linger * 0.6)));
