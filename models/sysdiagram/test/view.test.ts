@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { System } from '../src/model';
 import { panes } from '../src/block';
 import { along, lane, road } from '../src/route';
-import { paceOf, systemView } from '../src/view';
+import { systemView } from '../src/view';
 import { progress, sequenceView } from '../src/sequence';
 import { lineChart } from '../src/chart';
 
@@ -46,13 +46,14 @@ describe('the system view', () => {
     const host = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     const v = systemView(sys, host, { colors: { ...colors, dark: true } });
     const wait = sys.part('s').waiting;
-    wait.length = 5;
+    const line = (n: number) => { wait.length = 0; for (let i = 0; i < n; i++) wait.push({ key: i } as unknown as (typeof wait)[number]); };
+    line(5);
     v.draw();
-    expect(host.querySelectorAll('.waiting').length).toBe(5);
-    wait.length = 39;
+    expect(host.querySelectorAll('.traffic .mark').length).toBe(5);
+    line(39);
     v.draw();
     expect(host.textContent).toContain('39 of 40');
-    wait.length = 40;
+    line(40);
     v.draw();
     expect(host.textContent).toContain('full, 40');
   });
@@ -68,11 +69,29 @@ describe('roads', () => {
 
   it('keep a lane on each side, square at the corners', () => {
     expect(lane([[0, 0], [10, 0], [10, 20]], 2)).toEqual([[0, -2], [12, -2], [12, 20]]);
-    expect(along([[0, 0], [10, 0], [10, 10]], 0.75)).toEqual({ x: 10, y: 5, angle: 90 });
+    expect(along([[0, 0], [10, 0], [10, 10]], 0.75)).toEqual({ x: 10, y: 5, angle: 90, run: 0 });
+    // Halfway round the corner a mark is halfway through its turn, inside the corner.
+    const turn = along([[0, 0], [40, 0], [40, 40]], 0.5);
+    expect(turn.angle).toBeCloseTo(45);
+    expect(turn.x).toBeLessThan(40);
+    expect(turn.y).toBeGreaterThan(0);
   });
 
-  it('are crossed in a second at the pace of the shortest', () => {
-    expect(paceOf([{ ms: 20 }, { ms: 12 }])).toBe(12);
+  it('run at the pace the eye reads as motion, and a mark keeps its element from frame to frame', () => {
+    const sys = new System({
+      parts: [{ id: 'c', kind: 'client', x: 40, y: 50, rps: 100 }, { id: 's', kind: 'server', x: 226, y: 50 }],
+      links: [{ from: 'c', to: 's', ms: 50 }], seed: 1,
+    });
+    const v = systemView(sys, document.createElementNS('http://www.w3.org/2000/svg', 'svg'), { colors });
+    expect(v.pace).toBeCloseTo((280 * 50) / 140); // 140 units of road between their sides
+    sys.run(40);
+    v.draw();
+    const mark = v.node.querySelector('.mark')!;
+    const was = mark.getAttribute('transform');
+    sys.run(1);
+    v.draw();
+    expect(v.node.contains(mark)).toBe(true);
+    expect(mark.getAttribute('transform')).not.toBe(was);
   });
 
   it('every window fits on its machine', () => {

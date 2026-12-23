@@ -44,9 +44,9 @@ export function glowStroke(c: Ctx, color: string, width = 2.2, on = 1): void {
 /**
  * Something that moves through a diagram (a request, a parcel, a dose), big
  * enough to follow: 17 wide and pointed the way it goes (1 right, -1 left), or
- * square while it waits. Give it at least a second to cross, and each
- * direction a lane of its own (Rob, 23 Dec 2026: small fast dots are not
- * legible).
+ * square while it waits. For a still: what moves every frame is drawn by
+ * `traffic`, which keeps each mark's element so that it glides. Give each
+ * direction a lane of its own.
  */
 export const courier = (x: number, y: number, color: string, way: 1 | 0 | -1 = 1, edge = '#ffffff'): SVGElement =>
   svg('path', {

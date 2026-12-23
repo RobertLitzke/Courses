@@ -114,7 +114,7 @@ export const FIGS = {
       // The database manages DB_CAP real reads a second: DB_CAP / SCALE in the drawing, over 2 servers.
       { id: 'db', kind: 'db', label: 'Database', x: 76, y: 190, w: 62, h: 38, servers: 2, serviceMs: (2 * 1000) / (DB_CAP / SCALE) },
     ];
-    // Roads a request takes more than a second to cross; the times in the readout are worked out, not measured here.
+    // Delays for the drawing only; the times in the readout are worked out, not measured here.
     const links = [
       { from: 'users', to: 'web', ms: 100 },
       { from: 'web', to: 'cache', ms: 60 },

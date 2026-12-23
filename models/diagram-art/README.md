@@ -15,7 +15,8 @@ These hold in every course. A course's look adds to them and never overrides one
 - **Two kinds.** A marquee is a painted scene that opens a concept: one every 3 to 5 lessons, a playground with no guess. Every other figure is everyday: light, quick to load, a chart or simple drawing with hints of the same style.
 - **Information first.** Nothing useful goes to make room for looks. Charts the reader reasons with stay charts, scales stay true, and a drawing not to scale says so.
 - **Quiet, pale grounds.** Two to a course, one light and one dark, two-tone with a film of grain. The light one is pale enough that it is never taken for something drawn: not sand in Geology, not water in Rivers.
-- **Things that move are big enough to follow.** At least 12 units across, at least a second to cross the drawing, each direction in its own lane, and pointed the way they go. What piles up can be counted.
+- **Things that move are big enough to follow.** At least 12 units across, each direction in its own lane, and pointed the way they go. What piles up can be counted.
+- **Motion is quick and smooth.** About 280 units a second in a drawing 400 wide, one speed on every road, so a crossing takes half a second to a second (Rob: slow marks do not convey motion). Each mark keeps its element from frame to frame and only its place changes, to a hundredth of a unit; it trails a wedge behind it, turns through a corner, and slides to its place in a line. Marks made again each frame, places rounded to whole units, and scenery redrawn each frame all show as jitter. `traffic` does this.
 - **Four voices.** Words are figure, title, name or note, never under 11 px on a phone, and never over a busy patch without an edge or a plate behind them.
 - **A color means one thing** all through a course. On a drawing use its `deep` or `lit` shade for words and thin lines. Red and green never carry a meaning alone.
 - **Line weights**: 2.4 for the thing measured, 1.3 for outlines and leaders, 0.8 for grids. Dashed is a comparison: before, expected, or a limit.
@@ -29,7 +30,8 @@ These hold in every course. A course's look adds to them and never overrides one
 
 - `look.ts`: `look({ paper, dusk, ink, … })` gives a course its `frame` and `still` on either ground, words in its inks (`ink`, `soft` on light, `cream`, `pale` on dark), `tag` (a name with its leader), `color` (the inks as colors), and `deep(hex)` and `lit(hex)`: a palette color moved just far enough to be read on the light or the dark ground.
 - `axes.ts`: the ground of a chart the reader reasons with, even or log, on either ground, with `X`, `Y`, `curve`, `between` and `dot` for the data.
-- `lines.ts`: `pathOf` (straight), `smooth` (through every point; not for measured data), `glowLine` and `glowStroke` (light on a dark ground), `courier` (something moving through a diagram, big enough to follow).
+- `lines.ts`: `pathOf` (straight), `smooth` (through every point; not for measured data), `glowLine` and `glowStroke` (light on a dark ground), `courier` (a mark of something on its way, for a still).
+- `traffic.ts`: `traffic()`, a layer of marks that move: pass it every mark each frame with a `key`, and it moves each one's own element. `PACE` is the speed, `TRAIL` the longest trail.
 - `tone.ts`: `contrast`, `readable`, `blend` (a mix that is still #rrggbb).
 - `stage.ts`: `stage(w, h, draw, film?)` is the canvas of a marquee with a sheet of words over it, sized to the column. `still` keeps a part of the scene that does not change and copies it in, `paint` repaints, and `stir` gives motion that runs while the reader drags or plays and then rests.
 - `sheet.ts`: the grained ground of an everyday SVG figure, and `glide` for a change that eases in.

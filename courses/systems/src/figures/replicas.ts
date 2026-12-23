@@ -61,7 +61,7 @@ export const FIGS = {
     // How far behind each replica is: the age of the last write it applied, less its trip there.
     const attach = (sys: System) => {
       sys.hooks.serve = (p, call, now) => {
-        if (p.kind === 'replica' && call.root.at === 'writes') lag.set(p.id, Math.max(0, now - call.root.born - TRIP[0] - TRIP[1] - (1000 * SCALE) / CAP));
+        if (p.kind === 'replica' && call.root.at === 'writes') lag.set(p.id, Math.max(0, now - call.root.born - sys.link('writes', 'primary')!.ms - sys.link('primary', p.id)!.ms - (1000 * SCALE) / CAP));
       };
     };
     const d = liveDiagram(ctx, { parts, links, seed: 6 }, {

@@ -6,7 +6,7 @@
 import { svg } from 'didactics/dom';
 import type { FigureContext } from 'didactics/figure';
 import { System, type Stats, type SystemSpec } from 'sysdiagram/model';
-import { paceOf, systemView, type DiagramColors, type Group, type SystemView, type ViewOptions } from 'sysdiagram/view';
+import { systemView, type DiagramColors, type Group, type SystemView, type ViewOptions } from 'sysdiagram/view';
 import type { SequenceColors } from 'sysdiagram/sequence';
 import { duration, round } from 'sysdiagram/numbers';
 import { animate, COL } from './kit';
@@ -50,8 +50,10 @@ export interface LiveOptions extends Omit<ViewOptions, 'colors'> {
   h: number;
   /** Lines of readout. Default 3. */
   lines?: number;
-  /** Milliseconds of the system's clock per second on screen. Left out, the shortest link takes a second to cross, so a request can be followed: give links lengths that suit. */
+  /** Milliseconds of the system's clock per second on screen. Leave it out: the view works out the pace at which requests read as moving. */
   speed?: number;
+  /** Keep each link's own delay. Left out, delays are shared out by the length of the roads, their mean unchanged, so every request travels at one speed. */
+  exact?: boolean;
   /** Milliseconds run before the first drawing and after each rebuild, so the numbers start settled. Default 0. */
   warm?: number;
   /** Called with each new system before it runs: hang its hooks here. */
@@ -69,14 +71,15 @@ export function liveDiagram(ctx: FigureContext, spec: SystemSpec, o: LiveOptions
   const f = LOOK.frame(o.w, o.h, o.lines ?? 3, o.day ? LOOK.paper : LOOK.dusk);
   const layer = svg('g', {});
   f.svg.append(layer);
-  let pace = 60;
   const make = (s: SystemSpec) => {
     layer.replaceChildren();
     const sys = new System(s);
-    pace = o.speed ?? paceOf(s.links);
     o.onBuild?.(sys);
+    const view = systemView(sys, layer, { ...o, colors: o.day ? DIAGRAM : NIGHT });
+    if (!o.exact) view.level();
     if (o.warm) sys.run(o.warm);
-    return { sys, view: systemView(sys, layer, { ...o, colors: o.day ? DIAGRAM : NIGHT }) };
+    view.draw();
+    return { sys, view };
   };
   const out: LiveDiagram = {
     f, ...make(spec),
@@ -85,7 +88,7 @@ export function liveDiagram(ctx: FigureContext, spec: SystemSpec, o: LiveOptions
   };
   // One loop for the figure's life, stepping whichever system it holds now.
   animate(f.svg, ctx, (dt) => {
-    out.sys.run(dt * pace);
+    out.sys.run(dt * (o.speed ?? out.view.pace));
     out.view.draw();
     o.onFrame?.(out.sys);
   });

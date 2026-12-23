@@ -11,10 +11,11 @@ import { svg } from 'didactics/dom';
 import type { FigureContext } from 'didactics/figure';
 import { animate } from 'didactics/figure';
 import { readable } from '../../diagram-art/src/tone';
+import { PACE, TRAIL, traffic } from '../../diagram-art/src/traffic';
 import { words, type Voice } from '../../diagram-art/src/type';
 import { block, type Block, type Skin } from './block';
 import type { Kind, Link, Part, System } from './model';
-import { along, lane, road, type Pt } from './route';
+import { along, lane, length, road, type Pt } from './route';
 
 export interface DiagramColors extends Skin {
   /** Words and outlines, and quieter words. */
@@ -82,6 +83,10 @@ export interface SystemView {
   node: SVGGElement;
   /** Redraw what changes: marks, windows, queues, failures. */
   draw: () => void;
+  /** Milliseconds of the system's clock a second at which marks travel at the pace the eye reads as motion, about `PACE` units a second. */
+  readonly pace: number;
+  /** Set each link's delay in step with the length of its road, their mean unchanged, so every mark travels at one speed. For delays that are only the drawing's; call it before the system runs. */
+  level: () => void;
   /** Where a part sits, for a course's own marks over the diagram. */
   at: (id: string) => { x: number; y: number };
 }
@@ -98,7 +103,7 @@ export function text(x: number, y: number, s: string, o: { anchor?: 'start' | 'm
   return words(x, y, s, { as, anchor: o.anchor, color: o.fill, edge: o.edge ?? 'none' });
 }
 
-/** A request on its way: 15 long and pointed where it goes (`angle` in degrees, 0 to the right). One turned away carries a cross. */
+/** A request on its way: 15 long and pointed where it goes (`angle` in degrees, 0 to the right). One turned away carries a cross. For a still; what moves is drawn by `traffic`. */
 export function mark(x: number, y: number, angle: number, color: string, o: { edge: string; glow?: boolean; cross?: boolean; k?: number }): SVGElement {
   const d = 'M-7.5,-5H3L8.5,0L3,5H-7.5Z';
   const g = svg('g', { class: 'mark', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(0)}) scale(${o.k ?? 1})` });
@@ -188,7 +193,7 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
   root.append(edges, beds, lines);
 
   // Where each part's queue stands: beside the last stretch of the first road in, nearest the door first.
-  const yards = new Map<string, { place: (i: number) => Pt; cols: number; tail: (n: number) => Pt; level: boolean; back: number }>();
+  const yards = new Map<string, { place: (i: number) => Pt; door: Pt; cols: number; tail: (n: number) => Pt; level: boolean; back: number }>();
   for (const [l, r] of roads) {
     if (yards.has(l.to)) continue;
     const [p, q] = r.mid.slice(-2);
@@ -197,10 +202,13 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
     const n: Pt = [u[1], -u[0]];
     const cols = Math.max(2, Math.floor((len - (r.mid.length > 2 ? 14 : 4)) / STEP));
     const at = (c: number, k: number): Pt => [q[0] - u[0] * (8 + c * STEP) + n[0] * (18 + k * STEP), q[1] - u[1] * (8 + c * STEP) + n[1] * (18 + k * STEP)];
-    yards.set(l.to, { cols, place: (i) => at(Math.floor(i / rows), i % rows), tail: (k) => at(Math.ceil(k / rows), (rows - 1) / 2), level: Math.abs(u[0]) > 0.5, back: Math.sign(u[0]) || 1 });
+    yards.set(l.to, { cols, door: r.out[r.out.length - 1], place: (i) => at(Math.floor(i / rows), i % rows), tail: (k) => at(Math.ceil(k / rows), (rows - 1) / 2), level: Math.abs(u[0]) > 0.5, back: Math.sign(u[0]) || 1 });
   }
 
-  const [crowds, dots, partLayer, namesLayer] = [0, 1, 2, 3].map(() => svg('g', {}));
+  const [crowds, partLayer, namesLayer] = [0, 1, 2].map(() => svg('g', {}));
+  const ground = C.dark ? '#0f1830' : '#ffffff';
+  const moving = traffic({ edge: ground, glow: C.dark });
+  const waiting = traffic({ edge: 'none' });
   interface Drawn { b: Block; plot: SVGElement; name: SVGElement; g: SVGGElement; cross: SVGElement; sub: SVGElement; crowd: SVGGElement; lit: number[]; key: string; said: string }
   const parts = new Map<string, Drawn>();
   for (const p of sys.parts.values()) {
@@ -240,9 +248,20 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
   }
   namesLayer.setAttribute('pointer-events', 'none');
   // Taps on a road lie under the machines, so a machine wins where they meet.
-  root.append(crowds, dots, hits, partLayer, namesLayer);
+  root.append(crowds, waiting.node, moving.node, hits, partLayer, namesLayer);
 
-  /** The queue as it stands now; empty places are marked when it has a limit few enough to show. */
+  // Every road has its own length and delay; the middling one sets the pace, unless that sends the quickest too fast to follow.
+  const paceNow = () => {
+    const fast = [...roads].filter(([l]) => l.ms > 0).map(([l, r]) => length(r.mid) / l.ms).sort((a, b) => a - b);
+    return fast.length ? Math.min(PACE / fast[fast.length >> 1], (PACE * 1.4) / fast[fast.length - 1]) : 60;
+  };
+  function level() {
+    const all = [...roads].filter(([l]) => l.ms > 0).map(([l, r]) => ({ l, long: length(r.mid) }));
+    const per = all.reduce((s, x) => s + x.l.ms, 0) / all.reduce((s, x) => s + x.long, 0);
+    for (const x of all) x.l.ms = x.long * per;
+  }
+
+  /** The queue's words as they stand now; the places are marked when it has a limit few enough to show. */
   function crowd(p: Part, e: Drawn) {
     const n = p.waiting.length;
     const limit = Number.isFinite(p.queue) ? p.queue : 0;
@@ -254,12 +273,10 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
     if (!yard || !p.up) return;
     const room = yard.cols * rows;
     const full = limit > 0 && n >= limit;
-    const square = (i: number, lit: boolean) => {
+    if (limit && limit <= room) for (let i = 0; i < limit; i++) {
       const [x, y] = yard.place(i);
-      return svg('rect', { x: (x - PLACE / 2).toFixed(1), y: (y - PLACE / 2).toFixed(1), width: PLACE, height: PLACE, ...(lit ? { class: 'waiting', fill: C.busy } : { fill: 'none', stroke: C.ink, 'stroke-opacity': 0.3, 'stroke-width': 0.8 }) });
-    };
-    if (limit && limit <= room) for (let i = n; i < limit; i++) e.crowd.append(square(i, false));
-    for (let i = 0; i < Math.min(n, room); i++) e.crowd.append(square(i, true));
+      e.crowd.append(svg('rect', { x: (x - PLACE / 2).toFixed(1), y: (y - PLACE / 2).toFixed(1), width: PLACE, height: PLACE, fill: 'none', stroke: C.ink, 'stroke-opacity': 0.3, 'stroke-width': 0.8 }));
+    }
     const words = full ? `full, ${n}` : n > room ? (limit ? `${n} of ${limit}` : `${n}`) : '';
     if (!words) return;
     const [x, y] = yard.tail(Math.min(room, Math.max(n, limit <= room ? limit : 0)));
@@ -282,6 +299,20 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
     }
   }
 
+  /** Those waiting, each sliding from the door of the road to its place, and up as the line moves. */
+  const inLine = () => [...sys.parts.values()].flatMap((p) => {
+    const yard = yards.get(p.id);
+    if (!yard || !p.up || o.absent?.(p)) return [];
+    return p.waiting.slice(0, yard.cols * rows).map((call, i) => {
+      const [x, y] = yard.place(i);
+      return { key: call, x, y, color: C.busy, from: yard.door, k: PLACE / 10 };
+    });
+  });
+
+  /** Which marks to draw when there are too many: settled once for each, so none comes and goes. */
+  const turn = new WeakMap<object, number>();
+  let count = 0;
+
   function draw() {
     if (o.absent) lay();
     for (const [l, r] of roads) {
@@ -303,46 +334,43 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
       }
       if (!showLoad) continue;
       // A window goes on at once and off slowly, so short work can be seen.
-      e.lit.forEach((v, i) => (e.lit[i] = p.up && i < p.busy ? Math.min(1, v + 0.5) : v * 0.86));
+      e.lit.forEach((v, i) => (e.lit[i] = p.up && i < p.busy ? Math.min(1, v + 0.5) : v * 0.92));
       // More at once than windows: each window stands for several.
       const shown = Math.min(24, p.servers);
       e.b.light(shown === p.servers ? e.lit : Array.from({ length: shown }, (_, i) => e.lit[Math.floor((i * p.servers) / shown)]));
       crowd(p, e);
     }
-    const wires = sys.wires;
-    const step = Math.max(1, Math.ceil(wires.length / maxDots));
-    dots.replaceChildren(...wires.filter((_, i) => i % step === 0).flatMap((w) => {
+    if (showLoad) waiting.draw(inLine());
+    const step = Math.max(1, Math.ceil(sys.wires.length / maxDots));
+    moving.draw(sys.wires.flatMap((w) => {
+      if (!turn.has(w)) turn.set(w, count++);
       const l = sys.link(w.from, w.to);
       const r = l ? roads.get(l)! : roads.get(sys.link(w.to, w.from)!);
-      if (!r) return [];
-      const f = (sys.now - w.sent) / Math.max(1e-9, w.arrive - w.sent);
-      const p = along(l ? r.out : r.back, f);
+      if (!r || turn.get(w)! % step) return [];
+      const p = along(l ? r.out : r.back, (sys.now - w.sent) / Math.max(1e-9, w.arrive - w.sent));
       const color = o.mark?.(w) ?? (w.what === 'request' ? C.request : w.what === 'answer' ? C.answer : C.error);
-      return [mark(p.x, p.y, p.angle, color, { edge: C.dark ? '#0f1830' : '#ffffff', glow: C.dark, cross: w.what === 'error' })];
+      return [{ key: w, x: p.x, y: p.y, angle: p.angle, color, trail: Math.min(TRAIL, p.run), cross: w.what === 'error' }];
     }));
   }
 
   draw();
-  return { node: root, draw, at: (id) => ({ x: sys.part(id).x, y: sys.part(id).y }) };
+  return { node: root, draw, level, get pace() { return paceNow(); }, at: (id) => ({ x: sys.part(id).x, y: sys.part(id).y }) };
 }
 
 export interface LiveOptions {
-  /** Milliseconds of the system's clock per second on screen: 1000 is real time; 100 is slow motion. A road should take a second to cross (`paceOf`). */
-  speed: number;
+  /** Milliseconds of the system's clock per second on screen: 1000 is real time; 100 is slow motion. Left out, the view's own `pace`. */
+  speed?: number;
   /** Called each frame after the model steps and the view redraws (to update a readout). */
   onFrame?: () => void;
   /** Paused while this returns true. */
   paused?: () => boolean;
 }
 
-/** The fastest pace, ms of the system's clock a second, at which every road takes `seconds` to cross, so the eye can follow a request along it. */
-export const paceOf = (links: readonly { ms?: number }[], seconds = 1): number => Math.min(...links.map((l) => l.ms ?? 1)) / seconds;
-
 /** Runs `sys` while the figure is on screen and redraws `view` each frame. */
 export function animateSystem(node: Element, ctx: FigureContext, sys: System, view: SystemView, o: LiveOptions): void {
   animate(node, ctx, (dt) => {
     if (o.paused?.()) return;
-    sys.run(dt * o.speed);
+    sys.run(dt * (o.speed ?? view.pace));
     view.draw();
     o.onFrame?.();
   });

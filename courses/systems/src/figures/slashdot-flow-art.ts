@@ -45,6 +45,8 @@ function lane(from: string, to: string) {
   }
   return l;
 }
+/** How long the street from one part to another is, there and back halved. */
+export const streetLength = (from: string, to: string): number => (lane(from, to).at.at(-1)! + lane(to, from).at.at(-1)!) / 2;
 /** The point `d` along a lane, and which stretch it is on. */
 function along({ pts, at }: { pts: Pt[]; at: number[] }, d: number): [number, number, number] {
   let i = 1;
@@ -154,7 +156,7 @@ export function drawFlow(c: Ctx, art: Stage, sys: System, webs: number, rate: nu
     const l = lane(w.from, w.to);
     const d = Math.min(1, (sys.now - w.sent) / (w.arrive - w.sent)) * l.at[l.at.length - 1];
     const [x, y, leg] = along(l, d);
-    const [x0, y0] = along(l, Math.max(l.at[leg - 1], d - 12));
+    const [x0, y0] = along(l, Math.max(l.at[leg - 1], d - 18));
     c.strokeStyle = fade(LIT[w.what], 0.45); c.lineWidth = 2.4;
     c.beginPath(); c.moveTo(x0, y0); c.lineTo(x, y); c.stroke();
     ends.push([x, y, w.what]);

@@ -51,17 +51,45 @@ export function lane(pts: readonly Pt[], by: number): Pt[] {
 
 export const length = (pts: readonly Pt[]): number => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
 
-/** The point a share `f` of the way along, and the angle of travel there in degrees (0 right, 90 down). */
-export function along(pts: readonly Pt[], f: number): { x: number; y: number; angle: number } {
+/** How far before and after a corner a mark starts and ends its turn. */
+const TURN = 8;
+
+/**
+ * The point a share `f` of the way along, the angle of travel there in degrees
+ * (0 right, 90 down), and how much straight road lies behind it (`run`), for
+ * its trail. Corners are cut round, so a mark turns rather than flips.
+ */
+export function along(pts: readonly Pt[], f: number): { x: number; y: number; angle: number; run: number } {
   let left = Math.max(0, Math.min(1, f)) * length(pts);
+  const cut = (i: number) => (i > 0 && i < pts.length - 1
+    ? Math.min(TURN, ...[i - 1, i + 1].map((j) => Math.hypot(pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]) / 2)) : 0);
   for (let i = 1; i < pts.length; i++) {
     const [p, q] = [pts[i - 1], pts[i]];
     const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    if (left <= len || i === pts.length - 1) {
-      const k = len ? Math.min(1, left / len) : 0;
-      return { x: p[0] + (q[0] - p[0]) * k, y: p[1] + (q[1] - p[1]) * k, angle: (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI };
+    if (left > len && i < pts.length - 1) {
+      left -= len;
+      continue;
     }
-    left -= len;
+    left = Math.min(left, len);
+    const [before, after] = [cut(i - 1), cut(i)];
+    const bend = left < before ? i - 1 : left > len - after ? i : -1;
+    if (bend > 0) {
+      // A curve from `r` before the corner to `r` after it, with the corner as its handle.
+      const r = cut(bend);
+      const c = pts[bend];
+      const t = bend === i ? (left - (len - r)) / (2 * r) : (r + left) / (2 * r);
+      const to = (j: number): Pt => {
+        const d = Math.hypot(pts[j][0] - c[0], pts[j][1] - c[1]) || 1;
+        return [c[0] + ((pts[j][0] - c[0]) * r) / d, c[1] + ((pts[j][1] - c[1]) * r) / d];
+      };
+      const [a, b] = [to(bend - 1), to(bend + 1)];
+      const at = (k: 0 | 1) => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * c[k] + t * t * b[k];
+      const way = (k: 0 | 1) => (1 - t) * (c[k] - a[k]) + t * (b[k] - c[k]);
+      const behind = Math.hypot(c[0] - pts[bend - 1][0], c[1] - pts[bend - 1][1]) - r;
+      return { x: at(0), y: at(1), angle: (Math.atan2(way(1), way(0)) * 180) / Math.PI, run: Math.min(behind, 26) * (1 - t) };
+    }
+    const k = len ? left / len : 0;
+    return { x: p[0] + (q[0] - p[0]) * k, y: p[1] + (q[1] - p[1]) * k, angle: (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI, run: left - before };
   }
-  return { x: pts[0][0], y: pts[0][1], angle: 0 };
+  return { x: pts[0][0], y: pts[0][1], angle: 0, run: 0 };
 }

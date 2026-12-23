@@ -48,8 +48,10 @@ Laying one out (400 wide):
   the corner, `via` gives every corner. Two roads side by side: turns 22
   apart, so they run as one wide street.
 - Requests are 16 long, so keep 5 or fewer on a road at once: lower the rate
-  and say the scale in the caption. `paceOf(links)` is the pace at which the
-  shortest road takes a second to cross.
+  and say the scale in the caption. Marks travel at about 280 units a second:
+  the view's `pace` works out how fast the system's clock must run for that,
+  and `level()` shares the links' delays out by the length of their roads, so
+  every mark goes at one speed.
 - `sequence.ts`: `sequenceView` draws lanes for nodes and messages as
   arrows down the page in time, drawn up to a moment `now`, so a protocol
   plays out step by step; lost messages stop half way with a cross; marks

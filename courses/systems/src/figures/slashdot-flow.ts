@@ -13,12 +13,15 @@ import { System, type PartSpec } from './diagram';
 import { Busy, DB_QUEUE, inFlight } from './slashdot';
 import { animate, figure, frame, slider } from './kit';
 import { stage } from '../../../../models/diagram-art/src/stage';
-import { drawFlow, H, plotX, W } from './slashdot-flow-art';
+import { drawFlow, H, plotX, streetLength, W } from './slashdot-flow-art';
 import { LIT, LOOK, TONE } from './look';
 
 const WEBS = 6;
 /** Milliseconds of the system's clock to a second on screen. */
-const SPEED = 60;
+const SPEED = 50;
+/** Milliseconds a unit of street takes, so every light travels at one speed: 350 units a second on screen, and about 45 ms from a reader to the database. */
+const PER_UNIT = 1 / 7;
+const trip = (from: string, to: string) => ({ from, to, ms: streetLength(from, to) * PER_UNIT });
 /** The window the numbers are taken over, ms of the system's clock. */
 const WINDOW = 700;
 /** Seconds on screen before a scene nobody touches comes to rest. */
@@ -35,7 +38,7 @@ function build(rate: number, webs: number): System {
   ];
   return new System({
     parts,
-    links: [{ from: 'users', to: 'lb', ms: 20 }, ...ws.map((i) => ({ from: 'lb', to: `w${i}`, ms: 12 })), ...ws.map((i) => ({ from: `w${i}`, to: 'db', ms: 12 }))],
+    links: [trip('users', 'lb'), ...ws.map((i) => trip('lb', `w${i}`)), ...ws.map((i) => trip(`w${i}`, 'db'))],
     seed: 3,
   });
 }

@@ -6,8 +6,9 @@
 //    each request it can work on at once. A window is lit while it works, so how busy a machine is can be seen.
 // 4. A request is a light: blue going out, green coming back answered, red with a cross turned away. Waiting, it is
 //    amber and stands in a marked place outside the machine, so a queue is a crowd that can be counted.
-//    On paper a moving request is a `packet`: 17 wide, pointed the way it goes, one lane out and one back, and at
-//    least a second to cross, so the eye can follow one (Rob: small dots moving fast are not legible).
+//    On paper a moving request is a `packet`: 17 wide, pointed the way it goes, one lane out and one back,
+//    moved by `traffic` at about 280 units a second with a trail behind it (Rob: small fast dots are not legible, and
+//    slow jittery ones do not convey motion).
 // 5. Lines: 1.3 for outlines, 2.6 for a curve the reader follows, 1 and faint for grid lines. Solid for a real link or
 //    curve, dashed for a level to compare with. Corners are square, and streets and wires run straight.
 // 6. Colors are COL's. LIT has the same colors, lighter, for the dark ground. Amber is only ever load and waiting.

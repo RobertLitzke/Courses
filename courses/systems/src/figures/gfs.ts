@@ -86,7 +86,7 @@ export const FIGS = {
     };
     let busy = new Busy(3000);
     const d = liveDiagram(ctx, spec(), {
-      w: 400, h: 314, lines: 5, speed: 80, warm: 2500,
+      w: 400, h: 314, lines: 5, warm: 2500,
       names: (p) => (p.kind === 'store' ? 'right' : p.kind === 'master' ? 'above' : 'below'),
       onFrame: (sys) => {
         const u = busy.sample(sys).get('master') ?? 0;

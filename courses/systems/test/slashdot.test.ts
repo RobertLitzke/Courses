@@ -82,7 +82,7 @@ describe('slashdot: the figures', () => {
     pump(60);
     await Promise.resolve();
     expect(done).toBe(true);
-    expect(h.node.querySelector('.fig-readout')!.textContent).toContain(`of ${DB_QUEUE}`);
+    expect(h.node.querySelector('.fig-readout')!.textContent).toMatch(/^The database is the bottleneck: .* of (the )?40/);
   });
 
   it('the measured points sit on the theory curves, at any load', () => {
