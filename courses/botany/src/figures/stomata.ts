@@ -4,9 +4,14 @@
 import { svg } from 'didactics/dom';
 import { label, line, redraw, small, still } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, slider, wrapped } from './kit';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { leader, words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, frame, guessFirst, slider } from './kit';
+import { CX, GAS, H as ART_H, NAMED, paintPore, poreWidth, SKIN, STRIP, tallyX, VAPOR } from './stoma-art';
 
 const W = 400;
+/** The baseline of the tally's numbers. */
+const H_AXIS = 333;
 
 export interface Weather {
   /** 0 dark to 1 full sun. */
@@ -30,37 +35,36 @@ export function stoma(w: Weather) {
   return { open, water: open * 1.6 * vapourGap, carbon: open * co2Gap * 40, ratio };
 }
 
-export const stomaFigure = figure(['trade'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
-  const g = svg('g');
-  f.svg.append(g);
+export const stomaFigure = figure(['trade'], (ctx, t) => {
   const w: Weather = { light: 0.8, dryAir: 0.3, soil: 0.8, co2: 400 };
+  let drift = 0;
+  const art: Stage = stage(W, ART_H, (c) => {
+    const s = stoma(w);
+    paintPore(c, art, { ...w, ...s, ratio: w.light > 0.05 ? s.ratio : 0, drift });
+  });
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
   const paint = () => {
     const s = stoma(w);
-    const cx = 110;
-    const cy = 110;
-    const gap = 3 + s.open * 22;
-    const guard = (side: number) => svg('ellipse', { cx: cx + side * (gap / 2 + 18), cy, rx: 20, ry: 62, fill: '#9cc77e', stroke: COL.leaf, 'stroke-width': 2 });
-    const rng = makeRng(1987);
-    const arrows: SVGElement[] = [];
-    const nOut = Math.round(Math.min(12, s.water * 6));
-    const nIn = Math.round(Math.min(6, s.carbon * 3));
-    for (let i = 0; i < nOut; i++) arrows.push(svg('circle', { cx: cx + (rng() - 0.5) * gap * 0.8, cy: cy - 60 - rng() * 22, r: 2.5, fill: COL.water }));
-    for (let i = 0; i < nIn; i++) arrows.push(svg('circle', { cx: cx + (rng() - 0.5) * gap * 0.8, cy: cy + 60 + rng() * 22, r: 3.5, fill: COL.co2 }));
+    const lit = w.light > 0.05;
+    const edge = CX - poreWidth(s.open) / 2;
     redraw(g,
-      svg('rect', { x: 20, y: 20, width: 180, height: 180, fill: '#dbe9cc', rx: 8 }),
-      svg('ellipse', { cx, cy, rx: gap / 2, ry: 52, fill: '#3b4a33' }),
-      guard(-1), guard(1),
-      ...arrows,
-      small(cx, 16, `water vapour out`, { anchor: 'middle', fill: COL.water, bold: true }),
-      small(cx, 214, `carbon dioxide in`, { anchor: 'middle', fill: COL.co2, bold: true }),
-      label(220, 40, 'Pore', { bold: true }),
-      label(380, 40, s.open > 0.6 ? 'open' : s.open > 0.25 ? 'half shut' : 'nearly shut', { anchor: 'end', bold: true, fill: s.open > 0.6 ? COL.leaf : COL.sugar }),
-      label(220, 80, 'Water lost for each', { bold: true }),
-      label(220, 96, 'CO₂ molecule gained', { bold: true }),
-      label(380, 130, w.light > 0.05 ? `${Math.round(s.ratio)}` : '–', { anchor: 'end', bold: true, fill: COL.water, attrs: { style: 'font-size: 30px' } }),
-      ...wrapped(220, 160, 'Both gases use the same hole; water has more to lose and moves faster. A model.', 28, { soft: true }),
+      words(14, 36, lit ? `${Math.round(s.ratio)}` : 'Dark', { as: 'figure' }),
+      words(15, 53, lit ? 'water molecules lost' : 'hardly any CO₂ goes in'),
+      lit ? words(15, 69, 'for each CO₂ gained') : null,
+      words(CX + 46, 40, 'water out', { color: VAPOR }),
+      leader(76, 98, edge - 14, SKIN - 2),
+      words(14, 95, s.open > 0.6 ? 'pore open' : s.open > 0.25 ? 'pore half shut' : 'pore nearly shut'),
+      words(14, 185, 'guard cell'),
+      leader(82, 181, edge - 24, SKIN + 14),
+      words(CX, 230, 'damp air', { as: 'note', anchor: 'middle' }),
+      words(NAMED[0] + 9, NAMED[1] + 4, 'CO₂', { color: GAS }),
+      // The tally's hundreds.
+      ...(lit ? [100, 200, 300, 400, 500, 600, 700, 800].map((n) => words(tallyX(n), H_AXIS, `${n}`, { as: 'note', anchor: 'middle', edge: 'none', color: n <= s.ratio ? VAPOR : '#7f9488' })) : []),
+      lit ? words(3, H_AXIS, '1 CO₂', { as: 'note', edge: 'none', color: GAS }) : words(14, STRIP + 34, 'No sugar to make, so no price to count.', { as: 'note', edge: 'none' }),
     );
+    art.paint();
     if (!open()) return;
     f.readout.textContent = w.light <= 0.05
       ? 'In the dark there is no sugar to make, so the guard cells close the pore and the leaf loses little water.'
@@ -69,10 +73,11 @@ export const stomaFigure = figure(['trade'], (_ctx, t) => {
         : `The leaf loses about ${Math.round(s.ratio)} molecules of water for every molecule of carbon dioxide it gains${w.dryAir > 0.6 ? '. In dry air the pore narrows, but every molecule of carbon dioxide still costs more water' : ''}.`;
     if (w.light > 0.05 && s.ratio >= 300) t.done();
   };
-  const l = slider('Light', 0, 1, 0.05, w.light, (v) => `${Math.round(v * 100)}%`, (v) => { w.light = v; paint(); }, 'light');
-  const d = slider('Hot, dry air', 0, 1, 0.05, w.dryAir, (v) => `${Math.round(v * 100)}%`, (v) => { w.dryAir = v; paint(); }, 'heat');
-  const s = slider('Soil water', 0, 1, 0.05, w.soil, (v) => `${Math.round(v * 100)}%`, (v) => { w.soil = v; paint(); }, 'water');
-  const c = slider('CO₂ outside', 200, 800, 10, w.co2, (v) => `${v} ppm`, (v) => { w.co2 = v; paint(); }, 'co2');
+  const air = stir(art.node, ctx, (dt) => { drift += dt * 4; art.paint(); }, 3);
+  const l = slider('Light', 0, 1, 0.05, w.light, (v) => `${Math.round(v * 100)}%`, (v) => { w.light = v; paint(); air.wake(); }, 'light');
+  const d = slider('Hot, dry air', 0, 1, 0.05, w.dryAir, (v) => `${Math.round(v * 100)}%`, (v) => { w.dryAir = v; paint(); air.wake(); }, 'heat');
+  const s = slider('Soil water', 0, 1, 0.05, w.soil, (v) => `${Math.round(v * 100)}%`, (v) => { w.soil = v; paint(); air.wake(); }, 'water');
+  const c = slider('CO₂ outside', 200, 800, 10, w.co2, (v) => `${v} ppm`, (v) => { w.co2 = v; paint(); air.wake(); }, 'co2');
   f.controls.append(l.node, d.node, s.node, c.node);
   const open = guessFirst(t, f, {
     ask: 'The air turns hot and very dry. Does the leaf open its pores wider to get more carbon dioxide, or close them?',
