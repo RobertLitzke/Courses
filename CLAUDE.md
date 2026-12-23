@@ -85,7 +85,7 @@ different shades; `catalog/test/site.test.ts` checks both.
 
 ## Skills
 
-`.claude/skills/` has `new-lesson`, `new-figure` and `pick-images`. Each is a
+`.claude/skills/` has `new-lesson`, `new-figure`, `redraw-figures` and `pick-images`. Each is a
 pointer: the steps are kept once, in Didactics' `.claude/skills/`, beside
 Didactics' own CLAUDE.md (module layout, releasing and pinning).
 

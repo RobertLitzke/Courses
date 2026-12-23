@@ -1,0 +1,138 @@
+{
+ "title": "First lessons, redrawn",
+ "intro": "Every diagram in the first three lessons of each course. Tap Before for the original.",
+ "items": [
+  {
+   "course": "rocks",
+   "lesson": "carbon",
+   "id": "lattice",
+   "title": "Diamond and graphite",
+   "was": "Diamond was drawn as a flat honeycomb, which is what a graphite sheet looks like, and you could only see one crystal at a time.",
+   "now": "Both crystals in three dimensions, side by side, under the same push. Drag to turn them, or look down from above.",
+   "marquee": true
+  },
+  {
+   "course": "rocks",
+   "lesson": "carbon",
+   "id": "order",
+   "title": "A crystal and a glass",
+   "was": "The “jumbled” glass still had six-sided rings all through, only wobbly, so it was a crystal too.",
+   "now": "A real random network, with each ring numbered: all sixes in quartz, fives to eights in glass."
+  },
+  {
+   "course": "rocks",
+   "lesson": "carbon",
+   "id": "tray",
+   "title": "The specimen tray, first use",
+   "was": "A small stone beside a chart of hardness and heft, with the names overlapping.",
+   "now": "The hardness and heft chart is back, larger and fitted to this lesson’s stones, beside a stone in good light. Tests fade what they rule out on both the chart and the names."
+  },
+  {
+   "course": "rocks",
+   "lesson": "hard",
+   "id": "mohs",
+   "title": "How uneven the Mohs scale is",
+   "was": "Small type, and the pocket tools mentioned only in a line at the bottom.",
+   "now": "Bands show what a fingernail and a steel blade can scratch. The bars keep their true lengths."
+  },
+  {
+   "course": "rocks",
+   "lesson": "hard",
+   "id": "scratch",
+   "title": "The scratch test",
+   "was": "A blank rectangle, with twelve buttons.",
+   "now": "You see the tool drag across the stone, and a ruler with all nine stones shows which of the two is harder. The guess stays, because the grey line fools people outdoors too."
+  },
+  {
+   "course": "rocks",
+   "lesson": "hard",
+   "id": "tray",
+   "title": "The tray with a scratch test",
+   "was": "Names on the chart overlapped, and the controls ran past the bottom of a phone.",
+   "now": "The same bench. A scratch lights up its band on the chart, and everything outside it fades."
+  },
+  {
+   "course": "rocks",
+   "lesson": "calcite",
+   "id": "double",
+   "title": "Calcite’s double image",
+   "was": "A still, with print too small to see double.",
+   "now": "You turn the crystal, as Bartholin did in 1669: one image stays put and the other circles it."
+  },
+  {
+   "course": "rocks",
+   "lesson": "calcite",
+   "id": "cleave",
+   "title": "Splitting a crystal",
+   "was": "A flat parallelogram stood in for a box, and the weak bonds were off in a corner.",
+   "now": "Solid crystals with their weak planes marked, so you can see where the break will run before you strike. The close-up of the atoms is back, to show why it runs there."
+  },
+  {
+   "course": "rocks",
+   "lesson": "calcite",
+   "id": "tray",
+   "title": "The tray with a flash test",
+   "was": "Four tests and a crowded chart, spread over more than one phone screen.",
+   "now": "The same bench, with a turn in the light added."
+  },
+  {
+   "course": "football",
+   "lesson": "downs",
+   "id": "downs",
+   "title": "What a down is worth",
+   "was": "Labels too small for a phone, “stalled” printed on every row, and the result only in the text box.",
+   "now": "The two numbers the rule decides stand over the field, the drives run each time you change it, and the text gives the average first downs per drive."
+  },
+  {
+   "course": "football",
+   "lesson": "downs",
+   "id": "scoring",
+   "title": "Kick, or go for the touchdown?",
+   "was": "One year at a time and four controls, so you had to remember the last answer to compare.",
+   "now": "Every year’s rules at once, and two sliders. The colored columns show where the better choice flips, and the text shows the sums."
+  },
+  {
+   "course": "football",
+   "lesson": "wedge",
+   "id": "board",
+   "title": "The flying wedge",
+   "was": "Letters in circles, taller than a phone screen, with momentum (the point of the lesson) not shown.",
+   "now": "A steeper, closer view, so the V reads. Every Harvard run is chalked on the grass, the V is shaded, and each side’s momentum is measured as they run. Harvard is now in crimson and Yale in blue.",
+   "marquee": true
+  },
+  {
+   "course": "football",
+   "lesson": "wedge",
+   "id": "board",
+   "title": "Guards back",
+   "was": "Nothing on the field said who was pushing or how far the pile had moved.",
+   "now": "Close to overhead, with every player’s designed path drawn: arrows for runs, bars for blocks. Gold links show who is pushing, and the yards count up.",
+   "nth": 1
+  },
+  {
+   "course": "football",
+   "lesson": "wedge",
+   "id": "rules-years",
+   "title": "The rules, 1869 to 1912",
+   "was": "Tiny labels crowded together at the 1906 end.",
+   "now": "Each entry stands level with its year on one scale, so the gaps are the true gaps, and the color says what each rule was for.",
+   "was_id": "timeline"
+  },
+  {
+   "course": "football",
+   "lesson": "pass",
+   "id": "pass-rules",
+   "title": "Where a pass could go",
+   "was": "You could only click through years and read.",
+   "now": "Drag the passer and the catcher. The strip below gives the verdict and the reason, and the years when that throw was legal."
+  },
+  {
+   "course": "football",
+   "lesson": "pass",
+   "id": "board",
+   "title": "Dorais to Rockne",
+   "was": "Taller than a phone screen, with the gap that decides the throw left for you to judge by eye.",
+   "now": "Close to overhead, with every player’s designed path. The halfback’s distance from Rockne is measured as they run. The guess stays, because it is the quarterback’s real decision."
+  }
+ ]
+}

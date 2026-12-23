@@ -26,6 +26,8 @@
     "icons": "node tools/process-icons.mjs",
     "status": "node tools/status.mjs",
     "release": "node tools/release.mjs",
+    "redraw": "node tools/redraw/page.mjs",
+    "redraw:shots": "node tools/redraw/shots.mjs",
     "audio-script": "node tools/audio-script.mjs",
     "audio-tags": "node tools/audio-tags.mjs"
   },
