@@ -64,7 +64,11 @@ export const trailFigure = figure(['find'], (_ctx, t) => {
     // The scratches the ice left, all along its flow.
     for (let k = 0; k < 13; k++) { const [x, y] = [70 + ((k * 97) % 300), 66 + ((k * 53) % 150)]; parts.push(svg('path', { d: `M${x},${y} l-40,20`, stroke: '#4f86a3', 'stroke-width': 2, opacity: 0.28, 'stroke-linecap': 'round' })); }
     // Once found, the whole trail shows: a fan widening down-ice from the pipe.
-    if (found) parts.push(svg('path', { d: `M${px + 14},${py - 14} L${px - 252},${py + 60} L${px - 170},${py + 132} L${px - 60},${py + 132} L${px + 12},${py + 14} Z`, fill: COL.garnet, opacity: 0.16 }));
+    if (found) {
+      const [ux, uy] = FLOW.map((v) => v / Math.hypot(FLOW[0], FLOW[1]));
+      const at = (along: number, side: number) => { const w = side * 1.35 * (0.6 + along * 0.35); return `${(px + (ux * along - uy * w) * dx).toFixed(1)},${(py + (uy * along + ux * w) * dy).toFixed(1)}`; };
+      parts.push(svg('clipPath', { id: 'trail-map' }, svg('rect', { x: 10, y: 54, width: 380, height: 200, rx: 10 })), svg('path', { d: `M${at(-0.3, 1)} L${at(9, 1)} L${at(9, -1)} L${at(-0.3, -1)} Z`, fill: COL.garnet, opacity: 0.16, 'clip-path': 'url(#trail-map)' }));
+    }
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const key = `${c},${r}`;

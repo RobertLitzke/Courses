@@ -23,7 +23,7 @@ export function labelStill(): { node: HTMLElement } {
   const x0 = 160;
   s.append(svg('rect', { x: x0 + 3, y: 44, width: 228, height: 200, rx: 4, fill: '#3a2a1c', opacity: 0.22 }), svg('rect', { x: x0, y: 40, width: 228, height: 200, rx: 4, fill: '#fffdf6' }), line(x0 + 54, 40, x0 + 54, 240, '#d9796b', 1.4));
   const rows: [string, string[]][] = [
-    ['No.', ['37']], ['Name', ['andesite or dacite']], ['Looks', ['gray, fine, white specks']], ['Where', ['creek bar, west bank,', '200 m below the road bridge']],
+    ['No.', ['37']], ['Name', ['andesite or dacite']], ['Looks', ['gray, fine, white specks']], ['Where', ['creek bar, west bank,', '200 m below the bridge']],
     ['When', ['14 June 2026']], ['Tests', ['scratches glass; no fizz;', 'gray-white streak']], ['Sure?', ['fairly; a lab could tell']],
   ];
   let y = 58;

@@ -51,7 +51,7 @@ export function sourcesStill(): { node: HTMLElement } {
   const kinds = Object.values(ROCK);
   for (let i = 0; i < 24; i++) s.append(pebble(143 + (i % 8) * 16.5 + rng() * 5, 210 + Math.floor(i / 8) * 11 + rng() * 4 + Math.sin(((i % 8) / 7) * Math.PI) * 5, 6.5 + rng() * 1.6, 4.6 + rng(), rng() * 40 - 20, kinds[i % kinds.length]));
   s.append(ink(200, 184, 'bluff of glacial till', { as: 'note', anchor: 'middle', color: '#fff6e2' }), ink(200, 279, 'a Puget Sound beach', { anchor: 'middle' }));
-  s.append(carry(200, 114, 200, 160, ice, 20), carry(98, 172, 136, 190, ice, 15), carry(278, 184, 262, 193, river, 11), carry(94, 262, 130, 240, river, 11), carry(280, 258, 264, 246, river, 11));
+  s.append(carry(200, 114, 200, 160, ice, 20), carry(108, 172, 140, 188, ice, 13), carry(274, 138, 250, 166, river, 10), carry(94, 262, 130, 240, river, 11), carry(296, 240, 270, 228, river, 9));
   s.append(carry(100, 322, 128, 322, ice, 11), soft(134, 326, 'the ice sheet'), carry(222, 322, 250, 322, river, 9), soft(256, 326, 'rivers'));
   return { node };
 }
@@ -76,7 +76,7 @@ export function volcanoStill(): { node: HTMLElement } {
   // Tuff on the valley floor to the right; a lahar's mixed boulders in mud far down the valley to the left.
   s.append(svg('path', { d: `M298,${ground - 6} L400,${ground - 8} L400,${ground + 12} L288,${ground + 12} Z`, fill: '#f0e4cc', stroke: '#3a332c', 'stroke-width': 0.8 }), svg('path', { d: `M0,${ground - 6} L86,${ground - 2} L98,${ground + 24} L0,${ground + 24} Z`, fill: '#8a7357', stroke: '#3a332c', 'stroke-width': 0.8 }));
   for (let i = 0; i < 21; i++) s.append(pebble(6 + (i % 7) * 12.5 + rng() * 5, ground + 2 + Math.floor(i / 7) * 8, 2 + rng() * 4.6, 2 + rng() * 3, rng() * 90, ['#6d7a86', '#cdbba3', '#4a4743'][i % 3]));
-  s.append(...tag([184, 74], [150, 58], 'dacite dome', ['sticky lava, piled up'], { anchor: 'end' }), ...tag([150, 146], [116, 120], 'andesite flows', ['ash in between'], { anchor: 'end' }), ...tag(null, [394, 104], 'pumice and ash', ['carried downwind'], { anchor: 'end' }),
+  s.append(...tag([184, 74], [150, 58], 'dacite dome', ['sticky lava, piled up'], { anchor: 'end' }), ...tag([155, 161], [116, 120], 'andesite flows', ['ash in between'], { anchor: 'end' }), ...tag(null, [394, 104], 'pumice and ash', ['carried downwind'], { anchor: 'end' }),
     ...tag(null, [8, 256], 'lahar deposit', ['volcanic boulders in mud,']), soft(8, 285, 'far down the valley'), ...tag(null, [392, 246], 'tuff', ['hot ash that settled', 'and set hard'], { anchor: 'end' }));
   return { node };
 }
@@ -166,14 +166,14 @@ export function furnaceStill(): { node: HTMLElement } {
   // Brick walls, and the melt inside in its two layers.
   s.append(svg('path', { d: `M${x0 - 16},74 L${x0 - 16},244 Q${x0 + w / 2},276 ${x0 + w + 16},244 L${x0 + w + 16},74 Z`, fill: '#8a4b38' }));
   for (let r = 0; r < 9; r++) for (const side of [0, 1]) s.append(line(side ? x0 + w : x0 - 16, 88 + r * 18, side ? x0 + w + 16 : x0, 88 + r * 18, '#5f3024', 1.6));
-  s.append(svg('path', { d: `M${x0},74 L${x0},238 Q${x0 + w / 2},262 ${x0 + w},238 L${x0 + w},74 Z`, fill: '#2a1820' }), svg('path', { d: `M${x0},186 L${x0},238 Q${x0 + w / 2},262 ${x0 + w},238 L${x0 + w},186 Z`, fill: '#ff9a3c' }), svg('path', { d: `M${x0},212 L${x0},238 Q${x0 + w / 2},262 ${x0 + w},238 L${x0 + w},212 Q${x0 + w / 2},224 ${x0},212 Z`, fill: '#ffc45e' }), svg('rect', { x: x0, y: 130, width: w, height: 57, fill: '#8d3b2a' }), svg('path', { d: `M${x0},130 q36,-5 72,0 t72,0 v7 q-36,-5 -72,0 t-72,0 Z`, fill: '#d2683d' }));
+  s.append(svg('path', { d: `M${x0},74 L${x0},238 Q${x0 + w / 2},262 ${x0 + w},238 L${x0 + w},74 Z`, fill: '#2a1820' }), svg('path', { d: `M${x0},186 L${x0},238 Q${x0 + w / 2},262 ${x0 + w},238 L${x0 + w},186 Z`, fill: '#ffc45e' }), svg('path', { d: `M${x0},212 L${x0},238 Q${x0 + w / 2},262 ${x0 + w},238 L${x0 + w},212 Q${x0 + w / 2},224 ${x0},212 Z`, fill: '#ffc45e' }), svg('rect', { x: x0, y: 130, width: w, height: 57, fill: '#8d3b2a' }), svg('path', { d: `M${x0},130 q36,-5 72,0 t72,0 v7 q-36,-5 -72,0 t-72,0 Z`, fill: '#d2683d' }));
   // Droplets of matte sinking through the slag.
-  for (let i = 0; i < 17; i++) { const [x, y] = [x0 + 10 + ((i * 41) % 126), 144 + ((i * 19) % 36)]; s.append(svg('path', { d: `M${x},${y - 5} q4,6 0,8 q-4,-2 0,-8 Z`, fill: '#ffb14e' })); }
+  for (let i = 0; i < 17; i++) { const [x, y] = [x0 + 10 + ((i * 41) % 126), 144 + ((i * 19) % 36)]; s.append(svg('path', { d: `M${x},${y - 5} q4,6 0,8 q-4,-2 0,-8 Z`, fill: '#ffc45e' })); }
   // The charge falling in.
   for (let i = 0; i < 30; i++) s.append(svg('circle', { cx: x0 + 52 + ((i * 17) % 40), cy: 62 + ((i * 23) % 62), r: 1.6 + (i % 3) * 0.7, fill: i % 2 ? '#d8b04a' : '#f0e2c4' }));
   s.append(cream(200, 50, 'ore concentrate and silica sand', { anchor: 'middle' }), svg('path', { d: `M${x0 + w - 2},152 h42 q14,0 16,18 l3,64`, fill: 'none', stroke: '#b5502f', 'stroke-width': 9, 'stroke-linecap': 'round' }), svg('path', { d: `M${x0 + 2},228 h-36 q-10,0 -12,12 l-2,12`, fill: 'none', stroke: '#ffb14e', 'stroke-width': 9, 'stroke-linecap': 'round' }));
   s.append(...tag(null, [394, 112], 'slag', ['iron silicate:', 'lighter, floats'], { dusk: true, anchor: 'end' }), ...tag(null, [394, 262], 'poured away,', ['into the Sound'], { dusk: true, anchor: 'end' }),
     ...tag(null, [8, 168], 'matte', ['copper-iron', 'sulfide: heavy,', 'sinks'], { dusk: true, color: '#ffc45e' }), ...tag(null, [8, 274], 'on to the copper refinery', [], { dusk: true }));
-  s.append(svg('path', { d: `M96,172 L${x0 + 8},206`, stroke: '#ffc45e', 'stroke-width': 1.4 }), svg('path', { d: `M362,108 L${x0 + w - 12},142`, stroke: mix('#fbeedb', '#b5502f', 0.2), 'stroke-width': 1.4 }));
+  s.append(svg('path', { d: `M96,172 L${x0 + 8},206`, stroke: '#ffc45e', 'stroke-width': 1.4 }), svg('path', { d: `M356,108 H304 L${x0 + w - 12},142`, fill: 'none', stroke: mix('#fbeedb', '#b5502f', 0.2), 'stroke-width': 1.4 }));
   return { node };
 }

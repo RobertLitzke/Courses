@@ -103,7 +103,7 @@ export function bright(n: number): [number, number] {
   return [good[0], good[good.length - 1]];
 }
 
-const CH = 322;
+const CH = 332;
 const BODY = ['#8fd3ff', '#c9a6ff', '#9fe0b4'] as const;
 
 // A marquee: no guess, a stone to cut any way and in any of three materials.
@@ -174,7 +174,6 @@ export const cutFigure = figure(['back'], (_ctx, t) => {
     const fates = RAYS.map((x) => trace(p, n, x).fate);
     const leaks = fates.filter((v) => v === 'leak').length;
     const lost = 5 - back - leaks;
-    const h = Math.tan(rad(p));
     const key = (y: number, color: string, count: number, text: string) => [svg('line', { x1: 262, x2: 280, y1: y - 4, y2: y - 4, stroke: color, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: count ? 1 : 0.35 }), cream(287, y, `${count} ${text}`, { as: count ? 'name' : 'note', color: count ? color : '#8d82a3' })];
     // For each material, the angles at which every ray comes back, with a marker at this one.
     const S = (v: number) => 96 + ((v - 30) / 25) * 288;
@@ -186,9 +185,10 @@ export const cutFigure = figure(['back'], (_ctx, t) => {
     redraw(g,
       cream(12, 24, `${name}, cut at ${p}°`, { as: 'title' }),
       ...key(66, HUE.back, back, 'back to the eye'), ...key(86, HUE.leak, leaks, 'out the back'), ...key(106, HUE.lost, lost, 'trapped inside'),
-      cream(262, 140, `critical angle ${Math.round(critical(n))}°`), pale(262, 156, 'any flatter hit is'), pale(262, 170, 'reflected, not let out'),
-      svg('path', { d: `M${X(-1) + 30},${top} A30,30 0 0 1 ${X(-1) + 30 * Math.cos(rad(p))},${top + 30 * Math.sin(rad(p))}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2 }), cream(Math.max(8, X(-0.72)), Y(-h * 0.5) + 26, `${p}°`, { anchor: 'middle' }),
-      cream(12, 252, 'angles that send every ray back'), ...rows,
+      cream(262, 140, `critical angle ${Math.round(critical(n))}°`), pale(262, 156, 'any hit more slanted'), pale(262, 170, 'than this is reflected'),
+      svg('path', { d: `M${X(-1) + 30},${top} A30,30 0 0 1 ${X(-1) + 30 * Math.cos(rad(p))},${top + 30 * Math.sin(rad(p))}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2 }), cream(X(-1) + 30 * Math.cos(rad(p)) - 15 * Math.sin(rad(p)), top + 30 * Math.sin(rad(p)) + 15 * Math.cos(rad(p)) + 5, `${p}°`, { anchor: 'middle' }),
+      cream(12, 250, 'angles that send every ray back'), ...rows,
+      ...[35, 40, 45, 50].flatMap((v) => [svg('line', { x1: S(v), x2: S(v), y1: 266, y2: 312, stroke: '#ffffff', 'stroke-width': 1, opacity: 0.28 }), pale(S(v), 326, `${v}°`, { anchor: 'middle' })]),
       svg('line', { x1: S(p), x2: S(p), y1: 262, y2: 315, stroke: '#ffffff', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
     );
     art.paint();

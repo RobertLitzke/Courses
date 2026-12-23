@@ -53,7 +53,7 @@ export function geodeStill(): { node: HTMLElement } {
 const SIDES: [string, number[]][] = [
   ['regular', [1, 1, 1, 1, 1, 1]],
   ['stretched', [2, 0.7, 0.7, 2, 0.7, 0.7]],
-  ['lopsided', [1.6, 0.6, 1.2, 0.8, 1.4, 0.4]],
+  ['lopsided', [2, 0.35, 1.65, 0.6, 1.75, 0.25]],
 ];
 
 /** The corners of a hexagon with all angles 120° and these sides, from the origin. */
@@ -82,9 +82,11 @@ export function stenoStill(): { node: HTMLElement } {
     s.append(svg('polygon', { points: join(P.map(([x, y]) => [x + 2, y + 5])), fill: COL.ink, opacity: 0.2 }), svg('polygon', { points: join(P), fill: '#c3d0d8' }), svg('polygon', { points: join(P.map(([x, y]) => [mx + (x - mx) * 0.6, my + (y - my) * 0.6])), fill: '#dfe8ec' }), svg('polygon', { points: join(P), fill: 'none', stroke: '#51636e', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
     // Every corner carries the same arc.
     P.forEach(([x, y], i) => {
-      const to = (q: number[]) => { const l = Math.hypot(q[0] - x, q[1] - y); return [x + ((q[0] - x) / l) * 11, y + ((q[1] - y) / l) * 11]; };
+      const near = [P[(i + 5) % 6], P[(i + 1) % 6]].map((q) => Math.hypot(q[0] - x, q[1] - y));
+      const r = Math.min(11, Math.min(...near) * 0.62);
+      const to = (q: number[]) => { const l = Math.hypot(q[0] - x, q[1] - y); return [x + ((q[0] - x) / l) * r, y + ((q[1] - y) / l) * r]; };
       const [a, b] = [to(P[(i + 5) % 6]), to(P[(i + 1) % 6])];
-      s.append(svg('path', { d: `M${a.join(',')} A11,11 0 0 0 ${b.join(',')}`, fill: 'none', stroke: COL.you, 'stroke-width': 3 }));
+      s.append(svg('path', { d: `M${a.join(',')} A${r},${r} 0 0 0 ${b.join(',')}`, fill: 'none', stroke: COL.you, 'stroke-width': 3 }));
     });
     s.append(ink(mx, my + 5, '120°', { as: 'title', anchor: 'middle', color: '#a85f17' }), ink(mx, 186, name, { anchor: 'middle' }), soft(mx, 202, ['six equal sides', 'two long sides', 'six unlike sides'][k], { anchor: 'middle' }));
   });

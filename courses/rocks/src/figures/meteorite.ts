@@ -57,7 +57,7 @@ export const strewnFigure = figure(['big'], (_ctx, t) => {
       const on = k === size;
       parts.push(svg('path', { d: `M${X0},${sky + 6} Q${x - 4},${sky + 10} ${x},${land - 3}`, fill: 'none', stroke: on ? '#d9482b' : COL.soft, 'stroke-width': on ? 3 : 1.4, opacity: on ? 1 : 0.55 }), svg('circle', { cx: x, cy: land - 3 - k, r: 2 + k * 1.5, fill: on ? COL.ink : '#8d8272' }));
     });
-    parts.push(svg('path', { d: `M${X0 - 13},${sky + 6} l8,-4 l-1,-9 l6,6 l8,-6 l-1,9 l9,3 l-9,4 l2,9 l-8,-6 l-7,6 l1,-9 Z`, fill: '#ffc23f', stroke: '#d9482b', 'stroke-width': 1.6 }), ink(X0 + 20, sky - 6, 'break-up'));
+    parts.push(svg('path', { d: `M${X0 - 13},${sky + 6} l8,-4 l-1,-9 l6,6 l8,-6 l-1,9 l9,3 l-9,4 l2,9 l-8,-6 l-7,6 l1,-9 Z`, fill: '#ffc23f', stroke: '#d9482b', 'stroke-width': 1.6 }), ink(X0 + 20, sky - 6, 'break-up'), soft(388, sky - 6, 'height not to scale', { anchor: 'end' }));
     // From above, on the same scale, straight below.
     parts.push(ink(12, 158, 'The same ground, from above', { as: 'title' }), svg('rect', { x: 0, y: 168, width: W, height: 90, fill: '#d3dbab' }));
     for (let i = 0; i < 7; i++) parts.push(svg('path', { d: `M${i * 64 - 20},168 l24,90`, stroke: '#b9c48c', 'stroke-width': 1.4 }));

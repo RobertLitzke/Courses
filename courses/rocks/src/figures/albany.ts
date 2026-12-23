@@ -68,7 +68,7 @@ export function springsStill(): { node: HTMLElement } {
     ink(18, top + 21, 'shale', { color: '#ffffff' }), ink(18, top + 37, 'a cap water cannot pass', { as: 'note', color: '#e6e8ea' }),
     ...tag(null, [18, top + 72], 'limestone, dolostone', ['the water rises', 'through these']),
     ...tag([fx + 10, top + 96], [240, top + 106], 'bubbles form', ['as the pressure falls']),
-    ...tag([fx - 1, top + 164], [178, top + 164], 'the fault', ['a path up from the deep'], { anchor: 'end' }),
+    svg('rect', { x: 28, y: top + 149, width: 156, height: 36, rx: 5, fill: '#f8ecd0', opacity: 0.93 }), ...tag([fx - 1, top + 164], [178, top + 164], 'the fault', ['a path up from the deep'], { anchor: 'end' }),
     ink(238, foot - 12, 'salty water, full of gas', { color: '#ffffff' }));
   return { node };
 }
@@ -90,13 +90,15 @@ export function karstStill(): { node: HTMLElement } {
   s.append(svg('path', { d: `M10,${top} H64 M116,${top} H296`, stroke: '#7c9a55', 'stroke-width': 6 }));
   s.append(svg('rect', { x: 10, y: base, width: 380, height: 54, fill: '#5b6068' }), line(10, base + 18, 390, base + 18, '#474b52', 1.4), line(10, base + 36, 390, base + 36, '#474b52', 1.4));
   // A sinkhole, and the crack under it, widened by the water.
-  s.append(svg('path', { d: `M60,${top - 4} Q84,${top + 4} 87,${top + 30} L89,${top + 86} L92,${top + 86} L93,${top + 30} Q96,${top + 4} 120,${top - 4} Z`, fill: '#fbeccb' }), svg('path', { d: `M62,${top - 2} Q84,${top + 4} 87,${top + 30} L89,${top + 86} M118,${top - 2} Q96,${top + 4} 93,${top + 30} L92,${top + 86}`, fill: 'none', stroke: '#6b5836', 'stroke-width': 1.8 }));
+  s.append(svg('path', { d: `M60,${top - 4} Q84,${top + 4} 87,${top + 30} L88,${top + 64} L92,${top + 64} L93,${top + 30} Q96,${top + 4} 120,${top - 4} Z`, fill: '#fbeccb' }), svg('path', { d: `M62,${top - 2} Q84,${top + 4} 87,${top + 30} L88,${top + 64} M118,${top - 2} Q96,${top + 4} 93,${top + 30} L92,${top + 64}`, fill: 'none', stroke: '#6b5836', 'stroke-width': 1.8 }));
   // The stream, over the grass, down its crack and along the cave.
   const cave = `M186,${top + 26} C196,${top + 80} 230,${top + 96} 262,${top + 104} L302,${top + 110}`;
-  s.append(svg('path', { d: cave, fill: 'none', stroke: '#6b5836', 'stroke-width': 29 }), svg('path', { d: cave, fill: 'none', stroke: '#3d342c', 'stroke-width': 26 }), svg('path', { d: `M132,${top - 3} H180 Q186,${top} 185,${top + 26} C194,${top + 88} 230,${top + 104} 262,${top + 112} L300,${top + 117} Q312,${top + 118} 313,${base}`, fill: 'none', stroke: water, 'stroke-width': 7, 'stroke-linecap': 'round' }), svg('path', { d: `M311,${base} Q350,${base - 6} 390,${base}`, fill: 'none', stroke: water, 'stroke-width': 7 }));
+  // The sinkhole's crack turns along a gap between beds and drains into the cave.
+  const drain = `M90,${top + 62} Q91,${top + 67} 98,${top + 67} L204,${top + 70}`;
+  s.append(svg('path', { d: drain, fill: 'none', stroke: '#6b5836', 'stroke-width': 8 }), svg('path', { d: cave, fill: 'none', stroke: '#6b5836', 'stroke-width': 29 }), svg('path', { d: drain, fill: 'none', stroke: '#3d342c', 'stroke-width': 5.4 }), svg('path', { d: drain, fill: 'none', stroke: water, 'stroke-width': 2.4 }), svg('path', { d: cave, fill: 'none', stroke: '#3d342c', 'stroke-width': 26 }), svg('path', { d: `M132,${top - 3} H180 Q186,${top} 185,${top + 26} C194,${top + 88} 230,${top + 104} 262,${top + 112} L300,${top + 117} Q312,${top + 118} 313,${base}`, fill: 'none', stroke: water, 'stroke-width': 7, 'stroke-linecap': 'round' }), svg('path', { d: `M311,${base} Q350,${base - 6} 390,${base}`, fill: 'none', stroke: water, 'stroke-width': 7 }));
   for (const [x, y] of [[222, 74], [238, 82], [256, 87], [274, 90]]) s.append(svg('path', { d: `M${x - 3},${top + y - 1} L${x},${top + y + 10} L${x + 3},${top + y} Z`, fill: '#e9d9b0' }));
   const plate = (x: number, y: number, w: number, h: number) => svg('rect', { x, y, width: w, height: h, rx: 5, fill: '#f8ecd0', opacity: 0.93 });
-  s.append(plate(16, top + 91, 142, 34), ...tag([91, top + 60], [22, top + 105], 'sinkhole', ['where a crack widened']), plate(200, top + 11, 92, 34), ...tag([184, top + 4], [206, top + 25], 'a stream', ['disappears']),
+  s.append(plate(16, top + 91, 142, 34), ...tag([90, top + 44], [22, top + 105], 'sinkhole', ['where a crack widened']), plate(200, top + 11, 92, 34), ...tag([184, top + 4], [206, top + 25], 'a stream', ['disappears']),
     ...tag(null, [312, 124], 'cave', ['hollowed by', 'acid water']), svg('path', { d: `M309,121 L262,${top + 96}`, stroke: COL.ink, 'stroke-width': 1.3 }), svg('circle', { cx: 262, cy: top + 96, r: 2.8, fill: '#fbf3e2' }), ...tag(null, [318, 184], 'spring', ['falling from', 'the cliff']), ink(18, base + 32, 'shale: the water can go no deeper', { color: '#ffffff' }));
   return { node };
 }
